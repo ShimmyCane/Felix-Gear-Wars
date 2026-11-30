@@ -1,0 +1,311 @@
+{
+ "_about": "Art assets: prompts, maps, battle maps, animations and diagrams. Status: idea, prompt, draft, final, rejected. Made by tools/make_assets.py (the status and file fields can be edited).",
+ "assets": [
+  {
+   "id": "art_style",
+   "kind": "style guide",
+   "title": "Art style guide",
+   "file": "creative/art/style-guide.md",
+   "status": "draft",
+   "links": [],
+   "exists": true
+  },
+  {
+   "id": "art_b1_c01_1",
+   "kind": "picture prompt",
+   "title": "Book 1, chapter 1: The Wheel",
+   "file": "planning/books/illustrations.MD",
+   "status": "prompt",
+   "links": [
+    "book1"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_b1_c02_1",
+   "kind": "picture prompt",
+   "title": "Book 1, chapter 2: The Pike Lord Counts",
+   "file": "planning/books/illustrations.MD",
+   "status": "prompt",
+   "links": [
+    "book1"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_b1_c03_1",
+   "kind": "picture prompt",
+   "title": "Book 1, chapter 3: The Whistle Thief",
+   "file": "planning/books/illustrations.MD",
+   "status": "prompt",
+   "links": [
+    "book1"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_b1_c04_1",
+   "kind": "picture prompt",
+   "title": "Book 1, chapter 4: The Shiny Shield Captain",
+   "file": "planning/books/illustrations.MD",
+   "status": "prompt",
+   "links": [
+    "book1"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_b1_c05_1",
+   "kind": "picture prompt",
+   "title": "Book 1, chapter 5: The Foggy Path",
+   "file": "planning/books/illustrations.MD",
+   "status": "prompt",
+   "links": [
+    "book1"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_b1_c06_1",
+   "kind": "picture prompt",
+   "title": "Book 1, chapter 6: The Big Race",
+   "file": "planning/books/illustrations.MD",
+   "status": "prompt",
+   "links": [
+    "book1"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_b1_c07_1",
+   "kind": "picture prompt",
+   "title": "Book 1, chapter 7: The Sleepy Wall",
+   "file": "planning/books/illustrations.MD",
+   "status": "prompt",
+   "links": [
+    "book1"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_b1_c08_1",
+   "kind": "picture prompt",
+   "title": "Book 1, chapter 8: Oda's Notebook",
+   "file": "planning/books/illustrations.MD",
+   "status": "prompt",
+   "links": [
+    "book1"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_b1_c09_1",
+   "kind": "picture prompt",
+   "title": "Book 1, chapter 9: The Grumpy Wizard and the Stars",
+   "file": "planning/books/illustrations.MD",
+   "status": "prompt",
+   "links": [
+    "book1"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_b1_c10_1",
+   "kind": "picture prompt",
+   "title": "Book 1, chapter 10: The Rust Throne",
+   "file": "planning/books/illustrations.MD",
+   "status": "prompt",
+   "links": [
+    "book1"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_b2_c01_1",
+   "kind": "picture prompt",
+   "title": "Book 2, chapter 1: The Wagon Leaves the Valley",
+   "file": "planning/books/illustrations.MD",
+   "status": "prompt",
+   "links": [
+    "book2"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_b2_c02_1",
+   "kind": "picture prompt",
+   "title": "Book 2, chapter 2: The Lantern at the First Stop",
+   "file": "planning/books/illustrations.MD",
+   "status": "prompt",
+   "links": [
+    "book2"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_b2_c03_1",
+   "kind": "picture prompt",
+   "title": "Book 2, chapter 3: The Marsh Witch",
+   "file": "planning/books/illustrations.MD",
+   "status": "prompt",
+   "links": [
+    "book2"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_b2_c04_1",
+   "kind": "picture prompt",
+   "title": "Book 2, chapter 4: The Granary on Wheels",
+   "file": "planning/books/illustrations.MD",
+   "status": "prompt",
+   "links": [
+    "book2"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_b2_c05_1",
+   "kind": "picture prompt",
+   "title": "Book 2, chapter 5: The Forge at Night",
+   "file": "planning/books/illustrations.MD",
+   "status": "prompt",
+   "links": [
+    "book2"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_b2_c06_1",
+   "kind": "picture prompt",
+   "title": "Book 2, chapter 6: The Lord of the Pines",
+   "file": "planning/books/illustrations.MD",
+   "status": "prompt",
+   "links": [
+    "book2"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_b2_c07_1",
+   "kind": "picture prompt",
+   "title": "Book 2, chapter 7: The Bell at the Crossing",
+   "file": "planning/books/illustrations.MD",
+   "status": "prompt",
+   "links": [
+    "book2"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_b2_c08_1",
+   "kind": "picture prompt",
+   "title": "Book 2, chapter 8: The Bronze Warden Counts",
+   "file": "planning/books/illustrations.MD",
+   "status": "prompt",
+   "links": [
+    "book2"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_b2_c09_1",
+   "kind": "picture prompt",
+   "title": "Book 2, chapter 9: The Keeper's Choice",
+   "file": "planning/books/illustrations.MD",
+   "status": "prompt",
+   "links": [
+    "book2"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_b2_c10_1",
+   "kind": "picture prompt",
+   "title": "Book 2, chapter 10: Home at the Battlemage Keep",
+   "file": "planning/books/illustrations.MD",
+   "status": "prompt",
+   "links": [
+    "book2"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_map_world",
+   "kind": "animated map",
+   "title": "World map of the Gate War (animated)",
+   "file": "planning/world/world-map.html",
+   "status": "draft",
+   "links": [
+    "book3"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_map_gif_ch3",
+   "kind": "animation",
+   "title": "Chapter 3: history and plans (GIF)",
+   "file": "planning/world/ch3-history-and-plans.gif",
+   "status": "draft",
+   "links": [
+    "book3"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_battle_ch1",
+   "kind": "battle map",
+   "title": "Chapter 1 battle, squad level",
+   "file": "planning/battle-maps/ch01-plain-squad-level.svg",
+   "status": "draft",
+   "links": [
+    "book3"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_schematic_b2",
+   "kind": "diagram",
+   "title": "Book 2 narrative schematics (outline drafts 1 to 5)",
+   "file": "lore/books/book-2-the-gear-works/schematics/draft-5.svg",
+   "status": "draft",
+   "links": [
+    "book2"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_old_ch01-vector_svg",
+   "kind": "picture (rejected)",
+   "title": "Early book 1 picture: ch01-vector.svg",
+   "file": "lore/books/book-1-the-waking-heart/illustrations/ch01-vector.svg",
+   "status": "rejected: not wanted",
+   "links": [
+    "book1"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_old_ch01-bitmap_html",
+   "kind": "picture (rejected)",
+   "title": "Early book 1 picture: ch01-bitmap.html",
+   "file": "lore/books/book-1-the-waking-heart/illustrations/ch01-bitmap.html",
+   "status": "rejected: not wanted",
+   "links": [
+    "book1"
+   ],
+   "exists": true
+  },
+  {
+   "id": "art_old_3d_ch01-3d_html",
+   "kind": "picture (rejected)",
+   "title": "Early book 1 picture: 3d/ch01-3d.html",
+   "file": "lore/books/book-1-the-waking-heart/illustrations/3d/ch01-3d.html",
+   "status": "rejected: not wanted",
+   "links": [
+    "book1"
+   ],
+   "exists": true
+  }
+ ]
+}

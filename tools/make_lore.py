@@ -35,8 +35,8 @@ def read_prompts(folder):
     style = re.search(r'## Style guide[^\n]*\n(.*?)\n\n', text, re.S)
     sheet = re.search(r'## Character sheet[^\n]*\n(.*?)\n\n', text, re.S)
     style_text = ' '.join(style.group(1).split()) if style else ''
-    sheet_lines = [l[2:].strip() for l in sheet.group(1).split('\n') if l.startswith('- ')] if sheet else []
-    sheet_text = ' '.join(sheet_lines)
+    sheet_text = ' '.join(l.strip()[2:] if l.strip().startswith('- ') else l.strip() for l in sheet.group(1).split('\n') if l.strip()) if sheet else ''
+    sheet_text = sheet_text.replace('**', '')
     out = {}
     for m in re.finditer(r'^## (\d+)\. (.+?)\n+(.*?)\*\*Prompt:\*\*\s*(.+?)(?=\n\s*\n|\Z)', text, re.S | re.M):
         n, title, _, prompt = int(m.group(1)), m.group(2).strip(), m.group(3), ' '.join(m.group(4).split())

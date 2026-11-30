@@ -1,0 +1,161 @@
+{
+ "_about": "Music themes and motifs, linked to the world bible. Audio comes later; status stays idea until a piece is recorded. Made by tools/make_assets.py.",
+ "themes": [
+  {
+   "id": "mus_heart",
+   "title": "The Heart: the tick",
+   "description": "a low, round, single note felt more than heard",
+   "note": "the heartbeat of every book",
+   "book": null,
+   "factions": [],
+   "status": "idea",
+   "audio": null
+  },
+  {
+   "id": "mus_gears",
+   "title": "The gears answer",
+   "description": "four rising notes that answer the tick",
+   "note": "the gears answering the Heart",
+   "book": null,
+   "factions": [],
+   "status": "idea",
+   "audio": null
+  },
+  {
+   "id": "mus_b1_wheel",
+   "title": "Book 1: the wheel",
+   "description": "a simple folk melody, major key, wooden instrument",
+   "note": "warm and hopeful",
+   "book": 1,
+   "factions": [
+    "works"
+   ],
+   "status": "idea",
+   "audio": null
+  },
+  {
+   "id": "mus_b2_works",
+   "title": "Book 2: the Works and the count",
+   "description": "a marching rhythm of hammers and mill wheels, with a counting pattern",
+   "note": "the ledger",
+   "book": 2,
+   "factions": [
+    "works"
+   ],
+   "status": "idea",
+   "audio": null
+  },
+  {
+   "id": "mus_b3_gate",
+   "title": "Book 3: the gate",
+   "description": "a rising horn call, then a low drum march",
+   "note": "brighter when the routes meet",
+   "book": 3,
+   "factions": [
+    "horde_main"
+   ],
+   "status": "idea",
+   "audio": null
+  },
+  {
+   "id": "mus_tobin",
+   "title": "Tobin and the Ash Road",
+   "description": "a steady march in a minor key that brightens when the route does well",
+   "note": "the march of the high road",
+   "book": 3,
+   "factions": [
+    "ash_road"
+   ],
+   "status": "idea",
+   "audio": null
+  },
+  {
+   "id": "mus_dunya",
+   "title": "Dunya and the Reed Road",
+   "description": "slow and heavy with a held note; it lifts when reinforced",
+   "note": "the held note of the causeway",
+   "book": 3,
+   "factions": [
+    "reed_road"
+   ],
+   "status": "idea",
+   "audio": null
+  },
+  {
+   "id": "mus_wend",
+   "title": "Wend and the Hill Road",
+   "description": "a bird-like figure for the archers, held back then released",
+   "note": "the release in the last battle",
+   "book": 3,
+   "factions": [
+    "hill_road"
+   ],
+   "status": "idea",
+   "audio": null
+  },
+  {
+   "id": "mus_horde",
+   "title": "The Horde",
+   "description": "a clanking, off-beat rhythm for the grumpy captains",
+   "note": "the Horde line on every road",
+   "book": 3,
+   "factions": [
+    "horde_main"
+   ],
+   "status": "idea",
+   "audio": null
+  },
+  {
+   "id": "mus_three_lane",
+   "title": "The Three-Lane Captain",
+   "description": "three voices, one per road, that argue and then agree",
+   "note": "the three voices",
+   "book": 3,
+   "factions": [
+    "three_lane"
+   ],
+   "status": "idea",
+   "audio": null
+  },
+  {
+   "id": "mus_rust_king",
+   "title": "The Rust King: rest",
+   "description": "a low, slow, almost lullaby melody",
+   "note": "the theme of rest",
+   "book": 3,
+   "factions": [
+    "rust_king"
+   ],
+   "status": "idea",
+   "audio": null
+  },
+  {
+   "id": "mus_whistle",
+   "title": "The whistle (chapter 10)",
+   "description": "three notes, one for each route, answering each other",
+   "note": "the three routes answering",
+   "book": 3,
+   "factions": [
+    "ash_road",
+    "reed_road",
+    "hill_road"
+   ],
+   "status": "idea",
+   "audio": null
+  },
+  {
+   "id": "mus_lantern",
+   "title": "The shared lantern (chapter 7)",
+   "description": "a single held note that grows as more voices join",
+   "note": "the lantern on the hill",
+   "book": 3,
+   "factions": [
+    "ash_road",
+    "reed_road",
+    "hill_road"
+   ],
+   "status": "idea",
+   "audio": null
+  }
+ ]
+}
