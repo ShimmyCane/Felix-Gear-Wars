@@ -58,7 +58,7 @@ def build_worlds(specs, order):
                  {'as': 'partner', 'id': partner, 'x': 5.5, 'y': 5.5, 'H': 180}]
 
         def add(suffix, title, description, tracks, grid=7, st=start):
-            worlds.append({'id': aid + '-' + suffix, 'group': name, 'name': title, 'description': description,
+            worlds.append({'id': aid + '-' + suffix, 'asset': aid, 'group': name, 'name': title, 'description': description,
                            'grid': grid, 'start': st, 'tracks': tracks})
 
         # 1. Standing still.
@@ -142,6 +142,30 @@ def build_worlds(specs, order):
                  'captions': [{'do': 'say', 'text': pname + ' comes to see.', 'secs': 3.0},
                               {'do': 'say', 'text': 'Then goes on its way.', 'secs': 3.0}]})
     return worlds
+
+
+# Levels by type of asset: a new asset lands in the level for its kind, or in "Other" when its kind is new.
+LEVEL_RULES = [
+    ('people', 'Level 1: The people', 'Workers, villagers, soldiers and archers.',
+     ['worker', 'villager', 'soldier', 'archer']),
+    ('wild', 'Level 2: The wild', 'The animals of the valley.', ['animal']),
+    ('places', 'Level 3: The places', 'Buildings and growing things.', ['building', 'plant']),
+    ('goods', 'Level 4: The goods', 'Things that are made and carried, and what flies.', ['item', 'projectile']),
+]
+
+
+def categorize(specs, order):
+    """Levels (categories) with their assets, from each asset's kind. Unknown kinds go to Other."""
+    known = {k for _, _, _, kinds in LEVEL_RULES for k in kinds}
+    levels = []
+    for key, name, blurb, kinds in LEVEL_RULES:
+        ids = [a for a in order if specs[a]['kind'] in kinds]
+        if ids:
+            levels.append({'id': key, 'name': name, 'blurb': blurb, 'ids': ids})
+    rest = [a for a in order if specs[a]['kind'] not in known]
+    if rest:
+        levels.append({'id': 'other', 'name': 'Level 5: Other', 'blurb': 'Anything whose kind has no level yet.', 'ids': rest})
+    return levels
 
 
 def load_specs():
@@ -310,10 +334,25 @@ def make_gallery(data):
 TEMPLATE = os.path.join(HERE, 'inspector_template.html')
 
 
+WOODY_IDS = ['tree', 'lumberjack', 'mill', 'storage', 'man', 'log', 'plank']
+
+
+def index_data(data):
+    """The index every page uses: levels, names, and the list of test worlds (no voxels)."""
+    return {
+        'order': data['order'],
+        'names': {k: v['name'] for k, v in data['assets'].items()},
+        'categories': categorize(data['assets'], data['order']),
+        'worldIndex': [{'id': w['id'], 'name': w['name'], 'group': w['group'], 'asset': w['asset']} for w in data['worlds']],
+        'woody': WOODY_IDS,
+    }
+
+
 def write_inspector(data):
-    payload = json.dumps(data, separators=(',', ':'))
+    full = dict(index_data(data), assets=data['assets'], worlds=data['worlds'])
+    payload = json.dumps(full, separators=(',', ':'))
     with open(TEMPLATE) as fh:
-        html = fh.read().replace('__DATA__', payload)
+        html = fh.read().replace('<!--__INDEX_SCRIPT__-->', '').replace('__DATA__', payload)
     with open(os.path.join(ASSETS_DIR, 'inspector.html'), 'w') as fh:
         fh.write(html)
 

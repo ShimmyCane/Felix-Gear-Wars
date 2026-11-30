@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Felix Gear Wars: Campaign 4, The Settled Valley</title>
+<style>
+  :root { --paper: #f4ead6; --ink: #3f3224; --edge: #b99a6b; --card: #fffaf0; --pick: #f3d98a; --muted: #7a6a54; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --paper: #26221c; --ink: #f1e6d0; --edge: #7a6a4c; --card: #342f26; --pick: #6b5a2c; --muted: #b9a98a; }
+  }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; }
+  body { padding: 16px 16px 90px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 22px 0 4px; border-bottom: 2px solid var(--edge); padding-bottom: 4px; }
+  h3 { font-size: 16px; margin: 12px 0 2px; }
+  .blurb, .muted { color: var(--muted); font-size: 14px; margin: 2px 0 6px; }
+  .sub { background: var(--card); border: 2px solid var(--edge); border-radius: 12px; padding: 8px 12px; margin: 8px 0; }
+  .worlds a { display: inline-block; margin: 4px 6px 0 0; padding: 6px 10px; border: 2px solid var(--edge); border-radius: 10px; color: var(--ink); text-decoration: none; background: var(--paper); font-size: 14px; }
+  a.big { display: inline-block; padding: 8px 12px; border: 2px solid var(--edge); border-radius: 10px; color: var(--ink); text-decoration: none; background: var(--card); margin: 4px 0; }
+  .gear { position: fixed; right: 12px; bottom: 12px; width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--edge); background: var(--card); font-size: 24px; cursor: pointer; }
+  #drawer { position: fixed; right: 0; top: 0; bottom: 0; width: min(340px, 92vw); background: var(--card); border-left: 2px solid var(--edge); padding: 14px; box-sizing: border-box; overflow: auto; }
+  #drawer[hidden] { display: none; }
+  #drawer .row { display: flex; flex-direction: column; gap: 8px; }
+  #drawer #closeDrawer { align-self: flex-end; width: auto; padding: 4px 10px; }
+</style></head><body>
+<header><h1>Campaign 4: The Settled Valley</h1>
+<p class="blurb">Levels and sub-levels, made from the assets in the valley. A new asset joins the level for its kind automatically. 24 assets, 100 test worlds. <a href="index.html">Home</a> &middot; <a href="settled-valley.html">Town prototype</a></p></header>
+<section><h2>Level 1: The people</h2><p class="blurb">Workers, villagers, soldiers and archers. (16)</p>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=archer">Archer</a></h3><p class="blurb">A bowman in green with a quiver on the back. Draws the bow and shoots arrows. · v1.0.0 · archer</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=archer&amp;world=archer-still">standing still</a>
+<a href="assets/viewer/index.html#asset=archer&amp;world=archer-move">free movement</a>
+<a href="assets/viewer/index.html#asset=archer&amp;world=archer-shoot">shoots</a>
+<a href="assets/viewer/index.html#asset=archer&amp;world=archer-fall">falls</a>
+<a href="assets/viewer/index.html#asset=archer&amp;world=archer-visit">with wild boar</a>
+</div></div>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=soldier">Soldier</a></h3><p class="blurb">A guard in a helmet with a sword and a shield. Attacks, takes hits. · v1.0.0 · soldier</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=soldier&amp;world=soldier-still">standing still</a>
+<a href="assets/viewer/index.html#asset=soldier&amp;world=soldier-move">free movement</a>
+<a href="assets/viewer/index.html#asset=soldier&amp;world=soldier-shoot">shoots</a>
+<a href="assets/viewer/index.html#asset=soldier&amp;world=soldier-fall">falls</a>
+<a href="assets/viewer/index.html#asset=soldier&amp;world=soldier-visit">with wild boar</a>
+</div></div>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=child">Child</a></h3><p class="blurb">A small child in a red jumper. Runs, plays, carries small things. · v1.0.0 · villager</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=child&amp;world=child-still">standing still</a>
+<a href="assets/viewer/index.html#asset=child&amp;world=child-move">free movement</a>
+<a href="assets/viewer/index.html#asset=child&amp;world=child-shoot">shoots</a>
+<a href="assets/viewer/index.html#asset=child&amp;world=child-fall">falls</a>
+<a href="assets/viewer/index.html#asset=child&amp;world=child-visit">with bunny</a>
+</div></div>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=elder">Older adult</a></h3><p class="blurb">An older person with grey hair and a walking stick. Walks slowly, rests. · v1.0.0 · villager</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=elder&amp;world=elder-still">standing still</a>
+<a href="assets/viewer/index.html#asset=elder&amp;world=elder-move">free movement</a>
+<a href="assets/viewer/index.html#asset=elder&amp;world=elder-shoot">shoots</a>
+<a href="assets/viewer/index.html#asset=elder&amp;world=elder-fall">falls</a>
+<a href="assets/viewer/index.html#asset=elder&amp;world=elder-visit">with child</a>
+</div></div>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=baker">Baker</a></h3><p class="blurb">Bakes bread in the oven. A white cap and apron, and a long bread peel. · v1.0.0 · worker</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=baker&amp;world=baker-still">standing still</a>
+<a href="assets/viewer/index.html#asset=baker&amp;world=baker-move">free movement</a>
+<a href="assets/viewer/index.html#asset=baker&amp;world=baker-shoot">shoots</a>
+<a href="assets/viewer/index.html#asset=baker&amp;world=baker-fall">falls</a>
+<a href="assets/viewer/index.html#asset=baker&amp;world=baker-visit">with bunny</a>
+</div></div>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=blacksmith">Blacksmith</a></h3><p class="blurb">Shapes hot metal on the anvil. A leather apron, a bandana, heavy boots, and tongs. · v1.0.0 · worker</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=blacksmith&amp;world=blacksmith-still">standing still</a>
+<a href="assets/viewer/index.html#asset=blacksmith&amp;world=blacksmith-move">free movement</a>
+<a href="assets/viewer/index.html#asset=blacksmith&amp;world=blacksmith-shoot">shoots</a>
+<a href="assets/viewer/index.html#asset=blacksmith&amp;world=blacksmith-fall">falls</a>
+<a href="assets/viewer/index.html#asset=blacksmith&amp;world=blacksmith-visit">with bunny</a>
+</div></div>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=builder">Builder</a></h3><p class="blurb">Builds the walls and roofs. A bright orange shirt, a hard hat, and a hammer. · v1.0.0 · worker</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=builder&amp;world=builder-still">standing still</a>
+<a href="assets/viewer/index.html#asset=builder&amp;world=builder-move">free movement</a>
+<a href="assets/viewer/index.html#asset=builder&amp;world=builder-shoot">shoots</a>
+<a href="assets/viewer/index.html#asset=builder&amp;world=builder-fall">falls</a>
+<a href="assets/viewer/index.html#asset=builder&amp;world=builder-visit">with bunny</a>
+</div></div>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=carpenter">Carpenter</a></h3><p class="blurb">Makes the wooden beams, doors and tables. A cap, a cloth apron, and a hammer. · v1.0.0 · worker</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=carpenter&amp;world=carpenter-still">standing still</a>
+<a href="assets/viewer/index.html#asset=carpenter&amp;world=carpenter-move">free movement</a>
+<a href="assets/viewer/index.html#asset=carpenter&amp;world=carpenter-shoot">shoots</a>
+<a href="assets/viewer/index.html#asset=carpenter&amp;world=carpenter-fall">falls</a>
+<a href="assets/viewer/index.html#asset=carpenter&amp;world=carpenter-visit">with bunny</a>
+</div></div>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=farmer">Farmer</a></h3><p class="blurb">Grows grain and feeds the animals. A straw hat, a green shirt, and a sickle. · v1.0.0 · worker</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=farmer&amp;world=farmer-still">standing still</a>
+<a href="assets/viewer/index.html#asset=farmer&amp;world=farmer-move">free movement</a>
+<a href="assets/viewer/index.html#asset=farmer&amp;world=farmer-shoot">shoots</a>
+<a href="assets/viewer/index.html#asset=farmer&amp;world=farmer-fall">falls</a>
+<a href="assets/viewer/index.html#asset=farmer&amp;world=farmer-visit">with bunny</a>
+</div></div>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=fisher">Fisher</a></h3><p class="blurb">Fishes from the river. A straw hat, blue shirt, waders, and a fishing rod. · v1.0.0 · worker</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=fisher&amp;world=fisher-still">standing still</a>
+<a href="assets/viewer/index.html#asset=fisher&amp;world=fisher-move">free movement</a>
+<a href="assets/viewer/index.html#asset=fisher&amp;world=fisher-shoot">shoots</a>
+<a href="assets/viewer/index.html#asset=fisher&amp;world=fisher-fall">falls</a>
+<a href="assets/viewer/index.html#asset=fisher&amp;world=fisher-visit">with bunny</a>
+</div></div>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=lumberjack">Lumberjack</a></h3><p class="blurb">A woodcutter in a red checked shirt with an axe. Chops trees, carries logs. · v1.0.0 · worker</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=lumberjack&amp;world=lumberjack-still">standing still</a>
+<a href="assets/viewer/index.html#asset=lumberjack&amp;world=lumberjack-move">free movement</a>
+<a href="assets/viewer/index.html#asset=lumberjack&amp;world=lumberjack-shoot">shoots</a>
+<a href="assets/viewer/index.html#asset=lumberjack&amp;world=lumberjack-fall">falls</a>
+<a href="assets/viewer/index.html#asset=lumberjack&amp;world=lumberjack-visit">with tree</a>
+</div></div>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=man">Man (villager)</a></h3><p class="blurb">A grown man in a green shirt with a straw hat. Works, carries, stores things. · v1.0.0 · worker</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=man&amp;world=man-still">standing still</a>
+<a href="assets/viewer/index.html#asset=man&amp;world=man-move">free movement</a>
+<a href="assets/viewer/index.html#asset=man&amp;world=man-shoot">shoots</a>
+<a href="assets/viewer/index.html#asset=man&amp;world=man-fall">falls</a>
+<a href="assets/viewer/index.html#asset=man&amp;world=man-visit">with mill</a>
+</div></div>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=miller">Miller</a></h3><p class="blurb">Grinds grain at the mill. A white floury apron, a cap, and a sack of flour on the back. · v1.0.0 · worker</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=miller&amp;world=miller-still">standing still</a>
+<a href="assets/viewer/index.html#asset=miller&amp;world=miller-move">free movement</a>
+<a href="assets/viewer/index.html#asset=miller&amp;world=miller-shoot">shoots</a>
+<a href="assets/viewer/index.html#asset=miller&amp;world=miller-fall">falls</a>
+<a href="assets/viewer/index.html#asset=miller&amp;world=miller-visit">with bunny</a>
+</div></div>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=miner">Miner</a></h3><p class="blurb">Digs stone and ore from the rock with a pick. Wears a hard hat and a sand-coloured smock. · v1.0.0 · worker</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=miner&amp;world=miner-still">standing still</a>
+<a href="assets/viewer/index.html#asset=miner&amp;world=miner-move">free movement</a>
+<a href="assets/viewer/index.html#asset=miner&amp;world=miner-shoot">shoots</a>
+<a href="assets/viewer/index.html#asset=miner&amp;world=miner-fall">falls</a>
+<a href="assets/viewer/index.html#asset=miner&amp;world=miner-visit">with bunny</a>
+</div></div>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=shepherd">Shepherd</a></h3><p class="blurb">Looks after the sheep on the hill. A hooded smock and a shepherd&#x27;s crook. · v1.0.0 · worker</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=shepherd&amp;world=shepherd-still">standing still</a>
+<a href="assets/viewer/index.html#asset=shepherd&amp;world=shepherd-move">free movement</a>
+<a href="assets/viewer/index.html#asset=shepherd&amp;world=shepherd-shoot">shoots</a>
+<a href="assets/viewer/index.html#asset=shepherd&amp;world=shepherd-fall">falls</a>
+<a href="assets/viewer/index.html#asset=shepherd&amp;world=shepherd-visit">with bunny</a>
+</div></div>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=woman">Woman (villager)</a></h3><p class="blurb">A grown woman in a blue dress and a yellow headscarf. Carries baskets, weaves. · v1.0.0 · worker</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=woman&amp;world=woman-still">standing still</a>
+<a href="assets/viewer/index.html#asset=woman&amp;world=woman-move">free movement</a>
+<a href="assets/viewer/index.html#asset=woman&amp;world=woman-shoot">shoots</a>
+<a href="assets/viewer/index.html#asset=woman&amp;world=woman-fall">falls</a>
+<a href="assets/viewer/index.html#asset=woman&amp;world=woman-visit">with storage pile</a>
+</div></div>
+</section>
+<section><h2>Level 2: The wild</h2><p class="blurb">The animals of the valley. (2)</p>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=bunny">Bunny</a></h3><p class="blurb">A small white bunny with long ears and a pink nose and tail. Hops, flees, sits still. · v1.0.0 · animal</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=bunny&amp;world=bunny-still">standing still</a>
+<a href="assets/viewer/index.html#asset=bunny&amp;world=bunny-fall">falls</a>
+<a href="assets/viewer/index.html#asset=bunny&amp;world=bunny-visit">with child</a>
+</div></div>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=boar">Wild boar</a></h3><p class="blurb">A wild boar with tusks. Wanders, charges when it is angry, runs when scared. · v1.0.0 · animal</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=boar&amp;world=boar-still">standing still</a>
+<a href="assets/viewer/index.html#asset=boar&amp;world=boar-move">free movement</a>
+<a href="assets/viewer/index.html#asset=boar&amp;world=boar-fight">fights</a>
+<a href="assets/viewer/index.html#asset=boar&amp;world=boar-fall">falls</a>
+<a href="assets/viewer/index.html#asset=boar&amp;world=boar-visit">with archer</a>
+</div></div>
+</section>
+<section><h2>Level 3: The places</h2><p class="blurb">Buildings and growing things. (3)</p>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=mill">Mill</a></h3><p class="blurb">A stone mill with sails. Takes logs in and makes planks (lumber) out. · v1.0.0 · building</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=mill&amp;world=mill-still">standing still</a>
+<a href="assets/viewer/index.html#asset=mill&amp;world=mill-visit">with man (villager)</a>
+</div></div>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=storage">Storage pile</a></h3><p class="blurb">A pile of crates and planks where goods are kept. · v1.0.0 · building</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=storage&amp;world=storage-still">standing still</a>
+<a href="assets/viewer/index.html#asset=storage&amp;world=storage-visit">with woman (villager)</a>
+</div></div>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=tree">Tree</a></h3><p class="blurb">A leafy tree with a brown trunk. Shakes when chopped. Gives logs when it falls. · v1.0.0 · plant</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=tree&amp;world=tree-still">standing still</a>
+<a href="assets/viewer/index.html#asset=tree&amp;world=tree-visit">with lumberjack</a>
+</div></div>
+</section>
+<section><h2>Level 4: The goods</h2><p class="blurb">Things that are made and carried, and what flies. (3)</p>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=log">Log</a></h3><p class="blurb">A cut log. Carried in a stack, or put in the mill. · v1.0.0 · item</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=log&amp;world=log-still">standing still</a>
+<a href="assets/viewer/index.html#asset=log&amp;world=log-visit">with lumberjack</a>
+</div></div>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=plank">Plank (lumber)</a></h3><p class="blurb">A square-cut plank. Made by the mill; stored in the storage pile. · v1.0.0 · item</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=plank&amp;world=plank-still">standing still</a>
+<a href="assets/viewer/index.html#asset=plank&amp;world=plank-visit">with man (villager)</a>
+</div></div>
+<div class="sub"><h3><a href="assets/viewer/index.html#asset=arrow">Arrow</a></h3><p class="blurb">A flying arrow. Made when an archer lets go. · v1.0.0 · projectile</p>
+<div class="worlds">
+<a href="assets/viewer/index.html#asset=arrow&amp;world=arrow-still">standing still</a>
+<a href="assets/viewer/index.html#asset=arrow&amp;world=arrow-visit">with wild boar</a>
+</div></div>
+</section>
+<button class="gear" id="gear" aria-label="Settings" aria-controls="drawer">⚙️</button>
+<aside id="drawer" hidden><div class="row"><strong>Settings</strong><button id="closeDrawer" type="button" aria-label="Close">✖</button><a class="big" href="assets/viewer/index.html">Asset viewer</a><a class="big" href="settled-valley.html">Town prototype</a><a class="big" href="index.html">Home</a></div></aside>
+<script>
+  const drawer = document.getElementById('drawer');
+  document.getElementById('gear').addEventListener('click', function () { drawer.hidden = !drawer.hidden; });
+  document.getElementById('closeDrawer').addEventListener('click', function () { drawer.hidden = true; });
+</script></body></html>

@@ -12,7 +12,7 @@
   :root[data-theme="dark"] { --paper: #26221c; --ink: #f1e6d0; --edge: #7a6a4c; --card: #342f26; --pick: #6b5a2c; --muted: #b9a98a; }
   html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; overflow: hidden; }
   header { position: fixed; top: 0; left: 0; right: 0; height: 50px; box-sizing: border-box; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 6px 10px; background: var(--card); border-bottom: 2px solid var(--edge); z-index: 2; }
-  header h1 { font-size: 17px; margin: 0 8px 0 0; }
+  header h1 { font-size: 17px; margin: 0 8px 0 0; white-space: nowrap; }
   canvas { display: block; touch-action: none; position: fixed; top: 0; left: 0; }
   #caption { position: fixed; top: 58px; left: 50%; transform: translateX(-50%); max-width: 92vw; padding: 6px 12px; border-radius: 10px; background: var(--card); border: 2px solid var(--edge); font-size: 16px; z-index: 1; }
   #caption:empty { display: none; }
@@ -26,18 +26,28 @@
   th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--edge); vertical-align: top; }
   #pad { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--edge); background: var(--paper); position: relative; touch-action: none; }
   #knob { width: 46px; height: 46px; border-radius: 50%; background: var(--pick); border: 2px solid var(--edge); position: absolute; left: 35px; top: 35px; }
+  #index { position: fixed; top: 50px; left: 0; bottom: 0; width: min(380px, 94vw); overflow: auto; background: var(--card); border-right: 2px solid var(--edge); z-index: 3; padding: 8px 10px; box-sizing: border-box; }
+  #index .ihead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  #index h3 { font-size: 14px; margin: 12px 0 4px; color: var(--muted); }
+  .item { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; margin: 4px 0; padding: 6px; }
+  .item canvas { width: 56px; height: 56px; flex: 0 0 56px; border: 1px solid var(--edge); border-radius: 8px; background: var(--paper); }
+  .item small { display: block; color: var(--muted); font-size: 12px; }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <header>
   <h1>Asset inspector</h1>
+  <button type="button" id="openIndex" aria-controls="index">All assets</button>
+  <button type="button" id="prevA" aria-label="Previous asset">◀</button>
+  <button type="button" id="nextA" aria-label="Next asset">▶</button>
   <label class="muted">Asset <select id="pick" aria-label="Asset"></select></label>
   <label class="muted">Quality <select id="size" aria-label="Quality"><option value="10">Low (10 voxels)</option><option value="20">High (20 voxels)</option></select></label>
   <label class="muted">Test world <select id="world" aria-label="Test world"></select></label>
   <label class="muted">Focus <select id="focus" aria-label="Sharp area, in cells"><option value="0">Off (all sharp)</option><option value="5">5 × 5 cells</option><option value="7" selected>7 × 7 cells</option><option value="9">9 × 9 cells</option></select></label>
   <span class="muted" id="fps"></span>
 </header>
+<aside id="index" hidden><div class="ihead"><strong>All assets</strong><button type="button" id="closeIndex" aria-label="Close">✖</button></div><div id="indexList"></div></aside>
 <canvas id="view"></canvas>
 <div id="caption"></div>
 <section id="panel">
@@ -70,10 +80,14 @@
   <div id="info"></div>
   <table id="anims"></table>
 </section>
+<!--__INDEX_SCRIPT__-->
 <script>
 (function () {
   'use strict';
   const DATA = __DATA__;
+  const LAZY = !!DATA.lazy;                      // the viewer page loads each asset when it is called
+  const NAMES = DATA.names || {};
+  const WOODY_IDS = DATA.woody || [];
   const SPECS = DATA.assets, ORDER = DATA.order, WORLDS = DATA.worlds;
 
   // ---- Geometry. Each asset has its own footprint (voxels across one cell), drawn at up to LOD
@@ -506,6 +520,7 @@
     if (name === 'shoot') spawnArrow(e);
   }
   function spawnArrow(e) {
+    if (!SPECS['arrow']) { loadAsset('arrow', function () { spawnArrow(e); }); return; }   // loads when first needed
     const th = rad(e.H);
     const dx = Math.sin(th), dy = -Math.cos(th);
     const a = add('arrow', e.x + dx * 0.7, e.y + dy * 0.7);
@@ -707,37 +722,147 @@
 
   // ---- Wiring ----
   const pick = document.getElementById('pick'), worldSel = document.getElementById('world');
-  ORDER.forEach(function (id) {
-    const o = document.createElement('option');
-    o.value = id; o.textContent = SPECS[id].name;
-    pick.appendChild(o);
-  });
-  const none = document.createElement('option'); none.value = ''; none.textContent = '— choose a world —';
-  worldSel.appendChild(none);
-  const wo = document.createElement('option'); wo.value = 'woodyard'; wo.textContent = 'Woodyard (the whole chain)';
-  worldSel.appendChild(wo);
-  const groups = {};
-  WORLDS.forEach(function (w) {
-    if (!groups[w.group]) { groups[w.group] = document.createElement('optgroup'); groups[w.group].label = w.group; worldSel.appendChild(groups[w.group]); }
-    const o = document.createElement('option'); o.value = w.id; o.textContent = w.name;
-    groups[w.group].appendChild(o);
-  });
-  worldSel.value = '';
+  const WORLD_INDEX = DATA.worldIndex || WORLDS.map(function (w) { return { id: w.id, name: w.name, group: w.group, asset: w.asset || w.start[0].id }; });
+  const CATEGORIES = DATA.categories || [{ id: 'all', name: 'All assets', ids: ORDER }];
+  const pending = {};
 
-  pick.addEventListener('change', function () { worldSel.value = ''; buildStage(pick.value); });
+  // Each asset is its own data file (data/<id>.js). It loads when it is called, with the assets its worlds need.
+  function loadAsset(id, done) {
+    if (!LAZY || !id || SPECS[id]) { done(); return; }
+    if (pending[id]) { pending[id].push(done); return; }
+    pending[id] = [done];
+    const sc = document.createElement('script');
+    sc.src = 'data/' + id + '.js';
+    sc.onerror = function () { const cbs = pending[id] || []; delete pending[id]; cbs.forEach(function (f) { f(); }); };
+    document.head.appendChild(sc);
+  }
+  function loadAssets(ids, done) {
+    let n = ids.length;
+    if (!n) { done(); return; }
+    ids.forEach(function (id) { loadAsset(id, function () { if (--n === 0) done(); }); });
+  }
+  // Called by each data file. Its partners load first, then whoever was waiting for it.
+  window.FGW_LOAD = function (pkg) {
+    Object.keys(pkg.assets).forEach(function (k) { if (pkg.assets[k]) SPECS[k] = pkg.assets[k]; });
+    (pkg.worlds || []).forEach(function (w) { if (!WORLDS.some(function (x) { return x.id === w.id; })) WORLDS.push(w); });
+    loadAssets(pkg.partners || [], function () {
+      const cbs = pending[pkg.id] || []; delete pending[pkg.id];
+      cbs.forEach(function (f) { f(); });
+    });
+  };
+
+  function nameOf(id) { return SPECS[id] ? SPECS[id].name : (NAMES[id] || id); }
+  function fillMenus() {
+    const cur = pick.value, curW = worldSel.value;
+    pick.innerHTML = ''; worldSel.innerHTML = '';
+    ORDER.forEach(function (id) {
+      const o = document.createElement('option'); o.value = id; o.textContent = nameOf(id);
+      pick.appendChild(o);
+    });
+    const none = document.createElement('option'); none.value = ''; none.textContent = '— choose a world —';
+    worldSel.appendChild(none);
+    const wo = document.createElement('option'); wo.value = 'woodyard'; wo.textContent = 'Woodyard (the whole chain)';
+    worldSel.appendChild(wo);
+    const groups = {};
+    WORLD_INDEX.forEach(function (w) {
+      if (!groups[w.group]) { groups[w.group] = document.createElement('optgroup'); groups[w.group].label = w.group; worldSel.appendChild(groups[w.group]); }
+      const o = document.createElement('option'); o.value = w.id; o.textContent = w.name;
+      groups[w.group].appendChild(o);
+    });
+    pick.value = cur || ORDER[0];
+    worldSel.value = curW || '';
+  }
+  fillMenus();
+
+  function showAsset(id) {
+    loadAsset(id, function () { worldSel.value = ''; pick.value = id; buildStage(id); syncIndex(); });
+  }
+  function showWorld(wid) {
+    if (wid === 'woodyard') {
+      loadAssets(WOODY_IDS, function () {
+        worldSel.value = wid; buildWoody(); syncButtons();
+        document.getElementById('info').innerHTML = '<p>The woodyard: a lumberjack chops a tree, carries the logs to a mill, the mill makes two planks from each log, and a worker carries the planks to the storage pile.</p>';
+        document.getElementById('anims').innerHTML = '';
+      });
+      return;
+    }
+    const w = WORLD_INDEX.find(function (x) { return x.id === wid; });
+    loadAsset(w ? w.asset : null, function () {
+      if (!WORLDS.some(function (x) { return x.id === wid; })) return;
+      worldSel.value = wid; buildWorld(wid); syncIndex();
+    });
+  }
+
+  pick.addEventListener('change', function () { showAsset(pick.value); });
   document.getElementById('size').addEventListener('change', function () {
     if (worldSel.value === 'woodyard') buildWoody();
     else if (worldSel.value) buildWorld(worldSel.value);
     else buildStage(pick.value);
   });
-  worldSel.addEventListener('change', function () {
-    if (!worldSel.value) return;
-    if (worldSel.value === 'woodyard') buildWoody(); else buildWorld(worldSel.value);
-    if (worldSel.value === 'woodyard') {
-      document.getElementById('info').innerHTML = '<p>The woodyard: a lumberjack chops a tree, carries the logs to a mill, the mill makes two planks from each log, and a worker carries the planks to the storage pile.</p>';
-      document.getElementById('anims').innerHTML = '';
-    }
+  worldSel.addEventListener('change', function () { if (worldSel.value) showWorld(worldSel.value); });
+
+  // Previous and next asset, and the arrow keys, for moving through them quickly.
+  function step(d) {
+    const i = ORDER.indexOf(pick.value);
+    showAsset(ORDER[(i + d + ORDER.length) % ORDER.length]);
+  }
+  document.getElementById('prevA').addEventListener('click', function () { step(-1); });
+  document.getElementById('nextA').addEventListener('click', function () { step(1); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.target && (ev.target.tagName === 'SELECT' || ev.target.tagName === 'INPUT')) return;
+    if (ev.key === 'ArrowLeft') step(-1);
+    if (ev.key === 'ArrowRight') step(1);
   });
+
+  // The index: every asset by level, with its icon and description. Opening it loads the assets it shows.
+  const indexEl = document.getElementById('index'), indexList = document.getElementById('indexList');
+  function buildIndex() {
+    indexList.innerHTML = '';
+    CATEGORIES.forEach(function (cat) {
+      const h = document.createElement('h3'); h.textContent = cat.name + (cat.blurb ? ' · ' + cat.blurb : '');
+      indexList.appendChild(h);
+      cat.ids.forEach(function (id) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'item'; b.dataset.id = id;
+        const c = document.createElement('canvas'); c.width = 112; c.height = 112;
+        const txt = document.createElement('span');
+        txt.innerHTML = '<strong>' + nameOf(id) + '</strong><small class="desc"></small>';
+        b.appendChild(c); b.appendChild(txt);
+        b.addEventListener('click', function () { indexEl.hidden = true; showAsset(id); });
+        indexList.appendChild(b);
+      });
+    });
+    const all = [].concat.apply([], CATEGORIES.map(function (c) { return c.ids; }));
+    loadAssets(all, function () {
+      indexList.querySelectorAll('.item').forEach(function (b) {
+        const id = b.dataset.id;
+        if (!SPECS[id]) return;
+        b.querySelector('small').textContent = SPECS[id].description;
+        drawIcon(b.querySelector('canvas'), id);
+      });
+    });
+  }
+  // A small picture of the asset at 45 degrees: the same sprite the stage uses.
+  function drawIcon(c, id) {
+    const g = geo(id), k = c.getContext('2d');
+    const sprite = spriteFor(id, 'idle', 0, 45, false);
+    k.clearRect(0, 0, c.width, c.height);
+    const sc = Math.min(c.width / g.CW, c.height / g.CH);
+    const dw = g.CW * sc, dh = g.CH * sc;
+    k.drawImage(sprite, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
+  }
+  function syncIndex() {
+    if (!indexEl.hidden) {
+      indexList.querySelectorAll('.item').forEach(function (b) {
+        if (b.dataset.id === pick.value) b.scrollIntoView({ block: 'nearest' });
+      });
+    }
+  }
+  document.getElementById('openIndex').addEventListener('click', function () {
+    indexEl.hidden = !indexEl.hidden;
+    if (!indexEl.hidden && !indexList.childElementCount) buildIndex();
+  });
+  document.getElementById('closeIndex').addEventListener('click', function () { indexEl.hidden = true; });
 
   function toggleSpin() { scene.spin = !scene.spin; syncButtons(); }
   document.getElementById('spin').addEventListener('click', toggleSpin);
@@ -803,8 +928,8 @@
 
   // Hooks for tests and captures.
   window.INSPECT = {
-    stage: function (id) { pick.value = id; worldSel.value = ''; buildStage(id); },
-    world: function (id) { worldSel.value = id; worldSel.dispatchEvent(new Event('change')); },
+    stage: function (id) { showAsset(id); },
+    world: function (id) { showWorld(id); },
     scene: function () { return scene; },
     performAct: performAct,
     update: function (dt) { runTasks(); update(dt); },
@@ -813,7 +938,16 @@
     spin: function (on) { scene.spin = !!on; syncButtons(); }
   };
 
-  buildStage(ORDER[0]);
+  // Start-up. The viewer opens an asset or a world from the link: #asset=bunny&world=bunny-visit
+  const q = new URLSearchParams(location.hash.replace(/^#/, ''));
+  if (LAZY) {
+    loadAsset('arrow', function () {});          // every shooter needs the arrow
+    const start = q.get('asset') || ORDER[0];
+    showAsset(start);
+    if (q.get('world')) showWorld(q.get('world'));
+  } else {
+    buildStage(ORDER[0]);
+  }
   requestAnimationFrame(frame);
 })();
 </script>
