@@ -2,6 +2,14 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.15.0
+
+- **Lore page** (`lore.html`, linked from the home page). The Keeper of the Wheel, read one chapter at a time with previous and next, a chapter row, `#3`-style links, and narration for each chapter.
+- **Book 1 chapters 1 to 10** are drafted (draft 2 marked up, draft 3 clean) under `lore/books/book-1-the-waking-heart/drafts/`, and narrated (`audio/lore/`).
+- **Book 2:** five outline drafts (`outline-drafts/`) and a narrative schematic for each (`schematics/`).
+- **Book 3:** unchanged in draft form.
+- Tools: `tools/make_lore_voice.py` (narration), `tools/make_lore.py` (page data), `tools/make_schematics.py` (schematics).
+
 ## 0.14.0
 
 - **Book 3 has no building plots for the player.** The lanes come with their buildings already up: four resource buildings (two farms, two sawmills, a mine and a market) and up to eight unit buildings whose units are unlocked in that chapter. The castle plot stays empty. You train from the buildings and upgrade them with gold and wood; you no longer place buildings or refresh a tray. (`F.b3Prebuilt`, `F.B3_RES_BUILDINGS`, `F.B3_UNIT_PLOTS` in `js/data.js`.)
