@@ -54,7 +54,7 @@ A short tech line in each chapter: water mill, paper mill and printing press, cl
 ## 7. How it fits the engine
 
 - The game is built around a heart and gears; the town is different (agents walk and carry). Two options:
-  - **A. A new mode in the same page.** Like books 2 and 3 do now (a book switch and its own data). The rules go in `js/sim.js` and `js/data.js` only (the project rule), so the balance tool can see them.
+  - **A. A new mode in the same page.** Like the existing rounds do now (a mode switch and its own data). The rules go in `js/sim.js` and `js/data.js` only (the project rule), so the balance tool can see them.
   - **B. A separate page.** Cleaner for the town rules, but a second page to keep in step with the family sign-in, notes and narration.
 - The pegboard can stay as the plot grid, with the gears as the first chains (a gear chain feeds a building chain). This keeps Felix's favourite part.
 - Drawing: a new `Art` layer for buildings and people (no image files; drawn in code).
@@ -71,7 +71,7 @@ A short tech line in each chapter: water mill, paper mill and printing press, cl
 | M3 | Chapter 1 (three levels): one chain each, one law choice, the first goal cards | Bot finishes all three; Felix plays through |
 | M4 | Chapters 2 to 4 (the butcher and sausage chain, the paper chain, the vet), one tech each | Balance bot run in `research/balance.md`-style report |
 | M5 | Culture specialties and the merged town; the first trade (a caravan each season) | Felix plays a mixed town |
-| M6 | Full campaign plan (how many chapters, the book story) | Jimmy decides the length |
+| M6 | Full campaign plan (how many chapters, the story) | Jimmy decides the length |
 
 Keep each step small enough to test on the iPad in one sitting.
 
