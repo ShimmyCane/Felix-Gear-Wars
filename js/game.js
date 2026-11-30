@@ -799,7 +799,7 @@
     // book 2: opens when chapter 10 of book 1 is beaten; its chapters use buildings and resources
     var B2_LAST = 'b2c' + F.B2_CHAPTERS.length + 'l' + F.B2_LV;   // beating it opens book 3
     var mark2 = box.children.length;
-    var b2h = document.createElement('h2'); b2h.id = 'book2Head'; b2h.textContent = 'Book 2: The Gear Works'; box.appendChild(b2h);
+    var b2h = document.createElement('h2'); b2h.id = 'book2Head'; b2h.textContent = 'Campaign 2: The Gear Works'; box.appendChild(b2h);
     if (+S.preview || P.stars.c10l3 > 0) { var e2 = document.createElement('button'); e2.type = 'button'; e2.className = 'lvBtn'; e2.textContent = 'Endless · best wave ' + (P.freeBest2 || 0);
       e2.addEventListener('click', function () { Au.init(); Au.play('tap'); showStory(F.b2FreeConfig({ quick: +S.quick, mode: S.mode })); }); box.appendChild(e2); }
     if (!(+S.preview || P.stars.c10l3 > 0)) { var lk = document.createElement('p'); lk.textContent = 'Locked: beat chapter 10 to open book 2 (or turn on Preview in the settings).'; box.appendChild(lk); }
@@ -809,7 +809,7 @@
       var row = document.createElement('div'); row.className = 'lvRow';
       for (var lv = 1; lv <= F.B2_LV; lv++) (function (lv) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'lvBtn'; var id = 'b2c' + C.n + 'l' + lv, st = P.stars[id] || 0, ok = !!(+S.preview) || book2Unlocked(C.n, lv);
-        b.disabled = !ok; b.setAttribute('aria-label', 'Book 2 chapter ' + C.n + ' level ' + lv);
+        b.disabled = !ok; b.setAttribute('aria-label', 'Campaign 2 chapter ' + C.n + ' level ' + lv);
         b.innerHTML = '<span class="lvNum">' + (lv === F.B2_LV ? '♛' : lv) + '</span><span class="lvStars">' + (ok ? '★'.repeat(st) + '☆'.repeat(3 - st) : '🔒') + '</span>';
         b.addEventListener('click', function () { Au.init(); Au.play('tap'); showStory(F.b2Config(C.n, lv, { quick: +S.quick, mode: S.mode })); });
         row.appendChild(b);
@@ -818,7 +818,7 @@
     });
     var mark3 = box.children.length;
     // book 3: the Lanes, after book 2 chapter 15
-    var b3h = document.createElement('h2'); b3h.id = 'book3Head'; b3h.textContent = 'Book 3: The Lanes'; box.appendChild(b3h);
+    var b3h = document.createElement('h2'); b3h.id = 'book3Head'; b3h.textContent = 'Campaign 3: The Lanes'; box.appendChild(b3h);
     if (+S.preview || P.stars[B2_LAST] > 0) { var e3 = document.createElement('button'); e3.type = 'button'; e3.className = 'lvBtn'; e3.textContent = 'Endless · best wave ' + (P.freeBest3 || 0);
       e3.addEventListener('click', function () { Au.init(); Au.play('tap'); showStory(F.b3FreeConfig({ quick: +S.quick, mode: S.mode })); }); box.appendChild(e3); }
     if (!(+S.preview || P.stars[B2_LAST] > 0)) { var lk3 = document.createElement('p'); lk3.textContent = 'Locked: beat book 2 to open book 3 (or turn on Preview in the settings).'; box.appendChild(lk3); }
@@ -829,7 +829,7 @@
       for (var lv = 1; lv <= F.B3_LV; lv++) (function (lv) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'lvBtn'; var idx = (n - 1) * F.B3_LV + (lv - 1), id = 'b3c' + n + 'l' + lv, st = P.stars[id] || 0;
         var ok = !!(+S.preview) || idx === 0 || (P.stars['b3c' + (Math.floor((idx - 1) / F.B3_LV) + 1) + 'l' + ((idx - 1) % F.B3_LV + 1)] || 0) > 0;
-        b.disabled = !ok; b.setAttribute('aria-label', 'Book 3 chapter ' + n + ' level ' + lv);
+        b.disabled = !ok; b.setAttribute('aria-label', 'Campaign 3 chapter ' + n + ' level ' + lv);
         b.innerHTML = '<span class="lvNum">' + (lv === F.B3_LV ? '♛' : lv) + '</span><span class="lvStars">' + (ok ? '★'.repeat(st) + '☆'.repeat(3 - st) : '🔒') + '</span>';
         b.addEventListener('click', function () { Au.init(); Au.play('tap'); showStory(F.b3Config(n, lv, { quick: +S.quick, mode: S.mode })); });
         row.appendChild(b);
