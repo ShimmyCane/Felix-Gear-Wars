@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="1100" height="560">
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b1a12"/></marker></defs>
+<rect width="1100" height="560" fill="#f4e7c4"/>
+<text x="30" y="42" font-size="22" font-weight="700" fill="#2b1a12">Art pipeline: from the living world to the pictures</text>
+<rect x="30" y="150" width="180" height="130" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/><text x="120" y="178" text-anchor="middle" font-size="16" font-weight="700" fill="#2b1a12">World bible</text><text x="120" y="202" text-anchor="middle" font-size="12.5" fill="#2b1a12">world.json: factions,</text><text x="120" y="218" text-anchor="middle" font-size="12.5" fill="#2b1a12">viewpoints, creatures,</text><text x="120" y="234" text-anchor="middle" font-size="12.5" fill="#2b1a12">regions</text>
+<line x1="212" y1="215" x2="234" y2="215" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="238" y="150" width="180" height="130" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/><text x="328" y="178" text-anchor="middle" font-size="16" font-weight="700" fill="#2b1a12">Style</text><text x="328" y="202" text-anchor="middle" font-size="12.5" fill="#2b1a12">style guide, palette,</text><text x="328" y="218" text-anchor="middle" font-size="12.5" fill="#2b1a12">the eight looks</text>
+<line x1="420" y1="215" x2="442" y2="215" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="446" y="150" width="180" height="130" rx="12" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/><text x="536" y="178" text-anchor="middle" font-size="16" font-weight="700" fill="#2b1a12">Picture prompts</text><text x="536" y="202" text-anchor="middle" font-size="12.5" fill="#2b1a12">illustrations.MD, two</text><text x="536" y="218" text-anchor="middle" font-size="12.5" fill="#2b1a12">per chapter</text>
+<line x1="628" y1="215" x2="650" y2="215" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="654" y="150" width="180" height="130" rx="12" fill="#cdb8a0" stroke="#2b1a12" stroke-width="2"/><text x="744" y="178" text-anchor="middle" font-size="16" font-weight="700" fill="#2b1a12">Art assets</text><text x="744" y="202" text-anchor="middle" font-size="12.5" fill="#2b1a12">creative/art/assets.json:</text><text x="744" y="218" text-anchor="middle" font-size="12.5" fill="#2b1a12">status and links</text>
+<line x1="836" y1="215" x2="858" y2="215" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="862" y="150" width="180" height="130" rx="12" fill="#a9c7d6" stroke="#2b1a12" stroke-width="2"/><text x="952" y="178" text-anchor="middle" font-size="16" font-weight="700" fill="#2b1a12">Pages and game</text><text x="952" y="202" text-anchor="middle" font-size="12.5" fill="#2b1a12">lore pages, Settings</text><text x="952" y="218" text-anchor="middle" font-size="12.5" fill="#2b1a12">prompts, world map</text>
+<path d="M 952 280 L 952 370 L 120 370 L 120 286" fill="none" stroke="#b5482f" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<text x="550" y="358" text-anchor="middle" font-size="15" font-weight="700" fill="#b5482f">Each change to the world (the health check) updates the prompts and the assets</text>
+<text x="30" y="536" font-size="13" fill="#2b1a12">Made by tools/make_assets.py and tools/world_health.py. Files: creative/art/assets.json</text>
+</svg>

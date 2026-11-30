@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 780" width="1300" height="780">
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b1a12"/></marker></defs>
+<rect width="1300" height="780" fill="#f4e7c4"/>
+<text x="30" y="42" font-size="22" font-weight="700" fill="#2b1a12">Book 3: The Gate War (the three routes)</text>
+<text x="30" y="66" font-size="14" fill="#2b1a12" font-style="italic">Eight chapters. Each column is one chapter; each row is one road or side. A cell is what happens there.</text>
+<rect x="208" y="90" width="126" height="70" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="271" y="114" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 1</text>
+<text x="271" y="134" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">The Gate Opens</text>
+<rect x="342" y="90" width="126" height="70" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="405" y="114" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 2</text>
+<text x="405" y="134" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Through the Reed</text>
+<text x="405" y="148" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Sea</text>
+<rect x="476" y="90" width="126" height="70" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="539" y="114" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 3</text>
+<text x="539" y="134" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">The Road That Ran</text>
+<text x="539" y="148" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Away</text>
+<rect x="610" y="90" width="126" height="70" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="673" y="114" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 4</text>
+<text x="673" y="134" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">The Lamp Across</text>
+<text x="673" y="148" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the Water</text>
+<rect x="744" y="90" width="126" height="70" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="807" y="114" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 5</text>
+<text x="807" y="134" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">The Long Wall</text>
+<rect x="878" y="90" width="126" height="70" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="941" y="114" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 6</text>
+<text x="941" y="134" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">The Supply Road</text>
+<rect x="1012" y="90" width="126" height="70" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="1075" y="114" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 7</text>
+<text x="1075" y="134" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Night on the Hill</text>
+<rect x="1146" y="90" width="126" height="70" rx="12" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text x="1209" y="114" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 8</text>
+<text x="1209" y="134" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">The Stone Gate</text>
+<rect x="30" y="180" width="170" height="104" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
+<text x="115" y="204" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">The Works (home)</text>
+<rect x="208" y="180" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="271" y="208" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the gate opens and</text>
+<text x="271" y="221" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">carries six squads a</text>
+<text x="271" y="234" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">turn</text>
+<rect x="342" y="180" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="405" y="208" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">—</text>
+<rect x="476" y="180" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="539" y="208" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">refugees from the</text>
+<text x="539" y="221" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Pines reach the</text>
+<text x="539" y="234" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Works</text>
+<rect x="610" y="180" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="673" y="208" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">a Horde company</text>
+<text x="673" y="221" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">switches sides and</text>
+<text x="673" y="234" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">joins the refugees</text>
+<rect x="744" y="180" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="807" y="208" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">raid on the valley</text>
+<text x="807" y="221" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">supply convoy; one</text>
+<text x="807" y="234" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">wagon lost</text>
+<rect x="878" y="180" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="941" y="208" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the farms along the</text>
+<text x="941" y="221" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">supply road are</text>
+<text x="941" y="234" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">restored</text>
+<rect x="1012" y="180" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="1075" y="208" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">—</text>
+<rect x="1146" y="180" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="1209" y="208" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">—</text>
+<rect x="30" y="290" width="170" height="104" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
+<text x="115" y="314" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Ash Road</text>
+<rect x="208" y="290" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="271" y="318" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the gate opens and</text>
+<text x="271" y="331" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">carries six squads a</text>
+<text x="271" y="344" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">turn</text>
+<rect x="342" y="290" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="405" y="318" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">—</text>
+<rect x="476" y="290" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="539" y="318" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the fog retreat</text>
+<text x="539" y="331" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">draws riders into</text>
+<text x="539" y="344" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the pines</text>
+<rect x="610" y="290" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="673" y="318" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Gatekeeper Osk</text>
+<text x="673" y="331" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">sleeps on the spike</text>
+<text x="673" y="344" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">gate; the squad</text>
+<text x="673" y="357" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">makes them laugh and</text>
+<text x="673" y="370" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">they wake</text>
+<rect x="744" y="290" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="807" y="318" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">—</text>
+<rect x="878" y="290" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="941" y="318" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">—</text>
+<rect x="1012" y="290" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="1075" y="318" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">night crossing of</text>
+<text x="1075" y="331" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the river; the</text>
+<text x="1075" y="344" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">shared lantern is</text>
+<text x="1075" y="357" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">set on the hill</text>
+<rect x="1146" y="290" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="1209" y="318" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the three routes</text>
+<text x="1209" y="331" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">meet at the Stone</text>
+<text x="1209" y="344" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Gate; the Horde line</text>
+<text x="1209" y="357" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">breaks</text>
+<rect x="30" y="400" width="170" height="104" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
+<text x="115" y="424" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Reed Road</text>
+<rect x="208" y="400" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="271" y="428" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the gate opens and</text>
+<text x="271" y="441" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">carries six squads a</text>
+<text x="271" y="454" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">turn</text>
+<rect x="342" y="400" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="405" y="428" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">a causeway of old</text>
+<text x="405" y="441" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">planks is found</text>
+<text x="405" y="454" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">under the reeds</text>
+<rect x="476" y="400" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="539" y="428" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">—</text>
+<rect x="610" y="400" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="673" y="428" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the river fire; the</text>
+<text x="673" y="441" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">boats are lost and</text>
+<text x="673" y="454" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the river opens</text>
+<rect x="744" y="400" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="807" y="428" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the Iron Captain</text>
+<text x="807" y="441" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">repeats an order, it</text>
+<text x="807" y="454" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">is lost in the</text>
+<text x="807" y="467" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">noise, and the</text>
+<text x="807" y="480" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">rearguard holds the</text>
+<text x="807" y="493" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">wall anyway</text>
+<rect x="878" y="400" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="941" y="428" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">—</text>
+<rect x="1012" y="400" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="1075" y="428" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">—</text>
+<rect x="1146" y="400" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="1209" y="428" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the three routes</text>
+<text x="1209" y="441" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">meet at the Stone</text>
+<text x="1209" y="454" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Gate; the Horde line</text>
+<text x="1209" y="467" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">breaks</text>
+<rect x="30" y="510" width="170" height="104" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
+<text x="115" y="534" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Hill Road</text>
+<rect x="208" y="510" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="271" y="538" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the gate opens and</text>
+<text x="271" y="551" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">carries six squads a</text>
+<text x="271" y="564" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">turn</text>
+<rect x="342" y="510" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="405" y="538" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">—</text>
+<rect x="476" y="510" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="539" y="538" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">—</text>
+<rect x="610" y="510" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="673" y="538" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">—</text>
+<rect x="744" y="510" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="807" y="538" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the Pines portal is</text>
+<text x="807" y="551" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">captured</text>
+<rect x="878" y="510" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="941" y="538" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the Brass Hills</text>
+<text x="941" y="551" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">portal is found</text>
+<rect x="1012" y="510" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="1075" y="538" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">a portal courier is</text>
+<text x="1075" y="551" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">lost; the hills</text>
+<text x="1075" y="564" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">portal is delayed a</text>
+<text x="1075" y="577" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">month</text>
+<rect x="1146" y="510" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="1209" y="538" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the three routes</text>
+<text x="1209" y="551" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">meet at the Stone</text>
+<text x="1209" y="564" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Gate; the Horde line</text>
+<text x="1209" y="577" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">breaks</text>
+<rect x="30" y="620" width="170" height="104" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
+<text x="115" y="644" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">The Horde and the</text>
+<text x="115" y="661" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">crown</text>
+<rect x="208" y="620" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="271" y="648" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">—</text>
+<rect x="342" y="620" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="405" y="648" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">—</text>
+<rect x="476" y="620" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="539" y="648" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the fog retreat</text>
+<text x="539" y="661" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">draws riders into</text>
+<text x="539" y="674" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the pines</text>
+<rect x="610" y="620" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="673" y="648" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">a Horde company</text>
+<text x="673" y="661" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">switches sides and</text>
+<text x="673" y="674" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">joins the refugees ·</text>
+<text x="673" y="687" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Gatekeeper Osk</text>
+<text x="673" y="700" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">sleeps on the spike</text>
+<text x="673" y="713" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">gate; the squad</text>
+<text x="673" y="726" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">makes them…</text>
+<rect x="744" y="620" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="807" y="648" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">raid on the valley</text>
+<text x="807" y="661" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">supply convoy; one</text>
+<text x="807" y="674" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">wagon lost · the</text>
+<text x="807" y="687" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Iron Captain repeats</text>
+<text x="807" y="700" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">an order, it is lost</text>
+<text x="807" y="713" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">in the noise, and</text>
+<text x="807" y="726" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">th…</text>
+<rect x="878" y="620" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="941" y="648" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the farms along the</text>
+<text x="941" y="661" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">supply road are</text>
+<text x="941" y="674" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">restored · the Brass</text>
+<text x="941" y="687" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Hills portal is</text>
+<text x="941" y="700" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">found</text>
+<rect x="1012" y="620" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="1075" y="648" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">night crossing of</text>
+<text x="1075" y="661" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the river; the</text>
+<text x="1075" y="674" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">shared lantern is</text>
+<text x="1075" y="687" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">set on the hill · a</text>
+<text x="1075" y="700" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">portal courier is</text>
+<text x="1075" y="713" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">lost; the hills</text>
+<text x="1075" y="726" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">portal is de…</text>
+<rect x="1146" y="620" width="126" height="104" rx="12" fill="#fbf4dc" stroke="#2b1a12" stroke-width="2"/>
+<text x="1209" y="648" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the three routes</text>
+<text x="1209" y="661" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">meet at the Stone</text>
+<text x="1209" y="674" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Gate; the Horde line</text>
+<text x="1209" y="687" font-size="10" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">breaks</text>
+<text x="30" y="764" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-11-30. Source: outline-draft-c.md, planning/world/world.json</text>
+</svg>
