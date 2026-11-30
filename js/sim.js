@@ -285,7 +285,7 @@
     return pool[0];
   };
   P.rollTray = function () {
-    if (this.hasBuildings) { var bs = F.b2Buildings(this.cfg.ch, this.book); for (var bi = 0; bi < 3; bi++) this.tray[bi] = bs[Math.floor(this.rnd() * bs.length)]; return; }
+    if (this.hasBuildings) { for (var bi = 0; bi < 3; bi++) this.tray[bi] = this.b2Shop(bi); return; }   // the same offers as the tray refills
     for (var i = 0; i < 3; i++) this.tray[i] = this.rollOne();
     // always offer at least one fighter so a tray is never all specials
     if (!this.tray.some(function (t) { return F.UNITS[F.trayParts(t).type]; })) this.tray[0] = this.cfg.pool[this.cfg.pool.length - 1];
@@ -667,7 +667,10 @@
   // building is up, the queen's hall (once) and extra copies of the unit buildings come up too. Resource buildings never repeat.
   P.b2Shop = function (slot) {
     var bs = F.b2Buildings(this.cfg.ch, this.book), owned = {}, pool = [];
-    if (!this.cfg.free) return bs[Math.floor(this.rnd() * bs.length)];      // the chapters keep the random tray
+    if (!this.cfg.free) {                                  // the chapters keep the random tray (no queen's hall)
+      var camp = bs.filter(function (k) { return !F.B2_BUILDINGS[k].royal; });
+      return camp[Math.floor(this.rnd() * camp.length)];
+    }
     this.buildings.forEach(function (b) { owned[b.type] = true; });
     var units = bs.filter(function (k) { return F.B2_BUILDINGS[k].kind === 'unit' && !F.B2_BUILDINGS[k].royal; });
     bs.forEach(function (k) { if (F.B2_BUILDINGS[k].kind === 'res' && !owned[k]) pool.push(k); });
