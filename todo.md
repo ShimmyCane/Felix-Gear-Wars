@@ -1,15 +1,30 @@
 # Felix Gear Wars — todo
 
+## Review notes (Supabase `fgw_notes`; reviewed 2026-11-30, built in 0.13.0)
+The table is not changed by the build. Mark a note `done` in the table once it is played and confirmed.
+- [x] **Heart ticks only turn gears** (c1l1): gears fill on each quarter-turn tick (`sim.js`). Confirmed by test.
+- [x] **Army limit / Horde limit** (c1l2 wave 13): campaign enemies use the same army limit as yours; the HUD shows `Army n/cap · Horde n/cap`.
+- [x] **Gears stop at 8 units** (c1l2 wave 3): not reproduced. The only limits are per-kind caps and the champion cap (8); a capped gear waits, the others keep filling. Test: the bot never passes the army cap.
+- [x] **Shuriken hits fortresses and towers** (c6l3): the shuriken only hits fighters now.
+- [x] **Endless: enemies hit for 100 to 200** (b2free wave 11): the Horde ramps over the first 30 endless waves. Endless bot run loses at about the same time as before (~12 min); needs a play-test.
+- [x] **Endless: buildings level too fast** (b2free wave 13): endless resource buildings grow 1.25 times a level, with the price 1.4 times. Campaign unchanged.
+- [x] **Endless: buy more buildings** (b2free wave 17): the endless tray offers missing buildings first; then a queen's hall (trains the elite twice as fast) and extra unit buildings. Queen's hall is endless-only.
+- [x] **Endless: pan to the right side** (b2free wave 7): pan buttons beside the minimap; minimap and pan now work in books 2 and 3.
+- [ ] **Book 2 too difficult** (c6l3 wave 13): campaign balance unchanged by this build. The bot still flags chapters 3 and 10 as hard and 6, 9, 14 and 15 as easy. Needs a play-test pass, then press numbers.
+- [ ] **Gold trickle and kill rewards** (b2c1l1 waves 5 and 7): built in 0.10.0 and confirmed by test. Mark done in the table after play.
+- [ ] **Fun curve / 15 minute break** (c1l1 wave 7, c1l2 waves 1 and 13): built as a play-time break (10 minutes of play makes the next level tougher; losing it asks for a 15 minute break). Tune the numbers in `F.BREAK` after play.
+- [x] **Fireball from mages as a counter to the catapult** (free-for-all wave 177): a mage's fireball rains on an enemy catapult within 600, at a cost of 35% of its health.
+
 ## Next (after Jimmy plays it)
-- [ ] Decide on the open review notes (Supabase `fgw_notes`, status open): a 15-minute play cooldown with a take-a-break boss and card (c1l2 note, not built); fireball rain from the mages or Moz as a counter to the catapult (free-for-all note, not built); what "the fun curve should reset on a new play" means in practice (the curve already restarts each level).
 - [ ] Play-test the review changes: tray multipliers (1X from chapter 3, 2X from chapter 4, 4X from chapter 6, priced 15/40/110/300), 8x chain cap, five-target splash, castle stones from chapter 2, enemy gears training up the hill, refresh at 5 + 5 per five gears, fun curve hidden behind ⚙️ (Fun curve).
+- [ ] Play-test 0.13.0: queen's hall and endless tray, endless Horde ramp, play-time break, mage rain, pan buttons on the minimap.
 - [ ] Answer `convo v0.6.md` (fun curve, prices, champions, castle strength).
 - [ ] Answer `convo v0.5.md` (which fighter is each culture's star, a bigger look for the star, the pace of a spearman gear, culture enemies).
 - [ ] Elephant for the Indian tank, chariot for the Egyptian knight, horses off for the Aztecs.
 - [ ] Answer `convo v0.4.md` (champion wait, castle strength, tower rebuild).
 - [ ] Push the late game harder (the bot still wins chapters 6 to 8 with no leaks).
 - [ ] Device test on iPad: touch drag, pinch, sound, battery, speed on long battles.
-- [ ] Read the first notes from ⚙️ (`/review-notes-and-update`).
+- [x] Read the first notes from ⚙️ (`/review-notes-and-update`). Reviewed 2026-11-30; see "Review notes" above.
 - [ ] Apply `supabase/001_fgw_notes.sql` when Jimmy asks (test first), then record it in `04 AI/Supabase/brief.md`.
 - [ ] Tune from real play: heart period, tick counts, wave sizes (`research/balance.md` lists the knobs).
 
