@@ -35,6 +35,7 @@
   <label class="muted">Asset <select id="pick" aria-label="Asset"></select></label>
   <label class="muted">Quality <select id="size" aria-label="Quality"><option value="10">Low (10 voxels)</option><option value="20">High (20 voxels)</option></select></label>
   <label class="muted">Test world <select id="world" aria-label="Test world"></select></label>
+  <label class="muted">Focus <select id="focus" aria-label="Sharp area, in cells"><option value="0">Off (all sharp)</option><option value="5">5 × 5 cells</option><option value="7" selected>7 × 7 cells</option><option value="9">9 × 9 cells</option></select></label>
   <span class="muted" id="fps"></span>
 </header>
 <canvas id="view"></canvas>
@@ -365,7 +366,37 @@
     }
   }
 
-  function drawAt(c, sx, sy, sc, alpha, g) {
+  // ---- Focus: the centre of the world is sharp; beyond it things soften in steps. ----
+  const BLUR_SCALES = [0.5, 0.3, 0.18];           // level 1, 2, 3: each step is blurrier
+  const blurCache = new WeakMap();
+  function blurred(c, level) {
+    let byLevel = blurCache.get(c);
+    if (!byLevel) { byLevel = {}; blurCache.set(c, byLevel); }
+    if (byLevel[level]) return byLevel[level];
+    const sc = BLUR_SCALES[level - 1];
+    const small = document.createElement('canvas');
+    small.width = Math.max(1, Math.round(c.width * sc)); small.height = Math.max(1, Math.round(c.height * sc));
+    small.getContext('2d').drawImage(c, 0, 0, small.width, small.height);
+    const out = document.createElement('canvas');
+    out.width = c.width; out.height = c.height;
+    const o = out.getContext('2d');
+    o.imageSmoothingEnabled = true; o.imageSmoothingQuality = 'high';
+    o.drawImage(small, 0, 0, out.width, out.height);
+    return (byLevel[level] = out);
+  }
+  function focusWidth() { return parseFloat(document.getElementById('focus').value) || 0; }
+  // How far an item is from the sharp centre, in steps: 0 is sharp.
+  function blurLevelAt(x, y, N) {
+    const F = focusWidth();
+    if (!F) return 0;
+    const c = N / 2, d = Math.max(Math.abs(x - c), Math.abs(y - c));
+    const edge = F / 2;
+    if (d <= edge) return 0;
+    return Math.min(BLUR_SCALES.length, 1 + Math.floor((d - edge) / 1.5));
+  }
+
+  function drawAt(c, sx, sy, sc, alpha, g, level) {
+    if (level) c = blurred(c, level);
     ctx.save();
     ctx.globalAlpha = alpha;
     if (sc && sc !== 1) { ctx.translate(sx, sy); ctx.scale(1, sc); ctx.translate(-sx, -sy); }
@@ -380,20 +411,27 @@
     const sx = p[0], sy = p[1] - e.lift;
     let sc = 1;
     if (SPECS[e.id].kind === 'building' && e.anim === 'idle') sc = 1 + 0.012 * Math.sin(scene.time * 2.1 + e.x * 3 + e.y);
-    drawAt(spriteFor(e.id, e.anim, fr, scene.theta + e.H, flash), sx, sy, sc, 1, g);
+    drawAt(spriteFor(e.id, e.anim, fr, scene.theta + e.H, flash), sx, sy, sc, 1, g, blurLevelAt(e.x, e.y, scene.N));
   }
 
+  // The meadow runs MARGIN cells past the world on every side, so the blur has ground to fade into.
+  const MARGIN = 5;
   function drawGround() {
-    const N = scene.N;
-    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const N = scene.N, F = focusWidth(), paper = getComputedStyle(document.body).backgroundColor || '#f4ead6';
+    for (let j = -MARGIN; j < N + MARGIN; j++) for (let i = -MARGIN; i < N + MARGIN; i++) {
       const pts = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(function (p) {
         const r = turnPt(p[0], p[1], N, scene.theta);
         return toScreen(r[0], r[1]);
       });
       ctx.beginPath(); pts.forEach(function (p, n) { if (n) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath();
       const base = ((i + j) & 1) ? 0xa8d683 : 0x9ccb76;
+      const inside = i >= 0 && j >= 0 && i < N && j < N;
       ctx.fillStyle = shade(base, 1); ctx.fill();
-      ctx.strokeStyle = shade(base, 0.97); ctx.lineWidth = 0.6; ctx.stroke();
+      if (inside) { ctx.strokeStyle = shade(base, 0.97); ctx.lineWidth = 0.6; ctx.stroke(); }
+      if (F) {
+        const lvl = blurLevelAt(i + 0.5, j + 0.5, N);
+        if (lvl) { ctx.globalAlpha = Math.min(0.9, 0.22 * lvl + 0.1); ctx.fillStyle = paper; ctx.fill(); ctx.globalAlpha = 1; }
+      }
     }
   }
 

@@ -167,3 +167,10 @@ Each world has captions, and it plays again after a few seconds. The partner for
 - The Quality menu in the inspector switches between them. A device that can draw more (at least six processor cores and a retina screen) starts on High. This is a guess, not a measurement; change the menu to override.
 - Above 24 voxels the viewer groups the voxels into blocks (see section 2), so the largest drawing is still cheap.
 - Work clothes: see `assets/workwear.md`. Every job currently has a low-quality placeholder.
+
+## 13. Focus and blur
+
+- The Focus menu keeps a square of cells sharp at the centre of the world: 5 × 5, 7 × 7 (the default) or 9 × 9. Off makes everything sharp.
+- Beyond that, things blur in steps. Each step is a bit softer and further out: the first step is half-resolution, then 0.3 and 0.18 of the sprite. The steps are every 1.5 cells beyond the sharp square (`BLUR_SCALES` and `blurLevelAt` in the template).
+- The ground runs five cells past the world and fades into the background beyond the sharp square, so the edge of the world does not look cut off.
+- Blur is a drawing effect only; it never changes the rules, the animation, or the timing.
