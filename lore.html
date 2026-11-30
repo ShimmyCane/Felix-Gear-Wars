@@ -30,12 +30,30 @@
   .loreSteps button { min-height: 48px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 14px; background: var(--btn); font-weight: 800; font-size: 16px; color: var(--ink); }
   .loreSteps button[disabled] { opacity: .35; }
   .loreNote { font-size: 14px; opacity: .7; margin-top: 10px; }
+  .loreSetBtn { min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 12px; background: var(--panel); color: var(--ink); font-weight: 800; font-size: 15px; }
+  .loreSetBtn[aria-expanded="true"] { background: var(--btn); }
+  .loreSettings { background: var(--panel); border: 2px solid var(--ink); border-radius: 16px; padding: 14px 16px; margin: 0 0 12px; }
+  .loreSettings[hidden] { display: none; }
+  .loreSettings h2 { margin: 0 0 8px; font-size: 18px; }
+  .speedRow { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 800; font-size: 16px; }
+  #speedSlider { width: 100%; margin: 10px 0; accent-color: var(--gold); }
+  .speedBtns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .speedBtns button { min-height: 44px; min-width: 64px; padding: 0 10px; border: 2px solid var(--ink); border-radius: 12px; background: var(--panel); color: var(--ink); font-weight: 800; font-size: 15px; }
+  .speedBtns button[aria-pressed="true"] { background: var(--btn); }
+  .loreSettings .loreNote { margin-top: 8px; }
   @media (max-width: 480px) { .loreTitle { font-size: 24px; } .loreCard p { font-size: 17px; } }
 </style>
 </head>
 <body class="lore">
 <div class="loreWrap">
-  <div class="loreTop"><a href="index.html">&larr; Felix Gear Wars</a><span id="loreProgress" class="loreNote"></span></div>
+  <div class="loreTop"><a href="index.html">&larr; Felix Gear Wars</a><span id="loreProgress" class="loreNote"></span><button id="loreSetBtn" class="loreSetBtn" type="button" aria-expanded="false" aria-controls="loreSettings">&#9881;&#65039; Settings</button></div>
+  <section id="loreSettings" class="loreSettings" aria-label="Settings" hidden>
+    <h2>Audio</h2>
+    <div class="speedRow"><label for="speedSlider">Playback speed</label><output id="speedOut" for="speedSlider">1&times;</output></div>
+    <input id="speedSlider" type="range" min="0.75" max="2" step="0.05" value="1" aria-label="Playback speed">
+    <div id="speedBtns" class="speedBtns" role="group" aria-label="Quick speeds"></div>
+    <p class="loreNote">Speed changes the narration only, and the pitch stays the same. Your choice is remembered on this device.</p>
+  </section>
   <p id="loreBook" class="loreBook"></p>
   <h1 id="loreTitle" class="loreTitle">Lore</h1>
   <div id="loreBooks" class="loreBooks" role="group" aria-label="Books"></div>
@@ -73,6 +91,33 @@
   audio.addEventListener('pause', function () { fab.innerHTML = '&#9654;'; fab.setAttribute('aria-label', 'Play chapter'); stopReading(); });
   audio.addEventListener('ended', function () { fab.innerHTML = '&#9654;'; fab.setAttribute('aria-label', 'Play chapter'); stopReading(); });
   fab.addEventListener('click', function () { if (audio.paused) { audio.play(); } else { audio.pause(); } });
+  // playback speed: podcast-style, 0.75x to 2x; kept across chapters and visits
+  var SPEED_KEY = 'fgw.lore.speed', SPEEDS = [0.75, 1, 1.25, 1.5, 2];
+  var speedSlider = document.getElementById('speedSlider'), speedOut = document.getElementById('speedOut'), speedBtns = document.getElementById('speedBtns');
+  var speed = 1;
+  try { var sv = parseFloat(localStorage.getItem(SPEED_KEY)); if (sv >= 0.75 && sv <= 2) speed = sv; } catch (e) { /* storage blocked: 1x */ }
+  function setSpeed(v) {
+    speed = Math.round(Math.max(0.75, Math.min(2, v)) * 100) / 100;
+    audio.playbackRate = speed;
+    try { localStorage.setItem(SPEED_KEY, String(speed)); } catch (e) { /* storage blocked: keep it for this visit */ }
+    speedSlider.value = speed; speedOut.textContent = speed + '×';
+    Array.prototype.forEach.call(speedBtns.children, function (x) { x.setAttribute('aria-pressed', Math.abs(+x.getAttribute('data-speed') - speed) < 0.001 ? 'true' : 'false'); });
+  }
+  SPEEDS.forEach(function (v) {
+    var x = document.createElement('button'); x.type = 'button'; x.setAttribute('data-speed', v); x.textContent = v + '×';
+    x.setAttribute('aria-label', 'Play at ' + v + ' times speed');
+    x.addEventListener('click', function () { setSpeed(v); });
+    speedBtns.appendChild(x);
+  });
+  speedSlider.addEventListener('input', function () { setSpeed(parseFloat(speedSlider.value)); });
+  audio.addEventListener('loadedmetadata', function () { audio.playbackRate = speed; });
+  audio.addEventListener('play', function () { audio.playbackRate = speed; });
+  var setBtn = document.getElementById('loreSetBtn'), setPanel = document.getElementById('loreSettings');
+  setBtn.addEventListener('click', function () {
+    var open = setPanel.hidden;
+    setPanel.hidden = !open; setBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  setSpeed(speed);
   var memRead = [];   // fallback if storage is blocked
   function readSet() { try { return JSON.parse(localStorage.getItem('fgw.lore.read') || '[]'); } catch (e) { return memRead; } }
   function markRead(bi, k) {
@@ -113,7 +158,7 @@
     document.title = 'Lore: Book ' + book.no + ', Chapter ' + c.n + ' \u00b7 ' + c.title;
     card.textContent = '';
     c.paragraphs.forEach(function (t) { var p = document.createElement('p'); p.textContent = t; card.appendChild(p); });
-    if (c.audio) { audio.src = c.audio; audio.hidden = false; fab.hidden = false; } else { audio.removeAttribute('src'); audio.hidden = true; fab.hidden = true; }
+    if (c.audio) { audio.src = c.audio; audio.playbackRate = speed; audio.hidden = false; fab.hidden = false; } else { audio.removeAttribute('src'); audio.hidden = true; fab.hidden = true; }
     stopReading(); weights = paragraphWeights(c.paragraphs);
     prev.disabled = k === 1 && bi === 0;
     var last = k === book.chapters.length, nextOpen = bi < books.length - 1 && bookOpen(bi + 1);
