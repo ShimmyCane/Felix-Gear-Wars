@@ -1,6 +1,6 @@
 # Campaign 4: a town to run (early plan)
 
-Status: **very early, for discussion.** Nothing here is built or decided. Companion to `research/campaign4-games.md` (what other games do). Working title: *The Settled Valley* (placeholder).
+Status: **very early, for discussion.** Nothing here is built or decided. Companion to `research/campaign4-games.md` (what other games do) and `research/campaign4-book.md` (the choose-your-own-adventure book for grades 5 to 8, which uses this valley as its world). Working title: *The Settled Valley* (placeholder). The game engine described here is the first half of the project; the book is the second.
 
 **Naming.** Campaign Four is kept separate from a parallel branch that renames the first three rounds as Campaign One, Two and Three. This plan uses "Campaign Four" only and does not rename or refer to those rounds by their book numbers. Any shared naming is decided when the two branches meet.
 
