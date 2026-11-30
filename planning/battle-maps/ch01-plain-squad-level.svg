@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <title>Chapter 1: the plain, squad level (enlarged)</title>
+  <rect width="800" height="500" fill="#e8d7a0"/>
+  <!-- the reeds at the bottom: mud slows squads -->
+  <path d="M0 380 Q200 350 400 390 T800 370 V500 H0 Z" fill="#b8a878"/>
+  <path d="M40 430 l8 -14 M120 440 l8 -14 M300 450 l8 -14 M560 440 l8 -14 M700 455 l8 -14" stroke="#6b5b49" stroke-width="2"/>
+  <!-- the rise where our squads stand: firm ground -->
+  <ellipse cx="260" cy="210" rx="170" ry="90" fill="#c9d9a4" stroke="#7a5417" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="260" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#2b1a12">The rise (firm ground)</text>
+  <!-- our squads on the rise -->
+  <g>
+    <circle cx="210" cy="220" r="13" fill="#2e6f9e" stroke="#2b1a12" stroke-width="2"/><text x="210" y="225" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">A</text>
+    <circle cx="260" cy="200" r="13" fill="#2e6f9e" stroke="#2b1a12" stroke-width="2"/><text x="260" y="205" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">B</text>
+    <circle cx="310" cy="222" r="13" fill="#2e6f9e" stroke="#2b1a12" stroke-width="2"/><text x="310" y="227" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">C</text>
+  </g>
+  <!-- the Horde line on the plain, grouped and not yet moving -->
+  <g fill="#b5482f" stroke="#2b1a12" stroke-width="1.5">
+    <circle cx="520" cy="200" r="11"/><circle cx="545" cy="215" r="11"/><circle cx="520" cy="232" r="11"/><circle cx="550" cy="248" r="11"/>
+  </g>
+  <text x="560" y="190" font-size="13" fill="#2b1a12">Horde line (4 squads)</text>
+  <!-- volleys: the arrows of squad C over the field -->
+  <path d="M320 215 Q420 180 500 200" fill="none" stroke="#2b1a12" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="400" y="176" text-anchor="middle" font-size="12" fill="#2b1a12">volley</text>
+  <!-- the plan, drawn for the reader -->
+  <text x="20" y="40" font-size="16" font-weight="700" fill="#2b1a12">Chapter 1, squad level</text>
+  <text x="20" y="62" font-size="13" fill="#2b1a12">A, B, C: the squad on firm ground. Enemy waits on open ground below.</text>
+  <text x="20" y="80" font-size="13" fill="#2b1a12">Plan: hold the rise, volley down the slope, and let the Horde come up through the mud.</text>
+  <text x="20" y="470" font-size="13" fill="#2b1a12">The reeds (mud): squads crossing here move at half speed.</text>
+</svg>
