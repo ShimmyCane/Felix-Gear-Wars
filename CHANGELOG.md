@@ -2,6 +2,19 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.13.0
+
+- **Notes from the in-game review are built** (the open notes in `fgw_notes`):
+  - **The shuriken no longer hits enemy fortresses or towers.**
+  - **Campaign enemies have the same army limit as yours** (the sum of their unit caps), and the top of the screen shows `Army n/cap · Horde n/cap`.
+  - **Endless books: a queen's hall and more buildings.** The tray offers the buildings still missing (each resource building once, each unit building once). When every unit building is up, a queen's hall (trains the elite twice as fast) and extra copies of unit buildings come up. Endless unit buildings keep upgrading past level 3. Endless resource buildings grow more slowly (1.25 times a level, the price 1.4 times).
+  - **The Horde climbs over the first 30 endless waves** instead of starting at full strength.
+  - **Battlefield pan buttons** either side of the minimap. The minimap and the pan now work in books 2 and 3 (they were blocked by the building drag).
+  - **Mage rain on catapults.** A mage's fireball can rain on an enemy catapult within 600 (past the catapult's 560), at a cost of 35% of the mage's health.
+  - **Play-time break.** After 10 minutes of play the next level is tougher (enemy health and attack 1.4 times). Losing a tougher level starts a 15 minute break on the story screen.
+- Checked, no change needed: fighters stall rather than block other gears (the bot never passes the army cap); heart ticks, base gold trickle and kill rewards by level behave as the notes asked.
+- **Not changed:** book 2 chapter difficulty (the bot still flags chapters 3 and 10 as hard and 6, 9, 14 and 15 as easy, as before). This needs a play-test pass, not a bot re-tune.
+
 ## 0.12.0
 
 - **Book 3 allies have 2.5 times their hit points**, so they last through a wave. (A test at 4 and 6 times gave no more gain: the armies are still limited by how many units the buildings make.)

@@ -1,22 +1,23 @@
 # Felix Gear Wars — todo
 
-## Review notes (Supabase `fgw_notes`, reviewed 2026-11-30: 22 notes, 13 open)
-Checked against the code. Nothing in the table was changed; mark a note `done` in the table once it is played and confirmed.
-- [ ] **Heart ticks only turn gears** (c1l1, 0.2.0): built in `sim.js` (gears fill on each quarter-turn tick). Play-test, then mark done.
-- [ ] **Army limit** (c1l2 wave 13, 0.2.0): the player cap is `F.armyCap` per unit kind; enemies use `maxEnemy`, which is only set to match in free-for-all. Campaign enemies are capped at `F.MAX_UNITS`, not the player's cap. Decide: match enemy cap to yours, and show the army size on the HUD.
-- [ ] **Gears stop at 8 units** (c1l2 wave 3, 0.2.0): the per-kind caps are the likely cause. Reproduce the level in the bot before changing anything.
-- [ ] **Shuriken hits fortresses and towers** (c6l3, 0.12.0): `updateProj` in `sim.js` damages enemy structures in the shuriken's path. Note asks it not to. Rule change: `sim.js`.
-- [ ] **Endless: enemies hit for 100 to 200** (b2free wave 11, 0.12.0): the enemy power rises faster than the player's buildings. Balance pass with `tools/balance_book2.py`.
-- [ ] **Endless: buildings level too fast, two stars is too much** (b2free wave 13, 0.12.0): the resource upgrade multiplies 1.4 per level with no cap, so the late game outpaces the enemy. Tune the upgrade curve (`F.TRAIN_BOOK`/`balance.md`); unit buildings still stop at level 3 (note asks for infinite upgrades).
-- [ ] **Endless: buy more buildings** (b2free wave 17, 0.12.0): after one of each resource building, offer a queen or champion building, and allow more copies of a unit building. Not built.
-- [ ] **Endless: pan to the right side** (b2free wave 7, 0.12.0): battlefield pan is drag-only (`game.js`). Add an edge scroll or a mini-map jump.
-- [ ] **Book 2 too difficult** (c6l3 wave 13, 0.12.0): compare to book 1; re-tune press numbers in book 2.
-- [ ] **Gold trickle and kill rewards** (b2c1l1 wave 5 and 7, 0.9.1): both built in 0.10.0 (base trickle with a settings slider; kills pay more by level). Confirm in play, then mark done.
-- [ ] **Fun curve** (c1l1 wave 7, c1l2 wave 1 and 13): the reset is per level, not per play. Cooldown idea (15 minutes, take-a-break boss and card) is not built.
-- [ ] **Fireball from mages or Moz** as a counter to the catapult (free-for-all wave 177): not built.
+## Review notes (Supabase `fgw_notes`; reviewed 2026-11-30, built in 0.13.0)
+The table is not changed by the build. Mark a note `done` in the table once it is played and confirmed.
+- [x] **Heart ticks only turn gears** (c1l1): gears fill on each quarter-turn tick (`sim.js`). Confirmed by test.
+- [x] **Army limit / Horde limit** (c1l2 wave 13): campaign enemies use the same army limit as yours; the HUD shows `Army n/cap · Horde n/cap`.
+- [x] **Gears stop at 8 units** (c1l2 wave 3): not reproduced. The only limits are per-kind caps and the champion cap (8); a capped gear waits, the others keep filling. Test: the bot never passes the army cap.
+- [x] **Shuriken hits fortresses and towers** (c6l3): the shuriken only hits fighters now.
+- [x] **Endless: enemies hit for 100 to 200** (b2free wave 11): the Horde ramps over the first 30 endless waves. Endless bot run loses at about the same time as before (~12 min); needs a play-test.
+- [x] **Endless: buildings level too fast** (b2free wave 13): endless resource buildings grow 1.25 times a level, with the price 1.4 times. Campaign unchanged.
+- [x] **Endless: buy more buildings** (b2free wave 17): the endless tray offers missing buildings first; then a queen's hall (trains the elite twice as fast) and extra unit buildings. Queen's hall is endless-only.
+- [x] **Endless: pan to the right side** (b2free wave 7): pan buttons beside the minimap; minimap and pan now work in books 2 and 3.
+- [ ] **Book 2 too difficult** (c6l3 wave 13): campaign balance unchanged by this build. The bot still flags chapters 3 and 10 as hard and 6, 9, 14 and 15 as easy. Needs a play-test pass, then press numbers.
+- [ ] **Gold trickle and kill rewards** (b2c1l1 waves 5 and 7): built in 0.10.0 and confirmed by test. Mark done in the table after play.
+- [ ] **Fun curve / 15 minute break** (c1l1 wave 7, c1l2 waves 1 and 13): built as a play-time break (10 minutes of play makes the next level tougher; losing it asks for a 15 minute break). Tune the numbers in `F.BREAK` after play.
+- [x] **Fireball from mages as a counter to the catapult** (free-for-all wave 177): a mage's fireball rains on an enemy catapult within 600, at a cost of 35% of its health.
 
 ## Next (after Jimmy plays it)
 - [ ] Play-test the review changes: tray multipliers (1X from chapter 3, 2X from chapter 4, 4X from chapter 6, priced 15/40/110/300), 8x chain cap, five-target splash, castle stones from chapter 2, enemy gears training up the hill, refresh at 5 + 5 per five gears, fun curve hidden behind ⚙️ (Fun curve).
+- [ ] Play-test 0.13.0: queen's hall and endless tray, endless Horde ramp, play-time break, mage rain, pan buttons on the minimap.
 - [ ] Answer `convo v0.6.md` (fun curve, prices, champions, castle strength).
 - [ ] Answer `convo v0.5.md` (which fighter is each culture's star, a bigger look for the star, the pace of a spearman gear, culture enemies).
 - [ ] Elephant for the Indian tank, chariot for the Egyptian knight, horses off for the Aztecs.
