@@ -7,8 +7,7 @@ Writes:
                                   and links like index.html#asset=bunny&world=bunny-visit
   assets/viewer/index-data.js     the index: levels from each asset's kind, names, the list of worlds
   assets/viewer/data/<id>.js      one file per asset: its 10 and 20 voxel versions and its test worlds
-  campaign4.html                  Campaign 4: the levels, their sub-levels (assets) and their worlds,
-                                  and a settings drawer with the Asset viewer button
+  (campaign4.html is hand-written now: js/c4-game.js builds its levels from js/c4-data.js.)
 
 Run:  python3 tools/make_viewer.py        (after asset_starter, workwear, asset_scale, make_inspector)
 Standard library only. Pages use the same engine as assets/inspector.html, and open from file://.
@@ -140,9 +139,7 @@ def main():
     data = mi.load_specs()
     write_packages(data)
     write_index(data)
-    write_campaign(data)
-    print('wrote the viewer (%d asset files, index) and campaign4.html (%d levels)' % (
-        len(data['order']), len(mi.categorize(data['assets'], data['order']))))
+    print('wrote the viewer (%d asset files, index)' % len(data['order']))
 
 
 if __name__ == '__main__':

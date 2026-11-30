@@ -7,5 +7,6 @@ echo "== prompts and assets";   python3 tools/make_assets.py
 echo "== planning schematics";  python3 tools/make_planning_schematics.py
 echo "== world health";         python3 tools/world_health.py
 echo "== javascript syntax";    for f in js/*.js; do node --check "$f"; done && echo "ok"
+echo "== campaign 4 balance";  node tools/c4_check.js
 echo "== what changed";         git status --short || true
 rm -rf tools/__pycache__
