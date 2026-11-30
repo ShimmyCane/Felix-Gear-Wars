@@ -24,8 +24,15 @@
   var S = Object.assign({}, DEF);
   try { var raw = JSON.parse(localStorage.getItem('fgw.settings') || '{}'); Object.keys(DEF).forEach(function (k) { if (raw[k] !== undefined) S[k] = raw[k]; }); } catch (e) { /* storage blocked */ }
   function saveSettings() { try { localStorage.setItem('fgw.settings', JSON.stringify(S)); } catch (e) { /* ignore */ } }
-  var P = { stars: {}, fails: {}, freeBest: 0 };
-  try { var pr = JSON.parse(localStorage.getItem('fgw.progress') || '{}'); P.stars = pr.stars || {}; P.fails = pr.fails || {}; P.freeBest = pr.freeBest || 0; } catch (e) { /* ignore */ }
+  var P = { stars: {}, fails: {}, freeBest: 0, play: { sec: 0, rest: 0 } };   // play: seconds of play since the last break; rest: when the break ends (ms)
+  try { var pr = JSON.parse(localStorage.getItem('fgw.progress') || '{}'); P.stars = pr.stars || {}; P.fails = pr.fails || {}; P.freeBest = pr.freeBest || 0; if (pr.play) P.play = { sec: +pr.play.sec || 0, rest: +pr.play.rest || 0 }; } catch (e) { /* ignore */ }
+  // The break (after a lost tired level): minutes left, or 0 when the child can play. The counter starts again when the break ends.
+  function breakLeft() {
+    if (!P.play.rest) return 0;
+    var left = P.play.rest - Date.now();
+    if (left > 0) return Math.ceil(left / 60000);
+    P.play.rest = 0; P.play.sec = 0; saveProgress(); return 0;
+  }
   function saveProgress() { try { localStorage.setItem('fgw.progress', JSON.stringify(P)); } catch (e) { /* ignore */ } }
   GW.settings = S; GW.progress = P;
 
@@ -49,6 +56,7 @@
     var top = L.by + L.bh + 12; L.bf = { x: 0, y: top, w: W, h: H - top };
     if (sim && sim.book === 3 && !b3Build) L.bf = { x: 0, y: L.by, w: W, h: H - L.by };   // book 3: the map is the screen
     L.mini = { x: 360, y: H - 38, w: 560, h: 20 };
+    L.panL = { x: 360 - 44, y: H - 38 - 4, w: 30, h: 28 }; L.panR = { x: 360 + 560 + 14, y: H - 38 - 4, w: 30, h: 28 };   // pan the battlefield left and right
   }
   function cellX(c) { return L.bx + 12 + c * L.cs + L.cs / 2; }
   function cellY(r) { return L.by + 12 + r * L.cs + L.cs / 2; }
@@ -176,7 +184,10 @@
     coinIcon(c, 196, hy + 28, 13); txt(c, String(Math.floor(sim.coins)), 216, hy + 29, 28, T.text);
     var title = cfg.free ? 'Free-for-all' : 'Chapter ' + cfg.ch + ' · Level ' + cfg.lv;
     txt(c, title, 340, hy + 17, 18, T.text, 'left', '800'); txt(c, cfg.free ? 'Wave ' + Math.max(0, sim.waveIdx + 1) + '  (best ' + (P[bestKey(cfg)] || 0) + ')' : 'Wave ' + Math.max(0, sim.waveIdx + 1) + ' / ' + sim.waveCount, 340, hy + 39, 16, T.text, 'left', '600');
-    var army = sim.alliesAlive(), armyCap = sim.armyCap(); txt(c, 'Army ' + army + '/' + armyCap, cfg.free ? 520 : 450, hy + 39, 16, army >= armyCap ? Art.C('#c0392b') : T.text, 'left', '700');
+    // your army and the Horde's, each against its limit (the Horde's limit is the same as yours in a chapter)
+    var army = sim.units.filter(function (u) { return u.side === 'ally' && !u.dead && u.state !== 'dying'; }).length;   // living fighters only
+    var armyCap = sim.armyCap(), foes = sim.enemiesAlive(), foeCap = sim.maxEnemy;
+    txt(c, 'Army ' + army + '/' + armyCap + '  ·  Horde ' + foes + '/' + foeCap, cfg.free ? 520 : 450, hy + 39, 16, army >= armyCap ? Art.C('#c0392b') : T.text, 'left', '700');
     var bx = W - 34 - 68;
     function add(id, icon, w, fill) { var b = { id: id, icon: icon, x: bx - (w - 64), y: hy + 4, w: w, h: 48, fill: fill }; bx -= w + 8; hudBtns.push(b); return b; }
     add('merge', 'merge', 64); add('home', 'home', 64); add('pause', paused ? 'play' : 'pause', 64); add('speed', 'speed', 64); add('undo', 'undo', 64);
@@ -374,6 +385,7 @@
   }
   function drawMini(c) {
     var m = L.mini, k = m.w / sim.world; panel(c, m.x - 8, m.y - 6, m.w + 16, m.h + 12, Art.C(Art.theme.panel), 10);
+    [[L.panL, '\u25C0'], [L.panR, '\u25B6']].forEach(function (pb) { var r = pb[0]; panel(c, r.x, r.y, r.w, r.h, Art.C(Art.theme.panel), 8); txt(c, pb[1], r.x + r.w / 2, r.y + 19, 14, Art.theme.text, 'center', '900'); });
     c.fillStyle = Art.C('#7cb872'); c.fillRect(m.x, m.y + 6, m.w, m.h - 8);
     c.fillStyle = Art.C('#2f55b5'); c.fillRect(m.x, m.y - 2, 12, m.h + 4); c.fillStyle = Art.C('#8a2f24'); c.fillRect(m.x + m.w - 14, m.y - 2, 14, m.h + 4);
     sim.structs.forEach(function (s) { if (!s.tower) return; c.fillStyle = s.alive ? (s.side === 'ally' ? '#2d6cdf' : '#d9302a') : '#777'; c.fillRect(m.x + s.x * k - 2, m.y - 4, 4, m.h + 8); });
@@ -413,7 +425,7 @@
     var dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts; tAnim += dt;
     try {
       if (sim) {
-        if (!paused && screen === 'play') sim.update(dt);
+        if (!paused && screen === 'play') { sim.update(dt); if (sim.status === 'running') P.play.sec += dt; }
         handleEvents(); updateFx(dt); updateCamera(dt);
         if (ended && screen === 'play') { endTimer -= dt; if (endTimer <= 0) showResult(); }
       }
@@ -637,6 +649,8 @@
     var p = toLogical(e), x = p[0], y = p[1], i;
     try { cv.setPointerCapture(e.pointerId); } catch (er) { /* ignore */ }
     for (i = 0; i < hudBtns.length; i++) if (hit(hudBtns[i], x, y)) { hudBtns[i].down = true; drag = { kind: 'btn', btn: hudBtns[i], x: x, y: y }; return; }
+    if (hit({ x: L.mini.x - 8, y: L.mini.y - 8, w: L.mini.w + 16, h: L.mini.h + 16 }, x, y)) { scroll = Math.max(0, Math.min(sim.world - W, (x - L.mini.x) / L.mini.w * sim.world - W / 2)); manualUntil = tAnim + 4; }
+    if (hit(L.panL, x, y) || hit(L.panR, x, y)) { scroll = Math.max(0, Math.min(sim.world - W, scroll + (hit(L.panL, x, y) ? -1 : 1) * W * 0.5)); manualUntil = tAnim + 4; return; }   // pan buttons work in every book
     if (paused) return;
     if (sim.hasBuildings) { drag = { kind: 'b2', x: x, y: y, sx: x, sy: y, moved: false }; return; }
     var cards = cardRects();
@@ -648,7 +662,6 @@
       sim.units.forEach(function (u) { var d = Math.abs(ux(u) - x) + Math.abs(uy(u) - 40 + Art.flyY(u, tAnim) - y) * 0.6; if (d < bd && u.state !== 'dying' && u.state !== 'fall') { bd = d; best = u; } });
       drag = { kind: 'pan', x: x, y: y, sx: x, sy: y, scroll0: scroll, moved: false, unit: best }; return;
     }
-    if (hit({ x: L.mini.x - 8, y: L.mini.y - 8, w: L.mini.w + 16, h: L.mini.h + 16 }, x, y)) { scroll = Math.max(0, Math.min(sim.world - W, (x - L.mini.x) / L.mini.w * sim.world - W / 2)); manualUntil = tAnim + 4; }
   });
   cv.addEventListener('pointermove', function (e) {
     if (!drag) return; var p = toLogical(e); drag.x = p[0]; drag.y = p[1];
@@ -790,10 +803,13 @@
     $('storySub').textContent = c.free ? 'every fighter, every gear' : c.title;
     var box = $('storyText'); box.textContent = '';
     var p = document.createElement('p'); p.className = 'tier' + tier; p.textContent = tier === 0 ? st.cap : tier === 1 ? st.short : st.story; box.appendChild(p);
-    var tag = $('storyTags'); tag.textContent = '';
+    var tag = $('storyTags'); tag.textContent = ''; var mins = breakLeft(), tired = !c.free && P.play.sec >= F.BREAK.after;
     function chip(t) { var s = document.createElement('span'); s.className = 'chip'; s.textContent = t; tag.appendChild(s); }
     if (!c.free) { if (c.lv === 1) chip('New fighter: ' + Art.unitName(F.chapter(c.ch).fighter)); if (c.bossName) chip('Boss: ' + c.bossName); var sp = F.CHAPTERS[c.ch - 1].special; if (sp && c.lv === 1) chip('New gear: ' + F.SPECIALS[sp].name); chip('Lives ' + c.lives); chip('Coins ' + c.coins); }
     else chip('Lives ' + c.lives);
+    if (tired && !mins) chip('Tougher: you have played a long time');
+    if (mins) { p.textContent = 'Take a break. Felix can play again in ' + mins + (mins === 1 ? ' minute.' : ' minutes.'); }
+    $('storyPlay').disabled = !!mins;
     var tkey = ['cap', 'short', 'story'][tier], clip = window.FGW_AUDIO && FGW_AUDIO[c.id] && FGW_AUDIO[c.id][tkey];
     narr = clip ? clip.src : null; listenState(false); Au.stopSay();
     $('storyListen').hidden = !narr || S.voice === 'off';
@@ -807,8 +823,11 @@
   function playNarration() { if (!narr) return; Au.init(); listenState(true); Au.say(narr, function () { listenState(false); }); }
   function startLevel() {
     Au.stopSay();
+    if (breakLeft()) { show('story'); return; }                  // on a break: the story screen says when
     var c = cfg; var bonus = Math.min(60, (P.fails[c.id] || 0) * 20);
     var fresh = nextCfg(c, 0); fresh.coins += bonus; fresh.story = c.story;
+    fresh.tired = !c.free && P.play.sec >= F.BREAK.after;     // a long play: the Horde is tougher
+    saveProgress();
     makeSim(fresh); show('play'); Au.init(); Au.mood('calm', fresh.ch);
     if (bonus) say('A few extra coins this time: +' + bonus);
     if (window.AppNotes) AppNotes.setContext({ item: fresh.id, label: fresh.title + ' ' + levelLabel() });
@@ -818,6 +837,8 @@
     ended = false; var win = sim.status === 'won', stars = sim.stars(), id = cfg.id;
     if (win && !cfg.free) { P.stars[id] = Math.max(P.stars[id] || 0, stars); P.fails[id] = 0; }
     if (!win && !cfg.free) P.fails[id] = (P.fails[id] || 0) + 1;
+    var resting = !win && !cfg.free && cfg.tired;
+    if (resting) { P.play.rest = Date.now() + F.BREAK.rest * 1000; P.play.sec = 0; }   // lost a tired level: take a break
     if (cfg.free) { var fk = cfg.book ? 'freeBest' + cfg.book : 'freeBest'; P[fk] = Math.max(P[fk] || 0, sim.waveIdx + 1); }
     saveProgress();
     var R = $('screenResult');
@@ -825,7 +846,7 @@
     $('resStars').textContent = win ? '★'.repeat(stars) + '☆'.repeat(3 - stars) : '';
     $('resStars').hidden = !win;
     $('resText').textContent = cfg.free ? 'Best: wave ' + (P[bestKey(cfg)] || 0) : win ? 'Lives left ' + sim.lives + ' of ' + sim.maxLives + ' · Coins earned ' + sim.earned + ' · Enemies beaten ' + sim.kills
-      : 'Next time you start with a few extra coins. Try other gears, or merge to make stronger fighters.';
+      : resting ? 'Time for a break. Felix can play again in 15 minutes.' : 'Next time you start with a few extra coins. Try other gears, or merge to make stronger fighters.';
     var nxt = $('resNext'), idx = cfg.idx;
     nxt.hidden = !(win && !cfg.free && (cfg.book === 2 ? idx < F.B2_CHAPTERS.length * F.B2_LV - 1 : cfg.book === 3 ? idx < F.B3_CHAPTERS.length * F.B3_LV - 1 : true));
     $('resRetry').textContent = win ? 'Play again' : 'Try again';

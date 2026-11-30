@@ -28,6 +28,7 @@
     this.es = F.enemyScale(cfg.idx);
     // With each kind of enemy capped, a bigger press cannot add more of them, so it also makes them tougher: health and attack grow with the square root of the press (above 1).
     this.es.foe = Math.sqrt(Math.max(1, F.modePress(cfg.mode, cfg.idx, cfg.book)));
+    if (cfg.tired) { this.es.hp *= F.BREAK.power; this.es.atk *= F.BREAK.power; }   // a tired level (after a long play): tougher Horde
     var qk = cfg.quick ? 0.6 : 1;                // Quick game squeezes the whole hill
     var pace = F.modePace(cfg.mode);            // medium and hard: more time between waves, a longer hill
     this.pace = pace;
@@ -53,7 +54,8 @@
     if (!this.book) F.multTiers(cfg.free ? 0 : cfg.ch).forEach(function (v) { this.pool.push('mult@' + v); }, this);
     this.maxChamps = o.champMax || F.MAX_CHAMPIONS;                                                       // the player's champions on the map at once
     this.maxArmy = cfg.free ? (o.armyMax || F.FREE_ARMY) : F.MAX_UNITS;                                  // free-for-all: 25 by default, up to 50 in the settings
-    this.maxEnemy = cfg.free ? Math.ceil(this.maxArmy * F.freeFoe(cfg.mode)) : F.MAX_UNITS;             // the enemy army: 1x, 2x or 3x yours by mode
+    // the enemy army: free-for-all is 1x, 2x or 3x yours by mode; campaign enemies get the same army limit as yours (the sum of their unit caps)
+    this.maxEnemy = cfg.free ? Math.ceil(this.maxArmy * F.freeFoe(cfg.mode)) : (cfg.pool && cfg.pool.length ? F.armyCap(cfg.pool) : F.MAX_UNITS);
     this.tray = [null, null, null];
     this.sideGain = [{}, {}, {}, {}];
     this.rollTray();
@@ -396,6 +398,11 @@
   };
   P.launchWave = function () {
     this.waveIdx++;
+    if (this.book && this.cfg.free) {                    // endless books: the Horde starts weak and climbs to the end-of-book strength over 30 waves
+      this.es = F.enemyScale(F.endlessIdx(this.cfg.idx, this.waveIdx));
+      this.es.foe = Math.sqrt(Math.max(1, F.modePress(this.cfg.mode, this.cfg.idx, this.cfg.book)));
+      if (this.cfg.tired) { this.es.hp *= F.BREAK.power; this.es.atk *= F.BREAK.power; }
+    }
     var w = this.makeWave(this.waveIdx), self = this;
     this.lastWaveInfo = w;
     w.spawn.forEach(function (s) { self.queue.push({ at: self.t + s.at, type: s.type, boss: s.boss, level: s.level || 1 }); });
@@ -493,6 +500,10 @@
   // ---- single-use moves -----------------------------------------------------------------------
   // An enemy can be moved, slowed or hurt by a move only when it is not ranked above the unit (tier), not a champion and not a boss.
   P.canMove = function (u, o) { return !o.champ && !o.boss && F.tierOf(o.type) <= F.tierOf(u.type); };
+  // the rain of fire reaches a higher-ranked catapult, which the mage's other skills cannot touch (champions and bosses are still safe)
+  P.rainTargets = function (u, range) {
+    return this.foes(u).filter(function (f) { return f.type === 'catapult' && !f.champ && !f.boss && f.state !== 'dying' && !f.dead && Math.abs(f.x - u.x) <= range; });
+  };
   P.skillFoes = function (u, range) {
     var out = [], fs = this.foes(u);
     for (var i = 0; i < fs.length; i++) if (this.canMove(u, fs[i]) && Math.abs(fs[i].x - u.x) <= range) out.push(fs[i]);
@@ -518,8 +529,17 @@
     } else if (u.type === 'tank') {                                  // stomp: enemies near it crawl
       this.skillFoes(u, S.radius).forEach(function (f) { f.slow = Math.max(f.slow || 0, S.slow); });
       this.emit({ k: 'quake', x: u.x, y: u.y, r: S.radius, side: u.side });
-    } else if (u.type === 'mage') {                                  // fireball on the nearest group ahead
-      list = this.skillFoes(u, S.dist); if (!list.length) return;
+    } else if (u.type === 'mage') {
+      // a catapult in reach takes the rain of fire (it outranges the catapult); the mage pays for it with health
+      var cats = this.rainTargets(u, S.reach);
+      if (cats.length) {
+        var cat = cats.reduce(function (a, b) { return Math.abs(a.x - u.x) <= Math.abs(b.x - u.x) ? a : b; });
+        this.foes(u).forEach(function (f) { if (!f.champ && !f.boss && Math.abs(f.x - cat.x) <= S.radius) self.hurt(f, dmgFrom(u.atk * S.mult, { type: u.type, magic: true }, f), u); });
+        u.hp = Math.max(1, u.hp - S.drawback * u.max);
+        this.emit({ k: 'boom', x: cat.x, y: 0, r: S.radius, kind: 'bolt' });
+        return;
+      }
+      list = this.skillFoes(u, S.dist); if (!list.length) return;     // otherwise, a burst of fire on the nearest group ahead
       o = list.reduce(function (a, b) { return Math.abs(a.x - u.x) <= Math.abs(b.x - u.x) ? a : b; });
       var cx = o.x; this.foes(u).forEach(function (f) { if (self.canMove(u, f) && Math.abs(f.x - cx) <= S.radius) self.hurt(f, dmgFrom(u.atk * S.mult, { type: u.type, magic: true }, f), u); });
       this.emit({ k: 'boom', x: cx, y: 0, r: S.radius, kind: 'bolt' });
@@ -643,7 +663,22 @@
     this.emit({ k: 'place', id: b.id });
     return 'ok';
   };
-  P.b2Shop = function (slot) { var bs = F.b2Buildings(this.cfg.ch, this.book); return bs[Math.floor(this.rnd() * bs.length)]; };
+  // Endless: the tray offers what is still missing: each resource building once, and each unit building once. When every unit
+  // building is up, the queen's hall (once) and extra copies of the unit buildings come up too. Resource buildings never repeat.
+  P.b2Shop = function (slot) {
+    var bs = F.b2Buildings(this.cfg.ch, this.book), owned = {}, pool = [];
+    if (!this.cfg.free) return bs[Math.floor(this.rnd() * bs.length)];      // the chapters keep the random tray
+    this.buildings.forEach(function (b) { owned[b.type] = true; });
+    var units = bs.filter(function (k) { return F.B2_BUILDINGS[k].kind === 'unit' && !F.B2_BUILDINGS[k].royal; });
+    bs.forEach(function (k) { if (F.B2_BUILDINGS[k].kind === 'res' && !owned[k]) pool.push(k); });
+    units.forEach(function (k) { if (!owned[k]) pool.push(k); });
+    if (units.every(function (k) { return owned[k]; })) { // every unit building is up
+      if (this.cfg.free && bs.indexOf('royal') >= 0 && !owned.royal) pool.push('royal');   // endless only: the chapters stay as they were
+      pool = pool.concat(units);                          // and copies of the unit buildings
+    }
+    if (!pool.length) pool = bs;
+    return pool[Math.floor(this.rnd() * pool.length)];
+  };
   P.b2Train = function (bid, unit) {
     var b = this.buildings.filter(function (x) { return x.id === bid; })[0];
     if (!b || b.kind !== 'unit') return 'none';
@@ -652,7 +687,8 @@
     var c = this.trainCost(unit); if (!c) return 'none';
     var short = this.trainShort(unit); if (short) return short;
     this.res.food -= c.food; this.res.wood -= c.wood; this.res.runes -= c.runes; this.coins -= c.gold; this.spent += c.gold;
-    b.queue.push({ type: unit, left: F.b2UnitTime(unit, this.book) / (1 + 0.25 * (b.level - 1)), total: F.b2UnitTime(unit, this.book) / (1 + 0.25 * (b.level - 1)) });
+    var secs = F.b2UnitTime(unit, this.book) / (1 + 0.25 * (b.level - 1)) / (F.B2_BUILDINGS[b.type].speed || 1);
+    b.queue.push({ type: unit, left: secs, total: secs });
     return 'ok';
   };
   // What is missing to train one unit: 'food', 'wood', 'gold' or 'runes' (the first short one), or null when all four are there
@@ -668,8 +704,9 @@
   P.b2Upgrade = function (bid) {
     var b = this.buildings.filter(function (x) { return x.id === bid; })[0];
     var res = b ? F.B2_BUILDINGS[b.type].kind === 'res' : false;
-    if (!b || (!res && b.level >= 3)) return 'none';     // unit buildings stop at level 3; resource buildings keep going
-    var cost = res ? F.resUpgradeCost(b.level) : { gold: 60 * b.level, wood: 20 * b.level };
+    // unit buildings stop at level 3 in the chapters; in endless they keep going, on the same growing price as resource buildings
+    if (!b || (!res && !this.cfg.free && b.level >= 3)) return 'none';
+    var cost = res || b.level >= 3 ? F.resUpgradeCost(b.level, this.cfg.free) : { gold: 60 * b.level, wood: 20 * b.level };
     var gold = cost.gold, wood = cost.wood;
     if (this.coins < gold || this.res.wood < wood) return 'poor';
     this.coins -= gold; this.res.wood -= wood; this.spent += gold; b.level++;
@@ -680,7 +717,7 @@
     for (i = 0; i < this.buildings.length; i++) {
       b = this.buildings[i]; B = F.B2_BUILDINGS[b.type];
       if (B.kind === 'res') {
-        var made = B.rate * F.resGrowth(b.level) * dt;
+        var made = B.rate * F.resGrowth(b.level, this.cfg.free) * dt;
         if (B.makes === 'gold') this.coins += made; else this.res[B.makes] += made;
         this.earned += B.makes === 'gold' ? made : 0;
       } else if (b.queue.length) {
@@ -837,6 +874,7 @@
     if (u.level >= 3 && u.side === 'ally' && !u.skillUsed && F.SKILLS[u.type]) {
       var SK = F.SKILLS[u.type];
       var ready = u.type === 'monk' ? this.woundedNear(u, SK.radius) : this.skillFoes(u, SK.trigger).length;   // a monk blesses a hurt ally: its conversion would take the enemies
+      if (!ready && u.type === 'mage' && SK.reach) ready = this.rainTargets(u, SK.reach).length;   // a catapult in reach
       if (ready) { u.skillUsed = true; this.useSkill(u, SK); }
     }
     if (u.anim === 'attack') {
@@ -963,7 +1001,7 @@
           p.hit[o.id] = this.t; this.hurt(o, p.dmg * 40 / (40 + o.def), null); this.emit({ k: 'slash', x: o.x, y: o.y, side: 'ally', type: 'shuriken' });
         }
       }
-      for (var si = 0; si < this.structs.length; si++) { var ss = this.structs[si]; if (ss.side === 'enemy' && ss.alive && ss.targetable && !p.hitS[ss.id] && Math.abs(ss.x - p.x0) < 50) { p.hitS[ss.id] = true; this.hurtStruct(ss, p.dmg * 3); } }
+      // The shuriken only hits fighters: it never damages the enemy fortress or towers.
       if (p.life <= 0 || p.x0 >= this.world - 60) p.done = true;
       return;
     }

@@ -125,7 +125,7 @@
     fighter:  { name: 'Raise shield', trigger: 140, dur: 2, radius: 190 },           // allies in front block arrows and catapult stones for 2 s
     assassin: { name: 'Dive', trigger: 260, dist: 340, mult: 0.8 },                  // dives through the front line, hurting all it passes
     tank:     { name: 'Stomp', trigger: 120, radius: 170, slow: 1.5 },               // enemies near it crawl for 1.5 s
-    mage:     { name: 'Fireball', trigger: 300, dist: 320, radius: 110, mult: 1.6 },  // a burst of fire on a group ahead
+    mage:     { name: 'Fireball', trigger: 300, dist: 320, radius: 110, mult: 1.6, reach: 600, drawback: 0.35 },  // a burst of fire on a group ahead; a catapult in reach (600, past its 560) takes the rain, and the mage loses 35% of its health
     catapult: { name: 'Volley', trigger: 300, reach: 560, count: 3, mult: 1.4 },      // three stones at three enemies
     monk:     { name: 'Bless', trigger: 160, radius: 240, heal: 0.4 },                // allies nearby heal 40% of their health
     shield:   { name: 'Bulwark', trigger: 160, dur: 4 },                              // its ring is twice as strong for 4 s
@@ -463,6 +463,8 @@
     wizards:  { name: 'Wizards tower', kind: 'unit', units: ['mage', 'apprentice', 'battlemage'], cost: 110, wood: 0, runes: 10, unlock: 3 },
     stables:  { name: 'Stables', kind: 'unit', units: ['knight', 'rider', 'assassin'], cost: 120, wood: 40, runes: 0, unlock: 4 },
     church:   { name: 'Church', kind: 'unit', units: ['monk', 'shield', 'healer'], cost: 120, wood: 0, runes: 20, unlock: 9 },
+    // the queen's hall: offered once every unit building is built. It trains the elite of the book twice as fast.
+    royal:    { name: 'Queen\'s hall', kind: 'unit', units: ['battlemage', 'rider', 'tank', 'healer'], cost: 300, wood: 60, runes: 40, unlock: 6, speed: 2, royal: true },
   };
   // the unit and building for each chapter: the unit introduced there, and the terrain it is fought on
   F.B2_CHAPTERS = [
@@ -605,8 +607,10 @@
   // Resource buildings have no level cap. Output grows by a fixed factor per level (so it outruns any linear enemy curve),
   // and the upgrade price grows by a smaller factor, so each level still pays for itself sooner than the one before.
   F.RES_GROWTH = 1.4; F.RES_COST_GROWTH = 1.25;
-  F.resGrowth = function (level) { return Math.pow(F.RES_GROWTH, (level || 1) - 1); };
-  F.resUpgradeCost = function (level) { var k = Math.pow(F.RES_COST_GROWTH, (level || 1) - 1); return { gold: Math.round(60 * k), wood: Math.round(20 * k) }; };
+  // Endless grows slower (a building reaching two stars came too fast): output 1.25 times a level, and the price 1.4 times.
+  F.RES_GROWTH_ENDLESS = 1.25; F.RES_COST_GROWTH_ENDLESS = 1.4;
+  F.resGrowth = function (level, endless) { return Math.pow(endless ? F.RES_GROWTH_ENDLESS : F.RES_GROWTH, (level || 1) - 1); };
+  F.resUpgradeCost = function (level, endless) { var k = Math.pow(endless ? F.RES_COST_GROWTH_ENDLESS : F.RES_COST_GROWTH, (level || 1) - 1); return { gold: Math.round(60 * k), wood: Math.round(20 * k) }; };
   F.B2_QUEUE = 6;                    // units a building can hold in its queue (was three)
   F.b2Config = function (ch, lv, o) {
     o = o || {}; var idx = (ch - 1) * F.B2_LV + (lv - 1), C = F.B2_CHAPTERS[ch - 1];
@@ -623,6 +627,10 @@
   };
   function Art_unit(t) { return F.UNITS[t] ? F.UNITS[t].name : t; }
   F.weightedPick = weightedPick;
+  // After a long play (10 minutes) the next level is tougher, and losing it asks for a 15 minute break.
+  F.BREAK = { after: 600, rest: 900, power: 1.4 };     // seconds of play, seconds of rest, enemy health and attack multiplier on a tired level
+  F.ENDLESS_RAMP = 30;           // endless books: the enemy's strength climbs to full over this many waves
+  F.endlessIdx = function (idx, wave) { return Math.round(idx * Math.min(1, (Math.max(0, wave) + 1) / F.ENDLESS_RAMP)); };
   F.enemyScale = function (idx) {
     return { hp: 1 + F.TUNE.hp * idx, atk: 1 + F.TUNE.atk * idx, def: 1 + 0.03 * idx };
   };
