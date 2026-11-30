@@ -4,6 +4,7 @@ window.FGW_LORE = {
   {
    "no": 1,
    "title": "The Keeper of the Wheel",
+   "version": 1,
    "chapters": [
     {
      "n": 1,
@@ -79,7 +80,13 @@ window.FGW_LORE = {
       "Far away, down the road, a big, grumpy voice was counting.",
       "\"One. Two. Stamp. One. Two. Stamp. Wait, where was I?\""
      ],
-     "audio": "audio/lore/book1-ch01.mp3"
+     "audio": "audio/lore/book1-ch01.mp3",
+     "prompts": [
+      {
+       "title": "The Wheel",
+       "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Ivo: about twelve, short brown hair, a loose green jumper, a copper handle in one hand, a small oil can in the other. Oda: a grey-haired grandmother in a blue shawl and a big apron with a pocket. Nell: a girl with two plaits and a yellow raincoat, usually carrying a little bell. The little spearman: thumb-sized, a tin helmet, a pointy spear, very serious face. Rust Horde soldiers: rust-red coats, odd hats with bells, scarves torn at the ends, boots that are slightly too big. Captains: each has one clear feature. Rust Pike Lord: a very long pike and a huge counting frown. Whistle Thief: a feathered hat and a cheeky whistle. Baron Brassback: a stack of shiny shields on his back. Fogblade: a grey hooded cloak that fades at the edges. Captain Clatter: a jolly grin and clanking horseshoes. The Walking Wall: a stone wall with a face and a snore-bubble. Ash Wizard: a sooty robe and a tall smoky hat. Rust King: a crown of old gears and a sleepy face. A twelve-year-old boy with short brown hair and a copper handle, standing under a small wooden roof on a grassy hill, winding a huge brass wheel with a hundred gears. A tiny thumb-sized spearman has just popped out of a gear and is saluting. Golden morning light through the roof's gap. Surprised, delighted face."
+      }
+     ]
     },
     {
      "n": 2,
@@ -113,7 +120,13 @@ window.FGW_LORE = {
       "Rivet gave Ivo a tiny salute, then another one to Nell, and then fell backwards into the river to show that the Horde was not very good at swimming, and certainly not at being dignified.",
       "Far away on the other side of the wood, a new sound began. It was a whistle, very clear and very loud, and it sounded terribly pleased with itself."
      ],
-     "audio": "audio/lore/book1-ch02.mp3"
+     "audio": "audio/lore/book1-ch02.mp3",
+     "prompts": [
+      {
+       "title": "The Pike Lord Counts",
+       "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Ivo: about twelve, short brown hair, a loose green jumper, a copper handle in one hand, a small oil can in the other. Oda: a grey-haired grandmother in a blue shawl and a big apron with a pocket. Nell: a girl with two plaits and a yellow raincoat, usually carrying a little bell. The little spearman: thumb-sized, a tin helmet, a pointy spear, very serious face. Rust Horde soldiers: rust-red coats, odd hats with bells, scarves torn at the ends, boots that are slightly too big. Captains: each has one clear feature. Rust Pike Lord: a very long pike and a huge counting frown. Whistle Thief: a feathered hat and a cheeky whistle. Baron Brassback: a stack of shiny shields on his back. Fogblade: a grey hooded cloak that fades at the edges. Captain Clatter: a jolly grin and clanking horseshoes. The Walking Wall: a stone wall with a face and a snore-bubble. Ash Wizard: a sooty robe and a tall smoky hat. Rust King: a crown of old gears and a sleepy face. A tall grumpy captain in a red coat with a very long pike, frowning while counting on his fingers on a dusty road. Ivo and Nell stand beside him counting too, with big smiles. Sunny day, a gate in the background."
+      }
+     ]
     },
     {
      "n": 3,
@@ -150,7 +163,13 @@ window.FGW_LORE = {
       "\"She always comes back,\" said Wend. \"She wants a clap.\" And for the first time all day, she laughed.",
       "But somewhere far off, on the Brass Hills road, a loud, shiny voice was already asking for somebody to notice it."
      ],
-     "audio": "audio/lore/book1-ch03.mp3"
+     "audio": "audio/lore/book1-ch03.mp3",
+     "prompts": [
+      {
+       "title": "The Whistle Thief",
+       "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Ivo: about twelve, short brown hair, a loose green jumper, a copper handle in one hand, a small oil can in the other. Oda: a grey-haired grandmother in a blue shawl and a big apron with a pocket. Nell: a girl with two plaits and a yellow raincoat, usually carrying a little bell. The little spearman: thumb-sized, a tin helmet, a pointy spear, very serious face. Rust Horde soldiers: rust-red coats, odd hats with bells, scarves torn at the ends, boots that are slightly too big. Captains: each has one clear feature. Rust Pike Lord: a very long pike and a huge counting frown. Whistle Thief: a feathered hat and a cheeky whistle. Baron Brassback: a stack of shiny shields on his back. Fogblade: a grey hooded cloak that fades at the edges. Captain Clatter: a jolly grin and clanking horseshoes. The Walking Wall: a stone wall with a face and a snore-bubble. Ash Wizard: a sooty robe and a tall smoky hat. Rust King: a crown of old gears and a sleepy face. A cheerful woman in a feathered hat standing on a tree stump in a green forest, whistling with her head back. A boy claps with a big grin. A girl with a bow sings beside a tree. Dappled light through the leaves."
+      }
+     ]
     },
     {
      "n": 4,
@@ -186,7 +205,13 @@ window.FGW_LORE = {
       "\"It is still mine,\" he said to his boots, when the job was done. \"But I suppose it can be borrowed.\"",
       "Far over the hill, something made of smoke began to drift towards the fog path, and a whispering voice said, \"Hello? Is that the boy with the wheel?\""
      ],
-     "audio": "audio/lore/book1-ch04.mp3"
+     "audio": "audio/lore/book1-ch04.mp3",
+     "prompts": [
+      {
+       "title": "The Shiny Shield Captain",
+       "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Ivo: about twelve, short brown hair, a loose green jumper, a copper handle in one hand, a small oil can in the other. Oda: a grey-haired grandmother in a blue shawl and a big apron with a pocket. Nell: a girl with two plaits and a yellow raincoat, usually carrying a little bell. The little spearman: thumb-sized, a tin helmet, a pointy spear, very serious face. Rust Horde soldiers: rust-red coats, odd hats with bells, scarves torn at the ends, boots that are slightly too big. Captains: each has one clear feature. Rust Pike Lord: a very long pike and a huge counting frown. Whistle Thief: a feathered hat and a cheeky whistle. Baron Brassback: a stack of shiny shields on his back. Fogblade: a grey hooded cloak that fades at the edges. Captain Clatter: a jolly grin and clanking horseshoes. The Walking Wall: a stone wall with a face and a snore-bubble. Ash Wizard: a sooty robe and a tall smoky hat. Rust King: a crown of old gears and a sleepy face. A proud captain in the rain with a stack of shiny shields on his back, polishing one with a cloth. Ivo holds out a kind hand. A small village boy with a broken shield looks up. Raindrops glitter on the metal."
+      }
+     ]
     },
     {
      "n": 5,
@@ -219,7 +244,13 @@ window.FGW_LORE = {
       "Nell picked up the gear and turned it over in her fingers. \"It's the same as the copper one,\" she said. \"Only smaller. And it's going the wrong way.\"",
       "Ivo looked at the gear. Then they looked up the road, where a big, shiny shadow was lying in the grass with its arms folded."
      ],
-     "audio": "audio/lore/book1-ch05.mp3"
+     "audio": "audio/lore/book1-ch05.mp3",
+     "prompts": [
+      {
+       "title": "The Foggy Path",
+       "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Ivo: about twelve, short brown hair, a loose green jumper, a copper handle in one hand, a small oil can in the other. Oda: a grey-haired grandmother in a blue shawl and a big apron with a pocket. Nell: a girl with two plaits and a yellow raincoat, usually carrying a little bell. The little spearman: thumb-sized, a tin helmet, a pointy spear, very serious face. Rust Horde soldiers: rust-red coats, odd hats with bells, scarves torn at the ends, boots that are slightly too big. Captains: each has one clear feature. Rust Pike Lord: a very long pike and a huge counting frown. Whistle Thief: a feathered hat and a cheeky whistle. Baron Brassback: a stack of shiny shields on his back. Fogblade: a grey hooded cloak that fades at the edges. Captain Clatter: a jolly grin and clanking horseshoes. The Walking Wall: a stone wall with a face and a snore-bubble. Ash Wizard: a sooty robe and a tall smoky hat. Rust King: a crown of old gears and a sleepy face. A grey hooded figure sneezing into a big handkerchief on a narrow path in thick fog. A boy holds out a second handkerchief. A little brass gear sits on a stone."
+      }
+     ]
     },
     {
      "n": 6,
@@ -254,7 +285,13 @@ window.FGW_LORE = {
       "\"Thank you,\" said Rivet, shaking her hand with great dignity. \"Please come next week. We will be grumpy about it.\"",
       "Far away, past the mountain pass, a long, slow sound began. It was a snore, so deep that it made the goats stop chewing."
      ],
-     "audio": "audio/lore/book1-ch06.mp3"
+     "audio": "audio/lore/book1-ch06.mp3",
+     "prompts": [
+      {
+       "title": "The Big Race",
+       "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Ivo: about twelve, short brown hair, a loose green jumper, a copper handle in one hand, a small oil can in the other. Oda: a grey-haired grandmother in a blue shawl and a big apron with a pocket. Nell: a girl with two plaits and a yellow raincoat, usually carrying a little bell. The little spearman: thumb-sized, a tin helmet, a pointy spear, very serious face. Rust Horde soldiers: rust-red coats, odd hats with bells, scarves torn at the ends, boots that are slightly too big. Captains: each has one clear feature. Rust Pike Lord: a very long pike and a huge counting frown. Whistle Thief: a feathered hat and a cheeky whistle. Baron Brassback: a stack of shiny shields on his back. Fogblade: a grey hooded cloak that fades at the edges. Captain Clatter: a jolly grin and clanking horseshoes. The Walking Wall: a stone wall with a face and a snore-bubble. Ash Wizard: a sooty robe and a tall smoky hat. Rust King: a crown of old gears and a sleepy face. Horses with bright horseshoes gallop across a wide green plain. A jolly captain with a feathered helmet falls over in the grass, laughing. Village children race past with rosette ribbons."
+      }
+     ]
     },
     {
      "n": 7,
@@ -286,7 +323,13 @@ window.FGW_LORE = {
       "The pass was open. The goats came down from the rocks in a long, happy line, and walked past the wall without a single worry, and the village children cheered from the bottom, and somewhere over the mountains a grumpy voice said, \"Oh, that's a *nice* pillow,\" and it was not sure who had said it.",
       "But at the top of the pass, a thin trail of black smoke was rising into the sky, and it was drifting towards the Tower of Stars."
      ],
-     "audio": "audio/lore/book1-ch07.mp3"
+     "audio": "audio/lore/book1-ch07.mp3",
+     "prompts": [
+      {
+       "title": "The Sleepy Wall",
+       "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Ivo: about twelve, short brown hair, a loose green jumper, a copper handle in one hand, a small oil can in the other. Oda: a grey-haired grandmother in a blue shawl and a big apron with a pocket. Nell: a girl with two plaits and a yellow raincoat, usually carrying a little bell. The little spearman: thumb-sized, a tin helmet, a pointy spear, very serious face. Rust Horde soldiers: rust-red coats, odd hats with bells, scarves torn at the ends, boots that are slightly too big. Captains: each has one clear feature. Rust Pike Lord: a very long pike and a huge counting frown. Whistle Thief: a feathered hat and a cheeky whistle. Baron Brassback: a stack of shiny shields on his back. Fogblade: a grey hooded cloak that fades at the edges. Captain Clatter: a jolly grin and clanking horseshoes. The Walking Wall: a stone wall with a face and a snore-bubble. Ash Wizard: a sooty robe and a tall smoky hat. Rust King: a crown of old gears and a sleepy face. A giant stone wall with a sleepy face across a mountain pass, a tiny snore-bubble floating above it. Two children pull a cart with a soft hay bed. Curious goats peek over the rocks."
+      }
+     ]
     },
     {
      "n": 8,
@@ -320,7 +363,13 @@ window.FGW_LORE = {
       "\"It's a rule,\" said Ivo. \"And we're going to start keeping it right now.\"",
       "Outside, a thick grey cloud rolled over the top of the hill and blotted out the morning. Somewhere in its middle, a tall voice began to laugh a long, cross, smoky laugh."
      ],
-     "audio": "audio/lore/book1-ch08.mp3"
+     "audio": "audio/lore/book1-ch08.mp3",
+     "prompts": [
+      {
+       "title": "Oda's Notebook",
+       "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Ivo: about twelve, short brown hair, a loose green jumper, a copper handle in one hand, a small oil can in the other. Oda: a grey-haired grandmother in a blue shawl and a big apron with a pocket. Nell: a girl with two plaits and a yellow raincoat, usually carrying a little bell. The little spearman: thumb-sized, a tin helmet, a pointy spear, very serious face. Rust Horde soldiers: rust-red coats, odd hats with bells, scarves torn at the ends, boots that are slightly too big. Captains: each has one clear feature. Rust Pike Lord: a very long pike and a huge counting frown. Whistle Thief: a feathered hat and a cheeky whistle. Baron Brassback: a stack of shiny shields on his back. Fogblade: a grey hooded cloak that fades at the edges. Captain Clatter: a jolly grin and clanking horseshoes. The Walking Wall: a stone wall with a face and a snore-bubble. Ash Wizard: a sooty robe and a tall smoky hat. Rust King: a crown of old gears and a sleepy face. A grey-haired grandmother in a blue shawl sits in a cosy chair in a small cupboard under a huge wheel, an open old notebook on her knee. A boy kneels beside her, listening. One lantern lights their faces."
+      }
+     ]
     },
     {
      "n": 9,
@@ -357,7 +406,13 @@ window.FGW_LORE = {
       "Down in the meadow, Oda took a deep breath and smiled, and the bell on the bridge began to ring, very softly, because Nell was not there to ring it, and somebody had to. It was Tomas, and he rang it badly, and everybody cheered anyway.",
       "Far away, past the mountains and the old, silent road, a very tired, very old voice was saying, \"I should like to sleep now, please.\""
      ],
-     "audio": "audio/lore/book1-ch09.mp3"
+     "audio": "audio/lore/book1-ch09.mp3",
+     "prompts": [
+      {
+       "title": "The Grumpy Wizard and the Stars",
+       "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Ivo: about twelve, short brown hair, a loose green jumper, a copper handle in one hand, a small oil can in the other. Oda: a grey-haired grandmother in a blue shawl and a big apron with a pocket. Nell: a girl with two plaits and a yellow raincoat, usually carrying a little bell. The little spearman: thumb-sized, a tin helmet, a pointy spear, very serious face. Rust Horde soldiers: rust-red coats, odd hats with bells, scarves torn at the ends, boots that are slightly too big. Captains: each has one clear feature. Rust Pike Lord: a very long pike and a huge counting frown. Whistle Thief: a feathered hat and a cheeky whistle. Baron Brassback: a stack of shiny shields on his back. Fogblade: a grey hooded cloak that fades at the edges. Captain Clatter: a jolly grin and clanking horseshoes. The Walking Wall: a stone wall with a face and a snore-bubble. Ash Wizard: a sooty robe and a tall smoky hat. Rust King: a crown of old gears and a sleepy face. Two children climb a spiral stone tower stair, one holding a glowing lantern. At the top, a tall smoky wizard in a sooty robe looks up as the sky clears and stars shine back in."
+      }
+     ]
     },
     {
      "n": 10,
@@ -397,13 +452,20 @@ window.FGW_LORE = {
       "In the morning, the village wound the Keeping Wheel together. Oda did it on her good days, and Ivo on the others, and Nell held the handle while Tin counted the turns out loud, very seriously, all the way to one hundred and forty-one.",
       "And every morning after that, somebody in Cogsworth Meadow said the old rule, just before they began: \"Be good to the gears, and they will be good to you.\" And then, because Ivo had added a new line to it, they said the rest. \"And be good to each other, too.\""
      ],
-     "audio": "audio/lore/book1-ch10.mp3"
+     "audio": "audio/lore/book1-ch10.mp3",
+     "prompts": [
+      {
+       "title": "The Rust Throne",
+       "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Ivo: about twelve, short brown hair, a loose green jumper, a copper handle in one hand, a small oil can in the other. Oda: a grey-haired grandmother in a blue shawl and a big apron with a pocket. Nell: a girl with two plaits and a yellow raincoat, usually carrying a little bell. The little spearman: thumb-sized, a tin helmet, a pointy spear, very serious face. Rust Horde soldiers: rust-red coats, odd hats with bells, scarves torn at the ends, boots that are slightly too big. Captains: each has one clear feature. Rust Pike Lord: a very long pike and a huge counting frown. Whistle Thief: a feathered hat and a cheeky whistle. Baron Brassback: a stack of shiny shields on his back. Fogblade: a grey hooded cloak that fades at the edges. Captain Clatter: a jolly grin and clanking horseshoes. The Walking Wall: a stone wall with a face and a snore-bubble. Ash Wizard: a sooty robe and a tall smoky hat. Rust King: a crown of old gears and a sleepy face. An old king with a crown of gears sits on a throne of big brass cogs, yawning. A boy sits beside him, both of them holding the handle of a huge wheel. A little spearman stands guard. A warm glowing heart behind them."
+      }
+     ]
     }
    ]
   },
   {
    "no": 2,
    "title": "The Long Road",
+   "version": 1,
    "chapters": [
     {
      "n": 1,
@@ -453,7 +515,13 @@ window.FGW_LORE = {
       "Far ahead of them, at the first stop, a lantern hung on a wooden post by the marsh. Juno was standing beside it, with her\nlamp in one hand and her notebook in the other, and she was watching the lantern very carefully.",
       "Nobody on the wagon knew yet that it was about to go out."
      ],
-     "audio": "audio/lore/book2-ch01.mp3"
+     "audio": "audio/lore/book2-ch01.mp3",
+     "prompts": [
+      {
+       "title": "The Wagon Leaves the Valley",
+       "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Mara Quill: a bookkeeper with a long dark plait, round glasses on a string, a ledger tucked under one arm. Juno Reyes: a rune-reader with a lantern on a stick and a long green scarf. Dov Halloran: a stocky miller with flour on his sleeves and a bunch of keys on a belt. Hesper Vale: the oldest woman in the village, white hair in a bun, a shawl, and a big iron key on a cord. Sela Brand: the smith, strong arms, a leather apron, and a hammer over one shoulder. Pim: eleven, a short cap, a big ledger held close, and an inky thumb. Tam Greer: a young driver with a wide-brimmed hat and a long whip he never uses. Wend Tarrow: captain of the archers, a long bow, and a braid with a red ribbon. The Whistle Thief (from book 1): a feathered hat and a cheeky whistle. Brother Anselm: an old bell keeper with a long grey beard and a small brass bell in his hands. The Marsh Witch: a lonely figure in a patched cloak, with a lantern on a long pole. The Lord of the Pines: a cranky old lord with a crown of pine branches and a sad frown. The Bronze Warden: a strict, tall woman in bronze armour with a clipboard of shields. The Battlemage King: a showy wizard with a tall purple hat and sparks in his hands. Dawn over a green valley. A bookkeeper with a long dark plait sits on the back of a wagon counting sacks of flour, one finger at a time. A young driver holds the reins, a little nervous. A miller waves from a gate. Rising sun, long shadows."
+      }
+     ]
     },
     {
      "n": 2,
@@ -509,7 +577,13 @@ window.FGW_LORE = {
       "\"There,\" whispered Juno. \"Now you believe me.\"",
       "Mara did. She wrote it down."
      ],
-     "audio": "audio/lore/book2-ch02.mp3"
+     "audio": "audio/lore/book2-ch02.mp3",
+     "prompts": [
+      {
+       "title": "The Lantern at the First Stop",
+       "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Mara Quill: a bookkeeper with a long dark plait, round glasses on a string, a ledger tucked under one arm. Juno Reyes: a rune-reader with a lantern on a stick and a long green scarf. Dov Halloran: a stocky miller with flour on his sleeves and a bunch of keys on a belt. Hesper Vale: the oldest woman in the village, white hair in a bun, a shawl, and a big iron key on a cord. Sela Brand: the smith, strong arms, a leather apron, and a hammer over one shoulder. Pim: eleven, a short cap, a big ledger held close, and an inky thumb. Tam Greer: a young driver with a wide-brimmed hat and a long whip he never uses. Wend Tarrow: captain of the archers, a long bow, and a braid with a red ribbon. The Whistle Thief (from book 1): a feathered hat and a cheeky whistle. Brother Anselm: an old bell keeper with a long grey beard and a small brass bell in his hands. The Marsh Witch: a lonely figure in a patched cloak, with a lantern on a long pole. The Lord of the Pines: a cranky old lord with a crown of pine branches and a sad frown. The Bronze Warden: a strict, tall woman in bronze armour with a clipboard of shields. The Battlemage King: a showy wizard with a tall purple hat and sparks in his hands. A wagon sunk in thick mud with one broken wheel. A young driver scratches his head. A rune-reader with a long green scarf holds up a lantern whose flame has gone out. Tall reeds around them, a grey sky, a bookkeeper checking a ledger."
+      }
+     ]
     },
     {
      "n": 3,
@@ -560,7 +634,13 @@ window.FGW_LORE = {
       "\"Somebody else is lighting them,\" whispered Juno.",
       "Mara wrote it down, and then she wrote one more line under it, very small. *Someone is listening.*"
      ],
-     "audio": "audio/lore/book2-ch03.mp3"
+     "audio": "audio/lore/book2-ch03.mp3",
+     "prompts": [
+      {
+       "title": "The Marsh Witch",
+       "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Mara Quill: a bookkeeper with a long dark plait, round glasses on a string, a ledger tucked under one arm. Juno Reyes: a rune-reader with a lantern on a stick and a long green scarf. Dov Halloran: a stocky miller with flour on his sleeves and a bunch of keys on a belt. Hesper Vale: the oldest woman in the village, white hair in a bun, a shawl, and a big iron key on a cord. Sela Brand: the smith, strong arms, a leather apron, and a hammer over one shoulder. Pim: eleven, a short cap, a big ledger held close, and an inky thumb. Tam Greer: a young driver with a wide-brimmed hat and a long whip he never uses. Wend Tarrow: captain of the archers, a long bow, and a braid with a red ribbon. The Whistle Thief (from book 1): a feathered hat and a cheeky whistle. Brother Anselm: an old bell keeper with a long grey beard and a small brass bell in his hands. The Marsh Witch: a lonely figure in a patched cloak, with a lantern on a long pole. The Lord of the Pines: a cranky old lord with a crown of pine branches and a sad frown. The Bronze Warden: a strict, tall woman in bronze armour with a clipboard of shields. The Battlemage King: a showy wizard with a tall purple hat and sparks in his hands. Two girls wade into a misty marsh, tall reeds around them. On a stilt hut above the still black water, a lonely figure in a patched cloak holds a lantern on a long pole. Soft mist, glowing lamps."
+      }
+     ]
     },
     {
      "n": 4,
@@ -611,7 +691,13 @@ window.FGW_LORE = {
       "\"I do not know yet,\" said Mara, and she meant it. \"But the grain was meant to be shared. Hesper knew that the whole time.\"",
       "Far down the hill, a small light went on by the well, as if someone was saying thank you."
      ],
-     "audio": "audio/lore/book2-ch04.mp3"
+     "audio": "audio/lore/book2-ch04.mp3",
+     "prompts": [
+      {
+       "title": "The Granary on Wheels",
+       "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Mara Quill: a bookkeeper with a long dark plait, round glasses on a string, a ledger tucked under one arm. Juno Reyes: a rune-reader with a lantern on a stick and a long green scarf. Dov Halloran: a stocky miller with flour on his sleeves and a bunch of keys on a belt. Hesper Vale: the oldest woman in the village, white hair in a bun, a shawl, and a big iron key on a cord. Sela Brand: the smith, strong arms, a leather apron, and a hammer over one shoulder. Pim: eleven, a short cap, a big ledger held close, and an inky thumb. Tam Greer: a young driver with a wide-brimmed hat and a long whip he never uses. Wend Tarrow: captain of the archers, a long bow, and a braid with a red ribbon. The Whistle Thief (from book 1): a feathered hat and a cheeky whistle. Brother Anselm: an old bell keeper with a long grey beard and a small brass bell in his hands. The Marsh Witch: a lonely figure in a patched cloak, with a lantern on a long pole. The Lord of the Pines: a cranky old lord with a crown of pine branches and a sad frown. The Bronze Warden: a strict, tall woman in bronze armour with a clipboard of shields. The Battlemage King: a showy wizard with a tall purple hat and sparks in his hands. An old woman with white hair in a bun presses a big iron key into a bookkeeper's hand. Behind them, a great wooden granary on wheels with its doors open and sacks stacked high. A miller smiles as villagers step up with baskets."
+      }
+     ]
     },
     {
      "n": 5,
@@ -664,7 +750,13 @@ window.FGW_LORE = {
       "\"Pim,\" she said, \"I think you have just done the first honest count of this whole trip.\"",
       "Pim went red, and then went very quiet, and then, for the first time all journey, they did not look away."
      ],
-     "audio": "audio/lore/book2-ch05.mp3"
+     "audio": "audio/lore/book2-ch05.mp3",
+     "prompts": [
+      {
+       "title": "The Forge at Night",
+       "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Mara Quill: a bookkeeper with a long dark plait, round glasses on a string, a ledger tucked under one arm. Juno Reyes: a rune-reader with a lantern on a stick and a long green scarf. Dov Halloran: a stocky miller with flour on his sleeves and a bunch of keys on a belt. Hesper Vale: the oldest woman in the village, white hair in a bun, a shawl, and a big iron key on a cord. Sela Brand: the smith, strong arms, a leather apron, and a hammer over one shoulder. Pim: eleven, a short cap, a big ledger held close, and an inky thumb. Tam Greer: a young driver with a wide-brimmed hat and a long whip he never uses. Wend Tarrow: captain of the archers, a long bow, and a braid with a red ribbon. The Whistle Thief (from book 1): a feathered hat and a cheeky whistle. Brother Anselm: an old bell keeper with a long grey beard and a small brass bell in his hands. The Marsh Witch: a lonely figure in a patched cloak, with a lantern on a long pole. The Lord of the Pines: a cranky old lord with a crown of pine branches and a sad frown. The Bronze Warden: a strict, tall woman in bronze armour with a clipboard of shields. The Battlemage King: a showy wizard with a tall purple hat and sparks in his hands. A strong smith in a leather apron stands at a glowing forge at night, a hammer raised, sparks flying in an arc. An eleven-year-old apprentice with a short cap holds a big ledger and watches. A dark river behind them, lit by the fire."
+      }
+     ]
     },
     {
      "n": 6,
@@ -723,7 +815,13 @@ window.FGW_LORE = {
       "Then, beneath it, a small, bright line she did not understand yet, but was sure she would.",
       "*Friend: whistling.*"
      ],
-     "audio": "audio/lore/book2-ch06.mp3"
+     "audio": "audio/lore/book2-ch06.mp3",
+     "prompts": [
+      {
+       "title": "The Lord of the Pines",
+       "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Mara Quill: a bookkeeper with a long dark plait, round glasses on a string, a ledger tucked under one arm. Juno Reyes: a rune-reader with a lantern on a stick and a long green scarf. Dov Halloran: a stocky miller with flour on his sleeves and a bunch of keys on a belt. Hesper Vale: the oldest woman in the village, white hair in a bun, a shawl, and a big iron key on a cord. Sela Brand: the smith, strong arms, a leather apron, and a hammer over one shoulder. Pim: eleven, a short cap, a big ledger held close, and an inky thumb. Tam Greer: a young driver with a wide-brimmed hat and a long whip he never uses. Wend Tarrow: captain of the archers, a long bow, and a braid with a red ribbon. The Whistle Thief (from book 1): a feathered hat and a cheeky whistle. Brother Anselm: an old bell keeper with a long grey beard and a small brass bell in his hands. The Marsh Witch: a lonely figure in a patched cloak, with a lantern on a long pole. The Lord of the Pines: a cranky old lord with a crown of pine branches and a sad frown. The Bronze Warden: a strict, tall woman in bronze armour with a clipboard of shields. The Battlemage King: a showy wizard with a tall purple hat and sparks in his hands. Tall dark pine trees lean over a road like a roof of needles. A tall archer with a red ribbon in her braid stands ready with a bow. A cranky old lord with a crown of pine branches stands in the path, and little stones bounce off the trees."
+      }
+     ]
     },
     {
      "n": 7,
@@ -780,7 +878,13 @@ window.FGW_LORE = {
       "Mara wrote in the ledger, beside the bell's line. *Tune: shared. Harmony: more than one.*",
       "Then, under it, very small, she added: *Old friends: heard.*"
      ],
-     "audio": "audio/lore/book2-ch07.mp3"
+     "audio": "audio/lore/book2-ch07.mp3",
+     "prompts": [
+      {
+       "title": "The Bell at the Crossing",
+       "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Mara Quill: a bookkeeper with a long dark plait, round glasses on a string, a ledger tucked under one arm. Juno Reyes: a rune-reader with a lantern on a stick and a long green scarf. Dov Halloran: a stocky miller with flour on his sleeves and a bunch of keys on a belt. Hesper Vale: the oldest woman in the village, white hair in a bun, a shawl, and a big iron key on a cord. Sela Brand: the smith, strong arms, a leather apron, and a hammer over one shoulder. Pim: eleven, a short cap, a big ledger held close, and an inky thumb. Tam Greer: a young driver with a wide-brimmed hat and a long whip he never uses. Wend Tarrow: captain of the archers, a long bow, and a braid with a red ribbon. The Whistle Thief (from book 1): a feathered hat and a cheeky whistle. Brother Anselm: an old bell keeper with a long grey beard and a small brass bell in his hands. The Marsh Witch: a lonely figure in a patched cloak, with a lantern on a long pole. The Lord of the Pines: a cranky old lord with a crown of pine branches and a sad frown. The Bronze Warden: a strict, tall woman in bronze armour with a clipboard of shields. The Battlemage King: a showy wizard with a tall purple hat and sparks in his hands. At dusk, an old stone bridge crosses a wide brown river. An old bell keeper with a long grey beard rings a small brass bell in a stone tower. Children below sing, hands cupped to their mouths. A feathered thief stands near with a smile."
+      }
+     ]
     },
     {
      "n": 8,
@@ -826,7 +930,13 @@ window.FGW_LORE = {
       "\"What's the bird for?\" asked Tam.",
       "\"Birds are for coming home,\" said Mara. \"And the bird on that shield came home to the Works today. So it is kept by two\npeople now.\""
      ],
-     "audio": "audio/lore/book2-ch08.mp3"
+     "audio": "audio/lore/book2-ch08.mp3",
+     "prompts": [
+      {
+       "title": "The Bronze Warden Counts",
+       "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Mara Quill: a bookkeeper with a long dark plait, round glasses on a string, a ledger tucked under one arm. Juno Reyes: a rune-reader with a lantern on a stick and a long green scarf. Dov Halloran: a stocky miller with flour on his sleeves and a bunch of keys on a belt. Hesper Vale: the oldest woman in the village, white hair in a bun, a shawl, and a big iron key on a cord. Sela Brand: the smith, strong arms, a leather apron, and a hammer over one shoulder. Pim: eleven, a short cap, a big ledger held close, and an inky thumb. Tam Greer: a young driver with a wide-brimmed hat and a long whip he never uses. Wend Tarrow: captain of the archers, a long bow, and a braid with a red ribbon. The Whistle Thief (from book 1): a feathered hat and a cheeky whistle. Brother Anselm: an old bell keeper with a long grey beard and a small brass bell in his hands. The Marsh Witch: a lonely figure in a patched cloak, with a lantern on a long pole. The Lord of the Pines: a cranky old lord with a crown of pine branches and a sad frown. The Bronze Warden: a strict, tall woman in bronze armour with a clipboard of shields. The Battlemage King: a showy wizard with a tall purple hat and sparks in his hands. A round hall covered floor to roof in shields, big and small, with painted birds and plain iron rims. A strict, tall warden in bronze armour counts them on a clipboard. A small child peeks through the door."
+      }
+     ]
     },
     {
      "n": 9,
@@ -877,7 +987,13 @@ window.FGW_LORE = {
       "In the morning, Pim had written a new line at the bottom of the page, in their own careful hand.",
       "*Sleep: Mara. Good.*"
      ],
-     "audio": "audio/lore/book2-ch09.mp3"
+     "audio": "audio/lore/book2-ch09.mp3",
+     "prompts": [
+      {
+       "title": "The Keeper's Choice",
+       "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Mara Quill: a bookkeeper with a long dark plait, round glasses on a string, a ledger tucked under one arm. Juno Reyes: a rune-reader with a lantern on a stick and a long green scarf. Dov Halloran: a stocky miller with flour on his sleeves and a bunch of keys on a belt. Hesper Vale: the oldest woman in the village, white hair in a bun, a shawl, and a big iron key on a cord. Sela Brand: the smith, strong arms, a leather apron, and a hammer over one shoulder. Pim: eleven, a short cap, a big ledger held close, and an inky thumb. Tam Greer: a young driver with a wide-brimmed hat and a long whip he never uses. Wend Tarrow: captain of the archers, a long bow, and a braid with a red ribbon. The Whistle Thief (from book 1): a feathered hat and a cheeky whistle. Brother Anselm: an old bell keeper with a long grey beard and a small brass bell in his hands. The Marsh Witch: a lonely figure in a patched cloak, with a lantern on a long pole. The Lord of the Pines: a cranky old lord with a crown of pine branches and a sad frown. The Bronze Warden: a strict, tall woman in bronze armour with a clipboard of shields. The Battlemage King: a showy wizard with a tall purple hat and sparks in his hands. A bookkeeper with a long dark plait holds out a big ledger, and an eleven-year-old with a short cap reaches up to take it. An old woman's iron key hangs on a cord between them. A warm sunlit room with the village resting behind them."
+      }
+     ]
     },
     {
      "n": 10,
@@ -930,7 +1046,13 @@ window.FGW_LORE = {
       "And underneath it, Mara's small question mark, which had been waiting since the valley, was answered at last with one word,\nwritten in the smallest and happiest letters of all.",
       "*Home.*"
      ],
-     "audio": "audio/lore/book2-ch10.mp3"
+     "audio": "audio/lore/book2-ch10.mp3",
+     "prompts": [
+      {
+       "title": "Home at the Battlemage Keep",
+       "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Mara Quill: a bookkeeper with a long dark plait, round glasses on a string, a ledger tucked under one arm. Juno Reyes: a rune-reader with a lantern on a stick and a long green scarf. Dov Halloran: a stocky miller with flour on his sleeves and a bunch of keys on a belt. Hesper Vale: the oldest woman in the village, white hair in a bun, a shawl, and a big iron key on a cord. Sela Brand: the smith, strong arms, a leather apron, and a hammer over one shoulder. Pim: eleven, a short cap, a big ledger held close, and an inky thumb. Tam Greer: a young driver with a wide-brimmed hat and a long whip he never uses. Wend Tarrow: captain of the archers, a long bow, and a braid with a red ribbon. The Whistle Thief (from book 1): a feathered hat and a cheeky whistle. Brother Anselm: an old bell keeper with a long grey beard and a small brass bell in his hands. The Marsh Witch: a lonely figure in a patched cloak, with a lantern on a long pole. The Lord of the Pines: a cranky old lord with a crown of pine branches and a sad frown. The Bronze Warden: a strict, tall woman in bronze armour with a clipboard of shields. The Battlemage King: a showy wizard with a tall purple hat and sparks in his hands. The whole village walks up a green hill to a tall stone keep with pointed towers and a great door. A showy wizard in a tall purple hat waves with sparks in his hands. A bookkeeper and an apprentice walk at the front, side by side, sharing a ledger."
+      }
+     ]
     }
    ]
   }

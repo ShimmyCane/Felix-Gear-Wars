@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build js/lore_data.js for lore.html from the chapter drafts (draft 3) and the narration in audio/lore/.
+"""Build js/lore_data.js for lore.html from the published chapters (published/current) and the narration in audio/lore/.
 
 Run after tools/make_lore_voice.py: python3 tools/make_lore.py
 """
@@ -14,7 +14,7 @@ CHAPTERS = 10
 
 
 def read_chapter(folder, n):
-    path = os.path.join(ROOT, 'lore', 'books', folder, 'drafts', 'chapter-%02d-draft-3.md' % n)
+    path = os.path.join(ROOT, 'lore', 'books', folder, 'published', 'current', 'chapter-%02d.md' % n)
     lines = open(path, encoding='utf-8').read().split('\n')
     title = re.sub(r'^#\s*Chapter \d+:\s*', '', lines[0]).strip()
     paras = []
@@ -25,16 +25,40 @@ def read_chapter(folder, n):
     return title, paras
 
 
+def read_prompts(folder):
+    """Image prompts per chapter from lore/books/<folder>/illustrations.md.
+    [style guide] and [character sheet: ...] are replaced by the full text, so each prompt can be pasted as it is."""
+    path = os.path.join(ROOT, 'lore', 'books', folder, 'illustrations.md')
+    if not os.path.exists(path):
+        return {}
+    text = open(path, encoding='utf-8').read()
+    style = re.search(r'## Style guide[^\n]*\n(.*?)\n\n', text, re.S)
+    sheet = re.search(r'## Character sheet[^\n]*\n(.*?)\n\n', text, re.S)
+    style_text = ' '.join(style.group(1).split()) if style else ''
+    sheet_text = ' '.join(l.strip()[2:] if l.strip().startswith('- ') else l.strip() for l in sheet.group(1).split('\n') if l.strip()) if sheet else ''
+    sheet_text = sheet_text.replace('**', '')
+    out = {}
+    for m in re.finditer(r'^## (\d+)\. (.+?)\n+(.*?)\*\*Prompt:\*\*\s*(.+?)(?=\n\s*\n|\Z)', text, re.S | re.M):
+        n, title, _, prompt = int(m.group(1)), m.group(2).strip(), m.group(3), ' '.join(m.group(4).split())
+        prompt = re.sub(r'\[style guide\]\s*', style_text + ' ', prompt)
+        prompt = re.sub(r'\[character sheet:[^\]]*\]\s*', 'Characters (keep the same looks): ' + sheet_text + ' ', prompt)
+        out.setdefault(n, []).append({'title': title, 'text': prompt.strip()})
+    return out
+
+
 def main():
     books = []
     for b in BOOKS:
         chapters = []
+        prompts = read_prompts(b['folder'])
         for n in range(1, CHAPTERS + 1):
             title, paras = read_chapter(b['folder'], n)
             audio = 'audio/lore/%s-ch%02d.mp3' % (b['id'], n)
             has_audio = os.path.exists(os.path.join(ROOT, audio))
-            chapters.append({'n': n, 'title': title, 'paragraphs': paras, 'audio': audio if has_audio else None})
-        books.append({'no': b['no'], 'title': b['title'], 'chapters': chapters})
+            chapters.append({'n': n, 'title': title, 'paragraphs': paras, 'audio': audio if has_audio else None, 'prompts': prompts.get(n, [])})
+        vfile = os.path.join(ROOT, 'lore', 'books', b['folder'], 'published', 'current', 'VERSION')
+        version = int(open(vfile).read().strip()) if os.path.exists(vfile) else 0
+        books.append({'no': b['no'], 'title': b['title'], 'version': version, 'chapters': chapters})
     data = {'books': books}
     body = '// Made by tools/make_lore.py from the chapter drafts. Do not edit by hand.\nwindow.FGW_LORE = %s;\n' % json.dumps(data, ensure_ascii=False, indent=1)
     with open(os.path.join(ROOT, 'js', 'lore_data.js'), 'w', encoding='utf-8') as f:

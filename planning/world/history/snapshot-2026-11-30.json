@@ -1,0 +1,825 @@
+{
+ "_about": "The living world bible for the Gate War (book 3) and its links to books 1 and 2. Each entry is a thing that can change. tools/world_health.py checks that the world is covered and that it plays out over time. Keep ids stable; rename the text, not the id.",
+ "version": 1,
+ "regions": [
+  {
+   "id": "valley",
+   "name": "The Valley (home)",
+   "resources": [
+    "food",
+    "wood"
+   ],
+   "creatures": [
+    "goats"
+   ]
+  },
+  {
+   "id": "plain",
+   "name": "Plain of Ash",
+   "resources": [
+    "food"
+   ],
+   "creatures": []
+  },
+  {
+   "id": "reeds",
+   "name": "The Reed Sea",
+   "resources": [
+    "wood"
+   ],
+   "creatures": []
+  },
+  {
+   "id": "marsh",
+   "name": "Ash Marsh",
+   "resources": [
+    "runes"
+   ],
+   "creatures": [
+    "marsh_frogs"
+   ]
+  },
+  {
+   "id": "pines",
+   "name": "The Pines",
+   "resources": [
+    "wood"
+   ],
+   "creatures": [
+    "pine_owls"
+   ]
+  },
+  {
+   "id": "hills",
+   "name": "Brass Hills",
+   "resources": [
+    "ore"
+   ],
+   "creatures": [
+    "goats"
+   ]
+  },
+  {
+   "id": "farms",
+   "name": "Golden Farms",
+   "resources": [
+    "food"
+   ],
+   "creatures": []
+  },
+  {
+   "id": "bell",
+   "name": "The Silent Bell",
+   "resources": [
+    "gold"
+   ],
+   "creatures": []
+  },
+  {
+   "id": "keep",
+   "name": "Battlemage Keep",
+   "resources": [
+    "runes"
+   ],
+   "creatures": []
+  },
+  {
+   "id": "bronze",
+   "name": "Bronze Hall",
+   "resources": [
+    "ore"
+   ],
+   "creatures": []
+  },
+  {
+   "id": "throne",
+   "name": "The Rust Throne",
+   "resources": [
+    "gold"
+   ],
+   "creatures": []
+  },
+  {
+   "id": "coast",
+   "name": "Fog Coast",
+   "resources": [],
+   "creatures": [
+    "fog_gulls"
+   ]
+  }
+ ],
+ "factions": [
+  {
+   "id": "works",
+   "name": "The Works (our village)",
+   "kind": "home",
+   "motivation": "keep the people fed and the Heart turning",
+   "viewpoints": [
+    "tobin",
+    "dunya",
+    "wend",
+    "pell",
+    "mara",
+    "ivo"
+   ],
+   "regions": [
+    "valley"
+   ],
+   "aliases": [
+    "Works"
+   ]
+  },
+  {
+   "id": "ash_road",
+   "name": "Ash Road (Tobin)",
+   "kind": "army",
+   "motivation": "take the plain and hold the high road",
+   "viewpoints": [
+    "tobin"
+   ],
+   "regions": [
+    "plain",
+    "farms"
+   ],
+   "aliases": [
+    "Ash Road"
+   ]
+  },
+  {
+   "id": "reed_road",
+   "name": "Reed Road (Dunya)",
+   "kind": "army",
+   "motivation": "cross the reeds on planks and keep the causeway open",
+   "viewpoints": [
+    "dunya"
+   ],
+   "regions": [
+    "reeds"
+   ],
+   "aliases": [
+    "Reed Road"
+   ]
+  },
+  {
+   "id": "hill_road",
+   "name": "Hill Road (Wend)",
+   "kind": "army",
+   "motivation": "take the pines portal and the Brass Hills",
+   "viewpoints": [
+    "wend"
+   ],
+   "regions": [
+    "pines",
+    "hills"
+   ],
+   "aliases": [
+    "Hill Road"
+   ]
+  },
+  {
+   "id": "refugees",
+   "name": "Refugees from the Pines",
+   "kind": "people",
+   "motivation": "find food and a safe home",
+   "viewpoints": [
+    "sefa"
+   ],
+   "regions": [
+    "valley"
+   ],
+   "aliases": [
+    "Refugees"
+   ]
+  },
+  {
+   "id": "three_lane",
+   "name": "The Three-Lane Captain",
+   "kind": "horde",
+   "motivation": "be the only voice, and attack every road at once",
+   "viewpoints": [],
+   "regions": [
+    "keep"
+   ],
+   "aliases": [
+    "Three-Lane Captain"
+   ]
+  },
+  {
+   "id": "iron_captain",
+   "name": "The Iron Captain",
+   "kind": "horde",
+   "motivation": "make the orders heard, by saying them once",
+   "viewpoints": [],
+   "regions": [
+    "reeds"
+   ],
+   "aliases": [
+    "Iron Captain"
+   ]
+  },
+  {
+   "id": "osk",
+   "name": "Gatekeeper Osk",
+   "kind": "horde",
+   "motivation": "sleep on the spike gate",
+   "viewpoints": [],
+   "regions": [
+    "coast"
+   ],
+   "aliases": [
+    "Gatekeeper Osk",
+    "Osk"
+   ]
+  },
+  {
+   "id": "farm_company",
+   "name": "Golden Farms company (switches sides)",
+   "kind": "horde",
+   "motivation": "be fed, and be treated as people",
+   "viewpoints": [],
+   "regions": [
+    "farms"
+   ],
+   "aliases": [
+    "Golden Farms company",
+    "Horde companies"
+   ]
+  },
+  {
+   "id": "battlemage_king",
+   "name": "The Battlemage King",
+   "kind": "horde",
+   "motivation": "be seen and cheered, and burn the valley so no one can call him a keeper",
+   "viewpoints": [],
+   "regions": [
+    "keep",
+    "marsh"
+   ],
+   "aliases": [
+    "Battlemage King",
+    "Battlemage"
+   ]
+  },
+  {
+   "id": "frostmane",
+   "name": "Frostmane Vell",
+   "kind": "horde",
+   "motivation": "a silent road, and not to be alone",
+   "viewpoints": [],
+   "regions": [
+    "pines",
+    "hills"
+   ],
+   "aliases": [
+    "Frostmane",
+    "Riders chasing"
+   ]
+  },
+  {
+   "id": "teodor",
+   "name": "Gate Captain Teodor",
+   "kind": "horde",
+   "motivation": "guard the throne gate and be bored by it",
+   "viewpoints": [],
+   "regions": [
+    "bronze"
+   ],
+   "aliases": [
+    "Gate Captain Teodor"
+   ]
+  },
+  {
+   "id": "rust_king",
+   "name": "The Rust King",
+   "kind": "crown",
+   "motivation": "rest for the kingdom, and a quiet throne",
+   "viewpoints": [],
+   "regions": [
+    "throne"
+   ],
+   "aliases": [
+    "Rust King"
+   ]
+  },
+  {
+   "id": "horde_main",
+   "name": "The Horde line",
+   "kind": "horde",
+   "motivation": "press forward on every road and be stopped at the gates",
+   "viewpoints": [],
+   "regions": [
+    "plain",
+    "reeds",
+    "bronze"
+   ],
+   "aliases": [
+    "Horde line",
+    "Horde companies",
+    "Horse boats",
+    "Stone Gate (last line)",
+    "Bronze Hall ridge"
+   ]
+  }
+ ],
+ "viewpoints": [
+  {
+   "id": "tobin",
+   "name": "Tobin Ashgrove",
+   "book": 3,
+   "role": "squad leader, Ash Road"
+  },
+  {
+   "id": "dunya",
+   "name": "Dunya Sable",
+   "book": 3,
+   "role": "shieldbearer, Reed Road"
+  },
+  {
+   "id": "wend",
+   "name": "Wend Tarrow",
+   "book": 3,
+   "role": "archers, Hill Road"
+  },
+  {
+   "id": "pell",
+   "name": "Pell",
+   "book": 3,
+   "role": "lane whistle, the newest"
+  },
+  {
+   "id": "sefa",
+   "name": "Sefa Marrow",
+   "book": 3,
+   "role": "healer, knows the old keepers' stories"
+  },
+  {
+   "id": "mara",
+   "name": "Mara Quill",
+   "book": 2,
+   "role": "bookkeeper, counts the people"
+  },
+  {
+   "id": "ivo",
+   "name": "Ivo",
+   "book": 1,
+   "role": "winds the Heart"
+  }
+ ],
+ "creatures": [
+  {
+   "id": "goats",
+   "name": "Hill goats",
+   "habitat": [
+    "valley",
+    "hills"
+   ],
+   "appears_in": [
+    {
+     "book": 1,
+     "chapter": 7
+    }
+   ],
+   "role": "gentle, curious; they peek over rocks"
+  },
+  {
+   "id": "marsh_frogs",
+   "name": "Marsh frogs",
+   "habitat": [
+    "marsh"
+   ],
+   "appears_in": [
+    {
+     "book": 2,
+     "chapter": 3
+    }
+   ],
+   "role": "loud at night; a sign of the marsh"
+  },
+  {
+   "id": "pine_owls",
+   "name": "Pine owls",
+   "habitat": [
+    "pines"
+   ],
+   "appears_in": [
+    {
+     "book": 3,
+     "chapter": 3
+    }
+   ],
+   "role": "warn of riders in the trees"
+  },
+  {
+   "id": "fog_gulls",
+   "name": "Fog gulls",
+   "habitat": [
+    "coast"
+   ],
+   "appears_in": [],
+   "role": "proposed: the coast's only life"
+  },
+  {
+   "id": "walking_wall",
+   "name": "The Walking Wall",
+   "habitat": [
+    "pines"
+   ],
+   "appears_in": [
+    {
+     "book": 1,
+     "chapter": 7
+    }
+   ],
+   "role": "a stone guardian who snores"
+  }
+ ],
+ "motivations": [
+  {
+   "id": "m_tobin_hold",
+   "faction": "ash_road",
+   "text": "hold the high road against the riders",
+   "beats": [
+    {
+     "chapter": 1,
+     "text": "the plain is won by choosing the ground"
+    },
+    {
+     "chapter": 2,
+     "text": "Ash Road pushes through the reeds"
+    },
+    {
+     "chapter": 3,
+     "text": "the fog retreat draws riders into the pines"
+    },
+    {
+     "chapter": 4,
+     "text": "Ash Road regroups after the river fire"
+    }
+   ]
+  },
+  {
+   "id": "m_dunya_causeway",
+   "faction": "reed_road",
+   "text": "keep the causeway open",
+   "beats": [
+    {
+     "chapter": 2,
+     "text": "planks found under the reeds"
+    },
+    {
+     "chapter": 3,
+     "text": "holds the causeway while the others turn"
+    },
+    {
+     "chapter": 5,
+     "text": "holds the wall at the reeds"
+    }
+   ]
+  },
+  {
+   "id": "m_wend_portal",
+   "faction": "hill_road",
+   "text": "take the pines portal",
+   "beats": [
+    {
+     "chapter": 1,
+     "text": "waits in the pines"
+    },
+    {
+     "chapter": 3,
+     "text": "ambush in the pines"
+    },
+    {
+     "chapter": 4,
+     "text": "moves to the pines portal"
+    },
+    {
+     "chapter": 5,
+     "text": "captures the pines portal"
+    }
+   ]
+  },
+  {
+   "id": "m_refugees_home",
+   "faction": "refugees",
+   "text": "find food and a home",
+   "beats": [
+    {
+     "chapter": 3,
+     "text": "refugees from the Pines reach the Works"
+    },
+    {
+     "chapter": 4,
+     "text": "a Horde company joins the refugees"
+    },
+    {
+     "chapter": 6,
+     "text": "farmers return to the Golden Farms"
+    }
+   ]
+  },
+  {
+   "id": "m_three_lane_split",
+   "faction": "three_lane",
+   "text": "split the Horde so no one else is heard",
+   "beats": [
+    {
+     "chapter": 5,
+     "text": "argues with itself at the high road"
+    },
+    {
+     "chapter": 7,
+     "text": "attacks the bell road and the river together"
+    }
+   ]
+  },
+  {
+   "id": "m_iron_orders",
+   "faction": "iron_captain",
+   "text": "be heard, by saying an order once",
+   "beats": [
+    {
+     "chapter": 2,
+     "text": "holds the reeds and repeats the order"
+    },
+    {
+     "chapter": 5,
+     "text": "the wall is held by the rearguard, orders lost"
+    }
+   ]
+  },
+  {
+   "id": "m_farm_switch",
+   "faction": "farm_company",
+   "text": "be fed and treated as people",
+   "beats": [
+    {
+     "chapter": 4,
+     "text": "switches sides and joins the refugees"
+    },
+    {
+     "chapter": 6,
+     "text": "helps restore the farms"
+    }
+   ]
+  },
+  {
+   "id": "m_battlemage_fire",
+   "faction": "battlemage_king",
+   "text": "burn the valley to be called a keeper",
+   "beats": [
+    {
+     "chapter": 6,
+     "text": "smoke over the keep; the scouting party burned"
+    },
+    {
+     "chapter": 7,
+     "text": "raids on the Brass road"
+    }
+   ]
+  },
+  {
+   "id": "m_frostmane_silent",
+   "faction": "frostmane",
+   "text": "a silent road, and to stop being alone",
+   "beats": [
+    {
+     "chapter": 1,
+     "text": "frost on the middle road"
+    },
+    {
+     "chapter": 3,
+     "text": "rides into the fog and is seen"
+    },
+    {
+     "chapter": 8,
+     "text": "meets the Stone Gate"
+    }
+   ]
+  },
+  {
+   "id": "m_rust_rest",
+   "faction": "rust_king",
+   "text": "rest for the kingdom",
+   "beats": [
+    {
+     "chapter": 7,
+     "text": "the throne gate is quiet"
+    },
+    {
+     "chapter": 8,
+     "text": "the Stone Gate breaks the line; the king asks for rest"
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "ev_gate_open",
+   "chapter": 1,
+   "book": 3,
+   "text": "the gate opens and carries six squads a turn",
+   "touches": [
+    "works",
+    "ash_road",
+    "reed_road",
+    "hill_road"
+   ],
+   "causes": []
+  },
+  {
+   "id": "ev_causeway",
+   "chapter": 2,
+   "book": 3,
+   "text": "a causeway of old planks is found under the reeds",
+   "touches": [
+    "reed_road",
+    "reeds"
+   ],
+   "causes": [
+    "ev_gate_open"
+   ]
+  },
+  {
+   "id": "ev_fog_retreat",
+   "chapter": 3,
+   "book": 3,
+   "text": "the fog retreat draws riders into the pines",
+   "touches": [
+    "ash_road",
+    "frostmane",
+    "pines",
+    "horde_main"
+   ],
+   "causes": [
+    "ev_causeway"
+   ]
+  },
+  {
+   "id": "ev_refugees",
+   "chapter": 3,
+   "book": 3,
+   "text": "refugees from the Pines reach the Works",
+   "touches": [
+    "refugees",
+    "works"
+   ],
+   "causes": [
+    "ev_fog_retreat"
+   ]
+  },
+  {
+   "id": "ev_river_fire",
+   "chapter": 4,
+   "book": 3,
+   "text": "the river fire; the boats are lost and the river opens",
+   "touches": [
+    "reed_road",
+    "reeds"
+   ],
+   "causes": [
+    "ev_causeway"
+   ]
+  },
+  {
+   "id": "ev_farm_switch",
+   "chapter": 4,
+   "book": 3,
+   "text": "a Horde company switches sides and joins the refugees",
+   "touches": [
+    "farm_company",
+    "refugees"
+   ],
+   "causes": [
+    "ev_refugees"
+   ]
+  },
+  {
+   "id": "ev_pines_portal",
+   "chapter": 5,
+   "book": 3,
+   "text": "the Pines portal is captured",
+   "touches": [
+    "hill_road",
+    "pines"
+   ],
+   "causes": [
+    "ev_fog_retreat"
+   ]
+  },
+  {
+   "id": "ev_convoy_raid",
+   "chapter": 5,
+   "book": 3,
+   "text": "raid on the valley supply convoy; one wagon lost",
+   "touches": [
+    "battlemage_king",
+    "works"
+   ],
+   "causes": [
+    "ev_river_fire"
+   ]
+  },
+  {
+   "id": "ev_farms_back",
+   "chapter": 6,
+   "book": 3,
+   "text": "the farms along the supply road are restored",
+   "touches": [
+    "farm_company",
+    "refugees",
+    "farms"
+   ],
+   "causes": [
+    "ev_farm_switch"
+   ]
+  },
+  {
+   "id": "ev_hills_found",
+   "chapter": 6,
+   "book": 3,
+   "text": "the Brass Hills portal is found",
+   "touches": [
+    "hill_road",
+    "hills",
+    "frostmane"
+   ],
+   "causes": [
+    "ev_pines_portal"
+   ]
+  },
+  {
+   "id": "ev_night_crossing",
+   "chapter": 7,
+   "book": 3,
+   "text": "night crossing of the river; the shared lantern is set on the hill",
+   "touches": [
+    "ash_road",
+    "three_lane",
+    "plain",
+    "horde_main"
+   ],
+   "causes": [
+    "ev_farms_back"
+   ]
+  },
+  {
+   "id": "ev_courier_lost",
+   "chapter": 7,
+   "book": 3,
+   "text": "a portal courier is lost; the hills portal is delayed a month",
+   "touches": [
+    "hill_road",
+    "hills",
+    "battlemage_king"
+   ],
+   "causes": [
+    "ev_hills_found"
+   ]
+  },
+  {
+   "id": "ev_stone_gate",
+   "chapter": 8,
+   "book": 3,
+   "text": "the three routes meet at the Stone Gate; the Horde line breaks",
+   "touches": [
+    "ash_road",
+    "reed_road",
+    "hill_road",
+    "teodor",
+    "rust_king",
+    "horde_main"
+   ],
+   "causes": [
+    "ev_night_crossing",
+    "ev_courier_lost"
+   ]
+  },
+  {
+   "id": "ev_osk_asleep",
+   "chapter": 4,
+   "book": 3,
+   "text": "Gatekeeper Osk sleeps on the spike gate; the squad makes them laugh and they wake",
+   "touches": [
+    "osk",
+    "ash_road"
+   ],
+   "causes": [
+    "ev_river_fire"
+   ]
+  },
+  {
+   "id": "ev_wall_orders",
+   "chapter": 5,
+   "book": 3,
+   "text": "the Iron Captain repeats an order, it is lost in the noise, and the rearguard holds the wall anyway",
+   "touches": [
+    "iron_captain",
+    "reed_road"
+   ],
+   "causes": [
+    "ev_river_fire"
+   ]
+  }
+ ]
+}

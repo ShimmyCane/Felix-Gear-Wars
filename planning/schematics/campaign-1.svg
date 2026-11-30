@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 610" width="1100" height="610">
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b1a12"/></marker></defs>
+<rect width="1100" height="610" fill="#f4e7c4"/>
+<text x="30" y="42" font-size="22" font-weight="700" fill="#2b1a12">Campaign 1: The Waking Heart</text>
+<text x="30" y="66" font-size="14" fill="#2b1a12" font-style="italic">10 chapters, 3 levels each. Each chapter brings a new fighter.</text>
+<rect x="30" y="100" width="188" height="170" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
+<text x="124" y="124" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 1: The Waking</text>
+<text x="124" y="142" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Heart</text>
+<text x="124" y="164" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Fighter: spearman. Biome:</text>
+<text x="124" y="179" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">meadow. Boss: Rust Pike</text>
+<text x="124" y="194" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Lord.</text>
+<text x="124" y="258" font-size="11" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">3 levels</text>
+<line x1="221" y1="185" x2="239" y2="185" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="242" y="100" width="188" height="170" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
+<text x="336" y="124" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 2: The</text>
+<text x="336" y="142" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Whistling Wood</text>
+<text x="336" y="164" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Fighter: archer. Biome:</text>
+<text x="336" y="179" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">forest. Boss: The Whistle</text>
+<text x="336" y="194" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Thief.</text>
+<text x="336" y="258" font-size="11" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">3 levels</text>
+<line x1="433" y1="185" x2="451" y2="185" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="454" y="100" width="188" height="170" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
+<text x="548" y="124" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 3: Brass and</text>
+<text x="548" y="142" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Shield</text>
+<text x="548" y="164" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Fighter: fighter. Biome:</text>
+<text x="548" y="179" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">hills. Boss: Baron</text>
+<text x="548" y="194" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Brassback. Special:</text>
+<text x="548" y="209" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">lightning.</text>
+<text x="548" y="258" font-size="11" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">3 levels</text>
+<line x1="645" y1="185" x2="663" y2="185" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="666" y="100" width="188" height="170" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
+<text x="760" y="124" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 4: Shadows in</text>
+<text x="760" y="142" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">the Mist</text>
+<text x="760" y="164" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Fighter: assassin. Biome:</text>
+<text x="760" y="179" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">marsh. Boss: Fogblade.</text>
+<text x="760" y="258" font-size="11" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">3 levels</text>
+<line x1="857" y1="185" x2="875" y2="185" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="878" y="100" width="188" height="170" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
+<text x="972" y="124" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 5: The Iron</text>
+<text x="972" y="142" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Gallop</text>
+<text x="972" y="164" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Fighter: knight. Biome:</text>
+<text x="972" y="179" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">plains. Boss: Captain</text>
+<text x="972" y="194" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Clatter. Special:</text>
+<text x="972" y="209" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">shuriken.</text>
+<text x="972" y="258" font-size="11" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">3 levels</text>
+<rect x="30" y="304" width="188" height="170" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="124" y="328" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 6: The</text>
+<text x="124" y="346" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Mountain Wall</text>
+<text x="124" y="368" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Fighter: tank. Biome:</text>
+<text x="124" y="383" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">mountain. Boss: The</text>
+<text x="124" y="398" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Walking Wall.</text>
+<text x="124" y="462" font-size="11" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">3 levels</text>
+<line x1="221" y1="389" x2="239" y2="389" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="242" y="304" width="188" height="170" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="336" y="328" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 7: Tower of</text>
+<text x="336" y="346" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Stars</text>
+<text x="336" y="368" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Fighter: mage. Biome:</text>
+<text x="336" y="383" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">night. Boss: The Ash</text>
+<text x="336" y="398" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Wizard. Special: rocket.</text>
+<text x="336" y="462" font-size="11" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">3 levels</text>
+<line x1="433" y1="389" x2="451" y2="389" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="454" y="304" width="188" height="170" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="548" y="328" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 8: The Rust</text>
+<text x="548" y="346" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Throne</text>
+<text x="548" y="368" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Fighter: catapult. Biome:</text>
+<text x="548" y="383" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">fortress. Boss: The Rust</text>
+<text x="548" y="398" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">King.</text>
+<text x="548" y="462" font-size="11" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">3 levels</text>
+<line x1="645" y1="389" x2="663" y2="389" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="666" y="304" width="188" height="170" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="760" y="328" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 9: The Silent</text>
+<text x="760" y="346" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Bell</text>
+<text x="760" y="368" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Fighter: monk. Biome:</text>
+<text x="760" y="383" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">plains. Boss: Abbot of the</text>
+<text x="760" y="398" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Bell. Teaches: monk and</text>
+<text x="760" y="413" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">knight.</text>
+<text x="760" y="462" font-size="11" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">3 levels</text>
+<line x1="857" y1="389" x2="875" y2="389" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="878" y="304" width="188" height="170" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="972" y="328" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 10: The Bronze</text>
+<text x="972" y="346" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Shield</text>
+<text x="972" y="368" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Fighter: shield. Biome:</text>
+<text x="972" y="383" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">fortress. Boss: The Bronze</text>
+<text x="972" y="398" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Bulwark. Teaches: shield</text>
+<text x="972" y="413" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">and catapult.</text>
+<text x="972" y="462" font-size="11" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">3 levels</text>
+<path d="M 972 270 L 972 287 L 124 287 L 124 304" fill="none" stroke="#2b1a12" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="30" y="500" width="1040" height="80" rx="10" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text x="46" y="522" font-size="14" font-weight="700" text-anchor="start" fill="#2b1a12" opacity="1">Unlock</text>
+<text x="46" y="541" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">Campaign 2 opens when chapter 10, level 3 is beaten.</text>
+<text x="46" y="560" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">The stars on each level (1 to 3) do not change what is unlocked.</text>
+<text x="30" y="594" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-11-30. Source: js/data.js (F.CHAPTERS)</text>
+</svg>
