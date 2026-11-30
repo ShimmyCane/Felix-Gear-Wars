@@ -1,108 +1,71 @@
-# Chapter 1: The Gear Works
+# Chapter 1: The Wagon
 
-Mara Quill counted the bread before the sun was up.
+Mara Quill counted the bread before the sun came up.
 
-She did it every morning, in the bakehouse at the end of the market square, with a lamp on the table and her ledger open beside
-the flour. Twenty-two loaves from the big oven. Thirty from the small one, which was never as good but never failed. Fourteen
-sacks of grain from the mill, and the miller's note saying that the river was low and the wheel would be slow by noon.
+She counted it in the bakehouse, with a lamp on the table and her ledger open next to the flour. Twenty-two loaves from the big oven.
+Thirty from the small one. Fourteen sacks of grain from the mill.
 
-She wrote it all down. Then she counted it again, because a number written once could be wrong.
+She wrote every number down. Then she counted again, to be sure.
 
-"You always do that," said a voice from the doorway.
+"You always do that," said a voice from the door.
 
-Mara did not look up. "Morning, Dov."
+"Good morning, Dov," said Mara, without looking up.
 
-Dov Halloran filled the doorway the way he filled every doorway: slowly and without apology. He was the miller, and he had
-flour in his eyebrows, and he had been awake since before the bakers.
+Dov was the miller. He was big, and he was slow, and he had flour in his eyebrows.
 
-"The wagon's in," he said. "The one from the hills. Brother Anselm says the thing in the straw is still ticking."
+"There is a wagon in the yard," said Dov. "It came from the hills. It has something in it that ticks."
 
 Mara put down her pen.
 
 ---
 
-The wagon stood in the yard with its canvas tied down and four men sitting on the tailboard, drinking tea. Brother Anselm was
-standing beside it with his hand flat on the wood, the way someone might touch a sleeping animal.
+The wagon was in the yard. It had a canvas top, and four tired men were sitting on the back of it, drinking tea.
 
-Under the canvas, in a cradle of straw, was the Great Heart.
+Brother Anselm stood beside the wagon with his hand flat on the wood. He was looking at it the way you might look at a sleeping cat.
 
-Mara had seen it only once before, when she was small, in the old church at the top of the hill. Then it had been still. It had
-looked like a very old machine: a bronze case as big as a barrel, with a face of silver and a crack along one side that someone
-had mended with copper wire.
+Under the canvas, in a nest of straw, was the Great Heart.
 
-Now the Heart was ticking. Mara could feel it through the wagon, a slow beat like a second heart sharing the yard.
+It was round, and bronze, and about as big as a barrel. It had a face made of silver, and a crack on one side with copper wire
+wound round it to keep it shut.
 
 *Tick.*
 
-Every gear in the Works turned a little. She heard it, from the mill and the forge and the barracks on the hill. A hundred small
-sounds joined the one large one, and then settled again into a rhythm.
+Mara felt it through the floor of the yard. It was slow, and deep, like a second heart beating beside her own.
 
-"It wants feeding," said Brother Anselm quietly. "That's what the drovers said on the road. Every time it turns, the gears want
-something to turn into. Bread for the spearmen. Timber for the bows. Ore for the knights. Runes for the mages." He looked at her.
-"And a village to keep it all going."
+Every gear in the Works turned a little, all at once. She heard it in the mill, and in the forge, and up on the barracks hill.
 
-"We're a village," said Mara. "We've always been a village."
+*Tick.*
 
-"We've always been a mill," said Dov, from behind her. "This is different."
+"It needs feeding," said Brother Anselm softly. "The drovers said so on the road. Every time it turns, it wants something to turn into.
+Bread for the spearmen. Wood for the bows. Ore for the knights. Runes for the mages."
 
----
+"And a village to make all of it," said Mara.
 
-The first trouble came on the second day, and it did not come with an army. It came with a man in a green coat.
+"We are a village," said Dov, scratching his head. "We have been a village for a very long time."
 
-His name was Corvin Hale, and he was a travelling merchant. He had a cart full of tin pots, a smile like a well-made hinge, and
-a fair price for everything. He wanted to buy timber from the Works' sawmill. He offered four coins a load, which was more than
-the sawmill had been paid in years.
-
-"Fair," said Dov, scratching his head. "That's fair."
-
-"Fair," said Mara. She did not say it like a compliment.
-
-Corvin laughed. "You're a careful one, Miss Quill."
-
-"I'm a careful bookkeeper. The sawmill will want to sell. The Works will need that timber."
-
-"Then I'll pay for what you can spare." He tipped his hat. Then, as he turned to go, he said something quietly to Anselm, who
-looked up sharply and then down again at the Heart.
-
-Mara saw it. She saw the second paper Corvin had been holding, folded small, and the way the price on it was written: runes, at
-a rate that made her stomach tighten. Corvin had not mentioned runes once in all his talk about timber.
-
-She took out her ledger that evening and wrote it down beside the timber price, in her neat, small hand. Then, below that, she
-wrote a question mark, which she did not usually do.
+"Yes," said Mara. "That is why it is going to be hard."
 
 ---
 
-Pim came to the bakehouse the next morning, which was not normal.
+The next morning, a young woman came up the road from the marsh. She had a lamp in one hand and a bag of reeds in the other.
+Her name was Juno Reyes, and she had come to ask for a bed and some bread.
 
-Pim was eleven and very serious, with ink on their fingers and a tangle of brown hair that was always falling in their eyes. They
-had been the sawmill's apprentice for a year. They had also, Mara had noticed, been reading her ledger when she was not looking.
+"I can see the lanterns in the marsh," said Juno. "The little ones that go on and off. Every night, one of them goes out."
 
-"You count everything," said Pim. "Even the things you already know."
+"Lanterns don't go out by themselves," said Dov.
 
-"That's why the Works has bread."
+"No," said Juno. "Someone is taking them."
 
-"Does it?" Pim looked at the loaves on the table. "There's enough for one season. You wrote that on the first page. Then you
-wrote 'if no one is hungry twice.' What does that mean?"
+Mara looked at Juno's lamp. Then she looked at her ledger, which was open on the table. It had many neat numbers on every page.
+There were no numbers for lanterns.
 
-Mara did not answer straight away. She looked at the ledger, and then at Pim, and then at the lamp, which had burned down low.
+Mara picked up her pen. Next to the bread, she wrote a small question mark.
 
-"It means," she said slowly, "that bread is never enough on its own. It is enough when nobody goes hungry twice. And that's a
-thing you can't count with a pen."
-
-Pim thought about that. Then they nodded, and went back to the sawmill with their hands in their pockets.
-
-Mara sat for a long time after they had gone. Then she opened the ledger, found the place where she had written the question
-mark, and wrote one line underneath it.
-
-*Ask someone who can count what I cannot.*
-
-She did not know yet that it was the most important thing she would write all year.
+It was the first time she had ever written one.
 
 ---
 
 **Director's notes (for the narrator)**
-- `sound`: the Heart's tick under every scene, and the Works' gears answering it in a small chorus.
-- `motivation` (Mara): she is not afraid of hunger. She is afraid of being surprised by it.
-- `acting` (Corvin): warm, a little too smooth; the smile should sound as if it is on a hinge.
-- `thought` (Mara): "a fair price, paid for the wrong thing."
-- `tension`: the question mark. Let the reader sit with it before Pim walks in.
+- Read the Heart's tick slowly and deeply.
+- Mara is careful and a little stern. Dov is friendly and slow.
+- The question mark at the end is the end. Stop there.
