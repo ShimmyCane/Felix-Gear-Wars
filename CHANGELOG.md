@@ -2,6 +2,13 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.16.0
+
+- **Book 2 is written** (The Long Road, for second to fifth grade): ten chapters, each drafted, reviewed twice, and finalised (`lore/books/book-2-the-gear-works/drafts/chapter-NN-draft-3.md`). Reviews are in `reviews/`, and a book-level consistency review is in `reviews/book-review.md`. Secondary arcs: Dov, Hesper, Sela, Pim, Tam, Wend, the Whistle Thief, Brother Anselm, the Bell Keeper, the Warden, the Lord of the Pines, the Marsh Witch and the Battlemage King.
+- **Each chapter echoes a part of the game** (the four stores, marsh mud, runes, the market, the queue of six, pines, the church, bronze shield casters, the battlemage).
+- **Lore page** now holds two books: `lore.html#1-3` is book 1 chapter 3, `lore.html#2-3` is book 2 chapter 3.
+- **Narration:** `tools/make_lore_voice.py --book 2` records book 2 from its finals. `tools/make_lore.py` builds the page data for both books.
+
 ## 0.15.0
 
 - **Lore page** (`lore.html`, linked from the home page). The Keeper of the Wheel, read one chapter at a time with previous and next, a chapter row, `#3`-style links, and narration for each chapter.

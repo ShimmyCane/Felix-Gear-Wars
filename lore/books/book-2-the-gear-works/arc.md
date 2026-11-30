@@ -1,66 +1,66 @@
-# Book 2: The Gear Works
+# Book 2: The Long Road (arc)
 
-**For:** read aloud to children (about 5 years old to grade 3). **Length:** ten chapters, about five minutes each (600 to 700 words).
-**Tone:** lighthearted. The Horde's captains are grumpy and show-offy, and nobody is truly hurt.
-**Spine:** the Golden Rule, again. *Treat others the way you would like to be treated.* This time it is the village that learns it.
+**For:** second to fifth grade (about seven to eleven years old), read alone or aloud. **Length:** ten chapters, about 700 to 900 words each.
+**Tone:** warm and a little funny, with real work, real worry, and real friendship. Less silly than book 1. The Horde's captains are still grumpy, but some are sad.
+**Lead:** Mara Quill, the Works' bookkeeper. The Heart rides in a wagon, and the wagon is the village on the move.
 
-## The story in one breath
-Years after the Heart woke, its wagon arrives at the Gear Works, a busy village in a valley. The village has to feed the Heart's gears:
-bread for the spearmen, wood for the bows, ore for the knights. **Mara Quill**, the bookkeeper, counts everything, because she likes
-things to be fair. But she learns that a village is only as fair as the people in it, and that bread shared is bread that lasts.
+## The one-line story
+A village that counts its sacks learns that it is really counting its people, and that a long road is only finished one stop at a time.
+
+## The big question
+How do you look after many people on a long road, when you can't be everywhere and you are afraid of running out?
+The book answers in three steps: Mara counts alone (chapters 1 to 3), Mara counts with the village (chapters 4 to 8), and Mara lets others keep the count (chapters 9 to 10).
 
 ## Three acts
-- **Act one (chapters 1 to 3):** the wagon arrives, and a lantern goes out in the marsh. Mara and Juno go to find out why, and meet the
-  Marsh Witch, who is grumpy and lonely.
-- **Act two (chapters 4 to 8):** the village has a hungry winter and a hard job. Captains come one at a time: the Lord of the Pines,
-  who is cranky and has lost his name; the Bell Keeper, who steals the bell's tune for a joke; the Bronze Warden, who counts
-  shields out loud. Each one teaches the village something about sharing, hard work and loyalty.
-- **Act three (chapters 9 to 10):** Mara hands the ledger to Pim, and the village meets the Battlemage King, who is a show-off.
+- **Act one, the road starts (chapters 1 to 3):** the wagon leaves the valley. A lantern goes out at the first stop. Mara and Juno go into the marsh to find out why.
+- **Act two, the road is hard (chapters 4 to 8):** the stores run low. The forge works through the night. The pines throw stones. The bell is stolen at the crossing. The Warden counts her shields.
+- **Act three, the road ends (chapters 9 to 10):** Mara steps back from the count. The Battlemage King waits at the keep, and the village comes home together.
 
-## Ten chapters at a glance
-1. **The Wagon.** The Heart arrives. Mara counts the bread. Her question mark is the first hint of trouble.
-2. **Juno's Lanterns.** Juno says a lantern goes out in the marsh every night. Mara writes it down.
-3. **The Marsh Witch.** Mara and Juno go into the reeds. The Witch is grumpy and sad, because nobody ever comes to see her. They light a lantern for her.
-4. **Bread for Everyone.** A hungry month. Mara wants to keep the bread for the Works. Dov says the village is one family. They share, and the granary stays full through winter.
-5. **The Forge at Night.** Sela stays up all night to forge knights, because they are needed. Pim helps, and learns that hard work is best shared.
-6. **The Lord of the Pines.** The cranky forest captain throws stones. Wend remembers his real name and says it kindly, and he rests.
-7. **The Bell Keeper's Joke.** The Bell Keeper steals the bell's tune so the soldiers stand still. Brother Anselm and the children sing the hours together.
-8. **The Bronze Warden Counts.** The strict Warden counts her shields aloud, and says the Works' bronze is too shiny. Sela says shine is for everyone, and the Warden gives a shield away.
-9. **Pim Takes the Ledger.** Mara hands the ledger to Pim, because she wants help, and she finally asks for it.
-10. **The Battlemage King Takes a Bow.** The Battlemage King wants cheering. The village cheers, his fire turns into sparkles, and Pim writes the first line in the new book.
+## Gameplay echoes (each chapter shows a piece of how the game works, without being a tutorial)
+| Ch | Story | Game piece it echoes |
+|---|---|---|
+| 1 | The wagon leaves | the four stores: food, wood, gold and runes |
+| 2 | The lantern at the first stop | marsh terrain, which slows the road |
+| 3 | The Marsh Witch | runes, the mine, and the wizards' tower |
+| 4 | The granary on wheels | the market (gold) and a store that feeds the village |
+| 5 | The forge at night | a unit building's queue, one knight after another |
+| 6 | The pines | trees that soak up stones (terrain halves missile damage) |
+| 7 | The bell at the crossing | the church and its monks |
+| 8 | The Warden's shields | shield casters and the bronze ring |
+| 9 | The keeper's choice | managing the queue and the count fairly |
+| 10 | Home at the keep | the battlemage, and the level-up payoff of a long road |
 
-## Golden rule thread
-- Ch 2 and 3: Mara lights a lantern for the Witch, because you would like someone to light your way.
-- Ch 4: the village shares the bread, because you would like to be fed when the winter is long.
-- Ch 5: Pim helps at the forge, because you would like someone to help you with a hard job.
-- Ch 6: Wend says the name kindly, because you would like to be called by your real name.
-- Ch 8: the Warden shares her shine, because you would like to be shared with.
-- Ch 9: Mara asks for help, because you would like someone to ask you too.
-- Ch 10: the village cheers, because you would like to be cheered.
+## The characters and their arcs (each has a story of their own)
+- **Mara Quill (she/her), the bookkeeper.** Counts everything and trusts numbers more than people. *Arc:* from counting alone to letting others count. Her question mark (chapter 1) is answered in chapter 10.
+- **Juno Reyes (she/her), the rune-reader from the marsh.** Sees the lanterns but is never believed. *Arc:* from being the one nobody listens to, to being the one the village trusts to look. Her friend is Mara.
+- **Dov Halloran (he/him), the miller.** Once lost a mill to floodwater, so he keeps everything back. *Arc:* from fear to sharing. He opens the granary in chapter 4 and tells the village that "the store is for everybody."
+- **Hesper Vale (she/her), the granary keeper.** The oldest person in the Works and the keeper of the granary key. Wise and dry. *Arc:* she has held the key for forty years and gives it to Mara in chapter 4, on one condition: "Pass it on before you're tired of it."
+- **Sela Brand (she/her), the smith.** Fast, proud, and works alone all night. *Arc:* from doing everything herself to asking for help. Pim is the one she asks.
+- **Pim (they/them), eleven, the apprentice.** Reads the ledger in secret. *Arc:* from wanting to be taken seriously, to being trusted to count. Pim finds their own voice and writes the new book's first line.
+- **Tam Greer (he/him), the wagon driver.** Young, a bit nervous of big roads, and he wants to go home. *Arc:* from wanting to turn back, to choosing the long road and becoming someone the others can rely on. His broken wheel in chapter 2 is the first test.
+- **Wend Tarrow (she/her), captain of the archers.** Keeps her word and never speaks of her old friend. *Arc:* from holding a grudge, to forgiving. In chapter 6 she says the Lord of the Pines' real name, and in chapter 7 she meets the Whistle Thief again.
+- **The Whistle Thief (she/her), from book 1.** Once Wend's friend, who was not listened to. *Arc:* she has been carrying her hurt since the wood, and in chapter 7 she is heard.
+- **Brother Anselm (he/him), the bell keeper.** Has sung the hours alone for thirty years and is worried his voice is getting tired. *Arc:* from keeping the song to teaching it. In chapter 7 he gives the tune to the children.
+- **The captains of the road:** the Marsh Witch (she/her, lonely), the Lord of the Pines (he/him, cranky and sad), the Bell Keeper (he/him, joking to hide a hurt), the Bronze Warden (she/her, strict but fair), and the Battlemage King (he/him, showing off because he is afraid nobody will come to see him).
 
-## Motifs (more than one idea runs through the book)
-- **Trust as currency.** A granary is trust made of grain. Every sack shared is a promise kept, and every sack hoarded is a promise broken.
-- **Compound patience.** A little saved in a good year grows into a store for a bad one. Patience is the long-term investment.
-- **Numbers and people.** Mara's ledger describes the village, but the village is not the numbers. A count that forgets a person is wrong.
-- **Shine and share.** Pride polishes what it owns; humility shares what it has. The Warden learns the difference.
-- **Asking as strength.** Mara thinks asking for help is failing. By the end she knows it is the skill that keeps a village running.
+## Morals (one per chapter, the spine)
+1. Count what you carry, and count what you are carrying it for.
+2. The road waits for the one who sees.
+3. Being seen is something everyone needs.
+4. What is shared lasts longer than what is hoarded.
+5. Two pairs of hands make hard work fair.
+6. A real name is a kind of respect.
+7. Harmony beats cleverness, and an old friend can be heard again.
+8. Shine belongs to everybody.
+9. Someone who won't share the count will break under it.
+10. A cheer for kindness is worth more than a cheer for show.
 
-## Morals (one per chapter, in order)
-1. A village's first job is to notice what is missing. (The question mark.)
-2. Small losses are signals. (A lantern going out is a lantern missing.)
-3. Being seen is a need, even for a grumpy witch. (The lantern lit for her.)
-4. Shared bread lasts longer than hoarded bread. (The granary.)
-5. Two pairs of hands make hard work lighter, and the hands make the work fair. (The forge at night.)
-6. Calling someone by their real name is respect. (Wend and the Lord of the Pines.)
-7. Harmony beats cleverness. (The village sings; the Bell Keeper's trick fails.)
-8. Shine is for everybody. (The Warden and the shield.)
-9. A keeper who will not share the count will break under it. (Mara asks Pim.)
-10. Applause for show is less than applause for kindness. (The King and the village.)
+## Plants and payoffs
+- Mara's question mark (1) is answered by Pim's first line (10).
+- Hesper's key (4) is passed to Pim (9).
+- Tam's wheel (2) is fixed by Juno and Tam together (2), and Tam drives the last stop (10).
+- The Thief's song (7) is in Anselm's book (7) and is sung at the keep (10).
+- The lantern line from the first stop (2) shows the King the way out (10).
 
-## Long-term gain (the quiet lesson)
-The granary was built years ago, in a good harvest, for a bad winter. Mara's bread is the last bread a village saves for hard
-times, and sharing it is what keeps the village whole.
-
-## Open threads (for later)
-- Who first lit the Marsh Witch's lanterns.
-- Where the Battlemage King's crown came from.
+## Open for later
+Who first lit the Witch's lanterns, and why they only go out in one direction.

@@ -5,7 +5,7 @@ Reads each chapter's final text (lore/books/<book>/drafts/chapter-NN-draft-3.md)
 Each paragraph is spoken on its own, with a short pause between paragraphs, so a long chapter stays steady.
 Setup: see the header of tools/make_voice.py (the model stays outside the repo).
 
-Run: python3 -I tools/make_lore_voice.py --model <dir with model_q8.onnx and voices.npz> [--force] [--speed 0.9] [chapters...]
+Run: python3 -I tools/make_lore_voice.py --model <dir with model_q8.onnx and voices.npz> [--book 1|2] [--force] [--speed 0.9] [chapters...]
 """
 import argparse, glob, os, re, subprocess, tempfile
 import numpy as np
@@ -13,8 +13,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SR = 24000
-BOOK = 'book-1-the-waking-heart'
-BOOK_ID = 'book1'
+BOOKS = {1: ('book-1-the-waking-heart', 'book1'), 2: ('book-2-the-gear-works', 'book2')}
 PAUSE = 0.45
 
 
@@ -23,7 +22,7 @@ def paragraphs(path):
     out = []
     for block in re.split(r'\n\s*\n', text):
         b = block.strip()
-        if not b or b.startswith('#') or b.startswith('*Read it aloud'):
+        if not b or b.startswith('#') or b.startswith('*Read it aloud') or set(b) <= set('-*_ '):
             continue
         b = re.sub(r'[*_]', '', b)           # speak the words, not the markup
         out.append(b)
@@ -36,8 +35,10 @@ def main():
     ap.add_argument('--voice', default='bm_fable')
     ap.add_argument('--speed', type=float, default=0.9)
     ap.add_argument('--force', action='store_true')
+    ap.add_argument('--book', type=int, default=1, choices=sorted(BOOKS))
     ap.add_argument('chapters', nargs='*', type=int)
     a = ap.parse_args()
+    BOOK, BOOK_ID = BOOKS[a.book]
     from kokoro_onnx import Kokoro
     import soundfile as sf
     kokoro = Kokoro(os.path.join(a.model, 'model_q8.onnx'), os.path.join(a.model, 'voices.npz'))
