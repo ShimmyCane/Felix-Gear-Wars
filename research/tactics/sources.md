@@ -12,14 +12,13 @@ Each source below is a web search result from this session. Notes say what it wa
 - Used for: the Battle Room in three dimensions, Ender studying the hardest matches, the school shortening preparation time,
   and rushing troops out to take the initiative. Secondary summaries only; the novel's text was not available.
 
-## Ground Control (2000), the squad game
+## Ground Control (2000), the squad game (confirmed as the inspiration for Campaign 3)
 - Giant Bomb: https://www.giantbomb.com/games/3030-12651/
 - Wikipedia, Ground Control: https://www.wikipedia.org/wiki/Ground_Control_(video_game)
 - GameSpot review: https://www.gamespot.com/pc/strategy/groundcontrol/review.html
 - Game manual (Anthology): https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/254820/manuals/Ground_Control_Anthology_Manual.pdf
 - GOG forum, experience levels: https://www.gog.com/forum/ground_control_series/re_significance_of_medals_experience_levels
-- Used for: real-time 3D squads, drop ships that deploy squads, squads that gain experience. **Not confirmed** that this is
-  the game you remember; the sources disagree on how experience works.
+- Used for: real-time 3D squads, drop ships that deploy squads, squads that gain experience. Confirmed by the author as the game they remember. The sources disagree on how experience works, so check the GOG forum post before copying its numbers.
 
 ## The Art of War and Romance of the Three Kingdoms
 - Wikipedia, The Art of War: https://www.Wikipedia.org/wiki/Art_of_War

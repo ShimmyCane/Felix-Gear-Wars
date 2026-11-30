@@ -1,5 +1,7 @@
 # Campaign 3: the squad map (design draft, not built yet)
 
+Inspired by **Ground Control** (2000): real-time 3D squads, drop ships, and squads that gain experience.
+
 Campaign 3 changes from a lane game to a small, real-time tactics game. Rules will live in `js/sim.js` and `js/data.js` when built.
 
 ## The idea in one paragraph
