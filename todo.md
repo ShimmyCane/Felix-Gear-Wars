@@ -15,7 +15,12 @@ The table is not changed by the build. Mark a note `done` in the table once it i
 - [ ] **Fun curve / 15 minute break** (c1l1 wave 7, c1l2 waves 1 and 13): built as a play-time break (10 minutes of play makes the next level tougher; losing it asks for a 15 minute break). Tune the numbers in `F.BREAK` after play.
 - [x] **Fireball from mages as a counter to the catapult** (free-for-all wave 177): a mage's fireball rains on an enemy catapult within 600, at a cost of 35% of its health.
 
+## Lore (`lore/`, drafts for review)
+- [ ] Pick a lore draft (`lore/drafts/draft-a.md` one Heart, three commanders; `draft-b.md` three clocks), or mix them. Then rewrite `lore/outline.md`.
+- [ ] Decide the open questions at the end of `lore/outline.md`.
+
 ## Next (after Jimmy plays it)
+- [ ] Book 3: play-test the prebuilt set (no placement). The bot cannot flank, so its book 3 numbers are a floor.
 - [ ] Play-test the review changes: tray multipliers (1X from chapter 3, 2X from chapter 4, 4X from chapter 6, priced 15/40/110/300), 8x chain cap, five-target splash, castle stones from chapter 2, enemy gears training up the hill, refresh at 5 + 5 per five gears, fun curve hidden behind ⚙️ (Fun curve).
 - [ ] Play-test 0.13.0: queen's hall and endless tray, endless Horde ramp, play-time break, mage rain, pan buttons on the minimap.
 - [ ] Answer `convo v0.6.md` (fun curve, prices, champions, castle strength).

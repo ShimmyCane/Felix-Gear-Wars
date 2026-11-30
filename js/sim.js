@@ -51,6 +51,7 @@
     // book 3: the castle is always plot 1, so no building goes there (-1 marks it taken, and the screen draws the castle)
     this.hero = null; this.heroT = F.HERO_EVERY[cfg.mode] || F.HERO_EVERY.medium;
     if (this.book === 3) this.plotUse[F.B3_CASTLE_PLOT] = -1;
+    if (this.book === 3) this.prebuild(cfg.ch);      // the lanes come with their buildings: the player only trains and upgrades them
     if (!this.book) F.multTiers(cfg.free ? 0 : cfg.ch).forEach(function (v) { this.pool.push('mult@' + v); }, this);
     this.maxChamps = o.champMax || F.MAX_CHAMPIONS;                                                       // the player's champions on the map at once
     this.maxArmy = cfg.free ? (o.armyMax || F.FREE_ARMY) : F.MAX_UNITS;                                  // free-for-all: 25 by default, up to 50 in the settings
@@ -284,7 +285,16 @@
     for (var i = 0; i < pool.length; i++) { x -= w[i]; if (x <= 0) return pool[i]; }
     return pool[0];
   };
+  // Book 3: the prebuilt buildings go on their plots at the start (no tray, no placing)
+  P.prebuild = function (ch) {
+    var self = this;
+    F.b3Prebuilt(ch).forEach(function (p) {
+      var b = { id: self.nid++, type: p.type, plot: p.plot, x: self.plotX[p.plot], lane: Math.floor(p.plot / self.cols), level: 1, queue: [], kind: F.B2_BUILDINGS[p.type].kind };
+      self.buildings.push(b); self.plotUse[p.plot] = b.id;
+    });
+  };
   P.rollTray = function () {
+    if (this.book === 3) return;                       // book 3 offers no buildings
     if (this.hasBuildings) { for (var bi = 0; bi < 3; bi++) this.tray[bi] = this.b2Shop(bi); return; }   // the same offers as the tray refills
     for (var i = 0; i < 3; i++) this.tray[i] = this.rollOne();
     // always offer at least one fighter so a tray is never all specials
@@ -292,6 +302,7 @@
   };
   P.refreshCost = function () { var n = 0; for (var i = 0; i < this.gears.length; i++) if (!this.gears[i].locked) n++; return F.refreshCost(n); };
   P.refreshTray = function () {
+    if (this.book === 3) return false;
     var cost = this.refreshCost(); if (this.coins < cost) return false;
     var old = this.tray.slice(); this.coins -= cost; this.spent += cost; this.rollTray();
     var self = this; this.undo.push(function () { self.tray = old; self.coins += cost; self.spent -= cost; });
@@ -359,7 +370,7 @@
   // How strong is Felix right now, and how strong will he be by the time a wave arrives? In "spearman power" units.
   P.playerPower = function (window) {
     var p = 0, i, u, g, need, perSec = 4 / this.heartPeriod;
-    if (this.hasBuildings) { for (i = 0; i < this.buildings.length; i++) { var bb = this.buildings[i]; var BB = F.B2_BUILDINGS[bb.type]; if (BB.kind === 'unit') p += F.unitPower(BB.units[0]) * window / F.b2UnitTime(BB.units[0]) * (1 + 0.25 * (bb.level - 1)); } }
+    if (this.hasBuildings) { for (i = 0; i < this.buildings.length; i++) { var bb = this.buildings[i]; var BB = F.B2_BUILDINGS[bb.type]; if (BB.kind === 'unit') p += F.unitPower(BB.units[0]) * window / F.b2UnitTime(BB.units[0]) * (1 + 0.25 * (bb.level - 1)) * (this.book === 3 ? F.B3_PREBUILT_POWER : 1); } }   // book 3's buildings are all up from the start, so the waves count them at a lower weight
     for (i = 0; i < this.units.length; i++) {
       u = this.units[i]; if (u.side !== 'ally' || u.dead || u.state === 'dying') continue;
       p += F.unitPower(u.type) * (u.champ ? F.SM[0] * 1.6 : F.SM[u.level - 1]) * Math.max(0.2, u.hp / u.max) * (u.special ? F.SPECIALTY_BONUS : 1);
@@ -651,6 +662,7 @@
   P.terrainAt = function (x) { for (var i = 0; i < this.terrain.length; i++) { var z = this.terrain[i]; if (x >= z.x0 && x <= z.x1) return z.kind; } return null; };
   P.missileMul = function (x) { var k = this.terrainAt(x); return k === 'trees' ? 0.5 : k === 'marsh' ? 0.85 : 1; };
   P.b2Place = function (slot, plot) {
+    if (this.book === 3) return 'prebuilt';          // book 3 places nothing: the buildings are already on the lanes
     var key = this.tray[slot], B = F.B2_BUILDINGS[key];
     if (!this.hasBuildings || !B) return 'none';
     if (this.plotUse[plot] || plot < 0 || plot >= this.plotX.length) return 'blocked';
@@ -720,7 +732,7 @@
     for (i = 0; i < this.buildings.length; i++) {
       b = this.buildings[i]; B = F.B2_BUILDINGS[b.type];
       if (B.kind === 'res') {
-        var made = B.rate * F.resGrowth(b.level, this.cfg.free) * dt;
+        var made = B.rate * F.resGrowth(b.level, this.cfg.free) * (this.book === 3 ? F.B3_RES_RATE : 1) * dt;   // book 3's buildings come prebuilt, so its economy is tuned on its own
         if (B.makes === 'gold') this.coins += made; else this.res[B.makes] += made;
         this.earned += B.makes === 'gold' ? made : 0;
       } else if (b.queue.length) {
