@@ -1,5 +1,22 @@
 // Made by tools/make_voice.py (Kokoro bm_fable, speed 0.92). Which story clips exist and how long they are.
 window.FGW_AUDIO = {
+ "b2c1l1": {
+  "cap": {
+   "duration": 2.5,
+   "hash": "bce3014079",
+   "src": "audio/b2c1l1.cap.mp3"
+  },
+  "short": {
+   "duration": 6.42,
+   "hash": "ddba6f4e25",
+   "src": "audio/b2c1l1.short.mp3"
+  },
+  "story": {
+   "duration": 10.5,
+   "hash": "6c9fc04650",
+   "src": "audio/b2c1l1.story.mp3"
+  }
+ },
  "c1l1": {
   "cap": {
    "duration": 1.94,
