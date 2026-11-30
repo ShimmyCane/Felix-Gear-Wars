@@ -204,6 +204,162 @@ how these are described and animated. Open `inspector.html` to see them move, an
 | `die` | 4 | 4 | no | Falls over: the body sinks and the limbs go limp, then it stays down. |
 | `flee` | 4 | 10 | yes | Runs away fast, looking back over the shoulder (same stride as run). |
 
+## Baker  (`baker`)
+
+*Kind:* worker. Bakes bread in the oven. A white cap and apron, and a long bread peel.
+
+*Version:* 1.0.0 · 112 voxels · content 9f7d88619f09bef5. History: 1.0.0 (2026-11-30): first version
+
+*Speed:* walk 1.8, run 3.0 cells a second.
+
+| Animation | Frames | Frames a second | Loops | What it looks like |
+|---|---|---|---|---|
+| `idle` | 2 | 2 | yes | Stands still and breathes: the body rises a little. |
+| `walk` | 4 | 6 | yes | Walks: the legs swing forward and back, the arms swing the other way, the body bobs. |
+| `run` | 4 | 10 | yes | Runs: longer strides, the arms pump, the body rises and falls. |
+| `carry` | 4 | 5 | yes | Walks with a load: the arms stay forward holding it, the legs still swing. |
+| `inspect` | 4 | 2 | yes | Stands and looks at the tool: lifts it slowly, turns it, and lowers it. |
+| `chop` | 4 | 6 | yes | Chops: the axe goes up over the head, swings down into the target, then comes back. |
+| `hammer` | 2 | 5 | yes | Hammers: the arm taps down twice, a little forward each time. |
+| `mine` | 2 | 3 | yes | Mines: the pick swings up and down into the rock. |
+| `stock` | 3 | 3 | no | Bends to pick up a load or set one down (arms reach down and out, then back). |
+| `draw` | 4 | 3 | no | Draws the bow: the bow arm reaches forward, the string arm pulls back to the chin. |
+| `shoot` | 3 | 8 | no | Lets go: the string arm snaps forward; an arrow leaves in the direction the archer faces. |
+| `hit` | 3 | 10 | no | Gets hit: staggers back a step and flashes white. |
+| `attack` | 4 | 8 | no | Attacks: the sword arm winds up, then strikes forward, then recovers. |
+| `die` | 4 | 4 | no | Falls over: the body sinks and the limbs go limp, then it stays down. |
+| `flee` | 4 | 10 | yes | Runs away fast, looking back over the shoulder (same stride as run). |
+
+## Blacksmith  (`blacksmith`)
+
+*Kind:* worker. Shapes hot metal on the anvil. A leather apron, a bandana, heavy boots, and tongs.
+
+*Version:* 1.0.0 · 118 voxels · content c630ca0ddea75522. History: 1.0.0 (2026-11-30): first version
+
+*Speed:* walk 1.8, run 3.0 cells a second.
+
+| Animation | Frames | Frames a second | Loops | What it looks like |
+|---|---|---|---|---|
+| `idle` | 2 | 2 | yes | Stands still and breathes: the body rises a little. |
+| `walk` | 4 | 6 | yes | Walks: the legs swing forward and back, the arms swing the other way, the body bobs. |
+| `run` | 4 | 10 | yes | Runs: longer strides, the arms pump, the body rises and falls. |
+| `carry` | 4 | 5 | yes | Walks with a load: the arms stay forward holding it, the legs still swing. |
+| `inspect` | 4 | 2 | yes | Stands and looks at the tool: lifts it slowly, turns it, and lowers it. |
+| `chop` | 4 | 6 | yes | Chops: the axe goes up over the head, swings down into the target, then comes back. |
+| `hammer` | 2 | 5 | yes | Hammers: the arm taps down twice, a little forward each time. |
+| `mine` | 2 | 3 | yes | Mines: the pick swings up and down into the rock. |
+| `stock` | 3 | 3 | no | Bends to pick up a load or set one down (arms reach down and out, then back). |
+| `draw` | 4 | 3 | no | Draws the bow: the bow arm reaches forward, the string arm pulls back to the chin. |
+| `shoot` | 3 | 8 | no | Lets go: the string arm snaps forward; an arrow leaves in the direction the archer faces. |
+| `hit` | 3 | 10 | no | Gets hit: staggers back a step and flashes white. |
+| `attack` | 4 | 8 | no | Attacks: the sword arm winds up, then strikes forward, then recovers. |
+| `die` | 4 | 4 | no | Falls over: the body sinks and the limbs go limp, then it stays down. |
+| `flee` | 4 | 10 | yes | Runs away fast, looking back over the shoulder (same stride as run). |
+
+## Builder  (`builder`)
+
+*Kind:* worker. Builds the walls and roofs. A bright orange shirt, a hard hat, and a hammer.
+
+*Version:* 1.0.0 · 151 voxels · content 904672a13d43a99d. History: 1.0.0 (2026-11-30): first version
+
+*Speed:* walk 1.8, run 3.0 cells a second.
+
+| Animation | Frames | Frames a second | Loops | What it looks like |
+|---|---|---|---|---|
+| `idle` | 2 | 2 | yes | Stands still and breathes: the body rises a little. |
+| `walk` | 4 | 6 | yes | Walks: the legs swing forward and back, the arms swing the other way, the body bobs. |
+| `run` | 4 | 10 | yes | Runs: longer strides, the arms pump, the body rises and falls. |
+| `carry` | 4 | 5 | yes | Walks with a load: the arms stay forward holding it, the legs still swing. |
+| `inspect` | 4 | 2 | yes | Stands and looks at the tool: lifts it slowly, turns it, and lowers it. |
+| `chop` | 4 | 6 | yes | Chops: the axe goes up over the head, swings down into the target, then comes back. |
+| `hammer` | 2 | 5 | yes | Hammers: the arm taps down twice, a little forward each time. |
+| `mine` | 2 | 3 | yes | Mines: the pick swings up and down into the rock. |
+| `stock` | 3 | 3 | no | Bends to pick up a load or set one down (arms reach down and out, then back). |
+| `draw` | 4 | 3 | no | Draws the bow: the bow arm reaches forward, the string arm pulls back to the chin. |
+| `shoot` | 3 | 8 | no | Lets go: the string arm snaps forward; an arrow leaves in the direction the archer faces. |
+| `hit` | 3 | 10 | no | Gets hit: staggers back a step and flashes white. |
+| `attack` | 4 | 8 | no | Attacks: the sword arm winds up, then strikes forward, then recovers. |
+| `die` | 4 | 4 | no | Falls over: the body sinks and the limbs go limp, then it stays down. |
+| `flee` | 4 | 10 | yes | Runs away fast, looking back over the shoulder (same stride as run). |
+
+## Carpenter  (`carpenter`)
+
+*Kind:* worker. Makes the wooden beams, doors and tables. A cap, a cloth apron, and a hammer.
+
+*Version:* 1.0.0 · 111 voxels · content 85833baa1cf67f9a. History: 1.0.0 (2026-11-30): first version
+
+*Speed:* walk 1.8, run 3.0 cells a second.
+
+| Animation | Frames | Frames a second | Loops | What it looks like |
+|---|---|---|---|---|
+| `idle` | 2 | 2 | yes | Stands still and breathes: the body rises a little. |
+| `walk` | 4 | 6 | yes | Walks: the legs swing forward and back, the arms swing the other way, the body bobs. |
+| `run` | 4 | 10 | yes | Runs: longer strides, the arms pump, the body rises and falls. |
+| `carry` | 4 | 5 | yes | Walks with a load: the arms stay forward holding it, the legs still swing. |
+| `inspect` | 4 | 2 | yes | Stands and looks at the tool: lifts it slowly, turns it, and lowers it. |
+| `chop` | 4 | 6 | yes | Chops: the axe goes up over the head, swings down into the target, then comes back. |
+| `hammer` | 2 | 5 | yes | Hammers: the arm taps down twice, a little forward each time. |
+| `mine` | 2 | 3 | yes | Mines: the pick swings up and down into the rock. |
+| `stock` | 3 | 3 | no | Bends to pick up a load or set one down (arms reach down and out, then back). |
+| `draw` | 4 | 3 | no | Draws the bow: the bow arm reaches forward, the string arm pulls back to the chin. |
+| `shoot` | 3 | 8 | no | Lets go: the string arm snaps forward; an arrow leaves in the direction the archer faces. |
+| `hit` | 3 | 10 | no | Gets hit: staggers back a step and flashes white. |
+| `attack` | 4 | 8 | no | Attacks: the sword arm winds up, then strikes forward, then recovers. |
+| `die` | 4 | 4 | no | Falls over: the body sinks and the limbs go limp, then it stays down. |
+| `flee` | 4 | 10 | yes | Runs away fast, looking back over the shoulder (same stride as run). |
+
+## Farmer  (`farmer`)
+
+*Kind:* worker. Grows grain and feeds the animals. A straw hat, a green shirt, and a sickle.
+
+*Version:* 1.0.0 · 124 voxels · content af7125bdcdd2e562. History: 1.0.0 (2026-11-30): first version
+
+*Speed:* walk 1.8, run 3.0 cells a second.
+
+| Animation | Frames | Frames a second | Loops | What it looks like |
+|---|---|---|---|---|
+| `idle` | 2 | 2 | yes | Stands still and breathes: the body rises a little. |
+| `walk` | 4 | 6 | yes | Walks: the legs swing forward and back, the arms swing the other way, the body bobs. |
+| `run` | 4 | 10 | yes | Runs: longer strides, the arms pump, the body rises and falls. |
+| `carry` | 4 | 5 | yes | Walks with a load: the arms stay forward holding it, the legs still swing. |
+| `inspect` | 4 | 2 | yes | Stands and looks at the tool: lifts it slowly, turns it, and lowers it. |
+| `chop` | 4 | 6 | yes | Chops: the axe goes up over the head, swings down into the target, then comes back. |
+| `hammer` | 2 | 5 | yes | Hammers: the arm taps down twice, a little forward each time. |
+| `mine` | 2 | 3 | yes | Mines: the pick swings up and down into the rock. |
+| `stock` | 3 | 3 | no | Bends to pick up a load or set one down (arms reach down and out, then back). |
+| `draw` | 4 | 3 | no | Draws the bow: the bow arm reaches forward, the string arm pulls back to the chin. |
+| `shoot` | 3 | 8 | no | Lets go: the string arm snaps forward; an arrow leaves in the direction the archer faces. |
+| `hit` | 3 | 10 | no | Gets hit: staggers back a step and flashes white. |
+| `attack` | 4 | 8 | no | Attacks: the sword arm winds up, then strikes forward, then recovers. |
+| `die` | 4 | 4 | no | Falls over: the body sinks and the limbs go limp, then it stays down. |
+| `flee` | 4 | 10 | yes | Runs away fast, looking back over the shoulder (same stride as run). |
+
+## Fisher  (`fisher`)
+
+*Kind:* worker. Fishes from the river. A straw hat, blue shirt, waders, and a fishing rod.
+
+*Version:* 1.0.0 · 126 voxels · content c41d4092d81c17e6. History: 1.0.0 (2026-11-30): first version
+
+*Speed:* walk 1.8, run 3.0 cells a second.
+
+| Animation | Frames | Frames a second | Loops | What it looks like |
+|---|---|---|---|---|
+| `idle` | 2 | 2 | yes | Stands still and breathes: the body rises a little. |
+| `walk` | 4 | 6 | yes | Walks: the legs swing forward and back, the arms swing the other way, the body bobs. |
+| `run` | 4 | 10 | yes | Runs: longer strides, the arms pump, the body rises and falls. |
+| `carry` | 4 | 5 | yes | Walks with a load: the arms stay forward holding it, the legs still swing. |
+| `inspect` | 4 | 2 | yes | Stands and looks at the tool: lifts it slowly, turns it, and lowers it. |
+| `chop` | 4 | 6 | yes | Chops: the axe goes up over the head, swings down into the target, then comes back. |
+| `hammer` | 2 | 5 | yes | Hammers: the arm taps down twice, a little forward each time. |
+| `mine` | 2 | 3 | yes | Mines: the pick swings up and down into the rock. |
+| `stock` | 3 | 3 | no | Bends to pick up a load or set one down (arms reach down and out, then back). |
+| `draw` | 4 | 3 | no | Draws the bow: the bow arm reaches forward, the string arm pulls back to the chin. |
+| `shoot` | 3 | 8 | no | Lets go: the string arm snaps forward; an arrow leaves in the direction the archer faces. |
+| `hit` | 3 | 10 | no | Gets hit: staggers back a step and flashes white. |
+| `attack` | 4 | 8 | no | Attacks: the sword arm winds up, then strikes forward, then recovers. |
+| `die` | 4 | 4 | no | Falls over: the body sinks and the limbs go limp, then it stays down. |
+| `flee` | 4 | 10 | yes | Runs away fast, looking back over the shoulder (same stride as run). |
+
 ## Lumberjack  (`lumberjack`)
 
 *Kind:* worker. A woodcutter in a red checked shirt with an axe. Chops trees, carries logs.
@@ -235,6 +391,84 @@ how these are described and animated. Open `inspector.html` to see them move, an
 *Kind:* worker. A grown man in a green shirt with a straw hat. Works, carries, stores things.
 
 *Version:* 1.0.0 · 114 voxels · content b887372cb7fe29ef. History: 1.0.0 (2026-11-30): first version
+
+*Speed:* walk 1.8, run 3.0 cells a second.
+
+| Animation | Frames | Frames a second | Loops | What it looks like |
+|---|---|---|---|---|
+| `idle` | 2 | 2 | yes | Stands still and breathes: the body rises a little. |
+| `walk` | 4 | 6 | yes | Walks: the legs swing forward and back, the arms swing the other way, the body bobs. |
+| `run` | 4 | 10 | yes | Runs: longer strides, the arms pump, the body rises and falls. |
+| `carry` | 4 | 5 | yes | Walks with a load: the arms stay forward holding it, the legs still swing. |
+| `inspect` | 4 | 2 | yes | Stands and looks at the tool: lifts it slowly, turns it, and lowers it. |
+| `chop` | 4 | 6 | yes | Chops: the axe goes up over the head, swings down into the target, then comes back. |
+| `hammer` | 2 | 5 | yes | Hammers: the arm taps down twice, a little forward each time. |
+| `mine` | 2 | 3 | yes | Mines: the pick swings up and down into the rock. |
+| `stock` | 3 | 3 | no | Bends to pick up a load or set one down (arms reach down and out, then back). |
+| `draw` | 4 | 3 | no | Draws the bow: the bow arm reaches forward, the string arm pulls back to the chin. |
+| `shoot` | 3 | 8 | no | Lets go: the string arm snaps forward; an arrow leaves in the direction the archer faces. |
+| `hit` | 3 | 10 | no | Gets hit: staggers back a step and flashes white. |
+| `attack` | 4 | 8 | no | Attacks: the sword arm winds up, then strikes forward, then recovers. |
+| `die` | 4 | 4 | no | Falls over: the body sinks and the limbs go limp, then it stays down. |
+| `flee` | 4 | 10 | yes | Runs away fast, looking back over the shoulder (same stride as run). |
+
+## Miller  (`miller`)
+
+*Kind:* worker. Grinds grain at the mill. A white floury apron, a cap, and a sack of flour on the back.
+
+*Version:* 1.0.0 · 120 voxels · content f0138d4ff4c62154. History: 1.0.0 (2026-11-30): first version
+
+*Speed:* walk 1.8, run 3.0 cells a second.
+
+| Animation | Frames | Frames a second | Loops | What it looks like |
+|---|---|---|---|---|
+| `idle` | 2 | 2 | yes | Stands still and breathes: the body rises a little. |
+| `walk` | 4 | 6 | yes | Walks: the legs swing forward and back, the arms swing the other way, the body bobs. |
+| `run` | 4 | 10 | yes | Runs: longer strides, the arms pump, the body rises and falls. |
+| `carry` | 4 | 5 | yes | Walks with a load: the arms stay forward holding it, the legs still swing. |
+| `inspect` | 4 | 2 | yes | Stands and looks at the tool: lifts it slowly, turns it, and lowers it. |
+| `chop` | 4 | 6 | yes | Chops: the axe goes up over the head, swings down into the target, then comes back. |
+| `hammer` | 2 | 5 | yes | Hammers: the arm taps down twice, a little forward each time. |
+| `mine` | 2 | 3 | yes | Mines: the pick swings up and down into the rock. |
+| `stock` | 3 | 3 | no | Bends to pick up a load or set one down (arms reach down and out, then back). |
+| `draw` | 4 | 3 | no | Draws the bow: the bow arm reaches forward, the string arm pulls back to the chin. |
+| `shoot` | 3 | 8 | no | Lets go: the string arm snaps forward; an arrow leaves in the direction the archer faces. |
+| `hit` | 3 | 10 | no | Gets hit: staggers back a step and flashes white. |
+| `attack` | 4 | 8 | no | Attacks: the sword arm winds up, then strikes forward, then recovers. |
+| `die` | 4 | 4 | no | Falls over: the body sinks and the limbs go limp, then it stays down. |
+| `flee` | 4 | 10 | yes | Runs away fast, looking back over the shoulder (same stride as run). |
+
+## Miner  (`miner`)
+
+*Kind:* worker. Digs stone and ore from the rock with a pick. Wears a hard hat and a sand-coloured smock.
+
+*Version:* 1.0.0 · 153 voxels · content c7c02009d884e1d8. History: 1.0.0 (2026-11-30): first version
+
+*Speed:* walk 1.8, run 3.0 cells a second.
+
+| Animation | Frames | Frames a second | Loops | What it looks like |
+|---|---|---|---|---|
+| `idle` | 2 | 2 | yes | Stands still and breathes: the body rises a little. |
+| `walk` | 4 | 6 | yes | Walks: the legs swing forward and back, the arms swing the other way, the body bobs. |
+| `run` | 4 | 10 | yes | Runs: longer strides, the arms pump, the body rises and falls. |
+| `carry` | 4 | 5 | yes | Walks with a load: the arms stay forward holding it, the legs still swing. |
+| `inspect` | 4 | 2 | yes | Stands and looks at the tool: lifts it slowly, turns it, and lowers it. |
+| `chop` | 4 | 6 | yes | Chops: the axe goes up over the head, swings down into the target, then comes back. |
+| `hammer` | 2 | 5 | yes | Hammers: the arm taps down twice, a little forward each time. |
+| `mine` | 2 | 3 | yes | Mines: the pick swings up and down into the rock. |
+| `stock` | 3 | 3 | no | Bends to pick up a load or set one down (arms reach down and out, then back). |
+| `draw` | 4 | 3 | no | Draws the bow: the bow arm reaches forward, the string arm pulls back to the chin. |
+| `shoot` | 3 | 8 | no | Lets go: the string arm snaps forward; an arrow leaves in the direction the archer faces. |
+| `hit` | 3 | 10 | no | Gets hit: staggers back a step and flashes white. |
+| `attack` | 4 | 8 | no | Attacks: the sword arm winds up, then strikes forward, then recovers. |
+| `die` | 4 | 4 | no | Falls over: the body sinks and the limbs go limp, then it stays down. |
+| `flee` | 4 | 10 | yes | Runs away fast, looking back over the shoulder (same stride as run). |
+
+## Shepherd  (`shepherd`)
+
+*Kind:* worker. Looks after the sheep on the hill. A hooded smock and a shepherd's crook.
+
+*Version:* 1.0.0 · 143 voxels · content 4faf392c20a0239d. History: 1.0.0 (2026-11-30): first version
 
 *Speed:* walk 1.8, run 3.0 cells a second.
 
@@ -446,6 +680,126 @@ Is hit, falls over, and stays down.
 
 Child comes up, looks, and walks away.
 
+### Baker: standing still  (`baker-still`)
+
+Stands still for a few seconds, looking at its tool.
+
+### Baker: free movement  (`baker-move`)
+
+Walks a square, turns at each corner, then runs a leg.
+
+### Baker: shoots  (`baker-shoot`)
+
+Draws, lets an arrow go toward the other, and the other runs off.
+
+### Baker: falls  (`baker-fall`)
+
+Is hit, falls over, and stays down.
+
+### Baker: with bunny  (`baker-visit`)
+
+Bunny comes up, looks, and walks away.
+
+### Blacksmith: standing still  (`blacksmith-still`)
+
+Stands still for a few seconds, looking at its tool.
+
+### Blacksmith: free movement  (`blacksmith-move`)
+
+Walks a square, turns at each corner, then runs a leg.
+
+### Blacksmith: shoots  (`blacksmith-shoot`)
+
+Draws, lets an arrow go toward the other, and the other runs off.
+
+### Blacksmith: falls  (`blacksmith-fall`)
+
+Is hit, falls over, and stays down.
+
+### Blacksmith: with bunny  (`blacksmith-visit`)
+
+Bunny comes up, looks, and walks away.
+
+### Builder: standing still  (`builder-still`)
+
+Stands still for a few seconds, looking at its tool.
+
+### Builder: free movement  (`builder-move`)
+
+Walks a square, turns at each corner, then runs a leg.
+
+### Builder: shoots  (`builder-shoot`)
+
+Draws, lets an arrow go toward the other, and the other runs off.
+
+### Builder: falls  (`builder-fall`)
+
+Is hit, falls over, and stays down.
+
+### Builder: with bunny  (`builder-visit`)
+
+Bunny comes up, looks, and walks away.
+
+### Carpenter: standing still  (`carpenter-still`)
+
+Stands still for a few seconds, looking at its tool.
+
+### Carpenter: free movement  (`carpenter-move`)
+
+Walks a square, turns at each corner, then runs a leg.
+
+### Carpenter: shoots  (`carpenter-shoot`)
+
+Draws, lets an arrow go toward the other, and the other runs off.
+
+### Carpenter: falls  (`carpenter-fall`)
+
+Is hit, falls over, and stays down.
+
+### Carpenter: with bunny  (`carpenter-visit`)
+
+Bunny comes up, looks, and walks away.
+
+### Farmer: standing still  (`farmer-still`)
+
+Stands still for a few seconds, looking at its tool.
+
+### Farmer: free movement  (`farmer-move`)
+
+Walks a square, turns at each corner, then runs a leg.
+
+### Farmer: shoots  (`farmer-shoot`)
+
+Draws, lets an arrow go toward the other, and the other runs off.
+
+### Farmer: falls  (`farmer-fall`)
+
+Is hit, falls over, and stays down.
+
+### Farmer: with bunny  (`farmer-visit`)
+
+Bunny comes up, looks, and walks away.
+
+### Fisher: standing still  (`fisher-still`)
+
+Stands still for a few seconds, looking at its tool.
+
+### Fisher: free movement  (`fisher-move`)
+
+Walks a square, turns at each corner, then runs a leg.
+
+### Fisher: shoots  (`fisher-shoot`)
+
+Draws, lets an arrow go toward the other, and the other runs off.
+
+### Fisher: falls  (`fisher-fall`)
+
+Is hit, falls over, and stays down.
+
+### Fisher: with bunny  (`fisher-visit`)
+
+Bunny comes up, looks, and walks away.
+
 ### Lumberjack: standing still  (`lumberjack-still`)
 
 Stands still for a few seconds, looking at its tool.
@@ -485,6 +839,66 @@ Is hit, falls over, and stays down.
 ### Man (villager): with mill  (`man-visit`)
 
 Mill comes up, looks, and walks away.
+
+### Miller: standing still  (`miller-still`)
+
+Stands still for a few seconds, looking at its tool.
+
+### Miller: free movement  (`miller-move`)
+
+Walks a square, turns at each corner, then runs a leg.
+
+### Miller: shoots  (`miller-shoot`)
+
+Draws, lets an arrow go toward the other, and the other runs off.
+
+### Miller: falls  (`miller-fall`)
+
+Is hit, falls over, and stays down.
+
+### Miller: with bunny  (`miller-visit`)
+
+Bunny comes up, looks, and walks away.
+
+### Miner: standing still  (`miner-still`)
+
+Stands still for a few seconds, looking at its tool.
+
+### Miner: free movement  (`miner-move`)
+
+Walks a square, turns at each corner, then runs a leg.
+
+### Miner: shoots  (`miner-shoot`)
+
+Draws, lets an arrow go toward the other, and the other runs off.
+
+### Miner: falls  (`miner-fall`)
+
+Is hit, falls over, and stays down.
+
+### Miner: with bunny  (`miner-visit`)
+
+Bunny comes up, looks, and walks away.
+
+### Shepherd: standing still  (`shepherd-still`)
+
+Stands still for a few seconds, looking at its tool.
+
+### Shepherd: free movement  (`shepherd-move`)
+
+Walks a square, turns at each corner, then runs a leg.
+
+### Shepherd: shoots  (`shepherd-shoot`)
+
+Draws, lets an arrow go toward the other, and the other runs off.
+
+### Shepherd: falls  (`shepherd-fall`)
+
+Is hit, falls over, and stays down.
+
+### Shepherd: with bunny  (`shepherd-visit`)
+
+Bunny comes up, looks, and walks away.
 
 ### Woman (villager): standing still  (`woman-still`)
 

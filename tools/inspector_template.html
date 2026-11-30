@@ -33,7 +33,7 @@
 <header>
   <h1>Asset inspector</h1>
   <label class="muted">Asset <select id="pick" aria-label="Asset"></select></label>
-  <label class="muted">Size <select id="size" aria-label="Voxels across one cell"><option value="10">10 voxels</option><option value="20">20 voxels</option><option value="200">200 voxels</option></select></label>
+  <label class="muted">Quality <select id="size" aria-label="Quality"><option value="10">Low (10 voxels)</option><option value="20">High (20 voxels)</option></select></label>
   <label class="muted">Test world <select id="world" aria-label="Test world"></select></label>
   <span class="muted" id="fps"></span>
 </header>
@@ -436,7 +436,11 @@
   }
 
   // ---- One asset (stage) ----
-  // The asset to use at the chosen size (the 10-voxel file when no other size exists).
+  // Low quality uses the 10-voxel assets; high quality uses the 20-voxel ones. A device that can
+  // draw more starts on high; the menu changes it at any time.
+  const powerful = (navigator.hardwareConcurrency || 4) >= 6 && (window.devicePixelRatio || 1) >= 2;
+  document.getElementById('size').value = powerful ? '20' : '10';
+  // The asset to use at the chosen quality (the low-quality file when no high one exists).
   function sid(id) {
     const size = document.getElementById('size').value;
     return (size !== '10' && SPECS[id + '@' + size]) ? id + '@' + size : id;

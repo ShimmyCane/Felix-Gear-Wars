@@ -159,3 +159,11 @@ The woodyard scene in the inspector chains them: the lumberjack chops the tree, 
 - **Visiting:** a partner (a default for each asset, e.g. a child for a bunny) comes up, looks, and walks away.
 
 Each world has captions, and it plays again after a few seconds. The partner for each asset is in `PARTNERS` in the generator.
+
+## 12. Quality: low and high (no middle tier)
+
+- **Low** uses each asset's own file: 10 voxels across one cell. This is the default on most devices.
+- **High** uses the 20-voxel variant of every asset (`assets/variants/<id>@20.json`, made by `tools/asset_scale.py`), so the same asset is drawn with twice the detail everywhere.
+- The Quality menu in the inspector switches between them. A device that can draw more (at least six processor cores and a retina screen) starts on High. This is a guess, not a measurement; change the menu to override.
+- Above 24 voxels the viewer groups the voxels into blocks (see section 2), so the largest drawing is still cheap.
+- Work clothes: see `assets/workwear.md`. Every job currently has a low-quality placeholder.

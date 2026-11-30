@@ -7,7 +7,7 @@ picture stays the same and only the resolution changes. Writes
 assets/variants/<id>@<footprint>.json. These variants carry their parts and animations only;
 the viewer makes the voxels from the parts when the footprint is not 10.
 
-Run:  python3 tools/asset_scale.py            (writes 20 and 200 variants of every asset)
+Run:  python3 tools/asset_scale.py            (writes the 20-voxel (high quality) variant of every asset)
       python3 tools/asset_scale.py 64         (one other footprint)
 """
 import copy
@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SPECS_DIR = os.path.join(HERE, '..', 'assets', 'specs')
 VARIANTS_DIR = os.path.join(HERE, '..', 'assets', 'variants')
 BASE = 10
-SIZES = [20, 200]
+SIZES = [20]          # the high-quality size; the low quality is the 10-voxel file itself
 
 
 def _r(v, k):
