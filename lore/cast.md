@@ -11,15 +11,15 @@ Each one is the boss of a level in the game.
 | Name | Pronouns | Appears | Voice | Wants | Method |
 |---|---|---|---|---|---|
 | **The Rust Pike Lord** | he/him | book 1 | Loud. Counts every step out loud: "one, two, stamp." | The road to be his, and to be the biggest thing on it. | Marches straight at the wall, a wall of pikes in front. |
-| **The Whistle Thief** | she/her | book 1, book 3 (a song) | Sweet and tuneful. Speaks in whistles and riddles. | To be heard. Nobody listened to her when she was an archer in the Whistling Wood. | Steals songs so the Horde can march without being heard. |
+| **The Whistle Thief** | she/her | book 1, book 2, book 3 (a song) | Sweet and tuneful. Speaks in whistles and riddles. | To be heard. Nobody listened to her when she was an archer in the Whistling Wood. | Steals songs so the Horde can march without being heard. |
 | **Baron Brassback** | he/him | book 1 | Booming, like a bell in a big room. Says "mine" a lot. | To be remembered for what he owns. | Wears stolen shields, so arrows bounce off him. |
 | **Fogblade** | they/them | book 1 | Whispers, very close. Never finishes a sentence. | To cut the chain of gears. Once a gear-maker's child, they feel the chain holds them still. | Waits in the fog and strikes from behind. |
 | **Captain Clatter** | she/her | book 1 | Jolly, loud, a joke for everything. Clangs when she walks. | Her horses to run free across the plain. | Charges, then laughs. Learns the spears are not a joke. |
 | **The Walking Wall** | they/them | book 1 | Deep and slow, felt through the ground more than heard. | To keep the pass shut, forever. | Weight. It steps, and the ground shakes. |
 | **The Ash Wizard** | he/him | book 1 | Smoky and grand. Gloats in long sentences. | To put out the stars, because the stars remind him of a light he lost. | Ash clouds that hide the sky. |
-| **The Rust King** | he/him | book 1 (the throne), book 3 (the last crossing) | Gentle and tired. Asks questions instead of giving orders. | Rest. He wants the Heart to stop so the kingdom can rest, the way he did. | Does not fight. Asks. |
-| **The Abbot of the Bell** | she/her | book 1 | Solemn. Sings instead of talking. | Quiet. The bell rang for a war once, and she cannot bear to hear it. | Wraps the bell in cloth, so the monks cannot turn the Horde. |
-| **The Bronze Bulwark** | they/them | book 1 | Polite and precise, like a clock. Says "after you" before every attack. | A perfect ring of shields that nothing can break. | A ring of shields. Stones bounce off. |
+| **The Rust King** | he/him | book 1 (the throne), book 3 (the Rust Gate) | Gentle and tired. Asks questions instead of giving orders. | Rest. He wants the Heart to stop so the kingdom can rest, the way he did. | Does not fight. Asks. |
+| **The Abbot of the Bell** | she/her | game only (campaign 1, chapter 9) | Solemn. Sings instead of talking. | Quiet. The bell rang for a war once, and she cannot bear to hear it. | Wraps the bell in cloth, so the monks cannot turn the Horde. |
+| **The Bronze Bulwark** | they/them | game only (campaign 1, chapter 10) | Polite and precise, like a clock. Says "after you" before every attack. | A perfect ring of shields that nothing can break. | A ring of shields. Stones bounce off. |
 
 ### Book 2 captains
 | Name | Pronouns | Voice | Wants | Method |
@@ -60,13 +60,13 @@ Each one is the boss of a level in the game.
 - **Sela Brand** (she/her), the smith. Fast, honest, makes the village's first shields.
 - **Pim** (they/them), eleven. The apprentice who reads Mara's ledger when she is not looking. Mara's successor.
 - **Brother Anselm** (he/him), keeper of the old bell tower. Sings the hours. Funny in a quiet way.
-- **Wend Tarrow** (she/her), captain of the archers who came from the Whistling Wood. Knew the Whistle Thief as a girl, and never says so.
+- **Wend Tarrow** (she/her), captain of the archers who came from the Whistling Wood. Was the Whistle Thief's friend as a girl (book 1), and makes up with her again at the Crossing (book 2).
 - **Juno Reyes** (she/her), a rune-reader who comes to the Works from the marsh. Can see the Witch's lanterns when nobody else can.
 
 ### Book 3: The Lanes
 - **Tobin Ashgrove** (he/him), about twenty-three. Leads a squad along three roads. Good at reading the ground. Learns to listen to his squad.
 - **Hal Brennick** (he/him), the squad's flanker. Loyal, careful, has a bad knee he does not talk about. Stays behind on the bell road.
-- **Wren Odell** (she/her), archer. Keeps a tally of everything in a bent notebook. Was a girl in the Whistling Wood who sang back to a bird.
+- **Ada Odell** (she/her), archer. Keeps a tally of everything in a bent notebook, the way Mara did. Was the girl at the well in Bramley Cross (book 2).
 - **Dunya Sable** (she/her), shieldbearer. Big heart, quiet voice.
 - **Osric Fenn** (he/him), builder. Jokes all the time, and means it when he stops.
 - **Sefa Marrow** (she/her), healer. Says the least, does the most. Knows the stories of the old keepers.
@@ -78,12 +78,12 @@ Each one is the boss of a level in the game.
 - Book 3 (The Lanes): loyalty (Hal stays behind), hard work (the squad drills), long-term gain (every flank costs time), good decisions (Tobin listens to Pell).
 
 ## Places that cross the books
-- **Cogsworth Meadow** (book 1 start). Three valleys away, the Gear Works (book 2). The squad leaves the Works (book 3).
-- **The Whistling Wood** (book 1, ch 2): the Whistle Thief's song. Wend's archers come from there (book 2). Wren sang back to a bird there (book 3).
+- **Cogsworth Meadow** (book 1 start). Three valleys away, the Gear Works (book 2 start). The Works moves to the Battlemage Keep (book 2 end), and the squad leaves from there (book 3).
+- **The Whistling Wood** (book 1, ch 2): the Whistle Thief's song. Wend's archers come from there (book 2). Wend and the Thief sing on the bell road (book 3).
 - **The Marsh** (book 1, ch 4, Fogblade's fog). The Wizards' Marsh (book 2, the Marsh Witch's lanterns). The left road (book 3).
-- **The Silent Bell** (book 1, ch 9). The Bell Tower (book 2, the Bell Keeper). The bell road (book 3, Captain Ring and Hal).
-- **The Rust Throne** (book 1, ch 7). The King's last crossing (book 3, the last lane).
-- **The Heart's wagon** (book 2): the Heart travels from the meadow to the Works in a straw cradle.
+- **The bridge bell** (book 1, Nell's). The Crossing's bell (book 2, ch 7, Anselm's old bell and the Bell Keeper). The bell road (book 3, Captain Ring and Hal).
+- **The Rust Throne** (book 1, ch 10). The Rust Gate in front of it (book 3, ch 10).
+- **The Heart's wagon** (book 2): the Heart travels from the Works to the Battlemage Keep in a straw cradle.
 
 ## Light touches for other stories
 Each book leaves one thing unexplained, for a later storyteller:

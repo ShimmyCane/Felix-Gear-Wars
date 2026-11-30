@@ -2,6 +2,31 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.18.0
+
+- **Story fixes, books 1 and 2** (published as v002 of each; v001 is archived):
+  - Book 1: the King was the Heart's first keeper and Captain Cogsworth its maker; Oda's first-chapter line now matches the notebook; Pocket's claim and the Pike Lord's count add up; Ivo is never called a boy; each chapter's last line points at the right next captain; night scenes stay at night; Fogblade's little gear fits beside the copper one at the end; Clatter's three prizes are given out; Ivo gives the Wall their own blanket; fewer "nobody has ever" lines; Nell's fear of the dark is set up before the tower.
+  - Book 2: Sela and Brother Anselm travel with the wagon; Hesper gave Mara the key before the start; why the Heart moves (the valley floods, so the Works moves to the Keep, which becomes home); the goats come all the way; the night forge is at Bramley Cross; Wend and the Whistle Thief remember making up in book 1; Mara's question mark asks whether the Keep will be home; Sela sleeps before the last two knights; less game talk.
+- **Book 3 plan fixes:** the squad is six plus Tobin; Osk is they/them throughout; Tobin takes the whistle from Pell in chapter 1 and gives it back in chapter 10; the missing plants are in the beats; the last gate is the Rust Gate (the Keep is home now); the Rust King has a new turn; Captain Ring brings her own bell; the archer Wren is now Ada, the girl at the well in book 2 (Wend and Wren sounded alike).
+- **Cast and outline** (`lore/cast.md`, `lore/outline.md`) match the books.
+- **Story cards:** the Whistle Thief, Fogblade, Captain Clatter, the Bronze Warden, Frostmane Vell and the Iron Captain have the right pronouns; the Battlemage Keep is in one place; book 3's bosses have their names (`F.B3_BOSS`); campaign 3 chapter 8 is "The Rust Gate".
+- **Narration:**
+  - British English for the narrator (it was set to American).
+  - A voice for every character (`tools/lore_voices.json`); the speaker of each line is worked out from the text, with fixes in `lore/books/<book>/speakers.json`.
+  - The chapter title is read.
+  - Longer pauses at scene breaks and before the last paragraph.
+  - Each book has its own pace.
+  - Names are respelled for the voice.
+  - Every piece is levelled to the same loudness.
+  - A chapter is re-recorded when its cast or settings change, not only its text.
+  - Shared code in `tools/voice_lib.py`.
+- **Lore page:**
+  - Follows along exactly, using each chapter's timing file.
+  - Plays synthesized story sounds (tick, bell, clap and more) where the text has them.
+  - Has quiet music that lifts in the long pauses, and shows *italics*.
+  - Music and sounds can each be switched off in ⚙️ Settings.
+- Recorded so far with the new narration: book 1 chapter 1 (a sample). Everything else, and the story cards, need `tools/make_lore_voice.py` and `tools/make_voice.py` run again.
+
 ## 0.17.0
 
 - **Campaign 3 has its own page** (`campaign3.html`). It shows only the Lanes levels, with a link back to the main page. The main page links to it once campaign 2 is complete. Progress is shared, so the unlock rule is the same on both pages.

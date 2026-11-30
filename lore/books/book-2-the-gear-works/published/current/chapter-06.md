@@ -3,7 +3,8 @@
 The pine forest began where the road went up. The trees were tall and dark, and their branches reached over the road like
 a roof made of needles.
 
-Wend Tarrow walked at the front, with her bow across her back and her quiver full of arrows. The archers walked behind her in
+Wend Tarrow had met the wagon at the edge of the pines with twelve archers from the Whistling Wood, as she had promised
+Mara long ago. Now she walked at the front, with her bow across her back and her quiver full of arrows. The archers walked behind her in
 a long, careful line. Nobody spoke. Even the goats were quiet.
 
 "Keep your heads down," said Wend. "And keep your eyes up."
@@ -57,7 +58,7 @@ children who wake it up.
 "Are you?" asked Mara politely.
 
 "Yes. It is a very important job. I stand here. I throw things. I make people go away." The face sighed, and a little shower
-of pine needles drifted down. "It is very lonely."
+of pine needles drifted down. "It is also very boring."
 
 ---
 

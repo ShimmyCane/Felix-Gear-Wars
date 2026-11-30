@@ -56,4 +56,4 @@ Ivo and Nell looked at each other and grinned. Then Nell rang the little bell on
 
 "It is still mine," he said to his boots, when the job was done. "But I suppose it can be borrowed."
 
-Far over the hill, something made of smoke began to drift towards the fog path, and a whispering voice said, "Hello? Is that the boy with the wheel?"
+Far over the hill, a long grey curl of fog began to drift along the path, and a whispering voice said, "Hello? Is that the Keeper with the wheel?"

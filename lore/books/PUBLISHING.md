@@ -24,8 +24,11 @@ deleted. If nothing has changed, the tool says so and does nothing.
 - Git history holds the same texts too, if you want the diff.
 
 ## Audio
-Audio is recorded from the published text (`tools/make_lore_voice.py`). It is expensive, so it is safe to throw it away and
-record again after a publish. The narrator re-records any chapter whose text has changed.
+Audio is recorded from the published text (`tools/make_lore_voice.py`): a narrator, a voice for each character
+(`tools/lore_voices.json`), sound cues, and a timing file per chapter (`audio/lore/<book>-chNN.json`) that the Lore page uses to
+follow along. It is safe to throw the audio away and record again after a publish. A chapter is re-recorded when its text, its
+cast, its speaker fixes (`speakers.json`) or the tool's settings change. Before recording a book, check who says each line:
+`python3 -I tools/make_lore_voice.py --plan --guesses --book N`.
 
 ## Order of work
 1. Draft and review inside `drafts/` and `reviews/` (internal).

@@ -4,7 +4,7 @@ window.FGW_LORE = {
   {
    "no": 1,
    "title": "The Keeper of the Wheel",
-   "version": 1,
+   "version": 2,
    "chapters": [
     {
      "n": 1,
@@ -55,7 +55,7 @@ window.FGW_LORE = {
       "Oda put her cup down very slowly. She looked up at the wooden roof on the hill, which was glowing faintly in the morning sun. Then she looked at Tin, who saluted her.",
       "\"Then it has started,\" said Oda.",
       "\"Started what?\" asked Nell.",
-      "\"The thing your grandfather's grandfather was always afraid of,\" said Oda. \"The Heart waking up.\"",
+      "\"The thing the old Keepers waited a hundred years for,\" said Oda. \"The Heart waking up.\" She pulled her shawl tight. \"And if we can hear it, so can the Horde.\"",
       "At the bottom of the meadow, the long grass rustled. Four figures came out of it, one after another. They wore red coats, funny hats with bells on them, and scarves that were torn at the ends.",
       "\"Who are they?\" whispered Nell.",
       "\"The Rust Horde,\" said Oda. \"They do not like the Heart. They do not like noise. And they do not like hills.\"",
@@ -81,6 +81,314 @@ window.FGW_LORE = {
       "\"One. Two. Stamp. One. Two. Stamp. Wait, where was I?\""
      ],
      "audio": "audio/lore/book1-ch01.mp3",
+     "timing": {
+      "paras": [
+       [
+        3.77,
+        7.95
+       ],
+       [
+        8.45,
+        13.06
+       ],
+       [
+        13.56,
+        19.42
+       ],
+       [
+        19.92,
+        27.98
+       ],
+       [
+        28.48,
+        45.68
+       ],
+       [
+        46.18,
+        49.95
+       ],
+       [
+        50.27,
+        59.27
+       ],
+       [
+        59.59,
+        63.85
+       ],
+       [
+        64.17,
+        71.7
+       ],
+       [
+        72.02,
+        78.14
+       ],
+       [
+        78.46,
+        82.1
+       ],
+       [
+        82.42,
+        88.54
+       ],
+       [
+        89.04,
+        101.12
+       ],
+       [
+        101.62,
+        107.18
+       ],
+       [
+        107.5,
+        110.69
+       ],
+       [
+        111.01,
+        114.45
+       ],
+       [
+        114.95,
+        123.74
+       ],
+       [
+        124.24,
+        131.78
+       ],
+       [
+        132.28,
+        140.14
+       ],
+       [
+        140.64,
+        146.44
+       ],
+       [
+        146.94,
+        161.86
+       ],
+       [
+        162.36,
+        167.39
+       ],
+       [
+        167.89,
+        174.95
+       ],
+       [
+        175.45,
+        181.09
+       ],
+       [
+        181.59,
+        187.0
+       ],
+       [
+        187.5,
+        196.97
+       ],
+       [
+        197.47,
+        201.16
+       ],
+       [
+        201.66,
+        202.26
+       ],
+       [
+        202.76,
+        212.4
+       ],
+       [
+        212.9,
+        213.5
+       ],
+       [
+        214.0,
+        225.05
+       ],
+       [
+        225.55,
+        228.53
+       ],
+       [
+        229.03,
+        233.66
+       ],
+       [
+        234.16,
+        244.53
+       ],
+       [
+        245.03,
+        252.27
+       ],
+       [
+        252.77,
+        256.62
+       ],
+       [
+        256.94,
+        260.56
+       ],
+       [
+        261.06,
+        264.43
+       ],
+       [
+        264.93,
+        267.42
+       ],
+       [
+        267.92,
+        271.85
+       ],
+       [
+        272.35,
+        279.75
+       ],
+       [
+        280.25,
+        286.22
+       ],
+       [
+        286.72,
+        296.4
+       ],
+       [
+        296.9,
+        300.48
+       ],
+       [
+        300.8,
+        303.34
+       ],
+       [
+        303.66,
+        317.22
+       ],
+       [
+        317.72,
+        328.71
+       ],
+       [
+        329.21,
+        331.58
+       ],
+       [
+        331.9,
+        340.48
+       ],
+       [
+        340.98,
+        349.54
+       ],
+       [
+        350.04,
+        365.04
+       ],
+       [
+        365.36,
+        369.62
+       ],
+       [
+        370.12,
+        380.09
+       ],
+       [
+        380.59,
+        387.59
+       ],
+       [
+        388.09,
+        396.36
+       ],
+       [
+        396.86,
+        401.97
+       ],
+       [
+        402.47,
+        406.02
+       ],
+       [
+        406.52,
+        415.03
+       ],
+       [
+        415.53,
+        418.87
+       ],
+       [
+        419.19,
+        421.85
+       ],
+       [
+        422.35,
+        429.71
+       ],
+       [
+        430.21,
+        442.97
+       ],
+       [
+        443.47,
+        446.85
+       ],
+       [
+        447.35,
+        452.81
+       ],
+       [
+        453.31,
+        461.43
+       ],
+       [
+        461.93,
+        465.11
+       ],
+       [
+        465.43,
+        472.06
+       ],
+       [
+        472.56,
+        477.19
+       ],
+       [
+        478.29,
+        482.7
+       ]
+      ],
+      "cues": [
+       [
+        115.0,
+        "bell",
+        3
+       ],
+       [
+        179.7,
+        "click",
+        3
+       ],
+       [
+        201.71,
+        "tick",
+        1
+       ],
+       [
+        212.95,
+        "tick",
+        1
+       ],
+       [
+        227.98,
+        "click",
+        1
+       ]
+      ],
+      "duration": 483.3
+     },
      "prompts": [
       {
        "title": "The Wheel",
@@ -103,24 +411,25 @@ window.FGW_LORE = {
       "\"You count out loud,\" said Nell. \"So it's not really alone.\"",
       "The Pike Lord opened his mouth to say something very grumpy. Then he closed it again.",
       "\"Do you know,\" he said at last, \"that nobody has ever counted with me?\"",
-      "\"Ivo counted with you,\" said Pocket, who was still sitting on the bank with the long notched stick across her knees. \"Yesterday. At the bottom of the hill. You counted to a hundred and forty-one and then said it was rude to count the steps.\"",
-      "\"It was rude,\" said the Pike Lord. \"They were my steps.\"",
+      "\"I count,\" said Pocket, who was sitting on the bank with the long notched stick across her knees. \"I counted all hundred and forty-one steps up the Keeper's hill yesterday.\"",
+      "\"You counted *alone*,\" said the Pike Lord. \"Behind my back. That is not the same thing at all.\"",
       "Ivo stepped up beside him, next to his boots, which were very big and very shiny.",
-      "\"Would you like a hand with the counting?\" asked Ivo. \"You could say the number and I could say the stamp.\"",
+      "\"Would you like a hand with the counting?\" asked Ivo. \"You say one, I'll say two, and Nell can say stamp.\"",
       "The Pike Lord thought about this for a very long time. A bird landed on his pike and then flew away again, because it was not going to wait.",
       "\"Very well,\" he said. \"One.\"",
       "\"Two,\" said Ivo.",
       "\"Stamp,\" said Nell, and she jumped on the bridge so hard that the bell rang.",
       "*DING!* went the bridge bell, and the Pike Lord stamped without meaning to.",
       "\"Three,\" he said, in a voice that was no longer grumpy at all. \"Four. Five.\"",
-      "They counted all the way to twenty, which took a long time, and was very loud, and made the goats come down to the fence to join in.",
-      "\"Thirty,\" said the Pike Lord, at last. He sat down on the bridge and wiped his nose on his red sleeve. \"Nobody has ever counted with me before.\"",
+      "They counted all the way to thirty, which took a long time, and was very loud, and made the goats come down to the fence to join in.",
+      "\"Thirty,\" said the Pike Lord, at last. He sat down on the bridge and wiped his nose on his red sleeve. \"That was much better than counting alone.\"",
       "\"Are you still grumpy?\" asked Ivo.",
       "\"Terribly,\" said the Pike Lord. \"Do not be nice to me.\" And then he smiled, very quickly, behind his pike, so that nobody could see him do it except Nell, who saw it, and told nobody.",
       "Rivet gave Ivo a tiny salute, then another one to Nell, and then fell backwards into the river to show that the Horde was not very good at swimming, and certainly not at being dignified.",
       "Far away on the other side of the wood, a new sound began. It was a whistle, very clear and very loud, and it sounded terribly pleased with itself."
      ],
      "audio": "audio/lore/book1-ch02.mp3",
+     "timing": null,
      "prompts": [
       {
        "title": "The Pike Lord Counts",
@@ -154,7 +463,7 @@ window.FGW_LORE = {
       "It was the old wood song, the one with the low hum underneath it. Ivo hummed the hum. Nell clapped the beat. And the Thief, who had been whistling all alone for years, stopped whistling, and listened.",
       "Then, very quietly, she began to hum too.",
       "The trees began to hum. They hummed low, then louder, until the whole wood was humming like a big warm kettle. The archers in the bracken started to sing along, and their voices came out of the trees like birds coming home.",
-      "When the song finished, the Whistle Thief was quiet for a long time. Then she said, in a small, surprised voice, \"Nobody ever listened to me before.\"",
+      "When the song finished, the Whistle Thief was quiet for a long time. Then she said, in a small, surprised voice, \"I had forgotten what it feels like to be listened to.\"",
       "\"We're listening now,\" said Ivo.",
       "\"You are,\" said the Thief. She pulled her hat straight. \"Well. I still want a round of applause at the end of every song. But I suppose I could be persuaded to do it nicely.\"",
       "Then she dropped down out of the tree, bowed to Ivo, and walked off into the wood, humming the wood's own song as she went.",
@@ -164,6 +473,7 @@ window.FGW_LORE = {
       "But somewhere far off, on the Brass Hills road, a loud, shiny voice was already asking for somebody to notice it."
      ],
      "audio": "audio/lore/book1-ch03.mp3",
+     "timing": null,
      "prompts": [
       {
        "title": "The Whistle Thief",
@@ -203,9 +513,10 @@ window.FGW_LORE = {
       "\"Don't say thank you,\" said Brassback, going pinker than Ned. \"Just keep it dry.\"",
       "Ivo and Nell looked at each other and grinned. Then Nell rang the little bell on her raincoat, and the village children came running down the lane with a tin roof, a sack of old rags and a pot of oil, and mended Ned's shield on the spot, while Brassback stood in the rain and pretended he was not watching.",
       "\"It is still mine,\" he said to his boots, when the job was done. \"But I suppose it can be borrowed.\"",
-      "Far over the hill, something made of smoke began to drift towards the fog path, and a whispering voice said, \"Hello? Is that the boy with the wheel?\""
+      "Far over the hill, a long grey curl of fog began to drift along the path, and a whispering voice said, \"Hello? Is that the Keeper with the wheel?\""
      ],
      "audio": "audio/lore/book1-ch04.mp3",
+     "timing": null,
      "prompts": [
       {
        "title": "The Shiny Shield Captain",
@@ -218,7 +529,7 @@ window.FGW_LORE = {
      "title": "The Foggy Path",
      "paragraphs": [
       "The Fog Path was grey, damp and very, very quiet.",
-      "Ivo walked into the fog with Nell right behind them and a lantern in Nell's hand. The lantern made a little round room of light, and outside the room, the fog pressed close like wet wool.",
+      "Ivo walked into the fog with Nell right behind them and a lantern in Nell's hand. The lantern made a little round room of light, and outside the room, the fog pressed close like wet wool. Nell did not like the dark, and fog, she decided, was just the dark wearing a grey coat. She held the lantern very tightly.",
       "\"Hello?\" said Ivo.",
       "\"Hello,\" said the fog.",
       "Then the fog sneezed.",
@@ -241,10 +552,11 @@ window.FGW_LORE = {
       "Fogblade took it. They blew their nose so loudly that the fog jumped back in alarm, and then they laughed, a small surprised laugh that went up at the end.",
       "\"Thank you,\" they said. \"Thank you for the bread thing.\"",
       "Then the fog began to thin, and grey turned to silver, and the path ahead was suddenly clear. Fogblade had gone, but the handkerchief was lying in the grass, folded very neatly, with a small brass gear tucked into the corner.",
-      "Nell picked up the gear and turned it over in her fingers. \"It's the same as the copper one,\" she said. \"Only smaller. And it's going the wrong way.\"",
-      "Ivo looked at the gear. Then they looked up the road, where a big, shiny shadow was lying in the grass with its arms folded."
+      "Nell picked up the gear and turned it over in her fingers. \"It's the same as the copper one,\" she said. \"Only smaller. Look, its teeth would fit right next to it.\"",
+      "Ivo put the gear carefully in their pocket. Then they looked up the road, where the fog ended and a wide plain began, and somewhere far across it, something was going *clang, clang, clang*."
      ],
      "audio": "audio/lore/book1-ch05.mp3",
+     "timing": null,
      "prompts": [
       {
        "title": "The Foggy Path",
@@ -261,7 +573,7 @@ window.FGW_LORE = {
       "Every horse had a shining horseshoe. Every horseshoe was a little bit louder than the last. When the horses tossed their heads, they went *clang, clang, clang*, and when they walked, they went *clatter, clatter, clatter*, which was not a coincidence, because they were named after their captain.",
       "\"WE ARE THE FASTEST HORSES IN ALL THE LAND!\" shouted Captain Clatter. She had a feathered helmet, a grin as wide as the plain, and a great big laugh that went all the way to the mountains and bounced back.",
       "\"Are you?\" asked Ivo.",
-      "\"Of course we are,\" said Clatter. \"We win every race. Every race we've ever had. I've won against the wind, and the rain, and a goat called Gerald.\"",
+      "\"Of course we are,\" said Clatter. \"We win every race. Every race we've ever had. I've won against the wind, and the rain, and my own shadow.\"",
       "\"Who came second?\" asked Nell.",
       "Clatter's grin wobbled, just a little. \"Nobody,\" she said. \"Nobody has ever come second. It is very hard to come second to a horse.\"",
       "\"Have you ever raced with anybody else?\" asked Ivo.",
@@ -274,18 +586,20 @@ window.FGW_LORE = {
       "Clatter frowned. \"Who gets the fastest prize?\"",
       "\"The fastest horse,\" said Ivo. \"Obviously.\"",
       "\"And the funniest?\"",
-      "\"Gerald the goat,\" said Nell. \"He is very funny, and he is coming in second.\"",
+      "\"Gerald the goat,\" said Nell. \"Tomas's goat. He is very funny, and he is coming too.\"",
       "\"And the most polite?\"",
       "\"Whoever says please first,\" said Ivo, and looked straight at Clatter.",
       "Clatter laughed, and then she said, \"Please,\" very loudly, and all the horses lifted their heads.",
       "So they raced. The horses galloped across the plain, and the scouts ran after them, shouting, and Gerald the goat trotted in a dignified way at the back, and the village children came out of the reeds with their hands in the air, cheering for everybody.",
-      "Clatter came first, because she was the fastest. Rivet came last, because he tripped over his own bell. And Pocket came second, which she said was a much better place to be, because she could see everybody else's back.",
+      "Clatter's grey horse came first, because it was the fastest. Rivet came last, because he tripped over his own bell. And Pocket came second, which she said was a much better place to be, because she could see everybody else's back.",
       "Then Clatter laughed so hard that she fell over backwards into the long grass and lay there kicking her boots. The horses came over to sniff her helmet, and Gerald ate some of the feather, which was a mistake.",
       "When she sat up again, she looked different. She held out a hand to Rivet, who was still very out of breath. \"Good race,\" she said. \"You are not very fast, but you are the best at falling over.\"",
       "\"Thank you,\" said Rivet, shaking her hand with great dignity. \"Please come next week. We will be grumpy about it.\"",
+      "Then Ivo gave out the prizes, which were three of Oda's biscuits. The fastest prize went to the grey horse, who ate it. The funniest prize went to Gerald, for eating the feather. And the most polite prize went to Captain Clatter, for saying please first, and she was so surprised that she said thank you as well.",
       "Far away, past the mountain pass, a long, slow sound began. It was a snore, so deep that it made the goats stop chewing."
      ],
      "audio": "audio/lore/book1-ch06.mp3",
+     "timing": null,
      "prompts": [
       {
        "title": "The Big Race",
@@ -314,16 +628,17 @@ window.FGW_LORE = {
       "\"A bed,\" said the wall at last. \"A soft one. With blankets. And a pillow the shape of a hill.\"",
       "\"Easy,\" said Ivo. \"Nell, what's the nearest bed?\"",
       "\"Oda's,\" said Nell. \"Obviously. But she'll want it back.\"",
-      "So Ivo and Nell went back down the pass, and they went to the village, and they knocked on every door. They came back with the cart, pulled by Tomas, who had brought the goats along to help, and the cart was full of hay, and three blankets, and a pillow that Oda had sewn out of an old shawl, and it was very much the shape of a hill, because Oda had made it that way on purpose.",
+      "So Ivo and Nell went back down the pass, and they went to the village, and they knocked on every door. They came back with the cart, pulled by Tomas, who had brought the goats along to help, and the cart was full of hay, and two blankets, and Ivo's own patchwork blanket, which Ivo had slept under every night of their whole life and did not really want to give away, and a pillow that Oda had sewn out of an old shawl, and it was very much the shape of a hill, because Oda had made it that way on purpose.",
       "\"Is it a hill?\" asked the wall, when it saw the pillow.",
       "\"It's a pillow,\" said Ivo. \"Shaped like a hill. Oda says it's good for dreaming.\"",
       "The wall was quiet for a long time. Then, very carefully, it lowered itself down, one plate at a time, until it was lying across the pass like a sleeping dog, with its head on the pillow and its eyes shut.",
-      "\"Thank you,\" it said, sleepily. \"Nobody has ever asked me that before. Wake me up at breakfast.\"",
+      "\"Thank you,\" it said, sleepily, and pulled Ivo's patchwork blanket up to its chin. \"That was the first sensible question anybody has asked me in a hundred years. Wake me up at breakfast.\"",
       "\"We will,\" said Ivo.",
       "The pass was open. The goats came down from the rocks in a long, happy line, and walked past the wall without a single worry, and the village children cheered from the bottom, and somewhere over the mountains a grumpy voice said, \"Oh, that's a *nice* pillow,\" and it was not sure who had said it.",
       "But at the top of the pass, a thin trail of black smoke was rising into the sky, and it was drifting towards the Tower of Stars."
      ],
      "audio": "audio/lore/book1-ch07.mp3",
+     "timing": null,
      "prompts": [
       {
        "title": "The Sleepy Wall",
@@ -357,13 +672,14 @@ window.FGW_LORE = {
       "\"What does the wheel want from us?\"",
       "Oda looked at the cupboard, and the notebook, and at Ivo's hands on the stair rail, which were small and brave and very steady.",
       "\"To be kept by many hands,\" she said quietly. \"That is what Cogsworth wrote. That is what I think, too.\"",
-      "Upstairs, a door banged. Someone was running. Nell's voice came up the stairs, breathless and loud. \"Ivo! Ivo! Are you awake? Because the Walking Wall is awake, and it's sent us a card, and it says it wants to know what breakfast is!\"",
-      "Then she stopped, halfway through the door, because she had heard the last words, and she was looking at the notebook, and then at Oda's face.",
+      "The front door banged. Someone was running. Nell's voice came down the hall, breathless and loud. \"Ivo! Ivo! Are you awake? Because the Walking Wall is awake, and it's sent us a card, and it says it wants to know what breakfast is!\"",
+      "Then she stopped, halfway down the hall, because she had heard the last words, and she was looking at the notebook, and then at Oda's face.",
       "\"Keep it with many hands,\" said Nell slowly. \"Is that a rule?\"",
       "\"It's a rule,\" said Ivo. \"And we're going to start keeping it right now.\"",
-      "Outside, a thick grey cloud rolled over the top of the hill and blotted out the morning. Somewhere in its middle, a tall voice began to laugh a long, cross, smoky laugh."
+      "Outside, a thick grey cloud rolled over the top of the hill and blotted out the moon. Somewhere in its middle, a tall voice began to laugh a long, cross, smoky laugh."
      ],
      "audio": "audio/lore/book1-ch08.mp3",
+     "timing": null,
      "prompts": [
       {
        "title": "Oda's Notebook",
@@ -377,7 +693,7 @@ window.FGW_LORE = {
      "paragraphs": [
       "The cloud over the hill was thick enough to sit on, and it smelled of burnt toast and old chimneys.",
       "In the middle of the cloud stood the Ash Wizard. He wore a sooty robe that trailed on the ground, and a tall hat that was smoking gently at the top, and he was leaning on a staff shaped like a crooked chimney.",
-      "\"Those stars,\" he said, pointing his staff up at the sky, where the first stars were starting to peep through the morning. \"They are far too bright. They wake me up. They are rude.\"",
+      "\"Those stars,\" he said, pointing his staff up at the sky, where the first stars were starting to peep through the smoke. \"They are far too bright. They wake me up. They are rude.\"",
       "\"They're stars,\" said Nell. \"They don't mean to be rude. They just shine.\"",
       "\"Exactly,\" said the Ash Wizard. \"They just shine. And I used to shine too. Do you know what it is like to be a star keeper, and to watch the light go out of you, one spark at a time?\"",
       "Nobody answered. The wizard's smoke curled round his hat, and for a moment he looked less like a grumpy cloud and more like an old man who was very tired.",
@@ -388,7 +704,7 @@ window.FGW_LORE = {
       "\"Then let's go up and see,\" said Ivo.",
       "\"The tower?\" said Nell. Her voice went very small. \"The tower stair goes up a hundred steps, in the dark, and there's no railing, and it's cold, and it goes round and round.\"",
       "\"Then we'll count them,\" said Ivo. \"Every step. Out loud. So you always know where you are.\"",
-      "\"And we'll take a lantern,\" said Oda, who had come out to the door in her shawl. She handed Nell a small brass lantern with a glass front and a wick that was already lit. \"A light is the easiest thing in the world to carry, if you do it together.\"",
+      "\"And we'll take a lantern,\" said Oda, who had come out to the door in her shawl. She handed Ivo a small brass lantern with a glass front and a wick that was already lit. \"A light is the easiest thing in the world to carry, if you do it together.\"",
       "So they went. Ivo carried the lantern, and Nell held onto the back of Ivo's jumper, and the Ash Wizard walked slowly behind them, with his smoking hat in his hands, looking very surprised to be going up a tower at all.",
       "\"One,\" said Ivo, on the first step.",
       "\"Two,\" said Nell, very quietly.",
@@ -399,7 +715,7 @@ window.FGW_LORE = {
       "At the top of the tower there was a round room with a window in every wall, and in the middle of the room was a ring of old brass stars, dusty and dim, waiting to be lit.",
       "The Ash Wizard came up the last step, gasped, and looked at the stars. For a long time he said nothing at all.",
       "Then Ivo lifted the lantern, and Nell carefully touched the first brass star, and it gave a little shiver and a glow, and then, very softly, the star began to shine.",
-      "One star lit. Then another. The smoke around the tower thinned, and the sky grew clear and blue, and a second star came out in the sky, and then a third, and a fourth, all the way down the hill and across the meadow.",
+      "One star lit. Then another. The smoke around the tower thinned, and the night sky grew clear and deep, and a second star came out, and then a third, and a fourth, all the way down the hill and across the meadow.",
       "\"Oh,\" said the Ash Wizard. He sat down on the top step, very suddenly, and put his smoking hat over his face. \"Oh, oh. Oh.\"",
       "\"Are you crying?\" asked Nell.",
       "\"No,\" said the Ash Wizard, from under the hat. \"It is only smoke. It gets in my eyes. Very dreadful, smoke.\"",
@@ -407,6 +723,7 @@ window.FGW_LORE = {
       "Far away, past the mountains and the old, silent road, a very tired, very old voice was saying, \"I should like to sleep now, please.\""
      ],
      "audio": "audio/lore/book1-ch09.mp3",
+     "timing": null,
      "prompts": [
       {
        "title": "The Grumpy Wizard and the Stars",
@@ -427,7 +744,7 @@ window.FGW_LORE = {
       "\"Hello,\" said Ivo politely. \"I'm Ivo. I wind the wheel on the hill at Cogsworth Meadow. And this is Nell, and that is Tin, who is a spearman and who is very brave.\"",
       "\"I know who you are,\" said the King. \"Everyone knows the Keeper. Tell me, Keeper, have you ever been so tired that you could not even count to ten?\"",
       "\"Sometimes,\" said Ivo.",
-      "\"Then you will understand,\" said the King, and his voice dropped very low. \"I was the first keeper of the Heart. I wound it, every morning, for years and years. And one day I could not do it any more, and I thought, if the Heart would only stop, I could rest. So I tried to stop it. And the rust came, and I could not stop being tired. I could only stop being anything else.\"",
+      "\"Then you will understand,\" said the King, and his voice dropped very low. \"Captain Cogsworth made the Heart, and I was its first keeper. He told me it should be kept by many hands. I did not listen. I thought a keeper should do it alone. So I wound it alone, every morning, for years and years. And one day I could not do it any more, and I thought, if the Heart would only stop, I could rest. So I tried to stop it. And the rust came, and I could not stop being tired. I could only stop being anything else.\"",
       "\"So stop the Heart,\" said the King gently. \"Please. Stop it for me, Keeper. Let me sleep.\"",
       "Ivo sat down on the bottom step of the throne. Nell sat down beside them. Tin looked up at the King with very wide eyes, and then sat down too, very carefully, on the carpet.",
       "\"Can I ask you something?\" said Ivo.",
@@ -440,7 +757,8 @@ window.FGW_LORE = {
       "\"Show me,\" said the King. \"Show me the wheel.\"",
       "So Ivo took the copper handle from their pocket, and they walked with the King, and Nell, and Tin, back down the broken road, past the mountains, over the bridge, all the way up the hill to the Keeping Wheel, and the wooden roof creaked in welcome.",
       "Under the roof, the wheel was still. The wrong-way gear was turning, very quietly, in its dark little corner, going backwards, as it always had.",
-      "Ivo knelt down and looked at it. Then Ivo looked up at the King, and at Nell, and at Oda, who had come up the hill on her stick, very slowly, with her shawl pulled tight.",
+      "Ivo knelt down and looked at it. There was a gap beside it, a small empty space where one more gear should have been. Ivo took Fogblade's little brass gear out of their pocket, and it fitted the gap exactly, *clink*, with its teeth between the copper gear and the wheel.",
+      "Then Ivo looked up at the King, and at Nell, and at Oda, who had come up the hill on her stick, very slowly, with her shawl pulled tight.",
       "\"Turn it,\" said Oda. \"Together.\"",
       "So Ivo put one hand on the copper gear, and Nell put her hand on Ivo's shoulder, and Oda put her hand on the handle. And the King put his hand over all of theirs, and they turned it.",
       "*Click.*",
@@ -448,11 +766,12 @@ window.FGW_LORE = {
       "The little copper gear went round the right way at last. Every gear on the wheel began to turn with it, and the window in the big brass gear opened, and a tiny spearman tumbled out, and landed on the floor, and saluted the King.",
       "\"Oh,\" said the King, very softly, and he smiled. \"Oh, that is a good sound.\"",
       "Then he yawned, and sank back into the cushions, and fell fast asleep, with the blanket over his knees and the crown on the arm of his chair. Nobody woke him up. Nobody needed to.",
-      "Far away in the mountain pass, a big, grumpy voice began to count again. Then it stopped, and started again, and this time it counted slowly, and it did not stamp at all.",
+      "Far away by the bridge, a big, grumpy voice began to count again. Then it stopped, and started again, and this time it counted slowly, and it did not stamp at all.",
       "In the morning, the village wound the Keeping Wheel together. Oda did it on her good days, and Ivo on the others, and Nell held the handle while Tin counted the turns out loud, very seriously, all the way to one hundred and forty-one.",
       "And every morning after that, somebody in Cogsworth Meadow said the old rule, just before they began: \"Be good to the gears, and they will be good to you.\" And then, because Ivo had added a new line to it, they said the rest. \"And be good to each other, too.\""
      ],
      "audio": "audio/lore/book1-ch10.mp3",
+     "timing": null,
      "prompts": [
       {
        "title": "The Rust Throne",
@@ -465,7 +784,7 @@ window.FGW_LORE = {
   {
    "no": 2,
    "title": "The Long Road",
-   "version": 1,
+   "version": 2,
    "chapters": [
     {
      "n": 1,
@@ -476,10 +795,11 @@ window.FGW_LORE = {
       "\"Twenty-two,\" she said, and wrote it in her ledger.",
       "Behind her, a very large man was pulling a very small cart. That was Dov Halloran, the miller. There was flour in his\neyebrows, and he was not happy.",
       "\"The river is low,\" Dov grumbled. \"I do not like leaving the mill with the wheel still stuck.\"",
-      "\"The mill has Sela,\" said Mara. \"And Sela can fix almost anything with a hammer.\"",
-      "\"Sela can fix anything,\" said Dov. \"That is what worries me. She will hammer all day and forget to come home.\"",
-      "Dov did not say the rest of it, but Mara knew. Three winters ago the flood had taken the old mill, stone by stone, and\nDov had built the new one with his own two hands. Since then he counted everything twice, and worried about the other\nhalf. Mara wrote *mill: Sela, one hammer* in the ledger, and under it she drew a small line. The line meant *watch this*.",
-      "The Heart sat in the middle of the wagon, in a nest of straw, wrapped in a blanket like a sleeping baby. It was round and\nbronze, and about as big as a barrel. Every few seconds it made a small sound, *tick*, and every gear in the Works turned a\nlittle bit with it.",
+      "\"The mill has the Brand boys,\" said Mara. \"And the wagon has Sela. Sela can fix almost anything with a hammer.\"",
+      "\"Sela can fix anything,\" said Dov. \"That is what worries me. She will hammer all day and forget to sleep.\"",
+      "Dov did not say the rest of it, but Mara knew. Three winters ago the flood had taken the old mill, stone by stone, and\nDov had built the new one with his own two hands. Since then he counted everything twice, and worried about the other\nhalf. Mara wrote *Sela: one hammer* in the ledger, and under it she drew a small line. The line meant *watch this*.",
+      "The Heart sat in the middle of the wagon, in a nest of straw, wrapped in a blanket like a sleeping baby. It was round and\nbronze, and about as big as a barrel. Every few seconds it made a small sound, *tick*, and every gear in the Works turned a\nlittle bit with it, for the last time in this valley.",
+      "The Heart had come to the Works from Cogsworth Meadow when Mara was small. Many hands had lifted it out of its old hill on\nropes, because Ivo had said a Heart should live where the most people could keep it. But the valley flooded now, more often\nevery year. So the Works had decided to move, all of it, up the long road to the old Battlemage Keep on the highest hill,\nwhere no flood could reach and the Heart's tick could be heard on every road. The rest of the village would follow with the\ncarts. The Heart went first.",
       "\"It is hungry,\" said Brother Anselm, who stood beside the big wagon wheel with one hand resting on the wood. \"It always\ngets hungry before a trip.\"",
       "\"It's a heart,\" said Pim, who was sitting on the tailboard with a pencil tucked behind one ear. \"Hearts don't get hungry.\nThey get tired.\"",
       "\"You sound very sure,\" said Anselm kindly.",
@@ -495,27 +815,29 @@ window.FGW_LORE = {
       "\"We came to say goodbye,\" said Ivo. \"Oda says the Heart needs a proper send-off. And Tomas brought the goats.\"",
       "Tomas was at the back of the lane with six goats on ropes. The goats were looking at the wagon with great suspicion.",
       "\"They are coming too?\" asked Dov, in a voice that suggested he would count them twice.",
-      "\"Only as far as the first stop,\" said Tomas. \"The grass there is better. They are very fussy about grass.\"",
+      "\"All the way,\" said Tomas. \"They are moving house too. They are very fussy about grass, and they have heard the grass at the Keep is the best.\"",
       "\"The goats have strong opinions,\" said Ivo, and everybody laughed, even Tam.",
       "Then Ivo walked up to the wagon and laid one hand on the blanket, and listened. *Tick.* Ivo smiled. \"It is still ticking,\" they\nsaid. \"Good.\"",
-      "Hesper Vale stood at the granary gate with the big iron key hanging from her belt. She had kept that key for forty years, and\nshe was not going to hand it over today. But when the wagon passed, she lifted one hand and gave Mara a small, dry nod, the\nkind that means *I will be watching*.",
+      "Hesper Vale stood at the granary gate, and for the first time in forty years there was no big iron key hanging from her\nbelt. An hour ago she had put it into Mara's hand, and she was still not sure about it. When the wagon passed, she lifted one hand and gave Mara a small, dry nod, the\nkind that means *I will be watching*.",
       "\"Ivo,\" said Mara, \"would you do something for me?\"",
       "\"Yes?\"",
       "\"Would you count the goats?\"",
       "Ivo counted the goats. Six. Tomas counted them too. Six. Tin counted them on his fingers and his spear, came to seven,\nand insisted on it for the rest of the morning.",
-      "When the wagon finally rolled out of the valley, the bell rang. Anselm pulled the rope himself. The sound went out over the\nfields and rolled up the hills, like a hand waving goodbye.",
+      "When the wagon finally rolled out of the valley, the bell rang. Anselm pulled the rope himself, one last time. The sound went\nout over the fields and rolled up the hills, like a hand waving goodbye. Then Anselm came puffing down the lane with his robe\nheld up in both hands, and climbed onto the back of the wagon, because a long road needs somebody to sing the hours.",
+      "Sela Brand swung up last of all, with her hammer in her belt and her toolbag on her back. She said nothing at all, which for\nSela was a kind of hello.",
       "Mara sat on the front bench beside Tam and opened the ledger on her knees. She wrote the date. She wrote the number of\nsacks, the number of loaves in the basket, and the number of lamps. Then she wrote four words that the wagon would need for\nthe whole trip.",
       "*Food. Wood. Gold. Runes.*",
       "\"What is that?\" asked Tam.",
       "\"Those are the four things the Heart drinks,\" said Mara. \"Bread for the spearmen. Timber for the bows. Gold for the knights.\nRunes for the mages. If one of them runs out, the Heart gets sad, and the gears slow down. A village is a bit like a heart, I\nthink. It needs all four, and it needs to notice when one is running thin.\"",
       "\"That's a lot of counting,\" said Tam.",
       "\"Yes,\" said Mara. \"That is why I like it.\"",
-      "She looked at the page again. Beside the word *runes* was a small question mark, from yesterday. \"What is the question\nfor?\" asked Tam.",
-      "\"I do not know yet,\" said Mara. \"But I think the answer is waiting at the end of the road, the same way the first stop is\nwaiting for us now.\"",
+      "Under the four words she wrote one more: *the Keep*. And beside it, after a moment, she drew a small question mark.\n\"What is the question for?\" asked Tam.",
+      "\"Whether it will be home,\" said Mara. \"I do not know yet. But I think the answer is waiting at the end of the road, the same\nway the first stop is waiting for us now.\"",
       "Far ahead of them, at the first stop, a lantern hung on a wooden post by the marsh. Juno was standing beside it, with her\nlamp in one hand and her notebook in the other, and she was watching the lantern very carefully.",
       "Nobody on the wagon knew yet that it was about to go out."
      ],
      "audio": "audio/lore/book2-ch01.mp3",
+     "timing": null,
      "prompts": [
       {
        "title": "The Wagon Leaves the Valley",
@@ -578,6 +900,7 @@ window.FGW_LORE = {
       "Mara did. She wrote it down."
      ],
      "audio": "audio/lore/book2-ch02.mp3",
+     "timing": null,
      "prompts": [
       {
        "title": "The Lantern at the First Stop",
@@ -598,7 +921,7 @@ window.FGW_LORE = {
       "The lanterns were all along the path now. Each one hung on a thin wooden post, and each one had a small glass door.\nMost were dark. A few still glowed, very faintly, like coals under ash.",
       "\"Who lights them?\" asked Mara.",
       "\"Nobody,\" said Juno. \"That's the strange part. The posts are old. Older than the wagon road. And every evening, when it gets\ndark, a light comes on by itself, very quietly. And then, a few hours later, it goes out again. Somebody takes it.\"",
-      "\"Taken,\" said Mara quietly. She would write it down later, when the pencil had dried.",
+      "\"Taken,\" said Mara quietly. She would write it down later, when there was light enough to write by.",
       "They came round a bend, and the reeds opened up into a little round clearing. In the middle of it sat a stone bench, and on\nthe bench sat a very grumpy woman.",
       "She was tall and thin, with a long grey cloak that looked like it had been woven out of fog. Her hair was the colour of dry\nstraw, and it stuck out in all directions. On her lap was a lantern, and inside the lantern was a tiny, trembling light.\nShe was holding it very, very close to her face, as if it might run away.",
       "\"Go away,\" she said, without looking up.",
@@ -635,6 +958,7 @@ window.FGW_LORE = {
       "Mara wrote it down, and then she wrote one more line under it, very small. *Someone is listening.*"
      ],
      "audio": "audio/lore/book2-ch03.mp3",
+     "timing": null,
      "prompts": [
       {
        "title": "The Marsh Witch",
@@ -692,6 +1016,7 @@ window.FGW_LORE = {
       "Far down the hill, a small light went on by the well, as if someone was saying thank you."
      ],
      "audio": "audio/lore/book2-ch04.mp3",
+     "timing": null,
      "prompts": [
       {
        "title": "The Granary on Wheels",
@@ -704,11 +1029,11 @@ window.FGW_LORE = {
      "title": "The Forge at Night",
      "paragraphs": [
       "Sela Brand had a rule. If a job was hard, you did it yourself, and you did it before anybody else woke up.",
-      "That was why the forge by the crossing, where the road met the river, was still glowing at midnight. Sela stood in front of the fire in her leather\napron, with sweat running down her face and a hammer as heavy as a loaf of bread in her hand. The anvil rang. *Clang.\nClang. Clang.*",
+      "That was why the old forge at Bramley Cross, which nobody had lit since the smith went away in the autumn, was glowing at midnight. Sela stood in front of the fire in her leather\napron, with sweat running down her face and a hammer as heavy as a loaf of bread in her hand. The anvil rang. *Clang.\nClang. Clang.*",
       "Behind her, in a long row on the cold stone floor, stood six knights. They were not finished yet. They had helmets with no\nvisors, and shields with no paint, and arms that were only half fitted, so they looked a bit like puzzles nobody had solved.",
       "\"Six knights,\" muttered Sela. \"Six knights in one night. Easy.\"",
-      "It was not easy. Knights are made in a line. Each one needs its iron shoes and its iron gloves, its helmet, its shield, and\nits strong, bent sword. One knight at a time. The forge can only make one piece at a time, and the line is only six long.\nIf the line gets longer than six, the wagon has to wait, and the Heart gets hungry while it waits.",
-      "\"Queue of six,\" said Sela, to nobody at all. \"That is the limit.\" A queue is a line of things that wait for their turn, one\nbehind the other, and a queue cannot be pushed to the front. Sela had learned that the hard way.",
+      "It was not easy. Knights are made in a line. Each one needs its iron shoes and its iron gloves, its helmet, its shield, and\nits strong, bent sword. One knight at a time, one piece at a time, and nobody can jump the line.",
+      "\"Six in a row,\" said Sela, to nobody at all. \"That is the limit.\"",
       "*Clang.*",
       "Somebody came to the door of the forge. A lamp came in first, swinging on a hook, and then Pim, carrying a stool under one arm\nand a cup of hot tea in the other hand.",
       "\"Sela,\" said Pim. \"You have been up since the sun went down. Mara says so.\"",
@@ -716,7 +1041,7 @@ window.FGW_LORE = {
       "\"She writes it in the book. Under *Sela: forge*. And then she writes *sleep: none*.\" Pim put the tea on the anvil's edge. \"It's a\nvery long line.\"",
       "Sela stopped hammering. She looked at the tea, and then at the stool, and then at the six knights, who had not moved at all.\nShe was very tired. She could feel it in her arms, and in her back, and in the back of her eyes.",
       "\"I can do it,\" she said. \"I have always done it.\"",
-      "\"I know,\" said Pim. \"That's what Dov says. He says you would hammer all day and forget to come home.\"",
+      "\"I know,\" said Pim. \"That's what Dov says. He says you would hammer all day and forget to sleep.\"",
       "\"Dov says a lot of things.\"",
       "\"He's right, though,\" said Pim. \"Isn't he?\"",
       "Sela did not answer. She picked up the tea and drank it. It was too sweet, and it was warm, and she had not noticed how cold\nshe had become until it was in her hands.",
@@ -741,7 +1066,8 @@ window.FGW_LORE = {
       "\"Four in one night,\" said Pim. \"With help. That is better than six alone who fall over on the road.\"",
       "Sela thought about this. She rubbed her eyes with the back of her wrist, which left a black smudge across her cheek.",
       "\"That is a fair point,\" she said. \"Write it in the book.\"",
-      "When the sun came up, the last two knights were finished. They stood in the row, shining, with their shields on their arms and\ntheir visors up. Tam came to the door with the wagon's horses, and stopped, and whistled through his teeth.",
+      "When the sun came up, Sela did something she had never done before. She put down her hammer with two knights still\nunfinished, and lay down on a sack in the corner, and went to sleep.",
+      "At noon she woke up, rested, and she and Pim finished the last two knights in an hour. They stood in the row, shining, with\ntheir shields on their arms and their visors up. Tam came to the door with the wagon's horses, and stopped, and whistled\nthrough his teeth.",
       "\"Did you do all that?\" he asked.",
       "\"No,\" said Sela. She put her hand on Pim's shoulder. \"We did.\"",
       "Mara arrived a few minutes later with the ledger under her arm. She opened it at the page marked *Sela: forge*. Then she\nlooked at the line under it, the one that said *sleep: none*.",
@@ -751,6 +1077,7 @@ window.FGW_LORE = {
       "Pim went red, and then went very quiet, and then, for the first time all journey, they did not look away."
      ],
      "audio": "audio/lore/book2-ch05.mp3",
+     "timing": null,
      "prompts": [
       {
        "title": "The Forge at Night",
@@ -763,7 +1090,7 @@ window.FGW_LORE = {
      "title": "The Lord of the Pines",
      "paragraphs": [
       "The pine forest began where the road went up. The trees were tall and dark, and their branches reached over the road like\na roof made of needles.",
-      "Wend Tarrow walked at the front, with her bow across her back and her quiver full of arrows. The archers walked behind her in\na long, careful line. Nobody spoke. Even the goats were quiet.",
+      "Wend Tarrow had met the wagon at the edge of the pines with twelve archers from the Whistling Wood, as she had promised\nMara long ago. Now she walked at the front, with her bow across her back and her quiver full of arrows. The archers walked behind her in\na long, careful line. Nobody spoke. Even the goats were quiet.",
       "\"Keep your heads down,\" said Wend. \"And keep your eyes up.\"",
       "\"Why both?\" asked Tam, who was holding his hat on with one hand.",
       "\"Because the trees are watching,\" said Wend, and then she grinned, so Tam would know she was joking. Mostly.",
@@ -784,7 +1111,7 @@ window.FGW_LORE = {
       "A huge face slowly formed in the bark of the biggest pine. It had deep grooves for eyes, a long crooked nose, and a mouth\nmade of a split in the wood. It looked down at them, not angrily, but very grumpily, the way a sleepy old dog looks at\nchildren who wake it up.",
       "\"Go away,\" said the face. \"I am busy being the Lord of the Pines.\"",
       "\"Are you?\" asked Mara politely.",
-      "\"Yes. It is a very important job. I stand here. I throw things. I make people go away.\" The face sighed, and a little shower\nof pine needles drifted down. \"It is very lonely.\"",
+      "\"Yes. It is a very important job. I stand here. I throw things. I make people go away.\" The face sighed, and a little shower\nof pine needles drifted down. \"It is also very boring.\"",
       "Wend put down her bow, very slowly. She walked forward, out of the line of archers, until she was standing right beneath the\ngreat trunk. The face looked down at her.",
       "\"You're one of the bowmen,\" said the Lord. \"You hurt my branch.\"",
       "\"I'm sorry,\" said Wend. \"I didn't mean to hurt you. I was trying to stop the stones. The stones were landing on my friends.\"",
@@ -816,6 +1143,7 @@ window.FGW_LORE = {
       "*Friend: whistling.*"
      ],
      "audio": "audio/lore/book2-ch06.mp3",
+     "timing": null,
      "prompts": [
       {
        "title": "The Lord of the Pines",
@@ -828,7 +1156,7 @@ window.FGW_LORE = {
      "title": "The Bell at the Crossing",
      "paragraphs": [
       "At the Crossing, the river was wide and brown, and the bridge was old and grey. Halfway across, in a stone tower, hung the\nbell.",
-      "Every morning for thirty years, Brother Anselm had climbed the tower and rung it, and sung the hours with it. Dawn, midday,\nand evening. The bell said the hour, Anselm sang the words, and the whole valley knew what time it was.",
+      "Brother Anselm had learned to ring on this bell when he was a boy, long before he went to the Works and rang its bell every\nmorning for thirty years. He had sung the hours with it: dawn, midday, and evening. The bell said the hour, Anselm sang the\nwords, and the whole river valley knew what time it was. He had been looking forward to ringing it again for the whole trip.",
       "But this morning, Anselm stood at the bottom of the tower with his hand on the cold stone, and he did not climb the stairs.",
       "\"Something is wrong,\" said Pim, who was carrying the water bucket beside him. \"The bell hasn't rung.\"",
       "\"No,\" said Anselm. He looked tired, and older than he had looked on the first day of the trip. \"The bell is quiet. And my\nvoice is tired. It is not as strong as it was when I was young. Last night, I tried to sing the evening hour, and only\nhalf of it came out. The other half was a croak.\"",
@@ -837,7 +1165,7 @@ window.FGW_LORE = {
       "Then a voice came from the top of the tower, rich and rolling, and full of jokes.",
       "\"Good morning, good morning! Is that Brother Anselm? You look like a bell that has lost its clapper!\"",
       "A man came out onto the high window ledge, waving his arms. He wore a long coat covered in tiny bells, and every time he moved,\nthey jingled. He had a big nose, a bigger grin, and a pair of spectacles that had been mended with string.",
-      "\"This is the Bell Keeper,\" said Anselm, not smiling. \"And that is my bell.\"",
+      "\"This is the Bell Keeper,\" said Anselm, not smiling. \"And that is my old bell.\"",
       "\"Not any more!\" said the Bell Keeper cheerfully. \"I borrowed its tune. The bell was far too lonely up here. Why did the bell go to the doctor?\"",
       "\"Please do not,\" said Pim.",
       "\"Because it was feeling *a bit tinny*!\" The Bell Keeper laughed at his own joke, and then he laughed even harder, as if somebody\nhad tickled him. \"Oh, I'm terrible. I know. But I am very good at tunes. Shall I play you one?\"",
@@ -854,12 +1182,12 @@ window.FGW_LORE = {
       "\"I have been *borrowing*,\" said the Bell Keeper, in an injured voice.",
       "Then the Thief looked up and saw Wend Tarrow, who had come down from the archers' line at the end of the bridge. The two of\nthem stared at each other across the wet boards, and for a long moment, nobody moved, not even the soldiers.",
       "\"Wend,\" said the Thief.",
-      "\"You left,\" said Wend. Her voice was not angry. It was just very tired. \"You left the wood and never came back. And nobody\nlistened to you, so you took the song.\"",
-      "\"You never listened either,\" said the Thief. \"You always said, *oh do be quiet, Thief*.\"",
+      "\"You left,\" said Wend. Her voice was not angry. It was just very tired. \"The Keeper clapped for you, and you sang with us\nfor one whole summer. Then you left the wood and never came back.\"",
+      "\"The Keeper went home,\" said the Thief. \"And you never clapped. Not once. You always said, *oh do be quiet, Thief*.\"",
       "Wend opened her mouth. Then she closed it again. She looked at the bell tower, and the Bell Keeper, and Anselm, and then at\nthe plums in the Thief's basket.",
       "\"I am listening now,\" said Wend quietly. \"Tell me what you wanted.\"",
-      "The Thief's hat slipped sideways. \"To be heard,\" she whispered. \"I wanted somebody to clap. And you never did. You only ever\nhummed the old song, and I was not allowed to join in.\"",
-      "\"I did not know you wanted to join in,\" said Wend. \"I thought you wanted to be the loudest one.\"",
+      "The Thief's hat slipped sideways. \"To be heard,\" she whispered. \"By you. The Keeper was kind, but you were my friend. And\nwhen we sang, you always had the top line, and I always had the hum underneath, where nobody could hear it.\"",
+      "\"I did not know you minded,\" said Wend. \"I thought you wanted to be the loudest one.\"",
       "\"I do,\" said the Thief, very small. \"I do. But I also wanted you.\"",
       "Anselm had been listening from the bottom of the tower, and now he took a deep breath, and then another, and climbed the\nfirst step.",
       "\"Would you sing with me?\" he asked the Thief. \"I am tired. My voice is not what it was. But the children have young voices,\nand I think they would like to learn it.\"",
@@ -879,6 +1207,7 @@ window.FGW_LORE = {
       "Then, under it, very small, she added: *Old friends: heard.*"
      ],
      "audio": "audio/lore/book2-ch07.mp3",
+     "timing": null,
      "prompts": [
       {
        "title": "The Bell at the Crossing",
@@ -903,7 +1232,7 @@ window.FGW_LORE = {
       "Mara was writing in the ledger. She looked up. \"The Horde made this?\"",
       "\"The forges made it,\" said the Warden. \"I am its keeper, and I keep it right. The Works' bronze is too shiny. It is far too shiny for a village that does not know how to look after it. I shall be taking it into my own care.\"",
       "Mara looked at the Works' shields, which were hanging in the wagon's side rack, bright and gleaming in the lamplight. Then\nshe looked back at the Warden, and she wrote a small, careful question mark beside the word *shiny*.",
-      "Sela came in through the side door, wiping her hands on her apron. She had been in the forge all morning, and her face was\nblack with soot, and her eyes were still tired from the long night before. She did not look like a person who was in the mood\nfor anybody to take anything away from her.",
+      "Sela came in through the side door, wiping her hands on her apron. She had been in the forge all morning, and her face was\nblack with soot, and her eyes were narrow from the glare of the fire. She did not look like a person who was in the mood\nfor anybody to take anything away from her.",
       "\"Warden,\" said Sela. \"I've been making shields for twelve years. Every one of them is bronze, and I polish each one with my\nown cloth. Nobody has ever said they were too shiny.\"",
       "\"Then you have not been keeping them properly,\" said the Warden. \"Shine is a kind of vanity. A shield should be dull and\nstrong.\"",
       "\"A shield should be bright,\" said Sela. \"So people can see it coming. A dull shield is a shield you can't find in a hurry.\"",
@@ -931,6 +1260,7 @@ window.FGW_LORE = {
       "\"Birds are for coming home,\" said Mara. \"And the bird on that shield came home to the Works today. So it is kept by two\npeople now.\""
      ],
      "audio": "audio/lore/book2-ch08.mp3",
+     "timing": null,
      "prompts": [
       {
        "title": "The Bronze Warden Counts",
@@ -944,7 +1274,7 @@ window.FGW_LORE = {
      "paragraphs": [
       "Mara had not slept properly since the valley.",
       "She knew this because she had written it down. Every night, in small neat letters at the bottom of the page: *sleep: two\nhours*. Then *sleep: one hour and a half*. Then, on the night after the bell, *sleep: none, but the book was very well kept.*",
-      "On the morning they reached the high road, the wagon rolled past a sign that said *THE KEEP: ONE DAY*, and Mara did not\ncheer. She sat on the front bench with the ledger open on her knees, and found that she could not remember how to add\ntwo sacks to three.",
+      "On the morning they reached the high road, the wagon rolled past a sign that said *THE KEEP: THREE DAYS*, and Mara did not\ncheer. She sat on the front bench with the ledger open on her knees, and found that she could not remember how to add\ntwo sacks to three.",
       "\"Mara,\" said Juno, who had come to sit beside her. \"You are doing the sum again.\"",
       "\"I know,\" said Mara. \"I cannot get it to come out.\"",
       "\"Give me the book.\"",
@@ -957,7 +1287,6 @@ window.FGW_LORE = {
       "\"I have been reading your book for a long time,\" said Pim. \"I know the words. I know which numbers go in which column. And I\nknow what the question marks mean, mostly.\"",
       "\"Mostly,\" said Mara, and almost smiled.",
       "\"Mostly,\" said Pim.",
-      "\"And a count is a bit like a queue, you know,\" said Pim. \"A line that waits for its turn. You cannot push one number to\nthe front just because you are the one holding the pencil. Everybody has to wait, and everybody has to be counted.\"",
       "Mara held the ledger for a moment longer. Then she thought about what Hesper had said, in the valley, with the big iron key\nin Mara's hand. *Pass it on before you get tired of it. That is the only rule.*",
       "She reached into her collar and pulled out the key on its string, and held it up so it caught the light.",
       "\"Hesper said I should give it to someone before I was tired of it,\" said Mara. \"I think I am very tired of it. Will you take\nthis too?\"",
@@ -988,6 +1317,7 @@ window.FGW_LORE = {
       "*Sleep: Mara. Good.*"
      ],
      "audio": "audio/lore/book2-ch09.mp3",
+     "timing": null,
      "prompts": [
       {
        "title": "The Keeper's Choice",
@@ -1040,13 +1370,14 @@ window.FGW_LORE = {
       "Late at night, when the stars came out, Pim climbed the steps to the Keep's wide flat roof, carrying the ledger in both arms.\nMara came up behind them, and Juno, and Tam, and Sela, and the Warden, and Brother Anselm, who had walked the whole long road\nwith a cough and a stubborn face.",
       "The wagon stood below them in the courtyard, with the Heart asleep in its straw, ticking softly. Every lantern along the road\nwas lit, all the way back to the marsh.",
       "\"Write it,\" said Mara. \"You are the keeper now.\"",
-      "Pim opened the new ledger on the flat stone wall of the roof, where the evening sun was still warm.\nThey took the pencil from behind their ear. They thought for a long time, the way Mara always did.",
+      "Pim opened the new ledger on the flat stone wall of the roof, which was still warm from the day's sun.\nThey took the pencil from behind their ear. They thought for a long time, the way Mara always did.",
       "Then, very carefully, in their own neat hand, Pim wrote the first line of the new book.",
       "*Bread: enough. And everyone was counted.*",
-      "And underneath it, Mara's small question mark, which had been waiting since the valley, was answered at last with one word,\nwritten in the smallest and happiest letters of all.",
+      "Then Mara opened the old ledger at its first page, where her small question mark had been waiting beside *the Keep* since\nthe valley. She answered it at last with one word, written in the smallest and happiest letters of all.",
       "*Home.*"
      ],
      "audio": "audio/lore/book2-ch10.mp3",
+     "timing": null,
      "prompts": [
       {
        "title": "Home at the Battlemage Keep",

@@ -50,8 +50,8 @@
 <text x="336" y="422" font-size="11" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">5 levels</text>
 <line x1="433" y1="359" x2="451" y2="359" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
 <rect x="454" y="284" width="188" height="150" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="548" y="308" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 8: The</text>
-<text x="548" y="326" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Battlemage Gate</text>
+<text x="548" y="308" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 8: The Rust</text>
+<text x="548" y="326" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Gate</text>
 <text x="548" y="348" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Three lanes. Prebuilt</text>
 <text x="548" y="363" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">buildings you can upgrade.</text>
 <text x="548" y="422" font-size="11" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">5 levels</text>

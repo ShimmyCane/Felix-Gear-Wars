@@ -5,7 +5,7 @@ Mara had not slept properly since the valley.
 She knew this because she had written it down. Every night, in small neat letters at the bottom of the page: *sleep: two
 hours*. Then *sleep: one hour and a half*. Then, on the night after the bell, *sleep: none, but the book was very well kept.*
 
-On the morning they reached the high road, the wagon rolled past a sign that said *THE KEEP: ONE DAY*, and Mara did not
+On the morning they reached the high road, the wagon rolled past a sign that said *THE KEEP: THREE DAYS*, and Mara did not
 cheer. She sat on the front bench with the ledger open on her knees, and found that she could not remember how to add
 two sacks to three.
 
@@ -39,9 +39,6 @@ know what the question marks mean, mostly."
 "Mostly," said Mara, and almost smiled.
 
 "Mostly," said Pim.
-
-"And a count is a bit like a queue, you know," said Pim. "A line that waits for its turn. You cannot push one number to
-the front just because you are the one holding the pencil. Everybody has to wait, and everybody has to be counted."
 
 Mara held the ledger for a moment longer. Then she thought about what Hesper had said, in the valley, with the big iron key
 in Mara's hand. *Pass it on before you get tired of it. That is the only rule.*

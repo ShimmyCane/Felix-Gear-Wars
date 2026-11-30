@@ -25,7 +25,7 @@ Most were dark. A few still glowed, very faintly, like coals under ash.
 "Nobody," said Juno. "That's the strange part. The posts are old. Older than the wagon road. And every evening, when it gets
 dark, a light comes on by itself, very quietly. And then, a few hours later, it goes out again. Somebody takes it."
 
-"Taken," said Mara quietly. She would write it down later, when the pencil had dried.
+"Taken," said Mara quietly. She would write it down later, when there was light enough to write by.
 
 They came round a bend, and the reeds opened up into a little round clearing. In the middle of it sat a stone bench, and on
 the bench sat a very grumpy woman.

@@ -5,15 +5,17 @@
 - **Juno Reyes (she/her):** rune-reader from the marsh. Sees the lanterns.
 - **Dov Halloran (he/him):** miller. Lost a mill to a flood once.
 - **Hesper Vale (she/her):** granary keeper. Forty years with the key.
-- **Sela Brand (she/her):** smith. Proud, fast, works alone.
+- **Sela Brand (she/her):** smith. Proud, fast, works alone. Travels with the wagon.
 - **Pim (they/them):** eleven, apprentice. Reads the ledger secretly.
 - **Tam Greer (he/him):** wagon driver. Nervous on big roads.
 - **Wend Tarrow (she/her):** captain of the archers from the Whistling Wood.
-- **Brother Anselm (he/him):** keeper of the bell tower and its hours.
+- **Brother Anselm (he/him):** rang the Works bell for thirty years; learned on the Crossing's bell as a boy. Travels with the wagon.
 - **Ivo (they/them):** from book 1, visits at the start with Tin the spearman.
-- **Tomas (he/him):** the goat-keeper of Cogsworth Meadow (book 1), who comes with the wagon's goats.
+- **Tomas (he/him):** the goat-keeper of Cogsworth Meadow (book 1), who comes all the way with the wagon's goats.
 
 ## The Heart and the wagon
+- The Heart was lifted out of its hill in Cogsworth Meadow years ago and has lived at the Works since. The valley floods, so
+  the Works is moving up the long road to the old Battlemage Keep on the highest hill. The Heart goes first; the village follows.
 - The Great Heart rides in a wagon in a nest of straw. It needs four things to keep ticking: bread (food), timber (wood), gold, and runes.
 - The wagon has a big wheel with gear teeth. When the Heart ticks, the wheel clicks.
 

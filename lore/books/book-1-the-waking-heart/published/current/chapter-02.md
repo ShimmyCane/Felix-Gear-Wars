@@ -22,13 +22,13 @@ The Pike Lord opened his mouth to say something very grumpy. Then he closed it a
 
 "Do you know," he said at last, "that nobody has ever counted with me?"
 
-"Ivo counted with you," said Pocket, who was still sitting on the bank with the long notched stick across her knees. "Yesterday. At the bottom of the hill. You counted to a hundred and forty-one and then said it was rude to count the steps."
+"I count," said Pocket, who was sitting on the bank with the long notched stick across her knees. "I counted all hundred and forty-one steps up the Keeper's hill yesterday."
 
-"It was rude," said the Pike Lord. "They were my steps."
+"You counted *alone*," said the Pike Lord. "Behind my back. That is not the same thing at all."
 
 Ivo stepped up beside him, next to his boots, which were very big and very shiny.
 
-"Would you like a hand with the counting?" asked Ivo. "You could say the number and I could say the stamp."
+"Would you like a hand with the counting?" asked Ivo. "You say one, I'll say two, and Nell can say stamp."
 
 The Pike Lord thought about this for a very long time. A bird landed on his pike and then flew away again, because it was not going to wait.
 
@@ -42,9 +42,9 @@ The Pike Lord thought about this for a very long time. A bird landed on his pike
 
 "Three," he said, in a voice that was no longer grumpy at all. "Four. Five."
 
-They counted all the way to twenty, which took a long time, and was very loud, and made the goats come down to the fence to join in.
+They counted all the way to thirty, which took a long time, and was very loud, and made the goats come down to the fence to join in.
 
-"Thirty," said the Pike Lord, at last. He sat down on the bridge and wiped his nose on his red sleeve. "Nobody has ever counted with me before."
+"Thirty," said the Pike Lord, at last. He sat down on the bridge and wiped his nose on his red sleeve. "That was much better than counting alone."
 
 "Are you still grumpy?" asked Ivo.
 

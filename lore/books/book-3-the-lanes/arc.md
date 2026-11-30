@@ -2,7 +2,7 @@
 
 **For:** second to fifth grade, read alone or aloud. **Length:** ten chapters, about 900 to 1,100 words each.
 **Tone:** warm and a little funny, with real danger handled kindly. The lane captains are grumpy, proud, or lonely, and nobody is truly hurt.
-**Lead:** Tobin Ashgrove, who leads a squad of six along three roads at once.
+**Lead:** Tobin Ashgrove, who leads a squad of six (Tobin makes seven) along three roads at once.
 
 ## The one-line story
 A squad leader who likes to make every decision alone learns that the people beside him can act without him, and that every promise has a cost on another road.
@@ -14,7 +14,7 @@ The book answers in three steps: Tobin decides everything (chapters 1 to 3), the
 ## Three acts
 - **Act one, the roads split (chapters 1 to 3):** the squad leaves the Works with the lane whistle. Brask runs off alone, and the frost on the middle road shows Tobin he is not hearing everything.
 - **Act two, the lanes fight (chapters 4 to 8):** each captain is grumpy in a new way. Sir Hobb is rudely polite, Osk sleeps at the gate, Harl slips behind the line, Captain Ring rings the bell road, and the Iron Captain repeats herself. Hal stays behind to hold the bell, and the others learn to ask.
-- **Act three, the last gate (chapters 9 to 10):** the Three-Lane Captain attacks every road at once. The squad splits, and Tobin trusts them. At the last gate, the Rust King is tired, and the whistle sounds all three roads.
+- **Act three, the last gate (chapters 9 to 10):** the Three-Lane Captain attacks every road at once. The squad splits, and Tobin trusts them. At the Rust Gate, the Horde wants the old Rust King as its banner, and the King speaks for himself at last; the whistle sounds all three roads.
 
 ## Gameplay echoes (every chapter shows one piece of how the game works)
 | Ch | Story | Game piece it echoes |
@@ -31,9 +31,9 @@ The book answers in three steps: Tobin decides everything (chapters 1 to 3), the
 | 10 | The last gate | the battlemage and the whistle's three-lane signal |
 
 ## The characters and their arcs
-- **Tobin Ashgrove (he/him), the squad leader.** Good at reading ground, bad at listening. *Arc:* from deciding alone to trusting the squad. He hands the whistle to Pell in chapter 10.
+- **Tobin Ashgrove (he/him), the squad leader.** Good at reading ground, bad at listening. *Arc:* from deciding alone to trusting the squad. He takes the whistle from Pell in chapter 1 ("only I decide when it is blown") and gives it back in chapter 10.
 - **Hal Brennick (he/him), the flanker.** Loyal and careful, with a sore knee he does not mention. *Arc:* from hiding his pain to telling the truth. He stays behind to hold the bell road in chapter 7, and comes back in chapter 10.
-- **Wren Odell (she/her), the archer.** Keeps a tally in a bent notebook of everything, and has never shown anyone her notes. *Arc:* from keeping the tally to sharing it. She reads it aloud to the squad in chapter 6.
+- **Ada Odell (she/her), the archer.** Keeps a tally in a bent notebook of everything, and has never shown anyone her notes. *Arc:* from keeping the tally to sharing it. She reads it aloud to the squad in chapter 6.
 - **Dunya Sable (she/her), the shieldbearer.** Quiet, kind, very steady. Gets rude words from Sir Hobb and answers with a kind one. *Arc:* from holding the line to leading a line.
 - **Osric Fenn (he/him), the builder.** Always joking, and quiet when he stops. *Arc:* from joking to hiding a worry. In chapter 5 he admits he is scared of heights, and the squad helps him.
 - **Sefa Marrow (she/her), the healer.** Says little, knows the old keepers' stories. *Arc:* from watching to speaking up. In chapter 8 she gives the answer Tobin needs.
@@ -41,17 +41,19 @@ The book answers in three steps: Tobin decides everything (chapters 1 to 3), the
 - **Brask the Thin (he/him).** Runs alone because he is afraid of being last. *Arc:* from running alone to being waited for.
 - **Frostmane Vell (she/her).** Cold and exact, wants a silent road. *Arc:* she finds out that quiet is lonely.
 - **Sir Hobb Greywater (he/him).** Very polite and very rude. *Arc:* from rude to kind, after Dunya's answer.
-- **Osk the Gatekeeper (they/them).** Sleeps on the spike gate. *Arc:* from sleepy to awake when the squad makes him laugh.
-- **Captain Ring (she/her).** Sings her orders and rings the bell. *Arc:* she learns a song needs a choir, not a bell alone.
+- **Osk the Gatekeeper (they/them).** Sleeps on the spike gate. *Arc:* from sleepy to awake when the squad makes them laugh.
+- **Captain Ring (she/her).** Sings her orders and rings the Horde's own iron bell (she does not steal the Crossing's bell; it answers her). *Arc:* she learns a song needs a choir, not a bell alone.
 - **Shadow Harl (he/him).** Slips behind the shield line and giggles. *Arc:* from sneaking to being forgiven. Second chances matter.
 - **The Iron Captain (she/her).** Repeats everything, so her orders get lost. *Arc:* from repeating to saying something once, clearly.
 - **Gate Captain Teodor (he/him).** Bored, grand, guarding the throne gate. *Arc:* from bored to curious, when Pell asks him a real question.
 - **The Three-Lane Captain (they/them).** Argues with itself in three voices. *Arc:* it learns it can agree with itself.
-- **The Rust King (he/him).** Tired, kind, asks for rest. *Arc:* accepts that rest is shared. (Echoes book 1's last chapter.)
+- **The Rust King (he/him).** Learned in book 1 that rest is shared, and fell asleep at the Keeping Wheel. The Horde's last captains have carried him back to his throne to make him their banner. *Arc:* from being carried to speaking for himself: he tells the Horde, "I am resting, not stopping," and sends them home. (Book 1's lesson, now taught by him.)
 
 ## Callbacks to earlier books (light touches)
-- The Whistle Thief and Wend (book 1 and book 2) sing the old song on the bell road: "Harmony beats cleverness" at the bell.
-- Mara's ledger (book 2) is the squad's tally model: Wren reads it aloud in chapter 6.
+- The Whistle Thief and Wend (book 1 and book 2) sing the old song on the bell road with Hal (chapter 7): "Harmony beats cleverness" at the bell.
+- The Battlemage King (book 2) lends the squad his best battlemage for the last road (chapter 10). The Keep is the Works' home now, not an enemy gate.
+- Ada (book 2, the girl at the well in Bramley Cross) is the squad's archer.
+- Mara's ledger (book 2) is the squad's tally model: Ada reads it aloud in chapter 6.
 - The Warden's shields (book 2) are kept on the throne's walls; Pim (book 2) is the keeper who sends the squad.
 - Tam (book 2) is at the crossing with the wagon; he gives the squad a route map in chapter 1.
 - Ivo and Tin (book 1) are the story's old friends, seen once in chapter 1 at the gate.
@@ -70,9 +72,9 @@ The book answers in three steps: Tobin decides everything (chapters 1 to 3), the
 
 ## Plants and payoffs
 - The lane whistle (1) is blown by Pell (10).
-- Hal's knee (1) is named aloud (6, when he admits it) and carried by the squad (7).
+- Hal's knee (1) is named aloud (6, when he admits it), and the squad lets him stay behind on the bell road because of it (7).
 - Pell's frost warning (3) is the reason Tobin asks Pell for the flank route (9).
-- Wren's tally (6) is read in full at the last gate (10).
+- Ada's tally (6) is read in full at the last gate (10).
 - Osric's fear of heights (5) is faced on the high road (9).
 
 ## Open for later

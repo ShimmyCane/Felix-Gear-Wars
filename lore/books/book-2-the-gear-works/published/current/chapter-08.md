@@ -37,7 +37,7 @@ she looked back at the Warden, and she wrote a small, careful question mark besi
 ---
 
 Sela came in through the side door, wiping her hands on her apron. She had been in the forge all morning, and her face was
-black with soot, and her eyes were still tired from the long night before. She did not look like a person who was in the mood
+black with soot, and her eyes were narrow from the glare of the fire. She did not look like a person who was in the mood
 for anybody to take anything away from her.
 
 "Warden," said Sela. "I've been making shields for twelve years. Every one of them is bronze, and I polish each one with my

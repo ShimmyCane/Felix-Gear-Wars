@@ -105,6 +105,19 @@
     },
     lose: function () { var t = now(); [0, -2, -5, -9].forEach(function (n, i) { tone(mtof(62 + n), t + i * 0.28, 0.6, 'triangle', 0.16, { lp: 1200 }); }); tone(mtof(38), t + 1, 1.2, 'sawtooth', 0.1, { lp: 300 }); },
     star: function (i) { var t = now(); tone(mtof(76 + i * 4), t, 0.5, 'triangle', 0.14); tone(mtof(88 + i * 4), t, 0.3, 'sine', 0.06); },
+    // ---- story sounds for the Lore narration (cues from tools/make_lore_voice.py: the voice leaves a gap, these fill it) --
+    s_tick: function () { var t = now(); tone(150, t, 0.35, 'sine', 0.3, { slide: 110 }); noise(t, 0.04, 'bandpass', 1400, 0.12, { q: 3 }); tone(600, t, 0.06, 'triangle', 0.06); },
+    s_click: function () { var t = now(); noise(t, 0.035, 'bandpass', 3200, 0.22, { q: 5 }); tone(900, t, 0.04, 'square', 0.04, { lp: 2500 }); },
+    s_bell: function () { var t = now(), f = 523; [[1, 0.16, 2.2], [2.0, 0.07, 1.6], [2.76, 0.06, 1.2], [5.4, 0.03, 0.7]].forEach(function (p) { tone(f * p[0], t, p[2], 'sine', p[1]); }); noise(t, 0.02, 'highpass', 4000, 0.05); },
+    s_clap: function () { var t = now(); noise(t, 0.06, 'bandpass', 1300, 0.32, { q: 1.4 }); noise(t + 0.012, 0.05, 'bandpass', 2200, 0.16, { q: 2 }); },
+    s_clang: function () { var t = now(); [[1, 0.1], [2.7, 0.06], [4.1, 0.05], [6.3, 0.03]].forEach(function (p) { tone(410 * p[0], t, 0.7, 'triangle', p[1]); }); noise(t, 0.05, 'bandpass', 3000, 0.12, { q: 2 }); },
+    s_snore: function () { var t = now(); noise(t, 1.1, 'lowpass', 500, 0.12, { attack: 0.6, sweep: 300 }); tone(95, t + 0.8, 0.45, 'sawtooth', 0.12, { lp: 700, attack: 0.05, slide: 75 }); },
+    s_tap: function () { var t = now(); tone(1980, t, 0.25, 'triangle', 0.08); tone(3100, t, 0.12, 'sine', 0.03); },
+    s_thud: function () { var t = now(); tone(85, t, 0.25, 'sine', 0.32, { slide: 45 }); noise(t, 0.12, 'lowpass', 400, 0.2); },
+    s_crack: function () { var t = now(); noise(t, 0.08, 'highpass', 1800, 0.3, { attack: 0.001 }); noise(t + 0.03, 0.15, 'bandpass', 700, 0.14, { q: 2 }); },
+    s_fizz: function () { var t = now(); for (var i = 0; i < 6; i++) noise(t + i * 0.04, 0.03, 'highpass', 5000 + Math.random() * 3000, 0.08); },
+    s_pff: function () { var t = now(); noise(t, 0.3, 'bandpass', 2500, 0.1, { sweep: 500 }); },
+    s_squelch: function () { var t = now(); noise(t, 0.25, 'lowpass', 700, 0.18, { sweep: 250 }); tone(140, t, 0.2, 'sine', 0.1, { slide: 90 }); },
   };
   A.play = function (name, a) {
     if (!ready || !fx[name] || vol.sfx <= 0) return;
@@ -168,6 +181,13 @@
     if (m === 'off') { if (timer) { clearInterval(timer); timer = null; } } else startMusic();
   };
   A.stop = function () { A.mood('off'); };
+  // the music level, eased over secs (the Lore page lowers the music under the voice and lifts it in the long pauses)
+  A.musicLevel = function (v, secs) {
+    vol.music = v;
+    if (!musBus) return;
+    var g = musBus.gain, t = ctx.currentTime;
+    g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(v * 0.7, t + (secs || 0.4));
+  };
 
   // ---- story narration: recorded clips made by tools/make_voice.py -----------------------------
   var voiceEl = null;

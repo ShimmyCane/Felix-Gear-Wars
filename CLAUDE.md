@@ -11,7 +11,7 @@ Track: A. Family play
 
 How to run: open `index.html` (no server or build; works from `file://`).
 Code map: `js/data.js` (units, counters, chapters, stories, level builder) · `js/sim.js` (all rules, no DOM; the screen reads `sim.units/gears/proj` and drains `sim.events`) · `js/art.js` (drawing, eight styles through `Art.C()`, cultures: `Art.unitName`, `cultHead`, `blade`) · `js/audio.js` (synth sound, music, `say()` for narration) · `js/audio_manifest.js` (made by `tools/make_voice.py`) · `js/game.js` (layout, input, camera, HUD, map, story, results, ⚙️; `GW.test` has hooks for headless tests) · `js/notes.js`, `js/family.js`.
-Narration: `python3 -I tools/make_voice.py --model <dir>` re-records changed story texts (setup in the tool's header; the model stays outside the repo).
+Narration: `python3 -I tools/make_voice.py --model <dir>` re-records changed story texts (setup in the tool's header; the model stays outside the repo). Lore chapters: `python3 -I tools/make_lore_voice.py --model <dir> --book N` (a voice per character from `tools/lore_voices.json`, speaker fixes in `lore/books/<book>/speakers.json`, check with `--plan --guesses`), then `python3 tools/make_lore.py`.
 Check: `node tools/balance_sim.js all 10` (balance, no browser). Headless Chromium for the page: drive it with `GW.test` (`showStory`, `startLevel`, `sim()`, `cards()`, `cellXY()`, `view()`). Keep test scripts out of the repo.
 
 Project rules:
