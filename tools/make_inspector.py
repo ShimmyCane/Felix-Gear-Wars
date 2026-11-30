@@ -1,23 +1,164 @@
 #!/usr/bin/env python3
-"""Builds the asset inspector from assets/specs/*.json.
+"""Builds everything for the asset inspector from assets/specs/*.json and the test worlds below.
 
 Writes:
-  assets/inspector.html   a standalone page (no server, opens from file://). The whole world
-                          turns smoothly around the middle of the screen; every animation keeps
-                          playing while it turns. Stage: one asset. Woodyard: the lumberjack
-                          chops, the logs go to the mill, the mill makes planks, the worker stores them.
-  assets/ASSETS.md        an index of every asset: what it is and how each animation moves it.
+  assets/inspector.html      the live page (standalone, no server, opens from file://). Turn the
+                             world, animate every asset, move walkers with the joystick, and
+                             play the test worlds.
+  assets/gallery/<id>.png    a still picture of each asset: eight turns, then the first frame of
+                             every animation. Drawn in Python (Pillow), with the same projection
+                             as the page.
+  assets/gallery/index.html  a static page that shows those pictures (no script).
+  assets/ASSETS.md           the index of every asset and its animations.
 
 Run:  python3 tools/make_inspector.py
-Needs only the Python standard library. The page draws everything in code (no image files).
+Needs the standard library; the gallery pictures also need Pillow (pip install pillow).
+The page draws everything in code (no image files are used by the game).
 """
 import glob
 import json
+import math
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS_DIR = os.path.join(HERE, '..', 'assets')
 SPECS_DIR = os.path.join(ASSETS_DIR, 'specs')
+GALLERY_DIR = os.path.join(ASSETS_DIR, 'gallery')
+
+S = 10                       # voxels across a cell
+HW, HH, VS = 3.2, 1.6, 3.2   # a voxel: half-width, half-height, height (units)
+CW, CH, OY = 100, 92, 65     # a sprite canvas
+CAX, CAY = 50, 65            # the ground centre inside it
+
+
+# ---- The test worlds: scripted playthroughs. Each track runs its steps in order; tracks run together. ----
+# Steps: walk, run, act (anim, secs), wait, say, shoot, hit, die, hide.
+WORLDS = [
+    {
+        'id': 'hunt', 'name': 'Hunt at the edge of the wood',
+        'description': 'An archer draws a bow at a wild boar that is grazing in the open. The arrow hits, and the boar runs for the trees.',
+        'grid': 7,
+        'start': [
+            {'as': 'archer', 'id': 'archer', 'x': 1.5, 'y': 3.5, 'H': 90},
+            {'as': 'boar', 'id': 'boar', 'x': 5.5, 'y': 3.5, 'H': -90},
+        ],
+        'tracks': {
+            'archer': [
+                {'do': 'act', 'who': 'archer', 'anim': 'inspect', 'secs': 1.5},
+                {'do': 'act', 'who': 'archer', 'anim': 'draw'},
+                {'do': 'wait', 'secs': 0.4},
+                {'do': 'shoot', 'who': 'archer'},
+                {'do': 'act', 'who': 'archer', 'anim': 'idle', 'secs': 1.0},
+            ],
+            'boar': [
+                {'do': 'wait', 'secs': 2.0},
+                {'do': 'walk', 'who': 'boar', 'x': 4.5, 'y': 3.5},
+                {'do': 'wait', 'secs': 1.0},
+                {'do': 'hit', 'who': 'boar'},
+                {'do': 'run', 'who': 'boar', 'x': 6.5, 'y': 3.5, 'anim': 'flee'},
+            ],
+            'captions': [
+                {'do': 'say', 'text': 'Hunting at the edge of the wood.', 'secs': 3.0},
+                {'do': 'say', 'text': 'The archer lets go.', 'secs': 2.0},
+                {'do': 'say', 'text': 'A hit! The boar runs for the trees.', 'secs': 3.0},
+            ],
+        },
+    },
+    {
+        'id': 'market', 'name': 'A morning at the storage pile',
+        'description': 'A woman carries a basket of goods to the storage pile. An older adult strolls past, a child runs by, and a man checks the tools.',
+        'grid': 7,
+        'start': [
+            {'as': 'store', 'id': 'storage', 'x': 1.5, 'y': 5.5},
+            {'as': 'woman', 'id': 'woman', 'x': 5.5, 'y': 5.5, 'H': 180},
+            {'as': 'elder', 'id': 'elder', 'x': 5.5, 'y': 2.5, 'H': 0},
+            {'as': 'child', 'id': 'child', 'x': 3.5, 'y': 1.5, 'H': 0},
+            {'as': 'man', 'id': 'man', 'x': 3.5, 'y': 4.5, 'H': 0},
+        ],
+        'tracks': {
+            'woman': [
+                {'do': 'walk', 'who': 'woman', 'x': 2.5, 'y': 4.5, 'carry': True},
+                {'do': 'act', 'who': 'woman', 'anim': 'stock', 'secs': 0},
+                {'do': 'walk', 'who': 'woman', 'x': 5.5, 'y': 5.5},
+            ],
+            'elder': [
+                {'do': 'walk', 'who': 'elder', 'x': 4.5, 'y': 2.5},
+                {'do': 'act', 'who': 'elder', 'anim': 'idle', 'secs': 2.0},
+                {'do': 'walk', 'who': 'elder', 'x': 5.5, 'y': 4.5},
+            ],
+            'child': [
+                {'do': 'run', 'who': 'child', 'x': 5.5, 'y': 0.5, 'anim': 'run'},
+                {'do': 'run', 'who': 'child', 'x': 1.5, 'y': 0.5, 'anim': 'run'},
+                {'do': 'act', 'who': 'child', 'anim': 'idle', 'secs': 1.0},
+            ],
+            'man': [
+                {'do': 'act', 'who': 'man', 'anim': 'inspect', 'secs': 3.0},
+                {'do': 'act', 'who': 'man', 'anim': 'hammer', 'secs': 2.0},
+            ],
+            'captions': [
+                {'do': 'say', 'text': 'Morning at the storage pile.', 'secs': 3.0},
+                {'do': 'say', 'text': 'The woman carries a basket of goods.', 'secs': 3.0},
+                {'do': 'say', 'text': 'The child runs by. The man checks the tools.', 'secs': 4.0},
+            ],
+        },
+    },
+    {
+        'id': 'guard', 'name': 'A boar charges the guard',
+        'description': 'A wild boar charges. The soldier braces behind a shield, strikes, and the boar falls.',
+        'grid': 7,
+        'start': [
+            {'as': 'soldier', 'id': 'soldier', 'x': 2.5, 'y': 3.5, 'H': 90},
+            {'as': 'boar', 'id': 'boar', 'x': 6.2, 'y': 3.5, 'H': -90},
+        ],
+        'tracks': {
+            'soldier': [
+                {'do': 'wait', 'secs': 1.6},
+                {'do': 'act', 'who': 'soldier', 'anim': 'attack', 'secs': 0},
+                {'do': 'act', 'who': 'soldier', 'anim': 'idle', 'secs': 1.0},
+            ],
+            'boar': [
+                {'do': 'wait', 'secs': 0.5},
+                {'do': 'run', 'who': 'boar', 'x': 3.5, 'y': 3.5, 'anim': 'attack'},
+                {'do': 'wait', 'secs': 0.6},
+                {'do': 'hit', 'who': 'boar'},
+                {'do': 'die', 'who': 'boar'},
+            ],
+            'captions': [
+                {'do': 'say', 'text': 'A boar comes charging!', 'secs': 2.0},
+                {'do': 'say', 'text': 'The soldier strikes.', 'secs': 2.5},
+                {'do': 'say', 'text': 'Down goes the boar.', 'secs': 3.0},
+            ],
+        },
+    },
+    {
+        'id': 'meadow', 'name': 'A bunny in the meadow',
+        'description': 'A bunny sits, hops across the grass, and sits again. A child comes to watch.',
+        'grid': 7,
+        'start': [
+            {'as': 'bunny', 'id': 'bunny', 'x': 1.5, 'y': 1.5, 'H': 0},
+            {'as': 'child', 'id': 'child', 'x': 5.5, 'y': 5.5, 'H': 180},
+        ],
+        'tracks': {
+            'bunny': [
+                {'do': 'act', 'who': 'bunny', 'anim': 'idle', 'secs': 1.5},
+                {'do': 'run', 'who': 'bunny', 'x': 3.5, 'y': 2.5, 'anim': 'hop'},
+                {'do': 'act', 'who': 'bunny', 'anim': 'idle', 'secs': 1.0},
+                {'do': 'run', 'who': 'bunny', 'x': 1.5, 'y': 4.5, 'anim': 'hop'},
+                {'do': 'act', 'who': 'bunny', 'anim': 'idle', 'secs': 1.5},
+            ],
+            'child': [
+                {'do': 'act', 'who': 'child', 'anim': 'inspect', 'secs': 2.0},
+                {'do': 'walk', 'who': 'child', 'x': 3.5, 'y': 4.5},
+                {'do': 'act', 'who': 'child', 'anim': 'idle', 'secs': 1.5},
+            ],
+            'captions': [
+                {'do': 'say', 'text': 'A bunny sits in the meadow.', 'secs': 3.0},
+                {'do': 'say', 'text': 'It hops off across the grass.', 'secs': 3.0},
+                {'do': 'say', 'text': 'A child comes to watch.', 'secs': 3.0},
+            ],
+        },
+    },
+]
 
 
 def load_specs():
@@ -27,13 +168,14 @@ def load_specs():
             spec = json.load(fh)
         specs[spec['id']] = spec
     order = sorted(specs, key=lambda k: (specs[k]['kind'], specs[k]['name']))
-    return {'assets': specs, 'order': order}
+    return {'assets': specs, 'order': order, 'worlds': WORLDS}
 
 
 def write_index(data):
     lines = ['# Assets', '',
              'Generated by `tools/make_inspector.py` from `assets/specs/*.json`. Read `schematic.md` for',
-             'how these are described and animated. Open `inspector.html` to see them move.', '']
+             'how these are described and animated. Open `inspector.html` to see them move, and',
+             '`gallery/index.html` for still pictures.', '']
     for aid in data['order']:
         s = data['assets'][aid]
         lines += ['## %s  (`%s`)' % (s['name'], aid), '',
@@ -46,647 +188,159 @@ def write_index(data):
             lines.append('| `%s` | %d | %s | %s | %s |' % (name, a['frames'], a['fps'],
                                                        'yes' if a['loop'] else 'no', a['text']))
         lines.append('')
+    lines += ['## Test worlds', '', 'Scripted playthroughs (the "Test world" menu in the inspector). Defined in `tools/make_inspector.py`.', '']
+    for w in WORLDS:
+        lines += ['### %s  (`%s`)' % (w['name'], w['id']), '', w['description'], '']
     with open(os.path.join(ASSETS_DIR, 'ASSETS.md'), 'w') as fh:
         fh.write('\n'.join(lines))
 
 
-HTML = r'''<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Asset inspector</title>
-<style>
-  :root { --paper: #f4ead6; --ink: #3f3224; --edge: #b99a6b; --card: #fffaf0; --pick: #f3d98a; --muted: #7a6a54; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --paper: #26221c; --ink: #f1e6d0; --edge: #7a6a4c; --card: #342f26; --pick: #6b5a2c; --muted: #b9a98a; }
-  }
-  :root[data-theme="dark"] { --paper: #26221c; --ink: #f1e6d0; --edge: #7a6a4c; --card: #342f26; --pick: #6b5a2c; --muted: #b9a98a; }
-  html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; overflow: hidden; }
-  header { position: fixed; top: 0; left: 0; right: 0; height: 50px; box-sizing: border-box; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 6px 10px; background: var(--card); border-bottom: 2px solid var(--edge); z-index: 2; }
-  header h1 { font-size: 17px; margin: 0 8px 0 0; }
-  canvas { display: block; touch-action: none; position: fixed; top: 0; left: 0; }
-  #panel { position: fixed; left: 0; right: 0; bottom: 0; height: 40vh; min-height: 240px; overflow: auto; padding: 8px 10px calc(10px + env(safe-area-inset-bottom)); background: var(--card); border-top: 2px solid var(--edge); box-sizing: border-box; }
-  button, select { font: inherit; font-size: 15px; padding: 8px 11px; min-height: 40px; min-width: 40px; border-radius: 10px; border: 2px solid var(--edge); background: var(--card); color: var(--ink); }
-  button[aria-pressed="true"] { background: var(--pick); }
-  .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 6px 0; }
-  .muted { color: var(--muted); font-size: 13px; }
-  #info p { margin: 4px 0; font-size: 14px; }
-  table { border-collapse: collapse; font-size: 13px; width: 100%; }
-  th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--edge); vertical-align: top; }
-  #pad { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--edge); background: var(--paper); position: relative; touch-action: none; }
-  #knob { width: 46px; height: 46px; border-radius: 50%; background: var(--pick); border: 2px solid var(--edge); position: absolute; left: 35px; top: 35px; }
-  [hidden] { display: none !important; }
-</style>
-</head>
-<body>
-<header>
-  <h1>Asset inspector</h1>
-  <select id="pick" aria-label="Asset"></select>
-  <button type="button" id="modeStage" aria-pressed="true">One asset</button>
-  <button type="button" id="modeWoody" aria-pressed="false">Woodyard</button>
-  <span class="muted" id="fps"></span>
-</header>
-<canvas id="view"></canvas>
-<section id="panel">
-  <div id="stageUI">
-    <div class="row">
-      <button type="button" id="spin" aria-pressed="false">Spin the world</button>
-      <button type="button" id="turnL" aria-label="Turn the world left">⟲ 90°</button>
-      <button type="button" id="turnR" aria-label="Turn the world right">90° ⟳</button>
-      <button type="button" id="aL" aria-label="Turn the asset left">Asset ⟲</button>
-      <button type="button" id="aR" aria-label="Turn the asset right">Asset ⟳</button>
-      <button type="button" id="carry" aria-pressed="false">Carrying</button>
-      <button type="button" id="pause" aria-pressed="false">Pause</button>
-      <label class="muted">Speed <input id="speed" type="range" min="0.25" max="2" step="0.05" value="1"></label>
-    </div>
-    <div class="row" id="acts"></div>
-    <div class="row">
-      <div id="pad" hidden><div id="knob"></div></div>
-      <span class="muted" id="padHint" hidden>Drag the joystick to walk. It works from wherever the world has turned to.</span>
-    </div>
-  </div>
-  <div id="woodyUI" hidden>
-    <div class="row">
-      <button type="button" id="spin2" aria-pressed="false">Spin the world</button>
-      <button type="button" id="play">Play the chain</button>
-      <button type="button" id="reset">Reset</button>
-      <label class="muted">Speed <input id="speed2" type="range" min="0.25" max="2" step="0.05" value="1"></label>
-    </div>
-    <div class="row muted" id="counts"></div>
-  </div>
-  <div id="info"></div>
-  <table id="anims"></table>
-</section>
-<script>
-(function () {
-  'use strict';
-  const DATA = __DATA__;
-  const SPECS = DATA.assets, ORDER = DATA.order;
+# ---- Still pictures in Python (Pillow), with the same projection as the page ----
 
-  // ---- Voxel and projection constants (units: 1 cell = 64 wide and 32 tall on screen) ----
-  const S = 10;                       // voxels across a cell
-  const HW = 3.2, HH = 1.6, VS = 3.2; // one voxel: half-width, half-height, height
-  const TILE_HALF_W = 32, TILE_HALF_H = 16;
-  const CW = 100, CH = 92, OY = 65;   // a sprite canvas, in units
-  const CAX = 50, CAY = OY;           // the ground centre of a sprite, inside its canvas
-  let SQ = 1;                         // sprite pixels per unit: set from the zoom, so sprites stay sharp
-  const ANGLE_STEP = 5;               // sprites are baked every 5 degrees of turn
-  const SPIN_RATE = 90;               // degrees a second: a full turn in four seconds
-  const CACHE_MAX = 240;
+def hex_int(c):
+    return int(c[1:], 16)
 
-  const cv = document.getElementById('view');
-  const ctx = cv.getContext('2d');
-  let DPR = 1, Z = 1, TX = 0, TY = 0;
 
-  function hex(c) { return parseInt(c.slice(1), 16); }
-  function shade(c, f) {
-    const r = Math.min(255, ((c >> 16) & 255) * f) | 0, g = Math.min(255, ((c >> 8) & 255) * f) | 0, b = Math.min(255, (c & 255) * f) | 0;
-    return 'rgb(' + r + ',' + g + ',' + b + ')';
-  }
-  function lighten(c) {
-    const r = Math.min(255, ((c >> 16) & 255) * 0.5 + 128) | 0, g = Math.min(255, ((c >> 8) & 255) * 0.5 + 128) | 0, b = Math.min(255, (c & 255) * 0.5 + 128) | 0;
-    return (r << 16) | (g << 8) | b;
-  }
-  function rad(deg) { return deg * Math.PI / 180; }
-  function wrap180(a) { a = ((a + 180) % 360 + 360) % 360 - 180; return a; }
+def shade_rgba(c, f):
+    r = min(255, ((c >> 16) & 255) * f)
+    g = min(255, ((c >> 8) & 255) * f)
+    b = min(255, (c & 255) * f)
+    return (int(r), int(g), int(b), 255)
 
-  // ---- Voxels from parts, with animation offsets applied (no rotation here) ----
-  const baseCache = {};
-  function baseVox(id) {
-    if (baseCache[id]) return baseCache[id];
-    const map = new Map();
-    for (const p of SPECS[id].parts) {
-      const c = hex(p.c);
-      if (p.s === 'box') {
-        const q = p.p;
-        for (let z = q[2]; z < q[5]; z++) for (let y = q[1]; y < q[4]; y++) for (let x = q[0]; x < q[3]; x++)
-          map.set(x + ',' + y + ',' + z, { x: x, y: y, z: z, c: c, t: p.t });
-      } else {
-        const q = p.p, cx = q[0], cy = q[1], cz = q[2], rx = q[3], ry = q[4], rz = q[5];
-        for (let z = Math.floor(cz - rz); z <= cz + rz; z++) for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) {
-          const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry, dz = (z + 0.5 - cz) / rz;
-          if (dx * dx + dy * dy + dz * dz <= 1) map.set(x + ',' + y + ',' + z, { x: x, y: y, z: z, c: c, t: p.t });
-        }
-      }
-    }
-    return (baseCache[id] = Array.from(map.values()));
-  }
-  function animOf(id, name) { const a = SPECS[id].anims; return a[name] || a.idle; }
-  function frameVox(id, name, frame) {
-    const A = animOf(id, name), out = [];
-    for (const v of baseVox(id)) {
-      let dx = 0, dy = 0, dz = 0;
-      const o = A.o[v.t];
-      if (o) { const k = o[Math.min(frame, o.length - 1)]; dx = k[0]; dy = k[1]; dz = k[2]; }
-      const x = v.x + dx, y = v.y + dy, z = v.z + dz;
-      if (x < 0 || y < 0 || z < 0 || x >= S || y >= S || z >= 12) continue;
-      out.push({ x: x, y: y, z: z, c: v.c });
-    }
-    return out;
-  }
 
-  // ---- Sprite baking at any angle: every voxel is turned, then projected with its visible faces ----
-  // phi is the total turn of the asset on screen (the world turn plus the asset's own heading).
-  const sprites = new Map();
-  function bake(id, name, frame, phi, flash) {
-    const c = document.createElement('canvas');
-    c.width = Math.ceil(CW * SQ); c.height = Math.ceil(CH * SQ);
-    const k = c.getContext('2d');
-    k.setTransform(SQ, 0, 0, SQ, 0, 0);
-    const cs = Math.cos(rad(phi)), sn = Math.sin(rad(phi));
-    const faces = [];
-    for (const v of frameVox(id, name, frame)) {
-      const col = flash ? lighten(v.c) : v.c;
-      const px = v.x + 0.5 - 5, py = v.y + 0.5 - 5;        // the voxel's centre, from the model centre
-      const depth = (px * cs - py * sn) + (px * sn + py * cs);
-      const P = function (i, j, kk) {
-        const qx = v.x + i - 5, qy = v.y + j - 5, z = v.z + kk;
-        const rx = qx * cs - qy * sn, ry = qx * sn + qy * cs;
-        return [CAX + (rx - ry) * HW, OY + (rx + ry) * HH - z * VS];
-      };
-      // Side faces that face the viewer: the viewer sits on the +x, +y side of the turned asset.
-      const sides = [
-        { n: [1, 0], q: function (a, b) { return P(1, a, b); }, fixed: 'x1' },
-        { n: [-1, 0], q: function (a, b) { return P(0, a, b); }, fixed: 'x0' },
-        { n: [0, 1], q: function (a, b) { return P(a, 1, b); }, fixed: 'y1' },
-        { n: [0, -1], q: function (a, b) { return P(a, 0, b); }, fixed: 'y0' }
-      ];
-      for (const s of sides) {
-        const nx = s.n[0] * cs - s.n[1] * sn, ny = s.n[0] * sn + s.n[1] * cs;
-        if (nx + ny <= 0) continue;                      // hidden from the viewer
-        const pts = [s.q(0, 0), s.q(1, 0), s.q(1, 1), s.q(0, 1)];
-        // a side face is a quad over its two varying axes at heights 0 and 1
-        const quad = s.fixed[0] === 'x'
-          ? [P(s.fixed === 'x1' ? 1 : 0, 0, 0), P(s.fixed === 'x1' ? 1 : 0, 1, 0), P(s.fixed === 'x1' ? 1 : 0, 1, 1), P(s.fixed === 'x1' ? 1 : 0, 0, 1)]
-          : [P(0, s.fixed === 'y1' ? 1 : 0, 0), P(1, s.fixed === 'y1' ? 1 : 0, 0), P(1, s.fixed === 'y1' ? 1 : 0, 1), P(0, s.fixed === 'y1' ? 1 : 0, 1)];
-        const sxn = nx - ny;                             // which way the face looks on screen
-        faces.push({ d: depth, z: v.z, o: 0, pts: quad, col: shade(col, sxn < 0 ? 0.86 : 0.66) });
-      }
-      faces.push({ d: depth, z: v.z, o: 1, pts: [P(0, 0, 1), P(1, 0, 1), P(1, 1, 1), P(0, 1, 1)], col: shade(col, 1.12) });
-    }
-    faces.sort(function (a, b) { return (a.d - b.d) || (a.z - b.z) || (a.o - b.o); });
-    for (const f of faces) {
-      k.beginPath();
-      f.pts.forEach(function (p, i) { if (i) k.lineTo(p[0], p[1]); else k.moveTo(p[0], p[1]); });
-      k.closePath();
-      k.fillStyle = f.col; k.fill(); k.strokeStyle = f.col; k.lineWidth = 0.35; k.stroke();
-    }
-    return c;
-  }
-  function spriteFor(id, name, frame, phi, flash) {
-    const q = ((Math.round(phi / ANGLE_STEP) * ANGLE_STEP) % 360 + 360) % 360;
-    const key = id + '|' + name + '|' + frame + '|' + q + '|' + (flash ? 1 : 0);
-    let c = sprites.get(key);
-    if (c) { sprites.delete(key); sprites.set(key, c); return c; }
-    c = bake(id, name, frame, q, flash);
-    sprites.set(key, c);
-    if (sprites.size > CACHE_MAX) sprites.delete(sprites.keys().next().value);
-    return c;
-  }
+_base = {}
 
-  // ---- The world: a grid turned around its middle ----
-  function turnPt(x, y, N, theta) {              // a world point, turned around the grid's middle
-    const cx = N / 2, cy = N / 2, c = Math.cos(rad(theta)), s = Math.sin(rad(theta));
-    const dx = x - cx, dy = y - cy;
-    return [dx * c - dy * s, dx * s + dy * c];   // (rx, ry): the turned cell coordinates
-  }
-  function toScreen(rx, ry) { return [(rx - ry) * TILE_HALF_W, (rx + ry) * TILE_HALF_H]; }
 
-  let scene = null;
-  let padV = { x: 0, y: 0 }, padOn = false;
+def base_voxels(spec):
+    key = spec['id']
+    if key in _base:
+        return _base[key]
+    vox = {}
+    for p in spec['parts']:
+        c = hex_int(p['c'])
+        if p['s'] == 'box':
+            x0, y0, z0, x1, y1, z1 = p['p']
+            for z in range(z0, z1):
+                for y in range(y0, y1):
+                    for x in range(x0, x1):
+                        vox[(x, y, z)] = (c, p['t'])
+        else:
+            cx, cy, cz, rx, ry, rz = p['p']
+            for z in range(int(math.floor(cz - rz)), int(cz + rz) + 1):
+                for y in range(int(math.floor(cy - ry)), int(cy + ry) + 1):
+                    for x in range(int(math.floor(cx - rx)), int(cx + rx) + 1):
+                        dx, dy, dz = (x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry, (z + 0.5 - cz) / rz
+                        if dx * dx + dy * dy + dz * dz <= 1:
+                            vox[(x, y, z)] = (c, p['t'])
+    _base[key] = vox
+    return vox
 
-  function makeEnt(id, x, y) {
-    return { id: id, x: x, y: y, H: 0, Ht: 0, anim: 'idle', at: 0, loop: true, done: false,
-      hold: false, autoIdle: false, goal: null, speed: 1.8, carry: false, attach: null, lift: 0,
-      flash: 0, hidden: false, life: 0, vx: 0, vy: 0, stored: false, stickOn: false };
-  }
-  function add(id, x, y) { const e = makeEnt(id, x, y); scene.ents.push(e); return e; }
-  function setAnim(e, name) {
-    const A = SPECS[e.id].anims[name];
-    if (!A) return;
-    e.anim = name; e.at = 0; e.loop = A.loop; e.done = false; e.autoIdle = false; e.hold = false;
-  }
-  function frameIndex(e) {
-    const A = animOf(e.id, e.anim), i = Math.floor(e.at * A.fps);
-    return A.loop ? i % A.frames : Math.min(A.frames - 1, i);
-  }
-  function headingTo(dx, dy) { return Math.atan2(dx, -dy) * 180 / Math.PI; }   // the asset's front points this way
 
-  // A tiny scheduler: tasks are generators that yield {wait: s} or {cond: fn}.
-  let tasks = [];
-  function run(gen) { tasks.push({ gen: gen, until: 0, cond: null }); }
-  function runTasks() {
-    const next = [];
-    for (const t of tasks) {
-      if (t.until && scene.time < t.until) { next.push(t); continue; }
-      if (t.cond && !t.cond()) { next.push(t); continue; }
-      t.until = 0; t.cond = null;
-      const r = t.gen.next();
-      if (r.done) continue;
-      const v = r.value || {};
-      if (v.wait) t.until = scene.time + v.wait;
-      if (v.cond) t.cond = v.cond;
-      next.push(t);
-    }
-    tasks = next;
-  }
-  function* wait(s) { yield { wait: s }; }
-  function* walkTo(e, x, y, carry) {
-    e.goal = { x: x, y: y }; e.carry = !!carry;
-    e.speed = (SPECS[e.id].speed && SPECS[e.id].speed.walk) || 1.8;
-    setAnim(e, carry ? 'carry' : 'walk');
-    yield { cond: function () { return !e.goal; } };
-    setAnim(e, 'idle');
-  }
-  function* act(e, name, secs) {
-    setAnim(e, name);
-    if (SPECS[e.id].anims[name].loop) { yield { wait: secs }; setAnim(e, 'idle'); }
-    else { yield { cond: function () { return e.done; } }; setAnim(e, 'idle'); }
-  }
+def frame_voxels(spec, anim, frame):
+    A = spec['anims'].get(anim) or spec['anims']['idle']
+    out = []
+    for (x, y, z), (c, t) in base_voxels(spec).items():
+        dx = dy = dz = 0
+        offs = A['o'].get(t)
+        if offs:
+            dx, dy, dz = offs[min(frame, len(offs) - 1)]
+        nx, ny, nz = x + dx, y + dy, z + dz
+        if 0 <= nx < S and 0 <= ny < S and 0 <= nz < 12:
+            out.append((nx, ny, nz, c))
+    return out
 
-  function update(dt) {
-    const sdt = dt * (scene.scale || 1);
-    scene.time += sdt;
-    // The world turns: a steady spin, or a one-second eased turn of 90 degrees.
-    if (scene.turn) {
-      scene.turn.t += dt;
-      const u = Math.min(1, scene.turn.t / 1);
-      const e = 0.5 - 0.5 * Math.cos(Math.PI * u);
-      scene.theta = scene.turn.from + (scene.turn.to - scene.turn.from) * e;
-      if (u >= 1) { scene.theta = scene.turn.to; scene.turn = null; }
-    } else if (scene.spin) {
-      scene.theta = (scene.theta + SPIN_RATE * sdt) % 360;
-    }
-    for (const e of scene.ents) {
-      const A = animOf(e.id, e.anim);
-      e.at += sdt;
-      if (!e.loop && !e.done && Math.floor(e.at * A.fps) >= A.frames) {
-        e.done = true;
-        if (e.autoIdle && !e.hold) { e.autoIdle = false; setAnim(e, 'idle'); }
-      }
-      // The asset eases to its heading.
-      const diff = wrap180(e.Ht - e.H);
-      e.H += diff * Math.min(1, dt * 7);
-      if (e.flash > 0) e.flash -= dt;
-      if (e.goal) {
-        const dx = e.goal.x - e.x, dy = e.goal.y - e.y, d = Math.hypot(dx, dy), step = e.speed * sdt;
-        if (d <= step) { e.x = e.goal.x; e.y = e.goal.y; e.goal = null; }
-        else { e.x += dx / d * step; e.y += dy / d * step; e.Ht = headingTo(dx, dy); }
-      }
-      if (e.life > 0) {
-        e.life -= sdt; e.x += e.vx * sdt; e.y += e.vy * sdt;
-        if (e.life <= 0) e.hidden = true;
-      }
-      if (e.attach) { e.x = e.attach.x; e.y = e.attach.y; }
-    }
-    if (scene.mode === 'stage' && scene.main) stepStick(scene.main, sdt);
-  }
 
-  function stepStick(e, sdt) {
-    const m = Math.hypot(padV.x, padV.y);
-    const moving = padOn && m > 0.15;
-    if (!moving) {
-      if (e.stickOn) { e.stickOn = false; if (['walk', 'run'].indexOf(e.anim) >= 0) setAnim(e, e.carry ? 'carry' : 'idle'); }
-      return;
-    }
-    // The pad is in screen directions. Turn it back into world directions through the world's turn.
-    const a = padV.x / 32, b = padV.y / 16;
-    const rx = (a + b) / 2, ry = (b - a) / 2;
-    const th = rad(scene.theta), c = Math.cos(th), s = Math.sin(th);
-    let wx = rx * c + ry * s, wy = -rx * s + ry * c;
-    const wl = Math.hypot(wx, wy) || 1; wx /= wl; wy /= wl;
-    const sp = SPECS[e.id].speed || {};
-    const running = m > 0.8;
-    const speed = running ? (sp.run || 3) : (sp.walk || 1.8);
-    e.x = Math.max(0.4, Math.min(scene.N - 0.4, e.x + wx * speed * sdt));
-    e.y = Math.max(0.4, Math.min(scene.N - 0.4, e.y + wy * speed * sdt));
-    e.Ht = headingTo(wx, wy);
-    e.stickOn = true;
-    const busy = !animOf(e.id, e.anim).loop && !e.done;
-    if (!busy) {
-      const want = e.carry ? 'carry' : (running ? 'run' : 'walk');
-      if (e.anim !== want) setAnim(e, want);
-    }
-  }
+def bake_image(spec, anim, frame, phi, scale):
+    from PIL import Image, ImageDraw
+    img = Image.new('RGBA', (CW * scale, CH * scale), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    cs, sn = math.cos(math.radians(phi)), math.sin(math.radians(phi))
+    faces = []
+    for x, y, z, c in frame_voxels(spec, anim, frame):
+        px, py = x + 0.5 - 5, y + 0.5 - 5
+        depth = (px * cs - py * sn) + (px * sn + py * cs)
 
-  function drawAt(c, sx, sy, sc, alpha) {
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    if (sc && sc !== 1) { ctx.translate(sx, sy); ctx.scale(1, sc); ctx.translate(-sx, -sy); }
-    ctx.drawImage(c, sx - CAX, sy - CAY, CW, CH);
-    ctx.restore();
-  }
-  function drawEnt(e) {
-    if (e.hidden) return;
-    const fr = frameIndex(e), flash = e.flash > 0;
-    const p = toScreen.apply(null, turnPt(e.x, e.y, scene.N, scene.theta));
-    const sx = p[0], sy = p[1] - e.lift;
-    let sc = 1;
-    if (SPECS[e.id].kind === 'building' && e.anim === 'idle') sc = 1 + 0.012 * Math.sin(scene.time * 2.1 + e.x * 3 + e.y);
-    drawAt(spriteFor(e.id, e.anim, fr, scene.theta + e.H, flash), sx, sy, sc, 1);
-  }
+        def P(i, j, kk, x=x, y=y, z=z):
+            qx, qy, zz = x + i - 5, y + j - 5, z + kk
+            rx, ry = qx * cs - qy * sn, qx * sn + qy * cs
+            return ((CAX + (rx - ry) * HW) * scale, (OY + (rx + ry) * HH - zz * VS) * scale)
 
-  function drawGround() {
-    const N = scene.N;
-    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-      const pts = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(function (p) {
-        const r = turnPt(p[0], p[1], N, scene.theta);
-        return toScreen(r[0], r[1]);
-      });
-      ctx.beginPath(); pts.forEach(function (p, n) { if (n) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath();
-      const base = ((i + j) & 1) ? 0xa8d683 : 0x9ccb76;
-      ctx.fillStyle = shade(base, 1); ctx.fill();
-      ctx.strokeStyle = shade(base, 0.97); ctx.lineWidth = 0.6; ctx.stroke();
-    }
-  }
+        sides = [
+            ((1, 0), [P(1, 0, 0), P(1, 1, 0), P(1, 1, 1), P(1, 0, 1)]),
+            ((-1, 0), [P(0, 0, 0), P(0, 1, 0), P(0, 1, 1), P(0, 0, 1)]),
+            ((0, 1), [P(0, 1, 0), P(1, 1, 0), P(1, 1, 1), P(0, 1, 1)]),
+            ((0, -1), [P(0, 0, 0), P(1, 0, 0), P(1, 0, 1), P(0, 0, 1)]),
+        ]
+        for n, quad in sides:
+            nx, ny = n[0] * cs - n[1] * sn, n[0] * sn + n[1] * cs
+            if nx + ny <= 0:
+                continue
+            factor = 0.86 if (nx - ny) < 0 else 0.66
+            faces.append((depth, z, 0, quad, shade_rgba(c, factor)))
+        faces.append((depth, z, 1, [P(0, 0, 1), P(1, 0, 1), P(1, 1, 1), P(0, 1, 1)], shade_rgba(c, 1.12)))
+    faces.sort(key=lambda f: (f[0], f[1], f[2]))
+    for _, _, _, quad, col in faces:
+        d.polygon([(p[0], p[1]) for p in quad], fill=col, outline=col)
+    return img
 
-  function draw() {
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = getComputedStyle(document.body).backgroundColor || '#f4ead6';
-    ctx.fillRect(0, 0, cv.width, cv.height);
-    ctx.setTransform(DPR * Z, 0, 0, DPR * Z, DPR * TX, DPR * TY);
-    drawGround();
-    const N = scene.N;
-    const list = scene.ents.filter(function (e) { return !e.hidden; });
-    const depth = function (e) { const r = turnPt(e.x, e.y, N, scene.theta); return r[0] + r[1] + (e.attach ? 0.01 : 0); };
-    list.sort(function (a, b) { return depth(a) - depth(b); });
-    for (const e of list) drawEnt(e);
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-  }
 
-  // The zoom fits the grid at every angle, so the spin never runs off the screen.
-  function layout() {
-    const w = window.innerWidth, h = window.innerHeight;
-    DPR = window.devicePixelRatio || 1;
-    cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR);
-    cv.style.width = w + 'px'; cv.style.height = h + 'px';
-    const N = scene ? scene.N : 3;
-    let mx = 0, my = 0;
-    for (let a = 0; a < 360; a += 5) {
-      for (const [x, y] of [[0, 0], [N, 0], [N, N], [0, N]]) {
-        const r = turnPt(x, y, N, a), s = toScreen(r[0], r[1]);
-        mx = Math.max(mx, Math.abs(s[0])); my = Math.max(my, Math.abs(s[1]));
-      }
-    }
-    mx += 12; my += 12;                                 // a little room around the grid
-    const top = 50, bottom = h - Math.round(h * 0.4) - 4;
-    const availH = Math.max(120, bottom - top);
-    Z = Math.min((w * 0.92) / (2 * mx), (availH * 0.92) / (2 * my));
-    const q = Math.min(4, Math.max(1, Z * DPR));
-    if (Math.abs(q - SQ) > 0.01) { SQ = q; sprites.clear(); }   // re-bake sharp when the zoom changes
-    TX = w / 2;
-    TY = top + availH / 2 + (30 * Z);
-  }
+def make_gallery(data):
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        print('Pillow not installed: skipping the gallery pictures (pip install pillow)')
+        return False
+    os.makedirs(GALLERY_DIR, exist_ok=True)
+    scale = 2
+    cell_w, cell_h = CW * scale, CH * scale
+    paper = (244, 234, 214, 255)
+    ink = (63, 50, 36, 255)
+    font = ImageFont.load_default()
+    angles = [0, 45, 90, 135, 180, 225, 270, 315]
+    items = []
+    for aid in data['order']:
+        spec = data['assets'][aid]
+        names = list(spec['anims'].keys())
+        rows = [[('%d deg' % a, spec, 'idle', 0, a) for a in angles]]
+        for i in range(0, len(names), 8):
+            rows.append([(n, spec, n, 0, 0) for n in names[i:i + 8]])
+        width = max(len(r) for r in rows) * cell_w
+        height = 22 + len(rows) * (cell_h + 18)
+        img = Image.new('RGBA', (width, height), paper)
+        dr = ImageDraw.Draw(img)
+        dr.text((8, 4), '%s (%s): the turns, then each animation' % (spec['name'], aid), fill=ink, font=font)
+        for r, row in enumerate(rows):
+            for c, (label, sp, anim, frame, phi) in enumerate(row):
+                y = 22 + r * (cell_h + 18)
+                x = c * cell_w
+                img.alpha_composite(bake_image(sp, anim, frame, phi, scale), (x, y))
+                dr.text((x + 4, y + cell_h + 2), label, fill=ink, font=font)
+        img.convert('RGB').save(os.path.join(GALLERY_DIR, aid + '.png'), optimize=True)
+        items.append('<figure><img src="%s.png" alt="%s"><figcaption><strong>%s</strong> · %s</figcaption></figure>'
+                     % (aid, spec['name'], spec['name'], spec['description']))
+    html = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>Asset gallery</title><style>'
+            'body{margin:0;padding:16px;background:#f4ead6;color:#3f3224;font-family:system-ui,sans-serif}'
+            'h1{font-size:20px}figure{margin:0 0 22px;background:#fffaf0;border:2px solid #b99a6b;border-radius:10px;padding:8px;overflow:auto}'
+            'img{display:block;max-width:none}figcaption{font-size:14px;margin-top:6px}'
+            '</style></head><body><h1>Asset gallery</h1>'
+            '<p>Still pictures made by tools/make_inspector.py. Each row shows the turns, then each animation.</p>'
+            + ''.join(items) + '</body></html>')
+    with open(os.path.join(GALLERY_DIR, 'index.html'), 'w') as fh:
+        fh.write(html)
+    return True
 
-  // ---- Stage (one asset) ----
-  function buildStage(id) {
-    tasks = [];
-    scene = { mode: 'stage', N: 3, ents: [], time: 0, scale: 1, paused: false, theta: 0, spin: false, turn: null };
-    const e = add(id, 1.5, 1.5);
-    scene.main = e;
-    e.speed = (SPECS[id].speed && SPECS[id].speed.walk) || 1.8;
-    layout();
-    renderStageUI();
-  }
-  function performAct(name) {
-    const e = scene.main;
-    if (!e || !SPECS[e.id].anims[name]) return;
-    setAnim(e, name);
-    if (SPECS[e.id].anims[name].loop) return;
-    e.autoIdle = name !== 'die';
-    e.hold = name === 'die';
-    if (name === 'hit') e.flash = 0.25;
-    if (name === 'shoot') {
-      const th = rad(e.H);
-      const dx = Math.sin(th), dy = -Math.cos(th);     // the asset's front, in world directions
-      const a = add('arrow', e.x + dx * 0.7, e.y + dy * 0.7);
-      a.H = a.Ht = e.H; a.life = 1.2; a.vx = dx * 5; a.vy = dy * 5;
-    }
-  }
 
-  // ---- Woodyard (the whole chain) ----
-  function buildWoody() {
-    tasks = [];
-    scene = { mode: 'woody', N: 9, ents: [], time: 0, scale: 1, paused: false, theta: 0, spin: scene && scene.spin ? scene.spin : false, turn: null, S: null };
-    const tree = add('tree', 2.5, 2.5), lj = add('lumberjack', 5.5, 6.5);
-    const mill = add('mill', 6.5, 2.5), store = add('storage', 1.5, 6.5), man = add('man', 4.5, 7.5);
-    scene.S = { logs: [], carried: 0, millIn: 0, planks: [], planksMade: 0, stored: 0, logsCut: 0,
-      millDone: false, done: false, tree: tree, lj: lj, mill: mill, store: store, man: man };
-    layout();
-    updateCounts();
-  }
-  function* chain(S) {
-    const lj = S.lj, tree = S.tree, mill = S.mill, store = S.store, man = S.man;
-    yield* walkTo(lj, 3.5, 3.5, false);
-    for (let i = 0; i < 3; i++) {
-      yield* act(lj, 'chop', 1.6);
-      setAnim(tree, 'shake');
-      const lg = add('log', 3.0 + i * 0.3, 3.9);
-      S.logs.push(lg); S.logsCut++;
-      updateCounts();
-      yield* wait(0.3);
-    }
-    tree.hidden = true;
-    for (let k = 0; k < S.logs.length; k++) {
-      const lg = S.logs[k];
-      yield* walkTo(lj, lg.x - 0.4, lg.y, false);
-      yield* act(lj, 'stock', 0.9);
-      lg.attach = lj; lg.lift = 14 + k * 4; S.carried++;
-    }
-    yield* walkTo(lj, 5.6, 4.6, true);
-    yield* act(lj, 'stock', 0.9);
-    S.logs.forEach(function (lg, k) { lg.attach = null; lg.lift = 0; lg.x = 5.2 + (k % 2) * 0.4; lg.y = 4.2 + Math.floor(k / 2) * 0.3; });
-    S.millIn = S.logs.length;
-    updateCounts();
-    setAnim(mill, 'work');
-    while (S.millIn > 0) {
-      yield* wait(2.0);
-      const lg = S.logs.shift();
-      if (lg) lg.hidden = true;
-      S.millIn--;
-      for (let p = 0; p < 2; p++) S.planks.push(add('plank', 7.4 + p * 0.35, 4.2 + p * 0.1));
-      S.planksMade += 2;
-      updateCounts();
-    }
-    setAnim(mill, 'idle');
-    S.millDone = true;
-    while (!S.millDone || S.planks.some(function (p) { return !p.stored; })) {
-      const batch = S.planks.filter(function (p) { return !p.stored && !p.attach; }).slice(0, 2);
-      if (batch.length === 0) { yield* wait(0.4); continue; }
-      yield* walkTo(man, 7.0, 4.8, false);
-      batch.forEach(function (p, k) { p.attach = man; p.lift = 14 + k * 4; });
-      yield* act(man, 'stock', 0.9);
-      yield* walkTo(man, 2.4, 5.8, true);
-      yield* act(man, 'stock', 0.9);
-      batch.forEach(function (p) {
-        p.attach = null; p.lift = 0; p.stored = true;
-        p.x = store.x - 0.4 + (S.stored % 3) * 0.3; p.y = store.y - 0.2 + Math.floor(S.stored / 3) * 0.3;
-        S.stored++;
-      });
-      updateCounts();
-    }
-    S.done = true;
-    updateCounts();
-  }
-  function updateCounts() {
-    const el = document.getElementById('counts');
-    if (!el || !scene || !scene.S) return;
-    const S = scene.S;
-    el.textContent = 'Logs cut ' + S.logsCut + ' · logs at the mill ' + S.millIn + ' · planks made ' + S.planksMade +
-      ' · planks stored ' + S.stored + (S.done ? ' · done' : '');
-  }
+# ---- The live page: the template file, filled with the data ----
 
-  // ---- Panels ----
-  function renderStageUI() {
-    const e = scene.main;
-    const id = e.id, spec = SPECS[id];
-    const acts = document.getElementById('acts');
-    acts.innerHTML = '';
-    Object.keys(spec.anims).forEach(function (name) {
-      if (name === 'walk' || name === 'run' || name === 'flee') return;
-      const b = document.createElement('button');
-      b.type = 'button'; b.textContent = name;
-      b.addEventListener('click', function () { performAct(name); });
-      acts.appendChild(b);
-    });
-    const hasMove = !!spec.anims.walk && ['building', 'item', 'plant', 'projectile'].indexOf(spec.kind) < 0;
-    document.getElementById('pad').hidden = !hasMove;
-    document.getElementById('padHint').hidden = !hasMove;
-    document.getElementById('carry').hidden = !spec.anims.carry;
-    const info = document.getElementById('info');
-    info.innerHTML = '';
-    const h = document.createElement('p');
-    h.innerHTML = '<strong>' + spec.name + '</strong> · ' + spec.kind + ' · ' + spec.description;
-    info.appendChild(h);
-    const tb = document.getElementById('anims');
-    tb.innerHTML = '<tr><th>Animation</th><th>Frames</th><th>Frames a second</th><th>Loops</th><th>What it looks like</th></tr>';
-    Object.keys(spec.anims).forEach(function (name) {
-      const a = spec.anims[name];
-      const tr = document.createElement('tr');
-      tr.innerHTML = '<td>' + name + '</td><td>' + a.frames + '</td><td>' + a.fps + '</td><td>' + (a.loop ? 'yes' : 'no') + '</td><td>' + a.text + '</td>';
-      tb.appendChild(tr);
-    });
-    document.getElementById('carry').setAttribute('aria-pressed', 'false');
-  }
-
-  function setMode(mode) {
-    document.getElementById('modeStage').setAttribute('aria-pressed', mode === 'stage' ? 'true' : 'false');
-    document.getElementById('modeWoody').setAttribute('aria-pressed', mode === 'woody' ? 'true' : 'false');
-    document.getElementById('stageUI').hidden = mode !== 'stage';
-    document.getElementById('woodyUI').hidden = mode !== 'woody';
-    if (mode === 'stage') { buildStage(document.getElementById('pick').value); }
-    else {
-      buildWoody();
-      document.getElementById('info').innerHTML = '<p>The woodyard: a lumberjack chops a tree, carries the logs to a mill, the mill makes two planks from each log, and a worker carries the planks to the storage pile.</p>';
-      document.getElementById('anims').innerHTML = '';
-    }
-    layout();
-  }
-
-  // ---- Wiring ----
-  const pick = document.getElementById('pick');
-  ORDER.forEach(function (id) {
-    const o = document.createElement('option');
-    o.value = id; o.textContent = SPECS[id].name;
-    pick.appendChild(o);
-  });
-  pick.addEventListener('change', function () { buildStage(pick.value); });
-  document.getElementById('modeStage').addEventListener('click', function () { setMode('stage'); });
-  document.getElementById('modeWoody').addEventListener('click', function () { setMode('woody'); });
-
-  function toggleSpin(btn) {
-    scene.spin = !scene.spin;
-    btn.setAttribute('aria-pressed', scene.spin ? 'true' : 'false');
-    btn.textContent = scene.spin ? 'Stop spinning' : 'Spin the world';
-    document.getElementById('spin').setAttribute('aria-pressed', scene.spin ? 'true' : 'false');
-    document.getElementById('spin2').setAttribute('aria-pressed', scene.spin ? 'true' : 'false');
-  }
-  document.getElementById('spin').addEventListener('click', function () { toggleSpin(this); });
-  document.getElementById('spin2').addEventListener('click', function () { toggleSpin(this); });
-  function turnWorld(d) {
-    if (scene.turn) return;
-    scene.turn = { from: scene.theta, to: scene.theta + d * 90, t: 0 };
-  }
-  document.getElementById('turnL').addEventListener('click', function () { turnWorld(-1); });
-  document.getElementById('turnR').addEventListener('click', function () { turnWorld(1); });
-  document.getElementById('aL').addEventListener('click', function () { if (scene.main) scene.main.Ht -= 90; });
-  document.getElementById('aR').addEventListener('click', function () { if (scene.main) scene.main.Ht += 90; });
-  document.getElementById('carry').addEventListener('click', function () {
-    const e = scene.main; if (!e) return;
-    e.carry = !e.carry;
-    this.setAttribute('aria-pressed', e.carry ? 'true' : 'false');
-    if (e.anim === 'idle' || e.anim === 'carry') setAnim(e, e.carry ? 'carry' : 'idle');
-  });
-  document.getElementById('pause').addEventListener('click', function () {
-    scene.paused = !scene.paused;
-    this.setAttribute('aria-pressed', scene.paused ? 'true' : 'false');
-    this.textContent = scene.paused ? 'Play' : 'Pause';
-  });
-  document.getElementById('speed').addEventListener('input', function () { if (scene) scene.scale = parseFloat(this.value); });
-  document.getElementById('speed2').addEventListener('input', function () { if (scene) scene.scale = parseFloat(this.value); });
-  document.getElementById('play').addEventListener('click', function () {
-    if (!scene.S || (scene.S.started && !scene.S.done)) return;
-    scene.S.started = true;
-    run(chain(scene.S));
-  });
-  document.getElementById('reset').addEventListener('click', function () { buildWoody(); });
-
-  const pad = document.getElementById('pad'), knob = document.getElementById('knob');
-  function padMove(ev) {
-    const r = pad.getBoundingClientRect();
-    let sx = (ev.clientX - (r.left + r.width / 2)) / (r.width / 2), sy = (ev.clientY - (r.top + r.height / 2)) / (r.height / 2);
-    const m = Math.hypot(sx, sy);
-    if (m > 1) { sx /= m; sy /= m; }
-    padV = { x: sx * 32, y: sy * 16 };
-    knob.style.transform = 'translate(' + (sx * 36) + 'px,' + (sy * 36) + 'px)';
-  }
-  pad.addEventListener('pointerdown', function (ev) { padOn = true; pad.setPointerCapture(ev.pointerId); padMove(ev); });
-  pad.addEventListener('pointermove', function (ev) { if (padOn) padMove(ev); });
-  function padUp() { padOn = false; padV = { x: 0, y: 0 }; knob.style.transform = 'translate(0,0)'; }
-  pad.addEventListener('pointerup', padUp);
-  pad.addEventListener('pointercancel', padUp);
-
-  window.addEventListener('resize', layout);
-
-  // ---- Loop ----
-  let last = performance.now(), fps = 60;
-  function frame(now) {
-    const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
-    last = now;
-    fps = fps * 0.9 + (1 / dt) * 0.1;
-    if (scene && !scene.paused) { runTasks(); update(dt); }
-    if (scene) draw();
-    document.getElementById('fps').textContent = Math.round(fps) + ' fps';
-    requestAnimationFrame(frame);
-  }
-
-  // Hooks for tests and captures.
-  window.INSPECT = {
-    stage: function (id) { pick.value = id; setMode('stage'); },
-    woody: function () { setMode('woody'); },
-    scene: function () { return scene; },
-    performAct: performAct,
-    run: function () { if (scene.S && !scene.S.started) { scene.S.started = true; run(chain(scene.S)); } },
-    update: function (dt) { runTasks(); update(dt); },
-    draw: draw,
-    turnTo: function (deg) { scene.theta = deg; },
-    spin: function (on) { scene.spin = !!on; }
-  };
-
-  buildStage(ORDER[0]);
-  setMode('stage');
-  requestAnimationFrame(frame);
-})();
-</script>
-</body>
-</html>
-'''
+TEMPLATE = os.path.join(HERE, 'inspector_template.html')
 
 
 def write_inspector(data):
     payload = json.dumps(data, separators=(',', ':'))
-    html = HTML.replace('__DATA__', payload)
+    with open(TEMPLATE) as fh:
+        html = fh.read().replace('__DATA__', payload)
     with open(os.path.join(ASSETS_DIR, 'inspector.html'), 'w') as fh:
         fh.write(html)
 
@@ -697,7 +351,9 @@ def main():
         raise SystemExit('No specs in assets/specs. Run tools/asset_starter.py first.')
     write_inspector(data)
     write_index(data)
-    print('wrote assets/inspector.html and assets/ASSETS.md for %d assets' % len(data['order']))
+    made = make_gallery(data)
+    print('wrote assets/inspector.html and assets/ASSETS.md for %d assets, %d test worlds%s' %
+          (len(data['order']), len(WORLDS), ', and the gallery in assets/gallery/' if made else ''))
 
 
 if __name__ == '__main__':
