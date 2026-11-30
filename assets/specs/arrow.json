@@ -1,0 +1,142 @@
+{
+ "id": "arrow",
+ "name": "Arrow",
+ "kind": "projectile",
+ "footprint": 10,
+ "description": "A flying arrow. Made when an archer lets go.",
+ "parts": [
+  {
+   "s": "box",
+   "p": [
+    3,
+    4,
+    4,
+    7,
+    6,
+    5
+   ],
+   "c": "#b8bcc2",
+   "t": "body"
+  },
+  {
+   "s": "box",
+   "p": [
+    1,
+    4,
+    4,
+    3,
+    6,
+    5
+   ],
+   "c": "#e9e1cc",
+   "t": "body"
+  }
+ ],
+ "anims": {
+  "idle": {
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "text": "Flies straight.",
+   "o": {}
+  }
+ },
+ "speed": {},
+ "voxels": [
+  [
+   1,
+   4,
+   4,
+   "#e9e1cc",
+   "body"
+  ],
+  [
+   1,
+   5,
+   4,
+   "#e9e1cc",
+   "body"
+  ],
+  [
+   2,
+   4,
+   4,
+   "#e9e1cc",
+   "body"
+  ],
+  [
+   2,
+   5,
+   4,
+   "#e9e1cc",
+   "body"
+  ],
+  [
+   3,
+   4,
+   4,
+   "#b8bcc2",
+   "body"
+  ],
+  [
+   3,
+   5,
+   4,
+   "#b8bcc2",
+   "body"
+  ],
+  [
+   4,
+   4,
+   4,
+   "#b8bcc2",
+   "body"
+  ],
+  [
+   4,
+   5,
+   4,
+   "#b8bcc2",
+   "body"
+  ],
+  [
+   5,
+   4,
+   4,
+   "#b8bcc2",
+   "body"
+  ],
+  [
+   5,
+   5,
+   4,
+   "#b8bcc2",
+   "body"
+  ],
+  [
+   6,
+   4,
+   4,
+   "#b8bcc2",
+   "body"
+  ],
+  [
+   6,
+   5,
+   4,
+   "#b8bcc2",
+   "body"
+  ]
+ ],
+ "voxel_count": 12,
+ "version": "1.0.0",
+ "content_hash": "45db7c2677e7e6b6",
+ "history": [
+  {
+   "version": "1.0.0",
+   "date": "2026-11-30",
+   "hash": "45db7c2677e7e6b6",
+   "note": "first version"
+  }
+ ]
+}

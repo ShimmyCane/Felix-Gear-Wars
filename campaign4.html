@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Felix Gear Wars: Campaign 4, The Settled Valley</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* Campaign 4 additions: chapters, level rows, the play screen and its panels */
+  .c4Chapter { max-width: 1180px; margin: 18px auto 4px; }
+  .c4Chapter h2 { font: 900 22px Georgia, serif; margin: 0; }
+  .c4Chapter p { margin: 2px 0 0; font-weight: 700; opacity: .8; }
+  .c4Row { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; max-width: 1180px; margin: 10px auto; }
+  .c4Row .lvBtn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; text-align: left; }
+  .lvNum { font-weight: 900; opacity: .7; } .lvName { font-weight: 900; font-size: 17px; } .lvStars { font-size: 15px; }
+  .goalsList { margin: 8px 0 0; padding-left: 18px; font-weight: 700; }
+  .goalsList li.done { text-decoration: line-through; opacity: .6; }
+  #screenPlay { padding: 0; overflow: hidden; }
+  #screenPlay canvas { position: absolute; inset: 0; z-index: 0; touch-action: none; }
+  .playHud { position: absolute; left: 0; right: 0; top: 0; z-index: 2; padding: 8px 12px; pointer-events: none; font-weight: 700; }
+  .playHud > * { pointer-events: auto; }
+  .playPanel { display: inline-block; max-width: min(360px, 92vw); background: var(--panel, #fff8e8); border: 2px solid var(--ink, #3a2a1a); border-radius: 12px; padding: 6px 10px; font-size: 14px; }
+  .playBottom { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 8px 80px calc(10px + env(safe-area-inset-bottom)); background: var(--panel, #fff8e8); border-top: 2px solid var(--ink, #3a2a1a);
+
+  .tray { display: flex; gap: 8px; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding: 2px 2px 6px; }
+  .trayBtn { flex: 0 0 auto; min-width: 104px; min-height: 52px; border: 2px solid var(--ink, #3a2a1a); border-radius: 12px; background: var(--btn, #fffaf0); font: inherit; padding: 6px 10px; }
+  .trayBtn[aria-pressed="true"] { background: #f3d98a; }
+  .trayBtn small { display: block; font-weight: 600; opacity: .75; }
+  .playRow { display: flex; gap: 6px; justify-content: center; margin-top: 4px; flex-wrap: wrap; }
+  .playRow button { min-height: 44px; min-width: 64px; border: 2px solid var(--ink, #3a2a1a); border-radius: 12px; background: var(--btn, #fffaf0); font: inherit; font-weight: 700; padding: 6px 12px; }
+  #playMsg { text-align: center; font-weight: 700; min-height: 1.2em; margin-top: 4px; }
+  #mapLock { text-align: center; font-weight: 700; max-width: 720px; margin: 12px auto; }
+  .c4Foot { text-align: center; margin: 18px auto; }
+  .c4Foot a { font-weight: 700; }
+</style>
+</head>
+<body data-screen="map" data-page="campaign4">
+
+<!-- campaign map -->
+<main id="screenMap" class="screen">
+  <header class="screenHead"><p class="backLink"><a href="index.html">&larr; Felix Gear Wars (all campaigns)</a></p>
+    <h1>Campaign 4: The Settled Valley</h1>
+    <p>Build the valley, one level at a time. Each level has goals. Three stars for finishing under par.</p>
+  </header>
+  <p id="mapLock" hidden>Locked: complete campaign 3 to open this campaign (or turn on Preview in the settings of the home page).</p>
+  <div id="mapGrid"></div>
+  <div class="c4Foot"><a href="assets/viewer/index.html">Asset viewer</a> · <a href="settled-valley.html">Town prototype</a></div>
+</main>
+
+<!-- story card -->
+<section id="screenStory" class="screen" hidden>
+  <div class="card storyCard">
+    <div class="storyBody">
+      <h2 id="storyTitle"></h2><p id="storySub" class="sub"></p>
+      <div id="storyText" class="storyText"></div>
+      <p><strong>Goals</strong></p>
+      <ul id="storyGoals" class="goalsList"></ul>
+      <p id="storyAllowed"></p>
+      <div class="row"><button id="storyPlay" type="button" class="big go">Play</button><button id="storyBack" type="button" class="big">Back to the map</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- play: the valley and its goals -->
+<section id="screenPlay" class="screen" hidden>
+  <canvas id="cv"></canvas>
+  <div class="playHud">
+    <div class="playPanel"><strong id="playTitle"></strong><br><span id="timeText"></span><ul id="goalsList" class="goalsList"></ul><div id="stockText"></div><div id="villagerText"></div><button id="stopBtn" type="button" hidden>Put down the work</button></div>
+  </div>
+  <div class="playBottom">
+    <div id="tray" class="tray"></div>
+    <div class="playRow"><button id="zoomOut" type="button" aria-label="Zoom out">−</button><button id="zoomIn" type="button" aria-label="Zoom in">+</button><button id="pauseBtn" type="button">Pause</button><button id="speedBtn" type="button">1×</button><button id="quitBtn" type="button">Back to the map</button></div>
+    <div id="playMsg" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- result -->
+<section id="screenResult" class="screen" hidden>
+  <div class="card resCard">
+    <h2 id="resTitle"></h2><div id="resStars" class="resStars"></div><p id="resText"></p>
+    <div class="row"><button id="resNext" type="button" class="big go">Next level</button><button id="resRetry" type="button" class="big">Try again</button><button id="resMap" type="button" class="big">Map</button></div>
+  </div>
+</section>
+
+<!-- the gear and its drawer -->
+<button class="gear" id="gear" aria-label="Settings" aria-expanded="false" aria-controls="drawer">⚙️</button>
+<aside class="drawer" id="drawer" hidden>
+  <div class="drawerHead"><h2>Settings</h2><button class="mini" id="closeDrawer" aria-label="Close" type="button">✖</button></div>
+  <section class="panel" data-collapsed="false">
+    <button class="pHead" type="button" aria-expanded="true"><span class="icon">🗺️</span><span class="title">Levels</span><span class="mark">▾</span></button>
+    <div class="pBody">
+      <button id="btnMap" type="button" class="wideBtn">Level map <small>Campaign 4, the levels and their goals</small></button>
+      <a class="wideBtn" href="index.html">&larr; Back to Felix Gear Wars (home) <small>the main game, all campaigns</small></a>
+      <button id="btnReset" type="button" class="wideBtn danger">Reset Campaign 4 stars <small>other campaigns are not changed</small></button>
+    </div>
+  </section>
+  <section class="panel" data-collapsed="false">
+    <button class="pHead" type="button" aria-expanded="true"><span class="icon">🧰</span><span class="title">Tools</span><span class="mark">▾</span></button>
+    <div class="pBody">
+      <a class="wideBtn" href="assets/viewer/index.html">Asset viewer <small>every asset, by level</small></a>
+      <a class="wideBtn" href="settled-valley.html">Town prototype <small>the first sandbox</small></a>
+    </div>
+  </section>
+</aside>
+
+<script src="js/c4-data.js"></script>
+<script src="js/c4-sim.js"></script>
+<script src="js/c4-art.js"></script>
+<script src="js/c4-game.js"></script>
+</body>
+</html>

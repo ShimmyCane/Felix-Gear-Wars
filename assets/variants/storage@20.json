@@ -1,0 +1,88 @@
+{
+ "id": "storage",
+ "name": "Storage pile",
+ "kind": "building",
+ "footprint": 20,
+ "description": "A pile of crates and planks where goods are kept.",
+ "parts": [
+  {
+   "s": "box",
+   "p": [
+    2,
+    2,
+    0,
+    10,
+    10,
+    6
+   ],
+   "c": "#c08a4c",
+   "t": "body"
+  },
+  {
+   "s": "box",
+   "p": [
+    10,
+    2,
+    0,
+    18,
+    10,
+    6
+   ],
+   "c": "#c08a4c",
+   "t": "body"
+  },
+  {
+   "s": "box",
+   "p": [
+    2,
+    10,
+    0,
+    10,
+    18,
+    6
+   ],
+   "c": "#c08a4c",
+   "t": "body"
+  },
+  {
+   "s": "box",
+   "p": [
+    10,
+    10,
+    0,
+    18,
+    18,
+    6
+   ],
+   "c": "#c08a4c",
+   "t": "body"
+  },
+  {
+   "s": "box",
+   "p": [
+    2,
+    2,
+    6,
+    18,
+    18,
+    8
+   ],
+   "c": "#dcae72",
+   "t": "body"
+  }
+ ],
+ "anims": {
+  "idle": {
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "text": "Stands still.",
+   "o": {}
+  }
+ },
+ "speed": {},
+ "voxel_count": 256,
+ "version": "1.0.0",
+ "content_hash": "df71d43bda7e0661",
+ "variant_of": "storage"
+}
