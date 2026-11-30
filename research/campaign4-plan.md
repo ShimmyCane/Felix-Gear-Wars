@@ -10,6 +10,7 @@ Status: **very early, for discussion.** Nothing here is built or decided. Compan
 - The player is the **administrator** (the Keeper, now with a desk). The job is to build a town, feed it, and make it work.
 - Small conflicts can happen (a raid, a quarrel, a fire), but war is not the focus. Nobody has to win a battle to finish a level.
 - It is a **job sim with a city builder's bones**. You see the farm, the market and the people's jobs. Not a spreadsheet: a picture of a farm and a market, with numbers small enough for Felix to read.
+- **Watching is the fun.** Settlers-style play is loved for how the same world's pieces meet each other: carriers on a road, a baker and a miller passing a sack, a cart stopping at a tavern. Our game keeps that, and automates the heavy hauling so the player watches the valley work instead of micromanaging it. The player sets priorities; the people do the trips.
 - Traditions merge and new things arrive (a printing press, a clock, a paper mill). Trade with other towns comes later.
 
 ## 2. Core loop
@@ -20,6 +21,16 @@ Status: **very early, for discussion.** Nothing here is built or decided. Compan
 4. **The market.** Goods have a price. A stall sells at the price on the day. Prices move with supply and demand, within a floor and a ceiling, and show a small trend arrow. Buy what is missing from the trader; sell the surplus.
 5. **Seasons.** Spring planting, summer growing, autumn harvest, winter need. Seasons set the pace and the shortages. There is no enemy that must be beaten to end the season.
 6. **Goal.** Each level ends with a goal, not a loss. Examples: 12 families housed; a tavern open for a market day; a bridge finished; a year with no hungry person. A level can be finished in a few minutes, or played through a few seasons.
+
+## 2a. Watch the world work (design pillar)
+
+The Settlers games are a lot of resource aggregation and micromanagement, but part of the enjoyment is watching the same world's pieces interact. We take the second and lighten the first.
+
+- **Automatic hauling by default.** Workers and carts carry goods on their own routes. Nobody has to order each trip.
+- **The player sets priorities, not trips.** For example: "bread before ale this season," "keep two sacks of flour spare," "build the next house by the well." The valley works out the rest.
+- **Interactions you can see.** A miller's cart meets a baker's boy at the crossroads; a dog follows the shepherd; a family walks to the tavern on a market day. These are small, visible, and don't need reading.
+- **Optional depth.** A "details" toggle shows every route, stock number and price for a player who wants to tune it. It is off by default, so a young player can watch.
+- **Rules stay in `js/sim.js` and `js/data.js`.** The visible routes and small moments are drawing, and never change the rules.
 
 ## 3. Laws, customs and traditions (the "history and law" part)
 
@@ -67,7 +78,7 @@ A short tech line in each chapter: water mill, paper mill and printing press, cl
 |---|---|---|
 | M0 | This plan and the game survey | Jimmy reads it and answers the questions in section 9 |
 | M1 | Paper prototype with Felix: a board of plots, five cards (farm, mill, bakery, house, tavern), two people, one market card | Felix can explain the pig → sausage → tavern chain back to us |
-| M2 | One-screen slice in the game: farm → mill → bakery → tavern, three workers, prices, seasons, one goal | Felix finishes a level without help, and says what he would change |
+| M2 | One-screen slice in the game: farm → mill → bakery → tavern, three workers, prices, seasons, one goal, automatic hauling | Felix finishes a level without help, says what he liked watching, and says what he would change |
 | M3 | Chapter 1 (three levels): one chain each, one law choice, the first goal cards | Bot finishes all three; Felix plays through |
 | M4 | Chapters 2 to 4 (the butcher and sausage chain, the paper chain, the vet), one tech each | Balance bot run in `research/balance.md`-style report |
 | M5 | Culture specialties and the merged town; the first trade (a caravan each season) | Felix plays a mixed town |
@@ -85,10 +96,12 @@ Keep each step small enough to test on the iPad in one sitting.
 6. **Engine.** Option A (a mode in this page) or B (its own page)?
 7. **Relation to `research/books-4-5.md`.** The early Book 4 idea (the Supply Roads, a travelling campaign) is separate from this plan. Leave it as it is for now, or fold it into this town plan later?
 8. **Fire and sickness.** Keep them as small, gentle pressures (a well, a vet), or leave them out for the first pass?
+9. **How much to manage.** Automatic hauling by default with priorities (section 2a), or should some players want to route every cart? Is the "details" toggle enough?
 
 ## 10. Risks
 
 - **Too many numbers for a young reader.** Keep every number short, and show the chain, not a table.
+- **Micromanagement creep.** The more the player must do, the less they watch. Keep hauling automatic, and test that a young player spends most of a level watching, not clicking.
 - **Scope.** A town sim is large. The slice in M2 is the test before anything else is built.
 - **Balance.** The economy can lock up (a bakery with no flour). The bot must catch this before Felix does.
 - **Reading load.** Laws and goals need words. Keep to the three reading tiers and the pictures.
