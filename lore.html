@@ -87,6 +87,24 @@
     Array.prototype.forEach.call(card.children, function (p, i) { p.classList.toggle('reading', i === idx && !audio.paused); });
   }
   audio.addEventListener('timeupdate', highlight);
+  // while paused, scrolling moves the narration to the earliest visible paragraph, and play resumes there.
+  // While playing, scrolling changes nothing.
+  var pendingFrac = null, scrollQueued = false;
+  function earliestVisible() {
+    var ps = card.children;
+    for (var i = 0; i < ps.length; i++) { if (ps[i].getBoundingClientRect().bottom > 0) return i; }
+    return ps.length - 1;
+  }
+  function followScroll() {
+    scrollQueued = false;
+    if (!audio.paused || !weights.length || !audio.getAttribute('src')) return;
+    var i = earliestVisible(); if (i < 0) return;
+    pendingFrac = weights[i].from;
+    if (audio.duration && isFinite(audio.duration)) audio.currentTime = pendingFrac * audio.duration;
+  }
+  window.addEventListener('scroll', function () { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(followScroll); } }, { passive: true });
+  audio.addEventListener('loadedmetadata', function () { if (pendingFrac !== null && isFinite(audio.duration)) audio.currentTime = pendingFrac * audio.duration; });
+  audio.addEventListener('play', function () { if (pendingFrac !== null && isFinite(audio.duration)) { audio.currentTime = pendingFrac * audio.duration; } pendingFrac = null; });
   audio.addEventListener('play', function () { fab.innerHTML = '&#10074;&#10074;'; fab.setAttribute('aria-label', 'Pause'); highlight(); });
   audio.addEventListener('pause', function () { fab.innerHTML = '&#9654;'; fab.setAttribute('aria-label', 'Play chapter'); stopReading(); });
   audio.addEventListener('ended', function () { fab.innerHTML = '&#9654;'; fab.setAttribute('aria-label', 'Play chapter'); stopReading(); });
@@ -158,7 +176,8 @@
     document.title = 'Lore: Book ' + book.no + ', Chapter ' + c.n + ' \u00b7 ' + c.title;
     card.textContent = '';
     c.paragraphs.forEach(function (t) { var p = document.createElement('p'); p.textContent = t; card.appendChild(p); });
-    if (c.audio) { audio.src = c.audio; audio.playbackRate = speed; audio.hidden = false; fab.hidden = false; } else { audio.removeAttribute('src'); audio.hidden = true; fab.hidden = true; }
+    pendingFrac = null;
+    if (c.audio) { audio.src = c.audio; audio.preload = 'metadata'; audio.playbackRate = speed; audio.hidden = false; fab.hidden = false; } else { audio.removeAttribute('src'); audio.hidden = true; fab.hidden = true; }
     stopReading(); weights = paragraphWeights(c.paragraphs);
     prev.disabled = k === 1 && bi === 0;
     var last = k === book.chapters.length, nextOpen = bi < books.length - 1 && bookOpen(bi + 1);
