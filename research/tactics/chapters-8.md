@@ -1,5 +1,7 @@
 # Eight chapters, each built on tactics from the 15
 
+See `story-inspirations.md` for the stories that wrap each chapter (fictional names, kind morals).
+
 Each chapter is one battle with carry-over into the next. Each chapter ends at the bottom with the historical battles and
 techniques it draws on. **S** = searched, **G** = general knowledge to check.
 
