@@ -122,7 +122,7 @@
     Array.prototype.forEach.call(nav.children, function (x, i) { x.setAttribute('aria-current', i === k - 1 ? 'true' : 'false'); });
     buildBookBar();
     Array.prototype.forEach.call(bookBar.children, function (x) { x.setAttribute('aria-current', +x.getAttribute('data-bi') === bi ? 'true' : 'false'); });
-    document.getElementById('loreProgress').textContent = 'Book ' + book.no + ' \u00b7 chapter ' + k + ' of ' + book.chapters.length;
+    document.getElementById('loreProgress').textContent = 'Book ' + book.no + ' \u00b7 chapter ' + k + ' of ' + book.chapters.length + (book.version ? ' \u00b7 version ' + book.version : '');
     if (push) history.replaceState(null, '', '#' + book.no + '-' + k);
     window.scrollTo(0, 0);
   }

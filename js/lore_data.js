@@ -4,6 +4,7 @@ window.FGW_LORE = {
   {
    "no": 1,
    "title": "The Keeper of the Wheel",
+   "version": 1,
    "chapters": [
     {
      "n": 1,
@@ -404,6 +405,7 @@ window.FGW_LORE = {
   {
    "no": 2,
    "title": "The Long Road",
+   "version": 1,
    "chapters": [
     {
      "n": 1,
