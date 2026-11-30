@@ -198,7 +198,8 @@
     if (sim.hasBuildings) {
       txt(c, 'food ' + Math.floor(sim.res.food) + '   wood ' + Math.floor(sim.res.wood) + '   runes ' + Math.floor(sim.res.runes), 560, hy + 17, 16, T.text, 'left', '800');
       var tr = sim.buildings.filter(function (x) { return x.queue.length; }).slice(0, 3).map(function (x) { return F.B2_BUILDINGS[x.type].name + ' ' + Math.ceil(x.queue[0].left) + 's'; });
-      txt(c, tr.length ? 'Training: ' + tr.join('  ·  ') : (sim.book === 3 ? 'Train from a building, upgrade it with gold' : 'Tap a building to train units'), 560, hy + 39, 14, T.text, 'left', '600');
+      // the training line sits under the army line (book 2 and 3), not on top of it
+      txt(c, tr.length ? 'Training: ' + tr.join('  ·  ') : (sim.book === 3 ? 'Tap a unit to queue it' : 'Tap a building to train units'), 560, hy + 62, 13, T.text, 'left', '600');
     }
     if (sim.status === 'running' && sim.waveIdx + 1 < sim.waveCount && isFinite(sim.waveTimer) && !sim.hasBuildings) {
       var wt = Math.max(0, sim.waveTimer), fr = 1 - Math.min(1, wt / sim.gap);
@@ -402,7 +403,7 @@
     if (sim) {
       hudBtns = [];
       drawBattle(c);
-      if (sim.book === 3) b3Buttons(c);
+      if (sim.book === 3) { b3Buttons(c); drawB3Cards(c); }
       if (sim.book === 3 && !b3Build) { /* the map is the screen */ } else if (sim.hasBuildings) { drawB2Board(c); drawB2Tray(c); } else { drawBoard(c); drawTray(c); }
       drawHUD(c); drawMini(c); if (+S.showFun) drawFun(c);
       if (sim.hasBuildings && (sim.book !== 3 || b3Build)) drawB2Popup(c);
@@ -567,6 +568,32 @@
     out.heroUp = { x: 816, y: y, w: 118, h: 36 }; out.heroDown = { x: 944, y: y, w: 118, h: 36 };
     return out;
   }
+  // Book 3: the units you can train, as pictures in a row above the order buttons. A tap queues one; the number in the
+  // corner is how many of that unit are waiting in the buildings' queues.
+  function b3Cards() {
+    var units = sim.cfg.pool.filter(function (u) { return F.UNITS[u] && !F.UNITS[u].summoned; }).filter(function (u) {
+      return sim.buildings.some(function (b) { var B = F.B2_BUILDINGS[b.type]; return B.kind === 'unit' && B.units.indexOf(u) >= 0; });
+    });
+    var n = units.length, gap = 6, w = Math.max(44, Math.min(84, Math.floor((W - 48 - gap * (n - 1)) / Math.max(1, n)))), h = 64, y = H - 160, out = [];
+    var x0 = Math.round((W - (n * w + (n - 1) * gap)) / 2);
+    units.forEach(function (u, i) { out.push({ unit: u, x: x0 + i * (w + gap), y: y, w: w, h: h }); });
+    return out;
+  }
+  function drawB3Cards(c) {
+    var T = Art.theme;
+    b3Cards().forEach(function (r) {
+      var short = sim.trainShort(r.unit), q = sim.queuedOf(r.unit);
+      panel(c, r.x, r.y, r.w, r.h, Art.C(short ? T.panel2 : T.btn), 12);
+      Art.icon(c, F.UNITS[r.unit].draw || r.unit, r.x + r.w / 2, r.y + 27, Math.min(1.6, r.w / 60), short ? '#bdb6a6' : '#ffffff');
+      txt(c, Art.unitName(r.unit), r.x + r.w / 2, r.y + r.h - 6, 10, T.text, 'center', '800');
+      if (q > 0) {
+        c.beginPath(); c.arc(r.x + r.w - 4, r.y + 4, 12, 0, TAU); c.fillStyle = Art.C('#d63a4a'); c.fill(); c.lineWidth = 2; c.strokeStyle = Art.ink; c.stroke();
+        txt(c, String(q), r.x + r.w - 4, r.y + 9, 14, '#ffffff', 'center', '900');
+      }
+    });
+  }
+  function b3CardHit(x, y) { var rs = b3Cards(), i; for (i = 0; i < rs.length; i++) if (hit(rs[i], x, y)) return rs[i]; return null; }
+
   function b3Buttons(c) {
     var T = Art.theme, R = b3Rects(), k;
     panel(c, R.build.x, R.build.y, R.build.w, R.build.h, Art.C(b3Build ? T.gold2 : T.btn), 12);
@@ -588,6 +615,8 @@
   }
 
   function b3Tap(x, y) {
+    var card = b3CardHit(x, y);
+    if (card) { var qr = sim.b3Queue(card.unit); if (qr === 'ok') Au.play('tap'); else say(trainMsg(qr, card.unit)); return; }
     var R = b3Rects(), su = b3Sel ? sim.units.filter(function (u) { return u.id === b3Sel && !u.dead; })[0] : null;
     if (hit(R.build, x, y)) { b3Build = !b3Build; layout(); Au.play('tap'); return; }
     var hc = null; if (hit(R.heroAttack, x, y)) hc = ['attack', 'The hero leads the attack']; else if (hit(R.heroDefend, x, y)) hc = ['defend', 'The hero brings the army back to the castle']; else if (hit(R.heroUp, x, y)) hc = ['up', 'The hero moves up a lane']; else if (hit(R.heroDown, x, y)) hc = ['down', 'The hero moves down a lane'];

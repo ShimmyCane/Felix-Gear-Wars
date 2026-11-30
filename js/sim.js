@@ -706,6 +706,22 @@
     b.queue.push({ type: unit, left: secs, total: secs });
     return 'ok';
   };
+  // Book 3: a tap on a unit picture queues one unit at the prebuilt building that makes it with the shortest queue.
+  P.b3Queue = function (unit) {
+    var best = null;
+    this.buildings.forEach(function (b) {
+      var B = F.B2_BUILDINGS[b.type];
+      if (B.kind !== 'unit' || B.units.indexOf(unit) < 0 || b.queue.length >= F.B2_QUEUE) return;
+      if (!best || b.queue.length < best.queue.length) best = b;
+    });
+    if (!best) return 'full';
+    return this.b2Train(best.id, unit);
+  };
+  // How many of a unit are waiting in the queues (the number in its picture's corner)
+  P.queuedOf = function (unit) {
+    var n = 0; this.buildings.forEach(function (b) { b.queue.forEach(function (q) { if (q.type === unit) n++; }); });
+    return n;
+  };
   // What is missing to train one unit: 'food', 'wood', 'gold' or 'runes' (the first short one), or null when all four are there
   P.trainCost = function (unit) { return F.trainCost(unit, this.book); };   // the four costs in this book
   P.trainShort = function (unit) {
