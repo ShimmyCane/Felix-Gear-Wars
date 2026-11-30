@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Chapter 1: The Wheel (bitmap)</title>
+<style>html,body{margin:0;background:#fff}canvas{display:block}</style></head>
+<body><canvas id="c" width="1200" height="800"></canvas>
+<script>
+// A 2D bitmap drawn pixel by pixel on a canvas, with paper grain and soft shading. Original art, no existing style.
+const c = document.getElementById('c'), g = c.getContext('2d');
+function rnd(seed){ let s=seed; return ()=> (s = (s*16807)%2147483647)/2147483647; }
+// sky
+let sky = g.createLinearGradient(0,0,0,800); sky.addColorStop(0,'#8ec9ea'); sky.addColorStop(1,'#fbe9b5');
+g.fillStyle = sky; g.fillRect(0,0,1200,800);
+// sun with soft halo
+let halo = g.createRadialGradient(1040,150,40,1040,150,180); halo.addColorStop(0,'rgba(255,246,200,0.9)'); halo.addColorStop(1,'rgba(255,246,200,0)');
+g.fillStyle = halo; g.fillRect(860,-30,360,360);
+g.fillStyle = '#ffd86b'; g.beginPath(); g.arc(1040,150,70,0,Math.PI*2); g.fill();
+// distant hills
+function hill(y0, col, amp){ g.fillStyle = col; g.beginPath(); g.moveTo(0,800); g.lineTo(0,y0);
+  for(let x=0;x<=1200;x+=10){ g.lineTo(x, y0 - amp*Math.sin(x/170)); } g.lineTo(1200,800); g.closePath(); g.fill(); }
+hill(500,'#9ccf8a',40); hill(540,'#86bd77',30);
+// the Keeping Hill with grass shading
+let gr = g.createLinearGradient(0,340,0,800); gr.addColorStop(0,'#8fbf6a'); gr.addColorStop(1,'#5a9448');
+g.fillStyle = gr; g.beginPath(); g.moveTo(120,800); g.quadraticCurveTo(300,330,640,340); g.quadraticCurveTo(930,350,1100,800); g.closePath(); g.fill();
+// path
+g.strokeStyle = '#e8d19c'; g.lineWidth = 22; g.lineCap='round'; g.beginPath(); g.moveTo(470,800); g.quadraticCurveTo(520,640,600,560); g.quadraticCurveTo(630,520,640,470); g.stroke();
+// grass speckles (paper-like texture)
+const r = rnd(7); for(let i=0;i<2600;i++){ const x=r()*1200, y=340+r()*460; g.fillStyle = r()>0.5?'rgba(60,110,50,0.22)':'rgba(180,220,140,0.25)'; g.fillRect(x,y,2,2); }
+// roof and house
+g.fillStyle='#b77a45'; g.fillRect(520,300,200,150);
+g.fillStyle='#8b4f2a'; g.beginPath(); g.moveTo(500,300); g.lineTo(620,220); g.lineTo(740,300); g.closePath(); g.fill();
+g.fillStyle='#6b3b1f'; g.fillRect(580,350,60,100);
+// the wheel
+g.save(); g.translate(620,420);
+let br = g.createRadialGradient(-30,-30,10,0,0,100); br.addColorStop(0,'#ffe49a'); br.addColorStop(1,'#b9862f');
+g.fillStyle = br; g.beginPath(); g.arc(0,0,88,0,Math.PI*2); g.fill(); g.strokeStyle='#7a5417'; g.lineWidth=5; g.stroke();
+g.lineWidth=4; g.beginPath(); g.arc(0,0,54,0,Math.PI*2); g.stroke();
+g.fillStyle='#c8922f'; for(let k=0;k<12;k++){ g.save(); g.rotate(k*Math.PI/6); g.fillRect(-7,-102,14,22); g.strokeStyle='#7a5417'; g.lineWidth=2; g.strokeRect(-7,-102,14,22); g.restore(); }
+g.fillStyle='#5d3a12'; g.beginPath(); g.arc(0,0,12,0,Math.PI*2); g.fill();
+// copper gear, turning the wrong way
+g.save(); g.translate(-40,62); g.fillStyle='#d9703b'; g.strokeStyle='#7a3412'; g.lineWidth=3; g.beginPath(); g.arc(0,0,18,0,Math.PI*2); g.fill(); g.stroke(); g.restore();
+g.restore();
+// glow inside the roof
+let gl = g.createRadialGradient(620,340,10,620,340,130); gl.addColorStop(0,'rgba(255,246,200,0.8)'); gl.addColorStop(1,'rgba(255,246,200,0)'); g.fillStyle=gl; g.fillRect(480,200,280,280);
+// spearman on the door step
+g.fillStyle='#f2c9a0'; g.beginPath(); g.arc(470,442,8,0,Math.PI*2); g.fill();
+g.fillStyle='#a92f2f'; g.fillRect(463,450,14,22);
+g.fillStyle='#cfd6dc'; g.fillRect(479,410,3,44);
+// Ivo
+g.fillStyle='#f2c9a0'; g.beginPath(); g.arc(470,560,30,0,Math.PI*2); g.fill();
+g.fillStyle='#5a3b22'; g.beginPath(); g.arc(470,548,30,Math.PI,0); g.fill();
+g.fillStyle='#4f9a5a'; g.fillRect(438,592,64,80);
+g.fillStyle='#3c4a5c'; g.fillRect(430,670,30,40); g.fillRect(480,670,30,40);
+g.fillStyle='#b9862f'; g.fillRect(504,610,16,50);
+g.fillStyle='#d6b35a'; g.fillRect(400,638,34,26);
+// Nell with bell and raincoat
+g.fillStyle='#f2c9a0'; g.beginPath(); g.arc(920,604,16,0,Math.PI*2); g.fill();
+g.fillStyle='#5a3b22'; g.beginPath(); g.arc(920,596,16,Math.PI,0); g.fill();
+g.fillStyle='#f2d33b'; g.fillRect(898,620,44,50);
+g.fillStyle='#d6a13a'; g.beginPath(); g.arc(956,640,12,0,Math.PI*2); g.fill();
+// house by the bridge
+g.fillStyle='#c95b4a'; g.beginPath(); g.moveTo(840,690); g.lineTo(870,660); g.lineTo(930,660); g.lineTo(960,690); g.closePath(); g.fill();
+g.fillStyle='#e9d4a3'; g.fillRect(850,690,110,30); g.fillStyle='#5f7fa6'; g.fillRect(830,720,180,16);
+// paper grain over everything
+const r2 = rnd(99); for(let i=0;i<40000;i++){ g.fillStyle = r2()>0.5?'rgba(255,255,255,0.035)':'rgba(0,0,0,0.03)'; g.fillRect(r2()*1200, r2()*800, 1, 1); }
+g.fillStyle='#3a2a1a'; g.font='26px Georgia'; g.fillText('Cogsworth Meadow', 40, 60);
+</script></body></html>

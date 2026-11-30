@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <title>Chapter 1: The Wheel (2D vector)</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8ec9ea"/>
+      <stop offset="1" stop-color="#fbe9b5"/>
+    </linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fbf6a"/>
+      <stop offset="1" stop-color="#5f9b4c"/>
+    </linearGradient>
+    <radialGradient id="brass" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#ffe49a"/>
+      <stop offset="1" stop-color="#b9862f"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff6c8" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fff6c8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- sky, sun and distant hills -->
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="1040" cy="150" r="70" fill="#ffd86b"/>
+  <circle cx="1040" cy="150" r="110" fill="url(#glow)"/>
+  <path d="M0 520 Q150 420 300 500 T600 470 T900 480 T1200 440 V800 H0 Z" fill="#9ccf8a"/>
+
+  <!-- the Keeping Hill -->
+  <path d="M120 800 Q300 330 640 340 Q930 350 1100 800 Z" fill="url(#grass)"/>
+  <path d="M120 800 Q300 330 640 340" fill="none" stroke="#4f8a43" stroke-width="3"/>
+
+  <!-- the path up the hill -->
+  <path d="M470 800 Q520 640 600 560 Q630 520 640 470" fill="none" stroke="#e8d19c" stroke-width="22" stroke-linecap="round"/>
+
+  <!-- the little roof on the hill -->
+  <rect x="520" y="300" width="200" height="150" fill="#b77a45"/>
+  <polygon points="500,300 620,220 740,300" fill="#8b4f2a"/>
+  <rect x="580" y="350" width="60" height="100" fill="#6b3b1f"/>
+  <!-- glow from inside the roof -->
+  <circle cx="620" cy="340" r="120" fill="url(#glow)" opacity="0.8"/>
+
+  <!-- the Keeping Wheel, seen through the roof -->
+  <g transform="translate(620 420)">
+    <circle r="88" fill="url(#brass)" stroke="#7a5417" stroke-width="5"/>
+    <circle r="54" fill="none" stroke="#7a5417" stroke-width="4"/>
+    <g fill="#c8922f" stroke="#7a5417" stroke-width="2">
+      <rect x="-7" y="-102" width="14" height="22" rx="3"/>
+      <rect x="-7" y="80" width="14" height="22" rx="3"/>
+      <rect x="-102" y="-7" width="22" height="14" rx="3"/>
+      <rect x="80" y="-7" width="22" height="14" rx="3"/>
+      <rect x="-72" y="-72" width="16" height="20" rx="3" transform="rotate(-45 -64 -64)"/>
+      <rect x="56" y="-72" width="16" height="20" rx="3" transform="rotate(45 64 -64)"/>
+      <rect x="-72" y="56" width="16" height="20" rx="3" transform="rotate(45 -64 64)"/>
+      <rect x="56" y="56" width="16" height="20" rx="3" transform="rotate(-45 64 64)"/>
+    </g>
+    <circle r="12" fill="#5d3a12"/>
+    <!-- the copper gear, turning the wrong way -->
+    <g transform="translate(-40 62)">
+      <circle r="18" fill="#d9703b" stroke="#7a3412" stroke-width="3"/>
+      <path d="M-8 0 H8 M0 -8 V8" stroke="#7a3412" stroke-width="3"/>
+      <path d="M22 -10 Q30 0 22 10" fill="none" stroke="#7a3412" stroke-width="3" marker-end="none"/>
+      <polygon points="22,-10 16,-6 19,-1" fill="#7a3412"/>
+    </g>
+    <!-- a small window with a spearman inside -->
+    <rect x="-22" y="-110" width="20" height="16" rx="3" fill="#fff6c8" stroke="#7a5417" stroke-width="2"/>
+  </g>
+
+  <!-- the little spearman, on the roof door -->
+  <g transform="translate(470 452)">
+    <ellipse cx="0" cy="34" rx="10" ry="4" fill="#3d6b2e" opacity="0.4"/>
+    <circle cx="0" cy="-10" r="8" fill="#f2c9a0"/>
+    <path d="M-10 -14 Q0 -26 10 -14 Z" fill="#9aa3ab" stroke="#4b535a" stroke-width="1.5"/>
+    <rect x="-7" y="-2" width="14" height="22" rx="4" fill="#a92f2f"/>
+    <line x1="10" y1="10" x2="10" y2="-30" stroke="#6b5b49" stroke-width="2.5"/>
+    <polygon points="10,-30 14,-40 6,-40" fill="#cfd6dc" stroke="#4b535a" stroke-width="1.5"/>
+    <path d="M-7 20 L-9 32 M7 20 L9 32" stroke="#4b535a" stroke-width="3"/>
+  </g>
+
+  <!-- Ivo, with the copper handle and the oil can -->
+  <g transform="translate(470 560)">
+    <ellipse cx="0" cy="150" rx="46" ry="10" fill="#3d6b2e" opacity="0.35"/>
+    <circle cx="0" cy="0" r="30" fill="#f2c9a0"/>
+    <path d="M-30 -6 Q-30 -36 0 -34 Q30 -36 30 -6 Q18 -18 0 -16 Q-18 -18 -30 -6 Z" fill="#5a3b22"/>
+    <circle cx="-11" cy="2" r="3" fill="#3a2a1a"/>
+    <circle cx="11" cy="2" r="3" fill="#3a2a1a"/>
+    <path d="M-8 12 Q0 18 8 12" fill="none" stroke="#7a3a2a" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="-32" y="32" width="64" height="80" rx="20" fill="#4f9a5a"/>
+    <rect x="-40" y="110" width="30" height="40" rx="8" fill="#3c4a5c"/>
+    <rect x="10" y="110" width="30" height="40" rx="8" fill="#3c4a5c"/>
+    <rect x="34" y="50" width="16" height="50" rx="6" fill="#b9862f"/>
+    <line x1="42" y1="50" x2="42" y2="30" stroke="#6b5b49" stroke-width="4"/>
+    <!-- the oil can -->
+    <rect x="-70" y="78" width="34" height="26" rx="4" fill="#d6b35a" stroke="#7a5417" stroke-width="2"/>
+    <path d="M-36 84 L-24 74" stroke="#7a5417" stroke-width="3"/>
+  </g>
+
+  <!-- the bird, the goats and the village -->
+  <path d="M250 180 q14 -12 26 0 q12 -12 26 0" fill="none" stroke="#3a3a3a" stroke-width="3" stroke-linecap="round"/>
+  <g transform="translate(160 640)">
+    <ellipse cx="0" cy="0" rx="28" ry="18" fill="#f7f2e8" stroke="#6b5b49" stroke-width="2"/>
+    <circle cx="26" cy="-12" r="12" fill="#f7f2e8" stroke="#6b5b49" stroke-width="2"/>
+    <line x1="-18" y1="16" x2="-18" y2="30" stroke="#6b5b49" stroke-width="3"/>
+    <line x1="14" y1="16" x2="14" y2="30" stroke="#6b5b49" stroke-width="3"/>
+  </g>
+  <g transform="translate(960 690)">
+    <path d="M-120 0 L-90 -30 L-30 -30 L0 0 Z" fill="#c95b4a"/>
+    <rect x="-100" y="0" width="110" height="30" fill="#e9d4a3"/>
+    <rect x="-130" y="30" width="180" height="16" fill="#5f7fa6"/>
+  </g>
+  <!-- Nell, with her bell and yellow raincoat -->
+  <g transform="translate(920 620)">
+    <circle cx="0" cy="0" r="16" fill="#f2c9a0"/>
+    <path d="M-16 -2 Q0 -22 16 -2 Q14 -18 0 -20 Q-14 -18 -16 -2 Z" fill="#5a3b22"/>
+    <path d="M-16 0 L-22 30 M16 0 L22 30" stroke="#5a3b22" stroke-width="5"/>
+    <rect x="-22" y="16" width="44" height="50" rx="10" fill="#f2d33b"/>
+    <circle cx="36" cy="40" r="12" fill="#d6a13a" stroke="#7a5417" stroke-width="2"/>
+  </g>
+
+  <!-- the sign of the hour: the wrong-way gear's little arrow -->
+  <text x="40" y="60" font-family="Georgia, serif" font-size="26" fill="#3a2a1a">Cogsworth Meadow</text>
+</svg>

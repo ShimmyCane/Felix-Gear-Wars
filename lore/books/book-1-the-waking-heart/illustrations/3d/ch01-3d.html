@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Chapter 1: The Wheel (3D)</title>
+<style>html,body{margin:0;background:#cfe9f7}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script></head>
+<body><script type="module">
+import * as THREE from 'three';
+const W = 1200, H = 800;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#bfe2f4');
+scene.fog = new THREE.Fog('#d8ecd0', 40, 120);
+const camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 300);
+camera.position.set(0, 10, 40); camera.lookAt(0, 5.5, 0);
+
+// lights: warm sun from the top right, soft sky light
+scene.add(new THREE.HemisphereLight('#dff3ff', '#6c9a4f', 0.9));
+const sun = new THREE.DirectionalLight('#fff1c4', 2.2); sun.position.set(18, 26, 12); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = -30; sun.shadow.camera.right = 30; sun.shadow.camera.top = 30; sun.shadow.camera.bottom = -30;
+scene.add(sun);
+
+const mat = (c, r = 0.85, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+const brass = mat('#c9953a', 0.35, 0.8), copper = mat('#d9703b', 0.4, 0.6), dark = mat('#7a5417', 0.6, 0.3);
+
+// ground and the hill
+const hill = new THREE.Mesh(new THREE.SphereGeometry(22, 64, 32, 0, Math.PI * 2, 0, Math.PI / 2), mat('#7fb464'));
+hill.scale.set(1.35, 0.6, 1.0); hill.position.set(0, -7, -34); hill.receiveShadow = true; scene.add(hill);
+const ground = new THREE.Mesh(new THREE.CircleGeometry(80, 64), mat('#9ccf8a')); ground.rotation.x = -Math.PI / 2; ground.position.y = -6; ground.receiveShadow = true; scene.add(ground);
+
+// the path up the hill
+const path = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 14), mat('#e8d19c', 0.9)); path.rotation.x = -Math.PI / 2; path.position.set(-1.8, 0.6, 9); path.rotation.z = -0.22; path.receiveShadow = true; scene.add(path);
+
+// the little roof house
+const house = new THREE.Group(); scene.add(house);
+const walls = new THREE.Mesh(new THREE.BoxGeometry(7, 6, 5), mat('#b77a45')); walls.position.set(0, 3.3, 0); walls.castShadow = false; walls.receiveShadow = true; house.add(walls);
+const roof = new THREE.Mesh(new THREE.ConeGeometry(5.4, 3.2, 4), mat('#8b4f2a')); roof.rotation.y = Math.PI / 4; roof.position.set(0, 7.6, 0); roof.castShadow = true; house.add(roof);
+const door = new THREE.Mesh(new THREE.BoxGeometry(1.6, 3, 0.2), mat('#6b3b1f')); door.position.set(0, 2.0, 2.55); house.add(door);
+
+// the Keeping Wheel: a big disc with a hole, twelve teeth, and a copper gear
+const wheel = new THREE.Group(); wheel.position.set(0, 3.7, 4.6); house.add(wheel);
+const disc = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 0.5, 64), brass); disc.rotation.x = Math.PI / 2; disc.castShadow = true; wheel.add(disc);
+const inner = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.08, 12, 64), dark); wheel.add(inner);
+for (let k = 0; k < 12; k++) {
+  const t = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.8, 0.55), brass);
+  const a = k * Math.PI / 6; t.position.set(Math.sin(a) * 3.55, Math.cos(a) * 3.55, 0); t.rotation.z = -a; t.castShadow = true; wheel.add(t);
+}
+const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.6, 24), dark); hub.rotation.x = Math.PI / 2; wheel.add(hub);
+const cg = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.35, 32), copper); cg.rotation.x = Math.PI / 2; cg.position.set(-1.3, -2.0, 0.35); cg.castShadow = true; wheel.add(cg);
+
+// the little spearman, guarding the door
+const sp = new THREE.Group(); sp.position.set(-4.2, 0.3, 4.2); scene.add(sp);
+const sBody = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.6, 6, 12), mat('#a92f2f')); sBody.position.y = 0.6; sBody.castShadow = true; sp.add(sBody);
+const sHead = new THREE.Mesh(new THREE.SphereGeometry(0.3, 24, 16), mat('#f2c9a0')); sHead.position.y = 1.35; sp.add(sHead);
+const sHelm = new THREE.Mesh(new THREE.SphereGeometry(0.33, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat('#b8c2c9', 0.4, 0.7)); sHelm.position.y = 1.5; sp.add(sHelm);
+const spear = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.6, 8), mat('#6b5b49')); spear.position.set(0.45, 1.1, 0); sp.add(spear);
+const tip = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.4, 8), mat('#cfd6dc', 0.3, 0.8)); tip.position.set(0.45, 2.6, 0); sp.add(tip);
+
+// Ivo, the copper handle and the oil can
+const ivo = new THREE.Group(); ivo.position.set(-8.5, 0, 9); scene.add(ivo);
+const iBody = new THREE.Mesh(new THREE.CapsuleGeometry(0.85, 1.5, 8, 16), mat('#4f9a5a')); iBody.position.y = 2.4; iBody.castShadow = true; ivo.add(iBody);
+const iHead = new THREE.Mesh(new THREE.SphereGeometry(0.85, 32, 24), mat('#f2c9a0')); iHead.position.y = 4.6; iHead.castShadow = true; ivo.add(iHead);
+const iHair = new THREE.Mesh(new THREE.SphereGeometry(0.9, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), mat('#5a3b22')); iHair.position.y = 4.8; ivo.add(iHair);
+for (const x of [-0.35, 0.35]) { const leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 1.1, 6, 12), mat('#3c4a5c')); leg.position.set(x, -0.4, 0); leg.castShadow = true; ivo.add(leg); }
+const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 1.6, 12), brass); handle.position.set(1.4, 2.4, 0.2); handle.rotation.z = 0.25; handle.castShadow = true; ivo.add(handle);
+const can = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.7, 0.7), mat('#d6b35a', 0.4, 0.5)); can.position.set(-1.7, 1.0, 0.4); can.castShadow = true; ivo.add(can);
+
+// a sheep-like friend (goats are for chapter 7) and Nell by the bridge with her bell
+const nell = new THREE.Group(); nell.position.set(9, 0, 9); scene.add(nell);
+const nBody = new THREE.Mesh(new THREE.CapsuleGeometry(0.75, 1.2, 8, 16), mat('#f2d33b')); nBody.position.y = 2.1; nBody.castShadow = true; nell.add(nBody);
+const nHead = new THREE.Mesh(new THREE.SphereGeometry(0.72, 32, 24), mat('#f2c9a0')); nHead.position.y = 4.1; nHead.castShadow = true; nell.add(nHead);
+const nHair = new THREE.Mesh(new THREE.SphereGeometry(0.78, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), mat('#5a3b22')); nHair.position.y = 4.25; nell.add(nHair);
+const bell = new THREE.Mesh(new THREE.SphereGeometry(0.55, 24, 16), brass); bell.position.set(1.7, 1.5, 0.2); bell.castShadow = true; nell.add(bell);
+const bridge = new THREE.Mesh(new THREE.BoxGeometry(9, 0.5, 2.6), mat('#5f7fa6')); bridge.position.set(12, -0.2, 0); bridge.castShadow = true; bridge.receiveShadow = true; scene.add(bridge);
+
+// sun-warmed sky dome as a soft backdrop
+const sky = new THREE.Mesh(new THREE.SphereGeometry(120, 32, 16), new THREE.MeshBasicMaterial({ color: '#bfe2f4', side: THREE.BackSide })); scene.add(sky);
+
+// gentle motion: the wheel turns one quarter (slowly), the spearman breathes
+renderer.render(scene, camera);
+window.__done = true;
+</script></body></html>

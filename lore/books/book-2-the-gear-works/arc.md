@@ -38,6 +38,25 @@ things to be fair. But she learns that a village is only as fair as the people i
 - Ch 9: Mara asks for help, because you would like someone to ask you too.
 - Ch 10: the village cheers, because you would like to be cheered.
 
+## Motifs (more than one idea runs through the book)
+- **Trust as currency.** A granary is trust made of grain. Every sack shared is a promise kept, and every sack hoarded is a promise broken.
+- **Compound patience.** A little saved in a good year grows into a store for a bad one. Patience is the long-term investment.
+- **Numbers and people.** Mara's ledger describes the village, but the village is not the numbers. A count that forgets a person is wrong.
+- **Shine and share.** Pride polishes what it owns; humility shares what it has. The Warden learns the difference.
+- **Asking as strength.** Mara thinks asking for help is failing. By the end she knows it is the skill that keeps a village running.
+
+## Morals (one per chapter, in order)
+1. A village's first job is to notice what is missing. (The question mark.)
+2. Small losses are signals. (A lantern going out is a lantern missing.)
+3. Being seen is a need, even for a grumpy witch. (The lantern lit for her.)
+4. Shared bread lasts longer than hoarded bread. (The granary.)
+5. Two pairs of hands make hard work lighter, and the hands make the work fair. (The forge at night.)
+6. Calling someone by their real name is respect. (Wend and the Lord of the Pines.)
+7. Harmony beats cleverness. (The village sings; the Bell Keeper's trick fails.)
+8. Shine is for everybody. (The Warden and the shield.)
+9. A keeper who will not share the count will break under it. (Mara asks Pim.)
+10. Applause for show is less than applause for kindness. (The King and the village.)
+
 ## Long-term gain (the quiet lesson)
 The granary was built years ago, in a good harvest, for a bad winter. Mara's bread is the last bread a village saves for hard
 times, and sharing it is what keeps the village whole.
