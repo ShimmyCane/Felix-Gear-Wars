@@ -41,6 +41,12 @@
   .speedBtns button { min-height: 44px; min-width: 64px; padding: 0 10px; border: 2px solid var(--ink); border-radius: 12px; background: var(--panel); color: var(--ink); font-weight: 800; font-size: 15px; }
   .speedBtns button[aria-pressed="true"] { background: var(--btn); }
   .loreSettings .loreNote { margin-top: 8px; }
+  .picsHead { margin-top: 18px; padding-top: 14px; border-top: 2px solid var(--ink); }
+  .pic { padding: 10px 0; border-bottom: 1px dashed rgba(43,26,18,.35); }
+  .pic:last-child { border-bottom: 0; }
+  .pic h3 { margin: 0 0 6px; font-size: 16px; }
+  .pic p { font-size: 14px; line-height: 1.45; margin: 0 0 8px; opacity: .92; }
+  .pic button { min-height: 40px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--btn); color: var(--ink); font-weight: 800; font-size: 14px; }
   @media (max-width: 480px) { .loreTitle { font-size: 24px; } .loreCard p { font-size: 17px; } }
 </style>
 </head>
@@ -53,6 +59,9 @@
     <input id="speedSlider" type="range" min="0.75" max="2" step="0.05" value="1" aria-label="Playback speed">
     <div id="speedBtns" class="speedBtns" role="group" aria-label="Quick speeds"></div>
     <p class="loreNote">Speed changes the narration only, and the pitch stays the same. Your choice is remembered on this device.</p>
+    <h2 class="picsHead">Pictures for this chapter</h2>
+    <p class="loreNote">Prompts for an image generator. Each one includes the style guide and the character looks, so the pictures match.</p>
+    <div id="lorePics" class="lorePics"></div>
   </section>
   <p id="loreBook" class="loreBook"></p>
   <h1 id="loreTitle" class="loreTitle">Lore</h1>
@@ -167,6 +176,24 @@
     var ci = Math.max(1, Math.min(books[bi].chapters.length, chap));
     return [bi, ci];
   }
+  // the image prompts for the chapter, in the Settings panel; each one can be copied whole
+  function buildPics(c) {
+    var box = document.getElementById('lorePics');
+    box.textContent = '';
+    var list = c.prompts || [];
+    if (!list.length) { var none = document.createElement('p'); none.className = 'loreNote'; none.textContent = 'No pictures planned for this chapter yet.'; box.appendChild(none); return; }
+    list.forEach(function (pr, i) {
+      var d = document.createElement('div'); d.className = 'pic';
+      var h = document.createElement('h3'); h.textContent = 'Picture ' + (i + 1) + ': ' + pr.title;
+      var t = document.createElement('p'); t.textContent = pr.text;
+      var btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Copy prompt';
+      btn.addEventListener('click', function () {
+        var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy prompt'; }, 1500); };
+        try { navigator.clipboard.writeText(pr.text).then(done, function () { btn.textContent = 'Select the text to copy'; }); } catch (e) { btn.textContent = 'Select the text to copy'; }
+      });
+      d.appendChild(h); d.appendChild(t); d.appendChild(btn); box.appendChild(d);
+    });
+  }
   function show(bi, k, push) {
     if (!bookOpen(bi)) { var fu = firstUnread(); bi = fu[0]; k = fu[1]; }
     b = bi; n = k; var book = books[bi], c = book.chapters[k - 1];
@@ -177,6 +204,7 @@
     card.textContent = '';
     c.paragraphs.forEach(function (t) { var p = document.createElement('p'); p.textContent = t; card.appendChild(p); });
     pendingFrac = null;
+    buildPics(c);
     if (c.audio) { audio.src = c.audio; audio.preload = 'metadata'; audio.playbackRate = speed; audio.hidden = false; fab.hidden = false; } else { audio.removeAttribute('src'); audio.hidden = true; fab.hidden = true; }
     stopReading(); weights = paragraphWeights(c.paragraphs);
     prev.disabled = k === 1 && bi === 0;
