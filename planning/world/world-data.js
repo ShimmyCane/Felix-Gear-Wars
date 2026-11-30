@@ -7,10 +7,10 @@ window.FGW_WORLD = {
   regions: [
     { id: 'valley', name: 'The Valley (home)', kind: 'home', poly: [[60,560],[300,520],[420,600],[400,760],[120,780]], res: ['food', 'wood'] },
     { id: 'plain', name: 'Plain of Ash', kind: 'open', poly: [[300,300],[560,270],[610,430],[340,480]], res: ['food'] },
-    { id: 'reeds', name: 'The Reed Sea', kind: 'mud', poly: [[520,430],[700,410],[730,530],[560,550]], res: ['wood'] },
+    { id: 'reeds', name: 'The Reed Sea', kind: 'mud', labelAt: [620, 505], poly: [[520,430],[700,410],[730,530],[560,550]], res: ['wood'] },
     { id: 'marsh', name: 'Ash Marsh', kind: 'mud', poly: [[90,380],[250,370],[270,470],[100,480]], res: ['runes'] },
-    { id: 'pines', name: 'The Pines', kind: 'forest', poly: [[150,190],[370,160],[390,300],[170,320]], res: ['wood'] },
-    { id: 'hills', name: 'Brass Hills', kind: 'hills', poly: [[700,240],[910,230],[940,380],[740,390]], res: ['ore'] },
+    { id: 'pines', name: 'The Pines', kind: 'forest', labelAt: [270, 200], poly: [[150,190],[370,160],[390,300],[170,320]], res: ['wood'] },
+    { id: 'hills', name: 'Brass Hills', kind: 'hills', labelAt: [830, 355], poly: [[700,240],[910,230],[940,380],[740,390]], res: ['ore'] },
     { id: 'farms', name: 'Golden Farms', kind: 'farm', poly: [[600,560],[770,560],[790,660],[620,670]], res: ['food'] },
     { id: 'bell', name: 'The Silent Bell', kind: 'city', poly: [[1000,380],[1090,370],[1100,470],[1010,480]], res: ['gold'] },
     { id: 'keep', name: 'Battlemage Keep', kind: 'mountain', poly: [[420,40],[570,50],[570,160],[430,170]], res: ['runes'] },
@@ -46,6 +46,12 @@ window.FGW_WORLD = {
       events: ['A causeway of old planks is found under the reeds.'],
       portals: { gate: 'held' } },
     { n: 3, month: 6, title: 'The Road That Ran Away',
+      // plans, decided at the start of the chapter; shown as dashed arrows for the first part of it
+      plans: [
+        { army: 'ash', to: [360, 250], label: 'draw them into the pines', text: 'Ash Road pulls back and draws the riders off the plain, into the pines where the ground favours us.' },
+        { army: 'hill', to: [300, 262], label: 'ambush', text: 'Hill Road lays the ambush in the pines, then moves to take the Pines portal.' },
+        { army: 'reed', to: [600, 430], label: 'hold the causeway', text: 'Reed Road holds the causeway, so the other two roads can turn without being cut off.' },
+      ],
       fog: ['valley', 'gate', 'plain', 'reeds', 'marsh', 'pines', 'hills'],
       armies: [
         { id: 'ash', name: 'Ash Road (Tobin)', x: 430, y: 300, state: 'falling back' },

@@ -21,16 +21,19 @@
   .panel ul { margin:0; padding-left:18px; font-size:14px; }
   .legend { font-size:13px; line-height:1.6; }
   .dot { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:6px; vertical-align:middle; border:1.5px solid var(--ink); }
+  .dash { display:inline-block; width:22px; border-top:3px dashed var(--ink); margin-right:6px; vertical-align:middle; }
+  .trail { display:inline-block; width:22px; border-top:2px dotted var(--blue); margin-right:6px; vertical-align:middle; }
   table { width:100%; border-collapse:collapse; font-size:13px; }
   td, th { padding:4px 3px; border-bottom:1px solid #cdb97e; text-align:left; vertical-align:top; }
   .win { color:#2e6f5e; font-weight:700; } .loss { color:#b5482f; font-weight:700; } .pivotal { background:#fff0a6; }
   .note { font-size:12px; opacity:.85; }
+  .plan { font-size:14px; margin-bottom:6px; }
 </style>
 </head>
 <body>
 <header>
   <h1 id="title"></h1>
-  <p class="sub">Each step is a month. The map animates between chapters. Fog clears when an army explores a region, and returns when no army is near it.</p>
+  <p class="sub">Each step is a month. The map animates between chapters. Fog clears when an army explores a region, and returns when no army is near it. Dotted lines show where each army has been; dashed arrows show the plans at the start of a chapter.</p>
 </header>
 <div class="wrap">
   <div>
@@ -49,11 +52,14 @@
       <span class="dot" style="background:#2e6f5e"></span>Portal held or captured
       <span class="dot" style="background:#d6a21e"></span>Portal found, not taken
       <span class="dot" style="background:#777"></span>Portal lost or contested
+      <br><span class="trail"></span>Where an army has been (history)
+      <span class="dash"></span>Plan for this chapter (shown at its start)
     </div>
   </div>
   <aside>
     <div class="panel">
       <h2 id="chTitle"></h2>
+      <div id="plans"></div>
       <ul id="armies"></ul>
       <h2>Events this chapter</h2>
       <ul id="events"></ul>
@@ -68,12 +74,14 @@
 <script>
 (function () {
   var W = window.FGW_WORLD, svg = document.getElementById('map'), NS = 'http://www.w3.org/2000/svg';
+  var PLAN_SPAN = 0.75; // months at the start of a chapter when its plans are shown
   var slider = document.getElementById('month'), playBtn = document.getElementById('play'), timer = null;
   document.getElementById('title').textContent = W.title;
   function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; }
+  function pts(poly) { return poly.map(function (p) { return p.join(','); }).join(' '); }
   function centre(poly) { var x = 0, y = 0; poly.forEach(function (p) { x += p[0]; y += p[1]; }); return [x / poly.length, y / poly.length]; }
+  function labelPoint(r) { return r.labelAt || centre(r.poly); }
   function chapterAt(m) { var c = W.chapters[0]; W.chapters.forEach(function (ch) { if (m >= ch.month) c = ch; }); return c; }
-  function nearest(m) { var best = W.chapters[0]; W.chapters.forEach(function (ch) { if (Math.abs(ch.month - m) < Math.abs(best.month - m)) best = ch; }); return best; }
   // armies move smoothly between the chapter they just left and the one they are heading to
   function armiesAt(m) {
     var cur = chapterAt(m), idx = W.chapters.indexOf(cur), next = W.chapters[idx + 1];
@@ -81,46 +89,87 @@
     var t = Math.max(0, Math.min(1, (m - cur.month) / (next.month - cur.month)));
     return cur.armies.map(function (a, i) { var b = next.armies[i] || a; return { id: a.id, name: a.name, x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, state: t < 0.5 ? a.state : b.state }; });
   }
+  // history: where each army has been at the chapters already reached
+  function trailsAt(m) {
+    var out = {};
+    W.chapters.forEach(function (ch) {
+      if (ch.month > m) return;
+      ch.armies.forEach(function (a) { (out[a.id] = out[a.id] || []).push([a.x, a.y]); });
+    });
+    return out;
+  }
   // a region is in fog if it was never explored; it is 'remembered' if explored but no army is near it now
   function revealedBy(m) { var seen = {}; W.chapters.forEach(function (ch) { if (ch.month <= m) ch.fog.forEach(function (r) { seen[r] = true; }); }); return seen; }
   function near(poly, a) { var c = centre(poly); return Math.hypot(c[0] - a.x, c[1] - a.y) < 140; }
   function portalColour(state) { return state === 'held' || state === 'captured' ? '#2e6f5e' : state === 'found' ? '#d6a21e' : state === 'unknown' ? '#bbb' : '#777'; }
+  function halo(t) { t.setAttribute('stroke', '#f4e7c4'); t.setAttribute('stroke-width', '4'); t.setAttribute('paint-order', 'stroke'); t.setAttribute('stroke-linejoin', 'round'); return t; }
   function draw(m) {
     svg.textContent = '';
-    var armies = armiesAt(m), seen = revealedBy(m), ch = chapterAt(m);
+    var armies = armiesAt(m), seen = revealedBy(m), ch = chapterAt(m), trails = trailsAt(m);
+    var sinceStart = m - ch.month, planT = ch.plans && sinceStart < PLAN_SPAN ? sinceStart / PLAN_SPAN : null;
     el('rect', { x: 0, y: 0, width: 1200, height: 800, fill: '#e9dcaf' });
+    // 1. land
+    var fills = { home: '#c9d9a4', open: '#e8d7a0', mud: '#b8a878', forest: '#9fbf8a', hills: '#d7b37a', farm: '#e3d08a', city: '#cdb8a0', mountain: '#b9b1a6', fortress: '#c7a890', capital: '#c79a84', sea: '#a9c7d6' };
     W.regions.forEach(function (r) {
-      var pts = r.poly.map(function (p) { return p.join(','); }).join(' ');
-      var fill = { home: '#c9d9a4', open: '#e8d7a0', mud: '#b8a878', forest: '#9fbf8a', hills: '#d7b37a', farm: '#e3d08a', city: '#cdb8a0', mountain: '#b9b1a6', fortress: '#c7a890', capital: '#c79a84', sea: '#a9c7d6' }[r.kind] || '#e8d7a0';
-      var visible = seen[r.id], nearArmy = armies.some(function (a) { return near(r.poly, a); });
-      var g = el('g', {});
-      el('polygon', { points: pts, fill: fill, stroke: '#7a5417', 'stroke-width': 2, opacity: visible ? (nearArmy ? 1 : 0.7) : 0.25 }, g);
-      if (visible) { var c = centre(r.poly); var t = el('text', { x: c[0], y: c[1], 'text-anchor': 'middle', 'font-size': 14, fill: '#2b1a12', 'font-weight': 700 }, g); t.textContent = r.name; }
+      el('polygon', { points: pts(r.poly), fill: fills[r.kind] || '#e8d7a0', stroke: '#7a5417', 'stroke-width': 2 });
     });
-    // fog: a dark wash over regions never explored, and a light wash over regions explored but no longer watched
+    // 2. fog: dark wash over land never explored; light wash over land explored but no longer watched
     W.regions.forEach(function (r) {
-      if (!seen[r.id]) el('polygon', { points: r.poly.map(function (p) { return p.join(','); }).join(' '), fill: '#2b1a12', opacity: 0.55 });
-      else if (!armies.some(function (a) { return near(r.poly, a); })) el('polygon', { points: r.poly.map(function (p) { return p.join(','); }).join(' '), fill: '#f4e7c4', opacity: 0.35 });
+      var watched = armies.some(function (a) { return near(r.poly, a); });
+      if (!seen[r.id]) el('polygon', { points: pts(r.poly), fill: '#2b1a12', opacity: 0.6 });
+      else if (!watched) el('polygon', { points: pts(r.poly), fill: '#f4e7c4', opacity: 0.25 });
     });
-    // portals
+    // 3. region names, on top of the fog, only where explored
+    W.regions.forEach(function (r) {
+      if (!seen[r.id]) return;
+      var c = labelPoint(r), t = el('text', { x: c[0], y: c[1], 'text-anchor': 'middle', 'font-size': 14, fill: '#2b1a12', 'font-weight': 700 });
+      t.textContent = r.name; halo(t);
+    });
+    // 4. history: dotted trails of each army through the chapters so far
+    Object.keys(trails).forEach(function (id) {
+      var line = trails[id], now = armies.filter(function (a) { return a.id === id; })[0];
+      var all = now ? line.concat([[now.x, now.y]]) : line;
+      if (all.length > 1) el('polyline', { points: all.map(function (p) { return p.join(','); }).join(' '), fill: 'none', stroke: '#2e6f9e', 'stroke-width': 3, 'stroke-dasharray': '2 6', 'stroke-linecap': 'round', opacity: 0.6 });
+      line.forEach(function (p) { el('circle', { cx: p[0], cy: p[1], r: 3, fill: '#2e6f9e', opacity: 0.5 }); });
+    });
+    // 5. portals
     W.portals.forEach(function (p) {
       var state = p.start;
       W.chapters.forEach(function (c) { if (c.month <= m && c.portals && c.portals[p.id]) state = c.portals[p.id]; });
       el('circle', { cx: p.x, cy: p.y, r: 11, fill: portalColour(state), stroke: '#2b1a12', 'stroke-width': 2 });
-      var lbl = el('text', { x: p.x + 14, y: p.y + 4, 'font-size': 12, fill: '#2b1a12' }); lbl.textContent = p.name + ' (' + state + ')';
+      var left = p.id === 'pines_portal'; var lbl = el('text', left ? { x: p.x - 16, y: p.y + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#2b1a12' } : { x: p.x, y: p.y + 27, 'text-anchor': 'middle', 'font-size': 12, fill: '#2b1a12' });
+      lbl.textContent = p.name + ' (' + state + ')'; halo(lbl);
     });
-    // known and unknown enemies (only visible where the region is explored)
+    // 6. Horde enemies (only shown where the land is explored)
     ch.enemies.forEach(function (e) {
       el('circle', { cx: e.x, cy: e.y, r: 9, fill: '#b5482f', opacity: e.known ? 1 : 0.45, stroke: '#2b1a12', 'stroke-width': 1.5 });
-      var t = el('text', { x: e.x + 12, y: e.y + 4, 'font-size': 11, fill: '#2b1a12' }); t.textContent = e.name;
+      var t = el('text', { x: e.x + 12, y: e.y + 4, 'font-size': 11, fill: '#2b1a12' }); t.textContent = e.name; halo(t);
     });
-    // our armies
+    // 7. plans for the chapter, drawn from each army's position at the start, fading as the chapter plays out
+    if (planT !== null) {
+      ch.plans.forEach(function (pl) {
+        var a = armies.filter(function (x) { return x.id === pl.army; })[0];
+        if (!a) return;
+        var op = 1 - planT * 0.6;
+        el('line', { x1: a.x, y1: a.y, x2: pl.to[0], y2: pl.to[1], stroke: '#2b1a12', 'stroke-width': 3, 'stroke-dasharray': '10 8', opacity: op });
+        el('circle', { cx: pl.to[0], cy: pl.to[1], r: 14, fill: 'none', stroke: '#2b1a12', 'stroke-width': 2, 'stroke-dasharray': '4 4', opacity: op });
+        var pt = el('text', { x: pl.to[0] + 18, y: pl.to[1] + 5, 'font-size': 12, fill: '#2b1a12', opacity: op, 'font-style': 'italic' });
+        pt.textContent = pl.label; halo(pt);
+      });
+    }
+    // 8. our armies
     armies.forEach(function (a) {
       el('circle', { cx: a.x, cy: a.y, r: 12, fill: '#2e6f9e', stroke: '#2b1a12', 'stroke-width': 2 });
-      var t = el('text', { x: a.x, y: a.y - 16, 'text-anchor': 'middle', 'font-size': 12, fill: '#2b1a12', 'font-weight': 700 }); t.textContent = a.name.split(' (')[0];
+      var t = el('text', { x: a.x, y: a.y - 17, 'text-anchor': 'middle', 'font-size': 12, fill: '#2b1a12', 'font-weight': 700 }); t.textContent = a.name.split(' (')[0]; halo(t);
     });
+    // 9. caption on the map
+    var phase = planT !== null ? 'Plans for this chapter' : 'Played out so far';
+    el('rect', { x: 18, y: 16, width: 430, height: 58, rx: 10, fill: '#f8edd0', stroke: '#2b1a12', 'stroke-width': 2 });
+    var h = el('text', { x: 32, y: 42, 'font-size': 17, 'font-weight': 700, fill: '#2b1a12' }); h.textContent = 'Chapter ' + ch.n + ': ' + ch.title;
+    var s = el('text', { x: 32, y: 62, 'font-size': 13, fill: '#2b1a12', 'font-style': 'italic' }); s.textContent = phase;
     // side panel
     document.getElementById('chTitle').textContent = 'Chapter ' + ch.n + ': ' + ch.title;
+    document.getElementById('plans').innerHTML = ch.plans ? '<p class="plan"><b>Plans at the start:</b></p><ul>' + ch.plans.map(function (p) { return '<li>' + p.text + '</li>'; }).join('') + '</ul>' : '';
     document.getElementById('armies').innerHTML = armies.map(function (a) { return '<li>' + a.name + ': ' + a.state + '</li>'; }).join('');
     document.getElementById('events').innerHTML = ch.events.map(function (e) { return '<li>' + e + '</li>'; }).join('');
     var months = Math.floor(m); document.getElementById('when').textContent = 'Month ' + months + ' of the war (about ' + (months / 12).toFixed(1) + ' years in)';
@@ -137,6 +186,7 @@
     playBtn.textContent = 'Pause';
     timer = setInterval(function () { var m = +slider.value + 0.25; if (m > 21) { clearInterval(timer); timer = null; playBtn.textContent = 'Play'; return; } go(m); }, 120);
   });
+  window.WM = { go: go, draw: draw };
   draw(0);
 })();
 </script>
