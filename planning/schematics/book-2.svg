@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" width="1100" height="720">
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b1a12"/></marker></defs>
+<rect width="1100" height="720" fill="#f4e7c4"/>
+<text x="30" y="42" font-size="22" font-weight="700" fill="#2b1a12">Book 2: The Long Road</text>
+<text x="30" y="66" font-size="14" fill="#2b1a12" font-style="italic">Ten chapters. Each one shows a piece of how the Gear Works plays.</text>
+<rect x="30" y="90" width="326" height="96" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="193" y="114" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Act one: the road starts</text>
+<text x="193" y="137" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Chapters 1 to 3: Mara counts alone</text>
+<rect x="386" y="90" width="326" height="96" rx="12" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text x="549" y="114" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Act two: the road is hard</text>
+<text x="549" y="137" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Chapters 4 to 8: Mara counts with the village</text>
+<rect x="742" y="90" width="326" height="96" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="905" y="114" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Act three: the road ends</text>
+<text x="905" y="137" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Chapters 9 to 10: Mara lets others keep the</text>
+<text x="905" y="152" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">count</text>
+<rect x="30" y="230" width="188" height="200" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
+<text x="124" y="254" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 1: The Wagon</text>
+<text x="124" y="271" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Leaves the Valley</text>
+<text x="124" y="292" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Game: the four stores: food,</text>
+<text x="124" y="306" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">wood, gold and runes</text>
+<text x="124" y="418" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Act one</text>
+<line x1="221" y1="330" x2="239" y2="330" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="242" y="230" width="188" height="200" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
+<text x="336" y="254" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 2: The Lantern</text>
+<text x="336" y="271" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">at the First Stop</text>
+<text x="336" y="292" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Game: marsh terrain, which</text>
+<text x="336" y="306" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">slows the road</text>
+<text x="336" y="418" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Act one</text>
+<line x1="433" y1="330" x2="451" y2="330" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="454" y="230" width="188" height="200" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
+<text x="548" y="254" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 3: The Marsh</text>
+<text x="548" y="271" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Witch</text>
+<text x="548" y="292" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Game: runes, the mine, and</text>
+<text x="548" y="306" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the wizards' tower</text>
+<text x="548" y="418" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Act one</text>
+<line x1="645" y1="330" x2="663" y2="330" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="666" y="230" width="188" height="200" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="760" y="254" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 4: The Granary</text>
+<text x="760" y="271" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">on Wheels</text>
+<text x="760" y="292" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Game: the market (gold) and</text>
+<text x="760" y="306" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">a store that feeds the</text>
+<text x="760" y="320" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">village</text>
+<text x="760" y="418" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Act two</text>
+<line x1="857" y1="330" x2="875" y2="330" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="878" y="230" width="188" height="200" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="972" y="254" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 5: The Forge at</text>
+<text x="972" y="271" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Night</text>
+<text x="972" y="292" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Game: a unit building's</text>
+<text x="972" y="306" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">queue, one knight after</text>
+<text x="972" y="320" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">another</text>
+<text x="972" y="418" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Act two</text>
+<rect x="30" y="464" width="188" height="200" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="124" y="488" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 6: The Lord of</text>
+<text x="124" y="505" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">the Pines</text>
+<text x="124" y="526" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Game: trees that soak up</text>
+<text x="124" y="540" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">stones (terrain halves</text>
+<text x="124" y="554" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">missile damage)</text>
+<text x="124" y="652" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Act two</text>
+<line x1="221" y1="564" x2="239" y2="564" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="242" y="464" width="188" height="200" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="336" y="488" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 7: The Bell at</text>
+<text x="336" y="505" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">the Crossing</text>
+<text x="336" y="526" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Game: the church and its</text>
+<text x="336" y="540" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">monks</text>
+<text x="336" y="652" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Act two</text>
+<line x1="433" y1="564" x2="451" y2="564" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="454" y="464" width="188" height="200" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="548" y="488" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 8: The Bronze</text>
+<text x="548" y="505" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Warden Counts</text>
+<text x="548" y="526" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Game: shield casters and the</text>
+<text x="548" y="540" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">bronze ring</text>
+<text x="548" y="652" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Act two</text>
+<line x1="645" y1="564" x2="663" y2="564" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="666" y="464" width="188" height="200" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
+<text x="760" y="488" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 9: The Keeper's</text>
+<text x="760" y="505" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Choice</text>
+<text x="760" y="526" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Game: managing the queue and</text>
+<text x="760" y="540" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the count fairly</text>
+<text x="760" y="652" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Act three</text>
+<line x1="857" y1="564" x2="875" y2="564" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="878" y="464" width="188" height="200" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
+<text x="972" y="488" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 10: Home at the</text>
+<text x="972" y="505" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Battlemage Keep</text>
+<text x="972" y="526" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Game: the battlemage, and</text>
+<text x="972" y="540" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the level-up payoff of a</text>
+<text x="972" y="554" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">long road</text>
+<text x="972" y="652" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Act three</text>
+<path d="M 972 430 L 972 447 L 124 447 L 124 464" fill="none" stroke="#2b1a12" stroke-width="3" marker-end="url(#ah)"/>
+<text x="30" y="704" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-11-30. Source: lore/books/book-2-the-gear-works/arc.md, published chapters, world.json</text>
+</svg>

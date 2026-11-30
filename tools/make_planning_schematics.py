@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Schematic diagrams for the three campaigns and the three books, written to planning/schematics/.
+
+Sources (read every run, nothing is typed in by hand):
+  campaigns: js/data.js (F.CHAPTERS, F.B2_CHAPTERS, F.B3_CHAPTERS, F.B2_LV, F.B3_LV), read through Node
+  book 1:    lore/books/book-1-the-waking-heart/arc.md ("Three acts", "The ten chapters at a glance")
+  book 2:    lore/books/book-2-the-gear-works/arc.md (acts, gameplay echoes) and published chapter titles
+  book 3:    lore/books/book-3-the-lanes/outline-drafts/outline-draft-c.md (chapter titles), planning/world/world.json (events)
+Also copies the art and music pipeline schematics from creative/schematics/ (run tools/make_assets.py first).
+
+    python3 tools/make_planning_schematics.py
+"""
+import datetime, json, os, re, shutil, subprocess, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from schematic_lib import Canvas, FILL, INK
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'planning', 'schematics')
+TODAY = datetime.date.today().isoformat()
+FOOT = 'Made by tools/make_planning_schematics.py on %s. Source: %s'
+
+
+def read(rel):
+    return open(os.path.join(ROOT, rel), encoding='utf-8').read()
+
+
+def campaign_data():
+    js = "require('./js/data.js');const F=globalThis.FGW;process.stdout.write(JSON.stringify({CH:F.CHAPTERS,B2:F.B2_CHAPTERS,B3:F.B3_CHAPTERS,B2_LV:F.B2_LV,B3_LV:F.B3_LV}))"
+    out = subprocess.run(['node', '-e', js], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    return json.loads(out)
+
+
+def save(name, svg):
+    os.makedirs(OUT, exist_ok=True)
+    open(os.path.join(OUT, name), 'w', encoding='utf-8').write(svg)
+
+
+def grid(c, items, x0, y0, cols, bw, bh, gx=24, gy=34, fill_for=None, arrows=True, drawer=None):
+    """Lay items out in rows of `cols`, left to right, with arrows along each row and a line down to the next row."""
+    pos = []
+    for i, it in enumerate(items):
+        r, k = divmod(i, cols)
+        x, y = x0 + k * (bw + gx), y0 + r * (bh + gy)
+        pos.append((x, y))
+        drawer(c, i, it, x, y, bw, bh)
+        if arrows and k < cols - 1 and i + 1 < len(items):
+            c.arrow(x + bw + 3, y + bh // 2, x + bw + gx - 3, y + bh // 2)
+    for i in range(len(items) - 1):
+        r1, k1 = divmod(i, cols); r2, k2 = divmod(i + 1, cols)
+        if r2 != r1 and arrows:
+            (xa, ya), (xb, yb) = pos[i], pos[i + 1]
+            ymid = ya + bh + gy // 2
+            c.path([(xa + bw // 2, ya + bh), (xa + bw // 2, ymid), (xb + bw // 2, ymid), (xb + bw // 2, yb)], colour=INK, dashed=False)
+    return pos
+
+
+# ---- campaigns ---------------------------------------------------------------------------------------
+def campaign_1(d):
+    chs = d['CH']
+    c = Canvas(1100, 'Campaign 1: The Waking Heart', '%d chapters, %d levels each. Each chapter brings a new fighter.' % (len(chs), 3))
+    def draw(c, i, ch, x, y, w, h):
+        sub = 'Fighter: %s. Biome: %s. Boss: %s.' % (ch['fighter'], ch['biome'], ch['boss'])
+        if ch.get('pool'): sub += ' Teaches: %s.' % ' and '.join(ch['pool'])
+        if ch.get('special'): sub += ' Special: %s.' % ch['special']
+        c.box(x, y, w, h, 'Chapter %d: %s' % (ch['n'], ch['title']), sub, FILL['home'] if i < 5 else FILL['open'], title_size=14, sub_size=12, extra=['3 levels'])
+    grid(c, chs, 30, 100, 5, 188, 170, drawer=draw)
+    c.band(30, 500, 1040, 80, ['Unlock', 'Campaign 2 opens when chapter %d, level 3 is beaten.' % len(chs), 'The stars on each level (1 to 3) do not change what is unlocked.'], FILL['gold'])
+    c.h = 610
+    return c.svg(FOOT % (TODAY, 'js/data.js (F.CHAPTERS)'))
+
+
+def campaign_2(d):
+    chs, lv = d['B2'], d['B2_LV']
+    c = Canvas(1100, 'Campaign 2: The Gear Works', '%d chapters, %d levels each. Each chapter adds one unit and its terrain.' % (len(chs), lv))
+    def draw(c, i, ch, x, y, w, h):
+        kinds = sorted({t['kind'] for t in ch['terrain']}) or ['open ground']
+        sub = 'New unit: %s. Terrain: %s.' % (ch['unit'], ', '.join(kinds))
+        c.box(x, y, w, h, 'Chapter %d: %s' % (ch['n'], ch['title']), sub, FILL['home'] if ch['n'] <= 5 else (FILL['open'] if ch['n'] <= 10 else FILL['stone']), title_size=14, sub_size=12, extra=['%d levels, level %d has the crown' % (lv, lv)])
+    grid(c, chs, 30, 100, 5, 188, 150, drawer=draw)
+    c.band(30, 650, 1040, 80, ['Unlocks', 'Campaign 2 opens after campaign 1, chapter 10, level 3.', 'Campaign 3 opens after chapter %d, level %d of this campaign.' % (len(chs), lv)], FILL['gold'])
+    c.h = 760
+    return c.svg(FOOT % (TODAY, 'js/data.js (F.B2_CHAPTERS, F.B2_LV)'))
+
+
+def campaign_3(d):
+    chs, lv = d['B3'], d['B3_LV']
+    c = Canvas(1100, 'Campaign 3: The Lanes', '%d chapters, %d levels each. Three lanes, and buildings that are placed for you.' % (len(chs), lv))
+    def draw(c, i, ch, x, y, w, h):
+        c.box(x, y, w, h, 'Chapter %d: %s' % (ch['n'], ch['title']), 'Three lanes. Prebuilt buildings you can upgrade.', FILL['home'] if i < 5 else FILL['open'], title_size=14, sub_size=12, extra=['%d levels' % lv])
+    grid(c, chs, 30, 100, 5, 188, 150, drawer=draw)
+    c.band(30, 470, 1040, 80, ['Unlocks', 'Campaign 3 opens after campaign 2, chapter %d, level %d.' % (len(d['B2']), d['B2_LV']), 'Chapter %d is the last chapter in the build.' % len(chs)], FILL['gold'])
+    c.h = 580
+    return c.svg(FOOT % (TODAY, 'js/data.js (F.B3_CHAPTERS, F.B3_LV)'))
+
+
+# ---- books -------------------------------------------------------------------------------------------
+def book_1():
+    arc = read('lore/books/book-1-the-waking-heart/arc.md')
+    chapters = {int(m.group(1)): (m.group(2), m.group(3).strip()) for m in re.finditer(r'^(\d+)\. \*\*(.+?)\.\*\* (.+)$', arc, re.M)}
+    acts = [('Act one: the wheel wakes', 'Chapters 1 to 2', 1, 2), ('Act two: the captains on the road', 'Chapters 3 to 8', 3, 8), ('Act three: the old king', 'Chapters 9 to 10', 9, 10)]
+    c = Canvas(1100, 'Book 1: The Waking Heart', 'Ten chapters. Ivo meets one captain at a time, and learns to share the wheel.')
+    aw = 326
+    for i, (t, s, a, b) in enumerate(acts):
+        c.box(30 + i * (aw + 30), 90, aw, 96, t, s, FILL['gold'] if i == 1 else FILL['open'], title_size=15, sub_size=12)
+    def act_of(n): return 0 if n <= 2 else (1 if n <= 8 else 2)
+    def draw(c, i, item, x, y, w, h):
+        n = i + 1
+        title, desc = chapters[n]
+        c.box(x, y, w, h, 'Chapter %d: %s' % (n, title), desc, FILL['home'] if act_of(n) != 1 else FILL['open'], title_size=13, sub_size=11, extra=[acts[act_of(n)][0].split(':')[0]])
+    items = list(range(10))
+    grid(c, items, 30, 230, 5, 188, 200, drawer=draw)
+    c.h = 720
+    return c.svg(FOOT % (TODAY, 'lore/books/book-1-the-waking-heart/arc.md'))
+
+
+def book_2():
+    arc = read('lore/books/book-2-the-gear-works/arc.md')
+    echo = {int(m.group(1)): (m.group(2).strip(), m.group(3).strip()) for m in re.finditer(r'^\| (\d+) \| (.+?) \| (.+?) \|$', arc, re.M)}
+    titles = {}
+    for n in range(1, 11):
+        first = read('lore/books/book-2-the-gear-works/published/current/chapter-%02d.md' % n).split('\n')[0]
+        titles[n] = re.sub(r'^#\s*Chapter \d+:\s*', '', first).strip()
+    acts = [('Act one: the road starts', 'Chapters 1 to 3: Mara counts alone', 1, 3), ('Act two: the road is hard', 'Chapters 4 to 8: Mara counts with the village', 4, 8), ('Act three: the road ends', 'Chapters 9 to 10: Mara lets others keep the count', 9, 10)]
+    c = Canvas(1100, 'Book 2: The Long Road', 'Ten chapters. Each one shows a piece of how the Gear Works plays.')
+    aw = 326
+    for i, (t, s, a, b) in enumerate(acts):
+        c.box(30 + i * (aw + 30), 90, aw, 96, t, s, FILL['gold'] if i == 1 else FILL['open'], title_size=15, sub_size=12)
+    def act_of(n): return 0 if n <= 3 else (1 if n <= 8 else 2)
+    def draw(c, i, item, x, y, w, h):
+        n = i + 1
+        story, game = echo.get(n, ('', ''))
+        c.box(x, y, w, h, 'Chapter %d: %s' % (n, titles[n]), 'Game: ' + game, FILL['home'] if act_of(n) != 1 else FILL['open'], title_size=13, sub_size=11, extra=[acts[act_of(n)][0].split(':')[0]])
+    grid(c, list(range(10)), 30, 230, 5, 188, 200, drawer=draw)
+    c.h = 720
+    return c.svg(FOOT % (TODAY, 'lore/books/book-2-the-gear-works/arc.md, published chapters, world.json'))
+
+
+def book_3():
+    outline = read('lore/books/book-3-the-lanes/outline-drafts/outline-draft-c.md')
+    chapters = {int(m.group(1)): m.group(2).strip() for m in re.finditer(r'^### (\d+)\. (.+)$', outline, re.M)}
+    world = json.load(open(os.path.join(ROOT, 'planning', 'world', 'world.json'), encoding='utf-8'))
+    lanes = [('The Works (home)', {'works', 'refugees'}), ('Ash Road', {'ash_road'}), ('Reed Road', {'reed_road'}), ('Hill Road', {'hill_road'}),
+             ('The Horde and the crown', {'horde_main', 'three_lane', 'iron_captain', 'osk', 'farm_company', 'battlemage_king', 'frostmane', 'teodor', 'rust_king'})]
+    n_ch = len(chapters)
+    W = 1300
+    c = Canvas(W, 'Book 3: The Gate War (the three routes)', 'Eight chapters. Each column is one chapter; each row is one road or side. A cell is what happens there.')
+    label_w, gap = 170, 8
+    col_w = (W - 60 - label_w - gap * (n_ch - 1)) // n_ch
+    top = 90
+    for k in range(n_ch):
+        x = 30 + label_w + gap + k * (col_w + gap)
+        c.box(x, top, col_w, 70, 'Chapter %d' % (k + 1), chapters.get(k + 1, ''), FILL['gold'] if k == n_ch - 1 else FILL['open'], title_size=12, sub_size=11)
+    lane_h, lane_y = 104, top + 90
+    for r, (name, ids) in enumerate(lanes):
+        y = lane_y + r * (lane_h + 6)
+        c.box(30, y, label_w, lane_h, name, '', FILL['home'] if r == 0 else FILL['plain'], title_size=13)
+        for k in range(n_ch):
+            x = 30 + label_w + gap + k * (col_w + gap)
+            evs = [e['text'] for e in world['events'] if e['chapter'] == k + 1 and ids & set(e['touches'])]
+            text = ' · '.join(evs) if evs else '—'
+            if len(text) > 120: text = text[:117].rstrip() + '…'
+            c.box(x, y, col_w, lane_h, '', text, '#fbf4dc', title_size=1, sub_size=10)
+    c.h = lane_y + len(lanes) * (lane_h + 6) + 50
+    return c.svg(FOOT % (TODAY, 'outline-draft-c.md, planning/world/world.json'), height=c.h)
+
+
+def main():
+    d = campaign_data()
+    files = {
+        'campaign-1.svg': campaign_1(d), 'campaign-2.svg': campaign_2(d), 'campaign-3.svg': campaign_3(d),
+        'book-1.svg': book_1(), 'book-2.svg': book_2(), 'book-3.svg': book_3(),
+    }
+    for name, svg in files.items():
+        save(name, svg)
+    for name in ['art-pipeline.svg', 'music-pipeline.svg']:
+        src = os.path.join(ROOT, 'creative', 'schematics', name)
+        if os.path.exists(src):
+            shutil.copy(src, os.path.join(OUT, name))
+    print('wrote', ', '.join(sorted(os.listdir(OUT))))
+
+
+if __name__ == '__main__':
+    main()
