@@ -1,29 +1,29 @@
 # Book 3: The Lanes (bible)
 
-For children (read aloud). Lighthearted. Trust, listening and loyalty are the spine.
+## The squad (six)
+1. **Tobin Ashgrove (he/him)**, squad leader. Reads ground. Learns to listen.
+2. **Hal Brennick (he/him)**, flanker. Sore knee, loyal. Holds the bell road.
+3. **Wren Odell (she/her)**, archer. Keeps a tally in a bent notebook.
+4. **Dunya Sable (she/her)**, shieldbearer. Quiet, steady, kind to rude people.
+5. **Osric Fenn (he/him)**, builder. Jokes. Scared of heights.
+6. **Sefa Marrow (she/her)**, healer. Says little. Knows the old keepers' stories.
+7. **Pell (they/them)**, nineteen, newest. Carries the old lane whistle from the wizards' school.
 
-## Heroes
-- **Tobin Ashgrove** (he/him), the squad leader. Good at ground and plans. Learns to listen.
-- **Hal Brennick** (he/him), the flanker. Loyal and careful, with a bad knee he does not mention. Holds the bell road.
-- **Wren Odell** (she/her), archer. Keeps a tally in a bent notebook of everything that happens.
-- **Dunya Sable** (she/her), shieldbearer. Quiet, kind, and very steady.
-- **Osric Fenn** (he/him), builder. Always joking, and means it when he stops.
-- **Sefa Marrow** (she/her), healer. Says little, knows the old stories.
-- **Pell** (they/them), nineteen, the newest. Carries the old lane whistle.
+## The lanes
+- **The middle road:** straight, pale stone markers, to the throne. Brask, Vell, and the Three-Lane Captain.
+- **The left road:** the marsh and the mountain pass. Osk the Gatekeeper, the Iron Captain.
+- **The right road:** the hills and the wood. Sir Hobb Greywater, Shadow Harl.
+- **The bell road:** the middle road's branch to the bell tower at the Crossing. Captain Ring.
+- **The last gate:** the Battlemage Gate at the end of the lanes. Gate Captain Teodor.
 
-## Lane captains (grumpy and show-offy)
-| Captain | Pronouns | How they are grumpy | What they want | Golden-rule moment |
-|---|---|---|---|---|
-| **Brask the Thin** | he/him | nervous, talks to his own feet | to be first, just once | ch 2: the squad waits for him |
-| **Frostmane Vell** | she/her | chilly, never smiles | a silent road | ch 3: Pell is listened to |
-| **Sir Hobb Greywater** | he/him | rude in the politest way | to keep the hill | ch 4: Dunya's kind word |
-| **Osk the Gatekeeper** | they/them | sleeps on duty | to keep the gate shut | ch 5: Osric's jokes |
-| **Captain Ring** | she/her | sings her orders, loudly | to ring the bell for all | ch 7: Hal holds the bell |
-| **Shadow Harl** | he/him | giggles, slips behind lines | to get behind the shield line | ch 6: the gap is closed |
-| **The Iron Captain** | she/her | repeats everything | to be a wall | ch 8: ask Sefa and Wren |
-| **Gate Captain Teodor** | he/him | bored, grand | to hold the gate for the King | ch 10: the gate opens |
-| **The Three-Lane Captain** | they/them | argues with itself, in three voices | to strike all roads | ch 9: the squad leads |
+## The buildings the Works sent ahead
+Each lane has prebuilt buildings: barracks, archery workshop, wizards' tower, stables, church, foundry, ice house, shrine,
+plus farms, sawmills, a mine, and a market. The squad does not build. It trains from the buildings, one tap at a time, and
+upgrades them.
 
-## Places
-The Gear Works (the squad's home), the Middle Road, the Left Road (marsh and mountains), the Right Road (hills and wood), the Bell Road,
-the Last Gate and the Rust Throne.
+## Captains (grumpy, proud, lonely)
+Brask the Thin, Frostmane Vell, Sir Hobb Greywater, Osk the Gatekeeper, Captain Ring, Shadow Harl, the Iron Captain,
+Gate Captain Teodor, the Three-Lane Captain, and the Rust King (see the arc for each one's want and change).
+
+## Morals and motifs
+Promises and their cost. Courage with fear. Leading by making others able. The smallest voice. Second chances. Repetition hides meaning.

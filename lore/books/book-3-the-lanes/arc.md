@@ -1,61 +1,79 @@
-# Book 3: The Lanes
+# Book 3: The Lanes (arc)
 
-**For:** read aloud to children (about 5 years old to grade 3). **Length:** ten chapters, about five minutes each (600 to 700 words).
-**Tone:** lighthearted. The lane captains are grumpy, fussy and show-offy. Nobody is truly hurt.
-**Spine:** the Golden Rule. The squad learns to trust each other, and a leader who listens is a good leader. Each captain's grumpiness hides a want, and each morality turns on a choice with a cost.
+**For:** second to fifth grade, read alone or aloud. **Length:** ten chapters, about 900 to 1,100 words each.
+**Tone:** warm and a little funny, with real danger handled kindly. The lane captains are grumpy, proud, or lonely, and nobody is truly hurt.
+**Lead:** Tobin Ashgrove, who leads a squad of six along three roads at once.
 
-## The story in one breath
-Tobin Ashgrove leads a squad of six along three roads at once. He is good at reading the ground, but he likes to make all the
-decisions himself. The captains of the lanes are grumpy and silly, and they keep splitting the squad. Tobin learns that
-the people around him can act on their own, and that the golden rule works best when everyone uses it.
+## The one-line story
+A squad leader who likes to make every decision alone learns that the people beside him can act without him, and that every promise has a cost on another road.
+
+## The big question
+How do you lead people who are spread out, when you cannot be everywhere?
+The book answers in three steps: Tobin decides everything (chapters 1 to 3), the squad starts to decide with him (chapters 4 to 8), and Tobin lets the squad lead (chapters 9 to 10).
 
 ## Three acts
-- **Act one (chapters 1 to 3):** the squad sets out, Pell is given the old lane whistle, and the first captains try to split them.
-- **Act two (chapters 4 to 8):** each captain is grumpy in a new way. Sir Hobb is rudely polite. The Gatekeeper sleeps on duty. Hal
-  hurts his knee and is carried. Captain Ring sings orders, and Hal stays behind to hold the bell lane.
-- **Act three (chapters 9 to 10):** the three roads meet at the last gate, and the squad acts together, with Tobin listening.
+- **Act one, the roads split (chapters 1 to 3):** the squad leaves the Works with the lane whistle. Brask runs off alone, and the frost on the middle road shows Tobin he is not hearing everything.
+- **Act two, the lanes fight (chapters 4 to 8):** each captain is grumpy in a new way. Sir Hobb is rudely polite, Osk sleeps at the gate, Harl slips behind the line, Captain Ring rings the bell road, and the Iron Captain repeats herself. Hal stays behind to hold the bell, and the others learn to ask.
+- **Act three, the last gate (chapters 9 to 10):** the Three-Lane Captain attacks every road at once. The squad splits, and Tobin trusts them. At the last gate, the Rust King is tired, and the whistle sounds all three roads.
 
-## Ten chapters at a glance
-1. **Three Roads.** The squad leaves the Works. Tobin gives Pell the whistle and says, "Only blow it when I say."
-2. **Brask Runs Alone.** A nervous captain runs off by himself. The squad waits for him, and he is surprised to be waited for.
-3. **Frost on the Middle Road.** Frostmane Vell freezes the road. Pell notices the frost slowing the left flank, and says so. Tobin listens.
-4. **Sir Hobb's Very Polite Insult.** Sir Hobb is rude in the nicest way. Dunya answers with a kind word, and he is surprised.
-5. **The Gatekeeper Dozes.** Osk the Gatekeeper sleeps in the spike road. Osric makes the squad laugh until the gate opens.
-6. **Shadow Harl Giggles.** Harl slips behind the shield line and giggles. Wren's tally shows where he went, and the shieldbearers close the gap.
-7. **Captain Ring Sings.** Captain Ring rings the bell and calls the Horde down all three lanes. Hal stays on the bell road to hold it, and waves goodbye.
-8. **The Iron Captain Repeats Herself.** The Iron Captain says the same thing over and over. Sefa and Wren have the right idea, and Tobin asks them first.
-9. **Every Road at Once.** The Three-Lane Captain argues with itself. The squad splits three ways. Tobin trusts them to act without him.
-10. **The Last Gate.** Gate Captain Teodor is bored, and the Rust King is tired. Hal comes back with the bell's tune. Tobin gives the whistle back to Pell.
+## Gameplay echoes (every chapter shows one piece of how the game works)
+| Ch | Story | Game piece it echoes |
+|---|---|---|
+| 1 | Three roads | the three lanes and the first flank |
+| 2 | Brask runs alone | a flanker leaves its lane, and the lane goes quiet |
+| 3 | Frost on the middle road | freezer units and the frost that slows a lane |
+| 4 | Sir Hobb's politeness | the hill and the high ground |
+| 5 | The Gatekeeper dozes | spike walls (the builder's spikes, placed in a lane) |
+| 6 | Shadow Harl | an assassin's dive through a shield line |
+| 7 | Captain Ring and the bell | the bell road: monks and the church in one lane |
+| 8 | The Iron Captain repeats | the tank across a lane; repeated orders get lost |
+| 9 | Every road at once | the queue on three buildings, one tap at a time |
+| 10 | The last gate | the battlemage and the whistle's three-lane signal |
 
-## Motifs (more than one idea runs through the book)
-- **Promises have a price.** Every flank is a promise. A promise kept on one road can cost time on another.
-- **Courage is staying scared and staying anyway.** Hal's knee and Hal's choice.
-- **Leading means making others able.** Tobin cannot be everywhere, so the squad has to learn to act without him.
-- **The smallest voice carries the biggest warning.** Pell, the newest, is the one who hears the frost.
-- **Second chances are a strength.** Shadow Harl's giggle, and the Rust King's last chance to rest.
-- **Repetition hides meaning.** The Iron Captain repeats herself, and her message gets lost. Clear words travel.
+## The characters and their arcs
+- **Tobin Ashgrove (he/him), the squad leader.** Good at reading ground, bad at listening. *Arc:* from deciding alone to trusting the squad. He hands the whistle to Pell in chapter 10.
+- **Hal Brennick (he/him), the flanker.** Loyal and careful, with a sore knee he does not mention. *Arc:* from hiding his pain to telling the truth. He stays behind to hold the bell road in chapter 7, and comes back in chapter 10.
+- **Wren Odell (she/her), the archer.** Keeps a tally in a bent notebook of everything, and has never shown anyone her notes. *Arc:* from keeping the tally to sharing it. She reads it aloud to the squad in chapter 6.
+- **Dunya Sable (she/her), the shieldbearer.** Quiet, kind, very steady. Gets rude words from Sir Hobb and answers with a kind one. *Arc:* from holding the line to leading a line.
+- **Osric Fenn (he/him), the builder.** Always joking, and quiet when he stops. *Arc:* from joking to hiding a worry. In chapter 5 he admits he is scared of heights, and the squad helps him.
+- **Sefa Marrow (she/her), the healer.** Says little, knows the old keepers' stories. *Arc:* from watching to speaking up. In chapter 8 she gives the answer Tobin needs.
+- **Pell (they/them), nineteen, the newest.** Carries the lane whistle from the wizards' school. Notices the frost first. *Arc:* from being the one who is not listened to, to being the one who sounds the whistle.
+- **Brask the Thin (he/him).** Runs alone because he is afraid of being last. *Arc:* from running alone to being waited for.
+- **Frostmane Vell (she/her).** Cold and exact, wants a silent road. *Arc:* she finds out that quiet is lonely.
+- **Sir Hobb Greywater (he/him).** Very polite and very rude. *Arc:* from rude to kind, after Dunya's answer.
+- **Osk the Gatekeeper (they/them).** Sleeps on the spike gate. *Arc:* from sleepy to awake when the squad makes him laugh.
+- **Captain Ring (she/her).** Sings her orders and rings the bell. *Arc:* she learns a song needs a choir, not a bell alone.
+- **Shadow Harl (he/him).** Slips behind the shield line and giggles. *Arc:* from sneaking to being forgiven. Second chances matter.
+- **The Iron Captain (she/her).** Repeats everything, so her orders get lost. *Arc:* from repeating to saying something once, clearly.
+- **Gate Captain Teodor (he/him).** Bored, grand, guarding the throne gate. *Arc:* from bored to curious, when Pell asks him a real question.
+- **The Three-Lane Captain (they/them).** Argues with itself in three voices. *Arc:* it learns it can agree with itself.
+- **The Rust King (he/him).** Tired, kind, asks for rest. *Arc:* accepts that rest is shared. (Echoes book 1's last chapter.)
 
-## Morals (one per chapter, in order)
-1. Keep your promises, even small ones. (Tobin's flank rule.)
-2. Waiting for someone is a way of leading. (Brask.)
-3. Listen to the one who is newest. (Pell and the frost.)
-4. Kindness is the best answer to rudeness. (Dunya and Sir Hobb.)
-5. A little laughter keeps a squad awake. (Osric and the Gatekeeper.)
-6. Tell someone where the gap is. (Harl and Wren's tally.)
-7. Stay for your friends, and let them stay for you. (Hal and the bell.)
-8. Ask the people who have been watching. (Sefa and Wren.)
-9. Trust is what lets the squad lead. (Every road at once.)
-10. Give the chance to shine. (The whistle goes back to Pell.)
+## Callbacks to earlier books (light touches)
+- The Whistle Thief and Wend (book 1 and book 2) sing the old song on the bell road: "Harmony beats cleverness" at the bell.
+- Mara's ledger (book 2) is the squad's tally model: Wren reads it aloud in chapter 6.
+- The Warden's shields (book 2) are kept on the throne's walls; Pim (book 2) is the keeper who sends the squad.
+- Tam (book 2) is at the crossing with the wagon; he gives the squad a route map in chapter 1.
+- Ivo and Tin (book 1) are the story's old friends, seen once in chapter 1 at the gate.
 
-## Golden rule thread (the kindness underneath)
-- Ch 2: the squad waits for Brask, because you would like to be waited for.
-- Ch 3: Tobin listens to Pell, because you would like to be heard.
-- Ch 4: Dunya is kind to Sir Hobb, because you would like kindness even when you are rude.
-- Ch 5: Osric makes the squad laugh, because you would like to feel better when you are tired.
-- Ch 7: Hal stays behind to hold the bell, because you would like your friends to get home.
-- Ch 9: Tobin lets the squad lead, because you would like to be trusted.
-- Ch 10: Tobin gives the whistle to Pell, because you would like to be given the chance to shine.
+## Morals (one per chapter)
+1. Keep your promises, and remember every promise costs something elsewhere.
+2. Waiting for someone is a way of leading.
+3. Listen to the newest voice; it may see the danger first.
+4. Kindness answers rudeness better than rudeness does.
+5. Laughter helps a tired squad keep going, and so does saying when you are scared.
+6. Tell people where the gap is, and share what you have written down.
+7. Stay for your friends, and let them stay for you.
+8. Ask the people who have been watching, and say an order once, clearly.
+9. Trust is what lets a squad lead.
+10. Give the chance to shine, and the whistle goes back to the one who was not heard.
 
-## Open threads (for later)
-- What the old lane whistle was made from.
-- Whether the Rust King ever gets a proper nap.
+## Plants and payoffs
+- The lane whistle (1) is blown by Pell (10).
+- Hal's knee (1) is named aloud (6, when he admits it) and carried by the squad (7).
+- Pell's frost warning (3) is the reason Tobin asks Pell for the flank route (9).
+- Wren's tally (6) is read in full at the last gate (10).
+- Osric's fear of heights (5) is faced on the high road (9).
+
+## Open for later
+What the old lane whistle was made from. Whether the Rust King ever gets a proper nap.
