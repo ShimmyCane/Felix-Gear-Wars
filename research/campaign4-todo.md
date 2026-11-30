@@ -44,3 +44,11 @@ Status: open items from the last review (30 Nov 2026). Each item says where it i
 21. **Goals and story text are English only, and written by hand.** No review yet by the author.
 22. **Not tested on an iPad or with a real touch.** The tap-to-build and the tray are tested in headless Chromium at 390 px only.
 23. **Unclear word "level".** On the Campaign 4 page, "Level 1: The people" (in the asset viewer) and the campaign levels (1-1 and so on) both use the word. See item 5.
+
+## Done in the play round (30 Nov 2026)
+
+- [x] Two-finger pinch zoom and one-finger pan on the play screen; mouse wheel and + and − zoom too. Tested in the browser (pan moves the view; pinch zooms, with limits 0.6 to 3.5).
+- [x] Tap to build on an empty square, with the building chosen in the tray (the building still needs its materials, delivered by builders).
+- [x] Villagers: tap a villager, then a tree, rock or workplace to put them to work; tap the villager again, or press "Put down the work", to free them. Workplaces make things only while staffed. Tested: every level is finished in the page with villagers assigned through the same calls.
+- [x] The play screen fits the valley between the two panels; the tray is one scrollable row.
+- [x] Level 3-3 fixed: bread feeds one loaf per three villagers, so one bakery can keep up.

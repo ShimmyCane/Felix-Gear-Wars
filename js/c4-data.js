@@ -18,7 +18,7 @@
   };
 
   // The valley's own work, which runs without a building: trees for wood, rocks for stone.
-  var WORK = { treeWood: 4, treeEvery: 6, rockStone: 6, rockEvery: 5, eatEvery: 15, carryUnit: 2.5 };
+  var WORK = { treeWood: 4, treeEvery: 6, rockStone: 6, rockEvery: 5, eatEvery: 15, eatPer: 3, carryUnit: 2.5 };
 
   // Cells: the stockpile sits at (1, 1). Trees and rocks are placed in this order, as each level asks for them.
   var TREES = [[5, 2], [6, 5], [2, 6], [4, 6], [6, 1], [1, 4]];
@@ -73,6 +73,9 @@
       done: 'The valley is settled, and nobody goes hungry.',
       goals: [{ t: 'built', b: 'house', n: 4, text: '4 houses' }, { t: 'built', b: 'barn', n: 2, text: '2 barns' }, { t: 'built', b: 'mill', n: 1, text: 'A mill' }, { t: 'built', b: 'bakery', n: 1, text: 'A bakery' }, { t: 'res', n: 8, text: '8 residents' }, { t: 'fed', n: 60, text: 'Nobody hungry for 60 s' }] }
   ];
+
+  // More hands come with each chapter: 2 villagers at the start of chapter 1, 4 in chapter 2, 5 in chapter 3.
+  LEVELS.forEach(function (l) { if (!l.villagers) l.villagers = l.ch === 1 ? 2 : l.ch === 2 ? 4 : 5; });
 
   function levelById(id) {
     for (var i = 0; i < LEVELS.length; i++) if (LEVELS[i].id === id) return LEVELS[i];

@@ -20,6 +20,19 @@ function planFor(level) {
   return plan;
 }
 
+// The bot's villagers: free villagers go to a workplace that is still idle, then a tree, then a rock.
+function assignAll(S) {
+  const free = S.villagers.filter(function (v) { return !v.job; });
+  const targets = [];
+  S.buildings.forEach(function (b) { if (D.BUILD[b.type].every && !b.worker) targets.push({ kind: 'building', ref: b }); });
+  S.trees.forEach(function (t) { if (t.left > 0 && !t.worker) targets.push({ kind: 'tree', ref: t }); });
+  S.rocks.forEach(function (r) { if (r.left > 0 && !r.worker) targets.push({ kind: 'rock', ref: r }); });
+  free.forEach(function (v) {
+    const t = targets.shift();
+    if (t) SIM.assign(S, v.id, t.kind, t.ref);
+  });
+}
+
 function run(levelId) {
   const lv = D.levelById(levelId);
   const S = SIM.create(levelId);
@@ -28,7 +41,12 @@ function run(levelId) {
     if (cell) SIM.place(S, type, cell.cx, cell.cy);
   });
   const dt = 0.1;
-  while (!S.done && S.t < 1500) SIM.step(S, dt);
+  let since = 0;
+  while (!S.done && S.t < 1500) {
+    if (since <= 0) { assignAll(S); since = 1; }
+    SIM.step(S, dt);
+    since -= dt;
+  }
   return { id: levelId, title: lv.title, done: S.done, t: Math.round(S.t), par: lv.par, stars: S.stars,
     stock: Object.assign({}, S.stock), made: Object.assign({}, S.made), residents: S.residents };
 }
