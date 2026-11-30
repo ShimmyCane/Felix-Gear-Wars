@@ -1,51 +1,65 @@
-# Book 1: chapter outline (eight chapters)
+# Book 1: chapter outlines (ten chapters)
 
-The full arc is in `arc.md`. This file is the chapter-by-chapter outline: what happens, what the reader learns, and how it ends.
+Each chapter is about five minutes read aloud (600 to 700 words). Each has three parts: **Start** (the set-up), **Middle** (the
+turn), **End** (the golden-rule moment and a small hook into the next chapter).
 
-## Chapter 1: The Wheel
-- **Happens:** Ivo winds the Keeping Wheel for Oda. The Heart ticks. A small spearman falls out of a gear and salutes. Scouts appear. Far off, the Rust Pike Lord counts his steps.
-- **Learns:** small wrong things matter (the copper gear turns the wrong way).
-- **Motifs:** hard work (the wind), loyalty (the salute).
-- **Ends on:** the scouts go up the hill, and the spearman stands guard at the roof.
+## 1. The Wheel
+- **Start:** Oda is poorly, so Ivo winds the Keeping Wheel on the hill. Oda says, "Be good to the gears, and they will be good to you."
+- **Middle:** the Heart ticks, a small spearman pops out of a gear, and he salutes Ivo.
+- **End:** scouts from the Horde appear at the bottom of the meadow, and the little spearman stands guard at the door.
+- **Hook:** far off, a grumpy voice is counting steps.
 
-## Chapter 2: The Song in the Wood
-- **Happens:** the Whistle Thief steals the wood's song so the Horde can march unheard. Ivo hums the old tune. Wend sings back, and the archers join. The Thief hears herself and goes quiet.
-- **Learns:** a song can be an answer.
-- **Motifs:** friendship (Ivo and Wend), loyalty (the archers keep the tune).
-- **Ends on:** the Thief says, "Nobody ever listened." She goes away, still thinking.
+## 2. The Pike Lord Counts
+- **Start:** the Rust Pike Lord marches up the road counting, "one, two, stamp," and loses his count.
+- **Middle:** he is grumpy that nobody will count with him. He tries to shout the numbers, and gets to forty and starts again.
+- **End:** Ivo and Nell count with him, and he finishes. He says, "Do not be nice to me," and then smiles behind his pike.
+- **Golden rule:** Ivo counts with him, because Ivo would want someone to count with.
 
-## Chapter 3: The Shield Captain
-- **Happens:** Baron Brassback wears the shields of three villages. Ivo does not fight him. Ivo shows that a shared shield keeps two children dry. Brassback gives one to a cold village boy. Nell rings the bridge bell at the right moment, and the village comes out to help.
-- **Learns:** sharing is not losing; timing matters.
-- **Motifs:** friendship (Nell), good decisions (sharing).
-- **Ends on:** Brassback looks at the shield in the boy's hands, and says, quietly, "mine".
+## 3. The Whistle Thief
+- **Start:** the Whistle Thief steals the Whistling Wood's song so the Horde can march quietly. She whistles very loudly to show off.
+- **Middle:** Ivo says, "That was a brilliant whistle," and claps. She is so pleased that she keeps whistling for the clapping.
+- **End:** Wend sings the old tune back, and the Thief joins in, and the wood sings all together.
+- **Hook:** the Thief wants one more round of applause, and goes off to find another audience.
 
-## Chapter 4: The Fog Path
-- **Happens:** Fogblade waits in the fog. Ivo finds a small cap in the fog. Fogblade was a gear-maker's child, left out when the chain of gears stopped. Fogblade wants to cut the chain so no one is held still. Ivo explains the chain also brings the village's bread.
-- **Learns:** the long-term good of a thing is worth thinking about.
-- **Motifs:** long-term gain (the chain), good decisions.
-- **Ends on:** Fogblade whispers "thank you", and goes home through the fog.
+## 4. The Shiny Shield Captain
+- **Start:** Baron Brassback wears the shields of three villages. He polishes them and says "mine" every time he looks at them.
+- **Middle:** he has no one to say the shields are lovely. Ivo asks what he would like to hear, and says, "Your shields are lovely."
+- **End:** he gives one shield to a cold village boy, because it is raining and the boy's shield is broken. Brassback says, "Mine... for now."
+- **Golden rule:** a kind word and a shared shield, because you would like to be kept dry.
 
-## Chapter 5: The Plain and the Pass
-- **Happens:** Captain Clatter's horses want to run. Ivo shows her the open plain and suggests a race for fun. The Walking Wall stands in the pass, tired. Ivo sits with it and talks about the village's sleep. The wall sits down. The pass opens.
-- **Learns:** fun and strength go together; rest is part of the work.
-- **Motifs:** hard work, friendship (the horses race with the children).
-- **Ends on:** the Walking Wall is asleep, and the pass is open to the village.
+## 5. The Foggy Path
+- **Start:** Fogblade lives in the fog on the path and sneezes at everything.
+- **Middle:** Ivo finds a small cap in the fog and a note that says "for the gear-maker's child". Fogblade wants the chain of gears stopped, because it held them still long ago.
+- **End:** Ivo explains the chain brings bread to the whole village. Fogblade is quiet, and then gives Ivo a sneeze, and says, "Thank you."
+- **Golden rule:** Ivo gives a handkerchief, because you would like someone to help when you sneeze.
 
-## Chapter 6: Oda's Secret
-- **Happens:** in the cupboard under the wheel, Oda shows Ivo Captain Cogsworth's notes. The Heart was never meant to stop. Oda admits she has known, and kept it hidden. Ivo does not scold her. Ivo asks what the wheel wants. Oda says: "To be kept by many hands." Nell arrives at the end, and hears the last line.
-- **Learns:** telling the truth late is still telling it.
-- **Motifs:** loyalty, good decisions.
-- **Ends on:** a knock at the door: the Ash Wizard's smoke has reached the meadow.
+## 6. The Big Race
+- **Start:** Captain Clatter is a loud joker, and she hates losing. Her horses clang when they run.
+- **Middle:** she wants to win every race. Ivo suggests a race where everybody wins a prize: the one who is fastest, the one who is funniest, and the one who is most polite.
+- **End:** the Horde and the village race together across the plain. Clatter laughs so hard she falls in the grass, and then gets up and shakes hands.
+- **Golden rule:** Ivo includes everyone, because you would like to be included.
 
-## Chapter 7: The Stars
-- **Happens:** the Ash Wizard covers the sky with smoke. He used to keep the stars in the Tower of Stars, and lost the light when the Heart stopped. Ivo and Nell carry a lantern up the tower stair, counting the steps out loud so Nell does not get lost. At the top, the Wizard sees the light, and the smoke thins. The stars come back, one at a time.
-- **Learns:** a lost light can be found again; small lights add up.
-- **Motifs:** friendship, hard work (the stair).
-- **Ends on:** one star, then another, and the Wizard says, very softly, "Oh."
+## 7. The Sleepy Wall
+- **Start:** the Walking Wall stands in the mountain pass and snores so loudly the goats come down the hill to see.
+- **Middle:** the wall will not move. Nobody will ask it why. Ivo asks what would help it sleep, and the wall says, "A bed."
+- **End:** Ivo and Nell bring a soft bed made of hay and blankets. The wall lies down, and the pass is open. The goats cheer.
+- **Golden rule:** a proper bed, because you would like to rest when you are tired.
 
-## Chapter 8: The Rust Throne
-- **Happens:** the old Rust King, the Heart's first keeper, asks Ivo to stop the Heart so the kingdom can rest. Ivo says no: rest is not stopping, and the Heart is rest for the village when many hands keep it. Ivo walks back to the copper gear and turns it the right way. The Heart ticks true. The King sleeps. The Pike Lord stops counting and the scouts go home. The spearman guards the roof again.
-- **Learns:** good decisions are made by asking, and by choosing what helps the most people.
-- **Motifs:** all five, paid off.
-- **Ends on:** the village winds the wheel together the next morning, in turns, with Nell holding the handle.
+## 8. Oda's Notebook
+- **Start:** Oda asks Ivo to fetch the old notebook from the cupboard under the wheel. It belonged to Captain Cogsworth.
+- **Middle:** the notebook says the Heart was never meant to stop. Oda admits she has known for a long time, and kept it secret to keep Ivo safe.
+- **End:** Ivo does not scold her. Ivo asks what the wheel wants, and Oda says, "To be kept by many hands."
+- **Golden rule:** the truth, because you would like the truth told to you.
+- **Hook:** a cloud of smoke rolls over the hill. The Ash Wizard has arrived.
+
+## 9. The Grumpy Wizard and the Stars
+- **Start:** the Ash Wizard is grumpy. The stars are too bright, he says, and he covers the sky with smoke.
+- **Middle:** he used to keep the stars in the Tower of Stars, and he misses them. Nell is scared of the dark tower stair.
+- **End:** Ivo and Nell carry a lantern up the stair, counting the steps out loud. At the top, the smoke thins, and the stars come back one at a time.
+- **Golden rule:** a lantern carried for someone who cannot climb alone.
+
+## 10. The Rust Throne
+- **Start:** the old Rust King sits on his throne of gears. He yawns, and says he is tired, and would like the wheel to stop so he can nap.
+- **Middle:** Ivo asks, "If you wanted to rest, would you want to do it alone?" The King thinks. He does not want to be alone.
+- **End:** the wheel is shared. The King naps beside the Heart, and the Heart ticks true. The Pike Lord stops counting. The little spearman guards the roof again.
+- **Golden rule:** rest is for everyone, and so is the work.

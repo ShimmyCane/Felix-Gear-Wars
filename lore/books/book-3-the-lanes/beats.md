@@ -1,65 +1,63 @@
-# Book 3: beats
+# Book 3: chapter outlines (ten chapters)
 
-Tension 1 (calm) to 5 (the lanes are about to break). Pace quick or slow. Each chapter ends on a move the squad makes.
+Each chapter is about five minutes read aloud (600 to 700 words). Three parts: **Start** (set-up), **Middle** (the turn), **End** (the golden-rule moment and a hook).
 
-## Chapter 1: Three Roads (the castle and the split) · tension 2 · slow
-- Tobin takes the squad out of the Works. The road splits into three lanes ahead.
-- **Plant:** Tobin gives Pell the brass whistle and says "don't blow it until I tell you". Pell asks when.
-- **Plant:** Hal's knee. He says it is nothing.
-- **Director's notes:** `motivation` (Tobin): he is afraid of being the one who gives the wrong order; `sound`: three roads, three sets of boots.
-- **Ends on:** the first flank, and Tobin's rule said aloud: "Every flank is a promise."
+## 1. Three Roads
+- **Start:** Tobin leads the squad out of the Works. The road splits into three.
+- **Middle:** Tobin gives Pell the old lane whistle, and says, "Only blow it when I say."
+- **End:** Tobin's rule for the squad: every flank is a promise, and you keep your promises.
+- **Hook:** Pell asks, "When will you say?"
 
-## Chapter 2: Mages on the Middle Road (the middle road) · tension 3 · quick
-- Mages and freezers join. Pell's first real fight, clumsy and sharp. Vell freezes the road.
-- **Payoff of ch 1 plant:** Pell is the one who notices that the frost is slowing the squad's left flank. Tobin listens for the first time.
-- **Director's notes:** `acting` (Vell): cold, precise; `sound`: frost cracking across the road.
+## 2. Brask Runs Alone
+- **Start:** the nervous Brask the Thin runs down the middle road on his own, to be first.
+- **Middle:** Tobin tells the squad to stop and wait. Wren wonders why. Hal says Brask is scared of being last.
+- **End:** the squad waits, and Brask turns round, surprised to be waited for.
+- **Golden rule:** wait for the others, because you would like to be waited for.
 
-## Chapter 3: The Flank (the Brass Hills) · tension 4 · quick
-- Knights gallop. A summoner calls stoneguards from the ground. Sir Hobb Greywater flanks from the hill.
-- **Turn:** the squad's old captain's shield is found on the hill. Dunya takes it up. Tobin does not say anything.
-- **Director's notes:** `thought` (Tobin): "the people who taught me are still in the field, in the shape of what they built."
+## 3. Frost on the Middle Road
+- **Start:** Frostmane Vell freezes the middle road, and the squad slides about.
+- **Middle:** Tobin is busy and does not listen. Pell says the frost is slowing the left flank, and says so twice.
+- **End:** Tobin listens. He moves the flank into the sunny lane, and the frost stops hurting them.
+- **Golden rule:** listen, because you would like to be heard.
 
-## Chapter 4: Fog on the Lanes (the left road in fog) · tension 4 · slow, then quick
-- Builders place spike walls. The fog hides the lanes. Osk the Gatekeeper holds the spike road.
-- **Plant:** Hal teaches Pell the whistle's sound. "Only blow it when you can see all three roads."
-- **Payoff (ch 4):** Osric's jokes calm the squad in the fog, and Tobin asks him to keep going. He does.
-- **Director's notes:** `tension`: the drip of the fog between lines; `sound`: a spike wall ringing like a bell when stepped on.
+## 4. Sir Hobb's Very Polite Insult
+- **Start:** Sir Hobb Greywater is on the hill, and very rudely polite: "With all respect, your shield looks like a pan lid."
+- **Middle:** Dunya is cross, and then thinks about it. She could be rude back.
+- **End:** Dunya says, "Your hill is a good one." Hobb is so surprised that he lets the squad pass.
+- **Golden rule:** be kind when someone is rude, because you would like kindness too.
 
-## Chapter 5: The Bell Road (the middle road and the bell) · tension 5 · slow
-- Captain Ring rings the bell and the Horde runs down all three lanes.
-- **Turn:** Hal stays behind on the bell lane to hold it. He tells Tobin to go. Tobin goes.
-- **Director's notes:** `motivation` (Hal): he does not want to be a hero, he wants the others to get home; `sound`: the bell, and then Hal's voice under it.
-- **Ends on:** the squad marches on without Hal. Wren keeps a tally, and does not write his name yet.
+## 5. The Gatekeeper Dozes
+- **Start:** Osk the Gatekeeper is asleep at the spike road gate. The squad cannot get through.
+- **Middle:** Osric tries shouting, and then tries jokes. Nothing works, until Osric starts snoring too.
+- **End:** Osk wakes up laughing, and opens the gate. "Best nap ever," says Osk.
+- **Golden rule:** a little fun helps everyone work better.
 
-## Chapter 6: Shadows and Shields (the right road) · tension 4 · quick
-- Riders charge along the lanes. Shadow Harl slips into the shield line.
-- **Payoff:** Dunya's shield line holds because Tobin finally asks what the shieldbearers think of the gap. They tell him.
-- **Director's notes:** `acting` (Dunya): quiet and steady; `sound`: a shield wall taking a hit, all together.
+## 6. Shadow Harl Giggles
+- **Start:** Shadow Harl slips behind the shield line and giggles.
+- **Middle:** the shieldbearers cannot see him. Wren checks her tally and sees where he came in.
+- **End:** Dunya and Hal close the gap, and Harl stops giggling. "Fair's fair," says Harl, and walks off.
+- **Golden rule:** tell someone where the gap is, because you would like to be warned.
 
-## Chapter 7: Crossbows in Three Lanes (all three roads) · tension 4 · quick
-- Crossbows fire down every lane. Monks turn enemies. The Iron Captain is a tank across three lanes.
-- **Turn:** Tobin has to choose which lane to abandon. He asks Sefa and Wren for their view first. He takes it.
-- **Director's notes:** `thought` (Tobin): "I am not the only one who can see the ground."
+## 7. Captain Ring Sings
+- **Start:** Captain Ring sings a loud order and rings a bell, calling the whole Horde down all three lanes.
+- **Middle:** the bell road is the loudest. Hal's knee is sore. He stays behind to hold the bell lane, and tells Tobin to go on.
+- **End:** Hal waves, and the squad marches on without him. Wren adds his name to the tally, and does not cross it out.
+- **Golden rule:** stay for your friends, because you would like them to stay for you.
 
-## Chapter 8: The Battlemage Gate (the gate at the end of the lanes) · tension 4 · slow
-- Shield casters hold their rings over the gate. Assassins dive for the gap. Gate Captain Teodor holds the centre.
-- **Plant:** the gate was built to protect the throne from the first Heart's light. Pell asks why, and Sefa explains.
-- **Payoff (ch 8):** the squad's shield rings are the throne's own, and Pell realises the gate was made by the Horde's keepers.
-- **Director's notes:** `sound`: a ring of shields, struck in sequence; `acting` (Teodor): imperious and bored.
+## 8. The Iron Captain Repeats Herself
+- **Start:** the Iron Captain says the same thing over and over, and stomps across the lanes.
+- **Middle:** Tobin cannot tell which road she means. He asks Sefa, and Wren, who have been watching.
+- **End:** Sefa and Wren have the right answer, and Tobin says thank you.
+- **Good decision:** ask the people who have been watching, because you would like to be asked.
 
-## Chapter 9: Every Road at Once (the three roads together) · tension 5 · quick
-- Crossbows and healers on every lane. The Three-Lane Captain strikes all three lanes at once.
-- **Turn:** the squad is split three ways. Tobin has to trust them to hold without him. He does not move. He gives orders from the middle.
-- **Payoff:** the squad holds, because they have been practising the flank without him since chapter 4.
-- **Director's notes:** `tension`: three lines of action, quick cuts; `motivation` (Tobin): he finally trusts the squad to act.
+## 9. Every Road at Once
+- **Start:** the Three-Lane Captain argues with itself, in three voices, and strikes all the roads at once.
+- **Middle:** the squad splits three ways. Tobin cannot be on every road. He has to trust them.
+- **End:** the squad holds every road, because they practised without him. Tobin is proud, and says so.
+- **Golden rule:** trust your friends to lead, because you would like to be trusted.
 
-## Chapter 10: The Last Crossing (the throne) · tension 5 · slow, then quick
-- The last crossing. The Rust King's last commander stands at the throne gate.
-- **Payoff of ch 5:** Hal comes back down the bell road with the bell's own tune. He has been holding the lane alone for days.
-- **Payoff of ch 1:** Pell sounds the whistle, and the three lanes answer. The squad flanks as one.
-- **Payoff (the book's last line):** Tobin meets the Rust King at the throne. The King asks him to stop the Heart. Tobin says no, and gives the whistle back to Pell.
-- **Director's notes:**
-  - `motivation` (the Rust King): he is tired, and he wants the kingdom to rest.
-  - `thought` (Tobin): "rest is not stopping. The people who walk beside you are the rest."
-  - `sound`: the whistle, three roads answering, then the Heart's tick under all of it.
-  - `tension`: release. The final flank is a promise kept.
+## 10. The Last Gate
+- **Start:** Gate Captain Teodor is bored and grand. The Rust King sits behind the gate, tired and sleepy.
+- **Middle:** Hal comes back down the bell road with the bell's own tune, and the squad is together again.
+- **End:** Tobin gives the old lane whistle back to Pell. "Your turn," he says. The three roads answer the whistle, and the King yawns and smiles.
+- **Golden rule:** give the chance to shine, because you would like the chance too.
