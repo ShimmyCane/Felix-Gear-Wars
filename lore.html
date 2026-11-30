@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Felix Gear Wars: Lore</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* the lore page: one chapter at a time */
+  body.lore { overflow: auto; height: auto; min-height: 100%; background: var(--paper); }
+  .loreWrap { max-width: 720px; margin: 0 auto; padding: 18px 16px 48px; }
+  .loreTop { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .loreTop a { color: var(--ink); font-weight: 800; }
+  .loreBook { margin: 8px 0 4px; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+  .loreTitle { margin: 0 0 10px; font-size: 30px; line-height: 1.15; }
+  .loreNav { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0; }
+  .loreNav button { min-width: 44px; min-height: 44px; border: 2px solid var(--ink); border-radius: 12px; background: var(--panel); color: var(--ink); font-weight: 800; font-size: 16px; }
+  .loreNav button[aria-current="true"] { background: var(--btn); }
+  .loreCard { background: var(--panel); border: var(--line) solid var(--ink); border-radius: 18px; padding: 18px 20px; box-shadow: 0 4px 0 rgba(43,26,18,.25); }
+  .loreCard p { font-size: 19px; line-height: 1.55; margin: 0 0 14px; }
+  .loreAudio { width: 100%; margin: 6px 0 14px; }
+  .loreSteps { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
+  .loreSteps button { min-height: 48px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 14px; background: var(--btn); font-weight: 800; font-size: 16px; color: var(--ink); }
+  .loreSteps button[disabled] { opacity: .35; }
+  .loreNote { font-size: 14px; opacity: .7; margin-top: 10px; }
+  @media (max-width: 480px) { .loreTitle { font-size: 24px; } .loreCard p { font-size: 17px; } }
+</style>
+</head>
+<body class="lore">
+<div class="loreWrap">
+  <div class="loreTop"><a href="index.html">&larr; Felix Gear Wars</a><span id="loreProgress" class="loreNote"></span></div>
+  <p id="loreBook" class="loreBook"></p>
+  <h1 id="loreTitle" class="loreTitle">Lore</h1>
+  <nav id="loreNav" class="loreNav" aria-label="Chapters"></nav>
+  <article class="loreCard" id="loreCard"></article>
+  <audio id="loreAudio" class="loreAudio" controls preload="none" hidden></audio>
+  <div class="loreSteps">
+    <button id="lorePrev" type="button">&larr; Previous</button>
+    <button id="loreNext" type="button">Next &rarr;</button>
+  </div>
+  <p class="loreNote">Chapters read one at a time. Start at chapter 1; the link keeps your place (for example, lore.html#3).</p>
+</div>
+<script src="js/lore_data.js"></script>
+<script>
+(function () {
+  var data = window.FGW_LORE, chapters = data.chapters, n = 1;
+  var nav = document.getElementById('loreNav'), card = document.getElementById('loreCard');
+  var audio = document.getElementById('loreAudio'), prev = document.getElementById('lorePrev'), next = document.getElementById('loreNext');
+  document.getElementById('loreBook').textContent = 'Book ' + data.bookNo + ': ' + data.book;
+  function fromHash() { var m = /^#(\d+)$/.exec(location.hash || ''); var k = m ? +m[1] : 1; return k >= 1 && k <= chapters.length ? k : 1; }
+  function show(k, push) {
+    n = k; var c = chapters[k - 1];
+    document.getElementById('loreTitle').textContent = 'Chapter ' + c.n + ': ' + c.title;
+    document.title = 'Lore: Chapter ' + c.n + ' · ' + c.title;
+    card.textContent = '';
+    c.paragraphs.forEach(function (t) { var p = document.createElement('p'); p.textContent = t; card.appendChild(p); });
+    if (c.audio) { audio.src = c.audio; audio.hidden = false; } else { audio.removeAttribute('src'); audio.hidden = true; }
+    prev.disabled = k === 1; next.disabled = k === chapters.length;
+    next.textContent = k === chapters.length ? 'The end' : 'Next →';
+    Array.prototype.forEach.call(nav.children, function (b, i) { b.setAttribute('aria-current', i === k - 1 ? 'true' : 'false'); });
+    document.getElementById('loreProgress').textContent = 'Chapter ' + k + ' of ' + chapters.length;
+    if (push) history.replaceState(null, '', '#' + k);
+    window.scrollTo(0, 0);
+  }
+  chapters.forEach(function (c) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = c.n; b.setAttribute('aria-label', 'Chapter ' + c.n + ': ' + c.title);
+    b.addEventListener('click', function () { show(c.n, true); });
+    nav.appendChild(b);
+  });
+  prev.addEventListener('click', function () { if (n > 1) show(n - 1, true); });
+  next.addEventListener('click', function () { if (n < chapters.length) show(n + 1, true); });
+  window.addEventListener('hashchange', function () { show(fromHash(), false); });
+  show(fromHash(), false);
+})();
+</script>
+</body>
+</html>
