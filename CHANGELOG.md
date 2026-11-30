@@ -6,6 +6,7 @@ Newest first. The version number is `F.version` in `js/data.js`; the balance num
 
 - **Book 2 is written** (The Long Road, for second to fifth grade): ten chapters, each drafted, reviewed twice, and finalised (`lore/books/book-2-the-gear-works/drafts/chapter-NN-draft-3.md`). Reviews are in `reviews/`, and a book-level consistency review is in `reviews/book-review.md`. Secondary arcs: Dov, Hesper, Sela, Pim, Tam, Wend, the Whistle Thief, Brother Anselm, the Bell Keeper, the Warden, the Lord of the Pines, the Marsh Witch and the Battlemage King.
 - **Each chapter echoes a part of the game** (the four stores, marsh mud, runes, the market, the queue of six, pines, the church, bronze shield casters, the battlemage).
+- **Books unlock in order.** In the game, book 2 shows after book 1's last level is beaten and book 3 after book 2's. On the Lore page, book 2 shows after every chapter of book 1 has been read. Preview (for testing) is off by default and opens everything.
 - **Lore page** now holds two books: `lore.html#1-3` is book 1 chapter 3, `lore.html#2-3` is book 2 chapter 3.
 - **Narration:** `tools/make_lore_voice.py --book 2` records book 2 from its finals. `tools/make_lore.py` builds the page data for both books.
 

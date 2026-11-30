@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Record the Lore chapters (book 1, The Keeper of the Wheel) with the narrator voice, the same Kokoro setup as tools/make_voice.py.
 
-Reads each chapter's final text (lore/books/<book>/drafts/chapter-NN-draft-3.md) and writes audio/lore/<book>-chNN.mp3.
+Reads each chapter's published text (lore/books/<book>/published/current/chapter-NN.md) and writes audio/lore/<book>-chNN.mp3.
 Each paragraph is spoken on its own, with a short pause between paragraphs, so a long chapter stays steady.
 Setup: see the header of tools/make_voice.py (the model stays outside the repo).
 
@@ -45,7 +45,7 @@ def main():
     os.makedirs(os.path.join(ROOT, 'audio', 'lore'), exist_ok=True)
     chapters = a.chapters or list(range(1, 11))
     for n in chapters:
-        src = os.path.join(ROOT, 'lore', 'books', BOOK, 'drafts', 'chapter-%02d-draft-3.md' % n)
+        src = os.path.join(ROOT, 'lore', 'books', BOOK, 'published', 'current', 'chapter-%02d.md' % n)
         out = os.path.join(ROOT, 'audio', 'lore', '%s-ch%02d.mp3' % (BOOK_ID, n))
         stamp = out + '.src'
         text = '\n'.join(paragraphs(src))

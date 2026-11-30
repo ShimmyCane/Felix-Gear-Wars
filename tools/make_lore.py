@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build js/lore_data.js for lore.html from the chapter drafts (draft 3) and the narration in audio/lore/.
+"""Build js/lore_data.js for lore.html from the published chapters (published/current) and the narration in audio/lore/.
 
 Run after tools/make_lore_voice.py: python3 tools/make_lore.py
 """
@@ -14,7 +14,7 @@ CHAPTERS = 10
 
 
 def read_chapter(folder, n):
-    path = os.path.join(ROOT, 'lore', 'books', folder, 'drafts', 'chapter-%02d-draft-3.md' % n)
+    path = os.path.join(ROOT, 'lore', 'books', folder, 'published', 'current', 'chapter-%02d.md' % n)
     lines = open(path, encoding='utf-8').read().split('\n')
     title = re.sub(r'^#\s*Chapter \d+:\s*', '', lines[0]).strip()
     paras = []
@@ -34,7 +34,9 @@ def main():
             audio = 'audio/lore/%s-ch%02d.mp3' % (b['id'], n)
             has_audio = os.path.exists(os.path.join(ROOT, audio))
             chapters.append({'n': n, 'title': title, 'paragraphs': paras, 'audio': audio if has_audio else None})
-        books.append({'no': b['no'], 'title': b['title'], 'chapters': chapters})
+        vfile = os.path.join(ROOT, 'lore', 'books', b['folder'], 'published', 'current', 'VERSION')
+        version = int(open(vfile).read().strip()) if os.path.exists(vfile) else 0
+        books.append({'no': b['no'], 'title': b['title'], 'version': version, 'chapters': chapters})
     data = {'books': books}
     body = '// Made by tools/make_lore.py from the chapter drafts. Do not edit by hand.\nwindow.FGW_LORE = %s;\n' % json.dumps(data, ensure_ascii=False, indent=1)
     with open(os.path.join(ROOT, 'js', 'lore_data.js'), 'w', encoding='utf-8') as f:

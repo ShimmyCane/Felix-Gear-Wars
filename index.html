@@ -13,7 +13,7 @@
 <main id="screenMap" class="screen">
   <header class="screenHead"><h1>Felix Gear Wars</h1><p>Pick a level. Each chapter brings a new fighter.</p>
     <p class="loreLink"><a class="lvBtn loreBtn" href="lore.html">Read the Lore: Book 1, The Keeper of the Wheel</a></p>
-    <p class="bookJump"><button id="jump1" type="button" class="lvBtn">Book 1</button> <button id="jump2" type="button" class="lvBtn">Book 2: The Gear Works</button> <button id="jump3" type="button" class="lvBtn">Book 3: The Lanes</button></p></header>
+    <p class="bookJump"><button id="jump1" type="button" class="lvBtn">Campaign 1</button> <button id="jump2" type="button" class="lvBtn">Campaign 2: The Gear Works</button> <button id="jump3" type="button" class="lvBtn">Campaign 3: The Lanes</button></p></header>
   <div id="mapGrid" class="mapGrid"></div>
   <div class="mapFoot"><button id="mapFree" type="button" class="big">Free-for-all <small id="freeBest"></small></button></div>
 </main>
@@ -47,9 +47,9 @@
     <button class="pHead" type="button" aria-expanded="true"><span class="icon">🗺️</span><span class="title">Levels and books</span><span class="mark">▾</span></button>
     <div class="pBody">
       <button id="btnMap" type="button" class="wideBtn">Chapter select (book 1)</button>
-      <button id="btnBook2" type="button" class="wideBtn">Book 2: The Gear Works <small>buildings, resources, terrain</small></button>
-      <button id="btnBook3" type="button" class="wideBtn">Book 3: The Lanes <small>top-down, three lanes, flanking</small></button>
-      <div class="setting"><label>Books 2 and 3 <small>preview opens every level; locked waits for the book before it</small></label><div class="seg" data-key="preview"><button data-v="1">Preview</button><button data-v="0">Locked</button></div></div>
+      <button id="btnBook2" type="button" class="wideBtn">Campaign 2: The Gear Works <small>buildings, resources, terrain</small></button>
+      <button id="btnBook3" type="button" class="wideBtn">Campaign 3: The Lanes <small>top-down, three lanes, flanking</small></button>
+      <div class="setting"><label>Campaigns 2 and 3 <small>each campaign opens when the one before it is complete. Preview (for testing) opens them all</small></label><div class="seg" data-key="preview"><button data-v="1">Preview</button><button data-v="0">Locked</button></div></div>
       <button id="btnFree" type="button" class="wideBtn">Free-for-all level <small>every fighter, harder foes</small></button>
       <button id="btnReset" type="button" class="wideBtn danger">Reset progress</button>
     </div>

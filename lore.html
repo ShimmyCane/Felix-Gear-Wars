@@ -73,6 +73,26 @@
   audio.addEventListener('pause', function () { fab.innerHTML = '&#9654;'; fab.setAttribute('aria-label', 'Play chapter'); stopReading(); });
   audio.addEventListener('ended', function () { fab.innerHTML = '&#9654;'; fab.setAttribute('aria-label', 'Play chapter'); stopReading(); });
   fab.addEventListener('click', function () { if (audio.paused) { audio.play(); } else { audio.pause(); } });
+  var memRead = [];   // fallback if storage is blocked
+  function readSet() { try { return JSON.parse(localStorage.getItem('fgw.lore.read') || '[]'); } catch (e) { return memRead; } }
+  function markRead(bi, k) {
+    var key = books[bi].no + '-' + k, s = readSet();
+    if (s.indexOf(key) >= 0) return;
+    s.push(key); memRead = s;
+    try { localStorage.setItem('fgw.lore.read', JSON.stringify(s)); } catch (e) { /* storage blocked: keep it for this visit */ }
+  }
+  // a book opens when every chapter of the book before it has been read
+  function bookOpen(bi) {
+    if (bi === 0) return true;
+    var prev = books[bi - 1], s = readSet();
+    return prev.chapters.every(function (c) { return s.indexOf(prev.no + '-' + c.n) >= 0; });
+  }
+  function firstUnread() {
+    var s = readSet(), bi = 0;
+    for (var i = 0; i < books.length; i++) { if (!bookOpen(i)) break; bi = i; }
+    var ch = books[bi].chapters.find(function (c) { return s.indexOf(books[bi].no + '-' + c.n) < 0; });
+    return [bi, ch ? ch.n : 1];
+  }
   var b = 0, n = 1;
   // links: #1-3 is book 1, chapter 3; #2-1 is book 2, chapter 1; #3 alone is book 1, chapter 3
   function fromHash() {
@@ -80,11 +100,14 @@
     var book = 1, chap = 1;
     if (m && m[2]) { book = +m[1]; chap = +m[2]; } else if (m) { chap = +m[1]; }
     var bi = Math.max(0, Math.min(books.length - 1, book - 1));
+    if (!bookOpen(bi)) return firstUnread();
     var ci = Math.max(1, Math.min(books[bi].chapters.length, chap));
     return [bi, ci];
   }
   function show(bi, k, push) {
+    if (!bookOpen(bi)) { var fu = firstUnread(); bi = fu[0]; k = fu[1]; }
     b = bi; n = k; var book = books[bi], c = book.chapters[k - 1];
+    markRead(bi, k);
     document.getElementById('loreBook').textContent = 'Book ' + book.no + ': ' + book.title;
     document.getElementById('loreTitle').textContent = 'Chapter ' + c.n + ': ' + c.title;
     document.title = 'Lore: Book ' + book.no + ', Chapter ' + c.n + ' \u00b7 ' + c.title;
@@ -92,11 +115,14 @@
     c.paragraphs.forEach(function (t) { var p = document.createElement('p'); p.textContent = t; card.appendChild(p); });
     if (c.audio) { audio.src = c.audio; audio.hidden = false; fab.hidden = false; } else { audio.removeAttribute('src'); audio.hidden = true; fab.hidden = true; }
     stopReading(); weights = paragraphWeights(c.paragraphs);
-    prev.disabled = k === 1 && bi === 0; next.disabled = k === book.chapters.length && bi === books.length - 1;
-    next.textContent = (k === book.chapters.length && bi === books.length - 1) ? 'The end' : (k === book.chapters.length ? 'Book ' + books[bi + 1].no + ' \u2192' : 'Next \u2192');
+    prev.disabled = k === 1 && bi === 0;
+    var last = k === book.chapters.length, nextOpen = bi < books.length - 1 && bookOpen(bi + 1);
+    next.textContent = last && !nextOpen ? 'The end' : (last ? 'Book ' + books[bi + 1].no + ' \u2192' : 'Next \u2192');
+    next.disabled = last && !nextOpen;
     Array.prototype.forEach.call(nav.children, function (x, i) { x.setAttribute('aria-current', i === k - 1 ? 'true' : 'false'); });
-    Array.prototype.forEach.call(bookBar.children, function (x, i) { x.setAttribute('aria-current', i === bi ? 'true' : 'false'); });
-    document.getElementById('loreProgress').textContent = 'Book ' + book.no + ' \u00b7 chapter ' + k + ' of ' + book.chapters.length;
+    buildBookBar();
+    Array.prototype.forEach.call(bookBar.children, function (x) { x.setAttribute('aria-current', +x.getAttribute('data-bi') === bi ? 'true' : 'false'); });
+    document.getElementById('loreProgress').textContent = 'Book ' + book.no + ' \u00b7 chapter ' + k + ' of ' + book.chapters.length + (book.version ? ' \u00b7 version ' + book.version : '');
     if (push) history.replaceState(null, '', '#' + book.no + '-' + k);
     window.scrollTo(0, 0);
   }
@@ -108,11 +134,16 @@
       nav.appendChild(x);
     });
   }
-  books.forEach(function (book, bi) {
-    var x = document.createElement('button'); x.type = 'button'; x.textContent = 'Book ' + book.no + ': ' + book.title;
-    x.addEventListener('click', function () { buildNav(bi); show(bi, 1, true); });
-    bookBar.appendChild(x);
-  });
+  function buildBookBar() {
+    bookBar.textContent = '';
+    books.forEach(function (book, bi) {
+      if (!bookOpen(bi)) return;    // a book only shows once the one before it is read
+      var x = document.createElement('button'); x.type = 'button'; x.textContent = 'Book ' + book.no + ': ' + book.title; x.setAttribute('data-bi', bi);
+      x.addEventListener('click', function () { show(bi, 1, true); });
+      bookBar.appendChild(x);
+    });
+  }
+  buildBookBar();
   buildNav(0);
   prev.addEventListener('click', function () {
     if (n > 1) show(b, n - 1, true);
@@ -120,7 +151,7 @@
   });
   next.addEventListener('click', function () {
     if (n < books[b].chapters.length) show(b, n + 1, true);
-    else if (b < books.length - 1) show(b + 1, 1, true);
+    else if (b < books.length - 1 && bookOpen(b + 1)) show(b + 1, 1, true);
   });
   window.addEventListener('hashchange', function () { var h = fromHash(); show(h[0], h[1], false); });
   var start = fromHash(); show(start[0], start[1], false);
