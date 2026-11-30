@@ -1,0 +1,45 @@
+{
+ "id": "log",
+ "name": "Log",
+ "kind": "item",
+ "footprint": 10,
+ "description": "A cut log. Carried in a stack, or put in the mill.",
+ "parts": [
+  {
+   "s": "box",
+   "p": [
+    1,
+    4,
+    0,
+    9,
+    6,
+    3
+   ],
+   "c": "#8a5a2e",
+   "t": "body"
+  },
+  {
+   "s": "box",
+   "p": [
+    8,
+    4,
+    0,
+    9,
+    6,
+    3
+   ],
+   "c": "#7a4b2a",
+   "t": "body"
+  }
+ ],
+ "anims": {
+  "idle": {
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "text": "Lies still.",
+   "o": {}
+  }
+ },
+ "speed": {}
+}
