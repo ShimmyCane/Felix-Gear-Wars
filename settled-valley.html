@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Settled Valley (prototype)</title>
+<style>
+  :root { --paper: #f4ead6; --ink: #4a3a2a; --edge: #b99a6b; --card: #fffaf0; --pick: #f3d98a; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --paper: #2a2620; --ink: #f1e6d0; --edge: #7a6a4c; --card: #3a3328; --pick: #6b5a2c; }
+  }
+  :root[data-theme="dark"] { --paper: #2a2620; --ink: #f1e6d0; --edge: #7a6a4c; --card: #3a3328; --pick: #6b5a2c; }
+  html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; overflow: hidden; }
+  canvas { display: block; touch-action: none; }
+  #top { position: fixed; top: 10px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 16px; pointer-events: none; }
+  #fps { opacity: 0.6; font-size: 13px; }
+  #tray { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; background: var(--card); border-top: 2px solid var(--edge); }
+  button { font: inherit; font-size: 16px; padding: 10px 14px; min-height: 44px; min-width: 44px; border-radius: 12px; border: 2px solid var(--edge); background: var(--card); color: var(--ink); }
+  button[aria-pressed="true"] { background: var(--pick); }
+  #hint { font-size: 14px; opacity: 0.8; width: 100%; text-align: center; }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="top"><span id="status">Wood 10 · Stone 6</span><span id="fps"></span></div>
+<div id="tray">
+  <button type="button" data-type="house" aria-pressed="true">House</button>
+  <button type="button" data-type="mill" aria-pressed="false">Mill</button>
+  <button type="button" data-type="barn" aria-pressed="false">Barn</button>
+  <button type="button" data-turn="-1" aria-label="Turn left">⟲ Turn</button>
+  <button type="button" data-turn="1" aria-label="Turn right">Turn ⟳</button>
+  <div id="hint">Tap a square to put a building there. Builders bring the wood and stone, and it grows.</div>
+</div>
+<script src="js/town.js"></script>
+</body>
+</html>

@@ -677,6 +677,8 @@
   // a level opens when the level before it (in book order) has at least one star
   // A book shows up only after the one before it is complete: book 2 after book 1's last level, book 3 after book 2's.
   // Preview (a testing switch in the settings) opens them all.
+  // Campaign 4 (the Settled Valley, its own page) opens after campaign 3's last level. Preview opens it too.
+  function campaign4Unlocked() { return !!(+S.preview) || (P.stars['b3c' + F.B3_CHAPTERS.length + 'l' + F.B3_LV] || 0) > 0; }
   function bookUnlocked(n) {
     if (+S.preview || n <= 1) return true;
     if (n === 2) return (P.stars['c' + F.CHAPTERS.length + 'l3'] || 0) > 0;
@@ -850,6 +852,7 @@
     for (var hj = mark3; hj < box.children.length; hj++) box.children[hj].hidden = PAGE !== 'campaign3' ? !bookUnlocked(3) : false;
     $('jump2').hidden = !bookUnlocked(2); $('btnBook2').hidden = !bookUnlocked(2);
     $('jump3').hidden = !bookUnlocked(3); $('btnBook3').hidden = !bookUnlocked(3);
+    ['jumpCamp4', 'btnCamp4'].forEach(function (id) { var el = $(id); if (el) el.hidden = !campaign4Unlocked(); });
     if (PAGE === 'campaign3') { ['jump1', 'jump2', 'jump3', 'btnBook2', 'btnBook3', 'btnMap', 'btnFree', 'mapFree'].forEach(function (id) { var el = $(id); if (el) el.hidden = true; }); }
     $('freeBest').textContent = P.freeBest ? 'best: wave ' + P.freeBest : '';
     show('map'); if (window.AppNotes) AppNotes.setContext({ item: 'map', label: 'Campaign map' });
@@ -977,6 +980,8 @@
     function openBook(n) { if (!bookUnlocked(n)) return; $('drawer').hidden = true; leaveLevel(); showMap(); var el = $('book' + n + 'Head'); if (el && el.scrollIntoView) el.scrollIntoView(); }
     $('btnBook2').addEventListener('click', function () { openBook(2); });
     $('btnBook3').addEventListener('click', goCampaign3);
+    if ($('btnCamp4')) $('btnCamp4').addEventListener('click', function () { if (campaign4Unlocked()) location.href = 'campaign4.html'; });
+    if ($('jumpCamp4')) $('jumpCamp4').addEventListener('click', function (e) { if (!campaign4Unlocked()) { e.preventDefault(); return; } });
     // the coin cheat is about the price of one new gear (book 1) or building (books 2 and 3), at least 25
     function cheatAmount() {
       if (!sim || screen !== 'play') return 25;

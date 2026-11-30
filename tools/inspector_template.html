@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Asset inspector</title>
+<style>
+  :root { --paper: #f4ead6; --ink: #3f3224; --edge: #b99a6b; --card: #fffaf0; --pick: #f3d98a; --muted: #7a6a54; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --paper: #26221c; --ink: #f1e6d0; --edge: #7a6a4c; --card: #342f26; --pick: #6b5a2c; --muted: #b9a98a; }
+  }
+  :root[data-theme="dark"] { --paper: #26221c; --ink: #f1e6d0; --edge: #7a6a4c; --card: #342f26; --pick: #6b5a2c; --muted: #b9a98a; }
+  html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; overflow: hidden; }
+  header { position: fixed; top: 0; left: 0; right: 0; height: 50px; box-sizing: border-box; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 6px 10px; background: var(--card); border-bottom: 2px solid var(--edge); z-index: 2; }
+  header h1 { font-size: 17px; margin: 0 8px 0 0; white-space: nowrap; }
+  canvas { display: block; touch-action: none; position: fixed; top: 0; left: 0; }
+  #caption { position: fixed; top: 58px; left: 50%; transform: translateX(-50%); max-width: 92vw; padding: 6px 12px; border-radius: 10px; background: var(--card); border: 2px solid var(--edge); font-size: 16px; z-index: 1; }
+  #caption:empty { display: none; }
+  #panel { position: fixed; left: 0; right: 0; bottom: 0; height: 40vh; min-height: 240px; overflow: auto; padding: 8px 10px calc(10px + env(safe-area-inset-bottom)); background: var(--card); border-top: 2px solid var(--edge); box-sizing: border-box; }
+  button, select { font: inherit; font-size: 15px; padding: 8px 11px; min-height: 40px; min-width: 40px; border-radius: 10px; border: 2px solid var(--edge); background: var(--card); color: var(--ink); }
+  button[aria-pressed="true"] { background: var(--pick); }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 6px 0; }
+  .muted { color: var(--muted); font-size: 13px; }
+  #info p { margin: 4px 0; font-size: 14px; }
+  table { border-collapse: collapse; font-size: 13px; width: 100%; }
+  th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--edge); vertical-align: top; }
+  #pad { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--edge); background: var(--paper); position: relative; touch-action: none; }
+  #knob { width: 46px; height: 46px; border-radius: 50%; background: var(--pick); border: 2px solid var(--edge); position: absolute; left: 35px; top: 35px; }
+  #index { position: fixed; top: 50px; left: 0; bottom: 0; width: min(380px, 94vw); overflow: auto; background: var(--card); border-right: 2px solid var(--edge); z-index: 3; padding: 8px 10px; box-sizing: border-box; }
+  #index .ihead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  #index h3 { font-size: 14px; margin: 12px 0 4px; color: var(--muted); }
+  .item { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; margin: 4px 0; padding: 6px; }
+  .item canvas { width: 56px; height: 56px; flex: 0 0 56px; border: 1px solid var(--edge); border-radius: 8px; background: var(--paper); }
+  .item small { display: block; color: var(--muted); font-size: 12px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Asset inspector</h1>
+  <button type="button" id="openIndex" aria-controls="index">All assets</button>
+  <button type="button" id="prevA" aria-label="Previous asset">◀</button>
+  <button type="button" id="nextA" aria-label="Next asset">▶</button>
+  <label class="muted">Asset <select id="pick" aria-label="Asset"></select></label>
+  <label class="muted">Quality <select id="size" aria-label="Quality"><option value="10">Low (10 voxels)</option><option value="20">High (20 voxels)</option></select></label>
+  <label class="muted">Test world <select id="world" aria-label="Test world"></select></label>
+  <label class="muted">Focus <select id="focus" aria-label="Sharp area, in cells"><option value="0">Off (all sharp)</option><option value="5">5 × 5 cells</option><option value="7" selected>7 × 7 cells</option><option value="9">9 × 9 cells</option></select></label>
+  <span class="muted" id="fps"></span>
+</header>
+<aside id="index" hidden><div class="ihead"><strong>All assets</strong><button type="button" id="closeIndex" aria-label="Close">✖</button></div><div id="indexList"></div></aside>
+<canvas id="view"></canvas>
+<div id="caption"></div>
+<section id="panel">
+  <div id="stageUI">
+    <div class="row">
+      <button type="button" id="spin" aria-pressed="false">Spin the world</button>
+      <button type="button" id="turnL" aria-label="Turn the world left">⟲ 90°</button>
+      <button type="button" id="turnR" aria-label="Turn the world right">90° ⟳</button>
+      <button type="button" id="aL" aria-label="Turn the asset left">Asset ⟲</button>
+      <button type="button" id="aR" aria-label="Turn the asset right">Asset ⟳</button>
+      <button type="button" id="carry" aria-pressed="false">Carrying</button>
+      <button type="button" id="pause" aria-pressed="false">Pause</button>
+      <label class="muted">Speed <input id="speed" type="range" min="0.25" max="2" step="0.05" value="1"></label>
+    </div>
+    <div class="row" id="acts"></div>
+    <div class="row">
+      <div id="pad" hidden><div id="knob"></div></div>
+      <span class="muted" id="padHint" hidden>Drag the joystick to walk. It works from wherever the world has turned to.</span>
+    </div>
+  </div>
+  <div id="worldUI" hidden>
+    <div class="row">
+      <button type="button" id="spin2" aria-pressed="false">Spin the world</button>
+      <button type="button" id="replay">Play again</button>
+      <button type="button" id="pause2" aria-pressed="false">Pause</button>
+      <label class="muted">Speed <input id="speed2" type="range" min="0.25" max="2" step="0.05" value="1"></label>
+    </div>
+    <div class="row muted" id="counts"></div>
+  </div>
+  <div id="info"></div>
+  <table id="anims"></table>
+</section>
+<!--__INDEX_SCRIPT__-->
+<script>
+(function () {
+  'use strict';
+  const DATA = __DATA__;
+  const LAZY = !!DATA.lazy;                      // the viewer page loads each asset when it is called
+  const NAMES = DATA.names || {};
+  const WOODY_IDS = DATA.woody || [];
+  const SPECS = DATA.assets, ORDER = DATA.order, WORLDS = DATA.worlds;
+
+  // ---- Geometry. Each asset has its own footprint (voxels across one cell), drawn at up to LOD
+  // voxels across; a larger footprint is grouped into blocks, so every size draws at a steady cost.
+  const LOD = 24;
+  const TILE_HALF_W = 32, TILE_HALF_H = 16;   // a cell on screen: half its width and height (units)
+  const ANGLE_STEP = 5;
+  const SPIN_RATE = 90;
+  const CACHE_MAX = 240;
+  let SQ = 1;                        // sprite pixels per unit, set from the zoom so sprites stay sharp
+  const geoCache = {};
+  const animCache = {};
+
+  const cv = document.getElementById('view');
+  const ctx = cv.getContext('2d');
+  let DPR = 1, Z = 1, TX = 0, TY = 0;
+
+  function hex(c) { return parseInt(c.slice(1), 16); }
+  function shade(c, f) {
+    const r = Math.min(255, ((c >> 16) & 255) * f) | 0, g = Math.min(255, ((c >> 8) & 255) * f) | 0, b = Math.min(255, (c & 255) * f) | 0;
+    return 'rgb(' + r + ',' + g + ',' + b + ')';
+  }
+  function lighten(c) {
+    const r = Math.min(255, ((c >> 16) & 255) * 0.5 + 128) | 0, g = Math.min(255, ((c >> 8) & 255) * 0.5 + 128) | 0, b = Math.min(255, (c & 255) * 0.5 + 128) | 0;
+    return (r << 16) | (g << 8) | b;
+  }
+  function rad(deg) { return deg * Math.PI / 180; }
+  function wrap180(a) { return ((a + 180) % 360 + 360) % 360 - 180; }
+  function headingTo(dx, dy) { return Math.atan2(dx, -dy) * 180 / Math.PI; }
+
+  // ---- Voxels from parts, with animation offsets (no rotation here) ----
+  const baseCache = {};
+  function voxelizeParts(spec, F) {
+    const map = new Map();
+    for (const p of spec.parts) {
+      const c = hex(p.c);
+      if (p.s === 'box') {
+        const q = p.p;
+        for (let z = q[2]; z < q[5]; z++) for (let y = q[1]; y < q[4]; y++) for (let x = q[0]; x < q[3]; x++)
+          map.set(x + ',' + y + ',' + z, { x: x, y: y, z: z, c: c, t: p.t });
+      } else {
+        const q = p.p, cx = q[0], cy = q[1], cz = q[2], rx = q[3], ry = q[4], rz = q[5];
+        for (let z = Math.max(0, Math.floor(cz - rz)); z <= Math.min(F - 1, cz + rz); z++)
+          for (let y = Math.max(0, Math.floor(cy - ry)); y <= Math.min(F - 1, cy + ry); y++)
+            for (let x = Math.max(0, Math.floor(cx - rx)); x <= Math.min(F - 1, cx + rx); x++) {
+              const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry, dz = (z + 0.5 - cz) / rz;
+              if (dx * dx + dy * dy + dz * dz <= 1) map.set(x + ',' + y + ',' + z, { x: x, y: y, z: z, c: c, t: p.t });
+            }
+      }
+    }
+    return Array.from(map.values());
+  }
+  // Group voxels into the drawn grid G (k = G / F). Later voxels in a block win.
+  function bucket(list, k) {
+    if (k === 1) return list;
+    const map = new Map();
+    for (const v of list) {
+      const x = Math.floor(v.x * k), y = Math.floor(v.y * k), z = Math.floor(v.z * k);
+      map.set(x + ',' + y + ',' + z, { x: x, y: y, z: z, c: v.c, t: v.t });
+    }
+    return Array.from(map.values());
+  }
+  function geo(id) {
+    if (geoCache[id]) return geoCache[id];
+    const spec = SPECS[id], F = spec.footprint || 10, G = Math.min(F, LOD), k = G / F;
+    let base;
+    if (F === 10 && spec.voxels) base = spec.voxels.map(function (v) { return { x: v[0], y: v[1], z: v[2], c: hex(v[3]), t: v[4] }; });
+    else base = bucket(voxelizeParts(spec, F), k);
+    let maxZ = 0;
+    for (const v of base) if (v.z + 1 > maxZ) maxZ = v.z + 1;
+    const HW = 32 / G, HH = 16 / G, VS = 32 / G;
+    const OY = maxZ * VS + 6, CW = 72, CH = OY + 22;
+    return (geoCache[id] = { F: F, G: G, k: k, HW: HW, HH: HH, VS: VS, OY: OY, CW: CW, CH: CH,
+      CAX: CW / 2, CAY: OY, base: base });
+  }
+  // Animation offsets at the drawn size (a move of one voxel at F becomes k voxels at G).
+  function animG(id, name) {
+    const key = id + '|' + name;
+    if (animCache[key]) return animCache[key];
+    const g = geo(id), A = animOf(id, name), out = {};
+    for (const tag of Object.keys(A.o)) {
+      out[tag] = A.o[tag].map(function (o) { return o.map(function (d) { return Math.round(d * g.k); }); });
+    }
+    return (animCache[key] = out);
+  }
+  function animOf(id, name) { const a = SPECS[id].anims; return a[name] || a.idle; }
+  function frameVox(id, name, frame) {
+    const g = geo(id), offs = animG(id, name), out = [];
+    for (const v of g.base) {
+      let dx = 0, dy = 0, dz = 0;
+      const o = offs[v.t];
+      if (o) { const k = o[Math.min(frame, o.length - 1)]; dx = k[0]; dy = k[1]; dz = k[2]; }
+      const x = v.x + dx, y = v.y + dy, z = v.z + dz;
+      if (x < 0 || y < 0 || z < 0 || x >= g.G || y >= g.G || z >= g.G) continue;
+      out.push({ x: x, y: y, z: z, c: v.c });
+    }
+    return out;
+  }
+
+  // ---- Sprite baking at any angle. Only the faces that show (not hidden by a neighbour) are drawn.
+  const sprites = new Map();
+  function bake(id, name, frame, phi, flash) {
+    const g = geo(id), G = g.G, HW = g.HW, HH = g.HH, VS = g.VS, OY = g.OY, CAX = g.CAX;
+    const c = document.createElement('canvas');
+    c.width = Math.ceil(g.CW * SQ); c.height = Math.ceil(g.CH * SQ);
+    const k = c.getContext('2d');
+    k.setTransform(SQ, 0, 0, SQ, 0, 0);
+    const cs = Math.cos(rad(phi)), sn = Math.sin(rad(phi)), mid = G / 2;
+    const vox = frameVox(id, name, frame);
+    const has = new Set(vox.map(function (v) { return v.x + G * (v.y + G * v.z); }));
+    const at = function (x, y, z) { return has.has(x + G * (y + G * z)); };
+    const faces = [];
+    for (const v of vox) {
+      const col = flash ? lighten(v.c) : v.c;
+      const px = v.x + 0.5 - mid, py = v.y + 0.5 - mid;
+      const depth = (px * cs - py * sn) + (px * sn + py * cs);
+      const P = function (i, j, kk) {
+        const qx = v.x + i - mid, qy = v.y + j - mid, z = v.z + kk;
+        const rx = qx * cs - qy * sn, ry = qx * sn + qy * cs;
+        return [CAX + (rx - ry) * HW, OY + (rx + ry) * HH - z * VS];
+      };
+      const sides = [
+        { n: [1, 0], hidden: at(v.x + 1, v.y, v.z), quad: [P(1, 0, 0), P(1, 1, 0), P(1, 1, 1), P(1, 0, 1)] },
+        { n: [-1, 0], hidden: at(v.x - 1, v.y, v.z), quad: [P(0, 0, 0), P(0, 1, 0), P(0, 1, 1), P(0, 0, 1)] },
+        { n: [0, 1], hidden: at(v.x, v.y + 1, v.z), quad: [P(0, 1, 0), P(1, 1, 0), P(1, 1, 1), P(0, 1, 1)] },
+        { n: [0, -1], hidden: at(v.x, v.y - 1, v.z), quad: [P(0, 0, 0), P(1, 0, 0), P(1, 0, 1), P(0, 0, 1)] }
+      ];
+      for (const s of sides) {
+        if (s.hidden) continue;                          // covered by a neighbour
+        const nx = s.n[0] * cs - s.n[1] * sn, ny = s.n[0] * sn + s.n[1] * cs;
+        if (nx + ny <= 0) continue;                      // turned away from the viewer
+        faces.push({ d: depth, z: v.z, o: 0, pts: s.quad, col: shade(col, (nx - ny) < 0 ? 0.86 : 0.66) });
+      }
+      if (!at(v.x, v.y, v.z + 1)) faces.push({ d: depth, z: v.z, o: 1, pts: [P(0, 0, 1), P(1, 0, 1), P(1, 1, 1), P(0, 1, 1)], col: shade(col, 1.12) });
+    }
+    faces.sort(function (a, b) { return (a.d - b.d) || (a.z - b.z) || (a.o - b.o); });
+    // Faces are drawn in depth order; neighbours of the same colour share one path (fewer canvas calls).
+    // The thin outline is only drawn at small sizes, where it hides the seams.
+    const outline = G <= 16;
+    let run = null;
+    const flush = function () {
+      if (!run) return;
+      k.fillStyle = run.col; k.fill(run.path);
+      if (outline) { k.strokeStyle = run.col; k.lineWidth = 0.35; k.stroke(run.path); }
+      run = null;
+    };
+    for (const f of faces) {
+      if (!run || run.col !== f.col) { flush(); run = { col: f.col, path: new Path2D() }; }
+      const path = run.path;
+      path.moveTo(f.pts[0][0], f.pts[0][1]);
+      for (let i = 1; i < f.pts.length; i++) path.lineTo(f.pts[i][0], f.pts[i][1]);
+      path.closePath();
+    }
+    flush();
+    return c;
+  }
+  function spriteFor(id, name, frame, phi, flash) {
+    // Larger drawings are baked in bigger steps of turn, so a spin costs the same at any size.
+    const step = geo(id).G > 16 ? 3 * ANGLE_STEP : ANGLE_STEP;
+    const q = ((Math.round(phi / step) * step) % 360 + 360) % 360;
+    const key = id + '|' + name + '|' + frame + '|' + q + '|' + (flash ? 1 : 0) + '|' + SQ;
+    let c = sprites.get(key);
+    if (c) { sprites.delete(key); sprites.set(key, c); return c; }
+    c = bake(id, name, frame, q, flash);
+    sprites.set(key, c);
+    if (sprites.size > CACHE_MAX) sprites.delete(sprites.keys().next().value);
+    return c;
+  }
+
+  // ---- The world, turned around its middle ----
+  function turnPt(x, y, N, theta) {
+    const cx = N / 2, cy = N / 2, c = Math.cos(rad(theta)), s = Math.sin(rad(theta));
+    const dx = x - cx, dy = y - cy;
+    return [dx * c - dy * s, dx * s + dy * c];
+  }
+  function toScreen(rx, ry) { return [(rx - ry) * TILE_HALF_W, (rx + ry) * TILE_HALF_H]; }
+
+  let scene = null;
+  let padV = { x: 0, y: 0 }, padOn = false;
+  let currentWorld = null;
+
+  function makeEnt(id, x, y) {
+    return { id: id, x: x, y: y, H: 0, Ht: 0, anim: 'idle', at: 0, loop: true, done: false,
+      hold: false, autoIdle: false, goal: null, speed: 1.8, carry: false, attach: null, lift: 0,
+      flash: 0, hidden: false, life: 0, vx: 0, vy: 0, stored: false, stickOn: false };
+  }
+  function add(id, x, y) { const e = makeEnt(id, x, y); scene.ents.push(e); return e; }
+  function setAnim(e, name) {
+    const A = SPECS[e.id].anims[name];
+    if (!A) return false;
+    e.anim = name; e.at = 0; e.loop = A.loop; e.done = false; e.autoIdle = false; e.hold = false;
+    return true;
+  }
+  function frameIndex(e) {
+    const A = animOf(e.id, e.anim), i = Math.floor(e.at * A.fps);
+    return A.loop ? i % A.frames : Math.min(A.frames - 1, i);
+  }
+
+  // Tasks are generators that yield {wait: s} or {cond: fn}.
+  let tasks = [];
+  function run(gen) { tasks.push({ gen: gen, until: 0, cond: null }); }
+  function runTasks() {
+    const next = [];
+    for (const t of tasks) {
+      if (t.until && scene.time < t.until) { next.push(t); continue; }
+      if (t.cond && !t.cond()) { next.push(t); continue; }
+      t.until = 0; t.cond = null;
+      const r = t.gen.next();
+      if (r.done) continue;
+      const v = r.value || {};
+      if (v.wait) t.until = scene.time + v.wait;
+      if (v.cond) t.cond = v.cond;
+      next.push(t);
+    }
+    tasks = next;
+  }
+  function* wait(s) { yield { wait: s }; }
+  function* walkTo(e, x, y, carry) {
+    e.goal = { x: x, y: y }; e.carry = !!carry;
+    e.speed = (SPECS[e.id].speed && SPECS[e.id].speed.walk) || 1.8;
+    setAnim(e, carry ? 'carry' : 'walk');
+    yield { cond: function () { return !e.goal; } };
+    setAnim(e, 'idle');
+  }
+  function* act(e, name, secs) {
+    if (!setAnim(e, name)) { yield { wait: secs || 0.2 }; return; }
+    if (SPECS[e.id].anims[name].loop) { yield { wait: secs || 1 }; setAnim(e, 'idle'); }
+    else { yield { cond: function () { return e.done; } }; setAnim(e, 'idle'); }
+  }
+
+  function update(dt) {
+    const sdt = dt * (scene.scale || 1);
+    scene.time += sdt;
+    if (scene.turn) {
+      scene.turn.t += dt;
+      const u = Math.min(1, scene.turn.t);
+      const e = 0.5 - 0.5 * Math.cos(Math.PI * u);
+      scene.theta = scene.turn.from + (scene.turn.to - scene.turn.from) * e;
+      if (u >= 1) { scene.theta = scene.turn.to; scene.turn = null; }
+    } else if (scene.spin) {
+      scene.theta = (scene.theta + SPIN_RATE * sdt) % 360;
+    }
+    for (const e of scene.ents) {
+      const A = animOf(e.id, e.anim);
+      e.at += sdt;
+      if (!e.loop && !e.done && Math.floor(e.at * A.fps) >= A.frames) {
+        e.done = true;
+        if (e.autoIdle && !e.hold) { e.autoIdle = false; setAnim(e, 'idle'); }
+      }
+      const diff = wrap180(e.Ht - e.H);
+      e.H += diff * Math.min(1, dt * 7);
+      if (e.flash > 0) e.flash -= dt;
+      if (e.goal) {
+        const dx = e.goal.x - e.x, dy = e.goal.y - e.y, d = Math.hypot(dx, dy), step = e.speed * sdt;
+        if (d <= step) { e.x = e.goal.x; e.y = e.goal.y; e.goal = null; }
+        else { e.x += dx / d * step; e.y += dy / d * step; e.Ht = headingTo(dx, dy); }
+      }
+      if (e.life > 0) {
+        e.life -= sdt; e.x += e.vx * sdt; e.y += e.vy * sdt;
+        if (e.life <= 0) e.hidden = true;
+      }
+      if (e.attach) { e.x = e.attach.x; e.y = e.attach.y; }
+    }
+    if (scene.mode === 'stage' && scene.main) stepStick(scene.main, sdt);
+  }
+
+  function stepStick(e, sdt) {
+    const m = Math.hypot(padV.x, padV.y);
+    const moving = padOn && m > 0.15;
+    if (!moving) {
+      if (e.stickOn) { e.stickOn = false; if (['walk', 'run'].indexOf(e.anim) >= 0) setAnim(e, e.carry ? 'carry' : 'idle'); }
+      return;
+    }
+    const a = padV.x / 32, b = padV.y / 16;
+    const rx = (a + b) / 2, ry = (b - a) / 2;
+    const th = rad(scene.theta), c = Math.cos(th), s = Math.sin(th);
+    let wx = rx * c + ry * s, wy = -rx * s + ry * c;
+    const wl = Math.hypot(wx, wy) || 1; wx /= wl; wy /= wl;
+    const sp = SPECS[e.id].speed || {};
+    const running = m > 0.8;
+    const speed = running ? (sp.run || 3) : (sp.walk || 1.8);
+    e.x = Math.max(0.4, Math.min(scene.N - 0.4, e.x + wx * speed * sdt));
+    e.y = Math.max(0.4, Math.min(scene.N - 0.4, e.y + wy * speed * sdt));
+    e.Ht = headingTo(wx, wy);
+    e.stickOn = true;
+    const busy = !animOf(e.id, e.anim).loop && !e.done;
+    if (!busy) {
+      const want = e.carry ? 'carry' : (running ? 'run' : 'walk');
+      if (e.anim !== want) setAnim(e, want);
+    }
+  }
+
+  // ---- Focus: the centre of the world is sharp; beyond it things soften in steps. ----
+  const BLUR_SCALES = [0.5, 0.3, 0.18];           // level 1, 2, 3: each step is blurrier
+  const blurCache = new WeakMap();
+  function blurred(c, level) {
+    let byLevel = blurCache.get(c);
+    if (!byLevel) { byLevel = {}; blurCache.set(c, byLevel); }
+    if (byLevel[level]) return byLevel[level];
+    const sc = BLUR_SCALES[level - 1];
+    const small = document.createElement('canvas');
+    small.width = Math.max(1, Math.round(c.width * sc)); small.height = Math.max(1, Math.round(c.height * sc));
+    small.getContext('2d').drawImage(c, 0, 0, small.width, small.height);
+    const out = document.createElement('canvas');
+    out.width = c.width; out.height = c.height;
+    const o = out.getContext('2d');
+    o.imageSmoothingEnabled = true; o.imageSmoothingQuality = 'high';
+    o.drawImage(small, 0, 0, out.width, out.height);
+    return (byLevel[level] = out);
+  }
+  function focusWidth() { return parseFloat(document.getElementById('focus').value) || 0; }
+  // How far an item is from the sharp centre, in steps: 0 is sharp.
+  function blurLevelAt(x, y, N) {
+    const F = focusWidth();
+    if (!F) return 0;
+    const c = N / 2, d = Math.max(Math.abs(x - c), Math.abs(y - c));
+    const edge = F / 2;
+    if (d <= edge) return 0;
+    return Math.min(BLUR_SCALES.length, 1 + Math.floor((d - edge) / 1.5));
+  }
+
+  function drawAt(c, sx, sy, sc, alpha, g, level) {
+    if (level) c = blurred(c, level);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    if (sc && sc !== 1) { ctx.translate(sx, sy); ctx.scale(1, sc); ctx.translate(-sx, -sy); }
+    ctx.drawImage(c, sx - g.CAX, sy - g.CAY, g.CW, g.CH);
+    ctx.restore();
+  }
+  function drawEnt(e) {
+    if (e.hidden) return;
+    const g = geo(e.id);
+    const fr = frameIndex(e), flash = e.flash > 0;
+    const p = toScreen.apply(null, turnPt(e.x, e.y, scene.N, scene.theta));
+    const sx = p[0], sy = p[1] - e.lift;
+    let sc = 1;
+    if (SPECS[e.id].kind === 'building' && e.anim === 'idle') sc = 1 + 0.012 * Math.sin(scene.time * 2.1 + e.x * 3 + e.y);
+    drawAt(spriteFor(e.id, e.anim, fr, scene.theta + e.H, flash), sx, sy, sc, 1, g, blurLevelAt(e.x, e.y, scene.N));
+  }
+
+  // The meadow runs MARGIN cells past the world on every side, so the blur has ground to fade into.
+  const MARGIN = 5;
+  function drawGround() {
+    const N = scene.N, F = focusWidth(), paper = getComputedStyle(document.body).backgroundColor || '#f4ead6';
+    for (let j = -MARGIN; j < N + MARGIN; j++) for (let i = -MARGIN; i < N + MARGIN; i++) {
+      const pts = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(function (p) {
+        const r = turnPt(p[0], p[1], N, scene.theta);
+        return toScreen(r[0], r[1]);
+      });
+      ctx.beginPath(); pts.forEach(function (p, n) { if (n) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath();
+      const base = ((i + j) & 1) ? 0xa8d683 : 0x9ccb76;
+      const inside = i >= 0 && j >= 0 && i < N && j < N;
+      ctx.fillStyle = shade(base, 1); ctx.fill();
+      if (inside) { ctx.strokeStyle = shade(base, 0.97); ctx.lineWidth = 0.6; ctx.stroke(); }
+      if (F) {
+        const lvl = blurLevelAt(i + 0.5, j + 0.5, N);
+        if (lvl) { ctx.globalAlpha = Math.min(0.9, 0.22 * lvl + 0.1); ctx.fillStyle = paper; ctx.fill(); ctx.globalAlpha = 1; }
+      }
+    }
+  }
+
+  function draw() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = getComputedStyle(document.body).backgroundColor || '#f4ead6';
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.setTransform(DPR * Z, 0, 0, DPR * Z, DPR * TX, DPR * TY);
+    drawGround();
+    const N = scene.N;
+    const list = scene.ents.filter(function (e) { return !e.hidden; });
+    const depth = function (e) { const r = turnPt(e.x, e.y, N, scene.theta); return r[0] + r[1] + (e.attach ? 0.01 : 0); };
+    list.sort(function (a, b) { return depth(a) - depth(b); });
+    for (const e of list) drawEnt(e);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+  }
+
+  // The zoom fits the grid at every angle, and sprites are baked at the zoom on screen.
+  function layout() {
+    const w = window.innerWidth, h = window.innerHeight;
+    DPR = window.devicePixelRatio || 1;
+    cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR);
+    cv.style.width = w + 'px'; cv.style.height = h + 'px';
+    const N = scene ? scene.N : 3;
+    let mx = 0, my = 0;
+    for (let a = 0; a < 360; a += 5) {
+      for (const [x, y] of [[0, 0], [N, 0], [N, N], [0, N]]) {
+        const r = turnPt(x, y, N, a), s = toScreen(r[0], r[1]);
+        mx = Math.max(mx, Math.abs(s[0])); my = Math.max(my, Math.abs(s[1]));
+      }
+    }
+    mx += 12; my += 12;
+    const top = 50, bottom = h - Math.round(h * 0.4) - 4;
+    const availH = Math.max(120, bottom - top);
+    Z = Math.min((w * 0.92) / (2 * mx), (availH * 0.92) / (2 * my));
+    const q = Math.min(4, Math.max(1, Z * DPR));
+    if (Math.abs(q - SQ) > 0.01) { SQ = q; sprites.clear(); }
+    TX = w / 2;
+    TY = top + availH / 2 + (30 * Z);
+  }
+
+  // ---- One asset (stage) ----
+  // Low quality uses the 10-voxel assets; high quality uses the 20-voxel ones. A device that can
+  // draw more starts on high; the menu changes it at any time.
+  const powerful = (navigator.hardwareConcurrency || 4) >= 6 && (window.devicePixelRatio || 1) >= 2;
+  document.getElementById('size').value = powerful ? '20' : '10';
+  // The asset to use at the chosen quality (the low-quality file when no high one exists).
+  function sid(id) {
+    const size = document.getElementById('size').value;
+    return (size !== '10' && SPECS[id + '@' + size]) ? id + '@' + size : id;
+  }
+  function buildStage(id) {
+    id = sid(id);
+    tasks = []; currentWorld = null;
+    scene = { mode: 'stage', N: 3, ents: [], time: 0, scale: 1, paused: false, theta: 0, spin: !!(scene && scene.spin), turn: null };
+    const e = add(id, 1.5, 1.5);
+    scene.main = e;
+    e.speed = (SPECS[id].speed && SPECS[id].speed.walk) || 1.8;
+    setCaption('');
+    layout();
+    renderStageUI();
+    syncButtons();
+  }
+  function performAct(name) {
+    const e = scene.main;
+    if (!e || !SPECS[e.id].anims[name]) return;
+    setAnim(e, name);
+    if (SPECS[e.id].anims[name].loop) return;
+    e.autoIdle = name !== 'die';
+    e.hold = name === 'die';
+    if (name === 'hit') e.flash = 0.25;
+    if (name === 'shoot') spawnArrow(e);
+  }
+  function spawnArrow(e) {
+    if (!SPECS['arrow']) { loadAsset('arrow', function () { spawnArrow(e); }); return; }   // loads when first needed
+    const th = rad(e.H);
+    const dx = Math.sin(th), dy = -Math.cos(th);
+    const a = add('arrow', e.x + dx * 0.7, e.y + dy * 0.7);
+    a.H = a.Ht = e.H; a.life = 1.2; a.vx = dx * 5; a.vy = dy * 5;
+  }
+
+  // ---- Woodyard (the whole chain, with state) ----
+  function buildWoody() {
+    tasks = []; currentWorld = 'woodyard';
+    scene = { mode: 'woody', N: 9, ents: [], time: 0, scale: 1, paused: false, theta: 0, spin: !!(scene && scene.spin), turn: null, S: null };
+    const tree = add('tree', 2.5, 2.5), lj = add('lumberjack', 5.5, 6.5);
+    const mill = add('mill', 6.5, 2.5), store = add('storage', 1.5, 6.5), man = add('man', 4.5, 7.5);
+    scene.S = { logs: [], carried: 0, millIn: 0, planks: [], planksMade: 0, stored: 0, logsCut: 0,
+      millDone: false, done: false, tree: tree, lj: lj, mill: mill, store: store, man: man };
+    setCaption('');
+    layout();
+    updateCounts();
+    run(chain(scene.S));
+    syncButtons();
+  }
+  function* chain(S) {
+    const lj = S.lj, tree = S.tree, mill = S.mill, store = S.store, man = S.man;
+    yield* walkTo(lj, 3.5, 3.5, false);
+    for (let i = 0; i < 3; i++) {
+      yield* act(lj, 'chop', 1.6);
+      setAnim(tree, 'shake');
+      const lg = add('log', 3.0 + i * 0.3, 3.9);
+      S.logs.push(lg); S.logsCut++;
+      updateCounts();
+      yield* wait(0.3);
+    }
+    tree.hidden = true;
+    for (let k = 0; k < S.logs.length; k++) {
+      const lg = S.logs[k];
+      yield* walkTo(lj, lg.x - 0.4, lg.y, false);
+      yield* act(lj, 'stock', 0.9);
+      lg.attach = lj; lg.lift = 14 + k * 4; S.carried++;
+    }
+    yield* walkTo(lj, 5.6, 4.6, true);
+    yield* act(lj, 'stock', 0.9);
+    S.logs.forEach(function (lg, k) { lg.attach = null; lg.lift = 0; lg.x = 5.2 + (k % 2) * 0.4; lg.y = 4.2 + Math.floor(k / 2) * 0.3; });
+    S.millIn = S.logs.length;
+    updateCounts();
+    setAnim(mill, 'work');
+    while (S.millIn > 0) {
+      yield* wait(2.0);
+      const lg = S.logs.shift();
+      if (lg) lg.hidden = true;
+      S.millIn--;
+      for (let p = 0; p < 2; p++) S.planks.push(add('plank', 7.4 + p * 0.35, 4.2 + p * 0.1));
+      S.planksMade += 2;
+      updateCounts();
+    }
+    setAnim(mill, 'idle');
+    S.millDone = true;
+    while (!S.millDone || S.planks.some(function (p) { return !p.stored; })) {
+      const batch = S.planks.filter(function (p) { return !p.stored && !p.attach; }).slice(0, 2);
+      if (batch.length === 0) { yield* wait(0.4); continue; }
+      yield* walkTo(man, 7.0, 4.8, false);
+      batch.forEach(function (p, k) { p.attach = man; p.lift = 14 + k * 4; });
+      yield* act(man, 'stock', 0.9);
+      yield* walkTo(man, 2.4, 5.8, true);
+      yield* act(man, 'stock', 0.9);
+      batch.forEach(function (p) {
+        p.attach = null; p.lift = 0; p.stored = true;
+        p.x = store.x - 0.4 + (S.stored % 3) * 0.3; p.y = store.y - 0.2 + Math.floor(S.stored / 3) * 0.3;
+        S.stored++;
+      });
+      updateCounts();
+    }
+    S.done = true;
+    updateCounts();
+  }
+  function updateCounts() {
+    const el = document.getElementById('counts');
+    if (!el || !scene || !scene.S) return;
+    const S = scene.S;
+    el.textContent = 'Logs cut ' + S.logsCut + ' · logs at the mill ' + S.millIn + ' · planks made ' + S.planksMade +
+      ' · planks stored ' + S.stored + (S.done ? ' · done' : '');
+  }
+
+  // ---- Test worlds: scripted tracks ----
+  function setCaption(text) { document.getElementById('caption').textContent = text || ''; }
+  const DO = {
+    walk: function* (a) { yield* walkTo(scene.names[a.who], a.x, a.y, a.carry); },
+    run: function* (a) {
+      const e = scene.names[a.who];
+      e.goal = { x: a.x, y: a.y }; e.carry = false;
+      e.speed = (SPECS[e.id].speed && SPECS[e.id].speed.run) || 3;
+      setAnim(e, a.anim || 'run');
+      yield { cond: function () { return !e.goal; } };
+      setAnim(e, 'idle');
+    },
+    act: function* (a) { yield* act(scene.names[a.who], a.anim, a.secs); },
+    wait: function* (a) { yield { wait: a.secs || 0.1 }; },
+    say: function* (a) { setCaption(a.text); yield { wait: a.secs || 2 }; setCaption(''); },
+    shoot: function* (a) {
+      const e = scene.names[a.who];
+      if (!setAnim(e, 'shoot')) { spawnArrow(e); yield { wait: 0.3 }; return; }
+      spawnArrow(e);
+      yield { cond: function () { return e.done; } };
+      setAnim(e, 'idle');
+    },
+    hit: function* (a) {
+      const e = scene.names[a.who];
+      e.flash = 0.25;
+      if (!setAnim(e, 'hit')) { yield { wait: 0.3 }; return; }
+      yield { cond: function () { return e.done; } };
+      setAnim(e, 'idle');
+    },
+    die: function* (a) {
+      const e = scene.names[a.who];
+      if (!setAnim(e, 'die')) { yield { wait: 0.3 }; return; }
+      e.hold = true;
+      yield { cond: function () { return e.done; } };
+    },
+    face: function* (a) { const e = scene.names[a.who]; e.Ht = headingTo(a.x - e.x, a.y - e.y); yield { wait: 0.3 }; },
+    hide: function* (a) { scene.names[a.who].hidden = true; yield { wait: 0 }; }
+  };
+  function* runTrack(list) {
+    for (const a of list) {
+      const fn = DO[a.do];
+      if (fn) yield* fn(a);
+    }
+  }
+  function buildWorld(wid) {
+    const w = WORLDS.find(function (x) { return x.id === wid; });
+    if (!w) return;
+    tasks = []; currentWorld = wid;
+    scene = { mode: 'world', N: w.grid, ents: [], time: 0, scale: 1, paused: false, theta: 0,
+      spin: !!(scene && scene.spin), turn: null, names: {}, restartAt: 0, world: w };
+    for (const st of w.start) {
+      const e = add(sid(st.id), st.x, st.y);
+      e.H = e.Ht = st.H || 0;
+      scene.names[st.as] = e;
+    }
+    for (const key of Object.keys(w.tracks)) run(runTrack(w.tracks[key]));
+    setCaption('');
+    layout();
+    document.getElementById('counts').textContent = w.name;
+    syncButtons();
+    renderWorldInfo(w);
+  }
+  function renderWorldInfo(w) {
+    const info = document.getElementById('info');
+    info.innerHTML = '';
+    const h = document.createElement('p');
+    h.innerHTML = '<strong>' + w.name + '</strong> · ' + w.description;
+    info.appendChild(h);
+    document.getElementById('anims').innerHTML = '';
+  }
+
+  // ---- Panels ----
+  function renderStageUI() {
+    const e = scene.main;
+    const id = e.id, spec = SPECS[id];
+    const acts = document.getElementById('acts');
+    acts.innerHTML = '';
+    Object.keys(spec.anims).forEach(function (name) {
+      if (name === 'walk' || name === 'run' || name === 'flee') return;
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = name;
+      b.addEventListener('click', function () { performAct(name); });
+      acts.appendChild(b);
+    });
+    const hasMove = !!spec.anims.walk && ['building', 'item', 'plant', 'projectile'].indexOf(spec.kind) < 0;
+    document.getElementById('pad').hidden = !hasMove;
+    document.getElementById('padHint').hidden = !hasMove;
+    document.getElementById('carry').hidden = !spec.anims.carry;
+    const info = document.getElementById('info');
+    info.innerHTML = '';
+    const h = document.createElement('p');
+    h.innerHTML = '<strong>' + spec.name + '</strong> · v' + spec.version + ' · ' + spec.voxel_count + ' voxels · ' + spec.kind + ' · ' + spec.description;
+    info.appendChild(h);
+    const tb = document.getElementById('anims');
+    tb.innerHTML = '<tr><th>Animation</th><th>Frames</th><th>Frames a second</th><th>Loops</th><th>What it looks like</th></tr>';
+    Object.keys(spec.anims).forEach(function (name) {
+      const a = spec.anims[name];
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + name + '</td><td>' + a.frames + '</td><td>' + a.fps + '</td><td>' + (a.loop ? 'yes' : 'no') + '</td><td>' + a.text + '</td>';
+      tb.appendChild(tr);
+    });
+    document.getElementById('carry').setAttribute('aria-pressed', 'false');
+  }
+  function syncButtons() {
+    const stage = scene.mode === 'stage';
+    document.getElementById('stageUI').hidden = !stage;
+    document.getElementById('worldUI').hidden = stage;
+    const on = !!scene.spin;
+    document.getElementById('spin').setAttribute('aria-pressed', on ? 'true' : 'false');
+    document.getElementById('spin2').setAttribute('aria-pressed', on ? 'true' : 'false');
+    document.getElementById('spin').textContent = on ? 'Stop spinning' : 'Spin the world';
+    document.getElementById('spin2').textContent = on ? 'Stop spinning' : 'Spin the world';
+    document.getElementById('pause').setAttribute('aria-pressed', scene.paused ? 'true' : 'false');
+    document.getElementById('pause2').setAttribute('aria-pressed', scene.paused ? 'true' : 'false');
+    document.getElementById('pause').textContent = scene.paused ? 'Play' : 'Pause';
+    document.getElementById('pause2').textContent = scene.paused ? 'Play' : 'Pause';
+  }
+
+  // ---- Wiring ----
+  const pick = document.getElementById('pick'), worldSel = document.getElementById('world');
+  const WORLD_INDEX = DATA.worldIndex || WORLDS.map(function (w) { return { id: w.id, name: w.name, group: w.group, asset: w.asset || w.start[0].id }; });
+  const CATEGORIES = DATA.categories || [{ id: 'all', name: 'All assets', ids: ORDER }];
+  const pending = {};
+
+  // Each asset is its own data file (data/<id>.js). It loads when it is called, with the assets its worlds need.
+  function loadAsset(id, done) {
+    if (!LAZY || !id || SPECS[id]) { done(); return; }
+    if (pending[id]) { pending[id].push(done); return; }
+    pending[id] = [done];
+    const sc = document.createElement('script');
+    sc.src = 'data/' + id + '.js';
+    sc.onerror = function () { const cbs = pending[id] || []; delete pending[id]; cbs.forEach(function (f) { f(); }); };
+    document.head.appendChild(sc);
+  }
+  function loadAssets(ids, done) {
+    let n = ids.length;
+    if (!n) { done(); return; }
+    ids.forEach(function (id) { loadAsset(id, function () { if (--n === 0) done(); }); });
+  }
+  // Called by each data file. Its partners load first, then whoever was waiting for it.
+  window.FGW_LOAD = function (pkg) {
+    Object.keys(pkg.assets).forEach(function (k) { if (pkg.assets[k]) SPECS[k] = pkg.assets[k]; });
+    (pkg.worlds || []).forEach(function (w) { if (!WORLDS.some(function (x) { return x.id === w.id; })) WORLDS.push(w); });
+    loadAssets(pkg.partners || [], function () {
+      const cbs = pending[pkg.id] || []; delete pending[pkg.id];
+      cbs.forEach(function (f) { f(); });
+    });
+  };
+
+  function nameOf(id) { return SPECS[id] ? SPECS[id].name : (NAMES[id] || id); }
+  function fillMenus() {
+    const cur = pick.value, curW = worldSel.value;
+    pick.innerHTML = ''; worldSel.innerHTML = '';
+    ORDER.forEach(function (id) {
+      const o = document.createElement('option'); o.value = id; o.textContent = nameOf(id);
+      pick.appendChild(o);
+    });
+    const none = document.createElement('option'); none.value = ''; none.textContent = '— choose a world —';
+    worldSel.appendChild(none);
+    const wo = document.createElement('option'); wo.value = 'woodyard'; wo.textContent = 'Woodyard (the whole chain)';
+    worldSel.appendChild(wo);
+    const groups = {};
+    WORLD_INDEX.forEach(function (w) {
+      if (!groups[w.group]) { groups[w.group] = document.createElement('optgroup'); groups[w.group].label = w.group; worldSel.appendChild(groups[w.group]); }
+      const o = document.createElement('option'); o.value = w.id; o.textContent = w.name;
+      groups[w.group].appendChild(o);
+    });
+    pick.value = cur || ORDER[0];
+    worldSel.value = curW || '';
+  }
+  fillMenus();
+
+  function showAsset(id) {
+    loadAsset(id, function () { worldSel.value = ''; pick.value = id; buildStage(id); syncIndex(); });
+  }
+  function showWorld(wid) {
+    if (wid === 'woodyard') {
+      loadAssets(WOODY_IDS, function () {
+        worldSel.value = wid; buildWoody(); syncButtons();
+        document.getElementById('info').innerHTML = '<p>The woodyard: a lumberjack chops a tree, carries the logs to a mill, the mill makes two planks from each log, and a worker carries the planks to the storage pile.</p>';
+        document.getElementById('anims').innerHTML = '';
+      });
+      return;
+    }
+    const w = WORLD_INDEX.find(function (x) { return x.id === wid; });
+    loadAsset(w ? w.asset : null, function () {
+      if (!WORLDS.some(function (x) { return x.id === wid; })) return;
+      worldSel.value = wid; buildWorld(wid); syncIndex();
+    });
+  }
+
+  pick.addEventListener('change', function () { showAsset(pick.value); });
+  document.getElementById('size').addEventListener('change', function () {
+    if (worldSel.value === 'woodyard') buildWoody();
+    else if (worldSel.value) buildWorld(worldSel.value);
+    else buildStage(pick.value);
+  });
+  worldSel.addEventListener('change', function () { if (worldSel.value) showWorld(worldSel.value); });
+
+  // Previous and next asset, and the arrow keys, for moving through them quickly.
+  function step(d) {
+    const i = ORDER.indexOf(pick.value);
+    showAsset(ORDER[(i + d + ORDER.length) % ORDER.length]);
+  }
+  document.getElementById('prevA').addEventListener('click', function () { step(-1); });
+  document.getElementById('nextA').addEventListener('click', function () { step(1); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.target && (ev.target.tagName === 'SELECT' || ev.target.tagName === 'INPUT')) return;
+    if (ev.key === 'ArrowLeft') step(-1);
+    if (ev.key === 'ArrowRight') step(1);
+  });
+
+  // The index: every asset by level, with its icon and description. Opening it loads the assets it shows.
+  const indexEl = document.getElementById('index'), indexList = document.getElementById('indexList');
+  function buildIndex() {
+    indexList.innerHTML = '';
+    CATEGORIES.forEach(function (cat) {
+      const h = document.createElement('h3'); h.textContent = cat.name + (cat.blurb ? ' · ' + cat.blurb : '');
+      indexList.appendChild(h);
+      cat.ids.forEach(function (id) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'item'; b.dataset.id = id;
+        const c = document.createElement('canvas'); c.width = 112; c.height = 112;
+        const txt = document.createElement('span');
+        txt.innerHTML = '<strong>' + nameOf(id) + '</strong><small class="desc"></small>';
+        b.appendChild(c); b.appendChild(txt);
+        b.addEventListener('click', function () { indexEl.hidden = true; showAsset(id); });
+        indexList.appendChild(b);
+      });
+    });
+    const all = [].concat.apply([], CATEGORIES.map(function (c) { return c.ids; }));
+    loadAssets(all, function () {
+      indexList.querySelectorAll('.item').forEach(function (b) {
+        const id = b.dataset.id;
+        if (!SPECS[id]) return;
+        b.querySelector('small').textContent = SPECS[id].description;
+        drawIcon(b.querySelector('canvas'), id);
+      });
+    });
+  }
+  // A small picture of the asset at 45 degrees: the same sprite the stage uses.
+  function drawIcon(c, id) {
+    const g = geo(id), k = c.getContext('2d');
+    const sprite = spriteFor(id, 'idle', 0, 45, false);
+    k.clearRect(0, 0, c.width, c.height);
+    const sc = Math.min(c.width / g.CW, c.height / g.CH);
+    const dw = g.CW * sc, dh = g.CH * sc;
+    k.drawImage(sprite, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
+  }
+  function syncIndex() {
+    if (!indexEl.hidden) {
+      indexList.querySelectorAll('.item').forEach(function (b) {
+        if (b.dataset.id === pick.value) b.scrollIntoView({ block: 'nearest' });
+      });
+    }
+  }
+  document.getElementById('openIndex').addEventListener('click', function () {
+    indexEl.hidden = !indexEl.hidden;
+    if (!indexEl.hidden && !indexList.childElementCount) buildIndex();
+  });
+  document.getElementById('closeIndex').addEventListener('click', function () { indexEl.hidden = true; });
+
+  function toggleSpin() { scene.spin = !scene.spin; syncButtons(); }
+  document.getElementById('spin').addEventListener('click', toggleSpin);
+  document.getElementById('spin2').addEventListener('click', toggleSpin);
+  function turnWorld(d) {
+    if (scene.turn) return;
+    scene.turn = { from: scene.theta, to: scene.theta + d * 90, t: 0 };
+  }
+  document.getElementById('turnL').addEventListener('click', function () { turnWorld(-1); });
+  document.getElementById('turnR').addEventListener('click', function () { turnWorld(1); });
+  document.getElementById('aL').addEventListener('click', function () { if (scene.main) scene.main.Ht -= 90; });
+  document.getElementById('aR').addEventListener('click', function () { if (scene.main) scene.main.Ht += 90; });
+  document.getElementById('carry').addEventListener('click', function () {
+    const e = scene.main; if (!e) return;
+    e.carry = !e.carry;
+    this.setAttribute('aria-pressed', e.carry ? 'true' : 'false');
+    if (e.anim === 'idle' || e.anim === 'carry') setAnim(e, e.carry ? 'carry' : 'idle');
+  });
+  function togglePause() { scene.paused = !scene.paused; syncButtons(); }
+  document.getElementById('pause').addEventListener('click', togglePause);
+  document.getElementById('pause2').addEventListener('click', togglePause);
+  document.getElementById('speed').addEventListener('input', function () { if (scene) scene.scale = parseFloat(this.value); });
+  document.getElementById('speed2').addEventListener('input', function () { if (scene) scene.scale = parseFloat(this.value); });
+  document.getElementById('replay').addEventListener('click', function () {
+    if (currentWorld === 'woodyard') buildWoody(); else if (currentWorld) buildWorld(currentWorld);
+  });
+
+  const pad = document.getElementById('pad'), knob = document.getElementById('knob');
+  function padMove(ev) {
+    const r = pad.getBoundingClientRect();
+    let sx = (ev.clientX - (r.left + r.width / 2)) / (r.width / 2), sy = (ev.clientY - (r.top + r.height / 2)) / (r.height / 2);
+    const m = Math.hypot(sx, sy);
+    if (m > 1) { sx /= m; sy /= m; }
+    padV = { x: sx * 32, y: sy * 16 };
+    knob.style.transform = 'translate(' + (sx * 36) + 'px,' + (sy * 36) + 'px)';
+  }
+  pad.addEventListener('pointerdown', function (ev) { padOn = true; pad.setPointerCapture(ev.pointerId); padMove(ev); });
+  pad.addEventListener('pointermove', function (ev) { if (padOn) padMove(ev); });
+  function padUp() { padOn = false; padV = { x: 0, y: 0 }; knob.style.transform = 'translate(0,0)'; }
+  pad.addEventListener('pointerup', padUp);
+  pad.addEventListener('pointercancel', padUp);
+
+  window.addEventListener('resize', layout);
+
+  // ---- Loop ----
+  let last = performance.now(), fps = 60;
+  function frame(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
+    last = now;
+    fps = fps * 0.9 + (1 / dt) * 0.1;
+    if (scene && !scene.paused) {
+      runTasks(); update(dt);
+      // A test world plays again a few seconds after its tracks finish.
+      if (scene.mode === 'world' && tasks.length === 0) {
+        if (!scene.restartAt) scene.restartAt = scene.time + 3;
+        if (scene.time >= scene.restartAt) buildWorld(currentWorld);
+      }
+    }
+    if (scene) draw();
+    document.getElementById('fps').textContent = Math.round(fps) + ' fps';
+    requestAnimationFrame(frame);
+  }
+
+  // Hooks for tests and captures.
+  window.INSPECT = {
+    stage: function (id) { showAsset(id); },
+    world: function (id) { showWorld(id); },
+    scene: function () { return scene; },
+    performAct: performAct,
+    update: function (dt) { runTasks(); update(dt); },
+    draw: draw,
+    turnTo: function (deg) { scene.theta = deg; },
+    spin: function (on) { scene.spin = !!on; syncButtons(); }
+  };
+
+  // Start-up. The viewer opens an asset or a world from the link: #asset=bunny&world=bunny-visit
+  const q = new URLSearchParams(location.hash.replace(/^#/, ''));
+  if (LAZY) {
+    loadAsset('arrow', function () {});          // every shooter needs the arrow
+    const start = q.get('asset') || ORDER[0];
+    showAsset(start);
+    if (q.get('world')) showWorld(q.get('world'));
+  } else {
+    buildStage(ORDER[0]);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

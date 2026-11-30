@@ -1,0 +1,34 @@
+# Campaign 4: todo log
+
+Status: open items from the last review (30 Nov 2026). Each item says where it is, what is inconsistent, and the suggested fix. Nothing here is fixed yet unless marked done. Keep the list up to date; move an item to "Done" with the commit when it is fixed.
+
+## Inconsistencies found in the review
+
+1. **Gallery pictures break the "no image files" rule.** `assets/gallery/*.png` are image files. The project rules (CLAUDE.md) say no image files. The live viewer draws its icons in the browser, so the PNGs are not needed. *Fix:* delete `assets/gallery/*.png` and make `make_inspector.py` skip the gallery (or keep it as text-only output). Decide with the author first.
+2. **The asset schematic still describes 200-voxel assets and a Size menu.** `assets/schematic.md` section 1 and the Variants line mention 200 voxels and "the inspector's Size menu". The 200 variants were removed; the menu is now Quality (Low 10, High 20). *Fix:* edit those lines.
+3. **The asset schematic and the rendering note describe the old cross-fade turn.** `assets/schematic.md` section 4 (and step 5 of section 3) say a turn is a one-second cross-fade between four facings. The page now spins continuously (90 degrees a second) and turns eased by 90 degrees. `research/campaign4-rendering.md` sections 4 and 9 say the same. *Fix:* rewrite both sections to match the page; mark the rendering note's four-facing plan as superseded.
+4. **The pipeline run order is not written down.** The asset tools must run in this order: `asset_starter.py` (stamps versions), `workwear.py`, `asset_scale.py`, `make_inspector.py`, `make_viewer.py`. The `asset_starter.py` docstring only mentions `make_inspector.py`. *Fix:* add a "Build order" section to `assets/schematic.md` and correct the docstring. Consider one `tools/build_assets.py` that runs all five.
+5. **"Level" means two things.** The game's levels (the gear game's chapters) and the asset levels on the Campaign 4 page (Level 1 The people, and so on) share the word. The campaign page calls asset kinds "levels". *Fix:* rename the asset groups (for example "groups" or "families") or make the page say "asset group" in the level headings. Decide with the author.
+6. **Work-clothes placeholder names may clash later.** Job ids (`miner`, `baker`, `builder` and so on) are plain words that a future character or building might also want. *Fix:* when the custom versions come, use a prefix (`job-miner`) or check the id list first.
+7. **Two versions of the Campaign 4 plan's questions are open.** The plan (section 9) and the book (section 11) have questions that have never been answered. *Fix:* start `convo/` for Campaign 4 (the rules say never compact; start a new version) and put the questions there.
+8. **The town prototype is not on the index page.** `settled-valley.html` is linked only from `campaign4.html`. *Decide:* link it from the Campaign 4 page only (as now) or also from the index.
+9. **PR #14 is not merged on GitHub, but `main` has been merged into the branch.** The user said "merge went done", which reads as merged; GitHub says open. *Fix:* confirm with the author which one is meant, and say which state is true before any "merged" claim (see the lessons file).
+10. **The quality default is a guess.** The viewer starts on High when the browser reports at least six cores and a retina screen. It has not been measured on an iPad. *Fix:* test on an iPad and set the rule from the result.
+11. **Frame rate on an iPad is unmeasured.** The viewer, the spin and the 20-voxel High quality have only been timed in headless Chromium. *Fix:* device test (the same open item as the gear game).
+12. **Campaign 4 docs still name Settlers II as the reference, with GameFAQs unread.** The round-two notes say GameFAQs is behind a bot challenge and was not read. *Fix:* leave a note in the notes, or read it with the author's help. (Open, not wrong.)
+13. **The Book 4 idea exists in two places.** `research/books-4-5.md` (the old "Supply Roads" idea) and `research/campaign4-book.md` (the choose-your-own-adventure book) both say "Book 4". *Fix:* decide whether the old idea is retired. The discussion is recorded in `research/book4-discussion.md`.
+14. **Some links in the research notes point to outside pages that may move.** The Settlers and Anno notes cite news and review pages by URL. *Fix:* keep them as sources; re-check if a link is needed for a decision.
+
+## Open design questions (not inconsistencies)
+
+- Length of the campaign and the number of levels per campaign (plan section 9, question 1).
+- Whether the book's battles are played or only read (book section 11, question 2).
+- Whether the book's last knot closes the book or leaves a door open (book section 11, question 7).
+- The drop-in stories for ages 6 to 8: when to start and how short (book notes, a later track).
+- How much hands-on management the town has (plan section 9, question 9).
+
+## Done
+
+- [x] Index page links to Campaign 4 (header and settings). `index.html`, 30 Nov 2026.
+- [x] Campaign 4 settings link back to the home page. `campaign4.html`, 30 Nov 2026.
+- [x] Headless check of index, Campaign 4 and the viewer: no page errors, no horizontal scroll at 390 px wide.
