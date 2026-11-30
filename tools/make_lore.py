@@ -20,7 +20,7 @@ def read_chapter(folder, n):
     paras = []
     for block in re.split(r'\n\s*\n', '\n'.join(lines[1:])):
         b = block.strip()
-        if b and not b.startswith('*Read it aloud') and set(b) > set('-*_ '):
+        if b and not b.startswith('*Read it aloud') and not set(b) <= set('-*_ '):
             paras.append(b)
     return title, paras
 

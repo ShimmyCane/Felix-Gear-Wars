@@ -88,3 +88,7 @@ code { background: rgba(0,0,0,.12); padding: 1px 5px; border-radius: 5px; }
 /* the book jump buttons at the top of the map */
 .bookJump { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 8px 0 0; }
 .bookJump .lvBtn { width: auto; min-height: 0; height: auto; padding: 6px 16px; font-size: 15px; }
+
+/* the Lore link on the home screen: a button, not a bare underlined link */
+.loreLink { margin: 8px 0 0; }
+.loreBtn { display: block; text-align: center; text-decoration: none; color: var(--ink); min-height: 48px; line-height: 48px; font-weight: 800; }
