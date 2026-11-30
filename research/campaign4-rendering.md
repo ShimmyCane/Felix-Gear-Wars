@@ -103,3 +103,12 @@ Open items found in the test:
 - **Tap on a tree** does nothing. That is correct, but a small "not here" flash would help a child.
 - **Not measured on an iPad.** The layer cache is lazy, so memory grows with the number of distinct (model, facing, layer) combinations. Check it there.
 - **Turn is instant.** A short animated turn would read better.
+
+## 9. Turns, mining and work (prototype update)
+
+- **Turn transition:** a 90° turn takes one second. The old view fades out while the new view fades in on a smooth curve. This is a cross-fade between two baked views, not a true rotation: during the second, you can see both views ghosting. A true continuous turn would need more baked angles (for example eight, at 45°) or a per-frame re-bake, and each costs memory and time. The GIF shows the cross-fade honestly.
+- **Mining:** a rock outcrop next to the stockpile. A builder with no build job and too little stone walks to the rock, picks for two seconds (two pick frames), then carries one stone back to the crate.
+- **Hammering:** a builder at a site hammers for 1.2 seconds per delivered load (two hammer frames), then the layer grows.
+- **Carrying:** a stone on the back while walking with a stone, and wood or stone carried as the load.
+- **Breathing:** every building breathes (a 1.2% scale), including sites under construction.
+- **Capture:** `js/town.js` exposes `C4.setManual` and `C4.step` so the page can be driven frame by frame. The GIF (`research/campaign4-prototype-turn.gif`, 720×450, 4 seconds at 20 frames per second) was made from headless Chromium screenshots with ffmpeg.

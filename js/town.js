@@ -1,11 +1,11 @@
 // The Settled Valley (Campaign Four prototype). Separate from the gear game.
 //
-// Isometric town, drawn with Canvas 2D. Each object is a small voxel model, baked once per
-// facing (four 90-degree turns) into sprite layers, and cached. A building under construction
-// is the same model drawn only up to the current layer. Finished buildings breathe with a
-// small scale at draw time. Builders walk, fetch wood and stone, and carry them to the site.
-// No image files, no 3-D engine. Drawing only: the rules here are simple and live in this file
-// for the prototype.
+// Isometric town, drawn with Canvas 2D. Each object is a small voxel model, baked per facing
+// (four 90-degree turns) into sprite layers and cached on first use. A building under
+// construction is the same model drawn only up to the current layer. Turns cross-fade over one
+// second. Builders walk, mine stone from a rock, carry it, and work with a hammer or a pick.
+// Finished and building sites breathe with a small scale at draw time. No image files, no 3-D
+// engine. Drawing only: the simple rules in this file are for the prototype.
 (function () {
   'use strict';
 
@@ -23,6 +23,7 @@
   const CANVAS_AX = CANVAS_W / 2;
   const CANVAS_AY = CANVAS_OY + S * HH;         // the cell's centre, on the ground
   const SPRITE_Q = Math.min(2, window.devicePixelRatio || 1);
+  const TURN_TIME = 1.0;                        // seconds for one 90-degree turn
 
   function toView(x, y, f) {            // world cell coordinates -> view coordinates
     switch (f & 3) {
@@ -57,7 +58,8 @@
     cream: 0xf3e6c8, roof: 0xb9472f, darkRoof: 0x6b3b2c, stone: 0xd6c9ad, wood: 0xa86a3c,
     barnWood: 0xb9643a, dark: 0x4a2e1e, glass: 0x8fc3d9, hay: 0xe4c25a, trunk: 0x7a4b2a,
     leaf: 0x4f9a4a, leaf2: 0x7cb34b, pants: 0x35405a, shirt: 0x3d6fb0, skin: 0xf0c49a,
-    hat: 0xe08a3c, crate: 0xc08a4c, planks: 0xdcae72, carry: 0x9a9a92
+    hat: 0xe08a3c, crate: 0xc08a4c, planks: 0xdcae72, carry: 0x9a9a92,
+    rock: 0x9c9a94, rockDark: 0x6e6c68, steel: 0xb8bcc2, handle: 0x8a5a2e
   };
   function shade(c, f) {
     const r = Math.min(255, ((c >> 16) & 255) * f) | 0;
@@ -89,12 +91,46 @@
   };
   Vox.prototype.list = function () { return Array.from(this.map.values()); };
 
+  // A builder or miner. leg: 's' stands, 0 or 1 is a stride. tool: 'none', 'hammer' or 'pick'.
+  // arm: 1 raises the tool. carry: a stone on the back.
+  function personVox(leg, carry, tool, arm) {
+    const v = new Vox();
+    const stride = leg === '1' ? 1 : 0;
+    if (leg === 's') {
+      v.box(4, 4, 0, 5, 5, 4, C.pants);
+      v.box(5, 4, 0, 6, 5, 4, C.pants);
+    } else {
+      v.box(4, 4 + stride, 0, 5, 5 + stride, 4, C.pants);
+      v.box(5, 4 + (1 - stride), 0, 6, 5 + (1 - stride), 4, C.pants);
+    }
+    v.box(4, 4, 4, 6, 6, 8, C.shirt);                   // body
+    v.box(3, 4, 4, 4, 6, 7, C.shirt);                   // left arm, down
+    v.box(4, 4, 8, 6, 6, 10, C.skin);                   // head
+    v.box(4, 4, 10, 6, 6, 11, C.hat);
+    if (carry) v.box(4, 2, 5, 6, 4, 8, C.carry);        // a stone on the back
+    if (tool === 'none') {
+      v.box(6, 4, 4, 7, 6, 7, C.shirt);                 // right arm, down
+    } else {
+      const up = arm === 1;
+      const zTop = up ? 10 : 7;
+      v.box(6, 4, up ? 7 : 4, 7, 6, zTop, C.shirt);     // right arm, raised or down
+      if (tool === 'hammer') {
+        v.box(7, 4, zTop - 1, 8, 5, zTop, C.handle);    // handle
+        v.box(7, 3, zTop, 8, 6, zTop + 1, C.steel);     // head
+      } else {
+        v.box(7, 4, zTop - 1, 8, 5, zTop, C.handle);    // pick handle
+        v.box(6, 3, zTop, 9, 6, zTop + 1, C.steel);     // pick head
+      }
+    }
+    return v;
+  }
+
   function buildVox(key) {
     const v = new Vox();
     if (key === 'house') {
       v.box(1, 1, 0, 9, 9, 5, C.cream);
       for (let k = 0; k < 4; k++) v.box(1 + k, 1 + k, 5 + k, 9 - k, 9 - k, 6 + k, C.roof);
-      v.box(4, 8, 0, 6, 9, 3, C.dark);                 // door
+      v.box(4, 8, 0, 6, 9, 3, C.dark);                  // door
       v.box(1, 4, 2, 2, 6, 4, C.glass);                 // window
     } else if (key === 'mill') {
       v.box(1, 1, 0, 9, 9, 5, C.stone);
@@ -110,20 +146,16 @@
     } else if (key === 'crate') {
       v.box(2, 2, 0, 8, 8, 4, C.crate);
       v.box(2, 2, 4, 8, 8, 5, C.planks);
+    } else if (key === 'rock') {
+      v.ell(4, 4, 2, 3, 3, 2, C.rock);
+      v.ell(6.5, 5.5, 1.2, 2, 2, 1.2, C.rockDark);
     } else if (key === 'tree0' || key === 'tree1') {
       v.box(4, 4, 0, 6, 6, 5, C.trunk);
       v.ell(5, 5, 8, 3.5, 3.5, 3, key === 'tree0' ? C.leaf : C.leaf2);
     } else if (key.indexOf('person') === 0) {
-      const p = key.split('-');                          // person-<step>-<carry>
-      const step = p[1] === '1' ? 1 : 0, carry = p[2] === '1';
-      v.box(4, 4 + step, 0, 5, 5 + step, 4, C.pants);   // left leg
-      v.box(5, 4 + (1 - step), 0, 6, 5 + (1 - step), 4, C.pants);
-      v.box(4, 4, 4, 6, 6, 8, C.shirt);
-      v.box(3, 4, 4, 4, 6, 7, C.shirt);                 // arm
-      v.box(6, 4, 4, 7, 6, 7, C.shirt);
-      v.box(4, 4, 8, 6, 6, 10, C.skin);                 // head
-      v.box(4, 4, 10, 6, 6, 11, C.hat);
-      if (carry) v.box(4, 2, 5, 6, 4, 8, C.carry);      // a stone on the back
+      // person-<leg>-<carry>-<tool>-<arm>
+      const p = key.split('-');
+      return personVox(p[1], p[2] === '1', p[3], parseInt(p[4], 10)).list();
     }
     return v.list();
   }
@@ -204,14 +236,17 @@
     barn: { name: 'Barn', model: 'barn', cost: { wood: 4 } }
   };
   const STOCK = { x: 1, y: 1 };          // the stockpile cell (a crate on dirt)
+  const WANT_STONE = 4;                  // mine when the stone in stock is below this
 
   const state = {
     t: 0,
     facing: 0,
-    stock: { wood: 10, stone: 6 },
+    turn: null,                          // { from, to, t } while a 90-degree turn runs
+    stock: { wood: 10, stone: 3 },
     selected: 'house',
     buildings: [],
     trees: [],
+    rocks: [],
     builders: [],
     nextId: 1
   };
@@ -219,6 +254,7 @@
   function occupied(cx, cy) {
     if (cx === STOCK.x && cy === STOCK.y) return true;
     for (const t of state.trees) if (t.cx === cx && t.cy === cy) return true;
+    for (const r of state.rocks) if (r.cx === cx && r.cy === cy) return true;
     for (const b of state.buildings) if (b.cx === cx && b.cy === cy) return true;
     return false;
   }
@@ -235,19 +271,24 @@
     return total ? got / total : 1;
   }
 
-  function makeTrees() {
+  function makeWorld() {
+    // Stone outcrops close to the stockpile, so a miner's trip is short.
+    state.rocks.push({ id: state.nextId++, cx: 4, cy: 1, left: 6, miner: null });
+    state.rocks.push({ id: state.nextId++, cx: 1, cy: 5, left: 6, miner: null });
     for (let cy = 0; cy < N; cy++) for (let cx = 0; cx < N; cx++) {
       if (cx <= 2 && cy <= 2) continue;
-      if (hash2(cx, cy, 11) < 0.13) state.trees.push({ cx: cx, cy: cy, key: hash2(cx, cy, 12) < 0.5 ? 'tree0' : 'tree1' });
+      if (occupied(cx, cy)) continue;
+      if (hash2(cx, cy, 11) < 0.12) state.trees.push({ cx: cx, cy: cy, key: hash2(cx, cy, 12) < 0.5 ? 'tree0' : 'tree1' });
     }
   }
 
   function makeBuilder(hx, hy) {
-    return { x: hx, y: hy, hx: hx, hy: hy, goal: null, phase: 'idle', job: null, carry: null, moving: false };
+    return { x: hx, y: hy, hx: hx, hy: hy, goal: null, phase: 'idle', job: null, carry: null,
+      moving: false, workT: 0 };
   }
   state.builders.push(makeBuilder(2.6, 0.6), makeBuilder(0.6, 2.6));
 
-  function findJob() {
+  function findBuildJob() {
     for (const b of state.buildings) {
       if (b.done) continue;
       for (const m in b.cost) {
@@ -255,20 +296,54 @@
         if (remaining > 0 && state.stock[m] > 0) {
           state.stock[m]--;
           b.claimed[m] = (b.claimed[m] || 0) + 1;
-          return { site: b, mat: m };
+          return { kind: 'build', site: b, mat: m };
         }
       }
     }
     return null;
   }
+  function findMineJob(bl) {
+    if (state.stock.stone >= WANT_STONE) return null;
+    for (const r of state.rocks) {
+      if (r.miner === null && r.left > 0) { r.miner = bl.id; return { kind: 'mine', rock: r }; }
+    }
+    return null;
+  }
 
   function stepBuilder(bl, dt) {
+    // Timed work: hammering at a site, or picking at a rock.
+    if (bl.phase === 'work' || bl.phase === 'mine') {
+      bl.workT -= dt;
+      bl.moving = false;
+      if (bl.workT > 0) return;
+      if (bl.phase === 'work') {
+        const s = bl.job.site, m = bl.job.mat;
+        s.delivered[m] = (s.delivered[m] || 0) + 1;
+        s.claimed[m] = Math.max(0, (s.claimed[m] || 0) - 1);
+        bl.carry = null; bl.job = null; bl.phase = 'idle';
+        let finished = true;
+        for (const k in s.cost) if ((s.delivered[k] || 0) < s.cost[k]) finished = false;
+        if (finished) s.done = true;
+      } else {
+        const r = bl.job.rock;
+        r.left--;
+        bl.carry = 'stone'; bl.phase = 'mine_back';
+        bl.goal = { x: STOCK.x + 0.5, y: STOCK.y + 0.5 };
+        if (r.left <= 0) { state.rocks.splice(state.rocks.indexOf(r), 1); }
+        else r.miner = null;
+        bl.job = null;
+      }
+      return;
+    }
     if (!bl.goal) {
       if (bl.phase === 'idle' || bl.phase === 'home') {
-        const job = findJob();
-        if (job) {
+        const job = findBuildJob() || findMineJob(bl);
+        if (job && job.kind === 'build') {
           bl.job = job; bl.phase = 'fetch';
           bl.goal = { x: STOCK.x + 0.5 + (bl.hx - 0.5) * 0.3, y: STOCK.y + 0.5 + (bl.hy - 0.5) * 0.3 };
+        } else if (job && job.kind === 'mine') {
+          bl.job = job; bl.phase = 'mine_go';
+          bl.goal = { x: job.rock.cx + 0.5, y: job.rock.cy + 0.5 };
         } else if (bl.phase !== 'home' && (bl.x !== bl.hx || bl.y !== bl.hy)) {
           bl.phase = 'home'; bl.goal = { x: bl.hx, y: bl.hy };
         }
@@ -291,13 +366,12 @@
       bl.carry = bl.job.mat; bl.phase = 'deliver';
       bl.goal = { x: bl.job.site.cx + 0.5, y: bl.job.site.cy + 0.5 };
     } else if (bl.phase === 'deliver') {
-      const s = bl.job.site, m = bl.job.mat;
-      s.delivered[m] = (s.delivered[m] || 0) + 1;
-      s.claimed[m] = Math.max(0, (s.claimed[m] || 0) - 1);
-      bl.carry = null; bl.job = null; bl.phase = 'idle';
-      let finished = true;
-      for (const k in s.cost) if ((s.delivered[k] || 0) < s.cost[k]) finished = false;
-      if (finished) s.done = true;
+      bl.phase = 'work'; bl.workT = 1.2;
+    } else if (bl.phase === 'mine_go') {
+      bl.phase = 'mine'; bl.workT = 2.0;
+    } else if (bl.phase === 'mine_back') {
+      state.stock.stone++;
+      bl.carry = null; bl.phase = 'idle';
     } else if (bl.phase === 'home') {
       bl.phase = 'idle';
     }
@@ -305,6 +379,10 @@
 
   function update(dt) {
     state.t += dt;
+    if (state.turn) {
+      state.turn.t += dt;
+      if (state.turn.t >= TURN_TIME) state.turn = null;
+    }
     for (const bl of state.builders) stepBuilder(bl, dt);
   }
 
@@ -323,29 +401,73 @@
     TY = availH / 2 - (gridH * Z) / 2 + top * Z;
   }
 
-  function screenOfCell(cx, cy) {               // a cell's centre, in units, for the current facing
-    const vv = toView(cx + 0.5, cy + 0.5, state.facing);
+  function cellIso(cx, cy, f) {          // a cell's centre, in units, for facing f
+    const vv = toView(cx + 0.5, cy + 0.5, f);
     return iso(vv[0], vv[1]);
   }
 
-  function drawAnchored(g, cv, sx, sy, scale) {   // draw a sprite so its ground centre sits at (sx, sy)
+  function drawAnchored(g, cv, sx, sy, scale, alpha) {   // ground centre of the sprite at (sx, sy)
     g.save();
-    if (scale && scale !== 1) {
-      g.translate(sx, sy); g.scale(1, scale); g.translate(-sx, -sy);
-    }
+    if (alpha !== undefined) g.globalAlpha = alpha;
+    if (scale && scale !== 1) { g.translate(sx, sy); g.scale(1, scale); g.translate(-sx, -sy); }
     g.drawImage(cv, sx - CANVAS_AX, sy - CANVAS_AY, CANVAS_W, CANVAS_H);
     g.restore();
   }
 
-  function drawPlot(g, cx, cy) {
-    const f = state.facing;
+  function drawPlot(g, cx, cy, f, alpha) {
     const pts = [[cx, cy], [cx + 1, cy], [cx + 1, cy + 1], [cx, cy + 1]].map(function (p) {
       const vv = toView(p[0], p[1], f), s = iso(vv[0], vv[1]);
       return s;
     });
+    g.save(); g.globalAlpha = alpha;
     g.beginPath(); pts.forEach(function (p, i) { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.closePath();
     g.fillStyle = 'rgba(255,240,200,0.55)'; g.fill();
     g.setLineDash([3, 3]); g.strokeStyle = '#8a6a3a'; g.lineWidth = 1.2; g.stroke(); g.setLineDash([]);
+    g.restore();
+  }
+
+  // A builder's pose: a walk cycle when moving, a hammer while building, a pick while mining.
+  function poseKey(bl) {
+    const carry = bl.carry ? 1 : 0;
+    if (bl.phase === 'work') return 'person-s-' + carry + '-hammer-' + (Math.floor(state.t * 3) % 2);
+    if (bl.phase === 'mine') return 'person-s-0-pick-' + (Math.floor(state.t * 2) % 2);
+    if (bl.moving) return 'person-' + (Math.floor(state.t * 5) % 2) + '-' + carry + '-none-0';
+    return 'person-s-' + carry + '-none-0';
+  }
+
+  // Everything on the ground for facing f, drawn with alpha. Ground is drawn separately.
+  function drawItems(g, f, alpha) {
+    const items = [];
+    const depth = function (cx, cy) { const v = toView(cx + 0.5, cy + 0.5, f); return v[0] + v[1]; };
+    for (const t of state.trees) items.push({ d: depth(t.cx, t.cy), draw: function () {
+      const s = cellIso(t.cx, t.cy, f); drawAnchored(g, sprite(t.key, f, HMAX), s[0], s[1], 1, alpha);
+    } });
+    for (const r of state.rocks) items.push({ d: depth(r.cx, r.cy), draw: function () {
+      const s = cellIso(r.cx, r.cy, f); drawAnchored(g, sprite('rock', f, HMAX), s[0], s[1], 1, alpha);
+    } });
+    items.push({ d: depth(STOCK.x, STOCK.y), draw: function () {
+      const s = cellIso(STOCK.x, STOCK.y, f); drawAnchored(g, sprite('crate', f, 5), s[0], s[1], 1, alpha);
+    } });
+    for (const b of state.buildings) items.push({ d: depth(b.cx, b.cy), draw: function () {
+      const p = progressOf(b);
+      if (!b.done && p <= 0) { drawPlot(g, b.cx, b.cy, f, alpha); return; }
+      const s = cellIso(b.cx, b.cy, f);
+      const m = model(TYPES[b.type].model);
+      const k = b.done ? m.top : Math.max(1, Math.ceil(p * m.top));
+      const breath = 1 + 0.012 * Math.sin(state.t * 2.1 + b.id * 1.7);
+      drawAnchored(g, sprite(TYPES[b.type].model, f, k), s[0], s[1], breath, alpha);
+    } });
+    for (const bl of state.builders) {
+      const vv = toView(bl.x, bl.y, f), s = iso(vv[0], vv[1]);
+      const key = poseKey(bl);
+      items.push({ d: vv[0] + vv[1], draw: function () { drawAnchored(g, sprite(key, f, HMAX), s[0], s[1], 1, alpha); } });
+    }
+    items.sort(function (a, b) { return a.d - b.d; });
+    for (const it of items) it.draw();
+  }
+
+  function drawGround(g, f, alpha) {
+    g.save(); g.globalAlpha = alpha; g.drawImage(grounds[f], -GX, -GY); g.restore();
   }
 
   function draw() {
@@ -354,44 +476,22 @@
     g.fillStyle = '#f4ead6';
     g.fillRect(0, 0, canvas.width, canvas.height);
     g.setTransform(dpr * Z, 0, 0, dpr * Z, dpr * TX, dpr * TY);
-
-    const f = state.facing;
-    g.drawImage(grounds[f], -GX, -GY);
-
-    // Everything standing on the ground, sorted back to front by its view depth.
-    const items = [];
-    const cellDepth = function (cx, cy) { const v = toView(cx + 0.5, cy + 0.5, f); return v[0] + v[1]; };
-    for (const t of state.trees) items.push({ d: cellDepth(t.cx, t.cy), draw: function () {
-      const s = screenOfCell(t.cx, t.cy);
-      drawAnchored(g, sprite(t.key, f, HMAX), s[0], s[1], 1);
-    } });
-    items.push({ d: cellDepth(STOCK.x, STOCK.y), draw: function () {
-      const s = screenOfCell(STOCK.x, STOCK.y);
-      drawAnchored(g, sprite('crate', f, 5), s[0], s[1], 1);
-    } });
-    for (const b of state.buildings) items.push({ d: cellDepth(b.cx, b.cy), draw: function () {
-      const s = screenOfCell(b.cx, b.cy);
-      const m = model(TYPES[b.type].model);
-      const p = progressOf(b);
-      if (!b.done && p <= 0) { drawPlot(g, b.cx, b.cy); return; }
-      const k = b.done ? m.top : Math.max(1, Math.ceil(p * m.top));
-      const breath = b.done ? 1 + 0.012 * Math.sin(state.t * 2.1 + b.id * 1.7) : 1;
-      drawAnchored(g, sprite(TYPES[b.type].model, f, k), s[0], s[1], breath);
-    } });
-    for (const bl of state.builders) {
-      const vv = toView(bl.x, bl.y, f), s = iso(vv[0], vv[1]);
-      const step = bl.moving ? (Math.floor(state.t * 5) % 2) : 0;
-      const key = 'person-' + step + '-' + (bl.carry ? 1 : 0);
-      items.push({ d: vv[0] + vv[1], draw: function () { drawAnchored(g, sprite(key, f, HMAX), s[0], s[1], 1); } });
+    if (state.turn) {
+      // A 90-degree turn: the old view fades out while the new one fades in, both on a smooth curve.
+      const u = Math.min(1, state.turn.t / TURN_TIME);
+      const e = 0.5 - 0.5 * Math.cos(Math.PI * u);
+      drawGround(g, state.turn.from, 1);
+      drawGround(g, state.turn.to, e);
+      drawItems(g, state.turn.from, 1 - e);
+      drawItems(g, state.turn.to, e);
+    } else {
+      drawGround(g, state.facing, 1);
+      drawItems(g, state.facing, 1);
     }
-    items.sort(function (a, b) { return a.d - b.d; });
-    for (const it of items) it.draw();
-
-    // Map of the facing: which way is north is not shown; the turn buttons are the compass.
     g.setTransform(1, 0, 0, 1, 0, 0);
   }
 
-  function tapToCell(px, py) {                  // a screen point (css px) -> a world cell
+  function tapToCell(px, py) {           // a screen point (css px) -> a world cell
     const ux = (px - TX) / Z, uy = (py - TY) / Z;
     const a = ux / (TW / 2), b = uy / (TH / 2);
     const vx = (a + b) / 2, vy = (b - a) / 2;
@@ -409,7 +509,13 @@
       ' · Buildings ' + done + (sites ? ' · Building ' + sites : '');
   }
 
-  function turn(d) { state.facing = (state.facing + d + 4) % 4; }
+  function turn(d) {
+    if (state.turn) return false;
+    const to = (state.facing + d + 4) % 4;
+    state.turn = { from: state.facing, to: to, t: 0 };
+    state.facing = to;
+    return true;
+  }
   function choose(type) {
     state.selected = type;
     document.querySelectorAll('[data-type]').forEach(function (btn) {
@@ -421,10 +527,12 @@
     return !!placeBuilding(state.selected, cx, cy);
   }
 
+  let manual = false;
+
   function setup() {
     canvas = document.getElementById('view');
     ctx = canvas.getContext('2d');
-    makeTrees();
+    makeWorld();
     layout();
     window.addEventListener('resize', layout);
     canvas.addEventListener('pointerdown', function (e) {
@@ -445,9 +553,7 @@
       const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
       last = now;
       fps = fps * 0.9 + (1 / dt) * 0.1;
-      update(dt);
-      draw();
-      setText();
+      if (!manual) { update(dt); draw(); setText(); }
       const fe = document.getElementById('fps');
       if (fe && Math.round(now / 500) % 2 === 0) fe.textContent = Math.round(fps) + ' fps';
       requestAnimationFrame(frame);
@@ -455,16 +561,17 @@
     requestAnimationFrame(frame);
   }
 
-  // A small hook for headless tests: drive the clock without waiting, and read the state.
+  // Hooks for headless tests and captures. manual: the page stops its own clock.
   window.C4 = {
     state: state,
     N: N,
     turn: turn,
     choose: choose,
     tapCell: tapCell,
+    setManual: function (on) { manual = !!on; },
+    step: function (dt) { update(dt); draw(); setText(); },
     advance: function (sec) { const steps = Math.round(sec * 30); for (let i = 0; i < steps; i++) update(1 / 30); },
     cellOfScreen: function (px, py) { return tapToCell(px, py); },
-    screenOfCell: function (cx, cy) { const s = screenOfCell(cx, cy); return { ux: s[0], uy: s[1] }; },
     sprites: function () { return sprites.size; }
   };
 
