@@ -2,7 +2,7 @@
 
 Status: research notes, not decisions. Follows `research/campaign4-games.md` (first round). Sources are web search snippets and reviews unless marked. Anything from memory is marked as such.
 
-**Access note:** the Settlers II primary guides (settlers2.net stock and roads guides, the archive.org manual, and a GameFAQs walkthrough) could not be opened from this session; the hosts are not on the session's network allowlist. The Settlers points below come from search snippets. Re-run the reads once those hosts are allowed.
+**Access note:** after the session's network allowlist was updated, the settlers2.net guides and the archive.org manual were read directly; the detail is in `research/campaign4-settlers-primary.md`. GameFAQs is behind a Cloudflare bot challenge and was not read. The Settlers points in section 1 below come from search snippets and are superseded by that file.
 
 ## 1. The Settlers (Blue Byte), from search snippets
 
