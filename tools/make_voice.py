@@ -28,7 +28,10 @@ TIERS = [('cap', 'cap'), ('short', 'short'), ('story', 'story')]
 
 def load_stories():
     js = ("require(process.argv[1]+'/js/data.js');const F=globalThis.FGW;const out={};"
-          "F.STORIES.forEach((s,i)=>{out['c'+(Math.floor(i/3)+1)+'l'+(i%3+1)]=s;});out.free=F.freeConfig().story;"
+          "F.STORIES.forEach((s,i)=>{out['c'+(Math.floor(i/3)+1)+'l'+(i%3+1)]=s;});"
+          "F.B2_STORIES.forEach((s,i)=>{out['b2c'+(Math.floor(i/5)+1)+'l'+(i%5+1)]=s;});"
+          "F.B3_STORIES.forEach((s,i)=>{out['b3c'+(Math.floor(i/5)+1)+'l'+(i%5+1)]=s;});"
+          "out.free=F.freeConfig().story;"
           "process.stdout.write(JSON.stringify(out));")
     r = subprocess.run(['node', '-e', js, ROOT], capture_output=True, text=True, check=True)
     return json.loads(r.stdout)

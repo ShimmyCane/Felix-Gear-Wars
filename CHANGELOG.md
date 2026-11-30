@@ -2,6 +2,26 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.15.0
+
+- **Lore page** (`lore.html`, linked from the home page). The Keeper of the Wheel, read one chapter at a time with previous and next, a chapter row, `#3`-style links, and narration for each chapter.
+- **Book 1 chapters 1 to 10** are drafted (draft 2 marked up, draft 3 clean) under `lore/books/book-1-the-waking-heart/drafts/`, and narrated (`audio/lore/`).
+- **Book 2:** five outline drafts (`outline-drafts/`) and a narrative schematic for each (`schematics/`).
+- **Book 3:** unchanged in draft form.
+- Tools: `tools/make_lore_voice.py` (narration), `tools/make_lore.py` (page data), `tools/make_schematics.py` (schematics).
+
+## 0.14.0
+
+- **Book 3 has no building plots for the player.** The lanes come with their buildings already up: four resource buildings (two farms, two sawmills, a mine and a market) and up to eight unit buildings whose units are unlocked in that chapter. The castle plot stays empty. You train from the buildings and upgrade them with gold and wood; you no longer place buildings or refresh a tray. (`F.b3Prebuilt`, `F.B3_RES_BUILDINGS`, `F.B3_UNIT_PLOTS` in `js/data.js`.)
+- **Book 3 tuning for the prebuilt set.** Output of its resource buildings is 1.6 times the book 2 rate (`F.B3_RES_RATE`), and the wave sizing counts each unit building at half its power (`F.B3_PREBUILT_POWER`), because they are all up from the start. Without these, the bot starved for food and the waves were sized to a full board. The bot never flanks, so its book 3 numbers are a floor, not a measure of a player who flanks.
+- **Cards for every level of books 2 and 3.** Books 2 and 3 had generic text; each of their 125 levels now has its own cap, short and story card (`F.B2_STORIES`, `F.B3_STORIES`), with the squad and the Gear Works voice from `lore/`.
+- **Book 3 trains from unit pictures.** The chapter's units show as pictures above the order buttons. A tap queues one at the prebuilt building with the shortest queue; the number in the corner counts how many are waiting.
+- **Training line** in books 2 and 3 sits under the army line instead of on top of it.
+- **Chapter books** (`lore/books/`): for each book, a bible (characters, places, history, rules), a beat sheet with tension, pace, plants, payoffs and director's notes (borrowed from the Voice repo), and chapter 1 as a sample.
+- **Book 1 cards are unchanged.** They were checked against the expanded levels and match the mechanics.
+- **Narration** records the book 2 and book 3 cards too (`tools/make_voice.py` now reads them).
+- **Lore folder** (`lore/`): outline and two drafts for review. Nothing is wired into the game yet.
+
 ## 0.13.0
 
 - **Notes from the in-game review are built** (the open notes in `fgw_notes`):

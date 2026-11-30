@@ -198,7 +198,8 @@
     if (sim.hasBuildings) {
       txt(c, 'food ' + Math.floor(sim.res.food) + '   wood ' + Math.floor(sim.res.wood) + '   runes ' + Math.floor(sim.res.runes), 560, hy + 17, 16, T.text, 'left', '800');
       var tr = sim.buildings.filter(function (x) { return x.queue.length; }).slice(0, 3).map(function (x) { return F.B2_BUILDINGS[x.type].name + ' ' + Math.ceil(x.queue[0].left) + 's'; });
-      txt(c, tr.length ? 'Training: ' + tr.join('  ·  ') : (sim.book === 3 ? 'Build, then train from a building' : 'Tap a building to train units'), 560, hy + 39, 14, T.text, 'left', '600');
+      // the training line sits under the army line (book 2 and 3), not on top of it
+      txt(c, tr.length ? 'Training: ' + tr.join('  ·  ') : (sim.book === 3 ? 'Tap a unit to queue it' : 'Tap a building to train units'), 560, hy + 62, 13, T.text, 'left', '600');
     }
     if (sim.status === 'running' && sim.waveIdx + 1 < sim.waveCount && isFinite(sim.waveTimer) && !sim.hasBuildings) {
       var wt = Math.max(0, sim.waveTimer), fr = 1 - Math.min(1, wt / sim.gap);
@@ -402,7 +403,7 @@
     if (sim) {
       hudBtns = [];
       drawBattle(c);
-      if (sim.book === 3) b3Buttons(c);
+      if (sim.book === 3) { b3Buttons(c); drawB3Cards(c); }
       if (sim.book === 3 && !b3Build) { /* the map is the screen */ } else if (sim.hasBuildings) { drawB2Board(c); drawB2Tray(c); } else { drawBoard(c); drawTray(c); }
       drawHUD(c); drawMini(c); if (+S.showFun) drawFun(c);
       if (sim.hasBuildings && (sim.book !== 3 || b3Build)) drawB2Popup(c);
@@ -504,6 +505,10 @@
   function drawB2Tray(c) {
     var T = Art.theme, t = L.tray, cards = cardRects(), i;
     panel(c, t.x, t.y, t.w, t.h, Art.C(T.panel), 18);
+    if (sim.book === 3) {                                  // book 3: the buildings are already on the lanes; no cards
+      txt(c, 'The buildings are already built. Tap one to train or upgrade it.', t.x + t.w / 2, t.y + t.h / 2 + 6, 16, T.text, 'center', '700');
+      return;
+    }
     for (i = 0; i < 3; i++) {
       var r = cards[i], key = sim.tray[i], B = key ? F.B2_BUILDINGS[key] : null, can = B && sim.coins >= B.cost && sim.res.wood >= B.wood && sim.res.runes >= B.runes;
       panel(c, r.x, r.y, r.w, r.h, b2Slot === i ? Art.C(T.gold2) : Art.C(T.panel2), 14);
@@ -563,10 +568,36 @@
     out.heroUp = { x: 816, y: y, w: 118, h: 36 }; out.heroDown = { x: 944, y: y, w: 118, h: 36 };
     return out;
   }
+  // Book 3: the units you can train, as pictures in a row above the order buttons. A tap queues one; the number in the
+  // corner is how many of that unit are waiting in the buildings' queues.
+  function b3Cards() {
+    var units = sim.cfg.pool.filter(function (u) { return F.UNITS[u] && !F.UNITS[u].summoned; }).filter(function (u) {
+      return sim.buildings.some(function (b) { var B = F.B2_BUILDINGS[b.type]; return B.kind === 'unit' && B.units.indexOf(u) >= 0; });
+    });
+    var n = units.length, gap = 6, w = Math.max(44, Math.min(84, Math.floor((W - 48 - gap * (n - 1)) / Math.max(1, n)))), h = 64, y = H - 160, out = [];
+    var x0 = Math.round((W - (n * w + (n - 1) * gap)) / 2);
+    units.forEach(function (u, i) { out.push({ unit: u, x: x0 + i * (w + gap), y: y, w: w, h: h }); });
+    return out;
+  }
+  function drawB3Cards(c) {
+    var T = Art.theme;
+    b3Cards().forEach(function (r) {
+      var short = sim.trainShort(r.unit), q = sim.queuedOf(r.unit);
+      panel(c, r.x, r.y, r.w, r.h, Art.C(short ? T.panel2 : T.btn), 12);
+      Art.icon(c, F.UNITS[r.unit].draw || r.unit, r.x + r.w / 2, r.y + 27, Math.min(1.6, r.w / 60), short ? '#bdb6a6' : '#ffffff');
+      txt(c, Art.unitName(r.unit), r.x + r.w / 2, r.y + r.h - 6, 10, T.text, 'center', '800');
+      if (q > 0) {
+        c.beginPath(); c.arc(r.x + r.w - 4, r.y + 4, 12, 0, TAU); c.fillStyle = Art.C('#d63a4a'); c.fill(); c.lineWidth = 2; c.strokeStyle = Art.ink; c.stroke();
+        txt(c, String(q), r.x + r.w - 4, r.y + 9, 14, '#ffffff', 'center', '900');
+      }
+    });
+  }
+  function b3CardHit(x, y) { var rs = b3Cards(), i; for (i = 0; i < rs.length; i++) if (hit(rs[i], x, y)) return rs[i]; return null; }
+
   function b3Buttons(c) {
     var T = Art.theme, R = b3Rects(), k;
     panel(c, R.build.x, R.build.y, R.build.w, R.build.h, Art.C(b3Build ? T.gold2 : T.btn), 12);
-    txt(c, b3Build ? 'Close build' : 'Build', R.build.x + R.build.w / 2, R.build.y + 22, 14, T.text, 'center', '800');
+    txt(c, b3Build ? 'Close' : 'Buildings', R.build.x + R.build.w / 2, R.build.y + 22, 14, T.text, 'center', '800');
     var su = b3Sel ? sim.units.filter(function (u) { return u.id === b3Sel && !u.dead; })[0] : null;
     if (sim.hero && !sim.hero.dead) {
       [['heroAttack', 'Attack'], ['heroDefend', 'Defend'], ['heroUp', 'Lane up'], ['heroDown', 'Lane down']].forEach(function (p) { var r = R[p[0]]; panel(c, r.x, r.y, r.w, r.h, Art.C(T.btn), 12); txt(c, p[1], r.x + r.w / 2, r.y + 23, 15, T.text, 'center', '800'); });
@@ -584,6 +615,8 @@
   }
 
   function b3Tap(x, y) {
+    var card = b3CardHit(x, y);
+    if (card) { var qr = sim.b3Queue(card.unit); if (qr === 'ok') Au.play('tap'); else say(trainMsg(qr, card.unit)); return; }
     var R = b3Rects(), su = b3Sel ? sim.units.filter(function (u) { return u.id === b3Sel && !u.dead; })[0] : null;
     if (hit(R.build, x, y)) { b3Build = !b3Build; layout(); Au.play('tap'); return; }
     var hc = null; if (hit(R.heroAttack, x, y)) hc = ['attack', 'The hero leads the attack']; else if (hit(R.heroDefend, x, y)) hc = ['defend', 'The hero brings the army back to the castle']; else if (hit(R.heroUp, x, y)) hc = ['up', 'The hero moves up a lane']; else if (hit(R.heroDown, x, y)) hc = ['down', 'The hero moves down a lane'];
@@ -625,12 +658,12 @@
       if (sim.book === 3 && plot === F.B3_CASTLE_PLOT) { say('The castle sends a hero now and then'); return; }
       if (sim.plotUse[plot]) { b2Bld = sim.plotUse[plot]; Au.play('tap'); return; }
       if (b2Slot >= 0) { var res = sim.b2Place(b2Slot, plot); if (res === 'ok') { b2Slot = -1; Au.play('place'); } else say(placeMsg(res)); }
-      else say('Tap a building card first, then a plot');
+      else say(sim.book === 3 ? 'Tap a building to train or upgrade it' : 'Tap a building card first, then a plot');
       return;
     }
     var cards = cardRects(), i;
     for (i = 0; i < 3; i++) if (hit(cards[i], x, y) && sim.tray[i]) { b2Slot = b2Slot === i ? -1 : i; Au.play('tap'); return; }
-    if (hit(b2RefreshRect(), x, y)) { if (!sim.refreshTray()) say('Not enough coins'); else Au.play('tap'); }
+    if (sim.book !== 3 && hit(b2RefreshRect(), x, y)) { if (!sim.refreshTray()) say('Not enough coins'); else Au.play('tap'); }
   }
   function trainMsg(r, u) {
     var name = F.UNITS[u].name;
