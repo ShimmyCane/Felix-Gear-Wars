@@ -20,7 +20,11 @@
   .loreNav button { min-width: 44px; min-height: 44px; border: 2px solid var(--ink); border-radius: 12px; background: var(--panel); color: var(--ink); font-weight: 800; font-size: 16px; }
   .loreNav button[aria-current="true"] { background: var(--btn); }
   .loreCard { background: var(--panel); border: var(--line) solid var(--ink); border-radius: 18px; padding: 18px 20px; box-shadow: 0 4px 0 rgba(43,26,18,.25); }
-  .loreCard p { font-size: 19px; line-height: 1.55; margin: 0 0 14px; }
+  .loreCard p { font-size: 19px; line-height: 1.55; margin: 0 0 14px; border-radius: 8px; transition: background .25s; padding: 2px 6px; margin-left: -6px; margin-right: -6px; }
+  .loreCard p.reading { background: #fff0a6; box-shadow: inset 4px 0 0 var(--gold); }
+  .loreFab { position: fixed; right: 18px; bottom: 18px; width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--ink); background: var(--btn); color: var(--ink); box-shadow: 0 4px 0 rgba(43,26,18,.35); font-size: 30px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 5; }
+  .loreFab[hidden] { display: none; }
+  .loreFab:active { transform: translateY(2px); }
   .loreAudio { width: 100%; margin: 6px 0 14px; }
   .loreSteps { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
   .loreSteps button { min-height: 48px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 14px; background: var(--btn); font-weight: 800; font-size: 16px; color: var(--ink); }
@@ -38,6 +42,7 @@
   <nav id="loreNav" class="loreNav" aria-label="Chapters"></nav>
   <article class="loreCard" id="loreCard"></article>
   <audio id="loreAudio" class="loreAudio" controls preload="none" hidden></audio>
+  <button id="loreFab" class="loreFab" type="button" aria-label="Play chapter" hidden>&#9654;</button>
   <div class="loreSteps">
     <button id="lorePrev" type="button">&larr; Previous</button>
     <button id="loreNext" type="button">Next &rarr;</button>
@@ -50,6 +55,24 @@
   var books = window.FGW_LORE.books;
   var bookBar = document.getElementById('loreBooks'), nav = document.getElementById('loreNav'), card = document.getElementById('loreCard');
   var audio = document.getElementById('loreAudio'), prev = document.getElementById('lorePrev'), next = document.getElementById('loreNext');
+  var fab = document.getElementById('loreFab');
+  var weights = [];   // share of the chapter each paragraph takes, by its length
+  function paragraphWeights(paras) {
+    var lens = paras.map(function (t) { return Math.max(1, t.length); }), total = lens.reduce(function (a, x) { return a + x; }, 0), acc = 0;
+    return lens.map(function (x) { var from = acc / total; acc += x; return { from: from, to: acc / total }; });
+  }
+  function stopReading() { Array.prototype.forEach.call(card.children, function (p) { p.classList.remove('reading'); }); }
+  function highlight() {
+    if (!audio.duration || !isFinite(audio.duration) || !weights.length) return;
+    var f = audio.currentTime / audio.duration, idx = 0;
+    for (var i = 0; i < weights.length; i++) { if (f >= weights[i].from) idx = i; }
+    Array.prototype.forEach.call(card.children, function (p, i) { p.classList.toggle('reading', i === idx && !audio.paused); });
+  }
+  audio.addEventListener('timeupdate', highlight);
+  audio.addEventListener('play', function () { fab.innerHTML = '&#10074;&#10074;'; fab.setAttribute('aria-label', 'Pause'); highlight(); });
+  audio.addEventListener('pause', function () { fab.innerHTML = '&#9654;'; fab.setAttribute('aria-label', 'Play chapter'); stopReading(); });
+  audio.addEventListener('ended', function () { fab.innerHTML = '&#9654;'; fab.setAttribute('aria-label', 'Play chapter'); stopReading(); });
+  fab.addEventListener('click', function () { if (audio.paused) { audio.play(); } else { audio.pause(); } });
   var b = 0, n = 1;
   // links: #1-3 is book 1, chapter 3; #2-1 is book 2, chapter 1; #3 alone is book 1, chapter 3
   function fromHash() {
@@ -67,7 +90,8 @@
     document.title = 'Lore: Book ' + book.no + ', Chapter ' + c.n + ' \u00b7 ' + c.title;
     card.textContent = '';
     c.paragraphs.forEach(function (t) { var p = document.createElement('p'); p.textContent = t; card.appendChild(p); });
-    if (c.audio) { audio.src = c.audio; audio.hidden = false; } else { audio.removeAttribute('src'); audio.hidden = true; }
+    if (c.audio) { audio.src = c.audio; audio.hidden = false; fab.hidden = false; } else { audio.removeAttribute('src'); audio.hidden = true; fab.hidden = true; }
+    stopReading(); weights = paragraphWeights(c.paragraphs);
     prev.disabled = k === 1 && bi === 0; next.disabled = k === book.chapters.length && bi === books.length - 1;
     next.textContent = (k === book.chapters.length && bi === books.length - 1) ? 'The end' : (k === book.chapters.length ? 'Book ' + books[bi + 1].no + ' \u2192' : 'Next \u2192');
     Array.prototype.forEach.call(nav.children, function (x, i) { x.setAttribute('aria-current', i === k - 1 ? 'true' : 'false'); });
