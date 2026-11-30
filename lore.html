@@ -103,37 +103,5 @@
   if (start[0] !== 0) buildNav(start[0]);
 })();
 </script>
-<script>
-(function () {
-  var data = window.FGW_LORE, chapters = data.chapters, n = 1;
-  var nav = document.getElementById('loreNav'), card = document.getElementById('loreCard');
-  var audio = document.getElementById('loreAudio'), prev = document.getElementById('lorePrev'), next = document.getElementById('loreNext');
-  document.getElementById('loreBook').textContent = 'Book ' + data.bookNo + ': ' + data.book;
-  function fromHash() { var m = /^#(\d+)$/.exec(location.hash || ''); var k = m ? +m[1] : 1; return k >= 1 && k <= chapters.length ? k : 1; }
-  function show(k, push) {
-    n = k; var c = chapters[k - 1];
-    document.getElementById('loreTitle').textContent = 'Chapter ' + c.n + ': ' + c.title;
-    document.title = 'Lore: Chapter ' + c.n + ' · ' + c.title;
-    card.textContent = '';
-    c.paragraphs.forEach(function (t) { var p = document.createElement('p'); p.textContent = t; card.appendChild(p); });
-    if (c.audio) { audio.src = c.audio; audio.hidden = false; } else { audio.removeAttribute('src'); audio.hidden = true; }
-    prev.disabled = k === 1; next.disabled = k === chapters.length;
-    next.textContent = k === chapters.length ? 'The end' : 'Next →';
-    Array.prototype.forEach.call(nav.children, function (b, i) { b.setAttribute('aria-current', i === k - 1 ? 'true' : 'false'); });
-    document.getElementById('loreProgress').textContent = 'Chapter ' + k + ' of ' + chapters.length;
-    if (push) history.replaceState(null, '', '#' + k);
-    window.scrollTo(0, 0);
-  }
-  chapters.forEach(function (c) {
-    var b = document.createElement('button'); b.type = 'button'; b.textContent = c.n; b.setAttribute('aria-label', 'Chapter ' + c.n + ': ' + c.title);
-    b.addEventListener('click', function () { show(c.n, true); });
-    nav.appendChild(b);
-  });
-  prev.addEventListener('click', function () { if (n > 1) show(n - 1, true); });
-  next.addEventListener('click', function () { if (n < chapters.length) show(n + 1, true); });
-  window.addEventListener('hashchange', function () { show(fromHash(), false); });
-  show(fromHash(), false);
-})();
-</script>
 </body>
 </html>
