@@ -22,7 +22,7 @@ def paragraphs(path):
     out = []
     for block in re.split(r'\n\s*\n', text):
         b = block.strip()
-        if not b or b.startswith('#') or b.startswith('*Read it aloud'):
+        if not b or b.startswith('#') or b.startswith('*Read it aloud') or set(b) <= set('-*_ '):
             continue
         b = re.sub(r'[*_]', '', b)           # speak the words, not the markup
         out.append(b)
