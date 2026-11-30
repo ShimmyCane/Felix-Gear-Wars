@@ -32,3 +32,23 @@ Status: open items from the last review (30 Nov 2026). Each item says where it i
 - [x] Index page links to Campaign 4 (header and settings). `index.html`, 30 Nov 2026.
 - [x] Campaign 4 settings link back to the home page. `campaign4.html`, 30 Nov 2026.
 - [x] Headless check of index, Campaign 4 and the viewer: no page errors, no horizontal scroll at 390 px wide.
+
+## Campaign 4 levels (added 30 Nov 2026, after the first playable build)
+
+15. **Hauling is abstracted.** The valley's production (trees, quarry, barns, mills, bakery, sawmill) runs from the stockpile; builders walk out and back, but no cart walks from building to building. This does not match the "watch them carry" pillar for the levels. *Fix:* give each production building a worker and a carrier path, or show the carriers on the level screen as the town prototype does. Decide with the author.
+16. **Two rule files, not the project's named files.** The project rule says rules go in `js/sim.js` and `js/data.js`. The Campaign 4 rules are in `js/c4-sim.js` and `js/c4-data.js`. *Decide:* keep the new names (and update the project rule), or fold them into the named files.
+17. **The valley is small on a phone.** The eight-by-eight grid fits the width of a phone portrait screen at about 0.7 zoom. *Fix:* a landscape-first layout, or a smaller grid for early levels.
+18. **Pars are untested by a person.** The bot finishes in 10 to 150 seconds against pars of 120 to 480. *Fix:* a play-test by the author, then tune the pars.
+19. **Two copies of the voxel drawing.** `js/town.js` and `js/c4-art.js` both hold the same models and baking (the second is a copy, with the bakery and sawmill added). *Fix:* move the shared drawing into one file once Campaign 4 settles.
+20. **The Campaign 4 page is hand-written now.** `tools/make_viewer.py` no longer writes `campaign4.html`. Its level list comes from `js/c4-data.js`. *Note:* if the levels change, edit the data, not the page.
+21. **Goals and story text are English only, and written by hand.** No review yet by the author.
+22. **Not tested on an iPad or with a real touch.** The tap-to-build and the tray are tested in headless Chromium at 390 px only.
+23. **Unclear word "level".** On the Campaign 4 page, "Level 1: The people" (in the asset viewer) and the campaign levels (1-1 and so on) both use the word. See item 5.
+
+## Done in the play round (30 Nov 2026)
+
+- [x] Two-finger pinch zoom and one-finger pan on the play screen; mouse wheel and + and − zoom too. Tested in the browser (pan moves the view; pinch zooms, with limits 0.6 to 3.5).
+- [x] Tap to build on an empty square, with the building chosen in the tray (the building still needs its materials, delivered by builders).
+- [x] Villagers: tap a villager, then a tree, rock or workplace to put them to work; tap the villager again, or press "Put down the work", to free them. Workplaces make things only while staffed. Tested: every level is finished in the page with villagers assigned through the same calls.
+- [x] The play screen fits the valley between the two panels; the tray is one scrollable row.
+- [x] Level 3-3 fixed: bread feeds one loaf per three villagers, so one bakery can keep up.
