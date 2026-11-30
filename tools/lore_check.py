@@ -30,6 +30,8 @@ RETIRED = {
     'Wren': 'the book 3 archer is Ada now (Wend and Wren sounded alike)',
     'Battlemage Gate': 'the last gate of book 3 is the Rust Gate (the Keep is the Works\' home)',
     'the boy with the wheel': 'Ivo is they/them',
+    'Harl': 'Shadow Harl is Shadow Lisk now (Hal and Harl sounded alike)',
+    'Osk': 'Osk the Gatekeeper is Mott now (Osk and Osric sounded alike)',
 }
 # Files that are the current truth (checked for retired names and pronouns)
 LIVE = ['lore/cast.md', 'lore/outline.md', 'lore/books/*/bible.md', 'lore/books/*/arc.md', 'lore/books/*/beats.md',
@@ -169,7 +171,7 @@ def check_speakers(report):
             for key, who in overrides.items():
                 if not any(q.startswith(key) for q in quotes):
                     report['error'].append(('speakers', '%s chapter %02d' % (rel(spk_path), n), 'no line starts with "%s" any more' % key))
-                if who not in names:
+                if who not in names and who != 'Narrator':
                     report['error'].append(('speakers', '%s chapter %02d' % (rel(spk_path), n), '"%s" is not in the book %d cast (tools/lore_voices.json)' % (who, no)))
             guesses += sum(1 for pieces, _, _ in plan for p in pieces if p[0] == 'voice' and p[3] in ('turn', 'subject', 'unknown'))
         stale = [k for k in spk if not k.startswith('_') and int(k) not in chapters]

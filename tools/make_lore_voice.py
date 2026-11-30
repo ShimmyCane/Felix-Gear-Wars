@@ -11,7 +11,7 @@ How a chapter is read:
 - Words inside quotes are spoken by the character who says them, in that character's voice (tools/lore_voices.json).
   The speaker is worked out from the text ("said Oda", "Nell asked", "she said", who the paragraph is about, and whose
   turn it is). Where that guess is wrong, lore/books/<book>/speakers.json names the speaker: {"03": {"Who is that?": "Nell"}}
-  (chapter, then the first words of the quote).
+  (chapter, then the first words of the quote). "Narrator" there means the narrator reads it (a thought, a quoted word).
 - Sound words that stand alone in italics (*Tick.*, *DING! DING!*) are not read out: the voice leaves a gap and the Lore page
   plays a synthesized sound there.
 - Pauses: a short one between speakers, a longer one between paragraphs, longer still at a scene break (---), after the
@@ -152,7 +152,7 @@ def attribute(paras, cast, overrides):
             if i in quotes:
                 name, how = who[i]
                 pieces.append(('voice', name, p[1:-1], how))
-                if name and (not history or history[-1] != name):
+                if name and name != 'Narrator' and (not history or history[-1] != name):
                     history.append(name)
             else:
                 for j, s in enumerate(p.split('\x01')):

@@ -27,6 +27,14 @@ Newest first. The version number is `F.version` in `js/data.js`; the balance num
   - Music and sounds can each be switched off in ⚙️ Settings.
 - **New checks:** `tools/lore_check.py` (pronouns on cards and plan lines, retired names, unpublished drafts, speaker fixes that no longer match; warnings for repeated phrases, night/day mix-ups and guessed speakers) and `tools/audio_status.py` (which chapters and cards need recording again). Lessons from this work: `research/lessons_opus.md`.
 - **One command for the chapter books:** `tools/lore.py` (check, publish, voices, record, status), with a diagram of the workflow before and after (`planning/schematics/lore-workflow.svg`). Book 3 is known to the publish and Lore-page tools.
+- **Book 3 is written and published** (The Lanes, v001). The plan was reviewed with the lessons from books 1 and 2 first (`lore/books/book-3-the-lanes/reviews/plan-review.md`):
+  - The chapters now follow the game's chapters and bosses one for one.
+  - Names that sounded alike were changed: Shadow Harl is now Shadow Lisk, and Osk is now Mott.
+  - The book has a goal: bring the old Rust King home.
+  - The last Lane Captain is old Captain Rivet from book 1.
+  - Then ten chapters were drafted, reviewed (`reviews/book-review.md`) and finalised.
+  - Speaker fixes are in `speakers.json`; Captain Rivet and Corra have voices.
+  - The book 3 diagram is drawn from the published book.
 - Recorded so far with the new narration: book 1 chapter 1 (a sample). Everything else, and the story cards, need `tools/make_lore_voice.py` and `tools/make_voice.py` run again.
 
 ## 0.17.0

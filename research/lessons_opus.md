@@ -62,6 +62,18 @@ narration setup (a voice per character, sound cues, music on the Lore page). Sho
 22. **Changing a story card changes its recording.** Card text feeds the narration hash, so every card edit means re-recording
     that card. The balance tool does not read the text, so it is unaffected.
 
+## Book 3 (written after the review)
+
+23. **Review the plan before writing a word.** The book 3 plan had two pairs of sound-alike names (Hal and Harl, Osk and Osric), a
+    captain order that did not match the game, no reason for the journey, and captains who vanished after their chapter. All of that
+    was cheaper to fix in the plan (`reviews/plan-review.md`) than it would have been in ten chapters.
+24. **Fill in a "where is everyone" table for the whole book**, not only for the main cast. In draft 1, Teodor said "I want to see what
+    happens next" and then disappeared, and Hal knew something only Brask could have told him while Brask was with the squad.
+25. **Write "said Name" more than you think you need.** Every clear "said Tobin" is a line the narrator gets right. Lines spoken from the
+    dark, by a captain with three voices, or quoted in a character's thoughts still need `speakers.json` (`Narrator` for the last kind).
+26. **A fix can bring its own slip.** The fix for Hal's line said the Iron Captain passed "this afternoon"; she had left the day before.
+    Re-read each fix against the time of day.
+
 ## Tools made from these lessons
 
 - `tools/lore_check.py`: pronouns on cards and plan lines, retired names, unpublished drafts, stale speaker fixes; warnings for

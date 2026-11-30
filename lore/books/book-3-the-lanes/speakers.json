@@ -1,0 +1,10 @@
+{
+ "_about": "Who says a line, where tools/make_lore_voice.py would guess wrong. Chapter, then the first words of the quote. \"Narrator\" is for words in quotes that nobody says aloud (a thought, a word quoted in the narration). Check with: python3 -I tools/lore.py voices 3",
+ "03": {"with respect": "Narrator"},
+ "04": {"What do you call a gatekeeper": "Osric", "Knock knock": "Osric", "don't be silly": "Narrator"},
+ "06": {"Nobody,": "Shadow Lisk", "Actually, I prefer": "Shadow Lisk", "And this is us today": "Ada"},
+ "07": {"LEFT ROAD!": "Iron Captain", "Watch their feet": "Sefa", "left": "Narrator", "Why didn't you say anything sooner": "Tobin"},
+ "08": {"LEFT!": "Three-Lane Captain", "RIGHT!": "Three-Lane Captain", "NO, MIDDLE!": "Three-Lane Captain"},
+ "09": {"We attack on the": "Three-Lane Captain", "We attack in the middle": "Three-Lane Captain", "We do not!": "Three-Lane Captain", "We do too!": "Three-Lane Captain", "Well, we never agree": "Three-Lane Captain", "The left road goes up": "Tobin", "One, two, three": "Osric", "They held every road": "Three-Lane Captain", "Because they agreed": "Three-Lane Captain", "Each one did their own road": "Three-Lane Captain", "Do you suppose": "Three-Lane Captain", "Let's go home": "Three-Lane Captain"},
+ "10": {"Halt,": "Captain Rivet", "Corra,": "Corra", "*King: gone.": "Ada", "With the greatest respect": "Sir Hobb", "Well done,": "Iron Captain", "Hooray!": "Three-Lane Captain"}
+}

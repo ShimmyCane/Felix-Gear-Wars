@@ -219,7 +219,7 @@
   },
   {
    "id": "osk",
-   "name": "Gatekeeper Osk",
+   "name": "Gatekeeper Mott",
    "kind": "horde",
    "motivation": "sleep on the spike gate",
    "viewpoints": [],
@@ -227,8 +227,8 @@
     "coast"
    ],
    "aliases": [
-    "Gatekeeper Osk",
-    "Osk"
+    "Gatekeeper Mott",
+    "Mott"
    ]
   },
   {
@@ -799,7 +799,7 @@
    "id": "ev_osk_asleep",
    "chapter": 4,
    "book": 3,
-   "text": "Gatekeeper Osk sleeps on the spike gate; the squad makes them laugh and they wake",
+   "text": "Gatekeeper Mott sleeps on the spike gate; the squad makes them laugh and they wake",
    "touches": [
     "osk",
     "ash_road"

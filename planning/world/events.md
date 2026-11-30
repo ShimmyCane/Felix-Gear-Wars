@@ -10,7 +10,7 @@ Choose from these when shaping the timeline. Each one should change the map, the
 ## Allied Horde companies
 - A Horde company that is tired of its captain switches sides (the Golden Farms company in chapter 4).
 - A Horde faction allied with the Rust Throne decides to stay neutral, so one road is quieter than expected.
-- Option: an allied company is loyal to a particular captain (Brask, Vell, Hobb, Osk, Ring, Harl, the Iron Captain, Teodor,
+- Option: an allied company is loyal to a particular captain (Brask, Vell, Hobb, Mott, Ring, Lisk, the Iron Captain, Teodor,
   or the Three-Lane Captain). Their choices change when that captain falls.
 
 ## Internal quarrels in the Horde

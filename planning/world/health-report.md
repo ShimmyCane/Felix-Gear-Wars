@@ -21,7 +21,8 @@ None. The world is covered and plays out.
 ## Changes since the last snapshot
 
 - Compared with snapshot-2026-11-30.json.
-- Nothing has changed since the last snapshot.
+- ~ factions: osk changed
+- ~ events: ev_osk_asleep changed
 
 ## Checks passed
 
@@ -40,8 +41,8 @@ None. The world is covered and plays out.
 - [x] The Three-Lane Captain is in the story (a viewpoint, or on the map)
 - [x] The Iron Captain has a motivation
 - [x] The Iron Captain is in the story (a viewpoint, or on the map)
-- [x] Gatekeeper Osk has a motivation
-- [x] Gatekeeper Osk is in the story (a viewpoint, or on the map)
+- [x] Gatekeeper Mott has a motivation
+- [x] Gatekeeper Mott is in the story (a viewpoint, or on the map)
 - [x] Golden Farms company (switches sides) has a motivation
 - [x] Golden Farms company (switches sides) is in the story (a viewpoint, or on the map)
 - [x] The Battlemage King has a motivation
@@ -157,7 +158,7 @@ None. The world is covered and plays out.
 - [x] Refugees from the Pines is touched by an event
 - [x] The Three-Lane Captain is touched by an event
 - [x] The Iron Captain is touched by an event
-- [x] Gatekeeper Osk is touched by an event
+- [x] Gatekeeper Mott is touched by an event
 - [x] Golden Farms company (switches sides) is touched by an event
 - [x] The Battlemage King is touched by an event
 - [x] Frostmane Vell is touched by an event
@@ -184,7 +185,7 @@ None. The world is covered and plays out.
 - [x] chapter 4 map: "Reed Road (Dunya)" is in the bible
 - [x] chapter 4 map: "Hill Road (Wend)" is in the bible
 - [x] chapter 4 map: "Horse boats on the river" is in the bible
-- [x] chapter 4 map: "Gatekeeper Osk (asleep)" is in the bible
+- [x] chapter 4 map: "Gatekeeper Mott (asleep)" is in the bible
 - [x] chapter 5 map: "Ash Road (Tobin)" is in the bible
 - [x] chapter 5 map: "Reed Road (rearguard)" is in the bible
 - [x] chapter 5 map: "Hill Road (Wend)" is in the bible

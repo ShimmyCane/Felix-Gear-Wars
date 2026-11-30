@@ -30,18 +30,19 @@ Each one is the boss of a level in the game.
 | **The Bronze Warden** | she/her | Strict and very correct. Counts her shields out loud. | To be the true keeper of bronze. The Works' bronze is "too shiny". | A wide ring that stones cannot cross. |
 | **The Battlemage King** | he/him | Grand and hungry, like a fire that talks. | To burn the whole valley so no one can be called a keeper. | Fire, and a crown of lightning. |
 
-### Book 3 lane captains
+### Book 3 lane captains (in the game's chapter order)
 | Name | Pronouns | Lane | Voice | Wants | Method |
 |---|---|---|---|---|---|
 | **Brask the Thin** | he/him | middle | Quick and nervous. Talks to his own feet. | To be first, for once. | Runs the middle road alone. |
-| **Frostmane Vell** | she/her | middle | Cold, exact. Never smiles. | A silent road. | Freezes the middle road. |
+| **Frostmane Vell** | she/her | middle | Cold, exact. Never smiles. | A silent road, so she can hear the ice. | Freezes the middle road. Beaten by the sun, not by kindness. |
 | **Sir Hobb Greywater** | he/him | right | Friendly and very polite. Says "with respect" before every insult. | To keep the hill. | Flanks from the high ground. |
-| **Osk the Gatekeeper** | they/them | left | Calm, like a gate on a hinge. | To keep the spike road shut. | Spikes and patience. |
+| **Mott the Gatekeeper** | they/them | left | Calm, like a gate on a hinge. Yawns mid-word. | Sleep. They are simply very tired. | Snores across the spike road in the fog. |
 | **Captain Ring** | she/her | middle, the bell | Sings her orders. | To ring the bell and call every lane. | Calls the whole Horde. |
-| **Shadow Harl** | he/him | right | Whispers, then laughs. | To get behind the shield line. | Slips in from the back. |
+| **Shadow Lisk** | he/him | right | Whispers, then laughs. | To get behind the shield line. | Slips in from the back. |
 | **The Iron Captain** | she/her | left | Clanks. Repeats herself. | To be a wall across three lanes. | Plate and weight. |
 | **Gate Captain Teodor** | he/him | the throne gate | Bored, grand, elegant. | To hold the gate for the King. | Shield rings. |
-| **The Three-Lane Captain** | they/them | all three | Speaks in three voices at once, one per lane. | To strike all lanes together. | Attacks every road at once. |
+| **The Three-Lane Captain** | they/them | all three | Speaks in three voices at once, one per lane. | To strike all lanes together (if they could only agree). | Attacks every road at once. |
+| **Captain Rivet** | he/him | the Rust Throne (the last Lane Captain) | Gruff, kind underneath. Still asks for biscuits. | For the old King not to be lonely. | Carried the King to his throne; guards him. Corporal Rivet of book 1, old now. |
 
 ## The heroes
 
@@ -71,6 +72,7 @@ Each one is the boss of a level in the game.
 - **Osric Fenn** (he/him), builder. Jokes all the time, and means it when he stops.
 - **Sefa Marrow** (she/her), healer. Says the least, does the most. Knows the stories of the old keepers.
 - **Pell** (they/them), nineteen, the newest. Sent from the wizards' school with the old lane whistle.
+- **Corra** (she/her), a battlemage sent by the Battlemage King (book 2) for the last road. A small part.
 
 ## Motifs in each book
 - Book 1 (The Keeper of the Wheel): friendship (Ivo and Nell), loyalty (Oda, the spearman), hard work (the wheel), good decisions (Ivo says no to stopping).

@@ -68,7 +68,7 @@ window.FGW_WORLD = {
         { id: 'reed', name: 'Reed Road (Dunya)', x: 650, y: 460, state: 'across the river' },
         { id: 'hill', name: 'Hill Road (Wend)', x: 340, y: 260, state: 'moving to the pines portal' },
       ],
-      enemies: [ { name: 'Horse boats on the river', x: 620, y: 420, known: true }, { name: 'Gatekeeper Osk (asleep)', x: 720, y: 500, known: true } ],
+      enemies: [ { name: 'Horse boats on the river', x: 620, y: 420, known: true }, { name: 'Gatekeeper Mott (asleep)', x: 720, y: 500, known: true } ],
       events: ['A fire on the riverbank. The boats are lost. The river opens.', 'A Horde company switches sides and joins the refugees.'],
       portals: { gate: 'held', pines_portal: 'found' } },
     { n: 5, month: 12, title: 'The Long Wall',
