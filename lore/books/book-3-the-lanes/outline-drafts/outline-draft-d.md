@@ -8,7 +8,10 @@ in `arc.md` / `beats.md` (and the published v001 built from it) once approved.
 2. **The gate starts small: four squads a turn.** The army in the field grows as the war goes on: resources (farms restored,
    refugees who become workers), more portals (the Pines, the Brass Hills), allies (a Horde company that changes sides, Lisk's scouts),
    and mercenaries (a free company hired with the farms' gold). Each chapter opens on Pim's count at the gate, so the reader can feel it grow.
-3. **Fixes from the review lessons:** the Battlemage King is the Works' friend after book 2, so he no longer raids the farms (Lisk's
+3. **People come and go.** Allies are found and groups join; people leave too (hurt, settling, their own quests, going home).
+   Portals bring occasional reinforcements: batches of trainees, keen but green, who refill the ranks and must be looked after; and
+   the Keep's workshops train new kinds of fighters (the game's new units for each chapter). See "Comings and goings" below.
+4. **Fixes from the review lessons:** the Battlemage King is the Works' friend after book 2, so he no longer raids the farms (Lisk's
    raiders do); Wren is Ada and Osk is Mott; the Rust King remembers book 1; everyone has a place in every chapter (table below).
 
 ## How the three books differ
@@ -39,12 +42,26 @@ At home: **Pim** keeps the gate's count, **Mara** keeps the ledger of food and w
 the reeds. The arc of the roads: the Ash Road does well and then must wait; the Reed Road struggles and is reinforced; the Hill Road
 is held back and comes in late, which turns the war.
 
+## Comings and goings (the army is never the same twice)
+- **Who comes:** groups found on the way (the Golden Farms company, the monks of the Silent Bell, Lisk's scouts), a hired free company,
+  batches of trainees through the portals, and new kinds of fighters from the Keep's workshops, one or two each chapter, the same as the
+  game's new units (spearmen and archers in chapter 1; mages and freezers in 2; knights and summoners in 3; builders and fighters in 4;
+  flankers and catapults in 5; apprentices and riders in 6; monks and tanks in 7; assassins and shield casters in 8; crossbowmen and
+  healers in 9; the battlemage in 10).
+- **Who leaves:** the hurt go home through the gate; some settle where they are needed; a hired company leaves when it is not paid;
+  some go on quests of their own; at the end, almost everyone goes somewhere different.
+- **Trainees are not veterans.** The first batch freezes in its first fight. The veterans teach them (Ada, Dunya). By chapter 9 a
+  trainee squad holds a road on its own: the payoff of looking after the ranks.
+- **Pim's count** at the start of each chapter says it all in one line: who came through, who went home.
+
 ## Chapters
 Each: the game chapter and boss, the tactic (from `research/tactics/`), when it happens, the gate count, start, middle, end, hook,
 the feeling, and the moral. Inspirations are only feelings, with fictional names (`research/tactics/story-inspirations.md`).
 
 ### 1. The Gate Opens (game: Three Roads; boss Brask the Thin)
 - **Tactic:** choosing the ground; concentrated volleys. **When:** dawn to midday. **Gate:** 4 squads a turn.
+- **Arrives:** the first four squads (spearmen and archers): Tobin's, and three of Dunya's shield column.
+- **Leaves:** nobody yet.
 - **Start:** in the Keep's cellar, Pim counts what the gate can carry: four. Mara asks who goes first. Tobin says he will. Tam and
   Ivo see them off.
 - **Middle:** the gate opens onto a wet plain. Tobin chooses a firm rise above the reeds for the Ash Road squad. The Horde waits below,
@@ -56,6 +73,8 @@ the feeling, and the moral. Inspirations are only feelings, with fictional names
 
 ### 2. Through the Reed Sea (game: Mages on the Middle Road; boss Frostmane Vell)
 - **Tactic:** flanking along firm ground; combined arms (shields and archers together). **When:** a cold dawn. **Gate:** 4.
+- **Arrives:** Juno, with two marsh rune-readers (the first mages); frost-throwers from the Keep's ice house (freezers), to answer frost with frost.
+- **Leaves:** Juno stays behind at the causeway to keep it open: she has found the place she belongs (she settles).
 - **Start:** Dunya's column is up to its knees in the Reed Sea; carts sinking. Frostmane Vell freezes the reeds around them, so they can
   neither go on nor go back.
 - **Middle:** Pell, on the Ash Road rise, sees the frost creeping and says so twice before Tobin listens. Juno comes through the gate
@@ -69,6 +88,8 @@ the feeling, and the moral. Inspirations are only feelings, with fictional names
 
 ### 3. The Road That Ran Away (game: The Flank; boss Sir Hobb Greywater)
 - **Tactic:** feigned retreat; ambush. **When:** a misty morning. **Gate:** 4; the Hill Road comes through early.
+- **Arrives:** Wend's archers, early; knights; a summoner from the Keep's workshop, who calls stoneguards out of the ground.
+- **Leaves:** the refugees from the Pines go back through the gate to the Keep, where they become millers and farmhands (more food for the army).
 - **Start:** Sir Hobb Greywater's riders come down the Ash Road from the high ground, very politely sure they have won.
 - **Middle:** Tobin orders the Ash Road squad to fall back, slowly, into the fog of the Pines. The fall-back is frightening; the reader
   feels it before the win. In the trees, Wend's archers wait, sent through the gate early by Pim's count.
@@ -79,6 +100,8 @@ the feeling, and the moral. Inspirations are only feelings, with fictional names
 
 ### 4. Lanterns on the River (game: Fog on the Lanes; boss Mott the Gatekeeper)
 - **Tactic:** a ruse; fire on the water (no one is harmed: only empty boats). **When:** a foggy night. **Gate:** 4, and the first allies.
+- **Arrives:** the Golden Farms company (fighters), the first allies; Osric's builders with spike walls.
+- **Leaves:** nobody yet; Brask, beaten, runs home to the Horde and does not come back.
 - **Start:** a river crosses the Reed Road. Mott the Gatekeeper sleeps on a spiked boom across it, and the Horde's boats are moored
   beyond, waiting for the column to try.
 - **Middle:** the Golden Farms company, a Horde company tired of being shouted at and never fed, sends a message: they will change
@@ -91,6 +114,8 @@ the feeling, and the moral. Inspirations are only feelings, with fictional names
 
 ### 5. The Bell Road (game: The Bell Road; boss Captain Ring)
 - **Tactic:** holding action and rearguard. **When:** afternoon into evening. **Gate:** 4, plus the Pines portal (2 more a turn).
+- **Arrives:** the first batch of trainees through the Pines portal: young flankers, green as grass, sent to fill Hal's place; catapults from the Keep.
+- **Leaves:** Hal, hurt in the rearguard, is carried home through the gate.
 - **Start:** Captain Ring rings the Horde's iron bell at the Silent Bell and calls every Horde company onto the bell road, where the
   convoy is crossing. One wagon is lost.
 - **Middle:** the convoy must get through. Dunya asks for a rearguard. Hal, with a bad knee he has never mentioned, steps forward first.
@@ -103,6 +128,8 @@ the feeling, and the moral. Inspirations are only feelings, with fictional names
 
 ### 6. Shadows and Shields (game: Shadows and Shields; boss Shadow Lisk)
 - **Tactic:** supply interdiction; defeat in detail. **When:** a week of dusks. **Gate:** 6 a turn; the farm company; mercenaries hired.
+- **Arrives:** the Brass Hills free company (riders, hired with the farms' first gold); apprentices from the wizards' school; Lisk, as scout.
+- **Leaves:** half the Golden Farms company, who stay on the farms they restored (they settle).
 - **Start:** the Horde lives off the Golden Farms; its army is strong because it eats. And Shadow Lisk's raiders have been slipping
   through the shield line at dusk, taking from the convoys.
 - **Middle:** Tam drives the wagons down the Hill Road, and the squads stop at each farm to restore it, planting and feeding the people
@@ -115,6 +142,8 @@ the feeling, and the moral. Inspirations are only feelings, with fictional names
 
 ### 7. The Iron Wall (game: Crossbows in Three Lanes; boss the Iron Captain)
 - **Tactic:** the oblique attack (strike one end of a line hard). **When:** noon. **Gate:** 6; a setback.
+- **Arrives:** the monks of the Silent Bell, who walk with the army after chapter 5; tanks from the Keep's foundry.
+- **Leaves:** the free company: their pay was with the lost courier, so they march home (mercenaries leave when they are not paid). Sefa takes the wounded home through the gate.
 - **Start:** the Iron Captain's wall of plate and crossbows stretches across all three roads. She repeats every order so many times that
   her own soldiers do not know which one she meant.
 - **Middle:** a setback: the courier carrying the plan for the Brass Hills portal is lost in the hills, and the portal is a month away
@@ -127,6 +156,8 @@ the feeling, and the moral. Inspirations are only feelings, with fictional names
 
 ### 8. Night on the Hill (game: The Rust Gate; boss Gate Captain Teodor)
 - **Tactic:** night and surprise; the reserve counterattack. **When:** sunset to dawn. **Gate:** 6, then the Brass Hills portal: 8 a turn.
+- **Arrives:** assassins (Lisk's scouts); shield casters from the Bronze Hall through the new Brass Hills portal, sent by the Warden of book 2; a second batch of trainees.
+- **Leaves:** Osric stays at the river crossing to build a bridge the convoys can use for years (his own quest).
 - **Start:** Gate Captain Teodor holds the hill in front of the Rust Gate with a ring of bronze shields. He is bored. He has heard every plan.
 - **Middle:** the squads cross the river in the dark, passing one shared lantern from hand to hand so that no one is lost (a light that
   lasts the whole night). Wend's archers, held back the whole war, wait out of sight. Lisk finds the lost courier, alive, in the hills, and
@@ -138,6 +169,8 @@ the feeling, and the moral. Inspirations are only feelings, with fictional names
 
 ### 9. Every Road at Once (game: Every Road at Once; boss the Three-Lane Captain)
 - **Tactic:** concentration (all three roads strike one point at one time). **When:** the next morning. **Gate:** 8, and enough squads at last.
+- **Arrives:** Sefa comes back with healers; the Iron Captain's crossbowmen, who would rather follow someone who says things once.
+- **Leaves:** nobody: this is the day everyone is needed.
 - **Start:** the Three-Lane Captain argue with themselves in three voices, and split their army across all three roads.
 - **Middle:** Pell and Pim plan it on the ledger, through the gate: every road strikes the same point at the same moment, while the
   Horde is spread thin. Tobin cannot be on every road; he trusts Dunya and Wend to lead theirs, and Pell to call the timing.
@@ -148,6 +181,8 @@ the feeling, and the moral. Inspirations are only feelings, with fictional names
 
 ### 10. The Stone Gate (game: The Last Crossing; boss the last Lane Captain)
 - **Tactic:** the shield wall; holding a gate. **When:** sunset, then the first stars. **Gate:** everyone; the whole kingdom.
+- **Arrives:** Hal, healed enough to walk; Corra, a battlemage sent by the Battlemage King (book 2), the Works' friend.
+- **Leaves:** at the end, almost everyone: Dunya stays to keep the Stone Gate; Wend and Ada go home to the Whistling Wood; Lisk goes off alone to find out where the portals came from; Tobin walks the King home.
 - **Start:** the Stone Gate, an old fort before the Rust Throne. The last Lane Captain holds it with the Horde's last line. The old
   Rust King, carried there from his nap at the Keeping Wheel, sits on his throne behind it.
 - **Middle:** it looks as if the three roads cannot get through. Dunya's shield column takes the gate and holds it (a last stand that is
@@ -160,21 +195,28 @@ the feeling, and the moral. Inspirations are only feelings, with fictional names
 ## Where is everyone
 | Who | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Tobin, Pell, Osric, Sefa (Ash Road) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Hal (Ash Road) | ✓ | ✓ | ✓ | ✓ | rearguard, hurt | at the Keep | at the Keep | at the Keep | at the Keep | comes back |
-| Dunya (Reed Road) | stuck | crosses | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | holds the gate |
-| Wend, Ada (Hill Road) | at the Keep | at the Keep | through early | ✓ | Pines portal | ✓ | ✓ | the reserve | ✓ | ✓ |
-| Pim, Mara (the gate, the ledger) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | plans with Pell | ✓ |
-| Juno | | finds the causeway | back at the Keep | | | | | | | |
+| Tobin, Pell (Ash Road) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Hal | ✓ | ✓ | ✓ | ✓ | hurt, goes home | at the Keep | at the Keep | at the Keep | at the Keep | comes back |
+| Osric | ✓ | ✓ | ✓ | builders | ✓ | ✓ | ✓ | stays to build the bridge | at the bridge | at the bridge |
+| Sefa | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | takes the wounded home | at the Keep | back, with healers | ✓ |
+| Dunya (Reed Road) | stuck | crosses | ✓ | ✓ | the rearguard | ✓ | ✓ | ✓ | ✓ | holds the gate, stays |
+| Wend, Ada (Hill Road) | at the Keep | at the Keep | through early | ✓ | Pines portal | ✓ | ✓ | the reserve | ✓ | go home to the wood |
+| Pim, Mara | the gate and the ledger, every chapter; Pim plans with Pell in 9 | | | | | | | | | |
+| Juno | | finds the causeway, stays there | at the causeway | | | | | | | |
 | Tam (wagons) | sees them off | | | | the convoy | the supply road | | | | |
-| Golden Farms company (allies) | | | | joins | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Mercenaries (Brass Hills free company) | | | | | | hired | ✓ | ✓ | ✓ | ✓ |
-| Lisk | | | | | | caught, scout | ✓ | finds the courier | ✓ | ✓ |
+| Golden Farms company | | | | joins | ✓ | half settle on the farms | half | half | half | half |
+| Free company (mercenaries) | | | | | | hired | leave, unpaid | | | |
+| Trainees | | | | | first batch, green | learning | learning | second batch | hold a road | ✓ |
+| Monks of the Silent Bell | | | | | met | | join | ✓ | ✓ | ✓ |
+| Lisk | | | | | | caught, scout | ✓ | finds the courier | ✓ | goes off alone |
 | Teodor | | | | | | | | follows | ✓ | writes the end |
-| Captains after their chapter | Brask runs home; Vell withdraws; Hobb rides home; Mott sleeps again; Ring goes quiet; the Iron Captain falls back; the Three-Lane Captain march home | | | | | | | | | |
+| Brask | scout, runs | | | runs home for good | | | | | | |
+| Other captains after their chapter | Vell withdraws (2); Hobb rides home (3); Mott sleeps again (4); Ring goes quiet (5); the Iron Captain falls back, and some of her crossbowmen join later (7, 9); the Three-Lane Captain march home (9) | | | | | | | | | |
 
 ## Plants and payoffs
-- The gate's count (1) grows every chapter and is "everyone" at the end (10).
+- The gate's count (1) grows and shrinks with every coming and going, and is "everyone" at the end (10).
+- The green trainees (5) freeze in their first fight, are taught by the veterans, and hold a road on their own (9).
+- The free company leaves unpaid (7): Mara's ledger shows why promises to people matter as much as stores.
 - The village bell (1) is the Silent Bell (5).
 - Pell's warning (2) is why Pell calls the timing (9).
 - The second portal (3) is captured (5); the Brass Hills portal (6) is lost (7) and won (8).
