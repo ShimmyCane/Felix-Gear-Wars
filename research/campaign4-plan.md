@@ -2,6 +2,8 @@
 
 Status: **very early, for discussion.** Nothing here is built or decided. Companion to `research/campaign4-games.md` (what other games do). Working title: *The Settled Valley* (placeholder).
 
+**Naming.** Campaign Four is kept separate from a parallel branch that renames the first three rounds as Campaign One, Two and Three. This plan uses "Campaign Four" only and does not rename or refer to those rounds by their book numbers. Any shared naming is decided when the two branches meet.
+
 ## 1. The vision in plain words
 
 - After the Horde is beaten, the valley is ours to run. The old Horde folk are still here, with their habits, worries and ways of doing things. The problems are still here too: food, housing, debts, sickness, rules.
@@ -76,12 +78,12 @@ Keep each step small enough to test on the iPad in one sitting.
 ## 9. Questions for Jimmy and Felix
 
 1. **Length.** Eight chapters of three levels (as now), or fewer and longer (a chapter is a year)?
-2. **Premise.** Does this start after the Horde is beaten at the end of the first campaign (chapter 8, The Rust Throne), with the former Horde folk living in the valley? Or is it a different world? (Also: "campaign 4" is the name we use; books 1 to 3 are already built, so it may be Book 4.)
+2. **Premise.** Does this start after the Horde is beaten at the end of the first round (chapter 8, The Rust Throne), with the former Horde folk living in the valley? Or is it a different world?
 3. **The player's role.** Administrator with a desk (the plan above), or still the Keeper with gears?
 4. **Pace.** Seasons in real minutes (about a minute per season), or whatever the player sets with speed?
 5. **Laws.** Keep the choice of law per chapter, or make laws come from the story only?
 6. **Engine.** Option A (a mode in this page) or B (its own page)?
-7. **Book 4.** The early idea in `research/books-4-5.md` (the Supply Roads) is a travelling campaign. Do we keep it as its own book, or fold it into this town plan?
+7. **Relation to `research/books-4-5.md`.** The early Book 4 idea (the Supply Roads, a travelling campaign) is separate from this plan. Leave it as it is for now, or fold it into this town plan later?
 8. **Fire and sickness.** Keep them as small, gentle pressures (a well, a vet), or leave them out for the first pass?
 
 ## 10. Risks
