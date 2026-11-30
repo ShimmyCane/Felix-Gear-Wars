@@ -1,0 +1,70 @@
+# Lessons learned (Opus): the story review and the narration rebuild
+
+From the session of 2026-11-30 (PR #18): a review of the chapter books 1 to 3, fixes to every inconsistency found, and a new
+narration setup (a voice per character, sound cues, music on the Lore page). Short, so the next session reads it.
+
+## Stories
+
+1. **A review that checks plants and payoffs can still miss people in two places.** Book 2's own book review passed, yet Sela
+   stayed at the mill in chapter 1 and worked the forge in chapter 5, and Anselm rang the Works bell and the Crossing bell.
+   For each chapter, ask "where is everyone?" (who is on the wagon, who stayed home), not only "is the plant paid off?".
+2. **When a chapter moves a place, check the route.** The night forge was "by the crossing", two chapters before the wagon
+   reaches the Crossing. Keep the route order (valley, marsh, Bramley Cross, pines, Crossing, Bronze Hall, pass, Keep) in view.
+3. **A recurring character must remember the last book.** The Whistle Thief and Wend made up in book 1 and then had the same
+   quarrel in book 2 as if it never happened. The Rust King's book 3 plan repeated his book 1 ending. Before writing a
+   returning character, read what they already learned, and give them a new step.
+4. **The game cards are written apart from the books, so they drift.** Four cards had the wrong pronoun (the Whistle Thief,
+   Fogblade, Captain Clatter, the Bronze Warden), and the Battlemage Keep was in three places. The cast list is the truth;
+   `tools/lore_check.py` now checks the cards against it.
+5. **Say names out loud.** Wend and Wren are one letter apart, both archers, both from the Whistling Wood. Read aloud, or by
+   the narrator, they are the same person. The book 3 archer is now Ada (the girl at the well in book 2).
+6. **The joins between chapters are where time slips.** Chapter 8 ended at night and chapter 9 had "stars peeping through the
+   morning" and a blue sky. Check the last paragraph of a chapter and the first of the next together.
+7. **A hook must point at the next captain's own thing.** "Something made of smoke" led into Fogblade's fog (smoke is the Ash
+   Wizard's), and "a shiny shadow lying in the grass" led into Clatter, who is standing and shouting.
+8. **Watch for a formula.** "Nobody has ever ___ me before" solved nine captains in book 1, and all five book 2 captains turned
+   out to be lonely. Vary the need, or let the first kind act fail.
+9. **When a book changes the plan, change the outline too.** The outline said the Heart goes from the meadow to the Works;
+   book 2 had it leave the Works for the Keep with no reason given. Now the valley floods and the Works moves to the Keep,
+   and `lore/outline.md` and the book 2 bible say so.
+10. **Small sums matter to children.** "They counted to twenty... 'Thirty,' said the Pike Lord." Three prizes promised, one
+    given. A careful reader of six notices.
+
+## Narration
+
+11. **Check that the accent setting matches the voice.** `bm_fable` is a British voice, and both scripts asked Kokoro for American
+    English (`en-us`). Use `en-gb` for the `bm_`/`bf_` voices (`tools/voice_lib.py`, `LANG`).
+12. **A cast designed to be told apart needs more than one voice.** `cast.md` gives every captain a voice; the audio had one.
+    `tools/lore_voices.json` now holds a voice for each character (blends and pitch allowed); a returning character keeps theirs.
+13. **Working out who speaks gets most lines right from the text, but not all.** "said Oda" and "Nell asked" are easy.
+    "she said" is the hard case in book 2, which has many women: look at who the paragraph, then the paragraph before, is about,
+    before guessing from turn order. The rest go in `lore/books/<book>/speakers.json` (chapter, first words of the quote).
+    Always check with `python3 -I tools/make_lore_voice.py --plan --guesses --book N` before recording.
+14. **Speaker fixes keyed by words go stale when the words change.** `tools/lore_check.py` reports a fix that no longer matches a line.
+15. **A "has it changed?" check must cover everything the output depends on.** The old chapter stamp held only the text, so
+    a new voice or speed never re-recorded. The hash now covers text, cast, respellings, speaker fixes and the tool version.
+16. **Don't send sound words to the voice.** `*Zzzzzzzzz-HONK.*` and `*DING! DING! DING!*` come out garbled. The voice leaves a gap,
+    and the Lore page plays a synthesized sound there (`js/audio.js`, `s_` sounds), which keeps the "synthesis only" rule.
+17. **Run the real model before calling a voice tool done.** Installing Kokoro in the scratchpad (a few minutes) caught a missing
+    import in `make_voice.py` that reading the code had missed. A chapter takes about two minutes to record.
+18. **When the person says they will record, record one sample only.** Book 1 chapter 1 was recorded to prove the setup; the rest
+    was left for them, and `tools/audio_status.py` lists what is still to do.
+
+## Working method
+
+19. **Edit the final draft, then publish.** The published chapters are copies of `drafts/chapter-NN-draft-3.md`;
+    `tools/publish_lore.py` archives the old version. A tiny fix right after a publish can go into both files to keep the version.
+20. **Exact replacements, each matching once, make many text edits safe.** More than a hundred edits went through a small
+    script that refuses any edit whose old text is missing or appears twice. Book 2 is hard-wrapped, so copy its line breaks exactly.
+21. **Prove a checker on the old text.** `lore_check.py` was run on the text before the fixes (it must find the bugs) and on the
+    fixed text (it must find nothing). Where it flagged a line that a person would also misread ("Ivo counts with him"),
+    the line was reworded rather than the checker taught an exception.
+22. **Changing a story card changes its recording.** Card text feeds the narration hash, so every card edit means re-recording
+    that card. The balance tool does not read the text, so it is unaffected.
+
+## Tools made from these lessons
+
+- `tools/lore_check.py`: pronouns on cards and plan lines, retired names, unpublished drafts, stale speaker fixes; warnings for
+  repeated phrases, night/day mix-ups and guessed speakers. Run it before publishing or recording.
+- `tools/audio_status.py`: which chapters and cards need recording again, and the commands to do it. No model needed.
+- `tools/make_lore_voice.py --plan --guesses`: who says each line, before spending time on a recording.

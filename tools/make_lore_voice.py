@@ -195,20 +195,39 @@ def spoken(text, cast_all):
     return s
 
 
-def record(kokoro, book, n, cast_all, force):
+def chapter_files(book, n):
     folder, bid = BOOKS[book]
-    title, paras, plan, cast, overrides = chapter_plan(book, n, cast_all)
     out = os.path.join(ROOT, 'audio', 'lore', '%s-ch%02d.mp3' % (bid, n))
-    meta_path = out[:-4] + '.json'
+    return out, out[:-4] + '.json'
+
+
+def chapter_hash(book, n, cast_all, overrides):
+    """What a recording depends on: the text, the cast, the respellings, the speaker fixes, and this tool's settings."""
+    folder, _ = BOOKS[book]
     src = open(os.path.join(ROOT, 'lore', 'books', folder, 'published', 'current', 'chapter-%02d.md' % n), encoding='utf-8').read()
-    h = V.text_hash(VERSION, V.LANG, src, json.dumps(cast_all['books'][str(book)], sort_keys=True),
-                    json.dumps(cast_all.get('PRONOUNCE', {}), sort_keys=True), json.dumps(overrides, sort_keys=True))
-    if not force and os.path.exists(out) and os.path.exists(meta_path):
-        try:
-            if json.load(open(meta_path)).get('hash') == h:
-                print('skip', out); return
-        except ValueError:
-            pass
+    return V.text_hash(VERSION, V.LANG, src, json.dumps(cast_all['books'][str(book)], sort_keys=True),
+                       json.dumps(cast_all.get('PRONOUNCE', {}), sort_keys=True), json.dumps(overrides, sort_keys=True))
+
+
+def chapter_status(book, n, cast_all):
+    """'ok', 'missing' or 'stale' (the recording no longer matches what it was made from)."""
+    out, meta_path = chapter_files(book, n)
+    if not os.path.exists(out):
+        return 'missing'
+    try:
+        old = json.load(open(meta_path)).get('hash') if os.path.exists(meta_path) else None
+    except ValueError:
+        old = None
+    _, _, _, _, overrides = chapter_plan(book, n, cast_all)
+    return 'ok' if old == chapter_hash(book, n, cast_all, overrides) else 'stale'
+
+
+def record(kokoro, book, n, cast_all, force):
+    title, paras, plan, cast, overrides = chapter_plan(book, n, cast_all)
+    out, meta_path = chapter_files(book, n)
+    h = chapter_hash(book, n, cast_all, overrides)
+    if not force and chapter_status(book, n, cast_all) == 'ok':
+        print('skip', out); return
     nar = cast.narrator
     chunks, t = [], 0.0
 

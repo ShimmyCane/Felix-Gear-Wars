@@ -25,6 +25,7 @@ Newest first. The version number is `F.version` in `js/data.js`; the balance num
   - Plays synthesized story sounds (tick, bell, clap and more) where the text has them.
   - Has quiet music that lifts in the long pauses, and shows *italics*.
   - Music and sounds can each be switched off in ⚙️ Settings.
+- **New checks:** `tools/lore_check.py` (pronouns on cards and plan lines, retired names, unpublished drafts, speaker fixes that no longer match; warnings for repeated phrases, night/day mix-ups and guessed speakers) and `tools/audio_status.py` (which chapters and cards need recording again). Lessons from this work: `research/lessons_opus.md`.
 - Recorded so far with the new narration: book 1 chapter 1 (a sample). Everything else, and the story cards, need `tools/make_lore_voice.py` and `tools/make_voice.py` run again.
 
 ## 0.17.0

@@ -51,6 +51,11 @@ def load_manifest():
     return json.loads(r.stdout) if r.returncode == 0 and r.stdout else {}
 
 
+def clip_hash(voice, speed, said):
+    """What a card clip depends on: the voice, its speed, the accent and the words as spoken."""
+    return hashlib.sha1((voice + str(speed) + V.LANG + said).encode()).hexdigest()[:10]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--model', required=True)
@@ -71,7 +76,7 @@ def main():
         for tier, key in TIERS:
             text = stories[lid][key]
             said = V.respell(text, cast)
-            h = hashlib.sha1((a.voice + str(a.speed) + V.LANG + said).encode()).hexdigest()[:10]
+            h = clip_hash(a.voice, a.speed, said)
             rel = 'audio/%s.%s.mp3' % (lid, tier)
             out = os.path.join(ROOT, rel)
             if not a.force and entry.get(tier, {}).get('hash') == h and os.path.exists(out):

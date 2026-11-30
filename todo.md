@@ -32,10 +32,11 @@ The table is not changed by the build. Mark a note `done` in the table once it i
 - [ ] Device test on iPad: touch drag, pinch, sound, battery, speed on long battles.
 - [x] Read the first notes from ⚙️ (`/review-notes-and-update`). Reviewed 2026-11-30; see "Review notes" above.
 - [ ] Apply `supabase/001_fgw_notes.sql` when Jimmy asks (test first), then record it in `04 AI/Supabase/brief.md`.
+- [ ] Record the narration again (en-gb, a voice per character): `python3 -I tools/audio_status.py` lists what is left.
 - [ ] Tune from real play: heart period, tick counts, wave sizes (`research/balance.md` lists the knobs).
 
 ## Ideas
-- [ ] Voices for the Rust King and other characters (a cast, as in Adventure).
+- [x] Voices for the Rust King and other characters (a cast, as in Adventure). Done in 0.18.0: `tools/lore_voices.json`.
 - [ ] Real chariot for the Egyptian knight; a cannon for the Japanese siege unit.
 - [ ] Per-style music tint.
 - [ ] Gear that links lanes; two hearts on late levels.
