@@ -18,6 +18,7 @@ The table is not changed by the build. Mark a note `done` in the table once it i
 ## Lore (`lore/`, drafts for review)
 - [ ] Pick a lore draft (`lore/drafts/draft-a.md` one Heart, three commanders; `draft-b.md` three clocks), or mix them. Then rewrite `lore/outline.md`.
 - [ ] Decide the open questions at the end of `lore/outline.md`.
+- [ ] Review the chapter books (`lore/books/`): bibles, beat sheets, chapter 1 of each. Then the remaining chapters are drafted.
 
 ## Next (after Jimmy plays it)
 - [ ] Book 3: play-test the prebuilt set (no placement). The bot cannot flank, so its book 3 numbers are a floor.
