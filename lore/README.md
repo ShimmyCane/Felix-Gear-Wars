@@ -9,6 +9,10 @@ Status: **draft for review.** Nothing here is wired into the game yet.
 - `outline.md`: the world, the three books and their commanders, and the timeline. Start here.
 - `drafts/draft-a.md`: one Heart, three commanders. The Heart passes from one village leader to the next.
 - `drafts/draft-b.md`: three clocks. Three separate villages, one enemy that follows them.
+- `books/`: one folder per book with a story bible (characters, places, history, rules), a chapter-by-chapter beat sheet
+  (tension, pace, plants, payoffs, director's notes) and chapter 1 as a sample. See `books/README.md`.
+
+The chapter books follow draft A (one Heart, three commanders). If draft B is chosen, the bibles change.
 
 Pick one draft (or mix them) and `outline.md` gets rewritten to match.
 
