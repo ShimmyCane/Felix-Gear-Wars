@@ -20,7 +20,7 @@
   window.addEventListener('unhandledrejection', function (ev) { GW.err('Promise error', ev.reason); });
 
   // ---- settings and progress (device storage, always in try/catch) -----------------------------
-  var DEF = { preview: 1, champMax: 8, armyMax: 25, mode: 'medium', showFun: 0, funPeak: 3, funFade: 7, challenge: 1, bossRevs: 20, voice: 'auto', heartSpeed: 1, trickle: F.TRICKLE_SLIDER, theme: 'manuscript', sfx: 0.8, music: 0.5, speed: 1, quick: 0, follow: 1, reading: 'auto', showErrors: 0 };
+  var DEF = { preview: 0, champMax: 8, armyMax: 25, mode: 'medium', showFun: 0, funPeak: 3, funFade: 7, challenge: 1, bossRevs: 20, voice: 'auto', heartSpeed: 1, trickle: F.TRICKLE_SLIDER, theme: 'manuscript', sfx: 0.8, music: 0.5, speed: 1, quick: 0, follow: 1, reading: 'auto', showErrors: 0 };
   var S = Object.assign({}, DEF);
   try { var raw = JSON.parse(localStorage.getItem('fgw.settings') || '{}'); Object.keys(DEF).forEach(function (k) { if (raw[k] !== undefined) S[k] = raw[k]; }); } catch (e) { /* storage blocked */ }
   function saveSettings() { try { localStorage.setItem('fgw.settings', JSON.stringify(S)); } catch (e) { /* ignore */ } }
@@ -672,6 +672,13 @@
   function upgradeMsg(r) { return r === 'ok' ? 'Upgraded' : r === 'poor' ? 'Not enough gold or wood' : 'Fully upgraded'; }
   function placeMsg(r) { return r === 'poor' ? 'Not enough gold, wood or runes' : r === 'blocked' ? 'That plot is taken' : 'Nothing to place'; }
   // a level opens when the level before it (in book order) has at least one star
+  // A book shows up only after the one before it is complete: book 2 after book 1's last level, book 3 after book 2's.
+  // Preview (a testing switch in the settings) opens them all.
+  function bookUnlocked(n) {
+    if (+S.preview || n <= 1) return true;
+    if (n === 2) return (P.stars['c' + F.CHAPTERS.length + 'l3'] || 0) > 0;
+    return (P.stars['b2c' + F.B2_CHAPTERS.length + 'l' + F.B2_LV] || 0) > 0;
+  }
   function book2Unlocked(ch, lv) { var idx = (ch - 1) * F.B2_LV + (lv - 1); if (idx === 0) return true; var p = idx - 1, pc = Math.floor(p / F.B2_LV) + 1, pl = p % F.B2_LV + 1; return (P.stars['b2c' + pc + 'l' + pl] || 0) > 0; }
 
   // ---- input --------------------------------------------------------------------------------------
@@ -791,6 +798,7 @@
     });
     // book 2: opens when chapter 10 of book 1 is beaten; its chapters use buildings and resources
     var B2_LAST = 'b2c' + F.B2_CHAPTERS.length + 'l' + F.B2_LV;   // beating it opens book 3
+    var mark2 = box.children.length;
     var b2h = document.createElement('h2'); b2h.id = 'book2Head'; b2h.textContent = 'Book 2: The Gear Works'; box.appendChild(b2h);
     if (+S.preview || P.stars.c10l3 > 0) { var e2 = document.createElement('button'); e2.type = 'button'; e2.className = 'lvBtn'; e2.textContent = 'Endless · best wave ' + (P.freeBest2 || 0);
       e2.addEventListener('click', function () { Au.init(); Au.play('tap'); showStory(F.b2FreeConfig({ quick: +S.quick, mode: S.mode })); }); box.appendChild(e2); }
@@ -808,6 +816,7 @@
       })(lv);
       card.appendChild(row); box.appendChild(card);
     });
+    var mark3 = box.children.length;
     // book 3: the Lanes, after book 2 chapter 15
     var b3h = document.createElement('h2'); b3h.id = 'book3Head'; b3h.textContent = 'Book 3: The Lanes'; box.appendChild(b3h);
     if (+S.preview || P.stars[B2_LAST] > 0) { var e3 = document.createElement('button'); e3.type = 'button'; e3.className = 'lvBtn'; e3.textContent = 'Endless · best wave ' + (P.freeBest3 || 0);
@@ -827,6 +836,11 @@
       })(lv);
       card.appendChild(row); box.appendChild(card);
     })(b3c);
+    // books 2 and 3 are not shown at all until the book before them is complete
+    for (var hi = mark2; hi < mark3; hi++) box.children[hi].hidden = !bookUnlocked(2);
+    for (var hj = mark3; hj < box.children.length; hj++) box.children[hj].hidden = !bookUnlocked(3);
+    $('jump2').hidden = !bookUnlocked(2); $('btnBook2').hidden = !bookUnlocked(2);
+    $('jump3').hidden = !bookUnlocked(3); $('btnBook3').hidden = !bookUnlocked(3);
     $('freeBest').textContent = P.freeBest ? 'best: wave ' + P.freeBest : '';
     show('map'); if (window.AppNotes) AppNotes.setContext({ item: 'map', label: 'Campaign map' });
   }
@@ -950,7 +964,7 @@
     $('jump1').addEventListener('click', function () { var m = $('mapGrid'); if (m && m.scrollIntoView) m.scrollIntoView(); });
     $('jump2').addEventListener('click', function () { var el = $('book2Head'); if (el && el.scrollIntoView) el.scrollIntoView(); });
     $('jump3').addEventListener('click', function () { var el = $('book3Head'); if (el && el.scrollIntoView) el.scrollIntoView(); });
-    function openBook(n) { S.preview = 1; saveSettings(); syncSettings(); $('drawer').hidden = true; leaveLevel(); showMap(); var el = $('book' + n + 'Head'); if (el && el.scrollIntoView) el.scrollIntoView(); }
+    function openBook(n) { if (!bookUnlocked(n)) return; $('drawer').hidden = true; leaveLevel(); showMap(); var el = $('book' + n + 'Head'); if (el && el.scrollIntoView) el.scrollIntoView(); }
     $('btnBook2').addEventListener('click', function () { openBook(2); });
     $('btnBook3').addEventListener('click', function () { openBook(3); });
     // the coin cheat is about the price of one new gear (book 1) or building (books 2 and 3), at least 25
