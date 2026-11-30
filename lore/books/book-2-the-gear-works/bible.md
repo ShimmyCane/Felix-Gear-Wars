@@ -1,25 +1,33 @@
-# Book 2: The Gear Works (bible)
+# Book 2: The Long Road (bible, names and places)
 
-For children (read aloud). Lighthearted. The golden rule and sharing are the spine.
+## Characters (pronouns in brackets)
+- **Mara Quill (she/her):** bookkeeper. Keeps the ledger. Has a question mark in it at the start.
+- **Juno Reyes (she/her):** rune-reader from the marsh. Sees the lanterns.
+- **Dov Halloran (he/him):** miller. Lost a mill to a flood once.
+- **Hesper Vale (she/her):** granary keeper. Forty years with the key.
+- **Sela Brand (she/her):** smith. Proud, fast, works alone.
+- **Pim (they/them):** eleven, apprentice. Reads the ledger secretly.
+- **Tam Greer (he/him):** wagon driver. Nervous on big roads.
+- **Wend Tarrow (she/her):** captain of the archers from the Whistling Wood.
+- **Brother Anselm (he/him):** keeper of the bell tower and its hours.
+- **Ivo (they/them):** from book 1, visits at the start with Tin the spearman.
+- **Tomas (he/him):** the goat-keeper of Cogsworth Meadow (book 1), who comes with the wagon's goats.
 
-## Heroes
-- **Mara Quill** (she/her), the bookkeeper. Counts everything. Learns to ask for help.
-- **Juno Reyes** (she/her), a rune-reader from the marsh. Sees the lanterns nobody else can see.
-- **Dov Halloran** (he/him), the miller. Big, slow, and generous. "We are one family."
-- **Sela Brand** (she/her), the smith. Fast, honest, works all night.
-- **Pim** (they/them), eleven. Reads the ledger when Mara is not looking. Becomes its keeper.
-- **Brother Anselm** (he/him), the bell-tower keeper. Sings the hours, and tells jokes.
-- **Wend Tarrow** (she/her), archer from the Whistling Wood. Keeps her word.
-- **Ivo** (they/them), an old friend from the meadow who visits in chapter 1 and sends a spearman's salute.
+## The Heart and the wagon
+- The Great Heart rides in a wagon in a nest of straw. It needs four things to keep ticking: bread (food), timber (wood), gold, and runes.
+- The wagon has a big wheel with gear teeth. When the Heart ticks, the wheel clicks.
 
-## Captains (grumpy and show-offy)
-| Captain | Pronouns | How they are grumpy | What they want | Golden-rule moment |
-|---|---|---|---|---|
-| **The Marsh Witch** | she/her | hides in the reeds, sulks | someone to come and see her | ch 3: a lantern lit for her |
-| **The Lord of the Pines** | he/him | creaks, throws stones, grumbles | his real name back | ch 6: Wend says it kindly |
-| **The Bell Keeper** | he/him | jokes too much, tells bad puns | a laugh | ch 7: the village sings together |
-| **The Bronze Warden** | she/her | counts shields aloud, very strict | to be seen as the proper keeper | ch 8: shine is for everyone |
-| **The Battlemage King** | he/him | shows off, wants everyone to cheer | cheering | ch 10: the village cheers |
+## Places on the road
+- **The Gear Works (the valley):** mills, forge, granary, bell tower.
+- **The Wizards' Marsh:** reeds, lanterns, mud that slows the wagon.
+- **The Pines:** tall trees that throw stones back at attackers (a kind of rough ground).
+- **The Crossing:** a bridge over a river, where the Bell Keeper steals the tune.
+- **The Bronze Hall:** a round hall of shields.
+- **The Battlemage Keep:** a tall keep on a hill, with a view of the whole road.
 
-## Places
-The Gear Works (the village, the mill, the forge, the bell tower, the granary), the Wizards' Marsh, the Pines, the Bronze Hall.
+## Captains (grumpy, funny, or sad)
+- **The Marsh Witch (she/her):** lonely, collects lights.
+- **The Lord of the Pines (he/him):** cranky, sad, his real name was taken.
+- **The Bell Keeper (he/him):** jokes too much to hide a hurt.
+- **The Bronze Warden (she/her):** strict and fair, counts shields aloud.
+- **The Battlemage King (he/him):** showy, afraid of being ignored.

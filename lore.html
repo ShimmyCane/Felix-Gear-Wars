@@ -13,6 +13,9 @@
   .loreTop a { color: var(--ink); font-weight: 800; }
   .loreBook { margin: 8px 0 4px; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
   .loreTitle { margin: 0 0 10px; font-size: 30px; line-height: 1.15; }
+  .loreBooks { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 0; }
+  .loreBooks button { min-height: 44px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--panel); color: var(--ink); font-weight: 800; font-size: 15px; }
+  .loreBooks button[aria-current="true"] { background: var(--btn); }
   .loreNav { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0; }
   .loreNav button { min-width: 44px; min-height: 44px; border: 2px solid var(--ink); border-radius: 12px; background: var(--panel); color: var(--ink); font-weight: 800; font-size: 16px; }
   .loreNav button[aria-current="true"] { background: var(--btn); }
@@ -31,6 +34,7 @@
   <div class="loreTop"><a href="index.html">&larr; Felix Gear Wars</a><span id="loreProgress" class="loreNote"></span></div>
   <p id="loreBook" class="loreBook"></p>
   <h1 id="loreTitle" class="loreTitle">Lore</h1>
+  <div id="loreBooks" class="loreBooks" role="group" aria-label="Books"></div>
   <nav id="loreNav" class="loreNav" aria-label="Chapters"></nav>
   <article class="loreCard" id="loreCard"></article>
   <audio id="loreAudio" class="loreAudio" controls preload="none" hidden></audio>
@@ -38,9 +42,67 @@
     <button id="lorePrev" type="button">&larr; Previous</button>
     <button id="loreNext" type="button">Next &rarr;</button>
   </div>
-  <p class="loreNote">Chapters read one at a time. Start at chapter 1; the link keeps your place (for example, lore.html#3).</p>
+  <p class="loreNote">Chapters read one at a time. Start at chapter 1; the link keeps your place (for example, lore.html#2-3 for book 2, chapter 3).</p>
 </div>
 <script src="js/lore_data.js"></script>
+<script>
+(function () {
+  var books = window.FGW_LORE.books;
+  var bookBar = document.getElementById('loreBooks'), nav = document.getElementById('loreNav'), card = document.getElementById('loreCard');
+  var audio = document.getElementById('loreAudio'), prev = document.getElementById('lorePrev'), next = document.getElementById('loreNext');
+  var b = 0, n = 1;
+  // links: #1-3 is book 1, chapter 3; #2-1 is book 2, chapter 1; #3 alone is book 1, chapter 3
+  function fromHash() {
+    var m = /^#(\d+)(?:-(\d+))?$/.exec(location.hash || '');
+    var book = 1, chap = 1;
+    if (m && m[2]) { book = +m[1]; chap = +m[2]; } else if (m) { chap = +m[1]; }
+    var bi = Math.max(0, Math.min(books.length - 1, book - 1));
+    var ci = Math.max(1, Math.min(books[bi].chapters.length, chap));
+    return [bi, ci];
+  }
+  function show(bi, k, push) {
+    b = bi; n = k; var book = books[bi], c = book.chapters[k - 1];
+    document.getElementById('loreBook').textContent = 'Book ' + book.no + ': ' + book.title;
+    document.getElementById('loreTitle').textContent = 'Chapter ' + c.n + ': ' + c.title;
+    document.title = 'Lore: Book ' + book.no + ', Chapter ' + c.n + ' \u00b7 ' + c.title;
+    card.textContent = '';
+    c.paragraphs.forEach(function (t) { var p = document.createElement('p'); p.textContent = t; card.appendChild(p); });
+    if (c.audio) { audio.src = c.audio; audio.hidden = false; } else { audio.removeAttribute('src'); audio.hidden = true; }
+    prev.disabled = k === 1 && bi === 0; next.disabled = k === book.chapters.length && bi === books.length - 1;
+    next.textContent = (k === book.chapters.length && bi === books.length - 1) ? 'The end' : (k === book.chapters.length ? 'Book ' + books[bi + 1].no + ' \u2192' : 'Next \u2192');
+    Array.prototype.forEach.call(nav.children, function (x, i) { x.setAttribute('aria-current', i === k - 1 ? 'true' : 'false'); });
+    Array.prototype.forEach.call(bookBar.children, function (x, i) { x.setAttribute('aria-current', i === bi ? 'true' : 'false'); });
+    document.getElementById('loreProgress').textContent = 'Book ' + book.no + ' \u00b7 chapter ' + k + ' of ' + book.chapters.length;
+    if (push) history.replaceState(null, '', '#' + book.no + '-' + k);
+    window.scrollTo(0, 0);
+  }
+  function buildNav(bi) {
+    nav.textContent = '';
+    books[bi].chapters.forEach(function (c) {
+      var x = document.createElement('button'); x.type = 'button'; x.textContent = c.n; x.setAttribute('aria-label', 'Chapter ' + c.n + ': ' + c.title);
+      x.addEventListener('click', function () { show(bi, c.n, true); });
+      nav.appendChild(x);
+    });
+  }
+  books.forEach(function (book, bi) {
+    var x = document.createElement('button'); x.type = 'button'; x.textContent = 'Book ' + book.no + ': ' + book.title;
+    x.addEventListener('click', function () { buildNav(bi); show(bi, 1, true); });
+    bookBar.appendChild(x);
+  });
+  buildNav(0);
+  prev.addEventListener('click', function () {
+    if (n > 1) show(b, n - 1, true);
+    else if (b > 0) show(b - 1, books[b - 1].chapters.length, true);
+  });
+  next.addEventListener('click', function () {
+    if (n < books[b].chapters.length) show(b, n + 1, true);
+    else if (b < books.length - 1) show(b + 1, 1, true);
+  });
+  window.addEventListener('hashchange', function () { var h = fromHash(); show(h[0], h[1], false); });
+  var start = fromHash(); show(start[0], start[1], false);
+  if (start[0] !== 0) buildNav(start[0]);
+})();
+</script>
 <script>
 (function () {
   var data = window.FGW_LORE, chapters = data.chapters, n = 1;
