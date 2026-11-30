@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 990" width="1100" height="990" font-family="Trebuchet MS, Segoe UI, sans-serif">
+<rect width="100%" height="100%" fill="#f4e7c4"/>
+<text x="30" y="46" font-size="26" font-weight="800" fill="#2b1a12">Book 2 · draft 2: The Lantern Detective</text>
+<text x="30" y="72" font-size="15" fill="#2b1a12">Lead: Juno. Tension is shown as a curve (1 calm to 5 peak). Threads show who is in each chapter.</text>
+<rect x="210" y="90" width="228" height="870" fill="#e6d09a" opacity="0.35"/>
+<text x="324.0" y="84" text-anchor="middle" font-size="13" fill="#2b1a12" font-weight="700">Act one</text>
+<rect x="438" y="90" width="380" height="870" fill="#e6d09a" opacity="0.15"/>
+<text x="628.0" y="84" text-anchor="middle" font-size="13" fill="#2b1a12" font-weight="700">Act two</text>
+<rect x="818" y="90" width="152" height="870" fill="#e6d09a" opacity="0.35"/>
+<text x="894.0" y="84" text-anchor="middle" font-size="13" fill="#2b1a12" font-weight="700">Act three</text>
+<text x="248.0" y="182" text-anchor="middle" font-size="14" font-weight="800" fill="#2b1a12">1</text>
+<text x="324.0" y="182" text-anchor="middle" font-size="14" font-weight="800" fill="#2b1a12">2</text>
+<text x="400.0" y="182" text-anchor="middle" font-size="14" font-weight="800" fill="#2b1a12">3</text>
+<text x="476.0" y="182" text-anchor="middle" font-size="14" font-weight="800" fill="#2b1a12">4</text>
+<text x="552.0" y="182" text-anchor="middle" font-size="14" font-weight="800" fill="#2b1a12">5</text>
+<text x="628.0" y="182" text-anchor="middle" font-size="14" font-weight="800" fill="#2b1a12">6</text>
+<text x="704.0" y="182" text-anchor="middle" font-size="14" font-weight="800" fill="#2b1a12">7</text>
+<text x="780.0" y="182" text-anchor="middle" font-size="14" font-weight="800" fill="#2b1a12">8</text>
+<text x="856.0" y="182" text-anchor="middle" font-size="14" font-weight="800" fill="#2b1a12">9</text>
+<text x="932.0" y="182" text-anchor="middle" font-size="14" font-weight="800" fill="#2b1a12">10</text>
+<polyline fill="none" stroke="#b5482f" stroke-width="4" points="248.0,320 324.0,290 400.0,260 476.0,260 552.0,290 628.0,260 704.0,290 780.0,290 856.0,260 932.0,230"/>
+<circle cx="248.0" cy="320" r="7" fill="#b5482f"/>
+<text x="248.0" y="308" text-anchor="middle" font-size="12" fill="#2b1a12">2</text>
+<circle cx="324.0" cy="290" r="7" fill="#b5482f"/>
+<text x="324.0" y="278" text-anchor="middle" font-size="12" fill="#2b1a12">3</text>
+<circle cx="400.0" cy="260" r="7" fill="#b5482f"/>
+<text x="400.0" y="248" text-anchor="middle" font-size="12" fill="#2b1a12">4</text>
+<circle cx="476.0" cy="260" r="7" fill="#b5482f"/>
+<text x="476.0" y="248" text-anchor="middle" font-size="12" fill="#2b1a12">4</text>
+<circle cx="552.0" cy="290" r="7" fill="#b5482f"/>
+<text x="552.0" y="278" text-anchor="middle" font-size="12" fill="#2b1a12">3</text>
+<circle cx="628.0" cy="260" r="7" fill="#b5482f"/>
+<text x="628.0" y="248" text-anchor="middle" font-size="12" fill="#2b1a12">4</text>
+<circle cx="704.0" cy="290" r="7" fill="#b5482f"/>
+<text x="704.0" y="278" text-anchor="middle" font-size="12" fill="#2b1a12">3</text>
+<circle cx="780.0" cy="290" r="7" fill="#b5482f"/>
+<text x="780.0" y="278" text-anchor="middle" font-size="12" fill="#2b1a12">3</text>
+<circle cx="856.0" cy="260" r="7" fill="#b5482f"/>
+<text x="856.0" y="248" text-anchor="middle" font-size="12" fill="#2b1a12">4</text>
+<circle cx="932.0" cy="230" r="7" fill="#b5482f"/>
+<text x="932.0" y="218" text-anchor="middle" font-size="12" fill="#2b1a12">5</text>
+<text x="196" y="230" text-anchor="end" font-size="14" font-weight="800" fill="#2b1a12">Tension</text>
+<path d="M 324.0 156 Q 628.0 110 932.0 156" fill="none" stroke="#2e6f5e" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="324.0" cy="156" r="3.5" fill="#2e6f5e"/><circle cx="932.0" cy="156" r="3.5" fill="#2e6f5e"/>
+<path d="M 476.0 156 Q 666.0 122 856.0 156" fill="none" stroke="#2e6f5e" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="476.0" cy="156" r="3.5" fill="#2e6f5e"/><circle cx="856.0" cy="156" r="3.5" fill="#2e6f5e"/>
+<text x="30" y="160" font-size="13" fill="#2e6f5e" font-weight="700">dashed arc: plant to payoff</text>
+<text x="196" y="414" text-anchor="end" font-size="14" font-weight="800" fill="#2b1a12">Threads</text>
+<rect x="20" y="424" width="960" height="30" fill="#f8edd0" opacity="0.8"/>
+<text x="196" y="445" text-anchor="end" font-size="14" fill="#2b1a12">Juno</text>
+<circle cx="248.0" cy="440" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<circle cx="324.0" cy="440" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<circle cx="400.0" cy="440" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<circle cx="476.0" cy="440" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<circle cx="552.0" cy="440" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<circle cx="628.0" cy="440" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<circle cx="704.0" cy="440" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<circle cx="780.0" cy="440" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<circle cx="856.0" cy="440" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<circle cx="932.0" cy="440" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<rect x="20" y="458" width="960" height="30" fill="#efe0b8" opacity="0.8"/>
+<text x="196" y="479" text-anchor="end" font-size="14" fill="#2b1a12">Mara</text>
+<circle cx="248.0" cy="474" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<circle cx="400.0" cy="474" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<circle cx="476.0" cy="474" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<circle cx="856.0" cy="474" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<circle cx="932.0" cy="474" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<rect x="20" y="492" width="960" height="30" fill="#f8edd0" opacity="0.8"/>
+<text x="196" y="513" text-anchor="end" font-size="14" fill="#2b1a12">Sela</text>
+<circle cx="552.0" cy="508" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<circle cx="780.0" cy="508" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<rect x="20" y="526" width="960" height="30" fill="#efe0b8" opacity="0.8"/>
+<text x="196" y="547" text-anchor="end" font-size="14" fill="#2b1a12">Wend</text>
+<circle cx="628.0" cy="542" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<rect x="20" y="560" width="960" height="30" fill="#f8edd0" opacity="0.8"/>
+<text x="196" y="581" text-anchor="end" font-size="14" fill="#2b1a12">Anselm</text>
+<circle cx="704.0" cy="576" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<rect x="20" y="594" width="960" height="30" fill="#efe0b8" opacity="0.8"/>
+<text x="196" y="615" text-anchor="end" font-size="14" fill="#2b1a12">Witch</text>
+<circle cx="400.0" cy="610" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<rect x="20" y="628" width="960" height="30" fill="#f8edd0" opacity="0.8"/>
+<text x="196" y="649" text-anchor="end" font-size="14" fill="#2b1a12">Lord of Pines</text>
+<circle cx="628.0" cy="644" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<rect x="20" y="662" width="960" height="30" fill="#efe0b8" opacity="0.8"/>
+<text x="196" y="683" text-anchor="end" font-size="14" fill="#2b1a12">Bell Keeper</text>
+<circle cx="704.0" cy="678" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<rect x="20" y="696" width="960" height="30" fill="#f8edd0" opacity="0.8"/>
+<text x="196" y="717" text-anchor="end" font-size="14" fill="#2b1a12">Warden</text>
+<circle cx="780.0" cy="712" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<rect x="20" y="730" width="960" height="30" fill="#efe0b8" opacity="0.8"/>
+<text x="196" y="751" text-anchor="end" font-size="14" fill="#2b1a12">Battlemage King</text>
+<circle cx="932.0" cy="746" r="8" fill="#d6a21e" stroke="#2b1a12" stroke-width="1.5"/>
+<text x="196" y="830" text-anchor="end" font-size="14" font-weight="800" fill="#2b1a12">Moral</text>
+<text x="248.0" y="848" text-anchor="middle" font-size="12" fill="#2b1a12" font-weight="700">1</text>
+<text x="248.0" y="868" text-anchor="middle" font-size="11.5" fill="#2b1a12">Notice what</text>
+<text x="248.0" y="884" text-anchor="middle" font-size="11.5" fill="#2b1a12">is missing</text>
+<text x="324.0" y="848" text-anchor="middle" font-size="12" fill="#2b1a12" font-weight="700">2</text>
+<text x="324.0" y="868" text-anchor="middle" font-size="11.5" fill="#2b1a12">Small losses</text>
+<text x="324.0" y="884" text-anchor="middle" font-size="11.5" fill="#2b1a12">are signals</text>
+<text x="400.0" y="848" text-anchor="middle" font-size="12" fill="#2b1a12" font-weight="700">3</text>
+<text x="400.0" y="868" text-anchor="middle" font-size="11.5" fill="#2b1a12">Being seen</text>
+<text x="400.0" y="884" text-anchor="middle" font-size="11.5" fill="#2b1a12">is a need</text>
+<text x="476.0" y="848" text-anchor="middle" font-size="12" fill="#2b1a12" font-weight="700">4</text>
+<text x="476.0" y="868" text-anchor="middle" font-size="11.5" fill="#2b1a12">Shared bread</text>
+<text x="476.0" y="884" text-anchor="middle" font-size="11.5" fill="#2b1a12">lasts</text>
+<text x="552.0" y="848" text-anchor="middle" font-size="12" fill="#2b1a12" font-weight="700">5</text>
+<text x="552.0" y="868" text-anchor="middle" font-size="11.5" fill="#2b1a12">Hard work</text>
+<text x="552.0" y="884" text-anchor="middle" font-size="11.5" fill="#2b1a12">is fairer shared</text>
+<text x="628.0" y="848" text-anchor="middle" font-size="12" fill="#2b1a12" font-weight="700">6</text>
+<text x="628.0" y="868" text-anchor="middle" font-size="11.5" fill="#2b1a12">Real names</text>
+<text x="628.0" y="884" text-anchor="middle" font-size="11.5" fill="#2b1a12">are respect</text>
+<text x="704.0" y="848" text-anchor="middle" font-size="12" fill="#2b1a12" font-weight="700">7</text>
+<text x="704.0" y="868" text-anchor="middle" font-size="11.5" fill="#2b1a12">Harmony beats</text>
+<text x="704.0" y="884" text-anchor="middle" font-size="11.5" fill="#2b1a12">cleverness</text>
+<text x="780.0" y="848" text-anchor="middle" font-size="12" fill="#2b1a12" font-weight="700">8</text>
+<text x="780.0" y="868" text-anchor="middle" font-size="11.5" fill="#2b1a12">Shine is</text>
+<text x="780.0" y="884" text-anchor="middle" font-size="11.5" fill="#2b1a12">for everybody</text>
+<text x="856.0" y="848" text-anchor="middle" font-size="12" fill="#2b1a12" font-weight="700">9</text>
+<text x="856.0" y="868" text-anchor="middle" font-size="11.5" fill="#2b1a12">Asking is</text>
+<text x="856.0" y="884" text-anchor="middle" font-size="11.5" fill="#2b1a12">strength</text>
+<text x="932.0" y="848" text-anchor="middle" font-size="12" fill="#2b1a12" font-weight="700">10</text>
+<text x="932.0" y="868" text-anchor="middle" font-size="11.5" fill="#2b1a12">Applause for</text>
+<text x="932.0" y="884" text-anchor="middle" font-size="11.5" fill="#2b1a12">kindness</text>
+</svg>
