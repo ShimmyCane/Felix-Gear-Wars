@@ -84,3 +84,22 @@ It stays in its own page so the existing game is not touched. Rules stay in `js/
 - Our project rule is "No image files". Sprites here are baked in code from voxel models, like the reference repo does. Nothing is loaded from disk.
 - Our project rule is "Web Audio only" for sound; nothing in this note changes that.
 - The reference repo is public; this note uses ideas, not its code.
+
+## 8. Prototype built (separate page)
+
+Built as its own page, so the other campaigns do not load it: `settled-valley.html` with `js/town.js`. `index.html` is unchanged.
+
+What it does now:
+- An isometric 12×12 grid with a 2:1 projection and four 90° turns (buttons).
+- Three voxel buildings (house, mill, barn), a stockpile crate, two builders, and trees. Each model is baked per facing into canvas layers, cached on first use.
+- Tap a square to place the selected building. Builders walk to the stockpile, carry one wood or stone at a time, and bring it to the site. The building grows one layer at a time while they work.
+- Finished buildings breathe (a 1.2% scale at draw time). Builders walk with a two-frame cycle and carry a stone when loaded.
+- No image files. The page has no three.js.
+
+Checked headless (Chromium, 1024×700 at 2× device pixels): no page errors; a house and a barn finished in about 60 seconds of game time; the view turns correctly; about 53 to 87 fps in headless, not on an iPad.
+
+Open items found in the test:
+- **No stone source.** The page starts with 6 stone, and the mill sites stalled when it ran out. A quarry (or a visible "waiting for stone" sign) is needed before the build is fun.
+- **Tap on a tree** does nothing. That is correct, but a small "not here" flash would help a child.
+- **Not measured on an iPad.** The layer cache is lazy, so memory grows with the number of distinct (model, facing, layer) combinations. Check it there.
+- **Turn is instant.** A short animated turn would read better.
