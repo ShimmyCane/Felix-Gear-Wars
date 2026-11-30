@@ -2,10 +2,10 @@
 """Builds the asset inspector from assets/specs/*.json.
 
 Writes:
-  assets/inspector.html   a standalone page (no server, opens from file://). Stage: one asset,
-                          turned, animated, moved with a joystick, hit, shot. Woodyard: the
-                          lumberjack chops, the logs go to the mill, the mill makes planks, the
-                          worker stores them.
+  assets/inspector.html   a standalone page (no server, opens from file://). The whole world
+                          turns smoothly around the middle of the screen; every animation keeps
+                          playing while it turns. Stage: one asset. Woodyard: the lumberjack
+                          chops, the logs go to the mill, the mill makes planks, the worker stores them.
   assets/ASSETS.md        an index of every asset: what it is and how each animation moves it.
 
 Run:  python3 tools/make_inspector.py
@@ -63,10 +63,10 @@ HTML = r'''<!doctype html>
   }
   :root[data-theme="dark"] { --paper: #26221c; --ink: #f1e6d0; --edge: #7a6a4c; --card: #342f26; --pick: #6b5a2c; --muted: #b9a98a; }
   html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; overflow: hidden; }
-  header { position: fixed; top: 0; left: 0; right: 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 8px 10px; background: var(--card); border-bottom: 2px solid var(--edge); z-index: 2; }
+  header { position: fixed; top: 0; left: 0; right: 0; height: 50px; box-sizing: border-box; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 6px 10px; background: var(--card); border-bottom: 2px solid var(--edge); z-index: 2; }
   header h1 { font-size: 17px; margin: 0 8px 0 0; }
   canvas { display: block; touch-action: none; position: fixed; top: 0; left: 0; }
-  #panel { position: fixed; left: 0; right: 0; bottom: 0; height: 40vh; min-height: 230px; overflow: auto; padding: 8px 10px calc(10px + env(safe-area-inset-bottom)); background: var(--card); border-top: 2px solid var(--edge); box-sizing: border-box; }
+  #panel { position: fixed; left: 0; right: 0; bottom: 0; height: 40vh; min-height: 240px; overflow: auto; padding: 8px 10px calc(10px + env(safe-area-inset-bottom)); background: var(--card); border-top: 2px solid var(--edge); box-sizing: border-box; }
   button, select { font: inherit; font-size: 15px; padding: 8px 11px; min-height: 40px; min-width: 40px; border-radius: 10px; border: 2px solid var(--edge); background: var(--card); color: var(--ink); }
   button[aria-pressed="true"] { background: var(--pick); }
   .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 6px 0; }
@@ -91,8 +91,11 @@ HTML = r'''<!doctype html>
 <section id="panel">
   <div id="stageUI">
     <div class="row">
-      <button type="button" id="turnL" aria-label="Turn left">⟲ Turn</button>
-      <button type="button" id="turnR" aria-label="Turn right">Turn ⟳</button>
+      <button type="button" id="spin" aria-pressed="false">Spin the world</button>
+      <button type="button" id="turnL" aria-label="Turn the world left">⟲ 90°</button>
+      <button type="button" id="turnR" aria-label="Turn the world right">90° ⟳</button>
+      <button type="button" id="aL" aria-label="Turn the asset left">Asset ⟲</button>
+      <button type="button" id="aR" aria-label="Turn the asset right">Asset ⟳</button>
       <button type="button" id="carry" aria-pressed="false">Carrying</button>
       <button type="button" id="pause" aria-pressed="false">Pause</button>
       <label class="muted">Speed <input id="speed" type="range" min="0.25" max="2" step="0.05" value="1"></label>
@@ -100,11 +103,12 @@ HTML = r'''<!doctype html>
     <div class="row" id="acts"></div>
     <div class="row">
       <div id="pad" hidden><div id="knob"></div></div>
-      <span class="muted" id="padHint" hidden>Drag the joystick to walk. Let go to stand still.</span>
+      <span class="muted" id="padHint" hidden>Drag the joystick to walk. It works from wherever the world has turned to.</span>
     </div>
   </div>
   <div id="woodyUI" hidden>
     <div class="row">
+      <button type="button" id="spin2" aria-pressed="false">Spin the world</button>
       <button type="button" id="play">Play the chain</button>
       <button type="button" id="reset">Reset</button>
       <label class="muted">Speed <input id="speed2" type="range" min="0.25" max="2" step="0.05" value="1"></label>
@@ -119,13 +123,17 @@ HTML = r'''<!doctype html>
   'use strict';
   const DATA = __DATA__;
   const SPECS = DATA.assets, ORDER = DATA.order;
-  const S = 10, TW = 64, TH = 32, HW = 3.2, HH = 1.6, VS = 3.2, HMAX = 12;
-  const CW = 2 * S * HW + 8, COY = HMAX * VS + 4, CH = COY + 2 * S * HH + 4;
-  const CAX = CW / 2, CAY = COY + S * HH;
-  const SQ = Math.min(2, window.devicePixelRatio || 1);
-  // The front of an asset, in world cells, for each facing. Facing 1 turns it a quarter turn.
-  const FRONTS = [[0, -1], [-1, 0], [0, 1], [1, 0]];
-  const PANEL_H = () => Math.round(Math.min(window.innerHeight * 0.4, Math.max(230, window.innerHeight * 0.4)));
+
+  // ---- Voxel and projection constants (units: 1 cell = 64 wide and 32 tall on screen) ----
+  const S = 10;                       // voxels across a cell
+  const HW = 3.2, HH = 1.6, VS = 3.2; // one voxel: half-width, half-height, height
+  const TILE_HALF_W = 32, TILE_HALF_H = 16;
+  const CW = 100, CH = 92, OY = 65;   // a sprite canvas, in units
+  const CAX = 50, CAY = OY;           // the ground centre of a sprite, inside its canvas
+  let SQ = 1;                         // sprite pixels per unit: set from the zoom, so sprites stay sharp
+  const ANGLE_STEP = 5;               // sprites are baked every 5 degrees of turn
+  const SPIN_RATE = 90;               // degrees a second: a full turn in four seconds
+  const CACHE_MAX = 240;
 
   const cv = document.getElementById('view');
   const ctx = cv.getContext('2d');
@@ -140,20 +148,10 @@ HTML = r'''<!doctype html>
     const r = Math.min(255, ((c >> 16) & 255) * 0.5 + 128) | 0, g = Math.min(255, ((c >> 8) & 255) * 0.5 + 128) | 0, b = Math.min(255, (c & 255) * 0.5 + 128) | 0;
     return (r << 16) | (g << 8) | b;
   }
-  function iso(x, y) { return [(x - y) * TW / 2, (x + y) * TH / 2]; }
+  function rad(deg) { return deg * Math.PI / 180; }
+  function wrap180(a) { a = ((a + 180) % 360 + 360) % 360 - 180; return a; }
 
-  function drawCube(k, ox, oy, x, y, z, c) {
-    const cx = ox + (x - y) * HW, cy = oy + (x + y + 1) * HH - (z + 1) * VS;
-    k.beginPath(); k.moveTo(cx, cy - HH); k.lineTo(cx + HW, cy); k.lineTo(cx, cy + HH); k.lineTo(cx - HW, cy); k.closePath();
-    paint(k, shade(c, 1.12));
-    k.beginPath(); k.moveTo(cx - HW, cy); k.lineTo(cx, cy + HH); k.lineTo(cx, cy + HH + VS); k.lineTo(cx - HW, cy + VS); k.closePath();
-    paint(k, shade(c, 0.86));
-    k.beginPath(); k.moveTo(cx, cy + HH); k.lineTo(cx + HW, cy); k.lineTo(cx + HW, cy + VS); k.lineTo(cx, cy + HH + VS); k.closePath();
-    paint(k, shade(c, 0.66));
-  }
-  function paint(k, col) { k.fillStyle = col; k.fill(); k.strokeStyle = col; k.lineWidth = 0.35; k.stroke(); }
-
-  // ---- Voxels: parts -> voxels, then animation offsets and facing, per frame ----
+  // ---- Voxels from parts, with animation offsets applied (no rotation here) ----
   const baseCache = {};
   function baseVox(id) {
     if (baseCache[id]) return baseCache[id];
@@ -175,66 +173,93 @@ HTML = r'''<!doctype html>
     return (baseCache[id] = Array.from(map.values()));
   }
   function animOf(id, name) { const a = SPECS[id].anims; return a[name] || a.idle; }
-  function frameVox(id, name, frame, f) {
+  function frameVox(id, name, frame) {
     const A = animOf(id, name), out = [];
     for (const v of baseVox(id)) {
       let dx = 0, dy = 0, dz = 0;
       const o = A.o[v.t];
       if (o) { const k = o[Math.min(frame, o.length - 1)]; dx = k[0]; dy = k[1]; dz = k[2]; }
       const x = v.x + dx, y = v.y + dy, z = v.z + dz;
-      if (x < 0 || y < 0 || z < 0 || x >= S || y >= S || z >= HMAX) continue;
+      if (x < 0 || y < 0 || z < 0 || x >= S || y >= S || z >= 12) continue;
       out.push({ x: x, y: y, z: z, c: v.c });
     }
-    const m = S - 1;
-    return out.map(function (v) {
-      switch (f & 3) {
-        case 0: return v;
-        case 1: return { x: v.y, y: m - v.x, z: v.z, c: v.c };
-        case 2: return { x: m - v.x, y: m - v.y, z: v.z, c: v.c };
-        default: return { x: m - v.y, y: v.x, z: v.z, c: v.c };
-      }
-    });
+    return out;
   }
+
+  // ---- Sprite baking at any angle: every voxel is turned, then projected with its visible faces ----
+  // phi is the total turn of the asset on screen (the world turn plus the asset's own heading).
   const sprites = new Map();
-  function spriteFor(id, f, name, frame, flash) {
-    const key = id + '|' + (f & 3) + '|' + name + '|' + frame + '|' + (flash ? 1 : 0);
-    let c = sprites.get(key);
-    if (c) return c;
-    const vs = frameVox(id, name, frame, f).sort(function (a, b) { return (a.x + a.y) - (b.x + b.y) || a.z - b.z; });
-    c = document.createElement('canvas');
+  function bake(id, name, frame, phi, flash) {
+    const c = document.createElement('canvas');
     c.width = Math.ceil(CW * SQ); c.height = Math.ceil(CH * SQ);
     const k = c.getContext('2d');
     k.setTransform(SQ, 0, 0, SQ, 0, 0);
-    for (const v of vs) drawCube(k, CAX, COY, v.x, v.y, v.z, flash ? lighten(v.c) : v.c);
+    const cs = Math.cos(rad(phi)), sn = Math.sin(rad(phi));
+    const faces = [];
+    for (const v of frameVox(id, name, frame)) {
+      const col = flash ? lighten(v.c) : v.c;
+      const px = v.x + 0.5 - 5, py = v.y + 0.5 - 5;        // the voxel's centre, from the model centre
+      const depth = (px * cs - py * sn) + (px * sn + py * cs);
+      const P = function (i, j, kk) {
+        const qx = v.x + i - 5, qy = v.y + j - 5, z = v.z + kk;
+        const rx = qx * cs - qy * sn, ry = qx * sn + qy * cs;
+        return [CAX + (rx - ry) * HW, OY + (rx + ry) * HH - z * VS];
+      };
+      // Side faces that face the viewer: the viewer sits on the +x, +y side of the turned asset.
+      const sides = [
+        { n: [1, 0], q: function (a, b) { return P(1, a, b); }, fixed: 'x1' },
+        { n: [-1, 0], q: function (a, b) { return P(0, a, b); }, fixed: 'x0' },
+        { n: [0, 1], q: function (a, b) { return P(a, 1, b); }, fixed: 'y1' },
+        { n: [0, -1], q: function (a, b) { return P(a, 0, b); }, fixed: 'y0' }
+      ];
+      for (const s of sides) {
+        const nx = s.n[0] * cs - s.n[1] * sn, ny = s.n[0] * sn + s.n[1] * cs;
+        if (nx + ny <= 0) continue;                      // hidden from the viewer
+        const pts = [s.q(0, 0), s.q(1, 0), s.q(1, 1), s.q(0, 1)];
+        // a side face is a quad over its two varying axes at heights 0 and 1
+        const quad = s.fixed[0] === 'x'
+          ? [P(s.fixed === 'x1' ? 1 : 0, 0, 0), P(s.fixed === 'x1' ? 1 : 0, 1, 0), P(s.fixed === 'x1' ? 1 : 0, 1, 1), P(s.fixed === 'x1' ? 1 : 0, 0, 1)]
+          : [P(0, s.fixed === 'y1' ? 1 : 0, 0), P(1, s.fixed === 'y1' ? 1 : 0, 0), P(1, s.fixed === 'y1' ? 1 : 0, 1), P(0, s.fixed === 'y1' ? 1 : 0, 1)];
+        const sxn = nx - ny;                             // which way the face looks on screen
+        faces.push({ d: depth, z: v.z, o: 0, pts: quad, col: shade(col, sxn < 0 ? 0.86 : 0.66) });
+      }
+      faces.push({ d: depth, z: v.z, o: 1, pts: [P(0, 0, 1), P(1, 0, 1), P(1, 1, 1), P(0, 1, 1)], col: shade(col, 1.12) });
+    }
+    faces.sort(function (a, b) { return (a.d - b.d) || (a.z - b.z) || (a.o - b.o); });
+    for (const f of faces) {
+      k.beginPath();
+      f.pts.forEach(function (p, i) { if (i) k.lineTo(p[0], p[1]); else k.moveTo(p[0], p[1]); });
+      k.closePath();
+      k.fillStyle = f.col; k.fill(); k.strokeStyle = f.col; k.lineWidth = 0.35; k.stroke();
+    }
+    return c;
+  }
+  function spriteFor(id, name, frame, phi, flash) {
+    const q = ((Math.round(phi / ANGLE_STEP) * ANGLE_STEP) % 360 + 360) % 360;
+    const key = id + '|' + name + '|' + frame + '|' + q + '|' + (flash ? 1 : 0);
+    let c = sprites.get(key);
+    if (c) { sprites.delete(key); sprites.set(key, c); return c; }
+    c = bake(id, name, frame, q, flash);
     sprites.set(key, c);
+    if (sprites.size > CACHE_MAX) sprites.delete(sprites.keys().next().value);
     return c;
   }
 
-  // ---- Ground ----
-  const grounds = {};
-  function ground(N) {
-    if (grounds[N]) return grounds[N];
-    const c = document.createElement('canvas');
-    const GX = N * TW / 2 + 4, GY = 4;
-    c.width = N * TW + 8; c.height = N * TH + 8;
-    const k = c.getContext('2d');
-    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-      const pts = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(function (p) { const s = iso(p[0], p[1]); return [GX + s[0], GY + s[1]]; });
-      k.beginPath(); pts.forEach(function (p, n) { if (n) k.lineTo(p[0], p[1]); else k.moveTo(p[0], p[1]); }); k.closePath();
-      const base = ((i + j) & 1) ? 0xa8d683 : 0x9ccb76;
-      k.fillStyle = shade(base, 1); k.fill(); k.strokeStyle = shade(base, 0.97); k.lineWidth = 0.6; k.stroke();
-    }
-    return (grounds[N] = { cv: c, GX: GX, GY: GY });
+  // ---- The world: a grid turned around its middle ----
+  function turnPt(x, y, N, theta) {              // a world point, turned around the grid's middle
+    const cx = N / 2, cy = N / 2, c = Math.cos(rad(theta)), s = Math.sin(rad(theta));
+    const dx = x - cx, dy = y - cy;
+    return [dx * c - dy * s, dx * s + dy * c];   // (rx, ry): the turned cell coordinates
   }
+  function toScreen(rx, ry) { return [(rx - ry) * TILE_HALF_W, (rx + ry) * TILE_HALF_H]; }
 
-  // ---- Scene ----
   let scene = null;
   let padV = { x: 0, y: 0 }, padOn = false;
 
   function makeEnt(id, x, y) {
-    return { id: id, x: x, y: y, f: 0, pf: 0, ft: 1, anim: 'idle', at: 0, loop: true, done: false,
+    return { id: id, x: x, y: y, H: 0, Ht: 0, anim: 'idle', at: 0, loop: true, done: false,
       hold: false, autoIdle: false, goal: null, speed: 1.8, carry: false, attach: null, lift: 0,
-      flash: 0, hidden: false, life: 0, vx: 0, vy: 0, stored: false };
+      flash: 0, hidden: false, life: 0, vx: 0, vy: 0, stored: false, stickOn: false };
   }
   function add(id, x, y) { const e = makeEnt(id, x, y); scene.ents.push(e); return e; }
   function setAnim(e, name) {
@@ -242,16 +267,11 @@ HTML = r'''<!doctype html>
     if (!A) return;
     e.anim = name; e.at = 0; e.loop = A.loop; e.done = false; e.autoIdle = false; e.hold = false;
   }
-  function setFace(e, f) { f = f & 3; if (f !== e.f) { e.pf = e.f; e.f = f; e.ft = 0; } }
-  function faceFor(dx, dy) {
-    let best = 0, bestDot = -Infinity;
-    for (let f = 0; f < 4; f++) { const d = FRONTS[f][0] * dx + FRONTS[f][1] * dy; if (d > bestDot) { bestDot = d; best = f; } }
-    return best;
-  }
   function frameIndex(e) {
     const A = animOf(e.id, e.anim), i = Math.floor(e.at * A.fps);
     return A.loop ? i % A.frames : Math.min(A.frames - 1, i);
   }
+  function headingTo(dx, dy) { return Math.atan2(dx, -dy) * 180 / Math.PI; }   // the asset's front points this way
 
   // A tiny scheduler: tasks are generators that yield {wait: s} or {cond: fn}.
   let tasks = [];
@@ -288,6 +308,16 @@ HTML = r'''<!doctype html>
   function update(dt) {
     const sdt = dt * (scene.scale || 1);
     scene.time += sdt;
+    // The world turns: a steady spin, or a one-second eased turn of 90 degrees.
+    if (scene.turn) {
+      scene.turn.t += dt;
+      const u = Math.min(1, scene.turn.t / 1);
+      const e = 0.5 - 0.5 * Math.cos(Math.PI * u);
+      scene.theta = scene.turn.from + (scene.turn.to - scene.turn.from) * e;
+      if (u >= 1) { scene.theta = scene.turn.to; scene.turn = null; }
+    } else if (scene.spin) {
+      scene.theta = (scene.theta + SPIN_RATE * sdt) % 360;
+    }
     for (const e of scene.ents) {
       const A = animOf(e.id, e.anim);
       e.at += sdt;
@@ -295,12 +325,14 @@ HTML = r'''<!doctype html>
         e.done = true;
         if (e.autoIdle && !e.hold) { e.autoIdle = false; setAnim(e, 'idle'); }
       }
-      if (e.ft < 1) e.ft = Math.min(1, e.ft + dt / 0.35);
+      // The asset eases to its heading.
+      const diff = wrap180(e.Ht - e.H);
+      e.H += diff * Math.min(1, dt * 7);
       if (e.flash > 0) e.flash -= dt;
       if (e.goal) {
         const dx = e.goal.x - e.x, dy = e.goal.y - e.y, d = Math.hypot(dx, dy), step = e.speed * sdt;
         if (d <= step) { e.x = e.goal.x; e.y = e.goal.y; e.goal = null; }
-        else { e.x += dx / d * step; e.y += dy / d * step; setFace(e, faceFor(dx, dy)); }
+        else { e.x += dx / d * step; e.y += dy / d * step; e.Ht = headingTo(dx, dy); }
       }
       if (e.life > 0) {
         e.life -= sdt; e.x += e.vx * sdt; e.y += e.vy * sdt;
@@ -318,24 +350,25 @@ HTML = r'''<!doctype html>
       if (e.stickOn) { e.stickOn = false; if (['walk', 'run'].indexOf(e.anim) >= 0) setAnim(e, e.carry ? 'carry' : 'idle'); }
       return;
     }
+    // The pad is in screen directions. Turn it back into world directions through the world's turn.
     const a = padV.x / 32, b = padV.y / 16;
-    let wx = (a + b) / 2, wy = (b - a) / 2;
+    const rx = (a + b) / 2, ry = (b - a) / 2;
+    const th = rad(scene.theta), c = Math.cos(th), s = Math.sin(th);
+    let wx = rx * c + ry * s, wy = -rx * s + ry * c;
     const wl = Math.hypot(wx, wy) || 1; wx /= wl; wy /= wl;
     const sp = SPECS[e.id].speed || {};
     const running = m > 0.8;
     const speed = running ? (sp.run || 3) : (sp.walk || 1.8);
     e.x = Math.max(0.4, Math.min(scene.N - 0.4, e.x + wx * speed * sdt));
     e.y = Math.max(0.4, Math.min(scene.N - 0.4, e.y + wy * speed * sdt));
-    setFace(e, faceFor(wx, wy));
+    e.Ht = headingTo(wx, wy);
     e.stickOn = true;
-    const busy = !animOf(e.id, e.anim).loop && !e.done;   // a one-shot action is still playing
+    const busy = !animOf(e.id, e.anim).loop && !e.done;
     if (!busy) {
       const want = e.carry ? 'carry' : (running ? 'run' : 'walk');
       if (e.anim !== want) setAnim(e, want);
     }
   }
-
-  function screenOf(x, y) { return iso(x, y); }
 
   function drawAt(c, sx, sy, sc, alpha) {
     ctx.save();
@@ -347,14 +380,24 @@ HTML = r'''<!doctype html>
   function drawEnt(e) {
     if (e.hidden) return;
     const fr = frameIndex(e), flash = e.flash > 0;
-    const p = screenOf(e.x, e.y), sx = p[0], sy = p[1] - e.lift;
+    const p = toScreen.apply(null, turnPt(e.x, e.y, scene.N, scene.theta));
+    const sx = p[0], sy = p[1] - e.lift;
     let sc = 1;
     if (SPECS[e.id].kind === 'building' && e.anim === 'idle') sc = 1 + 0.012 * Math.sin(scene.time * 2.1 + e.x * 3 + e.y);
-    if (e.ft < 1) {
-      drawAt(spriteFor(e.id, e.pf, e.anim, fr, flash), sx, sy, sc, 1 - e.ft);
-      drawAt(spriteFor(e.id, e.f, e.anim, fr, flash), sx, sy, sc, e.ft);
-    } else {
-      drawAt(spriteFor(e.id, e.f, e.anim, fr, flash), sx, sy, sc, 1);
+    drawAt(spriteFor(e.id, e.anim, fr, scene.theta + e.H, flash), sx, sy, sc, 1);
+  }
+
+  function drawGround() {
+    const N = scene.N;
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const pts = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(function (p) {
+        const r = turnPt(p[0], p[1], N, scene.theta);
+        return toScreen(r[0], r[1]);
+      });
+      ctx.beginPath(); pts.forEach(function (p, n) { if (n) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath();
+      const base = ((i + j) & 1) ? 0xa8d683 : 0x9ccb76;
+      ctx.fillStyle = shade(base, 1); ctx.fill();
+      ctx.strokeStyle = shade(base, 0.97); ctx.lineWidth = 0.6; ctx.stroke();
     }
   }
 
@@ -363,35 +406,47 @@ HTML = r'''<!doctype html>
     ctx.fillStyle = getComputedStyle(document.body).backgroundColor || '#f4ead6';
     ctx.fillRect(0, 0, cv.width, cv.height);
     ctx.setTransform(DPR * Z, 0, 0, DPR * Z, DPR * TX, DPR * TY);
-    const gr = ground(scene.N);
-    ctx.drawImage(gr.cv, -gr.GX, -gr.GY);
+    drawGround();
+    const N = scene.N;
     const list = scene.ents.filter(function (e) { return !e.hidden; });
-    list.sort(function (a, b) { return (a.x + a.y + (a.attach ? 0.01 : 0)) - (b.x + b.y + (b.attach ? 0.01 : 0)); });
+    const depth = function (e) { const r = turnPt(e.x, e.y, N, scene.theta); return r[0] + r[1] + (e.attach ? 0.01 : 0); };
+    list.sort(function (a, b) { return depth(a) - depth(b); });
     for (const e of list) drawEnt(e);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
   }
 
+  // The zoom fits the grid at every angle, so the spin never runs off the screen.
   function layout() {
     const w = window.innerWidth, h = window.innerHeight;
     DPR = window.devicePixelRatio || 1;
     cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR);
     cv.style.width = w + 'px'; cv.style.height = h + 'px';
     const N = scene ? scene.N : 3;
-    const gridW = N * TW, gridH = N * TH + 80;
-    const availH = h - PANEL_H() - 60;
-    Z = Math.min((w * 0.92) / gridW, availH / gridH);
+    let mx = 0, my = 0;
+    for (let a = 0; a < 360; a += 5) {
+      for (const [x, y] of [[0, 0], [N, 0], [N, N], [0, N]]) {
+        const r = turnPt(x, y, N, a), s = toScreen(r[0], r[1]);
+        mx = Math.max(mx, Math.abs(s[0])); my = Math.max(my, Math.abs(s[1]));
+      }
+    }
+    mx += 12; my += 12;                                 // a little room around the grid
+    const top = 50, bottom = h - Math.round(h * 0.4) - 4;
+    const availH = Math.max(120, bottom - top);
+    Z = Math.min((w * 0.92) / (2 * mx), (availH * 0.92) / (2 * my));
+    const q = Math.min(4, Math.max(1, Z * DPR));
+    if (Math.abs(q - SQ) > 0.01) { SQ = q; sprites.clear(); }   // re-bake sharp when the zoom changes
     TX = w / 2;
-    TY = 60 + availH / 2 - (gridH * Z) / 2 + 40 * Z;
+    TY = top + availH / 2 + (30 * Z);
   }
 
   // ---- Stage (one asset) ----
   function buildStage(id) {
     tasks = [];
-    scene = { mode: 'stage', N: 3, ents: [], time: 0, scale: 1, paused: false };
+    scene = { mode: 'stage', N: 3, ents: [], time: 0, scale: 1, paused: false, theta: 0, spin: false, turn: null };
     const e = add(id, 1.5, 1.5);
     scene.main = e;
     e.speed = (SPECS[id].speed && SPECS[id].speed.walk) || 1.8;
-    layoutAll();
+    layout();
     renderStageUI();
   }
   function performAct(name) {
@@ -403,22 +458,22 @@ HTML = r'''<!doctype html>
     e.hold = name === 'die';
     if (name === 'hit') e.flash = 0.25;
     if (name === 'shoot') {
-      const d = FRONTS[e.f];
-      const a = add('arrow', e.x + d[0] * 0.7, e.y + d[1] * 0.7);
-      a.f = e.f; a.ft = 1; a.life = 1.2; a.vx = d[0] * 5; a.vy = d[1] * 5;
+      const th = rad(e.H);
+      const dx = Math.sin(th), dy = -Math.cos(th);     // the asset's front, in world directions
+      const a = add('arrow', e.x + dx * 0.7, e.y + dy * 0.7);
+      a.H = a.Ht = e.H; a.life = 1.2; a.vx = dx * 5; a.vy = dy * 5;
     }
   }
 
   // ---- Woodyard (the whole chain) ----
   function buildWoody() {
     tasks = [];
-    scene = { mode: 'woody', N: 9, ents: [], time: 0, scale: 1, paused: false, S: null };
+    scene = { mode: 'woody', N: 9, ents: [], time: 0, scale: 1, paused: false, theta: 0, spin: scene && scene.spin ? scene.spin : false, turn: null, S: null };
     const tree = add('tree', 2.5, 2.5), lj = add('lumberjack', 5.5, 6.5);
     const mill = add('mill', 6.5, 2.5), store = add('storage', 1.5, 6.5), man = add('man', 4.5, 7.5);
-    scene.main = null;
     scene.S = { logs: [], carried: 0, millIn: 0, planks: [], planksMade: 0, stored: 0, logsCut: 0,
       millDone: false, done: false, tree: tree, lj: lj, mill: mill, store: store, man: man };
-    layoutAll();
+    layout();
     updateCounts();
   }
   function* chain(S) {
@@ -482,9 +537,7 @@ HTML = r'''<!doctype html>
       ' · planks stored ' + S.stored + (S.done ? ' · done' : '');
   }
 
-  // ---- Layout and panels ----
-  function layoutAll() { layout(); }
-
+  // ---- Panels ----
   function renderStageUI() {
     const e = scene.main;
     const id = e.id, spec = SPECS[id];
@@ -497,7 +550,7 @@ HTML = r'''<!doctype html>
       b.addEventListener('click', function () { performAct(name); });
       acts.appendChild(b);
     });
-    const hasMove = !!spec.anims.walk && spec.kind !== 'building' && spec.kind !== 'item' && spec.kind !== 'plant' && spec.kind !== 'projectile';
+    const hasMove = !!spec.anims.walk && ['building', 'item', 'plant', 'projectile'].indexOf(spec.kind) < 0;
     document.getElementById('pad').hidden = !hasMove;
     document.getElementById('padHint').hidden = !hasMove;
     document.getElementById('carry').hidden = !spec.anims.carry;
@@ -541,8 +594,24 @@ HTML = r'''<!doctype html>
   pick.addEventListener('change', function () { buildStage(pick.value); });
   document.getElementById('modeStage').addEventListener('click', function () { setMode('stage'); });
   document.getElementById('modeWoody').addEventListener('click', function () { setMode('woody'); });
-  document.getElementById('turnL').addEventListener('click', function () { if (scene.main) setFace(scene.main, scene.main.f - 1); });
-  document.getElementById('turnR').addEventListener('click', function () { if (scene.main) setFace(scene.main, scene.main.f + 1); });
+
+  function toggleSpin(btn) {
+    scene.spin = !scene.spin;
+    btn.setAttribute('aria-pressed', scene.spin ? 'true' : 'false');
+    btn.textContent = scene.spin ? 'Stop spinning' : 'Spin the world';
+    document.getElementById('spin').setAttribute('aria-pressed', scene.spin ? 'true' : 'false');
+    document.getElementById('spin2').setAttribute('aria-pressed', scene.spin ? 'true' : 'false');
+  }
+  document.getElementById('spin').addEventListener('click', function () { toggleSpin(this); });
+  document.getElementById('spin2').addEventListener('click', function () { toggleSpin(this); });
+  function turnWorld(d) {
+    if (scene.turn) return;
+    scene.turn = { from: scene.theta, to: scene.theta + d * 90, t: 0 };
+  }
+  document.getElementById('turnL').addEventListener('click', function () { turnWorld(-1); });
+  document.getElementById('turnR').addEventListener('click', function () { turnWorld(1); });
+  document.getElementById('aL').addEventListener('click', function () { if (scene.main) scene.main.Ht -= 90; });
+  document.getElementById('aR').addEventListener('click', function () { if (scene.main) scene.main.Ht += 90; });
   document.getElementById('carry').addEventListener('click', function () {
     const e = scene.main; if (!e) return;
     e.carry = !e.carry;
@@ -557,8 +626,7 @@ HTML = r'''<!doctype html>
   document.getElementById('speed').addEventListener('input', function () { if (scene) scene.scale = parseFloat(this.value); });
   document.getElementById('speed2').addEventListener('input', function () { if (scene) scene.scale = parseFloat(this.value); });
   document.getElementById('play').addEventListener('click', function () {
-    if (!scene.S) return;
-    if (scene.S.started && !scene.S.done) return;
+    if (!scene.S || (scene.S.started && !scene.S.done)) return;
     scene.S.started = true;
     run(chain(scene.S));
   });
@@ -600,9 +668,10 @@ HTML = r'''<!doctype html>
     scene: function () { return scene; },
     performAct: performAct,
     run: function () { if (scene.S && !scene.S.started) { scene.S.started = true; run(chain(scene.S)); } },
-    setScale: function (s) { scene.scale = s; },
     update: function (dt) { runTasks(); update(dt); },
-    draw: draw
+    draw: draw,
+    turnTo: function (deg) { scene.theta = deg; },
+    spin: function (on) { scene.spin = !!on; }
   };
 
   buildStage(ORDER[0]);
