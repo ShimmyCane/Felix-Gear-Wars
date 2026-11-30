@@ -128,9 +128,9 @@ def write_campaign(data):
     out.append('<button class="gear" id="gear" aria-label="Settings" aria-controls="drawer">⚙️</button>')
     out.append('<aside id="drawer" hidden><div class="row"><strong>Settings</strong>'
                '<button id="closeDrawer" type="button" aria-label="Close">✖</button>'
+               '<a class="big" href="index.html">&larr; Back to Felix Gear Wars (home)</a>'
                '<a class="big" href="assets/viewer/index.html">Asset viewer</a>'
-               '<a class="big" href="settled-valley.html">Town prototype</a>'
-               '<a class="big" href="index.html">Home</a></div></aside>')
+               '<a class="big" href="settled-valley.html">Town prototype</a></div></aside>')
     out.append('<script>' + CAMPAIGN_JS + '</script></body></html>')
     with open(CAMPAIGN, 'w') as fh:
         fh.write('\n'.join(out))

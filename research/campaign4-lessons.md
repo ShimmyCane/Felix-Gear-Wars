@@ -1,0 +1,35 @@
+# Campaign 4: lessons learned
+
+Working notes from the Campaign 4 sessions (research, the town prototype, the asset tools, the inspector and viewer). Kept in the repo, like `planning/lessons-learned.md`, so they travel with the code. Each lesson says what went wrong or what worked, and the rule we use now.
+
+## What went wrong, and the fix we now use
+
+1. **"Merged" was ambiguous.** A PR that GitHub still shows as open was described as merged. *Fix:* before saying a PR landed, check GitHub (`gh api repos/…/pulls/N`) and `git log origin/main`. Say which one you checked.
+2. **A rule was broken without anyone noticing.** The gallery pictures are image files, and the project forbids them. Generating them was easy; checking the rules against the output was not done. *Fix:* before adding a generated output, check it against the rules in CLAUDE.md.
+3. **Earlier decisions were left in the text.** The asset schematic still describes the old four-facing cross-fade and the 200-voxel size after both were replaced. *Fix:* when a behaviour changes, search the docs for the old description (`grep -rn "cross-fade\|200" research assets`) and update every hit in the same commit.
+4. **Two files were edited by a script and then by hand.** A Python edit and a template edit both changed `make_inspector.py` in the same stretch, and an edit was refused because a file had changed on disk. *Fix:* re-read a file before editing it after any tool has written to it.
+5. **A file write was refused after the file was edited elsewhere.** The generator was rewritten in full by mistake; the template it needed was missing until it was added. *Fix:* keep the page template in its own file from the start, so the generator only fills it in.
+6. **Test scripts had their own bugs.** A test called a page hook in the wrong context, and a spin test showed zero because 120 frames was exactly one full turn. *Fix:* when a test shows an odd result, first check what the test asks for, then the code.
+7. **A performance claim was made from one measurement.** A 200-voxel mill was first timed at 84 ms a frame, then re-timed after a change. The first figure was from a test that baked a new angle every frame. *Fix:* time the stress case and the normal case, and say which one a number is.
+8. **Generated files went out of date after a change.** Pages and indexes had to be regenerated after each template change, and one regeneration was missed before a test. *Fix:* every change to a generator is followed by a regeneration and a test in the same step.
+
+## What worked well
+
+- **Generated, not typed.** The worlds, the asset index, the levels, the work-clothes catalogue and the schematic tables all come from one source (`make_inspector.py`, `workwear.py`). Adding an asset adds its worlds, its index entry and its level without editing a page.
+- **One template for several pages.** The inspector, the viewer and the Campaign 4 page share one engine. A fix in the template reached every page at the next build.
+- **Versioned asset files.** Each asset carries its version and history in its own JSON file, so a change to a body shape is recorded in that file, and a change with no content change keeps its version.
+- **Headless tests after each change.** Every change ran the same regression: all worlds with captions, all assets through their animations, the woodyard chain, and no page errors. It caught a missing function and a missing arrow file before they were committed.
+- **Asking before guessing** on the scope of the book (ages, scope, the Settlers reference). The answers changed the design more than a first draft would have.
+- **Lazy loading by file.** Each asset is its own script file, so a deep link loads only what it needs.
+
+## Process changes to keep
+
+- Run `tools/check_all.sh` before every commit (it regenerates the lore data, the asset manifests and the diagrams, runs the world health check, and checks the JavaScript syntax).
+- Run the `headless-page-check` skill after any change to a page.
+- Check the branch against `main` before saying a PR is merged.
+- Search the docs for an old behaviour after any change to it.
+- Keep open questions and inconsistencies in `research/campaign4-todo.md`, not in chat.
+
+## Model fit (honest, from these sessions)
+
+These sessions ran on Haiku 5.5. The work was mostly generators, page code, tests and long research notes. It did well on repetitive and mechanical work, and on the test loops that caught real bugs. The slips were mostly careless checks: a stale description left in a doc, a file edited after another tool had written it, and a test that asserted the wrong thing. Those are checkable steps, so they are now in the process list above.
