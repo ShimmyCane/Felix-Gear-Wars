@@ -445,11 +445,20 @@ def check(spec):
 
 
 def main():
+    import sys
+    sys.path.insert(0, HERE)
+    from version_assets import stamp
     os.makedirs(OUT, exist_ok=True)
     for make in ASSETS:
         spec = make()
         check(spec)
-        with open(os.path.join(OUT, spec['id'] + '.json'), 'w') as fh:
+        path = os.path.join(OUT, spec['id'] + '.json')
+        previous = None
+        if os.path.exists(path):
+            with open(path) as fh:
+                previous = json.load(fh)
+        stamp(spec, previous)
+        with open(path, 'w') as fh:
             json.dump(spec, fh, indent=1)
             fh.write('\n')
         print('wrote', spec['id'])

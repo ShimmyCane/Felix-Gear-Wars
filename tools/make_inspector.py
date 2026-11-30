@@ -179,7 +179,10 @@ def write_index(data):
     for aid in data['order']:
         s = data['assets'][aid]
         lines += ['## %s  (`%s`)' % (s['name'], aid), '',
-                  '*Kind:* %s. %s' % (s['kind'], s['description']), '']
+                  '*Kind:* %s. %s' % (s['kind'], s['description']), '',
+                  '*Version:* %s · %d voxels · content %s. History: %s' % (
+                      s.get('version', '?'), s.get('voxel_count', 0), s.get('content_hash', '?'),
+                      '; '.join('%s (%s): %s' % (h['version'], h['date'], h['note']) for h in s.get('history', []))), '']
         if s.get('speed'):
             lines += ['*Speed:* walk %s, run %s cells a second.' % (s['speed'].get('walk', '-'), s['speed'].get('run', '-')), '']
         lines += ['| Animation | Frames | Frames a second | Loops | What it looks like |',
@@ -212,28 +215,11 @@ _base = {}
 
 
 def base_voxels(spec):
+    """The stored voxel list of the asset file: {(x, y, z): (colour, tag)}."""
     key = spec['id']
-    if key in _base:
-        return _base[key]
-    vox = {}
-    for p in spec['parts']:
-        c = hex_int(p['c'])
-        if p['s'] == 'box':
-            x0, y0, z0, x1, y1, z1 = p['p']
-            for z in range(z0, z1):
-                for y in range(y0, y1):
-                    for x in range(x0, x1):
-                        vox[(x, y, z)] = (c, p['t'])
-        else:
-            cx, cy, cz, rx, ry, rz = p['p']
-            for z in range(int(math.floor(cz - rz)), int(cz + rz) + 1):
-                for y in range(int(math.floor(cy - ry)), int(cy + ry) + 1):
-                    for x in range(int(math.floor(cx - rx)), int(cx + rx) + 1):
-                        dx, dy, dz = (x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry, (z + 0.5 - cz) / rz
-                        if dx * dx + dy * dy + dz * dz <= 1:
-                            vox[(x, y, z)] = (c, p['t'])
-    _base[key] = vox
-    return vox
+    if key not in _base:
+        _base[key] = {(v[0], v[1], v[2]): (hex_int(v[3]), v[4]) for v in spec['voxels']}
+    return _base[key]
 
 
 def frame_voxels(spec, anim, frame):

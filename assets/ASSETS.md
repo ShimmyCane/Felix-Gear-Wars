@@ -8,6 +8,8 @@ how these are described and animated. Open `inspector.html` to see them move, an
 
 *Kind:* animal. A small white bunny with long ears and a pink nose and tail. Hops, flees, sits still.
 
+*Version:* 1.0.0 · 81 voxels · content 8c901a110553af34. History: 1.0.0 (2026-11-30): first version
+
 *Speed:* walk 1.0, run 2.2 cells a second.
 
 | Animation | Frames | Frames a second | Loops | What it looks like |
@@ -21,6 +23,8 @@ how these are described and animated. Open `inspector.html` to see them move, an
 ## Wild boar  (`boar`)
 
 *Kind:* animal. A wild boar with tusks. Wanders, charges when it is angry, runs when scared.
+
+*Version:* 1.0.0 · 213 voxels · content ec90444fdebeedbb. History: 1.0.0 (2026-11-30): first version
 
 *Speed:* walk 1.3, run 2.6 cells a second.
 
@@ -37,6 +41,8 @@ how these are described and animated. Open `inspector.html` to see them move, an
 ## Archer  (`archer`)
 
 *Kind:* archer. A bowman in green with a quiver on the back. Draws the bow and shoots arrows.
+
+*Version:* 1.0.0 · 118 voxels · content f0b2d902aff074f7. History: 1.0.0 (2026-11-30): first version
 
 *Speed:* walk 1.8, run 3.0 cells a second.
 
@@ -62,6 +68,8 @@ how these are described and animated. Open `inspector.html` to see them move, an
 
 *Kind:* building. A stone mill with sails. Takes logs in and makes planks (lumber) out.
 
+*Version:* 1.0.0 · 412 voxels · content 198261e597279376. History: 1.0.0 (2026-11-30): first version
+
 | Animation | Frames | Frames a second | Loops | What it looks like |
 |---|---|---|---|---|
 | `idle` | 1 | 1 | yes | Stands still. Sails are still. |
@@ -71,6 +79,8 @@ how these are described and animated. Open `inspector.html` to see them move, an
 
 *Kind:* building. A pile of crates and planks where goods are kept.
 
+*Version:* 1.0.0 · 256 voxels · content df71d43bda7e0661. History: 1.0.0 (2026-11-30): first version
+
 | Animation | Frames | Frames a second | Loops | What it looks like |
 |---|---|---|---|---|
 | `idle` | 1 | 1 | yes | Stands still. |
@@ -78,6 +88,8 @@ how these are described and animated. Open `inspector.html` to see them move, an
 ## Log  (`log`)
 
 *Kind:* item. A cut log. Carried in a stack, or put in the mill.
+
+*Version:* 1.0.0 · 48 voxels · content 54023c61b2b20f5e. History: 1.0.0 (2026-11-30): first version
 
 | Animation | Frames | Frames a second | Loops | What it looks like |
 |---|---|---|---|---|
@@ -87,6 +99,8 @@ how these are described and animated. Open `inspector.html` to see them move, an
 
 *Kind:* item. A square-cut plank. Made by the mill; stored in the storage pile.
 
+*Version:* 1.0.0 · 24 voxels · content 96fe6ea424ff561b. History: 1.0.0 (2026-11-30): first version
+
 | Animation | Frames | Frames a second | Loops | What it looks like |
 |---|---|---|---|---|
 | `idle` | 1 | 1 | yes | Lies still. |
@@ -94,6 +108,8 @@ how these are described and animated. Open `inspector.html` to see them move, an
 ## Tree  (`tree`)
 
 *Kind:* plant. A leafy tree with a brown trunk. Shakes when chopped. Gives logs when it falls.
+
+*Version:* 1.0.0 · 172 voxels · content 0a594e8a576de8c9. History: 1.0.0 (2026-11-30): first version
 
 | Animation | Frames | Frames a second | Loops | What it looks like |
 |---|---|---|---|---|
@@ -104,6 +120,8 @@ how these are described and animated. Open `inspector.html` to see them move, an
 
 *Kind:* projectile. A flying arrow. Made when an archer lets go.
 
+*Version:* 1.0.0 · 12 voxels · content 45db7c2677e7e6b6. History: 1.0.0 (2026-11-30): first version
+
 | Animation | Frames | Frames a second | Loops | What it looks like |
 |---|---|---|---|---|
 | `idle` | 1 | 1 | yes | Flies straight. |
@@ -111,6 +129,8 @@ how these are described and animated. Open `inspector.html` to see them move, an
 ## Soldier  (`soldier`)
 
 *Kind:* soldier. A guard in a helmet with a sword and a shield. Attacks, takes hits.
+
+*Version:* 1.0.0 · 130 voxels · content 17bed9967413050c. History: 1.0.0 (2026-11-30): first version
 
 *Speed:* walk 1.8, run 3.0 cells a second.
 
@@ -136,6 +156,8 @@ how these are described and animated. Open `inspector.html` to see them move, an
 
 *Kind:* villager. A small child in a red jumper. Runs, plays, carries small things.
 
+*Version:* 1.0.0 · 76 voxels · content a8be3791c8db5069. History: 1.0.0 (2026-11-30): first version
+
 *Speed:* walk 1.6, run 2.8 cells a second.
 
 | Animation | Frames | Frames a second | Loops | What it looks like |
@@ -159,6 +181,8 @@ how these are described and animated. Open `inspector.html` to see them move, an
 ## Older adult  (`elder`)
 
 *Kind:* villager. An older person with grey hair and a walking stick. Walks slowly, rests.
+
+*Version:* 1.0.0 · 102 voxels · content ba5f7651f5bc3928. History: 1.0.0 (2026-11-30): first version
 
 *Speed:* walk 1.1, run 1.8 cells a second.
 
@@ -184,6 +208,8 @@ how these are described and animated. Open `inspector.html` to see them move, an
 
 *Kind:* worker. A woodcutter in a red checked shirt with an axe. Chops trees, carries logs.
 
+*Version:* 1.0.0 · 120 voxels · content 235ba91d80333aa5. History: 1.0.0 (2026-11-30): first version
+
 *Speed:* walk 1.8, run 3.0 cells a second.
 
 | Animation | Frames | Frames a second | Loops | What it looks like |
@@ -208,6 +234,8 @@ how these are described and animated. Open `inspector.html` to see them move, an
 
 *Kind:* worker. A grown man in a green shirt with a straw hat. Works, carries, stores things.
 
+*Version:* 1.0.0 · 114 voxels · content b887372cb7fe29ef. History: 1.0.0 (2026-11-30): first version
+
 *Speed:* walk 1.8, run 3.0 cells a second.
 
 | Animation | Frames | Frames a second | Loops | What it looks like |
@@ -231,6 +259,8 @@ how these are described and animated. Open `inspector.html` to see them move, an
 ## Woman (villager)  (`woman`)
 
 *Kind:* worker. A grown woman in a blue dress and a yellow headscarf. Carries baskets, weaves.
+
+*Version:* 1.0.0 · 98 voxels · content f9a88d028b802773. History: 1.0.0 (2026-11-30): first version
 
 *Speed:* walk 1.8, run 3.0 cells a second.
 

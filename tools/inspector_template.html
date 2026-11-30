@@ -104,24 +104,10 @@
 
   // ---- Voxels from parts, with animation offsets (no rotation here) ----
   const baseCache = {};
+  // The stored voxels of the asset file (its version and history live in the same file).
   function baseVox(id) {
     if (baseCache[id]) return baseCache[id];
-    const map = new Map();
-    for (const p of SPECS[id].parts) {
-      const c = hex(p.c);
-      if (p.s === 'box') {
-        const q = p.p;
-        for (let z = q[2]; z < q[5]; z++) for (let y = q[1]; y < q[4]; y++) for (let x = q[0]; x < q[3]; x++)
-          map.set(x + ',' + y + ',' + z, { x: x, y: y, z: z, c: c, t: p.t });
-      } else {
-        const q = p.p, cx = q[0], cy = q[1], cz = q[2], rx = q[3], ry = q[4], rz = q[5];
-        for (let z = Math.floor(cz - rz); z <= cz + rz; z++) for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) {
-          const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry, dz = (z + 0.5 - cz) / rz;
-          if (dx * dx + dy * dy + dz * dz <= 1) map.set(x + ',' + y + ',' + z, { x: x, y: y, z: z, c: c, t: p.t });
-        }
-      }
-    }
-    return (baseCache[id] = Array.from(map.values()));
+    return (baseCache[id] = SPECS[id].voxels.map(function (v) { return { x: v[0], y: v[1], z: v[2], c: hex(v[3]), t: v[4] }; }));
   }
   function animOf(id, name) { const a = SPECS[id].anims; return a[name] || a.idle; }
   function frameVox(id, name, frame) {
@@ -574,7 +560,7 @@
     const info = document.getElementById('info');
     info.innerHTML = '';
     const h = document.createElement('p');
-    h.innerHTML = '<strong>' + spec.name + '</strong> · ' + spec.kind + ' · ' + spec.description;
+    h.innerHTML = '<strong>' + spec.name + '</strong> · v' + spec.version + ' · ' + spec.voxel_count + ' voxels · ' + spec.kind + ' · ' + spec.description;
     info.appendChild(h);
     const tb = document.getElementById('anims');
     tb.innerHTML = '<tr><th>Animation</th><th>Frames</th><th>Frames a second</th><th>Loops</th><th>What it looks like</th></tr>';
