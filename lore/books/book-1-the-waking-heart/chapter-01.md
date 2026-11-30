@@ -55,6 +55,8 @@ Then he stood up very straight and saluted.
 
 The little spearman saluted again.
 
+Far away, down the road, a big voice was counting its steps. *One. Two. Stamp.*
+
 ---
 
 Ivo ran down the hill to find Oda.
