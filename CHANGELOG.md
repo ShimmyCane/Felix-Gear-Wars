@@ -2,6 +2,11 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.17.0
+
+- **Campaign 3 has its own page** (`campaign3.html`). It shows only the Lanes levels, with a link back to the main page. The main page links to it once campaign 2 is complete. Progress is shared, so the unlock rule is the same on both pages.
+- The locked note now names campaigns, not books.
+
 ## 0.16.0
 
 - **Book 2 is written** (The Long Road, for second to fifth grade): ten chapters, each drafted, reviewed twice, and finalised (`lore/books/book-2-the-gear-works/drafts/chapter-NN-draft-3.md`). Reviews are in `reviews/`, and a book-level consistency review is in `reviews/book-review.md`. Secondary arcs: Dov, Hesper, Sela, Pim, Tam, Wend, the Whistle Thief, Brother Anselm, the Bell Keeper, the Warden, the Lord of the Pines, the Marsh Witch and the Battlemage King.
