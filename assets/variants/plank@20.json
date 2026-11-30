@@ -1,0 +1,36 @@
+{
+ "id": "plank",
+ "name": "Plank (lumber)",
+ "kind": "item",
+ "footprint": 20,
+ "description": "A square-cut plank. Made by the mill; stored in the storage pile.",
+ "parts": [
+  {
+   "s": "box",
+   "p": [
+    4,
+    6,
+    0,
+    16,
+    14,
+    2
+   ],
+   "c": "#dcae72",
+   "t": "body"
+  }
+ ],
+ "anims": {
+  "idle": {
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "text": "Lies still.",
+   "o": {}
+  }
+ },
+ "speed": {},
+ "voxel_count": 24,
+ "version": "1.0.0",
+ "content_hash": "96fe6ea424ff561b",
+ "variant_of": "plank"
+}

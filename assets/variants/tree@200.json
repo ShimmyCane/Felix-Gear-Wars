@@ -1,0 +1,107 @@
+{
+ "id": "tree",
+ "name": "Tree",
+ "kind": "plant",
+ "footprint": 200,
+ "description": "A leafy tree with a brown trunk. Shakes when chopped. Gives logs when it falls.",
+ "parts": [
+  {
+   "s": "box",
+   "p": [
+    80,
+    80,
+    0,
+    120,
+    120,
+    100
+   ],
+   "c": "#7a4b2a",
+   "t": "trunk"
+  },
+  {
+   "s": "ell",
+   "p": [
+    100.0,
+    100.0,
+    160.0,
+    70.0,
+    70.0,
+    60.0
+   ],
+   "c": "#4f9a4a",
+   "t": "crown"
+  }
+ ],
+ "anims": {
+  "idle": {
+   "frames": 4,
+   "fps": 2,
+   "loop": true,
+   "text": "Stands; the crown sways gently in the wind.",
+   "o": {
+    "crown": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      20,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      -20,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "shake": {
+   "frames": 5,
+   "fps": 12,
+   "loop": false,
+   "text": "Shakes when it is chopped: the crown jolts from side to side.",
+   "o": {
+    "crown": [
+     [
+      20,
+      0,
+      0
+     ],
+     [
+      -20,
+      0,
+      0
+     ],
+     [
+      20,
+      0,
+      0
+     ],
+     [
+      -20,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "speed": {},
+ "voxel_count": 172,
+ "version": "1.0.0",
+ "content_hash": "0a594e8a576de8c9",
+ "variant_of": "tree"
+}

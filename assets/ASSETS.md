@@ -286,18 +286,222 @@ how these are described and animated. Open `inspector.html` to see them move, an
 
 Scripted playthroughs (the "Test world" menu in the inspector). Defined in `tools/make_inspector.py`.
 
-### Hunt at the edge of the wood  (`hunt`)
+### Bunny: standing still  (`bunny-still`)
 
-An archer draws a bow at a wild boar that is grazing in the open. The arrow hits, and the boar runs for the trees.
+Stands still for a few seconds.
 
-### A morning at the storage pile  (`market`)
+### Bunny: falls  (`bunny-fall`)
 
-A woman carries a basket of goods to the storage pile. An older adult strolls past, a child runs by, and a man checks the tools.
+Is hit, falls over, and stays down.
 
-### A boar charges the guard  (`guard`)
+### Bunny: with child  (`bunny-visit`)
 
-A wild boar charges. The soldier braces behind a shield, strikes, and the boar falls.
+Child comes up, looks, and walks away.
 
-### A bunny in the meadow  (`meadow`)
+### Wild boar: standing still  (`boar-still`)
 
-A bunny sits, hops across the grass, and sits again. A child comes to watch.
+Stands still for a few seconds.
+
+### Wild boar: free movement  (`boar-move`)
+
+Walks a square, turns at each corner, then runs a leg.
+
+### Wild boar: fights  (`boar-fight`)
+
+Runs at the other, strikes, and the other is hit.
+
+### Wild boar: falls  (`boar-fall`)
+
+Is hit, falls over, and stays down.
+
+### Wild boar: with archer  (`boar-visit`)
+
+Archer comes up, looks, and walks away.
+
+### Archer: standing still  (`archer-still`)
+
+Stands still for a few seconds, looking at its tool.
+
+### Archer: free movement  (`archer-move`)
+
+Walks a square, turns at each corner, then runs a leg.
+
+### Archer: shoots  (`archer-shoot`)
+
+Draws, lets an arrow go toward the other, and the other runs off.
+
+### Archer: falls  (`archer-fall`)
+
+Is hit, falls over, and stays down.
+
+### Archer: with wild boar  (`archer-visit`)
+
+Wild boar comes up, looks, and walks away.
+
+### Mill: standing still  (`mill-still`)
+
+Stands still for a few seconds.
+
+### Mill: with man (villager)  (`mill-visit`)
+
+Man (villager) comes up, looks, and walks away.
+
+### Storage pile: standing still  (`storage-still`)
+
+Stands still for a few seconds.
+
+### Storage pile: with woman (villager)  (`storage-visit`)
+
+Woman (villager) comes up, looks, and walks away.
+
+### Log: standing still  (`log-still`)
+
+Stands still for a few seconds.
+
+### Log: with lumberjack  (`log-visit`)
+
+Lumberjack comes up, looks, and walks away.
+
+### Plank (lumber): standing still  (`plank-still`)
+
+Stands still for a few seconds.
+
+### Plank (lumber): with man (villager)  (`plank-visit`)
+
+Man (villager) comes up, looks, and walks away.
+
+### Tree: standing still  (`tree-still`)
+
+Stands still for a few seconds.
+
+### Tree: with lumberjack  (`tree-visit`)
+
+Lumberjack comes up, looks, and walks away.
+
+### Arrow: standing still  (`arrow-still`)
+
+Stands still for a few seconds.
+
+### Arrow: with wild boar  (`arrow-visit`)
+
+Wild boar comes up, looks, and walks away.
+
+### Soldier: standing still  (`soldier-still`)
+
+Stands still for a few seconds, looking at its tool.
+
+### Soldier: free movement  (`soldier-move`)
+
+Walks a square, turns at each corner, then runs a leg.
+
+### Soldier: shoots  (`soldier-shoot`)
+
+Draws, lets an arrow go toward the other, and the other runs off.
+
+### Soldier: falls  (`soldier-fall`)
+
+Is hit, falls over, and stays down.
+
+### Soldier: with wild boar  (`soldier-visit`)
+
+Wild boar comes up, looks, and walks away.
+
+### Child: standing still  (`child-still`)
+
+Stands still for a few seconds, looking at its tool.
+
+### Child: free movement  (`child-move`)
+
+Walks a square, turns at each corner, then runs a leg.
+
+### Child: shoots  (`child-shoot`)
+
+Draws, lets an arrow go toward the other, and the other runs off.
+
+### Child: falls  (`child-fall`)
+
+Is hit, falls over, and stays down.
+
+### Child: with bunny  (`child-visit`)
+
+Bunny comes up, looks, and walks away.
+
+### Older adult: standing still  (`elder-still`)
+
+Stands still for a few seconds, looking at its tool.
+
+### Older adult: free movement  (`elder-move`)
+
+Walks a square, turns at each corner, then runs a leg.
+
+### Older adult: shoots  (`elder-shoot`)
+
+Draws, lets an arrow go toward the other, and the other runs off.
+
+### Older adult: falls  (`elder-fall`)
+
+Is hit, falls over, and stays down.
+
+### Older adult: with child  (`elder-visit`)
+
+Child comes up, looks, and walks away.
+
+### Lumberjack: standing still  (`lumberjack-still`)
+
+Stands still for a few seconds, looking at its tool.
+
+### Lumberjack: free movement  (`lumberjack-move`)
+
+Walks a square, turns at each corner, then runs a leg.
+
+### Lumberjack: shoots  (`lumberjack-shoot`)
+
+Draws, lets an arrow go toward the other, and the other runs off.
+
+### Lumberjack: falls  (`lumberjack-fall`)
+
+Is hit, falls over, and stays down.
+
+### Lumberjack: with tree  (`lumberjack-visit`)
+
+Tree comes up, looks, and walks away.
+
+### Man (villager): standing still  (`man-still`)
+
+Stands still for a few seconds, looking at its tool.
+
+### Man (villager): free movement  (`man-move`)
+
+Walks a square, turns at each corner, then runs a leg.
+
+### Man (villager): shoots  (`man-shoot`)
+
+Draws, lets an arrow go toward the other, and the other runs off.
+
+### Man (villager): falls  (`man-fall`)
+
+Is hit, falls over, and stays down.
+
+### Man (villager): with mill  (`man-visit`)
+
+Mill comes up, looks, and walks away.
+
+### Woman (villager): standing still  (`woman-still`)
+
+Stands still for a few seconds, looking at its tool.
+
+### Woman (villager): free movement  (`woman-move`)
+
+Walks a square, turns at each corner, then runs a leg.
+
+### Woman (villager): shoots  (`woman-shoot`)
+
+Draws, lets an arrow go toward the other, and the other runs off.
+
+### Woman (villager): falls  (`woman-fall`)
+
+Is hit, falls over, and stays down.
+
+### Woman (villager): with storage pile  (`woman-visit`)
+
+Storage pile comes up, looks, and walks away.

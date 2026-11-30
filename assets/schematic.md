@@ -11,7 +11,8 @@ Status: how every asset in the game is described, drawn and animated. It is writ
 
 An asset is a small model that sits on **one cell** of the ground.
 
-- **Footprint:** 10 × 10 voxels. One voxel is the smallest block. The cell is always 10 by 10, so every asset lines up with the ground.
+- **Footprint:** 10 × 10 voxels by default. An asset can have any footprint (`footprint` in its file): the viewer fits it to one cell, so a 20-voxel or 200-voxel bunny is the same bunny at a finer resolution. Above 24 voxels the viewer draws it at 24 (the grid is grouped into blocks), so a spin costs about the same at any size; a still picture is always cheap.
+- **Variants:** `tools/asset_scale.py` writes each asset at 20 and 200 voxels into `assets/variants/`. The inspector's Size menu switches between them.
 - **Height:** up to 12 voxels. A person is about 11, a house about 9, a tree about 11.
 - **Coordinates:** `x` goes across (0 to 9), `y` goes from front to back, `z` goes up (0 is the ground).
 - **Front:** at facing 0, the front is the low-`y` side (toward the top of the footprint). Each 90° turn moves the front one quarter round.
@@ -146,3 +147,15 @@ The woodyard scene in the inspector chains them: the lumberjack chops the tree, 
 - Original characters and names. Drawn by the family, and interpreted here.
 - First names only, if any. No personal details in the spec text.
 - The drawing stays separate from the rules. An asset's speed and its tags are data; the game's rules come from `js/` and the scene scripts.
+
+## 11. Test worlds, made for each asset
+
+`tools/make_inspector.py` writes test worlds from each asset's own animations, grouped by asset in the Test world menu:
+
+- **Standing still:** idle (and inspect, where the asset has it).
+- **Free movement:** walks a square, turns at each corner, and runs a leg if it can run.
+- **Fighting or working:** shoots (draw, shoot, the other runs off), attacks (runs in, strikes, the other is hit), or works on something (chop, hammer, mine, stock).
+- **Falling:** is hit, falls, and stays down (where the asset has `die`).
+- **Visiting:** a partner (a default for each asset, e.g. a child for a bunny) comes up, looks, and walks away.
+
+Each world has captions, and it plays again after a few seconds. The partner for each asset is in `PARTNERS` in the generator.

@@ -33,6 +33,7 @@
 <header>
   <h1>Asset inspector</h1>
   <label class="muted">Asset <select id="pick" aria-label="Asset"></select></label>
+  <label class="muted">Size <select id="size" aria-label="Voxels across one cell"><option value="10">10 voxels</option><option value="20">20 voxels</option><option value="200">200 voxels</option></select></label>
   <label class="muted">Test world <select id="world" aria-label="Test world"></select></label>
   <span class="muted" id="fps"></span>
 </header>
@@ -74,16 +75,16 @@
   const DATA = __DATA__;
   const SPECS = DATA.assets, ORDER = DATA.order, WORLDS = DATA.worlds;
 
-  // ---- Voxel and projection constants (units: 1 cell = 64 wide and 32 tall on screen) ----
-  const S = 10;
-  const HW = 3.2, HH = 1.6, VS = 3.2;
-  const TILE_HALF_W = 32, TILE_HALF_H = 16;
-  const CW = 100, CH = 92, OY = 65;
-  const CAX = 50, CAY = OY;
-  let SQ = 1;                        // sprite pixels per unit, set from the zoom so sprites stay sharp
+  // ---- Geometry. Each asset has its own footprint (voxels across one cell), drawn at up to LOD
+  // voxels across; a larger footprint is grouped into blocks, so every size draws at a steady cost.
+  const LOD = 24;
+  const TILE_HALF_W = 32, TILE_HALF_H = 16;   // a cell on screen: half its width and height (units)
   const ANGLE_STEP = 5;
   const SPIN_RATE = 90;
   const CACHE_MAX = 240;
+  let SQ = 1;                        // sprite pixels per unit, set from the zoom so sprites stay sharp
+  const geoCache = {};
+  const animCache = {};
 
   const cv = document.getElementById('view');
   const ctx = cv.getContext('2d');
@@ -104,67 +105,134 @@
 
   // ---- Voxels from parts, with animation offsets (no rotation here) ----
   const baseCache = {};
-  // The stored voxels of the asset file (its version and history live in the same file).
-  function baseVox(id) {
-    if (baseCache[id]) return baseCache[id];
-    return (baseCache[id] = SPECS[id].voxels.map(function (v) { return { x: v[0], y: v[1], z: v[2], c: hex(v[3]), t: v[4] }; }));
+  function voxelizeParts(spec, F) {
+    const map = new Map();
+    for (const p of spec.parts) {
+      const c = hex(p.c);
+      if (p.s === 'box') {
+        const q = p.p;
+        for (let z = q[2]; z < q[5]; z++) for (let y = q[1]; y < q[4]; y++) for (let x = q[0]; x < q[3]; x++)
+          map.set(x + ',' + y + ',' + z, { x: x, y: y, z: z, c: c, t: p.t });
+      } else {
+        const q = p.p, cx = q[0], cy = q[1], cz = q[2], rx = q[3], ry = q[4], rz = q[5];
+        for (let z = Math.max(0, Math.floor(cz - rz)); z <= Math.min(F - 1, cz + rz); z++)
+          for (let y = Math.max(0, Math.floor(cy - ry)); y <= Math.min(F - 1, cy + ry); y++)
+            for (let x = Math.max(0, Math.floor(cx - rx)); x <= Math.min(F - 1, cx + rx); x++) {
+              const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry, dz = (z + 0.5 - cz) / rz;
+              if (dx * dx + dy * dy + dz * dz <= 1) map.set(x + ',' + y + ',' + z, { x: x, y: y, z: z, c: c, t: p.t });
+            }
+      }
+    }
+    return Array.from(map.values());
+  }
+  // Group voxels into the drawn grid G (k = G / F). Later voxels in a block win.
+  function bucket(list, k) {
+    if (k === 1) return list;
+    const map = new Map();
+    for (const v of list) {
+      const x = Math.floor(v.x * k), y = Math.floor(v.y * k), z = Math.floor(v.z * k);
+      map.set(x + ',' + y + ',' + z, { x: x, y: y, z: z, c: v.c, t: v.t });
+    }
+    return Array.from(map.values());
+  }
+  function geo(id) {
+    if (geoCache[id]) return geoCache[id];
+    const spec = SPECS[id], F = spec.footprint || 10, G = Math.min(F, LOD), k = G / F;
+    let base;
+    if (F === 10 && spec.voxels) base = spec.voxels.map(function (v) { return { x: v[0], y: v[1], z: v[2], c: hex(v[3]), t: v[4] }; });
+    else base = bucket(voxelizeParts(spec, F), k);
+    let maxZ = 0;
+    for (const v of base) if (v.z + 1 > maxZ) maxZ = v.z + 1;
+    const HW = 32 / G, HH = 16 / G, VS = 32 / G;
+    const OY = maxZ * VS + 6, CW = 72, CH = OY + 22;
+    return (geoCache[id] = { F: F, G: G, k: k, HW: HW, HH: HH, VS: VS, OY: OY, CW: CW, CH: CH,
+      CAX: CW / 2, CAY: OY, base: base });
+  }
+  // Animation offsets at the drawn size (a move of one voxel at F becomes k voxels at G).
+  function animG(id, name) {
+    const key = id + '|' + name;
+    if (animCache[key]) return animCache[key];
+    const g = geo(id), A = animOf(id, name), out = {};
+    for (const tag of Object.keys(A.o)) {
+      out[tag] = A.o[tag].map(function (o) { return o.map(function (d) { return Math.round(d * g.k); }); });
+    }
+    return (animCache[key] = out);
   }
   function animOf(id, name) { const a = SPECS[id].anims; return a[name] || a.idle; }
   function frameVox(id, name, frame) {
-    const A = animOf(id, name), out = [];
-    for (const v of baseVox(id)) {
+    const g = geo(id), offs = animG(id, name), out = [];
+    for (const v of g.base) {
       let dx = 0, dy = 0, dz = 0;
-      const o = A.o[v.t];
+      const o = offs[v.t];
       if (o) { const k = o[Math.min(frame, o.length - 1)]; dx = k[0]; dy = k[1]; dz = k[2]; }
       const x = v.x + dx, y = v.y + dy, z = v.z + dz;
-      if (x < 0 || y < 0 || z < 0 || x >= S || y >= S || z >= 12) continue;
+      if (x < 0 || y < 0 || z < 0 || x >= g.G || y >= g.G || z >= g.G) continue;
       out.push({ x: x, y: y, z: z, c: v.c });
     }
     return out;
   }
 
-  // ---- Sprite baking at any angle, with the visible faces of each voxel ----
+  // ---- Sprite baking at any angle. Only the faces that show (not hidden by a neighbour) are drawn.
   const sprites = new Map();
   function bake(id, name, frame, phi, flash) {
+    const g = geo(id), G = g.G, HW = g.HW, HH = g.HH, VS = g.VS, OY = g.OY, CAX = g.CAX;
     const c = document.createElement('canvas');
-    c.width = Math.ceil(CW * SQ); c.height = Math.ceil(CH * SQ);
+    c.width = Math.ceil(g.CW * SQ); c.height = Math.ceil(g.CH * SQ);
     const k = c.getContext('2d');
     k.setTransform(SQ, 0, 0, SQ, 0, 0);
-    const cs = Math.cos(rad(phi)), sn = Math.sin(rad(phi));
+    const cs = Math.cos(rad(phi)), sn = Math.sin(rad(phi)), mid = G / 2;
+    const vox = frameVox(id, name, frame);
+    const has = new Set(vox.map(function (v) { return v.x + G * (v.y + G * v.z); }));
+    const at = function (x, y, z) { return has.has(x + G * (y + G * z)); };
     const faces = [];
-    for (const v of frameVox(id, name, frame)) {
+    for (const v of vox) {
       const col = flash ? lighten(v.c) : v.c;
-      const px = v.x + 0.5 - 5, py = v.y + 0.5 - 5;
+      const px = v.x + 0.5 - mid, py = v.y + 0.5 - mid;
       const depth = (px * cs - py * sn) + (px * sn + py * cs);
       const P = function (i, j, kk) {
-        const qx = v.x + i - 5, qy = v.y + j - 5, z = v.z + kk;
+        const qx = v.x + i - mid, qy = v.y + j - mid, z = v.z + kk;
         const rx = qx * cs - qy * sn, ry = qx * sn + qy * cs;
         return [CAX + (rx - ry) * HW, OY + (rx + ry) * HH - z * VS];
       };
       const sides = [
-        { n: [1, 0], quad: [P(1, 0, 0), P(1, 1, 0), P(1, 1, 1), P(1, 0, 1)] },
-        { n: [-1, 0], quad: [P(0, 0, 0), P(0, 1, 0), P(0, 1, 1), P(0, 0, 1)] },
-        { n: [0, 1], quad: [P(0, 1, 0), P(1, 1, 0), P(1, 1, 1), P(0, 1, 1)] },
-        { n: [0, -1], quad: [P(0, 0, 0), P(1, 0, 0), P(1, 0, 1), P(0, 0, 1)] }
+        { n: [1, 0], hidden: at(v.x + 1, v.y, v.z), quad: [P(1, 0, 0), P(1, 1, 0), P(1, 1, 1), P(1, 0, 1)] },
+        { n: [-1, 0], hidden: at(v.x - 1, v.y, v.z), quad: [P(0, 0, 0), P(0, 1, 0), P(0, 1, 1), P(0, 0, 1)] },
+        { n: [0, 1], hidden: at(v.x, v.y + 1, v.z), quad: [P(0, 1, 0), P(1, 1, 0), P(1, 1, 1), P(0, 1, 1)] },
+        { n: [0, -1], hidden: at(v.x, v.y - 1, v.z), quad: [P(0, 0, 0), P(1, 0, 0), P(1, 0, 1), P(0, 0, 1)] }
       ];
       for (const s of sides) {
+        if (s.hidden) continue;                          // covered by a neighbour
         const nx = s.n[0] * cs - s.n[1] * sn, ny = s.n[0] * sn + s.n[1] * cs;
-        if (nx + ny <= 0) continue;                       // a face turned away from the viewer
+        if (nx + ny <= 0) continue;                      // turned away from the viewer
         faces.push({ d: depth, z: v.z, o: 0, pts: s.quad, col: shade(col, (nx - ny) < 0 ? 0.86 : 0.66) });
       }
-      faces.push({ d: depth, z: v.z, o: 1, pts: [P(0, 0, 1), P(1, 0, 1), P(1, 1, 1), P(0, 1, 1)], col: shade(col, 1.12) });
+      if (!at(v.x, v.y, v.z + 1)) faces.push({ d: depth, z: v.z, o: 1, pts: [P(0, 0, 1), P(1, 0, 1), P(1, 1, 1), P(0, 1, 1)], col: shade(col, 1.12) });
     }
     faces.sort(function (a, b) { return (a.d - b.d) || (a.z - b.z) || (a.o - b.o); });
+    // Faces are drawn in depth order; neighbours of the same colour share one path (fewer canvas calls).
+    // The thin outline is only drawn at small sizes, where it hides the seams.
+    const outline = G <= 16;
+    let run = null;
+    const flush = function () {
+      if (!run) return;
+      k.fillStyle = run.col; k.fill(run.path);
+      if (outline) { k.strokeStyle = run.col; k.lineWidth = 0.35; k.stroke(run.path); }
+      run = null;
+    };
     for (const f of faces) {
-      k.beginPath();
-      f.pts.forEach(function (p, i) { if (i) k.lineTo(p[0], p[1]); else k.moveTo(p[0], p[1]); });
-      k.closePath();
-      k.fillStyle = f.col; k.fill(); k.strokeStyle = f.col; k.lineWidth = 0.35; k.stroke();
+      if (!run || run.col !== f.col) { flush(); run = { col: f.col, path: new Path2D() }; }
+      const path = run.path;
+      path.moveTo(f.pts[0][0], f.pts[0][1]);
+      for (let i = 1; i < f.pts.length; i++) path.lineTo(f.pts[i][0], f.pts[i][1]);
+      path.closePath();
     }
+    flush();
     return c;
   }
   function spriteFor(id, name, frame, phi, flash) {
-    const q = ((Math.round(phi / ANGLE_STEP) * ANGLE_STEP) % 360 + 360) % 360;
+    // Larger drawings are baked in bigger steps of turn, so a spin costs the same at any size.
+    const step = geo(id).G > 16 ? 3 * ANGLE_STEP : ANGLE_STEP;
+    const q = ((Math.round(phi / step) * step) % 360 + 360) % 360;
     const key = id + '|' + name + '|' + frame + '|' + q + '|' + (flash ? 1 : 0) + '|' + SQ;
     let c = sprites.get(key);
     if (c) { sprites.delete(key); sprites.set(key, c); return c; }
@@ -297,21 +365,22 @@
     }
   }
 
-  function drawAt(c, sx, sy, sc, alpha) {
+  function drawAt(c, sx, sy, sc, alpha, g) {
     ctx.save();
     ctx.globalAlpha = alpha;
     if (sc && sc !== 1) { ctx.translate(sx, sy); ctx.scale(1, sc); ctx.translate(-sx, -sy); }
-    ctx.drawImage(c, sx - CAX, sy - CAY, CW, CH);
+    ctx.drawImage(c, sx - g.CAX, sy - g.CAY, g.CW, g.CH);
     ctx.restore();
   }
   function drawEnt(e) {
     if (e.hidden) return;
+    const g = geo(e.id);
     const fr = frameIndex(e), flash = e.flash > 0;
     const p = toScreen.apply(null, turnPt(e.x, e.y, scene.N, scene.theta));
     const sx = p[0], sy = p[1] - e.lift;
     let sc = 1;
     if (SPECS[e.id].kind === 'building' && e.anim === 'idle') sc = 1 + 0.012 * Math.sin(scene.time * 2.1 + e.x * 3 + e.y);
-    drawAt(spriteFor(e.id, e.anim, fr, scene.theta + e.H, flash), sx, sy, sc, 1);
+    drawAt(spriteFor(e.id, e.anim, fr, scene.theta + e.H, flash), sx, sy, sc, 1, g);
   }
 
   function drawGround() {
@@ -367,7 +436,13 @@
   }
 
   // ---- One asset (stage) ----
+  // The asset to use at the chosen size (the 10-voxel file when no other size exists).
+  function sid(id) {
+    const size = document.getElementById('size').value;
+    return (size !== '10' && SPECS[id + '@' + size]) ? id + '@' + size : id;
+  }
   function buildStage(id) {
+    id = sid(id);
     tasks = []; currentWorld = null;
     scene = { mode: 'stage', N: 3, ents: [], time: 0, scale: 1, paused: false, theta: 0, spin: !!(scene && scene.spin), turn: null };
     const e = add(id, 1.5, 1.5);
@@ -505,6 +580,7 @@
       e.hold = true;
       yield { cond: function () { return e.done; } };
     },
+    face: function* (a) { const e = scene.names[a.who]; e.Ht = headingTo(a.x - e.x, a.y - e.y); yield { wait: 0.3 }; },
     hide: function* (a) { scene.names[a.who].hidden = true; yield { wait: 0 }; }
   };
   function* runTrack(list) {
@@ -520,7 +596,7 @@
     scene = { mode: 'world', N: w.grid, ents: [], time: 0, scale: 1, paused: false, theta: 0,
       spin: !!(scene && scene.spin), turn: null, names: {}, restartAt: 0, world: w };
     for (const st of w.start) {
-      const e = add(st.id, st.x, st.y);
+      const e = add(sid(st.id), st.x, st.y);
       e.H = e.Ht = st.H || 0;
       scene.names[st.as] = e;
     }
@@ -598,13 +674,20 @@
   worldSel.appendChild(none);
   const wo = document.createElement('option'); wo.value = 'woodyard'; wo.textContent = 'Woodyard (the whole chain)';
   worldSel.appendChild(wo);
+  const groups = {};
   WORLDS.forEach(function (w) {
+    if (!groups[w.group]) { groups[w.group] = document.createElement('optgroup'); groups[w.group].label = w.group; worldSel.appendChild(groups[w.group]); }
     const o = document.createElement('option'); o.value = w.id; o.textContent = w.name;
-    worldSel.appendChild(o);
+    groups[w.group].appendChild(o);
   });
   worldSel.value = '';
 
   pick.addEventListener('change', function () { worldSel.value = ''; buildStage(pick.value); });
+  document.getElementById('size').addEventListener('change', function () {
+    if (worldSel.value === 'woodyard') buildWoody();
+    else if (worldSel.value) buildWorld(worldSel.value);
+    else buildStage(pick.value);
+  });
   worldSel.addEventListener('change', function () {
     if (!worldSel.value) return;
     if (worldSel.value === 'woodyard') buildWoody(); else buildWorld(worldSel.value);

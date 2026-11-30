@@ -31,134 +31,117 @@ CW, CH, OY = 100, 92, 65     # a sprite canvas
 CAX, CAY = 50, 65            # the ground centre inside it
 
 
-# ---- The test worlds: scripted playthroughs. Each track runs its steps in order; tracks run together. ----
-# Steps: walk, run, act (anim, secs), wait, say, shoot, hit, die, hide.
-WORLDS = [
-    {
-        'id': 'hunt', 'name': 'Hunt at the edge of the wood',
-        'description': 'An archer draws a bow at a wild boar that is grazing in the open. The arrow hits, and the boar runs for the trees.',
-        'grid': 7,
-        'start': [
-            {'as': 'archer', 'id': 'archer', 'x': 1.5, 'y': 3.5, 'H': 90},
-            {'as': 'boar', 'id': 'boar', 'x': 5.5, 'y': 3.5, 'H': -90},
-        ],
-        'tracks': {
-            'archer': [
-                {'do': 'act', 'who': 'archer', 'anim': 'inspect', 'secs': 1.5},
-                {'do': 'act', 'who': 'archer', 'anim': 'draw'},
-                {'do': 'wait', 'secs': 0.4},
-                {'do': 'shoot', 'who': 'archer'},
-                {'do': 'act', 'who': 'archer', 'anim': 'idle', 'secs': 1.0},
-            ],
-            'boar': [
-                {'do': 'wait', 'secs': 2.0},
-                {'do': 'walk', 'who': 'boar', 'x': 4.5, 'y': 3.5},
-                {'do': 'wait', 'secs': 1.0},
-                {'do': 'hit', 'who': 'boar'},
-                {'do': 'run', 'who': 'boar', 'x': 6.5, 'y': 3.5, 'anim': 'flee'},
-            ],
-            'captions': [
-                {'do': 'say', 'text': 'Hunting at the edge of the wood.', 'secs': 3.0},
-                {'do': 'say', 'text': 'The archer lets go.', 'secs': 2.0},
-                {'do': 'say', 'text': 'A hit! The boar runs for the trees.', 'secs': 3.0},
-            ],
-        },
-    },
-    {
-        'id': 'market', 'name': 'A morning at the storage pile',
-        'description': 'A woman carries a basket of goods to the storage pile. An older adult strolls past, a child runs by, and a man checks the tools.',
-        'grid': 7,
-        'start': [
-            {'as': 'store', 'id': 'storage', 'x': 1.5, 'y': 5.5},
-            {'as': 'woman', 'id': 'woman', 'x': 5.5, 'y': 5.5, 'H': 180},
-            {'as': 'elder', 'id': 'elder', 'x': 5.5, 'y': 2.5, 'H': 0},
-            {'as': 'child', 'id': 'child', 'x': 3.5, 'y': 1.5, 'H': 0},
-            {'as': 'man', 'id': 'man', 'x': 3.5, 'y': 4.5, 'H': 0},
-        ],
-        'tracks': {
-            'woman': [
-                {'do': 'walk', 'who': 'woman', 'x': 2.5, 'y': 4.5, 'carry': True},
-                {'do': 'act', 'who': 'woman', 'anim': 'stock', 'secs': 0},
-                {'do': 'walk', 'who': 'woman', 'x': 5.5, 'y': 5.5},
-            ],
-            'elder': [
-                {'do': 'walk', 'who': 'elder', 'x': 4.5, 'y': 2.5},
-                {'do': 'act', 'who': 'elder', 'anim': 'idle', 'secs': 2.0},
-                {'do': 'walk', 'who': 'elder', 'x': 5.5, 'y': 4.5},
-            ],
-            'child': [
-                {'do': 'run', 'who': 'child', 'x': 5.5, 'y': 0.5, 'anim': 'run'},
-                {'do': 'run', 'who': 'child', 'x': 1.5, 'y': 0.5, 'anim': 'run'},
-                {'do': 'act', 'who': 'child', 'anim': 'idle', 'secs': 1.0},
-            ],
-            'man': [
-                {'do': 'act', 'who': 'man', 'anim': 'inspect', 'secs': 3.0},
-                {'do': 'act', 'who': 'man', 'anim': 'hammer', 'secs': 2.0},
-            ],
-            'captions': [
-                {'do': 'say', 'text': 'Morning at the storage pile.', 'secs': 3.0},
-                {'do': 'say', 'text': 'The woman carries a basket of goods.', 'secs': 3.0},
-                {'do': 'say', 'text': 'The child runs by. The man checks the tools.', 'secs': 4.0},
-            ],
-        },
-    },
-    {
-        'id': 'guard', 'name': 'A boar charges the guard',
-        'description': 'A wild boar charges. The soldier braces behind a shield, strikes, and the boar falls.',
-        'grid': 7,
-        'start': [
-            {'as': 'soldier', 'id': 'soldier', 'x': 2.5, 'y': 3.5, 'H': 90},
-            {'as': 'boar', 'id': 'boar', 'x': 6.2, 'y': 3.5, 'H': -90},
-        ],
-        'tracks': {
-            'soldier': [
-                {'do': 'wait', 'secs': 1.6},
-                {'do': 'act', 'who': 'soldier', 'anim': 'attack', 'secs': 0},
-                {'do': 'act', 'who': 'soldier', 'anim': 'idle', 'secs': 1.0},
-            ],
-            'boar': [
-                {'do': 'wait', 'secs': 0.5},
-                {'do': 'run', 'who': 'boar', 'x': 3.5, 'y': 3.5, 'anim': 'attack'},
-                {'do': 'wait', 'secs': 0.6},
-                {'do': 'hit', 'who': 'boar'},
-                {'do': 'die', 'who': 'boar'},
-            ],
-            'captions': [
-                {'do': 'say', 'text': 'A boar comes charging!', 'secs': 2.0},
-                {'do': 'say', 'text': 'The soldier strikes.', 'secs': 2.5},
-                {'do': 'say', 'text': 'Down goes the boar.', 'secs': 3.0},
-            ],
-        },
-    },
-    {
-        'id': 'meadow', 'name': 'A bunny in the meadow',
-        'description': 'A bunny sits, hops across the grass, and sits again. A child comes to watch.',
-        'grid': 7,
-        'start': [
-            {'as': 'bunny', 'id': 'bunny', 'x': 1.5, 'y': 1.5, 'H': 0},
-            {'as': 'child', 'id': 'child', 'x': 5.5, 'y': 5.5, 'H': 180},
-        ],
-        'tracks': {
-            'bunny': [
-                {'do': 'act', 'who': 'bunny', 'anim': 'idle', 'secs': 1.5},
-                {'do': 'run', 'who': 'bunny', 'x': 3.5, 'y': 2.5, 'anim': 'hop'},
-                {'do': 'act', 'who': 'bunny', 'anim': 'idle', 'secs': 1.0},
-                {'do': 'run', 'who': 'bunny', 'x': 1.5, 'y': 4.5, 'anim': 'hop'},
-                {'do': 'act', 'who': 'bunny', 'anim': 'idle', 'secs': 1.5},
-            ],
-            'child': [
-                {'do': 'act', 'who': 'child', 'anim': 'inspect', 'secs': 2.0},
-                {'do': 'walk', 'who': 'child', 'x': 3.5, 'y': 4.5},
-                {'do': 'act', 'who': 'child', 'anim': 'idle', 'secs': 1.5},
-            ],
-            'captions': [
-                {'do': 'say', 'text': 'A bunny sits in the meadow.', 'secs': 3.0},
-                {'do': 'say', 'text': 'It hops off across the grass.', 'secs': 3.0},
-                {'do': 'say', 'text': 'A child comes to watch.', 'secs': 3.0},
-            ],
-        },
-    },
-]
+# ---- Test worlds, made for each asset from its own animations ----
+# Who it plays with: a partner asset for each one (fights, visits, work). Any asset not listed
+# gets a default partner (a man, or the first asset available).
+PARTNERS = {'boar': 'archer', 'bunny': 'child', 'archer': 'boar', 'soldier': 'boar',
+            'child': 'bunny', 'elder': 'child', 'lumberjack': 'tree', 'man': 'mill',
+            'woman': 'storage', 'tree': 'lumberjack', 'mill': 'man', 'storage': 'woman',
+            'log': 'lumberjack', 'plank': 'man', 'arrow': 'boar'}
+WORK = ('chop', 'hammer', 'mine', 'stock')
+
+
+def build_worlds(specs, order):
+    """Scripted worlds for each asset: still, free movement, fighting or working, falling, a visit."""
+    worlds = []
+    for aid in order:
+        s = specs[aid]
+        anims = s['anims']
+        kind = s['kind']
+        name = s['name']
+        partner = PARTNERS.get(aid)
+        if partner not in specs or partner == aid:
+            partner = next((x for x in order if x != aid and specs[x]['kind'] in ('worker', 'villager', 'animal', 'soldier', 'archer')), order[0])
+        pname = specs[partner]['name']
+        mobile = 'walk' in anims and kind in ('worker', 'villager', 'soldier', 'archer', 'animal')
+        start = [{'as': 'self', 'id': aid, 'x': 3.5, 'y': 3.5, 'H': 0},
+                 {'as': 'partner', 'id': partner, 'x': 5.5, 'y': 5.5, 'H': 180}]
+
+        def add(suffix, title, description, tracks, grid=7, st=start):
+            worlds.append({'id': aid + '-' + suffix, 'group': name, 'name': title, 'description': description,
+                           'grid': grid, 'start': st, 'tracks': tracks})
+
+        # 1. Standing still.
+        still = [{'do': 'act', 'who': 'self', 'anim': 'inspect', 'secs': 2.0}] if 'inspect' in anims else []
+        still += [{'do': 'act', 'who': 'self', 'anim': 'idle' if kind not in ('building',) or 'work' not in anims else 'work', 'secs': 4.0}]
+        add('still', name + ': standing still',
+            'Stands still for a few seconds' + (', looking at its tool.' if 'inspect' in anims else '.'),
+            {'self': still, 'captions': [{'do': 'say', 'text': name + ' stands still.', 'secs': 4.0}]})
+
+        # 2. Free movement: walks a square, turns, and runs a leg if it can run.
+        if mobile:
+            leg = 'run' if 'run' in anims else 'walk'
+            path = [{'do': 'walk', 'who': 'self', 'x': 1.5, 'y': 1.5},
+                    {'do': 'walk', 'who': 'self', 'x': 5.5, 'y': 1.5},
+                    {'do': 'run', 'who': 'self', 'x': 5.5, 'y': 5.5, 'anim': leg},
+                    {'do': 'walk', 'who': 'self', 'x': 1.5, 'y': 5.5},
+                    {'do': 'walk', 'who': 'self', 'x': 3.5, 'y': 3.5}]
+            add('move', name + ': free movement',
+                'Walks a square, turns at each corner' + (', then runs a leg.' if 'run' in anims else '.'),
+                {'self': path, 'captions': [{'do': 'say', 'text': name + ' walks, turns and runs.', 'secs': 6.0}]})
+
+        # 3. Fighting, shooting or working on something.
+        if 'shoot' in anims:
+            enemy = 'boar' if 'boar' in specs and aid != 'boar' else partner
+            start3 = [{'as': 'self', 'id': aid, 'x': 1.5, 'y': 3.5, 'H': 90},
+                      {'as': 'partner', 'id': enemy, 'x': 5.5, 'y': 3.5, 'H': -90}]
+            add('shoot', name + ': shoots',
+                'Draws, lets an arrow go toward the other, and the other runs off.',
+                {'self': [{'do': 'act', 'who': 'self', 'anim': 'draw'}, {'do': 'wait', 'secs': 0.4},
+                          {'do': 'shoot', 'who': 'self'}, {'do': 'act', 'who': 'self', 'anim': 'idle', 'secs': 1.0}],
+                 'partner': [{'do': 'wait', 'secs': 3.0}, {'do': 'hit', 'who': 'partner'},
+                             {'do': 'run', 'who': 'partner', 'x': 6.5, 'y': 3.5, 'anim': 'flee'}],
+                 'captions': [{'do': 'say', 'text': name + ' takes aim.', 'secs': 2.5},
+                              {'do': 'say', 'text': 'It lets go.', 'secs': 3.0}]},
+                st=start3)
+        elif 'attack' in anims:
+            enemy = 'boar' if aid != 'boar' and 'boar' in specs else partner
+            start3 = [{'as': 'self', 'id': aid, 'x': 2.5, 'y': 3.5, 'H': 90},
+                      {'as': 'partner', 'id': enemy, 'x': 6.0, 'y': 3.5, 'H': -90}]
+            add('fight', name + ': fights',
+                'Runs at the other, strikes, and the other is hit.',
+                {'self': [{'do': 'face', 'who': 'self', 'x': 6.0, 'y': 3.5},
+                          {'do': 'run', 'who': 'self', 'x': 4.6, 'y': 3.5, 'anim': 'run'},
+                          {'do': 'act', 'who': 'self', 'anim': 'attack'},
+                          {'do': 'act', 'who': 'self', 'anim': 'idle', 'secs': 1.0}],
+                 'partner': [{'do': 'wait', 'secs': 1.8}, {'do': 'hit', 'who': 'partner'},
+                             {'do': 'act', 'who': 'partner', 'anim': 'idle', 'secs': 1.0}],
+                 'captions': [{'do': 'say', 'text': name + ' charges in.', 'secs': 2.0},
+                              {'do': 'say', 'text': 'A strike!', 'secs': 3.0}]},
+                st=start3)
+        elif any(a in anims for a in WORK):
+            work = next(a for a in ('chop', 'hammer', 'mine', 'stock') if a in anims)
+            add('work', name + ': at work',
+                'Goes to the other and works on it.',
+                {'self': [{'do': 'walk', 'who': 'self', 'x': 4.2, 'y': 4.2},
+                          {'do': 'act', 'who': 'self', 'anim': work, 'secs': 4.0}],
+                 'partner': [{'do': 'act', 'who': 'partner', 'anim': 'idle', 'secs': 6.0}],
+                 'captions': [{'do': 'say', 'text': name + ' gets to work.', 'secs': 4.0}]})
+
+        # 4. Falling: is hit and stays down.
+        if 'die' in anims:
+            attacker = 'soldier' if 'soldier' in specs and aid != 'soldier' else partner
+            st4 = [{'as': 'self', 'id': aid, 'x': 3.5, 'y': 3.5, 'H': 0},
+                   {'as': 'partner', 'id': attacker, 'x': 5.5, 'y': 3.5, 'H': 180}]
+            add('fall', name + ': falls',
+                'Is hit, falls over, and stays down.',
+                {'self': [{'do': 'wait', 'secs': 1.6}, {'do': 'hit', 'who': 'self'}, {'do': 'die', 'who': 'self'}],
+                 'partner': [{'do': 'wait', 'secs': 0.8}, {'do': 'act', 'who': 'partner', 'anim': 'attack' if 'attack' in specs[attacker]['anims'] else 'idle', 'secs': 0.8}],
+                 'captions': [{'do': 'say', 'text': name + ' is struck.', 'secs': 2.4},
+                              {'do': 'say', 'text': 'It falls and stays down.', 'secs': 3.0}]},
+                st=st4)
+
+        # 5. A visit: the partner comes up, looks, and goes off.
+        if partner != aid:
+            add('visit', name + ': with ' + pname.lower(),
+                pname + ' comes up, looks, and walks away.',
+                {'partner': [{'do': 'walk', 'who': 'partner', 'x': 4.5, 'y': 4.5},
+                             {'do': 'act', 'who': 'partner', 'anim': 'inspect', 'secs': 1.5},
+                             {'do': 'walk', 'who': 'partner', 'x': 5.5, 'y': 1.5}],
+                 'self': [{'do': 'face', 'who': 'self', 'x': 5.5, 'y': 5.5}, {'do': 'act', 'who': 'self', 'anim': 'idle', 'secs': 6.0}],
+                 'captions': [{'do': 'say', 'text': pname + ' comes to see.', 'secs': 3.0},
+                              {'do': 'say', 'text': 'Then goes on its way.', 'secs': 3.0}]})
+    return worlds
 
 
 def load_specs():
@@ -168,7 +151,11 @@ def load_specs():
             spec = json.load(fh)
         specs[spec['id']] = spec
     order = sorted(specs, key=lambda k: (specs[k]['kind'], specs[k]['name']))
-    return {'assets': specs, 'order': order, 'worlds': WORLDS}
+    for path in sorted(glob.glob(os.path.join(ASSETS_DIR, 'variants', '*.json'))):
+        with open(path) as fh:
+            spec = json.load(fh)
+        specs[spec['id'] + '@' + str(spec['footprint'])] = spec
+    return {'assets': specs, 'order': order, 'worlds': build_worlds(specs, order)}
 
 
 def write_index(data):
@@ -192,7 +179,7 @@ def write_index(data):
                                                        'yes' if a['loop'] else 'no', a['text']))
         lines.append('')
     lines += ['## Test worlds', '', 'Scripted playthroughs (the "Test world" menu in the inspector). Defined in `tools/make_inspector.py`.', '']
-    for w in WORLDS:
+    for w in data['worlds']:
         lines += ['### %s  (`%s`)' % (w['name'], w['id']), '', w['description'], '']
     with open(os.path.join(ASSETS_DIR, 'ASSETS.md'), 'w') as fh:
         fh.write('\n'.join(lines))
@@ -339,7 +326,7 @@ def main():
     write_index(data)
     made = make_gallery(data)
     print('wrote assets/inspector.html and assets/ASSETS.md for %d assets, %d test worlds%s' %
-          (len(data['order']), len(WORLDS), ', and the gallery in assets/gallery/' if made else ''))
+          (len(data['order']), len(data['worlds']), ', and the gallery in assets/gallery/' if made else ''))
 
 
 if __name__ == '__main__':
