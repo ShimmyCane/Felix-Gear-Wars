@@ -6,6 +6,7 @@ Sources (read every run, nothing is typed in by hand):
   book 1:    lore/books/book-1-the-waking-heart/arc.md ("Three acts", "The ten chapters at a glance")
   book 2:    lore/books/book-2-the-gear-works/arc.md (acts, gameplay echoes) and published chapter titles
   book 3:    lore/books/book-3-the-lanes/outline-drafts/outline-draft-c.md (chapter titles), planning/world/world.json (events)
+  lore workflow: tools/lore.py (the steps), CHANGELOG.md (0.17.0 and 0.18.0)
 Also copies the art and music pipeline schematics from creative/schematics/ (run tools/make_assets.py first).
 
     python3 tools/make_planning_schematics.py
@@ -165,11 +166,101 @@ def book_3():
     return c.svg(FOOT % (TODAY, 'outline-draft-c.md, planning/world/world.json'), height=c.h)
 
 
+def lore_workflow():
+    """The chapter-book workflow: before version 0.18, now (tools/lore.py), and the story cards beside it.
+    Source: tools/lore.py (the steps), CHANGELOG.md (0.17.0 and 0.18.0)."""
+    for need in ['tools/lore.py', 'tools/lore_check.py', 'tools/audio_status.py', 'tools/lore_voices.json']:
+        if not os.path.exists(os.path.join(ROOT, need)):
+            raise SystemExit('lore-workflow.svg needs ' + need)
+    W = 1300
+    c = Canvas(W, 'Chapter books: how text becomes the Lore page', 'Before version 0.18, and now. Edit by hand; each step is one command.')
+    gap, n = 30, 6
+    bw = (W - 60 - gap * (n - 1)) // n
+
+    def row(y, h, items, arrows=True, last_arrow=True):
+        xs = []
+        for i, (title, sub, fill) in enumerate(items):
+            x = 30 + i * (bw + gap)
+            c.box(x, y, bw, h, title, sub, fill, title_size=14, sub_size=12)
+            if arrows and i and (last_arrow or i < len(items) - 1):
+                c.arrow(x - gap + 2, y + h // 2, x - 4, y + h // 2)
+            xs.append(x)
+        return xs
+
+    # ---- before ----
+    c.text(30, 100, 'Before (0.17): five separate tools, no checks', 16, 700)
+    row(112, 112, [
+        ('Edit draft-3', 'drafts/chapter-NN-draft-3.md, by hand', FILL['plain']),
+        ('publish_lore.py', 'copies drafts to published/, archives the old version', FILL['open']),
+        ('make_lore_voice.py', 'one voice for everyone, American accent, sound words read out', FILL['red']),
+        ('make_lore.py', 'builds the Lore page data', FILL['open']),
+        ('Lore page', 'highlight guessed from paragraph length; no sounds, no music', FILL['stone']),
+        ('Nothing checks', 'pronouns, old names and two-places mistakes reached the page', FILL['red']),
+    ], arrows=True, last_arrow=False)
+
+    # ---- now ----
+    y = 270
+    c.text(30, y - 12, 'Now (0.18): one command, tools/lore.py <step>', 16, 700)
+    xs = row(y, 130, [
+        ('1. Edit draft-3', 'the story, by hand, in each book\'s drafts folder: chapter-NN-draft-3.md', FILL['plain']),
+        ('2. lore.py check', 'pronouns, retired names, unpublished drafts, stale speaker fixes', FILL['gold']),
+        ('3. lore.py publish', 'checks, publishes, archives the old version, rebuilds the page', FILL['home']),
+        ('4. lore.py voices', 'who says each line; only the guesses are shown', FILL['home']),
+        ('5. lore.py record', 'a voice per character, British accent, sound cues, timing', FILL['home']),
+        ('Lore page', 'exact follow-along, synthesized sounds, quiet music', FILL['home']),
+    ])
+    mid = lambda i: xs[i] + bw // 2
+    # feedback loops (dashed red)
+    c.path([(mid(1), y + 130), (mid(1), y + 150), (mid(0), y + 150), (mid(0), y + 132)], label='errors: fix the text', label_at=((mid(0) + mid(1)) // 2, y + 170))
+    c.path([(mid(5), y), (mid(5), y - 22), (mid(4) + 30, y - 22), (mid(4) + 30, y - 2)], label='lore.py status: what to record again', label_at=(mid(4) + 40, y - 30))
+
+    # inputs and outputs under the steps
+    yi = y + 215
+    c.text(30, yi + 20, 'Files the steps read and write', 14, 700)
+    c.text(30, yi + 40, '(speakers.json and lore_voices.json', 13)
+    c.text(30, yi + 58, 'are edited by hand too)', 13)
+    files = [
+        (3, 'speakers.json', 'lore/books/<book>/: who says a line, where the guess is wrong', FILL['open']),
+        (4, 'lore_voices.json', 'tools/: the narrator and a voice for each character', FILL['open']),
+        (2, 'published/', 'current/ is what the page and the voice read; archive/ keeps every version', FILL['stone']),
+        (5, 'audio/lore/', 'chapter .mp3 plus a .json with paragraph times and cues', FILL['stone']),
+    ]
+    for col, title, sub, fill in files:
+        x = xs[col]
+        c.box(x, yi, bw, 104, title, sub, fill, title_size=13, sub_size=11)
+    for col, target in [(3, 3), (4, 4)]:
+        c.arrow(mid(col), yi - 2, mid(target), y + 134)            # read by the step above
+    c.arrow(mid(2), y + 132, mid(2), yi - 4)                        # written by publish
+    c.arrow(mid(4) + 40, y + 132, mid(5) - 20, yi - 4)              # record writes audio
+    c.arrow(mid(5), yi - 2, mid(5), y + 134)                         # the page reads audio
+
+    # story cards
+    yc = yi + 150
+    c.text(30, yc - 12, 'Story cards in the game (beside the books)', 14, 700)
+    row(yc, 96, [
+        ('Edit js/data.js', 'F.STORIES, F.B2_STORIES, F.B3_STORIES', FILL['plain']),
+        ('lore.py check', 'card pronouns match the cast', FILL['gold']),
+        ('make_voice.py', 'British accent, same loudness as the books', FILL['open']),
+        ('Game story screen', 'the card is read aloud before a level', FILL['home']),
+    ])
+
+    yb = yc + 126
+    c.band(30, yb, W - 60, 92, [
+        'Going forward',
+        'Edit the story only in drafts/chapter-NN-draft-3.md (never in published/: publishing copies over it). Then: check, publish, voices, record.',
+        'A new book (book 3) uses the same steps: write the ten draft-3 chapters, add its cast to lore_voices.json, then lore.py publish 3.',
+        'lore.py status (or tools/audio_status.py) lists what still needs recording; the old tools still work on their own.',
+    ])
+    c.h = yb + 92 + 50
+    return c.svg(FOOT % (TODAY, 'tools/lore.py, CHANGELOG.md (0.17.0, 0.18.0)'), height=c.h)
+
+
 def main():
     d = campaign_data()
     files = {
         'campaign-1.svg': campaign_1(d), 'campaign-2.svg': campaign_2(d), 'campaign-3.svg': campaign_3(d),
         'book-1.svg': book_1(), 'book-2.svg': book_2(), 'book-3.svg': book_3(),
+        'lore-workflow.svg': lore_workflow(),
     }
     for name, svg in files.items():
         save(name, svg)

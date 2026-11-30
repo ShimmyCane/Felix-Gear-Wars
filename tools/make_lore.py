@@ -10,6 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOOKS = [
     dict(no=1, folder='book-1-the-waking-heart', id='book1', title='The Keeper of the Wheel'),
     dict(no=2, folder='book-2-the-gear-works', id='book2', title='The Long Road'),
+    dict(no=3, folder='book-3-the-lanes', id='book3', title='The Lanes'),
 ]
 CHAPTERS = 10
 
@@ -50,6 +51,8 @@ def read_prompts(folder):
 def main():
     books = []
     for b in BOOKS:
+        if not os.path.exists(os.path.join(ROOT, 'lore', 'books', b['folder'], 'published', 'current', 'chapter-01.md')):
+            continue                            # a book shows on the page once it is published
         chapters = []
         prompts = read_prompts(b['folder'])
         for n in range(1, CHAPTERS + 1):

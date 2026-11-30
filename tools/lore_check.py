@@ -3,6 +3,7 @@
 
     python3 tools/lore_check.py            # all checks; exit code 1 if there is an error
     python3 tools/lore_check.py --quiet    # errors only, no warnings
+    (--before-publish: drafts that differ from the published copy are expected, not an error; tools/lore.py publish uses it)
 
 Errors (fix before publishing or recording):
   pronouns     A story card, plan or cast line about one character uses the wrong pronoun for them
@@ -203,7 +204,8 @@ def main():
     ppl = people()
     check_pronouns(ppl, report)
     check_retired(report)
-    check_unpublished(report)
+    if '--before-publish' not in sys.argv:
+        check_unpublished(report)
     check_speakers(report)
     check_prose(report)
     for kind in ('error', 'warn'):
