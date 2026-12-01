@@ -103,7 +103,7 @@
   <h1 id="loreTitle" class="loreTitle">Lore</h1>
   <div id="loreBooks" class="loreBooks" role="group" aria-label="Books"></div>
   <nav id="loreNav" class="loreNav" aria-label="Chapters"></nav>
-  <span id="loreStub" class="loreStub" hidden>Draft page: a short sketch, to be written in full</span>
+  <span id="loreStub" class="loreStub" hidden></span>
   <article class="loreCard" id="loreCard"></article>
   <section id="loreChoices" class="loreChoices" aria-label="What do you do?" hidden></section>
   <details id="loreSheet" class="loreSheet" hidden><summary>Your sheet</summary><div id="loreSheetBody"></div></details>
@@ -422,7 +422,9 @@
   }
   function cyoaShow(book, c) {
     var on = !!book.cyoa;
-    document.getElementById('loreStub').hidden = !(on && c.status === 'stub');
+    var badge = { blank: 'Blank page: not written yet', sketch: 'Sketch: a few sentences that carry the story', outline: 'Outline: to be written in full',
+      draft: 'Draft: written in full, not yet polished' }[c.status];
+    var sb = document.getElementById('loreStub'); sb.hidden = !(on && badge); sb.textContent = badge || '';
     choicesBox.hidden = !on; sheetBox.hidden = !on; steps.hidden = on;
     help.textContent = on ? 'Every page ends in a choice. What you have done so far opens some roads and shuts others; your sheet keeps count, on this device.' :
       'Chapters read one at a time. Start at chapter 1; the link keeps your place (for example, lore.html#2-3 for book 2, chapter 3).';

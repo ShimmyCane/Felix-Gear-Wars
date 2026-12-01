@@ -4,6 +4,17 @@ Newest first. The version number is `F.version` in `js/data.js`; the balance num
 
 ## 0.18.2
 
+- **A status for every book 4 page:** blank, sketch, outline, draft, polished. 50 pages are polished, 56 are drafts and 79 are sketches.
+  - **On the Lore page:** each status but polished shows a badge.
+  - **In the map (`tree.html`):** a "Colour by status" switch, a border style for each status, a pages-by-status chart, and a Flags tab.
+  - **In the diagrams:** a new status diagram, `planning/schematics/book-4-status.svg`.
+  - A choice to a page that doesn't exist yet makes a blank page: a road planned but not written.
+- **Editing the story with a tool:** `cyoa.py insert | cull | retarget | status | flags | done`, wrapped for book 4 as
+  `lore_cyoa.py edit ...` and `lore_cyoa.py sync`. Each edit rewrites the tree, gives a new page the next free number (retired numbers
+  are refused), keeps the page files in line, and records creative flags for what a writer must look at.
+- **`SKILLS_SCHEMATIC.md`:** every skill and tool built for this repo, what each runs and what it makes, with diagrams. The `write`
+  skill now covers book 4's workflow; there are new lessons in `tools/cyoa/LESSONS.md` and `research/lessons_opus.md`.
+
 - **Book 4 on the Lore page is now the framework tree** (published v004, 185 pages).
   - **The written pages:** the 50 written pages are re-fitted to their new choices. 56 more are written in full: the stubs that
     simulated readers reach most, plus five life endings, about 15,000 words. So 106 pages are written.

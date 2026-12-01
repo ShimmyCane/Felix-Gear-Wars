@@ -6,7 +6,7 @@ The Works goes up the long road, cart by cart, until the valley is quiet and the
 
 They need a healer, and they have one.
 
-You keep the hall clean, and warm, and open at every hour. You dry your own herbs in the rafters now. You set bones and stitch cuts and sit with the dying, the way you were taught, and nobody ever leaves the hall alone.
+You keep the hall clean, and warm, and open at every hour. You dry your own herbs in the rafters now. You set bones and stitch cuts and sit with the dying, the way you were taught, and no one leaves the hall alone.
 
 It is quiet work. Some weeks nobody comes at all, and you sit in the sun outside the door and read the old books, and the swallows build nests in the gutters. Other weeks the fever comes, and you do not sleep for days.
 

@@ -12,7 +12,7 @@ Under the Keep, in a cellar nobody knew was there, there is a ring of old gears,
 
 The courtyard of the Keep is full of people. A young captain called Tobin Ashgrove is choosing his squad. Mara Quill, grey and bent now with her spectacles on a string, is looking for someone who can count money for an army. The healers want field healers. The wizards want battlemages. The Keep wants someone to train the green trainees who keep arriving through other, smaller rings. And the foundry wants smiths, for something big and new.
 
-There are other people in the courtyard too, people who have spent their lives in darker trades, watching it all from the edges. A Horde captain under a white flag is asking for somebody who can talk to her people. And traders are loading wagons to follow the army through, because an army needs boots and bread as much as spears.
+There are other people in the courtyard too, people who have spent their lives in darker trades, watching it all from the edges. A Horde captain under a white flag wants someone to talk to her people, and traders are loading wagons to follow the army.
 
 And there is a little farm going spare, on the slope below the Keep, for anyone who has done enough, and would like to watch the young ones go.
 

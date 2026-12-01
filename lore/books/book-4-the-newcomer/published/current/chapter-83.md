@@ -1,6 +1,6 @@
 # Page 83: The Missing Line
 
-You find the quietest line in the ledger, on a page full of nails and rope that nobody ever reads, and you make the numbers come right.
+You find the quietest line in the ledger, on a page full of nails and rope that no one has looked at in years, and you make the numbers come right.
 
 It is easy. It is frighteningly easy. A seven that looks like a one. A line that looks just like the one above it. Mara looks at the total, nods, and closes the book.
 

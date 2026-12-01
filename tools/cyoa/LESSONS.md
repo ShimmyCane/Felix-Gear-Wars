@@ -64,6 +64,19 @@ Gathered while planning book 4 of Felix Gear Wars (50 written pages, then a 160-
 30. **Cull fake choices.** A page whose two choices lead to the same place with the same effects is padding; if nobody reaches it
     either, cut it and retire its number.
 
+## Status and editing
+31. **Give every page a status, and let the map show it.** blank, sketch, outline, draft, polished: one word tells a writer what a page
+    needs next, and colouring the tree by it shows at a glance which roads can be read and which are bare.
+32. **Let a choice point at a page that does not exist yet.** It becomes a blank page: the road is planned, the walk counts it as
+    unfinished, and the map shows where the book can grow.
+33. **Edit the tree with a tool, not by hand.** Inserting a page by hand meant a new number, a choice on the parent, a page file, a
+    check that the number was not retired, and remembering that the parent's text must change. The edit tool does all of it and
+    leaves a flag for the part only a writer can do.
+34. **Flags are the to-do list the tree writes for you.** Every edit records what it disturbed (a parent's text, a new page to write,
+    a page left with one choice); the map shows them; a writer marks them done.
+35. **Sync pages from the plan; never let them drift.** Page text is the writer's, titles and choice lines are the plan's. A sync that
+    keeps one and rewrites the other made the scratch assemblers unnecessary.
+
 ## Naming roads
 24. **Name a road by time and choice.** Letters for the eras of a life, two digits for each choice's place on its page: a code is short,
     readable ("a lot happened in C, nothing in E") and decodes to exactly one road. A bare letter shows an era slept through.

@@ -77,7 +77,9 @@ def main():
             if b.get('cyoa'):
                 tp = tree.get(n, {})
                 ch['kind'] = tp.get('kind') or ('end' if not choices else ('knot' if title.startswith('Knot') else 'page'))
-                ch['status'] = tp.get('status', 'written')      # 'stub': a short draft, still to be written in full
+                ch['status'] = tp.get('status', 'draft')        # blank, sketch, outline, draft or polished (tools/cyoa STATUSES)
+                if ch['status'] == 'blank':
+                    ch['kind'] = 'end:blank'                     # not written yet: the reader can only go back
                 ch['choices'] = [{'to': c['target'], 'text': c['text'], 'needs': c['needs'], 'effects': c['effects']} for c in choices]
             chapters.append(ch)
         vfile = os.path.join(ROOT, 'lore', 'books', b['folder'], 'published', 'current', 'VERSION')

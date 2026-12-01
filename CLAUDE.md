@@ -8,6 +8,7 @@ Track: A. Family play
 - Q&A history: `convo/` (never compact; start a new version instead)
 - AI notes: `04 AI/Felix Gear Wars/brief.md` and `lessons.md` · in this repo: `research/lessons_opus.md` (stories and narration)
 - Shared conventions: root `CLAUDE.md` (public repo, privacy)
+- Skills and tools built for this repo, and what each makes: `SKILLS_SCHEMATIC.md`
 
 How to run: open `index.html` (no server or build; works from `file://`).
 Code map: `js/data.js` (units, counters, chapters, stories, level builder) · `js/sim.js` (all rules, no DOM; the screen reads `sim.units/gears/proj` and drains `sim.events`) · `js/art.js` (drawing, eight styles through `Art.C()`, cultures: `Art.unitName`, `cultHead`, `blade`) · `js/audio.js` (synth sound, music, `say()` for narration) · `js/audio_manifest.js` (made by `tools/make_voice.py`) · `js/game.js` (layout, input, camera, HUD, map, story, results, ⚙️; `GW.test` has hooks for headless tests) · `js/notes.js`, `js/family.js`.

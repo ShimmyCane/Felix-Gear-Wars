@@ -14,4 +14,4 @@ You say it was a long time ago.
 
 On the day you die, in the stone house with the red door, the apple trees are tall and heavy with fruit. Somebody else's children climb them now.
 
-What you left behind: a straight furrow, a row of apple trees, and a spear on two nails that nobody ever needed to take down.
+What you left behind: a straight furrow, a row of apple trees, and a spear on two nails that never needed to come down.

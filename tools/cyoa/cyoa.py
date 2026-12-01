@@ -12,6 +12,16 @@
   python3 -I cyoa.py roads PLAN.md|BOOK.json [--ending N] [--n 5]   # typical road codes, from simulated readers
   python3 -I cyoa.py eras  PLAN.md|BOOK.json                         # which era (letter) every page is in
 
+Editing the tree (each edit rewrites PLAN.md, runs a quick check, and records creative flags in flags.json beside it):
+  python3 -I cyoa.py insert PLAN.md --after N --choice "text" --title "Title" [--kind page] [--plot "..."] [--status sketch]
+         [--needs "skill 2"] [--effects "skill+1, good+1"] [--choices "M text {fx}; K text"] [--id N]
+  python3 -I cyoa.py retarget PLAN.md PAGE CHOICE NEW         # choice number from 1, as in road codes
+  python3 -I cyoa.py cull PLAN.md PAGE [--to M]               # remove a page, retire its number, send its roads to M
+  python3 -I cyoa.py status PLAN.md PAGE STATUS               # blank, sketch, outline, draft, polished
+  python3 -I cyoa.py flags PLAN.md [--all]                    # what needs a writer's attention
+  python3 -I cyoa.py done PLAN.md FLAG_NUMBER                 # mark a flag done
+Retired page numbers are kept in the config ("retired"); pass --config so they are never reused.
+
 Road codes: each era of the reader's life is a letter (from the config's "periods"), followed by the choices made in it, two digits
 each (the choice's place on its page). A bare letter is an era slept through. A0102B01CD03 = era A choices 1, 2; B 1; C slept; D 3.
 
@@ -54,6 +64,8 @@ def print_audit(a):
 def build(src, config, out, block='tree', readers=20000):
     os.makedirs(out, exist_ok=True)
     book = L.load(src, config, block)
+    if not src.endswith('.json'):
+        book['flags'] = L.load_flags(src)          # open creative flags go into the map
     a = L.audit(book)
     L.save(book, os.path.join(out, 'book.json'))
     L.save_analysis(book, a, os.path.join(out, 'analysis.json'), readers)
@@ -126,13 +138,47 @@ def main():
             print('%s %s: %d pages: %s' % (letter, names.get(letter, ''), len(ps), ' '.join(map(str, ps))))
         for w in L.check_periods(book): print('warn', w)
         return 0
+    if cmd in ('insert', 'retarget', 'cull', 'status'):
+        plan = args[0]
+        book = L.load(plan, config, block)
+        if cmd == 'insert':
+            n, fl = L.insert(book, int(opt(args, '--after')), opt(args, '--choice'), opt(args, '--title'), opt(args, '--kind', 'page'),
+                             opt(args, '--plot', ''), opt(args, '--status', 'sketch'), opt(args, '--needs', ''),
+                             [e.strip() for e in (opt(args, '--effects', '') or '').split(',') if e.strip()],
+                             [c for c in (opt(args, '--choices', '') or '').split(';') if c.strip()], int(opt(args, '--id', 0)) or None)
+            print('inserted page', n)
+        elif cmd == 'retarget':
+            fl = L.retarget(book, int(args[1]), int(args[2]) - 1, int(args[3]))
+        elif cmd == 'cull':
+            to = opt(args, '--to'); fl = L.cull(book, int(args[1]), int(to) if to else None)
+            if config:                                   # keep the retired number in the config
+                cfgd = json.load(open(config, encoding='utf-8')); cfgd['retired'] = book['config']['retired']
+                json.dump(cfgd, open(config, 'w', encoding='utf-8'), indent=1)
+        else:
+            fl = L.set_status(book, int(args[1]), args[2])
+        L.save_markdown(book, plan, block)
+        flags = L.save_flags(plan, L.load_flags(plan) + fl)
+        for f in fl: print('flag  page %-4s %-7s %s' % (f['page'], f['kind'], f['note']))
+        for m in L.quick_check(book): print('check', m)
+        print('%d open flags (cyoa.py flags %s); run "build" for the full audit and map' % (sum(not f['done'] for f in flags), plan))
+        return 0
+    if cmd == 'flags':
+        fl = L.load_flags(args[0])
+        for i, f in enumerate(fl, 1):
+            if f['done'] and '--all' not in args:
+                continue
+            print('%3d %s page %-4s %-7s %s' % (i, 'done' if f['done'] else 'open', f['page'], f['kind'], f['note']))
+        print('%d open, %d done' % (sum(not f['done'] for f in fl), sum(f['done'] for f in fl)))
+        return 0
+    if cmd == 'done':
+        fl = L.load_flags(args[0]); fl[int(args[1]) - 1]['done'] = True; L.save_flags(args[0], fl); print('done:', fl[int(args[1]) - 1]['note']); return 0
     if cmd == 'new':
         open(args[0], 'w', encoding='utf-8').write(STARTER)
         cfg = os.path.splitext(args[0])[0] + '_config.json'
         json.dump({k: L.DEFAULT_CONFIG[k] for k in ('title', 'stats', 'skills', 'start', 'cap', 'axes', 'full_endings', 'targets', 'momentum')},
                   open(cfg, 'w', encoding='utf-8'), indent=1)
         print('wrote', args[0], 'and', cfg); return 0
-    raise SystemExit('unknown command %r (build, audit, json, md, html, sim, new, road, roads, eras)' % cmd)
+    raise SystemExit('unknown command %r (build, audit, json, md, html, sim, new, road, roads, eras, insert, retarget, cull, status, flags, done)' % cmd)
 
 
 if __name__ == '__main__':

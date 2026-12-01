@@ -14,6 +14,8 @@ Markdown source: a fenced block (```tree by default) with one page per line:
     id | title | kind | status | plot | choices          (choices: `target text (needs ...) {effects}; ...`)
     id | title | kind | choices                          (the short form: status written, no plot)
 Kinds: start, page, knot, end:<anything> (end:life, end:early, end:trap, end:small are the usual four).
+Status (how far a page has come; see STATUSES): blank, sketch, outline, draft, polished. A choice to a page number that is not in the
+plan makes a blank page there: a road planned but not written. The walk treats a blank page as the end of the road (unfinished).
 Needs: `skill N`, axis words (`good 2`, `evil 1`, ...: see config "axes"), `item:name`; joined with `and`, alternatives with `or`
        ("and" binds tighter: "ledger 1 and coins 5 or forge 3").
 Effects: `name+N`, `name-N`, axis words (`good+1`), `item:name`; a bare word (such as `trap`) is a tag and changes nothing.
@@ -46,6 +48,27 @@ DEFAULT_CONFIG = {
     ],
     "momentum": 1.0,          # at a knot, a road that goes on (not an ending) scores this much more
 }
+
+
+# ---- the status of a page: how far it has come ---------------------------------------------------------------------
+STATUSES = [
+    ('blank', 'Blank: other pages lead here, but it does not exist yet (no title, no text)'),
+    ('sketch', 'Sketch: a few sentences that carry the story, enough to follow the road'),
+    ('outline', 'Outline: the beginning, middle, resolution and hook worked out, still to be written in full'),
+    ('draft', 'Draft: written in full, not yet polished for narration'),
+    ('polished', 'Polished: reviewed, every spoken line has a speaker, ready for audio production'),
+]
+STATUS_NAMES = [k for k, _ in STATUSES]
+LEGACY_STATUS = {'stub': 'sketch', 'written': 'draft'}
+
+
+def status_rank(st):
+    return STATUS_NAMES.index(st) if st in STATUS_NAMES else 0
+
+
+def is_written(st):
+    """Written in full (a draft or polished)."""
+    return status_rank(st) >= STATUS_NAMES.index('draft')
 
 
 # ---- loading and saving -------------------------------------------------------------------------------------------
@@ -96,11 +119,21 @@ def load_markdown(path, block='tree', config=None):
             n, title, kind, status, plot = cols[:5]; choices = '|'.join(cols[5:])
         else:
             n, title, kind = cols[:3]; choices = '|'.join(cols[3:]); status, plot = 'written', ''
-        pages[int(n)] = dict(n=int(n), title=title, kind=kind, status=status, plot=plot,
+        pages[int(n)] = dict(n=int(n), title=title, kind=kind, status=LEGACY_STATUS.get(status, status), plot=plot,
                              choices=[parse_choice(c) for c in choices.split(';') if c.strip()])
+    add_blanks(pages)
     cfg = merge_config(config)
     title = re.search(r'^#\s+(.+)$', text, re.M)
     return dict(title=title.group(1).strip() if title else cfg['title'], config=cfg, pages=pages)
+
+
+def add_blanks(pages):
+    """A choice to a page that is not in the plan: make a blank page there (planned, not written)."""
+    for p in list(pages.values()):
+        for c in p['choices']:
+            if c['target'] not in pages:
+                pages[c['target']] = dict(n=c['target'], title='(blank)', kind='page', status='blank', plot='', choices=[])
+    return pages
 
 
 def load(path, config=None, block='tree'):
@@ -108,10 +141,10 @@ def load(path, config=None, block='tree'):
     if path.endswith('.json'):
         d = json.load(open(path, encoding='utf-8'))
         cfg = merge_config(dict(d.get('config', {}), **(merge_config(config) if config else {})) if config else d.get('config'))
-        pages = {int(p['id']): dict(n=int(p['id']), title=p['title'], kind=p['kind'], status=p.get('status', 'written'), plot=p.get('plot', ''),
+        pages = {int(p['id']): dict(n=int(p['id']), title=p['title'], kind=p['kind'], status=LEGACY_STATUS.get(p.get('status', 'draft'), p.get('status', 'draft')), plot=p.get('plot', ''),
                                     choices=[dict(target=int(c['to']), text=c['text'], needs=c.get('needs', ''), effects=c.get('effects', []))
                                              for c in p.get('choices', [])]) for p in d['pages']}
-        return dict(title=d.get('title', cfg['title']), config=cfg, pages=pages)
+        return dict(title=d.get('title', cfg['title']), config=cfg, pages=add_blanks(pages))
     return load_markdown(path, block, config)
 
 
@@ -131,7 +164,10 @@ def to_markdown_block(book, block='tree'):
     """The pages as a markdown block again (for writing a JSON-edited book back into a plan file)."""
     lines = ['```' + block]
     for _, p in sorted(book['pages'].items()):
-        lines.append(' | '.join([str(p['n']), p['title'], p['kind'], p['status'], p['plot'], '; '.join(choice_line(c) for c in p['choices'])]).rstrip(' |'))
+        if p['status'] == 'blank' and not p['choices'] and p['title'] == '(blank)':
+            continue
+        cols = [str(p['n']), p['title'], p['kind'], p['status'], p['plot']]
+        lines.append(' | '.join(cols) + (' | ' + '; '.join(choice_line(c) for c in p['choices']) if p['choices'] else ' |'))
     return '\n'.join(lines + ['```'])
 
 
@@ -259,7 +295,7 @@ def walk(book, start=None):
             return memo[k]
         states.add(k)
         p = pages[n]
-        if not p['choices']:
+        if not p['choices']:                      # an ending, or a blank page (the road is not written yet)
             memo[k] = ({n: 1}, {(n, 0): 1}, {n: 1.0}); return memo[k]
         open_ = [c for c in p['choices'] if needs_ok(s, c['needs'], cfg)]
         tot = sum(score(book, n, c) for c in open_) or 1
@@ -310,8 +346,10 @@ def audit(book):
                 fail.append('page %d: a choice goes to page %d, which is not in the book' % (n, c['target']))
         if p['kind'].startswith('end') and p['choices']:
             fail.append('page %d is an ending but has choices' % n)
-        if not p['kind'].startswith('end') and len(p['choices']) < 2:
+        if not p['kind'].startswith('end') and p['status'] != 'blank' and len(p['choices']) < 2:
             fail.append('page %d: a choice page needs at least two choices' % n)
+        if p['status'] not in STATUS_NAMES:
+            fail.append('page %d: status "%s" is not one of %s' % (n, p['status'], ', '.join(STATUS_NAMES)))
     if not any(p['kind'] == 'start' for p in pages.values()):
         fail.append('no page has kind "start"')
     if fail:
@@ -339,6 +377,9 @@ def audit(book):
         warn.append('page %d (%s): %d reader sheets arrive with only early, trap or small endings open' % (n, pages[n]['title'], cnt))
     choice_pages = [p for p in pages.values() if p['choices']]
     endings = [p for p in pages.values() if p['kind'].startswith('end')]
+    blanks = [p for p in pages.values() if p['status'] == 'blank' and not p['kind'].startswith('end')]
+    unfinished = sum(v for e, v in roads.items() if e in {p['n'] for p in blanks})
+    by_status = Counter(p['status'] for p in pages.values())
     dist = {2: 0, 3: 0, 4: 0}
     for p in choice_pages:
         dist[min(4, len(p['choices']))] += 1
@@ -363,7 +404,7 @@ def audit(book):
     for n, t in obvious:
         warn.append('page %d: the trap "%s" looks too obvious (predicted under %d%%)' % (n, t, T['obvious_trap'] * 100))
     for e, v in sorted(prob.items(), key=lambda x: -x[1]):
-        if v > T['max_share']:
+        if v > T['max_share'] and pages[e]['kind'].startswith('end'):
             warn.append('ending %d (%s) is predicted %.1f%% of readers (target: under %d%%)' % (e, pages[e]['title'], v * 100, T['max_share'] * 100))
     warn += check_periods(book)
     if longest > T['longest']:
@@ -371,15 +412,17 @@ def audit(book):
     if not T['endings'][0] <= len(endings) <= T['endings'][1]:
         warn.append('%d endings (target %d to %d)' % (len(endings), T['endings'][0], T['endings'][1]))
     ncp = max(1, len(choice_pages))
-    info += ['pages %d (written %d, stubs %d); choice pages %d; endings %d' % (len(pages), sum(p['status'] == 'written' for p in pages.values()),
-             sum(p['status'] != 'written' for p in pages.values()), len(choice_pages), len(endings)),
+    for p in blanks:
+        warn.append('page %d is blank: a choice leads here, but it is not written yet' % p['n'])
+    info += ['pages %d by status: %s; choice pages %d; endings %d' % (len(pages), ', '.join('%s %d' % (k, by_status.get(k, 0)) for k in STATUS_NAMES),
+             len(choice_pages), len(endings)) + ('; roads that end at a blank page (unfinished): %d' % unfinished if blanks else ''),
              'choices %d; per page: 2 on %d%%, 3 on %d%%, 4 or more on %d%% (target %s)' % (sum(len(p['choices']) for p in choice_pages),
              *(round(100 * dist[k] / ncp) for k in (2, 3, 4)), ', '.join('%d' % round(100 * v) for v in T['choices'].values())),
              'endings by kind: %s (target %s)' % (', '.join('%s %d' % (k, kinds.get(k, 0)) for k in T['kinds']), ', '.join('%s %d' % kv for kv in T['kinds'].items())),
              'roads a reader can walk: %d; longest %d choice pages; full roads within %d to %d pages: %d%%' % (sum(roads.values()), longest, lo, hi,
              round(100 * full_in / max(1, full_roads))),
              'reader sheets explored: %d (only the parts of a sheet that a later choice reads)' % len(states)]
-    return dict(fail=fail, warn=warn, info=info, roads=roads, lens=lens, prob=prob, dist=dist, kinds=dict(kinds), longest=longest,
+    return dict(fail=fail, warn=warn, info=info, roads=roads, lens=lens, prob=prob, dist=dist, kinds=dict(kinds), longest=longest, by_status=dict(by_status),
                 endings=endings, choice_pages=choice_pages, fav=fav, obvious=obvious, states=len(states))
 
 
@@ -445,6 +488,8 @@ def analysis(book, a=None, readers=20000):
     for (e, d), v in a['lens'].items():
         lens.setdefault(str(d), {}); k = pages[e]['kind'][4:]; lens[str(d)][k] = lens[str(d)].get(k, 0) + v
     out.update(
+        statuses=[dict(name=k, text=t, count=a['by_status'].get(k, 0)) for k, t in STATUSES],
+        flags=[f for f in book.get('flags', []) if not f.get('done')],
         readers=readers, longest=a['longest'], dist={str(k): v for k, v in a['dist'].items()}, kinds=a['kinds'],
         roads_total=sum(a['roads'].values()), lengths=lens, states=a['states'],
         periods=[dict(letter=p['letter'], name=p.get('name', '')) for p in book['config'].get('periods', [])] or
@@ -639,3 +684,139 @@ def check_periods(book):
             if per.get(c['target'], 'A') < per.get(n, 'A'):
                 warn.append('page %d (era %s) -> page %d (era %s): a choice goes back in time' % (n, per[n], c['target'], per[c['target']]))
     return warn
+
+
+# ---- editing the tree (insert, cull, retarget, status) and creative flags -------------------------------------------------
+# Each edit changes the book in memory and returns flags: things a writer must look at because of it (a page whose text no longer
+# leads into its choices, a new page to write, a page left with one choice). save_markdown() writes the plan back; flags are kept in
+# a JSON file beside the plan (FLAGS_NAME) until marked done.
+FLAGS_NAME = 'flags.json'
+
+
+def flag(page, kind, note):
+    """kind: write (a page to write or finish), text (a page's text must change to fit its choices), check (look at it), balance."""
+    import datetime
+    return dict(page=page, kind=kind, note=note, at=datetime.date.today().isoformat(), done=False)
+
+
+def retired(book):
+    return set(book['config'].get('retired', []))
+
+
+def next_id(book):
+    taken = set(book['pages']) | retired(book)
+    n = max(taken) + 1 if taken else 1
+    return n
+
+
+def insert(book, parent, choice_text, title, kind='page', plot='', status='sketch', needs='', effects=None, choices=None, page_id=None):
+    """Add a page after `parent`, reached by a new choice there. choices: a list of 'target text (needs) {effects}' strings for
+    the new page (targets that do not exist become blank pages). Returns (new id, flags)."""
+    pages = book['pages']
+    if parent not in pages:
+        raise ValueError('page %d is not in the book' % parent)
+    n = page_id or next_id(book)
+    if n in pages and pages[n]['status'] != 'blank':
+        raise ValueError('page %d already exists' % n)
+    if n in retired(book):
+        raise ValueError('page %d is retired; numbers are never reused' % n)
+    pages[n] = dict(n=n, title=title, kind=kind, status=status, plot=plot, choices=[parse_choice(c) for c in (choices or [])])
+    pages[parent]['choices'].append(dict(target=n, text=choice_text, needs=needs or '', effects=effects or []))
+    add_blanks(pages)
+    fl = [flag(parent, 'text', 'new choice "%s" (to page %d): the page should lead into it' % (choice_text, n)),
+          flag(n, 'write', 'new page "%s" (%s): %s' % (title, status, plot or 'no plot yet'))]
+    fl += [flag(c['target'], 'write', 'blank page: page %d leads here ("%s")' % (n, c['text'])) for c in pages[n]['choices'] if pages[c['target']]['status'] == 'blank']
+    return n, fl
+
+
+def retarget(book, page, index, new_target):
+    """Point choice `index` (from 0) on `page` somewhere else."""
+    c = book['pages'][page]['choices'][index]
+    old, c['target'] = c['target'], new_target
+    add_blanks(book['pages'])
+    return [flag(page, 'text', 'choice "%s" now goes to page %d (was %d): check the page still leads into it' % (c['text'], new_target, old))]
+
+
+def cull(book, n, to=None):
+    """Remove page n and retire its number. Choices that led to it go to `to`, or are dropped (a page left with one choice is flagged)."""
+    pages = book['pages']
+    if n not in pages:
+        raise ValueError('page %d is not in the book' % n)
+    fl = []
+    del pages[n]
+    for p in pages.values():
+        keep = []
+        for c in p['choices']:
+            if c['target'] == n:
+                if to:
+                    c['target'] = to; keep.append(c)
+                    fl.append(flag(p['n'], 'text', 'choice "%s" now goes to page %d (page %d was culled)' % (c['text'], to, n)))
+                else:
+                    fl.append(flag(p['n'], 'text', 'choice "%s" removed (page %d was culled)' % (c['text'], n)))
+            else:
+                keep.append(c)
+        p['choices'] = keep
+        if not p['kind'].startswith('end') and p['status'] != 'blank' and len(keep) < 2:
+            fl.append(flag(p['n'], 'check', 'only %d choice left: add one, or make it an ending' % len(keep)))
+    book['config'].setdefault('retired', [])
+    if n not in book['config']['retired']:
+        book['config']['retired'] = sorted(book['config']['retired'] + [n])
+    return fl
+
+
+def set_status(book, n, status):
+    if status not in STATUS_NAMES:
+        raise ValueError('status must be one of %s' % ', '.join(STATUS_NAMES))
+    old = book['pages'][n]['status']; book['pages'][n]['status'] = status
+    fl = []
+    if status_rank(status) < status_rank(old):
+        fl.append(flag(n, 'check', 'status went down, %s to %s' % (old, status)))
+    if status == 'polished':
+        fl.append(flag(n, 'check', 'polished: confirm every spoken line has a speaker and the narration guide is ready'))
+    return fl
+
+
+def save_markdown(book, path, block='tree'):
+    """Write the pages back into the plan's fenced block, keeping the text around it."""
+    text = open(path, encoding='utf-8').read()
+    m = re.search(r'```%s\n.*?```' % re.escape(block), text, re.S)
+    new = to_markdown_block(book, block)
+    open(path, 'w', encoding='utf-8').write(text[:m.start()] + new + text[m.end():])
+
+
+def flags_path(plan_path):
+    return os.path.join(os.path.dirname(os.path.abspath(plan_path)), FLAGS_NAME)
+
+
+def load_flags(plan_path):
+    p = flags_path(plan_path)
+    return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else []
+
+
+def save_flags(plan_path, flags):
+    seen, out = set(), []
+    for f in flags:                                   # one open flag per (page, note)
+        k = (f['page'], f['note'], f['done'])
+        if k not in seen:
+            seen.add(k); out.append(f)
+    with open(flags_path(plan_path), 'w', encoding='utf-8') as fh:
+        json.dump(out, fh, ensure_ascii=False, indent=1)
+    return out
+
+
+def quick_check(book):
+    """Fast structural checks after an edit (no full walk): missing targets, endings with choices, choice pages with one choice,
+    unknown statuses, choices that go back in time. Returns a list of strings."""
+    out = []
+    for n, p in sorted(book['pages'].items()):
+        if p['status'] not in STATUS_NAMES:
+            out.append('page %d: unknown status %s' % (n, p['status']))
+        if p['kind'].startswith('end') and p['choices']:
+            out.append('page %d is an ending but has choices' % n)
+        if not p['kind'].startswith('end') and p['status'] != 'blank' and len(p['choices']) < 2:
+            out.append('page %d has %d choice(s)' % (n, len(p['choices'])))
+    try:
+        out += check_periods(book)
+    except Exception as e:                            # a loop in the tree, for example
+        out.append('eras: %s' % e)
+    return out

@@ -7,8 +7,8 @@ Made by tools/cyoa. Do not edit by hand.
 - pages 185 (written 106, stubs 79); choice pages 135; endings 50
 - choices 326; per page: 2 on 77%, 3 on 18%, 4 or more on 5% (target 70, 20, 10)
 - endings by kind: life 16, early 16, trap 11, small 7 (target life 16, early 12, trap 6, small 6)
-- roads a reader can walk: 2844339; longest 26 choice pages; full roads within 18 to 25 pages: 91%
-- reader sheets explored: 912901 (only the parts of a sheet that a later choice reads)
+- roads a reader can walk: 2857489; longest 26 choice pages; full roads within 18 to 25 pages: 92%
+- reader sheets explored: 913467 (only the parts of a sheet that a later choice reads)
 
 ## Endings
 
@@ -31,7 +31,7 @@ Made by tools/cyoa. Do not edit by hand.
 | 124 | Struck by the Ash | early | stub | 116 | 12 | 18 | 0.1% |
 | 108 | Buried by Your Own | early | stub | 1 | 10 | 10 | 0.1% |
 | 154 | The Honest Smuggler | life | written | 108660 | 13 | 25 | 4.2% |
-| 40 | Master of the Brass Works | life | written | 276110 | 14 | 25 | 3.3% |
+| 40 | Master of the Brass Works | life | written | 289260 | 14 | 26 | 3.4% |
 | 43 | The Valley's Healer | life | written | 340350 | 14 | 25 | 2.0% |
 | 45 | Voice of the Valley | life | written | 515233 | 14 | 26 | 1.8% |
 | 46 | The Bridge Between | life | written | 173949 | 14 | 26 | 0.8% |
@@ -86,7 +86,7 @@ From 5,000 simulated readers. Read one with `cyoa.py road PLAN CODE`, or paste i
 
 | Ending | Typical road | Readers |
 |---|---|---|
-| 50 A Quiet Life | `A02010202B04C0501` | 399 |
+| 50 A Quiet Life | `A02010202B04C0501` | 397 |
 | 71 Drowned at the Ford | `A02010202B04C0401D03` | 318 |
 | 161 A Rest Well Earned | `A02010202B04C050302DEF11G0201H08` | 354 |
 | 114 Bread for the Squads | `A02020201B04C02010201DEF11G01` | 331 |
@@ -99,13 +99,13 @@ From 5,000 simulated readers. Read one with `cyoa.py road PLAN CODE`, or paste i
 | 84 Reeve of Bramley Cross | `A02010202B04C0402D010102` | 211 |
 | 77 The Guard's Farm | `A02010202B04C0401D01020101E03` | 171 |
 | 65 The Bottom of the Hill | `A0201020102` | 167 |
-| 40 Master of the Brass Works | `A03020202B02C04D0202E01F10G02H02I0101J02` | 176 |
+| 40 Master of the Brass Works | `A03020202B02C04D0202E01F10G02H02I0101J02` | 178 |
 | 67 The Miller Finds Out | `A03020201` | 147 |
 | 150 The Last Councillor | `A03020101B02C04D020101E01F02G02020101H06I0203` | 141 |
 | 162 Clapped in Irons | `A03010202B02C04D010101E01F02G03` | 125 |
-| 43 The Valley's Healer | `A01020202B03C0102DE02F11G0201H04I02J05` | 107 |
+| 43 The Valley's Healer | `A01020202B03C0102DE02F11G0201H04I02J05` | 106 |
 | 129 Teodor's Bargain | `A01020202B01C02D0102E02F07G03` | 114 |
-| 45 Voice of the Valley | `A0101010201B04C0402D010101E01F01G010101H04I02J07` | 77 |
+| 45 Voice of the Valley | `A0101010201B04C0402D010101E01F01G010101H04I02J07` | 78 |
 | 139 The Pouring Accident | `A03010202B02C04D0202E02F10G01H02I0103` | 106 |
 | 94 The Bow That Broke | `A02010202B02C010202` | 65 |
 | 130 Sold Out | `A01020202B03C010101DE02F07G0103` | 53 |
@@ -436,7 +436,6 @@ From 5,000 simulated readers. Read one with `cyoa.py road PLAN CODE`, or paste i
 
 ## Warnings
 
-- page 38 (Knot 4: The Heart's Second Voice): 97 reader sheets arrive with only early, trap or small endings open
 - ending 50 (A Quiet Life) is predicted 8.4% of readers (target: under 5%)
 - ending 71 (Drowned at the Ford) is predicted 6.8% of readers (target: under 5%)
 - ending 161 (A Rest Well Earned) is predicted 6.7% of readers (target: under 5%)

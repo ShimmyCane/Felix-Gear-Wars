@@ -84,7 +84,9 @@ def check_book(book, res, data, cast_all):
         epilogue = bool(re.match(r'#\s*Epilogue', text))
         words = len(re.findall(r"[A-Za-z']+", text))
         lo, hi = (300, EPILOGUE_MAX) if epilogue else LENGTH.get(book, (400, 2000))
-        stub = book == 4 and stubs.get(n, {}).get('status') == 'stub'      # a short draft of a stub, to be written in full later
+        stub = book == 4 and stubs.get(n, {}).get('status') in ('blank', 'sketch', 'outline')   # not written in full yet: no length target
+        if book == 4 and stubs.get(n, {}).get('kind') == 'knot':
+            hi = 600                   # a knot covers years and lays out every road on from it
         if not stub and not lo <= words <= hi:
             say('warn', 'chapter %d has %d words (this book aims for %d to %d)' % (n, words, lo, hi))
         for f in FORMULA:

@@ -2184,7 +2184,7 @@ window.FGW_LORE = {
   {
    "no": 4,
    "title": "The Newcomer",
-   "version": 4,
+   "version": 5,
    "chapters": [
     {
      "n": 1,
@@ -2207,7 +2207,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "start",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 2,
@@ -2257,7 +2257,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 5,
@@ -2301,7 +2301,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 7,
@@ -2345,7 +2345,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 9,
@@ -2389,7 +2389,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 51,
@@ -2443,7 +2443,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 52,
@@ -2486,7 +2486,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 54,
@@ -2526,7 +2526,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 56,
@@ -2568,7 +2568,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 58,
@@ -2618,7 +2618,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 60,
@@ -2663,7 +2663,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "knot",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 12,
@@ -2709,7 +2709,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 15,
@@ -2750,7 +2750,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 18,
@@ -2805,7 +2805,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 17,
@@ -2868,7 +2868,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 69,
@@ -2920,7 +2920,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 79,
@@ -2964,7 +2964,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 85,
@@ -3015,7 +3015,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 91,
@@ -3055,7 +3055,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 96,
@@ -3100,7 +3100,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 100,
@@ -3136,7 +3136,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 104,
@@ -3169,7 +3169,7 @@ window.FGW_LORE = {
       "Under the Keep, in a cellar nobody knew was there, there is a ring of old gears, taller than a door, standing on its edge. It has been silent for years. Now it is turning. The space inside it has gone silver, like a pond on a still day, and on the other side, if you look, you can see a road. A road in the Horde's own land, a long way off, with the Rust Gate at the end of it, and the old Rust King asleep beyond.",
       "\"A gate,\" says Pim, who keeps the Works' ledger now, and who was a child with a pencil behind one ear on the long road, years ago. \"It carries four squads a turn. No more. Four squads at a time, to the far side, to end this.\"",
       "The courtyard of the Keep is full of people. A young captain called Tobin Ashgrove is choosing his squad. Mara Quill, grey and bent now with her spectacles on a string, is looking for someone who can count money for an army. The healers want field healers. The wizards want battlemages. The Keep wants someone to train the green trainees who keep arriving through other, smaller rings. And the foundry wants smiths, for something big and new.",
-      "There are other people in the courtyard too, people who have spent their lives in darker trades, watching it all from the edges. A Horde captain under a white flag is asking for somebody who can talk to her people. And traders are loading wagons to follow the army through, because an army needs boots and bread as much as spears.",
+      "There are other people in the courtyard too, people who have spent their lives in darker trades, watching it all from the edges. A Horde captain under a white flag wants someone to talk to her people, and traders are loading wagons to follow the army.",
       "And there is a little farm going spare, on the slope below the Keep, for anyone who has done enough, and would like to watch the young ones go.",
       "You look at the silver ring. Your knees ache. Your heart is going faster than it has in years."
      ],
@@ -3177,7 +3177,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "knot",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 23,
@@ -3267,7 +3267,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 115,
@@ -3308,7 +3308,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 117,
@@ -3355,7 +3355,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 119,
@@ -3395,7 +3395,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 121,
@@ -3436,7 +3436,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 122,
@@ -3474,7 +3474,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 125,
@@ -3514,7 +3514,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 128,
@@ -3562,7 +3562,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 195,
@@ -3601,7 +3601,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "knot",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 32,
@@ -3672,7 +3672,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 134,
@@ -3714,7 +3714,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 137,
@@ -3755,7 +3755,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 189,
@@ -3795,7 +3795,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 144,
@@ -3837,7 +3837,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 38,
@@ -3877,7 +3877,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 149,
@@ -3923,7 +3923,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "knot",
-     "status": "written",
+     "status": "polished",
      "choices": [
       {
        "to": 39,
@@ -4006,7 +4006,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "written",
+     "status": "polished",
      "choices": []
     },
     {
@@ -4027,7 +4027,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "written",
+     "status": "polished",
      "choices": []
     },
     {
@@ -4049,7 +4049,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "written",
+     "status": "polished",
      "choices": []
     },
     {
@@ -4071,7 +4071,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "written",
+     "status": "polished",
      "choices": []
     },
     {
@@ -4093,7 +4093,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "written",
+     "status": "polished",
      "choices": []
     },
     {
@@ -4116,7 +4116,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "written",
+     "status": "polished",
      "choices": []
     },
     {
@@ -4136,7 +4136,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "written",
+     "status": "polished",
      "choices": []
     },
     {
@@ -4158,7 +4158,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "written",
+     "status": "polished",
      "choices": []
     },
     {
@@ -4183,7 +4183,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "written",
+     "status": "polished",
      "choices": []
     },
     {
@@ -4207,7 +4207,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "written",
+     "status": "polished",
      "choices": []
     },
     {
@@ -4230,7 +4230,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "written",
+     "status": "polished",
      "choices": []
     },
     {
@@ -4253,7 +4253,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "written",
+     "status": "polished",
      "choices": []
     },
     {
@@ -4276,7 +4276,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 11,
@@ -4326,7 +4326,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 11,
@@ -4367,7 +4367,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 11,
@@ -4416,7 +4416,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 11,
@@ -4456,7 +4456,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 64,
@@ -4495,7 +4495,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 11,
@@ -4535,7 +4535,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 11,
@@ -4568,7 +4568,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 11,
@@ -4619,7 +4619,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 11,
@@ -4660,7 +4660,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 11,
@@ -4702,7 +4702,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 67,
@@ -4736,7 +4736,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 11,
@@ -4784,7 +4784,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "written",
+     "status": "draft",
      "choices": []
     },
     {
@@ -4806,7 +4806,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 11,
@@ -4845,7 +4845,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:trap",
-     "status": "written",
+     "status": "draft",
      "choices": []
     },
     {
@@ -4869,7 +4869,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:trap",
-     "status": "written",
+     "status": "draft",
      "choices": []
     },
     {
@@ -4892,7 +4892,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:trap",
-     "status": "written",
+     "status": "draft",
      "choices": []
     },
     {
@@ -4912,7 +4912,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 109,
@@ -4954,7 +4954,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 72,
@@ -4994,7 +4994,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 72,
@@ -5036,7 +5036,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "written",
+     "status": "draft",
      "choices": []
     },
     {
@@ -5057,7 +5057,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 76,
@@ -5090,7 +5090,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 72,
@@ -5120,7 +5120,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 76,
@@ -5160,7 +5160,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 167,
@@ -5202,13 +5202,13 @@ window.FGW_LORE = {
       "Sometimes one of them stops and asks you, \"Weren't you at the ford? On the long road? They say there was a sergeant who held it.\"",
       "You say it was a long time ago.",
       "On the day you die, in the stone house with the red door, the apple trees are tall and heavy with fruit. Somebody else's children climb them now.",
-      "What you left behind: a straight furrow, a row of apple trees, and a spear on two nails that nobody ever needed to take down."
+      "What you left behind: a straight furrow, a row of apple trees, and a spear on two nails that never needed to come down."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "written",
+     "status": "draft",
      "choices": []
     },
     {
@@ -5222,7 +5222,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "stub",
+     "status": "sketch",
      "choices": []
     },
     {
@@ -5245,7 +5245,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 81,
@@ -5287,7 +5287,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 83,
@@ -5330,7 +5330,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 82,
@@ -5370,7 +5370,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 22,
@@ -5397,7 +5397,7 @@ window.FGW_LORE = {
      "title": "The Missing Line",
      "epilogue": false,
      "paragraphs": [
-      "You find the quietest line in the ledger, on a page full of nails and rope that nobody ever reads, and you make the numbers come right.",
+      "You find the quietest line in the ledger, on a page full of nails and rope that no one has looked at in years, and you make the numbers come right.",
       "It is easy. It is frighteningly easy. A seven that looks like a one. A line that looks just like the one above it. Mara looks at the total, nods, and closes the book.",
       "The silver stays in your bag.",
       "Weeks go by. The Works reaches the Keep. Mara gives the ledger to Pim, and you feel your stomach go cold, because Pim is not like Mara. Pim reads the ledger the way other people read stories: every line, for fun, late at night by candlelight.",
@@ -5412,7 +5412,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 82,
@@ -5457,7 +5457,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "written",
+     "status": "draft",
      "choices": []
     },
     {
@@ -5477,7 +5477,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 87,
@@ -5518,7 +5518,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 88,
@@ -5561,7 +5561,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 22,
@@ -5605,7 +5605,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 90,
@@ -5638,7 +5638,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 22,
@@ -5671,7 +5671,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "stub",
+     "status": "sketch",
      "choices": []
     },
     {
@@ -5695,7 +5695,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 93,
@@ -5738,7 +5738,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 93,
@@ -5775,7 +5775,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 95,
@@ -5808,7 +5808,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:trap",
-     "status": "stub",
+     "status": "sketch",
      "choices": []
     },
     {
@@ -5829,7 +5829,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 22,
@@ -5862,7 +5862,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 192,
@@ -5892,7 +5892,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 171,
@@ -5926,7 +5926,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 22,
@@ -5964,7 +5964,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:trap",
-     "status": "stub",
+     "status": "sketch",
      "choices": []
     },
     {
@@ -5978,7 +5978,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 196,
@@ -6009,7 +6009,7 @@ window.FGW_LORE = {
       "You stay. The hall is yours.",
       "The Works goes up the long road, cart by cart, until the valley is quiet and the empty houses have their doors shut. But not everybody goes. The very old stay, the ones who would not survive the road. The sick stay. A few families stay because they cannot bear to leave their dead.",
       "They need a healer, and they have one.",
-      "You keep the hall clean, and warm, and open at every hour. You dry your own herbs in the rafters now. You set bones and stitch cuts and sit with the dying, the way you were taught, and nobody ever leaves the hall alone.",
+      "You keep the hall clean, and warm, and open at every hour. You dry your own herbs in the rafters now. You set bones and stitch cuts and sit with the dying, the way you were taught, and no one leaves the hall alone.",
       "It is quiet work. Some weeks nobody comes at all, and you sit in the sun outside the door and read the old books, and the swallows build nests in the gutters. Other weeks the fever comes, and you do not sleep for days.",
       "Every so often, news comes down the long road. The Works has reached the Keep. The Horde has come back. A gate has opened. A war has started on the other side of it, and ended. You hear it all a long time after it happens, and it all seems very far away.",
       "When you are old, a young healer comes down the road from the Keep, with a bag of herbs and a list of questions. She has heard there is an old hall in the empty valley where they still do things the old way. You teach her everything.",
@@ -6019,7 +6019,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "written",
+     "status": "draft",
      "choices": []
     },
     {
@@ -6033,7 +6033,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 103,
@@ -6067,7 +6067,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 22,
@@ -6099,7 +6099,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 106,
@@ -6132,7 +6132,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 22,
@@ -6165,7 +6165,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 107,
@@ -6197,7 +6197,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 22,
@@ -6227,7 +6227,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "stub",
+     "status": "sketch",
      "choices": []
     },
     {
@@ -6241,7 +6241,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 166,
@@ -6275,7 +6275,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 111,
@@ -6305,7 +6305,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 22,
@@ -6339,7 +6339,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:trap",
-     "status": "stub",
+     "status": "sketch",
      "choices": []
     },
     {
@@ -6353,7 +6353,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 132,
@@ -6392,7 +6392,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "written",
+     "status": "draft",
      "choices": []
     },
     {
@@ -6406,7 +6406,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 116,
@@ -6440,7 +6440,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 31,
@@ -6481,7 +6481,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 118,
@@ -6522,7 +6522,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 31,
@@ -6555,7 +6555,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 31,
@@ -6594,7 +6594,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 174,
@@ -6635,7 +6635,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 31,
@@ -6668,7 +6668,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 31,
@@ -6698,7 +6698,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "stub",
+     "status": "sketch",
      "choices": []
     },
     {
@@ -6712,7 +6712,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "stub",
+     "status": "sketch",
      "choices": []
     },
     {
@@ -6726,7 +6726,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 31,
@@ -6756,7 +6756,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:trap",
-     "status": "stub",
+     "status": "sketch",
      "choices": []
     },
     {
@@ -6770,7 +6770,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 31,
@@ -6809,7 +6809,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:trap",
-     "status": "stub",
+     "status": "sketch",
      "choices": []
     },
     {
@@ -6823,7 +6823,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "stub",
+     "status": "sketch",
      "choices": []
     },
     {
@@ -6837,7 +6837,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 176,
@@ -6870,7 +6870,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 31,
@@ -6909,7 +6909,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 151,
@@ -6942,7 +6942,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 194,
@@ -6986,7 +6986,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "written",
+     "status": "draft",
      "choices": []
     },
     {
@@ -7009,7 +7009,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 38,
@@ -7057,7 +7057,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 38,
@@ -7090,7 +7090,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:trap",
-     "status": "stub",
+     "status": "sketch",
      "choices": []
     },
     {
@@ -7111,7 +7111,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "written",
+     "status": "draft",
      "choices": []
     },
     {
@@ -7125,7 +7125,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 38,
@@ -7171,7 +7171,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "written",
+     "status": "draft",
      "choices": []
     },
     {
@@ -7185,7 +7185,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 148,
@@ -7217,7 +7217,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "stub",
+     "status": "sketch",
      "choices": []
     },
     {
@@ -7240,7 +7240,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 38,
@@ -7288,7 +7288,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:trap",
-     "status": "stub",
+     "status": "sketch",
      "choices": []
     },
     {
@@ -7310,7 +7310,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 153,
@@ -7352,7 +7352,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 155,
@@ -7391,7 +7391,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "written",
+     "status": "draft",
      "choices": []
     },
     {
@@ -7411,7 +7411,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "written",
+     "status": "draft",
      "choices": []
     },
     {
@@ -7432,7 +7432,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "written",
+     "status": "draft",
      "choices": []
     },
     {
@@ -7446,7 +7446,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "stub",
+     "status": "sketch",
      "choices": []
     },
     {
@@ -7460,7 +7460,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "stub",
+     "status": "sketch",
      "choices": []
     },
     {
@@ -7468,7 +7468,7 @@ window.FGW_LORE = {
      "title": "The Sutler's Wagon",
      "epilogue": false,
      "paragraphs": [
-      "An army marches on its stomach, and on its boots, and on needles and thread, and on salt and candles and string. Nobody ever writes songs about that part.",
+      "An army marches on its stomach, and on its boots, and on needles and thread, and on salt and candles and string. The songs always leave that part out.",
       "You load a wagon with all of it. Boots in three sizes. Sacks of biscuit. Needles, thread, buttons, bandages, soap. A barrel of salt pork and a barrel of something the label calls cheese. And you follow the army through the silver ring under the Keep, into the Horde's own land, with your two horses blinking at the strange sky.",
       "The soldiers are glad to see you. Very glad. A squad that has walked three days through the marsh on the left road would give you anything for dry socks, and some of them try to.",
       "You set up at the crossroads behind the lines, where the three roads come close, with a canvas awning and a lamp. By the end of the first week, everybody in Tobin's army knows your wagon. You know who needs boots and who needs bandages, and who is homesick and just wants to talk.",
@@ -7481,7 +7481,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 31,
@@ -7523,7 +7523,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 50,
@@ -7566,7 +7566,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "written",
+     "status": "draft",
      "choices": [
       {
        "to": 114,
@@ -7605,7 +7605,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "written",
+     "status": "draft",
      "choices": []
     },
     {
@@ -7627,7 +7627,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "written",
+     "status": "draft",
      "choices": []
     },
     {
@@ -7641,7 +7641,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 11,
@@ -7674,7 +7674,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 11,
@@ -7704,7 +7704,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 11,
@@ -7741,7 +7741,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 111,
@@ -7774,7 +7774,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 22,
@@ -7814,7 +7814,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 22,
@@ -7845,7 +7845,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:trap",
-     "status": "stub",
+     "status": "sketch",
      "choices": []
     },
     {
@@ -7859,7 +7859,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 93,
@@ -7893,7 +7893,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 98,
@@ -7927,7 +7927,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 22,
@@ -7961,7 +7961,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 121,
@@ -7993,7 +7993,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 31,
@@ -8026,7 +8026,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 31,
@@ -8061,7 +8061,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 31,
@@ -8095,7 +8095,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 31,
@@ -8125,7 +8125,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "stub",
+     "status": "sketch",
      "choices": []
     },
     {
@@ -8139,7 +8139,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "stub",
+     "status": "sketch",
      "choices": []
     },
     {
@@ -8153,7 +8153,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 38,
@@ -8183,7 +8183,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "stub",
+     "status": "sketch",
      "choices": []
     },
     {
@@ -8197,7 +8197,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 38,
@@ -8227,7 +8227,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "stub",
+     "status": "sketch",
      "choices": []
     },
     {
@@ -8241,7 +8241,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 38,
@@ -8272,7 +8272,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 154,
@@ -8291,6 +8291,7 @@ window.FGW_LORE = {
        "effects": [
         "coins+4",
         "evil+1",
+        "ledger+1",
         "trap"
        ]
       }
@@ -8307,7 +8308,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 38,
@@ -8340,7 +8341,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 15,
@@ -8373,7 +8374,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 98,
@@ -8406,7 +8407,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 118,
@@ -8439,7 +8440,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 38,
@@ -8472,7 +8473,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 131,
@@ -8506,7 +8507,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "stub",
+     "status": "sketch",
      "choices": [
       {
        "to": 102,

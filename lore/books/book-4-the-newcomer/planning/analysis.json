@@ -2,7 +2,6 @@
  "title": "Book 4: the tree (framework, version 2)",
  "fail": [],
  "warn": [
-  "page 38 (Knot 4: The Heart's Second Voice): 97 reader sheets arrive with only early, trap or small endings open",
   "ending 50 (A Quiet Life) is predicted 8.4% of readers (target: under 5%)",
   "ending 71 (Drowned at the Ford) is predicted 6.8% of readers (target: under 5%)",
   "ending 161 (A Rest Well Earned) is predicted 6.7% of readers (target: under 5%)",
@@ -16,8 +15,8 @@
   "pages 185 (written 106, stubs 79); choice pages 135; endings 50",
   "choices 326; per page: 2 on 77%, 3 on 18%, 4 or more on 5% (target 70, 20, 10)",
   "endings by kind: life 16, early 16, trap 11, small 7 (target life 16, early 12, trap 6, small 6)",
-  "roads a reader can walk: 2844339; longest 26 choice pages; full roads within 18 to 25 pages: 91%",
-  "reader sheets explored: 912901 (only the parts of a sheet that a later choice reads)"
+  "roads a reader can walk: 2857489; longest 26 choice pages; full roads within 18 to 25 pages: 92%",
+  "reader sheets explored: 913467 (only the parts of a sheet that a later choice reads)"
  ],
  "targets": {
   "choices": {
@@ -57,29 +56,29 @@
   "small": 7,
   "life": 16
  },
- "roads_total": 2844339,
+ "roads_total": 2857489,
  "lengths": {
   "20": {
-   "life": 456737,
+   "life": 458682,
    "small": 143951,
    "early": 15812,
    "trap": 44540
   },
   "18": {
-   "life": 235896,
+   "life": 236442,
    "small": 76766,
    "trap": 39118,
    "early": 8311
   },
   "19": {
    "early": 14618,
-   "life": 383017,
+   "life": 383932,
    "small": 118306,
    "trap": 50453
   },
   "16": {
    "small": 23485,
-   "life": 40905,
+   "life": 40915,
    "trap": 10009,
    "early": 2077
   },
@@ -90,7 +89,7 @@
    "life": 28
   },
   "17": {
-   "life": 109683,
+   "life": 109927,
    "small": 43758,
    "trap": 22012,
    "early": 3331
@@ -102,7 +101,7 @@
    "life": 11611
   },
   "21": {
-   "life": 379204,
+   "life": 382402,
    "small": 123788,
    "early": 10262,
    "trap": 25096
@@ -124,13 +123,13 @@
    "trap": 48
   },
   "22": {
-   "life": 208794,
+   "life": 212124,
    "small": 70744,
    "early": 3652,
    "trap": 8418
   },
   "23": {
-   "life": 73033,
+   "life": 75043,
    "small": 25706,
    "early": 770,
    "trap": 1656
@@ -151,7 +150,7 @@
    "trap": 3
   },
   "24": {
-   "life": 16398,
+   "life": 17158,
    "small": 6010,
    "early": 86,
    "trap": 172
@@ -162,11 +161,11 @@
    "trap": 6
   },
   "25": {
-   "life": 1950,
+   "life": 2120,
    "small": 726
   },
   "26": {
-   "life": 46,
+   "life": 68,
    "small": 22
   },
   "5": {
@@ -181,7 +180,7 @@
    "trap": 2
   }
  },
- "states": 912901,
+ "states": 913467,
  "periods": [
   {
    "letter": "A",
@@ -3337,16 +3336,16 @@
     0.111
    ],
    "taken": [
-    0.0377221617700399,
-    0.23648893725063475,
+    0.03735944867609721,
+    0.24011606819006165,
     0.0014508523757707653,
     0.01994922016684802,
-    0.15596663039535727,
+    0.1552412042074719,
     0.009067827348567283,
     0.13746826260428002,
     0.06528835690968444,
     0.014145810663764961,
-    0.3224519405150526
+    0.31991294885745375
    ],
    "pulls": [
     [
@@ -3388,7 +3387,7 @@
    "stage": 4,
    "knot_column": false,
    "period": "J",
-   "visit": 0.0052,
+   "visit": 0.00515,
    "shares": [],
    "taken": [],
    "pulls": []
@@ -3399,7 +3398,7 @@
    "stage": 4,
    "knot_column": false,
    "period": "J",
-   "visit": 0.0326,
+   "visit": 0.0331,
    "shares": [],
    "taken": [],
    "pulls": []
@@ -3432,7 +3431,7 @@
    "stage": 4,
    "knot_column": false,
    "period": "J",
-   "visit": 0.0215,
+   "visit": 0.0214,
    "shares": [],
    "taken": [],
    "pulls": []
@@ -3509,7 +3508,7 @@
    "stage": 4,
    "knot_column": false,
    "period": "J",
-   "visit": 0.08295,
+   "visit": 0.0826,
    "shares": [],
    "taken": [],
    "pulls": []
@@ -4171,8 +4170,8 @@
    "roads": 599134,
    "shortest": 7,
    "longest": 26,
-   "predicted": 0.08425897058626348,
-   "simulated": 0.08295,
+   "predicted": 0.08393722129150569,
+   "simulated": 0.0826,
    "typical": "A02010202B04C0501",
    "shortest_code": "A02010202B04C0501"
   },
@@ -4337,11 +4336,11 @@
    "title": "Master of the Brass Works",
    "kind": "end:life",
    "status": "written",
-   "roads": 276110,
+   "roads": 289260,
    "shortest": 14,
-   "longest": 25,
-   "predicted": 0.03313848497890549,
-   "simulated": 0.0326,
+   "longest": 26,
+   "predicted": 0.03360036367394271,
+   "simulated": 0.0331,
    "typical": "A03010101B04C0402D0202E02F07G0201H07I010302J02",
    "shortest_code": "A01010201B01C02D0202E01F10G01H04I02J02"
   },
@@ -4392,8 +4391,8 @@
    "roads": 340350,
    "shortest": 14,
    "longest": 25,
-   "predicted": 0.020185967160637995,
-   "simulated": 0.0215,
+   "predicted": 0.020144230983995447,
+   "simulated": 0.0214,
    "typical": "A01020202B03C0102DE02F11G0201H04I02J05",
    "shortest_code": "A01020201B03C0102DE01F11G0201H04I02J05"
   },
@@ -4418,7 +4417,7 @@
    "roads": 515233,
    "shortest": 14,
    "longest": 26,
-   "predicted": 0.017881352247110155,
+   "predicted": 0.017851744895783967,
    "simulated": 0.01895,
    "typical": "A02010202B02C02020101DE02F11G0201H05I01J07",
    "shortest_code": "A01020202B04C050302DEF11G0201H01I02J07"
@@ -4509,7 +4508,7 @@
    "roads": 173949,
    "shortest": 14,
    "longest": 26,
-   "predicted": 0.00781680651861008,
+   "predicted": 0.007786122153418342,
    "simulated": 0.009,
    "typical": "A03010202B04C050302DEF11G0202H06I0101J08",
    "shortest_code": "A02010101B04C050301DEF04G0102H04I02J08"
@@ -4561,8 +4560,8 @@
    "roads": 366550,
    "shortest": 14,
    "longest": 26,
-   "predicted": 0.0050748855442164465,
-   "simulated": 0.0052,
+   "predicted": 0.005061907068728373,
+   "simulated": 0.00515,
    "typical": "A01010101B01C02D0202E01F11G0201H01I02J01",
    "shortest_code": "A01010202B04C050302DEF03G0202H04I02J01"
   },
@@ -4639,7 +4638,7 @@
    "roads": 10857,
    "shortest": 14,
    "longest": 24,
-   "predicted": 0.0025590807111276,
+   "predicted": 0.0025459696866749724,
    "simulated": 0.00275,
    "typical": "A02020201B04C020202DEF11G0202H04I02J04",
    "shortest_code": "A02020201B04C020202DEF11G0202H04I02J04"
@@ -4704,7 +4703,7 @@
    "roads": 35361,
    "shortest": 14,
    "longest": 24,
-   "predicted": 0.0017036359897236069,
+   "predicted": 0.0016996680673347778,
    "simulated": 0.00195,
    "typical": "A03020102B04C0102D0202EF09G020201H04I010301J09",
    "shortest_code": "A01020202B03C0102DE02F04G0102H04I02J09"
@@ -4756,7 +4755,7 @@
    "roads": 15088,
    "shortest": 15,
    "longest": 25,
-   "predicted": 0.0012237437996802335,
+   "predicted": 0.0012163592749914905,
    "simulated": 0.00125,
    "typical": "A0201020101B04C050301DEF04G0102H05I01J06",
    "shortest_code": "A0201020101B04C050301DEF04G0102H05I01J06"
@@ -4808,7 +4807,7 @@
    "roads": 158,
    "shortest": 16,
    "longest": 22,
-   "predicted": 7.180899074575262e-05,
+   "predicted": 7.114943064508899e-05,
    "simulated": 0.0002,
    "typical": "A02020201B04C02010102DEF06G0101H03I0101J03",
    "shortest_code": "A02020201B04C02010102DEF06G0101H03I0101J03"

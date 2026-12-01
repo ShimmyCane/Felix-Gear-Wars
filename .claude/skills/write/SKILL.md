@@ -35,10 +35,17 @@ Write `reviews/plan-review.md`: the checks above, one table each.
 
 ## 3. Draft (narration-ready)
 Write `drafts/chapter-NN-draft-1.md`. Lengths: book 1 about 450 to 1,300 words; book 2 700 to 1,400; book 3 900 to 2,000 (tight first); book 4 250 to 400 a page.
-- **Book 4 is a choose-your-own-adventure** (one file per page, `# Page N: Title`, choices last under `## Choices`). The plan is the
-  `pages` block of its outline; copy each page's choice lines from the plan, never by hand, and check with
-  `python3 -I tools/lore_cyoa.py pages --drafts`. A page reached from several places must read right from each; an ending that can
-  follow a young life or an old one gives no age. The reader is "you", never named or gendered; their own words go to `Narrator`.
+- **Book 4 is a choose-your-own-adventure** (one file per page, `# Page N: Title`, choices last under `## Choices`). The plan is
+  `lore/books/book-4-the-newcomer/planning/tree.md`; every page has a **status**: blank, sketch, outline, draft, polished.
+  - Change the story with the editing tool, never by hand in the page files: `python3 -I tools/lore_cyoa.py edit insert --after N
+    --choice "..." --title "..." --plot "..."` (also `edit cull N --to M`, `edit retarget PAGE CHOICE NEW`, `edit status N draft`,
+    `edit flags`). Each edit rewrites the tree, syncs the page files (text kept, choice lines from the tree) and raises creative flags.
+  - Write the text in `drafts/chapter-NN-draft-3.md`, then raise the page's status. Polished means: reviewed, and every spoken line
+    has a speaker (`lore.py voices 4`); add speaker fixes after publishing (the check refuses fixes for unpublished pages).
+  - Check: `python3 -I tools/lore_cyoa.py pages --drafts` (pages against the tree), `lore_cyoa.py tree` (the audit, the map
+    `planning/tree.html`, the flags), then `lore.py publish 4 "note"` and `lore.py test 4 --page`.
+  - A page reached from several places must read right from each; an ending that can follow a young life or an old one gives no age.
+    The reader is "you", never named or gendered; their own words go to `Narrator`. Lessons: `tools/cyoa/LESSONS.md`.
 Write so the narrator gets it right:
 - **"said Name" often** (lesson 25). Every clear "said Tobin" is a line voiced correctly. Pronoun tags ("she said") are the risky ones.
 - **Straight quotes** for speech. Words in quotes that nobody says aloud (a thought, a quoted word) need a `Narrator` fix later.

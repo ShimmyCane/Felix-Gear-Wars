@@ -73,3 +73,21 @@ Every road has a name made of letters and numbers: `A03020202B04C010301D02EF10G0
 - Uses: a reader's road at the end of the book (to share, or to compare with a friend), the tracking table (one code per reading
   instead of one row per choice), a bug report ("on road A0201C03 page 64 says the wrong thing"), and tests (a code that must keep
   reaching the same ending).
+
+## Status and editing
+Every page has a **status**: `blank` (other pages lead here; it does not exist yet), `sketch` (a few sentences), `outline` (beginning,
+middle, resolution and hook), `draft` (written in full), `polished` (ready for audio). A choice to a number with no line makes a blank
+page; the audit counts roads that end there as unfinished. The map can colour the tree by status (`Colour by status`), borders show it
+too, and the charts count pages by status.
+
+Edit the tree with commands, not by hand; each one rewrites the plan, runs a quick check, and records **creative flags** (what a writer
+must look at because of the edit) in `flags.json` beside the plan:
+```
+python3 -I cyoa.py insert tree.md --config cfg.json --after 51 --choice "Follow the smoke" --title "The Smoke" --plot "..." [--choices "9 Call out; 6 Hide"]
+python3 -I cyoa.py cull tree.md 135 --to 38 --config cfg.json      # the number goes into the config's "retired" list
+python3 -I cyoa.py retarget tree.md 5 2 56                          # page 5, choice 2, now to page 56
+python3 -I cyoa.py status tree.md 52 draft
+python3 -I cyoa.py flags tree.md   /   done tree.md 3
+```
+New pages get the next free number; retired numbers are refused. In a repo, wrap these so the page files follow the tree (Felix Gear
+Wars: `tools/lore_cyoa.py edit ...` then `sync`).

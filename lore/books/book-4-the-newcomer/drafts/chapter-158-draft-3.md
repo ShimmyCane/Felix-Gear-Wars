@@ -1,6 +1,6 @@
 # Page 158: The Sutler's Wagon
 
-An army marches on its stomach, and on its boots, and on needles and thread, and on salt and candles and string. Nobody ever writes songs about that part.
+An army marches on its stomach, and on its boots, and on needles and thread, and on salt and candles and string. The songs always leave that part out.
 
 You load a wagon with all of it. Boots in three sizes. Sacks of biscuit. Needles, thread, buttons, bandages, soap. A barrel of salt pork and a barrel of something the label calls cheese. And you follow the army through the silver ring under the Keep, into the Horde's own land, with your two horses blinking at the strange sky.
 

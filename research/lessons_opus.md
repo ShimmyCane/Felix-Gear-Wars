@@ -115,6 +115,8 @@ narration setup (a voice per character, sound cues, music on the Lore page). Sho
     `tools/cyoa/LESSONS.md`, so they go with the tools into other repos.
 41. **A speaker fix for an unpublished page is refused before publishing.** The continuity check rejects fixes for pages that are not
     published yet, so publish first, then add the fix (the check is right: a fix for a page nobody can read is stale).
+42. **Name the tools and skills you build, in one place.** `SKILLS_SCHEMATIC.md` shows every skill, the tools it runs and what they
+    make, so the next writer (or agent) can find the right one instead of building it again.
 
 ## Tools made from these lessons
 

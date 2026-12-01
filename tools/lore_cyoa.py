@@ -3,6 +3,9 @@
 
     python3 -I tools/lore_cyoa.py plan             # version 1: check the 50-page plan (the ```pages block of outline D)
     python3 -I tools/lore_cyoa.py pages [--drafts] # the written pages (published, or the draft-3 files) against the tree (version 2)
+    python3 -I tools/lore_cyoa.py edit insert --after 51 --choice "text" --title "Title" --plot "..."   # edit the tree, then sync
+    python3 -I tools/lore_cyoa.py edit cull 135 --to 38 / edit status 52 draft / edit retarget 5 2 56 / edit flags
+    python3 -I tools/lore_cyoa.py sync             # page files follow the tree (text kept, choices from the tree), flags raised
     python3 -I tools/lore_cyoa.py tree             # the whole framework (planning/tree.md) through tools/cyoa: roads, branches, the
                                                    # rubric, predicted shares; writes planning/book.json, analysis.json, tree.html, report.md
 
@@ -206,6 +209,55 @@ def tree_pages():
     return L.load(TREE, CONFIG)['pages']
 
 
+BLANK_TEXT = 'This page is not written yet. The road goes on here, later.'
+
+
+def page_text(n, p, body):
+    lines = ['# Page %d: %s' % (n, p['title']), '', body, '']
+    if p['choices']:
+        lines += ['## Choices', ''] + ['- [%d] %s%s%s' % (c['target'], c['text'], ' (needs %s)' % c['needs'] if c['needs'] else '',
+                                                    ' {%s}' % ', '.join(c['effects']) if c['effects'] else '') for c in p['choices']] + ['']
+    return '\n'.join(lines)
+
+
+def sync():
+    """Bring the page files (drafts/chapter-NN-draft-3.md) in line with planning/tree.md: titles and choice lines from the tree,
+    text kept; a new page starts from its plot (or the blank text); a page no longer in the tree is removed. Records creative flags
+    (planning/flags.json) for pages whose choices changed under written text. Then publish with lore.py publish 4 "note"."""
+    sys.path.insert(0, os.path.join(HERE, 'cyoa'))
+    import cyoa_lib as L
+    tree = L.load(TREE, CONFIG)
+    d = os.path.join(BOOK, 'drafts')
+    flags, made, changed, removed = [], 0, 0, 0
+    for n, p in sorted(tree['pages'].items()):
+        path = os.path.join(d, 'chapter-%02d-draft-3.md' % n)
+        if os.path.exists(path):
+            old = parse_page(path)
+            body = old['body'] if p['status'] != 'blank' else BLANK_TEXT
+            was = [(c['target'], c['text']) for c in old['choices']]
+            now = [(c['target'], c['text']) for c in p['choices']]
+            if was != now and L.status_rank(p['status']) >= L.status_rank('outline'):
+                flags.append(L.flag(n, 'text', 'choices changed in the tree: check the page leads into them (%s)' % '; '.join(t for _, t in now)))
+        else:
+            body = BLANK_TEXT if p['status'] == 'blank' else (p['plot'] or BLANK_TEXT)
+            made += 1
+            if p['status'] != 'blank':
+                flags.append(L.flag(n, 'write', 'new page "%s": its text is only the plot so far' % p['title']))
+        new = page_text(n, p, body)
+        if not os.path.exists(path) or open(path, encoding='utf-8').read() != new:
+            open(path, 'w', encoding='utf-8').write(new); changed += 1
+    for f in sorted(os.listdir(d)):
+        m = re.match(r'chapter-(\d+)-draft-[13]\.md$', f)
+        if m and int(m.group(1)) not in tree['pages']:
+            os.remove(os.path.join(d, f)); removed += 1
+            if f.endswith('draft-3.md'):
+                flags.append(L.flag(int(m.group(1)), 'check', 'page removed from the tree; its files are gone (the published archive keeps them)'))
+    all_flags = L.save_flags(TREE, L.load_flags(TREE) + flags)
+    print('sync: %d pages; %d files written (%d new), %d removed; %d new flags, %d open in all (planning/flags.json)'
+          % (len(tree['pages']), changed, made, removed, len(flags), sum(not f['done'] for f in all_flags)))
+    return flags
+
+
 def tree_build():
     """Audit the tree and write planning/book.json, analysis.json, tree.html and report.md (tools/cyoa/cyoa.py build)."""
     sys.path.insert(0, os.path.join(HERE, 'cyoa'))
@@ -215,6 +267,16 @@ def tree_build():
 
 def main():
     args = sys.argv[1:] or ['plan']
+    if args[0] == 'sync':
+        sync(); sys.exit(0)
+    if args[0] == 'edit':           # any tools/cyoa edit on book 4's tree, then sync the pages
+        sys.path.insert(0, os.path.join(HERE, 'cyoa'))
+        import cyoa
+        sys.argv = ['cyoa.py', args[1], TREE] + args[2:] + ['--config', CONFIG]
+        rc = cyoa.main()
+        if rc == 0 and args[1] in ('insert', 'retarget', 'cull', 'status'):
+            sync()
+        sys.exit(rc or 0)
     if args[0] == 'tree':
         sys.path.insert(0, os.path.join(HERE, 'cyoa'))
         import cyoa

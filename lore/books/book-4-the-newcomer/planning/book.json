@@ -4401,6 +4401,7 @@
      "effects": [
       "coins+4",
       "evil+1",
+      "ledger+1",
       "trap"
      ]
     }

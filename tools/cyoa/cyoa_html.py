@@ -19,9 +19,11 @@ TEMPLATE = r'''<!DOCTYPE html>
 <title>__TITLE__</title>
 <style>
 :root{--paper:#f4e7c4;--panel:#f8edd0;--ink:#2b1a12;--soft:#6b5642;--gold:#f0c85a;--line:#2b1a12;--red:#b5482f;
- --k-start:#c9d9a4;--k-page:#f8edd0;--k-knot:#f0c85a;--k-life:#cdb8a0;--k-early:#e9b3a0;--k-trap:#d9c0e3;--k-small:#cfe0c0;--k-other:#e8d7a0}
+ --k-start:#c9d9a4;--k-page:#f8edd0;--k-knot:#f0c85a;--k-life:#cdb8a0;--k-early:#e9b3a0;--k-trap:#d9c0e3;--k-small:#cfe0c0;--k-other:#e8d7a0;
+ --s-blank:#ffffff;--s-sketch:#f3e3c0;--s-outline:#cfe0ef;--s-draft:#f0d488;--s-polished:#a9cf8e}
 @media (prefers-color-scheme: dark){:root{--paper:#1f1915;--panel:#2a221c;--ink:#f1e6cf;--soft:#c2b096;--line:#d8c7a6;
- --k-start:#56653a;--k-page:#3a2f26;--k-knot:#8a6a1e;--k-life:#6b5845;--k-early:#7e3d2c;--k-trap:#5d4569;--k-small:#4a5a3f;--k-other:#5b4d33}}
+ --k-start:#56653a;--k-page:#3a2f26;--k-knot:#8a6a1e;--k-life:#6b5845;--k-early:#7e3d2c;--k-trap:#5d4569;--k-small:#4a5a3f;--k-other:#5b4d33;
+ --s-blank:#1a1512;--s-sketch:#4a3d2c;--s-outline:#2f4a5e;--s-draft:#7a6420;--s-polished:#3f6b2c}}
 *{box-sizing:border-box}html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Georgia,"Times New Roman",serif}
 header{padding:14px 16px 6px}h1{margin:0 0 4px;font-size:24px}.sub{color:var(--soft);margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{border:1.5px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--panel);font-size:13px}
@@ -37,7 +39,8 @@ section{display:none;padding:12px 16px 30px}section.on{display:block}
 .ch{border-top:1px dashed var(--soft);padding:8px 0}.ch b{cursor:pointer;text-decoration:underline}.meta{font-size:13px;color:var(--soft)}
 .bar{height:8px;background:var(--gold);border:1px solid var(--line);border-radius:4px;margin-top:4px}
 svg text{fill:var(--ink);font-family:Georgia,serif}
-.node rect{stroke:var(--line);stroke-width:1.3}.node.stub rect{stroke-dasharray:5 3}.node{cursor:pointer}.node.sel rect{stroke-width:3.5}
+.node rect{stroke:var(--line);stroke-width:1.3}.node.st-blank rect{stroke-dasharray:2 3}.node.st-sketch rect{stroke-dasharray:6 3}
+.node.st-outline rect{stroke-dasharray:9 3 2 3}.node.st-polished rect{stroke-width:2.6}.node{cursor:pointer}.node.sel rect{stroke-width:3.5}
 .node.dim{opacity:.25}.node.onroad rect{stroke-width:3.5;stroke:var(--red)}.edge.road{opacity:1;stroke:var(--red);stroke-width:3}
 .era{font-size:9px;fill:var(--soft)}code{font-size:13px;overflow-wrap:anywhere}.step{padding:3px 0;border-top:1px dotted var(--soft);font-size:13px}.edge{fill:none;stroke:var(--line);stroke-width:1;opacity:.45}.edge.bad{stroke:var(--red)}.edge.hot{opacity:1;stroke-width:2.4}.edge.dim{opacity:.08}
 table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:5px 6px;border-bottom:1px solid color-mix(in srgb,var(--line) 30%,transparent)}th{border-bottom:2px solid var(--line)}
@@ -47,16 +50,18 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;p
 ul.audit li{margin-bottom:4px}.fail{color:var(--red);font-weight:700}
 </style></head><body>
 <header><h1 id="title"></h1><p class="sub">A choose-your-own-adventure, mapped and audited by tools/cyoa.</p><div class="chips" id="chips"></div></header>
-<nav role="tablist"><button data-v="tree" aria-selected="true">Tree</button><button data-v="charts">Charts</button><button data-v="endings">Endings</button><button data-v="audit">Audit</button></nav>
+<nav role="tablist"><button data-v="tree" aria-selected="true">Tree</button><button data-v="charts">Charts</button><button data-v="endings">Endings</button><button data-v="flags">Flags</button><button data-v="audit">Audit</button></nav>
 <section id="v-tree" class="on">
  <div class="tools"><input id="find" placeholder="Find a page: number or words" aria-label="Find a page"><button id="zin">Zoom in</button><button id="zout">Zoom out</button>
   <input id="roadIn" placeholder="Road code, e.g. A0102B01CD03" aria-label="Road code" size="30"><button id="roadGo">Show road</button>
-  <label><input type="checkbox" id="heat"> Heat: shade by readers</label><label><input type="checkbox" id="stubs" checked> Show stubs</label></div>
+  <label><input type="checkbox" id="heat"> Heat: shade by readers</label><label><input type="checkbox" id="bystatus"> Colour by status</label><label><input type="checkbox" id="stubs" checked> Show unfinished pages</label></div>
+ <div class="legend" id="legend2"></div>
  <div class="legend" id="legend"></div>
  <div id="treeWrap"><div id="treeBox"><svg id="tree"></svg></div><aside id="side"><h2>Click a page</h2><p class="meta">Its plot, its choices, what each needs and does, the rubric's prediction, and what simulated readers did.</p></aside></div>
 </section>
 <section id="v-charts"><div class="charts" id="charts"></div></section>
 <section id="v-endings"><table id="endTable"></table></section>
+<section id="v-flags"><div id="flagBox"></div></section>
 <section id="v-audit"><div id="auditBox"></div></section>
 <script id="book" type="application/json">__BOOK__</script>
 <script id="analysis" type="application/json">__ANALYSIS__</script>
@@ -71,13 +76,15 @@ function h(t,txt,cls){var e=document.createElement(t);if(txt!==undefined)e.textC
 function pct(v){return (Math.round(v*1000)/10)+'%';}
 document.getElementById('title').textContent=B.title; document.title=B.title;
 var chips=document.getElementById('chips'), ends=B.pages.filter(function(p){return p.kind.indexOf('end')===0;});
-[B.pages.length+' pages', B.pages.filter(function(p){return p.status==='written';}).length+' written', B.pages.filter(function(p){return p.status!=='written';}).length+' stubs',
- ends.length+' endings', (A.roads_total||0).toLocaleString()+' roads', 'longest '+(A.longest||'?')+' choice pages', A.fail.length+' failed', A.warn.length+' warnings'].forEach(function(t){chips.appendChild(h('span',t,'chip'));});
+[B.pages.length+' pages'].concat((A.statuses||[]).map(function(s){return s.count+' '+s.name;})).concat([
+ ends.length+' endings', (A.roads_total||0).toLocaleString()+' roads', 'longest '+(A.longest||'?')+' choice pages', (A.flags||[]).length+' open flags', A.fail.length+' failed', A.warn.length+' warnings']).forEach(function(t){chips.appendChild(h('span',t,'chip'));});
 Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(b){b.addEventListener('click',function(){
  Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(x){x.setAttribute('aria-selected',x===b?'true':'false');});
  Array.prototype.forEach.call(document.querySelectorAll('section'),function(s){s.classList.toggle('on',s.id==='v-'+b.getAttribute('data-v'));});});});
 var lg=document.getElementById('legend');Object.keys(KINDS).forEach(function(k){var s=h('span');var w=h('i','', 'sw');w.style.background=kc(k);s.appendChild(w);s.appendChild(document.createTextNode(KINDS[k]));lg.appendChild(s);});
-var s2=h('span');var w2=h('i','','sw');w2.style.border='1.5px dashed currentColor';s2.appendChild(w2);s2.appendChild(document.createTextNode('dashed: a stub, still to write'));lg.appendChild(s2);
+var ST={blank:'blank: other pages lead here, not written',sketch:'sketch: a few sentences',outline:'outline: beginning, middle, end and hook',draft:'draft: written in full',polished:'polished: ready for audio'};
+var BORDER={blank:'2px dotted',sketch:'2px dashed',outline:'2px dashed',draft:'1.5px solid',polished:'3px solid'};
+var lg2=document.getElementById('legend2');Object.keys(ST).forEach(function(k){var s=h('span');var w=h('i','','sw');w.style.background='var(--s-'+k+')';w.style.border=BORDER[k]+' currentColor';s.appendChild(w);s.appendChild(document.createTextNode(ST[k]));lg2.appendChild(s);});
 // ---- tree ----
 var svg=document.getElementById('tree'), BW=118, BH=44, GX=34, GY=10, zoom=1, sel=null;
 var AP=A.pages||{}, maxCol=0, minRow=0, maxRow=0;
@@ -85,22 +92,24 @@ Object.keys(AP).forEach(function(k){var q=AP[k];if(q.col===undefined)return;maxC
 var H=(maxRow-minRow+1)*(BH+GY)+40, W=(maxCol+1)*(BW+GX)+40, TOP=20;
 function X(id){return 20+AP[id].col*(BW+GX);} function Y(id){var q=AP[id];return q.knot_column?TOP+H/2:TOP+(q.row-minRow)*(BH+GY)+BH/2+(H-(maxRow-minRow+1)*(BH+GY))/2;}
 var edges=[], nodes={};
+function written(st){return st==='draft'||st==='polished'||st==='written';}
 function draw(){
  svg.textContent=''; svg.setAttribute('width',W*zoom); svg.setAttribute('height',(H+40)*zoom); svg.setAttribute('viewBox','0 0 '+W+' '+(H+40));
  var showStubs=document.getElementById('stubs').checked, heat=document.getElementById('heat').checked, gE=el('g'), gN=el('g'); edges=[]; nodes={};
- B.pages.forEach(function(p){ if(p.kind==='knot'&&AP[p.id]){var g=el('g',{'class':'node'+(p.status!=='written'?' stub':''),'data-id':p.id});
+ B.pages.forEach(function(p){ if(p.kind==='knot'&&AP[p.id]){var g=el('g',{'class':'node st-'+p.status,'data-id':p.id});
    g.appendChild(el('rect',{x:X(p.id),y:TOP,width:BW,height:H,rx:10,fill:kc('knot')}));
    var t=el('text',{transform:'translate('+(X(p.id)+BW/2+5)+','+(TOP+H/2)+') rotate(-90)','text-anchor':'middle','font-size':15,'font-weight':700},p.id+'  '+p.title);g.appendChild(t);
    g.addEventListener('click',function(){pick(p.id);});gN.appendChild(g);nodes[p.id]=g;}});
  B.pages.forEach(function(p){ if(!AP[p.id]||AP[p.id].col===undefined)return; (p.choices||[]).forEach(function(c,i){ var t=P[c.to]; if(!t||!AP[c.to])return;
-   if(!showStubs&&(t.status!=='written'||p.status!=='written'))return;
+   if(!showStubs&&(!written(t.status)||!written(p.status)))return;
    var x1=X(p.id)+BW, x2=X(c.to)-2, y2=t.kind==='knot'?Y(p.id):Y(c.to), y1=p.kind==='knot'?y2:Y(p.id), m=(x1+x2)/2;
    var bad=t.kind==='end:early'||t.kind==='end:trap'; var e=el('path',{d:'M'+x1+' '+y1+' C'+m+' '+y1+','+m+' '+y2+','+x2+' '+y2,'class':'edge'+(bad?' bad':'')});
    e._from=p.id; e._to=c.to; gE.appendChild(e); edges.push(e);});});
  var vmax=0; Object.keys(AP).forEach(function(k){if(P[k]&&P[k].kind!=='start')vmax=Math.max(vmax,AP[k].visit||0);});
- B.pages.forEach(function(p){ if(p.kind==='knot'||!AP[p.id]||AP[p.id].col===undefined)return; if(!showStubs&&p.status!=='written')return;
-   var g=el('g',{'class':'node'+(p.status!=='written'?' stub':''),'data-id':p.id}), x=X(p.id), y=Y(p.id)-BH/2;
-   var r=el('rect',{x:x,y:y,width:BW,height:BH,rx:7,fill:kc(p.kind)});
+ var bys=document.getElementById('bystatus').checked;
+ B.pages.forEach(function(p){ if(p.kind==='knot'||!AP[p.id]||AP[p.id].col===undefined)return; if(!showStubs&&!written(p.status))return;
+   var g=el('g',{'class':'node st-'+p.status,'data-id':p.id}), x=X(p.id), y=Y(p.id)-BH/2;
+   var r=el('rect',{x:x,y:y,width:BW,height:BH,rx:7,fill:bys?'var(--s-'+p.status+')':kc(p.kind)});
    if(heat){var v=(AP[p.id].visit||0)/(vmax||1);r.setAttribute('fill','rgba(181,72,47,'+(0.08+0.85*Math.sqrt(v)).toFixed(3)+')');}
    g.appendChild(r); var words=(p.id+' '+p.title).split(' '), lines=[''], i;
    for(i=0;i<words.length;i++){ if((lines[lines.length-1]+' '+words[i]).length>20&&lines[lines.length-1])lines.push(words[i]); else lines[lines.length-1]=(lines[lines.length-1]+' '+words[i]).trim(); }
@@ -119,7 +128,7 @@ function mark(id){ Object.keys(nodes).forEach(function(k){nodes[k].classList.rem
  var near={}; near[id]=1; edges.forEach(function(e){var on=e._from==id||e._to==id; e.classList.toggle('hot',on); e.classList.toggle('dim',!on); if(on){near[e._from]=1;near[e._to]=1;}});
  Object.keys(nodes).forEach(function(k){ if(!near[k])nodes[k].classList.add('dim'); }); if(nodes[id])nodes[id].classList.add('sel'); }
 function pick(id){ sel=id; road=null; mark(id); var p=P[id], q=AP[id]||{}, side=document.getElementById('side'); side.textContent='';
- side.appendChild(h('h2',p.id+'. '+p.title)); side.appendChild(h('div',(KINDS[p.kind]||p.kind)+' · '+p.status+(q.period?' · era '+q.period+(ERA[q.period]?' ('+ERA[q.period]+')':''):'')+' · simulated readers who pass here: '+pct(q.visit||0),'meta'));
+ side.appendChild(h('h2',p.id+'. '+p.title)); side.appendChild(h('div',(KINDS[p.kind]||p.kind)+' · '+(ST[p.status]||p.status)+(q.period?' · era '+q.period+(ERA[q.period]?' ('+ERA[q.period]+')':''):'')+' · simulated readers who pass here: '+pct(q.visit||0),'meta'));
  if(p.plot)side.appendChild(h('p',p.plot,'plot'));
  var into=B.pages.filter(function(x){return (x.choices||[]).some(function(c){return c.to===id;});});
  if(into.length){var d=h('div','','meta');d.appendChild(document.createTextNode('Reached from: '));into.forEach(function(x,i){var b=h('b',x.id+' '+x.title);b.style.cursor='pointer';b.addEventListener('click',function(){pick(x.id);focus(x.id);});d.appendChild(b);if(i<into.length-1)d.appendChild(document.createTextNode(' · '));});side.appendChild(d);}
@@ -152,7 +161,7 @@ function focus(id){ var box=document.getElementById('treeBox'); if(!AP[id])retur
 document.getElementById('zin').onclick=function(){zoom=Math.min(2.5,zoom*1.25);draw();}; document.getElementById('zout').onclick=function(){zoom=Math.max(0.25,zoom/1.25);draw();};
 document.getElementById('roadGo').onclick=function(){showRoad(document.getElementById('roadIn').value);};
 document.getElementById('roadIn').addEventListener('keydown',function(e){if(e.key==='Enter')showRoad(this.value);});
-document.getElementById('heat').onchange=draw; document.getElementById('stubs').onchange=draw;
+document.getElementById('heat').onchange=draw; document.getElementById('stubs').onchange=draw; document.getElementById('bystatus').onchange=draw;
 document.getElementById('find').addEventListener('keydown',function(e){ if(e.key!=='Enter')return; var v=this.value.trim().toLowerCase(); if(!v)return;
  var hit=B.pages.find(function(p){return String(p.id)===v;})||B.pages.find(function(p){return p.title.toLowerCase().indexOf(v)>=0||(p.plot||'').toLowerCase().indexOf(v)>=0;}); if(hit){pick(hit.id);focus(hit.id);} });
 draw();
@@ -168,6 +177,7 @@ if(A.dist){ var ncp=(+A.dist['2'])+(+A.dist['3'])+(+A.dist['4']); var tc=T.choic
  hbars(card('Choices per page',ncp+' choice pages. Bar: the book; line: the target.'),[{label:'2 choices',v:A.dist['2']/ncp,t:tc['2']},{label:'3 choices',v:A.dist['3']/ncp,t:tc['3']},{label:'4 or more',v:A.dist['4']/ncp,t:tc['4']}],1,pct);
  var tk=T.kinds||{}, ks=Object.keys(tk); Object.keys(A.kinds||{}).forEach(function(k){if(ks.indexOf(k)<0)ks.push(k);});
  hbars(card('Endings by kind',ends.length+' endings (target '+(T.endings||[]).join(' to ')+').'),ks.map(function(k){return {label:k,v:A.kinds[k]||0,t:tk[k],fill:kc('end:'+k)};}),Math.max.apply(null,ks.map(function(k){return Math.max(A.kinds[k]||0,tk[k]||0);}))*1.15,function(v){return String(v);});
+ hbars(card('Pages by status','How far each page has come: blank, sketch, outline, draft, polished.'),(A.statuses||[]).map(function(s){return {label:s.name,v:s.count,fill:'var(--s-'+s.name+')'};}),Math.max.apply(null,(A.statuses||[{count:1}]).map(function(s){return s.count;}))*1.15||1,function(v){return String(v);});
  var lc=card('Road lengths','Every road a reader can walk ('+(A.roads_total||0).toLocaleString()+'), by choice pages from the start, coloured by the kind of ending. Dashed: a full life begins; the longest allowed.');
  var Ls=A.lengths||{}, maxd=Math.max(T.longest||25, A.longest||0)+1, tot=A.roads_total||1, peak=0, kinds=['life','small','trap','early'];
  Object.keys(Ls).forEach(function(d){var s=0;Object.keys(Ls[d]).forEach(function(k){s+=Ls[d][k];});peak=Math.max(peak,s/tot);});
@@ -186,6 +196,14 @@ var et=document.getElementById('endTable'), hr=h('tr');['Page','Ending','Kind','
  r.style.cursor='pointer';r.addEventListener('click',function(){document.querySelector('nav button[data-v=tree]').click(); if(e.typical){document.getElementById('roadIn').value=e.typical;showRoad(e.typical);} else {pick(e.id);focus(e.id);}});et.appendChild(r);});
 var eh=document.createElement('p'); eh.className='meta'; eh.textContent='Road codes: each era of the life is a letter, followed by the choices made in it (two digits: the choice\'s place on its page). A bare letter is an era slept through. Eras: '+(A.periods||[]).map(function(x){return x.letter+' '+x.name;}).join(' · ');
 et.parentNode.insertBefore(eh,et);
+// ---- flags ----
+var fb=document.getElementById('flagBox'), FL=A.flags||[];
+fb.appendChild(h('p','Creative flags: pages that need a writer\'s attention because the tree changed (made by cyoa.py insert, cull, retarget, status, and by sync). Mark one done with: cyoa.py done PLAN NUMBER.','meta'));
+if(!FL.length)fb.appendChild(h('p','No open flags.'));
+var ft=document.createElement('table'); var fhr=h('tr'); ['Page','Kind','Note','Since'].forEach(function(t){fhr.appendChild(h('th',t));}); ft.appendChild(fhr);
+FL.forEach(function(f){var r=h('tr');[String(f.page)+(P[f.page]?' '+P[f.page].title:''),f.kind,f.note,f.at].forEach(function(v){r.appendChild(h('td',v));});
+ r.style.cursor='pointer'; r.addEventListener('click',function(){document.querySelector('nav button[data-v=tree]').click(); if(P[f.page]){pick(f.page);focus(f.page);}}); ft.appendChild(r);});
+if(FL.length)fb.appendChild(ft);
 // ---- audit ----
 var ab=document.getElementById('auditBox');[['Failures',A.fail,'fail'],['Warnings',A.warn,''],['Summary',A.info,'']].forEach(function(s){ab.appendChild(h('h3',s[0]+' ('+s[1].length+')'));var u=h('ul','','audit');(s[1].length?s[1]:['None.']).forEach(function(t){u.appendChild(h('li',t,s[2]));});ab.appendChild(u);});
 })();
