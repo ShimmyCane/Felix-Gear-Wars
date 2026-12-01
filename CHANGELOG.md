@@ -4,6 +4,21 @@ Newest first. The version number is `F.version` in `js/data.js`; the balance num
 
 ## 0.18.2
 
+- **Book 4, The Newcomer, is written and published** (v001): a choose-your-own-adventure of fifty pages, every page a decision,
+  15,463 words. You arrive in the meadow knowing nothing and live a whole life through books 1 to 3: four acts, four knots, twelve endings
+  (eight lives, four early ends). What you choose adds to a hidden sheet (stats, skills, coins, things carried, trust, good and evil,
+  law and chaos), and the sheet opens or shuts the roads ahead; no dice. Told in the second person, present tense.
+  - **The Lore page reads it:** each page ends in choice buttons; a road you cannot take is greyed with what it needs; "Your sheet"
+    shows the numbers in words; an ending offers "go back to the last knot" or "start a new life". Kept on the device.
+  - **`tools/lore_cyoa.py`** walks every reader through the plan and the pages: no page unreachable, no choice untakeable, nobody
+    stranded at a knot with only an early end, the written pages match the plan. `lore.py test 4` runs it.
+  - **The page tree** replaces the lanes diagram (`planning/schematics/book-4-d.svg`): every page a box, every choice an arrow.
+  - **Narration ready to record:** a voice for every speaker (`tools/lore_voices.json`, book 4: returning voices kept), speaker fixes
+    in `lore/books/book-4-the-newcomer/speakers.json`, present-tense "says" understood by the narration tool, "Page N" read as the title.
+    Not recorded yet.
+  - The publishing, page-data, continuity and test tools all know book 4. Fixed on the Lore page: the chapter buttons now change when
+    you switch books.
+
 - **The `write` skill** (`.claude/skills/write/SKILL.md`). It covers writing for the lore with its narration and tests, from the lessons in `research/lessons_opus.md`: find the newest plan; outline first and show it; draft so the narrator gets it right; review; publish; add an epilogue if needed; narration (cast, speakers, a sample recording); test; follow every file that draws the story; finish.
 - **`tools/write_check.py`** (`python3 -I tools/lore.py test N --page`) tests a book end to end. It fails on:
   - continuity errors;

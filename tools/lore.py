@@ -8,6 +8,7 @@ planning/schematics/lore-workflow.svg).
   python3 -I tools/lore.py record 3 --model <dir> [chapters]   # 4. record what changed, then rebuild the Lore page
   python3 -I tools/lore.py status             # what still needs recording (chapters and story cards)
   python3 -I tools/lore.py test 3 [--page]    # test the book end to end: words, narration, the Lore page (tools/write_check.py)
+  Book 4 is a choose-your-own-adventure: one file per page; its plan is checked with tools/lore_cyoa.py (lore.py test 4 runs it).
 
 Where to edit:
   the story          lore/books/<book>/drafts/chapter-NN-draft-3.md   (never published/: publishing copies over it)

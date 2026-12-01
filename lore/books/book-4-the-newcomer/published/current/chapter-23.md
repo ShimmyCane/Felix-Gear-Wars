@@ -1,0 +1,26 @@
+# Page 23: The Iron Wall
+
+You are the oldest in Tobin's squad by a long way. Nobody says so. They don't need to.
+
+The road on the far side of the gate is the strangest place you have ever been: three roads, really, side by side, the left one through a marsh, the middle one straight, the right one over hills. Tobin reads the ground like a book. His squad is good: Hal Brennick the flanker, with a bad knee he never talks about; Ada Odell the archer, who keeps a tally in a bent notebook; Dunya Sable with her great shield; Osric Fenn the builder, who jokes all the time; Sefa Marrow the healer; Pell, the youngest, with a whistle on a string.
+
+And you. The one who remembers the meadow.
+
+Then you come to the Iron Wall.
+
+It stretches across all three roads at once, from the marsh to the hills, a wall of grey soldiers in grey iron, shoulder to shoulder. In the middle stands the Iron Captain, taller than anyone, in a helmet like an upside-down bucket.
+
+"Advance," she shouts, and her soldiers step forward. "Advance. Advance."
+
+Tobin looks at it for a long time. "It's long," he says at last. "It's very long. And the end of it, out on the hill, is thin."
+
+Then night comes, and in the dark beyond the Iron Wall, you see torches. A ring of shields, gold and polished, catching the light. Gate Captain Teodor, come up from the Rust Gate himself to watch, with his shield ring around him.
+
+The squad is lying in the grass, waiting for dawn. Tobin is drawing in the dirt with a stick: the long wall, its thin end, everyone striking it together.
+
+But Teodor is right there. If somebody broke his ring in the dark, before dawn, the whole Horde might lose heart. Somebody old enough to know what they are doing. Somebody who has held a wall before.
+
+## Choices
+
+- [31] Strike the wall's far end with everyone {defence+1, law+1, works+1}
+- [47] Charge Teodor's shield ring alone in the dark

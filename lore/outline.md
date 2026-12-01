@@ -37,10 +37,11 @@ the Ash Road, **Dunya** on the Reed Road, **Wend** on the Hill Road. They win th
 and go: allies, mercenaries and green trainees join; others are hurt, settle, or go their own way. It ends at the Stone Gate, where the
 King asks for a truce. Tobin learns that a leader is not the one who is everywhere, but the one whose people can act without him.
 
-### Book 4: the newcomer (planned, not written)
+### Book 4: The Newcomer (written: a choose-your-own-adventure of fifty pages)
 One new person arrives on the morning the Heart first ticks, knowing nothing, and the reader chooses who they become: a choose-your-own-
 adventure across Campaigns One to Four, about learning how the world of books 1 to 3 works, and about being careful with what you have.
-Planned in `research/campaign4-book.md` and `research/book4-discussion.md`. Book 1's epilogue meets the newcomer; book 3's hands over.
+Written as fifty pages, every page a decision, with a hidden sheet that opens and shuts the roads, and twelve endings (`lore/books/book-4-the-newcomer/`,
+plan in `outline-drafts/outline-d-one-life-many-trades.md`, diagram `planning/schematics/book-4-d.svg`). Book 1's epilogue meets the newcomer; book 3's hands over.
 
 ## The four books in one line each
 - **Book 1, a child meets the world:** Ivo wakes the Heart and wins the first captains with kindness.

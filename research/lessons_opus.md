@@ -97,6 +97,19 @@ narration setup (a voice per character, sound cues, music on the Lore page). Sho
 34. **Leave a door for the next book's reader.** Book 4's newcomer is met in book 1's epilogue with no name and only "they", so the
     reader can step into the part.
 
+## A choose-your-own-adventure (book 4)
+
+35. **Draw what the reader can do, not what the writer planned.** Lanes of "paths" looked as if a reader could jump from soldier to
+    wizard. A page tree (every page a box, every choice an arrow) shows the real rule: you move a step or two from where you are.
+36. **Walk every reader through the plan before writing.** A checker that explores every reachable sheet found old soldiers who reached
+    the last knot with only an early ending open. Two small number changes fixed it; finding it in written pages would have cost a rewrite.
+37. **A page with many ways in must be true for each.** "You come home to the Keep" is wrong for a reader who marched a rusted army on
+    the Stone Gate. Read each shared page as each road arriving.
+38. **Copy the choices from the plan; never type them twice.** The page bodies are written by hand; the choice lines come from the plan
+    by script, so the book and its checker cannot drift apart.
+39. **Unnamed speakers can't be voiced.** "The woman with the scar" said four lines; the narration tool cannot find her. Name speaking
+    parts (Sergeant Thorne), or fix each line in speakers.json; and give two speakers' identical first words different openings.
+
 ## Tools made from these lessons
 
 - **The `write` skill** (`.claude/skills/write/SKILL.md`): every lesson above as steps, from finding the newest plan to recording.
@@ -104,6 +117,8 @@ narration setup (a voice per character, sound cues, music on the Lore page). Sho
   data against what is published, timing files against the text, lengths, repeated formulas, the game table, the epilogue, and a headless
   load of every chapter at phone width. It was proved on planted faults (a missing speaker, stale page data, a broken page).
 
+- `tools/lore_cyoa.py`: walks every reader through a choose-your-own-adventure plan (and the written pages): unreachable pages,
+  choices nobody can take, readers stranded at a knot, pages that differ from the plan.
 - `tools/lore_check.py`: pronouns on cards and plan lines, retired names, unpublished drafts, stale speaker fixes; warnings for
   repeated phrases, night/day mix-ups and guessed speakers. Run it before publishing or recording.
 - `tools/audio_status.py`: which chapters and cards need recording again, and the commands to do it. No model needed.

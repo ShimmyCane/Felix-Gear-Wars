@@ -13,6 +13,8 @@ FAIL (fix before you call the book done):
   - a recording's timing file that no longer fits its chapter (the page would highlight the wrong paragraph): record it again
   - with --page: a chapter that does not load, shows the wrong number of paragraphs, or raises a page error
 WARN (read, then decide):
+  - book 4 (a choose-your-own-adventure): its pages must match the plan (tools/lore_cyoa.py), and with --page each page shows
+    its choice buttons
   - lines whose speaker is a guess; a chapter outside the book's length range; a phrase used too often ("nobody has ever");
     a chapter 1 to 10 with no row in the arc's game table; the book has no epilogue; chapters still to record
 """
@@ -25,7 +27,7 @@ import make_lore_voice as M  # noqa: E402
 import voice_lib as V  # noqa: E402
 
 # Words per chapter, by book (the books' arc.md files): young read-aloud, middle readers, oldest readers. Epilogues are looser.
-LENGTH = {1: (450, 1300), 2: (700, 1400), 3: (900, 2000)}
+LENGTH = {1: (450, 1300), 2: (700, 1400), 3: (900, 2000), 4: (220, 500)}   # book 4: one page of a choose-your-own-adventure
 EPILOGUE_MAX = 1600
 FORMULA_BOOK = 4                       # this many uses across one book is a formula
 FORMULA = [r'nobody has ever', r'nobody ever', r'no one has ever', r'for the first time in years']
@@ -99,9 +101,16 @@ def check_book(book, res, data, cast_all):
     arc = open(arc_path, encoding='utf-8').read() if os.path.exists(arc_path) else ''
     rows = {int(m.group(1)) for m in re.finditer(r'^\| (\d+) \|', arc, re.M)}
     missing = [n for n in chapters if n <= 10 and n not in rows]
-    if missing and rows:
+    if missing and rows and book != 4:      # book 4's game link is by act (arc.md), not by page
         say('warn', 'chapters %s have no row in the arc\'s game table (each chapter should echo its game chapter)' % missing)
-    if not any(re.match(r'#\s*Epilogue', t) for t in texts.values()):
+    if book == 4:                      # a choose-your-own-adventure: the pages must match the plan, and every reader must reach an ending
+        r = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'lore_cyoa.py'), 'pages'], capture_output=True, text=True)
+        for line in r.stdout.splitlines():
+            if line.startswith('FAIL'):
+                say('fail', 'choices: ' + line[5:])
+            elif line.startswith('warn'):
+                say('warn', 'choices: ' + line[5:])
+    elif not any(re.match(r'#\s*Epilogue', t) for t in texts.values()):
         say('warn', 'no epilogue: if the game campaign does things the book never shows, add one (the write skill, step 6)')
     st = [M.chapter_status(book, n, cast_all) for n in chapters]
     todo = sum(1 for s in st if s != 'ok')
@@ -117,12 +126,13 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 390, height: 844 } }); const out = [];
   let errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   await p.goto('file://' + root + '/lore.html');
-  await p.evaluate(() => { const r = []; for (const bk of [1, 2, 3, 4]) for (let c = 1; c <= 12; c++) r.push(bk + '-' + c); localStorage.setItem('fgw.lore.read', JSON.stringify(r)); });
+  await p.evaluate(() => { const r = []; for (const bk of [1, 2, 3, 4, 5]) for (let c = 1; c <= 60; c++) r.push(bk + '-' + c); localStorage.setItem('fgw.lore.read', JSON.stringify(r)); });
   for (const n of chapters) {
     errs = [];
     await p.goto('file://' + root + '/lore.html#' + book + '-' + n); await p.reload(); await p.waitForTimeout(150);
-    const r = await p.evaluate(() => ({ title: document.getElementById('loreTitle').textContent, paras: document.querySelectorAll('#loreCard p').length, wide: document.documentElement.scrollWidth }));
-    out.push({ n, title: r.title, paras: r.paras, wide: r.wide, errs });
+    const r = await p.evaluate(() => ({ title: document.getElementById('loreTitle').textContent, paras: document.querySelectorAll('#loreCard p').length, wide: document.documentElement.scrollWidth,
+      choices: document.getElementById('loreChoices').hidden ? null : document.querySelectorAll('#loreChoices button').length }));
+    out.push({ n, title: r.title, paras: r.paras, wide: r.wide, choices: r.choices, errs });
   }
   console.log(JSON.stringify(out)); await b.close();
 })();
@@ -138,11 +148,15 @@ def check_page(book, res, data):
     if r.returncode != 0:
         res['fail'].append('book %d: the headless page check could not run: %s' % (book, (r.stderr or r.stdout).strip()[-200:])); return
     want = {c['n']: len(c['paragraphs']) for c in pb['chapters']}
+    buttons = {c['n']: len(c['choices']) or 2 for c in pb['chapters']} if pb.get('cyoa') else {}   # an ending: go back, start again
     for row in json.loads(r.stdout.strip().split('\n')[-1]):
         if row['errs']:
             res['fail'].append('book %d chapter %d: page errors %s' % (book, row['n'], row['errs'][:2]))
         if row['paras'] != want.get(row['n']):
             res['fail'].append('book %d chapter %d: the page shows %d paragraphs, expected %d' % (book, row['n'], row['paras'], want.get(row['n'])))
+        ok_buttons = (1, 2) if buttons.get(row['n']) == 2 else (buttons.get(row['n']),)      # an ending: "go back" shows once a knot is passed
+        if buttons and row['choices'] not in ok_buttons:
+            res['fail'].append('book %d page %d: the page shows %s choice buttons, expected %d' % (book, row['n'], row['choices'], buttons[row['n']]))
         if row['wide'] > 390:
             res['fail'].append('book %d chapter %d: the page scrolls sideways at phone width (%dpx)' % (book, row['n'], row['wide']))
     res['info'].append('book %d: page loaded for %d chapters at phone width' % (book, len(chapters)))
