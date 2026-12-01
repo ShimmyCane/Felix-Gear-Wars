@@ -162,15 +162,19 @@
   // while paused, scrolling moves the narration to the earliest visible paragraph, and play resumes there.
   // While playing, scrolling changes nothing.
   var pendingFrac = null, scrollQueued = false;
-  function earliestVisible() {
-    var ps = card.children;
-    for (var i = 0; i < ps.length; i++) { if (ps[i].getBoundingClientRect().bottom > 0) return i; }
-    return ps.length - 1;
+  // the paragraph whose top edge is nearest the top of the screen: a whole paragraph, not one cut in half
+  function topParagraph() {
+    var ps = card.children, best = -1, bestDist = Infinity;
+    for (var i = 0; i < ps.length; i++) {
+      var d = Math.abs(ps[i].getBoundingClientRect().top);
+      if (d < bestDist) { bestDist = d; best = i; }
+    }
+    return best;
   }
   function followScroll() {
     scrollQueued = false;
     if (!audio.paused || !weights.length || !audio.getAttribute('src')) return;
-    var i = earliestVisible(); if (i < 0) return;
+    var i = topParagraph(); if (i < 0) return;
     pendingFrac = weights[i].from; pendingSec = timing ? timing.paras[i][0] : null;
     if (audio.duration && isFinite(audio.duration)) audio.currentTime = pendingSec !== null ? pendingSec : pendingFrac * audio.duration;
   }
