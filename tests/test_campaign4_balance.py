@@ -161,9 +161,10 @@ class Campaign4Rules(unittest.TestCase):
             self.assertIn(t, r)
         self.assertIn("townhall", r)
 
-    def test_every_level_is_ten_minutes_par(self):
-        r = node_eval("return D.LEVELS.map(function(l){return l.par;});")
-        self.assertEqual(set(r), {600})
+    def test_each_level_has_its_own_par(self):
+        r = node_eval("return D.LEVELS.map(function(l){return [l.id, l.par];});")
+        self.assertTrue(all(p > 0 for _, p in r))
+        self.assertGreater(len(set(p for _, p in r)), 1, "par is per level, not one value for all")
 
     def test_no_building_is_larger_than_two_by_two(self):
         r = node_eval("return Object.keys(D.BUILD).map(function(k){return [k, D.BUILD[k].size || 1];});")
