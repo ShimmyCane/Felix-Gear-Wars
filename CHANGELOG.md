@@ -2,6 +2,11 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.19.4
+
+- **Books: draft-mode notes reach the family database** when you are signed in (they were kept on the device only).
+- **Hook for notes:** a prompt hook reminds Claude to read the notes table by story, progression history, time, hearts and other comments (`.claude/hooks/notes_reminder.py`).
+
 ## 0.19.3
 
 - **Books: the Settings button is a round gear**, centred in its circle, in the bottom right corner (as on the game's gear).

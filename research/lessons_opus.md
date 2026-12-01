@@ -148,3 +148,9 @@ narration setup (a voice per character, sound cues, music on the Lore page). Sho
     with a bounded loop on `pgrep`. A bare `sleep` over the limit is blocked, and a killed wait does not stop the recorder.
 16. **Merge main before any recording.** The narration tool and the page tree both moved on main, so a recording made on an old
     branch would have used the wrong tool and text.
+
+## Reading the notes from the Books pages (draft mode, 2 Dec 2026)
+- **Draft notes are database notes.** The page ratings and draft notes (the stars and "No rating" lines) live in the same notes store as the game's notes and go to the family table `fgw_notes` when signed in. Lesson: a note saved on a page only reaches the table if its save path calls the family push. The Books page's draft save did not, so notes written after signing in stayed on the device until the next sign-in. Fixed in 0.19.4: draft saves push when signed in.
+- **Read every note against these categories:** story, progression history (how the reader got to this page and what they had chosen), time (when in the play or reading it happened), hearts (the heart and the lives or stakes at that point), and any other comment. Give each one its own line in the review so none is dropped.
+- **Check the table, not the device, before saying "nothing new".** A device can hold notes the table does not have yet. Ask the reader to sign in on that device, then read the table again.
+- **Book 4 comments carry the page id** (`item` like `4-1`) and the version (`lore book 4 v7`). Filter on those, and also on the label, so a page with an old id still shows.

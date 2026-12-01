@@ -611,6 +611,8 @@
       where: { page: 'lore.html', item: here.item, label: here.label }, version: here.version };
     var list = allNotes(); list.push(note); memNotes = list;
     var kept = writeJSON(NOTES_KEY, list);
+    // signed in: send it to the family database too, as the game's notes do
+    if (window.Family && Family.signedIn()) Family.pushNotes([note]).catch(function (e) { if (window.GW && GW.err) GW.err('Draft note not sent to the family database', e); });
     draftNote.value = ''; draftStatus.textContent = kept ? 'Saved \u2713' : 'Saved for this visit (this browser is not keeping data)';
     drawDraftList();
   });
