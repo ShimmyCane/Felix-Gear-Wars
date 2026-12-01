@@ -34,7 +34,7 @@
     farm:       { name: 'Farm',           size: 2, role: 'farmer', cost: { wood: 6, stone: 2 }, farm: true, makes: 'grain', buffer: 4, plots: 4, note: 'Four plots of wheat. A farmer plants them, one plant for every two plots, and brings the harvest in.' },
     pasture:    { name: 'Pasture',        size: 2, role: 'cowherd', cost: { wood: 4, stone: 1 }, every: 8, uses: { feed: 1 }, makes: 'milk', note: 'Cows eat feed and give milk, one for one. A cowherd tends them.' },
     cheesemaker: { name: 'Cheese maker', size: 2, role: 'cheesemaker', cost: { wood: 3, stone: 2 }, every: 6, uses: { milk: 2 }, makes: 'cheese', note: 'Two milk make a cheese.' },
-    hunting:    { name: 'Hunting lodge', size: 2, role: 'hunter', cost: { wood: 3, stone: 1 }, every: 9, makes: 'meat', home: true, quality: 0, adults: 2, kids: 2, note: 'A hunter brings in game from the woods. A family lives upstairs.' },
+    hunting:    { name: 'Hunting lodge', size: 2, role: 'hunter', cost: { wood: 3, stone: 1 }, every: 9, makes: 'meat', home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'A hunter brings in game from the woods. A family lives upstairs.' },
     store:      { name: 'Store',          size: 2, cost: { wood: 3 }, store: true, note: 'A second stockpile. Carriers bring the stock here.' },
     barn:       { name: 'Barn',           size: 2, role: 'farmer', cost: { wood: 4 }, every: 4, uses: { grain: 1 }, makes: 'feed', multiplier: 1.5, note: 'One grain makes one and a half feed for the animals: the barn is the efficient way to feed them.' },
     mill:       { name: 'Mill',           size: 2, role: 'miller', cost: { wood: 2, stone: 3 }, every: 3, uses: { grain: 2 }, makes: 'flour', note: 'Two grain make one flour.' },
@@ -42,7 +42,7 @@
     brewery:    { name: 'Brewery',        size: 2, role: 'brewer', cost: { wood: 3, stone: 2 }, every: 5, uses: { grain: 2 }, makes: 'beer', note: 'Two grain make a jug of beer.' },
     sawmill:    { name: 'Sawmill',        size: 2, role: 'sawyer', cost: { wood: 3, stone: 2 }, every: 4, uses: { wood: 2 }, makes: 'planks', note: 'Two logs make a plank.' },
     smithy:     { name: 'Smithy',         size: 2, role: 'ironsmith', cost: { wood: 3, stone: 3 }, every: 6, uses: { iron: 1, wood: 1 }, makes: 'tools', note: 'Iron and wood make a tool. Workers need tools.' },
-    fishery:    { name: 'Fishery',        size: 2, role: 'fisher', cost: { wood: 3, stone: 1 }, every: 6, makes: 'meat', home: true, quality: 0, adults: 2, kids: 2, note: 'Fish and game for the table. A family lives in the loft.' },
+    fishery:    { name: 'Fishery',        size: 2, role: 'fisher', cost: { wood: 3, stone: 1 }, every: 6, makes: 'meat', home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'Fish and game for the table. A family lives in the loft.' },
     tailor:     { name: 'Tailor',         size: 2, role: 'tailor', cost: { wood: 4, stone: 2 }, every: 8, uses: { grain: 1 }, makes: 'cloth', note: 'Cloth for the valley. Two trades make a specialist.' },
     apothecary: { name: 'Apothecary',     size: 2, role: 'apothecary', cost: { wood: 4, stone: 3 }, every: 12, uses: { herbs: 1 }, makes: 'remedy', note: 'Herbs make a remedy. Two trades make a specialist.' },
     // Resources and trades: the book's specialisms (smithing, healing, banking, teaching) and the food they need.
@@ -67,7 +67,7 @@
   // The valley's own work, which needs no building. Walking takes time (walk seconds a cell).
   // Upgrades: a production building has three stages. Stage 2 (a second worker) costs the base build and
   // coins; stage 3 (an output bonus) costs 1.5 times the base build.
-  var UPGRADE = { coins2: 10, coins3: 20, mult2: 1, mult3: 1.5, speed2: 1.6, output3: 1.25 };
+  var UPGRADE = { coins2: 10, coins3: 20, mult2: 1, mult3: 1.5, speed2: 1.5, speed3: 2, fromLevel: 3, hp: 60 };   // stage 2: 50% faster; stage 3: a second worker, 100% more (300% in all); upgrades open from the fourth level (index 3); hit points per cell
 
   var WORK = {
     year: 30,                      // seconds for a year of age (a child takes 8 minutes to grow up)

@@ -42,3 +42,11 @@ The order the valley's first builds should follow: huts first, then farms, then 
 
 - Whether the upgrade should be a site that is hauled and built, rather than instant.
 - The bot does not upgrade yet. A later round can teach it when to.
+
+## Round 2 decisions (built)
+
+- **Stages:** stage 2 is 50% faster. Stage 3 adds a second worker slot, and two workers together double the speed again: 300% faster than stage 1 with two workers. The stage-3 output bonus is dropped.
+- **Upgrades are construction sites.** Workers haul the materials and the coins to the building, then build the new stage. The building keeps working while it is upgraded. Upgrades open from the fourth level (2-1), read from "level four or five".
+- **Hit points:** every building has hit points (60 per cell). `damage(S, building, amount)` takes them off, and a building at zero **falls to rubble** (`ruin`). Nothing calls `damage` yet; tacos will.
+- **Rubble:** workers clear it for 25% of the building's original cost, then the cells can be built on again.
+- **Lodges:** the hunting lodge and the fishery start with one young worker. A partner arrives later, through immigration (a family from the road more often joins a home with one adult). Children follow in the background. Ages are never shown.

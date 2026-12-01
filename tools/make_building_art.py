@@ -318,7 +318,17 @@ def tree_bush(g):
     g.box(4, 7, 4, 5, 8, 5, 'berry')
 
 
+def rubble(g):
+    # a heap of stones and broken planks over a two by two cell footprint (the one-cell rubble is the same heap, smaller)
+    g.box(1, 2, 0, 9, 9, 2, 'stone')
+    g.box(10, 5, 0, 19, 17, 3, 'stone')
+    g.box(3, 12, 0, 8, 18, 2, 'trunk')
+    g.box(12, 2, 2, 17, 6, 4, 'planks')
+    g.box(14, 11, 0, 18, 15, 3, 'darkRoof')
+
+
 NATURE = [
+    ('rubble', 'Rubble', rubble),
     ('tree-round', 'Round tree', tree_round), ('tree-pine', 'Pine', tree_pine),
     ('tree-birch', 'Birch', tree_birch), ('tree-bush', 'Berry bush', tree_bush),
 ]

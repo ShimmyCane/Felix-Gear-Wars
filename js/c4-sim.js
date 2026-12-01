@@ -242,7 +242,7 @@
     if (kind === 'building' && (def(ref.type).quality || 0) > homeQ(v)) return 'needs a better home';
     if (ref.worker) {
       // a stage 2 building has room for a second worker
-      if (kind === 'building' && (ref.stage || 1) >= 2 && !ref.worker2 && ref.worker !== v.id) {
+      if (kind === 'building' && (ref.stage || 1) >= 3 && !ref.worker2 && ref.worker !== v.id) {
         releaseJob(v); cancelTask(S, v);
         ref.worker2 = v.id; v.job = { kind: kind, ref: ref };
         return 'ok';
@@ -258,18 +258,49 @@
   function upgrade(S, b) {
     var d = def(b.type);
     if (!(d.every || d.farm)) return 'that does not upgrade';
+    if (D.LEVELS.indexOf(S.level) < D.UPGRADE.fromLevel) return 'upgrades open later in the campaign';
     var stage = b.stage || 1;
     if (stage >= 3) return 'already at the top stage';
+    if (b.upgrading) return 'already being upgraded';
     var mult = stage === 1 ? D.UPGRADE.mult2 : D.UPGRADE.mult3;
-    var coins = stage === 1 ? D.UPGRADE.coins2 : D.UPGRADE.coins3;
-    var need = {};
-    for (var k in d.cost) need[k] = Math.ceil(d.cost[k] * mult);
-    need.coins = coins;
-    for (var item in need) if (available(S, item) < need[item]) return 'needs ' + need[item] + ' ' + item;
-    for (var item2 in need) S.stock[item2] -= need[item2];
-    b.stage = stage + 1;
-    S.log.push({ t: S.t, text: d.name + ' reached stage ' + b.stage });
+    var cost = {};
+    for (var k in d.cost) cost[k] = Math.ceil(d.cost[k] * mult);
+    cost.coins = stage === 1 ? D.UPGRADE.coins2 : D.UPGRADE.coins3;
+    var site = { type: b.type, cx: b.cx, cy: b.cy, size: b.size, cost: cost, got: zero(), claimed: zero(),
+      labour: 0, need: W.labourBase + 2 * b.size * b.size, crew: 0, upgrade: b };
+    b.upgrading = site;
+    S.sites.push(site);   // workers haul the materials to the building and build the new stage; no new cells are used
+    S.log.push({ t: S.t, text: def(b.type).name + ' is being upgraded' });
     return 'ok';
+  }
+  // Stage speed: stage 2 is 50% faster; a second worker at stage 3 doubles it (300% faster than stage 1 with two workers).
+  function stageSpeed(b) {
+    var st = b.stage || 1;
+    return (st >= 2 ? D.UPGRADE.speed2 : 1) * (b.worker2 && st >= 3 ? D.UPGRADE.speed3 : 1);
+  }
+  // Damage: a building loses hit points; at zero it falls to rubble. (Nothing calls this yet: tacos will.)
+  function damage(S, b, amount) {
+    b.hp = (b.hp === undefined ? D.UPGRADE.hp * b.size * b.size : b.hp) - amount;
+    if (b.hp <= 0) ruin(S, b);
+  }
+  // A ruined building becomes rubble. Workers clear it for 25% of the build's resources, then the cells are free again.
+  function ruin(S, b) {
+    var d = def(b.type);
+    if (b.upgrading) S.sites.splice(S.sites.indexOf(b.upgrading), 1);
+    S.villagers.forEach(function (v) {
+      if (v.job && v.job.ref === b) releaseJob(v);
+      if (v.task && v.task.ref === b) cancelTask(S, v);
+      if (v.home === b) v.home = null;
+    });
+    S.buildings.splice(S.buildings.indexOf(b), 1);
+    S.stores = S.stores.filter(function (st) { return st.ref !== b; });
+    var cost25 = {};
+    for (var k in d.cost) cost25[k] = Math.ceil(d.cost[k] * 0.25);
+    var rubble = { type: 'rubble', cx: b.cx, cy: b.cy, size: b.size, cost: cost25, got: zero(), claimed: zero(),
+      labour: 0, need: W.labourBase + 2 * b.size * b.size, crew: 0, rubble: true };
+    for (var x = b.cx; x < b.cx + b.size; x++) for (var y = b.cy; y < b.cy + b.size; y++) S.occ[key(x, y)] = { kind: 'site', ref: rubble };
+    S.sites.push(rubble);
+    S.log.push({ t: S.t, text: d.name + ' fell to rubble' });
   }
   function unassignedCount(S) { return S.villagers.filter(function (v) { return !v.job && isAdult(v); }).length; }
   function targetAt(S, x, y) {
@@ -522,11 +553,23 @@
   }
 
   // ---- buildings, farms and production ----
+  function UPGRADE_HP(size) { return D.UPGRADE.hp * size * size; }
   function finish(S, s) {
     S.sites.splice(S.sites.indexOf(s), 1);
     S.villagers.forEach(function (v) { if (v.task && v.task.ref === s) cancelTask(S, v); });
+    if (s.upgrade) {                     // the new stage is built
+      s.upgrade.stage = (s.upgrade.stage || 1) + 1;
+      s.upgrade.upgrading = null;
+      S.log.push({ t: S.t, text: def(s.type).name + ' reached stage ' + s.upgrade.stage });
+      return;
+    }
+    if (s.rubble) {                      // the rubble is cleared: the cells can be built on again
+      for (var rx = s.cx; rx < s.cx + s.size; rx++) for (var ry = s.cy; ry < s.cy + s.size; ry++) delete S.occ[key(rx, ry)];
+      S.log.push({ t: S.t, text: 'the rubble is cleared' });
+      return;
+    }
     var d = def(s.type);
-    var b = { type: s.type, cx: s.cx, cy: s.cy, size: s.size, t: 0, worker: null, buffer: 0, cap: d.buffer || W.buffer,
+    var b = { type: s.type, cx: s.cx, cy: s.cy, size: s.size, t: 0, worker: null, buffer: 0, cap: d.buffer || W.buffer, stage: 1, hp: UPGRADE_HP(s.size),
       inbox: {}, haulers: 0, runners: 0, meals: 0, act: 0, crop: 'grain' };
     if (d.farm) {
       b.plots = [];
@@ -540,7 +583,7 @@
     if (d.store) S.stores.push({ x: s.cx, y: s.cy, ref: b });
     if (d.home) {
       addPerson(S, { age: 22 + Math.floor(S.rng() * 12), sex: 'f', home: b });
-      addPerson(S, { age: 22 + Math.floor(S.rng() * 12), sex: 'm', home: b });
+      if (!d.single) addPerson(S, { age: 22 + Math.floor(S.rng() * 12), sex: 'm', home: b });   // a lodge starts with one young worker
     }
     S.log.push({ t: S.t, text: 'built ' + d.name });
   }
@@ -587,15 +630,15 @@
   }
   function produce(S, b, dt) {
     var d = def(b.type);
-    if (d.farm) return farmStep(S, b, dt, b.worker ? speedOfId(S, b.worker) : 1, b.worker ? effOf(S, b.worker, b.type) : 1);
+    if (d.farm) return farmStep(S, b, dt, (b.worker ? speedOfId(S, b.worker) : 1) * stageSpeed(b), b.worker ? effOf(S, b.worker, b.type) : 1);
     if (!d.every || !b.worker) return;
     if (d.uses) for (var item in d.uses) if ((b.inbox[item] || 0) < d.uses[item]) return;   // waiting for input
     if (b.buffer >= b.cap) { b.t = d.every; return; }
-    b.t += dt * speedOfId(S, b.worker) * (b.worker2 ? D.UPGRADE.speed2 : 1);
+    b.t += dt * speedOfId(S, b.worker) * stageSpeed(b);
     if (b.t < d.every) return;
     b.t = 0;
     if (d.uses) for (var u in d.uses) b.inbox[u] -= d.uses[u];
-    yieldOut(S, b, d.makes, effOf(S, b.worker, b.type) * (d.multiplier || 1) * ((b.stage || 1) >= 3 ? D.UPGRADE.output3 : 1));   // a barn's multiplier: more feed from the same grain
+    yieldOut(S, b, d.makes, effOf(S, b.worker, b.type) * (d.multiplier || 1));   // a barn's multiplier: more feed from the same grain
   }
 
   // ---- trees and rocks (a worker on a job cuts or quarries them) ----
@@ -696,7 +739,8 @@
     if (S.rng() >= W.immigrantChance) return;
     var homes = S.buildings.filter(function (b) { return roomIn(S, b); });
     if (!homes.length) return;
-    var h = homes[Math.floor(S.rng() * homes.length)];
+    var single = homes.filter(function (b) { return adultsIn(S, b) === 1; });
+    var h = single.length && S.rng() < 0.7 ? single[Math.floor(S.rng() * single.length)] : homes[Math.floor(S.rng() * homes.length)];
     addPerson(S, { age: 20 + Math.floor(S.rng() * 15), home: h });
     S.log.push({ t: S.t, text: 'a family from the road moved in' });
   }
@@ -779,7 +823,7 @@
     goalProgress: goalProgress, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
     freeArea: freeArea, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
-    upgrade: upgrade, effOf: effOf, crossBonus: crossBonus, deathChance: deathChance, setCrop: setCrop, yieldOut: yieldOut, tierOf: tierOf, brings: brings };
+    upgrade: upgrade, damage: damage, ruin: ruin, effOf: effOf, crossBonus: crossBonus, deathChance: deathChance, setCrop: setCrop, yieldOut: yieldOut, tierOf: tierOf, brings: brings };
   root.C4SIM = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

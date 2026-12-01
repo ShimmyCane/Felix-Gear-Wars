@@ -178,8 +178,8 @@ class Campaign4Rules(unittest.TestCase):
 
     def test_valley_starts_with_the_level_villagers(self):
         r = node_eval("return {l11:SIM.census(SIM.create('1-1')).people, l33:SIM.census(SIM.create('3-3')).people};")
-        self.assertEqual(r["l11"], 6, "two wanderers, and a family in the hunting lodge and one in the fishery")
-        self.assertEqual(r["l33"], 9, "five wanderers, and a family in each of the fishery and the hunting lodge")
+        self.assertEqual(r["l11"], 4, "two wanderers, and one young worker in each of the hunting lodge and the fishery")
+        self.assertEqual(r["l33"], 7, "five wanderers, and one young worker in each of the fishery and the hunting lodge")
 
 
 if __name__ == "__main__":
