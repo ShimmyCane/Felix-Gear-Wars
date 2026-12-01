@@ -83,8 +83,8 @@
     nightLength: 15, nightSpeed: 4, // the last 15 seconds of each day: people sleep at home and the world runs four times faster
     laborShare: 0.25,              // no more than a quarter of the adults carry and build at once (the rest work their trades)
     postAfter: 120,               // a vacancy open this long goes on the job board (seconds)
-    childWork: 12,                 // children can take tier 1 jobs from this age, at 25% speed, growing to 100% by 18
-    childStart: 0.25, childFull: 18,
+    childWork: 6,                  // children can work from this age, at 25% speed, growing to 100% by 12 (they go to school until then)
+    childStart: 0.25, childFull: 12,
     adultAge: 16,                  // children grow up at this age and may move out
     hungry: 180,                   // seconds without a meal before a person is hungry (people eat every three minutes)
     treePhases: 3, treeWood: 4, treeEvery: 6,

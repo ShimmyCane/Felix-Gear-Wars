@@ -206,14 +206,17 @@
     return clamp(1 + (happiness(S, v) - 50) / 200, 0.8, 1.2) * workRate(v);
   }
   function speedOfId(S, id) { var v = villagerOf(S, id); return v ? speedOf(S, v) : 1; }
-  // The trading post, every twenty seconds: buy one of what is short (3 coins), and sell one of what is in surplus (2 coins).
+  // The market, every twenty seconds: buy one of what is short (3 coins); and sell one unit of the biggest stock above
+  // the base stockpile (25) for 2 coins, until the gold reaches ten times the base stockpile.
   var BUY_IN = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'iron', 'ore', 'herbs', 'honey'];
-  var SELL_OFF = ['cheese', 'beer', 'cloth', 'tools', 'brass', 'oil'];
+  var BASE_STOCK = 25, GOLD_CAP = 10 * BASE_STOCK;
   function trade(S) {
     var short = BUY_IN.filter(function (i) { return S.stock[i] < 2; })[0];
-    if (short && S.stock.coins >= 3) { S.stock.coins -= 3; S.stock[short] += 1; S.log.push({ t: S.t, text: 'the trading post bought ' + short }); }
-    var big = SELL_OFF.filter(function (i) { return S.stock[i] > 40; })[0];
-    if (big) { S.stock[big] -= 1; S.stock.coins += 2; S.log.push({ t: S.t, text: 'the trading post sold ' + big }); }
+    if (short && S.stock.coins >= 3) { S.stock.coins -= 3; S.stock[short] += 1; S.log.push({ t: S.t, text: 'the market bought ' + short }); }
+    if (S.stock.coins >= GOLD_CAP) return;
+    var big = null;
+    RES.forEach(function (i) { if (i !== 'coins' && S.stock[i] > BASE_STOCK && (!big || S.stock[i] > S.stock[big])) big = i; });
+    if (big) { S.stock[big] -= 1; S.stock.coins = Math.min(GOLD_CAP, S.stock.coins + 2); S.log.push({ t: S.t, text: 'the market sold ' + big }); }
   }
   // Efficiency: 1 for a new hand, rising with time on a job to 1 + expertBonus for an expert.
   function effOf(S, id, type) {
@@ -849,8 +852,7 @@
       if (d.store) return;
       // hauled only when its own storage is full; a load that a building needs goes before a load for the store
       if (b.buffer >= b.cap) {
-        var load = outputOf(b), wanted = !!consumerFor(S, b, load);
-        R.push({ kind: 'haul', ref: b, prio: wanted || FOOD.indexOf(load) >= 0 ? 1 : 2, urgency: 1, at: pointOf(b) });
+          R.push({ kind: 'haul', ref: b, prio: 1, urgency: 1, at: pointOf(b) });   // a full building stops making: its load goes first
       }
       if ((d.uses || d.alt) && b.worker) for (var item in Object.assign({}, d.uses, d.alt)) {
         var have = b.inbox[item] || 0, cap2 = storeOf(b);
@@ -1101,18 +1103,28 @@
     return S.rocks.filter(function (r) { return !!r.ore === ore && r.phase > 0 && dist({ x: r.cx, y: r.cy }, hp) <= W.minorRadius; });
   }
   // The miner or the stone mason digs one unit at a time from the nearest outcrop of its kind; the output is hauled like anything else.
+  // The miner or the stone mason walks out to the nearest outcrop of its kind, digs one unit, and walks it back to the hut.
   function digStep(S, b, dt, d) {
     var ore = !!d.miner;
     if (!b.worker) return;
     b.t += dt * speedOfId(S, b.worker) * stageSpeed(b);
     if (b.t < d.every) return;
+    var v = villagerOf(S, b.worker);
+    if (!v || v.task) return;
     var ores = outcropNear(S, b, ore);
     if (!ores.length || b.buffer >= b.cap) { b.t = d.every; return; }
-    b.t = 0;
     var hp = pointOf(b), best = ores[0];
     ores.forEach(function (r) { if (dist({ x: r.cx, y: r.cy }, hp) < dist({ x: best.cx, y: best.cy }, hp)) best = r; });
-    best.phase -= 1;
-    yieldOut(S, b, ore ? 'ore' : 'stone', effOf(S, b.worker, b.type));
+    b.t = 0;
+    var cp = { x: best.cx + 0.5, y: best.cy + 0.5 }, k = { kind: 'dig', ref: b, i: 0, t: 0, end: hp, dug: false };
+    k.legs = [
+      walkLeg(S, hp, cp),
+      actLeg(cp, 1, function () { if (best.phase <= 0) return false; best.phase -= 1; k.dug = true; return true; }),
+      walkLeg(S, cp, hp, true),
+      actLeg(hp, 0.5, function () { if (k.dug) yieldOut(S, b, ore ? 'ore' : 'stone', effOf(S, b.worker, b.type)); return true; })
+    ];
+    if (blockedTask(k)) return;
+    v.task = k;
   }
   // The minor walks out to a cell near the hut and finds a new outcrop there (mostly ore, sometimes stone).
   function prospect(S, v, b, wantOre) {
