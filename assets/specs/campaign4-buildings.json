@@ -2248,6 +2248,710 @@
      "what": "The pot bubbles in two frames and sends up a little steam."
     }
    ]
+  },
+  {
+   "id": "charcoal",
+   "name": "Charcoal kiln",
+   "size": 2,
+   "description": "Four logs slow-burned make one charcoal for the forge. A mound of earth and smoke.",
+   "prompt": "A two-by-two charcoal kiln: a low mound of earth with a dark stack of smoking charcoal, logs stacked round the edge, storybook folk style.",
+   "design": {
+    "layout": "A round kiln of earth on a cleared patch of ground, with logs stacked round the edge.",
+    "outdoors": "Logs carried in from the wood, a burner raking the mound, a smell of smoke.",
+    "moving_parts": [
+     "the smoke from the stack",
+     "the burner raking the mound"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
+   "boxes": [
+    [
+     1,
+     1,
+     0,
+     19,
+     19,
+     4,
+     "soil"
+    ],
+    [
+     4,
+     4,
+     4,
+     16,
+     16,
+     6,
+     "dark"
+    ],
+    [
+     8,
+     8,
+     6,
+     12,
+     12,
+     9,
+     "dark"
+    ],
+    [
+     0,
+     0,
+     0,
+     20,
+     1,
+     1,
+     "wood"
+    ],
+    [
+     0,
+     19,
+     0,
+     20,
+     20,
+     1,
+     "wood"
+    ]
+   ],
+   "animations": [
+    {
+     "id": "smoke",
+     "frames": 3,
+     "fps": 2,
+     "what": "Smoke rises from the stack in three steps, thinning as it goes."
+    }
+   ]
+  },
+  {
+   "id": "mine",
+   "name": "Mine",
+   "size": 2,
+   "description": "Ore comes out of the hillside. A timber-framed adit, a spoil heap, and a miner at the face.",
+   "prompt": "A two-by-two mine built into a hill: stone face, a dark adit with a timber frame, a heap of spoil beside it, storybook folk style.",
+   "design": {
+    "layout": "A timber-framed adit into a hillside, with a spoil heap and a track down to the cart road.",
+    "outdoors": "Carts of ore going down the track, a miner coming out of the adit with a lamp.",
+    "moving_parts": [
+     "the lamp in the adit",
+     "the ore carts on the track",
+     "the miner"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     20,
+     20,
+     5,
+     "stone"
+    ],
+    [
+     7,
+     0,
+     0,
+     13,
+     2,
+     4,
+     "dark"
+    ],
+    [
+     6,
+     0,
+     4,
+     14,
+     1,
+     6,
+     "wood"
+    ],
+    [
+     3,
+     12,
+     5,
+     9,
+     18,
+     7,
+     "trunk"
+    ]
+   ],
+   "animations": [
+    {
+     "id": "lamp",
+     "frames": 2,
+     "fps": 2,
+     "what": "The lamp in the adit flickers, two frames, as the miner moves inside."
+    }
+   ]
+  },
+  {
+   "id": "forge",
+   "name": "Forge",
+   "size": 2,
+   "description": "Two ore and a charcoal make a bar of iron. A stone forge with a brick furnace and bars stacked outside.",
+   "prompt": "A two-by-two forge: stone walls, a dark roof, a brick furnace glowing at the side and iron bars stacked outside, storybook folk style.",
+   "design": {
+    "layout": "A stone workshop with a brick furnace on one side and a yard of iron bars outside.",
+    "outdoors": "Iron bars stacked for carting, a bellows pumping at the door, sparks at the anvil.",
+    "moving_parts": [
+     "the furnace glow",
+     "the bellows",
+     "the hammer"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
+   "boxes": [
+    [
+     1,
+     1,
+     0,
+     19,
+     19,
+     5,
+     "stone"
+    ],
+    [
+     1,
+     1,
+     5,
+     19,
+     19,
+     6,
+     "darkRoof"
+    ],
+    [
+     2,
+     2,
+     6,
+     18,
+     18,
+     7,
+     "darkRoof"
+    ],
+    [
+     12,
+     14,
+     0,
+     18,
+     19,
+     6,
+     "brick"
+    ],
+    [
+     8,
+     19,
+     0,
+     12,
+     20,
+     4,
+     "dark"
+    ],
+    [
+     2,
+     2,
+     6,
+     6,
+     6,
+     9,
+     "steel"
+    ]
+   ],
+   "animations": [
+    {
+     "id": "furnace",
+     "frames": 3,
+     "fps": 3,
+     "what": "The furnace glow brightens and dims in three steps."
+    },
+    {
+     "id": "sparks",
+     "frames": 2,
+     "fps": 3,
+     "what": "Sparks fly from the hammer in two bursts."
+    }
+   ]
+  },
+  {
+   "id": "sty",
+   "name": "Pig sty",
+   "size": 2,
+   "description": "Pigs fatten on grain. A fenced pen with straw in the corner. Slow, but a good store of meat.",
+   "prompt": "A two-by-two pig sty: a wooden fence round a pen, two fat pigs and straw in the corner, storybook folk style.",
+   "design": {
+    "layout": "A fenced pen of planks with a small straw shelter, next to a trough.",
+    "outdoors": "Pigs root in the yard, a keeper carrying the feed bucket, the gate swinging.",
+    "moving_parts": [
+     "the pigs",
+     "the gate",
+     "the feed bucket"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
+   "boxes": [
+    [
+     0,
+     1,
+     0,
+     20,
+     19,
+     3,
+     "wood"
+    ],
+    [
+     1,
+     2,
+     3,
+     19,
+     18,
+     4,
+     "trunk"
+    ],
+    [
+     2,
+     3,
+     4,
+     8,
+     9,
+     6,
+     "brick"
+    ],
+    [
+     11,
+     11,
+     4,
+     17,
+     16,
+     6,
+     "brick"
+    ],
+    [
+     4,
+     15,
+     4,
+     9,
+     18,
+     5,
+     "hay"
+    ]
+   ],
+   "animations": [
+    {
+     "id": "pigs",
+     "frames": 3,
+     "fps": 1,
+     "what": "The pigs root and shuffle in the straw, three steps."
+    }
+   ]
+  },
+  {
+   "id": "herbs",
+   "name": "Herb garden",
+   "size": 2,
+   "description": "Herbs for the apothecary, in four beds with a low border.",
+   "prompt": "A two-by-two herb garden: four green beds with a low wooden border, herbs in flower, storybook folk style.",
+   "design": {
+    "layout": "Four beds of herbs inside a low border, with a bench and a hut for the drying racks.",
+    "outdoors": "Herbs cut and tied for drying, a basket on the bench, bees visiting the flowers.",
+    "moving_parts": [
+     "the herbs in the breeze",
+     "the gardener at the beds"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     20,
+     20,
+     1,
+     "grass"
+    ],
+    [
+     2,
+     2,
+     1,
+     9,
+     9,
+     2,
+     "green"
+    ],
+    [
+     11,
+     2,
+     1,
+     18,
+     9,
+     2,
+     "green"
+    ],
+    [
+     2,
+     11,
+     1,
+     9,
+     18,
+     2,
+     "green"
+    ],
+    [
+     11,
+     11,
+     1,
+     18,
+     18,
+     2,
+     "green"
+    ],
+    [
+     0,
+     0,
+     2,
+     20,
+     1,
+     3,
+     "wood"
+    ],
+    [
+     0,
+     19,
+     2,
+     20,
+     20,
+     3,
+     "wood"
+    ]
+   ],
+   "animations": [
+    {
+     "id": "leaves",
+     "frames": 3,
+     "fps": 2,
+     "what": "The herbs sway in the breeze in three steps."
+    }
+   ]
+  },
+  {
+   "id": "apiary",
+   "name": "Apiary",
+   "size": 2,
+   "description": "Hives of bees. Honey keeps well and is traded.",
+   "prompt": "A two-by-two apiary: four straw skeps on a grass patch behind a low border, storybook folk style.",
+   "design": {
+    "layout": "Four straw skeps on a grass patch, set apart from the paths.",
+    "outdoors": "Bees going in and out, a beekeeper in a veil, a comb being lifted from a skep.",
+    "moving_parts": [
+     "the bees",
+     "the beekeeper"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     20,
+     20,
+     1,
+     "grass"
+    ],
+    [
+     3,
+     3,
+     1,
+     8,
+     8,
+     3,
+     "hay"
+    ],
+    [
+     4,
+     4,
+     3,
+     7,
+     7,
+     4,
+     "wheat"
+    ],
+    [
+     12,
+     3,
+     1,
+     17,
+     8,
+     3,
+     "hay"
+    ],
+    [
+     13,
+     4,
+     3,
+     16,
+     7,
+     4,
+     "wheat"
+    ],
+    [
+     3,
+     12,
+     1,
+     8,
+     17,
+     3,
+     "hay"
+    ],
+    [
+     4,
+     13,
+     3,
+     7,
+     16,
+     4,
+     "wheat"
+    ],
+    [
+     12,
+     12,
+     1,
+     17,
+     17,
+     3,
+     "hay"
+    ],
+    [
+     13,
+     13,
+     3,
+     16,
+     16,
+     4,
+     "wheat"
+    ],
+    [
+     0,
+     0,
+     2,
+     20,
+     1,
+     3,
+     "wood"
+    ]
+   ],
+   "animations": [
+    {
+     "id": "bees",
+     "frames": 4,
+     "fps": 4,
+     "what": "A few bees circle the hives in four steps, going in and out."
+    }
+   ]
+  },
+  {
+   "id": "school",
+   "name": "School",
+   "size": 2,
+   "description": "Teachers train the workers, so people gain expertise faster in a valley with a school. A cream hall with a small bell.",
+   "prompt": "A two-by-two schoolhouse: cream walls, a dark roof, a small gold bell in a cupola, two tall windows and a door, storybook folk style.",
+   "design": {
+    "layout": "A cream hall with a yard for the children, a bench under the windows and a bell in a cupola.",
+    "outdoors": "Children in the yard, a teacher at the door, the bell rung at the start of the day.",
+    "moving_parts": [
+     "the bell",
+     "the children",
+     "the teacher"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
+   "boxes": [
+    [
+     1,
+     1,
+     0,
+     19,
+     19,
+     6,
+     "cream"
+    ],
+    [
+     1,
+     1,
+     6,
+     19,
+     19,
+     7,
+     "darkRoof"
+    ],
+    [
+     2,
+     2,
+     7,
+     18,
+     18,
+     8,
+     "darkRoof"
+    ],
+    [
+     3,
+     3,
+     8,
+     17,
+     17,
+     9,
+     "darkRoof"
+    ],
+    [
+     4,
+     4,
+     9,
+     16,
+     16,
+     10,
+     "darkRoof"
+    ],
+    [
+     8,
+     19,
+     0,
+     12,
+     20,
+     4,
+     "dark"
+    ],
+    [
+     3,
+     19,
+     3,
+     6,
+     20,
+     5,
+     "glass"
+    ],
+    [
+     15,
+     19,
+     3,
+     17,
+     20,
+     5,
+     "glass"
+    ],
+    [
+     9,
+     9,
+     11,
+     11,
+     11,
+     13,
+     "gold"
+    ]
+   ],
+   "animations": [
+    {
+     "id": "bell",
+     "frames": 3,
+     "fps": 2,
+     "what": "The small bell rings at the start of the day, three swings."
+    }
+   ]
+  },
+  {
+   "id": "counting",
+   "name": "Counting house",
+   "size": 2,
+   "description": "Clerks keep the books. Planks sold make coins. Stone walls, a green roof and a window on the ledgers.",
+   "prompt": "A two-by-two counting house: stone walls, a green roof, two tall windows and a door, a ledger shelf seen through the window, storybook folk style.",
+   "design": {
+    "layout": "A stone office with a green roof, a door onto the square and a ledger shelf inside.",
+    "outdoors": "Carts of planks being weighed, clerks coming and going with tallies.",
+    "moving_parts": [
+     "a page turning in the window",
+     "the clerk at the door"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
+   "boxes": [
+    [
+     1,
+     1,
+     0,
+     19,
+     19,
+     6,
+     "stone"
+    ],
+    [
+     1,
+     1,
+     6,
+     19,
+     19,
+     7,
+     "green"
+    ],
+    [
+     2,
+     2,
+     7,
+     18,
+     18,
+     8,
+     "green"
+    ],
+    [
+     3,
+     3,
+     8,
+     17,
+     17,
+     9,
+     "green"
+    ],
+    [
+     8,
+     19,
+     0,
+     12,
+     20,
+     4,
+     "dark"
+    ],
+    [
+     3,
+     19,
+     3,
+     6,
+     20,
+     6,
+     "glass"
+    ],
+    [
+     14,
+     19,
+     3,
+     17,
+     20,
+     6,
+     "glass"
+    ],
+    [
+     12,
+     6,
+     6,
+     16,
+     10,
+     7,
+     "planks"
+    ]
+   ],
+   "animations": [
+    {
+     "id": "ledger",
+     "frames": 2,
+     "fps": 1,
+     "what": "A page turns in the window, two frames."
+    }
+   ]
   }
  ]
 }
