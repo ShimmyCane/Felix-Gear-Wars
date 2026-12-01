@@ -86,7 +86,9 @@ def main():
         version = int(open(vfile).read().strip()) if os.path.exists(vfile) else 0
         book = {'no': b['no'], 'title': b['title'], 'version': version, 'chapters': chapters}
         if b.get('cyoa'):                       # the reader's character sheet: where it starts, and the early endings
+            tcfg = json.load(open(lore_cyoa.CONFIG, encoding='utf-8')) if os.path.exists(lore_cyoa.CONFIG) else {}
             book['cyoa'] = {'start': lore_cyoa.START, 'stats': lore_cyoa.STATS, 'skills': lore_cyoa.SKILLS, 'cap': lore_cyoa.CAP,
+                            'start_points': tcfg.get('start_points'), 'start_max': tcfg.get('start_max', 5), 'item_bonus': tcfg.get('item_bonus', {}),
                             'early': sorted(n for n, p in tree.items() if p['kind'] in ('end:early', 'end:trap')) or sorted(lore_cyoa.EARLY)}
         books.append(book)
     data = {'books': books}

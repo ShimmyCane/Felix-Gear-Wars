@@ -81,6 +81,17 @@ Gathered while planning book 4 of Felix Gear Wars (50 written pages, then a 160-
 37. **Start simulated readers a little differently.** With every reader starting at the same numbers, "the usual range" was a single
     value; a small random nudge to each starting stat shows the real spread a gate has to allow for.
 
+## Characters and balance
+38. **Let readers build a character, and test with several.** Ten points spread evenly, or piled into two stats with the rest at zero,
+    open very different roads. One walk from one start hides that; the audit walks from four sample characters at once and simulated
+    readers each build their own.
+39. **Set a budget for what a choice gives.** One or two points per choice (losses count against) and a thing carried now and then keeps
+    growth steady; a choice that gives nothing feels like nothing happened. Count it, warn on the rest.
+40. **A gate is only fair if some readers who get there can pass it.** Simulated readers show, for each gated choice, how many of those
+    who reach the page can take it; a gate open to almost nobody is a wall, not a choice.
+41. **Hide the numbers from readers, show them to writers.** Readers see only the roads their sheet allows; draft mode shows the sheet
+    and the shut roads, greyed, with what they need.
+
 ## Naming roads
 24. **Name a road by time and choice.** Letters for the eras of a life, two digits for each choice's place on its page: a code is short,
     readable ("a lot happened in C, nothing in E") and decodes to exactly one road. A bare letter shows an era slept through.

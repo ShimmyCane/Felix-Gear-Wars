@@ -171,24 +171,32 @@ function startSheet(){ var s={}; (CFG.skills||[]).forEach(function(k){s[k]=0;});
  Object.keys(CFG.axes||{}).forEach(function(a){var k=CFG.axes[a][0]; if(s[k]===undefined)s[k]=0;}); s.items=[]; return s; }
 function needsOk(s,needs){ if(!needs)return true; return needs.split(/\s+or\s+/).some(function(alt){ return alt.split(/\s+and\s+/).every(function(part){
   part=part.trim(); if(part.indexOf('item:')===0)return s.items.indexOf(part.slice(5))>=0; var w=part.split(' '), name=w[0], num=+(w[1]||1);
-  if(CFG.axes&&CFG.axes[name])return (s[CFG.axes[name][0]]||0)*CFG.axes[name][1]>=num; return (s[name]||0)>=num; }); }); }
+  if(CFG.axes&&CFG.axes[name])return (s[CFG.axes[name][0]]||0)*CFG.axes[name][1]>=num; return (s[name]||0)+itemBonus(s,name)>=num; }); }); }
+function itemBonus(s,name){ var b=0, ib=CFG.item_bonus||{}; s.items.forEach(function(i){ b+=((ib[i]||{})[name]||0); }); return b; }
 function applyFx(s,fx){ s=JSON.parse(JSON.stringify(s)); var cap=CFG.cap||9; (fx||[]).forEach(function(e){
   if(e.indexOf('item:')===0){ if(s.items.indexOf(e.slice(5))<0)s.items.push(e.slice(5)); return; }
+  if(e.indexOf('lose:')===0){ s.items=s.items.filter(function(x){return x!==e.slice(5);}); return; }
   var m=/^([a-z_]+)([+-])(\d+)$/.exec(e); if(!m)return; var d=(m[2]==='+'?1:-1)*(+m[3]), k=m[1];
   if(CFG.axes&&CFG.axes[k]){d*=CFG.axes[k][1]; k=CFG.axes[k][0];} s[k]=Math.max(-cap,Math.min(cap,(s[k]||0)+d)); }); return s; }
 function codeOf(path){ var g={}, letters=(A.periods||[]).map(function(x){return x.letter;}); path.forEach(function(st){var L=(AP[st[0]]||{}).period||'A'; (g[L]=g[L]||[]).push(st[1]+1);});
  var used=Object.keys(g).sort(); if(!used.length)return ''; var last=used[used.length-1], out='';
  for(var i=0;i<letters.length&&letters[i]<=last;i++){ out+=letters[i]+(g[letters[i]]||[]).map(function(v){return ('0'+v).slice(-2);}).join(''); } return out; }
 function readerSetup(){ R=null; road=null; sel=null; mark(null); var side=document.getElementById('side'); side.textContent=''; side.className='rd';
- side.appendChild(h('h2','Read as a reader')); side.appendChild(h('p','Choose your starting stats, or nudge them at random, then begin. Each choice changes your sheet, and only the choices your sheet allows are shown.','meta'));
- var keys=(CFG.stats||[]).concat(['coins']), inputs={};
- keys.forEach(function(k){ var r=h('div','','row'); r.appendChild(h('span',k.charAt(0).toUpperCase()+k.slice(1))); var inp=document.createElement('input'); inp.type='number'; inp.min=0; inp.max=CFG.cap||9;
-  inp.value=(CFG.start||{})[k]!==undefined?CFG.start[k]:0; inp.setAttribute('aria-label',k); inputs[k]=inp; r.appendChild(inp); side.appendChild(r); });
- var j=CFG.start_jitter||1, b1=h('button','Randomize slightly (\u00b1'+j+')'), b2=h('button','Begin at page '+START), b3=h('button','Reset');
- b1.onclick=function(){ (CFG.stats||[]).forEach(function(k){ var base=(CFG.start||{})[k]||1; inputs[k].value=Math.max(1,base+Math.floor(Math.random()*(2*j+1))-j); }); };
- b3.onclick=function(){ keys.forEach(function(k){ inputs[k].value=(CFG.start||{})[k]||0; }); };
+ var PB=CFG.start_points||0, MX=CFG.start_max||5, stats=CFG.stats||[];
+ side.appendChild(h('h2','Read as a reader')); side.appendChild(h('p',(PB?'Make a character: spend '+PB+' points on the stats (0 to '+MX+' each), evenly, at random or by hand. ':'Choose your starting stats, or nudge them at random. ')+'Then begin: each choice changes your sheet, and only the choices your sheet allows are shown.','meta'));
+ var keys=PB?stats.slice():stats.concat(['coins']), inputs={}, left=h('div','','meta');
+ function even(){ var a={}; stats.forEach(function(k,i){a[k]=Math.floor(PB/stats.length)+(i<PB%stats.length?1:0);}); return a; }
+ var init=PB?even():null;
+ keys.forEach(function(k){ var r=h('div','','row'); r.appendChild(h('span',k.charAt(0).toUpperCase()+k.slice(1))); var inp=document.createElement('input'); inp.type='number'; inp.min=0; inp.max=PB?MX:(CFG.cap||9);
+  inp.value=PB?init[k]:((CFG.start||{})[k]!==undefined?CFG.start[k]:0); inp.setAttribute('aria-label',k); inp.oninput=count; inputs[k]=inp; r.appendChild(inp); side.appendChild(r); });
+ function used(){ return stats.reduce(function(t,k){return t+(parseInt(inputs[k].value,10)||0);},0); }
+ var j=CFG.start_jitter||1, b1=h('button',PB?'Surprise me':'Randomize slightly (\u00b1'+j+')'), b2=h('button','Begin at page '+START), b3=h('button',PB?'Spread evenly':'Reset');
+ function count(){ if(!PB)return; var u=used(); left.textContent=(PB-u)+' of '+PB+' points left'+(u>PB?' (too many)':''); b2.disabled=u!==PB||stats.some(function(k){return (parseInt(inputs[k].value,10)||0)>MX;}); }
+ b1.onclick=function(){ if(PB){ var a={}; stats.forEach(function(k){a[k]=0;}); var n=0; while(n<PB){ var k=stats[Math.floor(Math.random()*stats.length)]; if(a[k]<MX){a[k]++;n++;} } stats.forEach(function(k){inputs[k].value=a[k];}); count(); return; }
+  stats.forEach(function(k){ var base=(CFG.start||{})[k]||1; inputs[k].value=Math.max(1,base+Math.floor(Math.random()*(2*j+1))-j); }); };
+ b3.onclick=function(){ var a=PB?even():null; keys.forEach(function(k){ inputs[k].value=PB?a[k]:((CFG.start||{})[k]||0); }); count(); };
  b2.onclick=function(){ var s=startSheet(); keys.forEach(function(k){ s[k]=Math.max(0,Math.min(CFG.cap||9,parseInt(inputs[k].value,10)||0)); }); R={sheet:s,page:START,path:[],hist:[]}; readerShow(); };
- side.appendChild(b1); side.appendChild(b3); side.appendChild(b2); }
+ side.appendChild(left); side.appendChild(b1); side.appendChild(b3); side.appendChild(b2); count(); }
 function readerShow(){ var side=document.getElementById('side'); side.textContent=''; side.className='rd'; var p=P[R.page], q=AP[R.page]||{}, ex=q.expect||{};
  road={road:R.path,end:R.page}; sel=null; mark(null); if(nodes[R.page])nodes[R.page].classList.add('sel'); focus(R.page);
  side.appendChild(h('h2',p.id+'. '+p.title)); side.appendChild(h('div',(KINDS[p.kind]||p.kind)+' \u00b7 '+(ST[p.status]||p.status)+(q.period?' \u00b7 era '+q.period:''),'meta'));
