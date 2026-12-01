@@ -61,7 +61,7 @@ Working names, for Jimmy to pick:
   - a **weaver or tailor** works from a courtyard house;
   - an **apothecary, a merchant, a teacher and a priest** need a manor. This adds variety to services.
 
-**Open:** the names of the home tiers (house, cottage, courtyard, longhouse, manor) and the specialist list above. Jimmy suggested "courtyard" as a placeholder for the weaver's home.
+**Decided (round 5):** the home tiers are hut (1 x 1), shack (2 x 2), cottage (3 x 3) and manor (4 x 4). Tailors work from a cottage.
 
 ## 7. Resources
 
@@ -122,3 +122,32 @@ Still open:
 - Other crops and their buildings (beer, wine, feed), and other dairy products.
 - The forester (replanting trees) — future work.
 - Level 3-3 is still the known balance gap.
+
+## 11. Round 5 (2 Dec 2026, art and difficulty)
+
+Decisions and what was built:
+
+- **Home tiers:** hut 1 x 1 (2 adults, 3 kids), shack 2 x 2 (2 adults, 2 kids), cottage 3 x 3 (4 adults, 6 kids; tailors work here), manor 4 x 4 (8 adults, 10 kids; apothecaries work here). Longhouse and courtyard are dropped.
+- **Farm yield:** every plot is planted. A novice farmer brings in 8 of the 16 plots a season, a specialist 12, an expert 16. A plot the farmer leaves is lost for that season.
+- **Cheese maker:** the dairy is now the cheese maker (2 x 2, two milk make a cheese). A hunting lodge (2 x 2) brings in meat.
+- **Starting world:** every level starts with twice its old stockpile. Level 3-3 also starts with a farm, a fishery and a hunting lodge already built, and a bigger stockpile (wood 40, stone 20, grain 30, bread 6, meat 6).
+- **Difficulty slider:** the settings drawer has a slider for building costs, 1x to 10x, starting at 3x. It is saved in the browser and takes effect at the next level.
+- **Game year:** 30 seconds (a child takes eight minutes to grow up). At 10 seconds, the starting villagers reached old age before a level could end.
+- **Rock stone:** 5 per phase (was 3), so the stone economy holds at 3x.
+- **Specialists:** a worker in a home-quality job, or an expert, wears a small gold star above the head (one voxel).
+- **Wardrobes:** each role has its own clothes and tool: builder (hi-vis, hard hat, hammer), farmer (smock, straw hat, hoe), baker (white coat and cap, peel), miller, woodcutter (axe), quarrier (pick), sawyer (saw), fisher (rod), hunter (bow), cowherd (stick), cheese maker (pail), carrier (sack), tailor (shears), apothecary (bottle).
+- **Interior drawing (first step):** workers show their working pose, animated, and the bakery's oven glows while it is staffed. The showcase page draws a bakery and a farm interior, both looping.
+- **Art scale:** a 2 x 2 building has a 20 x 20 voxel base, and so on. The bigger models are still scaled copies of the one-cell models.
+
+Balance at the new 3x default (`node tools/c4_check.js`):
+
+- Every level finishes except 3-3. 3-2 finishes within par with two stars.
+- 3-3 now stalls on the "nobody hungry for a minute" goal, not on food. Stock is plentiful, but meals to the homes queue behind the other carrying and people get hungry now and then.
+
+Still open:
+
+- Interior animations for the other buildings.
+- Authored art for the large buildings (detail at each footprint).
+- Meals for 3-3, which need quicker delivery to the homes.
+- Happiness effects beyond speed and the home bonus.
+- The forester (replanting trees), and schooling for expertise.

@@ -43,7 +43,7 @@
       occ: {}, villagers: [], builders: [], done: false, stars: 0, goalsDone: [], fedRun: 0, log: [],
       nextId: 1, nextBirth: W.birthEvery, nextImmigrant: W.immigrantEvery, dispatchT: 0, violations: 0, lastViolation: null
     };
-    S.stock.wood = lv.start.wood || 0; S.stock.stone = lv.start.stone || 0;
+    for (var k in lv.start) S.stock[k] = lv.start[k];
     S.occ[key(STOCK.x, STOCK.y)] = { kind: 'stock' };
     // natural resources: shuffled with the level's own seed, away from the stockpile
     var cells = [], x, y, i, j, n, c = 0;
@@ -60,6 +60,15 @@
       S.rocks.push(rk); S.occ[key(q.x, q.y)] = { kind: 'rock', ref: rk }; n++;
     }
     for (n = 0; n < (lv.villagers || 2); n++) addPerson(S, { age: 18 + Math.floor(S.rng() * 17), home: null, hungry: true });
+    // buildings the level starts with: finished at once, with no worker yet
+    (lv.startBuildings || []).forEach(function (type) {
+      var c = nearestFree(S, type);
+      if (!c) return;
+      place(S, type, c.cx, c.cy);
+      var site = S.sites[S.sites.length - 1];
+      site.got = costOf(type); site.labour = site.need;
+      finish(S, site);
+    });
     return S;
   }
 
@@ -425,7 +434,7 @@
       b.plots = [];
       for (var i = 0; i < 16; i++) {
         var px = i % 4, py = Math.floor(i / 4);
-        b.plots.push({ x: px, y: py, ph: (px + py) % 2 === 0 ? 'bare' : 'fallow', t: 0 });
+        b.plots.push({ x: px, y: py, ph: 'bare', t: 0 });
       }
     }
     S.buildings.push(b);
@@ -445,9 +454,16 @@
     b.crop = crop;
     return 'ok';
   }
+  // Expertise tier from efficiency: novice (one for one), specialist (from halfway), expert (150%).
+  function tierOf(eff) { return eff >= 1.5 ? 'expert' : eff >= 1.25 ? 'specialist' : 'novice'; }
+  // Which plots a farmer of this tier brings in. A plot the farmer skips is lost that season.
+  function brings(tier, p) {
+    if (tier === 'expert') return true;
+    if (tier === 'specialist') return !(p.x % 2 === 1 && p.y % 2 === 1);   // 12 of 16
+    return p.x % 2 === 0;                                                   // 8 of 16
+  }
   function farmStep(S, b, dt, sp, eff) {
     b.plots.forEach(function (p) {
-      if (p.ph === 'fallow') return;
       p.t += dt;
       if (p.ph === 'sprout' && p.t >= W.sprout) { p.ph = 'grow'; p.t = 0; }
       else if (p.ph === 'grow' && p.t >= W.grow) { p.ph = 'ripe'; p.t = 0; }
@@ -461,7 +477,13 @@
       if (!ripe && p.ph === 'ripe') ripe = p;
       if (!bare && p.ph === 'bare') bare = p;
     });
-    if (ripe && b.buffer < b.cap) { ripe.ph = 'rest'; ripe.t = 0; yieldOut(S, b, b.crop, eff); b.act = 0; }
+    var tier = tierOf(eff);
+    if (ripe && brings(tier, ripe)) {
+      if (b.buffer < b.cap) { ripe.ph = 'rest'; ripe.t = 0; yieldOut(S, b, b.crop, eff); b.act = 0; }
+      else if (bare) { bare.ph = 'sprout'; bare.t = 0; b.act = 0; }
+      else b.act = W.farmAct;
+    }
+    else if (ripe) { ripe.ph = 'rest'; ripe.t = 0; b.act = 0; }   // the farmer leaves this one: lost for the season
     else if (bare) { bare.ph = 'sprout'; bare.t = 0; b.act = 0; }
     else b.act = W.farmAct;                                   // nothing to do yet
   }
@@ -638,7 +660,7 @@
     goalProgress: goalProgress, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
     freeArea: freeArea, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
-    effOf: effOf, deathChance: deathChance, setCrop: setCrop, yieldOut: yieldOut };
+    effOf: effOf, deathChance: deathChance, setCrop: setCrop, yieldOut: yieldOut, tierOf: tierOf, brings: brings };
   root.C4SIM = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

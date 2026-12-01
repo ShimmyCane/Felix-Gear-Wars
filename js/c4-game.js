@@ -91,8 +91,20 @@
     applyCamera();
   }
 
+  // Difficulty: the building-cost multiplier from the settings slider (1 to 10, starting at 3). Saved in the browser.
+  var COST_KEY = 'fgw.c4cost';
+  function costSetting() {
+    try { var v = parseFloat(localStorage.getItem(COST_KEY)); if (v >= 1 && v <= 10) return v; } catch (e) { /* ignore */ }
+    return 3;
+  }
+  function setCostSetting(v) {
+    D.WORK.costMult = v;
+    try { localStorage.setItem(COST_KEY, String(v)); } catch (e) { /* ignore */ }
+    $('costLabel').textContent = v + '×';
+  }
   function startLevel(id) {
     current = D.levelById(id);
+    D.WORK.costMult = costSetting();
     S = SIM.create(id);
     selType = current.allow[0]; selVillager = null;
     paused = false; speed = 1; endT = 0; zoom = 1; panX = 0; panY = 0;
@@ -226,6 +238,24 @@
   }
 
   // ---- drawing ----
+  // How a villager looks: the role from their job or task, the tool in hand, a load, the stride, and the star
+  // for a specialist (a worker in a home-quality job, or one who has become an expert).
+  function lookOf(v, mv, t) {
+    var o = { leg: 's', carry: false, tool: 'none', arm: 0, role: 'none', star: false };
+    if (mv) { o.leg = Math.floor(t * 5) % 2 ? '1' : '0'; o.carry = !!mv.carry; }
+    if (v.task) {
+      o.role = v.task.kind === 'labour' || v.task.kind === 'build' ? 'builder' : 'carrier';
+      o.tool = v.task.kind === 'labour' ? 'hammer' : 'none';
+    } else if (v.job) {
+      if (v.job.kind === 'building') { var type = v.job.ref.type; o.role = ART.ROLE_OF[type] || 'none'; o.tool = ART.TOOL_OF[o.role] || 'none'; }
+      else if (v.job.kind === 'tree') { o.role = 'woodcutter'; o.tool = 'axe'; }
+      else if (v.job.kind === 'rock') { o.role = 'quarrier'; o.tool = 'pick'; }
+      if (o.tool !== 'none') o.arm = Math.floor(t * 2) % 2;     // the work stroke
+    }
+    var q = v.job && v.job.kind === 'building' ? (D.BUILD[v.job.ref.type].quality || 0) : 0;
+    o.star = q > 0 || (S && SIM.effOf(S, v.id) >= 1.25);
+    return o;
+  }
   // Where a villager stands, in valley units: at their workplace, else at home (or the stockpile).
   function villagerSpot(v, idx) {
     // spread out, so each villager can be tapped on its own (at least 0.4 of a cell apart)
@@ -292,6 +322,13 @@
         var h = (D.BUILD[b.type].size || 1) / 2, p = toScreen(b.cx + h, b.cy + h);
         var breathe = 1 + 0.012 * Math.sin(t * 2.1 + b.cx * 3 + b.cy);
         drawAnch(ART.sprite(b.type, 0, ART.model(b.type, b.size).top, b.size), p[0], p[1], breathe);
+        // the bakery's oven glows while someone is baking
+        if (b.type === 'bakery' && b.worker) {
+          var gx = toScreen(b.cx + b.size * 0.5, b.cy + b.size + 0.1), a = 0.35 + 0.2 * Math.sin(t * 6);
+          var rg = ctx.createRadialGradient(gx[0], gx[1] - 10, 2, gx[0], gx[1] - 10, 18);
+          rg.addColorStop(0, 'rgba(255,170,60,' + a + ')'); rg.addColorStop(1, 'rgba(255,170,60,0)');
+          ctx.fillStyle = rg; ctx.fillRect(gx[0] - 18, gx[1] - 28, 36, 36);
+        }
       } });
     });
     S.sites.forEach(function (s) {
@@ -316,9 +353,8 @@
     });
     // villagers: at their workplace, or idle at home (or the stockpile)
     S.villagers.forEach(function (v, idx) {
-      var spot = villagerSpot(v, idx), tool = v.job ? (v.job.kind === 'building' ? 'hammer' : 'pick') : 'none';
-      var mv = S && SIM.taskPosition(S, v), moving = !!mv, carryNow = !!(mv && mv.carry);
-      var p = toScreen(spot.cx, spot.cy), key = moving ? 'person-' + (Math.floor(t * 5) % 2) + '-' + (carryNow ? 1 : 0) + '-none-0' : 'person-s-0-' + tool + '-' + (tool === 'none' ? 0 : Math.floor(t * 2) % 2);
+      var spot = villagerSpot(v, idx), mv = S && SIM.taskPosition(S, v);
+      var p = toScreen(spot.cx, spot.cy), key = ART.personKey(lookOf(v, mv, t));
       items.push({ d: depth(spot.cx, spot.cy) + 0.01, draw: function () {
         drawAnch(ART.sprite(key, 0, ART.model(key).top), p[0], p[1]);
         if (v.id === selVillager) {
@@ -396,6 +432,9 @@
     $('gear').addEventListener('click', function () { $('drawer').hidden = !$('drawer').hidden; });
     $('closeDrawer').addEventListener('click', function () { $('drawer').hidden = true; });
     $('btnMap').addEventListener('click', function () { $('drawer').hidden = true; buildMap(); });
+    $('costSlider').value = String(costSetting());
+    setCostSetting(costSetting());
+    $('costSlider').addEventListener('input', function () { setCostSetting(parseFloat(this.value)); });
     $('btnReset').addEventListener('click', function () {
       if (!confirm('Reset the stars for Campaign 4? Other campaigns are not changed.')) return;
       P.stars = {}; saveP(); buildMap();

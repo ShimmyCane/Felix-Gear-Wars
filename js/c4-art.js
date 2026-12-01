@@ -86,36 +86,88 @@
 
   // A builder or miner. leg: 's' stands, 0 or 1 is a stride. tool: 'none', 'hammer' or 'pick'.
   // arm: 1 raises the tool. carry: a stone on the back.
-  function personVox(leg, carry, tool, arm) {
+  // Wardrobe per role: the colours of the shirt, hat and trousers, and an apron or a sack when the job has one.
+  const ROLE = {
+    none:        { shirt: 0x8a7a66, hat: 0x4a3a2a, pants: 0x35405a },
+    builder:     { shirt: 0xe0782a, hat: 0xf2d13a, pants: 0x35405a },       // hi-vis and a yellow hard hat
+    farmer:      { shirt: 0x6d9a3a, hat: 0xd9b45a, pants: 0x5a4a30, apron: 0x8a6a3a },   // green smock, straw hat
+    baker:       { shirt: 0xf5f0e6, hat: 0xf5f0e6, pants: 0x3f3f47, apron: 0xd8d2c0 },   // white coat and cap
+    miller:      { shirt: 0xe9e2cf, hat: 0x9d8c72, pants: 0x6b5a48, apron: 0xc8bca0 },   // flour-white
+    woodcutter:  { shirt: 0xb83c2e, hat: 0x3d2f22, pants: 0x3d3a40 },                    // red check shirt
+    quarrier:    { shirt: 0x7d7f84, hat: 0x5d5f63, pants: 0x3f3f47 },
+    sawyer:      { shirt: 0x6a4a2e, hat: 0x3a2a1c, pants: 0x3a3a3a, apron: 0x4a3420 },
+    fisher:      { shirt: 0x3e7fa6, hat: 0x2b5a78, pants: 0x35405a },
+    hunter:      { shirt: 0x7a5a32, hat: 0x3d5a2a, pants: 0x4d3d2a },
+    cowherd:     { shirt: 0xc9a77a, hat: 0x6b4a2a, pants: 0x5c4a3a },
+    cheesemaker: { shirt: 0xfbf3dc, hat: 0xfbf3dc, pants: 0x4a4a52, apron: 0xf0e6b8 },
+    carrier:     { shirt: 0x8c7a5a, hat: 0x6b5a3a, pants: 0x4a4540, sack: true },
+    tailor:      { shirt: 0x7a4a9a, hat: 0x4a2e6a, pants: 0x3a3050, apron: 0x9a7ab8 },
+    apothecary:  { shirt: 0x3f7a5a, hat: 0x2a5a3e, pants: 0x2a4a3e, apron: 0xe8e0c8 }
+  };
+  C.star = 0xf4c542;                                   // the specialist's star (one voxel above the head)
+
+  // The tool in hand for each job, and its head: [x0, y0, dz0, x1, y1, dz1, colour] relative to the hand.
+  const TOOL = {
+    hammer:  { handle: 1, head: [-1, -1, 0, 1, 2, 1, 'steel'] },
+    pick:    { handle: 1, head: [-2, -1, 0, 2, 2, 1, 'steel'] },
+    axe:     { handle: 1, head: [-1, -2, 0, 2, 0, 2, 'steel'] },
+    hoe:     { handle: 1, head: [-1, -2, -1, 2, 1, 0, 'steel'] },
+    sickle:  { handle: 0, head: [-1, 0, 0, 1, 2, 1, 'steel'] },
+    peel:    { handle: 1, head: [-1, -2, -1, 2, 2, 0, 'wood'] },
+    saw:     { handle: 1, head: [-2, 0, 0, 2, 1, 1, 'steel'] },
+    rod:     { handle: 0, head: [0, 0, 0, 1, 1, 4, 'wood'] },
+    bow:     { handle: 0, head: [1, -2, 0, 2, 2, 2, 'wood'] },
+    stick:   { handle: 1, head: [0, 0, -2, 1, 1, 1, 'wood'] },
+    pail:    { handle: 0, head: [-1, 0, -2, 1, 1, -1, 'steel'] },
+    shears:  { handle: 0, head: [-1, 0, 0, 2, 1, 1, 'steel'] },
+    bottle:  { handle: 0, head: [0, 0, 0, 1, 1, 2, 'glass'] }
+  };
+  // Which role works which building, and the tool that role carries.
+  const ROLE_OF = { farm: 'farmer', barn: 'farmer', mill: 'miller', bakery: 'baker', sawmill: 'sawyer', fishery: 'fisher',
+    hunting: 'hunter', pasture: 'cowherd', cheesemaker: 'cheesemaker', tailor: 'tailor', apothecary: 'apothecary', store: 'carrier' };
+  const TOOL_OF = { farmer: 'hoe', miller: 'none', baker: 'peel', sawyer: 'saw', fisher: 'rod', hunter: 'bow', cowherd: 'stick',
+    cheesemaker: 'pail', tailor: 'shears', apothecary: 'bottle', carrier: 'none', builder: 'hammer', woodcutter: 'axe', quarrier: 'pick', none: 'none' };
+
+  // A builder or worker. leg: 's' stands, 0 or 1 is a stride. tool: a TOOL name or 'none'. arm: 1 raises the tool.
+  // carry: a load on the back. role: the wardrobe. star: a specialist's star above the head.
+  function personVox(leg, carry, tool, arm, role, star) {
     const v = new Vox();
+    const w = ROLE[role] || ROLE.none;
+    const shirt = w.shirt, hat = w.hat, pants = w.pants;
     const stride = leg === '1' ? 1 : 0;
     if (leg === 's') {
-      v.box(4, 4, 0, 5, 5, 4, C.pants);
-      v.box(5, 4, 0, 6, 5, 4, C.pants);
+      v.box(4, 4, 0, 5, 5, 4, pants);
+      v.box(5, 4, 0, 6, 5, 4, pants);
     } else {
-      v.box(4, 4 + stride, 0, 5, 5 + stride, 4, C.pants);
-      v.box(5, 4 + (1 - stride), 0, 6, 5 + (1 - stride), 4, C.pants);
+      v.box(4, 4 + stride, 0, 5, 5 + stride, 4, pants);
+      v.box(5, 4 + (1 - stride), 0, 6, 5 + (1 - stride), 4, pants);
     }
-    v.box(4, 4, 4, 6, 6, 8, C.shirt);                   // body
-    v.box(3, 4, 4, 4, 6, 7, C.shirt);                   // left arm, down
+    v.box(4, 4, 4, 6, 6, 8, shirt);                     // body
+    if (w.apron) v.box(4, 3, 3, 6, 4, 7, w.apron);      // apron on the front
+    v.box(3, 4, 4, 4, 6, 7, shirt);                     // left arm, down
     v.box(4, 4, 8, 6, 6, 10, C.skin);                   // head
-    v.box(4, 4, 10, 6, 6, 11, C.hat);
-    if (carry) v.box(4, 2, 5, 6, 4, 8, C.carry);        // a stone on the back
-    if (tool === 'none') {
-      v.box(6, 4, 4, 7, 6, 7, C.shirt);                 // right arm, down
+    v.box(4, 4, 10, 6, 6, 11, hat);
+    if (star) v.set(5, 5, 11, C.star);                  // a specialist's star: one voxel above the head
+    if (carry) {
+      if (w.sack) v.box(4, 2, 4, 6, 4, 8, 0x9c7a46);   // a sack on the back
+      else v.box(4, 2, 5, 6, 4, 8, C.carry);           // a stone on the back
+    }
+    if (!TOOL[tool]) {
+      v.box(6, 4, 4, 7, 6, 7, shirt);                   // right arm, down
     } else {
       const up = arm === 1;
       const zTop = up ? 10 : 7;
-      v.box(6, 4, up ? 7 : 4, 7, 6, zTop, C.shirt);     // right arm, raised or down
-      if (tool === 'hammer') {
-        v.box(7, 4, zTop - 1, 8, 5, zTop, C.handle);    // handle
-        v.box(7, 3, zTop, 8, 6, zTop + 1, C.steel);     // head
-      } else {
-        v.box(7, 4, zTop - 1, 8, 5, zTop, C.handle);    // pick handle
-        v.box(6, 3, zTop, 9, 6, zTop + 1, C.steel);     // pick head
-      }
+      v.box(6, 4, up ? 7 : 4, 7, 6, zTop, shirt);       // right arm, raised or down
+      const t = TOOL[tool];
+      if (t.handle) v.box(7, 4, zTop - 1, 8, 5, zTop, C.handle);
+      const h = t.head, col = h[6] === 'steel' ? C.steel : h[6] === 'wood' ? C.handle : h[6] === 'glass' ? C.glass : C.handle;
+      v.box(7 + h[0], 4 + h[1], zTop - 1 + h[2], 8 + h[3], 4 + h[4], zTop - 1 + h[5], col);
     }
     return v;
+  }
+  // The key that names a person's look: pose, load, tool, arm, role and star. Used by the page and the showcase.
+  function personKey(o) {
+    return ['person', o.leg || 's', o.carry ? 1 : 0, o.tool || 'none', o.arm || 0, o.role || 'none', o.star ? 1 : 0].join('-');
   }
 
   function buildVox(key) {
@@ -207,7 +259,7 @@
     } else if (key.indexOf('person') === 0) {
       // person-<leg>-<carry>-<tool>-<arm>
       const p = key.split('-');
-      return personVox(p[1], p[2] === '1', p[3], parseInt(p[4], 10)).list();
+      return personVox(p[1], p[2] === '1', p[3], parseInt(p[4], 10), p[5] || 'none', p[6] === '1').list();
     }
     return v.list();
   }
@@ -276,5 +328,6 @@
 
   root.C4ART = { N: N, TW: TW, TH: TH, HW: HW, HH: HH, VS: VS, CANVAS_W: CANVAS_W, CANVAS_H: CANVAS_H,
     CANVAS_AX: CANVAS_AX, CANVAS_AY: CANVAS_AY, SPRITE_Q: SPRITE_Q, model: model, sprite: sprite, iso: iso,
+    personKey: personKey, ROLE: ROLE, TOOL: TOOL, ROLE_OF: ROLE_OF, TOOL_OF: TOOL_OF,
     shade: shade, hash2: hash2, C: C };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
