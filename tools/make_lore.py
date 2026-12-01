@@ -4,28 +4,33 @@
 Run after tools/make_lore_voice.py: python3 tools/make_lore.py
 Each chapter with a recording also gets its timing (audio/lore/<book>-chNN.json): when each paragraph is read, and the sound cues.
 """
-import json, os, re
+import json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lore_cyoa
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOOKS = [
     dict(no=1, folder='book-1-the-waking-heart', id='book1', title='The Keeper of the Wheel'),
     dict(no=2, folder='book-2-the-gear-works', id='book2', title='The Long Road'),
     dict(no=3, folder='book-3-the-lanes', id='book3', title='The Lanes'),
+    dict(no=4, folder='book-4-the-newcomer', id='book4', title='The Newcomer', cyoa=True),   # one page per file, choices at the end
 ]
 CHAPTERS = 10
 
 
 def read_chapter(folder, n):
     path = os.path.join(ROOT, 'lore', 'books', folder, 'published', 'current', 'chapter-%02d.md' % n)
-    lines = open(path, encoding='utf-8').read().split('\n')
+    text, _, choices = open(path, encoding='utf-8').read().partition('\n## Choices')   # book 4: the choices are buttons
+    lines = text.split('\n')
     epilogue = bool(re.match(r'^#\s*Epilogue\b', lines[0]))
-    title = re.sub(r'^#\s*(Chapter \d+|Epilogue):\s*', '', lines[0]).strip()
+    title = re.sub(r'^#\s*(Chapter \d+|Page \d+|Epilogue):\s*', '', lines[0]).strip()
     paras = []
     for block in re.split(r'\n\s*\n', '\n'.join(lines[1:])):
         b = block.strip()
         if b and not b.startswith('*Read it aloud') and not set(b) <= set('-*_ '):
             paras.append(b)
-    return title, paras, epilogue
+    return title, paras, epilogue, [lore_cyoa.parse_choice(l[2:]) for l in choices.split('\n') if l.startswith('- ')]
 
 
 def read_prompts(folder):
@@ -56,9 +61,10 @@ def main():
             continue                            # a book shows on the page once it is published
         chapters = []
         prompts = read_prompts(b['folder'])
+        tree = lore_cyoa.tree_pages() if b.get('cyoa') and os.path.exists(lore_cyoa.TREE) else {}   # book 4: each page's kind and status
         cur = os.path.join(ROOT, 'lore', 'books', b['folder'], 'published', 'current')
         for n in sorted(int(m.group(1)) for f in os.listdir(cur) for m in [re.match(r'chapter-(\d+)\.md$', f)] if m):
-            title, paras, epilogue = read_chapter(b['folder'], n)
+            title, paras, epilogue, choices = read_chapter(b['folder'], n)
             audio = 'audio/lore/%s-ch%02d.mp3' % (b['id'], n)
             has_audio = os.path.exists(os.path.join(ROOT, audio))
             timing = None                       # from tools/make_lore_voice.py: paragraph times, sound cues
@@ -67,10 +73,22 @@ def main():
                 tj = json.load(open(tpath))
                 if len(tj.get('paras', [])) == len(paras):      # an old recording of different text keeps the estimate
                     timing = {'paras': tj['paras'], 'cues': tj.get('cues', []), 'duration': tj.get('duration')}
-            chapters.append({'n': n, 'title': title, 'epilogue': epilogue, 'paragraphs': paras, 'audio': audio if has_audio else None, 'timing': timing, 'prompts': prompts.get(n, [])})
+            ch = {'n': n, 'title': title, 'epilogue': epilogue, 'paragraphs': paras, 'audio': audio if has_audio else None, 'timing': timing, 'prompts': prompts.get(n, [])}
+            if b.get('cyoa'):
+                tp = tree.get(n, {})
+                ch['kind'] = tp.get('kind') or ('end' if not choices else ('knot' if title.startswith('Knot') else 'page'))
+                ch['status'] = tp.get('status', 'draft')        # blank, sketch, outline, draft or polished (tools/cyoa STATUSES)
+                if ch['status'] == 'blank':
+                    ch['kind'] = 'end:blank'                     # not written yet: the reader can only go back
+                ch['choices'] = [{'to': c['target'], 'text': c['text'], 'needs': c['needs'], 'effects': c['effects']} for c in choices]
+            chapters.append(ch)
         vfile = os.path.join(ROOT, 'lore', 'books', b['folder'], 'published', 'current', 'VERSION')
         version = int(open(vfile).read().strip()) if os.path.exists(vfile) else 0
-        books.append({'no': b['no'], 'title': b['title'], 'version': version, 'chapters': chapters})
+        book = {'no': b['no'], 'title': b['title'], 'version': version, 'chapters': chapters}
+        if b.get('cyoa'):                       # the reader's character sheet: where it starts, and the early endings
+            book['cyoa'] = {'start': lore_cyoa.START, 'stats': lore_cyoa.STATS, 'skills': lore_cyoa.SKILLS, 'cap': lore_cyoa.CAP,
+                            'early': sorted(n for n, p in tree.items() if p['kind'] in ('end:early', 'end:trap')) or sorted(lore_cyoa.EARLY)}
+        books.append(book)
     data = {'books': books}
     body = '// Made by tools/make_lore.py from the chapter drafts. Do not edit by hand.\nwindow.FGW_LORE = %s;\n' % json.dumps(data, ensure_ascii=False, indent=1)
     with open(os.path.join(ROOT, 'js', 'lore_data.js'), 'w', encoding='utf-8') as f:

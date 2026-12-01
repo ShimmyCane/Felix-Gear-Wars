@@ -8,7 +8,7 @@
 <style>
   /* the lore page: one chapter at a time */
   body.lore { overflow: auto; height: auto; min-height: 100%; background: var(--paper); }
-  .loreWrap { max-width: 720px; margin: 0 auto; padding: 18px 16px 48px; }
+  .loreWrap { max-width: 720px; margin: 0 auto; padding: 18px 16px 110px; }
   .loreTop { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .loreTop a { color: var(--ink); font-weight: 800; }
   .loreBook { margin: 8px 0 4px; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
@@ -49,6 +49,34 @@
   .pic h3 { margin: 0 0 6px; font-size: 16px; }
   .pic p { font-size: 14px; line-height: 1.45; margin: 0 0 8px; opacity: .92; }
   .pic button { min-height: 40px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--btn); color: var(--ink); font-weight: 800; font-size: 14px; }
+  /* book 4: a choose-your-own-adventure; every page ends in a choice */
+  .loreChoices { margin: 16px 0 0; display: grid; gap: 10px; }
+  .loreChoices[hidden] { display: none; }
+  .loreChoices h2 { margin: 4px 0 0; font-size: 18px; }
+  .loreChoices button { text-align: left; min-height: 52px; padding: 10px 16px; border: 2px solid var(--ink); border-radius: 14px; background: var(--btn); color: var(--ink); font-weight: 800; font-size: 17px; line-height: 1.3; }
+  .loreChoices button[disabled] { background: var(--panel); opacity: .6; font-weight: 600; }
+  .loreChoices button .why { display: block; font-size: 14px; font-weight: 600; font-style: italic; margin-top: 3px; }
+  .loreChoices button.again { background: var(--panel); }
+  .loreStub { display: inline-block; margin: 0 0 10px; padding: 2px 10px; border: 2px dashed var(--ink); border-radius: 999px; font-size: 13px; font-weight: 800; }
+  .loreStub[hidden] { display: none; }
+  .loreSheet { margin: 14px 0 0; background: var(--panel); border: 2px solid var(--ink); border-radius: 14px; padding: 8px 14px; }
+  .loreSheet[hidden] { display: none; }
+  .loreSheet summary { min-height: 40px; display: flex; align-items: center; font-weight: 800; cursor: pointer; }
+  .loreSheet dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 6px 0 10px; font-size: 15px; }
+  .loreSheet dt { font-weight: 800; }
+  .loreSheet dd { margin: 0; }
+  /* draft mode: rate each page 1 to 5 and leave a quick note, at the very bottom (on by default; Settings turns it off) */
+  .loreDraft { margin: 22px 0 0; background: var(--panel); border: 2px dashed var(--ink); border-radius: 16px; padding: 12px 14px 14px; }
+  .loreDraft[hidden] { display: none; }
+  .loreDraft h2 { margin: 0 0 2px; font-size: 17px; }
+  .draftStars { display: flex; gap: 6px; margin: 8px 0 10px; }
+  .draftStars button { width: 48px; height: 48px; border: 2px solid var(--ink); border-radius: 12px; background: var(--paper); color: var(--ink); font-size: 24px; line-height: 1; }
+  .draftStars button[aria-pressed="true"] { background: var(--gold); }
+  .loreDraft textarea { width: 100%; min-height: 72px; font: inherit; font-size: 16px; padding: 8px 10px; border: 2px solid var(--ink); border-radius: 12px; background: var(--paper); color: var(--ink); resize: vertical; }
+  .draftRow { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+  .draftRow button { min-height: 44px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 12px; background: var(--btn); color: var(--ink); font-weight: 800; font-size: 16px; }
+  .draftList { list-style: none; padding: 0; margin: 10px 0 0; font-size: 14px; }
+  .draftList li { padding: 6px 0; border-top: 1px dashed rgba(43,26,18,.35); white-space: pre-wrap; }
   @media (max-width: 480px) { .loreTitle { font-size: 24px; } .loreCard p { font-size: 17px; } }
 </style>
 </head>
@@ -63,6 +91,9 @@
     <p class="loreNote">Speed changes the narration only, and the pitch stays the same. Your choice is remembered on this device.</p>
     <label class="loreCheck"><input id="optMusic" type="checkbox" checked> Quiet music under the story</label>
     <label class="loreCheck"><input id="optSounds" type="checkbox" checked> Story sounds (the tick, the bell, the clap)</label>
+    <h2 class="picsHead">Draft mode</h2>
+    <label class="loreCheck"><input id="optDraft" type="checkbox" checked> Draft mode: rate each page and leave a note (at the bottom of the page)</label>
+    <p class="loreNote">Notes are kept on this device with the game's notes (⚙️ in the game), and sent to the family database when you are signed in there.</p>
     <p class="loreNote">The music and sounds are made in the page, like the game's. The music gets a little louder in the long pauses.</p>
     <h2 class="picsHead">Pictures for this chapter</h2>
     <p class="loreNote">Prompts for an image generator. Each one includes the style guide and the character looks, so the pictures match.</p>
@@ -72,14 +103,25 @@
   <h1 id="loreTitle" class="loreTitle">Lore</h1>
   <div id="loreBooks" class="loreBooks" role="group" aria-label="Books"></div>
   <nav id="loreNav" class="loreNav" aria-label="Chapters"></nav>
+  <span id="loreStub" class="loreStub" hidden></span>
   <article class="loreCard" id="loreCard"></article>
+  <section id="loreChoices" class="loreChoices" aria-label="What do you do?" hidden></section>
+  <details id="loreSheet" class="loreSheet" hidden><summary>Your sheet</summary><div id="loreSheetBody"></div></details>
   <audio id="loreAudio" class="loreAudio" controls preload="none" hidden></audio>
   <button id="loreFab" class="loreFab" type="button" aria-label="Play chapter" hidden>&#9654;</button>
   <div class="loreSteps">
     <button id="lorePrev" type="button">&larr; Previous</button>
     <button id="loreNext" type="button">Next &rarr;</button>
   </div>
-  <p class="loreNote">Chapters read one at a time. Start at chapter 1; the link keeps your place (for example, lore.html#2-3 for book 2, chapter 3).</p>
+  <p class="loreNote" id="loreHelp">Chapters read one at a time. Start at chapter 1; the link keeps your place (for example, lore.html#2-3 for book 2, chapter 3).</p>
+  <section id="loreDraft" class="loreDraft" aria-label="Draft mode: rate this page">
+    <h2>Draft mode</h2>
+    <p class="loreNote" id="draftAsk">How was this page?</p>
+    <div id="draftStars" class="draftStars" role="group" aria-label="Rate this page from 1 to 5"></div>
+    <textarea id="draftNote" placeholder="A quick note: what to change, what you loved, a word that's wrong…" aria-label="A note about this page"></textarea>
+    <div class="draftRow"><button id="draftSave" type="button">Save</button><span id="draftStatus" class="loreNote" role="status"></span></div>
+    <ul id="draftList" class="draftList" aria-label="Your notes on this page"></ul>
+  </section>
 </div>
 <script src="js/lore_data.js"></script>
 <script src="js/audio.js"></script>
@@ -234,8 +276,8 @@
     if (m && m[2]) { book = +m[1]; chap = +m[2]; } else if (m) { chap = +m[1]; }
     var bi = Math.max(0, Math.min(books.length - 1, book - 1));
     if (!bookOpen(bi)) return firstUnread();
-    var ci = Math.max(1, Math.min(books[bi].chapters.length, chap));
-    return [bi, ci];
+    var has = books[bi].chapters.some(function (x) { return x.n === chap; });
+    return [bi, has ? chap : books[bi].chapters[0].n];
   }
   // the image prompts for the chapter, in the Settings panel; each one can be copied whole
   function buildPics(c) {
@@ -257,10 +299,12 @@
   }
   function show(bi, k, push) {
     if (!bookOpen(bi)) { var fu = firstUnread(); bi = fu[0]; k = fu[1]; }
-    b = bi; n = k; var book = books[bi], c = book.chapters[k - 1];
+    if (bi !== navBook) buildNav(bi);
+    var book = books[bi], c = book.chapters.find(function (x) { return x.n === k; }) || book.chapters[0]; k = c.n;
+    b = bi; n = k;
     markRead(bi, k);
     document.getElementById('loreBook').textContent = 'Book ' + book.no + ': ' + book.title;
-    var head = c.epilogue ? 'Epilogue' : 'Chapter ' + c.n;
+    var head = c.epilogue ? 'Epilogue' : (book.cyoa ? 'Page ' : 'Chapter ') + c.n;
     document.getElementById('loreTitle').textContent = head + ': ' + c.title;
     document.title = 'Lore: Book ' + book.no + ', ' + head + ' \u00b7 ' + c.title;
     card.textContent = '';
@@ -284,12 +328,17 @@
     buildBookBar();
     Array.prototype.forEach.call(bookBar.children, function (x) { x.setAttribute('aria-current', +x.getAttribute('data-bi') === bi ? 'true' : 'false'); });
     var tens = book.chapters.filter(function (x) { return !x.epilogue; }).length;
-    document.getElementById('loreProgress').textContent = 'Book ' + book.no + ' \u00b7 ' + (c.epilogue ? 'epilogue' : 'chapter ' + k + ' of ' + tens) + (book.version ? ' \u00b7 version ' + book.version : '');
+    document.getElementById('loreProgress').textContent = 'Book ' + book.no + ' \u00b7 ' + (c.epilogue ? 'epilogue' : (book.cyoa ? 'page ' : 'chapter ') + k + ' of ' + tens) + (book.version ? ' \u00b7 version ' + book.version : '');
+    cyoaShow(book, c);
+    draftShow(book, c);
     if (push) history.replaceState(null, '', '#' + book.no + '-' + k);
     window.scrollTo(0, 0);
   }
+  var navBook = -1;
   function buildNav(bi) {
+    navBook = bi;
     nav.textContent = '';
+    nav.hidden = !!books[bi].cyoa;      // book 4 is read by choosing, not by page number
     books[bi].chapters.forEach(function (c) {
       var x = document.createElement('button'); x.type = 'button'; x.textContent = c.epilogue ? 'Epilogue' : c.n; x.setAttribute('aria-label', (c.epilogue ? 'Epilogue' : 'Chapter ' + c.n) + ': ' + c.title);
       x.addEventListener('click', function () { show(bi, c.n, true); });
@@ -305,6 +354,152 @@
       bookBar.appendChild(x);
     });
   }
+  // ---- book 4: the reader's character sheet (hidden numbers that open or shut the choices), kept on this device ----
+  var CY_KEY = 'fgw.lore.cyoa', cyMem = null;
+  var choicesBox = document.getElementById('loreChoices'), sheetBox = document.getElementById('loreSheet'), sheetBody = document.getElementById('loreSheetBody');
+  var steps = document.querySelector('.loreSteps'), help = document.getElementById('loreHelp');
+  function cyFresh(book) { var s = JSON.parse(JSON.stringify(book.cyoa.start)); s.items = []; return { page: 1, sheet: s, knot: null, path: [1] }; }
+  function cyLoad(book) {
+    var st = cyMem;
+    try { st = JSON.parse(localStorage.getItem(CY_KEY) || 'null') || cyMem; } catch (e) { /* storage blocked: this visit only */ }
+    return st && st.sheet ? st : cyFresh(book);
+  }
+  function cySave(st) { cyMem = st; try { localStorage.setItem(CY_KEY, JSON.stringify(st)); } catch (e) { /* storage blocked: this visit only */ } }
+  // the same rules as tools/lore_cyoa.py: "spear 2 or ledger 1 and coins 3" ("and" binds tighter), good/evil and law/chaos are two axes
+  function needsOk(s, needs) {
+    if (!needs) return true;
+    return needs.split(/\s+or\s+/).some(function (alt) {
+      return alt.split(/\s+and\s+/).every(function (part) {
+        part = part.trim();
+        if (part.indexOf('item:') === 0) return s.items.indexOf(part.slice(5)) >= 0;
+        var w = part.split(' '), name = w[0], num = +(w[1] || 1);
+        if (name === 'good') return s.ge >= num;
+        if (name === 'evil') return s.ge <= -num;
+        if (name === 'law') return s.lc >= num;
+        if (name === 'chaos') return s.lc <= -num;
+        return (s[name] || 0) >= num;
+      });
+    });
+  }
+  function applyFx(s, fx, cap) {
+    s = JSON.parse(JSON.stringify(s));
+    fx.forEach(function (e) {
+      if (e.indexOf('item:') === 0) { if (s.items.indexOf(e.slice(5)) < 0) s.items.push(e.slice(5)); return; }
+      var m = /^([a-z]+)([+-])(\d+)$/.exec(e); if (!m) return;
+      var d = (m[2] === '+' ? 1 : -1) * +m[3], key = { good: 'ge', evil: 'ge', law: 'lc', chaos: 'lc' }[m[1]] || m[1];
+      if (m[1] === 'evil' || m[1] === 'chaos') d = -d;
+      s[key] = Math.max(-cap, Math.min(cap, (s[key] || 0) + d));
+    });
+    return s;
+  }
+  var ITEM = { scar: 'an old scar', notes: "Captain Cogsworth's notes", letter: "the Horde runner's letter", map: "the Horde camp's map" };
+  function needsText(needs) {
+    return needs.replace(/item:(\w+)/g, function (_, x) { return ITEM[x] || x; }).replace(/\bgrave\b/g, 'grave runes').replace(/\bhorde\b/g, "the Horde folk's trust")
+      .replace(/\bworks\b/g, "the Works' trust").replace(/ or /g, ', or ');
+  }
+  function cap1(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
+  function drawSheet(book, s) {
+    var cy = book.cyoa, rows = [];
+    rows.push(['Body', ['health', 'strength', 'dexterity', 'defence'].map(function (k) { return cap1(k) + ' ' + s[k]; }).join(', ')]);
+    rows.push(['Mind', ['intelligence', 'charisma'].map(function (k) { return cap1(k) + ' ' + s[k]; }).join(', ')]);
+    var sk = cy.skills.filter(function (k) { return s[k] > 0; }).map(function (k) { return (k === 'grave' ? 'Grave runes' : cap1(k)) + ' ' + s[k]; });
+    rows.push(['Skills', sk.length ? sk.join(', ') : 'none yet']);
+    rows.push(['Coins', String(s.coins)]);
+    rows.push(['Carrying', s.items.length ? s.items.map(function (x) { return ITEM[x] || x; }).join(', ') : 'nothing much']);
+    rows.push(['Trust', "the Works " + s.works + ', the Horde folk ' + s.horde]);
+    rows.push(['You are', (s.lc >= 2 ? 'lawful' : s.lc <= -2 ? 'chaotic' : 'neutral') + ' and ' + (s.ge >= 2 ? 'good' : s.ge <= -2 ? 'evil' : 'neutral')]);
+    sheetBody.textContent = '';
+    var dl = document.createElement('dl');
+    rows.forEach(function (r) { var dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = r[0]; dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd); });
+    sheetBody.appendChild(dl);
+  }
+  function cyBtn(label, why, onClick, cls) {
+    var x = document.createElement('button'); x.type = 'button'; if (cls) x.className = cls;
+    x.appendChild(document.createTextNode(label));
+    if (why) { var w = document.createElement('span'); w.className = 'why'; w.textContent = why; x.appendChild(w); }
+    if (onClick) x.addEventListener('click', onClick); else x.disabled = true;
+    choicesBox.appendChild(x);
+  }
+  function cyoaShow(book, c) {
+    var on = !!book.cyoa;
+    var badge = { blank: 'Blank page: not written yet', sketch: 'Sketch: a few sentences that carry the story', outline: 'Outline: to be written in full',
+      draft: 'Draft: written in full, not yet polished' }[c.status];
+    var sb = document.getElementById('loreStub'); sb.hidden = !(on && badge); sb.textContent = badge || '';
+    choicesBox.hidden = !on; sheetBox.hidden = !on; steps.hidden = on;
+    help.textContent = on ? 'Every page ends in a choice. What you have done so far opens some roads and shuts others; your sheet keeps count, on this device.' :
+      'Chapters read one at a time. Start at chapter 1; the link keeps your place (for example, lore.html#2-3 for book 2, chapter 3).';
+    if (!on) return;
+    var bi = books.indexOf(book), st = cyLoad(book);
+    if (c.n === 1 && st.page !== 1) st = cyFresh(book);           // page 1 always starts a new life
+    st.page = c.n;
+    if (c.kind === 'knot') st.knot = { page: c.n, sheet: st.sheet, path: st.path.slice() };   // where "go back" returns to
+    cySave(st);
+    drawSheet(book, st.sheet);
+    choicesBox.textContent = '';
+    var h = document.createElement('h2'); h.textContent = (c.kind || '').indexOf('end') === 0 ? 'The end' : 'What do you do?'; choicesBox.appendChild(h);
+    (c.choices || []).forEach(function (ch) {
+      if (needsOk(st.sheet, ch.needs)) {
+        cyBtn(ch.text, '', function () {
+          var nx = cyLoad(book); nx.sheet = applyFx(nx.sheet, ch.effects, book.cyoa.cap); nx.path.push(ch.to); nx.page = ch.to; cySave(nx);
+          show(bi, ch.to, true);
+        });
+      } else cyBtn(ch.text, 'Needs ' + needsText(ch.needs), null);
+    });
+    if ((c.kind || '').indexOf('end') === 0) {
+      if (st.knot) cyBtn('Go back to the last knot (page ' + st.knot.page + ')', '', function () {
+        var k = cyLoad(book), kn = k.knot; k.sheet = kn.sheet; k.path = kn.path.slice(); k.page = kn.page; cySave(k); show(bi, kn.page, true);
+      }, 'again');
+      cyBtn('Start a new life', '', function () { cySave(cyFresh(book)); show(bi, 1, true); }, 'again');
+    }
+  }
+  // ---- draft mode: a rating (1 to 5) and a quick note for each page, saved with the game's notes (fgw.notes, js/notes.js format) ----
+  var DRAFT_KEY = 'fgw.lore.draft', RATE_KEY = 'fgw.lore.ratings', NOTES_KEY = 'fgw.notes';
+  var draftBox = document.getElementById('loreDraft'), optDraft = document.getElementById('optDraft'), starBox = document.getElementById('draftStars');
+  var draftNote = document.getElementById('draftNote'), draftStatus = document.getElementById('draftStatus'), draftList = document.getElementById('draftList');
+  var draftOn = true, picked = 0, here = null, memNotes = null, memRates = {};
+  try { draftOn = localStorage.getItem(DRAFT_KEY) !== 'off'; } catch (e) { /* storage blocked: on */ }
+  function readJSON(k, d) { try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch (e) { return d; } }
+  function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function allNotes() { return readJSON(NOTES_KEY, memNotes || []); }
+  function stars(n) { return '\u2605\u2605\u2605\u2605\u2605'.slice(0, n) + '\u2606\u2606\u2606\u2606\u2606'.slice(0, 5 - n); }
+  for (var si = 1; si <= 5; si++) (function (v) {
+    var x = document.createElement('button'); x.type = 'button'; x.textContent = '\u2605'; x.setAttribute('aria-label', v + (v === 1 ? ' star' : ' stars')); x.setAttribute('aria-pressed', 'false');
+    x.addEventListener('click', function () { picked = picked === v ? 0 : v; drawStars(); draftStatus.textContent = picked ? stars(picked) + ' (not saved yet)' : ''; });
+    starBox.appendChild(x);
+  })(si);
+  function drawStars() { Array.prototype.forEach.call(starBox.children, function (x, i) { x.setAttribute('aria-pressed', i < picked ? 'true' : 'false'); }); }
+  function drawDraftList() {
+    draftList.textContent = '';
+    allNotes().filter(function (n) { return n.where && n.where.page === 'lore.html' && n.where.item === here.item; })
+      .sort(function (a, b) { return a.at < b.at ? 1 : -1; }).forEach(function (n) {
+        var li = document.createElement('li'); li.textContent = new Date(n.at).toLocaleString() + '\n' + n.text; draftList.appendChild(li);
+      });
+  }
+  function draftShow(book, c) {
+    draftBox.hidden = !draftOn;
+    here = { item: book.no + '-' + c.n, label: 'Lore · Book ' + book.no + ' · ' + (c.epilogue ? 'Epilogue' : (book.cyoa ? 'Page ' : 'Chapter ') + c.n) + ': ' + c.title, version: 'lore book ' + book.no + ' v' + (book.version || 0) };
+    document.getElementById('draftAsk').textContent = 'How was this ' + (book.cyoa ? 'page' : c.epilogue ? 'epilogue' : 'chapter') + '? Tap the stars, add a note if you like, then Save.';
+    picked = readJSON(RATE_KEY, memRates)[here.item] || 0; drawStars();
+    draftNote.value = ''; draftStatus.textContent = picked ? 'Your rating: ' + stars(picked) : '';
+    drawDraftList();
+  }
+  document.getElementById('draftSave').addEventListener('click', function () {
+    var text = draftNote.value.trim();
+    if (!picked && !text) { draftStatus.textContent = 'Tap a star or write a note first.'; return; }
+    var rates = readJSON(RATE_KEY, memRates); if (picked) rates[here.item] = picked; memRates = rates; writeJSON(RATE_KEY, rates);
+    var note = { id: 'n-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7), at: new Date().toISOString(), status: 'open',
+      text: (picked ? stars(picked) + ' ' + picked + '/5' : 'No rating') + (text ? ' \u00b7 ' + text : ''),
+      where: { page: 'lore.html', item: here.item, label: here.label }, version: here.version };
+    var list = allNotes(); list.push(note); memNotes = list;
+    var kept = writeJSON(NOTES_KEY, list);
+    draftNote.value = ''; draftStatus.textContent = kept ? 'Saved \u2713' : 'Saved for this visit (this browser is not keeping data)';
+    drawDraftList();
+  });
+  optDraft.checked = draftOn;
+  optDraft.addEventListener('change', function () {
+    draftOn = optDraft.checked; draftBox.hidden = !draftOn;
+    try { localStorage.setItem(DRAFT_KEY, draftOn ? 'on' : 'off'); } catch (e) { /* storage blocked: this visit only */ }
+  });
   buildBookBar();
   buildNav(0);
   prev.addEventListener('click', function () {
@@ -317,7 +512,6 @@
   });
   window.addEventListener('hashchange', function () { var h = fromHash(); show(h[0], h[1], false); });
   var start = fromHash(); show(start[0], start[1], false);
-  if (start[0] !== 0) buildNav(start[0]);
 })();
 </script>
 </body>

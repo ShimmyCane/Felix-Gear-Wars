@@ -1,0 +1,204 @@
+{
+ "title": "Book 4: The Newcomer",
+ "stats": [
+  "health",
+  "strength",
+  "dexterity",
+  "defence",
+  "intelligence",
+  "charisma"
+ ],
+ "skills": [
+  "spear",
+  "forge",
+  "ledger",
+  "trade",
+  "runes",
+  "grave",
+  "healing",
+  "stealth",
+  "speech"
+ ],
+ "start": {
+  "health": 1,
+  "strength": 1,
+  "dexterity": 1,
+  "defence": 1,
+  "intelligence": 1,
+  "charisma": 1,
+  "spear": 0,
+  "forge": 0,
+  "ledger": 0,
+  "trade": 0,
+  "runes": 0,
+  "grave": 0,
+  "healing": 0,
+  "stealth": 0,
+  "speech": 0,
+  "coins": 1,
+  "works": 0,
+  "horde": 0,
+  "ge": 0,
+  "lc": 0
+ },
+ "cap": 9,
+ "axes": {
+  "good": [
+   "ge",
+   1
+  ],
+  "evil": [
+   "ge",
+   -1
+  ],
+  "law": [
+   "lc",
+   1
+  ],
+  "chaos": [
+   "lc",
+   -1
+  ]
+ },
+ "full_endings": [
+  "end:life"
+ ],
+ "targets": {
+  "choices": {
+   "2": 0.7,
+   "3": 0.2,
+   "4": 0.1
+  },
+  "endings": [
+   30,
+   50
+  ],
+  "kinds": {
+   "life": 16,
+   "early": 12,
+   "trap": 6,
+   "small": 6
+  },
+  "longest": 25,
+  "full_length": [
+   18,
+   25
+  ],
+  "max_share": 0.05,
+  "favourite": 0.7,
+  "obvious_trap": 0.25
+ },
+ "periods": [
+  {
+   "letter": "A",
+   "name": "Youth in the meadow",
+   "pages": [
+    1
+   ]
+  },
+  {
+   "letter": "B",
+   "name": "The Heart leaves (years pass)",
+   "pages": [
+    11
+   ]
+  },
+  {
+   "letter": "C",
+   "name": "The Works years",
+   "pages": [
+    12,
+    13,
+    14,
+    68
+   ]
+  },
+  {
+   "letter": "D",
+   "name": "The long road",
+   "pages": [
+    15,
+    16,
+    86,
+    87,
+    100
+   ]
+  },
+  {
+   "letter": "E",
+   "name": "The new Keep",
+   "pages": [
+    76,
+    82,
+    93,
+    98,
+    103,
+    111
+   ]
+  },
+  {
+   "letter": "F",
+   "name": "The gate opens",
+   "pages": [
+    22
+   ]
+  },
+  {
+   "letter": "G",
+   "name": "The Gate War",
+   "pages": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    113,
+    158,
+    160
+   ]
+  },
+  {
+   "letter": "H",
+   "name": "The truce",
+   "pages": [
+    31
+   ]
+  },
+  {
+   "letter": "I",
+   "name": "The settled valley",
+   "pages": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    133
+   ]
+  },
+  {
+   "letter": "J",
+   "name": "The second voice",
+   "pages": [
+    38
+   ]
+  }
+ ],
+ "retired": [
+  126,
+  135,
+  140,
+  142,
+  143,
+  145,
+  180,
+  186,
+  188,
+  190
+ ],
+ "start_jitter": 1
+}

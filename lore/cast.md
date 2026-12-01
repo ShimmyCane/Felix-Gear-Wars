@@ -74,6 +74,17 @@ Each one is the boss of a level in the game.
 - **Pell** (they/them), nineteen, the newest. Sent from the wizards' school with the old lane whistle.
 - **Corra** (she/her), a battlemage sent by the Battlemage King (book 2) for the last road. A small part.
 
+### Book 4: The Newcomer
+- **You** (never named, no pronoun), the newcomer: arrives in the meadow knowing nothing and lives a whole life, one choice at a time.
+- **Sergeant Thorne** (she/her) hands out spears at the meadow wall; a scar across her chin. "Point goes towards them."
+- **Captain Rook** (he/him), a young captain at the meadow wall.
+- **Linnet** (she/her), a girl with flour on her nose, and **Bartle** (he/him), the meadow's miller.
+- **Grub** (he/him), a young Horde scout, not very good at it.
+- **Crow** (he/him) keeps the grave field and the black book of grave runes, and never says them.
+- **Captain Greaves** (she/her), captain of the Works' guard; **Sergeant Holm** (he/him) on the Heart's wagon.
+- Returning: Ivo, Oda, Tomas, Mara, Sela, Juno, Anselm, Pim, Tobin and his squad, Bea, Clatter, the Ash Wizard, Lisk, the Rust King and Rivet
+  (where each one is, page by page: `lore/books/book-4-the-newcomer/bible.md`).
+
 ## Motifs in each book
 - Book 1 (The Keeper of the Wheel): friendship (Ivo and Nell), loyalty (Oda, the spearman), hard work (the wheel), good decisions (Ivo says no to stopping).
 - Book 2 (The Gear Works): friendship (Mara and Juno), loyalty (Wend keeps her word), long-term gain (the grain store), good decisions (Mara asks for help).

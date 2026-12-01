@@ -2,6 +2,97 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.18.2
+
+- **Read as a reader, in the storyline map** (`planning/tree.html`):
+  - choose your starting stats, or nudge them at random, then read page by page; each choice changes your sheet, and only the choices
+    your sheet allows are shown;
+  - beside your sheet are the expected stats for that page: the average and usual range of simulated readers, who now start with
+    slightly randomized stats (`start_jitter`);
+  - clicking any page shows the same expected stats.
+
+- **A status for every book 4 page:** blank, sketch, outline, draft, polished. 50 pages are polished, 56 are drafts and 79 are sketches.
+  - **On the Lore page:** each status but polished shows a badge.
+  - **In the map (`tree.html`):** a "Colour by status" switch, a border style for each status, a pages-by-status chart, and a Flags tab.
+  - **In the diagrams:** a new status diagram, `planning/schematics/book-4-status.svg`.
+  - A choice to a page that doesn't exist yet makes a blank page: a road planned but not written.
+- **Editing the story with a tool:** `cyoa.py insert | cull | retarget | status | flags | done`, wrapped for book 4 as
+  `lore_cyoa.py edit ...` and `lore_cyoa.py sync`. Each edit rewrites the tree, gives a new page the next free number (retired numbers
+  are refused), keeps the page files in line, and records creative flags for what a writer must look at.
+- **`SKILLS_SCHEMATIC.md`:** every skill and tool built for this repo, what each runs and what it makes, with diagrams. The `write`
+  skill now covers book 4's workflow; there are new lessons in `tools/cyoa/LESSONS.md` and `research/lessons_opus.md`.
+
+- **Book 4 on the Lore page is now the framework tree** (published v004, 185 pages).
+  - **The written pages:** the 50 written pages are re-fitted to their new choices. 56 more are written in full: the stubs that
+    simulated readers reach most, plus five life endings, about 15,000 words. So 106 pages are written.
+  - **Stubs:** 79 are short drafts of a few sentences, shown with a "Draft page" badge, so the whole story can be followed and rated
+    in draft mode.
+  - **Changes to the tree:** 30 new stubs, among them Act 4's first early ends, setbacks that don't end the story, and returning
+    characters. 5 pages with fake choices were culled; their numbers are retired.
+  - **Review:** `reviews/v3-review.md` covers every written page against the new tree and every fix.
+  - **Fixed on the Lore page:** pages are found by number, not position (book 4's numbers have gaps), and the new ending kinds
+    (`end:life` and so on) show their "go back" and "start again" buttons.
+- **`tools/cyoa`: the walker tracks only what matters.** On each page it keeps only the parts of the sheet that a later choice reads.
+  The results are the same; at 185 pages it explores a fraction of the sheets, where the full walk ran out of memory.
+
+- **Draft mode on the Lore page** (on by default; turn it off in ⚙️ Settings). At the very bottom of every chapter and every book 4 page:
+  - rate it from 1 to 5 stars, write a quick note, and Save;
+  - your earlier notes on that page are listed under it, and your rating is remembered;
+  - notes go into the game's notes (`fgw.notes`, the same format as ⚙️ notes in the game), labelled with the book, page and version,
+    and are sent to the family database the next time the game is opened while signed in. No database change: the rating is part
+    of the note's text.
+
+- **Book 4's framework (version 2)** in `lore/books/book-4-the-newcomer/planning/`. It is 160 pages: the 50 written pages and 110 stubs,
+  each with a title, a one-line plot and choices. There are 45 endings (16 lives, 12 early, 10 traps, 7 small lives). The longest road
+  is 21 choice pages, and choices are 2 on 78% of pages. `targets.md` has the agreed targets, `roads.md` the plot of every trade's road,
+  and `tree.md` the pages.
+- **`tools/cyoa/`, portable choose-your-own-adventure tools** (no packages; copy the folder into any repo):
+  - `cyoa.py build | audit | sim | json | md | html | new`;
+  - the engine `cyoa_lib.py`: load a markdown or JSON plan, the reader's sheet, every road, a wording rubric that predicts which choice
+    readers take, simulated readers, the audit, the layout;
+  - `cyoa_html.py` writes an interactive map from `book.json` and `analysis.json`: the tree (click, search, heat map, zoom), charts,
+    endings and audit, working from `file://`;
+  - `LESSONS.md` holds 23 lessons for writing one.
+
+  - **road codes:** every road has a name. Letters stand for the eras of the life, with two digits for each choice made in that era; a bare letter is an era slept through (`A0302B04C0103D02EF10...`). The codes are decoded by `cyoa.py road`, listed by `cyoa.py roads`, and highlighted in the map when you paste one in. Book 4 has ten eras.
+
+  `python3 -I tools/lore_cyoa.py tree` builds book 4's JSON, HTML and report. The diagrams `book-4-tree.svg` and `book-4-charts.svg`
+  are drawn from the same JSON.
+- **Book 4, The Newcomer, is written and published** (v001): a choose-your-own-adventure of fifty pages, every page a decision,
+  15,463 words. You arrive in the meadow knowing nothing and live a whole life through books 1 to 3: four acts, four knots, twelve endings
+  (eight lives, four early ends). What you choose adds to a hidden sheet (stats, skills, coins, things carried, trust, good and evil,
+  law and chaos), and the sheet opens or shuts the roads ahead; no dice. Told in the second person, present tense.
+  - **The Lore page reads it:** each page ends in choice buttons; a road you cannot take is greyed with what it needs; "Your sheet"
+    shows the numbers in words; an ending offers "go back to the last knot" or "start a new life". Kept on the device.
+  - **`tools/lore_cyoa.py`** walks every reader through the plan and the pages: no page unreachable, no choice untakeable, nobody
+    stranded at a knot with only an early end, the written pages match the plan. `lore.py test 4` runs it.
+  - **The page tree** replaces the lanes diagram (`planning/schematics/book-4-d.svg`): every page a box, every choice an arrow.
+  - **Narration ready to record:** a voice for every speaker (`tools/lore_voices.json`, book 4: returning voices kept), speaker fixes
+    in `lore/books/book-4-the-newcomer/speakers.json`, present-tense "says" understood by the narration tool, "Page N" read as the title.
+    Not recorded yet.
+  - The publishing, page-data, continuity and test tools all know book 4. Fixed on the Lore page: the chapter buttons now change when
+    you switch books.
+
+- **The `write` skill** (`.claude/skills/write/SKILL.md`). It covers writing for the lore with its narration and tests, from the lessons in `research/lessons_opus.md`: find the newest plan; outline first and show it; draft so the narrator gets it right; review; publish; add an epilogue if needed; narration (cast, speakers, a sample recording); test; follow every file that draws the story; finish.
+- **`tools/write_check.py`** (`python3 -I tools/lore.py test N --page`) tests a book end to end. It fails on:
+  - continuity errors;
+  - a line with no speaker;
+  - stale Lore page data;
+  - a recording that no longer fits its text;
+  - a chapter that will not load at phone width.
+
+  It warns on guessed speakers, lengths, repeated formulas, gaps in the game table and a missing epilogue. All three books pass.
+
+- **Book 4: three outline drafts for review** (`lore/books/book-4-the-newcomer/outline-drafts/`): A, The Long Life (one life across Campaigns One to Four); B, Four Lives (four short lives, one per campaign, linked by things left behind); C, The Town Desk (the new keeper of the settled town, solving its problems through other people's memories). Each has a branch-and-knot map drawn from the outline (`planning/schematics/book-4-a.svg`, `-b`, `-c`).
+- **Book 4: Option D chosen** (`outline-d-one-life-many-trades.md`). It builds on A:
+  - one life, many trades, with skills that cross over;
+  - a character sheet (body, mind, skills, inventory, wealth, trust) that opens and shuts doors;
+  - two-axis alignment;
+  - ten paths to the end and twenty branches that end, loop back or switch path;
+  - a tracking plan so new branches grow where readers go.
+
+  The diagram is drawn as lanes (`planning/schematics/book-4-d.svg`).
+
 ## 0.18.1
 
 - **An epilogue for each of books 1 to 3** (chapter 11 of each; each book is now published as v003). The games do things the books never

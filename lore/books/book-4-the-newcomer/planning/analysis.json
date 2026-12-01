@@ -1,0 +1,16149 @@
+{
+ "title": "Book 4: the tree (framework, version 2)",
+ "fail": [],
+ "warn": [
+  "ending 50 (A Quiet Life) is predicted 8.4% of readers (target: under 5%)",
+  "ending 71 (Drowned at the Ford) is predicted 6.8% of readers (target: under 5%)",
+  "ending 161 (A Rest Well Earned) is predicted 6.7% of readers (target: under 5%)",
+  "ending 114 (Bread for the Squads) is predicted 6.3% of readers (target: under 5%)",
+  "ending 49 (Exiled) is predicted 5.2% of readers (target: under 5%)",
+  "ending 101 (Keeper of the Old Hall) is predicted 5.1% of readers (target: under 5%)",
+  "ending 66 (Caught in the Grave Field) is predicted 5.1% of readers (target: under 5%)",
+  "the longest road is 26 choice pages (target: 25 at most)"
+ ],
+ "info": [
+  "pages 185 by status: blank 0, sketch 79, outline 0, draft 56, polished 50; choice pages 135; endings 50",
+  "choices 326; per page: 2 on 77%, 3 on 18%, 4 or more on 5% (target 70, 20, 10)",
+  "endings by kind: life 16, early 16, trap 11, small 7 (target life 16, early 12, trap 6, small 6)",
+  "roads a reader can walk: 2857489; longest 26 choice pages; full roads within 18 to 25 pages: 92%",
+  "reader sheets explored: 913467 (only the parts of a sheet that a later choice reads)"
+ ],
+ "targets": {
+  "choices": {
+   "2": 0.7,
+   "3": 0.2,
+   "4": 0.1
+  },
+  "endings": [
+   30,
+   50
+  ],
+  "kinds": {
+   "life": 16,
+   "early": 12,
+   "trap": 6,
+   "small": 6
+  },
+  "longest": 25,
+  "full_length": [
+   18,
+   25
+  ],
+  "max_share": 0.05,
+  "favourite": 0.7,
+  "obvious_trap": 0.25
+ },
+ "statuses": [
+  {
+   "name": "blank",
+   "text": "Blank: other pages lead here, but it does not exist yet (no title, no text)",
+   "count": 0
+  },
+  {
+   "name": "sketch",
+   "text": "Sketch: a few sentences that carry the story, enough to follow the road",
+   "count": 79
+  },
+  {
+   "name": "outline",
+   "text": "Outline: the beginning, middle, resolution and hook worked out, still to be written in full",
+   "count": 0
+  },
+  {
+   "name": "draft",
+   "text": "Draft: written in full, not yet polished for narration",
+   "count": 56
+  },
+  {
+   "name": "polished",
+   "text": "Polished: reviewed, every spoken line has a speaker, ready for audio production",
+   "count": 50
+  }
+ ],
+ "flags": [],
+ "readers": 20000,
+ "longest": 26,
+ "dist": {
+  "2": 104,
+  "3": 24,
+  "4": 7
+ },
+ "kinds": {
+  "early": 16,
+  "trap": 11,
+  "small": 7,
+  "life": 16
+ },
+ "roads_total": 2857489,
+ "lengths": {
+  "20": {
+   "life": 458682,
+   "small": 143951,
+   "early": 15812,
+   "trap": 44540
+  },
+  "18": {
+   "life": 236442,
+   "small": 76766,
+   "trap": 39118,
+   "early": 8311
+  },
+  "19": {
+   "early": 14618,
+   "life": 383932,
+   "small": 118306,
+   "trap": 50453
+  },
+  "16": {
+   "small": 23485,
+   "life": 40915,
+   "trap": 10009,
+   "early": 2077
+  },
+  "13": {
+   "early": 1132,
+   "small": 2142,
+   "trap": 469,
+   "life": 28
+  },
+  "17": {
+   "life": 109927,
+   "small": 43758,
+   "trap": 22012,
+   "early": 3331
+  },
+  "15": {
+   "small": 11141,
+   "early": 1864,
+   "trap": 4371,
+   "life": 11611
+  },
+  "21": {
+   "life": 382402,
+   "small": 123788,
+   "early": 10262,
+   "trap": 25096
+  },
+  "14": {
+   "early": 1559,
+   "small": 4395,
+   "trap": 1539,
+   "life": 1678
+  },
+  "12": {
+   "trap": 264,
+   "early": 559,
+   "small": 1061
+  },
+  "10": {
+   "small": 167,
+   "early": 78,
+   "trap": 48
+  },
+  "22": {
+   "life": 212124,
+   "small": 70744,
+   "early": 3652,
+   "trap": 8418
+  },
+  "23": {
+   "life": 75043,
+   "small": 25706,
+   "early": 770,
+   "trap": 1656
+  },
+  "11": {
+   "small": 424,
+   "early": 209,
+   "trap": 120
+  },
+  "9": {
+   "early": 50,
+   "small": 21,
+   "trap": 2
+  },
+  "7": {
+   "early": 15,
+   "small": 25,
+   "trap": 3
+  },
+  "24": {
+   "life": 17158,
+   "small": 6010,
+   "early": 86,
+   "trap": 172
+  },
+  "8": {
+   "early": 27,
+   "small": 6,
+   "trap": 6
+  },
+  "25": {
+   "life": 2120,
+   "small": 726
+  },
+  "26": {
+   "life": 68,
+   "small": 22
+  },
+  "5": {
+   "early": 1,
+   "trap": 1
+  },
+  "3": {
+   "early": 2
+  },
+  "4": {
+   "early": 1,
+   "trap": 2
+  }
+ },
+ "states": 913467,
+ "periods": [
+  {
+   "letter": "A",
+   "name": "Youth in the meadow"
+  },
+  {
+   "letter": "B",
+   "name": "The Heart leaves (years pass)"
+  },
+  {
+   "letter": "C",
+   "name": "The Works years"
+  },
+  {
+   "letter": "D",
+   "name": "The long road"
+  },
+  {
+   "letter": "E",
+   "name": "The new Keep"
+  },
+  {
+   "letter": "F",
+   "name": "The gate opens"
+  },
+  {
+   "letter": "G",
+   "name": "The Gate War"
+  },
+  {
+   "letter": "H",
+   "name": "The truce"
+  },
+  {
+   "letter": "I",
+   "name": "The settled valley"
+  },
+  {
+   "letter": "J",
+   "name": "The second voice"
+  }
+ ],
+ "pages": {
+  "1": {
+   "col": 0,
+   "row": 0.0,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 1.0,
+   "expect": {
+    "health": [
+     1.33,
+     1,
+     2
+    ],
+    "strength": [
+     1.34,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.33,
+     1,
+     2
+    ],
+    "defence": [
+     1.33,
+     1,
+     2
+    ],
+    "intelligence": [
+     1.33,
+     1,
+     2
+    ],
+    "charisma": [
+     1.33,
+     1,
+     2
+    ],
+    "coins": [
+     1.0,
+     1,
+     1
+    ]
+   },
+   "shares": [
+    0.327,
+    0.385,
+    0.288
+   ],
+   "taken": [
+    0.3305,
+    0.3802,
+    0.2893
+   ],
+   "pulls": [
+    [
+     "danger"
+    ],
+    [
+     "curiosity"
+    ],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "2": {
+   "col": 1,
+   "row": -1.0,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.3305,
+   "expect": {
+    "spear": [
+     1.0,
+     1,
+     1
+    ],
+    "health": [
+     1.34,
+     1,
+     2
+    ],
+    "strength": [
+     2.34,
+     2,
+     3
+    ],
+    "dexterity": [
+     1.33,
+     1,
+     2
+    ],
+    "defence": [
+     1.33,
+     1,
+     2
+    ],
+    "intelligence": [
+     1.33,
+     1,
+     2
+    ],
+    "charisma": [
+     1.33,
+     1,
+     2
+    ],
+    "coins": [
+     1.0,
+     1,
+     1
+    ]
+   },
+   "shares": [
+    0.37,
+    0.63
+   ],
+   "taken": [
+    0.36732223903177,
+    0.6326777609682299
+   ],
+   "pulls": [
+    [],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "3": {
+   "col": 1,
+   "row": 0.0,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.3802,
+   "expect": {
+    "health": [
+     1.33,
+     1,
+     2
+    ],
+    "strength": [
+     1.33,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.34,
+     1,
+     2
+    ],
+    "defence": [
+     1.33,
+     1,
+     2
+    ],
+    "intelligence": [
+     2.34,
+     2,
+     3
+    ],
+    "charisma": [
+     1.33,
+     1,
+     2
+    ],
+    "coins": [
+     1.0,
+     1,
+     1
+    ]
+   },
+   "shares": [
+    0.526,
+    0.474
+   ],
+   "taken": [
+    0.5247238295633877,
+    0.4752761704366123
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "4": {
+   "col": 1,
+   "row": 1.0,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.2893,
+   "expect": {
+    "health": [
+     1.33,
+     1,
+     2
+    ],
+    "strength": [
+     1.33,
+     1,
+     2
+    ],
+    "dexterity": [
+     2.33,
+     2,
+     3
+    ],
+    "defence": [
+     1.34,
+     1,
+     2
+    ],
+    "intelligence": [
+     1.34,
+     1,
+     2
+    ],
+    "charisma": [
+     1.32,
+     1,
+     2
+    ],
+    "coins": [
+     2.0,
+     2,
+     2
+    ]
+   },
+   "shares": [
+    0.409,
+    0.591
+   ],
+   "taken": [
+    0.4180781195990321,
+    0.5819218804009678
+   ],
+   "pulls": [
+    [
+     "reward"
+    ],
+    [
+     "reward",
+     "right"
+    ]
+   ]
+  },
+  "5": {
+   "col": 2,
+   "row": -2.5,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.1214,
+   "expect": {
+    "spear": [
+     2.0,
+     2,
+     2
+    ],
+    "health": [
+     1.34,
+     1,
+     2
+    ],
+    "strength": [
+     2.35,
+     2,
+     3
+    ],
+    "dexterity": [
+     1.32,
+     1,
+     2
+    ],
+    "defence": [
+     2.32,
+     2,
+     3
+    ],
+    "intelligence": [
+     1.34,
+     1,
+     2
+    ],
+    "charisma": [
+     1.34,
+     1,
+     2
+    ],
+    "coins": [
+     1.0,
+     1,
+     1
+    ],
+    "lc": [
+     1.0,
+     1,
+     1
+    ]
+   },
+   "shares": [
+    0.364,
+    0.327,
+    0.309
+   ],
+   "taken": [
+    0.36820428336079075,
+    0.30724876441515653,
+    0.3245469522240527
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "right"
+    ],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "6": {
+   "col": 2,
+   "row": -1.5,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.2091,
+   "expect": {
+    "spear": [
+     1.0,
+     1,
+     1
+    ],
+    "stealth": [
+     1.0,
+     1,
+     1
+    ],
+    "health": [
+     1.34,
+     1,
+     2
+    ],
+    "strength": [
+     2.34,
+     2,
+     3
+    ],
+    "dexterity": [
+     2.33,
+     2,
+     3
+    ],
+    "defence": [
+     1.34,
+     1,
+     2
+    ],
+    "intelligence": [
+     1.33,
+     1,
+     2
+    ],
+    "charisma": [
+     1.33,
+     1,
+     2
+    ],
+    "coins": [
+     1.0,
+     1,
+     1
+    ]
+   },
+   "shares": [
+    0.439,
+    0.561
+   ],
+   "taken": [
+    0.44763271162123386,
+    0.5523672883787661
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "right",
+     "safe"
+    ]
+   ]
+  },
+  "7": {
+   "col": 2,
+   "row": -0.5,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.1995,
+   "expect": {
+    "forge": [
+     1.0,
+     1,
+     1
+    ],
+    "health": [
+     1.32,
+     1,
+     2
+    ],
+    "strength": [
+     1.34,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.34,
+     1,
+     2
+    ],
+    "defence": [
+     1.32,
+     1,
+     2
+    ],
+    "intelligence": [
+     3.33,
+     3,
+     4
+    ],
+    "charisma": [
+     1.33,
+     1,
+     2
+    ],
+    "coins": [
+     1.0,
+     1,
+     1
+    ]
+   },
+   "shares": [
+    0.333,
+    0.667
+   ],
+   "taken": [
+    0.33408521303258143,
+    0.6659147869674186
+   ],
+   "pulls": [
+    [],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "8": {
+   "col": 2,
+   "row": 0.5,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.1807,
+   "expect": {
+    "healing": [
+     1.0,
+     1,
+     1
+    ],
+    "health": [
+     1.34,
+     1,
+     2
+    ],
+    "strength": [
+     1.33,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.34,
+     1,
+     2
+    ],
+    "defence": [
+     1.34,
+     1,
+     2
+    ],
+    "intelligence": [
+     2.35,
+     2,
+     3
+    ],
+    "charisma": [
+     1.33,
+     1,
+     2
+    ],
+    "coins": [
+     1.0,
+     1,
+     1
+    ],
+    "ge": [
+     1.0,
+     1,
+     1
+    ]
+   },
+   "shares": [
+    0.409,
+    0.591
+   ],
+   "taken": [
+    0.39789706696181515,
+    0.6021029330381849
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "reward",
+     "right"
+    ]
+   ]
+  },
+  "9": {
+   "col": 2,
+   "row": 1.5,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.12095,
+   "expect": {
+    "stealth": [
+     1.0,
+     1,
+     1
+    ],
+    "health": [
+     1.33,
+     1,
+     2
+    ],
+    "strength": [
+     1.33,
+     1,
+     2
+    ],
+    "dexterity": [
+     2.33,
+     2,
+     3
+    ],
+    "defence": [
+     1.33,
+     1,
+     2
+    ],
+    "intelligence": [
+     1.34,
+     1,
+     2
+    ],
+    "charisma": [
+     1.33,
+     1,
+     2
+    ],
+    "coins": [
+     2.0,
+     2,
+     2
+    ],
+    "lc": [
+     -1.0,
+     -1,
+     -1
+    ]
+   },
+   "shares": [
+    0.228,
+    0.456,
+    0.316
+   ],
+   "taken": [
+    0.22902025630425796,
+    0.4692021496486151,
+    0.3017775940471269
+   ],
+   "pulls": [
+    [
+     "reward"
+    ],
+    [
+     "curiosity",
+     "reward",
+     "right"
+    ],
+    [
+     "reward",
+     "danger"
+    ]
+   ]
+  },
+  "10": {
+   "col": 2,
+   "row": 2.5,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.16835,
+   "expect": {
+    "trade": [
+     1.0,
+     1,
+     1
+    ],
+    "health": [
+     1.32,
+     1,
+     2
+    ],
+    "strength": [
+     2.34,
+     2,
+     3
+    ],
+    "dexterity": [
+     2.33,
+     2,
+     3
+    ],
+    "defence": [
+     1.34,
+     1,
+     2
+    ],
+    "intelligence": [
+     1.34,
+     1,
+     2
+    ],
+    "charisma": [
+     1.32,
+     1,
+     2
+    ],
+    "coins": [
+     2.0,
+     2,
+     2
+    ],
+    "lc": [
+     1.0,
+     1,
+     1
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.5135135135135135,
+    0.4864864864864865
+   ],
+   "pulls": [
+    [
+     "curiosity",
+     "safe"
+    ],
+    [
+     "reward",
+     "danger"
+    ]
+   ]
+  },
+  "51": {
+   "col": 3,
+   "row": -5.0,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.0447,
+   "expect": {
+    "spear": [
+     2.0,
+     2,
+     2
+    ],
+    "health": [
+     1.33,
+     1,
+     2
+    ],
+    "strength": [
+     2.36,
+     2,
+     3
+    ],
+    "dexterity": [
+     1.33,
+     1,
+     2
+    ],
+    "defence": [
+     3.35,
+     3,
+     4
+    ],
+    "intelligence": [
+     1.34,
+     1,
+     2
+    ],
+    "charisma": [
+     1.34,
+     1,
+     2
+    ],
+    "coins": [
+     1.0,
+     1,
+     1
+    ],
+    "works": [
+     1.0,
+     1,
+     1
+    ],
+    "ge": [
+     1.0,
+     1,
+     1
+    ],
+    "lc": [
+     1.0,
+     1,
+     1
+    ]
+   },
+   "shares": [
+    0.362,
+    0.213,
+    0.426
+   ],
+   "taken": [
+    0.354586129753915,
+    0.2181208053691275,
+    0.4272930648769575
+   ],
+   "pulls": [
+    [
+     "danger"
+    ],
+    [],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "62": {
+   "col": 4,
+   "row": -2.5,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.0191,
+   "expect": {
+    "spear": [
+     2.0,
+     2,
+     2
+    ],
+    "stealth": [
+     1.0,
+     1,
+     1
+    ],
+    "health": [
+     1.35,
+     1,
+     2
+    ],
+    "strength": [
+     2.36,
+     2,
+     3
+    ],
+    "dexterity": [
+     1.35,
+     1,
+     2
+    ],
+    "defence": [
+     3.37,
+     3,
+     4
+    ],
+    "intelligence": [
+     1.34,
+     1,
+     2
+    ],
+    "charisma": [
+     1.34,
+     1,
+     2
+    ],
+    "coins": [
+     1.0,
+     1,
+     1
+    ],
+    "works": [
+     1.0,
+     1,
+     1
+    ],
+    "ge": [
+     1.0,
+     1,
+     1
+    ],
+    "lc": [
+     1.0,
+     1,
+     1
+    ]
+   },
+   "shares": [
+    0.213,
+    0.426,
+    0.362
+   ],
+   "taken": [
+    0.20680628272251309,
+    0.42408376963350786,
+    0.36910994764397903
+   ],
+   "pulls": [
+    [],
+    [
+     "curiosity"
+    ],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "63": {
+   "col": 5,
+   "row": -1.0,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.0451,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "52": {
+   "col": 3,
+   "row": -4.0,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.0936,
+   "expect": {
+    "spear": [
+     1.0,
+     1,
+     1
+    ],
+    "stealth": [
+     2.0,
+     2,
+     2
+    ],
+    "health": [
+     1.33,
+     1,
+     2
+    ],
+    "strength": [
+     2.34,
+     2,
+     3
+    ],
+    "dexterity": [
+     2.34,
+     2,
+     3
+    ],
+    "defence": [
+     1.33,
+     1,
+     2
+    ],
+    "intelligence": [
+     1.32,
+     1,
+     2
+    ],
+    "charisma": [
+     1.32,
+     1,
+     2
+    ],
+    "coins": [
+     1.0,
+     1,
+     1
+    ],
+    "works": [
+     1.0,
+     1,
+     1
+    ],
+    "ge": [
+     1.0,
+     1,
+     1
+    ]
+   },
+   "shares": [
+    0.305,
+    0.695
+   ],
+   "taken": [
+    0.31036324786324787,
+    0.6896367521367521
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "curiosity",
+     "reward",
+     "right",
+     "safe"
+    ]
+   ]
+  },
+  "53": {
+   "col": 3,
+   "row": -3.0,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.1155,
+   "expect": {
+    "spear": [
+     1.0,
+     1,
+     1
+    ],
+    "stealth": [
+     1.0,
+     1,
+     1
+    ],
+    "health": [
+     1.34,
+     1,
+     2
+    ],
+    "strength": [
+     2.34,
+     2,
+     3
+    ],
+    "dexterity": [
+     2.32,
+     2,
+     3
+    ],
+    "defence": [
+     1.34,
+     1,
+     2
+    ],
+    "intelligence": [
+     1.33,
+     1,
+     2
+    ],
+    "charisma": [
+     1.34,
+     1,
+     2
+    ],
+    "coins": [
+     1.0,
+     1,
+     1
+    ],
+    "horde": [
+     1.0,
+     1,
+     1
+    ],
+    "ge": [
+     -1.0,
+     -1,
+     -1
+    ],
+    "lc": [
+     -1.0,
+     -1,
+     -1
+    ]
+   },
+   "shares": [
+    0.253,
+    0.405,
+    0.342
+   ],
+   "taken": [
+    0.25627705627705627,
+    0.4142857142857143,
+    0.3294372294372294
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "curiosity",
+     "danger",
+     "safe"
+    ],
+    [
+     "curiosity",
+     "danger"
+    ]
+   ]
+  },
+  "54": {
+   "col": 3,
+   "row": -1.0,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.06665,
+   "expect": {
+    "forge": [
+     2.0,
+     2,
+     2
+    ],
+    "health": [
+     1.33,
+     1,
+     2
+    ],
+    "strength": [
+     1.3,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.35,
+     1,
+     2
+    ],
+    "defence": [
+     1.32,
+     1,
+     2
+    ],
+    "intelligence": [
+     3.34,
+     3,
+     4
+    ],
+    "charisma": [
+     1.34,
+     1,
+     2
+    ],
+    "coins": [
+     1.0,
+     1,
+     1
+    ]
+   },
+   "shares": [
+    0.357,
+    0.643
+   ],
+   "taken": [
+    0.3563390847711928,
+    0.6436609152288072
+   ],
+   "pulls": [
+    [],
+    [
+     "reward"
+    ]
+   ]
+  },
+  "55": {
+   "col": 3,
+   "row": 0.0,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.13285,
+   "expect": {
+    "forge": [
+     1.0,
+     1,
+     1
+    ],
+    "runes": [
+     1.0,
+     1,
+     1
+    ],
+    "health": [
+     1.32,
+     1,
+     2
+    ],
+    "strength": [
+     1.36,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.34,
+     1,
+     2
+    ],
+    "defence": [
+     1.32,
+     1,
+     2
+    ],
+    "intelligence": [
+     3.32,
+     3,
+     4
+    ],
+    "charisma": [
+     1.33,
+     1,
+     2
+    ],
+    "coins": [
+     1.0,
+     1,
+     1
+    ]
+   },
+   "shares": [
+    0.417,
+    0.583
+   ],
+   "taken": [
+    0.4042152803914189,
+    0.5957847196085811
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "curiosity",
+     "right"
+    ]
+   ]
+  },
+  "64": {
+   "col": 4,
+   "row": -0.5,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.0537,
+   "expect": {
+    "forge": [
+     1.0,
+     1,
+     1
+    ],
+    "runes": [
+     2.0,
+     2,
+     2
+    ],
+    "health": [
+     1.31,
+     1,
+     2
+    ],
+    "strength": [
+     1.38,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.34,
+     1,
+     2
+    ],
+    "defence": [
+     1.33,
+     1,
+     2
+    ],
+    "intelligence": [
+     3.3,
+     3,
+     4
+    ],
+    "charisma": [
+     1.31,
+     1,
+     2
+    ],
+    "coins": [
+     1.0,
+     1,
+     1
+    ]
+   },
+   "shares": [
+    0.4,
+    0.6
+   ],
+   "taken": [
+    0.3817504655493482,
+    0.6182495344506518
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "curiosity",
+     "danger"
+    ]
+   ]
+  },
+  "65": {
+   "col": 5,
+   "row": 1.0,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.0332,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "56": {
+   "col": 3,
+   "row": -2.0,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.1092,
+   "expect": {
+    "spear": [
+     0.68,
+     0,
+     2
+    ],
+    "healing": [
+     1.66,
+     1,
+     2
+    ],
+    "health": [
+     1.33,
+     1,
+     2
+    ],
+    "strength": [
+     1.66,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.33,
+     1,
+     2
+    ],
+    "defence": [
+     1.68,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.01,
+     1,
+     3
+    ],
+    "charisma": [
+     1.33,
+     1,
+     2
+    ],
+    "coins": [
+     1.0,
+     1,
+     1
+    ],
+    "ge": [
+     1.66,
+     1,
+     2
+    ],
+    "lc": [
+     0.34,
+     0,
+     1
+    ]
+   },
+   "shares": [
+    0.667,
+    0.333
+   ],
+   "taken": [
+    0.6767399267399268,
+    0.3232600732600733
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    []
+   ]
+  },
+  "57": {
+   "col": 3,
+   "row": 1.0,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.1088,
+   "expect": {
+    "grave": [
+     1.0,
+     1,
+     1
+    ],
+    "healing": [
+     1.0,
+     1,
+     1
+    ],
+    "health": [
+     1.35,
+     1,
+     2
+    ],
+    "strength": [
+     1.34,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.34,
+     1,
+     2
+    ],
+    "defence": [
+     1.33,
+     1,
+     2
+    ],
+    "intelligence": [
+     2.34,
+     2,
+     3
+    ],
+    "charisma": [
+     1.33,
+     1,
+     2
+    ],
+    "coins": [
+     3.0,
+     3,
+     3
+    ]
+   },
+   "shares": [
+    0.526,
+    0.474
+   ],
+   "taken": [
+    0.5193014705882353,
+    0.4806985294117647
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "reward"
+    ]
+   ]
+  },
+  "66": {
+   "col": 4,
+   "row": 0.5,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.0523,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "58": {
+   "col": 3,
+   "row": 2.0,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.0277,
+   "expect": {
+    "stealth": [
+     2.0,
+     2,
+     2
+    ],
+    "health": [
+     1.31,
+     1,
+     2
+    ],
+    "strength": [
+     1.34,
+     1,
+     2
+    ],
+    "dexterity": [
+     2.36,
+     2,
+     3
+    ],
+    "defence": [
+     1.32,
+     1,
+     2
+    ],
+    "intelligence": [
+     1.34,
+     1,
+     2
+    ],
+    "charisma": [
+     1.34,
+     1,
+     2
+    ],
+    "coins": [
+     5.0,
+     5,
+     5
+    ],
+    "lc": [
+     -2.0,
+     -2,
+     -2
+    ]
+   },
+   "shares": [
+    0.343,
+    0.388,
+    0.269
+   ],
+   "taken": [
+    0.3592057761732852,
+    0.3844765342960289,
+    0.2563176895306859
+   ],
+   "pulls": [
+    [
+     "reward",
+     "safe"
+    ],
+    [
+     "reward",
+     "right"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "59": {
+   "col": 3,
+   "row": 3.0,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.05675,
+   "expect": {
+    "stealth": [
+     1.0,
+     1,
+     1
+    ],
+    "health": [
+     1.34,
+     1,
+     2
+    ],
+    "strength": [
+     1.32,
+     1,
+     2
+    ],
+    "dexterity": [
+     2.33,
+     2,
+     3
+    ],
+    "defence": [
+     1.35,
+     1,
+     2
+    ],
+    "intelligence": [
+     1.34,
+     1,
+     2
+    ],
+    "charisma": [
+     2.33,
+     2,
+     3
+    ],
+    "coins": [
+     2.0,
+     2,
+     2
+    ],
+    "ge": [
+     1.0,
+     1,
+     1
+    ]
+   },
+   "shares": [
+    0.378,
+    0.622
+   ],
+   "taken": [
+    0.37709251101321584,
+    0.6229074889867842
+   ],
+   "pulls": [
+    [
+     "danger"
+    ],
+    [
+     "curiosity",
+     "right"
+    ]
+   ]
+  },
+  "60": {
+   "col": 3,
+   "row": 4.0,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.08645,
+   "expect": {
+    "ledger": [
+     1.0,
+     1,
+     1
+    ],
+    "trade": [
+     1.0,
+     1,
+     1
+    ],
+    "health": [
+     1.32,
+     1,
+     2
+    ],
+    "strength": [
+     2.35,
+     2,
+     3
+    ],
+    "dexterity": [
+     2.32,
+     2,
+     3
+    ],
+    "defence": [
+     1.35,
+     1,
+     2
+    ],
+    "intelligence": [
+     2.35,
+     2,
+     3
+    ],
+    "charisma": [
+     1.31,
+     1,
+     2
+    ],
+    "coins": [
+     2.0,
+     2,
+     2
+    ],
+    "lc": [
+     1.0,
+     1,
+     1
+    ]
+   },
+   "shares": [
+    0.417,
+    0.583
+   ],
+   "taken": [
+    0.42220936957779065,
+    0.5777906304222094
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "curiosity",
+     "reward"
+    ]
+   ]
+  },
+  "61": {
+   "col": 3,
+   "row": 5.0,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.0819,
+   "expect": {
+    "trade": [
+     2.0,
+     2,
+     2
+    ],
+    "health": [
+     1.33,
+     1,
+     2
+    ],
+    "strength": [
+     2.32,
+     2,
+     3
+    ],
+    "dexterity": [
+     2.34,
+     2,
+     3
+    ],
+    "defence": [
+     1.34,
+     1,
+     2
+    ],
+    "intelligence": [
+     1.33,
+     1,
+     2
+    ],
+    "charisma": [
+     1.32,
+     1,
+     2
+    ],
+    "coins": [
+     4.0,
+     4,
+     4
+    ]
+   },
+   "shares": [
+    0.367,
+    0.633
+   ],
+   "taken": [
+    0.3797313797313797,
+    0.6202686202686203
+   ],
+   "pulls": [
+    [
+     "reward"
+    ],
+    [
+     "reward",
+     "right",
+     "safe"
+    ]
+   ]
+  },
+  "67": {
+   "col": 4,
+   "row": 2.5,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.0311,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "11": {
+   "col": 6,
+   "row": 0.0,
+   "stage": 0,
+   "knot_column": true,
+   "period": "B",
+   "visit": 0.7624,
+   "expect": {
+    "spear": [
+     0.44,
+     0,
+     1
+    ],
+    "forge": [
+     0.34,
+     0,
+     1
+    ],
+    "ledger": [
+     0.21,
+     0,
+     1
+    ],
+    "trade": [
+     0.34,
+     0,
+     1
+    ],
+    "runes": [
+     0.18,
+     0,
+     1
+    ],
+    "grave": [
+     0.15,
+     0,
+     0
+    ],
+    "healing": [
+     0.45,
+     0,
+     2
+    ],
+    "stealth": [
+     0.67,
+     0,
+     2
+    ],
+    "speech": [
+     0.04,
+     0,
+     0
+    ],
+    "health": [
+     1.29,
+     1,
+     2
+    ],
+    "strength": [
+     1.84,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.85,
+     1,
+     3
+    ],
+    "defence": [
+     1.49,
+     1,
+     2
+    ],
+    "intelligence": [
+     2.29,
+     1,
+     4
+    ],
+    "charisma": [
+     1.46,
+     1,
+     2
+    ],
+    "coins": [
+     1.96,
+     1,
+     3
+    ],
+    "works": [
+     0.28,
+     0,
+     1
+    ],
+    "horde": [
+     0.18,
+     0,
+     1
+    ],
+    "ge": [
+     0.54,
+     -1,
+     2
+    ],
+    "lc": [
+     0.23,
+     -1,
+     1
+    ]
+   },
+   "shares": [
+    0.235,
+    0.235,
+    0.235,
+    0.294
+   ],
+   "taken": [
+    0.19123819517313745,
+    0.27085519412381953,
+    0.04669464847848898,
+    0.49121196222455404
+   ],
+   "pulls": [
+    [],
+    [],
+    [],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "12": {
+   "col": 7,
+   "row": -1.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.1458,
+   "expect": {
+    "spear": [
+     0.87,
+     0,
+     2
+    ],
+    "forge": [
+     0.17,
+     0,
+     1
+    ],
+    "ledger": [
+     0.11,
+     0,
+     0
+    ],
+    "trade": [
+     0.19,
+     0,
+     1
+    ],
+    "runes": [
+     0.09,
+     0,
+     0
+    ],
+    "grave": [
+     0.08,
+     0,
+     0
+    ],
+    "healing": [
+     0.36,
+     0,
+     2
+    ],
+    "stealth": [
+     1.17,
+     0,
+     3
+    ],
+    "speech": [
+     0.06,
+     0,
+     0
+    ],
+    "health": [
+     1.3,
+     1,
+     2
+    ],
+    "strength": [
+     2.07,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.94,
+     1,
+     3
+    ],
+    "defence": [
+     1.89,
+     1,
+     3
+    ],
+    "intelligence": [
+     1.92,
+     1,
+     3
+    ],
+    "charisma": [
+     1.42,
+     1,
+     2
+    ],
+    "coins": [
+     1.73,
+     1,
+     3
+    ],
+    "works": [
+     0.6,
+     0,
+     2
+    ],
+    "horde": [
+     0.26,
+     0,
+     1
+    ],
+    "ge": [
+     0.56,
+     -1,
+     1
+    ],
+    "lc": [
+     0.09,
+     -1,
+     1
+    ]
+   },
+   "shares": [
+    0.333,
+    0.667
+   ],
+   "taken": [
+    0.35219478737997256,
+    0.6478052126200274
+   ],
+   "pulls": [
+    [],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "13": {
+   "col": 9,
+   "row": 0.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.2334,
+   "expect": {
+    "spear": [
+     0.14,
+     0,
+     0
+    ],
+    "forge": [
+     0.59,
+     0,
+     2
+    ],
+    "ledger": [
+     0.3,
+     0,
+     1
+    ],
+    "trade": [
+     0.47,
+     0,
+     1
+    ],
+    "runes": [
+     0.27,
+     0,
+     1
+    ],
+    "grave": [
+     0.22,
+     0,
+     2
+    ],
+    "healing": [
+     0.62,
+     0,
+     3
+    ],
+    "stealth": [
+     0.18,
+     0,
+     1
+    ],
+    "speech": [
+     0.0,
+     0,
+     0
+    ],
+    "health": [
+     1.27,
+     1,
+     2
+    ],
+    "strength": [
+     1.66,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.73,
+     1,
+     3
+    ],
+    "defence": [
+     1.32,
+     1,
+     2
+    ],
+    "intelligence": [
+     2.8,
+     1,
+     4
+    ],
+    "charisma": [
+     1.45,
+     1,
+     2
+    ],
+    "coins": [
+     2.07,
+     1,
+     4
+    ],
+    "works": [
+     0.02,
+     0,
+     0
+    ],
+    "horde": [
+     0.04,
+     0,
+     0
+    ],
+    "ge": [
+     0.63,
+     0,
+     2
+    ],
+    "lc": [
+     0.49,
+     0,
+     1
+    ]
+   },
+   "shares": [
+    0.222,
+    0.222,
+    0.222,
+    0.333
+   ],
+   "taken": [
+    0.21958011996572407,
+    0.09875749785775492,
+    0.2819194515852613,
+    0.39974293059125965
+   ],
+   "pulls": [
+    [],
+    [],
+    [],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "14": {
+   "col": 7,
+   "row": 0.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.3745,
+   "expect": {
+    "spear": [
+     0.43,
+     0,
+     1
+    ],
+    "forge": [
+     0.35,
+     0,
+     1
+    ],
+    "ledger": [
+     0.21,
+     0,
+     1
+    ],
+    "trade": [
+     0.33,
+     0,
+     1
+    ],
+    "runes": [
+     0.19,
+     0,
+     1
+    ],
+    "grave": [
+     0.15,
+     0,
+     0
+    ],
+    "healing": [
+     0.44,
+     0,
+     2
+    ],
+    "stealth": [
+     0.71,
+     0,
+     3
+    ],
+    "speech": [
+     0.03,
+     0,
+     0
+    ],
+    "health": [
+     1.29,
+     1,
+     2
+    ],
+    "strength": [
+     1.82,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.84,
+     1,
+     3
+    ],
+    "defence": [
+     1.43,
+     1,
+     2
+    ],
+    "intelligence": [
+     2.31,
+     1,
+     4
+    ],
+    "charisma": [
+     1.46,
+     1,
+     2
+    ],
+    "coins": [
+     2.04,
+     1,
+     4
+    ],
+    "works": [
+     0.29,
+     0,
+     1
+    ],
+    "horde": [
+     0.14,
+     0,
+     1
+    ],
+    "ge": [
+     0.56,
+     0,
+     2
+    ],
+    "lc": [
+     0.21,
+     -1,
+     1
+    ]
+   },
+   "shares": [
+    0.243,
+    0.243,
+    0.097,
+    0.272,
+    0.146
+   ],
+   "taken": [
+    0.2041388518024032,
+    0.025767690253671562,
+    0.04499332443257677,
+    0.46688918558077436,
+    0.2582109479305741
+   ],
+   "pulls": [
+    [
+     "danger",
+     "right"
+    ],
+    [
+     "curiosity",
+     "safe"
+    ],
+    [],
+    [
+     "curiosity",
+     "reward"
+    ],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "15": {
+   "col": 9,
+   "row": 1.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "D",
+   "visit": 0.15915,
+   "expect": {
+    "spear": [
+     1.59,
+     1,
+     3
+    ],
+    "forge": [
+     0.28,
+     0,
+     1
+    ],
+    "ledger": [
+     0.13,
+     0,
+     1
+    ],
+    "trade": [
+     0.22,
+     0,
+     1
+    ],
+    "runes": [
+     0.16,
+     0,
+     1
+    ],
+    "grave": [
+     0.11,
+     0,
+     0
+    ],
+    "healing": [
+     0.48,
+     0,
+     2
+    ],
+    "stealth": [
+     0.87,
+     0,
+     3
+    ],
+    "speech": [
+     0.04,
+     0,
+     0
+    ],
+    "health": [
+     1.28,
+     1,
+     2
+    ],
+    "strength": [
+     2.5,
+     2,
+     3
+    ],
+    "dexterity": [
+     1.83,
+     1,
+     3
+    ],
+    "defence": [
+     3.21,
+     2,
+     4
+    ],
+    "intelligence": [
+     2.16,
+     1,
+     4
+    ],
+    "charisma": [
+     1.43,
+     1,
+     2
+    ],
+    "coins": [
+     1.8,
+     1,
+     3
+    ],
+    "works": [
+     0.45,
+     0,
+     1
+    ],
+    "horde": [
+     0.17,
+     0,
+     1
+    ],
+    "ge": [
+     0.6,
+     -1,
+     2
+    ],
+    "lc": [
+     0.2,
+     -1,
+     1
+    ]
+   },
+   "shares": [
+    0.263,
+    0.263,
+    0.474
+   ],
+   "taken": [
+    0.25164938737040526,
+    0.2664153314483192,
+    0.48193528118127554
+   ],
+   "pulls": [
+    [],
+    [],
+    [
+     "right"
+    ]
+   ]
+  },
+  "71": {
+   "col": 10,
+   "row": 4.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "D",
+   "visit": 0.0767,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "69": {
+   "col": 10,
+   "row": 2.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "D",
+   "visit": 0.04005,
+   "expect": {
+    "spear": [
+     2.59,
+     2,
+     4
+    ],
+    "forge": [
+     0.26,
+     0,
+     1
+    ],
+    "ledger": [
+     0.13,
+     0,
+     0
+    ],
+    "trade": [
+     0.23,
+     0,
+     1
+    ],
+    "runes": [
+     0.15,
+     0,
+     1
+    ],
+    "grave": [
+     0.11,
+     0,
+     0
+    ],
+    "healing": [
+     0.46,
+     0,
+     2
+    ],
+    "stealth": [
+     0.9,
+     0,
+     3
+    ],
+    "speech": [
+     0.04,
+     0,
+     0
+    ],
+    "health": [
+     1.27,
+     1,
+     2
+    ],
+    "strength": [
+     2.51,
+     2,
+     3
+    ],
+    "dexterity": [
+     1.86,
+     1,
+     3
+    ],
+    "defence": [
+     4.22,
+     3,
+     5
+    ],
+    "intelligence": [
+     2.12,
+     1,
+     3
+    ],
+    "charisma": [
+     1.47,
+     1,
+     2
+    ],
+    "coins": [
+     1.81,
+     1,
+     3
+    ],
+    "works": [
+     1.46,
+     1,
+     2
+    ],
+    "horde": [
+     0.18,
+     0,
+     1
+    ],
+    "ge": [
+     0.59,
+     -1,
+     1
+    ],
+    "lc": [
+     0.2,
+     -1,
+     1
+    ]
+   },
+   "shares": [
+    0.386,
+    0.614
+   ],
+   "taken": [
+    0.3857677902621723,
+    0.6142322097378277
+   ],
+   "pulls": [
+    [
+     "danger"
+    ],
+    [
+     "curiosity",
+     "danger"
+    ]
+   ]
+  },
+  "73": {
+   "col": 11,
+   "row": 5.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "D",
+   "visit": 0.0246,
+   "expect": {
+    "spear": [
+     2.58,
+     2,
+     4
+    ],
+    "forge": [
+     0.22,
+     0,
+     1
+    ],
+    "ledger": [
+     0.15,
+     0,
+     1
+    ],
+    "trade": [
+     0.22,
+     0,
+     1
+    ],
+    "runes": [
+     0.16,
+     0,
+     1
+    ],
+    "grave": [
+     0.11,
+     0,
+     0
+    ],
+    "healing": [
+     0.46,
+     0,
+     2
+    ],
+    "stealth": [
+     1.94,
+     1,
+     4
+    ],
+    "speech": [
+     0.04,
+     0,
+     0
+    ],
+    "health": [
+     1.28,
+     1,
+     2
+    ],
+    "strength": [
+     2.53,
+     2,
+     3
+    ],
+    "dexterity": [
+     1.9,
+     1,
+     3
+    ],
+    "defence": [
+     4.23,
+     3,
+     5
+    ],
+    "intelligence": [
+     2.09,
+     1,
+     3
+    ],
+    "charisma": [
+     1.48,
+     1,
+     2
+    ],
+    "coins": [
+     1.83,
+     1,
+     3
+    ],
+    "works": [
+     1.46,
+     1,
+     2
+    ],
+    "horde": [
+     0.17,
+     0,
+     1
+    ],
+    "ge": [
+     0.59,
+     -1,
+     1
+    ],
+    "lc": [
+     0.17,
+     -1,
+     1
+    ]
+   },
+   "shares": [
+    0.583,
+    0.417
+   ],
+   "taken": [
+    0.5934959349593496,
+    0.4065040650406504
+   ],
+   "pulls": [
+    [
+     "curiosity",
+     "right"
+    ],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "78": {
+   "col": 12,
+   "row": 5.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "D",
+   "visit": 0.01,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "70": {
+   "col": 10,
+   "row": 3.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "D",
+   "visit": 0.0424,
+   "expect": {
+    "spear": [
+     1.59,
+     1,
+     3
+    ],
+    "forge": [
+     0.27,
+     0,
+     1
+    ],
+    "ledger": [
+     0.13,
+     0,
+     1
+    ],
+    "trade": [
+     0.2,
+     0,
+     1
+    ],
+    "runes": [
+     0.17,
+     0,
+     1
+    ],
+    "grave": [
+     0.1,
+     0,
+     0
+    ],
+    "healing": [
+     0.48,
+     0,
+     2
+    ],
+    "stealth": [
+     0.85,
+     0,
+     3
+    ],
+    "speech": [
+     1.04,
+     1,
+     1
+    ],
+    "health": [
+     0.26,
+     0,
+     1
+    ],
+    "strength": [
+     2.48,
+     2,
+     3
+    ],
+    "dexterity": [
+     1.83,
+     1,
+     3
+    ],
+    "defence": [
+     3.2,
+     2,
+     4
+    ],
+    "intelligence": [
+     2.16,
+     1,
+     4
+    ],
+    "charisma": [
+     1.42,
+     1,
+     2
+    ],
+    "coins": [
+     1.71,
+     1,
+     3
+    ],
+    "works": [
+     0.46,
+     0,
+     1
+    ],
+    "horde": [
+     0.17,
+     0,
+     1
+    ],
+    "ge": [
+     1.61,
+     0,
+     3
+    ],
+    "lc": [
+     0.24,
+     -1,
+     1
+    ]
+   },
+   "shares": [
+    0.526,
+    0.474
+   ],
+   "taken": [
+    0.5153301886792453,
+    0.4846698113207547
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "72": {
+   "col": 12,
+   "row": 4.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "D",
+   "visit": 0.0519,
+   "expect": {
+    "spear": [
+     2.48,
+     1,
+     4
+    ],
+    "forge": [
+     0.27,
+     0,
+     1
+    ],
+    "ledger": [
+     0.11,
+     0,
+     0
+    ],
+    "trade": [
+     0.19,
+     0,
+     1
+    ],
+    "runes": [
+     0.16,
+     0,
+     1
+    ],
+    "grave": [
+     0.12,
+     0,
+     0
+    ],
+    "healing": [
+     0.48,
+     0,
+     2
+    ],
+    "stealth": [
+     1.46,
+     0,
+     3
+    ],
+    "speech": [
+     0.46,
+     0,
+     1
+    ],
+    "health": [
+     0.84,
+     0,
+     2
+    ],
+    "strength": [
+     2.48,
+     2,
+     3
+    ],
+    "dexterity": [
+     2.25,
+     1,
+     3
+    ],
+    "defence": [
+     4.51,
+     3,
+     6
+    ],
+    "intelligence": [
+     2.16,
+     1,
+     4
+    ],
+    "charisma": [
+     1.42,
+     1,
+     2
+    ],
+    "coins": [
+     1.75,
+     1,
+     3
+    ],
+    "works": [
+     1.35,
+     0,
+     3
+    ],
+    "horde": [
+     0.17,
+     0,
+     1
+    ],
+    "ge": [
+     1.04,
+     0,
+     2
+    ],
+    "lc": [
+     0.22,
+     -1,
+     1
+    ]
+   },
+   "shares": [
+    0.37,
+    0.63
+   ],
+   "taken": [
+    0.3766859344894027,
+    0.6233140655105973
+   ],
+   "pulls": [
+    [],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "75": {
+   "col": 11,
+   "row": 6.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "D",
+   "visit": 0.02055,
+   "expect": {
+    "spear": [
+     1.58,
+     1,
+     3
+    ],
+    "forge": [
+     0.26,
+     0,
+     1
+    ],
+    "ledger": [
+     0.17,
+     0,
+     1
+    ],
+    "trade": [
+     0.27,
+     0,
+     1
+    ],
+    "runes": [
+     0.14,
+     0,
+     1
+    ],
+    "grave": [
+     0.08,
+     0,
+     0
+    ],
+    "healing": [
+     0.45,
+     0,
+     2
+    ],
+    "stealth": [
+     0.8,
+     0,
+     3
+    ],
+    "speech": [
+     2.04,
+     2,
+     2
+    ],
+    "health": [
+     0.29,
+     0,
+     1
+    ],
+    "strength": [
+     2.53,
+     2,
+     3
+    ],
+    "dexterity": [
+     1.83,
+     1,
+     3
+    ],
+    "defence": [
+     3.2,
+     2,
+     4
+    ],
+    "intelligence": [
+     2.14,
+     1,
+     4
+    ],
+    "charisma": [
+     2.44,
+     2,
+     3
+    ],
+    "coins": [
+     1.75,
+     1,
+     3
+    ],
+    "works": [
+     0.44,
+     0,
+     1
+    ],
+    "horde": [
+     0.18,
+     0,
+     1
+    ],
+    "ge": [
+     1.58,
+     0,
+     2
+    ],
+    "lc": [
+     0.29,
+     -1,
+     1
+    ]
+   },
+   "shares": [
+    0.357,
+    0.643
+   ],
+   "taken": [
+    0.3819951338199513,
+    0.6180048661800487
+   ],
+   "pulls": [
+    [],
+    [
+     "right"
+    ]
+   ]
+  },
+  "76": {
+   "col": 13,
+   "row": 3.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "E",
+   "visit": 0.07245,
+   "expect": {
+    "spear": [
+     2.6,
+     1,
+     4
+    ],
+    "forge": [
+     0.27,
+     0,
+     1
+    ],
+    "ledger": [
+     0.13,
+     0,
+     0
+    ],
+    "trade": [
+     0.21,
+     0,
+     1
+    ],
+    "runes": [
+     0.16,
+     0,
+     1
+    ],
+    "grave": [
+     0.11,
+     0,
+     0
+    ],
+    "healing": [
+     0.47,
+     0,
+     2
+    ],
+    "stealth": [
+     1.27,
+     0,
+     3
+    ],
+    "speech": [
+     1.02,
+     0,
+     3
+    ],
+    "health": [
+     0.68,
+     0,
+     2
+    ],
+    "strength": [
+     2.49,
+     2,
+     3
+    ],
+    "dexterity": [
+     2.13,
+     1,
+     3
+    ],
+    "defence": [
+     4.14,
+     3,
+     5
+    ],
+    "intelligence": [
+     2.15,
+     1,
+     4
+    ],
+    "charisma": [
+     2.15,
+     1,
+     3
+    ],
+    "coins": [
+     1.75,
+     1,
+     3
+    ],
+    "works": [
+     1.09,
+     0,
+     2
+    ],
+    "horde": [
+     0.17,
+     0,
+     1
+    ],
+    "ge": [
+     1.64,
+     0,
+     3
+    ],
+    "lc": [
+     0.68,
+     -1,
+     2
+    ]
+   },
+   "shares": [
+    0.233,
+    0.233,
+    0.535
+   ],
+   "taken": [
+    0.23947550034506557,
+    0.23671497584541062,
+    0.5238095238095238
+   ],
+   "pulls": [
+    [],
+    [],
+    [
+     "reward",
+     "safe"
+    ]
+   ]
+  },
+  "77": {
+   "col": 14,
+   "row": 1.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "E",
+   "visit": 0.03795,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "16": {
+   "col": 10,
+   "row": -1.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "D",
+   "visit": 0.27165,
+   "expect": {
+    "spear": [
+     0.42,
+     0,
+     1
+    ],
+    "forge": [
+     0.29,
+     0,
+     1
+    ],
+    "ledger": [
+     1.35,
+     1,
+     2
+    ],
+    "trade": [
+     0.52,
+     0,
+     2
+    ],
+    "runes": [
+     0.12,
+     0,
+     0
+    ],
+    "grave": [
+     0.06,
+     0,
+     0
+    ],
+    "healing": [
+     0.29,
+     0,
+     1
+    ],
+    "stealth": [
+     0.68,
+     0,
+     3
+    ],
+    "speech": [
+     0.03,
+     0,
+     0
+    ],
+    "health": [
+     1.29,
+     1,
+     2
+    ],
+    "strength": [
+     2.23,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.99,
+     1,
+     3
+    ],
+    "defence": [
+     1.85,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.18,
+     1,
+     4
+    ],
+    "charisma": [
+     1.5,
+     1,
+     2
+    ],
+    "coins": [
+     2.16,
+     1,
+     4
+    ],
+    "works": [
+     0.27,
+     0,
+     1
+    ],
+    "horde": [
+     0.15,
+     0,
+     1
+    ],
+    "ge": [
+     0.56,
+     0,
+     1
+    ],
+    "lc": [
+     1.02,
+     0,
+     2
+    ]
+   },
+   "shares": [
+    0.591,
+    0.409
+   ],
+   "taken": [
+    0.5961715442665194,
+    0.4038284557334806
+   ],
+   "pulls": [
+    [
+     "reward",
+     "right"
+    ],
+    [
+     "reward"
+    ]
+   ]
+  },
+  "79": {
+   "col": 11,
+   "row": -3.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "D",
+   "visit": 0.16195,
+   "expect": {
+    "spear": [
+     0.44,
+     0,
+     1
+    ],
+    "forge": [
+     0.29,
+     0,
+     1
+    ],
+    "ledger": [
+     2.34,
+     2,
+     3
+    ],
+    "trade": [
+     0.5,
+     0,
+     2
+    ],
+    "runes": [
+     0.12,
+     0,
+     0
+    ],
+    "grave": [
+     0.06,
+     0,
+     0
+    ],
+    "healing": [
+     0.3,
+     0,
+     2
+    ],
+    "stealth": [
+     0.69,
+     0,
+     3
+    ],
+    "speech": [
+     0.03,
+     0,
+     0
+    ],
+    "health": [
+     1.29,
+     1,
+     2
+    ],
+    "strength": [
+     2.24,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.98,
+     1,
+     3
+    ],
+    "defence": [
+     1.87,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.18,
+     1,
+     4
+    ],
+    "charisma": [
+     2.51,
+     2,
+     3
+    ],
+    "coins": [
+     2.14,
+     1,
+     4
+    ],
+    "works": [
+     1.28,
+     1,
+     2
+    ],
+    "horde": [
+     0.16,
+     0,
+     1
+    ],
+    "ge": [
+     1.57,
+     1,
+     2
+    ],
+    "lc": [
+     1.01,
+     0,
+     2
+    ]
+   },
+   "shares": [
+    0.697,
+    0.303
+   ],
+   "taken": [
+    0.6940413707934547,
+    0.3059586292065452
+   ],
+   "pulls": [
+    [
+     "right",
+     "safe"
+    ],
+    []
+   ]
+  },
+  "80": {
+   "col": 11,
+   "row": -2.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "D",
+   "visit": 0.1097,
+   "expect": {
+    "spear": [
+     0.39,
+     0,
+     1
+    ],
+    "forge": [
+     0.29,
+     0,
+     1
+    ],
+    "ledger": [
+     2.37,
+     2,
+     3
+    ],
+    "trade": [
+     1.54,
+     1,
+     3
+    ],
+    "runes": [
+     0.12,
+     0,
+     0
+    ],
+    "grave": [
+     0.06,
+     0,
+     0
+    ],
+    "healing": [
+     0.27,
+     0,
+     1
+    ],
+    "stealth": [
+     0.67,
+     0,
+     2
+    ],
+    "speech": [
+     0.03,
+     0,
+     0
+    ],
+    "health": [
+     1.3,
+     1,
+     2
+    ],
+    "strength": [
+     2.23,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.99,
+     1,
+     3
+    ],
+    "defence": [
+     1.81,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.19,
+     1,
+     4
+    ],
+    "charisma": [
+     1.49,
+     1,
+     2
+    ],
+    "coins": [
+     5.18,
+     4,
+     7
+    ],
+    "works": [
+     0.27,
+     0,
+     1
+    ],
+    "horde": [
+     0.14,
+     0,
+     1
+    ],
+    "ge": [
+     0.56,
+     0,
+     1
+    ],
+    "lc": [
+     1.04,
+     0,
+     2
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.5186873290793071,
+    0.4813126709206928
+   ],
+   "pulls": [
+    [
+     "reward"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "81": {
+   "col": 12,
+   "row": -4.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "D",
+   "visit": 0.1124,
+   "expect": {
+    "spear": [
+     0.45,
+     0,
+     1
+    ],
+    "forge": [
+     0.29,
+     0,
+     1
+    ],
+    "ledger": [
+     2.32,
+     2,
+     3
+    ],
+    "trade": [
+     0.49,
+     0,
+     2
+    ],
+    "runes": [
+     0.13,
+     0,
+     0
+    ],
+    "grave": [
+     0.06,
+     0,
+     0
+    ],
+    "healing": [
+     0.32,
+     0,
+     2
+    ],
+    "stealth": [
+     0.7,
+     0,
+     3
+    ],
+    "speech": [
+     1.03,
+     1,
+     1
+    ],
+    "health": [
+     1.28,
+     1,
+     2
+    ],
+    "strength": [
+     2.25,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.98,
+     1,
+     3
+    ],
+    "defence": [
+     1.88,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.17,
+     1,
+     4
+    ],
+    "charisma": [
+     3.51,
+     3,
+     4
+    ],
+    "coins": [
+     2.13,
+     1,
+     4
+    ],
+    "works": [
+     1.29,
+     1,
+     2
+    ],
+    "horde": [
+     0.16,
+     0,
+     1
+    ],
+    "ge": [
+     2.57,
+     2,
+     3
+    ],
+    "lc": [
+     1.01,
+     0,
+     2
+    ]
+   },
+   "shares": [
+    0.625,
+    0.375
+   ],
+   "taken": [
+    0.6165480427046264,
+    0.3834519572953737
+   ],
+   "pulls": [
+    [
+     "curiosity",
+     "safe"
+    ],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "84": {
+   "col": 13,
+   "row": -3.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "D",
+   "visit": 0.0431,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "83": {
+   "col": 12,
+   "row": -3.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "D",
+   "visit": 0.0569,
+   "expect": {
+    "spear": [
+     0.39,
+     0,
+     1
+    ],
+    "forge": [
+     0.29,
+     0,
+     1
+    ],
+    "ledger": [
+     2.36,
+     2,
+     3
+    ],
+    "trade": [
+     1.55,
+     1,
+     3
+    ],
+    "runes": [
+     0.14,
+     0,
+     0
+    ],
+    "grave": [
+     0.05,
+     0,
+     0
+    ],
+    "healing": [
+     0.27,
+     0,
+     1
+    ],
+    "stealth": [
+     1.64,
+     1,
+     3
+    ],
+    "speech": [
+     0.03,
+     0,
+     0
+    ],
+    "health": [
+     1.3,
+     1,
+     2
+    ],
+    "strength": [
+     2.24,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.0,
+     1,
+     3
+    ],
+    "defence": [
+     1.84,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.17,
+     1,
+     4
+    ],
+    "charisma": [
+     1.51,
+     1,
+     2
+    ],
+    "coins": [
+     7.14,
+     6,
+     9
+    ],
+    "works": [
+     0.26,
+     0,
+     1
+    ],
+    "horde": [
+     0.13,
+     0,
+     1
+    ],
+    "ge": [
+     0.58,
+     0,
+     1
+    ],
+    "lc": [
+     0.07,
+     -1,
+     1
+    ]
+   },
+   "shares": [
+    0.571,
+    0.159,
+    0.27
+   ],
+   "taken": [
+    0.5764499121265377,
+    0.15026362038664323,
+    0.273286467486819
+   ],
+   "pulls": [
+    [
+     "curiosity",
+     "reward",
+     "right"
+    ],
+    [],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "82": {
+   "col": 13,
+   "row": -2.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "E",
+   "visit": 0.213,
+   "expect": {
+    "spear": [
+     0.41,
+     0,
+     1
+    ],
+    "forge": [
+     0.3,
+     0,
+     1
+    ],
+    "ledger": [
+     2.58,
+     2,
+     4
+    ],
+    "trade": [
+     0.96,
+     0,
+     2
+    ],
+    "runes": [
+     0.12,
+     0,
+     0
+    ],
+    "grave": [
+     0.06,
+     0,
+     0
+    ],
+    "healing": [
+     0.28,
+     0,
+     1
+    ],
+    "stealth": [
+     0.87,
+     0,
+     3
+    ],
+    "speech": [
+     0.68,
+     0,
+     2
+    ],
+    "health": [
+     1.3,
+     1,
+     2
+    ],
+    "strength": [
+     2.23,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.98,
+     1,
+     3
+    ],
+    "defence": [
+     1.85,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.19,
+     1,
+     4
+    ],
+    "charisma": [
+     2.63,
+     1,
+     4
+    ],
+    "coins": [
+     3.59,
+     1,
+     7
+    ],
+    "works": [
+     1.16,
+     0,
+     2
+    ],
+    "horde": [
+     0.15,
+     0,
+     1
+    ],
+    "ge": [
+     1.52,
+     0,
+     3
+    ],
+    "lc": [
+     1.08,
+     0,
+     3
+    ]
+   },
+   "shares": [
+    0.455,
+    0.545
+   ],
+   "taken": [
+    0.45305164319248825,
+    0.5469483568075117
+   ],
+   "pulls": [
+    [
+     "safe"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "17": {
+   "col": 8,
+   "row": -2.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.07645,
+   "expect": {
+    "spear": [
+     0.38,
+     0,
+     1
+    ],
+    "forge": [
+     0.23,
+     0,
+     2
+    ],
+    "ledger": [
+     0.37,
+     0,
+     1
+    ],
+    "trade": [
+     1.6,
+     1,
+     3
+    ],
+    "stealth": [
+     1.11,
+     0,
+     3
+    ],
+    "speech": [
+     0.05,
+     0,
+     0
+    ],
+    "health": [
+     1.34,
+     1,
+     2
+    ],
+    "strength": [
+     2.0,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.17,
+     2,
+     3
+    ],
+    "defence": [
+     1.34,
+     1,
+     2
+    ],
+    "intelligence": [
+     1.84,
+     1,
+     3
+    ],
+    "charisma": [
+     1.53,
+     1,
+     2
+    ],
+    "coins": [
+     2.54,
+     1,
+     4
+    ],
+    "works": [
+     0.38,
+     0,
+     1
+    ],
+    "horde": [
+     0.22,
+     0,
+     1
+    ],
+    "ge": [
+     0.4,
+     -1,
+     1
+    ],
+    "lc": [
+     0.04,
+     -1,
+     1
+    ]
+   },
+   "shares": [
+    0.383,
+    0.283,
+    0.333
+   ],
+   "taken": [
+    0.1079136690647482,
+    0.4107259646827992,
+    0.4813603662524526
+   ],
+   "pulls": [
+    [
+     "right",
+     "safe"
+    ],
+    [
+     "danger"
+    ],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "85": {
+   "col": 9,
+   "row": -3.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.04505,
+   "expect": {
+    "spear": [
+     0.34,
+     0,
+     1
+    ],
+    "forge": [
+     0.19,
+     0,
+     0
+    ],
+    "ledger": [
+     0.63,
+     0,
+     2
+    ],
+    "trade": [
+     2.43,
+     2,
+     4
+    ],
+    "stealth": [
+     1.06,
+     0,
+     3
+    ],
+    "speech": [
+     0.05,
+     0,
+     0
+    ],
+    "health": [
+     1.35,
+     1,
+     2
+    ],
+    "strength": [
+     2.02,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.21,
+     2,
+     3
+    ],
+    "defence": [
+     1.33,
+     1,
+     2
+    ],
+    "intelligence": [
+     1.89,
+     1,
+     3
+    ],
+    "charisma": [
+     1.55,
+     1,
+     2
+    ],
+    "coins": [
+     4.58,
+     3,
+     6
+    ],
+    "works": [
+     0.34,
+     0,
+     1
+    ],
+    "horde": [
+     0.21,
+     0,
+     1
+    ],
+    "ge": [
+     0.39,
+     -1,
+     1
+    ],
+    "lc": [
+     0.29,
+     -1,
+     2
+    ]
+   },
+   "shares": [
+    0.591,
+    0.409
+   ],
+   "taken": [
+    0.6048834628190899,
+    0.3951165371809101
+   ],
+   "pulls": [
+    [
+     "reward",
+     "right"
+    ],
+    [
+     "reward"
+    ]
+   ]
+  },
+  "87": {
+   "col": 10,
+   "row": -5.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "D",
+   "visit": 0.04505,
+   "expect": {
+    "spear": [
+     0.34,
+     0,
+     1
+    ],
+    "forge": [
+     0.19,
+     0,
+     0
+    ],
+    "ledger": [
+     0.63,
+     0,
+     2
+    ],
+    "trade": [
+     2.82,
+     2,
+     4
+    ],
+    "stealth": [
+     1.06,
+     0,
+     3
+    ],
+    "speech": [
+     0.05,
+     0,
+     0
+    ],
+    "health": [
+     1.35,
+     1,
+     2
+    ],
+    "strength": [
+     2.02,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.21,
+     2,
+     3
+    ],
+    "defence": [
+     1.33,
+     1,
+     2
+    ],
+    "intelligence": [
+     1.89,
+     1,
+     3
+    ],
+    "charisma": [
+     2.15,
+     1,
+     3
+    ],
+    "coins": [
+     5.72,
+     3,
+     9
+    ],
+    "works": [
+     0.34,
+     0,
+     1
+    ],
+    "horde": [
+     0.21,
+     0,
+     1
+    ],
+    "ge": [
+     1.0,
+     0,
+     2
+    ],
+    "lc": [
+     0.29,
+     -1,
+     2
+    ]
+   },
+   "shares": [
+    0.263,
+    0.474,
+    0.263
+   ],
+   "taken": [
+    0.25527192008879024,
+    0.4716981132075472,
+    0.2730299667036626
+   ],
+   "pulls": [
+    [],
+    [
+     "reward"
+    ],
+    []
+   ]
+  },
+  "86": {
+   "col": 9,
+   "row": -2.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "D",
+   "visit": 0.0314,
+   "expect": {
+    "spear": [
+     0.43,
+     0,
+     1
+    ],
+    "forge": [
+     0.28,
+     0,
+     2
+    ],
+    "ledger": [
+     0.26,
+     0,
+     1
+    ],
+    "trade": [
+     1.59,
+     1,
+     3
+    ],
+    "stealth": [
+     2.2,
+     1,
+     4
+    ],
+    "speech": [
+     0.05,
+     0,
+     0
+    ],
+    "health": [
+     1.33,
+     1,
+     2
+    ],
+    "strength": [
+     1.96,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.12,
+     1,
+     3
+    ],
+    "defence": [
+     1.34,
+     1,
+     2
+    ],
+    "intelligence": [
+     1.79,
+     1,
+     3
+    ],
+    "charisma": [
+     1.51,
+     1,
+     2
+    ],
+    "coins": [
+     2.5,
+     1,
+     4
+    ],
+    "works": [
+     0.43,
+     0,
+     1
+    ],
+    "horde": [
+     1.23,
+     1,
+     2
+    ],
+    "ge": [
+     -0.58,
+     -2,
+     0
+    ],
+    "lc": [
+     -0.06,
+     -1,
+     1
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.47611464968152867,
+    0.5238853503184714
+   ],
+   "pulls": [
+    [
+     "danger"
+    ],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "88": {
+   "col": 10,
+   "row": -4.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "D",
+   "visit": 0.01495,
+   "expect": {
+    "spear": [
+     0.45,
+     0,
+     1
+    ],
+    "forge": [
+     0.27,
+     0,
+     2
+    ],
+    "ledger": [
+     0.27,
+     0,
+     1
+    ],
+    "trade": [
+     1.61,
+     1,
+     3
+    ],
+    "stealth": [
+     2.16,
+     1,
+     4
+    ],
+    "speech": [
+     0.05,
+     0,
+     0
+    ],
+    "health": [
+     1.32,
+     1,
+     2
+    ],
+    "strength": [
+     2.01,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.12,
+     1,
+     3
+    ],
+    "defence": [
+     1.36,
+     1,
+     2
+    ],
+    "intelligence": [
+     1.83,
+     1,
+     3
+    ],
+    "charisma": [
+     1.5,
+     1,
+     2
+    ],
+    "coins": [
+     5.39,
+     4,
+     7
+    ],
+    "works": [
+     0.48,
+     0,
+     2
+    ],
+    "horde": [
+     2.22,
+     2,
+     3
+    ],
+    "ge": [
+     -1.59,
+     -3,
+     -1
+    ],
+    "lc": [
+     0.03,
+     -1,
+     1
+    ]
+   },
+   "shares": [
+    0.591,
+    0.409
+   ],
+   "taken": [
+    0.5953177257525084,
+    0.40468227424749165
+   ],
+   "pulls": [
+    [
+     "reward",
+     "right"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "90": {
+   "col": 11,
+   "row": -6.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "D",
+   "visit": 0.0089,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "89": {
+   "col": 11,
+   "row": -5.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "D",
+   "visit": 0.0225,
+   "expect": {
+    "spear": [
+     0.42,
+     0,
+     1
+    ],
+    "forge": [
+     0.26,
+     0,
+     2
+    ],
+    "ledger": [
+     0.25,
+     0,
+     1
+    ],
+    "trade": [
+     1.59,
+     1,
+     3
+    ],
+    "stealth": [
+     2.94,
+     1,
+     5
+    ],
+    "speech": [
+     0.05,
+     0,
+     0
+    ],
+    "health": [
+     1.33,
+     1,
+     2
+    ],
+    "strength": [
+     1.97,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.14,
+     1,
+     3
+    ],
+    "defence": [
+     1.32,
+     1,
+     2
+    ],
+    "intelligence": [
+     1.76,
+     1,
+     3
+    ],
+    "charisma": [
+     1.51,
+     1,
+     2
+    ],
+    "coins": [
+     3.33,
+     1,
+     6
+    ],
+    "works": [
+     0.68,
+     0,
+     2
+    ],
+    "horde": [
+     1.52,
+     1,
+     2
+    ],
+    "ge": [
+     0.13,
+     -1,
+     1
+    ],
+    "lc": [
+     -0.1,
+     -2,
+     1
+    ]
+   },
+   "shares": [
+    0.643,
+    0.357
+   ],
+   "taken": [
+    0.66,
+    0.34
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    []
+   ]
+  },
+  "18": {
+   "col": 10,
+   "row": -0.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.05125,
+   "expect": {
+    "spear": [
+     0.15,
+     0,
+     1
+    ],
+    "forge": [
+     2.62,
+     2,
+     4
+    ],
+    "ledger": [
+     0.04,
+     0,
+     0
+    ],
+    "trade": [
+     0.2,
+     0,
+     1
+    ],
+    "runes": [
+     0.57,
+     0,
+     1
+    ],
+    "grave": [
+     0.05,
+     0,
+     0
+    ],
+    "healing": [
+     0.15,
+     0,
+     0
+    ],
+    "stealth": [
+     0.27,
+     0,
+     1
+    ],
+    "speech": [
+     0.01,
+     0,
+     0
+    ],
+    "health": [
+     1.3,
+     1,
+     2
+    ],
+    "strength": [
+     1.5,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.5,
+     1,
+     2
+    ],
+    "defence": [
+     1.3,
+     1,
+     2
+    ],
+    "intelligence": [
+     3.35,
+     3,
+     4
+    ],
+    "charisma": [
+     1.39,
+     1,
+     2
+    ],
+    "coins": [
+     1.58,
+     1,
+     3
+    ],
+    "works": [
+     0.1,
+     0,
+     0
+    ],
+    "horde": [
+     0.05,
+     0,
+     0
+    ],
+    "ge": [
+     0.42,
+     0,
+     1
+    ],
+    "lc": [
+     0.31,
+     0,
+     1
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.48390243902439023,
+    0.5160975609756098
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "91": {
+   "col": 11,
+   "row": -1.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.0248,
+   "expect": {
+    "spear": [
+     0.15,
+     0,
+     1
+    ],
+    "forge": [
+     3.63,
+     3,
+     5
+    ],
+    "ledger": [
+     0.02,
+     0,
+     0
+    ],
+    "trade": [
+     0.21,
+     0,
+     1
+    ],
+    "runes": [
+     0.55,
+     0,
+     1
+    ],
+    "grave": [
+     0.04,
+     0,
+     0
+    ],
+    "healing": [
+     0.14,
+     0,
+     0
+    ],
+    "stealth": [
+     0.24,
+     0,
+     1
+    ],
+    "speech": [
+     0.01,
+     0,
+     0
+    ],
+    "health": [
+     1.34,
+     1,
+     2
+    ],
+    "strength": [
+     1.47,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.51,
+     1,
+     2
+    ],
+    "defence": [
+     1.29,
+     1,
+     2
+    ],
+    "intelligence": [
+     4.36,
+     4,
+     5
+    ],
+    "charisma": [
+     1.38,
+     1,
+     2
+    ],
+    "coins": [
+     1.58,
+     1,
+     3
+    ],
+    "works": [
+     0.1,
+     0,
+     0
+    ],
+    "horde": [
+     0.06,
+     0,
+     0
+    ],
+    "ge": [
+     0.38,
+     0,
+     1
+    ],
+    "lc": [
+     0.32,
+     0,
+     1
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.532258064516129,
+    0.46774193548387094
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "reward"
+    ]
+   ]
+  },
+  "92": {
+   "col": 11,
+   "row": -0.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.02645,
+   "expect": {
+    "spear": [
+     0.16,
+     0,
+     1
+    ],
+    "forge": [
+     2.62,
+     2,
+     4
+    ],
+    "ledger": [
+     0.05,
+     0,
+     0
+    ],
+    "trade": [
+     0.19,
+     0,
+     1
+    ],
+    "runes": [
+     0.59,
+     0,
+     1
+    ],
+    "grave": [
+     0.06,
+     0,
+     0
+    ],
+    "healing": [
+     0.17,
+     0,
+     0
+    ],
+    "stealth": [
+     0.29,
+     0,
+     2
+    ],
+    "speech": [
+     0.01,
+     0,
+     0
+    ],
+    "health": [
+     0.27,
+     0,
+     1
+    ],
+    "strength": [
+     1.52,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.5,
+     1,
+     2
+    ],
+    "defence": [
+     1.31,
+     1,
+     2
+    ],
+    "intelligence": [
+     3.35,
+     2,
+     4
+    ],
+    "charisma": [
+     1.4,
+     1,
+     2
+    ],
+    "coins": [
+     3.58,
+     3,
+     5
+    ],
+    "works": [
+     0.11,
+     0,
+     0
+    ],
+    "horde": [
+     0.05,
+     0,
+     0
+    ],
+    "ge": [
+     0.45,
+     0,
+     1
+    ],
+    "lc": [
+     0.3,
+     -1,
+     1
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.5085066162570888,
+    0.4914933837429111
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "94": {
+   "col": 12,
+   "row": -1.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.013,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "93": {
+   "col": 13,
+   "row": -1.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "E",
+   "visit": 0.03825,
+   "expect": {
+    "spear": [
+     0.15,
+     0,
+     1
+    ],
+    "forge": [
+     4.11,
+     3,
+     6
+    ],
+    "ledger": [
+     0.03,
+     0,
+     0
+    ],
+    "trade": [
+     0.5,
+     0,
+     1
+    ],
+    "runes": [
+     0.54,
+     0,
+     1
+    ],
+    "grave": [
+     0.05,
+     0,
+     0
+    ],
+    "healing": [
+     0.16,
+     0,
+     0
+    ],
+    "stealth": [
+     0.27,
+     0,
+     1
+    ],
+    "speech": [
+     0.01,
+     0,
+     0
+    ],
+    "health": [
+     0.97,
+     0,
+     2
+    ],
+    "strength": [
+     1.48,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.5,
+     1,
+     2
+    ],
+    "defence": [
+     1.29,
+     1,
+     2
+    ],
+    "intelligence": [
+     4.01,
+     3,
+     5
+    ],
+    "charisma": [
+     1.39,
+     1,
+     2
+    ],
+    "coins": [
+     2.19,
+     1,
+     4
+    ],
+    "works": [
+     0.1,
+     0,
+     0
+    ],
+    "horde": [
+     0.05,
+     0,
+     0
+    ],
+    "ge": [
+     0.77,
+     0,
+     2
+    ],
+    "lc": [
+     0.46,
+     -1,
+     2
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.48104575163398694,
+    0.5189542483660131
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "95": {
+   "col": 14,
+   "row": -2.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "E",
+   "visit": 0.03825,
+   "expect": {
+    "spear": [
+     0.15,
+     0,
+     1
+    ],
+    "forge": [
+     5.11,
+     4,
+     7
+    ],
+    "ledger": [
+     0.03,
+     0,
+     0
+    ],
+    "trade": [
+     0.5,
+     0,
+     1
+    ],
+    "runes": [
+     0.54,
+     0,
+     1
+    ],
+    "grave": [
+     0.05,
+     0,
+     0
+    ],
+    "healing": [
+     0.16,
+     0,
+     0
+    ],
+    "stealth": [
+     0.27,
+     0,
+     1
+    ],
+    "speech": [
+     0.01,
+     0,
+     0
+    ],
+    "health": [
+     0.97,
+     0,
+     2
+    ],
+    "strength": [
+     1.48,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.5,
+     1,
+     2
+    ],
+    "defence": [
+     1.29,
+     1,
+     2
+    ],
+    "intelligence": [
+     4.01,
+     3,
+     5
+    ],
+    "charisma": [
+     1.39,
+     1,
+     2
+    ],
+    "coins": [
+     2.19,
+     1,
+     4
+    ],
+    "works": [
+     0.58,
+     0,
+     1
+    ],
+    "horde": [
+     0.05,
+     0,
+     0
+    ],
+    "ge": [
+     1.29,
+     0,
+     2
+    ],
+    "lc": [
+     0.46,
+     -1,
+     2
+    ]
+   },
+   "shares": [
+    0.514,
+    0.486
+   ],
+   "taken": [
+    0.5137254901960784,
+    0.48627450980392156
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "19": {
+   "col": 10,
+   "row": 0.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.02305,
+   "expect": {
+    "forge": [
+     1.1,
+     1,
+     1
+    ],
+    "runes": [
+     2.48,
+     2,
+     4
+    ],
+    "health": [
+     1.37,
+     1,
+     2
+    ],
+    "strength": [
+     1.36,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.34,
+     1,
+     2
+    ],
+    "defence": [
+     1.22,
+     1,
+     2
+    ],
+    "intelligence": [
+     3.43,
+     3,
+     4
+    ],
+    "charisma": [
+     1.34,
+     1,
+     2
+    ],
+    "coins": [
+     1.0,
+     1,
+     1
+    ],
+    "ge": [
+     0.24,
+     0,
+     1
+    ],
+    "lc": [
+     0.76,
+     0,
+     1
+    ]
+   },
+   "shares": [
+    0.299,
+    0.299,
+    0.403
+   ],
+   "taken": [
+    0.27765726681127983,
+    0.3080260303687636,
+    0.41431670281995664
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "curiosity"
+    ],
+    [
+     "curiosity",
+     "danger"
+    ]
+   ]
+  },
+  "96": {
+   "col": 11,
+   "row": 1.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.0064,
+   "expect": {
+    "forge": [
+     1.09,
+     1,
+     1
+    ],
+    "runes": [
+     3.66,
+     3,
+     5
+    ],
+    "health": [
+     1.38,
+     1,
+     2
+    ],
+    "strength": [
+     1.38,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.26,
+     1,
+     2
+    ],
+    "defence": [
+     1.2,
+     1,
+     2
+    ],
+    "intelligence": [
+     4.38,
+     4,
+     5
+    ],
+    "charisma": [
+     1.34,
+     1,
+     2
+    ],
+    "coins": [
+     1.0,
+     1,
+     1
+    ],
+    "ge": [
+     0.33,
+     0,
+     1
+    ],
+    "lc": [
+     0.67,
+     0,
+     1
+    ]
+   },
+   "shares": [
+    0.667,
+    0.333
+   ],
+   "taken": [
+    0.609375,
+    0.390625
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    []
+   ]
+  },
+  "99": {
+   "col": 12,
+   "row": 0.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.0025,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "97": {
+   "col": 11,
+   "row": 2.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.0071,
+   "expect": {
+    "forge": [
+     1.13,
+     1,
+     2
+    ],
+    "runes": [
+     3.37,
+     3,
+     5
+    ],
+    "health": [
+     1.37,
+     1,
+     2
+    ],
+    "strength": [
+     1.34,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.39,
+     1,
+     2
+    ],
+    "defence": [
+     1.23,
+     1,
+     2
+    ],
+    "intelligence": [
+     3.46,
+     3,
+     4
+    ],
+    "charisma": [
+     2.28,
+     2,
+     3
+    ],
+    "coins": [
+     1.0,
+     1,
+     1
+    ],
+    "ge": [
+     0.18,
+     0,
+     1
+    ],
+    "lc": [
+     0.82,
+     0,
+     1
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.4647887323943662,
+    0.5352112676056338
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "98": {
+   "col": 13,
+   "row": 1.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "E",
+   "visit": 0.011,
+   "expect": {
+    "forge": [
+     1.11,
+     1,
+     2
+    ],
+    "runes": [
+     4.45,
+     3,
+     6
+    ],
+    "health": [
+     1.36,
+     1,
+     2
+    ],
+    "strength": [
+     1.35,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.34,
+     1,
+     2
+    ],
+    "defence": [
+     1.23,
+     1,
+     2
+    ],
+    "intelligence": [
+     4.14,
+     3,
+     6
+    ],
+    "charisma": [
+     2.39,
+     1,
+     4
+    ],
+    "coins": [
+     1.0,
+     1,
+     1
+    ],
+    "works": [
+     0.68,
+     0,
+     1
+    ],
+    "horde": [
+     0.3,
+     0,
+     1
+    ],
+    "ge": [
+     0.43,
+     0,
+     1
+    ],
+    "lc": [
+     1.1,
+     0,
+     2
+    ]
+   },
+   "shares": [
+    0.368,
+    0.263,
+    0.368
+   ],
+   "taken": [
+    0.38181818181818183,
+    0.25,
+    0.36818181818181817
+   ],
+   "pulls": [
+    [
+     "curiosity",
+     "right"
+    ],
+    [
+     "curiosity"
+    ],
+    [
+     "curiosity",
+     "right"
+    ]
+   ]
+  },
+  "157": {
+   "col": 14,
+   "row": -1.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "E",
+   "visit": 0.00405,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "20": {
+   "col": 10,
+   "row": 1.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.0658,
+   "expect": {
+    "spear": [
+     0.37,
+     0,
+     2
+    ],
+    "forge": [
+     0.06,
+     0,
+     0
+    ],
+    "grave": [
+     0.73,
+     0,
+     2
+    ],
+    "healing": [
+     3.08,
+     2,
+     4
+    ],
+    "health": [
+     1.13,
+     0,
+     2
+    ],
+    "strength": [
+     1.51,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.34,
+     1,
+     2
+    ],
+    "defence": [
+     1.45,
+     1,
+     2
+    ],
+    "intelligence": [
+     3.0,
+     2,
+     4
+    ],
+    "charisma": [
+     1.32,
+     1,
+     2
+    ],
+    "coins": [
+     1.73,
+     1,
+     3
+    ],
+    "ge": [
+     1.08,
+     0,
+     2
+    ],
+    "lc": [
+     0.18,
+     0,
+     1
+    ]
+   },
+   "shares": [
+    0.312,
+    0.688
+   ],
+   "taken": [
+    0.3343465045592705,
+    0.6656534954407295
+   ],
+   "pulls": [
+    [],
+    [
+     "danger",
+     "safe"
+    ]
+   ]
+  },
+  "101": {
+   "col": 11,
+   "row": 4.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.0438,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "100": {
+   "col": 11,
+   "row": 3.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "D",
+   "visit": 0.022,
+   "expect": {
+    "spear": [
+     0.34,
+     0,
+     2
+    ],
+    "forge": [
+     0.04,
+     0,
+     0
+    ],
+    "grave": [
+     0.71,
+     0,
+     2
+    ],
+    "healing": [
+     4.12,
+     3,
+     5
+    ],
+    "health": [
+     1.13,
+     0,
+     2
+    ],
+    "strength": [
+     1.47,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.34,
+     1,
+     2
+    ],
+    "defence": [
+     1.44,
+     1,
+     2
+    ],
+    "intelligence": [
+     3.0,
+     2,
+     4
+    ],
+    "charisma": [
+     1.32,
+     1,
+     2
+    ],
+    "coins": [
+     1.71,
+     1,
+     3
+    ],
+    "ge": [
+     2.12,
+     1,
+     3
+    ],
+    "lc": [
+     0.17,
+     0,
+     1
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.5295454545454545,
+    0.47045454545454546
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "102": {
+   "col": 13,
+   "row": 2.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "D",
+   "visit": 0.022,
+   "expect": {
+    "spear": [
+     0.34,
+     0,
+     2
+    ],
+    "forge": [
+     0.04,
+     0,
+     0
+    ],
+    "grave": [
+     0.71,
+     0,
+     2
+    ],
+    "healing": [
+     4.99,
+     3,
+     7
+    ],
+    "health": [
+     1.13,
+     0,
+     2
+    ],
+    "strength": [
+     1.47,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.34,
+     1,
+     2
+    ],
+    "defence": [
+     1.44,
+     1,
+     2
+    ],
+    "intelligence": [
+     3.0,
+     2,
+     4
+    ],
+    "charisma": [
+     1.32,
+     1,
+     2
+    ],
+    "coins": [
+     1.71,
+     1,
+     3
+    ],
+    "works": [
+     0.66,
+     0,
+     1
+    ],
+    "horde": [
+     0.87,
+     0,
+     2
+    ],
+    "ge": [
+     2.99,
+     1,
+     5
+    ],
+    "lc": [
+     0.83,
+     0,
+     2
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.48863636363636365,
+    0.5113636363636364
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "103": {
+   "col": 14,
+   "row": 0.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "E",
+   "visit": 0.022,
+   "expect": {
+    "spear": [
+     0.34,
+     0,
+     2
+    ],
+    "forge": [
+     0.04,
+     0,
+     0
+    ],
+    "runes": [
+     0.51,
+     0,
+     1
+    ],
+    "grave": [
+     0.71,
+     0,
+     2
+    ],
+    "healing": [
+     5.48,
+     4,
+     7
+    ],
+    "health": [
+     0.62,
+     0,
+     2
+    ],
+    "strength": [
+     1.47,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.34,
+     1,
+     2
+    ],
+    "defence": [
+     1.44,
+     1,
+     2
+    ],
+    "intelligence": [
+     3.49,
+     2,
+     5
+    ],
+    "charisma": [
+     1.32,
+     1,
+     2
+    ],
+    "coins": [
+     1.71,
+     1,
+     3
+    ],
+    "works": [
+     0.66,
+     0,
+     1
+    ],
+    "horde": [
+     0.87,
+     0,
+     2
+    ],
+    "ge": [
+     2.99,
+     1,
+     5
+    ],
+    "lc": [
+     0.83,
+     0,
+     2
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.47045454545454546,
+    0.5295454545454545
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "21": {
+   "col": 8,
+   "row": -1.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.00965,
+   "expect": {
+    "grave": [
+     3.0,
+     3,
+     3
+    ],
+    "healing": [
+     1.0,
+     1,
+     1
+    ],
+    "health": [
+     1.37,
+     1,
+     2
+    ],
+    "strength": [
+     1.35,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.35,
+     1,
+     2
+    ],
+    "defence": [
+     1.26,
+     1,
+     2
+    ],
+    "intelligence": [
+     3.27,
+     3,
+     4
+    ],
+    "charisma": [
+     1.3,
+     1,
+     2
+    ],
+    "coins": [
+     3.0,
+     3,
+     3
+    ]
+   },
+   "shares": [
+    0.667,
+    0.333
+   ],
+   "taken": [
+    0.6580310880829016,
+    0.34196891191709844
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    []
+   ]
+  },
+  "104": {
+   "col": 9,
+   "row": -1.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.00635,
+   "expect": {
+    "grave": [
+     4.0,
+     4,
+     4
+    ],
+    "healing": [
+     1.0,
+     1,
+     1
+    ],
+    "health": [
+     1.37,
+     1,
+     2
+    ],
+    "strength": [
+     1.32,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.44,
+     1,
+     2
+    ],
+    "defence": [
+     1.3,
+     1,
+     2
+    ],
+    "intelligence": [
+     3.28,
+     3,
+     4
+    ],
+    "charisma": [
+     1.31,
+     1,
+     2
+    ],
+    "coins": [
+     3.0,
+     3,
+     3
+    ],
+    "ge": [
+     -1.0,
+     -1,
+     -1
+    ]
+   },
+   "shares": [
+    0.4,
+    0.6
+   ],
+   "taken": [
+    0.3543307086614173,
+    0.6456692913385826
+   ],
+   "pulls": [
+    [],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "105": {
+   "col": 10,
+   "row": -3.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.0074,
+   "expect": {
+    "grave": [
+     3.55,
+     3,
+     4
+    ],
+    "healing": [
+     2.0,
+     2,
+     2
+    ],
+    "health": [
+     1.35,
+     1,
+     2
+    ],
+    "strength": [
+     1.37,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.32,
+     1,
+     2
+    ],
+    "defence": [
+     1.28,
+     1,
+     2
+    ],
+    "intelligence": [
+     3.28,
+     3,
+     4
+    ],
+    "charisma": [
+     1.3,
+     1,
+     2
+    ],
+    "coins": [
+     3.0,
+     3,
+     3
+    ],
+    "ge": [
+     0.45,
+     0,
+     1
+    ]
+   },
+   "shares": [
+    0.395,
+    0.605
+   ],
+   "taken": [
+    0.42567567567567566,
+    0.5743243243243243
+   ],
+   "pulls": [
+    [
+     "safe"
+    ],
+    [
+     "right",
+     "safe"
+    ]
+   ]
+  },
+  "106": {
+   "col": 10,
+   "row": -2.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.00225,
+   "expect": {
+    "grave": [
+     5.0,
+     5,
+     5
+    ],
+    "healing": [
+     1.0,
+     1,
+     1
+    ],
+    "health": [
+     1.42,
+     1,
+     2
+    ],
+    "strength": [
+     1.29,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.44,
+     1,
+     2
+    ],
+    "defence": [
+     1.22,
+     1,
+     2
+    ],
+    "intelligence": [
+     3.24,
+     3,
+     4
+    ],
+    "charisma": [
+     1.31,
+     1,
+     2
+    ],
+    "coins": [
+     3.0,
+     3,
+     3
+    ],
+    "ge": [
+     -2.0,
+     -2,
+     -2
+    ]
+   },
+   "shares": [
+    0.4,
+    0.6
+   ],
+   "taken": [
+    0.37777777777777777,
+    0.6222222222222222
+   ],
+   "pulls": [
+    [],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "107": {
+   "col": 11,
+   "row": -4.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.00085,
+   "expect": {
+    "grave": [
+     7.0,
+     7,
+     7
+    ],
+    "healing": [
+     1.0,
+     1,
+     1
+    ],
+    "health": [
+     1.29,
+     1,
+     2
+    ],
+    "strength": [
+     1.35,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.59,
+     1,
+     2
+    ],
+    "defence": [
+     1.24,
+     1,
+     2
+    ],
+    "intelligence": [
+     3.29,
+     3,
+     4
+    ],
+    "charisma": [
+     1.24,
+     1,
+     2
+    ],
+    "coins": [
+     3.0,
+     3,
+     3
+    ],
+    "ge": [
+     -4.0,
+     -4,
+     -4
+    ]
+   },
+   "shares": [
+    0.469,
+    0.531
+   ],
+   "taken": [
+    0.29411764705882354,
+    0.7058823529411765
+   ],
+   "pulls": [
+    [
+     "safe"
+    ],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "108": {
+   "col": 12,
+   "row": -5.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.0006,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "68": {
+   "col": 7,
+   "row": 1.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.0356,
+   "expect": {
+    "spear": [
+     0.83,
+     0,
+     1
+    ],
+    "trade": [
+     0.19,
+     0,
+     1
+    ],
+    "stealth": [
+     1.48,
+     1,
+     2
+    ],
+    "speech": [
+     0.27,
+     0,
+     1
+    ],
+    "health": [
+     1.36,
+     1,
+     2
+    ],
+    "strength": [
+     2.11,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.27,
+     2,
+     3
+    ],
+    "defence": [
+     1.47,
+     1,
+     2
+    ],
+    "intelligence": [
+     1.31,
+     1,
+     2
+    ],
+    "charisma": [
+     1.59,
+     1,
+     2
+    ],
+    "coins": [
+     1.37,
+     1,
+     2
+    ],
+    "works": [
+     0.5,
+     0,
+     1
+    ],
+    "horde": [
+     1.27,
+     1,
+     2
+    ],
+    "ge": [
+     -0.36,
+     -1,
+     1
+    ],
+    "lc": [
+     -0.73,
+     -1,
+     0
+    ]
+   },
+   "shares": [
+    0.667,
+    0.333
+   ],
+   "taken": [
+    0.6587078651685393,
+    0.34129213483146065
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    []
+   ]
+  },
+  "109": {
+   "col": 8,
+   "row": 1.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.02345,
+   "expect": {
+    "spear": [
+     0.85,
+     0,
+     1
+    ],
+    "trade": [
+     0.18,
+     0,
+     1
+    ],
+    "stealth": [
+     1.47,
+     1,
+     2
+    ],
+    "speech": [
+     1.29,
+     1,
+     2
+    ],
+    "health": [
+     1.37,
+     1,
+     2
+    ],
+    "strength": [
+     2.13,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.29,
+     2,
+     3
+    ],
+    "defence": [
+     1.47,
+     1,
+     2
+    ],
+    "intelligence": [
+     1.34,
+     1,
+     2
+    ],
+    "charisma": [
+     1.57,
+     1,
+     2
+    ],
+    "coins": [
+     1.32,
+     1,
+     2
+    ],
+    "works": [
+     0.5,
+     0,
+     1
+    ],
+    "horde": [
+     2.29,
+     2,
+     3
+    ],
+    "ge": [
+     -0.41,
+     -1,
+     1
+    ],
+    "lc": [
+     -0.73,
+     -1,
+     0
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.535181236673774,
+    0.464818763326226
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "110": {
+   "col": 8,
+   "row": 2.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.01215,
+   "expect": {
+    "spear": [
+     0.79,
+     0,
+     1
+    ],
+    "trade": [
+     0.21,
+     0,
+     1
+    ],
+    "stealth": [
+     2.5,
+     2,
+     3
+    ],
+    "speech": [
+     0.23,
+     0,
+     1
+    ],
+    "health": [
+     1.34,
+     1,
+     2
+    ],
+    "strength": [
+     2.07,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.25,
+     2,
+     3
+    ],
+    "defence": [
+     1.49,
+     1,
+     2
+    ],
+    "intelligence": [
+     1.26,
+     1,
+     2
+    ],
+    "charisma": [
+     1.63,
+     1,
+     2
+    ],
+    "coins": [
+     3.46,
+     3,
+     4
+    ],
+    "works": [
+     0.5,
+     0,
+     1
+    ],
+    "horde": [
+     1.23,
+     1,
+     2
+    ],
+    "ge": [
+     -0.27,
+     -1,
+     1
+    ],
+    "lc": [
+     -0.73,
+     -1,
+     0
+    ]
+   },
+   "shares": [
+    0.469,
+    0.531
+   ],
+   "taken": [
+    0.4403292181069959,
+    0.5596707818930041
+   ],
+   "pulls": [
+    [
+     "safe"
+    ],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "112": {
+   "col": 9,
+   "row": 3.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.0068,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "111": {
+   "col": 10,
+   "row": 5.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "E",
+   "visit": 0.0288,
+   "expect": {
+    "spear": [
+     0.84,
+     0,
+     1
+    ],
+    "ledger": [
+     0.19,
+     0,
+     1
+    ],
+    "trade": [
+     0.18,
+     0,
+     1
+    ],
+    "stealth": [
+     2.05,
+     1,
+     3
+    ],
+    "speech": [
+     1.31,
+     0,
+     2
+    ],
+    "health": [
+     1.39,
+     1,
+     2
+    ],
+    "strength": [
+     2.11,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.29,
+     2,
+     3
+    ],
+    "defence": [
+     1.47,
+     1,
+     2
+    ],
+    "intelligence": [
+     1.32,
+     1,
+     2
+    ],
+    "charisma": [
+     2.23,
+     1,
+     4
+    ],
+    "coins": [
+     1.71,
+     1,
+     3
+    ],
+    "works": [
+     0.88,
+     0,
+     2
+    ],
+    "horde": [
+     2.75,
+     1,
+     4
+    ],
+    "ge": [
+     0.25,
+     -1,
+     2
+    ],
+    "lc": [
+     -0.56,
+     -1,
+     0
+    ]
+   },
+   "shares": [
+    0.357,
+    0.643
+   ],
+   "taken": [
+    0.3819444444444444,
+    0.6180555555555556
+   ],
+   "pulls": [
+    [],
+    [
+     "right"
+    ]
+   ]
+  },
+  "22": {
+   "col": 17,
+   "row": 0.0,
+   "stage": 1,
+   "knot_column": true,
+   "period": "F",
+   "visit": 0.44875,
+   "expect": {
+    "spear": [
+     0.63,
+     0,
+     2
+    ],
+    "forge": [
+     0.72,
+     0,
+     3
+    ],
+    "ledger": [
+     1.84,
+     0,
+     4
+    ],
+    "trade": [
+     1.15,
+     0,
+     3
+    ],
+    "runes": [
+     0.24,
+     0,
+     1
+    ],
+    "grave": [
+     0.17,
+     0,
+     0
+    ],
+    "healing": [
+     0.56,
+     0,
+     3
+    ],
+    "stealth": [
+     0.95,
+     0,
+     3
+    ],
+    "speech": [
+     0.63,
+     0,
+     2
+    ],
+    "health": [
+     1.19,
+     1,
+     2
+    ],
+    "strength": [
+     2.09,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.94,
+     1,
+     3
+    ],
+    "defence": [
+     1.89,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.38,
+     1,
+     4
+    ],
+    "charisma": [
+     2.24,
+     1,
+     4
+    ],
+    "coins": [
+     3.31,
+     1,
+     7
+    ],
+    "works": [
+     1.27,
+     0,
+     3
+    ],
+    "horde": [
+     0.48,
+     0,
+     2
+    ],
+    "ge": [
+     1.39,
+     0,
+     3
+    ],
+    "lc": [
+     0.7,
+     -1,
+     2
+    ]
+   },
+   "shares": [
+    0.077,
+    0.077,
+    0.077,
+    0.097,
+    0.077,
+    0.104,
+    0.104,
+    0.097,
+    0.077,
+    0.116,
+    0.097
+   ],
+   "taken": [
+    0.04501392757660167,
+    0.12579387186629526,
+    0.03799442896935933,
+    0.09459610027855153,
+    0.010807799442896936,
+    0.0020055710306406687,
+    0.1007242339832869,
+    0.05002785515320334,
+    0.05715877437325905,
+    0.16178272980501393,
+    0.31409470752089136
+   ],
+   "pulls": [
+    [],
+    [],
+    [],
+    [
+     "safe"
+    ],
+    [],
+    [
+     "danger"
+    ],
+    [
+     "danger"
+    ],
+    [
+     "safe"
+    ],
+    [],
+    [
+     "curiosity"
+    ],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "158": {
+   "col": 19,
+   "row": 4.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.1537,
+   "expect": {
+    "spear": [
+     0.46,
+     0,
+     1
+    ],
+    "forge": [
+     0.64,
+     0,
+     2
+    ],
+    "ledger": [
+     2.05,
+     0,
+     4
+    ],
+    "trade": [
+     2.09,
+     1,
+     4
+    ],
+    "runes": [
+     0.21,
+     0,
+     1
+    ],
+    "grave": [
+     0.16,
+     0,
+     0
+    ],
+    "healing": [
+     0.39,
+     0,
+     2
+    ],
+    "stealth": [
+     0.88,
+     0,
+     3
+    ],
+    "speech": [
+     0.35,
+     0,
+     2
+    ],
+    "health": [
+     1.24,
+     1,
+     2
+    ],
+    "strength": [
+     2.08,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.98,
+     1,
+     3
+    ],
+    "defence": [
+     1.75,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.35,
+     1,
+     4
+    ],
+    "charisma": [
+     2.13,
+     1,
+     3
+    ],
+    "coins": [
+     4.68,
+     2,
+     8
+    ],
+    "works": [
+     1.04,
+     0,
+     2
+    ],
+    "horde": [
+     0.33,
+     0,
+     1
+    ],
+    "ge": [
+     1.17,
+     0,
+     3
+    ],
+    "lc": [
+     0.81,
+     -1,
+     2
+    ]
+   },
+   "shares": [
+    0.591,
+    0.409
+   ],
+   "taken": [
+    0.6122316200390371,
+    0.3877683799609629
+   ],
+   "pulls": [
+    [
+     "reward",
+     "right"
+    ],
+    [
+     "reward"
+    ]
+   ]
+  },
+  "159": {
+   "col": 8,
+   "row": -0.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.0967,
+   "expect": {
+    "spear": [
+     0.36,
+     0,
+     1
+    ],
+    "forge": [
+     0.43,
+     0,
+     1
+    ],
+    "ledger": [
+     0.19,
+     0,
+     1
+    ],
+    "trade": [
+     0.28,
+     0,
+     1
+    ],
+    "runes": [
+     0.27,
+     0,
+     1
+    ],
+    "grave": [
+     0.14,
+     0,
+     0
+    ],
+    "healing": [
+     0.56,
+     0,
+     3
+    ],
+    "stealth": [
+     0.55,
+     0,
+     2
+    ],
+    "speech": [
+     0.02,
+     0,
+     0
+    ],
+    "health": [
+     1.28,
+     1,
+     2
+    ],
+    "strength": [
+     1.75,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.77,
+     1,
+     3
+    ],
+    "defence": [
+     1.41,
+     1,
+     2
+    ],
+    "intelligence": [
+     2.46,
+     1,
+     4
+    ],
+    "charisma": [
+     1.45,
+     1,
+     2
+    ],
+    "coins": [
+     1.92,
+     1,
+     3
+    ],
+    "works": [
+     0.21,
+     0,
+     1
+    ],
+    "horde": [
+     0.11,
+     0,
+     0
+    ],
+    "ge": [
+     0.6,
+     0,
+     2
+    ],
+    "lc": [
+     0.26,
+     -1,
+     1
+    ]
+   },
+   "shares": [
+    0.385,
+    0.308,
+    0.308
+   ],
+   "taken": [
+    0.4126163391933816,
+    0.2781799379524302,
+    0.30920372285418823
+   ],
+   "pulls": [
+    [
+     "curiosity",
+     "safe"
+    ],
+    [
+     "curiosity"
+    ],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "160": {
+   "col": 18,
+   "row": 4.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.14095,
+   "expect": {
+    "spear": [
+     0.6,
+     0,
+     2
+    ],
+    "forge": [
+     0.8,
+     0,
+     3
+    ],
+    "ledger": [
+     1.72,
+     0,
+     4
+    ],
+    "trade": [
+     1.06,
+     0,
+     3
+    ],
+    "runes": [
+     0.33,
+     0,
+     1
+    ],
+    "grave": [
+     0.26,
+     0,
+     0
+    ],
+    "healing": [
+     0.64,
+     0,
+     3
+    ],
+    "stealth": [
+     0.84,
+     0,
+     3
+    ],
+    "speech": [
+     0.47,
+     0,
+     2
+    ],
+    "health": [
+     1.2,
+     1,
+     2
+    ],
+    "strength": [
+     2.01,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.88,
+     1,
+     3
+    ],
+    "defence": [
+     1.86,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.51,
+     1,
+     4
+    ],
+    "charisma": [
+     2.12,
+     1,
+     3
+    ],
+    "coins": [
+     3.17,
+     1,
+     7
+    ],
+    "works": [
+     1.13,
+     0,
+     3
+    ],
+    "horde": [
+     0.39,
+     0,
+     1
+    ],
+    "ge": [
+     1.33,
+     0,
+     3
+    ],
+    "lc": [
+     0.73,
+     -1,
+     2
+    ]
+   },
+   "shares": [
+    0.429,
+    0.571
+   ],
+   "taken": [
+    0.4246186590989713,
+    0.5753813409010288
+   ],
+   "pulls": [
+    [
+     "safe"
+    ],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "161": {
+   "col": 23,
+   "row": 3.5,
+   "stage": 3,
+   "knot_column": false,
+   "period": "H",
+   "visit": 0.06195,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "114": {
+   "col": 19,
+   "row": 7.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.05985,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "23": {
+   "col": 18,
+   "row": -4.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.0202,
+   "expect": {
+    "spear": [
+     2.27,
+     0,
+     4
+    ],
+    "forge": [
+     0.24,
+     0,
+     1
+    ],
+    "ledger": [
+     1.23,
+     0,
+     4
+    ],
+    "trade": [
+     0.51,
+     0,
+     2
+    ],
+    "runes": [
+     0.18,
+     0,
+     1
+    ],
+    "grave": [
+     0.09,
+     0,
+     0
+    ],
+    "healing": [
+     0.87,
+     0,
+     3
+    ],
+    "stealth": [
+     0.84,
+     0,
+     2
+    ],
+    "speech": [
+     0.57,
+     0,
+     2
+    ],
+    "health": [
+     1.0,
+     0,
+     2
+    ],
+    "strength": [
+     2.71,
+     2,
+     4
+    ],
+    "dexterity": [
+     1.81,
+     1,
+     3
+    ],
+    "defence": [
+     3.85,
+     2,
+     6
+    ],
+    "intelligence": [
+     2.24,
+     1,
+     3
+    ],
+    "charisma": [
+     2.13,
+     1,
+     3
+    ],
+    "coins": [
+     2.02,
+     1,
+     4
+    ],
+    "works": [
+     1.6,
+     0,
+     3
+    ],
+    "horde": [
+     0.19,
+     0,
+     1
+    ],
+    "ge": [
+     1.69,
+     0,
+     3
+    ],
+    "lc": [
+     1.19,
+     0,
+     3
+    ]
+   },
+   "shares": [
+    0.426,
+    0.574
+   ],
+   "taken": [
+    0.4183168316831683,
+    0.5816831683168316
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "curiosity",
+     "danger"
+    ]
+   ]
+  },
+  "115": {
+   "col": 19,
+   "row": -7.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.00845,
+   "expect": {
+    "spear": [
+     2.36,
+     0,
+     4
+    ],
+    "forge": [
+     0.23,
+     0,
+     1
+    ],
+    "ledger": [
+     1.21,
+     0,
+     4
+    ],
+    "trade": [
+     0.5,
+     0,
+     2
+    ],
+    "runes": [
+     0.19,
+     0,
+     1
+    ],
+    "grave": [
+     0.08,
+     0,
+     0
+    ],
+    "healing": [
+     0.95,
+     0,
+     3
+    ],
+    "stealth": [
+     0.88,
+     0,
+     3
+    ],
+    "speech": [
+     0.59,
+     0,
+     2
+    ],
+    "health": [
+     1.0,
+     0,
+     2
+    ],
+    "strength": [
+     2.73,
+     2,
+     4
+    ],
+    "dexterity": [
+     1.73,
+     1,
+     3
+    ],
+    "defence": [
+     4.84,
+     3,
+     7
+    ],
+    "intelligence": [
+     2.24,
+     1,
+     3
+    ],
+    "charisma": [
+     2.09,
+     1,
+     3
+    ],
+    "coins": [
+     2.14,
+     1,
+     4
+    ],
+    "works": [
+     2.72,
+     1,
+     5
+    ],
+    "horde": [
+     0.17,
+     0,
+     1
+    ],
+    "ge": [
+     1.67,
+     0,
+     3
+    ],
+    "lc": [
+     2.31,
+     1,
+     4
+    ]
+   },
+   "shares": [
+    0.37,
+    0.63
+   ],
+   "taken": [
+    0.39644970414201186,
+    0.6035502958579881
+   ],
+   "pulls": [
+    [],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "116": {
+   "col": 20,
+   "row": -5.0,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.00845,
+   "expect": {
+    "spear": [
+     2.96,
+     1,
+     5
+    ],
+    "forge": [
+     0.23,
+     0,
+     1
+    ],
+    "ledger": [
+     1.21,
+     0,
+     4
+    ],
+    "trade": [
+     0.5,
+     0,
+     2
+    ],
+    "runes": [
+     0.19,
+     0,
+     1
+    ],
+    "grave": [
+     0.08,
+     0,
+     0
+    ],
+    "healing": [
+     0.95,
+     0,
+     3
+    ],
+    "stealth": [
+     0.88,
+     0,
+     3
+    ],
+    "speech": [
+     0.59,
+     0,
+     2
+    ],
+    "health": [
+     0.4,
+     -1,
+     1
+    ],
+    "strength": [
+     2.73,
+     2,
+     4
+    ],
+    "dexterity": [
+     1.73,
+     1,
+     3
+    ],
+    "defence": [
+     5.23,
+     3,
+     7
+    ],
+    "intelligence": [
+     2.24,
+     1,
+     3
+    ],
+    "charisma": [
+     2.09,
+     1,
+     3
+    ],
+    "coins": [
+     2.14,
+     1,
+     4
+    ],
+    "works": [
+     2.72,
+     1,
+     5
+    ],
+    "horde": [
+     0.17,
+     0,
+     1
+    ],
+    "ge": [
+     2.07,
+     1,
+     4
+    ],
+    "lc": [
+     2.31,
+     1,
+     4
+    ]
+   },
+   "shares": [
+    0.541,
+    0.459
+   ],
+   "taken": [
+    0.5266272189349113,
+    0.47337278106508873
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "24": {
+   "col": 18,
+   "row": -3.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.05645,
+   "expect": {
+    "spear": [
+     0.38,
+     0,
+     1
+    ],
+    "forge": [
+     0.28,
+     0,
+     1
+    ],
+    "ledger": [
+     3.37,
+     2,
+     5
+    ],
+    "trade": [
+     1.5,
+     0,
+     3
+    ],
+    "runes": [
+     0.12,
+     0,
+     0
+    ],
+    "grave": [
+     0.06,
+     0,
+     0
+    ],
+    "healing": [
+     0.19,
+     0,
+     0
+    ],
+    "stealth": [
+     0.79,
+     0,
+     2
+    ],
+    "speech": [
+     0.53,
+     0,
+     2
+    ],
+    "health": [
+     1.3,
+     1,
+     2
+    ],
+    "strength": [
+     2.19,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.05,
+     1,
+     3
+    ],
+    "defence": [
+     1.77,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.22,
+     1,
+     4
+    ],
+    "charisma": [
+     2.54,
+     1,
+     4
+    ],
+    "coins": [
+     3.88,
+     1,
+     7
+    ],
+    "works": [
+     1.46,
+     0,
+     3
+    ],
+    "horde": [
+     0.18,
+     0,
+     1
+    ],
+    "ge": [
+     1.32,
+     0,
+     3
+    ],
+    "lc": [
+     1.14,
+     0,
+     3
+    ]
+   },
+   "shares": [
+    0.321,
+    0.268,
+    0.411
+   ],
+   "taken": [
+    0.20814880425155005,
+    0.29317980513728964,
+    0.49867139061116034
+   ],
+   "pulls": [
+    [
+     "reward"
+    ],
+    [
+     "safe"
+    ],
+    [
+     "reward",
+     "safe"
+    ]
+   ]
+  },
+  "117": {
+   "col": 19,
+   "row": -5.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.0283,
+   "expect": {
+    "spear": [
+     0.35,
+     0,
+     1
+    ],
+    "forge": [
+     0.29,
+     0,
+     1
+    ],
+    "ledger": [
+     3.81,
+     2,
+     5
+    ],
+    "trade": [
+     1.61,
+     0,
+     3
+    ],
+    "runes": [
+     0.11,
+     0,
+     0
+    ],
+    "grave": [
+     0.07,
+     0,
+     0
+    ],
+    "healing": [
+     0.19,
+     0,
+     0
+    ],
+    "stealth": [
+     0.76,
+     0,
+     2
+    ],
+    "speech": [
+     0.47,
+     0,
+     2
+    ],
+    "health": [
+     1.33,
+     1,
+     2
+    ],
+    "strength": [
+     2.17,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.03,
+     1,
+     3
+    ],
+    "defence": [
+     1.78,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.27,
+     1,
+     4
+    ],
+    "charisma": [
+     2.89,
+     2,
+     4
+    ],
+    "coins": [
+     2.99,
+     1,
+     6
+    ],
+    "works": [
+     1.33,
+     0,
+     3
+    ],
+    "horde": [
+     0.18,
+     0,
+     1
+    ],
+    "ge": [
+     1.63,
+     0,
+     3
+    ],
+    "lc": [
+     1.73,
+     0,
+     3
+    ]
+   },
+   "shares": [
+    0.474,
+    0.526
+   ],
+   "taken": [
+    0.45936395759717313,
+    0.5406360424028268
+   ],
+   "pulls": [
+    [
+     "reward"
+    ],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "118": {
+   "col": 21,
+   "row": -1.0,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.0283,
+   "expect": {
+    "spear": [
+     0.35,
+     0,
+     1
+    ],
+    "forge": [
+     0.29,
+     0,
+     1
+    ],
+    "ledger": [
+     4.81,
+     3,
+     6
+    ],
+    "trade": [
+     1.61,
+     0,
+     3
+    ],
+    "runes": [
+     0.11,
+     0,
+     0
+    ],
+    "grave": [
+     0.07,
+     0,
+     0
+    ],
+    "healing": [
+     0.19,
+     0,
+     0
+    ],
+    "stealth": [
+     0.76,
+     0,
+     2
+    ],
+    "speech": [
+     0.47,
+     0,
+     2
+    ],
+    "health": [
+     1.33,
+     1,
+     2
+    ],
+    "strength": [
+     2.17,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.03,
+     1,
+     3
+    ],
+    "defence": [
+     1.78,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.81,
+     1,
+     4
+    ],
+    "charisma": [
+     3.23,
+     2,
+     5
+    ],
+    "coins": [
+     3.32,
+     1,
+     7
+    ],
+    "works": [
+     2.07,
+     0,
+     4
+    ],
+    "horde": [
+     0.18,
+     0,
+     1
+    ],
+    "ge": [
+     1.63,
+     0,
+     3
+    ],
+    "lc": [
+     2.39,
+     1,
+     4
+    ]
+   },
+   "shares": [
+    0.474,
+    0.526
+   ],
+   "taken": [
+    0.48586572438162545,
+    0.5141342756183745
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "25": {
+   "col": 18,
+   "row": -2.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.01705,
+   "expect": {
+    "spear": [
+     0.57,
+     0,
+     2
+    ],
+    "forge": [
+     0.19,
+     0,
+     0
+    ],
+    "ledger": [
+     0.89,
+     0,
+     4
+    ],
+    "trade": [
+     0.23,
+     0,
+     1
+    ],
+    "runes": [
+     0.2,
+     0,
+     1
+    ],
+    "grave": [
+     0.97,
+     0,
+     4
+    ],
+    "healing": [
+     3.84,
+     2,
+     7
+    ],
+    "stealth": [
+     0.06,
+     0,
+     0
+    ],
+    "speech": [
+     0.39,
+     0,
+     1
+    ],
+    "health": [
+     0.9,
+     0,
+     2
+    ],
+    "strength": [
+     1.72,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.38,
+     1,
+     2
+    ],
+    "defence": [
+     1.98,
+     1,
+     3
+    ],
+    "intelligence": [
+     3.22,
+     2,
+     4
+    ],
+    "charisma": [
+     1.84,
+     1,
+     3
+    ],
+    "coins": [
+     1.98,
+     1,
+     3
+    ],
+    "works": [
+     0.84,
+     0,
+     2
+    ],
+    "horde": [
+     0.3,
+     0,
+     1
+    ],
+    "ge": [
+     2.3,
+     0,
+     4
+    ],
+    "lc": [
+     0.87,
+     0,
+     2
+    ]
+   },
+   "shares": [
+    0.4,
+    0.6
+   ],
+   "taken": [
+    0.3870967741935484,
+    0.6129032258064516
+   ],
+   "pulls": [
+    [],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "119": {
+   "col": 19,
+   "row": -3.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.0066,
+   "expect": {
+    "spear": [
+     0.73,
+     0,
+     2
+    ],
+    "forge": [
+     0.09,
+     0,
+     0
+    ],
+    "ledger": [
+     1.05,
+     0,
+     4
+    ],
+    "trade": [
+     0.23,
+     0,
+     1
+    ],
+    "runes": [
+     0.22,
+     0,
+     1
+    ],
+    "grave": [
+     0.73,
+     0,
+     3
+    ],
+    "healing": [
+     4.66,
+     3,
+     7
+    ],
+    "stealth": [
+     0.05,
+     0,
+     0
+    ],
+    "speech": [
+     0.45,
+     0,
+     1
+    ],
+    "health": [
+     0.83,
+     0,
+     2
+    ],
+    "strength": [
+     1.8,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.36,
+     1,
+     2
+    ],
+    "defence": [
+     2.09,
+     1,
+     3
+    ],
+    "intelligence": [
+     3.14,
+     2,
+     4
+    ],
+    "charisma": [
+     1.98,
+     1,
+     3
+    ],
+    "coins": [
+     1.91,
+     1,
+     3
+    ],
+    "works": [
+     0.9,
+     0,
+     2
+    ],
+    "horde": [
+     0.25,
+     0,
+     1
+    ],
+    "ge": [
+     2.34,
+     1,
+     4
+    ],
+    "lc": [
+     0.93,
+     0,
+     2
+    ]
+   },
+   "shares": [
+    0.257,
+    0.5,
+    0.243
+   ],
+   "taken": [
+    0.23484848484848486,
+    0.4621212121212121,
+    0.30303030303030304
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "curiosity",
+     "danger",
+     "right"
+    ],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "120": {
+   "col": 19,
+   "row": -2.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.01045,
+   "expect": {
+    "spear": [
+     0.47,
+     0,
+     2
+    ],
+    "forge": [
+     0.25,
+     0,
+     0
+    ],
+    "ledger": [
+     0.78,
+     0,
+     3
+    ],
+    "trade": [
+     0.23,
+     0,
+     1
+    ],
+    "runes": [
+     0.19,
+     0,
+     1
+    ],
+    "grave": [
+     1.11,
+     0,
+     4
+    ],
+    "healing": [
+     3.96,
+     2,
+     7
+    ],
+    "stealth": [
+     0.06,
+     0,
+     0
+    ],
+    "speech": [
+     0.36,
+     0,
+     1
+    ],
+    "health": [
+     0.94,
+     0,
+     2
+    ],
+    "strength": [
+     1.68,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.39,
+     1,
+     2
+    ],
+    "defence": [
+     1.91,
+     1,
+     3
+    ],
+    "intelligence": [
+     3.27,
+     2,
+     4
+    ],
+    "charisma": [
+     2.75,
+     2,
+     4
+    ],
+    "coins": [
+     2.03,
+     1,
+     3
+    ],
+    "works": [
+     0.8,
+     0,
+     2
+    ],
+    "horde": [
+     0.34,
+     0,
+     1
+    ],
+    "ge": [
+     3.28,
+     1,
+     5
+    ],
+    "lc": [
+     0.82,
+     0,
+     2
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.4784688995215311,
+    0.5215311004784688
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "26": {
+   "col": 18,
+   "row": -1.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.04245,
+   "expect": {
+    "spear": [
+     0.71,
+     0,
+     2
+    ],
+    "forge": [
+     0.89,
+     0,
+     4
+    ],
+    "ledger": [
+     1.28,
+     0,
+     3
+    ],
+    "trade": [
+     0.55,
+     0,
+     2
+    ],
+    "runes": [
+     0.21,
+     0,
+     1
+    ],
+    "grave": [
+     0.16,
+     0,
+     0
+    ],
+    "healing": [
+     0.75,
+     0,
+     3
+    ],
+    "stealth": [
+     0.8,
+     0,
+     3
+    ],
+    "speech": [
+     1.64,
+     1,
+     2
+    ],
+    "health": [
+     1.05,
+     0,
+     2
+    ],
+    "strength": [
+     2.08,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.91,
+     1,
+     3
+    ],
+    "defence": [
+     1.93,
+     1,
+     4
+    ],
+    "intelligence": [
+     2.49,
+     1,
+     4
+    ],
+    "charisma": [
+     2.47,
+     1,
+     4
+    ],
+    "coins": [
+     2.0,
+     1,
+     4
+    ],
+    "works": [
+     1.54,
+     0,
+     3
+    ],
+    "horde": [
+     0.87,
+     0,
+     3
+    ],
+    "ge": [
+     1.98,
+     0,
+     3
+    ],
+    "lc": [
+     0.55,
+     -1,
+     2
+    ]
+   },
+   "shares": [
+    0.531,
+    0.469
+   ],
+   "taken": [
+    0.535924617196702,
+    0.464075382803298
+   ],
+   "pulls": [
+    [
+     "danger"
+    ],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "121": {
+   "col": 20,
+   "row": -1.0,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.04245,
+   "expect": {
+    "spear": [
+     0.71,
+     0,
+     2
+    ],
+    "forge": [
+     0.89,
+     0,
+     4
+    ],
+    "ledger": [
+     1.28,
+     0,
+     3
+    ],
+    "trade": [
+     0.55,
+     0,
+     2
+    ],
+    "runes": [
+     0.21,
+     0,
+     1
+    ],
+    "grave": [
+     0.16,
+     0,
+     0
+    ],
+    "healing": [
+     0.75,
+     0,
+     3
+    ],
+    "stealth": [
+     0.8,
+     0,
+     3
+    ],
+    "speech": [
+     2.82,
+     2,
+     4
+    ],
+    "health": [
+     1.05,
+     0,
+     2
+    ],
+    "strength": [
+     2.08,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.91,
+     1,
+     3
+    ],
+    "defence": [
+     1.93,
+     1,
+     4
+    ],
+    "intelligence": [
+     2.49,
+     1,
+     4
+    ],
+    "charisma": [
+     2.66,
+     1,
+     4
+    ],
+    "coins": [
+     2.0,
+     1,
+     4
+    ],
+    "works": [
+     1.54,
+     0,
+     3
+    ],
+    "horde": [
+     0.87,
+     0,
+     3
+    ],
+    "ge": [
+     2.51,
+     1,
+     4
+    ],
+    "lc": [
+     1.3,
+     -1,
+     3
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.508833922261484,
+    0.4911660777385159
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "27": {
+   "col": 18,
+   "row": -0.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.00485,
+   "expect": {
+    "spear": [
+     0.18,
+     0,
+     0
+    ],
+    "forge": [
+     1.51,
+     1,
+     4
+    ],
+    "ledger": [
+     0.51,
+     0,
+     3
+    ],
+    "trade": [
+     0.21,
+     0,
+     1
+    ],
+    "runes": [
+     4.35,
+     3,
+     6
+    ],
+    "stealth": [
+     0.05,
+     0,
+     0
+    ],
+    "speech": [
+     0.23,
+     0,
+     1
+    ],
+    "health": [
+     1.19,
+     1,
+     2
+    ],
+    "strength": [
+     1.56,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.37,
+     1,
+     2
+    ],
+    "defence": [
+     1.56,
+     1,
+     2
+    ],
+    "intelligence": [
+     4.04,
+     3,
+     6
+    ],
+    "charisma": [
+     1.93,
+     1,
+     3
+    ],
+    "coins": [
+     1.47,
+     1,
+     4
+    ],
+    "works": [
+     0.75,
+     0,
+     1
+    ],
+    "horde": [
+     0.15,
+     0,
+     1
+    ],
+    "ge": [
+     1.03,
+     0,
+     2
+    ],
+    "lc": [
+     0.98,
+     0,
+     2
+    ]
+   },
+   "shares": [
+    0.474,
+    0.526
+   ],
+   "taken": [
+    0.4536082474226804,
+    0.5463917525773195
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "123": {
+   "col": 19,
+   "row": 0.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.00265,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "122": {
+   "col": 19,
+   "row": -0.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.0022,
+   "expect": {
+    "spear": [
+     0.14,
+     0,
+     0
+    ],
+    "forge": [
+     1.61,
+     1,
+     4
+    ],
+    "ledger": [
+     0.27,
+     0,
+     0
+    ],
+    "trade": [
+     0.16,
+     0,
+     1
+    ],
+    "runes": [
+     5.34,
+     4,
+     7
+    ],
+    "stealth": [
+     0.02,
+     0,
+     0
+    ],
+    "speech": [
+     0.25,
+     0,
+     1
+    ],
+    "health": [
+     1.18,
+     1,
+     2
+    ],
+    "strength": [
+     1.45,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.5,
+     1,
+     2
+    ],
+    "defence": [
+     1.43,
+     1,
+     2
+    ],
+    "intelligence": [
+     4.16,
+     3,
+     6
+    ],
+    "charisma": [
+     2.0,
+     1,
+     3
+    ],
+    "coins": [
+     1.27,
+     1,
+     2
+    ],
+    "works": [
+     0.84,
+     0,
+     1
+    ],
+    "horde": [
+     0.16,
+     0,
+     1
+    ],
+    "ge": [
+     0.84,
+     0,
+     2
+    ],
+    "lc": [
+     1.05,
+     0,
+     2
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.4318181818181818,
+    0.5681818181818182
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "124": {
+   "col": 20,
+   "row": 0.0,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.00125,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "28": {
+   "col": 18,
+   "row": 0.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.0009,
+   "expect": {
+    "grave": [
+     5.5,
+     5,
+     8
+    ],
+    "healing": [
+     1.0,
+     1,
+     1
+    ],
+    "health": [
+     1.44,
+     1,
+     2
+    ],
+    "strength": [
+     1.33,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.39,
+     1,
+     2
+    ],
+    "defence": [
+     1.11,
+     1,
+     1
+    ],
+    "intelligence": [
+     3.22,
+     3,
+     4
+    ],
+    "charisma": [
+     1.33,
+     1,
+     2
+    ],
+    "coins": [
+     3.0,
+     3,
+     3
+    ],
+    "ge": [
+     -1.5,
+     -4,
+     -1
+    ],
+    "lc": [
+     0.17,
+     0,
+     1
+    ]
+   },
+   "shares": [
+    0.63,
+    0.37
+   ],
+   "taken": [
+    0.7777777777777778,
+    0.2222222222222222
+   ],
+   "pulls": [
+    [
+     "danger"
+    ],
+    []
+   ]
+  },
+  "125": {
+   "col": 19,
+   "row": 1.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.0007,
+   "expect": {
+    "grave": [
+     6.43,
+     6,
+     6
+    ],
+    "healing": [
+     1.0,
+     1,
+     1
+    ],
+    "health": [
+     1.5,
+     1,
+     2
+    ],
+    "strength": [
+     1.29,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.43,
+     1,
+     2
+    ],
+    "defence": [
+     1.14,
+     1,
+     1
+    ],
+    "intelligence": [
+     3.29,
+     3,
+     4
+    ],
+    "charisma": [
+     1.29,
+     1,
+     2
+    ],
+    "coins": [
+     3.0,
+     3,
+     3
+    ],
+    "ge": [
+     -2.43,
+     -5,
+     -2
+    ],
+    "lc": [
+     0.14,
+     0,
+     0
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.5,
+    0.5
+   ],
+   "pulls": [
+    [
+     "reward"
+    ],
+    [
+     "reward"
+    ]
+   ]
+  },
+  "127": {
+   "col": 20,
+   "row": 1.0,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.00035,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "29": {
+   "col": 18,
+   "row": 1.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.0452,
+   "expect": {
+    "spear": [
+     1.02,
+     0,
+     2
+    ],
+    "forge": [
+     0.15,
+     0,
+     0
+    ],
+    "ledger": [
+     1.3,
+     0,
+     4
+    ],
+    "trade": [
+     1.04,
+     0,
+     2
+    ],
+    "runes": [
+     0.0,
+     0,
+     0
+    ],
+    "grave": [
+     0.01,
+     0,
+     0
+    ],
+    "healing": [
+     0.01,
+     0,
+     0
+    ],
+    "stealth": [
+     2.41,
+     1,
+     3
+    ],
+    "speech": [
+     0.7,
+     0,
+     2
+    ],
+    "health": [
+     1.3,
+     1,
+     2
+    ],
+    "strength": [
+     2.25,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.3,
+     2,
+     3
+    ],
+    "defence": [
+     1.86,
+     1,
+     3
+    ],
+    "intelligence": [
+     1.46,
+     1,
+     2
+    ],
+    "charisma": [
+     2.29,
+     1,
+     4
+    ],
+    "coins": [
+     3.19,
+     1,
+     7
+    ],
+    "works": [
+     1.71,
+     0,
+     3
+    ],
+    "horde": [
+     1.13,
+     0,
+     3
+    ],
+    "ge": [
+     1.07,
+     -1,
+     3
+    ],
+    "lc": [
+     -0.12,
+     -1,
+     2
+    ]
+   },
+   "shares": [
+    0.353,
+    0.294,
+    0.353
+   ],
+   "taken": [
+    0.3971238938053097,
+    0.13716814159292035,
+    0.4657079646017699
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "safe"
+    ],
+    [
+     "reward"
+    ]
+   ]
+  },
+  "162": {
+   "col": 19,
+   "row": -4.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.02815,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "129": {
+   "col": 19,
+   "row": 3.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.02105,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "128": {
+   "col": 19,
+   "row": 2.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.02415,
+   "expect": {
+    "spear": [
+     1.09,
+     0,
+     2
+    ],
+    "forge": [
+     0.11,
+     0,
+     0
+    ],
+    "ledger": [
+     1.3,
+     0,
+     4
+    ],
+    "trade": [
+     1.0,
+     0,
+     2
+    ],
+    "runes": [
+     0.01,
+     0,
+     0
+    ],
+    "grave": [
+     0.0,
+     0,
+     0
+    ],
+    "healing": [
+     0.01,
+     0,
+     0
+    ],
+    "stealth": [
+     2.58,
+     1,
+     4
+    ],
+    "speech": [
+     0.65,
+     0,
+     2
+    ],
+    "health": [
+     1.27,
+     1,
+     2
+    ],
+    "strength": [
+     2.28,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.33,
+     2,
+     3
+    ],
+    "defence": [
+     1.87,
+     1,
+     3
+    ],
+    "intelligence": [
+     1.43,
+     1,
+     2
+    ],
+    "charisma": [
+     2.97,
+     2,
+     5
+    ],
+    "coins": [
+     3.85,
+     1,
+     8
+    ],
+    "works": [
+     2.55,
+     1,
+     4
+    ],
+    "horde": [
+     1.32,
+     0,
+     3
+    ],
+    "ge": [
+     1.76,
+     0,
+     4
+    ],
+    "lc": [
+     0.36,
+     -2,
+     3
+    ]
+   },
+   "shares": [
+    0.27,
+    0.27,
+    0.459
+   ],
+   "taken": [
+    0.2732919254658385,
+    0.3002070393374741,
+    0.42650103519668736
+   ],
+   "pulls": [
+    [],
+    [],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "130": {
+   "col": 20,
+   "row": 2.0,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.0103,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "30": {
+   "col": 18,
+   "row": 2.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.02245,
+   "expect": {
+    "spear": [
+     0.24,
+     0,
+     1
+    ],
+    "forge": [
+     4.34,
+     2,
+     7
+    ],
+    "ledger": [
+     0.68,
+     0,
+     3
+    ],
+    "trade": [
+     0.88,
+     0,
+     2
+    ],
+    "runes": [
+     0.39,
+     0,
+     1
+    ],
+    "grave": [
+     0.01,
+     0,
+     0
+    ],
+    "healing": [
+     0.05,
+     0,
+     0
+    ],
+    "stealth": [
+     0.24,
+     0,
+     1
+    ],
+    "speech": [
+     0.43,
+     0,
+     1
+    ],
+    "health": [
+     1.09,
+     0,
+     2
+    ],
+    "strength": [
+     1.53,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.43,
+     1,
+     2
+    ],
+    "defence": [
+     1.57,
+     1,
+     2
+    ],
+    "intelligence": [
+     3.78,
+     3,
+     5
+    ],
+    "charisma": [
+     1.69,
+     1,
+     3
+    ],
+    "coins": [
+     3.03,
+     1,
+     6
+    ],
+    "works": [
+     0.8,
+     0,
+     2
+    ],
+    "horde": [
+     0.09,
+     0,
+     0
+    ],
+    "ge": [
+     1.41,
+     0,
+     3
+    ],
+    "lc": [
+     0.46,
+     0,
+     1
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.5501113585746102,
+    0.44988864142538976
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "131": {
+   "col": 20,
+   "row": 4.0,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.02245,
+   "expect": {
+    "spear": [
+     0.24,
+     0,
+     1
+    ],
+    "forge": [
+     5.6,
+     3,
+     8
+    ],
+    "ledger": [
+     0.68,
+     0,
+     3
+    ],
+    "trade": [
+     0.88,
+     0,
+     2
+    ],
+    "runes": [
+     0.39,
+     0,
+     1
+    ],
+    "grave": [
+     0.01,
+     0,
+     0
+    ],
+    "healing": [
+     0.05,
+     0,
+     0
+    ],
+    "stealth": [
+     0.24,
+     0,
+     1
+    ],
+    "speech": [
+     0.43,
+     0,
+     1
+    ],
+    "health": [
+     0.81,
+     0,
+     2
+    ],
+    "strength": [
+     1.53,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.43,
+     1,
+     2
+    ],
+    "defence": [
+     1.57,
+     1,
+     2
+    ],
+    "intelligence": [
+     3.78,
+     3,
+     5
+    ],
+    "charisma": [
+     1.96,
+     1,
+     3
+    ],
+    "coins": [
+     4.06,
+     2,
+     6
+    ],
+    "works": [
+     0.8,
+     0,
+     2
+    ],
+    "horde": [
+     0.09,
+     0,
+     0
+    ],
+    "ge": [
+     2.12,
+     1,
+     4
+    ],
+    "lc": [
+     0.46,
+     0,
+     1
+    ]
+   },
+   "shares": [
+    0.4,
+    0.6
+   ],
+   "taken": [
+    0.37639198218262804,
+    0.623608017817372
+   ],
+   "pulls": [
+    [],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "113": {
+   "col": 18,
+   "row": 3.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.02565,
+   "expect": {
+    "spear": [
+     0.67,
+     0,
+     2
+    ],
+    "forge": [
+     0.16,
+     0,
+     1
+    ],
+    "ledger": [
+     1.71,
+     0,
+     4
+    ],
+    "trade": [
+     0.85,
+     0,
+     2
+    ],
+    "runes": [
+     0.13,
+     0,
+     1
+    ],
+    "grave": [
+     0.13,
+     0,
+     0
+    ],
+    "healing": [
+     0.91,
+     0,
+     5
+    ],
+    "stealth": [
+     1.1,
+     0,
+     3
+    ],
+    "speech": [
+     1.6,
+     0,
+     2
+    ],
+    "health": [
+     1.17,
+     0,
+     2
+    ],
+    "strength": [
+     2.12,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.0,
+     1,
+     3
+    ],
+    "defence": [
+     1.83,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.04,
+     1,
+     4
+    ],
+    "charisma": [
+     2.8,
+     1,
+     4
+    ],
+    "coins": [
+     2.16,
+     1,
+     4
+    ],
+    "works": [
+     1.83,
+     0,
+     3
+    ],
+    "horde": [
+     1.3,
+     0,
+     3
+    ],
+    "ge": [
+     1.96,
+     0,
+     4
+    ],
+    "lc": [
+     0.41,
+     -1,
+     2
+    ]
+   },
+   "shares": [
+    0.37,
+    0.63
+   ],
+   "taken": [
+    0.391812865497076,
+    0.6081871345029239
+   ],
+   "pulls": [
+    [],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "132": {
+   "col": 19,
+   "row": 6.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.02565,
+   "expect": {
+    "spear": [
+     0.67,
+     0,
+     2
+    ],
+    "forge": [
+     0.16,
+     0,
+     1
+    ],
+    "ledger": [
+     1.71,
+     0,
+     4
+    ],
+    "trade": [
+     0.85,
+     0,
+     2
+    ],
+    "runes": [
+     0.13,
+     0,
+     1
+    ],
+    "grave": [
+     0.13,
+     0,
+     0
+    ],
+    "healing": [
+     0.91,
+     0,
+     5
+    ],
+    "stealth": [
+     1.1,
+     0,
+     3
+    ],
+    "speech": [
+     2.6,
+     1,
+     3
+    ],
+    "health": [
+     1.17,
+     0,
+     2
+    ],
+    "strength": [
+     2.12,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.0,
+     1,
+     3
+    ],
+    "defence": [
+     1.83,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.04,
+     1,
+     4
+    ],
+    "charisma": [
+     3.19,
+     2,
+     5
+    ],
+    "coins": [
+     2.16,
+     1,
+     4
+    ],
+    "works": [
+     1.83,
+     0,
+     3
+    ],
+    "horde": [
+     1.9,
+     0,
+     4
+    ],
+    "ge": [
+     1.96,
+     0,
+     4
+    ],
+    "lc": [
+     0.41,
+     -1,
+     2
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.47953216374269003,
+    0.52046783625731
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "31": {
+   "col": 22,
+   "row": 0.0,
+   "stage": 2,
+   "knot_column": true,
+   "period": "H",
+   "visit": 0.30705,
+   "expect": {
+    "spear": [
+     0.6,
+     0,
+     2
+    ],
+    "forge": [
+     1.0,
+     0,
+     5
+    ],
+    "ledger": [
+     1.95,
+     0,
+     5
+    ],
+    "trade": [
+     1.96,
+     0,
+     4
+    ],
+    "runes": [
+     0.22,
+     0,
+     1
+    ],
+    "grave": [
+     0.19,
+     0,
+     0
+    ],
+    "healing": [
+     0.65,
+     0,
+     3
+    ],
+    "stealth": [
+     0.86,
+     0,
+     3
+    ],
+    "speech": [
+     1.05,
+     0,
+     3
+    ],
+    "health": [
+     1.13,
+     0,
+     2
+    ],
+    "strength": [
+     2.07,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.91,
+     1,
+     3
+    ],
+    "defence": [
+     2.02,
+     1,
+     4
+    ],
+    "intelligence": [
+     2.51,
+     1,
+     4
+    ],
+    "charisma": [
+     2.59,
+     1,
+     4
+    ],
+    "coins": [
+     4.25,
+     1,
+     9
+    ],
+    "works": [
+     1.78,
+     0,
+     3
+    ],
+    "horde": [
+     0.78,
+     0,
+     2
+    ],
+    "ge": [
+     2.07,
+     0,
+     4
+    ],
+    "lc": [
+     0.77,
+     -1,
+     3
+    ]
+   },
+   "shares": [
+    0.134,
+    0.194,
+    0.108,
+    0.108,
+    0.161,
+    0.108,
+    0.108,
+    0.081
+   ],
+   "taken": [
+    0.0661130109102752,
+    0.1869402377462954,
+    0.0003256798567008631,
+    0.11691906855560984,
+    0.009281875915974597,
+    0.2406774141019378,
+    0.17798404168702167,
+    0.20175867122618465
+   ],
+   "pulls": [
+    [
+     "safe"
+    ],
+    [
+     "reward",
+     "right"
+    ],
+    [],
+    [],
+    [
+     "curiosity"
+    ],
+    [],
+    [],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "32": {
+   "col": 23,
+   "row": -3.5,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.0203,
+   "expect": {
+    "spear": [
+     2.02,
+     0,
+     4
+    ],
+    "forge": [
+     0.8,
+     0,
+     3
+    ],
+    "ledger": [
+     1.45,
+     0,
+     4
+    ],
+    "trade": [
+     1.04,
+     0,
+     3
+    ],
+    "runes": [
+     0.15,
+     0,
+     1
+    ],
+    "grave": [
+     0.09,
+     0,
+     0
+    ],
+    "healing": [
+     0.86,
+     0,
+     3
+    ],
+    "stealth": [
+     0.73,
+     0,
+     2
+    ],
+    "speech": [
+     1.43,
+     0,
+     4
+    ],
+    "health": [
+     0.81,
+     0,
+     2
+    ],
+    "strength": [
+     2.66,
+     2,
+     4
+    ],
+    "dexterity": [
+     1.78,
+     1,
+     3
+    ],
+    "defence": [
+     4.11,
+     3,
+     6
+    ],
+    "intelligence": [
+     2.47,
+     1,
+     4
+    ],
+    "charisma": [
+     2.65,
+     1,
+     4
+    ],
+    "coins": [
+     2.66,
+     1,
+     5
+    ],
+    "works": [
+     2.24,
+     0,
+     4
+    ],
+    "horde": [
+     0.5,
+     0,
+     2
+    ],
+    "ge": [
+     2.51,
+     1,
+     4
+    ],
+    "lc": [
+     1.53,
+     0,
+     3
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.49507389162561577,
+    0.5049261083743842
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "134": {
+   "col": 24,
+   "row": -3.5,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.01005,
+   "expect": {
+    "spear": [
+     2.87,
+     1,
+     5
+    ],
+    "forge": [
+     0.87,
+     0,
+     4
+    ],
+    "ledger": [
+     1.5,
+     0,
+     4
+    ],
+    "trade": [
+     1.07,
+     0,
+     3
+    ],
+    "runes": [
+     0.16,
+     0,
+     1
+    ],
+    "grave": [
+     0.08,
+     0,
+     0
+    ],
+    "healing": [
+     0.84,
+     0,
+     3
+    ],
+    "stealth": [
+     0.68,
+     0,
+     2
+    ],
+    "speech": [
+     2.48,
+     1,
+     5
+    ],
+    "health": [
+     0.78,
+     0,
+     2
+    ],
+    "strength": [
+     2.61,
+     2,
+     4
+    ],
+    "dexterity": [
+     1.79,
+     1,
+     3
+    ],
+    "defence": [
+     4.04,
+     3,
+     6
+    ],
+    "intelligence": [
+     2.5,
+     1,
+     4
+    ],
+    "charisma": [
+     2.7,
+     1,
+     4
+    ],
+    "coins": [
+     2.7,
+     1,
+     5
+    ],
+    "works": [
+     2.19,
+     0,
+     4
+    ],
+    "horde": [
+     0.5,
+     0,
+     2
+    ],
+    "ge": [
+     2.5,
+     1,
+     4
+    ],
+    "lc": [
+     2.53,
+     1,
+     4
+    ]
+   },
+   "shares": [
+    0.357,
+    0.238,
+    0.405
+   ],
+   "taken": [
+    0.417910447761194,
+    0.17412935323383086,
+    0.4079601990049751
+   ],
+   "pulls": [
+    [
+     "safe"
+    ],
+    [],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "136": {
+   "col": 25,
+   "row": -5.0,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.00175,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "33": {
+   "col": 23,
+   "row": -2.5,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.0574,
+   "expect": {
+    "spear": [
+     0.24,
+     0,
+     1
+    ],
+    "forge": [
+     2.17,
+     0,
+     7
+    ],
+    "ledger": [
+     2.66,
+     0,
+     5
+    ],
+    "trade": [
+     2.32,
+     0,
+     4
+    ],
+    "runes": [
+     0.19,
+     0,
+     1
+    ],
+    "grave": [
+     0.05,
+     0,
+     0
+    ],
+    "healing": [
+     0.17,
+     0,
+     0
+    ],
+    "stealth": [
+     0.72,
+     0,
+     3
+    ],
+    "speech": [
+     0.43,
+     0,
+     2
+    ],
+    "health": [
+     1.14,
+     0,
+     2
+    ],
+    "strength": [
+     1.95,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.9,
+     1,
+     3
+    ],
+    "defence": [
+     1.76,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.83,
+     1,
+     4
+    ],
+    "charisma": [
+     2.31,
+     1,
+     4
+    ],
+    "coins": [
+     5.63,
+     3,
+     9
+    ],
+    "works": [
+     1.54,
+     0,
+     3
+    ],
+    "horde": [
+     0.39,
+     0,
+     1
+    ],
+    "ge": [
+     1.82,
+     0,
+     3
+    ],
+    "lc": [
+     0.78,
+     -1,
+     3
+    ]
+   },
+   "shares": [
+    0.591,
+    0.409
+   ],
+   "taken": [
+    0.6027874564459931,
+    0.397212543554007
+   ],
+   "pulls": [
+    [
+     "reward",
+     "right"
+    ],
+    [
+     "reward"
+    ]
+   ]
+  },
+  "137": {
+   "col": 24,
+   "row": -2.5,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.0346,
+   "expect": {
+    "spear": [
+     0.25,
+     0,
+     1
+    ],
+    "forge": [
+     2.27,
+     0,
+     7
+    ],
+    "ledger": [
+     2.62,
+     0,
+     5
+    ],
+    "trade": [
+     2.26,
+     0,
+     4
+    ],
+    "runes": [
+     0.2,
+     0,
+     1
+    ],
+    "grave": [
+     0.04,
+     0,
+     0
+    ],
+    "healing": [
+     0.17,
+     0,
+     0
+    ],
+    "stealth": [
+     0.73,
+     0,
+     2
+    ],
+    "speech": [
+     0.46,
+     0,
+     2
+    ],
+    "health": [
+     1.13,
+     0,
+     2
+    ],
+    "strength": [
+     1.94,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.89,
+     1,
+     3
+    ],
+    "defence": [
+     1.79,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.87,
+     1,
+     4
+    ],
+    "charisma": [
+     2.31,
+     1,
+     4
+    ],
+    "coins": [
+     7.82,
+     6,
+     9
+    ],
+    "works": [
+     1.56,
+     0,
+     3
+    ],
+    "horde": [
+     0.4,
+     0,
+     1
+    ],
+    "ge": [
+     2.82,
+     1,
+     4
+    ],
+    "lc": [
+     1.8,
+     0,
+     4
+    ]
+   },
+   "shares": [
+    0.357,
+    0.238,
+    0.405
+   ],
+   "taken": [
+    0.42052023121387283,
+    0.07947976878612717,
+    0.5
+   ],
+   "pulls": [
+    [
+     "safe"
+    ],
+    [],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "139": {
+   "col": 25,
+   "row": -2.0,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.0173,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "141": {
+   "col": 25,
+   "row": -1.0,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.00275,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "138": {
+   "col": 24,
+   "row": -1.5,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.0228,
+   "expect": {
+    "spear": [
+     0.22,
+     0,
+     1
+    ],
+    "forge": [
+     2.01,
+     0,
+     7
+    ],
+    "ledger": [
+     2.74,
+     0,
+     5
+    ],
+    "trade": [
+     2.4,
+     0,
+     4
+    ],
+    "runes": [
+     0.17,
+     0,
+     1
+    ],
+    "grave": [
+     0.05,
+     0,
+     0
+    ],
+    "healing": [
+     0.17,
+     0,
+     0
+    ],
+    "stealth": [
+     0.71,
+     0,
+     2
+    ],
+    "speech": [
+     0.38,
+     0,
+     2
+    ],
+    "health": [
+     1.16,
+     0,
+     2
+    ],
+    "strength": [
+     1.96,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.92,
+     1,
+     3
+    ],
+    "defence": [
+     1.73,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.77,
+     1,
+     4
+    ],
+    "charisma": [
+     2.3,
+     1,
+     4
+    ],
+    "coins": [
+     8.76,
+     8,
+     9
+    ],
+    "works": [
+     1.52,
+     0,
+     3
+    ],
+    "horde": [
+     0.37,
+     0,
+     1
+    ],
+    "ge": [
+     0.82,
+     -1,
+     2
+    ],
+    "lc": [
+     0.73,
+     -1,
+     3
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.48464912280701755,
+    0.5153508771929824
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "34": {
+   "col": 23,
+   "row": -1.5,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.0001,
+   "expect": {
+    "grave": [
+     7.0,
+     7,
+     7
+    ],
+    "healing": [
+     1.0,
+     1,
+     1
+    ],
+    "health": [
+     1.5,
+     1,
+     1
+    ],
+    "strength": [
+     1.5,
+     1,
+     1
+    ],
+    "dexterity": [
+     1.5,
+     1,
+     1
+    ],
+    "defence": [
+     1.0,
+     1,
+     1
+    ],
+    "intelligence": [
+     3.0,
+     3,
+     3
+    ],
+    "charisma": [
+     1.0,
+     1,
+     1
+    ],
+    "coins": [
+     3.0,
+     3,
+     3
+    ],
+    "ge": [
+     -4.0,
+     -4,
+     -4
+    ]
+   },
+   "shares": [
+    0.474,
+    0.526
+   ],
+   "taken": [
+    0.5,
+    0.5
+   ],
+   "pulls": [
+    [
+     "reward"
+    ],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "35": {
+   "col": 23,
+   "row": -0.5,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.0359,
+   "expect": {
+    "spear": [
+     0.63,
+     0,
+     2
+    ],
+    "forge": [
+     0.41,
+     0,
+     1
+    ],
+    "ledger": [
+     1.52,
+     0,
+     4
+    ],
+    "trade": [
+     0.98,
+     0,
+     2
+    ],
+    "runes": [
+     0.17,
+     0,
+     1
+    ],
+    "grave": [
+     0.46,
+     0,
+     2
+    ],
+    "healing": [
+     1.64,
+     0,
+     6
+    ],
+    "stealth": [
+     0.65,
+     0,
+     2
+    ],
+    "speech": [
+     2.36,
+     0,
+     4
+    ],
+    "health": [
+     1.07,
+     0,
+     2
+    ],
+    "strength": [
+     2.02,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.77,
+     1,
+     3
+    ],
+    "defence": [
+     1.97,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.45,
+     1,
+     4
+    ],
+    "charisma": [
+     3.08,
+     1,
+     5
+    ],
+    "coins": [
+     2.4,
+     1,
+     5
+    ],
+    "works": [
+     1.78,
+     0,
+     4
+    ],
+    "horde": [
+     1.21,
+     0,
+     4
+    ],
+    "ge": [
+     2.66,
+     1,
+     4
+    ],
+    "lc": [
+     0.82,
+     -1,
+     3
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.5167130919220055,
+    0.4832869080779944
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "144": {
+   "col": 24,
+   "row": 0.5,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.01855,
+   "expect": {
+    "spear": [
+     0.66,
+     0,
+     2
+    ],
+    "forge": [
+     0.41,
+     0,
+     1
+    ],
+    "ledger": [
+     1.43,
+     0,
+     4
+    ],
+    "trade": [
+     0.99,
+     0,
+     3
+    ],
+    "runes": [
+     0.13,
+     0,
+     1
+    ],
+    "grave": [
+     0.51,
+     0,
+     2
+    ],
+    "healing": [
+     1.63,
+     0,
+     5
+    ],
+    "stealth": [
+     0.74,
+     0,
+     3
+    ],
+    "speech": [
+     3.3,
+     1,
+     5
+    ],
+    "health": [
+     1.09,
+     0,
+     2
+    ],
+    "strength": [
+     2.02,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.81,
+     1,
+     3
+    ],
+    "defence": [
+     1.92,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.35,
+     1,
+     4
+    ],
+    "charisma": [
+     3.07,
+     1,
+     5
+    ],
+    "coins": [
+     2.47,
+     1,
+     5
+    ],
+    "works": [
+     1.74,
+     0,
+     4
+    ],
+    "horde": [
+     1.27,
+     0,
+     4
+    ],
+    "ge": [
+     3.62,
+     2,
+     5
+    ],
+    "lc": [
+     0.69,
+     -1,
+     3
+    ]
+   },
+   "shares": [
+    0.333,
+    0.333,
+    0.333
+   ],
+   "taken": [
+    0.41778975741239893,
+    0.11859838274932614,
+    0.4636118598382749
+   ],
+   "pulls": [
+    [],
+    [],
+    []
+   ]
+  },
+  "146": {
+   "col": 25,
+   "row": 0.0,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.0022,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "36": {
+   "col": 23,
+   "row": 0.5,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.00285,
+   "expect": {
+    "spear": [
+     0.16,
+     0,
+     1
+    ],
+    "forge": [
+     2.19,
+     1,
+     6
+    ],
+    "ledger": [
+     0.74,
+     0,
+     3
+    ],
+    "trade": [
+     1.32,
+     0,
+     2
+    ],
+    "runes": [
+     4.28,
+     3,
+     6
+    ],
+    "stealth": [
+     0.05,
+     0,
+     0
+    ],
+    "speech": [
+     0.42,
+     0,
+     1
+    ],
+    "health": [
+     1.23,
+     0,
+     2
+    ],
+    "strength": [
+     1.53,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.33,
+     1,
+     2
+    ],
+    "defence": [
+     1.88,
+     1,
+     3
+    ],
+    "intelligence": [
+     4.02,
+     3,
+     5
+    ],
+    "charisma": [
+     2.19,
+     1,
+     4
+    ],
+    "coins": [
+     2.65,
+     1,
+     5
+    ],
+    "works": [
+     1.26,
+     0,
+     2
+    ],
+    "horde": [
+     0.35,
+     0,
+     1
+    ],
+    "ge": [
+     1.89,
+     0,
+     3
+    ],
+    "lc": [
+     0.82,
+     0,
+     2
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.5087719298245614,
+    0.49122807017543857
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "147": {
+   "col": 24,
+   "row": 1.5,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.0014,
+   "expect": {
+    "spear": [
+     0.11,
+     0,
+     0
+    ],
+    "forge": [
+     1.93,
+     1,
+     4
+    ],
+    "ledger": [
+     0.82,
+     0,
+     3
+    ],
+    "trade": [
+     1.18,
+     0,
+     2
+    ],
+    "runes": [
+     4.43,
+     3,
+     6
+    ],
+    "stealth": [
+     0.07,
+     0,
+     0
+    ],
+    "speech": [
+     1.5,
+     1,
+     3
+    ],
+    "health": [
+     1.32,
+     0,
+     2
+    ],
+    "strength": [
+     1.46,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.32,
+     1,
+     2
+    ],
+    "defence": [
+     1.93,
+     1,
+     3
+    ],
+    "intelligence": [
+     5.0,
+     4,
+     6
+    ],
+    "charisma": [
+     2.32,
+     1,
+     4
+    ],
+    "coins": [
+     2.43,
+     1,
+     5
+    ],
+    "works": [
+     1.21,
+     0,
+     2
+    ],
+    "horde": [
+     0.29,
+     0,
+     1
+    ],
+    "ge": [
+     1.71,
+     0,
+     3
+    ],
+    "lc": [
+     1.04,
+     0,
+     2
+    ]
+   },
+   "shares": [
+    0.472,
+    0.528
+   ],
+   "taken": [
+    0.4642857142857143,
+    0.5357142857142857
+   ],
+   "pulls": [
+    [
+     "curiosity",
+     "safe"
+    ],
+    [
+     "curiosity",
+     "right"
+    ]
+   ]
+  },
+  "148": {
+   "col": 25,
+   "row": 2.0,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.00065,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "37": {
+   "col": 23,
+   "row": 1.5,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.0739,
+   "expect": {
+    "spear": [
+     0.58,
+     0,
+     2
+    ],
+    "forge": [
+     0.74,
+     0,
+     2
+    ],
+    "ledger": [
+     2.0,
+     0,
+     5
+    ],
+    "trade": [
+     1.9,
+     0,
+     4
+    ],
+    "runes": [
+     0.18,
+     0,
+     1
+    ],
+    "grave": [
+     0.2,
+     0,
+     0
+    ],
+    "healing": [
+     0.72,
+     0,
+     3
+    ],
+    "stealth": [
+     0.94,
+     0,
+     3
+    ],
+    "speech": [
+     1.06,
+     0,
+     3
+    ],
+    "health": [
+     1.15,
+     0,
+     2
+    ],
+    "strength": [
+     2.08,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.96,
+     1,
+     3
+    ],
+    "defence": [
+     1.98,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.42,
+     1,
+     4
+    ],
+    "charisma": [
+     2.78,
+     1,
+     4
+    ],
+    "coins": [
+     4.03,
+     1,
+     8
+    ],
+    "works": [
+     1.95,
+     0,
+     4
+    ],
+    "horde": [
+     0.83,
+     0,
+     3
+    ],
+    "ge": [
+     2.12,
+     0,
+     4
+    ],
+    "lc": [
+     0.83,
+     -1,
+     3
+    ]
+   },
+   "shares": [
+    0.333,
+    0.667
+   ],
+   "taken": [
+    0.34303112313937756,
+    0.6569688768606224
+   ],
+   "pulls": [
+    [],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "149": {
+   "col": 24,
+   "row": 2.5,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.0739,
+   "expect": {
+    "spear": [
+     0.58,
+     0,
+     2
+    ],
+    "forge": [
+     0.74,
+     0,
+     2
+    ],
+    "ledger": [
+     2.0,
+     0,
+     5
+    ],
+    "trade": [
+     1.9,
+     0,
+     4
+    ],
+    "runes": [
+     0.18,
+     0,
+     1
+    ],
+    "grave": [
+     0.2,
+     0,
+     0
+    ],
+    "healing": [
+     0.72,
+     0,
+     3
+    ],
+    "stealth": [
+     0.94,
+     0,
+     3
+    ],
+    "speech": [
+     1.06,
+     0,
+     3
+    ],
+    "health": [
+     1.15,
+     0,
+     2
+    ],
+    "strength": [
+     2.08,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.96,
+     1,
+     3
+    ],
+    "defence": [
+     1.98,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.42,
+     1,
+     4
+    ],
+    "charisma": [
+     3.78,
+     2,
+     5
+    ],
+    "coins": [
+     4.03,
+     1,
+     8
+    ],
+    "works": [
+     2.6,
+     1,
+     4
+    ],
+    "horde": [
+     1.18,
+     0,
+     3
+    ],
+    "ge": [
+     2.12,
+     0,
+     4
+    ],
+    "lc": [
+     0.83,
+     -1,
+     3
+    ]
+   },
+   "shares": [
+    0.261,
+    0.217,
+    0.261,
+    0.261
+   ],
+   "taken": [
+    0.2733423545331529,
+    0.2104194857916103,
+    0.2442489851150203,
+    0.2719891745602165
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "safe"
+    ],
+    [
+     "right"
+    ],
+    [
+     "reward"
+    ]
+   ]
+  },
+  "150": {
+   "col": 26,
+   "row": 0.0,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.027,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "133": {
+   "col": 23,
+   "row": 2.5,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.05465,
+   "expect": {
+    "spear": [
+     0.52,
+     0,
+     1
+    ],
+    "forge": [
+     0.62,
+     0,
+     2
+    ],
+    "ledger": [
+     1.84,
+     0,
+     4
+    ],
+    "trade": [
+     2.66,
+     1,
+     4
+    ],
+    "runes": [
+     0.15,
+     0,
+     0
+    ],
+    "grave": [
+     0.14,
+     0,
+     0
+    ],
+    "healing": [
+     0.31,
+     0,
+     0
+    ],
+    "stealth": [
+     1.13,
+     0,
+     3
+    ],
+    "speech": [
+     0.68,
+     0,
+     3
+    ],
+    "health": [
+     1.26,
+     1,
+     2
+    ],
+    "strength": [
+     2.1,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.05,
+     1,
+     3
+    ],
+    "defence": [
+     1.75,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.26,
+     1,
+     4
+    ],
+    "charisma": [
+     2.31,
+     1,
+     4
+    ],
+    "coins": [
+     5.06,
+     2,
+     9
+    ],
+    "works": [
+     1.77,
+     0,
+     3
+    ],
+    "horde": [
+     0.84,
+     0,
+     2
+    ],
+    "ge": [
+     1.77,
+     0,
+     4
+    ],
+    "lc": [
+     0.47,
+     -1,
+     2
+    ]
+   },
+   "shares": [
+    0.535,
+    0.465
+   ],
+   "taken": [
+    0.5516925892040256,
+    0.44830741079597436
+   ],
+   "pulls": [
+    [
+     "right",
+     "safe"
+    ],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "151": {
+   "col": 25,
+   "row": 4.0,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.04995,
+   "expect": {
+    "spear": [
+     0.48,
+     0,
+     1
+    ],
+    "forge": [
+     0.64,
+     0,
+     2
+    ],
+    "ledger": [
+     2.53,
+     0,
+     5
+    ],
+    "trade": [
+     2.71,
+     1,
+     4
+    ],
+    "runes": [
+     0.16,
+     0,
+     0
+    ],
+    "grave": [
+     0.16,
+     0,
+     0
+    ],
+    "healing": [
+     0.33,
+     0,
+     1
+    ],
+    "stealth": [
+     1.39,
+     0,
+     3
+    ],
+    "speech": [
+     0.64,
+     0,
+     2
+    ],
+    "health": [
+     1.26,
+     1,
+     2
+    ],
+    "strength": [
+     2.08,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.01,
+     1,
+     3
+    ],
+    "defence": [
+     1.74,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.32,
+     1,
+     4
+    ],
+    "charisma": [
+     2.31,
+     1,
+     4
+    ],
+    "coins": [
+     5.74,
+     2,
+     9
+    ],
+    "works": [
+     1.72,
+     0,
+     3
+    ],
+    "horde": [
+     0.8,
+     0,
+     2
+    ],
+    "ge": [
+     2.17,
+     0,
+     4
+    ],
+    "lc": [
+     1.52,
+     0,
+     3
+    ]
+   },
+   "shares": [
+    0.233,
+    0.535,
+    0.233
+   ],
+   "taken": [
+    0.12412412412412413,
+    0.6026026026026026,
+    0.2732732732732733
+   ],
+   "pulls": [
+    [],
+    [
+     "right",
+     "safe"
+    ],
+    []
+   ]
+  },
+  "153": {
+   "col": 26,
+   "row": 1.0,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.0062,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "154": {
+   "col": 27,
+   "row": 0.0,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.03645,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "152": {
+   "col": 24,
+   "row": 3.5,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.0245,
+   "expect": {
+    "spear": [
+     0.51,
+     0,
+     1
+    ],
+    "forge": [
+     0.63,
+     0,
+     2
+    ],
+    "ledger": [
+     1.78,
+     0,
+     5
+    ],
+    "trade": [
+     2.7,
+     1,
+     4
+    ],
+    "runes": [
+     0.13,
+     0,
+     0
+    ],
+    "grave": [
+     0.16,
+     0,
+     0
+    ],
+    "healing": [
+     0.39,
+     0,
+     1
+    ],
+    "stealth": [
+     2.07,
+     1,
+     4
+    ],
+    "speech": [
+     0.68,
+     0,
+     2
+    ],
+    "health": [
+     1.25,
+     1,
+     2
+    ],
+    "strength": [
+     2.1,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.04,
+     1,
+     3
+    ],
+    "defence": [
+     1.7,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.29,
+     1,
+     4
+    ],
+    "charisma": [
+     2.3,
+     1,
+     4
+    ],
+    "coins": [
+     6.64,
+     4,
+     9
+    ],
+    "works": [
+     1.79,
+     0,
+     3
+    ],
+    "horde": [
+     0.8,
+     0,
+     2
+    ],
+    "ge": [
+     1.79,
+     0,
+     4
+    ],
+    "lc": [
+     0.54,
+     -1,
+     2
+    ]
+   },
+   "shares": [
+    0.526,
+    0.474
+   ],
+   "taken": [
+    0.19183673469387755,
+    0.8081632653061225
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "155": {
+   "col": 25,
+   "row": 5.0,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.0047,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "38": {
+   "col": 28,
+   "row": 0.0,
+   "stage": 3,
+   "knot_column": true,
+   "period": "J",
+   "visit": 0.1381,
+   "expect": {
+    "spear": [
+     0.72,
+     0,
+     2
+    ],
+    "forge": [
+     1.14,
+     0,
+     5
+    ],
+    "ledger": [
+     2.24,
+     0,
+     5
+    ],
+    "trade": [
+     1.77,
+     0,
+     4
+    ],
+    "runes": [
+     0.26,
+     0,
+     1
+    ],
+    "grave": [
+     0.2,
+     0,
+     0
+    ],
+    "healing": [
+     0.87,
+     0,
+     3
+    ],
+    "stealth": [
+     0.81,
+     0,
+     3
+    ],
+    "speech": [
+     1.37,
+     0,
+     4
+    ],
+    "health": [
+     1.11,
+     0,
+     2
+    ],
+    "strength": [
+     2.1,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.89,
+     1,
+     3
+    ],
+    "defence": [
+     2.15,
+     1,
+     4
+    ],
+    "intelligence": [
+     2.56,
+     1,
+     4
+    ],
+    "charisma": [
+     3.24,
+     2,
+     5
+    ],
+    "coins": [
+     4.71,
+     1,
+     9
+    ],
+    "works": [
+     2.3,
+     0,
+     4
+    ],
+    "horde": [
+     1.19,
+     0,
+     3
+    ],
+    "ge": [
+     2.65,
+     1,
+     5
+    ],
+    "lc": [
+     1.31,
+     -1,
+     3
+    ]
+   },
+   "shares": [
+    0.111,
+    0.126,
+    0.074,
+    0.148,
+    0.133,
+    0.074,
+    0.074,
+    0.074,
+    0.074,
+    0.111
+   ],
+   "taken": [
+    0.03982621288921072,
+    0.2519913106444605,
+    0.0,
+    0.024257784214337438,
+    0.13178855901520636,
+    0.007965242577842143,
+    0.1401158580738595,
+    0.06010137581462708,
+    0.013034033309196235,
+    0.33091962346125997
+   ],
+   "pulls": [
+    [
+     "safe"
+    ],
+    [
+     "danger"
+    ],
+    [],
+    [
+     "curiosity"
+    ],
+    [
+     "right"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "156": {
+   "col": 29,
+   "row": 4.5,
+   "stage": 4,
+   "knot_column": false,
+   "period": "J",
+   "visit": 0.0018,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "39": {
+   "col": 29,
+   "row": -3.5,
+   "stage": 4,
+   "knot_column": false,
+   "period": "J",
+   "visit": 0.0055,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "40": {
+   "col": 29,
+   "row": -2.5,
+   "stage": 4,
+   "knot_column": false,
+   "period": "J",
+   "visit": 0.0348,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "41": {
+   "col": 29,
+   "row": -1.5,
+   "stage": 4,
+   "knot_column": false,
+   "period": "J",
+   "visit": 0.0,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "42": {
+   "col": 29,
+   "row": -0.5,
+   "stage": 4,
+   "knot_column": false,
+   "period": "J",
+   "visit": 0.00335,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "43": {
+   "col": 29,
+   "row": 0.5,
+   "stage": 4,
+   "knot_column": false,
+   "period": "J",
+   "visit": 0.0182,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "44": {
+   "col": 29,
+   "row": 1.5,
+   "stage": 4,
+   "knot_column": false,
+   "period": "J",
+   "visit": 0.0011,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "45": {
+   "col": 29,
+   "row": 2.5,
+   "stage": 4,
+   "knot_column": false,
+   "period": "J",
+   "visit": 0.01935,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "46": {
+   "col": 29,
+   "row": 3.5,
+   "stage": 4,
+   "knot_column": false,
+   "period": "J",
+   "visit": 0.0083,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "47": {
+   "col": 19,
+   "row": -6.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.05115,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "48": {
+   "col": 11,
+   "row": 0.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.00955,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "49": {
+   "col": 13,
+   "row": 0.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "D",
+   "visit": 0.05205,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "50": {
+   "col": 29,
+   "row": -4.5,
+   "stage": 4,
+   "knot_column": false,
+   "period": "J",
+   "visit": 0.0856,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "163": {
+   "col": 4,
+   "row": 1.5,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.01065,
+   "expect": {
+    "stealth": [
+     2.0,
+     2,
+     2
+    ],
+    "health": [
+     1.3,
+     1,
+     2
+    ],
+    "strength": [
+     1.34,
+     1,
+     2
+    ],
+    "dexterity": [
+     2.33,
+     2,
+     3
+    ],
+    "defence": [
+     1.39,
+     1,
+     2
+    ],
+    "intelligence": [
+     1.34,
+     1,
+     2
+    ],
+    "charisma": [
+     2.36,
+     2,
+     3
+    ],
+    "coins": [
+     4.0,
+     4,
+     4
+    ],
+    "ge": [
+     2.0,
+     2,
+     2
+    ],
+    "lc": [
+     -2.0,
+     -2,
+     -2
+    ]
+   },
+   "shares": [
+    0.556,
+    0.444
+   ],
+   "taken": [
+    0.5821596244131455,
+    0.41784037558685444
+   ],
+   "pulls": [
+    [
+     "curiosity",
+     "safe"
+    ],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "164": {
+   "col": 4,
+   "row": -1.5,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.00975,
+   "expect": {
+    "spear": [
+     2.0,
+     2,
+     2
+    ],
+    "health": [
+     1.32,
+     1,
+     2
+    ],
+    "strength": [
+     2.32,
+     2,
+     3
+    ],
+    "dexterity": [
+     1.33,
+     1,
+     2
+    ],
+    "defence": [
+     3.35,
+     3,
+     4
+    ],
+    "intelligence": [
+     1.34,
+     1,
+     2
+    ],
+    "charisma": [
+     2.32,
+     2,
+     3
+    ],
+    "coins": [
+     3.0,
+     3,
+     3
+    ],
+    "works": [
+     1.0,
+     1,
+     1
+    ],
+    "ge": [
+     1.0,
+     1,
+     1
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.5487179487179488,
+    0.4512820512820513
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "165": {
+   "col": 5,
+   "row": 0.0,
+   "stage": 0,
+   "knot_column": false,
+   "period": "A",
+   "visit": 0.0044,
+   "expect": {
+    "spear": [
+     2.0,
+     2,
+     2
+    ],
+    "health": [
+     1.36,
+     1,
+     2
+    ],
+    "strength": [
+     2.3,
+     2,
+     3
+    ],
+    "dexterity": [
+     1.31,
+     1,
+     2
+    ],
+    "defence": [
+     3.35,
+     3,
+     4
+    ],
+    "intelligence": [
+     1.32,
+     1,
+     2
+    ],
+    "charisma": [
+     2.31,
+     2,
+     3
+    ],
+    "coins": [
+     3.0,
+     3,
+     3
+    ],
+    "works": [
+     1.0,
+     1,
+     1
+    ],
+    "ge": [
+     1.0,
+     1,
+     1
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.5454545454545454,
+    0.45454545454545453
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "166": {
+   "col": 9,
+   "row": 2.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.01255,
+   "expect": {
+    "spear": [
+     0.84,
+     0,
+     1
+    ],
+    "trade": [
+     0.19,
+     0,
+     1
+    ],
+    "stealth": [
+     1.46,
+     1,
+     2
+    ],
+    "speech": [
+     1.28,
+     1,
+     2
+    ],
+    "health": [
+     1.38,
+     1,
+     2
+    ],
+    "strength": [
+     2.12,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.31,
+     2,
+     3
+    ],
+    "defence": [
+     1.47,
+     1,
+     2
+    ],
+    "intelligence": [
+     1.32,
+     1,
+     2
+    ],
+    "charisma": [
+     2.59,
+     2,
+     3
+    ],
+    "coins": [
+     1.33,
+     1,
+     2
+    ],
+    "works": [
+     0.49,
+     0,
+     1
+    ],
+    "horde": [
+     3.28,
+     3,
+     4
+    ],
+    "ge": [
+     0.62,
+     0,
+     2
+    ],
+    "lc": [
+     -0.71,
+     -1,
+     0
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.50199203187251,
+    0.49800796812749004
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "167": {
+   "col": 14,
+   "row": 2.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "E",
+   "visit": 0.01735,
+   "expect": {
+    "spear": [
+     2.63,
+     1,
+     4
+    ],
+    "forge": [
+     0.31,
+     0,
+     1
+    ],
+    "ledger": [
+     0.14,
+     0,
+     1
+    ],
+    "trade": [
+     0.22,
+     0,
+     1
+    ],
+    "runes": [
+     0.15,
+     0,
+     1
+    ],
+    "grave": [
+     0.13,
+     0,
+     0
+    ],
+    "healing": [
+     0.54,
+     0,
+     3
+    ],
+    "stealth": [
+     1.17,
+     0,
+     3
+    ],
+    "speech": [
+     1.11,
+     0,
+     3
+    ],
+    "health": [
+     0.71,
+     0,
+     2
+    ],
+    "strength": [
+     2.52,
+     2,
+     3
+    ],
+    "dexterity": [
+     2.1,
+     1,
+     3
+    ],
+    "defence": [
+     5.09,
+     4,
+     6
+    ],
+    "intelligence": [
+     2.28,
+     1,
+     4
+    ],
+    "charisma": [
+     2.09,
+     1,
+     3
+    ],
+    "coins": [
+     1.67,
+     1,
+     3
+    ],
+    "works": [
+     2.01,
+     1,
+     3
+    ],
+    "horde": [
+     0.2,
+     0,
+     1
+    ],
+    "ge": [
+     1.62,
+     0,
+     3
+    ],
+    "lc": [
+     0.65,
+     -1,
+     2
+    ]
+   },
+   "shares": [
+    0.382,
+    0.368,
+    0.25
+   ],
+   "taken": [
+    0.37752161383285304,
+    0.3573487031700288,
+    0.26512968299711814
+   ],
+   "pulls": [
+    [
+     "reward",
+     "right"
+    ],
+    [
+     "curiosity",
+     "safe"
+    ],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "168": {
+   "col": 15,
+   "row": 0.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "E",
+   "visit": 0.0046,
+   "expect": {
+    "spear": [
+     2.55,
+     1,
+     4
+    ],
+    "forge": [
+     0.17,
+     0,
+     0
+    ],
+    "ledger": [
+     0.16,
+     0,
+     1
+    ],
+    "trade": [
+     0.24,
+     0,
+     1
+    ],
+    "runes": [
+     0.05,
+     0,
+     0
+    ],
+    "grave": [
+     0.15,
+     0,
+     0
+    ],
+    "healing": [
+     0.54,
+     0,
+     3
+    ],
+    "stealth": [
+     1.4,
+     0,
+     3
+    ],
+    "speech": [
+     1.26,
+     0,
+     3
+    ],
+    "health": [
+     0.74,
+     0,
+     2
+    ],
+    "strength": [
+     2.39,
+     2,
+     3
+    ],
+    "dexterity": [
+     2.25,
+     1,
+     3
+    ],
+    "defence": [
+     4.84,
+     4,
+     6
+    ],
+    "intelligence": [
+     2.09,
+     1,
+     3
+    ],
+    "charisma": [
+     2.03,
+     1,
+     3
+    ],
+    "coins": [
+     1.68,
+     1,
+     3
+    ],
+    "works": [
+     2.0,
+     1,
+     3
+    ],
+    "horde": [
+     0.26,
+     0,
+     1
+    ],
+    "ge": [
+     1.67,
+     0,
+     3
+    ],
+    "lc": [
+     0.47,
+     -1,
+     2
+    ]
+   },
+   "shares": [
+    0.643,
+    0.357
+   ],
+   "taken": [
+    0.7282608695652174,
+    0.2717391304347826
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    []
+   ]
+  },
+  "169": {
+   "col": 16,
+   "row": 0.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "E",
+   "visit": 0.00125,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "170": {
+   "col": 12,
+   "row": -2.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.0116,
+   "expect": {
+    "spear": [
+     0.18,
+     0,
+     1
+    ],
+    "forge": [
+     3.59,
+     3,
+     5
+    ],
+    "ledger": [
+     0.02,
+     0,
+     0
+    ],
+    "trade": [
+     1.23,
+     1,
+     2
+    ],
+    "runes": [
+     0.54,
+     0,
+     1
+    ],
+    "grave": [
+     0.05,
+     0,
+     0
+    ],
+    "healing": [
+     0.12,
+     0,
+     0
+    ],
+    "stealth": [
+     0.26,
+     0,
+     1
+    ],
+    "speech": [
+     0.01,
+     0,
+     0
+    ],
+    "health": [
+     1.34,
+     1,
+     2
+    ],
+    "strength": [
+     1.5,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.53,
+     1,
+     2
+    ],
+    "defence": [
+     1.29,
+     1,
+     2
+    ],
+    "intelligence": [
+     4.36,
+     4,
+     5
+    ],
+    "charisma": [
+     1.39,
+     1,
+     2
+    ],
+    "coins": [
+     4.65,
+     4,
+     6
+    ],
+    "works": [
+     0.13,
+     0,
+     0
+    ],
+    "horde": [
+     0.05,
+     0,
+     0
+    ],
+    "ge": [
+     0.37,
+     0,
+     1
+    ],
+    "lc": [
+     0.35,
+     0,
+     1
+    ]
+   },
+   "shares": [
+    0.357,
+    0.643
+   ],
+   "taken": [
+    0.40948275862068967,
+    0.5905172413793104
+   ],
+   "pulls": [
+    [],
+    [
+     "reward"
+    ]
+   ]
+  },
+  "171": {
+   "col": 12,
+   "row": 2.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.0033,
+   "expect": {
+    "forge": [
+     1.15,
+     1,
+     2
+    ],
+    "runes": [
+     4.39,
+     4,
+     6
+    ],
+    "health": [
+     1.36,
+     1,
+     2
+    ],
+    "strength": [
+     1.38,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.38,
+     1,
+     2
+    ],
+    "defence": [
+     1.23,
+     1,
+     2
+    ],
+    "intelligence": [
+     3.53,
+     3,
+     4
+    ],
+    "charisma": [
+     3.32,
+     3,
+     4
+    ],
+    "coins": [
+     1.0,
+     1,
+     1
+    ],
+    "horde": [
+     1.0,
+     1,
+     1
+    ],
+    "ge": [
+     0.2,
+     0,
+     1
+    ],
+    "lc": [
+     0.8,
+     0,
+     1
+    ]
+   },
+   "shares": [
+    0.556,
+    0.444
+   ],
+   "taken": [
+    0.5151515151515151,
+    0.48484848484848486
+   ],
+   "pulls": [
+    [
+     "curiosity",
+     "safe"
+    ],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "172": {
+   "col": 9,
+   "row": -0.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.0299,
+   "expect": {
+    "spear": [
+     0.4,
+     0,
+     1
+    ],
+    "forge": [
+     0.41,
+     0,
+     1
+    ],
+    "ledger": [
+     0.16,
+     0,
+     1
+    ],
+    "trade": [
+     0.29,
+     0,
+     1
+    ],
+    "runes": [
+     0.25,
+     0,
+     1
+    ],
+    "grave": [
+     0.13,
+     0,
+     0
+    ],
+    "healing": [
+     0.55,
+     0,
+     3
+    ],
+    "stealth": [
+     0.58,
+     0,
+     2
+    ],
+    "speech": [
+     0.03,
+     0,
+     0
+    ],
+    "health": [
+     1.3,
+     1,
+     2
+    ],
+    "strength": [
+     1.77,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.8,
+     1,
+     3
+    ],
+    "defence": [
+     1.42,
+     1,
+     2
+    ],
+    "intelligence": [
+     2.43,
+     1,
+     4
+    ],
+    "charisma": [
+     1.47,
+     1,
+     2
+    ],
+    "coins": [
+     1.93,
+     1,
+     4
+    ],
+    "works": [
+     0.23,
+     0,
+     1
+    ],
+    "horde": [
+     0.13,
+     0,
+     1
+    ],
+    "ge": [
+     0.61,
+     0,
+     2
+    ],
+    "lc": [
+     0.23,
+     -1,
+     1
+    ]
+   },
+   "shares": [
+    0.333,
+    0.667
+   ],
+   "taken": [
+    0.32441471571906355,
+    0.6755852842809364
+   ],
+   "pulls": [
+    [],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "173": {
+   "col": 19,
+   "row": -1.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.0197,
+   "expect": {
+    "spear": [
+     0.76,
+     0,
+     2
+    ],
+    "forge": [
+     0.77,
+     0,
+     4
+    ],
+    "ledger": [
+     1.31,
+     0,
+     3
+    ],
+    "trade": [
+     0.57,
+     0,
+     2
+    ],
+    "runes": [
+     0.22,
+     0,
+     1
+    ],
+    "grave": [
+     0.16,
+     0,
+     0
+    ],
+    "healing": [
+     0.79,
+     0,
+     3
+    ],
+    "stealth": [
+     0.79,
+     0,
+     3
+    ],
+    "speech": [
+     2.63,
+     2,
+     3
+    ],
+    "health": [
+     1.04,
+     0,
+     2
+    ],
+    "strength": [
+     2.15,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.92,
+     1,
+     3
+    ],
+    "defence": [
+     1.98,
+     1,
+     4
+    ],
+    "intelligence": [
+     2.47,
+     1,
+     4
+    ],
+    "charisma": [
+     2.51,
+     1,
+     4
+    ],
+    "coins": [
+     1.99,
+     1,
+     4
+    ],
+    "works": [
+     1.55,
+     0,
+     3
+    ],
+    "horde": [
+     0.86,
+     0,
+     3
+    ],
+    "ge": [
+     1.97,
+     0,
+     3
+    ],
+    "lc": [
+     1.65,
+     0,
+     3
+    ]
+   },
+   "shares": [
+    0.4,
+    0.6
+   ],
+   "taken": [
+    0.3934010152284264,
+    0.6065989847715736
+   ],
+   "pulls": [
+    [],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "174": {
+   "col": 20,
+   "row": -2.0,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.005,
+   "expect": {
+    "spear": [
+     0.52,
+     0,
+     2
+    ],
+    "forge": [
+     0.36,
+     0,
+     0
+    ],
+    "ledger": [
+     0.71,
+     0,
+     3
+    ],
+    "trade": [
+     0.23,
+     0,
+     1
+    ],
+    "runes": [
+     0.16,
+     0,
+     1
+    ],
+    "grave": [
+     1.12,
+     0,
+     4
+    ],
+    "healing": [
+     4.87,
+     3,
+     8
+    ],
+    "stealth": [
+     0.05,
+     0,
+     0
+    ],
+    "speech": [
+     0.38,
+     0,
+     1
+    ],
+    "health": [
+     0.95,
+     0,
+     2
+    ],
+    "strength": [
+     1.73,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.34,
+     1,
+     2
+    ],
+    "defence": [
+     1.94,
+     1,
+     3
+    ],
+    "intelligence": [
+     3.3,
+     2,
+     4
+    ],
+    "charisma": [
+     2.77,
+     2,
+     4
+    ],
+    "coins": [
+     2.02,
+     1,
+     3
+    ],
+    "works": [
+     0.75,
+     0,
+     1
+    ],
+    "horde": [
+     1.34,
+     1,
+     2
+    ],
+    "ge": [
+     3.24,
+     1,
+     5
+    ],
+    "lc": [
+     0.78,
+     0,
+     2
+    ]
+   },
+   "shares": [
+    0.697,
+    0.303
+   ],
+   "taken": [
+    0.71,
+    0.29
+   ],
+   "pulls": [
+    [
+     "right",
+     "safe"
+    ],
+    []
+   ]
+  },
+  "175": {
+   "col": 20,
+   "row": 5.0,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.01335,
+   "expect": {
+    "spear": [
+     0.67,
+     0,
+     2
+    ],
+    "forge": [
+     0.16,
+     0,
+     0
+    ],
+    "ledger": [
+     1.7,
+     0,
+     4
+    ],
+    "trade": [
+     0.86,
+     0,
+     2
+    ],
+    "runes": [
+     0.08,
+     0,
+     0
+    ],
+    "grave": [
+     0.11,
+     0,
+     0
+    ],
+    "healing": [
+     0.82,
+     0,
+     3
+    ],
+    "stealth": [
+     1.09,
+     0,
+     3
+    ],
+    "speech": [
+     3.6,
+     2,
+     4
+    ],
+    "health": [
+     1.2,
+     1,
+     2
+    ],
+    "strength": [
+     2.1,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.01,
+     1,
+     3
+    ],
+    "defence": [
+     1.85,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.05,
+     1,
+     4
+    ],
+    "charisma": [
+     3.18,
+     2,
+     5
+    ],
+    "coins": [
+     2.33,
+     1,
+     4
+    ],
+    "works": [
+     1.82,
+     0,
+     3
+    ],
+    "horde": [
+     1.87,
+     0,
+     4
+    ],
+    "ge": [
+     1.9,
+     0,
+     4
+    ],
+    "lc": [
+     -0.57,
+     -2,
+     1
+    ]
+   },
+   "shares": [
+    0.375,
+    0.625
+   ],
+   "taken": [
+    0.3895131086142322,
+    0.6104868913857678
+   ],
+   "pulls": [
+    [
+     "safe"
+    ],
+    [
+     "danger",
+     "right"
+    ]
+   ]
+  },
+  "176": {
+   "col": 21,
+   "row": 1.0,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.00845,
+   "expect": {
+    "spear": [
+     0.23,
+     0,
+     1
+    ],
+    "forge": [
+     6.47,
+     4,
+     9
+    ],
+    "ledger": [
+     0.75,
+     0,
+     3
+    ],
+    "trade": [
+     0.93,
+     0,
+     2
+    ],
+    "runes": [
+     0.38,
+     0,
+     1
+    ],
+    "grave": [
+     0.02,
+     0,
+     0
+    ],
+    "healing": [
+     0.05,
+     0,
+     0
+    ],
+    "stealth": [
+     0.22,
+     0,
+     1
+    ],
+    "speech": [
+     0.45,
+     0,
+     1
+    ],
+    "health": [
+     0.87,
+     0,
+     2
+    ],
+    "strength": [
+     1.56,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.4,
+     1,
+     2
+    ],
+    "defence": [
+     2.53,
+     2,
+     3
+    ],
+    "intelligence": [
+     3.8,
+     3,
+     5
+    ],
+    "charisma": [
+     1.93,
+     1,
+     3
+    ],
+    "coins": [
+     3.98,
+     2,
+     6
+    ],
+    "works": [
+     0.8,
+     0,
+     2
+    ],
+    "horde": [
+     0.07,
+     0,
+     0
+    ],
+    "ge": [
+     2.11,
+     1,
+     4
+    ],
+    "lc": [
+     0.43,
+     0,
+     1
+    ]
+   },
+   "shares": [
+    0.667,
+    0.333
+   ],
+   "taken": [
+    0.621301775147929,
+    0.378698224852071
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    []
+   ]
+  },
+  "177": {
+   "col": 20,
+   "row": 3.0,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.00725,
+   "expect": {
+    "spear": [
+     1.04,
+     0,
+     2
+    ],
+    "forge": [
+     0.06,
+     0,
+     0
+    ],
+    "ledger": [
+     1.57,
+     0,
+     4
+    ],
+    "trade": [
+     0.92,
+     0,
+     2
+    ],
+    "stealth": [
+     3.57,
+     2,
+     5
+    ],
+    "speech": [
+     0.61,
+     0,
+     2
+    ],
+    "health": [
+     1.28,
+     1,
+     2
+    ],
+    "strength": [
+     2.22,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.47,
+     2,
+     3
+    ],
+    "defence": [
+     1.81,
+     1,
+     3
+    ],
+    "intelligence": [
+     1.33,
+     1,
+     2
+    ],
+    "charisma": [
+     3.04,
+     2,
+     5
+    ],
+    "coins": [
+     5.61,
+     3,
+     9
+    ],
+    "works": [
+     2.63,
+     1,
+     4
+    ],
+    "horde": [
+     1.27,
+     0,
+     3
+    ],
+    "ge": [
+     1.87,
+     0,
+     4
+    ],
+    "lc": [
+     0.38,
+     -2,
+     2
+    ]
+   },
+   "shares": [
+    0.378,
+    0.622
+   ],
+   "taken": [
+    0.4,
+    0.6
+   ],
+   "pulls": [
+    [
+     "danger"
+    ],
+    [
+     "curiosity",
+     "reward"
+    ]
+   ]
+  },
+  "178": {
+   "col": 21,
+   "row": 0.0,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.00435,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "179": {
+   "col": 20,
+   "row": -3.0,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.002,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "181": {
+   "col": 25,
+   "row": -4.0,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.0041,
+   "expect": {
+    "spear": [
+     2.9,
+     1,
+     5
+    ],
+    "forge": [
+     0.82,
+     0,
+     2
+    ],
+    "ledger": [
+     1.38,
+     0,
+     4
+    ],
+    "trade": [
+     0.93,
+     0,
+     2
+    ],
+    "runes": [
+     0.17,
+     0,
+     1
+    ],
+    "grave": [
+     0.05,
+     0,
+     0
+    ],
+    "healing": [
+     0.79,
+     0,
+     3
+    ],
+    "stealth": [
+     0.73,
+     0,
+     2
+    ],
+    "speech": [
+     2.66,
+     1,
+     5
+    ],
+    "health": [
+     0.77,
+     0,
+     2
+    ],
+    "strength": [
+     2.54,
+     2,
+     4
+    ],
+    "dexterity": [
+     1.83,
+     1,
+     3
+    ],
+    "defence": [
+     3.91,
+     3,
+     6
+    ],
+    "intelligence": [
+     2.29,
+     1,
+     4
+    ],
+    "charisma": [
+     2.71,
+     1,
+     4
+    ],
+    "coins": [
+     2.76,
+     1,
+     5
+    ],
+    "works": [
+     1.98,
+     0,
+     3
+    ],
+    "horde": [
+     0.6,
+     0,
+     2
+    ],
+    "ge": [
+     2.28,
+     1,
+     4
+    ],
+    "lc": [
+     2.41,
+     1,
+     4
+    ]
+   },
+   "shares": [
+    0.4,
+    0.6
+   ],
+   "taken": [
+    0.4268292682926829,
+    0.573170731707317
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "curiosity",
+     "danger"
+    ]
+   ]
+  },
+  "182": {
+   "col": 26,
+   "row": -2.0,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.00235,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "183": {
+   "col": 25,
+   "row": 1.0,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.0086,
+   "expect": {
+    "spear": [
+     0.71,
+     0,
+     2
+    ],
+    "forge": [
+     0.33,
+     0,
+     1
+    ],
+    "ledger": [
+     1.5,
+     0,
+     4
+    ],
+    "trade": [
+     1.03,
+     0,
+     3
+    ],
+    "runes": [
+     0.09,
+     0,
+     0
+    ],
+    "grave": [
+     0.48,
+     0,
+     2
+    ],
+    "healing": [
+     1.12,
+     0,
+     3
+    ],
+    "stealth": [
+     0.9,
+     0,
+     3
+    ],
+    "speech": [
+     3.45,
+     1,
+     5
+    ],
+    "health": [
+     1.19,
+     1,
+     2
+    ],
+    "strength": [
+     2.1,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.86,
+     1,
+     3
+    ],
+    "defence": [
+     1.84,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.23,
+     1,
+     4
+    ],
+    "charisma": [
+     3.18,
+     1,
+     5
+    ],
+    "coins": [
+     2.59,
+     1,
+     5
+    ],
+    "works": [
+     1.9,
+     0,
+     4
+    ],
+    "horde": [
+     1.27,
+     0,
+     4
+    ],
+    "ge": [
+     3.44,
+     1,
+     5
+    ],
+    "lc": [
+     0.63,
+     -1,
+     2
+    ]
+   },
+   "shares": [
+    0.4,
+    0.6
+   ],
+   "taken": [
+    0.3430232558139535,
+    0.6569767441860465
+   ],
+   "pulls": [
+    [],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "184": {
+   "col": 26,
+   "row": -1.0,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.00565,
+   "expect": {},
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "185": {
+   "col": 25,
+   "row": 3.0,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.0201,
+   "expect": {
+    "spear": [
+     0.58,
+     0,
+     2
+    ],
+    "forge": [
+     0.77,
+     0,
+     2
+    ],
+    "ledger": [
+     1.91,
+     0,
+     4
+    ],
+    "trade": [
+     1.94,
+     0,
+     4
+    ],
+    "runes": [
+     0.17,
+     0,
+     1
+    ],
+    "grave": [
+     0.22,
+     0,
+     0
+    ],
+    "healing": [
+     0.75,
+     0,
+     3
+    ],
+    "stealth": [
+     0.95,
+     0,
+     3
+    ],
+    "speech": [
+     0.99,
+     0,
+     3
+    ],
+    "health": [
+     1.14,
+     0,
+     2
+    ],
+    "strength": [
+     2.08,
+     1,
+     3
+    ],
+    "dexterity": [
+     1.97,
+     1,
+     3
+    ],
+    "defence": [
+     1.96,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.46,
+     1,
+     4
+    ],
+    "charisma": [
+     3.76,
+     2,
+     6
+    ],
+    "coins": [
+     4.13,
+     1,
+     9
+    ],
+    "works": [
+     2.58,
+     1,
+     4
+    ],
+    "horde": [
+     1.19,
+     0,
+     3
+    ],
+    "ge": [
+     2.07,
+     0,
+     4
+    ],
+    "lc": [
+     0.79,
+     -1,
+     3
+    ]
+   },
+   "shares": [
+    0.545,
+    0.455
+   ],
+   "taken": [
+    0.554726368159204,
+    0.44527363184079605
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "187": {
+   "col": 26,
+   "row": 2.0,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.01365,
+   "expect": {
+    "spear": [
+     0.51,
+     0,
+     1
+    ],
+    "forge": [
+     0.78,
+     0,
+     2
+    ],
+    "ledger": [
+     3.14,
+     1,
+     6
+    ],
+    "trade": [
+     2.85,
+     2,
+     5
+    ],
+    "runes": [
+     0.22,
+     0,
+     0
+    ],
+    "grave": [
+     0.1,
+     0,
+     0
+    ],
+    "healing": [
+     0.33,
+     0,
+     0
+    ],
+    "stealth": [
+     1.44,
+     0,
+     3
+    ],
+    "speech": [
+     0.5,
+     0,
+     2
+    ],
+    "health": [
+     1.26,
+     1,
+     2
+    ],
+    "strength": [
+     2.03,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.03,
+     1,
+     3
+    ],
+    "defence": [
+     1.7,
+     1,
+     3
+    ],
+    "intelligence": [
+     2.29,
+     1,
+     4
+    ],
+    "charisma": [
+     2.19,
+     1,
+     4
+    ],
+    "coins": [
+     7.34,
+     4,
+     9
+    ],
+    "works": [
+     1.62,
+     0,
+     3
+    ],
+    "horde": [
+     0.79,
+     0,
+     2
+    ],
+    "ge": [
+     2.23,
+     0,
+     4
+    ],
+    "lc": [
+     1.43,
+     0,
+     3
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.4652014652014652,
+    0.5347985347985348
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "reward"
+    ]
+   ]
+  },
+  "189": {
+   "col": 24,
+   "row": -0.5,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 5e-05,
+   "expect": {
+    "grave": [
+     8.0,
+     8,
+     8
+    ],
+    "healing": [
+     1.0,
+     1,
+     1
+    ],
+    "health": [
+     2.0,
+     2,
+     2
+    ],
+    "strength": [
+     1.0,
+     1,
+     1
+    ],
+    "dexterity": [
+     2.0,
+     2,
+     2
+    ],
+    "defence": [
+     1.0,
+     1,
+     1
+    ],
+    "intelligence": [
+     3.0,
+     3,
+     3
+    ],
+    "charisma": [
+     1.0,
+     1,
+     1
+    ],
+    "coins": [
+     3.0,
+     3,
+     3
+    ],
+    "ge": [
+     -6.0,
+     -6,
+     -6
+    ]
+   },
+   "shares": [
+    0.395,
+    0.605
+   ],
+   "taken": [
+    1.0,
+    0.0
+   ],
+   "pulls": [
+    [
+     "danger"
+    ],
+    [
+     "reward",
+     "right"
+    ]
+   ]
+  },
+  "191": {
+   "col": 8,
+   "row": 0.5,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.17485,
+   "expect": {
+    "spear": [
+     0.4,
+     0,
+     2
+    ],
+    "forge": [
+     0.41,
+     0,
+     1
+    ],
+    "ledger": [
+     0.18,
+     0,
+     1
+    ],
+    "trade": [
+     0.28,
+     0,
+     1
+    ],
+    "runes": [
+     0.26,
+     0,
+     1
+    ],
+    "grave": [
+     0.13,
+     0,
+     0
+    ],
+    "healing": [
+     0.55,
+     0,
+     3
+    ],
+    "stealth": [
+     0.58,
+     0,
+     2
+    ],
+    "speech": [
+     0.02,
+     0,
+     0
+    ],
+    "health": [
+     1.26,
+     1,
+     2
+    ],
+    "strength": [
+     2.76,
+     2,
+     4
+    ],
+    "dexterity": [
+     1.76,
+     1,
+     3
+    ],
+    "defence": [
+     2.44,
+     2,
+     3
+    ],
+    "intelligence": [
+     2.44,
+     1,
+     4
+    ],
+    "charisma": [
+     1.45,
+     1,
+     2
+    ],
+    "coins": [
+     1.92,
+     1,
+     4
+    ],
+    "works": [
+     0.25,
+     0,
+     1
+    ],
+    "horde": [
+     0.11,
+     0,
+     0
+    ],
+    "ge": [
+     0.63,
+     0,
+     2
+    ],
+    "lc": [
+     0.27,
+     -1,
+     1
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.520160137260509,
+    0.479839862739491
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "192": {
+   "col": 12,
+   "row": 1.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "C",
+   "visit": 0.0039,
+   "expect": {
+    "forge": [
+     1.08,
+     1,
+     1
+    ],
+    "runes": [
+     4.69,
+     4,
+     6
+    ],
+    "health": [
+     1.35,
+     1,
+     2
+    ],
+    "strength": [
+     1.38,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.26,
+     1,
+     2
+    ],
+    "defence": [
+     1.23,
+     1,
+     2
+    ],
+    "intelligence": [
+     5.38,
+     5,
+     6
+    ],
+    "charisma": [
+     1.32,
+     1,
+     2
+    ],
+    "coins": [
+     1.0,
+     1,
+     1
+    ],
+    "ge": [
+     0.35,
+     0,
+     1
+    ],
+    "lc": [
+     0.65,
+     0,
+     1
+    ]
+   },
+   "shares": [
+    0.545,
+    0.455
+   ],
+   "taken": [
+    0.5384615384615384,
+    0.46153846153846156
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "193": {
+   "col": 20,
+   "row": -4.0,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.0153,
+   "expect": {
+    "spear": [
+     0.38,
+     0,
+     1
+    ],
+    "forge": [
+     0.33,
+     0,
+     1
+    ],
+    "ledger": [
+     4.79,
+     3,
+     6
+    ],
+    "trade": [
+     1.62,
+     0,
+     3
+    ],
+    "runes": [
+     0.1,
+     0,
+     0
+    ],
+    "grave": [
+     0.08,
+     0,
+     0
+    ],
+    "healing": [
+     0.22,
+     0,
+     1
+    ],
+    "stealth": [
+     0.68,
+     0,
+     2
+    ],
+    "speech": [
+     0.47,
+     0,
+     2
+    ],
+    "health": [
+     1.32,
+     1,
+     2
+    ],
+    "strength": [
+     2.15,
+     1,
+     3
+    ],
+    "dexterity": [
+     2.01,
+     1,
+     3
+    ],
+    "defence": [
+     1.82,
+     1,
+     3
+    ],
+    "intelligence": [
+     3.35,
+     2,
+     5
+    ],
+    "charisma": [
+     2.88,
+     2,
+     4
+    ],
+    "coins": [
+     2.93,
+     1,
+     6
+    ],
+    "works": [
+     2.31,
+     1,
+     4
+    ],
+    "horde": [
+     0.16,
+     0,
+     1
+    ],
+    "ge": [
+     1.65,
+     0,
+     3
+    ],
+    "lc": [
+     1.83,
+     0,
+     3
+    ]
+   },
+   "shares": [
+    0.367,
+    0.633
+   ],
+   "taken": [
+    0.369281045751634,
+    0.630718954248366
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "reward",
+     "right",
+     "safe"
+    ]
+   ]
+  },
+  "194": {
+   "col": 25,
+   "row": -3.0,
+   "stage": 3,
+   "knot_column": false,
+   "period": "I",
+   "visit": 0.0042,
+   "expect": {
+    "spear": [
+     2.8,
+     1,
+     4
+    ],
+    "forge": [
+     1.11,
+     0,
+     5
+    ],
+    "ledger": [
+     1.4,
+     0,
+     4
+    ],
+    "trade": [
+     1.11,
+     0,
+     2
+    ],
+    "runes": [
+     0.13,
+     0,
+     0
+    ],
+    "grave": [
+     0.08,
+     0,
+     0
+    ],
+    "healing": [
+     0.79,
+     0,
+     3
+    ],
+    "stealth": [
+     0.76,
+     0,
+     3
+    ],
+    "speech": [
+     2.38,
+     1,
+     5
+    ],
+    "health": [
+     0.76,
+     0,
+     2
+    ],
+    "strength": [
+     2.55,
+     1,
+     4
+    ],
+    "dexterity": [
+     1.8,
+     1,
+     3
+    ],
+    "defence": [
+     4.12,
+     3,
+     6
+    ],
+    "intelligence": [
+     2.62,
+     1,
+     4
+    ],
+    "charisma": [
+     2.65,
+     1,
+     4
+    ],
+    "coins": [
+     2.67,
+     1,
+     5
+    ],
+    "works": [
+     2.31,
+     0,
+     5
+    ],
+    "horde": [
+     0.44,
+     0,
+     2
+    ],
+    "ge": [
+     2.65,
+     1,
+     4
+    ],
+    "lc": [
+     3.3,
+     2,
+     5
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.4523809523809524,
+    0.5476190476190477
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "195": {
+   "col": 19,
+   "row": 5.5,
+   "stage": 2,
+   "knot_column": false,
+   "period": "G",
+   "visit": 0.01235,
+   "expect": {
+    "spear": [
+     0.26,
+     0,
+     1
+    ],
+    "forge": [
+     5.38,
+     3,
+     8
+    ],
+    "ledger": [
+     0.57,
+     0,
+     3
+    ],
+    "trade": [
+     0.9,
+     0,
+     2
+    ],
+    "runes": [
+     0.41,
+     0,
+     1
+    ],
+    "healing": [
+     0.06,
+     0,
+     0
+    ],
+    "stealth": [
+     0.23,
+     0,
+     1
+    ],
+    "speech": [
+     0.45,
+     0,
+     1
+    ],
+    "health": [
+     1.1,
+     0,
+     2
+    ],
+    "strength": [
+     1.51,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.45,
+     1,
+     2
+    ],
+    "defence": [
+     1.58,
+     1,
+     2
+    ],
+    "intelligence": [
+     3.78,
+     3,
+     5
+    ],
+    "charisma": [
+     1.68,
+     1,
+     3
+    ],
+    "coins": [
+     4.94,
+     3,
+     8
+    ],
+    "works": [
+     0.78,
+     0,
+     2
+    ],
+    "horde": [
+     0.08,
+     0,
+     0
+    ],
+    "ge": [
+     1.49,
+     0,
+     3
+    ],
+    "lc": [
+     0.5,
+     0,
+     2
+    ]
+   },
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.5182186234817814,
+    0.4817813765182186
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "196": {
+   "col": 12,
+   "row": 3.0,
+   "stage": 1,
+   "knot_column": false,
+   "period": "D",
+   "visit": 0.01165,
+   "expect": {
+    "spear": [
+     0.28,
+     0,
+     2
+    ],
+    "forge": [
+     0.04,
+     0,
+     0
+    ],
+    "grave": [
+     0.76,
+     0,
+     2
+    ],
+    "healing": [
+     5.09,
+     4,
+     6
+    ],
+    "health": [
+     1.17,
+     0,
+     2
+    ],
+    "strength": [
+     1.45,
+     1,
+     2
+    ],
+    "dexterity": [
+     1.35,
+     1,
+     2
+    ],
+    "defence": [
+     1.42,
+     1,
+     2
+    ],
+    "intelligence": [
+     3.04,
+     2,
+     4
+    ],
+    "charisma": [
+     1.3,
+     1,
+     2
+    ],
+    "coins": [
+     1.76,
+     1,
+     3
+    ],
+    "horde": [
+     1.0,
+     1,
+     1
+    ],
+    "ge": [
+     3.09,
+     2,
+     4
+    ],
+    "lc": [
+     0.14,
+     0,
+     1
+    ]
+   },
+   "shares": [
+    0.643,
+    0.357
+   ],
+   "taken": [
+    0.6437768240343348,
+    0.3562231759656652
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    []
+   ]
+  }
+ },
+ "endings": [
+  {
+   "id": 50,
+   "title": "A Quiet Life",
+   "kind": "end:small",
+   "status": "polished",
+   "roads": 599134,
+   "shortest": 7,
+   "longest": 26,
+   "predicted": 0.08393722129150569,
+   "simulated": 0.0856,
+   "typical": "A02010202B04C0501",
+   "shortest_code": "A02010202B04C0501"
+  },
+  {
+   "id": 71,
+   "title": "Drowned at the Ford",
+   "kind": "end:early",
+   "status": "draft",
+   "roads": 52,
+   "shortest": 7,
+   "longest": 10,
+   "predicted": 0.06776952287197231,
+   "simulated": 0.0767,
+   "typical": "A02010202B04C0401D03",
+   "shortest_code": "A01010101B04C03D03"
+  },
+  {
+   "id": 161,
+   "title": "A Rest Well Earned",
+   "kind": "end:small",
+   "status": "draft",
+   "roads": 49844,
+   "shortest": 11,
+   "longest": 21,
+   "predicted": 0.06700074092332783,
+   "simulated": 0.06195,
+   "typical": "A02020201B04C02010201DEF03G0202H08",
+   "shortest_code": "A03020202B04C050302DEF10G01H08"
+  },
+  {
+   "id": 114,
+   "title": "Bread for the Squads",
+   "kind": "end:small",
+   "status": "draft",
+   "roads": 3166,
+   "shortest": 10,
+   "longest": 18,
+   "predicted": 0.06324321998672755,
+   "simulated": 0.05985,
+   "typical": "A02010202B04C050302DEF11G01",
+   "shortest_code": "A03010201B04C050301DEF11G01"
+  },
+  {
+   "id": 49,
+   "title": "Exiled",
+   "kind": "end:early",
+   "status": "polished",
+   "roads": 55,
+   "shortest": 3,
+   "longest": 12,
+   "predicted": 0.051672945877992316,
+   "simulated": 0.05205,
+   "typical": "A030103",
+   "shortest_code": "A030103"
+  },
+  {
+   "id": 101,
+   "title": "Keeper of the Old Hall",
+   "kind": "end:small",
+   "status": "draft",
+   "roads": 10,
+   "shortest": 7,
+   "longest": 9,
+   "predicted": 0.05118733822975749,
+   "simulated": 0.0438,
+   "typical": "A02020201B02C0302",
+   "shortest_code": "A02020201B02C0302"
+  },
+  {
+   "id": 66,
+   "title": "Caught in the Grave Field",
+   "kind": "end:trap",
+   "status": "draft",
+   "roads": 1,
+   "shortest": 4,
+   "longest": 4,
+   "predicted": 0.050994711659531594,
+   "simulated": 0.0523,
+   "typical": "A02020202",
+   "shortest_code": "A02020202"
+  },
+  {
+   "id": 63,
+   "title": "Taken by the Horde",
+   "kind": "end:early",
+   "status": "draft",
+   "roads": 2,
+   "shortest": 4,
+   "longest": 5,
+   "predicted": 0.046241853978517725,
+   "simulated": 0.0451,
+   "typical": "A01020203",
+   "shortest_code": "A01020203"
+  },
+  {
+   "id": 47,
+   "title": "Fallen",
+   "kind": "end:early",
+   "status": "polished",
+   "roads": 2059,
+   "shortest": 3,
+   "longest": 18,
+   "predicted": 0.045999513278965905,
+   "simulated": 0.05115,
+   "typical": "A010103",
+   "shortest_code": "A010103"
+  },
+  {
+   "id": 154,
+   "title": "The Honest Smuggler",
+   "kind": "end:life",
+   "status": "draft",
+   "roads": 108660,
+   "shortest": 13,
+   "longest": 25,
+   "predicted": 0.04237671648218533,
+   "simulated": 0.03645,
+   "typical": "A02010202B04C050302DEF11G0201H07I0102",
+   "shortest_code": "A03020102B04C050302DEF10G01H07I0102"
+  },
+  {
+   "id": 84,
+   "title": "Reeve of Bramley Cross",
+   "kind": "end:small",
+   "status": "draft",
+   "roads": 54,
+   "shortest": 9,
+   "longest": 12,
+   "predicted": 0.04009427118725868,
+   "simulated": 0.0431,
+   "typical": "A03020102B02C04D010102",
+   "shortest_code": "A03010202B02C04D010102"
+  },
+  {
+   "id": 77,
+   "title": "The Guard's Farm",
+   "kind": "end:small",
+   "status": "draft",
+   "roads": 416,
+   "shortest": 10,
+   "longest": 14,
+   "predicted": 0.03512748128075789,
+   "simulated": 0.03795,
+   "typical": "A02010202B04C0401D010102E03",
+   "shortest_code": "A01020202B04C03D020102E03"
+  },
+  {
+   "id": 65,
+   "title": "The Bottom of the Hill",
+   "kind": "end:trap",
+   "status": "draft",
+   "roads": 1,
+   "shortest": 5,
+   "longest": 5,
+   "predicted": 0.033738191632928474,
+   "simulated": 0.0332,
+   "typical": "A0201020102",
+   "shortest_code": "A0201020102"
+  },
+  {
+   "id": 40,
+   "title": "Master of the Brass Works",
+   "kind": "end:life",
+   "status": "polished",
+   "roads": 289260,
+   "shortest": 14,
+   "longest": 26,
+   "predicted": 0.03360036367394271,
+   "simulated": 0.0348,
+   "typical": "A03010101B04C0402D0202E02F07G0201H07I010302J02",
+   "shortest_code": "A01010201B01C02D0202E01F10G01H04I02J02"
+  },
+  {
+   "id": 67,
+   "title": "The Miller Finds Out",
+   "kind": "end:trap",
+   "status": "draft",
+   "roads": 1,
+   "shortest": 4,
+   "longest": 4,
+   "predicted": 0.031307977736549156,
+   "simulated": 0.0311,
+   "typical": "A03020201",
+   "shortest_code": "A03020201"
+  },
+  {
+   "id": 150,
+   "title": "The Last Councillor",
+   "kind": "end:trap",
+   "status": "sketch",
+   "roads": 186856,
+   "shortest": 13,
+   "longest": 24,
+   "predicted": 0.026949425371533373,
+   "simulated": 0.027,
+   "typical": "A03020202B04C010301D02EF10G02H06I020402",
+   "shortest_code": "A03010201B03C0102DE01F10G01H06I0203"
+  },
+  {
+   "id": 162,
+   "title": "Clapped in Irons",
+   "kind": "end:early",
+   "status": "draft",
+   "roads": 735,
+   "shortest": 10,
+   "longest": 16,
+   "predicted": 0.026670668543108168,
+   "simulated": 0.02815,
+   "typical": "A03010202B02C04D0102E02F02G03",
+   "shortest_code": "A03020102B04C050302DEF02G03"
+  },
+  {
+   "id": 43,
+   "title": "The Valley's Healer",
+   "kind": "end:life",
+   "status": "polished",
+   "roads": 340350,
+   "shortest": 14,
+   "longest": 25,
+   "predicted": 0.020144230983995447,
+   "simulated": 0.0182,
+   "typical": "A01020202B03C0102DE02F11G0201H04I02J05",
+   "shortest_code": "A01020201B03C0102DE01F11G0201H04I02J05"
+  },
+  {
+   "id": 129,
+   "title": "Teodor's Bargain",
+   "kind": "end:trap",
+   "status": "sketch",
+   "roads": 1465,
+   "shortest": 10,
+   "longest": 18,
+   "predicted": 0.019935803152158975,
+   "simulated": 0.02105,
+   "typical": "A01020102B01C02D010101E02F07G03",
+   "shortest_code": "A03010201B03C0102DE02F07G03"
+  },
+  {
+   "id": 45,
+   "title": "Voice of the Valley",
+   "kind": "end:life",
+   "status": "polished",
+   "roads": 515233,
+   "shortest": 14,
+   "longest": 26,
+   "predicted": 0.017851744895783967,
+   "simulated": 0.01935,
+   "typical": "A02010202B02C02020101DE02F11G0201H05I01J07",
+   "shortest_code": "A01020202B04C050302DEF11G0201H01I02J07"
+  },
+  {
+   "id": 139,
+   "title": "The Pouring Accident",
+   "kind": "end:trap",
+   "status": "sketch",
+   "roads": 19514,
+   "shortest": 14,
+   "longest": 23,
+   "predicted": 0.017022962522816994,
+   "simulated": 0.0173,
+   "typical": "A03010202B02C04D0202E02F10G01H02I0103",
+   "shortest_code": "A02010102B02C04D0102E01F10G02H02I0103"
+  },
+  {
+   "id": 94,
+   "title": "The Bow That Broke",
+   "kind": "end:trap",
+   "status": "sketch",
+   "roads": 32,
+   "shortest": 8,
+   "longest": 12,
+   "predicted": 0.015093065605891099,
+   "simulated": 0.013,
+   "typical": "A02010202B02C010202",
+   "shortest_code": "A02010202B02C010202"
+  },
+  {
+   "id": 130,
+   "title": "Sold Out",
+   "kind": "end:early",
+   "status": "sketch",
+   "roads": 1939,
+   "shortest": 11,
+   "longest": 19,
+   "predicted": 0.011816801989054899,
+   "simulated": 0.0103,
+   "typical": "A01020202B03C0102DE02F07G0203",
+   "shortest_code": "A01020201B03C0201DE01F07G0103"
+  },
+  {
+   "id": 48,
+   "title": "Lost",
+   "kind": "end:early",
+   "status": "polished",
+   "roads": 4,
+   "shortest": 7,
+   "longest": 10,
+   "predicted": 0.010280090858275165,
+   "simulated": 0.00955,
+   "typical": "A02010202B02C0203",
+   "shortest_code": "A02010202B02C0203"
+  },
+  {
+   "id": 90,
+   "title": "Hunted",
+   "kind": "end:early",
+   "status": "sketch",
+   "roads": 17,
+   "shortest": 9,
+   "longest": 11,
+   "predicted": 0.009970165685825382,
+   "simulated": 0.0089,
+   "typical": "A01020102B04C0102D0101",
+   "shortest_code": "A01020202B04C0102D0101"
+  },
+  {
+   "id": 78,
+   "title": "Lost in the Pines",
+   "kind": "end:early",
+   "status": "sketch",
+   "roads": 52,
+   "shortest": 9,
+   "longest": 12,
+   "predicted": 0.009626352680677883,
+   "simulated": 0.01,
+   "typical": "A02010202B04C0401D010202",
+   "shortest_code": "A01010101B01C01D010202"
+  },
+  {
+   "id": 46,
+   "title": "The Bridge Between",
+   "kind": "end:life",
+   "status": "polished",
+   "roads": 173949,
+   "shortest": 14,
+   "longest": 26,
+   "predicted": 0.007786122153418342,
+   "simulated": 0.0083,
+   "typical": "A03010202B04C050302DEF11G0202H06I0101J08",
+   "shortest_code": "A02010101B04C050301DEF04G0102H04I02J08"
+  },
+  {
+   "id": 153,
+   "title": "Auditor of the Valley",
+   "kind": "end:life",
+   "status": "draft",
+   "roads": 17734,
+   "shortest": 14,
+   "longest": 23,
+   "predicted": 0.006149150950023584,
+   "simulated": 0.0062,
+   "typical": "A03020102B02C04D0102E02F10G01H07I020201",
+   "shortest_code": "A01020102B01C02D0202E02F10G02H07I0101"
+  },
+  {
+   "id": 112,
+   "title": "The Baron's Dungeon",
+   "kind": "end:trap",
+   "status": "sketch",
+   "roads": 5,
+   "shortest": 7,
+   "longest": 8,
+   "predicted": 0.006047689994776471,
+   "simulated": 0.0068,
+   "typical": "A01020202B03C0202",
+   "shortest_code": "A01020202B03C0202"
+  },
+  {
+   "id": 155,
+   "title": "The Shadow Broker",
+   "kind": "end:life",
+   "status": "draft",
+   "roads": 17379,
+   "shortest": 13,
+   "longest": 23,
+   "predicted": 0.005423827536800142,
+   "simulated": 0.0047,
+   "typical": "A01020202B01C02D0102E02F02G02020102H07I0201",
+   "shortest_code": "A03010101B04C050302DEF10G01H07I0201"
+  },
+  {
+   "id": 39,
+   "title": "Keeper of the Wall",
+   "kind": "end:life",
+   "status": "polished",
+   "roads": 366550,
+   "shortest": 14,
+   "longest": 26,
+   "predicted": 0.005061907068728373,
+   "simulated": 0.0055,
+   "typical": "A01010101B01C02D0202E01F11G0201H01I02J01",
+   "shortest_code": "A01010202B04C050302DEF03G0202H04I02J01"
+  },
+  {
+   "id": 184,
+   "title": "The Fever Year",
+   "kind": "end:early",
+   "status": "sketch",
+   "roads": 24076,
+   "shortest": 15,
+   "longest": 23,
+   "predicted": 0.004739079111485096,
+   "simulated": 0.00565,
+   "typical": "A02010101B02C010201DE0201F04G0101H04I010302",
+   "shortest_code": "A01020102B04C050301DEF04G0101H04I010302"
+  },
+  {
+   "id": 157,
+   "title": "The Old Tower",
+   "kind": "end:small",
+   "status": "sketch",
+   "roads": 20,
+   "shortest": 9,
+   "longest": 13,
+   "predicted": 0.004675804808832108,
+   "simulated": 0.00405,
+   "typical": "A02010202B02C020202DE03",
+   "shortest_code": "A02010202B02C020202DE03"
+  },
+  {
+   "id": 178,
+   "title": "Caught Between",
+   "kind": "end:early",
+   "status": "sketch",
+   "roads": 1939,
+   "shortest": 12,
+   "longest": 20,
+   "predicted": 0.004325103995993948,
+   "simulated": 0.00435,
+   "typical": "A03010103B04C0402D0102E02F07G010202",
+   "shortest_code": "A01020202B03C0201DE02F07G010202"
+  },
+  {
+   "id": 141,
+   "title": "The Toolmaker",
+   "kind": "end:life",
+   "status": "draft",
+   "roads": 11682,
+   "shortest": 14,
+   "longest": 23,
+   "predicted": 0.0033309217542473344,
+   "simulated": 0.00275,
+   "typical": "A02010101B02C010101DE0102F11G0201H02I0102",
+   "shortest_code": "A02010102B02C04D0202E01F10G01H02I0102"
+  },
+  {
+   "id": 123,
+   "title": "Lost in the Ring",
+   "kind": "end:early",
+   "status": "sketch",
+   "roads": 116,
+   "shortest": 11,
+   "longest": 17,
+   "predicted": 0.00309171919061676,
+   "simulated": 0.00265,
+   "typical": "A0201020101B04C0402D010101E02F05G02",
+   "shortest_code": "A0201020101B04C050301DEF05G02"
+  },
+  {
+   "id": 42,
+   "title": "The Lantern Penitent",
+   "kind": "end:life",
+   "status": "polished",
+   "roads": 10857,
+   "shortest": 14,
+   "longest": 24,
+   "predicted": 0.0025459696866749724,
+   "simulated": 0.00335,
+   "typical": "A02020201B04C020202DEF11G0202H04I02J04",
+   "shortest_code": "A02020201B04C020202DEF11G0202H04I02J04"
+  },
+  {
+   "id": 99,
+   "title": "The Heart Skips",
+   "kind": "end:trap",
+   "status": "sketch",
+   "roads": 4,
+   "shortest": 8,
+   "longest": 11,
+   "predicted": 0.0025382940390802867,
+   "simulated": 0.0025,
+   "typical": "A02010202B02C020102",
+   "shortest_code": "A02010202B02C020102"
+  },
+  {
+   "id": 146,
+   "title": "The Herbal Alchemist",
+   "kind": "end:life",
+   "status": "draft",
+   "roads": 4810,
+   "shortest": 14,
+   "longest": 21,
+   "predicted": 0.001976060102817176,
+   "simulated": 0.0022,
+   "typical": "A02020102B04C050302DEF03G020102H04I0102",
+   "shortest_code": "A02020101B04C050302DEF11G0202H04I0102"
+  },
+  {
+   "id": 182,
+   "title": "The Last Ridge",
+   "kind": "end:early",
+   "status": "sketch",
+   "roads": 32741,
+   "shortest": 15,
+   "longest": 24,
+   "predicted": 0.0019129346321907022,
+   "simulated": 0.00235,
+   "typical": "A01010201B02C0301D0201E01F01G010202H01I010302",
+   "shortest_code": "A01020201B04C050302DEF01G010201H01I010302"
+  },
+  {
+   "id": 179,
+   "title": "The Arrow You Didn't Hear",
+   "kind": "end:early",
+   "status": "sketch",
+   "roads": 512,
+   "shortest": 11,
+   "longest": 17,
+   "predicted": 0.001850068402072052,
+   "simulated": 0.002,
+   "typical": "A02020201B04C02010201DEF03G0103",
+   "shortest_code": "A02020201B04C020202DEF03G0103"
+  },
+  {
+   "id": 156,
+   "title": "Ambassador to the Horde",
+   "kind": "end:life",
+   "status": "sketch",
+   "roads": 35361,
+   "shortest": 14,
+   "longest": 24,
+   "predicted": 0.0016996680673347778,
+   "simulated": 0.0018,
+   "typical": "A03020102B04C0102D0202EF09G020201H04I010301J09",
+   "shortest_code": "A01020202B03C0102DE02F04G0102H04I02J09"
+  },
+  {
+   "id": 124,
+   "title": "Struck by the Ash",
+   "kind": "end:early",
+   "status": "sketch",
+   "roads": 116,
+   "shortest": 12,
+   "longest": 18,
+   "predicted": 0.001391273635777542,
+   "simulated": 0.00125,
+   "typical": "A02010202B02C020202DE01F05G0102",
+   "shortest_code": "A02010202B02C020202DE02F05G0102"
+  },
+  {
+   "id": 169,
+   "title": "The Wrong Side of the Mist",
+   "kind": "end:trap",
+   "status": "sketch",
+   "roads": 416,
+   "shortest": 12,
+   "longest": 16,
+   "predicted": 0.0013636444596567508,
+   "simulated": 0.00125,
+   "typical": "A01020102B04C0401D020102E010302",
+   "shortest_code": "A01020202B01C01D020102E010302"
+  },
+  {
+   "id": 136,
+   "title": "Captain of the Watch",
+   "kind": "end:life",
+   "status": "draft",
+   "roads": 23713,
+   "shortest": 14,
+   "longest": 23,
+   "predicted": 0.0012948728045216573,
+   "simulated": 0.00175,
+   "typical": "A01020101B01C01D020202E0101F04G020102H01I0102",
+   "shortest_code": "A0101010302B04C010301D03EF11G0201H01I0102"
+  },
+  {
+   "id": 44,
+   "title": "Through the Far Ring",
+   "kind": "end:life",
+   "status": "polished",
+   "roads": 15088,
+   "shortest": 15,
+   "longest": 25,
+   "predicted": 0.0012163592749914905,
+   "simulated": 0.0011,
+   "typical": "A0201020101B04C050301DEF04G0102H05I01J06",
+   "shortest_code": "A0201020101B04C050301DEF04G0102H05I01J06"
+  },
+  {
+   "id": 148,
+   "title": "Keeper of the Rings",
+   "kind": "end:life",
+   "status": "sketch",
+   "roads": 1346,
+   "shortest": 15,
+   "longest": 22,
+   "predicted": 0.0007844045188006277,
+   "simulated": 0.00065,
+   "typical": "A0201020101B04C0402D020101E01F05G0101H05I0201",
+   "shortest_code": "A02010202B02C02010101DE02F05G0101H05I0201"
+  },
+  {
+   "id": 108,
+   "title": "Buried by Your Own",
+   "kind": "end:early",
+   "status": "sketch",
+   "roads": 1,
+   "shortest": 10,
+   "longest": 10,
+   "predicted": 0.0006557961890371863,
+   "simulated": 0.0006,
+   "typical": "A02020201B04C0201010102",
+   "shortest_code": "A02020201B04C0201010102"
+  },
+  {
+   "id": 127,
+   "title": "The Crown That Rusted",
+   "kind": "end:trap",
+   "status": "sketch",
+   "roads": 4,
+   "shortest": 12,
+   "longest": 14,
+   "predicted": 0.00041479581043533676,
+   "simulated": 0.00035,
+   "typical": "A02020201B04C02010102DEF06G0102",
+   "shortest_code": "A02020201B04C02010102DEF06G0102"
+  },
+  {
+   "id": 41,
+   "title": "Dark Lord of the Reed Sea",
+   "kind": "end:life",
+   "status": "polished",
+   "roads": 158,
+   "shortest": 16,
+   "longest": 22,
+   "predicted": 7.114943064508899e-05,
+   "simulated": 0.0,
+   "typical": "A02020201B04C02010102DEF06G0101H03I0101J03",
+   "shortest_code": "A02020201B04C02010102DEF06G0101H03I0101J03"
+  }
+ ]
+}

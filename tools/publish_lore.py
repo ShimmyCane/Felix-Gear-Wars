@@ -13,12 +13,13 @@ Usage:
 import argparse, datetime, hashlib, os, re, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BOOKS = {1: 'book-1-the-waking-heart', 2: 'book-2-the-gear-works', 3: 'book-3-the-lanes'}
-CHAPTERS = 10          # every book has ten chapters; an epilogue, when there is one, is chapter 11 (heading '# Epilogue: ...')
+BOOKS = {1: 'book-1-the-waking-heart', 2: 'book-2-the-gear-works', 3: 'book-3-the-lanes', 4: 'book-4-the-newcomer'}
+CHAPTERS = 10          # books 1 to 3 have ten chapters, and an epilogue is chapter 11 (heading '# Epilogue: ...');
+                       # book 4 is a choose-your-own-adventure: one file per page (chapter-01 to chapter-50, heading '# Page N: ...')
 
 
 def chapter_numbers(no):
-    """The chapters this book has final drafts for: 1 to 10, and 11 if it has an epilogue."""
+    """The chapters this book has final drafts for: 1 to 10, and 11 if it has an epilogue (book 4: its pages)."""
     d = os.path.join(book_dir(no), 'drafts')
     found = sorted(int(m.group(1)) for f in (os.listdir(d) if os.path.isdir(d) else []) for m in [re.match(r'chapter-(\d+)-draft-3\.md$', f)] if m)
     return sorted(set(range(1, CHAPTERS + 1)) | set(found))
@@ -44,10 +45,10 @@ def snapshot(no):
     """Return {chapter number: hash} of what is published right now."""
     d = current_dir(no)
     out = {}
-    for n in range(1, CHAPTERS + 2):
-        p = os.path.join(d, 'chapter-%02d.md' % n)
-        if os.path.exists(p):
-            out[n] = sha(p)
+    for f in (os.listdir(d) if os.path.isdir(d) else []):
+        m = re.match(r'chapter-(\d+)\.md$', f)
+        if m:
+            out[int(m.group(1))] = sha(os.path.join(d, f))
     return out
 
 

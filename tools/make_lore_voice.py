@@ -29,7 +29,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import voice_lib as V  # noqa: E402
 
 ROOT = V.ROOT
-BOOKS = {1: ('book-1-the-waking-heart', 'book1'), 2: ('book-2-the-gear-works', 'book2'), 3: ('book-3-the-lanes', 'book3')}
+BOOKS = {1: ('book-1-the-waking-heart', 'book1'), 2: ('book-2-the-gear-works', 'book2'), 3: ('book-3-the-lanes', 'book3'),
+         4: ('book-4-the-newcomer', 'book4')}     # book 4: one recording per page (the text before '## Choices')
 VERSION = 3                    # bump when the way chapters are read changes, so every chapter is recorded again
 PIECE_GAP = 0.12               # between two speakers inside a paragraph
 PARA_GAP = 0.5                 # between paragraphs
@@ -39,14 +40,17 @@ TITLE_GAP = 1.1                # after "Chapter 3. The Whistle Thief."
 HOOK_GAP = 0.6                 # extra, before the last paragraph
 VERBS = (r'said|asked|called|whispered|shouted|cried|gasped|grumbled|squeaked|breathed|muttered|rumbled|yelled|added|agreed|'
          r'sighed|replied|answered|laughed|sniffed|snapped|told|repeated|insisted|announced|roared|boomed|hissed|murmured|'
-         r'admitted|offered|explained|declared|whimpered|snorted|chuckled|went on|began|sang|counted|croaked|puffed|wailed')
+         r'admitted|offered|explained|declared|whimpered|snorted|chuckled|went on|began|sang|counted|croaked|puffed|wailed|'
+         # the same in the present tense (book 4 is told in the present: "says Oda")
+         r'says|asks|calls|whispers|shouts|cries|grumbles|mutters|adds|replies|answers|laughs|sniffs|snaps|tells|roars|'
+         r'snorts|sighs|murmurs|goes on|sings|counts')
 
 
 # ---- reading a chapter ---------------------------------------------------------------------------------------------
 def read_chapter(path):
     """(title, [(paragraph, scene break before it)]). The paragraphs match tools/make_lore.py's, one for one."""
-    lines = open(path, encoding='utf-8').read().split('\n')
-    title = re.sub(r'^#\s*(Chapter \d+:\s*)?', '', lines[0]).strip()    # an epilogue keeps "Epilogue: ..." here
+    lines = open(path, encoding='utf-8').read().split('\n## Choices')[0].split('\n')   # book 4: the choices are buttons, not read
+    title = re.sub(r'^#\s*((Chapter|Page) \d+:\s*)?', '', lines[0]).strip()    # an epilogue keeps "Epilogue: ..." here
     out, scene = [], False
     for block in re.split(r'\n\s*\n', '\n'.join(lines[1:])):
         b = block.strip()
@@ -246,7 +250,7 @@ def record(kokoro, book, n, cast_all, force):
             add(V.speak(kokoro, s, nar['voice'], nar['speed']))
 
     add(V.silence(0.3))
-    say(re.sub(r'^Epilogue:\s*', 'Epilogue. ', title) + '.' if title.startswith('Epilogue') else 'Chapter %d. %s.' % (n, title))
+    say(re.sub(r'^Epilogue:\s*', 'Epilogue. ', title) + '.' if title.startswith('Epilogue') else '%s %d. %s.' % ('Page' if book == 4 else 'Chapter', n, title))
     title_span = [0.3, round(t, 2)]
     add(V.silence(TITLE_GAP))
     spans, cues, last_talk = [], [], False

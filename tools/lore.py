@@ -7,6 +7,8 @@ planning/schematics/lore-workflow.svg).
   python3 -I tools/lore.py voices 3           # 3. who says each line (only the guesses); fix wrong ones in lore/books/<book>/speakers.json
   python3 -I tools/lore.py record 3 --model <dir> [chapters]   # 4. record what changed, then rebuild the Lore page
   python3 -I tools/lore.py status             # what still needs recording (chapters and story cards)
+  python3 -I tools/lore.py test 3 [--page]    # test the book end to end: words, narration, the Lore page (tools/write_check.py)
+  Book 4 is a choose-your-own-adventure: one file per page; its plan is checked with tools/lore_cyoa.py (lore.py test 4 runs it).
 
 Where to edit:
   the story          lore/books/<book>/drafts/chapter-NN-draft-3.md   (never published/: publishing copies over it)
@@ -56,7 +58,9 @@ def main():
         return run('make_lore.py')
     if step == 'status':
         return run('audio_status.py', *rest)
-    raise SystemExit('Unknown step "%s". Steps: check, publish, voices, record, status.' % step)
+    if step == 'test':
+        return run('write_check.py', *(rest or ['all']))
+    raise SystemExit('Unknown step "%s". Steps: check, publish, voices, record, status, test.' % step)
 
 
 if __name__ == '__main__':
