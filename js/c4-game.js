@@ -65,7 +65,7 @@
   }
 
   // ---- play state ----
-  var S = null, paused = false, speed = 1, last = 0, endT = 0, raf = 0, selType = null, msgT = 0, selVillager = null, selFarm = null, selSite = null;
+  var S = null, paused = false, speed = 1, last = 0, endT = 0, raf = 0, selType = null, msgT = 0, selVillager = null, selFarm = null, selSite = null, selBuilding = null;
   var cv = $('cv'), ctx = cv.getContext('2d'), DPR = 1;
   // The camera: a base fit (Z0, centre TX0/TY0) and the player's zoom and pan on top of it.
   var Z0 = 1, TX0 = 0, TY0 = 0, zoom = 1, panX = 0, panY = 0, Z = 1, TX = 0, TY = 0;
@@ -148,7 +148,7 @@
     if (loaded) S = loaded;
     else if (carry) SIM.nextLevel(S, id);
     else S = SIM.create(id);
-    selType = current.allow[0]; selVillager = null; selFarm = null; selSite = null;
+    selType = current.allow[0]; selVillager = null; selFarm = null; selSite = null; selBuilding = null;
     paused = false; speed = 1; endT = 0; zoom = 1; panX = 0; panY = 0;
     $('playTitle').textContent = current.ch + '-' + current.lv + ' · ' + current.title;
     buildTray();
@@ -222,6 +222,12 @@
       updateHud(); return;
     }
     selFarm = null;
+    if (occAt && occAt.kind === 'building') {                  // a building is chosen: it can be pulled down (with a confirmation)
+      selBuilding = occAt.ref;
+      say(D.BUILD[occAt.ref.type].name + ' chosen. Pull it down to clear the ground: you will be asked first.');
+      updateHud(); return;
+    }
+    selBuilding = null;
     var res = SIM.place(S, selType, c.cx, c.cy);
     if (res === 'ok') say(D.BUILD[selType].name + ' started. The builders will bring the materials.');
     else if (res === 'taken') {
@@ -500,7 +506,9 @@
       (cen.hungry ? ' · hungry ' + cen.hungry : '') +
       (sel ? ' · selected ' + (sel.job ? 'working on ' + sel.job.kind : 'idle') : '');
     $('stopBtn').hidden = !(sel && sel.job);
+    if (selBuilding && S.buildings.indexOf(selBuilding) < 0) selBuilding = null;
     $('cropBtn').hidden = !selFarm;
+    $('demolishBtn').hidden = !selBuilding;
     $('expediteBtn').hidden = !selSite;
     if (selSite) $('expediteBtn').textContent = selSite.expedite ? 'Expedited' : 'Expedite';
     if (selFarm) $('cropBtn').textContent = 'Grows: ' + D.CROPS[selFarm.crop].name;
@@ -552,6 +560,15 @@
     $('storyBack').addEventListener('click', buildMap);
     $('pauseBtn').addEventListener('click', function () { paused = !paused; updateHud(); });
     $('speedBtn').addEventListener('click', function () { speed = speed === 1 ? 2 : 1; $('speedBtn').textContent = speed + '×'; });
+    $('demolishBtn').addEventListener('click', function () {
+      if (!selBuilding || !S) return;
+      var name = D.BUILD[selBuilding.type].name.toLowerCase();
+      if (!window.confirm('Pull down the ' + name + '? What it holds goes back to the stock.')) return;
+      var res = SIM.demolish(S, selBuilding);
+      if (res === 'ok') { say('Pulled down the ' + name + '.'); selBuilding = null; }
+      else say(res.charAt(0).toUpperCase() + res.slice(1) + '.');
+      updateHud();
+    });
     $('expediteBtn').addEventListener('click', function () {
       if (!selSite) return;
       selSite.expedite = !selSite.expedite;
