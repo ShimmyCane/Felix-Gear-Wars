@@ -1196,8 +1196,8 @@
     var d = def(b.type);
     if (b.type === 'townhall') return 'the Town hall stays';
     if (b.upgrading) return 'it is being upgraded';
-    if (d.home && members(S, b).length) return 'people live here: move them out first';
     S.villagers.forEach(function (v) { if (v.task && v.task.ref === b) cancelTask(S, v); });
+    S.villagers.forEach(function (v) { if (v.home === b) v.home = null; });       // people who lived here are homeless now
     S.villagers.forEach(function (v) { if (v.job && v.job.ref === b) v.job = null; });
     var out = outputOf(b);
     if (out && b.buffer) S.stock[out] += b.buffer;
@@ -1206,6 +1206,18 @@
     S.stores = S.stores.filter(function (s) { return s.ref !== b; });
     for (var x = b.cx; x < b.cx + b.size; x++) for (var y = b.cy; y < b.cy + b.size; y++) delete S.occ[key(x, y)];
     S.log.push({ t: S.t, text: 'pulled down the ' + d.name.toLowerCase() });
+    return 'ok';
+  }
+
+  // Pull down a site that is still being built: what was delivered goes back to the stock, and the builders are free.
+  function pullDownSite(S, s) {
+    if (S.sites.indexOf(s) < 0) return 'no such site';
+    if (s.upgrade) return 'it is being upgraded';
+    S.villagers.forEach(function (v) { if (v.task && v.task.ref === s) cancelTask(S, v); });
+    for (var it in s.got) if (s.got[it]) S.stock[it] += s.got[it];
+    for (var x = s.cx; x < s.cx + s.size; x++) for (var y = s.cy; y < s.cy + s.size; y++) if (S.occ[key(x, y)] && S.occ[key(x, y)].ref === s) delete S.occ[key(x, y)];
+    S.sites.splice(S.sites.indexOf(s), 1);
+    S.log.push({ t: S.t, text: 'pulled down a site' });
     return 'ok';
   }
 
@@ -1539,7 +1551,7 @@
     checkGoals(S);
   }
 
-  var api = { N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
+  var api = { N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
     goalProgress: goalProgress, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
     freeArea: freeArea, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,

@@ -65,6 +65,7 @@
   }
 
   // ---- play state ----
+  var pendingPull = null;
   var S = null, paused = false, speed = 1, last = 0, endT = 0, raf = 0, selType = null, msgT = 0, selVillager = null, selFarm = null, selSite = null, selBuilding = null;
   var cv = $('cv'), ctx = cv.getContext('2d'), DPR = 1;
   // Icons, not words: every building, resource and person has one (a glyph, not an image file).
@@ -251,7 +252,7 @@
     // tapping a farm chooses it: the crop button then changes what it grows
     var occAt = S.occ[c.cx + ',' + c.cy];
     if (occAt && occAt.kind === 'site' && !occAt.ref.rubble) {
-      selSite = occAt.ref; selFarm = null;
+      selSite = occAt.ref; selFarm = null; selBuilding = null;
       say('Building site selected. Expedite it to pull more workers off their jobs to build it.');
       updateHud(); return;
     }
@@ -585,8 +586,11 @@
       (sel ? ' · selected ' + (sel.job ? 'working on ' + sel.job.kind : 'idle') : '');
     $('stopBtn').hidden = !(sel && sel.job);
     if (selBuilding && S.buildings.indexOf(selBuilding) < 0) selBuilding = null;
+    if (selSite && S.sites.indexOf(selSite) < 0) selSite = null;
     $('cropBtn').hidden = !selFarm;
-    $('demolishBtn').hidden = !selBuilding;
+    var pullTarget = selBuilding || selSite;
+    $('demolishBtn').hidden = !pullTarget;
+    $('demolishBtn').textContent = pullTarget && pendingPull === pullTarget ? 'Tap again to pull down' : 'Pull down';
     $('expediteBtn').hidden = !selSite;
     if (selSite) $('expediteBtn').textContent = selSite.expedite ? 'Expedited' : 'Expedite';
     if (selFarm) $('cropBtn').textContent = 'Grows: ' + D.CROPS[selFarm.crop].name;
@@ -680,12 +684,17 @@
       });
     });
     renderVersions();
+    // Pull down: the first tap asks, the second tap does it (no pop-up box, which some browsers block).
     $('demolishBtn').addEventListener('click', function () {
-      if (!selBuilding || !S) return;
-      var name = D.BUILD[selBuilding.type].name.toLowerCase();
-      if (!window.confirm('Pull down the ' + name + '? What it holds goes back to the stock.')) return;
-      var res = SIM.demolish(S, selBuilding);
-      if (res === 'ok') { say('Pulled down the ' + name + '.'); selBuilding = null; }
+      if (!S) return;
+      var target = selBuilding || selSite;
+      if (!target) return;
+      var isSite = !selBuilding;
+      var name = isSite ? 'site' : D.BUILD[target.type].name.toLowerCase();
+      if (pendingPull !== target) { pendingPull = target; say('Tap pull down again to take the ' + name + ' down. What it holds goes back to the stock.'); updateHud(); return; }
+      pendingPull = null;
+      var res = isSite ? SIM.pullDownSite(S, target) : SIM.demolish(S, target);
+      if (res === 'ok') { say('Pulled down the ' + name + '.'); selBuilding = null; selSite = null; }
       else say(res.charAt(0).toUpperCase() + res.slice(1) + '.');
       updateHud();
     });
