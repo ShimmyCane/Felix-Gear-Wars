@@ -15,6 +15,14 @@ Newest first. The version number is `F.version` in `js/data.js`; the balance num
   It warns on guessed speakers, lengths, repeated formulas, gaps in the game table and a missing epilogue. All three books pass.
 
 - **Book 4: three outline drafts for review** (`lore/books/book-4-the-newcomer/outline-drafts/`): A, The Long Life (one life across Campaigns One to Four); B, Four Lives (four short lives, one per campaign, linked by things left behind); C, The Town Desk (the new keeper of the settled town, solving its problems through other people's memories). Each has a branch-and-knot map drawn from the outline (`planning/schematics/book-4-a.svg`, `-b`, `-c`).
+- **Book 4: Option D chosen** (`outline-d-one-life-many-trades.md`). It builds on A:
+  - one life, many trades, with skills that cross over;
+  - a character sheet (body, mind, skills, inventory, wealth, trust) that opens and shuts doors;
+  - two-axis alignment;
+  - ten paths to the end and twenty branches that end, loop back or switch path;
+  - a tracking plan so new branches grow where readers go.
+
+  The diagram is drawn as lanes (`planning/schematics/book-4-d.svg`).
 
 ## 0.18.1
 

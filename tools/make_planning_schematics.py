@@ -15,7 +15,7 @@ Also copies the art and music pipeline schematics from creative/schematics/ (run
 import datetime, json, os, re, shutil, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from schematic_lib import Canvas, FILL, INK
+from schematic_lib import Canvas, FILL, INK, wrap
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'planning', 'schematics')
@@ -241,6 +241,83 @@ def book4_map(letter, fname):
     return c.svg(FOOT % (TODAY, rel + ' (the map block)'), height=c.h)
 
 
+def book4_lanes(fname):
+    """Book 4 outline D as lanes: one lane per path that reaches the end, the four campaigns as columns, the four knots as gold
+    columns every lane crosses, and each path's branches under the campaign where they happen (x ends, loop back, switch path).
+    Source: the ```paths and ```branches blocks of lore/books/book-4-the-newcomer/outline-drafts/<fname>."""
+    rel = 'lore/books/book-4-the-newcomer/outline-drafts/' + fname
+    text = read(rel)
+    title = text.split('\n')[0].lstrip('# ').strip()
+    paths = [[s.strip() for s in l.split('|')] for l in re.search(r'```paths\n(.*?)```', text, re.S).group(1).strip().split('\n')]
+    branches = [[s.strip() for s in l.split('|')] for l in re.search(r'```branches\n(.*?)```', text, re.S).group(1).strip().split('\n')]
+    knots = ['Knot 1: the Heart leaves the meadow', 'Knot 2: the gate opens', "Knot 3: the Horde's people are neighbours", "Knot 4: the Heart's second voice"]
+    camps = ['Campaign One: the Gear Wars', 'Campaign Two: the long road and the Works', 'Campaign Three: the gate and the lanes', 'Campaign Four: the settled town']
+    W, M, G = 1400, 30, 8
+    LW, SW, KW, EW = 205, 92, 34, 158
+    CW = (W - 2 * M - LW - SW - 4 * KW - EW - 10 * G) // 4
+    xs = {}; x = M
+    for key, w in [('label', LW), ('start', SW)] + sum([[('c%d' % i, CW), ('k%d' % i, KW)] for i in range(1, 5)], []) + [('end', EW)]:
+        xs[key] = (x, w); x += w + G
+    c = Canvas(W, title, 'Ten paths that reach the end (first pass), twenty branches that end, loop back or switch, and the four knots every living path crosses.')
+    top, LH, CH = 150, 102, 50
+    # column heads
+    for i in range(1, 5):
+        cx, cw = xs['c%d' % i]
+        for k, line in enumerate(wrap(camps[i - 1], 12, cw)):
+            c.text(cx + cw // 2, 104 + k * 15, line, 12, 700, 'middle', fill='#b5482f')
+    c.text(xs['start'][0] + SW // 2, 112, 'Start', 12, 700, 'middle', fill='#b5482f')
+    c.text(xs['end'][0] + EW // 2, 112, 'Ending', 12, 700, 'middle', fill='#b5482f')
+    c.text(xs['label'][0], 112, 'Path (alignment)', 12, 700, fill='#b5482f')
+    bottom = top + len(paths) * LH
+    def colour(al):
+        last = al.split(' to ')[-1]
+        return '#b5482f' if 'evil' in last else ('#4f7a34' if 'good' in last else '#8a7356')
+    lane_y = {}
+    # tracks behind everything
+    for k, p in enumerate(paths):
+        y = top + k * LH; lane_y[p[0]] = y
+        c.parts.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="5" stroke-linecap="round"/>'
+                       % (xs['start'][0] + SW, y + CH // 2 + 4, xs['end'][0], y + CH // 2 + 4, colour(p[2])))
+    # knots: gold columns with the name written up the column
+    for i in range(1, 5):
+        kx, kw = xs['k%d' % i]
+        c.parts.append('<rect x="%d" y="%d" width="%d" height="%d" rx="10" fill="%s" stroke="%s" stroke-width="2"/>' % (kx, top - 6, kw, bottom - top, FILL['gold'], INK))
+        c.parts.append('<text transform="translate(%d,%d) rotate(-90)" font-size="13" font-weight="700" text-anchor="middle" fill="%s">%s</text>'
+                       % (kx + kw // 2 + 5, (top + bottom) // 2, INK, knots[i - 1]))
+    # the start: one tall box every path leaves from
+    sx, sw = xs['start']
+    c.box(sx, top - 6, sw, bottom - top, 'Arrive in the meadow', 'The Heart\'s first tick. Choose a trade and a health; the stats start low.', FILL['home'], title_size=13, sub_size=12)
+    cells = {}
+    for k, p in enumerate(paths):
+        pid, name, al = p[0], p[1], p[2]
+        y = lane_y[pid] + 4
+        lx, lw = xs['label']
+        c.box(lx, y, lw, CH, '%s %s' % (pid, name), al, FILL['plain'], title_size=12, sub_size=11)
+        for i in range(1, 5):
+            cx, cw = xs['c%d' % i]
+            c.box(cx, y, cw, CH, '', p[2 + i], FILL['open'], title_size=1, sub_size=11)
+            cells[(pid, i)] = (cx, y, cw)
+        ex, ew = xs['end']
+        c.box(ex, y, ew, CH, '', p[7], FILL['stone'], title_size=1, sub_size=11)
+    glyph = {'exit': '✕', 'loop': '↺', 'reinvent': '⇄'}
+    for b in branches:
+        pid, stage, kind, label = b[0], int(b[1]), b[2].split()[0], b[3]
+        cx, y, cw = cells[(pid, stage)]
+        lines = wrap(glyph[kind] + ' ' + label + (' (to %s)' % b[2].split()[1] if kind == 'reinvent' else ''), 10.5, cw)
+        for n, line in enumerate(lines[:3]):
+            c.text(cx + 4, y + CH + 13 + n * 12, line, 10.5, 700 if n == 0 else 400, fill='#b5482f')
+        if kind == 'reinvent':
+            tgt = b[2].split()[1]; nxt = min(stage + 1, 4)
+            tx, ty, tw = cells[(tgt, nxt)]
+            c.parts.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#b5482f" stroke-width="1.6" stroke-dasharray="5 4" opacity=".8" marker-end="url(#ah)"/>' % (cx + cw - 6, y + CH + 8, tx - 3, ty + CH // 2))
+    yl = bottom + 26
+    c.band(M, yl, W - 2 * M, 84, ['How to read it',
+        'Each lane is a path that reaches the end. Its colour is where it ends on the alignment grid: green good, brown neutral, rust evil. Gold columns are the knots: every path still alive passes through them.',
+        'Under a campaign: ✕ the story ends there, ↺ a loop back to the next knot, ⇄ a switch to another path (the dashed line shows where it joins). More branches grow where readers go.'], fill=FILL['plain'])
+    c.h = yl + 84 + 44
+    return c.svg(FOOT % (TODAY, rel + ' (the paths and branches blocks)'), height=c.h)
+
+
 def lore_workflow():
     """The chapter-book workflow: before version 0.18, now (tools/lore.py), and the story cards beside it.
     Source: tools/lore.py (the steps), CHANGELOG.md (0.17.0 and 0.18.0)."""
@@ -339,6 +416,7 @@ def main():
         'book-4-a.svg': book4_map('a', 'outline-a-the-long-life.md'),
         'book-4-b.svg': book4_map('b', 'outline-b-four-lives.md'),
         'book-4-c.svg': book4_map('c', 'outline-c-the-town-desk.md'),
+        'book-4-d.svg': book4_lanes('outline-d-one-life-many-trades.md'),
     }
     for name, svg in files.items():
         save(name, svg)
