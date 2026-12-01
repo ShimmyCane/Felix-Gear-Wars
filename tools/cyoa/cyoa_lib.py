@@ -334,6 +334,7 @@ def audit(book):
     for e, v in sorted(prob.items(), key=lambda x: -x[1]):
         if v > T['max_share']:
             warn.append('ending %d (%s) is predicted %.1f%% of readers (target: under %d%%)' % (e, pages[e]['title'], v * 100, T['max_share'] * 100))
+    warn += check_periods(book)
     if longest > T['longest']:
         warn.append('the longest road is %d choice pages (target: %d at most)' % (longest, T['longest']))
     if not T['endings'][0] <= len(endings) <= T['endings'][1]:
@@ -406,21 +407,27 @@ def analysis(book, a=None, readers=20000):
     if a['fail']:
         return out
     pos = layout(book)
+    per = periods(book)
     visits, picks, ends = simulate(book, readers)
+    sampled = sample_roads(book, readers)
     lens = {}
     for (e, d), v in a['lens'].items():
         lens.setdefault(str(d), {}); k = pages[e]['kind'][4:]; lens[str(d)][k] = lens[str(d)].get(k, 0) + v
     out.update(
         readers=readers, longest=a['longest'], dist={str(k): v for k, v in a['dist'].items()}, kinds=a['kinds'],
         roads_total=sum(a['roads'].values()), lengths=lens, states=a['states'],
-        pages={str(n): dict(pos.get(n, {}), visit=visits.get(n, 0) / readers,
+        periods=[dict(letter=p['letter'], name=p.get('name', '')) for p in book['config'].get('periods', [])] or
+                [dict(letter=L, name='') for L in sorted(set(per.values()))],
+        pages={str(n): dict(pos.get(n, {}), period=per.get(n), visit=visits.get(n, 0) / readers,
                             shares=[round(v, 3) for v in page_shares(book, n)] if p['choices'] else [],
                             taken=[picks.get((n, i), 0) / max(1, visits.get(n, 0)) for i in range(len(p['choices']))],
                             pulls=[pulls(c['text'], book['config']) for c in p['choices']])
                for n, p in pages.items()},
         endings=[dict(id=p['n'], title=p['title'], kind=p['kind'], status=p['status'], roads=a['roads'].get(p['n'], 0),
                       shortest=min([d for (e, d) in a['lens'] if e == p['n']] or [0]), longest=max([d for (e, d) in a['lens'] if e == p['n']] or [0]),
-                      predicted=a['prob'].get(p['n'], 0), simulated=ends.get(p['n'], 0) / readers)
+                      predicted=a['prob'].get(p['n'], 0), simulated=ends.get(p['n'], 0) / readers,
+                      typical=(sampled.get(p['n']) or Counter()).most_common(1)[0][0] if sampled.get(p['n']) else '',
+                      shortest_code=min(sampled.get(p['n']) or [''], key=len))
                  for p in sorted(a['endings'], key=lambda p: -a['prob'].get(p['n'], 0))])
     return out
 
@@ -444,6 +451,18 @@ def report_markdown(book, a):
         ds = [d for (e, d) in a['lens'] if e == p['n']]
         L.append('| %d | %s | %s | %s | %d | %s | %s | %.1f%% |' % (p['n'], p['title'], p['kind'][4:], p['status'], a['roads'].get(p['n'], 0),
                  min(ds) if ds else '-', max(ds) if ds else '-', 100 * a['prob'].get(p['n'], 0)))
+    per, names = periods(book), period_names(book)
+    L += ['', '## Eras (the letters in road codes)', '', '| Era | Name | Pages |', '|---|---|---|']
+    for letter in sorted(set(per.values())):
+        L.append('| %s | %s | %s |' % (letter, names.get(letter, ''), ' '.join(str(n) for n in sorted(k for k, v in per.items() if v == letter))))
+    samples = sample_roads(book, 5000)
+    L += ['', '## A typical road to each ending', '', 'From 5,000 simulated readers. Read one with `cyoa.py road PLAN CODE`, or paste it into tree.html.', '',
+          '| Ending | Typical road | Readers |', '|---|---|---|']
+    for p in sorted(a['endings'], key=lambda p: -a['prob'].get(p['n'], 0)):
+        cnt = samples.get(p['n'])
+        if cnt:
+            code, v = cnt.most_common(1)[0]
+            L.append('| %d %s | `%s` | %d |' % (p['n'], p['title'], code, sum(cnt.values())))
     L += ['', '## The rubric on each page', '', '| Page | Choice | Pulls | Predicted |', '|---|---|---|---|']
     for n, p in sorted(pages.items()):
         if len(p['choices']) < 2 or p['kind'] == 'knot':
@@ -452,3 +471,140 @@ def report_markdown(book, a):
             L.append('| %d | %s | %s | %d%% |' % (n, c['text'], ', '.join(pulls(c['text'], book['config'])) or '-', round(100 * v)))
     L += ['', '## Warnings', ''] + (['- ' + w for w in a['warn']] or ['None.']) + ['']
     return '\n'.join(L)
+
+
+# ---- road codes: letters for time, numbers for choices ----------------------------------------------------------------
+# A road is written as the eras of the reader's life in order (A, B, C, ...), each followed by the choices made in it, two digits each
+# (the choice's place on its page, from 01). An era with no choices is written as its bare letter: time passed and the reader "slept"
+# through it. Example: A0102B01C03DE0201F01 = in era A choices 1 then 2; B choice 1; C choice 3; slept through D; E choices 2 then 1; F 1.
+# A code decodes to exactly one road, from the start page. Choices are only ever added at the end of a page, never reordered, so old
+# codes stay true as the book grows (the same rule as page numbers).
+LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+
+
+def topo_order(book):
+    pages = book['pages']
+    indeg = {n: 0 for n in pages}
+    for p in pages.values():
+        for c in p['choices']:
+            indeg[c['target']] = indeg.get(c['target'], 0) + 1
+    todo = [n for n, d in indeg.items() if d == 0]
+    order = []
+    while todo:
+        n = todo.pop(0); order.append(n)
+        for c in pages[n]['choices']:
+            indeg[c['target']] -= 1
+            if indeg[c['target']] == 0:
+                todo.append(c['target'])
+    return order
+
+
+def periods(book):
+    """The era letter of every page. config "periods": [{"letter": "A", "name": "...", "pages": [ids that open the era]}, ...].
+    A page not listed takes the latest era among the pages that lead to it. With no periods in the config, each act is a letter and
+    each knot is the next letter (from the layout)."""
+    pages, cfg = book['pages'], book['config']
+    spec = cfg.get('periods')
+    if not spec:
+        pos = layout(book)
+        out = {}
+        for n, v in pos.items():
+            out[n] = LETTERS[min(25, v['stage'] * 2 + (1 if pages[n]['kind'] == 'knot' else 0))]
+        return out
+    fixed = {}
+    for per in spec:
+        for n in per.get('pages', []):
+            fixed[int(n)] = per['letter']
+    parents = {}
+    for n, p in pages.items():
+        for c in p['choices']:
+            parents.setdefault(c['target'], []).append(n)
+    out = {}
+    first = min(n for n, p in pages.items() if p['kind'] == 'start')
+    for n in topo_order(book):
+        if n in fixed:
+            out[n] = fixed[n]
+        else:
+            ps = [out[p] for p in parents.get(n, []) if p in out]
+            out[n] = max(ps) if ps else spec[0]['letter'] if n == first else spec[0]['letter']
+    return out
+
+
+def period_names(book):
+    return {p['letter']: p.get('name', '') for p in book['config'].get('periods', [])}
+
+
+def encode(book, road, per=None):
+    """road: [(page, choice index from 0), ...] from the start page -> 'A0102B01CD03...'."""
+    per = per or periods(book)
+    groups = {}
+    for n, i in road:
+        groups.setdefault(per[n], []).append(i + 1)
+    if not groups:
+        return ''
+    last = max(groups)
+    out = []
+    for L in LETTERS[:LETTERS.index(last) + 1]:
+        out.append(L + ''.join('%02d' % v for v in groups.get(L, [])))
+    return ''.join(out)
+
+
+def decode(book, code, per=None):
+    """'A0102B01...' -> [(page, choice index from 0), ...] and the page it ends on. Raises ValueError if the code is not a road."""
+    per = per or periods(book)
+    pages = book['pages']
+    n = min(k for k, p in pages.items() if p['kind'] == 'start')
+    road = []
+    for L, digits in re.findall(r'([A-Z])(\d*)', code.strip().upper()):
+        if len(digits) % 2:
+            raise ValueError('era %s: choices are two digits each ("%s")' % (L, digits))
+        for k in range(0, len(digits), 2):
+            i = int(digits[k:k + 2]) - 1
+            if per.get(n) != L:
+                raise ValueError('page %d (%s) is in era %s, but the code is at era %s' % (n, pages[n]['title'], per.get(n), L))
+            if not 0 <= i < len(pages[n]['choices']):
+                raise ValueError('page %d (%s) has no choice %02d' % (n, pages[n]['title'], i + 1))
+            road.append((n, i)); n = pages[n]['choices'][i]['target']
+    return road, n
+
+
+def road_sheet(book, road):
+    """Replay a road: the sheet at the end, and the first choice whose needs were not met (or None)."""
+    cfg, pages = book['config'], book['pages']
+    s = start_state(cfg)
+    for n, i in road:
+        c = pages[n]['choices'][i]
+        if not needs_ok(s, c['needs'], cfg):
+            return s, (n, i)
+        s = apply(s, c['effects'], cfg)
+    return s, None
+
+
+def sample_roads(book, readers=20000, seed=7):
+    """Simulated readers' roads, by ending: {ending: Counter(code)}. Used to name a typical road for each ending."""
+    cfg, pages = book['config'], book['pages']
+    per = periods(book)
+    rnd = random.Random(seed)
+    first = min(n for n, p in pages.items() if p['kind'] == 'start')
+    out = {}
+    for _ in range(readers):
+        n, s, road = first, start_state(cfg), []
+        while pages[n]['choices'] and len(road) < 500:
+            op = [(i, c) for i, c in enumerate(pages[n]['choices']) if needs_ok(s, c['needs'], cfg)]
+            if not op:
+                break
+            i, c = rnd.choices(op, [score(book, n, c) for _, c in op])[0]
+            road.append((n, i)); s = apply(s, c['effects'], cfg); n = c['target']
+        out.setdefault(n, Counter())[encode(book, road, per)] += 1
+    return out
+
+
+def check_periods(book):
+    """Warnings: a choice that goes back in time (to an earlier era)."""
+    per, pages = periods(book), book['pages']
+    warn = []
+    for n, p in sorted(pages.items()):
+        for c in p['choices']:
+            if per.get(c['target'], 'A') < per.get(n, 'A'):
+                warn.append('page %d (era %s) -> page %d (era %s): a choice goes back in time' % (n, per[n], c['target'], per[c['target']]))
+    return warn

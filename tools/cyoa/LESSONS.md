@@ -53,3 +53,11 @@ Gathered while planning book 4 of Felix Gear Wars (50 written pages, then a 160-
     then the act's knot in a column of its own) keep the four knots visible.
 23. **Make diagrams from JSON.** One engine writes book.json and analysis.json; the HTML map, the SVG diagrams and the reports all read
     them, so nothing can show an old tree.
+
+## Naming roads
+24. **Name a road by time and choice.** Letters for the eras of a life, two digits for each choice's place on its page: a code is short,
+    readable ("a lot happened in C, nothing in E") and decodes to exactly one road. A bare letter shows an era slept through.
+25. **Codes need the same care as page numbers.** Add choices at the end of a page, never reorder; an era only ever moves forward along
+    a road. The audit checks the second; the habit protects the first.
+26. **Set era boundaries where time jumps, not where the plot does.** Book 4 split one act into the Works years, the long road and the
+    new Keep, so a forge apprentice who stays home really does sleep through the long road.

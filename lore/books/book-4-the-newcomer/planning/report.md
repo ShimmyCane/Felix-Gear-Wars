@@ -60,6 +60,72 @@ Made by tools/cyoa. Do not edit by hand.
 | 99 | The Heart Skips | trap | stub | 4 | 8 | 11 | 0.3% |
 | 127 | The Crown That Rusted | trap | stub | 4 | 12 | 14 | 0.0% |
 
+## Eras (the letters in road codes)
+
+| Era | Name | Pages |
+|---|---|---|
+| A | Youth in the meadow | 1 2 3 4 5 6 7 8 9 10 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 |
+| B | The Heart leaves (years pass) | 11 |
+| C | The Works years | 12 13 14 17 18 19 20 21 48 68 85 91 92 94 96 97 99 101 104 105 106 107 108 109 110 112 159 |
+| D | The long road | 15 16 49 69 70 71 72 73 75 78 79 80 81 83 84 86 87 88 89 90 100 102 |
+| E | The new Keep | 76 77 82 93 95 98 103 111 157 |
+| F | The gate opens | 22 |
+| G | The Gate War | 23 24 25 26 27 28 29 30 47 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 158 160 162 |
+| H | The truce | 31 161 |
+| I | The settled valley | 32 33 34 35 36 37 133 134 135 136 137 138 139 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 |
+| J | The second voice | 38 39 40 41 42 43 44 45 46 50 156 |
+
+## A typical road to each ending
+
+From 5,000 simulated readers. Read one with `cyoa.py road PLAN CODE`, or paste it into tree.html.
+
+| Ending | Typical road | Readers |
+|---|---|---|
+| 50 A Quiet Life | `A02010202B04C0501` | 507 |
+| 161 A Rest Well Earned | `A03020102B02C04D020101E01F10G02H08` | 335 |
+| 114 Bread for the Squads | `A03020202B02C04D020101E02F11G01` | 291 |
+| 49 Exiled | `A030103` | 302 |
+| 71 Drowned at the Ford | `A02010202B04C0401D03` | 278 |
+| 101 Keeper of the Old Hall | `A02020201B02C0302` | 259 |
+| 66 Caught in the Grave Field | `A02020202` | 246 |
+| 154 The Honest Smuggler | `A03020202B04C010301D02EF10G01H07I0102` | 252 |
+| 63 Taken by the Horde | `A01020203` | 239 |
+| 84 Reeve of Bramley Cross | `A01020102B01C02D010102` | 234 |
+| 47 Fallen | `A010103` | 229 |
+| 40 Master of the Brass Works | `A03010202B04C0502010101DE0202F02G010101H02I0101J02` | 165 |
+| 65 The Bottom of the Hill | `A0201020102` | 172 |
+| 67 The Miller Finds Out | `A03020201` | 135 |
+| 162 Clapped in Irons | `A03010202B02C04D010101E02F02G03` | 138 |
+| 77 The Guard's Farm | `A02020102B04C0401D020102E03` | 110 |
+| 150 The Last Councillor | `A03020202B02C04D0102E01F10G01H06I0203` | 128 |
+| 43 The Valley's Healer | `A02020102B04C0502010102DE0101F04G0101H06I0101J05` | 107 |
+| 129 Teodor's Bargain | `A01020202B01C02D0102E02F07G03` | 98 |
+| 139 The Pouring Accident | `A03020102B04C0402D0202E02F10G01H02I0103` | 95 |
+| 45 Voice of the Valley | `A01020102B04C03D020202E01F01G010202H01I0202J07` | 85 |
+| 94 The Bow That Broke | `A02010202B02C010202` | 82 |
+| 130 Sold Out | `A01020202B03C0101DE01F07G0103` | 51 |
+| 48 Lost | `A02010202B02C0203` | 56 |
+| 90 Hunted | `A01020102B04C0102D0101` | 54 |
+| 153 Auditor of the Valley | `A03020102B02C04D0202E02F02G010102H07I0101` | 36 |
+| 46 The Bridge Between | `A02020101B04C0402D0202E02F10G02H04I0202J08` | 53 |
+| 78 Lost in the Pines | `A02020102B04C0401D010202` | 34 |
+| 112 The Baron's Dungeon | `A01020202B03C0202` | 38 |
+| 155 The Shadow Broker | `A02010102B04C0102D0201EF08G0202H07I0201` | 23 |
+| 157 The Old Tower | `A02010202B02C020101DE03` | 18 |
+| 39 Keeper of the Wall | `A0101010301B01C02D010101E02F04G0102H04I0202J01` | 27 |
+| 141 The Toolmaker | `A02010102B02C010101DE0202F08G0202H02I0102` | 21 |
+| 146 The Herbal Alchemist | `A02020102B02C0301D0101E01F03G0201H04I0102` | 13 |
+| 123 Lost in the Ring | `A02010202B02C020202DE01F05G02` | 17 |
+| 42 The Lantern Penitent | `A02020201B04C0402D020101E01F10G01H02I0202J04` | 16 |
+| 99 The Heart Skips | `A02010202B02C020102` | 15 |
+| 136 Captain of the Watch | `A01010201B02C0301D0201E01F01G010202H01I0102` | 10 |
+| 156 Ambassador to the Horde | `A01020202B03C0101DE02F07G0101H04I0101J09` | 9 |
+| 124 Struck by the Ash | `A0201020101B04C0402D0202E01F05G0102` | 6 |
+| 44 Through the Far Ring | `A0201020101B04C0402D0102E01F11G0201H05I01J06` | 7 |
+| 148 Keeper of the Rings | `A02010202B02C020202DE01F11G0202H05I0201` | 3 |
+| 108 Buried by Your Own | `A02020201B04C0201010102` | 3 |
+| 127 The Crown That Rusted | `A02020201B04C02010102DEF06G0102` | 3 |
+
 ## The rubric on each page
 
 | Page | Choice | Pulls | Predicted |

@@ -16,6 +16,8 @@ Newest first. The version number is `F.version` in `js/data.js`; the balance num
     endings and audit, working from `file://`;
   - `LESSONS.md` holds 23 lessons for writing one.
 
+  - **road codes:** every road has a name. Letters stand for the eras of the life, with two digits for each choice made in that era; a bare letter is an era slept through (`A0302B04C0103D02EF10...`). The codes are decoded by `cyoa.py road`, listed by `cyoa.py roads`, and highlighted in the map when you paste one in. Book 4 has ten eras.
+
   `python3 -I tools/lore_cyoa.py tree` builds book 4's JSON, HTML and report. The diagrams `book-4-tree.svg` and `book-4-charts.svg`
   are drawn from the same JSON.
 - **Book 4, The Newcomer, is written and published** (v001): a choose-your-own-adventure of fifty pages, every page a decision,

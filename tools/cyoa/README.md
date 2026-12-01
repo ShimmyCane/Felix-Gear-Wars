@@ -58,3 +58,18 @@ visits, picks, ends = L.simulate(book, 5000)
 L.save(book, 'book.json'); L.save_analysis(book, a, 'analysis.json')
 ```
 Felix Gear Wars uses it through `tools/lore_cyoa.py tree` (book 4) and `tools/make_planning_schematics.py` (the SVG diagrams read the same JSON).
+
+## Road codes
+Every road has a name made of letters and numbers: `A03020202B04C010301D02EF10G01H07I0102`.
+- **Letters are eras** of the reader's life, in order (the config's `periods`: a letter, a name, and the pages that open the era; other
+  pages take the latest era of the pages that lead to them). With no periods, each act and each knot is a letter.
+- **Two digits follow for each choice made in that era:** the choice's place on its page (01, 02, ...). A busy era has several pairs
+  (`C010301`: three choices); **a bare letter is an era slept through** (`D02EF10`: nothing chosen in era E).
+- **A code decodes to exactly one road** from the start page (`cyoa.py road`, or paste it into tree.html). Keep it true as the book grows:
+  add new choices at the end of a page, never reorder them, and never move a page to an earlier era (the audit warns if a choice goes
+  back in time).
+- `cyoa.py roads` lists typical codes per ending from simulated readers; `cyoa.py eras` lists the pages in each era; the report and the
+  endings table in tree.html show a typical road for each ending.
+- Uses: a reader's road at the end of the book (to share, or to compare with a friend), the tracking table (one code per reading
+  instead of one row per choice), a bug report ("on road A0201C03 page 64 says the wrong thing"), and tests (a code that must keep
+  reaching the same ending).

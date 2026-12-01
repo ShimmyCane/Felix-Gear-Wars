@@ -87,5 +87,105 @@
   "max_share": 0.05,
   "favourite": 0.7,
   "obvious_trap": 0.25
- }
+ },
+ "periods": [
+  {
+   "letter": "A",
+   "name": "Youth in the meadow",
+   "pages": [
+    1
+   ]
+  },
+  {
+   "letter": "B",
+   "name": "The Heart leaves (years pass)",
+   "pages": [
+    11
+   ]
+  },
+  {
+   "letter": "C",
+   "name": "The Works years",
+   "pages": [
+    12,
+    13,
+    14,
+    68
+   ]
+  },
+  {
+   "letter": "D",
+   "name": "The long road",
+   "pages": [
+    15,
+    16,
+    86,
+    87,
+    100
+   ]
+  },
+  {
+   "letter": "E",
+   "name": "The new Keep",
+   "pages": [
+    76,
+    82,
+    93,
+    98,
+    103,
+    111
+   ]
+  },
+  {
+   "letter": "F",
+   "name": "The gate opens",
+   "pages": [
+    22
+   ]
+  },
+  {
+   "letter": "G",
+   "name": "The Gate War",
+   "pages": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    113,
+    158,
+    160
+   ]
+  },
+  {
+   "letter": "H",
+   "name": "The truce",
+   "pages": [
+    31
+   ]
+  },
+  {
+   "letter": "I",
+   "name": "The settled valley",
+   "pages": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    133
+   ]
+  },
+  {
+   "letter": "J",
+   "name": "The second voice",
+   "pages": [
+    38
+   ]
+  }
+ ]
 }
