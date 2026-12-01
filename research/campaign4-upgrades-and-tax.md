@@ -1,41 +1,44 @@
 # Campaign 4: tax, coins and building upgrades
 
-## Coins (built)
+Decisions from the 2 Dec round, and what is built.
 
-Coins are a resource. They come from:
-- **The tax collector.** The counting house's worker walks the cottages and manors. While the counting house is staffed, every cottage and manor with people in it pays one coin a minute. (A hut or shack does not pay: they are the poorest homes.)
-- **Selling goods.** The market buys bread and cheese, and the trading post sells surplus for two coins.
-- **Planks.** The counting house also turns planks into coins.
+## Coins
 
-Coins pay for the trading post (buying what is short, three coins a unit) and, next, for upgrades.
+Coins come from the tax collector (the counting house's worker), from selling bread and cheese at the market, from the trading post's sales, and from planks at the counting house. They pay for the trading post's purchases and for upgrades.
 
-## Upgrades (proposed, not built)
+## Tax (built)
 
-Idea: a building has more than one stage. It starts small, then grows.
+While the counting house is staffed, each home with people in it pays each minute:
+- a **cottage** pays 1 coin,
+- a **manor** pays 2 coins (bigger homes pay more).
 
-Example for a home:
-1. **Stage 1, a pen on one cell.** A hut: one cell, a fence, a lean-to.
-2. **Stage 2, one by two.** The same home takes the next cell.
-3. **Stage 3, taller, one by two.** It grows a storey and the roof rises.
+Huts and shacks pay nothing.
 
-Example for a workplace: a farm starts as one plot, grows to two plots, then to a full field.
+## Family homes at work (built)
 
-Each stage has its own cost (in coins and materials), its own output and its own art.
+The **hunting lodge** and the **fishery** each house one family: two adults and two children, living above the work. They keep their worker and their output.
 
-### What the sim needs
+## Upgrades (built for production buildings)
 
-- A building record gets a `stage` (1, 2 or 3). The data gives each stage's size, cost, output and the drawing key.
-- Upgrading keeps the worker and the home's people, unless the new size is blocked. A stage that needs a cell that is taken cannot be built.
-- Output and capacity rise with the stage: a stage 2 home holds more people; a stage 2 workplace makes more per craft (the same way expertise does).
+Every production building has three stages. Homes do not have stages.
 
-### What the art needs
+| Stage | What it adds | Cost |
+|---|---|---|
+| 1 | The base building | the base build |
+| 2 | A second worker slot; the two workers work 60% faster together | the base build, times 1, plus 10 coins |
+| 3 | An output bonus of 25% | 1.5 times the base build, plus 20 coins |
 
-- Each building needs a drawing per stage: one for stage 1 (the pen), one for stage 2 (one by two), one for stage 3 (taller). The footprint grows, so the drawing is redone at each stage, not scaled.
+The upgrade is instant in the simulation (`upgrade` in `js/c4-sim.js`), so the resources come out of the stock at once. Real upgrades should be hauled to the site like a new build; that is the next step.
 
-### Open questions
+## Rubble (decided, not built)
 
-1. **Stages per building.** Three for everything, or only the homes and the farm?
-2. **Costs.** Should stage 2 cost about the same as the building, and stage 3 about double?
-3. **Shrinking.** If a building is sold or lost, does it drop a stage, or go back to nothing?
-4. **The tax on upgrades.** Does a bigger home pay more tax (two coins a minute), or the same?
-5. **Which goes first.** Homes (the hut to shack to cottage to manor path) or farms?
+If a building is lost, it becomes **rubble**. Workers clear the rubble for **25% of the original build's resources**, then the cell can be built on again. Nothing can destroy a building yet: rubble needs a raid or another source of damage to be used.
+
+## Build order (decided, not built)
+
+The order the valley's first builds should follow: huts first, then farms, then more huts, then more farms, and so on. The bot does not follow this order yet; it builds what the goals ask for.
+
+## Open
+
+- Whether the upgrade should be a site that is hauled and built, rather than instant.
+- The bot does not upgrade yet. A later round can teach it when to.

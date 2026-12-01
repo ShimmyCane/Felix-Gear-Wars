@@ -226,7 +226,11 @@
     return 'unknown';
   }
   function releaseJob(v) {
-    if (v.job) { if (v.job.ref.worker === v.id) v.job.ref.worker = null; v.job = null; }
+    if (v.job) {
+      if (v.job.ref.worker === v.id) v.job.ref.worker = null;
+      if (v.job.ref.worker2 === v.id) v.job.ref.worker2 = null;
+      v.job = null;
+    }
   }
   function assign(S, vid, kind, ref) {
     var v = villagerOf(S, vid);
@@ -236,9 +240,35 @@
     var why = workable(S, kind, ref);
     if (why) return why;
     if (kind === 'building' && (def(ref.type).quality || 0) > homeQ(v)) return 'needs a better home';
-    if (ref.worker) return 'taken';
+    if (ref.worker) {
+      // a stage 2 building has room for a second worker
+      if (kind === 'building' && (ref.stage || 1) >= 2 && !ref.worker2 && ref.worker !== v.id) {
+        releaseJob(v); cancelTask(S, v);
+        ref.worker2 = v.id; v.job = { kind: kind, ref: ref };
+        return 'ok';
+      }
+      return 'taken';
+    }
     releaseJob(v); cancelTask(S, v);
     ref.worker = v.id; v.job = { kind: kind, ref: ref };
+    return 'ok';
+  }
+  // Upgrade a production building one stage. Stage 2 costs the base build plus coins and gives a second worker slot;
+  // stage 3 costs 1.5 times the base build plus coins and adds an output bonus. Returns 'ok' or the reason it cannot.
+  function upgrade(S, b) {
+    var d = def(b.type);
+    if (!(d.every || d.farm)) return 'that does not upgrade';
+    var stage = b.stage || 1;
+    if (stage >= 3) return 'already at the top stage';
+    var mult = stage === 1 ? D.UPGRADE.mult2 : D.UPGRADE.mult3;
+    var coins = stage === 1 ? D.UPGRADE.coins2 : D.UPGRADE.coins3;
+    var need = {};
+    for (var k in d.cost) need[k] = Math.ceil(d.cost[k] * mult);
+    need.coins = coins;
+    for (var item in need) if (available(S, item) < need[item]) return 'needs ' + need[item] + ' ' + item;
+    for (var item2 in need) S.stock[item2] -= need[item2];
+    b.stage = stage + 1;
+    S.log.push({ t: S.t, text: d.name + ' reached stage ' + b.stage });
     return 'ok';
   }
   function unassignedCount(S) { return S.villagers.filter(function (v) { return !v.job && isAdult(v); }).length; }
@@ -561,11 +591,11 @@
     if (!d.every || !b.worker) return;
     if (d.uses) for (var item in d.uses) if ((b.inbox[item] || 0) < d.uses[item]) return;   // waiting for input
     if (b.buffer >= b.cap) { b.t = d.every; return; }
-    b.t += dt * speedOfId(S, b.worker);
+    b.t += dt * speedOfId(S, b.worker) * (b.worker2 ? D.UPGRADE.speed2 : 1);
     if (b.t < d.every) return;
     b.t = 0;
     if (d.uses) for (var u in d.uses) b.inbox[u] -= d.uses[u];
-    yieldOut(S, b, d.makes, effOf(S, b.worker, b.type) * (d.multiplier || 1));   // a barn's multiplier: more feed from the same grain
+    yieldOut(S, b, d.makes, effOf(S, b.worker, b.type) * (d.multiplier || 1) * ((b.stage || 1) >= 3 ? D.UPGRADE.output3 : 1));   // a barn's multiplier: more feed from the same grain
   }
 
   // ---- trees and rocks (a worker on a job cuts or quarries them) ----
@@ -718,7 +748,8 @@
       if (S.taxT >= 60) {
         S.taxT = 0;
         S.buildings.forEach(function (h) {
-          if ((h.type === 'cottage' || h.type === 'manor') && members(S, h).length > 0) S.stock.coins += 1;
+          var rate = D.TAX[h.type];
+          if (rate && members(S, h).length > 0) S.stock.coins += rate;
         });
       }
     }
@@ -748,7 +779,7 @@
     goalProgress: goalProgress, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
     freeArea: freeArea, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
-    effOf: effOf, crossBonus: crossBonus, deathChance: deathChance, setCrop: setCrop, yieldOut: yieldOut, tierOf: tierOf, brings: brings };
+    upgrade: upgrade, effOf: effOf, crossBonus: crossBonus, deathChance: deathChance, setCrop: setCrop, yieldOut: yieldOut, tierOf: tierOf, brings: brings };
   root.C4SIM = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
