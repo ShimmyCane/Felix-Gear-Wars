@@ -9,6 +9,7 @@ Newest first. The version number is `F.version` in `js/data.js`; the balance num
   - **Books:** Books 1 to 4 are listed. Books 2 to 4 are locked until the book before is read in the Lore (the Lore saves which books are open). Book 4 is the choose-your-own-adventure: its button opens the Lore at book 4, where the character is made first.
   - **Draft mode** (⚙️ Settings, top of "Levels and books", default Off): On opens every campaign and every book, for testing and drafts. It replaces the old Preview switch.
 - **Lore scrolling fixed.** The Lore page could not scroll because the shared stylesheet locked the page root; the root now scrolls on the Lore page.
+- **Lore reading and scrolling:** while the narration plays, scrolling moves the page and leaves the audio alone, and the highlight follows the narration. Paused, a scroll moves the resume point to the paragraph nearest the top of the page; Play starts there.
 - **Lore "Draft mode" is now "Page ratings"** (the page-rating switch), so the name no longer clashes with the game's Draft mode.
 
 ## 0.18.2
