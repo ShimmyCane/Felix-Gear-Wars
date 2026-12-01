@@ -14,7 +14,14 @@ import argparse, datetime, hashlib, os, re, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOOKS = {1: 'book-1-the-waking-heart', 2: 'book-2-the-gear-works', 3: 'book-3-the-lanes'}
-CHAPTERS = 10
+CHAPTERS = 10          # every book has ten chapters; an epilogue, when there is one, is chapter 11 (heading '# Epilogue: ...')
+
+
+def chapter_numbers(no):
+    """The chapters this book has final drafts for: 1 to 10, and 11 if it has an epilogue."""
+    d = os.path.join(book_dir(no), 'drafts')
+    found = sorted(int(m.group(1)) for f in (os.listdir(d) if os.path.isdir(d) else []) for m in [re.match(r'chapter-(\d+)-draft-3\.md$', f)] if m)
+    return sorted(set(range(1, CHAPTERS + 1)) | set(found))
 
 
 def book_dir(no):
@@ -37,7 +44,7 @@ def snapshot(no):
     """Return {chapter number: hash} of what is published right now."""
     d = current_dir(no)
     out = {}
-    for n in range(1, CHAPTERS + 1):
+    for n in range(1, CHAPTERS + 2):
         p = os.path.join(d, 'chapter-%02d.md' % n)
         if os.path.exists(p):
             out[n] = sha(p)
@@ -62,7 +69,7 @@ def main():
         print(history(no) or 'No published versions yet.')
         return
 
-    new = {n: final_path(no, n) for n in range(1, CHAPTERS + 1)}
+    new = {n: final_path(no, n) for n in chapter_numbers(no)}
     missing = [n for n, p in new.items() if not os.path.exists(p)]
     if missing:
         raise SystemExit('No final draft (draft-3) for chapters %s' % missing)

@@ -88,6 +88,15 @@ narration setup (a voice per character, sound cues, music on the Lore page). Sho
 31. **When you touch a world, follow every file that draws it.** The world bible and the animated map still said six squads a turn,
     an angry Battlemage King and 21 months of war; the book says four, a friend, and two weeks.
 
+## Epilogues
+
+32. **When the game and the book tell different stories, say so in the story.** An epilogue that shows what the game adds (waves, the
+    pegboard, building the Works, the lanes after the truce) is cheaper and kinder than rewriting a finished book to match a game.
+33. **Check what a new kind of page does to old readers.** A new chapter would have locked Book 2 for anyone who had read all of Book 1
+    before the epilogue existed. The page now treats the epilogue as a bonus, not a lock.
+34. **Leave a door for the next book's reader.** Book 4's newcomer is met in book 1's epilogue with no name and only "they", so the
+    reader can step into the part.
+
 ## Tools made from these lessons
 
 - `tools/lore_check.py`: pronouns on cards and plan lines, retired names, unpublished drafts, stale speaker fixes; warnings for

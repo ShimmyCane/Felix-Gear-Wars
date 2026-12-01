@@ -18,13 +18,14 @@ CHAPTERS = 10
 def read_chapter(folder, n):
     path = os.path.join(ROOT, 'lore', 'books', folder, 'published', 'current', 'chapter-%02d.md' % n)
     lines = open(path, encoding='utf-8').read().split('\n')
-    title = re.sub(r'^#\s*Chapter \d+:\s*', '', lines[0]).strip()
+    epilogue = bool(re.match(r'^#\s*Epilogue\b', lines[0]))
+    title = re.sub(r'^#\s*(Chapter \d+|Epilogue):\s*', '', lines[0]).strip()
     paras = []
     for block in re.split(r'\n\s*\n', '\n'.join(lines[1:])):
         b = block.strip()
         if b and not b.startswith('*Read it aloud') and not set(b) <= set('-*_ '):
             paras.append(b)
-    return title, paras
+    return title, paras, epilogue
 
 
 def read_prompts(folder):
@@ -55,8 +56,9 @@ def main():
             continue                            # a book shows on the page once it is published
         chapters = []
         prompts = read_prompts(b['folder'])
-        for n in range(1, CHAPTERS + 1):
-            title, paras = read_chapter(b['folder'], n)
+        cur = os.path.join(ROOT, 'lore', 'books', b['folder'], 'published', 'current')
+        for n in sorted(int(m.group(1)) for f in os.listdir(cur) for m in [re.match(r'chapter-(\d+)\.md$', f)] if m):
+            title, paras, epilogue = read_chapter(b['folder'], n)
             audio = 'audio/lore/%s-ch%02d.mp3' % (b['id'], n)
             has_audio = os.path.exists(os.path.join(ROOT, audio))
             timing = None                       # from tools/make_lore_voice.py: paragraph times, sound cues
@@ -65,7 +67,7 @@ def main():
                 tj = json.load(open(tpath))
                 if len(tj.get('paras', [])) == len(paras):      # an old recording of different text keeps the estimate
                     timing = {'paras': tj['paras'], 'cues': tj.get('cues', []), 'duration': tj.get('duration')}
-            chapters.append({'n': n, 'title': title, 'paragraphs': paras, 'audio': audio if has_audio else None, 'timing': timing, 'prompts': prompts.get(n, [])})
+            chapters.append({'n': n, 'title': title, 'epilogue': epilogue, 'paragraphs': paras, 'audio': audio if has_audio else None, 'timing': timing, 'prompts': prompts.get(n, [])})
         vfile = os.path.join(ROOT, 'lore', 'books', b['folder'], 'published', 'current', 'VERSION')
         version = int(open(vfile).read().strip()) if os.path.exists(vfile) else 0
         books.append({'no': b['no'], 'title': b['title'], 'version': version, 'chapters': chapters})
