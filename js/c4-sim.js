@@ -61,7 +61,7 @@
     S.woods = [];
     S.ponds = [];
     ['townhall'].concat(lv.startBuildings || []).forEach(function (type) {
-      var c = nearestFree(S, type);
+      var c = nearestFree(S, type, true);
       if (!c) return;
       place(S, type, c.cx, c.cy, true);
       var site = S.sites[S.sites.length - 1];
@@ -70,7 +70,8 @@
     });
     // natural resources: shuffled with the level's own seed, away from the stockpile; the ones near the starting buildings first
     var cells = [], x, y, i, j, n, c = 0;
-    for (x = 0; x < S.N; x++) for (y = 0; y < S.N; y++) if (dist({ x: x, y: y }, STOCK) > 2) cells.push({ x: x, y: y });
+    var walkable = reach(S, null);                          // trees and rocks only where people can walk to them
+    for (x = 0; x < S.N; x++) for (y = 0; y < S.N; y++) if (dist({ x: x, y: y }, STOCK) > 2 && walkable[key(x, y)]) cells.push({ x: x, y: y });
     for (i = cells.length - 1; i > 0; i--) { j = Math.floor(S.rng() * (i + 1)); var tmp = cells[i]; cells[i] = cells[j]; cells[j] = tmp; }
     // the nearest cells to a starting building (with a little chance) come first, so the valley starts with wood and stone close by
     var near = S.buildings.map(pointOf);
@@ -354,7 +355,7 @@
     return seen;
   }
   // A new building must have a walkable side to be built from, and may not shut any building, site, tree or rock off from the walkers.
-  function wallsOff(S, type, cx, cy) {
+  function wallsOff(S, type, cx, cy, strict) {
     var size = sizeOf(type);
     var inFoot = function (x, y) { return x >= cx && x < cx + size && y >= cy && y < cy + size; };
     var before = reach(S, null), after = reach(S, inFoot), side = false;
@@ -363,6 +364,8 @@
       if (after[key(x, y)]) side = true;
     }
     if (!side) return true;
+    // strict (the level's own start): no walkable cell may be cut off from the stock at all
+    if (strict) for (var k in before) { var p = k.split(','); if (!inFoot(+p[0], +p[1]) && !after[k]) return true; }
     // a building, a site, a tree or a rock that could be reached must still be reachable from one side
     var touches = function (set, o, n) {
       for (var x = o.cx - 1; x <= o.cx + n; x++) for (var y = o.cy - 1; y <= o.cy + n; y++) {
@@ -371,9 +374,9 @@
       }
       return false;
     };
-    var things = S.buildings.concat(S.sites, S.trees, S.rocks);
+    var things = S.buildings.concat(S.sites, S.trees, S.rocks, [{ cx: STOCK.x, cy: STOCK.y }]);
     for (var i = 0; i < things.length; i++) {
-      var st = things[i], n = st.type ? sizeOf(st.type) : 1;
+      var st = things[i], n = st.type ? sizeOf(st.type) : 1;   // the stock has no type: one cell
       if (st.cx < cx + size && cx < st.cx + n && st.cy < cy + size && cy < st.cy + n) continue;   // the footprint itself
       if (touches(before, st, n) && !touches(after, st, n)) return true;
     }
@@ -389,15 +392,28 @@
     for (var x = cx; x < cx + size; x++) for (var y = cy; y < cy + size; y++) S.occ[key(x, y)] = { kind: 'site', ref: site };
     // a walk still to come that goes through the new site is dropped (no one walks through a building)
     S.villagers.forEach(function (v) { if (v.task && crosses(v.task, cx, cy, size)) cancelTask(S, v); });
+    // someone standing where the new site goes steps out to the nearest open cell beside it
+    S.villagers.forEach(function (v) {
+      if (v.task || Math.floor(v.x) < cx || Math.floor(v.x) >= cx + size || Math.floor(v.y) < cy || Math.floor(v.y) >= cy + size) return;
+      var best = null, bd = 1e9;
+      for (var x = cx - 1; x <= cx + size; x++) for (var y = cy - 1; y <= cy + size; y++) {
+        if (x >= cx && x < cx + size && y >= cy && y < cy + size) continue;      // inside the site
+        if (x !== cx - 1 && x !== cx + size && y !== cy - 1 && y !== cy + size) continue;   // not beside it
+        if (!openCell(S, x, y)) continue;
+        var d = dist({ x: x + 0.5, y: y + 0.5 }, v);
+        if (d < bd) { bd = d; best = { x: x + 0.5, y: y + 0.5 }; }
+      }
+      if (best) { v.x = best.x; v.y = best.y; }
+    });
     return 'ok';
   }
-  function nearestFree(S, type) {
+  function nearestFree(S, type, strict) {
     var size = sizeOf(type || 'house'), cells = [];
     for (var x = 0; x < S.N; x++) for (var y = 0; y < S.N; y++) cells.push({ cx: x, cy: y, d: Math.abs(x - STOCK.x) + Math.abs(y - STOCK.y) });
     cells.sort(function (a, b) { return a.d - b.d; });
     for (var i = 0; i < cells.length; i++) {
       var c = cells[i];
-      if (!freeArea(S, c.cx, c.cy, size) && !wallsOff(S, type || 'house', c.cx, c.cy)) return { cx: c.cx, cy: c.cy };
+      if (!freeArea(S, c.cx, c.cy, size) && !wallsOff(S, type || 'house', c.cx, c.cy, strict)) return { cx: c.cx, cy: c.cy };
     }
     return null;
   }
@@ -536,6 +552,8 @@
     var goalOpen = openCell(S, gx, gy), DX = [1, 0, -1, 0], DY = [0, 1, 0, -1], START = 4;
     // a closed goal (a hut, a site) is reached from any open cell beside it: the goal is the whole structure
     var goalObj = goalOpen ? null : ((S.occ[key(gx, gy)] || {}).ref || null);
+    // a person standing inside a building or site may walk out through that same structure
+    var startObj = ((S.occ[key(sx, sy)] || {}).ref) || null;
     function h(x, y) { var d = Math.abs(x - gx) + Math.abs(y - gy); return goalOpen ? d : Math.max(0, d - 3); }
     function isGoal(x, y) {
       if (goalOpen) return x === gx && y === gy;
@@ -571,8 +589,9 @@
       if (isGoal(x, y)) { end = s; break; }
       for (var d = 0; d < 4; d++) {
         var nx = x + DX[d], ny = y + DY[d];
-        if (!openCell(S, nx, ny)) continue;
-        var o = S.occ[key(nx, ny)], step = (o && o.kind === 'tree' ? W.walkWoods : 1) + (dir !== START && dir !== d ? W.walkTurn : 0);
+        var o = S.occ[key(nx, ny)];
+        if (!openCell(S, nx, ny) && !(startObj && o && o.ref === startObj)) continue;
+        var step = (o && o.kind === 'tree' ? W.walkWoods : 1) + (dir !== START && dir !== d ? W.walkTurn : 0);
         var ns = (ny * N + nx) * 5 + d, ng = g[s] + step;
         if (ng < g[ns]) { g[ns] = ng; prev[ns] = s; push(ng + h(nx, ny), ns); }
       }
