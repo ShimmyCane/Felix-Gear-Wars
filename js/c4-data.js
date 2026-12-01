@@ -78,6 +78,7 @@
 
   var WORK = {
     year: 180,                     // seconds for a year of age (one year every three minutes)
+    postAfter: 120,               // a vacancy open this long goes on the job board (seconds)
     childWork: 12,                 // children can take tier 1 jobs from this age, at 25% speed, growing to 100% by 18
     childStart: 0.25, childFull: 18,
     adultAge: 16,                  // children grow up at this age and may move out

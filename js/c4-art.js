@@ -153,10 +153,15 @@
 
   // A builder or worker. leg: 's' stands, 0 or 1 is a stride. tool: a TOOL name or 'none'. arm: 1 raises the tool.
   // carry: a load on the back. role: the wardrobe. star: a specialist's star above the head.
-  function personVox(leg, carry, tool, arm, role, star, sex, kid) {
+  // Genetic looks: hair and the colour of clothing (people with no job wear these).
+  const HAIR = { dark: 0x2a1a10, fair: 0xe8c878, red: 0xa8462a };
+  const CLOTH = { green: 0x4f8a3a, blue: 0x3e6aa0, brown: 0x8a6a3a };
+  function personVox(leg, carry, tool, arm, role, star, sex, kid, hair, cloth) {
     const v = new Vox();
     const w = ROLE[role] || ROLE.none;
-    const shirt = kid ? 0xf0b850 : w.shirt, hat = kid ? 0xe0583a : w.hat, pants = w.pants;
+    const plain = role === 'none' || !role;
+    const shirt = kid ? 0xf0b850 : (plain && cloth ? CLOTH[cloth] : w.shirt);
+    const hat = kid ? 0xe0583a : (plain && hair ? HAIR[hair] : w.hat), pants = w.pants;
     const stride = leg === '1' ? 1 : 0;
     if (kid) {
       // a child: shorter legs, a brighter shirt, no tool
@@ -198,7 +203,7 @@
   }
   // The key that names a person's look: pose, load, tool, arm, role and star. Used by the page and the showcase.
   function personKey(o) {
-    return ['person', o.leg || 's', o.carry ? 1 : 0, o.tool || 'none', o.arm || 0, o.role || 'none', o.star ? 1 : 0, o.sex || 'm', o.kid ? 1 : 0].join('-');
+    return ['person', o.leg || 's', o.carry ? 1 : 0, o.tool || 'none', o.arm || 0, o.role || 'none', o.star ? 1 : 0, o.sex || 'm', o.kid ? 1 : 0, o.hair || '', o.cloth || ''].join('-');
   }
 
   function buildVox(key) {
@@ -290,7 +295,7 @@
     } else if (key.indexOf('person') === 0) {
       // person-<leg>-<carry>-<tool>-<arm>
       const p = key.split('-');
-      return personVox(p[1], p[2] === '1', p[3], parseInt(p[4], 10), p[5] || 'none', p[6] === '1', p[7] || 'm', p[8] === '1').list();
+      return personVox(p[1], p[2] === '1', p[3], parseInt(p[4], 10), p[5] || 'none', p[6] === '1', p[7] || 'm', p[8] === '1', p[9] || '', p[10] || '').list();
     }
     return v.list();
   }

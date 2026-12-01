@@ -297,7 +297,8 @@
   // How a villager looks: the role from their job or task, the tool in hand, a load, the stride, and the star
   // for a specialist (a worker in a home-quality job, or one who has become an expert).
   function lookOf(v, mv, t) {
-    var o = { leg: 's', carry: false, tool: 'none', arm: 0, role: 'none', star: false, sex: v.sex, kid: v.age < 16 };
+    var o = { leg: 's', carry: false, tool: 'none', arm: 0, role: 'none', star: false, sex: v.sex, kid: v.age < 16,
+      hair: v.genes ? SIM.hairOf(v.genes) : '', cloth: v.genes ? SIM.clothOf(v.genes) : '' };
     if (mv) { o.leg = Math.floor(t * 5) % 2 ? '1' : '0'; o.carry = !!mv.carry; }
     if (v.task) {
       o.role = v.task.kind === 'labour' ? 'mason' : 'courier';          // masons build; couriers carry
