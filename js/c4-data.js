@@ -76,7 +76,9 @@
   var WILD = { cap: 6, refill: 30, fishCap: 10, fishRefill: 20, fishMeat: 2, pondStart: 6 };
 
   var WORK = {
-    year: 30,                      // seconds for a year of age (a child takes 8 minutes to grow up)
+    year: 60,                      // seconds for a year of age (a child takes 16 minutes to grow up)
+    childWork: 12,                 // children can take tier 1 jobs from this age, at half speed
+    childRate: 0.5,
     adultAge: 16,                  // children grow up at this age and may move out
     hungry: 180,                   // seconds without a meal before a person is hungry (people eat every three minutes)
     treePhases: 3, treeWood: 4, treeEvery: 6,
@@ -169,7 +171,10 @@
   // Trades that pair up. A worker who is expert in both trades of a pair is a specialist in that building (+25%).
   var TRADE_PAIRS = { counting: 'market', market: 'counting', farm: 'smithy', smithy: 'farm', hospital: 'runetower', runetower: 'hospital' };
 
-  var api = { GAME: GAME, WILD: WILD, UPGRADE: UPGRADE, TAX: TAX, CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById, TRADE_PAIRS: TRADE_PAIRS };
+  // Tier 1: the simple jobs a child can do (no skill, no home needed).
+  var TIER1 = ['farm', 'barn', 'mill', 'pasture', 'fishery', 'hunting', 'sawmill', 'herbs', 'apiary', 'charcoal', 'mine', 'coop', 'sty'];
+
+  var api = { TIER1: TIER1, GAME: GAME, WILD: WILD, UPGRADE: UPGRADE, TAX: TAX, CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById, TRADE_PAIRS: TRADE_PAIRS };
   root.C4DATA = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

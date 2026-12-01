@@ -167,7 +167,10 @@
     if (S.t - v.lastMeal > W.hungry) h -= 20; else if (S.t - v.lastMeal < 20) h += 5;
     return h;
   }
-  function speedOf(S, v) { return clamp(1 + (happiness(S, v) - 50) / 200, 0.8, 1.2); }
+  function speedOf(S, v) {
+    var s = clamp(1 + (happiness(S, v) - 50) / 200, 0.8, 1.2);
+    return isAdult(v) ? s : s * W.childRate;   // a child works at half speed
+  }
   function speedOfId(S, id) { var v = villagerOf(S, id); return v ? speedOf(S, v) : 1; }
   // The trading post, every twenty seconds: buy one of what is short (3 coins), and sell one of what is in surplus (2 coins).
   var BUY_IN = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'iron', 'ore', 'herbs', 'honey'];
@@ -275,7 +278,12 @@
     var v = villagerOf(S, vid);
     if (!v) return 'no such villager';
     if (!kind) { releaseJob(v); return 'ok'; }
-    if (!isAdult(v)) return 'too young to work';
+    if (v.age < W.childWork) return 'too young to work';
+    if (!isAdult(v)) {
+      // a school takes the children until sixteen; a child with no school takes only the simple jobs
+      if (S.buildings.some(function (b) { return b.type === 'school'; })) return 'in school until sixteen';
+      if (kind === 'building' && (D.TIER1.indexOf(ref.type) < 0)) return 'a child takes a simple job';
+    }
     var why = workable(S, kind, ref);
     if (why) return why;
     if (kind === 'building' && (def(ref.type).quality || 0) > homeQ(v)) return 'needs a better home';
