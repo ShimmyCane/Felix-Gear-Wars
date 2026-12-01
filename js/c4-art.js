@@ -36,8 +36,8 @@
   }
   function iso(vx, vy) { return [(vx - vy) * TW / 2, (vx + vy) * TH / 2]; }
 
-  function rotVox(v, f, size) {         // a voxel in a model's own footprint (size cells across), turned to facing f
-    const m = S * (size || 1) - 1;
+  function rotVox(v, f, span) {         // a voxel in a model's own footprint (span voxels across), turned to facing f
+    const m = span - 1;
     switch (f & 3) {
       case 0: return v;
       case 1: return { x: v.y, y: m - v.x, z: v.z, c: v.c };
@@ -266,61 +266,107 @@
 
   // A model for a footprint of size x size cells: each voxel of the one-cell model becomes size x size voxels,
   // so a 2 x 2 building has a 20 x 20 voxel footprint (ten voxels per cell, as the rest of the art).
+  // The page's voxels per cell for buildings: 10 (low) or 30 (high). People and props stay at 10.
+  let RES = 10;
+  function setRes(r) { RES = r === 30 ? 30 : 10; }
+  function geom(res) { const hw = TW / (2 * res), hh = TH / (2 * res); return { hw: hw, hh: hh, vs: hw }; }
+
+  // A designed building: its boxes (from js/c4-building-art.js) become voxels at this resolution. Only the shell is
+  // kept (a voxel with an open side); at 30 voxels per cell the wall, roof and plank colours get a little speckle.
+  function designVox(id, res) {
+    const d = root.C4BUILDINGS && root.C4BUILDINGS[id];
+    if (!d) return null;
+    const pal = root.C4PALETTE || {}, tex = root.C4TEXTURED || [];
+    const k = res / 10, cells = new Map();
+    for (const b of d.boxes) {
+      for (let x = Math.round(b[0] * k); x < Math.round(b[3] * k); x++)
+        for (let y = Math.round(b[1] * k); y < Math.round(b[4] * k); y++)
+          for (let z = Math.round(b[2] * k); z < Math.round(b[5] * k); z++)
+            cells.set(x + ',' + y + ',' + z, { x: x, y: y, z: z, name: b[6] });
+    }
+    const out = [];
+    const dirs = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+    for (const c of cells.values()) {
+      const open = dirs.some(function (q) { return !cells.has((c.x + q[0]) + ',' + (c.y + q[1]) + ',' + (c.z + q[2])); });
+      if (!open) continue;
+      let col = parseInt(pal[c.name] || 'b8bcc2', 16);
+      if (res >= 30 && tex.indexOf(c.name) >= 0) {
+        const h = (Math.imul(c.x, 73856093) ^ Math.imul(c.y, 19349663) ^ Math.imul(c.z, 83492791)) & 0xffff;
+        const sh = 0.92 + (h % 16) / 100;
+        const r = Math.min(255, Math.floor(((col >> 16) & 255) * sh)), g = Math.min(255, Math.floor(((col >> 8) & 255) * sh)),
+          bl = Math.min(255, Math.floor((col & 255) * sh));
+        col = (r << 16) | (g << 8) | bl;
+      }
+      out.push({ x: c.x, y: c.y, z: c.z, c: col });
+    }
+    return out;
+  }
+
   const modelCache = {};
-  function model(key, size) {
+  function model(key, size, res) {
     size = size || 1;
-    const id = key + '@' + size;
+    const designed = !!(root.C4BUILDINGS && root.C4BUILDINGS[key]);
+    res = designed ? (res || RES) : 10;
+    const id = key + '@' + size + '@' + res;
     let m = modelCache[id];
     if (m) return m;
-    let vox = buildVox(key);
-    if (size > 1) {
-      const out = [];
-      for (const v of vox) for (let dx = 0; dx < size; dx++) for (let dy = 0; dy < size; dy++)
-        out.push({ x: v.x * size + dx, y: v.y * size + dy, z: v.z, c: v.c });
-      vox = out;
+    let vox;
+    if (designed) vox = designVox(key, res);
+    else {
+      vox = buildVox(key);
+      if (size > 1) {
+        const out = [];
+        for (const v of vox) for (let dx = 0; dx < size; dx++) for (let dy = 0; dy < size; dy++)
+          out.push({ x: v.x * size + dx, y: v.y * size + dy, z: v.z, c: v.c });
+        vox = out;
+      }
     }
     let top = 0;
     for (const v of vox) if (v.z + 1 > top) top = v.z + 1;
-    m = { vox: vox, top: top, size: size };
+    m = { vox: vox, top: top, size: size, res: res };
     modelCache[id] = m;
     return m;
   }
 
-  // ---- Baking: draw the first k layers of a model at one facing into a canvas. Cached. ----
-  function drawCube(g, ox, oy, v) {
-    const cx = ox + (v.x - v.y) * HW;
-    const cy = oy + (v.x + v.y + 1) * HH - (v.z + 1) * VS;
+  // ---- Baking: one voxel as three faces, in the given geometry. ----
+  function drawCube(g, ox, oy, v, G) {
+    const cx = ox + (v.x - v.y) * G.hw;
+    const cy = oy + (v.x + v.y + 1) * G.hh - (v.z + 1) * G.vs;
     const c = v.c;
-    g.beginPath(); g.moveTo(cx, cy - HH); g.lineTo(cx + HW, cy); g.lineTo(cx, cy + HH); g.lineTo(cx - HW, cy); g.closePath();
+    g.beginPath(); g.moveTo(cx, cy - G.hh); g.lineTo(cx + G.hw, cy); g.lineTo(cx, cy + G.hh); g.lineTo(cx - G.hw, cy); g.closePath();
     paint(g, shade(c, 1.12));
-    g.beginPath(); g.moveTo(cx - HW, cy); g.lineTo(cx, cy + HH); g.lineTo(cx, cy + HH + VS); g.lineTo(cx - HW, cy + VS); g.closePath();
+    g.beginPath(); g.moveTo(cx - G.hw, cy); g.lineTo(cx, cy + G.hh); g.lineTo(cx, cy + G.hh + G.vs); g.lineTo(cx - G.hw, cy + G.vs); g.closePath();
     paint(g, shade(c, 0.86));
-    g.beginPath(); g.moveTo(cx, cy + HH); g.lineTo(cx + HW, cy); g.lineTo(cx + HW, cy + VS); g.lineTo(cx, cy + HH + VS); g.closePath();
+    g.beginPath(); g.moveTo(cx, cy + G.hh); g.lineTo(cx + G.hw, cy); g.lineTo(cx + G.hw, cy + G.vs); g.lineTo(cx, cy + G.hh + G.vs); g.closePath();
     paint(g, shade(c, 0.66));
   }
   function paint(g, col) { g.fillStyle = col; g.fill(); g.strokeStyle = col; g.lineWidth = 0.35; g.stroke(); }
 
   const sprites = new Map();
-  // A sprite for a footprint of size x size cells. Its own anchor (ax, ay), size (dw, dh) and the
+  // A sprite for a footprint of size x size cells at a resolution. Its own anchor (ax, ay), size (dw, dh) and the
   // footprint's centre on the ground are stored on the canvas, so the page draws it in the right place.
-  function sprite(key, f, k, size) {
+  function sprite(key, f, k, size, res) {
     size = size || 1;
-    const id = key + '|' + (f & 3) + '|' + k + '|' + size;
+    const designed = !!(root.C4BUILDINGS && root.C4BUILDINGS[key]);
+    res = designed ? (res || RES) : 10;
+    const id = key + '|' + (f & 3) + '|' + k + '|' + size + '|' + res;
     let cv = sprites.get(id);
     if (cv) return cv;
-    const m = model(key, size);
-    const w = size === 1 ? CANVAS_W : 2 * S * size * HW + 8;
-    const ay = CANVAS_OY + S * size * HH;
-    const h = Math.ceil(ay + S * size * HH + 4);
+    const m = model(key, size, res);
+    const G = geom(res), span = res * size;            // voxels across the footprint
+    const w = size * TW + 8;                            // on screen, the same width as one cell is wide
+    const oy = Math.ceil(m.top * G.vs) + 4;             // room for the tallest voxel
+    const ay = oy + span * G.hh;
+    const h = Math.ceil(oy + 2 * span * G.hh + 4);
     cv = document.createElement('canvas');
     cv.width = Math.ceil(w * SPRITE_Q);
     cv.height = Math.ceil(h * SPRITE_Q);
     const g = cv.getContext('2d');
     g.setTransform(SPRITE_Q, 0, 0, SPRITE_Q, 0, 0);
-    const vs = m.vox.map(function (v) { return rotVox(v, f, size); })
+    const vs = m.vox.map(function (v) { return rotVox(v, f, span); })
       .filter(function (v) { return v.z < k; })
       .sort(function (a, b) { return (a.x + a.y) - (b.x + b.y) || a.z - b.z; });
-    for (const v of vs) drawCube(g, w / 2, CANVAS_OY, v);
+    for (const v of vs) drawCube(g, w / 2, oy, v, G);
     cv.dw = w; cv.dh = h; cv.ax = w / 2; cv.ay = ay;
     sprites.set(id, cv);
     return cv;
@@ -328,6 +374,6 @@
 
   root.C4ART = { N: N, TW: TW, TH: TH, HW: HW, HH: HH, VS: VS, CANVAS_W: CANVAS_W, CANVAS_H: CANVAS_H,
     CANVAS_AX: CANVAS_AX, CANVAS_AY: CANVAS_AY, SPRITE_Q: SPRITE_Q, model: model, sprite: sprite, iso: iso,
-    personKey: personKey, ROLE: ROLE, TOOL: TOOL, ROLE_OF: ROLE_OF, TOOL_OF: TOOL_OF,
+    setRes: setRes, designVox: designVox, geom: geom, personKey: personKey, ROLE: ROLE, TOOL: TOOL, ROLE_OF: ROLE_OF, TOOL_OF: TOOL_OF,
     shade: shade, hash2: hash2, C: C };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
