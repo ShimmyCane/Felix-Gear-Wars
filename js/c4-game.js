@@ -86,6 +86,20 @@
   // The camera: a base fit (Z0, centre TX0/TY0) and the player's zoom and pan on top of it.
   var Z0 = 1, TX0 = 0, TY0 = 0, zoom = 1, panX = 0, panY = 0, Z = 1, TX = 0, TY = 0;
   var SPEEDS = [1, 2, 3, 4, 8];
+  function setSpeed(n) {
+    speed = n;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-speed]'), function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-speed') === n)); });
+  }
+  function renderVersions() {
+    var list = $('versionList'); if (!list) return;
+    list.innerHTML = '';
+    D.VERSIONS.forEach(function (ver) {
+      var li = document.createElement('li');
+      li.innerHTML = '<strong>' + ver.v + '</strong> · ' + ver.when + '<ul>' + ver.notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>';
+      list.appendChild(li);
+    });
+    $('verInfo') && ($('verInfo').textContent = 'Campaign 4, version ' + D.VERSIONS[0].v);
+  }
   var MIN_ZOOM = 0.02, MAX_ZOOM = 6;          // zoom out as far as you like; zoom in close to see the people
   var LOD_ZOOM = 0.6;                         // zoomed out below this (the player's zoom, not the screen fit): houses as hatched blocks, people as dots
 
@@ -167,7 +181,8 @@
     else if (carry) SIM.nextLevel(S, id);
     else S = SIM.create(id);
     selType = null; selVillager = null; selFarm = null; selSite = null; selBuilding = null;   // starts in look mode: nothing is placed by accident
-    paused = false; speed = 1; endT = 0; zoom = 1; panX = 0; panY = 0;
+    paused = false; setSpeed(1); endT = 0; zoom = 1; panX = 0; panY = 0;
+    if (window.AppNotes) AppNotes.setContext({ page: 'campaign4.html', label: current.ch + '-' + current.lv + ' ' + current.title });
     $('playTitle').textContent = current.ch + '-' + current.lv + ' · ' + current.title;
     buildTray();
     show('screenPlay');
@@ -652,7 +667,19 @@
     $('storyPlay').addEventListener('click', function () { startLevel(current.id); });
     $('storyBack').addEventListener('click', buildMap);
     $('pauseBtn').addEventListener('click', function () { paused = !paused; updateHud(); });
-    $('speedBtn').addEventListener('click', function () { var k = SPEEDS.indexOf(speed); speed = SPEEDS[(k + 1) % SPEEDS.length]; $('speedBtn').textContent = speed + '×'; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-speed]'), function (b) {
+      b.addEventListener('click', function () { setSpeed(+b.getAttribute('data-speed')); });
+    });
+    // the drawer: each panel opens and closes from its header
+    Array.prototype.forEach.call(document.querySelectorAll('#drawer .pHead'), function (h) {
+      h.addEventListener('click', function () {
+        var sec = h.parentNode, open = sec.getAttribute('data-collapsed') === 'true';   // it is collapsed now: open it
+        sec.setAttribute('data-collapsed', String(!open));
+        h.setAttribute('aria-expanded', String(open));
+        h.querySelector('.mark').textContent = open ? '▾' : '▸';
+      });
+    });
+    renderVersions();
     $('demolishBtn').addEventListener('click', function () {
       if (!selBuilding || !S) return;
       var name = D.BUILD[selBuilding.type].name.toLowerCase();
