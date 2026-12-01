@@ -572,7 +572,11 @@
     return S.villagers.some(function (u) { return u.task && (u.task.kind === 'haul' || u.task.kind === 'run' || u.task.kind === 'meal'); });
   }
   function canPull(S, r) {
-    if (r.prio === 0 && r.urgency >= 0.9) return true;
+    if (r.prio === 0 && r.urgency >= 0.9) {
+      var pulled = S.sites.filter(function (s) { return s.pulled; }).length;
+      if (pulled === 0) return true;                         // the first build calls a worker off the job
+      return !!(r.ref && r.ref.expedite) && pulled < 5;     // later builds wait, unless expedited (one at a time, up to five)
+    }
     return (r.kind === 'haul' || r.kind === 'run' || r.kind === 'meal') && !carrierOnDuty(S);
   }
   function assignRequest(S, v, r) {
@@ -595,13 +599,14 @@
   function dispatch(S) {
     requests(S).forEach(function (r) {
       var idle = S.villagers.filter(function (v) { return !v.job && !v.task && isAdult(v); });
-      var v = nearestTo(idle, r.at);
+      var v = nearestTo(idle, r.at), pulledNow = false;
       // the worker of a building fetches its own inputs or takes away its own output when nobody else does
       if (!v && r.ref && r.ref.worker && ((r.kind === 'run' && !r.ref.runners) || (r.kind === 'haul' && !r.ref.haulers))) {
         var own = villagerOf(S, r.ref.worker);
         if (own && !own.task) v = own;
       }
-      if (!v && canPull(S, r)) v = pullWorker(S, r.at);
+      if (!v && canPull(S, r)) { v = pullWorker(S, r.at); pulledNow = !!v; }
+      if (pulledNow && (r.kind === 'supply' || r.kind === 'labour')) r.ref.pulled = true;   // this site has its worker, pulled once
       if (v) assignRequest(S, v, r);
     });
   }
@@ -958,6 +963,15 @@
     S.t += dt;
     growPeople(S, dt);
     gather(S, dt);
+    S.buildings.forEach(function (b) {
+      if (!def(b.type).forester || !b.worker) return;
+      b.t += dt * speedOfId(S, b.worker);
+      if (b.t < def(b.type).every) return;
+      b.t = 0;
+      var stump = null, sd = 1e9;
+      S.trees.forEach(function (tr) { if (tr.phase <= 0) { var d = dist({ x: tr.cx, y: tr.cy }, pointOf(b)); if (d < sd) { sd = d; stump = tr; } } });
+      if (stump) { stump.phase = W.treePhases; stump.t = 0; S.log.push({ t: S.t, text: 'a seedling was planted' }); }
+    });
     S.buildings.forEach(function (b) { produce(S, b, dt); });
     // catches arrive at the lodge after the walk
     S.buildings.forEach(function (b) {

@@ -46,6 +46,7 @@
     tailor:     { name: 'Tailor',         size: 2, role: 'tailor', cost: { wood: 4, stone: 2 }, every: 8, uses: { grain: 1 }, makes: 'cloth', note: 'Cloth for the valley. Two trades make a specialist.' },
     apothecary: { name: 'Apothecary',     size: 2, role: 'apothecary', cost: { wood: 4, stone: 3 }, every: 12, uses: { herbs: 1 }, makes: 'remedy', note: 'Herbs make a remedy. Two trades make a specialist.' },
     // Resources and trades: the book's specialisms (smithing, healing, banking, teaching) and the food they need.
+    forester:   { name: 'Forester hut',  size: 2, role: 'forester', cost: { wood: 3, stone: 1 }, forester: true, every: 40, note: 'A forester replants the stumps in the woods with seedlings, so the wood renews.' },
     charcoal:   { name: 'Charcoal kiln', size: 2, role: 'charcoal burner', cost: { wood: 3, stone: 1 }, every: 12, uses: { wood: 4 }, makes: 'charcoal', note: 'Four logs slow-burned make one charcoal for the forge.' },
     mine:       { name: 'Mine',           size: 2, role: 'miner', cost: { wood: 3, stone: 3 }, every: 8, makes: 'ore', note: 'Ore from the hillside. A miner works the face.' },
     forge:      { name: 'Forge',          size: 2, role: 'ironsmith', cost: { wood: 2, stone: 4 }, every: 8, uses: { ore: 2, charcoal: 1 }, makes: 'iron', note: 'Two ore and a charcoal make one bar of iron.' },
@@ -99,49 +100,49 @@
   };
 
   var LEVELS = [
-    { id: '1-1', ch: 1, lv: 1, title: 'A roof', par: 180, trees: 8, rocks: 4,
+    { id: '1-1', ch: 1, lv: 1, title: 'A roof', par: 180, trees: 12, rocks: 4,
       start: { wood: 20, stone: 8, grain: 40, bread: 10, meat: 10 }, startBuildings: ['farm', 'hunting', 'fishery'], allow: ['house', 'shack', 'farm', 'hunting', 'fishery'],
       story: 'The first family asks for a roof. Place a house on a green square, and the valley will send its builders.',
       done: 'A roof over the first family.',
       goals: [{ t: 'built', b: 'house', n: 1, text: 'Build 1 house' }] },
-    { id: '1-2', ch: 1, lv: 2, title: 'Two homes', par: 300, trees: 8, rocks: 4,
+    { id: '1-2', ch: 1, lv: 2, title: 'Two homes', par: 300, trees: 12, rocks: 4,
       start: { wood: 24, stone: 8, grain: 40, bread: 10, meat: 10 }, startBuildings: ['farm', 'hunting', 'fishery'], allow: ['house', 'shack', 'farm', 'hunting', 'fishery'],
       story: 'A second family is on the road. Two houses, and room for four people.',
       done: 'Two homes, and four neighbours.',
       goals: [{ t: 'built', b: 'house', n: 2, text: 'Build 2 houses' }, { t: 'res', n: 4, text: '4 residents' }] },
-    { id: '1-3', ch: 1, lv: 3, title: 'Wood for the walls', par: 420, trees: 10, rocks: 4,
+    { id: '1-3', ch: 1, lv: 3, title: 'Wood for the walls', par: 420, trees: 15, rocks: 4,
       start: { wood: 12, stone: 4, grain: 40, bread: 10, meat: 10 }, startBuildings: ['farm', 'hunting', 'fishery'], allow: ['house', 'shack', 'farm', 'hunting', 'fishery'],
       story: 'The trees and the quarry work all day. Keep the wood and stone coming in for the walls.',
       done: 'Plenty of wood and stone for the walls.',
       goals: [{ t: 'made', item: 'wood', n: 12, text: 'Chop 12 wood' }, { t: 'made', item: 'stone', n: 6, text: 'Quarry 6 stone' }] },
 
-    { id: '2-1', ch: 2, lv: 1, title: 'The barn', par: 300, trees: 8, rocks: 4,
+    { id: '2-1', ch: 2, lv: 1, title: 'The barn', par: 300, trees: 12, rocks: 4,
       start: { wood: 24, stone: 12 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'store', 'fishery', 'pasture', 'cheesemaker', 'hunting'],
       story: 'Grain needs a barn. Build one, and let the grain come in.',
       done: 'The barn is full of grain.',
       goals: [{ t: 'built', b: 'barn', n: 1, text: 'Build a barn' }, { t: 'made', item: 'grain', n: 6, text: 'Make 6 grain' }] },
-    { id: '2-2', ch: 2, lv: 2, title: 'Flour', par: 420, trees: 8, rocks: 4,
+    { id: '2-2', ch: 2, lv: 2, title: 'Flour', par: 420, trees: 12, rocks: 4,
       start: { wood: 24, stone: 16 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'store', 'fishery', 'pasture', 'cheesemaker', 'hunting'],
       story: 'The mill grinds two grain into one flour. The barn needs to keep up.',
       done: 'Flour for the bakers.',
       goals: [{ t: 'built', b: 'barn', n: 1, text: 'A barn' }, { t: 'built', b: 'mill', n: 1, text: 'Build a mill' }, { t: 'made', item: 'flour', n: 6, text: 'Make 6 flour' }] },
-    { id: '2-3', ch: 2, lv: 3, title: 'Bread for everyone', par: 600, trees: 8, rocks: 4,
+    { id: '2-3', ch: 2, lv: 3, title: 'Bread for everyone', par: 600, trees: 12, rocks: 4,
       start: { wood: 28, stone: 30, grain: 40, bread: 10, meat: 10 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'store', 'fishery', 'pasture', 'cheesemaker', 'hunting'],
       story: 'The bakery turns flour into bread. Six loaves for the valley.',
       done: 'Six loaves, warm from the oven.',
       goals: [{ t: 'built', b: 'barn', n: 1, text: 'A barn' }, { t: 'built', b: 'mill', n: 1, text: 'A mill' }, { t: 'built', b: 'bakery', n: 1, text: 'Build a bakery' }, { t: 'made', item: 'bread', n: 6, text: 'Bake 6 bread' }] },
 
-    { id: '3-1', ch: 3, lv: 1, title: 'Planks', par: 300, trees: 10, rocks: 4,
+    { id: '3-1', ch: 3, lv: 1, title: 'Planks', par: 300, trees: 15, rocks: 4,
       start: { wood: 28, stone: 12 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'sawmill', 'store', 'fishery', 'pasture', 'cheesemaker', 'hunting', 'shack', 'cottage', 'manor', 'tailor', 'apothecary'],
       story: 'Good planks come from the sawmill. Build one and make eight.',
       done: 'Eight planks, stacked and dry.',
       goals: [{ t: 'built', b: 'sawmill', n: 1, text: 'Build a sawmill' }, { t: 'made', item: 'planks', n: 8, text: 'Make 8 planks' }] },
-    { id: '3-2', ch: 3, lv: 2, title: 'The town plan', par: 480, trees: 10, rocks: 4,
+    { id: '3-2', ch: 3, lv: 2, title: 'The town plan', par: 480, trees: 15, rocks: 4,
       start: { wood: 32, stone: 16 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'sawmill', 'store', 'fishery', 'pasture', 'cheesemaker', 'hunting', 'shack', 'cottage', 'manor', 'tailor', 'apothecary'],
       story: 'The valley needs a plan: houses, a barn, a mill, a bakery and a sawmill, with people to live in them.',
       done: 'A real town, with its work in place.',
       goals: [{ t: 'built', b: 'house', n: 3, text: '3 houses' }, { t: 'built', b: 'barn', n: 1, text: 'A barn' }, { t: 'built', b: 'mill', n: 1, text: 'A mill' }, { t: 'built', b: 'bakery', n: 1, text: 'A bakery' }, { t: 'built', b: 'sawmill', n: 1, text: 'A sawmill' }, { t: 'res', n: 6, text: '6 residents' }] },
-    { id: '3-3', ch: 3, lv: 3, title: 'Settled', par: 420, trees: 12, rocks: 4,
+    { id: '3-3', ch: 3, lv: 3, title: 'Settled', par: 420, trees: 18, rocks: 4,
       start: { wood: 40, stone: 20, grain: 30, bread: 6, meat: 6 }, startBuildings: ['farm', 'fishery', 'hunting'], allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'sawmill', 'store', 'fishery', 'pasture', 'cheesemaker', 'hunting', 'shack', 'cottage', 'manor', 'tailor', 'apothecary'],
       story: 'Eight people and their bread. Keep everyone fed for a full minute, and the valley is settled.',
       done: 'The valley is settled, and nobody goes hungry.',
@@ -158,6 +159,7 @@
 
   // Up to the fifth level only huts and shacks. Cottages and manors open after their amenities (see BUILD.needs).
   LEVELS.forEach(function (l, i) {
+    if (l.allow.indexOf('forester') < 0) l.allow.push('forester');
     if (i < 5) { if (l.allow.indexOf('shack') < 0) l.allow.push('shack'); return; }
     ['cottage', 'manor'].forEach(function (t) { if (l.allow.indexOf(t) < 0) l.allow.push(t); });
   });

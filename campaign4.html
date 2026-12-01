@@ -65,7 +65,7 @@
 <section id="screenPlay" class="screen" hidden>
   <canvas id="cv"></canvas>
   <div class="playHud">
-    <div class="playPanel"><strong id="playTitle"></strong><br><span id="timeText"></span><ul id="goalsList" class="goalsList"></ul><div id="stockText"></div><div id="villagerText"></div><button id="stopBtn" type="button" hidden>Put down the work</button><button id="cropBtn" type="button" hidden>Grows: Wheat</button><button id="deselectBtn" type="button" hidden>Deselect</button></div>
+    <div class="playPanel"><strong id="playTitle"></strong><br><span id="timeText"></span><ul id="goalsList" class="goalsList"></ul><div id="stockText"></div><div id="villagerText"></div><button id="stopBtn" type="button" hidden>Put down the work</button><button id="cropBtn" type="button" hidden>Grows: Wheat</button><button id="expediteBtn" type="button" hidden>Expedite</button><button id="deselectBtn" type="button" hidden>Deselect</button></div>
   </div>
   <div class="playBottom">
     <div id="tray" class="tray"></div>
@@ -98,6 +98,7 @@
       <label class="wideBtn" for="testToggle">Testing mode <small>Open every level, in any order, to try them. Off by default.</small>
         <input id="testToggle" type="checkbox" style="width:auto">
       </label>
+      <button id="cheatBtn" type="button" class="wideBtn">Cheat: +25 of every resource <small>testing only, for this level</small></button>
       <button id="btnReset" type="button" class="wideBtn danger">Reset Campaign 4 stars <small>other campaigns are not changed</small></button>
     </div>
   </section>
@@ -119,6 +120,7 @@
 
 <script src="js/c4-data.js"></script>
 <script src="js/c4-sim.js"></script>
+<script src="js/c4-building-art.js"></script>
 <script src="js/c4-art.js"></script>
 <script src="js/c4-game.js"></script>
 </body>

@@ -120,7 +120,8 @@
     pressman:    { shirt: 0xb08a4a, hat: 0x6b5a3a, pants: 0x4a3a2a, apron: 0x8a6a3a },
     brassmaker:  { shirt: 0xb0883a, hat: 0x4a3a2a, pants: 0x3a3028, apron: 0x6a5030 },
     'rune scholar': { shirt: 0x3a3a6a, hat: 0x2a2a4a, pants: 0x2a2a3a, apron: 0x5a5a8a },
-    'poultry keeper': { shirt: 0x9a8a5a, hat: 0x8a6a3a, pants: 0x4a3a2a, apron: 0x6a5a3a }
+    'poultry keeper': { shirt: 0x9a8a5a, hat: 0x8a6a3a, pants: 0x4a3a2a, apron: 0x6a5a3a },
+    forester: { shirt: 0x3f6a3a, hat: 0x2a4a2a, pants: 0x3a3028, apron: 0x5a4a30 }
   };
   C.star = 0xf4c542;                                   // the specialist's star (one voxel above the head)
 
@@ -143,21 +144,29 @@
   // Which role works which building, and the tool that role carries.
   const ROLE_OF = { farm: 'farmer', barn: 'farmer', mill: 'miller', bakery: 'baker', sawmill: 'sawyer', fishery: 'fisher',
     hunting: 'hunter', pasture: 'cowherd', cheesemaker: 'cheesemaker', tailor: 'tailor', apothecary: 'apothecary', store: 'courier',
-    hospital: 'healer', keep: 'guard', oilpress: 'pressman', brassworks: 'brassmaker', runetower: 'rune scholar', trading: 'trader', coop: 'poultry keeper',
+    hospital: 'healer', keep: 'guard', oilpress: 'pressman', brassworks: 'brassmaker', runetower: 'rune scholar', trading: 'trader', coop: 'poultry keeper', forester: 'forester',
     brewery: 'brewer', smithy: 'ironsmith', forge: 'ironsmith', charcoal: 'charcoal burner', mine: 'miner', sty: 'pig keeper',
     herbs: 'herbalist', apiary: 'beekeeper', counting: 'clerk', school: 'teacher', cart: 'wheelwright', market: 'trader' };
   const TOOL_OF = { farmer: 'hoe', miller: 'none', baker: 'peel', sawyer: 'saw', fisher: 'rod', hunter: 'bow', cowherd: 'stick',
     cheesemaker: 'pail', tailor: 'shears', apothecary: 'bottle', carrier: 'none', builder: 'hammer', woodcutter: 'axe', quarrier: 'pick', none: 'none',
-    courier: 'none', mason: 'hammer', wheelwright: 'saw', trader: 'none', healer: 'none', guard: 'stick', pressman: 'stick', brassmaker: 'hammer', 'rune scholar': 'none', 'poultry keeper': 'stick', brewer: 'stick', ironsmith: 'hammer', 'charcoal burner': 'stick', miner: 'pick', 'pig keeper': 'stick', herbalist: 'sickle', beekeeper: 'none', teacher: 'none', clerk: 'none' };
+    courier: 'none', mason: 'hammer', wheelwright: 'saw', trader: 'none', healer: 'none', guard: 'stick', pressman: 'stick', brassmaker: 'hammer', 'rune scholar': 'none', 'poultry keeper': 'stick', forester: 'sickle', brewer: 'stick', ironsmith: 'hammer', 'charcoal burner': 'stick', miner: 'pick', 'pig keeper': 'stick', herbalist: 'sickle', beekeeper: 'none', teacher: 'none', clerk: 'none' };
 
   // A builder or worker. leg: 's' stands, 0 or 1 is a stride. tool: a TOOL name or 'none'. arm: 1 raises the tool.
   // carry: a load on the back. role: the wardrobe. star: a specialist's star above the head.
-  function personVox(leg, carry, tool, arm, role, star) {
+  function personVox(leg, carry, tool, arm, role, star, sex, kid) {
     const v = new Vox();
     const w = ROLE[role] || ROLE.none;
-    const shirt = w.shirt, hat = w.hat, pants = w.pants;
+    const shirt = kid ? 0xf0b850 : w.shirt, hat = kid ? 0xe0583a : w.hat, pants = w.pants;
     const stride = leg === '1' ? 1 : 0;
-    if (leg === 's') {
+    if (kid) {
+      // a child: shorter legs, a brighter shirt, no tool
+      v.box(4, 4, 0, 5, 5, 2, pants);
+      v.box(5, 4, 0, 6, 5, 2, pants);
+    } else if (sex === 'f') {
+      // a woman: a skirt over the legs, and her hair under a head cloth
+      v.box(3, 3, 0, 7, 7, 3, shirt === w.shirt ? 0x8a3a6a : pants);
+      v.box(4, 4, 3, 6, 6, 4, shirt);
+    } else if (leg === 's') {
       v.box(4, 4, 0, 5, 5, 4, pants);
       v.box(5, 4, 0, 6, 5, 4, pants);
     } else {
@@ -189,7 +198,7 @@
   }
   // The key that names a person's look: pose, load, tool, arm, role and star. Used by the page and the showcase.
   function personKey(o) {
-    return ['person', o.leg || 's', o.carry ? 1 : 0, o.tool || 'none', o.arm || 0, o.role || 'none', o.star ? 1 : 0].join('-');
+    return ['person', o.leg || 's', o.carry ? 1 : 0, o.tool || 'none', o.arm || 0, o.role || 'none', o.star ? 1 : 0, o.sex || 'm', o.kid ? 1 : 0].join('-');
   }
 
   function buildVox(key) {
@@ -281,7 +290,7 @@
     } else if (key.indexOf('person') === 0) {
       // person-<leg>-<carry>-<tool>-<arm>
       const p = key.split('-');
-      return personVox(p[1], p[2] === '1', p[3], parseInt(p[4], 10), p[5] || 'none', p[6] === '1').list();
+      return personVox(p[1], p[2] === '1', p[3], parseInt(p[4], 10), p[5] || 'none', p[6] === '1', p[7] || 'm', p[8] === '1').list();
     }
     return v.list();
   }

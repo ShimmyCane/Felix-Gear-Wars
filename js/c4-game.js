@@ -65,7 +65,7 @@
   }
 
   // ---- play state ----
-  var S = null, paused = false, speed = 1, last = 0, endT = 0, raf = 0, selType = null, msgT = 0, selVillager = null, selFarm = null;
+  var S = null, paused = false, speed = 1, last = 0, endT = 0, raf = 0, selType = null, msgT = 0, selVillager = null, selFarm = null, selSite = null;
   var cv = $('cv'), ctx = cv.getContext('2d'), DPR = 1;
   // The camera: a base fit (Z0, centre TX0/TY0) and the player's zoom and pan on top of it.
   var Z0 = 1, TX0 = 0, TY0 = 0, zoom = 1, panX = 0, panY = 0, Z = 1, TX = 0, TY = 0;
@@ -148,7 +148,7 @@
     if (loaded) S = loaded;
     else if (carry) SIM.nextLevel(S, id);
     else S = SIM.create(id);
-    selType = current.allow[0]; selVillager = null; selFarm = null;
+    selType = current.allow[0]; selVillager = null; selFarm = null; selSite = null;
     paused = false; speed = 1; endT = 0; zoom = 1; panX = 0; panY = 0;
     $('playTitle').textContent = current.ch + '-' + current.lv + ' · ' + current.title;
     buildTray();
@@ -210,6 +210,12 @@
     }
     // tapping a farm chooses it: the crop button then changes what it grows
     var occAt = S.occ[c.cx + ',' + c.cy];
+    if (occAt && occAt.kind === 'site' && !occAt.ref.rubble) {
+      selSite = occAt.ref; selFarm = null;
+      say('Building site selected. Expedite it to pull more workers off their jobs to build it.');
+      updateHud(); return;
+    }
+    selSite = null;
     if (occAt && occAt.kind === 'building' && occAt.ref.plots) {
       selFarm = occAt.ref;
       say('Farm selected. Tap the crop button to choose what it grows.');
@@ -291,7 +297,7 @@
   // How a villager looks: the role from their job or task, the tool in hand, a load, the stride, and the star
   // for a specialist (a worker in a home-quality job, or one who has become an expert).
   function lookOf(v, mv, t) {
-    var o = { leg: 's', carry: false, tool: 'none', arm: 0, role: 'none', star: false };
+    var o = { leg: 's', carry: false, tool: 'none', arm: 0, role: 'none', star: false, sex: v.sex, kid: v.age < 16 };
     if (mv) { o.leg = Math.floor(t * 5) % 2 ? '1' : '0'; o.carry = !!mv.carry; }
     if (v.task) {
       o.role = v.task.kind === 'labour' ? 'mason' : 'courier';          // masons build; couriers carry
@@ -451,6 +457,8 @@
       (sel ? ' · selected ' + (sel.job ? 'working on ' + sel.job.kind : 'idle') : '');
     $('stopBtn').hidden = !(sel && sel.job);
     $('cropBtn').hidden = !selFarm;
+    $('expediteBtn').hidden = !selSite;
+    if (selSite) $('expediteBtn').textContent = selSite.expedite ? 'Expedited' : 'Expedite';
     if (selFarm) $('cropBtn').textContent = 'Grows: ' + D.CROPS[selFarm.crop].name;
     $('deselectBtn').hidden = !selVillager;
     $('timeText').textContent = Math.floor(S.t / 60) + ':' + String(Math.floor(S.t % 60)).padStart(2, '0') + ' · par ' + current.par + ' s';
@@ -476,6 +484,18 @@
     $('storyBack').addEventListener('click', buildMap);
     $('pauseBtn').addEventListener('click', function () { paused = !paused; updateHud(); });
     $('speedBtn').addEventListener('click', function () { speed = speed === 1 ? 2 : 1; $('speedBtn').textContent = speed + '×'; });
+    $('expediteBtn').addEventListener('click', function () {
+      if (!selSite) return;
+      selSite.expedite = !selSite.expedite;
+      say(selSite.expedite ? 'Expedited: more workers will come to this build, one at a time.' : 'Back to the normal pace.');
+      updateHud();
+    });
+    $('cheatBtn').addEventListener('click', function () {
+      if (!S) { say('Start a level first.'); return; }
+      SIM.RES.forEach(function (k) { S.stock[k] = (S.stock[k] || 0) + 25; });
+      say('+25 of every resource.');
+      updateHud();
+    });
     $('cropBtn').addEventListener('click', function () {
       if (!selFarm) return;
       var ready = Object.keys(D.CROPS).filter(function (k) { return D.CROPS[k].ready; });
