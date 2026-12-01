@@ -15,7 +15,7 @@
   // The map grows outward by a ring of two or three cells on each level after the first (alternating, so it is always 2 to 3).
   // It grows to the right and down, so every cell keeps its place.
   function ringWidth(j) { return j % 2 === 0 ? 2 : 3; }
-  function sizeFor(idx) { var n = N; for (var j = 1; j <= idx; j++) n += ringWidth(j); return n; }
+  function sizeFor(idx) { var n = N; for (var j = 1; j <= idx; j++) n += 2 * ringWidth(j); return n; }   // a ring on every side
   function levelIndex(id) { for (var i = 0; i < D.LEVELS.length; i++) if (D.LEVELS[i].id === id) return i; return 0; }
   function gridN(S) { return S.N || N; }
   var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy', 'eggs',
@@ -44,6 +44,8 @@
   function create(levelId) {
     var lv = D.levelById(levelId);
     if (!lv) throw new Error('no level ' + levelId);
+    // the stockpile and the Town hall sit in the middle of the valley; each ring grows out around it
+    STOCK.x = STOCK.y = Math.floor(sizeFor(levelIndex(levelId)) / 2);
     var S = {
       level: lv, t: 0, rng: rng(hashId(levelId)), stock: zero(), reserved: zero(), made: zero(), N: sizeFor(levelIndex(levelId)), rivers: [],
       sites: [], buildings: [], stores: [{ x: STOCK.x, y: STOCK.y, start: true }], trees: [], rocks: [],
@@ -266,11 +268,30 @@
     (n.built || []).forEach(function (b) { if (!S.buildings.some(function (x) { return x.type === b; })) miss.push(b); });
     return miss.length ? 'needs ' + miss.join(' and ') : null;
   }
-  // The ring a level adds: trees and rocks here and there, at most one lake, and a river along its inner edge half the time.
-  function growRing(S, oldN) {
+  // Everything in the valley moves by w when a ring is added on the left and top, so the middle stays the middle.
+  // Tasks in progress are dropped (their walks are measured from the old cells).
+  function shiftWorld(S, w) {
+    S.villagers.forEach(function (v) { if (v.task) cancelTask(S, v); });
+    [S.buildings, S.sites, S.trees, S.rocks, S.ponds, S.woods, S.rivers, S.stores].forEach(function (list) {
+      list.forEach(function (o) { if (o.cx !== undefined) { o.cx += w; o.cy += w; } if (o.x !== undefined) { o.x += w; o.y += w; } });
+    });
+    S.camp.cx += w; S.camp.cy += w;
+    STOCK.x += w; STOCK.y += w;
+    S.occ = {};
+    S.occ[key(STOCK.x, STOCK.y)] = { kind: 'stock' };
+    S.buildings.forEach(function (b) { for (var x = b.cx; x < b.cx + b.size; x++) for (var y = b.cy; y < b.cy + b.size; y++) S.occ[key(x, y)] = { kind: 'building', ref: b }; });
+    S.sites.forEach(function (s) { if (s.upgrade) return; for (var x = s.cx; x < s.cx + s.size; x++) for (var y = s.cy; y < s.cy + s.size; y++) S.occ[key(x, y)] = { kind: 'site', ref: s }; });
+    S.trees.forEach(function (t) { S.occ[key(t.cx, t.cy)] = { kind: 'tree', ref: t }; });
+    S.rocks.forEach(function (r) { S.occ[key(r.cx, r.cy)] = { kind: 'rock', ref: r }; });
+    S.ponds.forEach(function (p) { for (var x = p.cx; x < p.cx + 2; x++) for (var y = p.cy; y < p.cy + 2; y++) S.occ[key(x, y)] = { kind: 'water' }; });
+    S.rivers.forEach(function (r) { if (!S.occ[key(r.x, r.y)]) S.occ[key(r.x, r.y)] = { kind: 'river' }; });
+  }
+  // The ring a level adds, on every side: trees and rocks here and there, at most one lake, and a river across one side half the time.
+  function growRing(S, oldN, w) {
     var n = S.N, x, y, r, VAR = ['round', 'pine', 'birch', 'bush'];
+    function inside(px, py) { return px >= w && px < w + oldN && py >= w && py < w + oldN; }
     for (x = 0; x < n; x++) for (y = 0; y < n; y++) {
-      if (x < oldN && y < oldN) continue;
+      if (inside(x, y)) continue;
       if (dist({ x: x, y: y }, STOCK) <= 2 || S.occ[key(x, y)]) continue;
       r = S.rng();
       if (r < 0.14) {
@@ -283,9 +304,9 @@
     }
     if (S.rng() < 0.5) {                                   // one lake, if a free two by two fits in the ring
       for (var tries = 0; tries < 40; tries++) {
-        var lx = oldN - 1 + Math.floor(S.rng() * (n - oldN + 1)), ly = Math.floor(S.rng() * (n - 1));
+        var lx = Math.floor(S.rng() * (n - 1)), ly = Math.floor(S.rng() * (n - 1));
         var ok = lx >= 0 && ly >= 0 && lx + 1 < n && ly + 1 < n;
-        for (x = lx; ok && x < lx + 2; x++) for (y = ly; ok && y < ly + 2; y++) if (S.occ[key(x, y)] || dist({ x: x, y: y }, STOCK) <= 2) ok = false;
+        for (x = lx; ok && x < lx + 2; x++) for (y = ly; ok && y < ly + 2; y++) if (S.occ[key(x, y)] || inside(x, y) || dist({ x: x, y: y }, STOCK) <= 2) ok = false;
         if (ok) {
           for (x = lx; x < lx + 2; x++) for (y = ly; y < ly + 2; y++) S.occ[key(x, y)] = { kind: 'water' };
           S.ponds.push({ cx: lx, cy: ly, size: 2, fish: D.WILD.pondStart, cap: D.WILD.fishCap, worker: null });
@@ -293,10 +314,9 @@
         }
       }
     }
-    if (S.rng() < 0.5) {                                   // one river along the inner edge of the ring, from the top to a random point
-      var yEnd = Math.floor(n * (0.6 + 0.4 * S.rng()));
+    if (S.rng() < 0.5) {                                   // one river across the ring on its left or right side
+      var rx = S.rng() < 0.5 ? w - 1 : w + oldN, yEnd = Math.floor(n * (0.6 + 0.4 * S.rng()));
       for (y = 0; y < yEnd && y < n; y++) {
-        var rx = oldN;
         if (S.occ[key(rx, y)] || dist({ x: rx, y: y }, STOCK) <= 2) continue;
         S.occ[key(rx, y)] = { kind: 'river' }; S.rivers.push({ x: rx, y: y });
       }
@@ -1029,13 +1049,14 @@
       trees: S.trees.map(function (t) { return Object.assign({}, t); }),
       rocks: S.rocks.map(function (r) { return Object.assign({}, r); }),
       woods: S.woods.map(function (w) { return { cx: w.cx, cy: w.cy, game: w.game, trees: w.trees.map(function (t) { return tIdx.get(t); }) }; }),
-      ponds: S.ponds.map(function (p) { return Object.assign({}, p); }), N: S.N, rivers: S.rivers,
+      ponds: S.ponds.map(function (p) { return Object.assign({}, p); }), N: S.N, rivers: S.rivers, stockAt: [STOCK.x, STOCK.y],
       stores: S.stores.map(function (st) { return { x: st.x, y: st.y, start: !!st.start, ref: st.ref ? bIdx.get(st.ref) : null }; })
     };
   }
   function deserialize(d) {
     var lv = D.levelById(d.level);
     if (!lv || d.v !== 1) throw new Error('not a valley save');
+    if (d.stockAt) { STOCK.x = d.stockAt[0]; STOCK.y = d.stockAt[1]; }
     var S = {
       level: lv, t: d.t, rng: rng(hashId(d.level) + Math.floor(d.t)), stock: d.stock, reserved: zero(), made: d.made,
       sites: [], buildings: [], stores: [], trees: [], rocks: [], woods: [], ponds: [], occ: {}, villagers: [], builders: [],
@@ -1084,7 +1105,7 @@
     if (!lv) return 'no such level';
     S.level = lv;
     var oldN = gridN(S), newN = sizeFor(levelIndex(id));
-    if (newN > oldN) { S.N = newN; growRing(S, oldN); S.log.push({ t: S.t, text: 'the valley grew by a ring' }); }
+    if (newN > oldN) { var w = (newN - oldN) / 2; shiftWorld(S, w); S.N = newN; growRing(S, oldN, w); S.log.push({ t: S.t, text: 'the valley grew by a ring' }); }
     S.levelStart = S.t;
     S.done = false;
     S.stars = 0;

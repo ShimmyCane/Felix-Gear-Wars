@@ -349,7 +349,7 @@
     for (var j = 0; j < GN; j++) for (var i = 0; i < GN; i++) {
       var pts = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(function (p) { return toScreen(p[0], p[1]); });
       ctx.beginPath(); pts.forEach(function (p, n) { if (n) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath();
-      var base = (i <= 2 && j <= 2) ? 0xd7b98a : (((i + j) & 1) ? 0xa8d683 : 0x9ccb76);
+      var base = (Math.abs(i - SIM.STOCK.x) <= 2 && Math.abs(j - SIM.STOCK.y) <= 2) ? 0xd7b98a : (((i + j) & 1) ? 0xa8d683 : 0x9ccb76);
       ctx.fillStyle = ART.shade(base, 1); ctx.fill();
       ctx.strokeStyle = ART.shade(base, 0.97); ctx.lineWidth = 0.6; ctx.stroke();
     }
@@ -508,10 +508,34 @@
     $('timeText').textContent = Math.floor(S.t / 60) + ':' + String(Math.floor(S.t % 60)).padStart(2, '0') + ' · par ' + current.par + ' s';
     $('pauseBtn').textContent = paused ? 'Play' : 'Pause';
   }
+  // Show the last completed save as text, to copy out (for example to send it along to be looked at).
+  showAuto();
+  $('autoBtn') && $('autoBtn').addEventListener('click', function () {
+    var box = $('autoOut'), rec = readAuto();
+    if (!rec) { say('No level has been completed yet.'); return; }
+    box.hidden = !box.hidden;
+    box.value = JSON.stringify(rec);
+    box.select();
+  });
+  // The autosave: the valley as it was at the last completed level. Only the most recent is kept.
+  var AUTO_KEY = 'fgw.c4auto';
+  function autoSave() {
+    try {
+      localStorage.setItem(AUTO_KEY, JSON.stringify({ name: current.ch + '-' + current.lv + ' ' + current.title, when: new Date().toLocaleString(), stars: S.stars, data: SIM.serialize(S) }));
+    } catch (e) { /* no storage here: nothing kept */ }
+    showAuto();
+  }
+  function readAuto() { try { return JSON.parse(localStorage.getItem(AUTO_KEY) || 'null'); } catch (e) { return null; } }
+  function showAuto() {
+    var el = $('autoText'); if (!el) return;
+    var rec = readAuto();
+    el.textContent = rec ? rec.name + ' (' + rec.stars + ' stars, ' + rec.when + ')' : 'none yet';
+  }
   function onDone() {
     var id = current.id, prev = P.stars[id] || 0;
     if (S.stars > prev) P.stars[id] = S.stars;
     saveP();
+    autoSave();
     setTimeout(function () { showResult(); }, 900);
   }
   function showResult() {
