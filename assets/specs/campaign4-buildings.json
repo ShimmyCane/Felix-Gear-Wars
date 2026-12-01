@@ -1,6 +1,6 @@
 {
  "id": "campaign4-buildings",
- "version": 4,
+ "version": 5,
  "unit": {
   "voxels_per_cell": 10,
   "largest_building_cells": 2
@@ -40,6 +40,15 @@
    "size": 1,
    "description": "The first home: one room for a couple and their children. Cream walls, a red roof, a dark door and a glass window.",
    "prompt": "A small storybook hut, one room, cream plaster walls, a steep red tile roof, a dark wooden door and one round glass window, warm afternoon light, hand-painted folk style, seen from a three-quarter view.",
+   "design": {
+    "layout": "One room in a small yard. A low fence of posts and rails runs round a patch of garden.",
+    "outdoors": "A washing line, a water butt by the door, and a hen or two pecking at the fence.",
+    "moving_parts": [
+     "washing on the line",
+     "the door"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
    "boxes": [
     [
      1,
@@ -110,7 +119,7 @@
      "id": "hearth",
      "frames": 2,
      "fps": 2,
-     "what": "flicker in the window, two frames"
+     "what": "The window flickers as if a fire is lit inside, two frames, a slow warm beat."
     }
    ]
   },
@@ -120,6 +129,15 @@
    "size": 1,
    "description": "A plain home for a family with two children, with a stove pipe and a lean-to roof. A little bigger than a hut.",
    "prompt": "A weathered wooden shack, one room, grey-brown planks, a dark sloping roof, a dark doorway and a stove pipe, folk storybook style.",
+   "design": {
+    "layout": "A single room with a lean-to roof, set among a few posts and a rail fence. Firewood is stacked against one wall.",
+    "outdoors": "Firewood split on a chopping block, a stove pipe smoking, a dog asleep by the step.",
+    "moving_parts": [
+     "the stove pipe smoke",
+     "the door"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
    "boxes": [
     [
      1,
@@ -172,7 +190,7 @@
      "id": "smoke",
      "frames": 2,
      "fps": 2,
-     "what": "smoke from the stove pipe, two frames"
+     "what": "Smoke rises from the stove pipe in two puffs; the top curls to the side in the second frame."
     }
    ]
   },
@@ -182,6 +200,15 @@
    "size": 2,
    "description": "Two rooms round a yard. Tailors work here, and families are happier.",
    "prompt": "A two-by-two cottage with cream walls, a deep red roof, a brick chimney, a central dark door and glass windows, folk storybook style.",
+   "design": {
+    "layout": "Two rooms round a small yard, with a fence on the front and a gate. A separate woodshed stands at the back.",
+    "outdoors": "Children and a parent working in the garden, washing on a line, bread cooling on a sill.",
+    "moving_parts": [
+     "the washing",
+     "the gate"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
    "boxes": [
     [
      1,
@@ -288,7 +315,7 @@
      "id": "smoke",
      "frames": 2,
      "fps": 2,
-     "what": "chimney puffs, two frames"
+     "what": "Two puffs from the chimney; the second drifts further up and thins."
     }
    ]
   },
@@ -298,6 +325,16 @@
    "size": 2,
    "description": "The top home: several apartments under one roof, with a stone ground floor and a corner tower. Apothecaries live here.",
    "prompt": "A two-by-two manor, stone ground floor, cream upper storey with tall glass windows, a red roof and a small corner tower, storybook folk style.",
+   "design": {
+    "layout": "A compound: the main house, a walled courtyard with a gate, and a small garden. Apartments share the upper floors.",
+    "outdoors": "People crossing the courtyard, a cart being loaded at the gate, a flag on the tower.",
+    "moving_parts": [
+     "the flag on the tower",
+     "the courtyard gate",
+     "lamps in the windows"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
    "boxes": [
     [
      1,
@@ -422,7 +459,7 @@
      "id": "windows",
      "frames": 2,
      "fps": 1,
-     "what": "lamps light the windows at dusk, two frames"
+     "what": "The windows go from dark to lamplit in two steps at dusk."
     }
    ]
   },
@@ -432,6 +469,15 @@
    "size": 2,
    "description": "The Works gathers here. A stone hall with no tower: the Great Heart gear is set in its front, and it turns to keep the year. Everyone is a little happier for it.",
    "prompt": "A two-by-two town hall: stone walls, a flat dark roof with no tower, a large steel gear set in the front wall with a gold hub, a dark door below it, storybook folk style.",
+   "design": {
+    "layout": "A stone hall with no tower, set back from a square. A low wall and a bench run along the front.",
+    "outdoors": "A notice board by the door, people gathered on the square, the bell-less gear turning above the door.",
+    "moving_parts": [
+     "the Great Heart gear on the front wall",
+     "the lamps"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
    "boxes": [
     [
      1,
@@ -583,13 +629,13 @@
      "id": "gear",
      "frames": 4,
      "fps": 2,
-     "what": "the gear on the front turns one tooth at a time"
+     "what": "The gear on the front wall turns one tooth at a time, four frames, the hub stays still."
     },
     {
      "id": "windows",
      "frames": 2,
      "fps": 1,
-     "what": "lamps light the windows at dusk"
+     "what": "The lamps in the two front windows come on in two steps."
     }
    ]
   },
@@ -599,6 +645,16 @@
    "size": 2,
    "description": "Four plots of wheat, two by two. A farmer plants them, one plant for every two plots, and brings the harvest in. A small shed keeps the tools.",
    "prompt": "A two-by-two farm seen from above: four soil plots in a square, two sown with golden wheat, green grass round them, a small red-roofed shed on the fourth plot, storybook folk style.",
+   "design": {
+    "layout": "Four plots of wheat in a square, a shed on the fourth plot, and a fence round the whole field.",
+    "outdoors": "A farmer planting and cutting by hand, a scarecrow between the plots, a cart at the gate.",
+    "moving_parts": [
+     "wheat on the sown plots",
+     "the farmer",
+     "the plots as they ripen"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
    "boxes": [
     [
      0,
@@ -705,13 +761,13 @@
      "id": "wheat",
      "frames": 4,
      "fps": 2,
-     "what": "wheat sways on the sown plots"
+     "what": "The wheat on the sown plots sways in four frames, leaning one way then the other."
     },
     {
      "id": "plots",
      "frames": 4,
      "fps": 1,
-     "what": "each plot steps to its next stage"
+     "what": "Each plot steps through its stages: bare, sprout, grown, ripe, and back to bare."
     }
    ]
   },
@@ -721,6 +777,15 @@
    "size": 2,
    "description": "A second stockpile near the workplaces: crates and planks where carriers drop their loads.",
    "prompt": "A two-by-two stockpile yard: stacked wooden crates on a plank floor, no roof, warm storybook folk style.",
+   "design": {
+    "layout": "An open yard of plank floor with stacks of crates, under a sloping awning. A fence keeps the yard in.",
+    "outdoors": "Carriers setting down loads, a cart backing in, a tally board by the gate.",
+    "moving_parts": [
+     "carriers",
+     "the crates as they are stacked"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
    "boxes": [
     [
      1,
@@ -764,7 +829,7 @@
      "id": "stack",
      "frames": 2,
      "fps": 1,
-     "what": "a carrier drops a crate on the stack"
+     "what": "A carrier lowers a crate onto the stack in two frames."
     }
    ]
   },
@@ -774,6 +839,16 @@
    "size": 2,
    "description": "Where grain is threshed and kept. A dark wooden barn with a red roof and hay by the door.",
    "prompt": "A two-by-two timber barn, orange-brown boards, a dark red roof, a wide dark door and a stack of golden hay beside it, storybook folk style.",
+   "design": {
+    "layout": "A tall barn with a wide door, a hay yard in front, and a low fence round the yard.",
+    "outdoors": "Hay pitched from a cart, a pen for the animals, dust from the threshing floor.",
+    "moving_parts": [
+     "the barn door",
+     "the hay being pitched",
+     "dust from the threshing"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
    "boxes": [
     [
      0,
@@ -853,7 +928,7 @@
      "id": "dust",
      "frames": 2,
      "fps": 2,
-     "what": "dust drifts from the door while threshing"
+     "what": "Dust puffs out of the door in three steps while the threshing goes on."
     }
    ]
   },
@@ -863,6 +938,16 @@
    "size": 2,
    "description": "Grinds grain into flour. A stone tower with a red cap and wooden sails.",
    "prompt": "A two-by-two stone windmill, round stone tower, red conical cap, wooden sails, a dark door at the base, storybook folk style.",
+   "design": {
+    "layout": "A stone tower on a raised mound, with a grinding house at its foot and a sack hoist on the wall.",
+    "outdoors": "A sack hoist lifting grain to the door, a cart of sacks waiting, flour on the path.",
+    "moving_parts": [
+     "the sails, turned by the wind",
+     "the grinding stones inside, driven by the shaft",
+     "the sack hoist"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
    "boxes": [
     [
      4,
@@ -942,13 +1027,13 @@
      "id": "sails",
      "frames": 4,
      "fps": 2,
-     "what": "the sails turn in four steps"
+     "what": "The sails, turned by the wind, go round in four steps; the sack hoist lifts with them."
     },
     {
      "id": "flour",
      "frames": 3,
      "fps": 3,
-     "what": "flour puffs from the door"
+     "what": "Flour puffs out of the grinding house door in three steps."
     }
    ]
   },
@@ -958,6 +1043,16 @@
    "size": 2,
    "description": "Flour becomes bread here. A stone bakehouse with a chimney and a warm oven.",
    "prompt": "A two-by-two stone bakehouse, red roof, a tall chimney with a dark top, a dark door and a window glowing warm from the oven, storybook folk style.",
+   "design": {
+    "layout": "A stone bakehouse with a yard at the back, a bread rack and a woodpile under a lean-to.",
+    "outdoors": "Loaves cooling on racks in the yard, a baker carrying a peel, wood carried in from the pile.",
+    "moving_parts": [
+     "the oven door",
+     "smoke from the chimney",
+     "the baker at the peel"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
    "boxes": [
     [
      1,
@@ -1037,13 +1132,13 @@
      "id": "oven",
      "frames": 2,
      "fps": 2,
-     "what": "the oven glow pulses, two frames"
+     "what": "The oven glow brightens and dims in two frames, the baker moving between them."
     },
     {
      "id": "smoke",
      "frames": 3,
      "fps": 2,
-     "what": "chimney smoke"
+     "what": "Chimney smoke rises in three steps and drifts over the yard."
     }
    ]
   },
@@ -1053,6 +1148,16 @@
    "size": 2,
    "description": "Two grain make a jug of beer. Stone walls, two barrels and a brick chimney.",
    "prompt": "A two-by-two brewery: stone walls, a red roof, two oak barrels by the door and a brick chimney, storybook folk style.",
+   "design": {
+    "layout": "A stone brewhouse with a yard and a row of barrels under a roof. A brick chimney.",
+    "outdoors": "Barrels rolled into the yard, a cart taking jugs out, steam from the kettle.",
+    "moving_parts": [
+     "the kettle bubbles",
+     "steam from the chimney",
+     "the barrels being moved"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
    "boxes": [
     [
      1,
@@ -1132,7 +1237,7 @@
      "id": "bubbles",
      "frames": 3,
      "fps": 3,
-     "what": "the kettle bubbles, three frames"
+     "what": "The kettle bubbles in three frames; steam lifts off it."
     }
    ]
   },
@@ -1142,6 +1247,16 @@
    "size": 2,
    "description": "Logs become planks. An open shed with a steel saw blade, a small gear on the frame, and a stack of logs.",
    "prompt": "A two-by-two open sawmill shed on wooden posts, a steel saw frame with a small gear, a stack of logs on one side and fresh planks on the other, storybook folk style.",
+   "design": {
+    "layout": "An open-sided shed over a log bay, with the saw frame at the back and planks stacked at the front.",
+    "outdoors": "Logs rolled in from a cart, planks stacked to dry, sawdust on the ground.",
+    "moving_parts": [
+     "the saw blade",
+     "the small gear on the frame, turned by the water wheel",
+     "logs on the carriage"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
    "boxes": [
     [
      0,
@@ -1293,13 +1408,13 @@
      "id": "blade",
      "frames": 4,
      "fps": 4,
-     "what": "the saw blade flicks up and down"
+     "what": "The blade goes up and down in four steps; the planks shift on the carriage."
     },
     {
      "id": "gear",
      "frames": 4,
      "fps": 2,
-     "what": "the small gear turns"
+     "what": "The small gear on the frame turns one tooth at a time, four steps."
     }
    ]
   },
@@ -1309,6 +1424,16 @@
    "size": 2,
    "description": "Wood and stone make tools for the workers. Stone walls, a forge and an anvil.",
    "prompt": "A two-by-two smithy: stone walls, a dark roof, a glowing forge at the front, an anvil and a brick chimney, storybook folk style.",
+   "design": {
+    "layout": "A stone forge building with a yard in front for the anvil and a bellows on the wall.",
+    "outdoors": "A wagon wheel being fitted, tools hung on the wall, the forge glowing through the door.",
+    "moving_parts": [
+     "the bellows",
+     "sparks from the anvil",
+     "the hammer"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
    "boxes": [
     [
      1,
@@ -1397,13 +1522,13 @@
      "id": "sparks",
      "frames": 3,
      "fps": 4,
-     "what": "sparks fly from the anvil"
+     "what": "Sparks fly from the anvil in three bursts, each one a little higher."
     },
     {
      "id": "forge",
      "frames": 3,
      "fps": 3,
-     "what": "the forge flickers"
+     "what": "The forge flickers in three frames."
     }
    ]
   },
@@ -1413,6 +1538,16 @@
    "size": 2,
    "description": "Fish and game for the table. A drying shed on the edge of a blue pond with net poles.",
    "prompt": "A two-by-two fishery: a wooden drying shed with a dark roof, a blue pond at the front and two wooden net poles with a net, storybook folk style.",
+   "design": {
+    "layout": "A drying shed on the bank of a small pond, with a jetty and two net poles.",
+    "outdoors": "Nets hung to dry, fish laid on racks, a boat on the pond.",
+    "moving_parts": [
+     "the net on its poles",
+     "ripples on the pond",
+     "the boat on the water"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
    "boxes": [
     [
      1,
@@ -1483,13 +1618,13 @@
      "id": "water",
      "frames": 3,
      "fps": 1,
-     "what": "the pond ripples, three frames"
+     "what": "Ripples spread across the pond in three frames, from the centre outward."
     },
     {
      "id": "net",
      "frames": 2,
      "fps": 1,
-     "what": "the net sways on its poles"
+     "what": "The net on its poles sways in two frames."
     }
    ]
   },
@@ -1499,6 +1634,16 @@
    "size": 2,
    "description": "A hunter brings in game from the woods. A brown lodge with a bow on the wall.",
    "prompt": "A two-by-two hunting lodge of dark logs, a brown roof, a dark doorway and a bow hanging on the outside wall, storybook folk style.",
+   "design": {
+    "layout": "A log lodge at the edge of a wood, with a fence of stakes round a drying yard.",
+    "outdoors": "Game hung from the eaves, a hunter coming in from the trees, a dog by the gate.",
+    "moving_parts": [
+     "the bow on the wall",
+     "the game on the hooks",
+     "the hunter coming and going"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
    "boxes": [
     [
      1,
@@ -1569,7 +1714,7 @@
      "id": "bow",
      "frames": 2,
      "fps": 2,
-     "what": "the bow shivers on the wall"
+     "what": "The bow shivers on its hook in two frames, as if a breeze has caught it."
     }
    ]
   },
@@ -1579,6 +1724,16 @@
    "size": 2,
    "description": "A two-by-two field inside a wooden fence, with a water trough. Cows graze here and give milk.",
    "prompt": "A two-by-two pasture: green grass inside a wooden fence, a steel water trough, two white cows grazing, storybook folk style.",
+   "design": {
+    "layout": "A fenced field with a gate, a water trough and a small shelter for the cows.",
+    "outdoors": "Cows grazing, a cowherd walking the fence, a pail by the gate.",
+    "moving_parts": [
+     "the cows grazing",
+     "the cowherd",
+     "the water in the trough"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
    "boxes": [
     [
      0,
@@ -1802,7 +1957,7 @@
      "id": "cows",
      "frames": 3,
      "fps": 1,
-     "what": "the cows shift their weight and swish their tails"
+     "what": "The cows shift their weight and swish their tails in three steps."
     }
    ]
   },
@@ -1812,6 +1967,16 @@
    "size": 2,
    "description": "Two milk make a cheese. Cream walls, a steel vat and cheese wheels on the shelf.",
    "prompt": "A two-by-two cheese maker: cream plaster walls, a red roof, a steel vat at the side and round golden cheese wheels on a shelf, storybook folk style.",
+   "design": {
+    "layout": "A cream-walled dairy with a yard, a cold cellar door, and racks of cheese under a lean-to.",
+    "outdoors": "Milk pails carried in from the pasture, cheeses turned on the racks.",
+    "moving_parts": [
+     "the vat lid",
+     "the cheeses turned on the racks",
+     "steam from the vat"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
    "boxes": [
     [
      1,
@@ -1882,7 +2047,7 @@
      "id": "vat",
      "frames": 2,
      "fps": 1,
-     "what": "the vat lid rises and falls"
+     "what": "The vat lid rises and falls in two frames; steam shows under it."
     }
    ]
   },
@@ -1892,6 +2057,16 @@
    "size": 2,
    "description": "Cloth for the valley. A workshop with a purple roof and cloth hanging in the window.",
    "prompt": "A two-by-two tailor workshop: cream walls, a purple roof, purple cloth hanging in the front window, a bolt of cloth on a rack, storybook folk style.",
+   "design": {
+    "layout": "A workshop with a yard for the drying cloth, a fence round it, and a rack of bolts by the door.",
+    "outdoors": "Cloth hung on lines to dry, a bolt carried to the door, thread on a spool.",
+    "moving_parts": [
+     "the cloth on the lines",
+     "the spool",
+     "the shears"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
    "boxes": [
     [
      1,
@@ -1971,7 +2146,7 @@
      "id": "cloth",
      "frames": 2,
      "fps": 1,
-     "what": "the cloth in the window flutters"
+     "what": "The cloth in the window flutters in two frames."
     }
    ]
   },
@@ -1981,6 +2156,16 @@
    "size": 2,
    "description": "Remedies from herbs. A stone shop with a green roof, glass bottles and a gold sign.",
    "prompt": "A two-by-two apothecary: stone walls, a green tiled roof, glass bottles in the window, a gold hanging sign, storybook folk style.",
+   "design": {
+    "layout": "A stone shop with a herb garden in a walled yard, and a shelf of jars at the door.",
+    "outdoors": "Herbs hung to dry, a basket of plants carried in, a gold sign swinging over the door.",
+    "moving_parts": [
+     "the sign",
+     "the pot over the fire",
+     "herbs hung to dry"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
    "boxes": [
     [
      1,
@@ -2060,7 +2245,7 @@
      "id": "pot",
      "frames": 2,
      "fps": 2,
-     "what": "the pot bubbles, two frames"
+     "what": "The pot bubbles in two frames and sends up a little steam."
     }
    ]
   }

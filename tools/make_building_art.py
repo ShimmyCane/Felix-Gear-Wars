@@ -304,8 +304,139 @@ BUILDINGS = [
 ]
 
 
+# Design descriptions for the next pass: the layout (a building and its yard, not just the footprint),
+# what happens outdoors, and the parts that move. The drawings are a first pass and will be redone.
+DETAIL = {
+    'house': {
+        'layout': 'One room in a small yard. A low fence of posts and rails runs round a patch of garden.',
+        'outdoors': 'A washing line, a water butt by the door, and a hen or two pecking at the fence.',
+        'moving': ['washing on the line', 'the door'],
+    },
+    'shack': {
+        'layout': 'A single room with a lean-to roof, set among a few posts and a rail fence. Firewood is stacked against one wall.',
+        'outdoors': 'Firewood split on a chopping block, a stove pipe smoking, a dog asleep by the step.',
+        'moving': ['the stove pipe smoke', 'the door'],
+    },
+    'cottage': {
+        'layout': 'Two rooms round a small yard, with a fence on the front and a gate. A separate woodshed stands at the back.',
+        'outdoors': 'Children and a parent working in the garden, washing on a line, bread cooling on a sill.',
+        'moving': ['the washing', 'the gate'],
+    },
+    'manor': {
+        'layout': 'A compound: the main house, a walled courtyard with a gate, and a small garden. Apartments share the upper floors.',
+        'outdoors': 'People crossing the courtyard, a cart being loaded at the gate, a flag on the tower.',
+        'moving': ['the flag on the tower', 'the courtyard gate', 'lamps in the windows'],
+    },
+    'townhall': {
+        'layout': 'A stone hall with no tower, set back from a square. A low wall and a bench run along the front.',
+        'outdoors': 'A notice board by the door, people gathered on the square, the bell-less gear turning above the door.',
+        'moving': ['the Great Heart gear on the front wall', 'the lamps'],
+    },
+    'farm': {
+        'layout': 'Four plots of wheat in a square, a shed on the fourth plot, and a fence round the whole field.',
+        'outdoors': 'A farmer planting and cutting by hand, a scarecrow between the plots, a cart at the gate.',
+        'moving': ['wheat on the sown plots', 'the farmer', 'the plots as they ripen'],
+    },
+    'store': {
+        'layout': 'An open yard of plank floor with stacks of crates, under a sloping awning. A fence keeps the yard in.',
+        'outdoors': 'Carriers setting down loads, a cart backing in, a tally board by the gate.',
+        'moving': ['carriers', 'the crates as they are stacked'],
+    },
+    'barn': {
+        'layout': 'A tall barn with a wide door, a hay yard in front, and a low fence round the yard.',
+        'outdoors': 'Hay pitched from a cart, a pen for the animals, dust from the threshing floor.',
+        'moving': ['the barn door', 'the hay being pitched', 'dust from the threshing'],
+    },
+    'mill': {
+        'layout': 'A stone tower on a raised mound, with a grinding house at its foot and a sack hoist on the wall.',
+        'outdoors': 'A sack hoist lifting grain to the door, a cart of sacks waiting, flour on the path.',
+        'moving': ['the sails, turned by the wind', 'the grinding stones inside, driven by the shaft', 'the sack hoist'],
+    },
+    'bakery': {
+        'layout': 'A stone bakehouse with a yard at the back, a bread rack and a woodpile under a lean-to.',
+        'outdoors': 'Loaves cooling on racks in the yard, a baker carrying a peel, wood carried in from the pile.',
+        'moving': ['the oven door', 'smoke from the chimney', 'the baker at the peel'],
+    },
+    'brewery': {
+        'layout': 'A stone brewhouse with a yard and a row of barrels under a roof. A brick chimney.',
+        'outdoors': 'Barrels rolled into the yard, a cart taking jugs out, steam from the kettle.',
+        'moving': ['the kettle bubbles', 'steam from the chimney', 'the barrels being moved'],
+    },
+    'sawmill': {
+        'layout': 'An open-sided shed over a log bay, with the saw frame at the back and planks stacked at the front.',
+        'outdoors': 'Logs rolled in from a cart, planks stacked to dry, sawdust on the ground.',
+        'moving': ['the saw blade', 'the small gear on the frame, turned by the water wheel', 'logs on the carriage'],
+    },
+    'smithy': {
+        'layout': 'A stone forge building with a yard in front for the anvil and a bellows on the wall.',
+        'outdoors': 'A wagon wheel being fitted, tools hung on the wall, the forge glowing through the door.',
+        'moving': ['the bellows', 'sparks from the anvil', 'the hammer'],
+    },
+    'fishery': {
+        'layout': 'A drying shed on the bank of a small pond, with a jetty and two net poles.',
+        'outdoors': 'Nets hung to dry, fish laid on racks, a boat on the pond.',
+        'moving': ['the net on its poles', 'ripples on the pond', 'the boat on the water'],
+    },
+    'hunting': {
+        'layout': 'A log lodge at the edge of a wood, with a fence of stakes round a drying yard.',
+        'outdoors': 'Game hung from the eaves, a hunter coming in from the trees, a dog by the gate.',
+        'moving': ['the bow on the wall', 'the game on the hooks', 'the hunter coming and going'],
+    },
+    'pasture': {
+        'layout': 'A fenced field with a gate, a water trough and a small shelter for the cows.',
+        'outdoors': 'Cows grazing, a cowherd walking the fence, a pail by the gate.',
+        'moving': ['the cows grazing', 'the cowherd', 'the water in the trough'],
+    },
+    'cheesemaker': {
+        'layout': 'A cream-walled dairy with a yard, a cold cellar door, and racks of cheese under a lean-to.',
+        'outdoors': 'Milk pails carried in from the pasture, cheeses turned on the racks.',
+        'moving': ['the vat lid', 'the cheeses turned on the racks', 'steam from the vat'],
+    },
+    'tailor': {
+        'layout': 'A workshop with a yard for the drying cloth, a fence round it, and a rack of bolts by the door.',
+        'outdoors': 'Cloth hung on lines to dry, a bolt carried to the door, thread on a spool.',
+        'moving': ['the cloth on the lines', 'the spool', 'the shears'],
+    },
+    'apothecary': {
+        'layout': 'A stone shop with a herb garden in a walled yard, and a shelf of jars at the door.',
+        'outdoors': 'Herbs hung to dry, a basket of plants carried in, a gold sign swinging over the door.',
+        'moving': ['the sign', 'the pot over the fire', 'herbs hung to dry'],
+    },
+}
+
+# Each animation, described in full: what moves, how, and what the player sees at each quality.
+ANIM_TEXT = {
+    ('house', 'hearth'): 'The window flickers as if a fire is lit inside, two frames, a slow warm beat.',
+    ('shack', 'smoke'): 'Smoke rises from the stove pipe in two puffs; the top curls to the side in the second frame.',
+    ('cottage', 'smoke'): 'Two puffs from the chimney; the second drifts further up and thins.',
+    ('manor', 'windows'): 'The windows go from dark to lamplit in two steps at dusk.',
+    ('townhall', 'gear'): 'The gear on the front wall turns one tooth at a time, four frames, the hub stays still.',
+    ('townhall', 'windows'): 'The lamps in the two front windows come on in two steps.',
+    ('farm', 'wheat'): 'The wheat on the sown plots sways in four frames, leaning one way then the other.',
+    ('farm', 'plots'): 'Each plot steps through its stages: bare, sprout, grown, ripe, and back to bare.',
+    ('store', 'stack'): 'A carrier lowers a crate onto the stack in two frames.',
+    ('barn', 'dust'): 'Dust puffs out of the door in three steps while the threshing goes on.',
+    ('mill', 'sails'): 'The sails, turned by the wind, go round in four steps; the sack hoist lifts with them.',
+    ('mill', 'flour'): 'Flour puffs out of the grinding house door in three steps.',
+    ('bakery', 'oven'): 'The oven glow brightens and dims in two frames, the baker moving between them.',
+    ('bakery', 'smoke'): 'Chimney smoke rises in three steps and drifts over the yard.',
+    ('brewery', 'bubbles'): 'The kettle bubbles in three frames; steam lifts off it.',
+    ('sawmill', 'blade'): 'The blade goes up and down in four steps; the planks shift on the carriage.',
+    ('sawmill', 'gear'): 'The small gear on the frame turns one tooth at a time, four steps.',
+    ('smithy', 'sparks'): 'Sparks fly from the anvil in three bursts, each one a little higher.',
+    ('smithy', 'forge'): 'The forge flickers in three frames.',
+    ('fishery', 'water'): 'Ripples spread across the pond in three frames, from the centre outward.',
+    ('fishery', 'net'): 'The net on its poles sways in two frames.',
+    ('hunting', 'bow'): 'The bow shivers on its hook in two frames, as if a breeze has caught it.',
+    ('pasture', 'cows'): 'The cows shift their weight and swish their tails in three steps.',
+    ('cheesemaker', 'vat'): 'The vat lid rises and falls in two frames; steam shows under it.',
+    ('tailor', 'cloth'): 'The cloth in the window flutters in two frames.',
+    ('apothecary', 'pot'): 'The pot bubbles in two frames and sends up a little steam.',
+}
+
+
 def main():
-    out = {'id': 'campaign4-buildings', 'version': 4,
+    out = {'id': 'campaign4-buildings', 'version': 5,
            'unit': {'voxels_per_cell': 10, 'largest_building_cells': 2},
            'note': 'Low density only. Boxes are [x0, y0, z0, x1, y1, z1, colour] in voxels; a building one cell across is 10 voxels wide, '
                    'two cells across is 20. Generated by tools/make_building_art.py.',
@@ -313,9 +444,13 @@ def main():
     for bid, name, cells, design, description, prompt, anim in BUILDINGS:
         g = Grid()
         design(g)
+        d = DETAIL[bid]
         out['buildings'].append({'id': bid, 'name': name, 'size': cells, 'description': description, 'prompt': prompt,
+                                 'design': {'layout': d['layout'], 'outdoors': d['outdoors'], 'moving_parts': d['moving'],
+                                            'status': 'first pass: the drawing is to be redone; the layout and yard are not yet drawn'},
                                  'boxes': g.boxes,
-                                 'animations': [{'id': a[0], 'frames': a[1], 'fps': a[2], 'what': a[3]} for a in anim]})
+                                 'animations': [{'id': a[0], 'frames': a[1], 'fps': a[2],
+                                                 'what': ANIM_TEXT.get((bid, a[0]), a[3])} for a in anim]})
     path = ROOT / 'assets' / 'specs' / 'campaign4-buildings.json'
     path.write_text(json.dumps(out, indent=1) + '\n')
     js = ROOT / 'js' / 'c4-building-art.js'
