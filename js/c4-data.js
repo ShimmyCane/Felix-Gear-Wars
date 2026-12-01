@@ -57,13 +57,13 @@
     apiary:     { name: 'Apiary',         size: 2, role: 'beekeeper', cost: { wood: 2, stone: 1 }, every: 10, makes: 'honey', note: 'Hives of bees. Honey keeps well.' },
     school:     { name: 'School',         size: 2, role: 'teacher', cost: { wood: 5, stone: 4 }, school: true, note: 'Teachers train the workers. Everyone who works in a valley with a school gains expertise faster.' },
     cart:       { name: 'Cart house',    size: 2, role: 'wheelwright', cost: { wood: 4, stone: 2 }, every: 10, uses: { planks: 1, iron: 1 }, makes: 'carts', note: 'A cart carries twice what a carrier carries on one trip.' },
-    market:     { name: 'Market',         size: 2, role: 'trader', cost: { wood: 4, stone: 1 }, every: 6, uses: { bread: 1 }, makes: 'coins', note: 'Bread and cheese sold for coins at a price that moves with stock.' },
+    market:     { name: 'Market',         size: 2, cost: { wood: 4, stone: 1 }, bank: true, note: 'The bank. Every year a caravan comes in and takes up to 100 surplus units for coins, and brings up to 100 of what is short. No worker needed. More markets, more caravans.' },
     hospital:   { name: 'Hospital',       size: 2, role: 'healer', cost: { wood: 4, stone: 4 }, every: 10, uses: { remedy: 1, oil: 1 }, makes: 'care', note: 'Remedies and oil heal the hurt and the sick. The valley is happier for it.' },
     keep:       { name: 'Keep',           size: 2, role: 'guard', cost: { wood: 4, stone: 4 }, keep: true, note: 'The town watch: guards on the wall and at the gate. The valley feels safer.' },
     oilpress:   { name: 'Oil press',      size: 2, role: 'pressman', cost: { wood: 2, stone: 1 }, every: 8, uses: { honey: 2 }, makes: 'oil', note: 'Two honey press one oil, for lamps and the hospital.' },
     brassworks: { name: 'Brass works',    size: 2, role: 'brassmaker', cost: { wood: 3, stone: 3 }, every: 10, uses: { ore: 1, iron: 1 }, makes: 'brass', note: 'Ore and iron make brass: fittings, gears and the big homes.' },
     runetower:  { name: 'Rune tower',     size: 2, role: 'rune scholar', cost: { wood: 4, stone: 4 }, every: 12, makes: 'runes', note: 'Rune stones are read and cut here. Runes keep the far ring.' },
-    trading:    { name: 'Trading post',   size: 2, role: 'trader', cost: { wood: 3, stone: 2 }, trading: true, note: 'Buys what the valley is short of, and sells what it has too much of, for coins. Automatic.' },
+    trading:    { name: 'Trading post',   size: 2, role: 'trader', cost: { wood: 3, stone: 2 }, note: 'Old trading post: no longer trades. Use the market.' },
     bridge:     { name: 'Bridge', size: 1, cost: { wood: 2, stone: 2 }, bridge: true, note: 'A bridge carries the valley across a river, so the far bank can be built on.' },
     counting:   { name: 'Counting house', size: 2, role: 'clerk', cost: { wood: 4, stone: 4 }, every: 8, uses: { planks: 1 }, makes: 'coins', note: 'Clerks keep the books. Planks sold make coins.' },
   };
@@ -83,8 +83,10 @@
     nightLength: 15, nightSpeed: 4, // the last 15 seconds of each day: people sleep at home and the world runs four times faster
     laborShare: 0.25,              // no more than a quarter of the adults carry and build at once (the rest work their trades)
     postAfter: 120,               // a vacancy open this long goes on the job board (seconds)
-    childWork: 12,                 // children can take tier 1 jobs from this age, at 25% speed, growing to 100% by 18
-    childStart: 0.25, childFull: 18,
+    caravanUnits: 100,             // a market's caravan takes up to this many surplus units, and brings up to this many of what is short
+    caravanEvery: 180,             // and it comes once a year (one 180-second day)
+    childWork: 6,                  // children can work from this age, at 25% speed, growing to 100% by 12 (they go to school until then)
+    childStart: 0.25, childFull: 12,
     adultAge: 16,                  // children grow up at this age and may move out
     hungry: 180,                   // seconds without a meal before a person is hungry (people eat every three minutes)
     treePhases: 3, treeWood: 4, treeEvery: 6,
@@ -92,7 +94,8 @@
     train: 240, expertBonus: 0.5,  // seconds on a job to become an expert; an expert makes 150% of the output per input
     schoolBonus: 1.5,              // training speed where a school stands
     courierBonus: 1.25, masonBonus: 1.5,   // couriers walk 25% faster on carries; masons build 50% faster
-    walk: 0.6, buffer: 8, carry: 4,              // seconds a cell; a workplace keeps eight of its output (and eight of each input); items a carrier takes in one trip for supplies, meals and runs
+    walk: 0.6, walkWoods: 2, walkTurn: 0.5,      // a step is walk seconds; a tree cell costs two steps; each turn costs half a step, so straight lines are quickest
+    buffer: 8, carry: 4,                         // seconds a cell; a workplace keeps eight of its output (and eight of each input); items a carrier takes in one trip for supplies, meals and runs
     minorRadius: 6, minorKeep: 3, prospectEvery: 5, orePhases: 6,   // a minor keeps three ore outcrops within six cells; ore takes four digs
     carryOut: 2, carryIn: 4,                     // output moves carry 2 (specialists +1, experts +2, a cart doubles); input runs carry 4
     farmAct: 2, sprout: 8, grow: 16, rest: 10, plotYield: 3,   // a ripe plot is a harvest of three grain   // farm: one action (plant or harvest) and the plant's stages
@@ -108,7 +111,7 @@
 
   var LEVELS = [
     { id: '1-1', ch: 1, lv: 1, title: 'A roof', par: 180, trees: 12, rocks: 4,
-      start: { wood: 20, stone: 8, grain: 40, bread: 10, meat: 10 }, startBuildings: ['farm', 'hunting', 'fishery'], allow: ['house', 'shack', 'farm', 'hunting', 'fishery'],
+      start: { wood: 60, stone: 30, grain: 80, bread: 20, meat: 30 }, startBuildings: [], allow: ['house', 'forester', 'mason', 'hunting', 'shack', 'farm', 'fishery'],
       story: 'The first family asks for a roof. Place a house on a green square, and the valley will send its builders.',
       done: 'A roof over the first family.',
       goals: [{ t: 'built', b: 'house', n: 1, text: 'Build 1 house' }] },
