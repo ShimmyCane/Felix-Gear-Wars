@@ -396,6 +396,14 @@ def coop_yard(g):
     g.box(0, 0, 1, 20, 1, 2, 'wood')            # a fence round the run
 
 
+def forester(g):
+    g.box(1, 1, 0, 19, 19, 5, 'wood')           # a timber hut
+    g.roof(1, 1, 19, 19, 5, 'darkRoof', 3)
+    g.box(8, 19, 0, 12, 20, 4, 'dark')
+    g.box(14, 14, 0, 17, 17, 3, 'green')        # seedlings in a tray
+    g.box(15, 14, 3, 16, 17, 6, 'leaf')
+
+
 # id, name, cells across, design, description, prompt, animation plan (id, frames, fps, what)
 BUILDINGS = [
     ('house', 'Hut', 1, hut,
@@ -530,6 +538,10 @@ BUILDINGS = [
      'Chickens eat feed and lay eggs. Eggs are food for the valley.',
      'A two-by-two chicken coop: a low wooden coop with a red-brown roof, cream nest boxes and a dark pop door, storybook folk style.',
      [('hens', 3, 2, 'the hens shuffle and peck in the run')]),
+    ('forester', 'Forester hut', 2, forester,
+     'A forester replants the stumps in the woods with seedlings, so the wood renews itself.',
+     'A two-by-two forester hut: a timber hut with a dark roof, a tray of seedlings by the door, storybook folk style.',
+     [('sapling', 3, 2, 'a seedling is set into the ground')]),
     ('trading', 'Trading post', 2, trading,
      'Buys what the valley is short of and sells what it has too much of. An open square with stalls, crates and a scale.',
      'A two-by-two trading post: a planked square, two stalls with striped awnings, crates and a steel scale, storybook folk style.',
@@ -579,6 +591,9 @@ DETAIL = {
     'school': {'layout': 'A cream hall with a yard for the children, a bench under the windows and a bell in a cupola.',
                'outdoors': 'Children in the yard, a teacher at the door, the bell rung at the start of the day.',
                'moving': ['the bell', 'the children', 'the teacher']},
+    'forester': {'layout': 'A timber hut at the edge of the woods, with a tray of seedlings by the door.',
+                 'outdoors': 'The forester carries seedlings into the woods and sets them in the stumps.',
+                 'moving': ['the seedlings', 'the forester']},
     'coop': {'layout': 'A low wooden coop with a run fenced in grass and nest boxes along one wall.',
              'outdoors': 'Hens scratching in the run, eggs gathered from the nest boxes, feed carried in.',
              'moving': ['the hens', 'the poultry keeper']},
@@ -700,6 +715,7 @@ ANIM_TEXT = {
     ('school', 'bell'): 'The small bell rings at the start of the day, three swings.',
     ('counting', 'ledger'): 'A page turns in the window, two frames.',
     ('coop', 'hens'): 'The hens shuffle and peck in the run in three steps.',
+    ('forester', 'sapling'): 'A seedling is set into a stump, one step at a time.',
     ('house', 'hearth'): 'The window flickers as if a fire is lit inside, two frames, a slow warm beat.',
     ('shack', 'smoke'): 'Smoke rises from the stove pipe in two puffs; the top curls to the side in the second frame.',
     ('cottage', 'smoke'): 'Two puffs from the chimney; the second drifts further up and thins.',

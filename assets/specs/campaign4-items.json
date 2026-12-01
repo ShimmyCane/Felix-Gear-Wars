@@ -1,0 +1,365 @@
+{
+  "version": 1,
+  "status": "drawn, not yet in the game renderer",
+  "items": [
+    {
+      "id": "deer",
+      "name": "Deer",
+      "kind": "animal",
+      "description": "A gentle forest animal with a brown body, a tan rump and branching antlers. Deer graze the woods and clearings around the valley and are hunted for meat.",
+      "boxes": [
+        [
+          1,
+          2,
+          0,
+          2,
+          3,
+          4,
+          "dark_brown"
+        ],
+        [
+          1,
+          5,
+          0,
+          2,
+          6,
+          4,
+          "dark_brown"
+        ],
+        [
+          6,
+          2,
+          0,
+          7,
+          3,
+          4,
+          "dark_brown"
+        ],
+        [
+          6,
+          5,
+          0,
+          7,
+          6,
+          4,
+          "dark_brown"
+        ],
+        [
+          1,
+          2,
+          4,
+          7,
+          6,
+          7,
+          "brown"
+        ],
+        [
+          0,
+          3,
+          5,
+          1,
+          5,
+          6,
+          "tan"
+        ],
+        [
+          6,
+          3,
+          7,
+          7,
+          5,
+          9,
+          "brown"
+        ],
+        [
+          7,
+          3,
+          8,
+          9,
+          5,
+          10,
+          "brown"
+        ],
+        [
+          9,
+          3,
+          7,
+          10,
+          5,
+          8,
+          "light_brown"
+        ],
+        [
+          9,
+          4,
+          8,
+          10,
+          5,
+          9,
+          "black"
+        ],
+        [
+          7,
+          2,
+          9,
+          8,
+          3,
+          10,
+          "dark_brown"
+        ],
+        [
+          7,
+          5,
+          9,
+          8,
+          6,
+          10,
+          "dark_brown"
+        ]
+      ],
+      "colours": {
+        "brown": "#95613B",
+        "light_brown": "#B98250",
+        "tan": "#D8B98B",
+        "dark_brown": "#563821",
+        "black": "#241C18"
+      },
+      "movement": {
+        "idle": "Stands on four legs, turns its head and flicks its ears.",
+        "walk": "Two frames: legs swap in turn with a small body bob.",
+        "graze": "Lowers its head to the grass and lifts it between bites.",
+        "flee": "Crouches, then bounds away with legs stretched out."
+      },
+      "animation": [
+        {
+          "id": "walk",
+          "frames": 2,
+          "fps": 2
+        },
+        {
+          "id": "graze",
+          "frames": 2,
+          "fps": 1
+        },
+        {
+          "id": "flee",
+          "frames": 2,
+          "fps": 4
+        },
+        {
+          "id": "idle",
+          "frames": 2,
+          "fps": 1
+        }
+      ]
+    },
+    {
+      "id": "rabbit",
+      "name": "Rabbit",
+      "kind": "animal",
+      "description": "A small brown wild rabbit with long ears and a white tail puff. Rabbits live in the grassy edges of the woods and are caught for meat.",
+      "boxes": [
+        [
+          2,
+          3,
+          0,
+          3,
+          4,
+          2,
+          "brown"
+        ],
+        [
+          2,
+          5,
+          0,
+          3,
+          6,
+          2,
+          "brown"
+        ],
+        [
+          5,
+          3,
+          0,
+          6,
+          4,
+          2,
+          "brown"
+        ],
+        [
+          5,
+          5,
+          0,
+          6,
+          6,
+          2,
+          "brown"
+        ],
+        [
+          2,
+          3,
+          2,
+          6,
+          6,
+          5,
+          "brown"
+        ],
+        [
+          5,
+          3,
+          4,
+          7,
+          6,
+          6,
+          "light_brown"
+        ],
+        [
+          5,
+          3,
+          6,
+          6,
+          4,
+          9,
+          "brown"
+        ],
+        [
+          5,
+          5,
+          6,
+          6,
+          6,
+          9,
+          "brown"
+        ],
+        [
+          1,
+          4,
+          3,
+          2,
+          5,
+          4,
+          "white"
+        ],
+        [
+          7,
+          4,
+          5,
+          8,
+          5,
+          6,
+          "black"
+        ]
+      ],
+      "colours": {
+        "brown": "#A07452",
+        "light_brown": "#C49A6C",
+        "white": "#F1E4CC",
+        "black": "#241C18"
+      },
+      "movement": {
+        "idle": "Sits up, twitches its nose and turns its ears.",
+        "walk": "Two hops: front legs forward, back legs bunch and spring.",
+        "graze": "Nibbles at the grass with its head down.",
+        "flee": "Bounds away in quick hops with the white tail up."
+      },
+      "animation": [
+        {
+          "id": "hop",
+          "frames": 2,
+          "fps": 3
+        },
+        {
+          "id": "nibble",
+          "frames": 2,
+          "fps": 2
+        },
+        {
+          "id": "flee",
+          "frames": 2,
+          "fps": 5
+        },
+        {
+          "id": "idle",
+          "frames": 2,
+          "fps": 1
+        }
+      ]
+    },
+    {
+      "id": "boat",
+      "name": "Rowing boat",
+      "kind": "vessel",
+      "description": "A small wooden rowing boat with one seat and an oar, tied at the fishery pond.",
+      "boxes": [
+        [
+          1,
+          3,
+          1,
+          9,
+          7,
+          3,
+          "dark_brown"
+        ],
+        [
+          1,
+          3,
+          3,
+          9,
+          4,
+          4,
+          "planks"
+        ],
+        [
+          1,
+          6,
+          3,
+          9,
+          7,
+          4,
+          "planks"
+        ],
+        [
+          4,
+          4,
+          4,
+          6,
+          6,
+          5,
+          "planks"
+        ],
+        [
+          9,
+          5,
+          3,
+          10,
+          6,
+          8,
+          "handle"
+        ]
+      ],
+      "colours": {
+        "dark_brown": "#563821",
+        "planks": "#DCAE72",
+        "handle": "#8A5A2E"
+      },
+      "movement": {
+        "idle": "Bobs gently on the water.",
+        "walk": "Rocks side to side as it drifts.",
+        "row": "The oar dips and lifts in turn.",
+        "flee": "Not used."
+      },
+      "animation": [
+        {
+          "id": "bob",
+          "frames": 2,
+          "fps": 1
+        },
+        {
+          "id": "row",
+          "frames": 2,
+          "fps": 2
+        }
+      ]
+    }
+  ]
+}
