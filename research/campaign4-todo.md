@@ -52,3 +52,30 @@ Status: open items from the last review (30 Nov 2026). Each item says where it i
 - [x] Villagers: tap a villager, then a tree, rock or workplace to put them to work; tap the villager again, or press "Put down the work", to free them. Workplaces make things only while staffed. Tested: every level is finished in the page with villagers assigned through the same calls.
 - [x] The play screen fits the valley between the two panels; the tray is one scrollable row.
 - [x] Level 3-3 fixed: bread feeds one loaf per three villagers, so one bakery can keep up.
+
+## Done in the 1 Dec round (design feedback on play)
+
+- [x] Deselect button in the play panel (shows while a villager is picked; "Nobody selected.").
+- [x] Workplaces are 2 x 2 (barn, farm, mill, bakery, sawmill, store); houses stay 1 x 1. Taps place the square under the cursor as its top-left.
+- [x] Farm (2 x 2) grows grain while a farmer works it; level 1 starts with house and farm.
+- [x] Store: a second stockpile, buildable in chapters 2 and 3. Haulers take buffered output to the nearest store.
+- [x] Delivery takes time: every walk costs 0.6 s a cell (`WORK.walk`), for builders, haulers and workers.
+- [x] Each workplace keeps a buffer of up to 3 items for a hauler to take away.
+- [x] Idle villagers haul first, then help build. Builders build. A villager on a job stays on it.
+- [x] Trees take three cuts and rocks two; each phase is a separate trip. Depleted trees and rocks stay gone for the level.
+- [x] A worker who finishes a tree or rock looks for another one within four cells.
+- [x] Villagers walk while they carry, and the builders show walking and hammering.
+- [x] Balance bot (`tools/c4_check.js`) finishes every level; times 10 to 148 s against pars of 120 to 480 s.
+
+## Still open from the 1 Dec feedback
+
+- Trees are one model: multi-trunk and taller growth per phase, and regrowth from trunks later on.
+- Crop choice on the farm (one crop for now: grain).
+- Large 2 x 2 home (houses are 1 x 1).
+- Bakery milk input (only flour for now; the goals are unchanged).
+- Workers animate inside 2 x 2 buildings (only walking and hammering are drawn).
+- Assigned workers carry less efficiently (not yet: assigned workers do not haul).
+- Map variety: placement is seeded per level, not a new random map each time.
+- Regrowth and depletion memory across levels (depletion lasts for one level only).
+- The 2 x 2 buildings still draw with their 1 x 1 models (placeholder art).
+- Pars need a person to play (the bot is far under them).

@@ -1,0 +1,141 @@
+{
+  "id": "campaign4-scenes",
+  "version": 1,
+  "status": "planned, not drawn. The simulation does not read this file; the page will read it when interiors are built.",
+  "unit": { "voxels_per_cell": 10, "note": "A building of size N x N cells has a 10N x 10N voxel footprint. Interior detail is drawn at this resolution." },
+  "poses": {
+    "stand": "idle, weight on both feet",
+    "walk": "two frames, stride left and right, carry flag shows a load on the back",
+    "work": "task pose, see each building",
+    "rest": "sit or lean, used when a worker waits"
+  },
+  "scenes": {
+    "house": {
+      "footprint": [1, 1],
+      "interior": ["table with bowls", "hearth with a small flame (two frames)", "bed", "children on the floor"],
+      "animations": [
+        { "id": "meal", "who": "family", "frames": 4, "fps": 2, "note": "family sits round the table and eats; a celebration beat when a meal arrives" },
+        { "id": "hearth", "who": "none", "frames": 2, "fps": 4, "note": "fire flicker" }
+      ]
+    },
+    "cottage": {
+      "footprint": [2, 2],
+      "interior": ["two rooms", "kitchen table", "loom corner (for later)"],
+      "animations": [
+        { "id": "meal", "who": "family", "frames": 4, "fps": 2 },
+        { "id": "hearth", "who": "none", "frames": 2, "fps": 4 }
+      ]
+    },
+    "farm": {
+      "footprint": [4, 4],
+      "interior": ["none: the farm is open ground with plots"],
+      "worker_tasks": [
+        { "id": "plant", "pose": "work-sow", "frames": 4, "fps": 3, "props": ["seed bag"], "note": "farmer bends and drops seed in a bare plot" },
+        { "id": "harvest", "pose": "work-cut", "frames": 4, "fps": 3, "props": ["sickle", "sheaf"], "note": "farmer cuts a ripe plot and gathers the sheaf" },
+        { "id": "tend", "pose": "work-hoe", "frames": 4, "fps": 2, "note": "hoeing between plots while plants grow" }
+      ],
+      "animations": [
+        { "id": "plots", "who": "none", "frames": 4, "fps": 1, "note": "wind in the wheat, one frame per stage tint" }
+      ]
+    },
+    "barn": {
+      "footprint": [2, 2],
+      "interior": ["stall", "grain bins"],
+      "worker_tasks": [
+        { "id": "thresh", "pose": "work-flail", "frames": 4, "fps": 3, "note": "threshing, grain falls into a bin" }
+      ],
+      "animations": [
+        { "id": "dust", "who": "none", "frames": 3, "fps": 3, "note": "dust drifts from the door" }
+      ]
+    },
+    "pasture": {
+      "footprint": [3, 3],
+      "interior": ["open field with a fence"],
+      "worker_tasks": [
+        { "id": "herd", "pose": "work-stick", "frames": 4, "fps": 2, "note": "cowherd walks the herd" },
+        { "id": "milk", "pose": "work-milk", "frames": 4, "fps": 3, "props": ["pail"], "note": "milking at a cow" }
+      ],
+      "animations": [
+        { "id": "cows", "who": "none", "frames": 4, "fps": 2, "note": "cows graze and swish tails" }
+      ]
+    },
+    "dairy": {
+      "footprint": [2, 2],
+      "interior": ["churn", "cheese shelves"],
+      "worker_tasks": [
+        { "id": "churn", "pose": "work-churn", "frames": 4, "fps": 3, "note": "churning milk" },
+        { "id": "press", "pose": "work-press", "frames": 4, "fps": 2, "note": "pressing curds into a cheese" }
+      ],
+      "animations": [
+        { "id": "steam", "who": "none", "frames": 3, "fps": 3, "note": "warm steam from the vat" }
+      ]
+    },
+    "mill": {
+      "footprint": [2, 2],
+      "interior": ["millstones", "sacks"],
+      "worker_tasks": [
+        { "id": "grind", "pose": "work-push", "frames": 4, "fps": 3, "note": "pushing the arm round the stone" }
+      ],
+      "animations": [
+        { "id": "sails", "who": "none", "frames": 4, "fps": 4, "note": "sails turn" },
+        { "id": "flour", "who": "none", "frames": 3, "fps": 3, "note": "flour puffs from the sack" }
+      ]
+    },
+    "bakery": {
+      "footprint": [2, 2],
+      "interior": ["oven", "kneading table", "bread racks"],
+      "worker_tasks": [
+        { "id": "knead", "pose": "work-knead", "frames": 4, "fps": 2, "props": ["dough"], "note": "kneading flour into dough (flour comes in by the door)" },
+        { "id": "bake", "pose": "work-peel", "frames": 4, "fps": 2, "props": ["peel", "loaf"], "note": "sliding loaves into the oven" }
+      ],
+      "animations": [
+        { "id": "oven", "who": "none", "frames": 3, "fps": 4, "note": "oven glow and smoke" }
+      ]
+    },
+    "sawmill": {
+      "footprint": [2, 2],
+      "interior": ["saw frame", "log stack"],
+      "worker_tasks": [
+        { "id": "saw", "pose": "work-saw", "frames": 4, "fps": 3, "note": "sawing a log" }
+      ],
+      "animations": [
+        { "id": "blade", "who": "none", "frames": 4, "fps": 6, "note": "the blade turns" }
+      ]
+    },
+    "fishery": {
+      "footprint": [2, 2],
+      "interior": ["drying racks", "nets"],
+      "worker_tasks": [
+        { "id": "net", "pose": "work-net", "frames": 4, "fps": 2, "note": "hauling in a net" }
+      ],
+      "animations": [
+        { "id": "water", "who": "none", "frames": 4, "fps": 2, "note": "ripples on the pond" }
+      ]
+    },
+    "store": {
+      "footprint": [2, 2],
+      "interior": ["sacks and crates"],
+      "animations": [
+        { "id": "stack", "who": "carriers", "frames": 2, "fps": 2, "note": "a carrier drops a load on the stack" }
+      ]
+    },
+    "tailor": {
+      "footprint": [2, 2],
+      "interior": ["cloth on the loom", "shears"],
+      "worker_tasks": [
+        { "id": "weave", "pose": "work-weave", "frames": 4, "fps": 3, "note": "shuttle across the loom" }
+      ],
+      "animations": []
+    },
+    "apothecary": {
+      "footprint": [2, 2],
+      "interior": ["jars", "drying herbs"],
+      "worker_tasks": [
+        { "id": "mix", "pose": "work-mortar", "frames": 4, "fps": 2, "note": "grinding herbs in a mortar" }
+      ],
+      "animations": [
+        { "id": "bubble", "who": "none", "frames": 3, "fps": 3, "note": "a pot bubbles" }
+      ]
+    }
+  }
+}

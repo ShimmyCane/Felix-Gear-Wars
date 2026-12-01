@@ -1,168 +1,623 @@
-// Campaign 4: the valley's rules. No DOM, so the same code runs in the page and in tools/c4_check.js.
-// Numbers are in js/c4-data.js. Villagers are workers: a villager does one job (a tree, a rock, or a
-// workplace building) and produces only while assigned. Hauling is abstracted: a builder's trip takes
-// a fixed time, and the stockpile is the one store.
+// Campaign 4: the valley's rules. No DOM, so the same code runs in the page and in the balance tools.
+// Numbers are in js/c4-data.js. The rules, in short:
+//   - People: each has an age and a sex. Children grow up at WORK.adultAge and may move out.
+//     A couple in a home may have children. Immigrant families move into homes with room.
+//   - Work: a villager on a job (a tree, a rock, or a workplace) stays on it. Everyone else is free
+//     and the dispatcher gives them a task: supply a site, build it, haul a building's output to a
+//     store, run input to a building, or carry food home to a family.
+//   - Tasks walk: each leg takes distance x WORK.walk seconds, scaled by the person's happiness.
+//   - The farm is a 4 x 4 of plots. Every other plot is planted; a plant goes plant -> sprout -> grow
+//     -> ripe -> harvest -> rest, then is planted again. Its buffer holds one season (8 wheat).
 (function (root) {
   'use strict';
   var D = root.C4DATA || (typeof require === 'function' ? require('./c4-data.js') : null);
-  var N = 8, STOCK = { x: 1, y: 1 }, RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks'];
+  var N = 9, STOCK = { x: 1, y: 1 };
+  var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy',
+    'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts'];
+  var FOOD = ['bread', 'meat', 'cheese'];
+  var W = D.WORK, ADULT = W.adultAge;
 
   function zero() { var o = {}; RES.forEach(function (k) { o[k] = 0; }); return o; }
-  function clone(o) { var c = {}; for (var k in o) c[k] = o[k]; return c; }
-  function key(cx, cy) { return cx + ',' + cy; }
+  function key(x, y) { return x + ',' + y; }
+  function hashId(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
+  function rng(seed) { var s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function def(type) { return D.BUILD[type]; }
+  function sizeOf(type) { return def(type).size || 1; }
+  function costOf(type) {
+    var c = {}, m = W.costMult || 1;
+    for (var k in def(type).cost) c[k] = Math.ceil(def(type).cost[k] * m);
+    return c;
+  }
+  function dist(a, b) { return Math.abs(a.x - b.x) + Math.abs(a.y - b.y); }
+  function pointOf(o) { var s = (o.size || 1) / 2; return { x: o.cx + s, y: o.cy + s }; }
+  function storePt(s) { return { x: s.x + 0.5, y: s.y + 0.5 }; }
+  function vpos(v) { return { x: v.x, y: v.y }; }
 
   function create(levelId) {
     var lv = D.levelById(levelId);
     if (!lv) throw new Error('no level ' + levelId);
     var S = {
-      level: lv, t: 0, stock: zero(), made: zero(), buildings: [], sites: [], builders: [],
-      trees: [], rocks: [], villagers: [], residents: 0, eatT: 0, fedRun: 0, done: false, stars: 0, goalsDone: [],
-      occupied: {}, log: [], nextId: 1
+      level: lv, t: 0, rng: rng(hashId(levelId)), stock: zero(), reserved: zero(), made: zero(),
+      sites: [], buildings: [], stores: [{ x: STOCK.x, y: STOCK.y, start: true }], trees: [], rocks: [],
+      camp: { camp: true, cx: STOCK.x, cy: STOCK.y, size: 1, meals: 0 },
+      occ: {}, villagers: [], builders: [], done: false, stars: 0, goalsDone: [], fedRun: 0, log: [],
+      nextId: 1, nextBirth: W.birthEvery, nextImmigrant: W.immigrantEvery, dispatchT: 0, violations: 0, lastViolation: null
     };
-    S.stock.wood = lv.start.wood || 0; S.stock.stone = lv.start.stone || 0;
-    S.occupied[key(STOCK.x, STOCK.y)] = 'stock';
-    D.TREES.slice(0, lv.trees).forEach(function (p) { S.trees.push({ cx: p[0], cy: p[1], left: 1, t: 0, worker: null }); S.occupied[key(p[0], p[1])] = 'tree'; });
-    D.ROCKS.slice(0, lv.rocks).forEach(function (p) { S.rocks.push({ cx: p[0], cy: p[1], left: 6, t: 0, worker: null }); S.occupied[key(p[0], p[1])] = 'rock'; });
-    S.builders.push(newBuilder(0), newBuilder(1));
-    for (var i = 0; i < (lv.villagers || 2); i++) addVillager(S, null);
+    for (var k in lv.start) S.stock[k] = lv.start[k];
+    S.occ[key(STOCK.x, STOCK.y)] = { kind: 'stock' };
+    // natural resources: shuffled with the level's own seed, away from the stockpile
+    var cells = [], x, y, i, j, n, c = 0;
+    for (x = 0; x < N; x++) for (y = 0; y < N; y++) if (dist({ x: x, y: y }, STOCK) > 2) cells.push({ x: x, y: y });
+    for (i = cells.length - 1; i > 0; i--) { j = Math.floor(S.rng() * (i + 1)); var tmp = cells[i]; cells[i] = cells[j]; cells[j] = tmp; }
+    for (n = 0; n < lv.trees && c < cells.length; c++) {
+      var p = cells[c]; if (S.occ[key(p.x, p.y)]) continue;
+      var tr = { kind: 'tree', cx: p.x, cy: p.y, phase: W.treePhases, worker: null, t: 0 };
+      S.trees.push(tr); S.occ[key(p.x, p.y)] = { kind: 'tree', ref: tr }; n++;
+    }
+    for (n = 0; n < lv.rocks && c < cells.length; c++) {
+      var q = cells[c]; if (S.occ[key(q.x, q.y)]) continue;
+      var rk = { kind: 'rock', cx: q.x, cy: q.y, phase: W.rockPhases, worker: null, t: 0 };
+      S.rocks.push(rk); S.occ[key(q.x, q.y)] = { kind: 'rock', ref: rk }; n++;
+    }
+    for (n = 0; n < (lv.villagers || 2); n++) addPerson(S, { age: 18 + Math.floor(S.rng() * 17), home: null, hungry: true });
+    // buildings the level starts with: finished at once, with no worker yet
+    ['townhall'].concat(lv.startBuildings || []).forEach(function (type) {
+      var c = nearestFree(S, type);
+      if (!c) return;
+      place(S, type, c.cx, c.cy);
+      var site = S.sites[S.sites.length - 1];
+      site.got = costOf(type); site.labour = site.need;
+      finish(S, site);
+    });
     return S;
   }
-  function newBuilder(i) { return { id: i, phase: 'idle', site: null, item: null, t: 0, T: 0, x: STOCK.x + 0.5, y: STOCK.y + 0.5, from: null, to: null }; }
-  function addVillager(S, home) { var v = { id: S.nextId++, home: home, job: null }; S.villagers.push(v); S.residents = S.villagers.length; return v; }
 
-  function canPlace(S, type, cx, cy) {
-    if (S.level.allow.indexOf(type) < 0) return 'not in this level';
-    if (cx < 0 || cy < 0 || cx >= N || cy >= N) return 'off the grid';
-    if (S.occupied[key(cx, cy)]) return 'taken';
+  function addPerson(S, o) {
+    var v = { id: S.nextId++, age: o.age, sex: o.sex || (S.rng() < 0.5 ? 'f' : 'm'), home: o.home || null,
+      job: null, task: null, x: STOCK.x + 0.5, y: STOCK.y + 0.5, waiting: false, trained: 0, yearMark: Math.floor(o.age),
+      // the people who start the level are hungry until they are fed; the ones born or moved in are fed
+      lastMeal: o.hungry ? -1e9 : S.t };
+    S.villagers.push(v);
+    return v;
+  }
+  function villagerOf(S, id) { for (var i = 0; i < S.villagers.length; i++) if (S.villagers[i].id === id) return S.villagers[i]; return null; }
+  function villagerAt(S, vid) { return villagerOf(S, vid); }
+  function isAdult(v) { return v.age >= ADULT; }
+  // The people in a home. The camp (S.camp) is where people with no home eat: the stockpile.
+  function members(S, h) {
+    if (h.camp) return S.villagers.filter(function (v) { return !v.home; });
+    return S.villagers.filter(function (v) { return v.home === h; });
+  }
+  function adultsIn(S, h) { return members(S, h).filter(function (v) { return isAdult(v) && !v.waiting; }).length; }
+  // A home has room for another person when its people (adults and kids together) are under its size.
+  function roomIn(S, h) { return def(h.type).home && members(S, h).length < def(h.type).adults + def(h.type).kids && adultsIn(S, h) < def(h.type).adults; }
+  function kidsIn(S, h) { return members(S, h).filter(function (v) { return !isAdult(v); }).length; }
+  function homeQ(v) { return v.home ? (def(v.home.type).quality || 0) : 0; }
+  function happiness(S, v) {
+    var h = 50 + 10 * homeQ(v);
+    if (S.buildings.some(function (b) { return b.type === 'townhall'; })) h += 5;   // the Town hall: everyone is a little happier
+    if (S.t - v.lastMeal > W.hungry) h -= 20; else if (S.t - v.lastMeal < 20) h += 5;
+    return h;
+  }
+  function speedOf(S, v) { return clamp(1 + (happiness(S, v) - 50) / 200, 0.8, 1.2); }
+  function speedOfId(S, id) { var v = villagerOf(S, id); return v ? speedOf(S, v) : 1; }
+  // Efficiency: 1 for a new hand, rising with time on a job to 1 + expertBonus for an expert.
+  function effOf(S, id) {
+    var v = villagerOf(S, id);
+    if (!v) return 1;
+    return 1 + W.expertBonus * Math.min(1, v.trained / W.train);
+  }
+  // Output for one craft: at 150% efficiency, every other craft gives one extra item.
+  function yieldOut(S, b, item, eff) {
+    b.extra = (b.extra || 0) + Math.max(0, eff - 1);
+    var bonus = Math.floor(b.extra);
+    b.extra -= bonus;
+    var n = Math.min(1 + bonus, b.cap - b.buffer);
+    if (n < 1) return;
+    b.buffer += n;
+    S.made[item] += n;
+  }
+
+  // ---- the valley's stock, stores and placing ----
+  function available(S, item) { return S.stock[item] - S.reserved[item]; }
+  // The food with the most to spare, or null when there is none.
+  function bestFood(S) {
+    var best = null, n = 0;
+    FOOD.forEach(function (f) { if (available(S, f) > n) { n = available(S, f); best = f; } });
+    return best;
+  }
+  function nearestStore(S, p) {
+    var best = S.stores[0], bd = 1e9;
+    S.stores.forEach(function (s) { var d = dist(storePt(s), p); if (d < bd) { bd = d; best = s; } });
+    return best;
+  }
+  function freeArea(S, x0, y0, size) {
+    for (var x = x0; x < x0 + size; x++) for (var y = y0; y < y0 + size; y++) {
+      if (x < 0 || y < 0 || x >= N || y >= N) return 'off the grid';
+      if (S.occ[key(x, y)]) return 'taken';
+    }
     return null;
+  }
+  function canPlace(S, type, cx, cy) {
+    if (!def(type)) return 'no such building';
+    if (S.level.allow.indexOf(type) < 0) return 'not in this level';
+    return freeArea(S, cx, cy, sizeOf(type));
   }
   function place(S, type, cx, cy) {
     var why = canPlace(S, type, cx, cy);
     if (why) return why;
-    S.sites.push({ type: type, cx: cx, cy: cy, cost: clone(D.BUILD[type].cost), got: zero(), claimed: zero() });
-    S.occupied[key(cx, cy)] = 'site';
+    var size = sizeOf(type);
+    var site = { type: type, cx: cx, cy: cy, size: size, cost: costOf(type), got: zero(), claimed: zero(),
+      labour: 0, need: W.labourBase + 2 * size * size, crew: 0 };
+    S.sites.push(site);
+    for (var x = cx; x < cx + size; x++) for (var y = cy; y < cy + size; y++) S.occ[key(x, y)] = { kind: 'site', ref: site };
     return 'ok';
   }
+  function nearestFree(S, type) {
+    var size = sizeOf(type || 'house'), best = null, bd = 1e9;
+    for (var x = 0; x < N; x++) for (var y = 0; y < N; y++) {
+      if (freeArea(S, x, y, size)) continue;
+      var d = Math.abs(x - STOCK.x) + Math.abs(y - STOCK.y);
+      if (d < bd) { bd = d; best = { cx: x, cy: y }; }
+    }
+    return best;
+  }
 
-  // ---- villagers and jobs ----
-  // What a villager can work on: a tree or rock still standing, or a building that makes something.
+  // ---- jobs (the player's choice) ----
   function workable(S, kind, ref) {
-    if (kind === 'tree') return ref.left > 0 ? null : 'that tree is down';
-    if (kind === 'rock') return ref.left > 0 ? null : 'that rock is quarried out';
-    if (kind === 'building') return D.BUILD[ref.type].every ? null : 'that does not need a worker';
+    if (kind === 'tree') return ref.phase > 0 ? null : 'that tree is down';
+    if (kind === 'rock') return ref.phase > 0 ? null : 'that rock is quarried out';
+    if (kind === 'building') { var d = def(ref.type); return (d.every || d.farm) ? null : 'that does not need a worker'; }
     return 'unknown';
   }
-  // Give a villager a job (or none, with kind null). A job with a worker already is taken.
+  function releaseJob(v) {
+    if (v.job) { if (v.job.ref.worker === v.id) v.job.ref.worker = null; v.job = null; }
+  }
   function assign(S, vid, kind, ref) {
-    var v = S.villagers.filter(function (x) { return x.id === vid; })[0];
+    var v = villagerOf(S, vid);
     if (!v) return 'no such villager';
-    if (!kind) { release(v); return 'ok'; }
+    if (!kind) { releaseJob(v); return 'ok'; }
+    if (!isAdult(v)) return 'too young to work';
     var why = workable(S, kind, ref);
     if (why) return why;
+    if (kind === 'building' && (def(ref.type).quality || 0) > homeQ(v)) return 'needs a better home';
     if (ref.worker) return 'taken';
-    release(v);
+    releaseJob(v); cancelTask(S, v);
     ref.worker = v.id; v.job = { kind: kind, ref: ref };
     return 'ok';
   }
-  function release(v) { if (v.job) { if (v.job.ref.worker === v.id) v.job.ref.worker = null; v.job = null; } }
-  function villagerAt(S, vid) { return S.villagers.filter(function (x) { return x.id === vid; })[0] || null; }
-  function unassignedCount(S) { return S.villagers.filter(function (v) { return !v.job; }).length; }
-
-  // ---- builders ----
-  function findJob(S) {
-    for (var i = 0; i < S.sites.length; i++) {
-      var s = S.sites[i];
-      for (var item in s.cost) {
-        var need = s.cost[item] - (s.got[item] || 0) - (s.claimed[item] || 0);
-        if (need > 0 && S.stock[item] > 0) { S.stock[item]--; s.claimed[item] = (s.claimed[item] || 0) + 1; return { site: s, item: item }; }
-      }
-    }
+  function unassignedCount(S) { return S.villagers.filter(function (v) { return !v.job && isAdult(v); }).length; }
+  function targetAt(S, x, y) {
+    var o = S.occ[key(x, y)];
+    if (!o) return null;
+    if (o.kind === 'building' && (def(o.ref.type).every || def(o.ref.type).farm)) return { kind: 'building', ref: o.ref };
+    if (o.kind === 'tree' && o.ref.phase > 0) return { kind: 'tree', ref: o.ref };
+    if (o.kind === 'rock' && o.ref.phase > 0) return { kind: 'rock', ref: o.ref };
     return null;
   }
-  function stepBuilder(S, b, dt) {
-    if (b.phase === 'idle') {
-      var job = findJob(S);
-      if (job) {
-        b.site = job.site; b.item = job.item; b.phase = 'out'; b.t = 0;
-        b.from = { x: STOCK.x + 0.5, y: STOCK.y + 0.5 }; b.to = { x: job.site.cx + 0.5, y: job.site.cy + 0.5 };
-        b.T = D.WORK.carryUnit;
-      }
-    } else {
-      b.t += dt;
-      var p = Math.min(1, b.t / b.T);
-      if (b.phase === 'out') {
-        b.x = b.from.x + (b.to.x - b.from.x) * p; b.y = b.from.y + (b.to.y - b.from.y) * p;
-        if (p >= 1) { b.phase = 'back'; b.t = 0; }
-      } else if (b.phase === 'back') {
-        b.x = b.to.x + (b.from.x - b.to.x) * p; b.y = b.to.y + (b.from.y - b.to.y) * p;
-        if (p >= 1) { deliver(S, b); b.phase = 'idle'; b.x = STOCK.x + 0.5; b.y = STOCK.y + 0.5; }
-      }
+  function census(S) {
+    var adults = S.villagers.filter(isAdult).length;
+    return { people: S.villagers.length, adults: adults, kids: S.villagers.length - adults,
+      free: unassignedCount(S), hungry: S.villagers.filter(function (v) { return S.t - v.lastMeal > W.hungry; }).length };
+  }
+
+  // ---- tasks: legs that walk, pick up, and drop ----
+  function walkLeg(from, to, carry) { return { type: 'walk', from: from, to: to, dur: dist(from, to) * W.walk, carry: !!carry }; }
+  function actLeg(at, dur, fn, carry) { return { type: 'act', at: at, dur: dur, fn: fn, carry: !!carry }; }
+
+  // Give back what a task holds when it stops early.
+  // A cart: if one is in stock and free, a trip carries twice the load. The cart is reserved while the trip runs.
+  function takeCart(S) {
+    if (S.stock.carts - (S.cartsOut || 0) > 0) { S.cartsOut = (S.cartsOut || 0) + 1; return true; }
+    return false;
+  }
+  function closeTask(S, v, cancelled) {
+    var k = v.task;
+    if (!k) return;
+    if (k.cart) { S.cartsOut--; k.cart = false; }
+    if (cancelled && k.amt) {
+      if (k.picked) S.stock[k.item] += k.amt;                   // carried goods return to the stock
+      else if (k.reserve) S.reserved[k.item] -= k.amt;          // not yet picked up: drop the reservation
+      if (k.kind === 'supply' && !k.dropped) k.site.claimed[k.item] -= k.amt;
     }
+    if (!cancelled && k.end) { v.x = k.end.x; v.y = k.end.y; }
+    if (k.kind === 'haul') k.ref.haulers--;
+    if (k.kind === 'run') k.ref.runners--;
+    if (k.kind === 'meal') k.ref.meals--;
+    if (k.kind === 'labour') k.ref.crew--;
+    v.task = null;
   }
-  function deliver(S, b) {
-    var s = b.site;
-    s.got[b.item] = (s.got[b.item] || 0) + 1;
-    s.claimed[b.item] = Math.max(0, (s.claimed[b.item] || 0) - 1);
-    var finished = true;
-    for (var item in s.cost) if ((s.got[item] || 0) < s.cost[item]) finished = false;
-    if (finished) finish(S, s);
-    b.site = null; b.item = null;
+  function cancelTask(S, v) { closeTask(S, v, true); }
+
+  function assignSupply(S, v, site, item) {
+    var need = site.cost[item] - site.got[item] - site.claimed[item];
+    var cart = takeCart(S);
+    var amt = Math.min(W.carry * (cart ? 2 : 1), need, available(S, item));
+    if (amt <= 0) { if (cart) S.cartsOut--; return false; }
+    S.reserved[item] += amt; site.claimed[item] += amt;
+    var sp = storePt(nearestStore(S, pointOf(site))), tp = pointOf(site);
+    var k = { kind: 'supply', ref: site, site: site, item: item, amt: amt, reserve: true, picked: false, dropped: false, i: 0, t: 0, end: tp, cart: cart };
+    k.legs = [
+      walkLeg(vpos(v), sp),
+      actLeg(sp, 0.5, function () { S.stock[item] -= amt; S.reserved[item] -= amt; k.picked = true; return true; }),
+      walkLeg(sp, tp, true),
+      actLeg(tp, 0.5, function () { site.got[item] += amt; site.claimed[item] -= amt; k.dropped = true; k.amt = 0; return true; })
+    ];
+    v.task = k;
+    return true;
   }
+  function assignHaul(S, v, b) {
+    if (b.buffer <= 0) return false;
+    var item = def(b.type).makes, bp = pointOf(b), sp = storePt(nearestStore(S, bp));
+    var cart = takeCart(S);
+    var k = { kind: 'haul', ref: b, item: item, amt: 0, reserve: false, picked: false, i: 0, t: 0, end: sp, cart: cart };
+    k.legs = [
+      walkLeg(vpos(v), bp),
+      actLeg(bp, 0.5, function () {
+        if (b.buffer < 1) return false;
+        var n = Math.min(W.carry * (cart ? 2 : 1), b.buffer); b.buffer -= n; k.amt = n; k.picked = true; return true;
+      }),
+      walkLeg(bp, sp, true),
+      actLeg(sp, 0.5, function () { S.stock[item] += k.amt; k.amt = 0; return true; })
+    ];
+    v.task = k;
+    return true;
+  }
+  function assignRun(S, v, b, item) {
+    var need = def(b.type).uses[item], have = b.inbox[item] || 0;
+    var cart = takeCart(S);
+    var amt = Math.min(W.carry * (cart ? 2 : 1), 2 * need - have, available(S, item));
+    if (amt <= 0) { if (cart) S.cartsOut--; return false; }
+    S.reserved[item] += amt;
+    var bp = pointOf(b), sp = storePt(nearestStore(S, bp));
+    var k = { kind: 'run', ref: b, item: item, amt: amt, reserve: true, picked: false, i: 0, t: 0, end: bp, cart: cart };
+    k.legs = [
+      walkLeg(vpos(v), sp),
+      actLeg(sp, 0.5, function () { S.stock[item] -= k.amt; S.reserved[item] -= k.amt; k.picked = true; return true; }),
+      walkLeg(sp, bp, true),
+      actLeg(bp, 0.5, function () { b.inbox[item] = (b.inbox[item] || 0) + k.amt; k.amt = 0; return true; })
+    ];
+    v.task = k;
+    return true;
+  }
+  function assignMeal(S, v, h) {
+    var hungry = members(S, h).filter(function (m) { return S.t - m.lastMeal > W.hungry; });
+    if (!hungry.length) return false;
+    var item = bestFood(S);
+    if (!item) return false;
+    var cart = takeCart(S);
+    var amt = Math.min(W.carry * (cart ? 2 : 1), hungry.length, available(S, item));
+    if (amt <= 0) { if (cart) S.cartsOut--; return false; }
+    S.reserved[item] += amt;
+    var hp = pointOf(h), sp = storePt(nearestStore(S, hp));
+    var k = { kind: 'meal', ref: h, item: item, amt: amt, reserve: true, picked: false, i: 0, t: 0, end: hp, cart: cart };
+    k.legs = [
+      walkLeg(vpos(v), sp),
+      actLeg(sp, 0.5, function () { S.stock[item] -= k.amt; S.reserved[item] -= k.amt; k.picked = true; return true; }),
+      walkLeg(sp, hp, true),
+      actLeg(hp, 2, function () {
+        var list = members(S, h).filter(function (m) { return S.t - m.lastMeal > W.hungry; })
+          .sort(function (a, b) { return a.lastMeal - b.lastMeal; });
+        for (var q = 0; q < k.amt && q < list.length; q++) list[q].lastMeal = S.t;
+        k.amt = 0;
+        return true;
+      })
+    ];
+    v.task = k;
+    return true;
+  }
+  function assignLabour(S, v, site) {
+    if (site.crew >= 2) return false;
+    site.crew++;
+    var tp = pointOf(site);
+    v.task = { kind: 'labour', ref: site, i: 0, t: 0, end: tp, legs: [walkLeg(vpos(v), tp)] };
+    return true;
+  }
+  function complete(site) {
+    for (var item in site.cost) if (site.got[item] < site.cost[item]) return false;
+    return true;
+  }
+
+  function stepTask(S, v, dt) {
+    var k = v.task, sp = speedOf(S, v);
+    if (k.kind !== 'labour') sp *= W.courierBonus;      // a courier: carrying on foot is quicker
+    if (k.kind === 'labour' && k.i >= k.legs.length) {
+      k.ref.labour += dt * sp * W.masonBonus;   // a mason: building is quicker
+      if (k.ref.labour >= k.ref.need) { var s = k.ref; closeTask(S, v, false); finish(S, s); }
+      return;
+    }
+    var leg = k.legs[k.i];
+    if (!leg) { closeTask(S, v, false); return; }
+    k.t += dt * sp;
+    if (k.t < leg.dur) return;
+    k.t -= leg.dur;
+    if (leg.fn && leg.fn() === false) { cancelTask(S, v); return; }
+    k.i++;
+    if (k.i >= k.legs.length && k.kind !== 'labour') closeTask(S, v, false);
+  }
+  // Where a person is while on a task (for drawing and for the next walk). Null when not on one.
+  function taskPosition(S, v) {
+    var k = v.task;
+    if (!k) return null;
+    if (k.kind === 'labour' && k.i >= k.legs.length) return { x: k.ref.cx + k.ref.size / 2, y: k.ref.cy + k.ref.size / 2, phase: 'work', carry: false };
+    var leg = k.legs[k.i];
+    if (!leg) return null;
+    if (leg.type === 'walk') {
+      var p = leg.dur ? clamp(k.t / leg.dur, 0, 1) : 1;
+      return { x: leg.from.x + (leg.to.x - leg.from.x) * p, y: leg.from.y + (leg.to.y - leg.from.y) * p, phase: 'walk', carry: leg.carry };
+    }
+    return { x: leg.at.x, y: leg.at.y, phase: 'act', carry: leg.carry };
+  }
+
+  // ---- the dispatcher: what needs doing, most urgent first ----
+  function requests(S) {
+    var R = [];
+    S.sites.forEach(function (site) {
+      var miss = [], item, need;
+      for (item in site.cost) {
+        need = site.cost[item] - site.got[item] - site.claimed[item];
+        if (need > 0) miss.push(item);
+      }
+      var sent = 0;
+      miss.forEach(function (it) {
+        if (sent < 2 && available(S, it) > 0) { R.push({ kind: 'supply', ref: site, item: it, prio: 0, urgency: 1, at: pointOf(site) }); sent++; }
+      });
+      if (!miss.length && complete(site) && site.labour < site.need && site.crew < 2)
+        R.push({ kind: 'labour', ref: site, prio: 0, urgency: 1, at: pointOf(site) });
+    });
+    S.buildings.forEach(function (b) {
+      var d = def(b.type);
+      if (d.store) return;
+      if (b.buffer > 0) R.push({ kind: 'haul', ref: b, prio: b.buffer >= b.cap ? 1 : 2, urgency: b.buffer / b.cap, at: pointOf(b) });
+      if (d.uses && b.worker) for (var item in d.uses) {
+        var have = b.inbox[item] || 0, cap2 = 2 * d.uses[item];
+        if (have < cap2 && available(S, item) > 0) R.push({ kind: 'run', ref: b, item: item, prio: 2, urgency: 1 - have / cap2, at: pointOf(b) });
+      }
+    });
+    S.buildings.concat([S.camp]).forEach(function (h) {
+      if (!h.camp && !def(h.type).home) return;
+      var hungry = members(S, h).filter(function (m) { return S.t - m.lastMeal > W.hungry; }).length;
+      if (hungry && bestFood(S))
+        R.push({ kind: 'meal', ref: h, prio: 1, urgency: Math.min(1, hungry / 2), at: pointOf(h) });
+    });
+    R.sort(function (a, b) { return a.prio - b.prio || b.urgency - a.urgency; });
+    return R;
+  }
+  function nearestTo(list, p) {
+    var best = null, bd = 1e9;
+    list.forEach(function (v) { var d = dist(vpos(v), p); if (d < bd) { bd = d; best = v; } });
+    return best;
+  }
+  // When a build is urgent and nobody is idle, a worker on a job is called off it.
+  // Trees and rocks are called off first (no building waits for them), then workplaces.
+  function pullWorker(S, p) {
+    var all = S.villagers.filter(function (u) { return u.job && isAdult(u); });
+    var v = nearestTo(all.filter(function (u) { return u.job.kind !== 'building'; }), p) ||
+      nearestTo(all.filter(function (u) { return u.job.kind === 'building'; }), p);
+    if (v) releaseJob(v);
+    return v;
+  }
+  // Someone is always carrying something while a carry is waiting: the first carry request pulls one in.
+  function carrierOnDuty(S) {
+    return S.villagers.some(function (u) { return u.task && (u.task.kind === 'haul' || u.task.kind === 'run' || u.task.kind === 'meal'); });
+  }
+  function canPull(S, r) {
+    if (r.prio === 0 && r.urgency >= 0.9) return true;
+    return (r.kind === 'haul' || r.kind === 'run' || r.kind === 'meal') && !carrierOnDuty(S);
+  }
+  function assignRequest(S, v, r) {
+    if (r.kind === 'supply') return assignSupply(S, v, r.ref, r.item);
+    if (r.kind === 'labour') return assignLabour(S, v, r.ref);
+    if (r.kind === 'haul') {
+      if (r.ref.haulers >= 1 + Math.floor(r.urgency * 3) || !assignHaul(S, v, r.ref)) return false;
+      r.ref.haulers++; return true;
+    }
+    if (r.kind === 'run') {
+      if (r.ref.runners >= 1 + Math.floor(r.urgency * 3) || !assignRun(S, v, r.ref, r.item)) return false;
+      r.ref.runners++; return true;
+    }
+    if (r.kind === 'meal') {
+      if ((r.ref.meals || 0) >= 1 + Math.floor(r.urgency * 2) || !assignMeal(S, v, r.ref)) return false;
+      r.ref.meals = (r.ref.meals || 0) + 1; return true;
+    }
+    return false;
+  }
+  function dispatch(S) {
+    requests(S).forEach(function (r) {
+      var idle = S.villagers.filter(function (v) { return !v.job && !v.task && isAdult(v); });
+      var v = nearestTo(idle, r.at);
+      // the worker of a building fetches its own inputs or takes away its own output when nobody else does
+      if (!v && r.ref && r.ref.worker && ((r.kind === 'run' && !r.ref.runners) || (r.kind === 'haul' && !r.ref.haulers))) {
+        var own = villagerOf(S, r.ref.worker);
+        if (own && !own.task) v = own;
+      }
+      if (!v && canPull(S, r)) v = pullWorker(S, r.at);
+      if (v) assignRequest(S, v, r);
+    });
+  }
+
+  // ---- buildings, farms and production ----
   function finish(S, s) {
     S.sites.splice(S.sites.indexOf(s), 1);
-    var b = { type: s.type, cx: s.cx, cy: s.cy, t: 0, worker: null, stock: zero() };
-    S.buildings.push(b);
-    S.occupied[key(s.cx, s.cy)] = 'building';
-    S.log.push({ t: S.t, text: 'built ' + D.BUILD[s.type].name });
-    var moved = D.BUILD[s.type].residents || 0;
-    for (var i = 0; i < moved; i++) addVillager(S, b);
-  }
-
-  // ---- production ----
-  function produceAt(S, b, dt) {
-    var def = D.BUILD[b.type];
-    if (!def.every || !b.worker) return;            // no worker, no work
-    b.t += dt;
-    if (b.t < def.every) return;
-    if (def.uses) {
-      for (var item in def.uses) if (S.stock[item] < def.uses[item]) return;   // waits for its inputs
-      for (var u in def.uses) S.stock[u] -= def.uses[u];
-    }
-    b.t -= def.every;
-    S.stock[def.makes]++; S.made[def.makes]++;
-  }
-
-  function step(S, dt) {
-    if (S.done) return;
-    S.t += dt;
-    S.builders.forEach(function (b) { stepBuilder(S, b, dt); });
-    // villagers on trees and rocks
-    S.trees.forEach(function (tr) {
-      if (tr.left <= 0 || !tr.worker) return;
-      tr.t += dt;
-      if (tr.t >= D.WORK.treeEvery) { tr.t = 0; tr.left = 0; S.stock.wood += D.WORK.treeWood; S.made.wood += D.WORK.treeWood; release(villagerAt(S, tr.worker) || { job: null }); tr.worker = null; }
-    });
-    S.rocks.forEach(function (r) {
-      if (r.left <= 0 || !r.worker) return;
-      r.t += dt;
-      if (r.t >= D.WORK.rockEvery) { r.t -= D.WORK.rockEvery; r.left--; S.stock.stone++; S.made.stone++; if (r.left <= 0) { release(villagerAt(S, r.worker) || { job: null }); r.worker = null; } }
-    });
-    S.buildings.forEach(function (b) { produceAt(S, b, dt); });
-    // villagers eat bread every few seconds (one loaf for every eatPer villagers); a short stock means hunger
-    S.fedRun += dt;
-    S.eatT += dt;
-    S.residents = S.villagers.length;
-    if (S.eatT >= D.WORK.eatEvery) {
-      S.eatT = 0;
-      var need = Math.ceil(S.residents / D.WORK.eatPer);
-      if (need > 0) {
-        if (S.stock.bread >= need) S.stock.bread -= need;
-        else { S.fedRun = 0; }
+    S.villagers.forEach(function (v) { if (v.task && v.task.ref === s) cancelTask(S, v); });
+    var d = def(s.type);
+    var b = { type: s.type, cx: s.cx, cy: s.cy, size: s.size, t: 0, worker: null, buffer: 0, cap: d.buffer || W.buffer,
+      inbox: {}, haulers: 0, runners: 0, meals: 0, act: 0, crop: 'grain' };
+    if (d.farm) {
+      b.plots = [];
+      for (var i = 0; i < def(s.type).plots; i++) {
+        var px = i % 2, py = Math.floor(i / 2);
+        b.plots.push({ x: px, y: py, ph: 'bare', t: 0 });
       }
     }
-    checkGoals(S);
+    S.buildings.push(b);
+    for (var x = s.cx; x < s.cx + s.size; x++) for (var y = s.cy; y < s.cy + s.size; y++) S.occ[key(x, y)] = { kind: 'building', ref: b };
+    if (d.store) S.stores.push({ x: s.cx, y: s.cy, ref: b });
+    if (d.home) {
+      addPerson(S, { age: 22 + Math.floor(S.rng() * 12), sex: 'f', home: b });
+      addPerson(S, { age: 22 + Math.floor(S.rng() * 12), sex: 'm', home: b });
+    }
+    S.log.push({ t: S.t, text: 'built ' + d.name });
+  }
+  // Choose what a farm grows. Only the crops marked ready in the data can be chosen.
+  function setCrop(S, b, crop) {
+    if (!def(b.type).farm) return 'not a farm';
+    if (!D.CROPS[crop]) return 'no such crop';
+    if (!D.CROPS[crop].ready) return 'not yet';
+    b.crop = crop;
+    return 'ok';
+  }
+  // Expertise tier from efficiency: novice (one for one), specialist (from halfway), expert (150%).
+  function tierOf(eff) { return eff >= 1.5 ? 'expert' : eff >= 1.25 ? 'specialist' : 'novice'; }
+  // Which plots a farmer of this tier brings in. A plot the farmer skips is lost that season.
+  function brings(tier, p) {
+    if (tier === 'expert') return true;
+    if (tier === 'specialist') return !(p.x === 1 && p.y === 1);             // 3 of 4
+    return p.x === 0;                                                       // 2 of 4
+  }
+  function farmStep(S, b, dt, sp, eff) {
+    b.plots.forEach(function (p) {
+      p.t += dt;
+      if (p.ph === 'sprout' && p.t >= W.sprout) { p.ph = 'grow'; p.t = 0; }
+      else if (p.ph === 'grow' && p.t >= W.grow) { p.ph = 'ripe'; p.t = 0; }
+      else if (p.ph === 'rest' && p.t >= W.rest) { p.ph = 'bare'; p.t = 0; }
+    });
+    if (!b.worker) return;
+    b.act += dt * sp;
+    if (b.act < W.farmAct) return;
+    var ripe = null, bare = null;
+    b.plots.forEach(function (p) {
+      if (!ripe && p.ph === 'ripe') ripe = p;
+      if (!bare && p.ph === 'bare') bare = p;
+    });
+    var tier = tierOf(eff);
+    if (ripe && brings(tier, ripe)) {
+      if (b.buffer < b.cap) { ripe.ph = 'rest'; ripe.t = 0; yieldOut(S, b, b.crop, eff * W.plotYield); b.act = 0; }
+      else if (bare) { bare.ph = 'sprout'; bare.t = 0; b.act = 0; }
+      else b.act = W.farmAct;
+    }
+    else if (ripe) { ripe.ph = 'rest'; ripe.t = 0; b.act = 0; }   // the farmer leaves this one: lost for the season
+    else if (bare) { bare.ph = 'sprout'; bare.t = 0; b.act = 0; }
+    else b.act = W.farmAct;                                   // nothing to do yet
+  }
+  function produce(S, b, dt) {
+    var d = def(b.type);
+    if (d.farm) return farmStep(S, b, dt, b.worker ? speedOfId(S, b.worker) : 1, b.worker ? effOf(S, b.worker) : 1);
+    if (!d.every || !b.worker) return;
+    if (d.uses) for (var item in d.uses) if ((b.inbox[item] || 0) < d.uses[item]) return;   // waiting for input
+    if (b.buffer >= b.cap) { b.t = d.every; return; }
+    b.t += dt * speedOfId(S, b.worker);
+    if (b.t < d.every) return;
+    b.t = 0;
+    if (d.uses) for (var u in d.uses) b.inbox[u] -= d.uses[u];
+    yieldOut(S, b, d.makes, effOf(S, b.worker) * (d.multiplier || 1));   // a barn's multiplier: more feed from the same grain
   }
 
+  // ---- trees and rocks (a worker on a job cuts or quarries them) ----
+  function nextNear(S, v, kind, from) {
+    var list = kind === 'tree' ? S.trees : S.rocks, best = null, bd = 5;
+    list.forEach(function (r) {
+      if (r.phase <= 0 || r.worker) return;
+      var d = Math.max(Math.abs(r.cx - from.cx), Math.abs(r.cy - from.cy));
+      if (d < bd) { bd = d; best = r; }
+    });
+    if (best) assign(S, v.id, kind, best);
+  }
+  function cycleFor(S, r, every) {
+    return every + 2 * dist({ x: r.cx, y: r.cy }, storePt(nearestStore(S, { x: r.cx, y: r.cy }))) * W.walk;
+  }
+  function gather(S, dt) {
+    S.trees.forEach(function (tr) {
+      if (tr.phase <= 0 || !tr.worker) return;
+      var v = villagerOf(S, tr.worker);
+      if (!v) { tr.worker = null; return; }
+      tr.t += dt * speedOf(S, v);
+      if (tr.t < cycleFor(S, tr, W.treeEvery)) return;
+      tr.t = 0; tr.phase--;
+      S.stock.wood += W.treeWood; S.made.wood += W.treeWood;
+      if (tr.phase === 0) { tr.worker = null; releaseJob(v); nextNear(S, v, 'tree', tr); }
+    });
+    S.rocks.forEach(function (rk) {
+      if (rk.phase <= 0 || !rk.worker) return;
+      var v = villagerOf(S, rk.worker);
+      if (!v) { rk.worker = null; return; }
+      rk.t += dt * speedOf(S, v);
+      if (rk.t < cycleFor(S, rk, W.rockEvery)) return;
+      rk.t = 0; rk.phase--;
+      S.stock.stone += W.rockStone; S.made.stone += W.rockStone;
+      if (rk.phase === 0) { rk.worker = null; releaseJob(v); nextNear(S, v, 'rock', rk); }
+    });
+  }
+
+  // ---- people: growing up, births, families moving in ----
+  function moveOut(S, v) {
+    var h = null, here = pointOf(v.home || { cx: 0, cy: 0, size: 1 });
+    S.buildings.forEach(function (b) {
+      if (!def(b.type).home || b === v.home || !roomIn(S, b)) return;
+      if (!h || dist(pointOf(b), here) < dist(pointOf(h), here)) h = b;
+    });
+    if (h) { v.home = h; v.waiting = false; S.log.push({ t: S.t, text: 'a grown child moved into a home' }); }
+    else if (!v.waiting) { v.waiting = true; S.log.push({ t: S.t, text: 'a grown child needs a house' }); }
+  }
+  // The chance of dying in a year at this age: log-linear between the points in W.deathCurve.
+  function deathChance(age) {
+    var c = W.deathCurve;
+    if (age < c[0][0]) return 0;
+    if (age >= c[c.length - 1][0]) return 1;
+    for (var i = 0; i < c.length - 1; i++) {
+      if (age >= c[i][0] && age < c[i + 1][0]) {
+        var f = (age - c[i][0]) / (c[i + 1][0] - c[i][0]);
+        return Math.exp(Math.log(c[i][1]) + f * (Math.log(c[i + 1][1]) - Math.log(c[i][1])));
+      }
+    }
+    return 0;
+  }
+  function passAway(S, v) {
+    cancelTask(S, v);
+    releaseJob(v);
+    S.villagers.splice(S.villagers.indexOf(v), 1);
+    S.log.push({ t: S.t, text: 'an elder passed away at ' + Math.floor(v.age) });
+  }
+  function growPeople(S, dt) {
+    S.villagers.slice().forEach(function (v) {
+      var was = isAdult(v);
+      v.age += dt / W.year;
+      if (!was && isAdult(v) && v.home) moveOut(S, v);
+      // once a year (on each birthday from 50), an old person may die
+      if (Math.floor(v.age) > v.yearMark) {
+        v.yearMark = Math.floor(v.age);
+        if (S.rng() < deathChance(v.age)) passAway(S, v);
+      }
+    });
+  }
+  function births(S) {
+    S.buildings.forEach(function (h) {
+      var d = def(h.type);
+      if (!d.home) return;
+      // a home holds its adults and kids together: grown children who wait for a house still take a place
+      var ms = members(S, h), adults = ms.filter(isAdult).length, kids = ms.length - adults;
+      // a family has a child only when everyone in it has eaten lately (a hungry family does not grow)
+      var fed = ms.every(function (m) { return S.t - m.lastMeal <= W.hungry; });
+      if (fed && adults >= 2 && kids < d.kids && ms.length < d.adults + d.kids && S.rng() < W.birthChance) {
+        addPerson(S, { age: 0, home: h });
+        S.log.push({ t: S.t, text: 'a child was born' });
+      }
+    });
+    S.villagers.forEach(function (v) { if (v.waiting && isAdult(v)) moveOut(S, v); });
+  }
+  function immigrate(S) {
+    // families come to a valley that has bread or meat to spare
+    if (available(S, 'bread') + available(S, 'meat') < 4) return;
+    if (S.rng() >= W.immigrantChance) return;
+    var homes = S.buildings.filter(function (b) { return roomIn(S, b); });
+    if (!homes.length) return;
+    var h = homes[Math.floor(S.rng() * homes.length)];
+    addPerson(S, { age: 20 + Math.floor(S.rng() * 15), home: h });
+    S.log.push({ t: S.t, text: 'a family from the road moved in' });
+  }
+
+  // ---- goals and stars ----
   function countBuilt(S, type) { return S.buildings.filter(function (b) { return b.type === type; }).length; }
   function goalValue(S, g) {
     if (g.t === 'built') return countBuilt(S, g.b);
@@ -172,39 +627,55 @@
     if (g.t === 'fed') return S.fedRun;
     return 0;
   }
-  function goalMet(S, g) { return goalValue(S, g) >= g.n; }
   function goalProgress(S, g) { return { have: Math.min(goalValue(S, g), g.n), need: g.n }; }
   function checkGoals(S) {
-    S.goalsDone = S.level.goals.map(function (g) { return goalMet(S, g); });
+    S.goalsDone = S.level.goals.map(function (g) { return goalValue(S, g) >= g.n; });
     if (S.goalsDone.every(Boolean) && !S.done) {
       S.done = true;
       S.stars = S.t <= S.level.par * 0.7 ? 3 : S.t <= S.level.par ? 2 : 1;
     }
   }
-
-  function nearestFree(S) {
-    var best = null, bd = 1e9;
-    for (var x = 0; x < N; x++) for (var y = 0; y < N; y++) {
-      if (S.occupied[key(x, y)]) continue;
-      var d = Math.abs(x - STOCK.x) + Math.abs(y - STOCK.y);
-      if (d < bd) { bd = d; best = { cx: x, cy: y }; }
-    }
-    return best;
-  }
-  // Where a building or resource sits on the grid, for the page's taps.
-  function targetAt(S, cx, cy) {
-    var b = S.buildings.filter(function (x) { return x.cx === cx && x.cy === cy; })[0];
-    if (b) return { kind: 'building', ref: b };
-    var t = S.trees.filter(function (x) { return x.cx === cx && x.cy === cy; })[0];
-    if (t) return { kind: 'tree', ref: t };
-    var r = S.rocks.filter(function (x) { return x.cx === cx && x.cy === cy; })[0];
-    if (r) return { kind: 'rock', ref: r };
-    return null;
+  // Checks that the rules hold: no negative stock, no full buffer over its cap, no home over its cap.
+  function check(S) {
+    var bad = [];
+    RES.forEach(function (k) {
+      if (S.stock[k] < 0) bad.push('stock ' + k);
+      if (S.reserved[k] < 0) bad.push('reserved ' + k);
+    });
+    S.buildings.forEach(function (b) {
+      if (b.buffer < 0 || b.buffer > b.cap) bad.push('buffer ' + b.type);
+      var d = def(b.type);
+      if (d.home && adultsIn(S, b) > d.adults) bad.push('adults in ' + b.type);
+      if (d.home && kidsIn(S, b) > d.kids) bad.push('kids in ' + b.type);
+      if (d.home && members(S, b).length > d.adults + d.kids) bad.push('people in ' + b.type);
+    });
+    if (bad.length) { S.violations += bad.length; S.lastViolation = bad[0]; }
   }
 
-  var api = { N: N, STOCK: STOCK, create: create, place: place, canPlace: canPlace, step: step, goalProgress: goalProgress,
-    nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt, unassignedCount: unassignedCount,
-    workable: workable, RES: RES };
+  function step(S, dt) {
+    if (S.done) return;
+    S.t += dt;
+    growPeople(S, dt);
+    gather(S, dt);
+    S.buildings.forEach(function (b) { produce(S, b, dt); });
+    var school = S.buildings.some(function (b) { return b.type === 'school'; });
+    S.villagers.forEach(function (v) { if (v.job) v.trained += dt * (school ? W.schoolBonus : 1); });   // time on a job makes an expert; a school speeds it
+    S.dispatchT += dt;
+    if (S.dispatchT >= 0.5) { S.dispatchT = 0; dispatch(S); }
+    S.villagers.forEach(function (v) { if (v.task) stepTask(S, v, dt); });
+    if (S.t >= S.nextBirth) { S.nextBirth += W.birthEvery; births(S); }
+    if (S.t >= S.nextImmigrant) { S.nextImmigrant += W.immigrantEvery; immigrate(S); }
+    S.fedRun += dt;
+    if (S.villagers.some(function (v) { return S.t - v.lastMeal > W.hungry; })) S.fedRun = 0;
+    check(S);
+    checkGoals(S);
+  }
+
+  var api = { N: N, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
+    goalProgress: goalProgress, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
+    unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
+    freeArea: freeArea, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
+    effOf: effOf, deathChance: deathChance, setCrop: setCrop, yieldOut: yieldOut, tierOf: tierOf, brings: brings };
   root.C4SIM = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

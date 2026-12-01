@@ -65,7 +65,7 @@
 <section id="screenPlay" class="screen" hidden>
   <canvas id="cv"></canvas>
   <div class="playHud">
-    <div class="playPanel"><strong id="playTitle"></strong><br><span id="timeText"></span><ul id="goalsList" class="goalsList"></ul><div id="stockText"></div><div id="villagerText"></div><button id="stopBtn" type="button" hidden>Put down the work</button></div>
+    <div class="playPanel"><strong id="playTitle"></strong><br><span id="timeText"></span><ul id="goalsList" class="goalsList"></ul><div id="stockText"></div><div id="villagerText"></div><button id="stopBtn" type="button" hidden>Put down the work</button><button id="deselectBtn" type="button" hidden>Deselect</button></div>
   </div>
   <div class="playBottom">
     <div id="tray" class="tray"></div>
@@ -91,6 +91,10 @@
     <div class="pBody">
       <button id="btnMap" type="button" class="wideBtn">Level map <small>Campaign 4, the levels and their goals</small></button>
       <a class="wideBtn" href="index.html">&larr; Back to Felix Gear Wars (home) <small>the main game, all campaigns</small></a>
+      <label class="wideBtn" for="costSlider">Difficulty: building costs <span id="costLabel">3×</span>
+        <small>Higher costs make the levels harder. Starts at 3×; takes effect at the next level.</small>
+        <input id="costSlider" type="range" min="1" max="10" step="0.5" value="3" style="width:100%">
+      </label>
       <button id="btnReset" type="button" class="wideBtn danger">Reset Campaign 4 stars <small>other campaigns are not changed</small></button>
     </div>
   </section>
