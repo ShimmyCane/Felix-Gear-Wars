@@ -15,6 +15,11 @@ The table is not changed by the build. Mark a note `done` in the table once it i
 - [ ] **Fun curve / 15 minute break** (c1l1 wave 7, c1l2 waves 1 and 13): built as a play-time break (10 minutes of play makes the next level tougher; losing it asks for a 15 minute break). Tune the numbers in `F.BREAK` after play.
 - [x] **Fireball from mages as a counter to the catapult** (free-for-all wave 177): a mage's fireball rains on an enemy catapult within 600, at a cost of 35% of its health.
 
+## Notes from the Books page (1 Dec 2026)
+Story and narration (to do, not yet changed):
+- [ ] Book 4, page 1 (5/5): tweak the narration voices a little more; add a little dust in the air, a child's view of not knowing who you are or what matters, and a sad beginning (lost, parents and siblings forgotten).
+- [ ] Book 4, page 4: too many "said" lines. Show a change of voice by who is talking (a turn, a movement), and keep the author's voice around the words without tags like "she yelled, she cried".
+
 ## Lore (`lore/`, drafts for review)
 - [ ] Pick a lore draft (`lore/drafts/draft-a.md` one Heart, three commanders; `draft-b.md` three clocks), or mix them. Then rewrite `lore/outline.md`.
 - [ ] Decide the open questions at the end of `lore/outline.md`.

@@ -397,7 +397,13 @@
     document.getElementById('loreProgress').textContent = 'Book ' + book.no + ' \u00b7 ' + (c.epilogue ? 'epilogue' : (book.cyoa ? 'page ' : 'chapter ') + k + ' of ' + tens) + (book.version ? ' \u00b7 version ' + book.version : '');
     cyoaShow(book, c);
     draftShow(book, c);
-    if (push) history.replaceState(null, '', '#' + book.no + '-' + k);
+    var hash = '#' + book.no + '-' + k;
+    if (book.cyoa) {
+      // the state of this page rides with its history entry, so the phone's back gesture returns the sheet and path too
+      var entry = { cy: cyLoad(book) };
+      if (push === 'new') history.pushState(entry, '', hash);
+      else history.replaceState(entry, '', hash);
+    } else if (push) history.replaceState(null, '', hash);
     window.scrollTo(0, 0);
   }
   var navBook = -1;
@@ -519,7 +525,7 @@
       if (needsOk(st.sheet, ch.needs)) {
         cyBtn(ch.text, '', function () {
           var nx = cyLoad(book); nx.sheet = applyFx(nx.sheet, ch.effects, book.cyoa.cap); nx.path.push(ch.to); nx.page = ch.to; cySave(nx);
-          show(bi, ch.to, true);
+          show(bi, ch.to, 'new');                       // a new history entry: the phone's back goes to the page before
         });
       } else if (draftOn) cyBtn(ch.text, 'Needs ' + needsText(ch.needs), null);   // outside draft mode a shut road is simply not there
     });
@@ -527,7 +533,7 @@
       if (st.knot) cyBtn('Go back to the last knot (page ' + st.knot.page + ')', '', function () {
         var k = cyLoad(book), kn = k.knot; k.sheet = kn.sheet; k.path = kn.path.slice(); k.page = kn.page; cySave(k); show(bi, kn.page, true);
       }, 'again');
-      cyBtn('Start a new life', '', function () { cySave(cyFresh(book)); show(bi, 1, true); }, 'again');
+      cyBtn('Start a new life', '', function () { cySave(cyFresh(book)); show(bi, 1, 'new'); }, 'again');
     }
   }
   // character creation: spend start_points on the stats (0 to start_max each), evenly, at random or by hand, then begin
@@ -623,7 +629,11 @@
     if (n < books[b].chapters.length) show(b, n + 1, true);
     else if (b < books.length - 1 && bookOpen(b + 1)) show(b + 1, 1, true);
   });
-  window.addEventListener('hashchange', function () { var h = fromHash(); show(h[0], h[1], false); });
+  // back and forward (the phone's back gesture, or a link to a #page) move through the pages
+  window.addEventListener('popstate', function (e) {
+    if (e.state && e.state.cy) cySave(e.state.cy);
+    var h = fromHash(); show(h[0], h[1], false);
+  });
   var start = fromHash(); show(start[0], start[1], false);
 })();
 </script>
