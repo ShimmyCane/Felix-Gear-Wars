@@ -77,7 +77,7 @@
     DPR = window.devicePixelRatio || 1;
     cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR);
     cv.style.width = w + 'px'; cv.style.height = h + 'px';
-    var N = ART.N, gridW = N * ART.TW, gridH = N * ART.TH + 90;
+    var N = S ? SIM.gridN(S) : ART.N, gridW = N * ART.TW, gridH = N * ART.TH + 90;
     // the valley fits between the top panel and the bottom panel (measured, so a tall tray is allowed for)
     var hud = document.querySelector('.playHud'), bot = document.querySelector('.playBottom');
     var top = (hud ? hud.offsetTop + hud.offsetHeight : 0) + 10;
@@ -344,7 +344,8 @@
     ctx.fillStyle = getComputedStyle(document.body).backgroundColor || '#f4ead6';
     ctx.fillRect(0, 0, cv.width, cv.height);
     ctx.setTransform(DPR * Z, 0, 0, DPR * Z, DPR * TX, DPR * TY);
-    for (var j = 0; j < SIM.N; j++) for (var i = 0; i < SIM.N; i++) {
+    var GN = SIM.gridN(S);
+    for (var j = 0; j < GN; j++) for (var i = 0; i < GN; i++) {
       var pts = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(function (p) { return toScreen(p[0], p[1]); });
       ctx.beginPath(); pts.forEach(function (p, n) { if (n) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath();
       var base = (i <= 2 && j <= 2) ? 0xd7b98a : (((i + j) & 1) ? 0xa8d683 : 0x9ccb76);
@@ -379,6 +380,12 @@
       var wq = [[pd.cx, pd.cy], [pd.cx + 2, pd.cy], [pd.cx + 2, pd.cy + 2], [pd.cx, pd.cy + 2]].map(function (c) { return toScreen(c[0], c[1]); });
       ctx.beginPath(); wq.forEach(function (c, n) { if (n) ctx.lineTo(c[0], c[1]); else ctx.moveTo(c[0], c[1]); }); ctx.closePath();
       ctx.fillStyle = pd.fish > 0 ? '#4f8fb8' : '#8fb0c0'; ctx.fill();
+    });
+    // rivers: blue water along the ring's edge (a bridge over one makes its cells buildable)
+    (S.rivers || []).forEach(function (rv) {
+      var rq = [[rv.x, rv.y], [rv.x + 1, rv.y], [rv.x + 1, rv.y + 1], [rv.x, rv.y + 1]].map(function (c) { return toScreen(c[0], c[1]); });
+      ctx.beginPath(); rq.forEach(function (c, n) { if (n) ctx.lineTo(c[0], c[1]); else ctx.moveTo(c[0], c[1]); }); ctx.closePath();
+      ctx.fillStyle = '#4f8fb8'; ctx.fill();
     });
     items.push({ d: depth(SIM.STOCK.x, SIM.STOCK.y), draw: function () { var p = toScreen(SIM.STOCK.x + 0.5, SIM.STOCK.y + 0.5); drawAnch(ART.sprite('crate', 0, ART.model('crate').top), p[0], p[1]); } });
     S.buildings.forEach(function (b) {

@@ -115,7 +115,7 @@ class Campaign4Rules(unittest.TestCase):
         self.assertEqual(r["size"], 2, "no building is larger than two by two")
         self.assertEqual(r["plots"], 4, "a farm has four plots")
         self.assertEqual(r["plantable"], 4, "every plot is planted")
-        self.assertEqual(r["cap"], 4, "a season of wheat: four in the buffer")
+        self.assertEqual(r["cap"], 8, "a season of wheat: eight in the buffer")
 
     def test_home_holds_adults_and_kids_within_its_size(self):
         r = node_eval("var D2=D.BUILD;return {hut:[D2.house.adults,D2.house.kids], manor:[D2.manor.adults,D2.manor.kids], "
@@ -124,9 +124,11 @@ class Campaign4Rules(unittest.TestCase):
         self.assertEqual(r["sizes"], [1, 1, 2, 2], "hut and shack 1x1, cottage and manor 2x2")
 
     def test_carrier_takes_four_items_a_trip(self):
-        r = node_eval("return {carry: D.WORK.carry, buffer: D.WORK.buffer};")
-        self.assertEqual(r["carry"], 4)
-        self.assertEqual(r["buffer"], 3)
+        r = node_eval("return {carry: D.WORK.carry, carryOut: D.WORK.carryOut, carryIn: D.WORK.carryIn, buffer: D.WORK.buffer};")
+        self.assertEqual(r["carry"], 4, "supplies, meals and runs: four a trip")
+        self.assertEqual(r["carryOut"], 2, "output moves: two a trip")
+        self.assertEqual(r["carryIn"], 4, "input runs: four a trip")
+        self.assertEqual(r["buffer"], 8, "eight of output and eight of each input")
 
     def test_two_trades_make_a_specialist(self):
         r = node_eval("var one={trades:{counting:300}};var both={trades:{counting:300,market:300}};"

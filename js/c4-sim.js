@@ -12,6 +12,12 @@
   'use strict';
   var D = root.C4DATA || (typeof require === 'function' ? require('./c4-data.js') : null);
   var N = 16, STOCK = { x: 1, y: 1 };
+  // The map grows outward by a ring of two or three cells on each level after the first (alternating, so it is always 2 to 3).
+  // It grows to the right and down, so every cell keeps its place.
+  function ringWidth(j) { return j % 2 === 0 ? 2 : 3; }
+  function sizeFor(idx) { var n = N; for (var j = 1; j <= idx; j++) n += ringWidth(j); return n; }
+  function levelIndex(id) { for (var i = 0; i < D.LEVELS.length; i++) if (D.LEVELS[i].id === id) return i; return 0; }
+  function gridN(S) { return S.N || N; }
   var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy', 'eggs',
     'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts', 'care', 'oil', 'brass', 'runes', 'corn'];
   var PAIRS = D.TRADE_PAIRS || {};
@@ -39,7 +45,7 @@
     var lv = D.levelById(levelId);
     if (!lv) throw new Error('no level ' + levelId);
     var S = {
-      level: lv, t: 0, rng: rng(hashId(levelId)), stock: zero(), reserved: zero(), made: zero(),
+      level: lv, t: 0, rng: rng(hashId(levelId)), stock: zero(), reserved: zero(), made: zero(), N: sizeFor(levelIndex(levelId)), rivers: [],
       sites: [], buildings: [], stores: [{ x: STOCK.x, y: STOCK.y, start: true }], trees: [], rocks: [],
       camp: { camp: true, cx: STOCK.x, cy: STOCK.y, size: 1, meals: 0 },
       occ: {}, villagers: [], builders: [], done: false, stars: 0, goalsDone: [], fedRun: 0, log: [],
@@ -62,7 +68,7 @@
     });
     // natural resources: shuffled with the level's own seed, away from the stockpile; the ones near the starting buildings first
     var cells = [], x, y, i, j, n, c = 0;
-    for (x = 0; x < N; x++) for (y = 0; y < N; y++) if (dist({ x: x, y: y }, STOCK) > 2) cells.push({ x: x, y: y });
+    for (x = 0; x < S.N; x++) for (y = 0; y < S.N; y++) if (dist({ x: x, y: y }, STOCK) > 2) cells.push({ x: x, y: y });
     for (i = cells.length - 1; i > 0; i--) { j = Math.floor(S.rng() * (i + 1)); var tmp = cells[i]; cells[i] = cells[j]; cells[j] = tmp; }
     // the nearest cells to a starting building (with a little chance) come first, so the valley starts with wood and stone close by
     var near = S.buildings.map(pointOf);
@@ -104,7 +110,7 @@
     // ponds: a two by two pond on free ground, with fish in it
     for (n = 0; n < (lv.ponds || 1); n++) {
       var pond = null;
-      for (var px = 2; px < N - 2 && !pond; px++) for (var py = 2; py < N - 2 && !pond; py++) {
+      for (var px = 2; px < S.N - 2 && !pond; px++) for (var py = 2; py < S.N - 2 && !pond; py++) {
         if (Math.abs(px - STOCK.x) + Math.abs(py - STOCK.y) >= 6 && freeArea(S, px, py, 2) === null) pond = { x: px, y: py };
       }
       if (!pond) break;
@@ -237,6 +243,8 @@
     FOOD.forEach(function (f) { if (available(S, f) > n) { n = available(S, f); best = f; } });
     return best;
   }
+  // A building's storage: eight of its output and eight of each input, plus storeGain for each stage it has grown.
+  function storeOf(b) { return D.WORK.buffer + D.UPGRADE.storeGain * ((b.stage || 1) - 1); }
   function nearestStore(S, p) {
     var best = S.stores[0], bd = 1e9;
     S.stores.forEach(function (s) { var d = dist(storePt(s), p); if (d < bd) { bd = d; best = s; } });
@@ -244,7 +252,7 @@
   }
   function freeArea(S, x0, y0, size) {
     for (var x = x0; x < x0 + size; x++) for (var y = y0; y < y0 + size; y++) {
-      if (x < 0 || y < 0 || x >= N || y >= N) return 'off the grid';
+      if (x < 0 || y < 0 || x >= S.N || y >= S.N) return 'off the grid';
       if (S.occ[key(x, y)]) return 'taken';
     }
     return null;
@@ -258,12 +266,58 @@
     (n.built || []).forEach(function (b) { if (!S.buildings.some(function (x) { return x.type === b; })) miss.push(b); });
     return miss.length ? 'needs ' + miss.join(' and ') : null;
   }
+  // The ring a level adds: trees and rocks here and there, at most one lake, and a river along its inner edge half the time.
+  function growRing(S, oldN) {
+    var n = S.N, x, y, r, VAR = ['round', 'pine', 'birch', 'bush'];
+    for (x = 0; x < n; x++) for (y = 0; y < n; y++) {
+      if (x < oldN && y < oldN) continue;
+      if (dist({ x: x, y: y }, STOCK) <= 2 || S.occ[key(x, y)]) continue;
+      r = S.rng();
+      if (r < 0.14) {
+        var tr = { kind: 'tree', cx: x, cy: y, phase: W.treePhases, worker: null, t: 0, variant: VAR[Math.floor(S.rng() * VAR.length)] };
+        S.trees.push(tr); S.occ[key(x, y)] = { kind: 'tree', ref: tr }; S.woods.push(newWood(S, [tr]));
+      } else if (r < 0.2) {
+        var rk = { kind: 'rock', cx: x, cy: y, phase: W.rockPhases, worker: null, t: 0 };
+        S.rocks.push(rk); S.occ[key(x, y)] = { kind: 'rock', ref: rk };
+      }
+    }
+    if (S.rng() < 0.5) {                                   // one lake, if a free two by two fits in the ring
+      for (var tries = 0; tries < 40; tries++) {
+        var lx = oldN - 1 + Math.floor(S.rng() * (n - oldN + 1)), ly = Math.floor(S.rng() * (n - 1));
+        var ok = lx >= 0 && ly >= 0 && lx + 1 < n && ly + 1 < n;
+        for (x = lx; ok && x < lx + 2; x++) for (y = ly; ok && y < ly + 2; y++) if (S.occ[key(x, y)] || dist({ x: x, y: y }, STOCK) <= 2) ok = false;
+        if (ok) {
+          for (x = lx; x < lx + 2; x++) for (y = ly; y < ly + 2; y++) S.occ[key(x, y)] = { kind: 'water' };
+          S.ponds.push({ cx: lx, cy: ly, size: 2, fish: D.WILD.pondStart, cap: D.WILD.fishCap, worker: null });
+          break;
+        }
+      }
+    }
+    if (S.rng() < 0.5) {                                   // one river along the inner edge of the ring, from the top to a random point
+      var yEnd = Math.floor(n * (0.6 + 0.4 * S.rng()));
+      for (y = 0; y < yEnd && y < n; y++) {
+        var rx = oldN;
+        if (S.occ[key(rx, y)] || dist({ x: rx, y: y }, STOCK) <= 2) continue;
+        S.occ[key(rx, y)] = { kind: 'river' }; S.rivers.push({ x: rx, y: y });
+      }
+    }
+  }
   function canPlace(S, type, cx, cy) {
     if (!def(type)) return 'no such building';
     if ((S.allowed || S.level.allow).indexOf(type) < 0) return 'not in this level';
     var need = missingNeeds(S, type);
     if (need) return need;
-    return freeArea(S, cx, cy, sizeOf(type));
+    var size = sizeOf(type), x, y, o;
+    if (def(type).bridge) {
+      o = S.occ[key(cx, cy)];
+      if (!o || o.kind !== 'river') return o ? 'taken' : 'a bridge goes over a river';
+      return null;
+    }
+    for (x = cx; x < cx + size; x++) for (y = cy; y < cy + size; y++) {
+      o = S.occ[key(x, y)];
+      if (o && o.kind === 'river') return 'a river is in the way: build a bridge over it';
+    }
+    return freeArea(S, cx, cy, size);
   }
   function place(S, type, cx, cy) {
     var why = canPlace(S, type, cx, cy);
@@ -277,7 +331,7 @@
   }
   function nearestFree(S, type) {
     var size = sizeOf(type || 'house'), best = null, bd = 1e9;
-    for (var x = 0; x < N; x++) for (var y = 0; y < N; y++) {
+    for (var x = 0; x < S.N; x++) for (var y = 0; y < S.N; y++) {
       if (freeArea(S, x, y, size)) continue;
       var d = Math.abs(x - STOCK.x) + Math.abs(y - STOCK.y);
       if (d < bd) { bd = d; best = { cx: x, cy: y }; }
@@ -404,8 +458,8 @@
     if (!k) return;
     if (k.cart) { S.cartsOut--; k.cart = false; }
     if (cancelled && k.amt) {
-      if (k.picked) S.stock[k.item] += k.amt;                   // carried goods return to the stock
-      else if (k.reserve) S.reserved[k.item] -= k.amt;          // not yet picked up: drop the reservation
+      if (k.picked) S.stock[k.src || k.item] += k.amt;          // carried goods return to the stock
+      else if (k.reserve) S.reserved[k.src || k.item] -= k.amt; // not yet picked up: drop the reservation
       if (k.kind === 'supply' && !k.dropped) k.site.claimed[k.item] -= k.amt;
     }
     if (!cancelled && k.end) { v.x = k.end.x; v.y = k.end.y; }
@@ -417,44 +471,76 @@
   }
   function cancelTask(S, v) { closeTask(S, v, true); }
 
+  // One plank stands in for one wood when the logs are gone.
+  function supplySource(S, item) {
+    return item === 'wood' && available(S, 'wood') <= 0 && available(S, 'planks') > 0 ? 'planks' : item;
+  }
   function assignSupply(S, v, site, item) {
     var need = site.cost[item] - site.got[item] - site.claimed[item];
+    var src = supplySource(S, item);
     var cart = takeCart(S);
-    var amt = Math.min(W.carry * (cart ? 2 : 1), need, available(S, item));
+    var amt = Math.min(W.carry * (cart ? 2 : 1), need, available(S, src));
     if (amt <= 0) { if (cart) S.cartsOut--; return false; }
-    S.reserved[item] += amt; site.claimed[item] += amt;
+    S.reserved[src] += amt; site.claimed[item] += amt;
     var sp = storePt(nearestStore(S, pointOf(site))), tp = pointOf(site);
-    var k = { kind: 'supply', ref: site, site: site, item: item, amt: amt, reserve: true, picked: false, dropped: false, i: 0, t: 0, end: tp, cart: cart };
+    var k = { kind: 'supply', ref: site, site: site, item: item, src: src, amt: amt, reserve: true, picked: false, dropped: false, i: 0, t: 0, end: tp, cart: cart };
     k.legs = [
       walkLeg(vpos(v), sp),
-      actLeg(sp, 0.5, function () { S.stock[item] -= amt; S.reserved[item] -= amt; k.picked = true; return true; }),
+      actLeg(sp, 0.5, function () { S.stock[src] -= amt; S.reserved[src] -= amt; k.picked = true; return true; }),
       walkLeg(sp, tp, true),
       actLeg(tp, 0.5, function () { site.got[item] += amt; site.claimed[item] -= amt; k.dropped = true; k.amt = 0; return true; })
     ];
     v.task = k;
     return true;
   }
+  // Output moves carry 2; a specialist carrier carries 3 and an expert 4.
+  function carryOf(S, v, b) {
+    var tier = tierOf(effOf(S, v.id, b.type));
+    return W.carryOut + (tier === 'expert' ? 2 : tier === 'specialist' ? 1 : 0);
+  }
+  // The nearest building that takes this item in and has room for it, or null.
+  function consumerFor(S, b, item) {
+    var best = null, bd = 1e9, bp = pointOf(b);
+    S.buildings.forEach(function (c) {
+      if (c === b || !def(c.type).uses || !def(c.type).uses[item]) return;
+      if ((c.inbox[item] || 0) >= storeOf(c)) return;
+      var d = dist(pointOf(c), bp);
+      if (d < bd) { bd = d; best = c; }
+    });
+    return best;
+  }
+  // A carrier takes a full building's output to the nearest building that uses it (if it has room), else to the nearest store.
   function assignHaul(S, v, b) {
     if (b.buffer <= 0) return false;
-    var item = def(b.type).makes, bp = pointOf(b), sp = storePt(nearestStore(S, bp));
+    var item = def(b.type).makes || b.crop, bp = pointOf(b);
+    var c = consumerFor(S, b, item);
+    var dest = c ? pointOf(c) : storePt(nearestStore(S, bp));
     var cart = takeCart(S);
-    var k = { kind: 'haul', ref: b, item: item, amt: 0, reserve: false, picked: false, i: 0, t: 0, end: sp, cart: cart };
+    var carry = carryOf(S, v, b) * (cart ? 2 : 1);
+    var k = { kind: 'haul', ref: b, item: item, amt: 0, reserve: false, picked: false, i: 0, t: 0, end: dest, cart: cart };
     k.legs = [
       walkLeg(vpos(v), bp),
       actLeg(bp, 0.5, function () {
         if (b.buffer < 1) return false;
-        var n = Math.min(W.carry * (cart ? 2 : 1), b.buffer); b.buffer -= n; k.amt = n; k.picked = true; return true;
+        var n = Math.min(carry, b.buffer); b.buffer -= n; k.amt = n; k.picked = true; return true;
       }),
-      walkLeg(bp, sp, true),
-      actLeg(sp, 0.5, function () { S.stock[item] += k.amt; k.amt = 0; return true; })
+      walkLeg(bp, dest, true),
+      actLeg(dest, 0.5, function () {
+        if (c && S.buildings.indexOf(c) >= 0) {
+          var give = Math.min(k.amt, Math.max(0, storeOf(c) - (c.inbox[item] || 0)));
+          c.inbox[item] = (c.inbox[item] || 0) + give;
+          S.stock[item] += k.amt - give;
+        } else S.stock[item] += k.amt;
+        k.amt = 0; return true;
+      })
     ];
     v.task = k;
     return true;
   }
   function assignRun(S, v, b, item) {
-    var need = def(b.type).uses[item], have = b.inbox[item] || 0;
+    var have = b.inbox[item] || 0;
     var cart = takeCart(S);
-    var amt = Math.min(W.carry * (cart ? 2 : 1), 2 * need - have, available(S, item));
+    var amt = Math.min(W.carryIn * (cart ? 2 : 1), storeOf(b) - have, available(S, item));
     if (amt <= 0) { if (cart) S.cartsOut--; return false; }
     S.reserved[item] += amt;
     var bp = pointOf(b), sp = storePt(nearestStore(S, bp));
@@ -548,7 +634,7 @@
       }
       var sent = 0;
       miss.forEach(function (it) {
-        if (sent < 2 && available(S, it) > 0) { R.push({ kind: 'supply', ref: site, item: it, prio: 0, urgency: 1, at: pointOf(site) }); sent++; }
+        if (sent < 2 && available(S, supplySource(S, it)) > 0) { R.push({ kind: 'supply', ref: site, item: it, prio: 0, urgency: 1, at: pointOf(site) }); sent++; }
       });
       if (!miss.length && complete(site) && site.labour < site.need && site.crew < 2)
         R.push({ kind: 'labour', ref: site, prio: 0, urgency: 1, at: pointOf(site) });
@@ -556,9 +642,9 @@
     S.buildings.forEach(function (b) {
       var d = def(b.type);
       if (d.store) return;
-      if (b.buffer > 0) R.push({ kind: 'haul', ref: b, prio: b.buffer >= b.cap ? 1 : 2, urgency: b.buffer / b.cap, at: pointOf(b) });
+      if (b.buffer >= b.cap) R.push({ kind: 'haul', ref: b, prio: 1, urgency: 1, at: pointOf(b) });   // only when its own storage is full
       if ((d.uses || d.alt) && b.worker) for (var item in Object.assign({}, d.uses, d.alt)) {
-        var have = b.inbox[item] || 0, cap2 = 2 * d.uses[item];
+        var have = b.inbox[item] || 0, cap2 = storeOf(b);
         if (have < cap2 && available(S, item) > 0) R.push({ kind: 'run', ref: b, item: item, prio: 2, urgency: 1 - have / cap2, at: pointOf(b) });
       }
     });
@@ -635,6 +721,11 @@
     requests(S).forEach(function (r) {
       var idle = S.villagers.filter(function (v) { return !v.job && !v.task && isAdult(v); });
       var v = nearestTo(idle, r.at), pulledNow = false;
+      // a building that fetches its own inputs (the bakery): its worker goes, if free
+      if (r.kind === 'run' && def(r.ref.type).ownInputs && r.ref.worker) {
+        var mine = villagerOf(S, r.ref.worker);
+        if (mine && !mine.task) v = mine;
+      }
       // the worker of a building fetches its own inputs or takes away its own output when nobody else does
       if (!v && r.ref && r.ref.worker && ((r.kind === 'run' && !r.ref.runners) || (r.kind === 'haul' && !r.ref.haulers))) {
         var own = villagerOf(S, r.ref.worker);
@@ -653,6 +744,7 @@
     S.villagers.forEach(function (v) { if (v.task && v.task.ref === s) cancelTask(S, v); });
     if (s.upgrade) {                     // the new stage is built
       s.upgrade.stage = (s.upgrade.stage || 1) + 1;
+      s.upgrade.cap = storeOf(s.upgrade);
       s.upgrade.upgrading = null;
       S.log.push({ t: S.t, text: def(s.type).name + ' reached stage ' + s.upgrade.stage });
       return;
@@ -923,7 +1015,7 @@
       trees: S.trees.map(function (t) { return Object.assign({}, t); }),
       rocks: S.rocks.map(function (r) { return Object.assign({}, r); }),
       woods: S.woods.map(function (w) { return { cx: w.cx, cy: w.cy, game: w.game, trees: w.trees.map(function (t) { return tIdx.get(t); }) }; }),
-      ponds: S.ponds.map(function (p) { return Object.assign({}, p); }),
+      ponds: S.ponds.map(function (p) { return Object.assign({}, p); }), N: S.N, rivers: S.rivers,
       stores: S.stores.map(function (st) { return { x: st.x, y: st.y, start: !!st.start, ref: st.ref ? bIdx.get(st.ref) : null }; })
     };
   }
@@ -943,6 +1035,7 @@
     S.rocks = d.rocks.map(function (r) { return Object.assign({}, r); });
     S.buildings = d.buildings.map(function (b) { return Object.assign({}, b, { haulers: 0, runners: 0, meals: 0 }); });
     S.ponds = d.ponds.map(function (p) { return Object.assign({}, p); });
+    S.N = d.N || N; S.rivers = d.rivers || [];
     S.woods = d.woods.map(function (w) { return { cx: w.cx, cy: w.cy, game: w.game, trees: w.trees.map(function (i) { return S.trees[i]; }) }; });
     S.stores = d.stores.map(function (st) { return { x: st.x, y: st.y, start: st.start, ref: st.ref != null ? S.buildings[st.ref] : undefined }; });
     S.sites = d.sites.map(function (s) { return Object.assign({}, s, { upgrade: s.upgrade != null ? S.buildings[s.upgrade] : undefined }); });
@@ -958,6 +1051,7 @@
       S.villagers[i].job = { kind: v.job.kind, ref: ref };
     });
     // the map: every cell that is taken, as it was
+    S.rivers.forEach(function (r) { S.occ[key(r.x, r.y)] = { kind: 'river' }; });
     S.occ[key(STOCK.x, STOCK.y)] = { kind: 'stock' };
     S.buildings.forEach(function (b) { for (var x = b.cx; x < b.cx + b.size; x++) for (var y = b.cy; y < b.cy + b.size; y++) S.occ[key(x, y)] = { kind: 'building', ref: b }; });
     S.sites.forEach(function (s) { if (s.upgrade) return; for (var x = s.cx; x < s.cx + s.size; x++) for (var y = s.cy; y < s.cy + s.size; y++) S.occ[key(x, y)] = { kind: 'site', ref: s }; });
@@ -975,6 +1069,8 @@
     var lv = D.levelById(id);
     if (!lv) return 'no such level';
     S.level = lv;
+    var oldN = gridN(S), newN = sizeFor(levelIndex(id));
+    if (newN > oldN) { S.N = newN; growRing(S, oldN); S.log.push({ t: S.t, text: 'the valley grew by a ring' }); }
     S.levelStart = S.t;
     S.done = false;
     S.stars = 0;
@@ -1073,7 +1169,7 @@
     checkGoals(S);
   }
 
-  var api = { N: N, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
+  var api = { N: N, gridN: gridN, sizeFor: sizeFor, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
     goalProgress: goalProgress, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
     freeArea: freeArea, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
