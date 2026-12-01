@@ -2550,9 +2550,9 @@
   },
   {
    "id": "herbs",
-   "name": "Herb garden",
+   "name": "Garden hall",
    "size": 2,
-   "description": "Herbs for the apothecary, in four beds with a low border.",
+   "description": "Herbs for the apothecary, in four beds with a low border. The garden hall keeps the herbs dry in the winter.",
    "prompt": "A two-by-two herb garden: four green beds with a low wooden border, herbs in flower, storybook folk style.",
    "design": {
     "layout": "Four beds of herbs inside a low border, with a bench and a hut for the drying racks.",
@@ -2956,6 +2956,514 @@
      "frames": 2,
      "fps": 1,
      "what": "A page turns in the window, two frames."
+    }
+   ]
+  },
+  {
+   "id": "hospital",
+   "name": "Hospital",
+   "size": 2,
+   "description": "Remedies and oil heal the hurt and the sick. A cream hall with a cross in the window and a bed in the yard.",
+   "prompt": "A two-by-two hospital: cream walls, a red roof, a glowing window with a cross, a dark door and a bed under a green canopy in the yard, storybook folk style.",
+   "design": {
+    "layout": "A cream hall with a yard and a bench under the windows; the beds are in the yard under canopies.",
+    "outdoors": "Carts of herbs coming in, a healer going from bed to bed.",
+    "moving_parts": [
+     "the lamp in the window",
+     "the healer",
+     "the canopy in the wind"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
+   "boxes": [
+    [
+     1,
+     1,
+     0,
+     19,
+     19,
+     6,
+     "cream"
+    ],
+    [
+     1,
+     1,
+     6,
+     19,
+     19,
+     7,
+     "roof"
+    ],
+    [
+     2,
+     2,
+     7,
+     18,
+     18,
+     8,
+     "roof"
+    ],
+    [
+     3,
+     3,
+     8,
+     17,
+     17,
+     9,
+     "roof"
+    ],
+    [
+     8,
+     19,
+     0,
+     12,
+     20,
+     4,
+     "dark"
+    ],
+    [
+     9,
+     9,
+     6,
+     11,
+     11,
+     9,
+     "glass"
+    ],
+    [
+     4,
+     1,
+     0,
+     6,
+     2,
+     4,
+     "green"
+    ]
+   ],
+   "animations": [
+    {
+     "id": "lamp",
+     "frames": 2,
+     "fps": 1,
+     "what": "The lamp in the window glows steadily; a healer crosses the yard, two frames."
+    }
+   ]
+  },
+  {
+   "id": "keep",
+   "name": "Keep",
+   "size": 2,
+   "description": "The town watch. Stone walls with a battlement and a gate; the valley feels safer for it.",
+   "prompt": "A two-by-two keep: stone walls, a dark battlement roof, two small towers and a dark gate, storybook folk style.",
+   "design": {
+    "layout": "A stone keep with a battlement and a gate, set at the edge of the square.",
+    "outdoors": "A watchman walking the battlement, the gate opening and closing.",
+    "moving_parts": [
+     "the watchman",
+     "the gate"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
+   "boxes": [
+    [
+     1,
+     1,
+     0,
+     19,
+     19,
+     8,
+     "stone"
+    ],
+    [
+     0,
+     0,
+     8,
+     20,
+     20,
+     9,
+     "darkRoof"
+    ],
+    [
+     3,
+     3,
+     9,
+     6,
+     6,
+     12,
+     "stone"
+    ],
+    [
+     14,
+     14,
+     9,
+     17,
+     17,
+     12,
+     "stone"
+    ],
+    [
+     8,
+     19,
+     0,
+     12,
+     20,
+     4,
+     "dark"
+    ]
+   ],
+   "animations": [
+    {
+     "id": "watch",
+     "frames": 2,
+     "fps": 1,
+     "what": "A watchman walks the battlement in two steps."
+    }
+   ]
+  },
+  {
+   "id": "oilpress",
+   "name": "Oil press",
+   "size": 2,
+   "description": "Two honey press one oil, for lamps and the hospital. A wooden press with jars of oil.",
+   "prompt": "A two-by-two oil press: a wooden shed, a steel press, golden jars of oil by the door, storybook folk style.",
+   "design": {
+    "layout": "A wooden shed with a press in the yard and jars stacked by the door.",
+    "outdoors": "Honey carried in, oil carried out in jars, the press turning.",
+    "moving_parts": [
+     "the press",
+     "the jars"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
+   "boxes": [
+    [
+     1,
+     1,
+     0,
+     19,
+     19,
+     5,
+     "wood"
+    ],
+    [
+     1,
+     1,
+     5,
+     19,
+     19,
+     6,
+     "darkRoof"
+    ],
+    [
+     2,
+     2,
+     6,
+     18,
+     18,
+     7,
+     "darkRoof"
+    ],
+    [
+     12,
+     12,
+     1,
+     18,
+     18,
+     4,
+     "steel"
+    ],
+    [
+     3,
+     3,
+     0,
+     6,
+     6,
+     3,
+     "gold"
+    ],
+    [
+     8,
+     19,
+     0,
+     12,
+     20,
+     4,
+     "dark"
+    ]
+   ],
+   "animations": [
+    {
+     "id": "press",
+     "frames": 3,
+     "fps": 2,
+     "what": "The press is turned in three steps, the jars rocking slightly."
+    }
+   ]
+  },
+  {
+   "id": "brassworks",
+   "name": "Brass works",
+   "size": 2,
+   "description": "Ore and iron make brass for fittings and gears. A stone works with a brick furnace stack.",
+   "prompt": "A two-by-two brass works: stone walls, a dark roof, a heap of golden brass fittings, a brick furnace stack, storybook folk style.",
+   "design": {
+    "layout": "A stone works with a yard of brass fittings in a heap and a brick furnace stack.",
+    "outdoors": "Carts of ore coming in, brass fittings carried out, smoke from the stack.",
+    "moving_parts": [
+     "the furnace",
+     "the smoke from the stack"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
+   "boxes": [
+    [
+     1,
+     1,
+     0,
+     19,
+     19,
+     6,
+     "stone"
+    ],
+    [
+     1,
+     1,
+     6,
+     19,
+     19,
+     7,
+     "darkRoof"
+    ],
+    [
+     2,
+     2,
+     7,
+     18,
+     18,
+     8,
+     "darkRoof"
+    ],
+    [
+     3,
+     3,
+     8,
+     17,
+     17,
+     9,
+     "darkRoof"
+    ],
+    [
+     4,
+     12,
+     0,
+     9,
+     18,
+     4,
+     "gold"
+    ],
+    [
+     12,
+     14,
+     4,
+     17,
+     17,
+     9,
+     "brick"
+    ],
+    [
+     8,
+     19,
+     0,
+     12,
+     20,
+     4,
+     "dark"
+    ]
+   ],
+   "animations": [
+    {
+     "id": "furnace",
+     "frames": 3,
+     "fps": 3,
+     "what": "The furnace glows and the stack smokes in three steps."
+    }
+   ]
+  },
+  {
+   "id": "runetower",
+   "name": "Rune tower",
+   "size": 2,
+   "description": "Rune stones are read and cut here. A tall stone tower with a slit window and a rune stone in the yard.",
+   "prompt": "A two-by-two rune tower: a tall stone tower with a dark roof, a slit window glowing blue, a rune stone in the yard, storybook folk style.",
+   "design": {
+    "layout": "A tall stone tower with a rune stone set in the yard.",
+    "outdoors": "Readers coming down from the tower, a rune stone carried out for cutting.",
+    "moving_parts": [
+     "the rune in the window",
+     "the reader on the stair"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
+   "boxes": [
+    [
+     5,
+     5,
+     0,
+     15,
+     15,
+     12,
+     "stone"
+    ],
+    [
+     5,
+     5,
+     12,
+     15,
+     15,
+     13,
+     "darkRoof"
+    ],
+    [
+     6,
+     6,
+     13,
+     14,
+     14,
+     14,
+     "darkRoof"
+    ],
+    [
+     7,
+     7,
+     14,
+     13,
+     13,
+     15,
+     "darkRoof"
+    ],
+    [
+     8,
+     14,
+     0,
+     12,
+     15,
+     4,
+     "dark"
+    ],
+    [
+     9,
+     9,
+     6,
+     11,
+     10,
+     8,
+     "glass"
+    ],
+    [
+     14,
+     2,
+     0,
+     19,
+     6,
+     3,
+     "stone"
+    ]
+   ],
+   "animations": [
+    {
+     "id": "glow",
+     "frames": 3,
+     "fps": 2,
+     "what": "The rune in the window pulses blue in three steps."
+    }
+   ]
+  },
+  {
+   "id": "trading",
+   "name": "Trading post",
+   "size": 2,
+   "description": "Buys what the valley is short of and sells what it has too much of. An open square with stalls, crates and a scale.",
+   "prompt": "A two-by-two trading post: a planked square, two stalls with striped awnings, crates and a steel scale, storybook folk style.",
+   "design": {
+    "layout": "An open planked square with two stalls, crates and a scale.",
+    "outdoors": "Carts unloading, goods weighed on the scale, coins changing hands.",
+    "moving_parts": [
+     "the scale",
+     "the awnings"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     20,
+     20,
+     1,
+     "planks"
+    ],
+    [
+     2,
+     2,
+     1,
+     8,
+     8,
+     4,
+     "wood"
+    ],
+    [
+     1,
+     1,
+     4,
+     9,
+     9,
+     5,
+     "cloth"
+    ],
+    [
+     12,
+     2,
+     1,
+     18,
+     8,
+     4,
+     "wood"
+    ],
+    [
+     11,
+     1,
+     4,
+     19,
+     9,
+     5,
+     "cloth"
+    ],
+    [
+     3,
+     13,
+     0,
+     17,
+     17,
+     1,
+     "crate"
+    ],
+    [
+     8,
+     10,
+     1,
+     12,
+     12,
+     3,
+     "steel"
+    ]
+   ],
+   "animations": [
+    {
+     "id": "scale",
+     "frames": 2,
+     "fps": 1,
+     "what": "The scale swings as goods change hands, two steps."
     }
    ]
   }
