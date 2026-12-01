@@ -20,5 +20,5 @@ Everyone is looking at you. Both sides think you are on theirs.
 
 ## Choices
 
-- [38] Speak for the Horde folk {horde+1, charisma+1}
-- [38] Speak for the old villagers {works+1, charisma+1}
+- [149] Speak for the Horde folk {horde+1, charisma+1}
+- [149] Speak for the old villagers {works+1, charisma+1}

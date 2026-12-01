@@ -2184,7 +2184,7 @@ window.FGW_LORE = {
   {
    "no": 4,
    "title": "The Newcomer",
-   "version": 1,
+   "version": 4,
    "chapters": [
     {
      "n": 1,
@@ -2206,7 +2206,8 @@ window.FGW_LORE = {
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "page",
+     "kind": "start",
+     "status": "written",
      "choices": [
       {
        "to": 2,
@@ -2256,6 +2257,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
        "to": 5,
@@ -2299,6 +2301,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
        "to": 7,
@@ -2342,6 +2345,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
        "to": 9,
@@ -2378,21 +2382,32 @@ window.FGW_LORE = {
       "Along the wall, the line holds, bending a little here and there. The gear-fighters below are keeping the Horde busy, but there are gaps between them, and the Horde keeps finding the gaps.",
       "And then you see it. Halfway down the slope, standing on a rock and shouting orders, is a Horde captain in a helmet with a great red plume. He is alone. All his soldiers are ahead of him, at the wall. If someone reached him, the whole wave might break.",
       "It is a long way down, and there is nobody between you and him.",
+      "Behind you, two farmers are carrying a wounded boy up the hill towards Ivo's camp beds, and they need a third pair of hands.",
       "\"Hold the line,\" says Thorne, as if she can hear what you are thinking. \"Just hold it.\""
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 11,
-       "text": "Hold the line beside the gear-fighters",
+       "to": 51,
+       "text": "Hold the line and learn how the gear-fighters fight",
        "needs": "",
        "effects": [
         "defence+1",
         "good+1",
         "works+1"
+       ]
+      },
+      {
+       "to": 56,
+       "text": "Help carry the wounded up the hill to Ivo",
+       "needs": "",
+       "effects": [
+        "healing+1",
+        "good+1"
        ]
       },
       {
@@ -2428,9 +2443,10 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 11,
+       "to": 52,
        "text": "Slip back and warn the wall",
        "needs": "",
        "effects": [
@@ -2440,7 +2456,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 11,
+       "to": 53,
        "text": "Stay by their fire and tell them about the wall",
        "needs": "",
        "effects": [
@@ -2470,9 +2486,10 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 11,
+       "to": 54,
        "text": "Carve a better gear",
        "needs": "",
        "effects": [
@@ -2480,7 +2497,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 11,
+       "to": 55,
        "text": "Read Captain Cogsworth's old notes",
        "needs": "intelligence 2",
        "effects": [
@@ -2509,9 +2526,10 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 11,
+       "to": 56,
        "text": "Sit with a dying soldier all night",
        "needs": "",
        "effects": [
@@ -2520,7 +2538,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 11,
+       "to": 57,
        "text": "Take the grave-digger's coins and help him dig",
        "needs": "",
        "effects": [
@@ -2550,9 +2568,10 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 11,
+       "to": 58,
        "text": "Empty the paymaster's chest",
        "needs": "dexterity 2",
        "effects": [
@@ -2562,8 +2581,8 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 11,
-       "text": "Hand the purse back with a bow",
+       "to": 59,
+       "text": "Hand the purse back and ask what the little key opens",
        "needs": "",
        "effects": [
         "charisma+1",
@@ -2599,9 +2618,10 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 11,
+       "to": 60,
        "text": "Learn to keep the mill's ledger",
        "needs": "",
        "effects": [
@@ -2610,7 +2630,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 11,
+       "to": 61,
        "text": "Skim a little flour to sell on the side",
        "needs": "",
        "effects": [
@@ -2636,12 +2656,14 @@ window.FGW_LORE = {
       "Oda does not argue.",
       "So the meadow lifts the Heart out of its old hill, on ropes, with many hands. It is round and bronze and about as big as a barrel, and it is warm to the touch. They lay it in a nest of straw on a wagon, wrapped in a blanket like a sleeping baby. The pegboard stays behind. So do the wall, and the bell, and most of the people.",
       "The Works needs guards for the road, and for its gates when the Heart arrives: people who can hold a spear, or a line. It needs crafters too, people who already know a trade: the forge, the runes, the healers' work, the ledgers and the market. And the meadow will still be here, quieter than before, for anyone who wants to stay.",
+      "And Baron Brassback's wagons are going the other way, east, to the villages where the friendly Horde companies live. They will take anyone who knows the Horde's ways, or who carries a letter from one of them.",
       "The wagon leaves at dawn."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "knot",
+     "status": "written",
      "choices": [
       {
        "to": 12,
@@ -2653,6 +2675,12 @@ window.FGW_LORE = {
        "to": 13,
        "text": "Go with the Heart and take up a craft",
        "needs": "forge 1 or runes 1 or healing 1 or ledger 1 or trade 1",
+       "effects": []
+      },
+      {
+       "to": 68,
+       "text": "Go with Baron Brassback's wagons to the Horde villages",
+       "needs": "horde 1 or item:letter",
        "effects": []
       },
       {
@@ -2681,6 +2709,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
        "to": 15,
@@ -2721,6 +2750,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
        "to": 18,
@@ -2768,13 +2798,14 @@ window.FGW_LORE = {
       "You find work where you can. There is not much. The mill is still turning, slowly, and there are traders on the back roads who need someone to carry a pack or watch a cart. Behind the hill, in the grave field, old Crow is still digging. He is very old now, and his back is bent like a hook, and he digs more slowly every year. He keeps a book in his coat pocket, black and cracked, and he never lets anyone see inside it.",
       "\"The meadow's dying,\" says Tomas, the man with the stone cart, who is not young any more either. \"No Heart, no meadow. Mark my words.\"",
       "But on a warm evening, with the river running and the swallows over the wall, it does not feel like dying. It feels like resting.",
-      "Word comes that the Works is hiring wagon guards, for the long road. Word comes that the traders on the back roads are hiring too, for jobs nobody asks too many questions about. Crow is looking at you from the grave field as if he wants to ask you something.",
+      "Word comes that the Works is hiring wagon guards for the long road, and that its guard will even take a raw recruit and teach them the spear, for pay. Word comes that the traders on the back roads are hiring too, for jobs nobody asks too many questions about. Crow is looking at you from the grave field as if he wants to ask you something.",
       "You are old enough now to decide what the rest of your life looks like."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
        "to": 17,
@@ -2801,7 +2832,16 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 50,
+       "to": 191,
+       "text": "Walk to the Works and learn the spear in the guard, for pay",
+       "needs": "",
+       "effects": [
+        "strength+1",
+        "defence+1"
+       ]
+      },
+      {
+       "to": 159,
        "text": "Settle in the meadow for good",
        "needs": "",
        "effects": []
@@ -2822,15 +2862,16 @@ window.FGW_LORE = {
       "The wagon is in the middle of the river. It cannot go forward and it cannot go back.",
       "You wade into the ford with the others and make a line in front of the wagon, up to your knees in cold water, spears out. The Horde comes splashing in. The water turns white with it. A Horde soldier with a broken tooth swings an axe at the young guard beside you, a farm boy called Lew who only joined last month, and Lew does not see it coming.",
       "You have about half a second.",
-      "You could hold your place in the line, where you are needed, and trust Lew to his luck. If the line breaks, the wagon goes. Or you could throw yourself sideways and take the axe meant for Lew, and see what is left of you after."
+      "You could hold your place in the line, where you are needed, and trust Lew to his luck. If the line breaks, the wagon goes. Or you could throw yourself sideways and take the axe meant for Lew, and see what is left of you after. Or you could let the line break, and get yourself out of the river while you still can."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 22,
+       "to": 69,
        "text": "Hold the ford against the Horde's wave",
        "needs": "",
        "effects": [
@@ -2840,7 +2881,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 22,
+       "to": 70,
        "text": "Take a blow meant for your friend",
        "needs": "",
        "effects": [
@@ -2849,6 +2890,12 @@ window.FGW_LORE = {
         "good+1",
         "item:scar"
        ]
+      },
+      {
+       "to": 71,
+       "text": "Let the line break and save yourself",
+       "needs": "",
+       "effects": []
       }
      ]
     },
@@ -2873,9 +2920,10 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 22,
+       "to": 79,
        "text": "Share the grain with hungry Bramley Cross",
        "needs": "",
        "effects": [
@@ -2886,7 +2934,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 22,
+       "to": 80,
        "text": "Sell the spare grain at a good price",
        "needs": "",
        "effects": [
@@ -2916,9 +2964,10 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 22,
+       "to": 85,
        "text": "Keep honest books, even for smuggled goods",
        "needs": "ledger 1",
        "effects": [
@@ -2928,13 +2977,22 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 22,
+       "to": 86,
        "text": "Ride with the Horde's raiders against the Works' convoys",
        "needs": "",
        "effects": [
         "stealth+1",
         "horde+1",
         "evil+1"
+       ]
+      },
+      {
+       "to": 85,
+       "text": "Carry whatever pays and ask no questions",
+       "needs": "",
+       "effects": [
+        "coins+2",
+        "trade+1"
        ]
       }
      ]
@@ -2957,9 +3015,10 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 22,
+       "to": 91,
        "text": "Invent a better crossbow trigger",
        "needs": "intelligence 2",
        "effects": [
@@ -2968,7 +3027,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 22,
+       "to": 92,
        "text": "Rush the order and cut corners",
        "needs": "",
        "effects": [
@@ -2989,20 +3048,31 @@ window.FGW_LORE = {
       "\"Lanterns,\" says Juno. \"Out on the marsh. Somebody's been putting them out, one by one. The Marsh Witch. But nobody knows who made them in the first place, or what they're for.\"",
       "From the top of the tower, on a dark night, you can see them: little lights, far out on the water, bobbing and shining, cold and blue and very beautiful. You could study them. You could study anything, if you had one on your desk.",
       "But the older rune-readers say the most important thing is right under your feet: the Heart's ticking. They say that if you listen long enough with the right runes, you can hear what it is saying. You would need to be very good at the runes already.",
+      "Juno is pulling on her boots to go out to them tonight, and she looks at you as if there might be room for one more.",
       "The lanterns are bobbing out on the marsh. They are not far."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 22,
+       "to": 96,
        "text": "Study the Heart's ticking",
        "needs": "runes 2",
        "effects": [
         "runes+1",
         "intelligence+1"
+       ]
+      },
+      {
+       "to": 97,
+       "text": "Follow Juno out to the Marsh Witch's lanterns",
+       "needs": "",
+       "effects": [
+        "runes+1",
+        "charisma+1"
        ]
       },
       {
@@ -3030,9 +3100,10 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 22,
+       "to": 100,
        "text": "Go with the healers on the long road",
        "needs": "",
        "effects": [
@@ -3041,7 +3112,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 50,
+       "to": 101,
        "text": "Stay and run the hall for the rest of your days",
        "needs": "",
        "effects": []
@@ -3065,9 +3136,10 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 22,
+       "to": 104,
        "text": "Speak the grave runes aloud",
        "needs": "grave 1",
        "effects": [
@@ -3076,7 +3148,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 22,
+       "to": 105,
        "text": "Burn the rune book",
        "needs": "",
        "effects": [
@@ -3097,7 +3169,7 @@ window.FGW_LORE = {
       "Under the Keep, in a cellar nobody knew was there, there is a ring of old gears, taller than a door, standing on its edge. It has been silent for years. Now it is turning. The space inside it has gone silver, like a pond on a still day, and on the other side, if you look, you can see a road. A road in the Horde's own land, a long way off, with the Rust Gate at the end of it, and the old Rust King asleep beyond.",
       "\"A gate,\" says Pim, who keeps the Works' ledger now, and who was a child with a pencil behind one ear on the long road, years ago. \"It carries four squads a turn. No more. Four squads at a time, to the far side, to end this.\"",
       "The courtyard of the Keep is full of people. A young captain called Tobin Ashgrove is choosing his squad. Mara Quill, grey and bent now with her spectacles on a string, is looking for someone who can count money for an army. The healers want field healers. The wizards want battlemages. The Keep wants someone to train the green trainees who keep arriving through other, smaller rings. And the foundry wants smiths, for something big and new.",
-      "There are other people in the courtyard too, people who have spent their lives in darker trades, watching it all from the edges.",
+      "There are other people in the courtyard too, people who have spent their lives in darker trades, watching it all from the edges. A Horde captain under a white flag is asking for somebody who can talk to her people. And traders are loading wagons to follow the army through, because an army needs boots and bread as much as spears.",
       "And there is a little farm going spare, on the slope below the Keep, for anyone who has done enough, and would like to watch the young ones go.",
       "You look at the silver ring. Your knees ache. Your heart is going faster than it has in years."
      ],
@@ -3105,6 +3177,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "knot",
+     "status": "written",
      "choices": [
       {
        "to": 23,
@@ -3155,7 +3228,19 @@ window.FGW_LORE = {
        "effects": []
       },
       {
-       "to": 50,
+       "to": 113,
+       "text": "Go through as an envoy to the Horde captains",
+       "needs": "horde 2 or speech 2",
+       "effects": []
+      },
+      {
+       "to": 158,
+       "text": "Follow the army with a trader's wagon",
+       "needs": "trade 2 or coins 4",
+       "effects": []
+      },
+      {
+       "to": 160,
        "text": "Keep a small farm and let the young ones go",
        "needs": "",
        "effects": []
@@ -3182,10 +3267,11 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 31,
-       "text": "Strike the wall's far end with everyone",
+       "to": 115,
+       "text": "Find the wall's thin end and strike it with everyone",
        "needs": "",
        "effects": [
         "defence+1",
@@ -3222,9 +3308,10 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 31,
+       "to": 117,
        "text": "Pay the riders from your own purse",
        "needs": "coins 3",
        "effects": [
@@ -3234,7 +3321,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 31,
+       "to": 117,
        "text": "Make them wait, and keep the books straight",
        "needs": "",
        "effects": [
@@ -3243,7 +3330,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 49,
+       "to": 162,
        "text": "Keep the pay for yourself",
        "needs": "",
        "effects": []
@@ -3268,9 +3355,10 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 31,
+       "to": 119,
        "text": "Go forward with Sefa",
        "needs": "",
        "effects": [
@@ -3278,7 +3366,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 31,
+       "to": 120,
        "text": "Stay with the wounded and the monks",
        "needs": "",
        "effects": [
@@ -3307,9 +3395,10 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 31,
+       "to": 121,
        "text": "Send them to hold the road alone",
        "needs": "",
        "effects": [
@@ -3318,7 +3407,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 31,
+       "to": 173,
        "text": "Keep them close and safe",
        "needs": "",
        "effects": [
@@ -3347,9 +3436,10 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 31,
+       "to": 122,
        "text": "Help the Ash Wizard lay his cloud",
        "needs": "",
        "effects": [
@@ -3357,7 +3447,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 48,
+       "to": 123,
        "text": "Step into Lisk's strange ring early",
        "needs": "",
        "effects": []
@@ -3384,9 +3474,10 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 31,
+       "to": 125,
        "text": "March your army on the Stone Gate",
        "needs": "",
        "effects": [
@@ -3423,9 +3514,10 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 31,
+       "to": 128,
        "text": "Confess everything to Tobin",
        "needs": "",
        "effects": [
@@ -3436,7 +3528,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 31,
+       "to": 128,
        "text": "Keep selling to both sides, carefully",
        "needs": "stealth 3",
        "effects": [
@@ -3446,7 +3538,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 49,
+       "to": 129,
        "text": "Sell the Works' plan to Gate Captain Teodor",
        "needs": "",
        "effects": []
@@ -3470,9 +3562,10 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 31,
+       "to": 195,
        "text": "Build the tanks",
        "needs": "",
        "effects": [
@@ -3481,7 +3574,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 31,
+       "to": 131,
        "text": "Build Osric's bridge",
        "needs": "",
        "effects": [
@@ -3501,13 +3594,14 @@ window.FGW_LORE = {
       "Wherever you were at the end, and whatever you did there, the war is over now. You are old now. Not very old. But old enough that the young ones offer you a chair.",
       "The valley is changing. Soldiers are putting down their spears and picking up spades. The trainees who came through the rings are building houses with their own hands. Mills go up beside the rivers, and bakeries beside the mills, and a tavern beside the bakery.",
       "There is still work for people like you, if you want it.",
-      "Dunya Sable is keeping the Stone Gate on the far side, and making it a castle; she needs old soldiers on the wall. Up in the Brass Hills, a new brass works is selling shares. Out past the Stone Gate is the Reed Sea, a great flat marsh, wide and empty, where nobody lives and nobody rules, and where an army that does not eat could hold the land for ever. The valley needs a hospital, and a school, more than anything. And Lisk, who went looking for where the rings came from, came back with talk of eleven old rings and one that ticks, and then went out to it again; somebody who knows runes might follow him. The town is choosing a council, too, and anyone with enough friends can stand.",
+      "Dunya Sable is keeping the Stone Gate on the far side, and making it a castle; she needs old soldiers on the wall. Up in the Brass Hills, a new brass works is selling shares. Out past the Stone Gate is the Reed Sea, a great flat marsh, wide and empty, where nobody lives and nobody rules, and where an army that does not eat could hold the land for ever. The valley needs a hospital, and a school, more than anything. And Lisk, who went looking for where the rings came from, came back with talk of eleven old rings and one that ticks, and then went out to it again; somebody who knows runes might follow him. The town is choosing a council, too, and anyone with enough friends can stand. And the new market needs trading houses, for anyone who knows the roads, or the secrets.",
       "Or you could do none of it. You could sit in the sun, and rest, and let the young ones build."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "knot",
+     "status": "written",
      "choices": [
       {
        "to": 32,
@@ -3546,7 +3640,13 @@ window.FGW_LORE = {
        "effects": []
       },
       {
-       "to": 50,
+       "to": 133,
+       "text": "Open a trading house in the new market",
+       "needs": "trade 2 or stealth 2",
+       "effects": []
+      },
+      {
+       "to": 161,
        "text": "Lay down your work and rest",
        "needs": "",
        "effects": []
@@ -3572,9 +3672,10 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 38,
+       "to": 134,
        "text": "Train the town watch",
        "needs": "",
        "effects": [
@@ -3613,9 +3714,10 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 38,
+       "to": 137,
        "text": "Pay fair wages and take slower profits",
        "needs": "",
        "effects": [
@@ -3625,7 +3727,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 38,
+       "to": 138,
        "text": "Squeeze every coin out of the works",
        "needs": "",
        "effects": [
@@ -3653,9 +3755,10 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 38,
+       "to": 189,
        "text": "Crown yourself lord of the Reed Sea",
        "needs": "",
        "effects": [
@@ -3692,9 +3795,10 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 38,
+       "to": 144,
        "text": "Teach every newcomer what you know",
        "needs": "",
        "effects": [
@@ -3733,6 +3837,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
        "to": 38,
@@ -3743,7 +3848,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 38,
+       "to": 147,
        "text": "Write down everything before you go",
        "needs": "",
        "effects": [
@@ -3772,9 +3877,10 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "page",
+     "status": "written",
      "choices": [
       {
-       "to": 38,
+       "to": 149,
        "text": "Speak for the Horde folk",
        "needs": "",
        "effects": [
@@ -3783,7 +3889,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 38,
+       "to": 149,
        "text": "Speak for the old villagers",
        "needs": "",
        "effects": [
@@ -3817,6 +3923,7 @@ window.FGW_LORE = {
      "timing": null,
      "prompts": [],
      "kind": "knot",
+     "status": "written",
      "choices": [
       {
        "to": 39,
@@ -3839,7 +3946,7 @@ window.FGW_LORE = {
       {
        "to": 42,
        "text": "Carry the lantern",
-       "needs": "grave 1 and good 1",
+       "needs": "grave 1 and good 1 or item:lantern and good 2",
        "effects": []
       },
       {
@@ -3851,7 +3958,7 @@ window.FGW_LORE = {
       {
        "to": 44,
        "text": "Answer the second voice",
-       "needs": "runes 3",
+       "needs": "runes 3 or item:heartbook and runes 2",
        "effects": []
       },
       {
@@ -3864,6 +3971,12 @@ window.FGW_LORE = {
        "to": 46,
        "text": "Stand between the two peoples",
        "needs": "horde 2",
+       "effects": []
+      },
+      {
+       "to": 156,
+       "text": "Go to the Horde lands as the valley's ambassador",
+       "needs": "horde 3 and speech 2",
        "effects": []
       },
       {
@@ -3892,7 +4005,8 @@ window.FGW_LORE = {
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end",
+     "kind": "end:life",
+     "status": "written",
      "choices": []
     },
     {
@@ -3912,7 +4026,8 @@ window.FGW_LORE = {
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end",
+     "kind": "end:life",
+     "status": "written",
      "choices": []
     },
     {
@@ -3933,7 +4048,8 @@ window.FGW_LORE = {
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end",
+     "kind": "end:life",
+     "status": "written",
      "choices": []
     },
     {
@@ -3954,7 +4070,8 @@ window.FGW_LORE = {
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end",
+     "kind": "end:life",
+     "status": "written",
      "choices": []
     },
     {
@@ -3975,7 +4092,8 @@ window.FGW_LORE = {
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end",
+     "kind": "end:life",
+     "status": "written",
      "choices": []
     },
     {
@@ -3997,7 +4115,8 @@ window.FGW_LORE = {
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end",
+     "kind": "end:life",
+     "status": "written",
      "choices": []
     },
     {
@@ -4016,7 +4135,8 @@ window.FGW_LORE = {
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end",
+     "kind": "end:life",
+     "status": "written",
      "choices": []
     },
     {
@@ -4037,7 +4157,8 @@ window.FGW_LORE = {
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end",
+     "kind": "end:life",
+     "status": "written",
      "choices": []
     },
     {
@@ -4061,7 +4182,8 @@ window.FGW_LORE = {
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end",
+     "kind": "end:early",
+     "status": "written",
      "choices": []
     },
     {
@@ -4084,7 +4206,8 @@ window.FGW_LORE = {
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end",
+     "kind": "end:early",
+     "status": "written",
      "choices": []
     },
     {
@@ -4106,7 +4229,8 @@ window.FGW_LORE = {
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end",
+     "kind": "end:early",
+     "status": "written",
      "choices": []
     },
     {
@@ -4128,8 +4252,4282 @@ window.FGW_LORE = {
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end",
+     "kind": "end:small",
+     "status": "written",
      "choices": []
+    },
+    {
+     "n": 51,
+     "title": "The Night Watch",
+     "epilogue": false,
+     "paragraphs": [
+      "The wave breaks at last and goes back down the road, grumbling and limping, dragging its ladders behind it.",
+      "That night, Sergeant Thorne finds you sitting on the steps of the wall with your spear across your knees.",
+      "\"You held,\" says Thorne. \"Most don't, the first time.\" She hands you a lantern and a blanket that smells of horse. \"East tower. Till dawn. Wake me if anything moves.\"",
+      "The east tower is cold and very high. From the top you can see the whole meadow asleep behind you, the dark shape of the hill, the river shining. And in front of you, the long slope down to the road, where the Horde's fires are burning in a crooked line, like a necklace somebody dropped.",
+      "*Tick.* Even up here, you can hear the Heart.",
+      "Below you, at the foot of the tower, the gate guards have lit a brazier and are playing dice for their pay. They are laughing too loudly. One of them keeps winning. One of them keeps losing, and getting angry about it. They wave up at you: come down, there's room, the Horde won't come back tonight.",
+      "You could count the fires. It is boring, and slow, and exactly what you were asked to do.",
+      "Then you see it. Halfway down the slope, where nobody should be, there is a small light, moving. Not a fire. A lantern, carried low, going from bush to bush, as if somebody is trying very hard not to be seen.",
+      "It stops. It goes on. It is coming towards the meadow, slowly, along the ditch by the old stone field.",
+      "The dice rattle. The guards cheer. Nobody else has seen the light."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 11,
+       "text": "Stand the watch alone and count the Horde's fires",
+       "needs": "",
+       "effects": [
+        "spear+1",
+        "intelligence+1",
+        "law+1"
+       ]
+      },
+      {
+       "to": 164,
+       "text": "Join the guards' dice game",
+       "needs": "",
+       "effects": [
+        "coins+2",
+        "charisma+1",
+        "chaos+1"
+       ]
+      },
+      {
+       "to": 62,
+       "text": "Follow the light moving on the slope",
+       "needs": "",
+       "effects": [
+        "stealth+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 52,
+     "title": "The Captain's Questions",
+     "epilogue": false,
+     "paragraphs": [
+      "Captain Rook sits you down by the guardhouse fire and puts a mug of something hot into your hands. It tastes of honey and smoke.",
+      "\"Every tent,\" says Rook. \"Every wagon. Every horse. Take your time.\"",
+      "So you tell him. The cooking pot that takes four soldiers to stir. The wagons in a ring. The horses on a rope line by the stream. The tents, more than anyone on the wall believes, and the big one in the middle with a red flag and two guards who were both asleep.",
+      "Rook writes it all down in a little book with a pencil he keeps licking. He does not interrupt. When you stop, he looks up, and for the first time since you came to the meadow, someone looks at you as if you are useful.",
+      "\"That,\" says Rook quietly, \"is worth more than a hundred spears.\"",
+      "But here is the strange thing. As you talk, you find you remember more than he is asking for. Not just tents and wagons. Which guards were asleep. Where the Horde keeps its pay chest. Which captain shouted at which, and what about. The kind of things that are not much use to a wall, but might be very useful to somebody else.",
+      "There is a man in the market, everybody knows him, who buys and sells what other people do not want to talk about. He pays in silver, and he never asks where you heard it.",
+      "Rook is waiting, pencil in hand, to see if there is anything more."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 11,
+       "text": "Tell him only what you saw",
+       "needs": "",
+       "effects": [
+        "law+1",
+        "works+1"
+       ]
+      },
+      {
+       "to": 11,
+       "text": "Keep one secret back to sell later",
+       "needs": "",
+       "effects": [
+        "stealth+1",
+        "coins+1",
+        "chaos+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 53,
+     "title": "Grub's Fire",
+     "epilogue": false,
+     "paragraphs": [
+      "Grub's friends do not ask who you are. They give you the end of the bench and a bowl of something brown that tastes much better than it looks, and they go on singing.",
+      "The Horde's marching songs are very rude. There is one about a general's trousers, and one about the Heart, which says it ticks because it is hiccuping, and everyone joins in the hiccups. Grub sings loudest of all and gets every word wrong, and nobody minds.",
+      "You sit there with your bowl, and you laugh, and you almost forget that these are the people who were trying to climb the wall this morning.",
+      "\"You can stay, if you like,\" says Grub, leaning close. \"Nobody'll notice. They never notice me either.\"",
+      "Across the camp, the captain's tent stands open. A lamp is burning inside it. And pinned to a board on a tripod, right there in the lamplight, is a map: the whole camp, every tent and wagon, and the roads beyond it, with arrows drawn on in red. Nobody is guarding it. The captain is out by the cooking pot, arguing about the soup.",
+      "The map would tell the wall everything. Where the Horde will march next. How many there really are.",
+      "You could learn their songs, and their words, and go home with something nobody else in the meadow has. Or you could take the map. If you were quick, and quiet, and very careful where you put your feet, you could be back in the reeds before anyone looked round. If you were not, you would have to run for it.",
+      "Grub starts another verse about the general's trousers."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 11,
+       "text": "Learn their songs and their words",
+       "needs": "",
+       "effects": [
+        "horde+1",
+        "speech+1"
+       ]
+      },
+      {
+       "to": 11,
+       "text": "Steal the map and creep home",
+       "needs": "dexterity 2",
+       "effects": [
+        "stealth+1",
+        "works+1",
+        "item:map"
+       ]
+      },
+      {
+       "to": 63,
+       "text": "Grab the map and run for it",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 54,
+     "title": "The Crooked Gear",
+     "epilogue": false,
+     "paragraphs": [
+      "You carve your gear late one night, by lamplight, while Oda is asleep in her chair by the wheel.",
+      "You do it differently. Oda cuts each tooth square. You cut yours a little slanted, like the teeth on a saw, because you noticed the square ones catch and judder when they turn. It takes you all night. Your fingers are cut in three places. But in the morning, when you press it onto a peg beside the golden gear, it does not judder at all. It slides, and turns, and turns faster than any gear on the board.",
+      "*Click-click-click-click.*",
+      "The little window fills, and fills, and with a *clack* a spearman tumbles out a good ten breaths before Oda's gears manage it.",
+      "Oda wakes up. She looks at your gear for a long time without saying anything. Then she takes it off the peg, turns it over in her fingers, and puts it back.",
+      "Somebody else is looking too. A trader from the Brass Hills has come up the hill to sell Oda a sack of pegs. He is a short man with a long coat and a very short beard, and his name is Hask. He has stopped in the doorway, and he is staring at your gear the way a cat stares at cream.",
+      "\"Who cut that?\" says Hask. \"The teeth. Who cut the teeth like that?\"",
+      "You say you did.",
+      "Hask smiles. He has a gold tooth. \"I'll give you a silver for it,\" he says. \"Two. And two more for every one you cut me after.\"",
+      "Oda says nothing at all. She is watching you, to see what you will do."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 11,
+       "text": "Show it to Oda",
+       "needs": "",
+       "effects": [
+        "forge+1",
+        "good+1"
+       ]
+      },
+      {
+       "to": 11,
+       "text": "Sell it to the trader for silver",
+       "needs": "",
+       "effects": [
+        "coins+2",
+        "trade+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 55,
+     "title": "Cogsworth's Notes",
+     "epilogue": false,
+     "paragraphs": [
+      "The notes are the hardest thing you have ever tried to read.",
+      "Captain Cogsworth wrote small, and fast, and in brown ink that has faded to the colour of weak tea. Half of every page is drawings: gears inside gears, wheels with arrows, a hill cut in half like an apple. The other half is words, and the words are full of strange little marks you have never seen, the same marks that are carved on the oldest gears on the board.",
+      "You read by lamplight, every night, for weeks. You learn that the Keeping Wheel was built first, before the meadow, before the wall. You learn that the Heart was never meant to stop. You learn that Cogsworth was afraid of something, and that whatever it was, he did not want to write its name.",
+      "Then, on the seventh page of the fourth notebook, you find a drawing of the Keeping Wheel. Under it, carefully, he has drawn the floor. And under the floor, a stair. A narrow stair, going down into the hill.",
+      "Next to the stair he has written one line, and you can read only half of it. *Do not go down unless...* and then a mark you do not know, and then the ink has run.",
+      "Unless what?",
+      "You go and look at the floor under the wheel. You have walked across it a hundred times. And there, under a sack of pegs, half-hidden, there is a square of wood with an iron ring in it.",
+      "Oda is asleep. The Heart ticks under your feet. You could pull the ring. Or you could tie up the notebooks with their string, put them back on the shelf exactly where they were, and never tell anybody what you read."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 64,
+       "text": "Climb down the stair under the wheel",
+       "needs": "",
+       "effects": [
+        "runes+1"
+       ]
+      },
+      {
+       "to": 11,
+       "text": "Put the notes back and say nothing",
+       "needs": "",
+       "effects": [
+        "law+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 56,
+     "title": "Ivo's Herbs",
+     "epilogue": false,
+     "paragraphs": [
+      "Ivo shows you the herb shelf the next morning.",
+      "There are forty jars, and every one has a label in Ivo's untidy writing. Willow bark, for pain. Yarrow, for bleeding. Feverfew, for fevers, which is a sensible name. And one jar at the very end, with a skull drawn on it instead of a word.",
+      "\"Never that one,\" says Ivo. \"Not unless Oda's standing right next to you. And probably not even then.\"",
+      "You learn fast. You learn that most cures are slow, and boring, and mostly a matter of clean water and rest and somebody sitting with you. You learn which leaves to boil and which to crush. You learn that a good healer writes everything down.",
+      "And then, three nights later, a fever starts on the camp beds.",
+      "One soldier first, the boy who looks after goats. He goes hot, then shivery, then very quiet. Then the man next to him. Then three more. Ivo goes from bed to bed with cold cloths and feverfew tea, slowly, steadily, the way you have been taught.",
+      "\"It takes time,\" says Ivo, when you ask. \"Days. Sometimes a week. You can't hurry a fever.\"",
+      "But you have read something. In one of Oda's old books, there is a strong cure, made from the dark weed that grows in the marsh. It works in a single night, the book says. It also says, in smaller letters, that it is dangerous to the one who makes it, because the steam is bitter and burns the lungs.",
+      "The goat boy is very hot. You could learn the herbs properly, one by one, and wait. Or you could go down to the marsh tonight, and boil the weed yourself."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 11,
+       "text": "Learn the herbs one by one",
+       "needs": "",
+       "effects": [
+        "healing+1",
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 11,
+       "text": "Brew a strong marsh-weed cure on your own",
+       "needs": "",
+       "effects": [
+        "health-1",
+        "healing+1",
+        "trap"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 57,
+     "title": "Crow's Shovel",
+     "epilogue": false,
+     "paragraphs": [
+      "Crow digs slowly, because he is old, and he talks to himself while he does it.",
+      "Not to himself, exactly. You work beside him for three days, and you begin to understand that he is talking to the dead. Not in a frightening way. More like somebody chatting to their neighbours over a fence. \"There you are, Arn,\" he says, patting the earth flat. \"Rest now. Wall held, like I told you.\"",
+      "In the evenings, when he thinks you have gone, Crow sits on an upturned bucket and reads from a black book with a cracked cover. He moves his lips. The words are not quite words. When you creep close enough to see the page, the marks on it seem to slide about, as if they do not want to be read.",
+      "On the fourth day, you dig in the old part of the grave field, below the wall, where the Horde's dead were buried after the last battle, years ago. Your spade hits something that clinks.",
+      "A button. A brass button, from a red coat. And another. And another.",
+      "The Horde was buried in its coats, and its coats had a great many brass buttons. Brass is worth a lot in the meadow; Oda needs it for gears, and Hask the trader buys it by the sack. There must be thousands of buttons down there. Nobody would ever know. The dead do not need buttons.",
+      "Crow is asleep on his bucket, with the black book open on his knees. You could creep over and read it, properly, while he sleeps. Or you could fill your pockets."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 11,
+       "text": "Read the black book over Crow's shoulder",
+       "needs": "",
+       "effects": [
+        "grave+1",
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 66,
+       "text": "Dig up the brass buttons to sell",
+       "needs": "",
+       "effects": [
+        "coins+2",
+        "evil+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 58,
+     "title": "The Paymaster's Chest",
+     "epilogue": false,
+     "paragraphs": [
+      "The little key fits. The chest is full of silver, enough to buy the bakery twice over, and across the square the paymaster is roaring at everyone. You have about a minute to decide what kind of person you are going to be with it."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 11,
+       "text": "Bury the silver and wait",
+       "needs": "",
+       "effects": [
+        "coins+2",
+        "stealth+1"
+       ]
+      },
+      {
+       "to": 163,
+       "text": "Buy Linnet a share in the bakery",
+       "needs": "",
+       "effects": [
+        "good+2",
+        "charisma+1",
+        "coins-1"
+       ]
+      },
+      {
+       "to": 11,
+       "text": "Spend it all at the fair",
+       "needs": "",
+       "effects": [
+        "charisma+2",
+        "coins-2"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 59,
+     "title": "Brassback's Thanks",
+     "epilogue": false,
+     "paragraphs": [
+      "The paymaster takes his purse back, weighs it in his hand, and then opens it and counts it, coin by coin, while the whole market watches.",
+      "It is all there. Of course it is.",
+      "Then he laughs. It is the biggest laugh you have ever heard, and it goes on for so long that two of the brass buttons on his coat pop off and roll away across the cobbles. Linnet picks them up.",
+      "\"An honest thief!\" roars the paymaster. \"In this meadow! Baron Brassback will want to hear about this.\" He wipes his eyes. \"And the key? You'll want to know about the key.\"",
+      "He holds up the little brass key on its ring.",
+      "\"Opens the pay chest,\" says the paymaster. \"Brassback's whole company's wages for a month. You had it in your hand and you brought it back.\" He shakes his head, still smiling. \"Do you know how rare that is? I have forty soldiers who would have run for the hills.\"",
+      "He pulls out a chair at his table and pushes the rest of his pie towards you.",
+      "\"The Baron's companies need somebody in the meadow,\" says the paymaster. \"Somebody to carry messages. Buy the bread. Carry the pay, now and then, when I'm too fat to walk up the hill. It pays well, and you'd learn a great deal about the Horde, the friendly part of it.\" He taps his nose. \"Or, if you'd rather, I could teach you to count like I do. Every coin, in your head. A paymaster's trick. Useful, for somebody with your hands.\"",
+      "The pie is very good."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 11,
+       "text": "Run errands for Baron Brassback's companies",
+       "needs": "",
+       "effects": [
+        "horde+1",
+        "trade+1"
+       ]
+      },
+      {
+       "to": 11,
+       "text": "Ask him to teach you his counting",
+       "needs": "",
+       "effects": [
+        "ledger+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 60,
+     "title": "Bartle's Book",
+     "epilogue": false,
+     "paragraphs": [
+      "Bartle's ledger is a fat book with a brown cover and a coffee ring on the front, and inside it is every sack that has come into the mill for eleven years.",
+      "The early pages are neat, the numbers small and straight. The later pages are shakier. Bartle's eyes have been going for a long time, longer than he admits.",
+      "You go through it slowly, the way you would count stones. Sacks in from the boats. Sacks out to the bakers. Flour kept back for the mill's own bread. It ought to balance. Every week, what goes in should equal what comes out, plus what is kept.",
+      "It doesn't.",
+      "Every week, for the last year, a few sacks go in that never come out. Not many. Two, three, sometimes four. Not enough for Bartle to notice with his tired eyes. But enough, over a year, to feed a family. Or to sell, quietly, to somebody who does not ask where flour comes from.",
+      "You sit with the ledger open on your knees for a long time, while the millstones grind below you.",
+      "Somebody in this mill is taking them. Somebody who knows Bartle's eyes are going. Somebody who is here every day.",
+      "Bartle comes up the stairs with two mugs of tea, and sits down heavily across from you.",
+      "\"Well?\" says Bartle. \"Can you make sense of it?\"",
+      "You could tell him there is something wrong, and offer to find out who. It would take time, and it might mean finding out something you would rather not know. Or you could tell him the book is a mess, but you can keep it from now on, if he pays you properly for it."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 11,
+       "text": "Find out where the sacks are going",
+       "needs": "",
+       "effects": [
+        "ledger+1",
+        "law+1",
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 11,
+       "text": "Ask for wages instead of thanks",
+       "needs": "",
+       "effects": [
+        "coins+2"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 61,
+     "title": "The Inn's Back Door",
+     "epilogue": false,
+     "paragraphs": [
+      "The man at the inn's back door is called Corby. He has soft hands and a soft voice, and he never says thank you.",
+      "\"More next week,\" says Corby, taking the half-sack from you and putting coins into your hand without counting them. \"Double, if you can.\"",
+      "At first it was a scoop or two. Now it is more. Every week you take a little more from the bakers' half-sacks, and every week Corby pays a little better, and every week your pockets are heavier and you sleep a little worse.",
+      "Linnet has stopped speaking to you. You do not know if she knows. She just looks at you sometimes, when you come back from the inn, and then looks away.",
+      "And Bartle has started frowning.",
+      "You saw him yesterday, on his knees on the mill floor with a half-sack in each hand, weighing them, one against the other, the way you weigh two apples to see which is bigger. He did not say anything. He just put them down, and looked at them, and went back upstairs very slowly.",
+      "\"Double,\" says Corby again. \"Think about it. You could have a room at the inn by winter. A proper bed.\"",
+      "You think about it. A proper bed. Silver in your pocket. No more sleeping in the loft with the mice.",
+      "Then you think about Bartle on his knees, weighing the sacks, his eyes screwed up because he cannot see the numbers any more.",
+      "You could keep going. Corby is waiting. Or you could stop, now, today, and take every coin you have saved back to Bartle, and tell him, and see what happens."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 67,
+       "text": "Sell him more and more",
+       "needs": "",
+       "effects": [
+        "coins+3",
+        "chaos+1"
+       ]
+      },
+      {
+       "to": 11,
+       "text": "Stop now and pay Bartle back",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "law+1",
+        "coins-1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 62,
+     "title": "The Light on the Slope",
+     "epilogue": false,
+     "paragraphs": [
+      "You creep down the slope. The light is a lantern, and the lantern belongs to a Horde runner, a boy younger than you, shaking, with a sealed letter held to his chest. He sees you and freezes like a rabbit."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 11,
+       "text": "Bring him in to Captain Rook",
+       "needs": "",
+       "effects": [
+        "law+1",
+        "works+1"
+       ]
+      },
+      {
+       "to": 11,
+       "text": "Let him go, and read his sealed letter",
+       "needs": "",
+       "effects": [
+        "horde+1",
+        "item:letter"
+       ]
+      },
+      {
+       "to": 63,
+       "text": "Chase him into the dark when he bolts",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 63,
+     "title": "Taken by the Horde",
+     "epilogue": false,
+     "paragraphs": [
+      "You run.",
+      "You do not stop to think. Your feet are faster than your head, and your head is shouting at you to stop, and your feet are not listening. Through the bushes, over the ditch, past the last fence of the last field, out onto the open slope where the grass is long and wet and the meadow is a long way behind you.",
+      "And then, all at once, there are torches.",
+      "They come up out of the dark on every side, a ring of them, and behind every torch there is a red coat and a rusty helmet. A Horde patrol. Twenty of them. You ran straight into the middle.",
+      "Somebody laughs. Somebody takes hold of your collar.",
+      "\"Well,\" says a big voice in the dark. \"Look what came running.\"",
+      "They do not hurt you. That is the strange part. They tie your hands, not too tightly, and they put you on a cart, and in the morning the cart goes east, away from the meadow, away from the wall and the Heart and everything you know.",
+      "The Horde's land is wide. You see a great deal of it. You learn to cook for forty soldiers, and to march, and to sing the songs with the rude words. You get older. Sometimes, on very still nights, you think you can hear the Heart, ticking, a very long way off. But you never find the road back.",
+      "In the meadow, Sergeant Thorne writes your name in the wall book, under the ones who did not come back. Under it she writes: *Ran too far.*",
+      "You can go back to the last knot, and choose again."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:early",
+     "status": "written",
+     "choices": []
+    },
+    {
+     "n": 64,
+     "title": "Under the Hill",
+     "epilogue": false,
+     "paragraphs": [
+      "The stair is narrow and cold and very old. The steps are worn in the middle, as if a great many feet went down it, long ago, and then stopped.",
+      "You go down slowly, with a lantern. Twenty steps. Fifty. The Heart's tick gets louder, and then it is all around you, in the stone, in your teeth.",
+      "*Tick.*",
+      "At the bottom there is a room cut out of the rock. And in the middle of the room, standing on its edge, is a gear. It is bigger than a cart, bigger than the Keeping Wheel above it, made of a dark metal that is not brass and not iron. It does not turn. It is perfectly still, and perfectly cold, and covered in the same strange marks as Cogsworth's notes.",
+      "You put your hand on it. It hums, very faintly, like a bee in a jar.",
+      "Beyond the great gear, on the far side of the room, there is a doorway. No door, only a black opening, and beyond it the stair goes on down, further than your lantern can reach. A breath of air comes up out of it. It smells of iron, and rain, and something much older than either.",
+      "And very, very faintly, from somewhere far below, you think you hear another tick. Answering.",
+      "You stand in the cold room for a long time. You have found something nobody in the meadow knows about, except perhaps Oda, who never says anything.",
+      "You could climb back up the stair and wake her and tell her what you found. Or you could go on down, into the dark, and find out what is answering."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 11,
+       "text": "Climb back up and tell Oda what you found",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "runes+1"
+       ]
+      },
+      {
+       "to": 65,
+       "text": "Go deeper into the dark",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 65,
+     "title": "The Bottom of the Hill",
+     "epilogue": false,
+     "paragraphs": [
+      "You go down.",
+      "The stair goes on and on, past where your lantern can reach, past where you can remember how many steps you have taken. The air gets warmer. The answering tick gets louder, and slower, and deeper, until it is not a tick at all but a kind of breathing.",
+      "At the bottom, there is the thing book 1 never named.",
+      "It is very big. It is very old. It is not angry. It turns towards you, slowly, the way a sleeping animal turns towards a warm hand, and you understand, without any words at all, that it has been waiting down here for a very long time for somebody to come. Cogsworth came, once, and went away again. Nobody else has come since.",
+      "It is glad of you. It is so glad.",
+      "You sit down beside it. Just for a moment. Just to rest, after all those steps.",
+      "They look for you, of course. Oda finds the trapdoor open and the lantern gone, and she stands at the top of the stair for a long time, listening. Then she closes the trapdoor, and puts the sack of pegs back on top of it, and never opens it again.",
+      "Down at the bottom of the hill, you sit beside the old thing, and you are not unhappy. That is the strangest part. You simply never come back up.",
+      "What you left behind: an empty bed in the loft, a half-read notebook, and a trapdoor with a sack of pegs on top of it.",
+      "You can go back to the last knot, and choose again."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:trap",
+     "status": "written",
+     "choices": []
+    },
+    {
+     "n": 66,
+     "title": "Caught in the Grave Field",
+     "epilogue": false,
+     "paragraphs": [
+      "You fill your pockets. Then a sack. Then you come back the next night with a bigger sack.",
+      "It is easy. The buttons come up out of the old earth in handfuls, green and crusty, and they clean up bright with a little vinegar. Hask the trader buys them without asking where they came from. Soon you have a purse that clinks when you walk.",
+      "On the fifth night, you are digging in the dark with your sack half full when a lantern comes up behind you.",
+      "It is Sergeant Thorne.",
+      "She does not shout. That is the worst part. She stands there with the lantern held high, looking at the hole you have dug, and the bones at the bottom of it, which you have been careful not to look at, and the sack of dead soldiers' buttons in your hands.",
+      "\"They were the enemy,\" you say. \"They don't need them.\"",
+      "\"They were people,\" says Thorne. \"Same as the ones up the hill. Same as you.\"",
+      "She takes the sack. She does not take your arm. She just walks beside you, all the way back up to the meadow, and by the time the sun comes up, everybody knows.",
+      "Nobody says anything to you. Nobody needs to. Linnet crosses the square so she does not have to pass you. Ivo looks at the ground. Crow, when you go to say sorry, just turns his back and goes on digging, filling in your hole.",
+      "You leave before breakfast, with your bag and the silver, which suddenly is not worth very much.",
+      "You can go back to the last knot, and choose again."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:trap",
+     "status": "written",
+     "choices": []
+    },
+    {
+     "n": 67,
+     "title": "The Miller Finds Out",
+     "epilogue": false,
+     "paragraphs": [
+      "Bartle counts the half-sacks one evening.",
+      "All of them. Every half-sack in the mill, twice, with his nose almost touching the scales because his eyes are so bad. You watch him from the top of the stairs. It takes him until it is dark.",
+      "Then he sits down on a sack of flour, very slowly, and puts his face in his floury hands, and does not say anything at all.",
+      "He knows. Of course he knows. Bartle has been a miller for forty years.",
+      "In the morning he does not shout. He gives you your wages, the last ones, counted out onto the table one coin at a time, every one of them there. Then he gives you a bag of flour. A full one, not a half.",
+      "\"So you don't go hungry on the road,\" says Bartle. He does not look at you.",
+      "Linnet is at the bakery door when you walk past. She does not look at you either. Corby, at the inn, pretends he has never seen you before in his life.",
+      "You walk out of the meadow with a bag of flour on your back, which is all you have, and a name that nobody in the meadow will say kindly again.",
+      "On the road, a long way off, you think you hear the Heart ticking. It sounds the same as it always did. It does not care what you did. Somehow that makes it worse.",
+      "You can go back to the last knot, and choose again."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:trap",
+     "status": "written",
+     "choices": []
+    },
+    {
+     "n": 68,
+     "title": "Brassback's Wagons",
+     "epilogue": false,
+     "paragraphs": [
+      "Baron Brassback's wagons are painted red and gold, and they are full of bread, brass and barrels, and they rattle east along a road you have never seen.",
+      "You ride on the third wagon, beside a Horde driver called Old Tull, who has one eye and a great many opinions about horses. The friendly companies march alongside in their red coats, but nobody is stamping or singing rude songs. They are going home.",
+      "The Horde's land is not what you expected. You expected iron and smoke and soldiers everywhere. Instead there are fields. Long brown fields, and stone walls, and little villages with red roofs and smoke coming out of the chimneys, and children running out to the road to wave at the wagons.",
+      "\"Thought we lived in holes, didn't you?\" says Old Tull, grinning with his one eye. \"Everyone in the meadow does.\"",
+      "At the first village, the wagons stop, and the whole place comes out to meet them. Grandmothers. Goats. A blacksmith. A boy with a drum. They have never seen anybody from the meadow before, and they stare at you as if you might have two heads.",
+      "Nobody here speaks your words, except a few of the soldiers, and those badly. If you are going to stay, you will need to learn theirs. It is a strange language, full of clicks and long vowels, and the children laugh every time you try.",
+      "Or there is another way to make yourself useful. The Baron's brass goes west along this road to the Works, and the Works charges a toll on every cartload at the bridge. The Baron does not like paying tolls. He would pay well for somebody who knew a quieter way across the river."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 109,
+       "text": "Learn the Horde's tongue",
+       "needs": "",
+       "effects": [
+        "horde+1",
+        "speech+1"
+       ]
+      },
+      {
+       "to": 110,
+       "text": "Smuggle brass for the Baron",
+       "needs": "",
+       "effects": [
+        "coins+2",
+        "stealth+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 69,
+     "title": "The Pine Road",
+     "epilogue": false,
+     "paragraphs": [
+      "Past the ford, the long road climbs into the pines.",
+      "They are tall, dark trees, close together, and the road between them is narrow and steep and full of roots. The Heart's wagon goes slowly, a turn of the wheel at a time, with the oxen blowing and Brother Anselm walking beside it with his hand on the wood, humming to keep it calm.",
+      "Sergeant Holm walks at the front, and he does not like the pines.",
+      "\"Too quiet,\" says Holm. \"No birds. Birds go quiet when there's somebody in the trees.\"",
+      "You listen. He is right. There is nothing. Not a bird, not a squirrel. Only the creak of the wagon and the tick of the Heart in its straw, which suddenly sounds very loud.",
+      "Then you see it: a glint, high up the slope on the left, in the shadow under the trees. Steel. And another, further along. The raiders are up there, waiting for the wagon to come round the next bend, where the road is narrowest and the slope is steepest.",
+      "Holm sees it too. He stops, and the wagon stops behind him.",
+      "\"They'll come down on us at the bend,\" says Holm quietly. \"Unless somebody goes up there first.\"",
+      "There are two ways to go up. Straight up the slope with every spear the wagon can spare, shouting, so the raiders have to fight before they are ready. Or one person, alone, quietly, through the trees, to find out how many there are and where they are camped, and come back before anyone knows they were there.",
+      "Holm looks at you. You have been on the road long enough for him to ask."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 72,
+       "text": "Lead the counter-charge up the slope",
+       "needs": "",
+       "effects": [
+        "spear+1",
+        "defence+1"
+       ]
+      },
+      {
+       "to": 73,
+       "text": "Track the raiders into the pines alone",
+       "needs": "",
+       "effects": [
+        "stealth+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 70,
+     "title": "The Scar",
+     "epilogue": false,
+     "paragraphs": [
+      "The axe did not take your arm off. Brother Anselm says that is a miracle, and that you should be grateful, and you are, mostly.",
+      "But the arm heals crooked. It aches when it rains, and on the long road it rains a great deal. You cannot lift a spear above your shoulder any more, not properly. You can still hold one, low, in a line. But you will never throw one again.",
+      "You carry the scar every day: a long white line from your elbow to your wrist. People look at it, and then they look at you differently.",
+      "And Lew will not leave your side.",
+      "He carries your pack. He brings your supper. He fetches water before you have even noticed you are thirsty. He sleeps by your blanket at night, as if he is guarding you, though he is still the worst guard in the wagon train and falls asleep before you do.",
+      "\"You took it for me,\" says Lew, one night by the fire, very quietly. \"The axe. It was meant for me.\"",
+      "You do not know what to say to that.",
+      "\"Show me,\" says Lew. \"How you stood. How you knew to move. I want to be able to do that. For somebody else.\"",
+      "You look at your crooked arm. You could spend the long winter on the road learning to fight with your other hand, slowly, starting again from the beginning, until you are a soldier again. Or you could do what Lew is asking, and teach him everything you know, and let your arm rest."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 72,
+       "text": "Learn to fight with your other hand",
+       "needs": "",
+       "effects": [
+        "dexterity+1",
+        "defence+1"
+       ]
+      },
+      {
+       "to": 75,
+       "text": "Teach Lew everything you know",
+       "needs": "",
+       "effects": [
+        "speech+1",
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 71,
+     "title": "Drowned at the Ford",
+     "epilogue": false,
+     "paragraphs": [
+      "It is only for a moment. Just one step back, out of the line, to get your feet steady on the stones. Just to breathe.",
+      "The river is faster than it looks.",
+      "It takes your feet first, very gently, the way you would take a cup from a child. Then the rest of you. One moment you are standing in the ford with a spear, and the next you are under the brown water, rolling over and over, with no up and no down, and your spear gone, and your boots full.",
+      "You hear the fight, far away, through the water. Shouting. The clash of iron. The line holding, without you. Lew's voice, calling your name.",
+      "Then you do not hear anything.",
+      "They find you three days later, a mile downstream, caught in the roots of a willow. The Horde did not get the Heart. The line held. Lew lived.",
+      "They bury you on the bank, beside the long road, with your name on a board. Brother Anselm sings over you, which he does not do for everyone. Lew stays by the board for a long time, after the wagon has gone on, and when he catches up, he does not speak for a day.",
+      "Years later, when Lew has a squad of his own, he tells them about the ford. He tells them about the axe, and about how the line held. He does not tell them about the step back. He never tells anybody that.",
+      "What you left behind: a board by the river, and a boy who learned to hold his place.",
+      "You can go back to the last knot, and choose again."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:early",
+     "status": "written",
+     "choices": []
+    },
+    {
+     "n": 72,
+     "title": "Sergeant's Stripes",
+     "epilogue": false,
+     "paragraphs": [
+      "After the pines, the captain calls you to the front of the wagon train and pins a strip of red cloth to your sleeve. It is Captain Greaves, from the Works' gate.",
+      "\"Sergeant,\" says Captain Greaves. \"Of the wagon guard. All of it. Twenty spears.\" She does not smile; she never does. \"Holm says you're the steadiest he has. Don't make him a liar.\"",
+      "Twenty spears. You walk back along the wagon train and look at them: your guard. They are mostly young, mostly farm children who joined the Works because the floods took their fields. They are tired. Their feet are bleeding inside their boots. Three of them are asleep standing up. One is crying quietly behind the stores wagon and pretending he is not.",
+      "They are yours now. Every one of them. If the Horde comes down out of the hills again, it is your voice they will listen for.",
+      "You do not sleep much that night. You lie by the fire and think about what Thorne would do, or Holm, or Greaves. They would all do it differently.",
+      "Thorne would drill them. Every morning, before the wagons move, an hour of spears up, spears down, point goes towards them, until they could do it in their sleep. They would hate you. They would also be alive.",
+      "But they are so tired. Some of them have walked thirty miles in two days. A tired soldier is a slow soldier, and a slow soldier is a dead one, and an hour's more sleep might be worth more than an hour's more drill.",
+      "Dawn is coming. The guard is waking up, one by one, looking at you to see what kind of sergeant you are going to be."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 76,
+       "text": "Drill the guard hard every morning",
+       "needs": "",
+       "effects": [
+        "law+1",
+        "spear+1"
+       ]
+      },
+      {
+       "to": 76,
+       "text": "Let them sleep after the long march",
+       "needs": "",
+       "effects": [
+        "charisma+1",
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 73,
+     "title": "Into the Pines",
+     "epilogue": false,
+     "paragraphs": [
+      "Alone among the trees, you move quietly, the way you learned. The pines are older than the road. Somewhere ahead, someone is singing, low and slow, a song you almost know."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 72,
+       "text": "Find their camp and bring back the count",
+       "needs": "",
+       "effects": [
+        "stealth+1",
+        "works+1"
+       ]
+      },
+      {
+       "to": 78,
+       "text": "Follow the singing deeper in",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 75,
+     "title": "Lew's Squad",
+     "epilogue": false,
+     "paragraphs": [
+      "Lew has found five other farm boys who want to learn, and they turn up at your fire every evening, waiting for you to tell them what to do."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 76,
+       "text": "Train them your way",
+       "needs": "",
+       "effects": [
+        "speech+1",
+        "spear+1"
+       ]
+      },
+      {
+       "to": 76,
+       "text": "Hand them to the captain and go back to the wagon",
+       "needs": "",
+       "effects": [
+        "law+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 76,
+     "title": "The Keep's Gate",
+     "epilogue": false,
+     "paragraphs": [
+      "The Works reaches the Battlemage Keep on the first cold morning of autumn.",
+      "You come up the last hill with the Heart's wagon, and there it is: a great grey castle on the highest hill, with the river far below and the whole valley spread out around it like a map. Nobody lives there except an old king of battlemages, who comes out onto the steps in a cloak covered in stars and looks very surprised to see so many people.",
+      "The Works builds itself again. First a farm, then a sawmill, then a market, then houses, then a hundred other things. And you stand at the gate, because somebody has to.",
+      "Then, one evening, the Horde comes.",
+      "It comes out of the mist at the river ford, a long line of red coats and torches, and nobody knows where it came from. The scouts who follow its tracks back find that they simply stop in the middle of a field, as if the Horde had stepped out of nowhere.",
+      "The new gate is not finished. The wall is half a wall. The guard is half a guard.",
+      "Captain Greaves gathers the old hands from the road at the gate, the ones who held the ford and the pines.",
+      "\"Three things want doing,\" says Greaves. \"Somebody has to hold this gate all winter, in the cold, on short food. Somebody has to ride out after them, to the ford, and push them back into their mist.\" She looks along the line. \"And some of you have earned your pay twice over on that road. If you want to take it, and buy a bit of land below the Keep, and never hold a spear again, nobody here will think less of you.\"",
+      "She means it. You can see that she means it."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 167,
+       "text": "Hold the new gate through the first winter",
+       "needs": "",
+       "effects": [
+        "defence+1",
+        "works+1"
+       ]
+      },
+      {
+       "to": 22,
+       "text": "Ride out after the Horde at the ford",
+       "needs": "",
+       "effects": [
+        "spear+1",
+        "strength+1"
+       ]
+      },
+      {
+       "to": 77,
+       "text": "Take your pay and buy a farm below the Keep",
+       "needs": "",
+       "effects": [
+        "coins+2"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 77,
+     "title": "The Guard's Farm",
+     "epilogue": false,
+     "paragraphs": [
+      "You take your pay, and you buy a small farm on the slope below the Keep, with a stone house and a barn with a red door and a field that runs down to the river.",
+      "The spear goes on two nails over the fireplace. You take it down once a year to oil it, and then put it back.",
+      "You learn to plough. You are bad at it the first year, and the furrows go everywhere like a child's writing. By the third year they are straight. You plant wheat, and beans, and a row of apple trees along the top of the field that will not give fruit for years, and you plant them anyway.",
+      "The war goes past your fence for the rest of your life. You see it from your field: the squads marching up the road to the Keep, the wagons, the gate that opens years later under the castle and carries soldiers to the far side of the world. Young people with spears walk past your gate, looking frightened and brave, and some of them come back and some of them do not. You give them apples, when the trees finally fruit. You give them bread when they come home.",
+      "Sometimes one of them stops and asks you, \"Weren't you at the ford? On the long road? They say there was a sergeant who held it.\"",
+      "You say it was a long time ago.",
+      "On the day you die, in the stone house with the red door, the apple trees are tall and heavy with fruit. Somebody else's children climb them now.",
+      "What you left behind: a straight furrow, a row of apple trees, and a spear on two nails that nobody ever needed to take down."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "written",
+     "choices": []
+    },
+    {
+     "n": 78,
+     "title": "Lost in the Pines",
+     "epilogue": false,
+     "paragraphs": [
+      "You follow the singing deeper in. The trees close behind you, and the path is gone, and the song never gets nearer and never stops. You walk in circles under the old pines until the snow comes."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:early",
+     "status": "stub",
+     "choices": []
+    },
+    {
+     "n": 79,
+     "title": "Bramley Cross",
+     "epilogue": false,
+     "paragraphs": [
+      "Bramley Cross is fed, for a while.",
+      "You watch the grain go into the village store, sack by sack, while the children follow the wagon round like ducklings. The girl at the well stands with her arms folded and counts every sack under her breath. When the last one goes in, she looks at you and nods once, as if you have passed a test.",
+      "But that night, sitting by the well, you hear the rest of it.",
+      "The grain will feed them through the winter. But in the spring there will be nothing to plant. The flood took the seed corn with the harvest, and most of the young people left to look for work, and the ones who are left are too old or too small to dig a field.",
+      "\"We'll manage,\" says the girl at the well. \"We always manage.\"",
+      "She does not sound as if she believes it.",
+      "In the morning, the Works' wagons are rolling again, up the long road towards the Battlemage Keep. Mara is already on the stores wagon with her ledger open, counting what is left, and she has noticed you are not beside her.",
+      "You could stay. A winter in Bramley Cross, digging and planting and teaching the little ones whatever you know, and then walk on to the Keep in the spring by yourself. Mara would understand. Probably.",
+      "Or you could run and catch the wagons. The Works needs every pair of hands, and there are a lot of people further up the road who are hungry too.",
+      "The girl at the well is watching you, to see which way you go."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 81,
+       "text": "Stay the winter and help them plant",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "charisma+1",
+        "speech+1"
+       ]
+      },
+      {
+       "to": 82,
+       "text": "Catch up with the wagons",
+       "needs": "",
+       "effects": [
+        "ledger+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 80,
+     "title": "The Silver Wagon",
+     "epilogue": false,
+     "paragraphs": [
+      "The silver is heavy in your bag. You can feel it every time you walk, bumping against your hip, clinking.",
+      "It was a good sale. The trader in Bramley Cross paid more than the grain was worth, because grain is scarce there. You tell yourself that the silver will buy things the Works needs when it reaches the Keep. Nails. Rope. Salt. You tell yourself that several times a day.",
+      "You have not written it in the ledger yet.",
+      "On the third evening, Mara sits down beside you at the stores wagon with the lamp and the ledger and her spectacles, as she does every evening, and goes through the count.",
+      "She stops. She goes back a page. She counts again, moving her finger down the column.",
+      "\"We're short,\" says Mara. \"Eleven sacks.\"",
+      "She does not look up. She does not sound angry. She sounds the way she sounds when a number is wrong: puzzled, and a little hurt, as if the ledger has let her down.",
+      "\"Did we lose some at the ford?\" says Mara. \"I don't remember losing any at the ford.\"",
+      "The silver is in your bag. It is about a hand's width from her elbow.",
+      "You could tell her. Right now. Take the bag out and put it on the ledger and explain. She might understand. She might not. Or you could pick up the pencil and find a quiet place in the ledger, a line that looks just like all the others, and make the numbers come right again."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 83,
+       "text": "Hide the silver in a false line of the ledger",
+       "needs": "",
+       "effects": [
+        "coins+2",
+        "stealth+1",
+        "chaos+1"
+       ]
+      },
+      {
+       "to": 82,
+       "text": "Tell Mara what you did",
+       "needs": "",
+       "effects": [
+        "law+1",
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 81,
+     "title": "The Well at Bramley",
+     "epilogue": false,
+     "paragraphs": [
+      "You stay the winter in Bramley Cross.",
+      "It is a hard winter. You dig until your hands bleed and then you dig some more. You mend the well, which has been broken for a year. You help an old man called Abner rebuild his roof after the snow brings it down. You eat a great deal of turnip.",
+      "And in the evenings, because the children keep following you everywhere, you teach them to count.",
+      "You do it with beans, the way Mara did with you. A row of beans on the table. Take away three. How many are left? The little ones get it wrong and laugh. The older ones get it right and look smug. And the girl from the well gets every single one right, every time, and writes it all down in a bent notebook she keeps in her apron pocket.",
+      "\"Why do you write it down?\" you ask her, one evening.",
+      "\"Because if you write it down, you can't pretend it didn't happen,\" says Ada. That is her name. \"That's what the woman with the ledger said. On the wagon.\"",
+      "In the spring, the seed goes in, and the first green shoots come up in rows that Ada counts every morning.",
+      "Then the village elders come to you, all six of them, with their hats in their hands.",
+      "\"We need a reeve,\" says the oldest. \"Somebody to keep the stores and settle the quarrels and count the harvest. We'd like it to be you.\"",
+      "Up the long road, the Works is at the Keep by now. Pim will be keeping Mara's ledger. There will be a hundred things to learn there that you could never learn here."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 82,
+       "text": "Walk on to the Keep to learn from Pim",
+       "needs": "",
+       "effects": [
+        "speech+1",
+        "works+1"
+       ]
+      },
+      {
+       "to": 84,
+       "text": "Become Bramley's reeve and stay",
+       "needs": "",
+       "effects": [
+        "law+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 82,
+     "title": "Mara's Last Count",
+     "epilogue": false,
+     "paragraphs": [
+      "The Works reaches the Battlemage Keep on a cold, bright morning, and by the end of the week Mara Quill does something nobody expected.",
+      "She gives the ledger away.",
+      "She does it in the new storeroom under the Keep, with the lamps lit and everybody watching. She puts the great book into Pim's hands, very carefully, the way you would hand somebody a sleeping baby. Pim, who used to read the ledger when nobody was looking, goes very pink.",
+      "\"Count twice,\" says Mara. \"Always count twice.\"",
+      "\"I know,\" says Pim.",
+      "\"I know you know,\" says Mara, and pats Pim's hand, and turns round to you.",
+      "\"Pim will need help,\" says Mara. \"More than Pim will admit.\" Pim goes even pinker. \"There are two jobs. The market on the square needs somebody to keep its books: what's bought, what's sold, what the traders owe the Works. It's busy, and noisy, and you'd learn more about people in a month than in a year of ledgers. And the Works' own ledger needs a second pair of hands. That's quieter. It's the stores, the buildings, every sack and every stone. It's how we'll know whether we're going to survive the winter.\"",
+      "She takes off her spectacles and folds them.",
+      "\"I'm going to sit by the fire,\" says Mara, \"and watch the two of you, and only interfere a little.\""
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 22,
+       "text": "Keep the Keep's market books",
+       "needs": "",
+       "effects": [
+        "trade+1",
+        "ledger+1"
+       ]
+      },
+      {
+       "to": 22,
+       "text": "Help Pim with the new ledger",
+       "needs": "",
+       "effects": [
+        "ledger+1",
+        "works+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 83,
+     "title": "The Missing Line",
+     "epilogue": false,
+     "paragraphs": [
+      "You find the quietest line in the ledger, on a page full of nails and rope that nobody ever reads, and you make the numbers come right.",
+      "It is easy. It is frighteningly easy. A seven that looks like a one. A line that looks just like the one above it. Mara looks at the total, nods, and closes the book.",
+      "The silver stays in your bag.",
+      "Weeks go by. The Works reaches the Keep. Mara gives the ledger to Pim, and you feel your stomach go cold, because Pim is not like Mara. Pim reads the ledger the way other people read stories: every line, for fun, late at night by candlelight.",
+      "On the tenth night, Pim comes and finds you in the storeroom. Pim has the ledger open, and one finger on a line, on a page full of nails and rope.",
+      "\"This seven,\" says Pim. \"It's a one, isn't it.\"",
+      "It is not really a question.",
+      "Pim does not sound angry either. Pim sounds the way Mara sounded, puzzled and a little hurt. \"Eleven sacks,\" says Pim. \"Mara never found them. I did.\" Pim closes the book. \"I haven't told anyone. I wanted to ask you first.\"",
+      "The silver is still in your bag, under your bed, every coin.",
+      "You could pay it all back, quietly, into the Works' chest, and ask Pim to keep it between the two of you. You could say it must have been the cartwright, who left at the ford. He will never know. Or you could take the strongbox, tonight, while everyone sleeps, and be gone before Pim tells anybody."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 82,
+       "text": "Pay it back in secret",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "coins-2"
+       ]
+      },
+      {
+       "to": 82,
+       "text": "Blame the cartwright",
+       "needs": "",
+       "effects": [
+        "evil+2",
+        "coins+1"
+       ]
+      },
+      {
+       "to": 49,
+       "text": "Run with the strongbox",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 84,
+     "title": "Reeve of Bramley Cross",
+     "epilogue": false,
+     "paragraphs": [
+      "You stay, and you become the reeve of Bramley Cross.",
+      "It is not a grand job. There is no hat, though the elders give you one anyway, a battered felt thing with a feather in it. You keep the village store and count it twice, every week, the way Mara taught you. You settle the quarrels: whose goat ate whose cabbages, whose fence is on whose land, whether a pig can be said to belong to anybody once it has escaped three times. You mend wells. You write letters for the people who cannot write, and read them the letters that come back.",
+      "Ada grows up. She goes off to the Keep one spring with a bow over her shoulder and her bent notebook in her pocket, to be an archer and keep a book like Mara's. She writes to you every month, and the letters are full of numbers.",
+      "The war happens somewhere else. You hear about it in Ada's letters: the gate, the squads, the lanes. One year the letters stop for a long time, and you walk around the village every evening and do not sleep. Then they start again.",
+      "Bramley Cross gets bigger. It gets a mill, and a school, and a second well, and a bridge over the stream that floods every spring. None of it is very exciting. All of it is yours.",
+      "When you die, the whole village walks behind you to the little graveyard on the hill. They put the felt hat with the feather on top of your stone.",
+      "Nobody writes a book about a reeve. But Ada keeps one, every page of it in a bent notebook, and the last line says: *Counted twice. Never short.*"
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "written",
+     "choices": []
+    },
+    {
+     "n": 85,
+     "title": "The Crossroads Post",
+     "epilogue": false,
+     "paragraphs": [
+      "Where three back roads meet, in a hollow between two hills, there is a broken barn that nobody owns. You fix it up.",
+      "You put a new roof on, and a counter across the front, and you paint a sign yourself with a brush made of horsehair. It says TRADING POST in letters that lean slightly to the left. It is the best thing you have ever made.",
+      "At first, nobody stops. Then a drover stops to buy salt. Then a tinker, to sell pots. Then a farmer, who wants to swap a cheese for a hammer and does not care which of you thinks you got the better deal. Then, one rainy evening, three Horde traders, very wet, who want to buy everything you have and pay in gold.",
+      "By the end of the summer, everybody on the back roads knows your counter. You know their names, and what they need, and what they are hiding in the bottom of their carts.",
+      "You also know something else. The old drovers say the winter is going to be hard. The geese went south early. The squirrels are fat. The sheep have grown thick coats. When the snow comes, the roads will close, and whoever has salt and flour in their store will have the only salt and flour for twenty miles.",
+      "The farmers who come to your counter are poor. They need what you sell, and they cannot pay very much. You could keep your prices fair, the same as always, and be the counter everybody trusts.",
+      "Or you could buy up every sack of salt on the back roads now, while it is cheap, and wait for the snow."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 87,
+       "text": "Sell bread at fair prices",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 87,
+       "text": "Buy up all the salt before winter",
+       "needs": "",
+       "effects": [
+        "coins+3",
+        "trade+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 86,
+     "title": "The Raiders' Guide",
+     "epilogue": false,
+     "paragraphs": [
+      "The Horde raider's name is Vask, and he does not waste words.",
+      "\"Thursday,\" says Vask. \"The Pine Road. Three wagons, grain and tools, going up to the Keep. Six guards. Children, mostly.\" He puts a purse on the log between you, and it is heavy. \"You know the path that comes down behind the bend. Nobody else does. You lead us, we take the wagons, you take a share.\"",
+      "He pushes the purse towards you with one finger.",
+      "\"Half now,\" says Vask. \"Half after.\"",
+      "You know the path. You found it two summers ago, following a fox. It comes down through the pines behind the bend on the Pine Road, where the wagons have to slow to a crawl, and anybody coming down it would be on top of the wagons before the guards could turn round.",
+      "You also know the marsh. On the other side of the hill, below the Pine Road, there is a stretch of green that looks like a meadow and is not. It looks firm. It is not. You have seen a cow go into it up to her ears.",
+      "If you led the raiders down the wrong path, in the dark, they would walk straight into it. They would not drown, probably. It is not that deep. But they would be stuck there all night, and the wagons would be long gone by morning.",
+      "And they would know it was you. And they would never forget it.",
+      "Vask is waiting."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 88,
+       "text": "Lead them to the wagons",
+       "needs": "",
+       "effects": [
+        "coins+3",
+        "horde+1",
+        "evil+1"
+       ]
+      },
+      {
+       "to": 89,
+       "text": "Lead them into the marsh instead",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "stealth+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 87,
+     "title": "The Long Winter",
+     "epilogue": false,
+     "paragraphs": [
+      "Then the snow comes.",
+      "It comes in one night, the way the drovers said it would, and in the morning the world is white and silent and the roads are gone. Not closed. Gone. You cannot see where they were. The hollow where your trading post stands is cut off from everywhere.",
+      "The village over the hill runs out of salt in a week. Then flour. Then almost everything.",
+      "They come to your counter, one by one, wading through snow up to their waists. Farmers. Mothers with babies wrapped up against the cold. Old people who should not be out in it. They all want the same things: salt, to keep the meat; flour, to make bread.",
+      "You have the salt. You have the flour. You have, in fact, almost all the salt and flour for twenty miles.",
+      "Everybody knows it.",
+      "One of the farmers, a thin woman with a little boy holding her hand, puts everything she has on your counter: three coins and a silver ring.",
+      "\"Whatever that buys,\" she says.",
+      "It is a moment you will remember for the rest of your life, whatever you choose.",
+      "You could open the store to everyone, and give them what they need, and take whatever they can pay, which is nothing much. You would be poorer in the spring. You could charge what the winter is worth, which is a great deal, and be the richest person in the hills by the thaw. Or you could lend it all, flour and salt, against their harvest in the autumn, written down properly, with interest."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 22,
+       "text": "Open your stores to the village",
+       "needs": "",
+       "effects": [
+        "good+2",
+        "charisma+1",
+        "coins-2",
+        "works+1"
+       ]
+      },
+      {
+       "to": 22,
+       "text": "Sell dear and get rich",
+       "needs": "",
+       "effects": [
+        "coins+4",
+        "evil+1"
+       ]
+      },
+      {
+       "to": 22,
+       "text": "Lend to the farmers against their harvest",
+       "needs": "",
+       "effects": [
+        "coins+1",
+        "ledger+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 88,
+     "title": "The Pine Road Raid",
+     "epilogue": false,
+     "paragraphs": [
+      "You lead them to the Pine Road. The wagon comes round the bend, and the boy guarding it is someone you know from the meadow, holding a spear the wrong way round."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 90,
+       "text": "Take your share and vanish",
+       "needs": "",
+       "effects": [
+        "coins+3",
+        "chaos+1"
+       ]
+      },
+      {
+       "to": 89,
+       "text": "Warn the boy at the last moment",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "works+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 89,
+     "title": "The Marsh Trick",
+     "epilogue": false,
+     "paragraphs": [
+      "You lead the raiders into the marsh instead, where they sink to their knees, then their waists, and swear terrible revenge on you. The wagons go by safely, far away."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 22,
+       "text": "Go to the Works and confess",
+       "needs": "",
+       "effects": [
+        "law+1",
+        "works+1"
+       ]
+      },
+      {
+       "to": 22,
+       "text": "Hide among the Horde villages",
+       "needs": "",
+       "effects": [
+        "horde+1",
+        "chaos+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 90,
+     "title": "Hunted",
+     "epilogue": false,
+     "paragraphs": [
+      "You take your share and vanish. But your face is on every inn door within a week, and the raiders want their share back, and the Works wants you, and there is nowhere left to stand still."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:early",
+     "status": "stub",
+     "choices": []
+    },
+    {
+     "n": 91,
+     "title": "The New Trigger",
+     "epilogue": false,
+     "paragraphs": [
+      "Your new trigger works.",
+      "It takes six weeks. You make it eleven times, and the first ten are wrong. But the eleventh slides and catches and lets go all at once, smooth as a bird taking off, and when you shoot the crossbow at a target across the forge yard, it never jams. Not once in a hundred shots.",
+      "Sela picks it up. She turns it over. She takes it apart and puts it back together faster than you can follow, and pulls the string, and lets it go.",
+      "She grunts.",
+      "From Sela, that is a speech. You will remember it for the rest of your life.",
+      "Word gets about. A week later, a man in a good coat comes up from the Brass Hills, where the big smithies are. His name is Hask, and he has a gold tooth, and he smiles a great deal.",
+      "\"The Brass Hills smiths would like to buy your trigger,\" says Hask. \"The design, I mean. They would make it in every crossbow they sell, from here to the coast.\" He puts a purse on the anvil. It clinks. \"That is for the drawing. And there would be more, for every crossbow, for as long as they make them.\"",
+      "It is enough money to buy the forge, and the street it stands on.",
+      "Sela is pretending to work at the other forge. She is not hitting anything.",
+      "You could give the design to Sela, for the Works, for nothing, because she taught you everything you know. Or you could sell it to Hask, and be rich, and still give Sela the trigger for her crossbows too. Hask says that would be quite all right.",
+      "He says it a little too quickly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 93,
+       "text": "Give the design to Sela freely",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "forge+1"
+       ]
+      },
+      {
+       "to": 170,
+       "text": "Sell it to the Brass Hills smiths",
+       "needs": "",
+       "effects": [
+        "coins+3",
+        "trade+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 92,
+     "title": "The Rushed Order",
+     "epilogue": false,
+     "paragraphs": [
+      "You rush the order.",
+      "You skip the tempering, which is the slow part, where you heat the steel and cool it and heat it again until it is strong and springy instead of hard and brittle. You cut the corners off the stocks instead of shaping them. You work through the night, three nights running, and on Friday morning twenty crossbows are stacked by the forge door, shining.",
+      "The quartermaster is delighted. He counts out your bonus himself.",
+      "Then comes the test.",
+      "Sela always tests everything. She takes the crossbows out to the yard one at a time and shoots each one at a target, three times. The first one is fine. The second is fine. The seventh cracks right across the stock with a noise like a branch breaking, and the bolt goes into the mud.",
+      "Sela looks at it. She does not look at you.",
+      "The fifteenth cracks too.",
+      "\"Two in twenty,\" says the quartermaster, quickly. \"That's not bad. That's ten in a hundred. Some always break.\" He is already loading the others onto the wagon. \"They go out with the guard tomorrow. Nobody'll know.\"",
+      "The wagon leaves at dawn, for the ford, where the Horde has been seen.",
+      "Sela still has not said a word. She has gone back to her own forge and started hitting something very hard.",
+      "You could take the whole batch off the wagon tonight, tell Sela everything, and remake them properly. It would take weeks, and cost you the bonus and more. Or you could leave them where they are. Two in twenty. Some always break."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 93,
+       "text": "Own up and remake the batch",
+       "needs": "",
+       "effects": [
+        "law+1",
+        "forge+1",
+        "coins-1"
+       ]
+      },
+      {
+       "to": 94,
+       "text": "Hide the bad batch in the wagon",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 93,
+     "title": "The Forge on the Hill",
+     "epilogue": false,
+     "paragraphs": [
+      "At the Keep, the Works needs a forge, and you build it.",
+      "You build it with your own hands, on a flat place on the hill below the castle, out of grey stone and old beams from the Keep's broken stables. Sela gives you her old anvil, the one she learned on, and does not say anything about it, and you do not say anything back, because you would both cry.",
+      "The first time you light the fire, half the Works comes to watch.",
+      "Then the orders start.",
+      "They come in two kinds, and you can tell which is which by who brings them. Soldiers bring one kind. The Horde keeps coming out of the mist at the river, and the barracks needs crossbows, a hundred of them, and bolts by the barrel. It is good work. You know how. The trigger is yours.",
+      "Farmers bring the other kind. The Works is building itself again on bare ground, and the farms need ploughs and hoes and scythes and the iron bands for barrels and the hinges for barn doors. They need them before the spring, or nothing gets planted, and there is no harvest, and the barracks has no bread.",
+      "You have one forge, one fire, and one pair of hands. Each order is important. Each one would keep you busy all winter."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 95,
+       "text": "Make crossbows for the barracks",
+       "needs": "",
+       "effects": [
+        "forge+1",
+        "works+1"
+       ]
+      },
+      {
+       "to": 95,
+       "text": "Make ploughs and tools for the farms",
+       "needs": "",
+       "effects": [
+        "forge+1",
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 94,
+     "title": "The Bow That Broke",
+     "epilogue": false,
+     "paragraphs": [
+      "At the ford, your crossbows snap, one after another. A guard dies with a broken bow in his hands. Sela never says your name again, and the Works finds it does not need you either."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:trap",
+     "status": "stub",
+     "choices": []
+    },
+    {
+     "n": 95,
+     "title": "The Apprentice",
+     "epilogue": false,
+     "paragraphs": [
+      "She turns up on your first morning at the forge on the hill, and every morning after that.",
+      "She is about eleven. She has burnt fingers, which means she has been trying things on her own. She stands in the doorway and watches you work, and she does not say anything, and she does not go away.",
+      "On the fifth morning, you ask her name. It is Mab.",
+      "\"I want to learn the hammer,\" says Mab. \"I know how to pump the bellows. I know you heat it till it's orange, not red. I know you don't quench it too fast or it goes brittle.\" She holds up her burnt fingers. \"I know some things the hard way.\"",
+      "You look at her. You remember the bellows, and the tongs, and Sela taking the hammer out of your hand and showing you once, fast, and giving it back.",
+      "Teaching is slow. Mab will make mistakes, and ruin good iron, and burn herself, and ask a great many questions. For a year, perhaps two, you will get half as much done. And at the end of it, there will be two smiths on the hill instead of one, and one of them will know everything you know.",
+      "Or you could send her away, gently, and work alone. You are fast alone. You have been fast alone all your life. The orders are piling up, and the Horde keeps coming out of the mist, and the farms need their ploughs.",
+      "Mab is still standing in the doorway, waiting."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 22,
+       "text": "Teach her everything",
+       "needs": "",
+       "effects": [
+        "speech+1",
+        "good+1"
+       ]
+      },
+      {
+       "to": 22,
+       "text": "Work alone, and faster",
+       "needs": "",
+       "effects": [
+        "forge+1",
+        "coins+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 96,
+     "title": "The Heart's Words",
+     "epilogue": false,
+     "paragraphs": [
+      "After a year of listening, you understand it: the Heart's tick is a rune, said over and over, like a word you repeat to remember it. And if you know the word, you might be able to change how it is said."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 192,
+       "text": "Write a book of the Heart's runes",
+       "needs": "",
+       "effects": [
+        "intelligence+1",
+        "runes+1"
+       ]
+      },
+      {
+       "to": 99,
+       "text": "Try to make the Heart tick faster",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 97,
+     "title": "The Marsh Witch",
+     "epilogue": false,
+     "paragraphs": [
+      "Juno takes you out on the marsh at night, wading between the lanterns. The Marsh Witch is sitting on a stump, humming to them, and she asks who you are."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 171,
+       "text": "Talk with her until dawn",
+       "needs": "",
+       "effects": [
+        "charisma+1",
+        "runes+1",
+        "horde+1"
+       ]
+      },
+      {
+       "to": 98,
+       "text": "Snuff out her lanterns for the Works",
+       "needs": "",
+       "effects": [
+        "law+1",
+        "works+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 98,
+     "title": "The Rune School",
+     "epilogue": false,
+     "paragraphs": [
+      "At the Keep, Juno opens a tower of her own beside the mine and needs a teacher. You could teach battle runes, or dig into the cold blue runes of the mine. Or you could go home to the old crooked tower in the marsh, with your books."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 22,
+       "text": "Teach battle runes",
+       "needs": "",
+       "effects": [
+        "runes+1"
+       ]
+      },
+      {
+       "to": 22,
+       "text": "Study the cold blue runes of the mine",
+       "needs": "",
+       "effects": [
+        "runes+1",
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 157,
+       "text": "Go back to the old marsh tower with your books",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 99,
+     "title": "The Heart Skips",
+     "epilogue": false,
+     "paragraphs": [
+      "You try to make the Heart tick faster. It misses a beat. Every gear in the Works stops for one long breath, and every face in the tower turns to you. The rune-readers send you away for ever."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:trap",
+     "status": "stub",
+     "choices": []
+    },
+    {
+     "n": 100,
+     "title": "The Road Healer",
+     "epilogue": false,
+     "paragraphs": [
+      "On the long road, the wounded come to your fire from both sides, Works and Horde alike, and they all bleed the same."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 196,
+       "text": "Treat the Horde wounded too",
+       "needs": "",
+       "effects": [
+        "horde+1",
+        "healing+1",
+        "good+1"
+       ]
+      },
+      {
+       "to": 102,
+       "text": "Treat only the Works' people",
+       "needs": "",
+       "effects": [
+        "law+1",
+        "works+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 101,
+     "title": "Keeper of the Old Hall",
+     "epilogue": false,
+     "paragraphs": [
+      "You stay. The hall is yours.",
+      "The Works goes up the long road, cart by cart, until the valley is quiet and the empty houses have their doors shut. But not everybody goes. The very old stay, the ones who would not survive the road. The sick stay. A few families stay because they cannot bear to leave their dead.",
+      "They need a healer, and they have one.",
+      "You keep the hall clean, and warm, and open at every hour. You dry your own herbs in the rafters now. You set bones and stitch cuts and sit with the dying, the way you were taught, and nobody ever leaves the hall alone.",
+      "It is quiet work. Some weeks nobody comes at all, and you sit in the sun outside the door and read the old books, and the swallows build nests in the gutters. Other weeks the fever comes, and you do not sleep for days.",
+      "Every so often, news comes down the long road. The Works has reached the Keep. The Horde has come back. A gate has opened. A war has started on the other side of it, and ended. You hear it all a long time after it happens, and it all seems very far away.",
+      "When you are old, a young healer comes down the road from the Keep, with a bag of herbs and a list of questions. She has heard there is an old hall in the empty valley where they still do things the old way. You teach her everything.",
+      "What you left behind: a hall that never closed, and a valley where nobody who stayed was ever left alone."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "written",
+     "choices": []
+    },
+    {
+     "n": 102,
+     "title": "The Fever Camp",
+     "epilogue": false,
+     "paragraphs": [
+      "Fever runs through the wagons. Juno says she has a rune cure that might work. She has never tried it on a person."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 103,
+       "text": "Boil the water and burn the bedding",
+       "needs": "",
+       "effects": [
+        "healing+1",
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 103,
+       "text": "Try Juno's untested rune cure",
+       "needs": "",
+       "effects": [
+        "runes+1",
+        "health-1",
+        "trap"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 103,
+     "title": "The Hall on the Hill",
+     "epilogue": false,
+     "paragraphs": [
+      "At the Keep you plant the first herb garden on the hill, and the young ones start to gather at the door of your new hall."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 22,
+       "text": "Grow every herb in the books",
+       "needs": "",
+       "effects": [
+        "healing+1"
+       ]
+      },
+      {
+       "to": 22,
+       "text": "Train the young ones",
+       "needs": "",
+       "effects": [
+        "speech+1",
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 104,
+     "title": "The First Riser",
+     "epilogue": false,
+     "paragraphs": [
+      "You say the grave runes over one grave, very quietly. The earth moves. An old soldier climbs out, rusted helmet and yellow bones, and stands there, waiting for orders."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 106,
+       "text": "Make him dig for you",
+       "needs": "",
+       "effects": [
+        "grave+1",
+        "evil+1"
+       ]
+      },
+      {
+       "to": 105,
+       "text": "Lay him to rest again",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "healing+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 105,
+     "title": "The Ashes",
+     "epilogue": false,
+     "paragraphs": [
+      "With the book burned, Crow dies more easily, holding your hand. You have an empty grave field, a little skill with the dying, and a long road to wherever you go next."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 22,
+       "text": "Walk to the Keep and join the healers",
+       "needs": "",
+       "effects": [
+        "healing+1",
+        "works+1"
+       ]
+      },
+      {
+       "to": 22,
+       "text": "Keep the field honestly and tend the graves",
+       "needs": "",
+       "effects": [
+        "law+1",
+        "grave+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 106,
+     "title": "The Silent Workers",
+     "epilogue": false,
+     "paragraphs": [
+      "Your dead dig and carry and never tire, and the field has never looked so tidy. The villagers have started locking their doors at night."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 107,
+       "text": "Raise the whole Horde pit",
+       "needs": "",
+       "effects": [
+        "grave+2",
+        "evil+2"
+       ]
+      },
+      {
+       "to": 22,
+       "text": "Stop before it is too late",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 107,
+     "title": "The Pit Opens",
+     "epilogue": false,
+     "paragraphs": [
+      "You read the runes over the whole Horde pit. Hundreds of rusted dead climb out of the old battlefield, rank on rank, and turn their empty helmets towards you."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 22,
+       "text": "Command them to stand still and wait",
+       "needs": "",
+       "effects": [
+        "grave+1",
+        "law+1"
+       ]
+      },
+      {
+       "to": 108,
+       "text": "Let them march wherever they like",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 108,
+     "title": "Buried by Your Own",
+     "epilogue": false,
+     "paragraphs": [
+      "You let them march. They do not stop for you, and they do not stop for anyone, and in the end they walk back over the place where you are standing."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:early",
+     "status": "stub",
+     "choices": []
+    },
+    {
+     "n": 109,
+     "title": "The Horde Villages",
+     "epilogue": false,
+     "paragraphs": [
+      "The Horde at home is farmers and grandmothers, children and goats. They are curious about you. They want to know what the Heart sounds like."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 166,
+       "text": "Live among them as a friend",
+       "needs": "",
+       "effects": [
+        "horde+1",
+        "charisma+1",
+        "good+1"
+       ]
+      },
+      {
+       "to": 111,
+       "text": "Carry their news to the Works",
+       "needs": "",
+       "effects": [
+        "works+1",
+        "stealth+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 110,
+     "title": "The Baron's Brass",
+     "epilogue": false,
+     "paragraphs": [
+      "The Baron's brass slips past the Works' tolls on your wagons, and the Baron's purse gets heavier, and so does yours, a little."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 111,
+       "text": "Keep the Baron's books straight",
+       "needs": "",
+       "effects": [
+        "ledger+1",
+        "law+1"
+       ]
+      },
+      {
+       "to": 112,
+       "text": "Skim a little of the Baron's brass",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 111,
+     "title": "The Two Peoples",
+     "epilogue": false,
+     "paragraphs": [
+      "The Horde villages and the Works begin to trade, a cart at a time, and both of them trust you. Somebody has to carry the first loads, and somebody has to teach the children each other's letters."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 22,
+       "text": "Carry the first trade between them",
+       "needs": "",
+       "effects": [
+        "trade+1",
+        "horde+1",
+        "works+1"
+       ]
+      },
+      {
+       "to": 22,
+       "text": "Teach Horde children the Works' letters",
+       "needs": "",
+       "effects": [
+        "speech+1",
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 112,
+     "title": "The Baron's Dungeon",
+     "epilogue": false,
+     "paragraphs": [
+      "You skim a little of the Baron's brass. The Baron counts everything twice too. His dungeon is dry, at least, and the porridge is warm."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:trap",
+     "status": "stub",
+     "choices": []
+    },
+    {
+     "n": 113,
+     "title": "The Envoy",
+     "epilogue": false,
+     "paragraphs": [
+      "You go through the gate as the Works' voice, to talk to the Horde's captains where they sit. Sir Hobb is on his hill, very polite. Mott is asleep."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 132,
+       "text": "Talk to Sir Hobb on his hill",
+       "needs": "",
+       "effects": [
+        "speech+1",
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 132,
+       "text": "Wake Mott, who is always asleep",
+       "needs": "",
+       "effects": [
+        "horde+1",
+        "speech+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 114,
+     "title": "Bread for the Squads",
+     "epilogue": false,
+     "paragraphs": [
+      "You keep the farm, and you keep feeding them.",
+      "The bread on the wall becomes a table by the road, and then a shelter with a roof over it, and then a kind of halfway house, with soup and blankets and somewhere to lie down for an hour before the last climb up to the Keep. Tired soldiers come down from the gate, and the first thing they see of home is your farm.",
+      "You never go through the ring yourself. You never see the Iron Wall or the bell road or the Rust Gate. But you hear about all of it, at your table, from people who have just come back and need to say it to somebody. You hear about Hal's knee and Bea's first stand and the night the Ash Wizard put out the stars. You hear it before anybody else in the valley.",
+      "When the war ends, they keep coming. Not soldiers now. Families, settling the new land on the far side of the gate, coming and going with their carts. Your table gets longer.",
+      "You get old at that table. The goat dies and you get another goat. The bread gets better. Your hands get slower and somebody else does the kneading and you do the talking.",
+      "Years later, people who were young soldiers then bring their own children to the farm below the Keep and say: this is where I stopped, the night I came back. This is where somebody gave me bread.",
+      "What you left behind: a long table by the road, and a great many people who came home a little less alone."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "written",
+     "choices": []
+    },
+    {
+     "n": 115,
+     "title": "The Thin End",
+     "epilogue": false,
+     "paragraphs": [
+      "The Iron Wall breaks at its thin end, just as Tobin said it would, and the Iron Captain falls back into the marsh, shouting \"Advance\" at nobody."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 116,
+       "text": "Hold the hill with Dunya",
+       "needs": "",
+       "effects": [
+        "defence+1",
+        "good+1"
+       ]
+      },
+      {
+       "to": 116,
+       "text": "Chase the Iron Captain into the marsh",
+       "needs": "",
+       "effects": [
+        "spear+1",
+        "health-1",
+        "trap"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 116,
+     "title": "The Last Hill",
+     "epilogue": false,
+     "paragraphs": [
+      "The night before the Rust Gate, the army waits on the last hill. Tobin's little brass lantern needs guarding, and the last charge at dawn needs someone to lead it."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 31,
+       "text": "Guard Tobin's lantern on the hill",
+       "needs": "",
+       "effects": [
+        "defence+1",
+        "good+1",
+        "works+1"
+       ]
+      },
+      {
+       "to": 31,
+       "text": "Lead the last charge at dawn",
+       "needs": "",
+       "effects": [
+        "spear+1",
+        "strength+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 117,
+     "title": "The Army's Ledger",
+     "epilogue": false,
+     "paragraphs": [
+      "Clatter's riders ride, and the money chest is right again. For now.",
+      "Pim comes to find you in the pay room one evening with a candle and a look you know very well. It is the look of somebody who has been reading the ledger for fun.",
+      "\"Count it for me,\" says Pim. \"Not the chest. The war. What it really costs.\"",
+      "So you do. You count every soldier's pay, and every boot, and every bandage, and every sack of biscuit and barrel of salt pork. You count the riders and the tanks and the healers and the horses. You count the wagons that bring it all up the long road from the Works, and the wagons that come back empty. It takes you two weeks, working by candlelight, and at the end of it you have a single number at the bottom of a page.",
+      "It is a very big number.",
+      "And something else. Somewhere in the columns, the numbers do not quite meet. A few boots more bought than worn. A few barrels more paid for than eaten. Small amounts. The kind that add up.",
+      "Somebody between the Works and the army is stealing. Quietly, carefully, for a long time.",
+      "You could go through every soldier's pay, line by line, to the last coin, and know the cost of the war exactly. Or you could go looking for the leak, and find out who has been helping themselves while the squads go short."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 118,
+       "text": "Count every soldier's pay to the coin",
+       "needs": "",
+       "effects": [
+        "ledger+1",
+        "law+1"
+       ]
+      },
+      {
+       "to": 193,
+       "text": "Find the quartermaster who is stealing",
+       "needs": "",
+       "effects": [
+        "ledger+1",
+        "intelligence+1",
+        "works+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 118,
+     "title": "The Cost",
+     "epilogue": false,
+     "paragraphs": [
+      "The number at the bottom of the page does not change, however many times you count it.",
+      "The war cannot be paid for much longer. Not like this. The Works has been sending everything it has through the gate for months: grain, iron, horses, people. The stores at the Keep are lower than they have been since the long road. If the war goes on another winter, the Works will be eating its seed corn by the spring.",
+      "You sit with the page for a long time.",
+      "Tobin does not know. Nobody does, except you and Pim. Tobin is on the far side of the gate, moving his squads along the three roads like pieces on a board, and he thinks the Works behind him is a bottomless well.",
+      "\"Somebody has to tell him,\" says Pim. \"Somebody he'll listen to.\"",
+      "You could cross through the gate tomorrow with the page in your pocket and put it in front of Tobin, and tell him the truth: that he has until the spring, and no longer. He might be angry. He might not believe you. He might change everything.",
+      "Or you could find the money. There is always a way, if you are clever and do not ask too many questions. Sell the Keep's silver plate. Borrow from the Brass Hills smiths at a terrible rate. Quietly stop paying the riders until the end. Nobody would ever have to know how close it came.",
+      "Pim is watching you."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 31,
+       "text": "Tell Tobin the truth",
+       "needs": "",
+       "effects": [
+        "charisma+1",
+        "works+1"
+       ]
+      },
+      {
+       "to": 31,
+       "text": "Find the money somewhere, quietly",
+       "needs": "",
+       "effects": [
+        "coins+2",
+        "chaos+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 119,
+     "title": "Captain Ring's Bell",
+     "epilogue": false,
+     "paragraphs": [
+      "At Captain Ring's bell the battle is everywhere at once, and Sefa needs both your hands, and there are more wounded than either of you can reach."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 31,
+       "text": "Sit with a dying man until the bell stops",
+       "needs": "",
+       "effects": [
+        "healing+1",
+        "good+1"
+       ]
+      },
+      {
+       "to": 31,
+       "text": "Run the wounded back under the arrows",
+       "needs": "",
+       "effects": [
+        "defence+1",
+        "works+1"
+       ]
+      },
+      {
+       "to": 179,
+       "text": "Crawl out alone to the wounded between the lines",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 120,
+     "title": "The Silent Bell",
+     "epilogue": false,
+     "paragraphs": [
+      "The Silent Bell fills with wounded from both sides. Hal holds the road outside on his bad knee. The monks have carried in a Horde captain, and nobody wants to touch him."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 174,
+       "text": "Heal the Horde captain the monks carried in",
+       "needs": "",
+       "effects": [
+        "horde+1",
+        "healing+1"
+       ]
+      },
+      {
+       "to": 31,
+       "text": "Teach the monks to stitch",
+       "needs": "",
+       "effects": [
+        "speech+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 121,
+     "title": "The Ash Road",
+     "epilogue": false,
+     "paragraphs": [
+      "The Ash Road is a narrow sunken lane between two high hedges, running from the middle road to the right. A small Horde company is coming down it, twenty or so, with two drummers and a flag.",
+      "Your trainees are lined across the lane, four deep. Bea is in the front row with her shield, which is still too big for her.",
+      "You stand behind them, where you can see everything.",
+      "The drums get louder. The flag comes round the bend. And Bea freezes, the way she always does: shield up, eyes wide, not breathing.",
+      "Then something happens that you did not teach her.",
+      "She breathes. You can see her do it: in, out. She looks at the one in front of her, just the one, the way Ada taught the batch on the day she came down from the Hill Road. Not at the whole company. Just one soldier, with a crooked helmet and a spear. And she steps forward, half a step, and sets her shield, and the line sets with her.",
+      "The Horde company hits the line and stops, as if it has walked into a wall.",
+      "Then, through a gap in the hedge, you see the next road over: the middle road, where Tobin's squads are. And a second Horde company is coming down it, faster, much bigger, and there is nobody there to stop it.",
+      "Bea has seen it too. She is looking at the gap in the hedge, and then at you.",
+      "You could trust her. Let her choose: hold here, where she promised, or slip through the gap with half the line to help the next road. Or you could give every order yourself, the way you always have."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 31,
+       "text": "Trust Bea to choose her moment",
+       "needs": "",
+       "effects": [
+        "speech+1",
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 31,
+       "text": "Give every order yourself",
+       "needs": "",
+       "effects": [
+        "law+1",
+        "defence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 122,
+     "title": "The Ash Cloud",
+     "epilogue": false,
+     "paragraphs": [
+      "Twenty runes at once, and the cloud spreads over the whole sky. It holds. Then, slowly, it begins to tear, right above you."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 31,
+       "text": "Hold your half of the cloud till dawn",
+       "needs": "",
+       "effects": [
+        "runes+1",
+        "defence+1"
+       ]
+      },
+      {
+       "to": 124,
+       "text": "Pull the whole cloud onto yourself",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 123,
+     "title": "Lost in the Ring",
+     "epilogue": false,
+     "paragraphs": [
+      "You step into the gold. It takes you somewhere with no name, and does not give you back."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:early",
+     "status": "stub",
+     "choices": []
+    },
+    {
+     "n": 124,
+     "title": "Struck by the Ash",
+     "epilogue": false,
+     "paragraphs": [
+      "You pull the whole cloud onto yourself, and it holds, and the army wins the hill. You do not come down from it."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:early",
+     "status": "stub",
+     "choices": []
+    },
+    {
+     "n": 125,
+     "title": "The Iron Crown",
+     "epilogue": false,
+     "paragraphs": [
+      "Your rusted army takes the Stone Gate. The Horde kneels in the mud. Somebody brings you a crown made of rusted iron, and holds it out."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 31,
+       "text": "Take the crown and hold the gate",
+       "needs": "",
+       "effects": [
+        "evil+2",
+        "grave+1"
+       ]
+      },
+      {
+       "to": 127,
+       "text": "Wear the crown into the Rust Throne room",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 127,
+     "title": "The Crown That Rusted",
+     "epilogue": false,
+     "paragraphs": [
+      "You wear the crown into the Rust Throne room. The old King looks at you, very tired, and asks you one question. You cannot answer it, and your army falls to dust around you."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:trap",
+     "status": "stub",
+     "choices": []
+    },
+    {
+     "n": 128,
+     "title": "The Night Letter",
+     "epilogue": false,
+     "paragraphs": [
+      "A letter lands in your tent in the night: a trap laid for Tobin's squad, with a time and a place, and an invitation to meet whoever wrote it."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 31,
+       "text": "Carry it to Tobin before dawn",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "works+1"
+       ]
+      },
+      {
+       "to": 177,
+       "text": "Use it to bargain with both sides",
+       "needs": "",
+       "effects": [
+        "stealth+1",
+        "coins+2"
+       ]
+      },
+      {
+       "to": 130,
+       "text": "Go to the meeting alone",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 129,
+     "title": "Teodor's Bargain",
+     "epilogue": false,
+     "paragraphs": [
+      "Teodor pays very well. Then he tells the King exactly who sold him the plan. Nobody on either side trusts you again, ever."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:trap",
+     "status": "stub",
+     "choices": []
+    },
+    {
+     "n": 130,
+     "title": "Sold Out",
+     "epilogue": false,
+     "paragraphs": [
+      "You go to the meeting alone. The meeting was for you."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:early",
+     "status": "stub",
+     "choices": []
+    },
+    {
+     "n": 131,
+     "title": "The Great Clank",
+     "epilogue": false,
+     "paragraphs": [
+      "Your work rolls out through the gate, or stands over the river, and people stop and stare. It needs a mechanic, and the foundry needs a master."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 176,
+       "text": "Go with it as its mechanic",
+       "needs": "",
+       "effects": [
+        "forge+1",
+        "defence+1"
+       ]
+      },
+      {
+       "to": 31,
+       "text": "Stay and keep the foundry running",
+       "needs": "",
+       "effects": [
+        "forge+1",
+        "works+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 132,
+     "title": "The Truce Talks",
+     "epilogue": false,
+     "paragraphs": [
+      "The captains begin to listen to you. Then Gate Captain Teodor sends for you, and you can feel the whole war leaning on what you say next."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 31,
+       "text": "Carry the first word of a truce to the King",
+       "needs": "",
+       "effects": [
+        "charisma+1",
+        "horde+1",
+        "good+1"
+       ]
+      },
+      {
+       "to": 175,
+       "text": "Promise them anything to end it fast",
+       "needs": "",
+       "effects": [
+        "chaos+1",
+        "speech+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 133,
+     "title": "The Trading House",
+     "epilogue": false,
+     "paragraphs": [
+      "In the new market, below the Keep, where the road from the gate meets the road from the Brass Hills, you open a trading house.",
+      "It is a tall, narrow building with a crane on the top floor for lifting sacks, and a long counter on the ground floor, and a cellar full of barrels. Your name is over the door in gold paint. You paid for the gold yourself.",
+      "Everybody comes. Traders from the far valleys with wool and wine. Horde families from the new villages on the far side of the gate, with leather and honey and strange spices nobody has a name for. Farmers. Smiths. Councillors. Spies, probably. Everybody needs something, and everybody has something to sell, and you stand in the middle of it all and make it fit together.",
+      "You are good at it. All those years on the roads taught you what people want and what they are hiding. You can tell, when a trader puts a sack on your counter, whether it is full of what they say it is.",
+      "Your trading house can be two things. It can be the most honest house in the valley, the one with the books that always balance, where a Horde grandmother and a council clerk get exactly the same price.",
+      "Or it can trade in something worth more than wool and honey. Because everybody who comes through your door also brings news, whether they mean to or not. Who is buying iron. Who is short of money. Which councillor is quarrelling with which. In a new valley, with a new council and an old war only just over, knowing things first is worth a great deal."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 151,
+       "text": "Keep honest books for everyone",
+       "needs": "",
+       "effects": [
+        "ledger+1",
+        "law+1"
+       ]
+      },
+      {
+       "to": 152,
+       "text": "Trade in secrets as well as salt",
+       "needs": "",
+       "effects": [
+        "stealth+1",
+        "coins+2"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 134,
+     "title": "The Town Watch",
+     "epilogue": false,
+     "paragraphs": [
+      "The watch you trained keeps market day, and the pig arguments, and the peace. The old captain is retiring, and somebody will need the badge."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 194,
+       "text": "Keep the watch strict",
+       "needs": "",
+       "effects": [
+        "law+1"
+       ]
+      },
+      {
+       "to": 136,
+       "text": "Take the captain's badge",
+       "needs": "law 2",
+       "effects": [
+        "law+1"
+       ]
+      },
+      {
+       "to": 181,
+       "text": "Chase the cattle thieves into the hills",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 136,
+     "title": "Captain of the Watch",
+     "epilogue": false,
+     "paragraphs": [
+      "The old captain of the watch retires on a sunny morning in spring, and hands you the badge.",
+      "It is a small brass badge, shaped like a shield, very worn. You pin it on, and the watch stands in a row in the square, the young ones you trained, and salutes.",
+      "You keep the watch for forty years.",
+      "Forty years of market days. Of pig arguments and cabbage quarrels and lost children and drunk farmers singing on the bridge at midnight. Of the odd Horde company that comes stamping down the road years after the war, having somehow missed the news, and turns round when it sees the watch on the wall. Of fires, and floods, and one terrible winter when the river froze and a whole family went through the ice, and you went in after them on a rope, and came out with all four.",
+      "The watch is never cruel. You see to that. Point goes towards them, Thorne told you once, and you have never forgotten it. But a watch is not a wall. A watch is the town looking after itself.",
+      "By the time you are old, nobody in the valley locks their door. Not because there is nothing to steal, but because everybody knows that if anything goes wrong, the watch will come. That is your doing. It took forty years.",
+      "When you retire, you hand the badge to a girl you trained yourself, who reminds you of Thorne.",
+      "When you die, the whole watch lines the road to the graveyard, in their blue coats, saluting. The town bell rings once."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "written",
+     "choices": []
+    },
+    {
+     "n": 137,
+     "title": "The Ladle",
+     "epilogue": false,
+     "paragraphs": [
+      "The pouring ladle is the great iron bucket that carries the melted brass from the furnace to the moulds. It holds enough to fill a cart. Two men carry it on a long iron bar, slowly, very carefully.",
+      "And it is cracked.",
+      "The woman with the burn scars shows you. A thin line, low down on one side, you could hide it under a fingernail. But brass is very heavy and very hot, and a crack like that does not stay thin.",
+      "\"Fixing it stops the works,\" she says. \"A month. Maybe more. The furnace has to go cold.\"",
+      "A month without brass. A month without sales. A month of wages with nothing to show for it. The other share-holders will be furious. You look at the books, and you can see exactly how much it will cost, down to the coin.",
+      "\"Or,\" says the thin man with the clean hands, who has been listening at the door, \"we pour one more batch first. The big order for the Keep. That pays for the month. Then we fix it.\"",
+      "One more batch. The crack has held for weeks. It will probably hold for one more pour.",
+      "Probably.",
+      "There is a third thing too, and you have been thinking about it for a while. You never wanted to be a share-holder, really. You wanted to make things. Out in the town there is an empty shop with a small forge in the back. You could leave the brass works to the others, and make ploughs and hinges and gears with your own hands, the way you used to.",
+      "The ladle is waiting by the furnace."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 38,
+       "text": "Stop the works and mend the ladle yourself",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "coins-2",
+        "ledger+1",
+        "forge+1"
+       ]
+      },
+      {
+       "to": 141,
+       "text": "Leave the works and make tools in a shop of your own",
+       "needs": "forge 2",
+       "effects": [
+        "forge+1"
+       ]
+      },
+      {
+       "to": 139,
+       "text": "Pour one more batch first",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 138,
+     "title": "The Strike",
+     "epilogue": false,
+     "paragraphs": [
+      "They put down their tools on a Monday.",
+      "All of them. A hundred workers, walking out of the brass works at the morning bell, and lining up across the gate with their arms folded. The furnaces go quiet. The river goes on running past, and you can hear it for the first time in years.",
+      "You squeezed every coin out of the works, and the coins came from somewhere. Longer days. Lower pay. No roof over the yard where they eat their lunch. The pouring ladle still cracked.",
+      "You stand at your office window and look at them.",
+      "The woman with the burn scars is at the front. She is not shouting. None of them are shouting. They are just standing there, very still, in the rain, waiting to see who you are.",
+      "\"Hire new ones,\" says the thin man with the clean hands, behind you. \"There are Horde families in the new villages who'd work for half. They're desperate. They won't strike.\"",
+      "You think about that. The Horde families are desperate. They would work for half. And the hundred at the gate would have nothing.",
+      "Or you could put on your coat, and go down the stairs, and walk out into the rain to the gate, and stand in front of them, and listen.",
+      "It is still raining. Nobody at the gate has moved."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 38,
+       "text": "Meet them at the gate",
+       "needs": "",
+       "effects": [
+        "charisma+1",
+        "good+1"
+       ]
+      },
+      {
+       "to": 38,
+       "text": "Hire new workers from the Horde villages",
+       "needs": "",
+       "effects": [
+        "horde+1",
+        "coins+2"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 139,
+     "title": "The Pouring Accident",
+     "epilogue": false,
+     "paragraphs": [
+      "You pour one more batch. The ladle breaks. The burns are terrible, and the works closes, and so does every door in the valley to you."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:trap",
+     "status": "stub",
+     "choices": []
+    },
+    {
+     "n": 141,
+     "title": "The Toolmaker",
+     "epilogue": false,
+     "paragraphs": [
+      "You leave the brass works to the others, and you open a little shop in the town, with a forge in the back.",
+      "It is the smallest forge you have ever had. It has room for one fire, one anvil, one smith, and a cat who sleeps on the warm stones. You make ploughs. You make hinges. You make the iron tyres for cartwheels and the little gears for water mills and, once, a whole iron gate for the new school, with leaves and birds worked into the bars.",
+      "Every piece has your mark on it: a small stamp you made yourself, which you hammer into the corner of everything that leaves your shop.",
+      "People come to you when they want a thing made right. Not quickly. Not cheaply. Right. A plough from your shop will outlast the farmer who buys it, and probably the farmer's children. A hinge from your shop will never squeak.",
+      "You never get rich. You never want to. You have enough for bread and coal and the cat's milk, and the rest you spend on good iron.",
+      "When you are old, an apprentice comes to the shop, a boy with burnt fingers who stands in the doorway every morning and does not go away. You teach him everything.",
+      "When you die, there is hardly a farm in the valley without something of yours in it. A plough in a barn. A hinge on a door. A gear in a mill wheel, turning. They will go on turning for a very long time.",
+      "People still find your mark, sometimes, on old iron. They run their thumbs over it and wonder who you were."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "written",
+     "choices": []
+    },
+    {
+     "n": 144,
+     "title": "The Healers' School",
+     "epilogue": false,
+     "paragraphs": [
+      "Your students want to go out into the valley and heal on their own. And you have an idea for medicines nobody has made before."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 38,
+       "text": "Send students to every village",
+       "needs": "",
+       "effects": [
+        "speech+1",
+        "works+1"
+       ]
+      },
+      {
+       "to": 146,
+       "text": "Make the herb medicines yourself",
+       "needs": "healing 3",
+       "effects": [
+        "healing+1",
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 183,
+       "text": "Go out to the fever villages yourself",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 146,
+     "title": "The Herbal Alchemist",
+     "epilogue": false,
+     "paragraphs": [
+      "Your students go out to every village in the valley, and you stay behind in the hospital's back room with the herbs, and you start to experiment.",
+      "It takes years. You boil and grind and steep and taste, and write down everything, the way Ivo taught you on the very first day in the meadow. Most of what you try does not work. Some of it makes people sneeze. One mixture turns everything it touches bright green for a week, including you.",
+      "But slowly, a few things work. A salve that stops a burn from scarring. A tea that brings a fever down in a night instead of a week, without the bitter steam that burns your lungs. A powder for wounds that keeps them clean. You write them down, every one, in clear writing anybody could follow.",
+      "Then you make them in big batches, and send them out to every healer's bag in the valley.",
+      "One cold winter, the old Rust King falls ill in his chair by the Heart. He is very old, and very tired, and the healers at the Keep say there is nothing to be done. Your fever tea is in every healer's bag by then. They try it.",
+      "He wakes up three days later and asks for a biscuit.",
+      "In the end you die among your jars and your notebooks, very old, and your students copy the notebooks out a hundred times and send them everywhere. Healers who were not born when you died still make your remedies, from your recipes, in your words.",
+      "Somewhere in every healer's bag in the valley, there is a little piece of you."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "written",
+     "choices": []
+    },
+    {
+     "n": 147,
+     "title": "The Ring Maps",
+     "epilogue": false,
+     "paragraphs": [
+      "Your maps show every ring, where it stands and where it opens. Lisk looks at them for a long time and says nobody has ever had all of it in one place before."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 148,
+       "text": "Stay and keep the rings for the valley",
+       "needs": "runes 3",
+       "effects": [
+        "runes+1",
+        "law+1"
+       ]
+      },
+      {
+       "to": 38,
+       "text": "Go back to Lisk with the maps",
+       "needs": "",
+       "effects": [
+        "runes+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 148,
+     "title": "Keeper of the Rings",
+     "epilogue": false,
+     "paragraphs": [
+      "You stay and keep the rings for the valley. They open only when you say. Travellers come through from places nobody has heard of, and you write every one of them down."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "stub",
+     "choices": []
+    },
+    {
+     "n": 149,
+     "title": "The Vote",
+     "epilogue": false,
+     "paragraphs": [
+      "The council meets to vote on whether the Horde folk should have a seat at the table.",
+      "The hall is still not finished, and the rain comes through the roof onto the old farmer's head, and nobody moves him because he will not move. Everybody is there. Everybody has an opinion. Most of them have said it several times.",
+      "The vote is taken by hands. Six for. Six against.",
+      "Everybody looks at you.",
+      "The young Horde man with the farmer's hands is standing at the back, by the door, very still. The old farmer whose father died at the wall is sitting with his arms folded, staring at the floor.",
+      "You could give the Horde folk their seat, now, tonight, and the old villagers would be angry for a long time, and some of them would never forgive you. Or you could say: not yet, wait a year, let people get used to the idea. The young Horde man would go home and tell his children they have to wait, again.",
+      "And there is something else nobody else knows. Last night, Baron Brassback's paymaster came to your house with a heavy purse and a polite smile, and said the Baron would be very grateful if you voted his way, whichever way that turned out to be.",
+      "The purse is still on your kitchen table.",
+      "And there is one more thing you could do, the thing that people who have power have always done: take the chair yourself, as head of the council, and decide every tied vote from now on, for ever, so that it never has to be argued again.",
+      "The rain drips onto the old farmer's head."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 38,
+       "text": "Give the Horde folk their seat",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "horde+1"
+       ]
+      },
+      {
+       "to": 38,
+       "text": "Make them wait a year",
+       "needs": "",
+       "effects": [
+        "law+1",
+        "works+1"
+       ]
+      },
+      {
+       "to": 150,
+       "text": "Take the chair yourself and never give it up",
+       "needs": "",
+       "effects": [
+        "evil+1",
+        "law+1"
+       ]
+      },
+      {
+       "to": 185,
+       "text": "Take the Baron's purse to vote his way",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 150,
+     "title": "The Last Councillor",
+     "epilogue": false,
+     "paragraphs": [
+      "You take the chair yourself and never give it up. One day you come to the hall and it is empty. The valley is meeting somewhere else."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:trap",
+     "status": "stub",
+     "choices": []
+    },
+    {
+     "n": 151,
+     "title": "The Valley's Books",
+     "epilogue": false,
+     "paragraphs": [
+      "You keep honest books for everyone. A Horde grandmother and a council clerk get the same price at your counter, and the same receipt, and your books always balance. People trust your house. That is worth more than gold paint.",
+      "Then the council asks you to lend it money.",
+      "The valley is building too fast. A new bridge, a new school, a new road to the far side of the gate. The council has spent more than it has, and it needs a loan, and your trading house is the richest in the market.",
+      "You ask to see their books first. Of course you do.",
+      "They do not add up.",
+      "Not by a little. By a lot. Money has been paid for things that were never built. Stones bought twice. A bridge paid for in full that is only half there. Somebody on the council has been helping themselves, or somebody has been very, very careless, and either way the valley's money is leaking away.",
+      "You could audit the council's books, every coin, every line, the way Mara taught you, and put them right, and find out who. It would take a very good clerk. It would make enemies.",
+      "Or you could lend them the money anyway, at a good rate of interest, and let the council sort out its own mess. They would owe your house a great deal, for a long time. That is a kind of power too.",
+      "Or you could stay out of it. Keep trading, keep your books honest, keep your counter open to everyone, and let somebody else count the council's coins."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 153,
+       "text": "Audit the council's books",
+       "needs": "ledger 3",
+       "effects": [
+        "ledger+1",
+        "law+1"
+       ]
+      },
+      {
+       "to": 154,
+       "text": "Keep trading honestly to the end",
+       "needs": "",
+       "effects": [
+        "trade+1",
+        "good+1"
+       ]
+      },
+      {
+       "to": 187,
+       "text": "Lend the council money at interest",
+       "needs": "",
+       "effects": [
+        "coins+2",
+        "ledger+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 152,
+     "title": "The Secret Trade",
+     "epilogue": false,
+     "paragraphs": [
+      "Everybody needs to know things, and you are very good at finding them out. Secrets sell better than salt."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 155,
+       "text": "Become the valley's broker of secrets",
+       "needs": "stealth 3",
+       "effects": [
+        "stealth+1"
+       ]
+      },
+      {
+       "to": 151,
+       "text": "Give it up and go straight",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "law+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 153,
+     "title": "Auditor of the Valley",
+     "epilogue": false,
+     "paragraphs": [
+      "You audit the council's books.",
+      "It takes you a whole winter. You sit in the cold back room of the council hall with every ledger the valley has ever kept, and a lamp, and a pencil, and you go through them line by line, coin by coin, the way Mara taught you all those years ago on the long road. Count twice. Always count twice.",
+      "You find it all. The stones bought twice. The bridge paid for but only half built. The school roof that was never put on. And the name at the bottom of every one of those lines: a councillor everybody liked, who smiled a great deal and gave very good speeches.",
+      "You put it in front of the whole council. Every line. You do not shout. You just read the numbers out, one after another, until the hall is completely silent.",
+      "Then you put the books right.",
+      "From then on, every coin the valley spends passes under your pencil. Every bridge, every school, every road. The council grumbles about it. It is slow. You ask too many questions. But the bridges get finished, and the schools have roofs, and nobody in the valley ever again pays for the same stone twice.",
+      "When you are old, Pim comes to visit, also old, and you sit together in the back room with the ledgers and a pot of tea, comparing columns, perfectly happy.",
+      "When you die, the council hangs your pencil on the wall of the hall, in a little glass box. Under it, someone has written: *Counted twice.*"
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "written",
+     "choices": []
+    },
+    {
+     "n": 154,
+     "title": "The Honest Smuggler",
+     "epilogue": false,
+     "paragraphs": [
+      "You keep trading, and you keep your books honest, to the end.",
+      "It is not a famous life. Nobody writes songs about honest traders. But your house in the market gets bigger, and then it has a second house in the Brass Hills, and a third on the far side of the gate in the Horde's new towns. Everywhere, the sign over the door is the same, and the books inside are the same, and the price is the same for everybody.",
+      "Old traders from the back roads, the ones who knew you when you were carrying smuggled salt over the hills at night, laugh about it. \"Honest books,\" they say. \"For smuggled goods. Remember?\" You remember.",
+      "People come to your counter when they do not trust anybody else. A Horde grandmother who has been cheated three times. A farmer who cannot read. A child sent to buy salt with her mother's last coins. They get what they pay for, every time, and a receipt in clear writing.",
+      "When you are old, you hand the house to a clerk you trained yourself, a quick, careful young woman from the Horde villages who reminds you of yourself at that age, though she has never stolen anything.",
+      "When you die, every trading house in the valley closes its doors for a day.",
+      "Your house still trades. It still keeps honest books. The first page of every new ledger has one line on it, in your handwriting, copied out each time: *Same price for everybody.*"
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "written",
+     "choices": []
+    },
+    {
+     "n": 155,
+     "title": "The Shadow Broker",
+     "epilogue": false,
+     "paragraphs": [
+      "Nobody knows your face.",
+      "That is the first rule, and you keep it. You live in a small house in a quiet street, and you are polite to your neighbours, and you buy your bread at the same bakery every morning, and nobody who sees you there has the faintest idea who you are.",
+      "Everybody knows your price.",
+      "That is the second rule. If you want to know something, anything, in the valley or beyond it, there is a way to send a message, and a way to pay, and a few days later you will know. Who is buying iron. Who is planning to cheat whom. Which Horde lord in the far hills is gathering an army that nobody has noticed yet.",
+      "You sell secrets. But you are careful about which ones, and to whom. You never sell a secret that would get a child hurt. You never sell to anybody who wants to start a war. And once or twice a year, quietly, you sell the most important secrets of all for nothing: to the watch, to the council, to the Keep, without a name attached.",
+      "The valley is safer than it knows. Plots fall apart before they start. Thieves are caught before they steal. An army in the far hills turns round and goes home, because somebody told the valley about it in time, and the valley was ready.",
+      "Nobody ever finds out it was you.",
+      "When you die, your neighbours say you were a quiet sort who kept to yourself. The bakery misses you. Somewhere, a great many secrets go quiet all at once, and the valley never even notices."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "written",
+     "choices": []
+    },
+    {
+     "n": 156,
+     "title": "Ambassador to the Horde",
+     "epilogue": false,
+     "paragraphs": [
+      "You go to live in the Horde's own lands as the valley's ambassador, and you stay there for the rest of your life, the valley's friend among them."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "stub",
+     "choices": []
+    },
+    {
+     "n": 157,
+     "title": "The Old Tower",
+     "epilogue": false,
+     "paragraphs": [
+      "You go back to the crooked tower in the marsh and read until you are very old. The lanterns come to your window at night, and you write down what they say."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "stub",
+     "choices": []
+    },
+    {
+     "n": 158,
+     "title": "The Sutler's Wagon",
+     "epilogue": false,
+     "paragraphs": [
+      "An army marches on its stomach, and on its boots, and on needles and thread, and on salt and candles and string. Nobody ever writes songs about that part.",
+      "You load a wagon with all of it. Boots in three sizes. Sacks of biscuit. Needles, thread, buttons, bandages, soap. A barrel of salt pork and a barrel of something the label calls cheese. And you follow the army through the silver ring under the Keep, into the Horde's own land, with your two horses blinking at the strange sky.",
+      "The soldiers are glad to see you. Very glad. A squad that has walked three days through the marsh on the left road would give you anything for dry socks, and some of them try to.",
+      "You set up at the crossroads behind the lines, where the three roads come close, with a canvas awning and a lamp. By the end of the first week, everybody in Tobin's army knows your wagon. You know who needs boots and who needs bandages, and who is homesick and just wants to talk.",
+      "Then, one night, after the lamp is out, somebody knocks on the side of your wagon.",
+      "It is a Horde soldier. A young one, thin, in a coat that is falling apart, with no boots at all. Behind him in the dark there are more of them, keeping back, watching.",
+      "\"We heard you sell boots,\" says the soldier, in very careful words. \"We have gold. Our captain does not pay us. Our feet are bleeding.\"",
+      "Tobin's soldiers would not like it. The Horde is the enemy. But the gold is real, and so are the feet."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 31,
+       "text": "Sell to the squads at fair prices",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "trade+1",
+        "works+1"
+       ]
+      },
+      {
+       "to": 31,
+       "text": "Sell to the Horde too, at night",
+       "needs": "",
+       "effects": [
+        "coins+3",
+        "horde+1",
+        "chaos+1",
+        "trade+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 159,
+     "title": "The Quiet Meadow",
+     "epilogue": false,
+     "paragraphs": [
+      "After the Works goes, the meadow is very quiet, and you are one of the ones who stayed.",
+      "You climb the hill one evening, for the first time in years. Under the wooden roof, the Keeping Wheel has stopped. The pegboard is grey with dust. The golden gear in the middle, which the Heart used to turn, is still, and a spider has spun a web from one of its teeth to the next.",
+      "Here and there across the board, the old gears are still on their pegs, where Oda left them. Small brass gears. Gears with crooked teeth. A gear that crackled once, with sparks. Without the Heart to turn them, they are only metal.",
+      "You could live here for the rest of your life. Plenty do. The meadow is quiet, and green, and safe. Tomas still drives his stone cart, though there is nothing left to build. The bell on the bridge still rings in the mornings, out of habit.",
+      "But you pick up one of the old gears, and turn it in your fingers, and think: somewhere, three valleys away, there is a Heart that could turn this again. The Works would know what to do with Oda's gears. The Works would know what to do with somebody who knew how they were made.",
+      "And there is one more thing. Down at the old wall this morning, Tomas says, a Horde company came wandering up the road. A small one, ragged and lost, with no captain and no idea where they were. They are camped by the wall now, and nobody knows what to do with them.",
+      "The bell on the bridge rings once, out of habit, and then is quiet."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 50,
+       "text": "Stay, and grow old with the meadow",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 13,
+       "text": "Take the old pegboard gears to the Works and learn their craft",
+       "needs": "",
+       "effects": [
+        "forge+1",
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 172,
+       "text": "Go down to the old wall, where a lost Horde company has camped",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 160,
+     "title": "The Farm Below the Keep",
+     "epilogue": false,
+     "paragraphs": [
+      "You keep a small farm on the slope below the Keep. A stone house, a goat, a field of beans, and a gate that opens onto the road.",
+      "Every week, the squads march past your gate on their way to the silver ring under the castle. They come up the road in fours: young ones, mostly, in new boots, with spears that still shine. Some of them wave. Some of them are too frightened to wave. A few of them stop and ask for water, and you give it to them, and they drink it as if it were the last water in the world.",
+      "And every week, a little later, the squads come back down the road. Fewer of them. Tireder. Some of them limping, some of them carried. They do not wave on the way back.",
+      "You start leaving bread on the wall by your gate. Just a loaf or two, in a cloth. By the next morning it is always gone.",
+      "Then you start baking more.",
+      "By the end of the first month, the soldiers coming back from the gate know your farm. They stop at your wall, sit down for a moment, eat, breathe, and go on. Some of them cry a little, and you pretend not to see. A tall young woman called Dunya, with a great shield, sits on your wall for an hour one evening and does not say anything at all, and then says thank you, very quietly, and goes.",
+      "You could keep doing this: the farm, the bread, the wall. It is a small thing, but it is a thing.",
+      "Or you could load your cart and follow them through. They need bread on the other side too."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "written",
+     "choices": [
+      {
+       "to": 114,
+       "text": "Keep the farm and feed the squads when they come home",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 158,
+       "text": "Load your cart and follow the army through the gate",
+       "needs": "",
+       "effects": [
+        "trade+1",
+        "coins+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 161,
+     "title": "A Rest Well Earned",
+     "epilogue": false,
+     "paragraphs": [
+      "The war ends, and on the same day, you put down your trade.",
+      "You do not make a speech about it. You just take off your boots, the ones you have worn for more years than you can count, and put them by the door, and do not put them on again. Somewhere else in the valley, people are building mills and markets and schools. Councils are arguing. Rings are humming. The young ones are busy making the world.",
+      "You let them.",
+      "You find a bench in the sun, outside a small house on the slope below the Keep, and you sit on it. The first week, it feels strange, like a tooth that has come out. The second week, less strange. By the end of the summer, the bench has a dent in it the exact shape of you.",
+      "People come and sit with you. Old soldiers, mostly, at first. Then their children. Then children who have never heard of the war at all, who just like the old person on the bench who knows a lot of stories and has a tin of biscuits. You tell them about the meadow, and the wall, and the Heart, and they do not believe half of it.",
+      "It is a rest. You have earned it. Every day of it.",
+      "One warm afternoon you fall asleep on the bench in the sun and do not wake. Afterwards, somebody puts a small brass plate on the back of it. It says your name and nothing else. Children still sit there.",
+      "There were other lives you could have had, with more in them. You can go back to the last knot, and choose again."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "written",
+     "choices": []
+    },
+    {
+     "n": 162,
+     "title": "Clapped in Irons",
+     "epilogue": false,
+     "paragraphs": [
+      "You keep the pay.",
+      "Not all of it. Just enough. You tell Clatter the chest is empty, that the wagons are late, that she will have to wait, and you look very sorry about it. Clatter looks at you for a long moment. Then she laughs, and slaps you on the back, and says she will wait.",
+      "She does not wait.",
+      "Clatter has been a captain for forty years. She knows what an empty chest looks like, and she knows what a chest looks like when somebody has been at it. That night she sends one of her riders to Pim, very quietly, and Pim opens the ledger and counts.",
+      "They come for you at dawn. Not soldiers. Just Clatter, and Pim, and Mara, who is very old and has walked down all the stairs to the pay room on her own, slowly, to see for herself.",
+      "Mara does not say anything. She just looks at you over her spectacles. It is much worse than shouting.",
+      "You spend the rest of the war in the cellar of the Keep, beside the barrels of salt pork, with a lock on the door and a window the size of a book. Every day Clatter's riders gallop past the window on their way to the gate, and every day you hear them laughing.",
+      "After the war, they let you out. But everyone in the valley knows, and everyone in the valley remembers. You spend the rest of your life explaining.",
+      "You can go back to the last knot, and choose again."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:early",
+     "status": "written",
+     "choices": []
+    },
+    {
+     "n": 163,
+     "title": "Linnet's Bakery",
+     "epilogue": false,
+     "paragraphs": [
+      "Linnet's bakery opens on a cold morning, with your silver in its till and flour on everything. She is a terrible cook and a brilliant shopkeeper. She wants a partner, and the friendly Horde companies at the edge of the meadow want bread by the cartload."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 11,
+       "text": "Learn to bake and keep the shop with Linnet",
+       "needs": "",
+       "effects": [
+        "trade+1",
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 11,
+       "text": "Bake for the Horde companies and learn their ways",
+       "needs": "",
+       "effects": [
+        "horde+1",
+        "coins+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 164,
+     "title": "The Dice Game",
+     "epilogue": false,
+     "paragraphs": [
+      "You win the first throw, and the second. Then you lose, and win again. By midnight the guards are not laughing any more, and the sergeant's whole purse is sitting on the edge of the brazier, waiting."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 11,
+       "text": "Walk away with what you have",
+       "needs": "",
+       "effects": [
+        "coins+1",
+        "law+1"
+       ]
+      },
+      {
+       "to": 165,
+       "text": "Bet everything on one more throw",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 165,
+     "title": "One More Throw",
+     "epilogue": false,
+     "paragraphs": [
+      "You lose. All of it, and then a little more that you did not have. The guards are very friendly about it. They say you can work it off: a month of night watches on the east tower, in the cold."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 11,
+       "text": "Work off the debt on the night watch",
+       "needs": "",
+       "effects": [
+        "spear+1",
+        "defence+1",
+        "coins-2",
+        "trap"
+       ]
+      },
+      {
+       "to": 11,
+       "text": "Slip away from the debt before dawn",
+       "needs": "",
+       "effects": [
+        "stealth+1",
+        "chaos+1",
+        "coins-2",
+        "trap"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 166,
+     "title": "Grub Again",
+     "epilogue": false,
+     "paragraphs": [
+      "In the third village you find Grub. He is grown up, with a beard and a wife and two small children, and he is the headman's son, and he is still very bad at scouting. He hugs you so hard your ribs creak."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 111,
+       "text": "Help Grub's village through the winter",
+       "needs": "",
+       "effects": [
+        "horde+1",
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 111,
+       "text": "Teach Grub's children the meadow's songs",
+       "needs": "",
+       "effects": [
+        "speech+1",
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 167,
+     "title": "The First Winter",
+     "epilogue": false,
+     "paragraphs": [
+      "The first winter at the Keep is the worst you can remember. The gate is half built, the food is short, the guard is frozen, and every week the Horde comes out of the mist at the ford, from nowhere."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 22,
+       "text": "Share your rations with the young guards",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "health-1",
+        "works+1"
+       ]
+      },
+      {
+       "to": 22,
+       "text": "Send the young ones home and hold it with the old hands",
+       "needs": "",
+       "effects": [
+        "defence+1",
+        "law+1"
+       ]
+      },
+      {
+       "to": 168,
+       "text": "Lead a sortie into the mist",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 168,
+     "title": "The Mist Sortie",
+     "epilogue": false,
+     "paragraphs": [
+      "You lead six spears into the mist after them. In a field by the river, you see it: the Horde soldiers are not marching out of the mist. They are stepping out of nothing, one at a time, as if through a door nobody can see."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 22,
+       "text": "Mark the place and bring back word",
+       "needs": "",
+       "effects": [
+        "intelligence+1",
+        "works+1",
+        "item:mistmap"
+       ]
+      },
+      {
+       "to": 169,
+       "text": "Step where they stepped",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 169,
+     "title": "The Wrong Side of the Mist",
+     "epilogue": false,
+     "paragraphs": [
+      "You step where they stepped. The air goes cold and tight, like going under water, and you come out somewhere else: a grey plain, full of red coats, where the Horde comes from. The door does not open the other way. You can go back to the last knot, and choose again."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:trap",
+     "status": "stub",
+     "choices": []
+    },
+    {
+     "n": 170,
+     "title": "The Brass Hills Contract",
+     "epilogue": false,
+     "paragraphs": [
+      "Hask's contract has small writing at the bottom, and you did not read it. It says the Brass Hills smiths own every gear you make for the next five years, including the ones you have not thought of yet."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 93,
+       "text": "Work off the contract, gear by gear",
+       "needs": "",
+       "effects": [
+        "forge+1",
+        "coins-1",
+        "trap"
+       ]
+      },
+      {
+       "to": 93,
+       "text": "Break the contract and pay the fine",
+       "needs": "",
+       "effects": [
+        "coins-3",
+        "chaos+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 171,
+     "title": "The Witch's Gift",
+     "epilogue": false,
+     "paragraphs": [
+      "You talk with the Marsh Witch until the sky goes grey. She tells you who made the first lanterns, a long time ago, and why. At dawn she gives you one: small, dented, brass, with a light inside that has no oil and never goes out."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 98,
+       "text": "Keep it secret",
+       "needs": "",
+       "effects": [
+        "runes+1",
+        "item:lantern"
+       ]
+      },
+      {
+       "to": 98,
+       "text": "Show it to Juno and ask what it is",
+       "needs": "",
+       "effects": [
+        "charisma+1",
+        "works+1",
+        "item:lantern"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 172,
+     "title": "The Lost Company",
+     "epilogue": false,
+     "paragraphs": [
+      "The Horde company by the old wall is twelve soldiers, ragged and thin, with no captain and one spear between three. They are more frightened of the meadow than the meadow is of them. Tomas is watching them over the wall with a pitchfork."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 22,
+       "text": "Talk them into settling as farmers in the empty houses",
+       "needs": "",
+       "effects": [
+        "horde+1",
+        "speech+1",
+        "good+1"
+       ]
+      },
+      {
+       "to": 22,
+       "text": "Hold the old wall against them with Tomas",
+       "needs": "",
+       "effects": [
+        "spear+1",
+        "defence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 173,
+     "title": "The Second Batch",
+     "epilogue": false,
+     "paragraphs": [
+      "A second batch of trainees comes through a ring before the first is ready, green as grass and twice as loud. The two batches take one look at each other and start arguing about everything: who sleeps where, who eats first, whose village is better."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 121,
+       "text": "Mix the batches together",
+       "needs": "",
+       "effects": [
+        "speech+1",
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 121,
+       "text": "Keep them apart, each with its own captain",
+       "needs": "",
+       "effects": [
+        "law+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 174,
+     "title": "The Plumed Captain",
+     "epilogue": false,
+     "paragraphs": [
+      "The Horde captain the monks carried in is old, and very ill, and he still has the great red plume on his helmet. You know him. He stood alone on the slope below the meadow wall, on your very first morning, shouting orders."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 31,
+       "text": "Heal him and let him go home",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "horde+1"
+       ]
+      },
+      {
+       "to": 31,
+       "text": "Hand him to Tobin as a prisoner",
+       "needs": "",
+       "effects": [
+        "law+1",
+        "works+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 175,
+     "title": "Teodor's Price",
+     "epilogue": false,
+     "paragraphs": [
+      "You promised the Horde captains anything to end the war fast, and now Gate Captain Teodor holds out a list of everything you promised, very politely, and asks when it will arrive."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 31,
+       "text": "Keep your word, whatever it costs",
+       "needs": "",
+       "effects": [
+        "law+1",
+        "coins-2",
+        "trap"
+       ]
+      },
+      {
+       "to": 31,
+       "text": "Break it and run back through the gate",
+       "needs": "",
+       "effects": [
+        "chaos+1",
+        "horde-1",
+        "trap"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 176,
+     "title": "The Tank That Stuck",
+     "epilogue": false,
+     "paragraphs": [
+      "On the Reed Road your tank goes into the marsh up to its belly and stops. The Horde archers on the bank think this is very funny, and start shooting at the crew."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 31,
+       "text": "Dig it out under the arrows",
+       "needs": "",
+       "effects": [
+        "forge+1",
+        "defence+1",
+        "health-1"
+       ]
+      },
+      {
+       "to": 31,
+       "text": "Leave it and get the crew out",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 177,
+     "title": "The Spy's Face",
+     "epilogue": false,
+     "paragraphs": [
+      "You have bargained with both sides once too often. Now both of them know your face. A Horde soldier stares at you a little too long in the market; a Works scout follows you to your tent."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 31,
+       "text": "Vanish into the Horde camps and start again, alone",
+       "needs": "",
+       "effects": [
+        "stealth+1",
+        "horde+1"
+       ]
+      },
+      {
+       "to": 178,
+       "text": "Sell one more secret, the biggest yet",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 178,
+     "title": "Caught Between",
+     "epilogue": false,
+     "paragraphs": [
+      "You sell one more secret. On the same night, both sides come for you: the Horde from the east, the Works from the west, and you are in the middle. You can go back to the last knot, and choose again."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:early",
+     "status": "stub",
+     "choices": []
+    },
+    {
+     "n": 179,
+     "title": "The Arrow You Didn't Hear",
+     "epilogue": false,
+     "paragraphs": [
+      "You crawl out alone to the wounded lying between the lines, because nobody else will. You reach the first one. You do not hear the arrow. You can go back to the last knot, and choose again."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:early",
+     "status": "stub",
+     "choices": []
+    },
+    {
+     "n": 181,
+     "title": "The Hill Thieves",
+     "epilogue": false,
+     "paragraphs": [
+      "Cattle thieves come down in the night and drive half the town's cows up into the hills. The watch goes after them at dawn, and you lead it, older and slower than you were, but still the one who knows the hill paths."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 38,
+       "text": "Bring them back for trial",
+       "needs": "",
+       "effects": [
+        "law+1",
+        "spear+1"
+       ]
+      },
+      {
+       "to": 182,
+       "text": "Follow them over the last ridge alone",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 182,
+     "title": "The Last Ridge",
+     "epilogue": false,
+     "paragraphs": [
+      "You follow them over the last ridge alone, the way you would have done when you were young. They are waiting on the other side. You are not young. You can go back to the last knot, and choose again."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:early",
+     "status": "stub",
+     "choices": []
+    },
+    {
+     "n": 183,
+     "title": "The Fever Villages",
+     "epilogue": false,
+     "paragraphs": [
+      "Fever comes to the Horde villages across the river, the bad kind, the kind you have not seen since the long road. Your students are frightened. So you go yourself."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 38,
+       "text": "Boil the water and burn the bedding, as you always have",
+       "needs": "",
+       "effects": [
+        "healing+1",
+        "good+1"
+       ]
+      },
+      {
+       "to": 184,
+       "text": "Stay in the sick houses day and night",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 184,
+     "title": "The Fever Year",
+     "epilogue": false,
+     "paragraphs": [
+      "You stay in the sick houses day and night, until the fever breaks in the village and starts in you. You are old; it does not let go. Every healer in the valley comes to the burying. You can go back to the last knot, and choose again."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:early",
+     "status": "stub",
+     "choices": []
+    },
+    {
+     "n": 185,
+     "title": "The Baron's Gift",
+     "epilogue": false,
+     "paragraphs": [
+      "The Baron's purse is on your kitchen table, heavy and polite. The vote is tomorrow. Nobody would ever know, unless you told them."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 38,
+       "text": "Give it back in front of the whole council",
+       "needs": "",
+       "effects": [
+        "law+1",
+        "good+1",
+        "works+1"
+       ]
+      },
+      {
+       "to": 150,
+       "text": "Keep it, and vote however he likes, for ever",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 187,
+     "title": "The Council's Debt",
+     "epilogue": false,
+     "paragraphs": [
+      "You lend the council the money, at a good rate. Now the council owes your house a great deal, and everybody in the valley knows it, and some of them have stopped saying good morning."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 154,
+       "text": "Forgive the debt and go back to honest trading",
+       "needs": "",
+       "effects": [
+        "good+2",
+        "coins-3",
+        "works+1"
+       ]
+      },
+      {
+       "to": 38,
+       "text": "Call in the debt, every coin, on the day it is due",
+       "needs": "",
+       "effects": [
+        "coins+4",
+        "evil+1",
+        "trap"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 189,
+     "title": "The Rival Court",
+     "epilogue": false,
+     "paragraphs": [
+      "You crown yourself lord of the Reed Sea. A month later, across the water, lights go up in another tower: another reader of grave runes, with her own rusted army, who sends you a crown of her own and a polite letter."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 38,
+       "text": "Lead your army through the dark reeds and destroy hers",
+       "needs": "",
+       "effects": [
+        "grave+1",
+        "evil+1"
+       ]
+      },
+      {
+       "to": 38,
+       "text": "Share the marsh with her, a court on each shore",
+       "needs": "",
+       "effects": [
+        "evil+1",
+        "horde+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 191,
+     "title": "The Raw Recruit",
+     "epilogue": false,
+     "paragraphs": [
+      "You walk three valleys to the Works with your bag on your back. Captain Greaves looks you up and down, and sighs, and puts a spear in your hands. You are the oldest raw recruit she has ever had, by ten years, and she works you twice as hard because of it."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 15,
+       "text": "Ask for a place on the Heart's wagon",
+       "needs": "",
+       "effects": [
+        "defence+1",
+        "spear+1"
+       ]
+      },
+      {
+       "to": 16,
+       "text": "Ask to guard the stores wagon instead",
+       "needs": "",
+       "effects": [
+        "ledger+1",
+        "law+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 192,
+     "title": "The Book of the Heart",
+     "epilogue": false,
+     "paragraphs": [
+      "After a year of nights, the book is finished: every rune of the Heart's tick, written out, with what it means and how it is said. There is only one copy, and it is in your hands."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 98,
+       "text": "Give a copy to the Works",
+       "needs": "",
+       "effects": [
+        "works+1",
+        "good+1"
+       ]
+      },
+      {
+       "to": 98,
+       "text": "Keep the only copy",
+       "needs": "",
+       "effects": [
+        "runes+1",
+        "item:heartbook"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 193,
+     "title": "The Quartermaster",
+     "epilogue": false,
+     "paragraphs": [
+      "The leak leads to the army's quartermaster, a cheerful man everyone likes, who has been with the Works since the long road. He has been selling a few boots and barrels on the side for years, to pay for his mother's house."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 118,
+       "text": "Tell Pim the truth and turn him in",
+       "needs": "",
+       "effects": [
+        "law+1",
+        "works+1"
+       ]
+      },
+      {
+       "to": 118,
+       "text": "Make him pay it back quietly and keep him on",
+       "needs": "",
+       "effects": [
+        "charisma+1",
+        "coins+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 194,
+     "title": "The Old Squad",
+     "epilogue": false,
+     "paragraphs": [
+      "Once a year Tobin's old squad meets at Dunya's castle: Hal in his comfortable chair, Osric with a new joke, Ada with her bent notebook. This year they ask you to come too, and the young watch crowd in at the door to hear the story."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 38,
+       "text": "Tell the young watch the true story, as it was",
+       "needs": "",
+       "effects": [
+        "speech+1",
+        "works+1"
+       ]
+      },
+      {
+       "to": 38,
+       "text": "Tell it bigger and better than it was",
+       "needs": "",
+       "effects": [
+        "charisma+1",
+        "chaos+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 195,
+     "title": "The Foundry Fire",
+     "epilogue": false,
+     "paragraphs": [
+      "A spark catches the timber roof of the foundry on the night the first tank is in the moulds. The fire runs along the beams, and there are workers asleep in the loft, and the moulds are a year's work."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 131,
+       "text": "Save the moulds",
+       "needs": "",
+       "effects": [
+        "forge+1",
+        "health-1",
+        "trap"
+       ]
+      },
+      {
+       "to": 131,
+       "text": "Save the workers first",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 196,
+     "title": "The Herb Thief",
+     "epilogue": false,
+     "paragraphs": [
+      "Every night, some of your herbs go missing from the road healer's bag. On the fourth night you catch the thief: a Horde girl of about nine, from the wagons behind, with a fistful of feverfew for her mother."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "stub",
+     "choices": [
+      {
+       "to": 102,
+       "text": "Teach her to gather her own",
+       "needs": "",
+       "effects": [
+        "healing+1",
+        "horde+1",
+        "good+1"
+       ]
+      },
+      {
+       "to": 102,
+       "text": "Report her to the wagon guard",
+       "needs": "",
+       "effects": [
+        "law+1",
+        "works+1"
+       ]
+      }
+     ]
     }
    ],
    "cyoa": {
@@ -4179,7 +8577,30 @@ window.FGW_LORE = {
      47,
      48,
      49,
-     50
+     63,
+     65,
+     66,
+     67,
+     71,
+     78,
+     90,
+     94,
+     99,
+     108,
+     112,
+     123,
+     124,
+     127,
+     129,
+     130,
+     139,
+     150,
+     162,
+     169,
+     178,
+     179,
+     182,
+     184
     ]
    }
   }

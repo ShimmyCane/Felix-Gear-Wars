@@ -20,5 +20,5 @@ Arn is asking again whether the wall held. Somebody should stay with him.
 
 ## Choices
 
-- [11] Sit with a dying soldier all night {healing+1, good+1}
-- [11] Take the grave-digger's coins and help him dig {coins+2, grave+1, evil+1}
+- [56] Sit with a dying soldier all night {healing+1, good+1}
+- [57] Take the grave-digger's coins and help him dig {coins+2, grave+1, evil+1}

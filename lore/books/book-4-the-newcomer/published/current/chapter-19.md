@@ -12,9 +12,12 @@ From the top of the tower, on a dark night, you can see them: little lights, far
 
 But the older rune-readers say the most important thing is right under your feet: the Heart's ticking. They say that if you listen long enough with the right runes, you can hear what it is saying. You would need to be very good at the runes already.
 
+Juno is pulling on her boots to go out to them tonight, and she looks at you as if there might be room for one more.
+
 The lanterns are bobbing out on the marsh. They are not far.
 
 ## Choices
 
-- [22] Study the Heart's ticking (needs runes 2) {runes+1, intelligence+1}
+- [96] Study the Heart's ticking (needs runes 2) {runes+1, intelligence+1}
+- [97] Follow Juno out to the Marsh Witch's lanterns {runes+1, charisma+1}
 - [48] Steal a lantern from the marsh to study it

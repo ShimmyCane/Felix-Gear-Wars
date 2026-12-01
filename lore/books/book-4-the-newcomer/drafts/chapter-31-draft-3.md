@@ -10,7 +10,7 @@ The valley is changing. Soldiers are putting down their spears and picking up sp
 
 There is still work for people like you, if you want it.
 
-Dunya Sable is keeping the Stone Gate on the far side, and making it a castle; she needs old soldiers on the wall. Up in the Brass Hills, a new brass works is selling shares. Out past the Stone Gate is the Reed Sea, a great flat marsh, wide and empty, where nobody lives and nobody rules, and where an army that does not eat could hold the land for ever. The valley needs a hospital, and a school, more than anything. And Lisk, who went looking for where the rings came from, came back with talk of eleven old rings and one that ticks, and then went out to it again; somebody who knows runes might follow him. The town is choosing a council, too, and anyone with enough friends can stand.
+Dunya Sable is keeping the Stone Gate on the far side, and making it a castle; she needs old soldiers on the wall. Up in the Brass Hills, a new brass works is selling shares. Out past the Stone Gate is the Reed Sea, a great flat marsh, wide and empty, where nobody lives and nobody rules, and where an army that does not eat could hold the land for ever. The valley needs a hospital, and a school, more than anything. And Lisk, who went looking for where the rings came from, came back with talk of eleven old rings and one that ticks, and then went out to it again; somebody who knows runes might follow him. The town is choosing a council, too, and anyone with enough friends can stand. And the new market needs trading houses, for anyone who knows the roads, or the secrets.
 
 Or you could do none of it. You could sit in the sun, and rest, and let the young ones build.
 
@@ -22,4 +22,5 @@ Or you could do none of it. You could sit in the sun, and rest, and let the youn
 - [35] Open a hospital and a school (needs healing 2 or speech 2)
 - [36] Follow the far tick to Lisk's ring (needs runes 3)
 - [37] Stand for the town council (needs charisma 2 or horde 2 or works 2)
-- [50] Lay down your work and rest
+- [133] Open a trading house in the new market (needs trade 2 or stealth 2)
+- [161] Lay down your work and rest

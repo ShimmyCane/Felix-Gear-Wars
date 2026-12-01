@@ -4,75 +4,80 @@ Made by tools/cyoa. Do not edit by hand.
 
 ## Summary
 
-- pages 160 (written 50, stubs 110); choice pages 115; endings 45
-- choices 279; per page: 2 on 78%, 3 on 17%, 4 or more on 5% (target 70, 20, 10)
-- endings by kind: life 16, early 12, trap 10, small 7 (target life 16, early 12, trap 6, small 6)
-- roads a reader can walk: 865019; longest 21 choice pages; full roads within 18 to 25 pages: 70%
-- reader sheets explored: 1306107
+- pages 185 (written 106, stubs 79); choice pages 135; endings 50
+- choices 326; per page: 2 on 77%, 3 on 18%, 4 or more on 5% (target 70, 20, 10)
+- endings by kind: life 16, early 16, trap 11, small 7 (target life 16, early 12, trap 6, small 6)
+- roads a reader can walk: 2844339; longest 26 choice pages; full roads within 18 to 25 pages: 91%
+- reader sheets explored: 912901 (only the parts of a sheet that a later choice reads)
 
 ## Endings
 
 | Page | Ending | Kind | Status | Roads | Shortest | Longest | Predicted readers |
 |---|---|---|---|---|---|---|---|
-| 49 | Exiled | early | written | 48 | 3 | 11 | 5.4% |
-| 71 | Drowned at the Ford | early | stub | 45 | 7 | 9 | 5.3% |
-| 63 | Taken by the Horde | early | stub | 2 | 4 | 5 | 4.6% |
-| 47 | Fallen | early | written | 971 | 3 | 15 | 4.5% |
-| 162 | Clapped in Irons | early | stub | 613 | 10 | 14 | 2.9% |
-| 130 | Sold Out | early | stub | 1102 | 11 | 16 | 1.2% |
-| 48 | Lost | early | written | 4 | 7 | 10 | 1.1% |
-| 90 | Hunted | early | stub | 15 | 9 | 10 | 1.0% |
-| 78 | Lost in the Pines | early | stub | 45 | 9 | 11 | 0.8% |
-| 123 | Lost in the Ring | early | stub | 74 | 11 | 15 | 0.3% |
-| 124 | Struck by the Ash | early | stub | 74 | 12 | 16 | 0.1% |
+| 71 | Drowned at the Ford | early | written | 52 | 7 | 10 | 6.8% |
+| 49 | Exiled | early | written | 55 | 3 | 12 | 5.2% |
+| 63 | Taken by the Horde | early | written | 2 | 4 | 5 | 4.6% |
+| 47 | Fallen | early | written | 2059 | 3 | 18 | 4.6% |
+| 162 | Clapped in Irons | early | written | 735 | 10 | 16 | 2.7% |
+| 130 | Sold Out | early | stub | 1939 | 11 | 19 | 1.2% |
+| 48 | Lost | early | written | 4 | 7 | 10 | 1.0% |
+| 90 | Hunted | early | stub | 17 | 9 | 11 | 1.0% |
+| 78 | Lost in the Pines | early | stub | 52 | 9 | 12 | 1.0% |
+| 184 | The Fever Year | early | stub | 24076 | 15 | 23 | 0.5% |
+| 178 | Caught Between | early | stub | 1939 | 12 | 20 | 0.4% |
+| 123 | Lost in the Ring | early | stub | 116 | 11 | 17 | 0.3% |
+| 182 | The Last Ridge | early | stub | 32741 | 15 | 24 | 0.2% |
+| 179 | The Arrow You Didn't Hear | early | stub | 512 | 11 | 17 | 0.2% |
+| 124 | Struck by the Ash | early | stub | 116 | 12 | 18 | 0.1% |
 | 108 | Buried by Your Own | early | stub | 1 | 10 | 10 | 0.1% |
-| 154 | The Honest Smuggler | life | stub | 28514 | 13 | 21 | 4.7% |
-| 40 | Master of the Brass Works | life | written | 93203 | 15 | 21 | 3.5% |
-| 43 | The Valley's Healer | life | written | 100106 | 15 | 21 | 2.0% |
-| 45 | Voice of the Valley | life | written | 148231 | 14 | 21 | 1.8% |
-| 153 | Auditor of the Valley | life | stub | 11586 | 14 | 20 | 0.9% |
-| 46 | The Bridge Between | life | written | 66045 | 14 | 21 | 0.8% |
-| 155 | The Shadow Broker | life | stub | 8284 | 13 | 20 | 0.6% |
-| 39 | Keeper of the Wall | life | written | 104531 | 15 | 21 | 0.5% |
-| 141 | The Toolmaker | life | stub | 5210 | 14 | 20 | 0.4% |
-| 146 | The Herbal Alchemist | life | stub | 2306 | 14 | 19 | 0.3% |
-| 42 | The Lantern Penitent | life | written | 3334 | 15 | 20 | 0.3% |
-| 136 | Captain of the Watch | life | stub | 9641 | 14 | 20 | 0.2% |
-| 156 | Ambassador to the Horde | life | stub | 14066 | 15 | 20 | 0.2% |
-| 44 | Through the Far Ring | life | written | 4926 | 15 | 21 | 0.1% |
-| 148 | Keeper of the Rings | life | stub | 642 | 15 | 20 | 0.1% |
-| 41 | Dark Lord of the Reed Sea | life | written | 92 | 16 | 19 | 0.0% |
-| 50 | A Quiet Life | small | written | 183530 | 7 | 21 | 10.2% |
-| 161 | A Rest Well Earned | small | stub | 23308 | 11 | 18 | 6.7% |
-| 114 | Bread for the Squads | small | stub | 1840 | 10 | 15 | 6.0% |
-| 101 | Keeper of the Old Hall | small | stub | 10 | 7 | 9 | 5.2% |
-| 84 | Reeve of Bramley Cross | small | stub | 47 | 9 | 11 | 4.5% |
-| 77 | The Guard's Farm | small | stub | 360 | 10 | 13 | 2.7% |
-| 157 | The Old Tower | small | stub | 12 | 9 | 12 | 0.5% |
-| 66 | Caught in the Grave Field | trap | stub | 1 | 4 | 4 | 5.1% |
-| 65 | The Bottom of the Hill | trap | stub | 1 | 5 | 5 | 3.4% |
-| 67 | The Miller Finds Out | trap | stub | 1 | 4 | 4 | 3.1% |
-| 150 | The Last Councillor | trap | stub | 41252 | 13 | 20 | 2.5% |
-| 129 | Teodor's Bargain | trap | stub | 834 | 10 | 15 | 1.9% |
-| 139 | The Pouring Accident | trap | stub | 10071 | 14 | 20 | 1.9% |
-| 94 | The Bow That Broke | trap | stub | 29 | 8 | 11 | 1.7% |
-| 112 | The Baron's Dungeon | trap | stub | 4 | 7 | 8 | 0.6% |
+| 154 | The Honest Smuggler | life | written | 108660 | 13 | 25 | 4.2% |
+| 40 | Master of the Brass Works | life | written | 276110 | 14 | 25 | 3.3% |
+| 43 | The Valley's Healer | life | written | 340350 | 14 | 25 | 2.0% |
+| 45 | Voice of the Valley | life | written | 515233 | 14 | 26 | 1.8% |
+| 46 | The Bridge Between | life | written | 173949 | 14 | 26 | 0.8% |
+| 153 | Auditor of the Valley | life | written | 17734 | 14 | 23 | 0.6% |
+| 155 | The Shadow Broker | life | written | 17379 | 13 | 23 | 0.5% |
+| 39 | Keeper of the Wall | life | written | 366550 | 14 | 26 | 0.5% |
+| 141 | The Toolmaker | life | written | 11682 | 14 | 23 | 0.3% |
+| 42 | The Lantern Penitent | life | written | 10857 | 14 | 24 | 0.3% |
+| 146 | The Herbal Alchemist | life | written | 4810 | 14 | 21 | 0.2% |
+| 156 | Ambassador to the Horde | life | stub | 35361 | 14 | 24 | 0.2% |
+| 136 | Captain of the Watch | life | written | 23713 | 14 | 23 | 0.1% |
+| 44 | Through the Far Ring | life | written | 15088 | 15 | 25 | 0.1% |
+| 148 | Keeper of the Rings | life | stub | 1346 | 15 | 22 | 0.1% |
+| 41 | Dark Lord of the Reed Sea | life | written | 158 | 16 | 22 | 0.0% |
+| 50 | A Quiet Life | small | written | 599134 | 7 | 26 | 8.4% |
+| 161 | A Rest Well Earned | small | written | 49844 | 11 | 21 | 6.7% |
+| 114 | Bread for the Squads | small | written | 3166 | 10 | 18 | 6.3% |
+| 101 | Keeper of the Old Hall | small | written | 10 | 7 | 9 | 5.1% |
+| 84 | Reeve of Bramley Cross | small | written | 54 | 9 | 12 | 4.0% |
+| 77 | The Guard's Farm | small | written | 416 | 10 | 14 | 3.5% |
+| 157 | The Old Tower | small | stub | 20 | 9 | 13 | 0.5% |
+| 66 | Caught in the Grave Field | trap | written | 1 | 4 | 4 | 5.1% |
+| 65 | The Bottom of the Hill | trap | written | 1 | 5 | 5 | 3.4% |
+| 67 | The Miller Finds Out | trap | written | 1 | 4 | 4 | 3.1% |
+| 150 | The Last Councillor | trap | stub | 186856 | 13 | 24 | 2.7% |
+| 129 | Teodor's Bargain | trap | stub | 1465 | 10 | 18 | 2.0% |
+| 139 | The Pouring Accident | trap | stub | 19514 | 14 | 23 | 1.7% |
+| 94 | The Bow That Broke | trap | stub | 32 | 8 | 12 | 1.5% |
+| 112 | The Baron's Dungeon | trap | stub | 5 | 7 | 8 | 0.6% |
 | 99 | The Heart Skips | trap | stub | 4 | 8 | 11 | 0.3% |
+| 169 | The Wrong Side of the Mist | trap | stub | 416 | 12 | 16 | 0.1% |
 | 127 | The Crown That Rusted | trap | stub | 4 | 12 | 14 | 0.0% |
 
 ## Eras (the letters in road codes)
 
 | Era | Name | Pages |
 |---|---|---|
-| A | Youth in the meadow | 1 2 3 4 5 6 7 8 9 10 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 |
+| A | Youth in the meadow | 1 2 3 4 5 6 7 8 9 10 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 163 164 165 |
 | B | The Heart leaves (years pass) | 11 |
-| C | The Works years | 12 13 14 17 18 19 20 21 48 68 85 91 92 94 96 97 99 101 104 105 106 107 108 109 110 112 159 |
-| D | The long road | 15 16 49 69 70 71 72 73 75 78 79 80 81 83 84 86 87 88 89 90 100 102 |
-| E | The new Keep | 76 77 82 93 95 98 103 111 157 |
+| C | The Works years | 12 13 14 17 18 19 20 21 48 68 85 91 92 94 96 97 99 101 104 105 106 107 108 109 110 112 159 166 170 171 172 191 192 |
+| D | The long road | 15 16 49 69 70 71 72 73 75 78 79 80 81 83 84 86 87 88 89 90 100 102 196 |
+| E | The new Keep | 76 77 82 93 95 98 103 111 157 167 168 169 |
 | F | The gate opens | 22 |
-| G | The Gate War | 23 24 25 26 27 28 29 30 47 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 158 160 162 |
+| G | The Gate War | 23 24 25 26 27 28 29 30 47 113 114 115 116 117 118 119 120 121 122 123 124 125 127 128 129 130 131 132 158 160 162 173 174 175 176 177 178 179 193 195 |
 | H | The truce | 31 161 |
-| I | The settled valley | 32 33 34 35 36 37 133 134 135 136 137 138 139 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 |
+| I | The settled valley | 32 33 34 35 36 37 133 134 136 137 138 139 141 144 146 147 148 149 150 151 152 153 154 155 181 182 183 184 185 187 189 194 |
 | J | The second voice | 38 39 40 41 42 43 44 45 46 50 156 |
 
 ## A typical road to each ending
@@ -81,50 +86,55 @@ From 5,000 simulated readers. Read one with `cyoa.py road PLAN CODE`, or paste i
 
 | Ending | Typical road | Readers |
 |---|---|---|
-| 50 A Quiet Life | `A02010202B04C0501` | 507 |
-| 161 A Rest Well Earned | `A03020102B02C04D020101E01F10G02H08` | 335 |
-| 114 Bread for the Squads | `A03020202B02C04D020101E02F11G01` | 291 |
-| 49 Exiled | `A030103` | 302 |
-| 71 Drowned at the Ford | `A02010202B04C0401D03` | 278 |
-| 101 Keeper of the Old Hall | `A02020201B02C0302` | 259 |
-| 66 Caught in the Grave Field | `A02020202` | 246 |
-| 154 The Honest Smuggler | `A03020202B04C010301D02EF10G01H07I0102` | 252 |
-| 63 Taken by the Horde | `A01020203` | 239 |
-| 84 Reeve of Bramley Cross | `A01020102B01C02D010102` | 234 |
-| 47 Fallen | `A010103` | 229 |
-| 40 Master of the Brass Works | `A03010202B04C0502010101DE0202F02G010101H02I0101J02` | 165 |
-| 65 The Bottom of the Hill | `A0201020102` | 172 |
-| 67 The Miller Finds Out | `A03020201` | 135 |
-| 162 Clapped in Irons | `A03010202B02C04D010101E02F02G03` | 138 |
-| 77 The Guard's Farm | `A02020102B04C0401D020102E03` | 110 |
-| 150 The Last Councillor | `A03020202B02C04D0102E01F10G01H06I0203` | 128 |
-| 43 The Valley's Healer | `A02020102B04C0502010102DE0101F04G0101H06I0101J05` | 107 |
-| 129 Teodor's Bargain | `A01020202B01C02D0102E02F07G03` | 98 |
-| 139 The Pouring Accident | `A03020102B04C0402D0202E02F10G01H02I0103` | 95 |
-| 45 Voice of the Valley | `A01020102B04C03D020202E01F01G010202H01I0202J07` | 85 |
-| 94 The Bow That Broke | `A02010202B02C010202` | 82 |
-| 130 Sold Out | `A01020202B03C0101DE01F07G0103` | 51 |
-| 48 Lost | `A02010202B02C0203` | 56 |
-| 90 Hunted | `A01020102B04C0102D0101` | 54 |
-| 153 Auditor of the Valley | `A03020102B02C04D0202E02F02G010102H07I0101` | 36 |
-| 46 The Bridge Between | `A02020101B04C0402D0202E02F10G02H04I0202J08` | 53 |
-| 78 Lost in the Pines | `A02020102B04C0401D010202` | 34 |
-| 112 The Baron's Dungeon | `A01020202B03C0202` | 38 |
-| 155 The Shadow Broker | `A02010102B04C0102D0201EF08G0202H07I0201` | 23 |
-| 157 The Old Tower | `A02010202B02C020101DE03` | 18 |
-| 39 Keeper of the Wall | `A0101010301B01C02D010101E02F04G0102H04I0202J01` | 27 |
-| 141 The Toolmaker | `A02010102B02C010101DE0202F08G0202H02I0102` | 21 |
-| 146 The Herbal Alchemist | `A02020102B02C0301D0101E01F03G0201H04I0102` | 13 |
-| 123 Lost in the Ring | `A02010202B02C020202DE01F05G02` | 17 |
-| 42 The Lantern Penitent | `A02020201B04C0402D020101E01F10G01H02I0202J04` | 16 |
-| 99 The Heart Skips | `A02010202B02C020102` | 15 |
-| 136 Captain of the Watch | `A01010201B02C0301D0201E01F01G010202H01I0102` | 10 |
-| 156 Ambassador to the Horde | `A01020202B03C0101DE02F07G0101H04I0101J09` | 9 |
-| 124 Struck by the Ash | `A0201020101B04C0402D0202E01F05G0102` | 6 |
-| 44 Through the Far Ring | `A0201020101B04C0402D0102E01F11G0201H05I01J06` | 7 |
-| 148 Keeper of the Rings | `A02010202B02C020202DE01F11G0202H05I0201` | 3 |
-| 108 Buried by Your Own | `A02020201B04C0201010102` | 3 |
-| 127 The Crown That Rusted | `A02020201B04C02010102DEF06G0102` | 3 |
+| 50 A Quiet Life | `A02010202B04C0501` | 399 |
+| 71 Drowned at the Ford | `A02010202B04C0401D03` | 318 |
+| 161 A Rest Well Earned | `A02010202B04C050302DEF11G0201H08` | 354 |
+| 114 Bread for the Squads | `A02020201B04C02010201DEF11G01` | 331 |
+| 49 Exiled | `A030103` | 248 |
+| 101 Keeper of the Old Hall | `A02020201B02C0302` | 262 |
+| 66 Caught in the Grave Field | `A02020202` | 248 |
+| 63 Taken by the Horde | `A01020203` | 240 |
+| 47 Fallen | `A010103` | 250 |
+| 154 The Honest Smuggler | `A02010202B04C050302DEF11G0201H07I0102` | 213 |
+| 84 Reeve of Bramley Cross | `A02010202B04C0402D010102` | 211 |
+| 77 The Guard's Farm | `A02010202B04C0401D01020101E03` | 171 |
+| 65 The Bottom of the Hill | `A0201020102` | 167 |
+| 40 Master of the Brass Works | `A03020202B02C04D0202E01F10G02H02I0101J02` | 176 |
+| 67 The Miller Finds Out | `A03020201` | 147 |
+| 150 The Last Councillor | `A03020101B02C04D020101E01F02G02020101H06I0203` | 141 |
+| 162 Clapped in Irons | `A03010202B02C04D010101E01F02G03` | 125 |
+| 43 The Valley's Healer | `A01020202B03C0102DE02F11G0201H04I02J05` | 107 |
+| 129 Teodor's Bargain | `A01020202B01C02D0102E02F07G03` | 114 |
+| 45 Voice of the Valley | `A0101010201B04C0402D010101E01F01G010101H04I02J07` | 77 |
+| 139 The Pouring Accident | `A03010202B02C04D0202E02F10G01H02I0103` | 106 |
+| 94 The Bow That Broke | `A02010202B02C010202` | 65 |
+| 130 Sold Out | `A01020202B03C010101DE02F07G0103` | 53 |
+| 48 Lost | `A02010202B02C0203` | 52 |
+| 90 Hunted | `A03020202B04C0102D0101` | 47 |
+| 78 Lost in the Pines | `A02010202B04C0401D010202` | 48 |
+| 46 The Bridge Between | `A03010202B04C050302DEF11G0202H06I0101J08` | 38 |
+| 153 Auditor of the Valley | `A03020102B04C010102D02EF02G010101H07I0101` | 27 |
+| 112 The Baron's Dungeon | `A01020202B03C0202` | 24 |
+| 155 The Shadow Broker | `A01020202B01C02D0102E02F02G02020102H07I0201` | 26 |
+| 39 Keeper of the Wall | `A01010202B01C01D020202E0102F01G010202H06I0202J01` | 30 |
+| 184 The Fever Year | `A01020102B04C050301DEF04G0101H04I010302` | 24 |
+| 157 The Old Tower | `A02010202B02C020202DE03` | 19 |
+| 178 Caught Between | `A03020202B04C0102D0202EF07G010202` | 18 |
+| 141 The Toolmaker | `A02010101B02C010101DE0102F11G0201H02I0102` | 19 |
+| 123 Lost in the Ring | `A0201020101B02C02020102DE02F05G02` | 9 |
+| 42 The Lantern Penitent | `A02020201B04C020202DEF11G0202H04I02J04` | 14 |
+| 99 The Heart Skips | `A02010202B02C020102` | 20 |
+| 146 The Herbal Alchemist | `A02020102B04C050302DEF03G020102H04I0102` | 6 |
+| 182 The Last Ridge | `A01010201B02C0301D0201E01F01G010202H01I010302` | 12 |
+| 179 The Arrow You Didn't Hear | `A02020201B04C020202DEF03G0103` | 5 |
+| 156 Ambassador to the Horde | `A03020102B04C0102D0202EF09G020201H04I010301J09` | 8 |
+| 124 Struck by the Ash | `A0201020101B02C02010102DE01F05G0102` | 10 |
+| 169 The Wrong Side of the Mist | `A01020102B04C0401D020102E010302` | 5 |
+| 136 Captain of the Watch | `A01020101B01C01D020202E0101F04G020102H01I0102` | 8 |
+| 44 Through the Far Ring | `A0201020101B04C050301DEF04G0102H05I01J06` | 4 |
+| 108 Buried by Your Own | `A02020201B04C0201010102` | 2 |
+| 127 The Crown That Rusted | `A02020201B04C0402D020102E02F06G0102` | 1 |
+| 41 Dark Lord of the Reed Sea | `A02020201B04C02010102DEF06G0101H03I0101J03` | 1 |
 
 ## The rubric on each page
 
@@ -323,8 +333,9 @@ From 5,000 simulated readers. Read one with `cyoa.py road PLAN CODE`, or paste i
 | 117 | Find the quartermaster who is stealing | curiosity | 53% |
 | 118 | Tell Tobin the truth | right | 47% |
 | 118 | Find the money somewhere, quietly | curiosity | 53% |
-| 119 | Sit with a dying man until the bell stops | right | 34% |
-| 119 | Run the wounded back under the arrows | curiosity, danger, right | 66% |
+| 119 | Sit with a dying man until the bell stops | right | 26% |
+| 119 | Run the wounded back under the arrows | curiosity, danger, right | 50% |
+| 119 | Crawl out alone to the wounded between the lines | danger | 24% |
 | 120 | Heal the Horde captain the monks carried in | right | 50% |
 | 120 | Teach the monks to stitch | right | 50% |
 | 121 | Trust Bea to choose her moment | right | 50% |
@@ -333,8 +344,6 @@ From 5,000 simulated readers. Read one with `cyoa.py road PLAN CODE`, or paste i
 | 122 | Pull the whole cloud onto yourself | - | 50% |
 | 125 | Take the crown and hold the gate | reward | 50% |
 | 125 | Wear the crown into the Rust Throne room | reward | 50% |
-| 126 | Lay them down when the war is won | - | 40% |
-| 126 | Keep them standing, just in case | safe | 60% |
 | 128 | Carry it to Tobin before dawn | - | 27% |
 | 128 | Use it to bargain with both sides | - | 27% |
 | 128 | Go to the meeting alone | danger | 46% |
@@ -344,45 +353,95 @@ From 5,000 simulated readers. Read one with `cyoa.py road PLAN CODE`, or paste i
 | 132 | Promise them anything to end it fast | - | 50% |
 | 133 | Keep honest books for everyone | right, safe | 53% |
 | 133 | Trade in secrets as well as salt | curiosity | 47% |
-| 134 | Keep the watch strict | safe | 60% |
-| 134 | Take the captain's badge | - | 40% |
-| 135 | Plant the whole strip | safe | 50% |
-| 135 | Keep a little of the wall, in case | safe | 50% |
+| 134 | Keep the watch strict | safe | 36% |
+| 134 | Take the captain's badge | - | 24% |
+| 134 | Chase the cattle thieves into the hills | danger | 40% |
 | 137 | Stop the works and mend the ladle yourself | safe | 36% |
 | 137 | Leave the works and make tools in a shop of your own | - | 24% |
 | 137 | Pour one more batch first | danger | 40% |
 | 138 | Meet them at the gate | - | 50% |
 | 138 | Hire new workers from the Horde villages | - | 50% |
-| 142 | Rule by fear | - | 50% |
-| 142 | Rule by hard law | - | 50% |
-| 143 | Walk out into the valley with the lantern | curiosity | 57% |
-| 143 | Wait for someone to come | safe | 43% |
-| 144 | Send students to every village | - | 50% |
-| 144 | Make the herb medicines yourself | - | 50% |
-| 145 | Open a second hospital across the river | - | 36% |
-| 145 | Make the council pay for both | reward | 64% |
+| 144 | Send students to every village | - | 33% |
+| 144 | Make the herb medicines yourself | - | 33% |
+| 144 | Go out to the fever villages yourself | - | 33% |
 | 147 | Stay and keep the rings for the valley | curiosity, safe | 47% |
 | 147 | Go back to Lisk with the maps | curiosity, right | 53% |
-| 149 | Give the Horde folk their seat | right | 35% |
-| 149 | Make them wait a year | safe | 29% |
-| 149 | Take the chair yourself and never give it up | right | 35% |
-| 151 | Audit the council's books | - | 30% |
-| 151 | Keep trading honestly to the end | right, safe | 70% |
+| 149 | Give the Horde folk their seat | right | 26% |
+| 149 | Make them wait a year | safe | 22% |
+| 149 | Take the chair yourself and never give it up | right | 26% |
+| 149 | Take the Baron's purse to vote his way | reward | 26% |
+| 151 | Audit the council's books | - | 23% |
+| 151 | Keep trading honestly to the end | right, safe | 53% |
+| 151 | Lend the council money at interest | - | 23% |
 | 152 | Become the valley's broker of secrets | curiosity | 53% |
 | 152 | Give it up and go straight | right | 47% |
 | 158 | Sell to the squads at fair prices | reward, right | 59% |
 | 158 | Sell to the Horde too, at night | reward | 41% |
-| 159 | Stay, and grow old with the meadow | curiosity, safe | 56% |
-| 159 | Take the old pegboard gears to the Works and learn their craft | curiosity | 44% |
+| 159 | Stay, and grow old with the meadow | curiosity, safe | 38% |
+| 159 | Take the old pegboard gears to the Works and learn their craft | curiosity | 31% |
+| 159 | Go down to the old wall, where a lost Horde company has camped | curiosity | 31% |
 | 160 | Keep the farm and feed the squads when they come home | safe | 43% |
 | 160 | Load your cart and follow the army through the gate | curiosity | 57% |
+| 163 | Learn to bake and keep the shop with Linnet | curiosity, safe | 56% |
+| 163 | Bake for the Horde companies and learn their ways | curiosity | 44% |
+| 164 | Walk away with what you have | - | 50% |
+| 164 | Bet everything on one more throw | - | 50% |
+| 165 | Work off the debt on the night watch | - | 50% |
+| 165 | Slip away from the debt before dawn | - | 50% |
+| 166 | Help Grub's village through the winter | right | 50% |
+| 166 | Teach Grub's children the meadow's songs | right | 50% |
+| 167 | Share your rations with the young guards | reward, right | 38% |
+| 167 | Send the young ones home and hold it with the old hands | curiosity, safe | 37% |
+| 167 | Lead a sortie into the mist | danger | 25% |
+| 168 | Mark the place and bring back word | right | 64% |
+| 168 | Step where they stepped | - | 36% |
+| 170 | Work off the contract, gear by gear | - | 36% |
+| 170 | Break the contract and pay the fine | reward | 64% |
+| 171 | Keep it secret | curiosity, safe | 56% |
+| 171 | Show it to Juno and ask what it is | curiosity | 44% |
+| 172 | Talk them into settling as farmers in the empty houses | - | 33% |
+| 172 | Hold the old wall against them with Tomas | curiosity | 67% |
+| 173 | Mix the batches together | - | 40% |
+| 173 | Keep them apart, each with its own captain | safe | 60% |
+| 174 | Heal him and let him go home | right, safe | 70% |
+| 174 | Hand him to Tobin as a prisoner | - | 30% |
+| 175 | Keep your word, whatever it costs | safe | 38% |
+| 175 | Break it and run back through the gate | danger, right | 62% |
+| 176 | Dig it out under the arrows | curiosity | 67% |
+| 176 | Leave it and get the crew out | - | 33% |
+| 177 | Vanish into the Horde camps and start again, alone | danger | 38% |
+| 177 | Sell one more secret, the biggest yet | curiosity, reward | 62% |
+| 181 | Bring them back for trial | right | 40% |
+| 181 | Follow them over the last ridge alone | curiosity, danger | 60% |
+| 183 | Boil the water and burn the bedding, as you always have | - | 40% |
+| 183 | Stay in the sick houses day and night | safe | 60% |
+| 185 | Give it back in front of the whole council | right | 55% |
+| 185 | Keep it, and vote however he likes, for ever | safe | 45% |
+| 187 | Forgive the debt and go back to honest trading | right | 50% |
+| 187 | Call in the debt, every coin, on the day it is due | reward | 50% |
+| 189 | Lead your army through the dark reeds and destroy hers | danger | 40% |
+| 189 | Share the marsh with her, a court on each shore | reward, right | 60% |
+| 191 | Ask for a place on the Heart's wagon | curiosity | 50% |
+| 191 | Ask to guard the stores wagon instead | curiosity | 50% |
+| 192 | Give a copy to the Works | right | 55% |
+| 192 | Keep the only copy | safe | 45% |
+| 193 | Tell Pim the truth and turn him in | right | 37% |
+| 193 | Make him pay it back quietly and keep him on | reward, right, safe | 63% |
+| 194 | Tell the young watch the true story, as it was | right | 50% |
+| 194 | Tell it bigger and better than it was | right | 50% |
+| 195 | Save the moulds | right | 50% |
+| 195 | Save the workers first | right | 50% |
+| 196 | Teach her to gather her own | right | 64% |
+| 196 | Report her to the wagon guard | - | 36% |
 
 ## Warnings
 
-- ending 50 (A Quiet Life) is predicted 10.2% of readers (target: under 5%)
+- page 38 (Knot 4: The Heart's Second Voice): 97 reader sheets arrive with only early, trap or small endings open
+- ending 50 (A Quiet Life) is predicted 8.4% of readers (target: under 5%)
+- ending 71 (Drowned at the Ford) is predicted 6.8% of readers (target: under 5%)
 - ending 161 (A Rest Well Earned) is predicted 6.7% of readers (target: under 5%)
-- ending 114 (Bread for the Squads) is predicted 6.0% of readers (target: under 5%)
-- ending 49 (Exiled) is predicted 5.4% of readers (target: under 5%)
-- ending 71 (Drowned at the Ford) is predicted 5.3% of readers (target: under 5%)
-- ending 101 (Keeper of the Old Hall) is predicted 5.2% of readers (target: under 5%)
+- ending 114 (Bread for the Squads) is predicted 6.3% of readers (target: under 5%)
+- ending 49 (Exiled) is predicted 5.2% of readers (target: under 5%)
+- ending 101 (Keeper of the Old Hall) is predicted 5.1% of readers (target: under 5%)
 - ending 66 (Caught in the Grave Field) is predicted 5.1% of readers (target: under 5%)
+- the longest road is 26 choice pages (target: 25 at most)

@@ -23,4 +23,4 @@ The gold is humming. You could sit beside it, and listen, and learn what the sec
 ## Choices
 
 - [38] Listen to the second tick {runes+1}
-- [38] Write down everything before you go {intelligence+1, speech+1}
+- [147] Write down everything before you go {intelligence+1, speech+1}

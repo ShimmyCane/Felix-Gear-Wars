@@ -22,5 +22,5 @@ The rusted army waits. Its helmets do not blink.
 
 ## Choices
 
-- [31] March your army on the Stone Gate {grave+1, evil+1}
+- [125] March your army on the Stone Gate {grave+1, evil+1}
 - [31] Turn the army on the Horde, for the Works {good+3, works+2}

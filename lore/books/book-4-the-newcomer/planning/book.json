@@ -653,7 +653,7 @@
      ]
     },
     {
-     "to": 12,
+     "to": 191,
      "text": "Walk to the Works and learn the spear in the guard, for pay",
      "needs": "",
      "effects": [
@@ -1061,7 +1061,7 @@
      ]
     },
     {
-     "to": 121,
+     "to": 173,
      "text": "Keep them close and safe",
      "needs": "",
      "effects": [
@@ -1111,7 +1111,7 @@
      ]
     },
     {
-     "to": 126,
+     "to": 31,
      "text": "Turn the army on the Horde, for the Works",
      "needs": "",
      "effects": [
@@ -1165,7 +1165,7 @@
    "plot": "Tanks or Osric's bridge: the foundry can build one.",
    "choices": [
     {
-     "to": 131,
+     "to": 195,
      "text": "Build the tanks",
      "needs": "",
      "effects": [
@@ -1259,7 +1259,7 @@
      ]
     },
     {
-     "to": 135,
+     "to": 38,
      "text": "Let the wall become a garden",
      "needs": "",
      "effects": [
@@ -1305,7 +1305,7 @@
    "plot": "Your tower in the Reed Sea: an iron crown, or a lantern.",
    "choices": [
     {
-     "to": 142,
+     "to": 189,
      "text": "Crown yourself lord of the Reed Sea",
      "needs": "",
      "effects": [
@@ -1314,7 +1314,7 @@
      ]
     },
     {
-     "to": 143,
+     "to": 38,
      "text": "Light a lantern on your tower",
      "needs": "",
      "effects": [
@@ -1341,7 +1341,7 @@
      ]
     },
     {
-     "to": 145,
+     "to": 38,
      "text": "Heal the Horde folk first",
      "needs": "",
      "effects": [
@@ -1432,7 +1432,7 @@
     {
      "to": 42,
      "text": "Carry the lantern",
-     "needs": "grave 1 and good 1",
+     "needs": "grave 1 and good 1 or item:lantern and good 2",
      "effects": []
     },
     {
@@ -1444,7 +1444,7 @@
     {
      "to": 44,
      "text": "Answer the second voice",
-     "needs": "runes 3",
+     "needs": "runes 3 or item:heartbook and runes 2",
      "effects": []
     },
     {
@@ -1573,7 +1573,7 @@
    "id": 51,
    "title": "The Night Watch",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "Thorne puts you on the east tower for the night; below, the guards dice for their pay, and a light moves on the slope.",
    "choices": [
     {
@@ -1587,7 +1587,7 @@
      ]
     },
     {
-     "to": 11,
+     "to": 164,
      "text": "Join the guards' dice game",
      "needs": "",
      "effects": [
@@ -1610,7 +1610,7 @@
    "id": 52,
    "title": "The Captain's Questions",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "Rook wants every tent counted; you remember more than you saw.",
    "choices": [
     {
@@ -1638,7 +1638,7 @@
    "id": 53,
    "title": "Grub's Fire",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "By the fire you learn the Horde's marching songs; a map of the camp lies in the captain's tent.",
    "choices": [
     {
@@ -1672,7 +1672,7 @@
    "id": 54,
    "title": "The Crooked Gear",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "Your gear turns faster than any of Oda's; a trader from the Brass Hills wants to buy it.",
    "choices": [
     {
@@ -1699,7 +1699,7 @@
    "id": 55,
    "title": "Cogsworth's Notes",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "The notes show a hidden stair under the Keeping Wheel, and a warning in tiny brown ink.",
    "choices": [
     {
@@ -1724,7 +1724,7 @@
    "id": 56,
    "title": "Ivo's Herbs",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "Ivo shows you the herb shelf just as a fever spreads through the camp beds.",
    "choices": [
     {
@@ -1752,7 +1752,7 @@
    "id": 57,
    "title": "Crow's Shovel",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "Crow digs and mutters strange words; the Horde's dead have brass buttons.",
    "choices": [
     {
@@ -1792,7 +1792,7 @@
      ]
     },
     {
-     "to": 11,
+     "to": 163,
      "text": "Buy Linnet a share in the bakery",
      "needs": "",
      "effects": [
@@ -1816,7 +1816,7 @@
    "id": 59,
    "title": "Brassback's Thanks",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "The paymaster laughs so hard his buttons pop, and offers you work.",
    "choices": [
     {
@@ -1842,7 +1842,7 @@
    "id": 60,
    "title": "Bartle's Book",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "The ledger shows sacks going missing every week.",
    "choices": [
     {
@@ -1869,7 +1869,7 @@
    "id": 61,
    "title": "The Inn's Back Door",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "The man at the inn wants more flour every week, and pays better every week.",
    "choices": [
     {
@@ -1930,7 +1930,7 @@
    "id": 63,
    "title": "Taken by the Horde",
    "kind": "end:early",
-   "status": "stub",
+   "status": "written",
    "plot": "You chase too far; a Horde patrol takes you east, and the meadow never sees you again.",
    "choices": []
   },
@@ -1938,7 +1938,7 @@
    "id": 64,
    "title": "Under the Hill",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "Under the wheel is a great old gear, still and cold, and a dark way going further down.",
    "choices": [
     {
@@ -1962,7 +1962,7 @@
    "id": 65,
    "title": "The Bottom of the Hill",
    "kind": "end:trap",
-   "status": "stub",
+   "status": "written",
    "plot": "At the bottom is the thing book 1 never named; you stay down there with it for ever.",
    "choices": []
   },
@@ -1970,7 +1970,7 @@
    "id": 66,
    "title": "Caught in the Grave Field",
    "kind": "end:trap",
-   "status": "stub",
+   "status": "written",
    "plot": "Sergeant Thorne finds you with a sack of dead men's buttons; the meadow sends you down the road at dawn.",
    "choices": []
   },
@@ -1978,7 +1978,7 @@
    "id": 67,
    "title": "The Miller Finds Out",
    "kind": "end:trap",
-   "status": "stub",
+   "status": "written",
    "plot": "Bartle counts the half-sacks; Linnet will not look at you; you leave the meadow with a bag of flour and no name.",
    "choices": []
   },
@@ -1986,7 +1986,7 @@
    "id": 68,
    "title": "Brassback's Wagons",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "You ride with the friendly Horde companies to their own villages.",
    "choices": [
     {
@@ -2013,7 +2013,7 @@
    "id": 69,
    "title": "The Pine Road",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "Raiders wait in the pines above the road; the sergeant wants them found.",
    "choices": [
     {
@@ -2039,7 +2039,7 @@
    "id": 70,
    "title": "The Scar",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "Your arm heals crooked; Lew will not leave your side.",
    "choices": [
     {
@@ -2066,7 +2066,7 @@
    "id": 71,
    "title": "Drowned at the Ford",
    "kind": "end:early",
-   "status": "stub",
+   "status": "written",
    "plot": "The river is faster than it looks; Lew lives, and you do not.",
    "choices": []
   },
@@ -2074,7 +2074,7 @@
    "id": 72,
    "title": "Sergeant's Stripes",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "The captain makes you sergeant of the wagon guard.",
    "choices": [
     {
@@ -2151,11 +2151,11 @@
    "id": 76,
    "title": "The Keep's Gate",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "The Works reaches the Battlemage Keep; the Horde comes out of nowhere and the new gate needs holding.",
    "choices": [
     {
-     "to": 22,
+     "to": 167,
      "text": "Hold the new gate through the first winter",
      "needs": "",
      "effects": [
@@ -2186,7 +2186,7 @@
    "id": 77,
    "title": "The Guard's Farm",
    "kind": "end:small",
-   "status": "stub",
+   "status": "written",
    "plot": "You trade the spear for a plough; the war goes past your fence for the rest of your life.",
    "choices": []
   },
@@ -2202,7 +2202,7 @@
    "id": 79,
    "title": "Bramley Cross",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "The village needs hands for the planting, and the wagons are leaving.",
    "choices": [
     {
@@ -2229,7 +2229,7 @@
    "id": 80,
    "title": "The Silver Wagon",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "The silver is in your bag, and Mara asks why the count is short.",
    "choices": [
     {
@@ -2257,7 +2257,7 @@
    "id": 81,
    "title": "The Well at Bramley",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "You teach the children to count; the girl at the well writes everything down.",
    "choices": [
     {
@@ -2283,7 +2283,7 @@
    "id": 82,
    "title": "Mara's Last Count",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "At the Keep, Mara hands the ledger to Pim and asks you to help.",
    "choices": [
     {
@@ -2310,7 +2310,7 @@
    "id": 83,
    "title": "The Missing Line",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "Pim finds the false line.",
    "choices": [
     {
@@ -2343,7 +2343,7 @@
    "id": 84,
    "title": "Reeve of Bramley Cross",
    "kind": "end:small",
-   "status": "stub",
+   "status": "written",
    "plot": "A village of your own to count; nobody writes books about reeves, and you do not mind.",
    "choices": []
   },
@@ -2351,7 +2351,7 @@
    "id": 85,
    "title": "The Crossroads Post",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "You open a trading post where three roads meet.",
    "choices": [
     {
@@ -2378,7 +2378,7 @@
    "id": 86,
    "title": "The Raiders' Guide",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "The raiders want the Pine Road wagons on Thursday.",
    "choices": [
     {
@@ -2406,7 +2406,7 @@
    "id": 87,
    "title": "The Long Winter",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "Snow shuts the roads; the village is hungry, and you have the salt and the flour.",
    "choices": [
     {
@@ -2506,7 +2506,7 @@
    "id": 91,
    "title": "The New Trigger",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "Your trigger works; the Brass Hills smiths offer gold for it.",
    "choices": [
     {
@@ -2519,7 +2519,7 @@
      ]
     },
     {
-     "to": 93,
+     "to": 170,
      "text": "Sell it to the Brass Hills smiths",
      "needs": "",
      "effects": [
@@ -2533,7 +2533,7 @@
    "id": 92,
    "title": "The Rushed Order",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "Two of your crossbows crack at the test.",
    "choices": [
     {
@@ -2558,7 +2558,7 @@
    "id": 93,
    "title": "The Forge on the Hill",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "At the Keep you build the first forge on the hill.",
    "choices": [
     {
@@ -2593,7 +2593,7 @@
    "id": 95,
    "title": "The Apprentice",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "A girl with burnt fingers wants to learn the hammer.",
    "choices": [
     {
@@ -2624,7 +2624,7 @@
    "plot": "The Heart's tick is a rune, said over and over.",
    "choices": [
     {
-     "to": 98,
+     "to": 192,
      "text": "Write a book of the Heart's runes",
      "needs": "",
      "effects": [
@@ -2648,7 +2648,7 @@
    "plot": "The Witch hums to her lanterns and asks who you are.",
    "choices": [
     {
-     "to": 98,
+     "to": 171,
      "text": "Talk with her until dawn",
      "needs": "",
      "effects": [
@@ -2716,7 +2716,7 @@
    "plot": "Wounded from both sides come to your fire on the long road.",
    "choices": [
     {
-     "to": 102,
+     "to": 196,
      "text": "Treat the Horde wounded too",
      "needs": "",
      "effects": [
@@ -2740,7 +2740,7 @@
    "id": 101,
    "title": "Keeper of the Old Hall",
    "kind": "end:small",
-   "status": "stub",
+   "status": "written",
    "plot": "The hall in the empty valley is yours; the old and the sick who could not leave are glad of you.",
    "choices": []
   },
@@ -2918,7 +2918,7 @@
    "plot": "The Horde at home: farmers, grandmothers, children, goats.",
    "choices": [
     {
-     "to": 111,
+     "to": 166,
      "text": "Live among them as a friend",
      "needs": "",
      "effects": [
@@ -3029,7 +3029,7 @@
    "id": 114,
    "title": "Bread for the Squads",
    "kind": "end:small",
-   "status": "stub",
+   "status": "written",
    "plot": "You watch the squads go through the silver ring and come home tired; you feed them.",
    "choices": []
   },
@@ -3093,7 +3093,7 @@
    "id": 117,
    "title": "The Army's Ledger",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "The riders ride; Pim asks you to count what the war really costs.",
    "choices": [
     {
@@ -3106,7 +3106,7 @@
      ]
     },
     {
-     "to": 118,
+     "to": 193,
      "text": "Find the quartermaster who is stealing",
      "needs": "",
      "effects": [
@@ -3121,7 +3121,7 @@
    "id": 118,
    "title": "The Cost",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "Your sums say the war cannot be paid for much longer.",
    "choices": [
     {
@@ -3168,6 +3168,12 @@
       "defence+1",
       "works+1"
      ]
+    },
+    {
+     "to": 179,
+     "text": "Crawl out alone to the wounded between the lines",
+     "needs": "",
+     "effects": []
     }
    ]
   },
@@ -3179,7 +3185,7 @@
    "plot": "The monastery fills with wounded from both sides; Hal holds the road.",
    "choices": [
     {
-     "to": 31,
+     "to": 174,
      "text": "Heal the Horde captain the monks carried in",
      "needs": "",
      "effects": [
@@ -3201,7 +3207,7 @@
    "id": 121,
    "title": "The Ash Road",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "Your trainees on the Ash Road; Bea freezes, and then she does not.",
    "choices": [
     {
@@ -3289,32 +3295,6 @@
    ]
   },
   {
-   "id": 126,
-   "title": "The Grave Allies",
-   "kind": "page",
-   "status": "stub",
-   "plot": "Your rusted army fights beside Tobin's squads, and the squads will not stand near it.",
-   "choices": [
-    {
-     "to": 31,
-     "text": "Lay them down when the war is won",
-     "needs": "",
-     "effects": [
-      "good+1",
-      "healing+1"
-     ]
-    },
-    {
-     "to": 31,
-     "text": "Keep them standing, just in case",
-     "needs": "",
-     "effects": [
-      "grave+1"
-     ]
-    }
-   ]
-  },
-  {
    "id": 127,
    "title": "The Crown That Rusted",
    "kind": "end:trap",
@@ -3339,7 +3319,7 @@
      ]
     },
     {
-     "to": 31,
+     "to": 177,
      "text": "Use it to bargain with both sides",
      "needs": "",
      "effects": [
@@ -3379,7 +3359,7 @@
    "plot": "Your work rolls through the gate or stands over the river.",
    "choices": [
     {
-     "to": 31,
+     "to": 176,
      "text": "Go with it as its mechanic",
      "needs": "",
      "effects": [
@@ -3416,7 +3396,7 @@
      ]
     },
     {
-     "to": 31,
+     "to": 175,
      "text": "Promise them anything to end it fast",
      "needs": "",
      "effects": [
@@ -3430,7 +3410,7 @@
    "id": 133,
    "title": "The Trading House",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "In the new market you trade with the Horde villages and the far valleys.",
    "choices": [
     {
@@ -3461,7 +3441,7 @@
    "plot": "The watch you trained keeps market day and the pig arguments.",
    "choices": [
     {
-     "to": 38,
+     "to": 194,
      "text": "Keep the watch strict",
      "needs": "",
      "effects": [
@@ -3475,32 +3455,12 @@
      "effects": [
       "law+1"
      ]
-    }
-   ]
-  },
-  {
-   "id": 135,
-   "title": "The Garden Wall",
-   "kind": "page",
-   "status": "stub",
-   "plot": "Beans grow where soldiers marched.",
-   "choices": [
-    {
-     "to": 38,
-     "text": "Plant the whole strip",
-     "needs": "",
-     "effects": [
-      "good+1",
-      "charisma+1"
-     ]
     },
     {
-     "to": 38,
-     "text": "Keep a little of the wall, in case",
+     "to": 181,
+     "text": "Chase the cattle thieves into the hills",
      "needs": "",
-     "effects": [
-      "defence+1"
-     ]
+     "effects": []
     }
    ]
   },
@@ -3508,7 +3468,7 @@
    "id": 136,
    "title": "Captain of the Watch",
    "kind": "end:life",
-   "status": "stub",
+   "status": "written",
    "plot": "Forty years of market days; nobody in the valley locks their door.",
    "choices": []
   },
@@ -3516,7 +3476,7 @@
    "id": 137,
    "title": "The Ladle",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "The pouring ladle is cracked; fixing it stops the works for a month.",
    "choices": [
     {
@@ -3550,7 +3510,7 @@
    "id": 138,
    "title": "The Strike",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "Your workers put down their tools and stand at the gate.",
    "choices": [
     {
@@ -3585,59 +3545,9 @@
    "id": 141,
    "title": "The Toolmaker",
    "kind": "end:life",
-   "status": "stub",
+   "status": "written",
    "plot": "Every plough and hinge in the valley has your mark; you never get rich and never want to.",
    "choices": []
-  },
-  {
-   "id": 142,
-   "title": "The Reed Throne",
-   "kind": "page",
-   "status": "stub",
-   "plot": "The marsh bows, and so do the villages on its edge.",
-   "choices": [
-    {
-     "to": 38,
-     "text": "Rule by fear",
-     "needs": "",
-     "effects": [
-      "evil+1"
-     ]
-    },
-    {
-     "to": 38,
-     "text": "Rule by hard law",
-     "needs": "",
-     "effects": [
-      "law+2"
-     ]
-    }
-   ]
-  },
-  {
-   "id": 143,
-   "title": "The Lantern Window",
-   "kind": "page",
-   "status": "stub",
-   "plot": "The valley sees your light from the Keep.",
-   "choices": [
-    {
-     "to": 38,
-     "text": "Walk out into the valley with the lantern",
-     "needs": "",
-     "effects": [
-      "good+1"
-     ]
-    },
-    {
-     "to": 38,
-     "text": "Wait for someone to come",
-     "needs": "",
-     "effects": [
-      "charisma+1"
-     ]
-    }
-   ]
   },
   {
    "id": 144,
@@ -3663,33 +3573,12 @@
       "healing+1",
       "intelligence+1"
      ]
-    }
-   ]
-  },
-  {
-   "id": 145,
-   "title": "The Horde Ward",
-   "kind": "page",
-   "status": "stub",
-   "plot": "The Horde folk come from across the river.",
-   "choices": [
-    {
-     "to": 38,
-     "text": "Open a second hospital across the river",
-     "needs": "",
-     "effects": [
-      "horde+1",
-      "good+1"
-     ]
     },
     {
-     "to": 38,
-     "text": "Make the council pay for both",
+     "to": 183,
+     "text": "Go out to the fever villages yourself",
      "needs": "",
-     "effects": [
-      "charisma+1",
-      "law+1"
-     ]
+     "effects": []
     }
    ]
   },
@@ -3697,7 +3586,7 @@
    "id": 146,
    "title": "The Herbal Alchemist",
    "kind": "end:life",
-   "status": "stub",
+   "status": "written",
    "plot": "Your remedies go in every healer's bag in the valley, and one of them saves the old King's life.",
    "choices": []
   },
@@ -3739,7 +3628,7 @@
    "id": 149,
    "title": "The Vote",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "The council votes on a seat for the Horde folk.",
    "choices": [
     {
@@ -3768,6 +3657,12 @@
       "evil+1",
       "law+1"
      ]
+    },
+    {
+     "to": 185,
+     "text": "Take the Baron's purse to vote his way",
+     "needs": "",
+     "effects": []
     }
    ]
   },
@@ -3783,7 +3678,7 @@
    "id": 151,
    "title": "The Valley's Books",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "The council's books do not add up.",
    "choices": [
     {
@@ -3802,6 +3697,15 @@
      "effects": [
       "trade+1",
       "good+1"
+     ]
+    },
+    {
+     "to": 187,
+     "text": "Lend the council money at interest",
+     "needs": "",
+     "effects": [
+      "coins+2",
+      "ledger+1"
      ]
     }
    ]
@@ -3836,7 +3740,7 @@
    "id": 153,
    "title": "Auditor of the Valley",
    "kind": "end:life",
-   "status": "stub",
+   "status": "written",
    "plot": "Every coin the valley spends passes under your pencil; counted twice.",
    "choices": []
   },
@@ -3844,7 +3748,7 @@
    "id": 154,
    "title": "The Honest Smuggler",
    "kind": "end:life",
-   "status": "stub",
+   "status": "written",
    "plot": "The back-roads trader who kept honest books; your house still trades, and still keeps them.",
    "choices": []
   },
@@ -3852,7 +3756,7 @@
    "id": 155,
    "title": "The Shadow Broker",
    "kind": "end:life",
-   "status": "stub",
+   "status": "written",
    "plot": "Nobody knows your face; everybody knows your price; the valley is safer than it knows.",
    "choices": []
   },
@@ -3876,7 +3780,7 @@
    "id": 158,
    "title": "The Sutler's Wagon",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "You follow the army through the gate with a wagon of boots, bread and needles.",
    "choices": [
     {
@@ -3906,7 +3810,7 @@
    "id": 159,
    "title": "The Quiet Meadow",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "The meadow is half empty; the still pegboard sits under its roof, gathering dust.",
    "choices": [
     {
@@ -3923,6 +3827,12 @@
       "forge+1",
       "intelligence+1"
      ]
+    },
+    {
+     "to": 172,
+     "text": "Go down to the old wall, where a lost Horde company has camped",
+     "needs": "",
+     "effects": []
     }
    ]
   },
@@ -3930,7 +3840,7 @@
    "id": 160,
    "title": "The Farm Below the Keep",
    "kind": "page",
-   "status": "stub",
+   "status": "written",
    "plot": "A small farm on the slope; the squads march past your gate to the silver ring.",
    "choices": [
     {
@@ -3956,7 +3866,7 @@
    "id": 161,
    "title": "A Rest Well Earned",
    "kind": "end:small",
-   "status": "stub",
+   "status": "written",
    "plot": "You put down your trade the day the war ends, and sit in the sun while the young ones build the valley.",
    "choices": []
   },
@@ -3964,9 +3874,728 @@
    "id": 162,
    "title": "Clapped in Irons",
    "kind": "end:early",
-   "status": "stub",
+   "status": "written",
    "plot": "Clatter counts her pay, then counts yours; you spend the rest of the war in the Keep's cellar, and the rest of your life explaining.",
    "choices": []
+  },
+  {
+   "id": 163,
+   "title": "Linnet's Bakery",
+   "kind": "page",
+   "status": "stub",
+   "plot": "Linnet's bakery opens with your silver in its till; she wants a partner, and the friendly Horde companies want bread by the cartload.",
+   "choices": [
+    {
+     "to": 11,
+     "text": "Learn to bake and keep the shop with Linnet",
+     "needs": "",
+     "effects": [
+      "trade+1",
+      "charisma+1"
+     ]
+    },
+    {
+     "to": 11,
+     "text": "Bake for the Horde companies and learn their ways",
+     "needs": "",
+     "effects": [
+      "horde+1",
+      "coins+1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 164,
+   "title": "The Dice Game",
+   "kind": "page",
+   "status": "stub",
+   "plot": "You win, then lose, then win; by midnight the sergeant's whole purse is on the brazier.",
+   "choices": [
+    {
+     "to": 11,
+     "text": "Walk away with what you have",
+     "needs": "",
+     "effects": [
+      "coins+1",
+      "law+1"
+     ]
+    },
+    {
+     "to": 165,
+     "text": "Bet everything on one more throw",
+     "needs": "",
+     "effects": []
+    }
+   ]
+  },
+  {
+   "id": 165,
+   "title": "One More Throw",
+   "kind": "page",
+   "status": "stub",
+   "plot": "You lose everything, and a little more; Thorne's guards want it back in night watches.",
+   "choices": [
+    {
+     "to": 11,
+     "text": "Work off the debt on the night watch",
+     "needs": "",
+     "effects": [
+      "spear+1",
+      "defence+1",
+      "coins-2",
+      "trap"
+     ]
+    },
+    {
+     "to": 11,
+     "text": "Slip away from the debt before dawn",
+     "needs": "",
+     "effects": [
+      "stealth+1",
+      "chaos+1",
+      "coins-2",
+      "trap"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 166,
+   "title": "Grub Again",
+   "kind": "page",
+   "status": "stub",
+   "plot": "In the Horde villages you meet Grub, grown up, the headman's son, still bad at scouting and good at friends.",
+   "choices": [
+    {
+     "to": 111,
+     "text": "Help Grub's village through the winter",
+     "needs": "",
+     "effects": [
+      "horde+1",
+      "charisma+1"
+     ]
+    },
+    {
+     "to": 111,
+     "text": "Teach Grub's children the meadow's songs",
+     "needs": "",
+     "effects": [
+      "speech+1",
+      "good+1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 167,
+   "title": "The First Winter",
+   "kind": "page",
+   "status": "stub",
+   "plot": "The gate is half built and the food is short; the Horde comes out of the mist every week.",
+   "choices": [
+    {
+     "to": 22,
+     "text": "Share your rations with the young guards",
+     "needs": "",
+     "effects": [
+      "good+1",
+      "health-1",
+      "works+1"
+     ]
+    },
+    {
+     "to": 22,
+     "text": "Send the young ones home and hold it with the old hands",
+     "needs": "",
+     "effects": [
+      "defence+1",
+      "law+1"
+     ]
+    },
+    {
+     "to": 168,
+     "text": "Lead a sortie into the mist",
+     "needs": "",
+     "effects": []
+    }
+   ]
+  },
+  {
+   "id": 168,
+   "title": "The Mist Sortie",
+   "kind": "page",
+   "status": "stub",
+   "plot": "In the mist you find where the Horde comes from: soldiers stepping out of nothing, in a field.",
+   "choices": [
+    {
+     "to": 22,
+     "text": "Mark the place and bring back word",
+     "needs": "",
+     "effects": [
+      "intelligence+1",
+      "works+1",
+      "item:mistmap"
+     ]
+    },
+    {
+     "to": 169,
+     "text": "Step where they stepped",
+     "needs": "",
+     "effects": []
+    }
+   ]
+  },
+  {
+   "id": 169,
+   "title": "The Wrong Side of the Mist",
+   "kind": "end:trap",
+   "status": "stub",
+   "plot": "You step where they stepped, and come out somewhere else, where the Horde comes from, and the door does not open the other way.",
+   "choices": []
+  },
+  {
+   "id": 170,
+   "title": "The Brass Hills Contract",
+   "kind": "page",
+   "status": "stub",
+   "plot": "The smiths' contract says they own every gear you make for five years.",
+   "choices": [
+    {
+     "to": 93,
+     "text": "Work off the contract, gear by gear",
+     "needs": "",
+     "effects": [
+      "forge+1",
+      "coins-1",
+      "trap"
+     ]
+    },
+    {
+     "to": 93,
+     "text": "Break the contract and pay the fine",
+     "needs": "",
+     "effects": [
+      "coins-3",
+      "chaos+1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 171,
+   "title": "The Witch's Gift",
+   "kind": "page",
+   "status": "stub",
+   "plot": "At dawn the Marsh Witch gives you a lantern that never goes out.",
+   "choices": [
+    {
+     "to": 98,
+     "text": "Keep it secret",
+     "needs": "",
+     "effects": [
+      "runes+1",
+      "item:lantern"
+     ]
+    },
+    {
+     "to": 98,
+     "text": "Show it to Juno and ask what it is",
+     "needs": "",
+     "effects": [
+      "charisma+1",
+      "works+1",
+      "item:lantern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 172,
+   "title": "The Lost Company",
+   "kind": "page",
+   "status": "stub",
+   "plot": "A small Horde company camps by the old wall, ragged, lost, and frightened of everyone.",
+   "choices": [
+    {
+     "to": 22,
+     "text": "Talk them into settling as farmers in the empty houses",
+     "needs": "",
+     "effects": [
+      "horde+1",
+      "speech+1",
+      "good+1"
+     ]
+    },
+    {
+     "to": 22,
+     "text": "Hold the old wall against them with Tomas",
+     "needs": "",
+     "effects": [
+      "spear+1",
+      "defence+1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 173,
+   "title": "The Second Batch",
+   "kind": "page",
+   "status": "stub",
+   "plot": "A second batch of trainees arrives through a ring, and the two batches quarrel.",
+   "choices": [
+    {
+     "to": 121,
+     "text": "Mix the batches together",
+     "needs": "",
+     "effects": [
+      "speech+1",
+      "charisma+1"
+     ]
+    },
+    {
+     "to": 121,
+     "text": "Keep them apart, each with its own captain",
+     "needs": "",
+     "effects": [
+      "law+1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 174,
+   "title": "The Plumed Captain",
+   "kind": "page",
+   "status": "stub",
+   "plot": "The Horde captain the monks carried in is the plumed captain from your first wave, long ago.",
+   "choices": [
+    {
+     "to": 31,
+     "text": "Heal him and let him go home",
+     "needs": "",
+     "effects": [
+      "good+1",
+      "horde+1"
+     ]
+    },
+    {
+     "to": 31,
+     "text": "Hand him to Tobin as a prisoner",
+     "needs": "",
+     "effects": [
+      "law+1",
+      "works+1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 175,
+   "title": "Teodor's Price",
+   "kind": "page",
+   "status": "stub",
+   "plot": "Teodor holds you to everything you promised the captains.",
+   "choices": [
+    {
+     "to": 31,
+     "text": "Keep your word, whatever it costs",
+     "needs": "",
+     "effects": [
+      "law+1",
+      "coins-2",
+      "trap"
+     ]
+    },
+    {
+     "to": 31,
+     "text": "Break it and run back through the gate",
+     "needs": "",
+     "effects": [
+      "chaos+1",
+      "horde-1",
+      "trap"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 176,
+   "title": "The Tank That Stuck",
+   "kind": "page",
+   "status": "stub",
+   "plot": "On the Reed Road your tank sinks to its belly in the marsh, under Horde arrows.",
+   "choices": [
+    {
+     "to": 31,
+     "text": "Dig it out under the arrows",
+     "needs": "",
+     "effects": [
+      "forge+1",
+      "defence+1",
+      "health-1"
+     ]
+    },
+    {
+     "to": 31,
+     "text": "Leave it and get the crew out",
+     "needs": "",
+     "effects": [
+      "good+1",
+      "charisma+1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 177,
+   "title": "The Spy's Face",
+   "kind": "page",
+   "status": "stub",
+   "plot": "Both sides now know your face; it is time to vanish or sell one last secret.",
+   "choices": [
+    {
+     "to": 31,
+     "text": "Vanish into the Horde camps and start again, alone",
+     "needs": "",
+     "effects": [
+      "stealth+1",
+      "horde+1"
+     ]
+    },
+    {
+     "to": 178,
+     "text": "Sell one more secret, the biggest yet",
+     "needs": "",
+     "effects": []
+    }
+   ]
+  },
+  {
+   "id": 178,
+   "title": "Caught Between",
+   "kind": "end:early",
+   "status": "stub",
+   "plot": "Both sides come for you on the same night.",
+   "choices": []
+  },
+  {
+   "id": 179,
+   "title": "The Arrow You Didn't Hear",
+   "kind": "end:early",
+   "status": "stub",
+   "plot": "You crawl out alone to the wounded between the lines.",
+   "choices": []
+  },
+  {
+   "id": 181,
+   "title": "The Hill Thieves",
+   "kind": "page",
+   "status": "stub",
+   "plot": "Cattle thieves drive the town's cows into the hills, and the watch goes after them.",
+   "choices": [
+    {
+     "to": 38,
+     "text": "Bring them back for trial",
+     "needs": "",
+     "effects": [
+      "law+1",
+      "spear+1"
+     ]
+    },
+    {
+     "to": 182,
+     "text": "Follow them over the last ridge alone",
+     "needs": "",
+     "effects": []
+    }
+   ]
+  },
+  {
+   "id": 182,
+   "title": "The Last Ridge",
+   "kind": "end:early",
+   "status": "stub",
+   "plot": "Over the last ridge the thieves are waiting, and you are too old to run.",
+   "choices": []
+  },
+  {
+   "id": 183,
+   "title": "The Fever Villages",
+   "kind": "page",
+   "status": "stub",
+   "plot": "Fever comes to the Horde villages across the river, and you go yourself.",
+   "choices": [
+    {
+     "to": 38,
+     "text": "Boil the water and burn the bedding, as you always have",
+     "needs": "",
+     "effects": [
+      "healing+1",
+      "good+1"
+     ]
+    },
+    {
+     "to": 184,
+     "text": "Stay in the sick houses day and night",
+     "needs": "",
+     "effects": []
+    }
+   ]
+  },
+  {
+   "id": 184,
+   "title": "The Fever Year",
+   "kind": "end:early",
+   "status": "stub",
+   "plot": "You stay too long in the sick houses.",
+   "choices": []
+  },
+  {
+   "id": 185,
+   "title": "The Baron's Gift",
+   "kind": "page",
+   "status": "stub",
+   "plot": "The Baron's purse is on your table, and the vote is tomorrow.",
+   "choices": [
+    {
+     "to": 38,
+     "text": "Give it back in front of the whole council",
+     "needs": "",
+     "effects": [
+      "law+1",
+      "good+1",
+      "works+1"
+     ]
+    },
+    {
+     "to": 150,
+     "text": "Keep it, and vote however he likes, for ever",
+     "needs": "",
+     "effects": []
+    }
+   ]
+  },
+  {
+   "id": 187,
+   "title": "The Council's Debt",
+   "kind": "page",
+   "status": "stub",
+   "plot": "You lend the council money at interest; now the council owes your house a great deal.",
+   "choices": [
+    {
+     "to": 154,
+     "text": "Forgive the debt and go back to honest trading",
+     "needs": "",
+     "effects": [
+      "good+2",
+      "coins-3",
+      "works+1"
+     ]
+    },
+    {
+     "to": 38,
+     "text": "Call in the debt, every coin, on the day it is due",
+     "needs": "",
+     "effects": [
+      "coins+4",
+      "evil+1",
+      "trap"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 189,
+   "title": "The Rival Court",
+   "kind": "page",
+   "status": "stub",
+   "plot": "Another necromancer rises across the Reed Sea and sends you a crown.",
+   "choices": [
+    {
+     "to": 38,
+     "text": "Lead your army through the dark reeds and destroy hers",
+     "needs": "",
+     "effects": [
+      "grave+1",
+      "evil+1"
+     ]
+    },
+    {
+     "to": 38,
+     "text": "Share the marsh with her, a court on each shore",
+     "needs": "",
+     "effects": [
+      "evil+1",
+      "horde+1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 191,
+   "title": "The Raw Recruit",
+   "kind": "page",
+   "status": "stub",
+   "plot": "Captain Greaves puts you through a winter of drills at the Works; you are the oldest recruit by ten years.",
+   "choices": [
+    {
+     "to": 15,
+     "text": "Ask for a place on the Heart's wagon",
+     "needs": "",
+     "effects": [
+      "defence+1",
+      "spear+1"
+     ]
+    },
+    {
+     "to": 16,
+     "text": "Ask to guard the stores wagon instead",
+     "needs": "",
+     "effects": [
+      "ledger+1",
+      "law+1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 192,
+   "title": "The Book of the Heart",
+   "kind": "page",
+   "status": "stub",
+   "plot": "You write the first book of the Heart's runes; there is only one copy.",
+   "choices": [
+    {
+     "to": 98,
+     "text": "Give a copy to the Works",
+     "needs": "",
+     "effects": [
+      "works+1",
+      "good+1"
+     ]
+    },
+    {
+     "to": 98,
+     "text": "Keep the only copy",
+     "needs": "",
+     "effects": [
+      "runes+1",
+      "item:heartbook"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 193,
+   "title": "The Quartermaster",
+   "kind": "page",
+   "status": "stub",
+   "plot": "The thief is the army's quartermaster, an old friend of the Works.",
+   "choices": [
+    {
+     "to": 118,
+     "text": "Tell Pim the truth and turn him in",
+     "needs": "",
+     "effects": [
+      "law+1",
+      "works+1"
+     ]
+    },
+    {
+     "to": 118,
+     "text": "Make him pay it back quietly and keep him on",
+     "needs": "",
+     "effects": [
+      "charisma+1",
+      "coins+1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 194,
+   "title": "The Old Squad",
+   "kind": "page",
+   "status": "stub",
+   "plot": "Tobin's old squad meets at Dunya's castle, and the young watch want to hear the story.",
+   "choices": [
+    {
+     "to": 38,
+     "text": "Tell the young watch the true story, as it was",
+     "needs": "",
+     "effects": [
+      "speech+1",
+      "works+1"
+     ]
+    },
+    {
+     "to": 38,
+     "text": "Tell it bigger and better than it was",
+     "needs": "",
+     "effects": [
+      "charisma+1",
+      "chaos+1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 195,
+   "title": "The Foundry Fire",
+   "kind": "page",
+   "status": "stub",
+   "plot": "A fire starts in the foundry while the first tank is in the moulds.",
+   "choices": [
+    {
+     "to": 131,
+     "text": "Save the moulds",
+     "needs": "",
+     "effects": [
+      "forge+1",
+      "health-1",
+      "trap"
+     ]
+    },
+    {
+     "to": 131,
+     "text": "Save the workers first",
+     "needs": "",
+     "effects": [
+      "good+1",
+      "charisma+1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 196,
+   "title": "The Herb Thief",
+   "kind": "page",
+   "status": "stub",
+   "plot": "Someone steals your herbs every night; it is a Horde girl, for her mother.",
+   "choices": [
+    {
+     "to": 102,
+     "text": "Teach her to gather her own",
+     "needs": "",
+     "effects": [
+      "healing+1",
+      "horde+1",
+      "good+1"
+     ]
+    },
+    {
+     "to": 102,
+     "text": "Report her to the wagon guard",
+     "needs": "",
+     "effects": [
+      "law+1",
+      "works+1"
+     ]
+    }
+   ]
   }
  ]
 }

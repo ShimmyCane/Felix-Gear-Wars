@@ -24,5 +24,5 @@ Mara is asleep. The ledger is in front of you. The numbers do not care which you
 
 ## Choices
 
-- [22] Share the grain with hungry Bramley Cross {good+1, charisma+1, works+1, ledger+1}
-- [22] Sell the spare grain at a good price {coins+3, trade+1, ledger+1}
+- [79] Share the grain with hungry Bramley Cross {good+1, charisma+1, works+1, ledger+1}
+- [80] Sell the spare grain at a good price {coins+3, trade+1, ledger+1}

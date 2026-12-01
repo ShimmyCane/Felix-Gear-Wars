@@ -18,9 +18,12 @@ And then you see it. Halfway down the slope, standing on a rock and shouting ord
 
 It is a long way down, and there is nobody between you and him.
 
+Behind you, two farmers are carrying a wounded boy up the hill towards Ivo's camp beds, and they need a third pair of hands.
+
 "Hold the line," says Thorne, as if she can hear what you are thinking. "Just hold it."
 
 ## Choices
 
-- [11] Hold the line beside the gear-fighters {defence+1, good+1, works+1}
+- [51] Hold the line and learn how the gear-fighters fight {defence+1, good+1, works+1}
+- [56] Help carry the wounded up the hill to Ivo {healing+1, good+1}
 - [47] Charge down the slope alone {strength+1}

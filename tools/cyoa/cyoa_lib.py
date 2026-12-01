@@ -190,6 +190,36 @@ def unkey(k):
     s = dict(k[:-1]); s['items'] = set(k[-1]); return s
 
 
+def needs_keys(needs, cfg):
+    """The sheet keys a needs-string reads ('item:x' for things carried)."""
+    out = set()
+    for part in re.split(r'\s+(?:and|or)\s+', needs.strip()) if needs else []:
+        part = part.strip()
+        if part.startswith('item:'):
+            out.add(part); continue
+        name = part.split(' ')[0]
+        out.add(cfg['axes'][name][0] if name in cfg['axes'] else name)
+    return out
+
+
+def live_keys(book):
+    """For each page, the sheet keys that any choice from here on can read. Two readers who differ only in other keys have
+    exactly the same futures, so the walk treats them as one (this keeps big books fast)."""
+    pages, cfg = book['pages'], book['config']
+    live = {}
+    for n in reversed(topo_order(book)):
+        k = set()
+        for c in pages[n]['choices']:
+            k |= needs_keys(c['needs'], cfg) | live.get(c['target'], set())
+        live[n] = frozenset(k)
+    return live
+
+
+def live_key(s, live):
+    return tuple(sorted((k, s.get(k, 0)) for k in live if not k.startswith('item:'))) + \
+        (tuple(sorted(i for i in s['items'] if 'item:' + i in live)),)
+
+
 # ---- the wording rubric -------------------------------------------------------------------------------------------
 def pulls(text, cfg):
     t = text.lower()
@@ -221,9 +251,10 @@ def walk(book, start=None):
     sys.setrecursionlimit(20000)
     memo, states = {}, set()
     first = start or min(n for n, p in pages.items() if p['kind'] == 'start')
+    live = live_keys(book)
 
     def go(n, s):
-        k = (n, key(s))
+        k = (n, live_key(s, live[n]))
         if k in memo:
             return memo[k]
         states.add(k)
@@ -347,7 +378,7 @@ def audit(book):
              'endings by kind: %s (target %s)' % (', '.join('%s %d' % (k, kinds.get(k, 0)) for k in T['kinds']), ', '.join('%s %d' % kv for kv in T['kinds'].items())),
              'roads a reader can walk: %d; longest %d choice pages; full roads within %d to %d pages: %d%%' % (sum(roads.values()), longest, lo, hi,
              round(100 * full_in / max(1, full_roads))),
-             'reader sheets explored: %d' % len(states)]
+             'reader sheets explored: %d (only the parts of a sheet that a later choice reads)' % len(states)]
     return dict(fail=fail, warn=warn, info=info, roads=roads, lens=lens, prob=prob, dist=dist, kinds=dict(kinds), longest=longest,
                 endings=endings, choice_pages=choice_pages, fav=fav, obvious=obvious, states=len(states))
 

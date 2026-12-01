@@ -20,5 +20,5 @@ The gold is humming.
 
 ## Choices
 
-- [31] Help the Ash Wizard lay his cloud {runes+1}
-- [48] Step into Lisk's strange ring early
+- [122] Help the Ash Wizard lay his cloud {runes+1}
+- [123] Step into Lisk's strange ring early

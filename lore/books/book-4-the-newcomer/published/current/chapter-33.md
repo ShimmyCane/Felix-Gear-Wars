@@ -20,5 +20,5 @@ You look at the books. You can see both futures, clear as a sum.
 
 ## Choices
 
-- [38] Pay fair wages and take slower profits {good+1, law+1, coins+3}
-- [38] Squeeze every coin out of the works {evil+1, coins+5}
+- [137] Pay fair wages and take slower profits {good+1, law+1, coins+3}
+- [138] Squeeze every coin out of the works {evil+1, coins+5}

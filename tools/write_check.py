@@ -74,13 +74,18 @@ def check_book(book, res, data, cast_all):
             say('fail', 'the Lore page has chapters %s, published has %s: run python3 tools/make_lore.py' % ([c['n'] for c in pb['chapters']], chapters))
     # 3. each chapter: length, formula phrases, timing files
     texts, formula = {}, {}
+    stubs = {}
+    if book == 4:
+        import lore_cyoa
+        stubs = lore_cyoa.tree_pages()
     for n in chapters:
         text = open(os.path.join(cur, 'chapter-%02d.md' % n), encoding='utf-8').read()
         texts[n] = text
         epilogue = bool(re.match(r'#\s*Epilogue', text))
         words = len(re.findall(r"[A-Za-z']+", text))
         lo, hi = (300, EPILOGUE_MAX) if epilogue else LENGTH.get(book, (400, 2000))
-        if not lo <= words <= hi:
+        stub = book == 4 and stubs.get(n, {}).get('status') == 'stub'      # a short draft of a stub, to be written in full later
+        if not stub and not lo <= words <= hi:
             say('warn', 'chapter %d has %d words (this book aims for %d to %d)' % (n, words, lo, hi))
         for f in FORMULA:
             c = len(re.findall(f, text, re.I))

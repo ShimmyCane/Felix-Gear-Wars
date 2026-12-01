@@ -18,5 +18,5 @@ There are two kinds of keeper you could be now, and both of them are good. You c
 
 ## Choices
 
-- [38] Teach every newcomer what you know {speech+1, good+1}
+- [144] Teach every newcomer what you know {speech+1, good+1}
 - [38] Heal the Horde folk first {horde+1, healing+1}

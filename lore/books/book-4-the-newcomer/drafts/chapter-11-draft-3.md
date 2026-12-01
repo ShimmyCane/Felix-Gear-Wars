@@ -20,10 +20,13 @@ So the meadow lifts the Heart out of its old hill, on ropes, with many hands. It
 
 The Works needs guards for the road, and for its gates when the Heart arrives: people who can hold a spear, or a line. It needs crafters too, people who already know a trade: the forge, the runes, the healers' work, the ledgers and the market. And the meadow will still be here, quieter than before, for anyone who wants to stay.
 
+And Baron Brassback's wagons are going the other way, east, to the villages where the friendly Horde companies live. They will take anyone who knows the Horde's ways, or who carries a letter from one of them.
+
 The wagon leaves at dawn.
 
 ## Choices
 
 - [12] Go with the Heart and join the Works' guard (needs spear 1 or defence 2)
 - [13] Go with the Heart and take up a craft (needs forge 1 or runes 1 or healing 1 or ledger 1 or trade 1)
+- [68] Go with Baron Brassback's wagons to the Horde villages (needs horde 1 or item:letter)
 - [14] Stay behind in the emptying meadow

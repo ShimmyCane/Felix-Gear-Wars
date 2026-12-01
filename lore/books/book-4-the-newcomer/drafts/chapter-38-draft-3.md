@@ -33,9 +33,10 @@ Some roads are open to you now, and some are closed, and that is the shape of a 
 - [39] Keep the wall to the end (needs spear 2 and law 1 or spear 3)
 - [40] Run the brass works to the end (needs ledger 2 and coins 6 or ledger 2 and good 2 or forge 4 or forge 3 and coins 5)
 - [41] Rule the Reed Sea (needs grave 2 and evil 2)
-- [42] Carry the lantern (needs grave 1 and good 1)
+- [42] Carry the lantern (needs grave 1 and good 1 or item:lantern and good 2)
 - [43] Heal and teach to the end (needs healing 2 or speech 2)
-- [44] Answer the second voice (needs runes 3)
+- [44] Answer the second voice (needs runes 3 or item:heartbook and runes 2)
 - [45] Speak for the whole valley (needs charisma 3 or works 3)
 - [46] Stand between the two peoples (needs horde 2)
+- [156] Go to the Horde lands as the valley's ambassador (needs horde 3 and speech 2)
 - [50] Sit by the Heart and rest

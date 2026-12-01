@@ -22,5 +22,5 @@ But Teodor is right there. If somebody broke his ring in the dark, before dawn, 
 
 ## Choices
 
-- [31] Strike the wall's far end with everyone {defence+1, law+1, works+1}
+- [115] Find the wall's thin end and strike it with everyone {defence+1, law+1, works+1}
 - [47] Charge Teodor's shield ring alone in the dark

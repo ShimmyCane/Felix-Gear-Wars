@@ -61,6 +61,7 @@ def main():
             continue                            # a book shows on the page once it is published
         chapters = []
         prompts = read_prompts(b['folder'])
+        tree = lore_cyoa.tree_pages() if b.get('cyoa') and os.path.exists(lore_cyoa.TREE) else {}   # book 4: each page's kind and status
         cur = os.path.join(ROOT, 'lore', 'books', b['folder'], 'published', 'current')
         for n in sorted(int(m.group(1)) for f in os.listdir(cur) for m in [re.match(r'chapter-(\d+)\.md$', f)] if m):
             title, paras, epilogue, choices = read_chapter(b['folder'], n)
@@ -74,7 +75,9 @@ def main():
                     timing = {'paras': tj['paras'], 'cues': tj.get('cues', []), 'duration': tj.get('duration')}
             ch = {'n': n, 'title': title, 'epilogue': epilogue, 'paragraphs': paras, 'audio': audio if has_audio else None, 'timing': timing, 'prompts': prompts.get(n, [])}
             if b.get('cyoa'):
-                ch['kind'] = 'end' if not choices else ('knot' if title.startswith('Knot') else 'page')
+                tp = tree.get(n, {})
+                ch['kind'] = tp.get('kind') or ('end' if not choices else ('knot' if title.startswith('Knot') else 'page'))
+                ch['status'] = tp.get('status', 'written')      # 'stub': a short draft, still to be written in full
                 ch['choices'] = [{'to': c['target'], 'text': c['text'], 'needs': c['needs'], 'effects': c['effects']} for c in choices]
             chapters.append(ch)
         vfile = os.path.join(ROOT, 'lore', 'books', b['folder'], 'published', 'current', 'VERSION')
@@ -82,7 +85,7 @@ def main():
         book = {'no': b['no'], 'title': b['title'], 'version': version, 'chapters': chapters}
         if b.get('cyoa'):                       # the reader's character sheet: where it starts, and the early endings
             book['cyoa'] = {'start': lore_cyoa.START, 'stats': lore_cyoa.STATS, 'skills': lore_cyoa.SKILLS, 'cap': lore_cyoa.CAP,
-                            'early': sorted(lore_cyoa.EARLY)}
+                            'early': sorted(n for n, p in tree.items() if p['kind'] in ('end:early', 'end:trap')) or sorted(lore_cyoa.EARLY)}
         books.append(book)
     data = {'books': books}
     body = '// Made by tools/make_lore.py from the chapter drafts. Do not edit by hand.\nwindow.FGW_LORE = %s;\n' % json.dumps(data, ensure_ascii=False, indent=1)

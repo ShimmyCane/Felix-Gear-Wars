@@ -18,5 +18,5 @@ The other is a lantern. A little brass one, old and dented, that you found in th
 
 ## Choices
 
-- [38] Crown yourself lord of the Reed Sea {evil+2, grave+1}
+- [189] Crown yourself lord of the Reed Sea {evil+2, grave+1}
 - [38] Light a lantern on your tower {good+3, healing+1}

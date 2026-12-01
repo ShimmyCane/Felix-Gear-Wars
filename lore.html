@@ -57,6 +57,8 @@
   .loreChoices button[disabled] { background: var(--panel); opacity: .6; font-weight: 600; }
   .loreChoices button .why { display: block; font-size: 14px; font-weight: 600; font-style: italic; margin-top: 3px; }
   .loreChoices button.again { background: var(--panel); }
+  .loreStub { display: inline-block; margin: 0 0 10px; padding: 2px 10px; border: 2px dashed var(--ink); border-radius: 999px; font-size: 13px; font-weight: 800; }
+  .loreStub[hidden] { display: none; }
   .loreSheet { margin: 14px 0 0; background: var(--panel); border: 2px solid var(--ink); border-radius: 14px; padding: 8px 14px; }
   .loreSheet[hidden] { display: none; }
   .loreSheet summary { min-height: 40px; display: flex; align-items: center; font-weight: 800; cursor: pointer; }
@@ -101,6 +103,7 @@
   <h1 id="loreTitle" class="loreTitle">Lore</h1>
   <div id="loreBooks" class="loreBooks" role="group" aria-label="Books"></div>
   <nav id="loreNav" class="loreNav" aria-label="Chapters"></nav>
+  <span id="loreStub" class="loreStub" hidden>Draft page: a short sketch, to be written in full</span>
   <article class="loreCard" id="loreCard"></article>
   <section id="loreChoices" class="loreChoices" aria-label="What do you do?" hidden></section>
   <details id="loreSheet" class="loreSheet" hidden><summary>Your sheet</summary><div id="loreSheetBody"></div></details>
@@ -273,8 +276,8 @@
     if (m && m[2]) { book = +m[1]; chap = +m[2]; } else if (m) { chap = +m[1]; }
     var bi = Math.max(0, Math.min(books.length - 1, book - 1));
     if (!bookOpen(bi)) return firstUnread();
-    var ci = Math.max(1, Math.min(books[bi].chapters.length, chap));
-    return [bi, ci];
+    var has = books[bi].chapters.some(function (x) { return x.n === chap; });
+    return [bi, has ? chap : books[bi].chapters[0].n];
   }
   // the image prompts for the chapter, in the Settings panel; each one can be copied whole
   function buildPics(c) {
@@ -297,7 +300,8 @@
   function show(bi, k, push) {
     if (!bookOpen(bi)) { var fu = firstUnread(); bi = fu[0]; k = fu[1]; }
     if (bi !== navBook) buildNav(bi);
-    b = bi; n = k; var book = books[bi], c = book.chapters[k - 1];
+    var book = books[bi], c = book.chapters.find(function (x) { return x.n === k; }) || book.chapters[0]; k = c.n;
+    b = bi; n = k;
     markRead(bi, k);
     document.getElementById('loreBook').textContent = 'Book ' + book.no + ': ' + book.title;
     var head = c.epilogue ? 'Epilogue' : (book.cyoa ? 'Page ' : 'Chapter ') + c.n;
@@ -388,7 +392,7 @@
     });
     return s;
   }
-  var ITEM = { scar: 'an old scar', notes: "Captain Cogsworth's notes" };
+  var ITEM = { scar: 'an old scar', notes: "Captain Cogsworth's notes", letter: "the Horde runner's letter", map: "the Horde camp's map" };
   function needsText(needs) {
     return needs.replace(/item:(\w+)/g, function (_, x) { return ITEM[x] || x; }).replace(/\bgrave\b/g, 'grave runes').replace(/\bhorde\b/g, "the Horde folk's trust")
       .replace(/\bworks\b/g, "the Works' trust").replace(/ or /g, ', or ');
@@ -418,6 +422,7 @@
   }
   function cyoaShow(book, c) {
     var on = !!book.cyoa;
+    document.getElementById('loreStub').hidden = !(on && c.status === 'stub');
     choicesBox.hidden = !on; sheetBox.hidden = !on; steps.hidden = on;
     help.textContent = on ? 'Every page ends in a choice. What you have done so far opens some roads and shuts others; your sheet keeps count, on this device.' :
       'Chapters read one at a time. Start at chapter 1; the link keeps your place (for example, lore.html#2-3 for book 2, chapter 3).';
@@ -429,7 +434,7 @@
     cySave(st);
     drawSheet(book, st.sheet);
     choicesBox.textContent = '';
-    var h = document.createElement('h2'); h.textContent = c.kind === 'end' ? 'The end' : 'What do you do?'; choicesBox.appendChild(h);
+    var h = document.createElement('h2'); h.textContent = (c.kind || '').indexOf('end') === 0 ? 'The end' : 'What do you do?'; choicesBox.appendChild(h);
     (c.choices || []).forEach(function (ch) {
       if (needsOk(st.sheet, ch.needs)) {
         cyBtn(ch.text, '', function () {
@@ -438,7 +443,7 @@
         });
       } else cyBtn(ch.text, 'Needs ' + needsText(ch.needs), null);
     });
-    if (c.kind === 'end') {
+    if ((c.kind || '').indexOf('end') === 0) {
       if (st.knot) cyBtn('Go back to the last knot (page ' + st.knot.page + ')', '', function () {
         var k = cyLoad(book), kn = k.knot; k.sheet = kn.sheet; k.path = kn.path.slice(); k.page = kn.page; cySave(k); show(bi, kn.page, true);
       }, 'again');

@@ -16,5 +16,5 @@ The wagons leave at the end of the month. The hall would be yours for the rest o
 
 ## Choices
 
-- [22] Go with the healers on the long road {healing+1, good+1}
-- [50] Stay and run the hall for the rest of your days
+- [100] Go with the healers on the long road {healing+1, good+1}
+- [101] Stay and run the hall for the rest of your days

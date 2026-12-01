@@ -24,6 +24,6 @@ Or, the thought comes to you very quietly, there is still a great deal of money 
 
 ## Choices
 
-- [31] Pay the riders from your own purse (needs coins 3) {coins-3, charisma+1, good+1}
-- [31] Make them wait, and keep the books straight {law+1, ledger+1}
-- [49] Keep the pay for yourself
+- [117] Pay the riders from your own purse (needs coins 3) {coins-3, charisma+1, good+1}
+- [117] Make them wait, and keep the books straight {law+1, ledger+1}
+- [162] Keep the pay for yourself

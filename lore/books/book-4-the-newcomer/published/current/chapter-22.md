@@ -12,7 +12,7 @@ Under the Keep, in a cellar nobody knew was there, there is a ring of old gears,
 
 The courtyard of the Keep is full of people. A young captain called Tobin Ashgrove is choosing his squad. Mara Quill, grey and bent now with her spectacles on a string, is looking for someone who can count money for an army. The healers want field healers. The wizards want battlemages. The Keep wants someone to train the green trainees who keep arriving through other, smaller rings. And the foundry wants smiths, for something big and new.
 
-There are other people in the courtyard too, people who have spent their lives in darker trades, watching it all from the edges.
+There are other people in the courtyard too, people who have spent their lives in darker trades, watching it all from the edges. A Horde captain under a white flag is asking for somebody who can talk to her people. And traders are loading wagons to follow the army through, because an army needs boots and bread as much as spears.
 
 And there is a little farm going spare, on the slope below the Keep, for anyone who has done enough, and would like to watch the young ones go.
 
@@ -28,4 +28,6 @@ You look at the silver ring. Your knees ache. Your heart is going faster than it
 - [28] Go through and wake the rusted fallen (needs grave 2 and evil 1)
 - [29] Go through as a spy for whoever pays (needs stealth 2 or stealth 1 and horde 1)
 - [30] Stay and build the foundry (needs forge 2)
-- [50] Keep a small farm and let the young ones go
+- [113] Go through as an envoy to the Horde captains (needs horde 2 or speech 2)
+- [158] Follow the army with a trader's wagon (needs trade 2 or coins 4)
+- [160] Keep a small farm and let the young ones go

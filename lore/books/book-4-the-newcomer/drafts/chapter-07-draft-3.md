@@ -20,5 +20,5 @@ You could untie the string. Or you could do what Oda would want, and get on with
 
 ## Choices
 
-- [11] Carve a better gear {forge+1}
-- [11] Read Captain Cogsworth's old notes (needs intelligence 2) {runes+1, item:notes}
+- [54] Carve a better gear {forge+1}
+- [55] Read Captain Cogsworth's old notes (needs intelligence 2) {runes+1, item:notes}

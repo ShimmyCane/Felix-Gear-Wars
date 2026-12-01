@@ -54,6 +54,16 @@ Gathered while planning book 4 of Felix Gear Wars (50 written pages, then a 160-
 23. **Make diagrams from JSON.** One engine writes book.json and analysis.json; the HTML map, the SVG diagrams and the reports all read
     them, so nothing can show an old tree.
 
+27. **Track only what the future reads.** Adding three items multiplied the sheets past 11 GB. Two readers who differ only in things no
+    later choice checks have the same futures; keying the walk on each page's "live" sheet keys gave identical results with a fraction
+    of the sheets.
+28. **When a kind gets richer, find every place that tested the old one.** Endings became `end:life`, `end:early` and so on; the reader
+    page still tested `kind === 'end'`, and every ending lost its buttons. The page test caught it.
+29. **Write the busiest stubs first.** The heat map ranks stubs by how many readers reach them; writing that half in full put finished
+    pages on most readers' roads at once.
+30. **Cull fake choices.** A page whose two choices lead to the same place with the same effects is padding; if nobody reaches it
+    either, cut it and retire its number.
+
 ## Naming roads
 24. **Name a road by time and choice.** Letters for the eras of a life, two digits for each choice's place on its page: a code is short,
     readable ("a lot happened in C, nothing in E") and decodes to exactly one road. A bare letter shows an era slept through.

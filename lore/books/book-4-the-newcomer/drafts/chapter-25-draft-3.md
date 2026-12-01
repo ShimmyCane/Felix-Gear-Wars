@@ -18,5 +18,5 @@ Hal Brennick is limping in through the door. His bad knee has given out at last.
 
 ## Choices
 
-- [31] Go forward with Sefa {healing+1}
-- [31] Stay with the wounded and the monks {good+1, charisma+1}
+- [119] Go forward with Sefa {healing+1}
+- [120] Stay with the wounded and the monks {good+1, charisma+1}

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Choose-your-own-adventure books (book 4): one parser for the plan and the pages, and a checker that walks every reader through.
 
-    python3 -I tools/lore_cyoa.py plan             # check the plan (the ```pages block of outline D)
-    python3 -I tools/lore_cyoa.py pages [--drafts] # check the written pages (published, or the draft-3 files) against the plan
+    python3 -I tools/lore_cyoa.py plan             # version 1: check the 50-page plan (the ```pages block of outline D)
+    python3 -I tools/lore_cyoa.py pages [--drafts] # the written pages (published, or the draft-3 files) against the tree (version 2)
     python3 -I tools/lore_cyoa.py tree             # the whole framework (planning/tree.md) through tools/cyoa: roads, branches, the
                                                    # rubric, predicted shares; writes planning/book.json, analysis.json, tree.html, report.md
 
@@ -199,6 +199,13 @@ CONFIG = os.path.join(BOOK, 'planning', 'cyoa_config.json')
 OUTDIR = os.path.join(BOOK, 'planning')
 
 
+def tree_pages():
+    # the pages of planning/tree.md (kind, status, plot, choices), through tools/cyoa
+    sys.path.insert(0, os.path.join(HERE, 'cyoa'))
+    import cyoa_lib as L
+    return L.load(TREE, CONFIG)['pages']
+
+
 def tree_build():
     """Audit the tree and write planning/book.json, analysis.json, tree.html and report.md (tools/cyoa/cyoa.py build)."""
     sys.path.insert(0, os.path.join(HERE, 'cyoa'))
@@ -215,13 +222,39 @@ def main():
         cyoa.print_audit(a)
         print('wrote planning/book.json, analysis.json, tree.html, report.md')
         sys.exit(1 if a['fail'] else 0)
-    plan = parse_plan()
-    fail, warn, _ = check(plan, 'plan')
-    if args[0] == 'pages':
+    if args[0] == 'pages':          # the written pages (published, or the draft-3 files) against the tree, as readers walk them
+        sys.path.insert(0, os.path.join(HERE, 'cyoa'))
+        import cyoa_lib as L
+        tree = L.load(TREE, CONFIG)
         pages = written_pages('--drafts' in args)
-        f2, w2, _ = check(pages, 'pages') if pages else (['no written pages yet'], [], {})
-        fail += f2 + compare(plan, pages)
-        warn += w2
+        fail = []
+        for n, p in sorted(tree['pages'].items()):
+            w = pages.get(n)
+            if not w:
+                fail.append('page %d (%s) is in the tree but not written' % (n, p['title'])); continue
+            if w['title'] != p['title']:
+                fail.append('page %d: title "%s", the tree says "%s"' % (n, w['title'], p['title']))
+            ta = [(c['target'], c['needs'], tuple(c['effects'])) for c in p['choices']]
+            wa = [(c['target'], c['needs'], tuple(c['effects'])) for c in w['choices']]
+            if ta != wa:
+                fail.append('page %d: choices differ from the tree (tree %s; page %s)' % (n, ta, wa))
+            if not w['body']:
+                fail.append('page %d: no text' % n)
+        for n in sorted(set(pages) - set(tree['pages'])):
+            fail.append('page %d is written but not in the tree' % n)
+        warn = []
+        if not fail:
+            book = dict(tree, pages={n: dict(tree['pages'][n], choices=pages[n]['choices']) for n in tree['pages']})
+            a = L.audit(book)
+            fail += a['fail']; warn += [w for w in a['warn'] if 'knot' in w or 'back in time' in w]
+            print('pages: %d pages (%d written in full, %d short drafts of stubs); %s' % (len(pages), sum(p['status'] == 'written' for p in tree['pages'].values()),
+                  sum(p['status'] != 'written' for p in tree['pages'].values()), a['info'][3]))
+        for m in fail: print('FAIL', m)
+        for m in warn: print('warn', m)
+        print('cyoa check: %d failed, %d warnings' % (len(fail), len(warn)))
+        sys.exit(1 if fail else 0)
+    plan = parse_plan()             # version 1: the 50-page plan in outline D (kept for its history)
+    fail, warn, _ = check(plan, 'plan')
     for m in fail:
         print('FAIL', m)
     for m in warn:

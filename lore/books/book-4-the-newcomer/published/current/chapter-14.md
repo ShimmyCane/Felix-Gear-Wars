@@ -14,7 +14,7 @@ You find work where you can. There is not much. The mill is still turning, slowl
 
 But on a warm evening, with the river running and the swallows over the wall, it does not feel like dying. It feels like resting.
 
-Word comes that the Works is hiring wagon guards, for the long road. Word comes that the traders on the back roads are hiring too, for jobs nobody asks too many questions about. Crow is looking at you from the grave field as if he wants to ask you something.
+Word comes that the Works is hiring wagon guards for the long road, and that its guard will even take a raw recruit and teach them the spear, for pay. Word comes that the traders on the back roads are hiring too, for jobs nobody asks too many questions about. Crow is looking at you from the grave field as if he wants to ask you something.
 
 You are old enough now to decide what the rest of your life looks like.
 
@@ -23,4 +23,5 @@ You are old enough now to decide what the rest of your life looks like.
 - [17] Run goods along the back roads (needs stealth 1 or trade 1) {trade+1}
 - [21] Keep the grave field with the old digger (needs grave 1) {grave+1}
 - [15] Walk to the Works and sign on as a wagon guard (needs spear 1) {defence+1}
-- [50] Settle in the meadow for good
+- [191] Walk to the Works and learn the spear in the guard, for pay {strength+1, defence+1}
+- [159] Settle in the meadow for good

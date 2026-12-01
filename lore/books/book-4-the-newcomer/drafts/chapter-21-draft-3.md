@@ -16,5 +16,5 @@ Out on the old battlefield, under the grass, a great many rusted helmets are wai
 
 ## Choices
 
-- [22] Speak the grave runes aloud (needs grave 1) {grave+1, evil+1}
-- [22] Burn the rune book {good+1, healing+1}
+- [104] Speak the grave runes aloud (needs grave 1) {grave+1, evil+1}
+- [105] Burn the rune book {good+1, healing+1}

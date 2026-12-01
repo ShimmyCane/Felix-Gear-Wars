@@ -18,5 +18,5 @@ The pieces of the trigger are still lying on the bench, waiting.
 
 ## Choices
 
-- [22] Invent a better crossbow trigger (needs intelligence 2) {forge+1, intelligence+1}
-- [22] Rush the order and cut corners {coins+2, health-1}
+- [91] Invent a better crossbow trigger (needs intelligence 2) {forge+1, intelligence+1}
+- [92] Rush the order and cut corners {coins+2, health-1}

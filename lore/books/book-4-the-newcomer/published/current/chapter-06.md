@@ -28,5 +28,5 @@ Behind you, far away, the bell on the bridge begins to ring again. The wall need
 
 ## Choices
 
-- [11] Slip back and warn the wall {stealth+1, good+1, works+1}
-- [11] Stay by their fire and tell them about the wall {evil+1, horde+1, chaos+1}
+- [52] Slip back and warn the wall {stealth+1, good+1, works+1}
+- [53] Stay by their fire and tell them about the wall {evil+1, horde+1, chaos+1}

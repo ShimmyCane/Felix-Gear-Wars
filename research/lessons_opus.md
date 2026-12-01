@@ -113,6 +113,8 @@ narration setup (a voice per character, sound cues, music on the Lore page). Sho
 40. **The framework lessons travel with the tool.** Planning a 160-page tree taught 23 more lessons (roads not pages, gates, every knot,
     the wording rubric and its false words, momentum, small endings that hog readers, layout by act, diagrams from JSON). They are in
     `tools/cyoa/LESSONS.md`, so they go with the tools into other repos.
+41. **A speaker fix for an unpublished page is refused before publishing.** The continuity check rejects fixes for pages that are not
+    published yet, so publish first, then add the fix (the check is right: a fix for a page nobody can read is stale).
 
 ## Tools made from these lessons
 

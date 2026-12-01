@@ -4,6 +4,19 @@ Newest first. The version number is `F.version` in `js/data.js`; the balance num
 
 ## 0.18.2
 
+- **Book 4 on the Lore page is now the framework tree** (published v004, 185 pages).
+  - **The written pages:** the 50 written pages are re-fitted to their new choices. 56 more are written in full: the stubs that
+    simulated readers reach most, plus five life endings, about 15,000 words. So 106 pages are written.
+  - **Stubs:** 79 are short drafts of a few sentences, shown with a "Draft page" badge, so the whole story can be followed and rated
+    in draft mode.
+  - **Changes to the tree:** 30 new stubs, among them Act 4's first early ends, setbacks that don't end the story, and returning
+    characters. 5 pages with fake choices were culled; their numbers are retired.
+  - **Review:** `reviews/v3-review.md` covers every written page against the new tree and every fix.
+  - **Fixed on the Lore page:** pages are found by number, not position (book 4's numbers have gaps), and the new ending kinds
+    (`end:life` and so on) show their "go back" and "start again" buttons.
+- **`tools/cyoa`: the walker tracks only what matters.** On each page it keeps only the parts of the sheet that a later choice reads.
+  The results are the same; at 185 pages it explores a fraction of the sheets, where the full walk ran out of memory.
+
 - **Draft mode on the Lore page** (on by default; turn it off in ⚙️ Settings). At the very bottom of every chapter and every book 4 page:
   - rate it from 1 to 5 stars, write a quick note, and Save;
   - your earlier notes on that page are listed under it, and your rating is remembered;
