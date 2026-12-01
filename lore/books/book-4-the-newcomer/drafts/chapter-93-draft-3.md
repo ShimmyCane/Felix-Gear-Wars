@@ -16,5 +16,5 @@ You have one forge, one fire, and one pair of hands. Each order is important. Ea
 
 ## Choices
 
-- [95] Make crossbows for the barracks {forge+1, works+1}
-- [95] Make ploughs and tools for the farms {forge+1, good+1}
+- [95] Make crossbows for the barracks {forge+1, works+1, item:crossbow}
+- [95] Make ploughs and tools for the farms {forge+1, good+1, item:tools, strength+1}

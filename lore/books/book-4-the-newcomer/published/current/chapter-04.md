@@ -26,5 +26,5 @@ The purse on his belt is very loose. He is looking at his pie.
 
 ## Choices
 
-- [9] Lift the purse of a fat Horde paymaster {stealth+1, chaos+1}
-- [10] Carry sacks for the miller for honest pay {strength+1, trade+1, law+1}
+- [9] Lift the purse of a fat Horde paymaster {stealth+1, chaos+1, item:purse}
+- [10] Carry sacks for the miller for honest pay {strength+1, trade+1, law+1, item:purse}

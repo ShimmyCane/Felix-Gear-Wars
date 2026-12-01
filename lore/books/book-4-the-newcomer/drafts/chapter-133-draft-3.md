@@ -14,5 +14,5 @@ Or it can trade in something worth more than wool and honey. Because everybody w
 
 ## Choices
 
-- [151] Keep honest books for everyone {ledger+1, law+1}
-- [152] Trade in secrets as well as salt {stealth+1, coins+2}
+- [151] Keep honest books for everyone {ledger+1, law+1, item:ledger, intelligence+1}
+- [152] Trade in secrets as well as salt {stealth+1, coins+2, item:salt}

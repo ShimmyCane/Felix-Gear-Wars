@@ -19,4 +19,4 @@ Mab is still standing in the doorway, waiting.
 ## Choices
 
 - [22] Teach her everything {speech+1, good+1}
-- [22] Work alone, and faster {forge+1, coins+1}
+- [22] Work alone, and faster {forge+1, coins+1, strength+1}

@@ -20,5 +20,5 @@ Vask is waiting.
 
 ## Choices
 
-- [88] Lead them to the wagons {coins+3, horde+1, evil+1}
-- [89] Lead them into the marsh instead {good+1, stealth+1}
+- [88] Lead them to the wagons {coins+3, horde+1, evil+1, trade+1}
+- [89] Lead them into the marsh instead {good+1, stealth+1, dexterity+1}

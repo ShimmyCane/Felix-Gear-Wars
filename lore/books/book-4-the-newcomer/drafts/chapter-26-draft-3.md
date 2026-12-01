@@ -20,5 +20,5 @@ You could send them, on their own, to hold the Ash Road. It would be the first t
 
 ## Choices
 
-- [121] Send them to hold the road alone {speech+1, good+1}
+- [121] Send them to hold the road alone {speech+1, good+1, charisma+1}
 - [173] Keep them close and safe {law+1, speech+1}

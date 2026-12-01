@@ -24,4 +24,4 @@ The dice rattle. The guards cheer. Nobody else has seen the light.
 
 - [11] Stand the watch alone and count the Horde's fires {spear+1, intelligence+1, law+1}
 - [164] Join the guards' dice game {coins+2, charisma+1, chaos+1}
-- [62] Follow the light moving on the slope {stealth+1}
+- [62] Follow the light moving on the slope {stealth+1, dexterity+1}

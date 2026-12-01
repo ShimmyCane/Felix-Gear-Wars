@@ -21,5 +21,5 @@ The paymaster's face is going red. "Thieves!" he roars. "There are thieves in th
 ## Choices
 
 - [58] Empty the paymaster's chest (needs dexterity 2) {coins+3, stealth+1, chaos+1}
-- [59] Hand the purse back and ask what the little key opens {charisma+1, good+1, law+1}
+- [59] Hand the purse back and ask what the little key opens {charisma+1, good+1, law+1, lose:purse}
 - [49] Run for it with the purse

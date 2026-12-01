@@ -19,4 +19,4 @@ Or you could load your cart and follow them through. They need bread on the othe
 ## Choices
 
 - [114] Keep the farm and feed the squads when they come home {good+1}
-- [158] Load your cart and follow the army through the gate {trade+1, coins+1}
+- [158] Load your cart and follow the army through the gate {trade+1, coins+1, charisma+1}

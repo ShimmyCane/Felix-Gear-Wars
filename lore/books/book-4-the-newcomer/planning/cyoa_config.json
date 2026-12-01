@@ -244,50 +244,26 @@
   }
  },
  "item_bonus": {
-  "spear": {
-   "spear": 1
-  },
-  "shield": {
-   "defence": 1
-  },
-  "herbs": {
-   "healing": 1
-  },
-  "ledger": {
-   "ledger": 1
-  },
-  "gear": {
-   "forge": 1
-  },
-  "tools": {
-   "forge": 1
-  },
-  "map": {
-   "stealth": 1
-  },
-  "letter": {
-   "horde": 1
-  },
-  "notes": {
+  "lantern": {
    "runes": 1
   },
   "heartbook": {
    "runes": 1
   },
-  "lantern": {
+  "notes": {
    "runes": 1
+  },
+  "songbook": {
+   "speech": 1
   },
   "badge": {
    "charisma": 1
   },
-  "crossbow": {
+  "shield": {
    "defence": 1
   },
-  "purse": {
-   "coins": 2
-  },
-  "songbook": {
-   "speech": 1
+  "crossbow": {
+   "defence": 1
   }
  }
 }

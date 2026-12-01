@@ -309,8 +309,58 @@ def live_keys(book):
     return live
 
 
-def live_key(s, live):
-    return tuple(sorted((k, s.get(k, 0)) for k in live if not k.startswith('item:'))) + \
+def clamps(book):
+    """For each page and sheet key: the range outside which values are all the same to the future. Past the highest threshold any
+    later need checks (plus the most that later choices can take away), every value passes the same needs; below the lowest (minus the
+    most later choices can add), every value fails them. Returns {page: {key: (low, high)}}."""
+    pages, cfg = book['pages'], book['config']
+    cut, inc, dec = {}, {}, {}
+    def deltas(c):
+        d = {}
+        for e in c['effects']:
+            m = re.match(r'^([a-z_]+)([+-])(\d+)$', e)
+            if m:
+                k, v = m.group(1), int(m.group(3)) * (1 if m.group(2) == '+' else -1)
+                if k in cfg['axes']:
+                    k, sg = cfg['axes'][k]; v *= sg
+                d[k] = d.get(k, 0) + v
+        return d
+    def cuts(needs):
+        out = {}
+        for part in re.split(r'\s+(?:and|or)\s+', needs.strip()) if needs else []:
+            part = part.strip()
+            if part.startswith('item:'):
+                continue
+            name, _, num = part.partition(' '); num = int(num or 1)
+            if name in cfg['axes']:
+                k, sg = cfg['axes'][name]; t = num if sg > 0 else -num
+            else:
+                k, t = name, num
+            out.setdefault(k, set()).add(t)
+        return out
+    for n in reversed(topo_order(book)):
+        c_n, i_n, d_n = {}, {}, {}
+        for c in pages[n]['choices']:
+            for k, ts in cuts(c['needs']).items():
+                c_n.setdefault(k, set()).update(ts)
+            t = c['target']; dl = deltas(c)
+            for k, ts in cut.get(t, {}).items():
+                c_n.setdefault(k, set()).update(ts)
+            for k in set(dl) | set(inc.get(t, {})) | set(dec.get(t, {})):
+                i_n[k] = max(i_n.get(k, 0), max(dl.get(k, 0), 0) + inc.get(t, {}).get(k, 0))
+                d_n[k] = max(d_n.get(k, 0), max(-dl.get(k, 0), 0) + dec.get(t, {}).get(k, 0))
+        cut[n], inc[n], dec[n] = c_n, i_n, d_n
+    return {n: {k: (min(ts) - inc[n].get(k, 0) - 1, max(ts) + dec[n].get(k, 0) + 1) for k, ts in cut[n].items()} for n in pages}
+
+
+def live_key(s, live, clamp=None):
+    clamp = clamp or {}
+    def v(k):
+        x = s.get(k, 0)
+        if k in clamp:
+            lo, hi = clamp[k]; x = lo if x < lo else hi if x > hi else x
+        return x
+    return tuple(sorted((k, v(k)) for k in live if not k.startswith('item:'))) + \
         (tuple(sorted(i for i in s['items'] if 'item:' + i in live)),)
 
 
@@ -346,9 +396,10 @@ def walk(book, start=None):
     memo, states = {}, set()
     first = min(n for n, p in pages.items() if p['kind'] == 'start')
     live = live_keys(book)
+    clamp = clamps(book)
 
     def go(n, s):
-        k = (n, live_key(s, live[n]))
+        k = (n, live_key(s, live[n], clamp.get(n)))
         if k in memo:
             return memo[k]
         states.add(k)

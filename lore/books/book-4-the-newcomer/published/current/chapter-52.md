@@ -18,5 +18,5 @@ Rook is waiting, pencil in hand, to see if there is anything more.
 
 ## Choices
 
-- [11] Tell him only what you saw {law+1, works+1}
-- [11] Keep one secret back to sell later {stealth+1, coins+1, chaos+1}
+- [11] Tell him only what you saw {law+1, works+1, speech+1}
+- [11] Keep one secret back to sell later {stealth+1, coins+1, chaos+1, dexterity+1}

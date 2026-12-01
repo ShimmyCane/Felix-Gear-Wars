@@ -22,5 +22,5 @@ Up the long road, the Works is at the Keep by now. Pim will be keeping Mara's le
 
 ## Choices
 
-- [82] Walk on to the Keep to learn from Pim {speech+1, works+1}
+- [82] Walk on to the Keep to learn from Pim {speech+1, works+1, charisma+1}
 - [84] Become Bramley's reeve and stay {law+1}

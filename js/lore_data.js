@@ -2184,7 +2184,7 @@ window.FGW_LORE = {
   {
    "no": 4,
    "title": "The Newcomer",
-   "version": 5,
+   "version": 7,
    "chapters": [
     {
      "n": 1,
@@ -2215,7 +2215,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "strength+1",
-        "spear+1"
+        "spear+1",
+        "item:spear"
        ]
       },
       {
@@ -2232,7 +2233,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "dexterity+1",
-        "coins+1"
+        "coins+1",
+        "item:bread"
        ]
       }
      ]
@@ -2266,7 +2268,8 @@ window.FGW_LORE = {
        "effects": [
         "spear+1",
         "defence+1",
-        "law+1"
+        "law+1",
+        "item:spear"
        ]
       },
       {
@@ -2309,7 +2312,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "forge+1",
-        "intelligence+1"
+        "intelligence+1",
+        "item:gear"
        ]
       },
       {
@@ -2318,7 +2322,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "healing+1",
-        "good+1"
+        "good+1",
+        "health+1"
        ]
       }
      ]
@@ -2353,7 +2358,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "stealth+1",
-        "chaos+1"
+        "chaos+1",
+        "item:purse"
        ]
       },
       {
@@ -2363,7 +2369,8 @@ window.FGW_LORE = {
        "effects": [
         "strength+1",
         "trade+1",
-        "law+1"
+        "law+1",
+        "item:purse"
        ]
       }
      ]
@@ -2398,7 +2405,8 @@ window.FGW_LORE = {
        "effects": [
         "defence+1",
         "good+1",
-        "works+1"
+        "works+1",
+        "item:gear"
        ]
       },
       {
@@ -2407,7 +2415,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "healing+1",
-        "good+1"
+        "good+1",
+        "health+1"
        ]
       },
       {
@@ -2462,7 +2471,9 @@ window.FGW_LORE = {
        "effects": [
         "evil+1",
         "horde+1",
-        "chaos+1"
+        "chaos+1",
+        "spear+1",
+        "strength+1"
        ]
       }
      ]
@@ -2493,7 +2504,8 @@ window.FGW_LORE = {
        "text": "Carve a better gear",
        "needs": "",
        "effects": [
-        "forge+1"
+        "forge+1",
+        "item:gear"
        ]
       },
       {
@@ -2502,7 +2514,8 @@ window.FGW_LORE = {
        "needs": "intelligence 2",
        "effects": [
         "runes+1",
-        "item:notes"
+        "item:notes",
+        "intelligence+1"
        ]
       }
      ]
@@ -2544,7 +2557,9 @@ window.FGW_LORE = {
        "effects": [
         "coins+2",
         "grave+1",
-        "evil+1"
+        "evil+1",
+        "item:purse",
+        "intelligence+1"
        ]
       }
      ]
@@ -2587,7 +2602,8 @@ window.FGW_LORE = {
        "effects": [
         "charisma+1",
         "good+1",
-        "law+1"
+        "law+1",
+        "lose:purse"
        ]
       },
       {
@@ -2626,7 +2642,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "ledger+1",
-        "intelligence+1"
+        "intelligence+1",
+        "item:ledger"
        ]
       },
       {
@@ -2636,7 +2653,8 @@ window.FGW_LORE = {
        "effects": [
         "coins+2",
         "trade+1",
-        "chaos+1"
+        "chaos+1",
+        "charisma+1"
        ]
       }
      ]
@@ -2757,7 +2775,8 @@ window.FGW_LORE = {
        "text": "Work at Sela's forge",
        "needs": "forge 1",
        "effects": [
-        "forge+1"
+        "forge+1",
+        "strength+1"
        ]
       },
       {
@@ -2773,7 +2792,8 @@ window.FGW_LORE = {
        "text": "Join the healers' hall",
        "needs": "healing 1",
        "effects": [
-        "healing+1"
+        "healing+1",
+        "health+1"
        ]
       },
       {
@@ -2812,7 +2832,8 @@ window.FGW_LORE = {
        "text": "Run goods along the back roads",
        "needs": "stealth 1 or trade 1",
        "effects": [
-        "trade+1"
+        "trade+1",
+        "charisma+1"
        ]
       },
       {
@@ -2837,14 +2858,17 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "strength+1",
-        "defence+1"
+        "defence+1",
+        "item:spear"
        ]
       },
       {
        "to": 159,
        "text": "Settle in the meadow for good",
        "needs": "",
-       "effects": []
+       "effects": [
+        "charisma+1"
+       ]
       }
      ]
     },
@@ -2888,7 +2912,8 @@ window.FGW_LORE = {
         "health-1",
         "speech+1",
         "good+1",
-        "item:scar"
+        "item:scar",
+        "charisma+1"
        ]
       },
       {
@@ -2973,7 +2998,9 @@ window.FGW_LORE = {
        "effects": [
         "ledger+1",
         "coins+2",
-        "law+1"
+        "law+1",
+        "item:ledger",
+        "intelligence+1"
        ]
       },
       {
@@ -2992,7 +3019,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "coins+2",
-        "trade+1"
+        "trade+1",
+        "charisma+1"
        ]
       }
      ]
@@ -3023,7 +3051,8 @@ window.FGW_LORE = {
        "needs": "intelligence 2",
        "effects": [
         "forge+1",
-        "intelligence+1"
+        "intelligence+1",
+        "item:crossbow"
        ]
       },
       {
@@ -3032,7 +3061,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "coins+2",
-        "health-1"
+        "health-1",
+        "charisma+2"
        ]
       }
      ]
@@ -3072,7 +3102,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "runes+1",
-        "charisma+1"
+        "charisma+1",
+        "item:lantern"
        ]
       },
       {
@@ -3144,7 +3175,9 @@ window.FGW_LORE = {
        "needs": "grave 1",
        "effects": [
         "grave+1",
-        "evil+1"
+        "evil+1",
+        "item:gravebook",
+        "intelligence+1"
        ]
       },
       {
@@ -3153,7 +3186,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "good+1",
-        "healing+1"
+        "healing+1",
+        "lose:gravebook"
        ]
       }
      ]
@@ -3317,7 +3351,8 @@ window.FGW_LORE = {
        "effects": [
         "coins-3",
         "charisma+1",
-        "good+1"
+        "good+1",
+        "lose:purse"
        ]
       },
       {
@@ -3326,7 +3361,9 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "law+1",
-        "ledger+1"
+        "ledger+1",
+        "item:ledger",
+        "intelligence+1"
        ]
       },
       {
@@ -3403,7 +3440,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "speech+1",
-        "good+1"
+        "good+1",
+        "charisma+1"
        ]
       },
       {
@@ -3443,7 +3481,8 @@ window.FGW_LORE = {
        "text": "Help the Ash Wizard lay his cloud",
        "needs": "",
        "effects": [
-        "runes+1"
+        "runes+1",
+        "intelligence+1"
        ]
       },
       {
@@ -3491,7 +3530,9 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "good+3",
-        "works+2"
+        "works+2",
+        "grave+1",
+        "intelligence+1"
        ]
       }
      ]
@@ -3534,7 +3575,8 @@ window.FGW_LORE = {
        "effects": [
         "coins+3",
         "horde+1",
-        "chaos+1"
+        "chaos+1",
+        "trade+1"
        ]
       },
       {
@@ -3570,7 +3612,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "forge+1",
-        "coins+2"
+        "coins+2",
+        "strength+1"
        ]
       },
       {
@@ -3690,7 +3733,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "good+1",
-        "charisma+2"
+        "charisma+2",
+        "works+1"
        ]
       }
      ]
@@ -3723,7 +3767,10 @@ window.FGW_LORE = {
        "effects": [
         "good+1",
         "law+1",
-        "coins+3"
+        "coins+3",
+        "ledger+1",
+        "item:purse",
+        "intelligence+1"
        ]
       },
       {
@@ -3732,7 +3779,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "evil+1",
-        "coins+5"
+        "coins+5",
+        "charisma+1"
        ]
       }
      ]
@@ -3763,7 +3811,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "evil+2",
-        "grave+1"
+        "grave+1",
+        "item:crown"
        ]
       },
       {
@@ -3772,7 +3821,9 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "good+3",
-        "healing+1"
+        "healing+1",
+        "item:lantern",
+        "health+1"
        ]
       }
      ]
@@ -3812,7 +3863,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "horde+1",
-        "healing+1"
+        "healing+1",
+        "health+1"
        ]
       }
      ]
@@ -3928,7 +3980,7 @@ window.FGW_LORE = {
       {
        "to": 39,
        "text": "Keep the wall to the end",
-       "needs": "spear 2 and law 1 or spear 3",
+       "needs": "spear 2 and law 1 or spear 3 or defence 4",
        "effects": []
       },
       {
@@ -4303,7 +4355,8 @@ window.FGW_LORE = {
        "text": "Follow the light moving on the slope",
        "needs": "",
        "effects": [
-        "stealth+1"
+        "stealth+1",
+        "dexterity+1"
        ]
       }
      ]
@@ -4334,7 +4387,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "law+1",
-        "works+1"
+        "works+1",
+        "speech+1"
        ]
       },
       {
@@ -4344,7 +4398,8 @@ window.FGW_LORE = {
        "effects": [
         "stealth+1",
         "coins+1",
-        "chaos+1"
+        "chaos+1",
+        "dexterity+1"
        ]
       }
      ]
@@ -4375,7 +4430,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "horde+1",
-        "speech+1"
+        "speech+1",
+        "item:songbook"
        ]
       },
       {
@@ -4385,7 +4441,8 @@ window.FGW_LORE = {
        "effects": [
         "stealth+1",
         "works+1",
-        "item:map"
+        "item:map",
+        "dexterity+1"
        ]
       },
       {
@@ -4433,7 +4490,9 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "coins+2",
-        "trade+1"
+        "trade+1",
+        "item:purse",
+        "charisma+1"
        ]
       }
      ]
@@ -4471,7 +4530,10 @@ window.FGW_LORE = {
        "text": "Put the notes back and say nothing",
        "needs": "",
        "effects": [
-        "law+1"
+        "law+1",
+        "runes+1",
+        "item:notes",
+        "intelligence+1"
        ]
       }
      ]
@@ -4503,7 +4565,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "healing+1",
-        "intelligence+1"
+        "intelligence+1",
+        "item:herbs"
        ]
       },
       {
@@ -4512,8 +4575,9 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "health-1",
-        "healing+1",
-        "trap"
+        "healing+2",
+        "trap",
+        "item:herbs"
        ]
       }
      ]
@@ -4543,7 +4607,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "grave+1",
-        "intelligence+1"
+        "intelligence+1",
+        "item:gravebook"
        ]
       },
       {
@@ -4576,7 +4641,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "coins+2",
-        "stealth+1"
+        "stealth+1",
+        "item:purse"
        ]
       },
       {
@@ -4586,7 +4652,8 @@ window.FGW_LORE = {
        "effects": [
         "good+2",
         "charisma+1",
-        "coins-1"
+        "coins-1",
+        "item:bread"
        ]
       },
       {
@@ -4595,7 +4662,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "charisma+2",
-        "coins-2"
+        "coins-2",
+        "lose:purse"
        ]
       }
      ]
@@ -4627,7 +4695,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "horde+1",
-        "trade+1"
+        "trade+1",
+        "charisma+1"
        ]
       },
       {
@@ -4677,7 +4746,10 @@ window.FGW_LORE = {
        "text": "Ask for wages instead of thanks",
        "needs": "",
        "effects": [
-        "coins+2"
+        "coins+2",
+        "ledger+1",
+        "item:purse",
+        "intelligence+1"
        ]
       }
      ]
@@ -4720,7 +4792,9 @@ window.FGW_LORE = {
        "effects": [
         "good+1",
         "law+1",
-        "coins-1"
+        "coins-1",
+        "ledger+1",
+        "item:purse"
        ]
       }
      ]
@@ -4744,7 +4818,9 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "law+1",
-        "works+1"
+        "works+1",
+        "runes+1",
+        "intelligence+1"
        ]
       },
       {
@@ -4753,7 +4829,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "horde+1",
-        "item:letter"
+        "item:letter",
+        "intelligence+1"
        ]
       },
       {
@@ -4920,7 +4997,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "horde+1",
-        "speech+1"
+        "speech+1",
+        "charisma+1"
        ]
       },
       {
@@ -4970,7 +5048,8 @@ window.FGW_LORE = {
        "text": "Track the raiders into the pines alone",
        "needs": "",
        "effects": [
-        "stealth+1"
+        "stealth+1",
+        "dexterity+1"
        ]
       }
      ]
@@ -5098,7 +5177,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "stealth+1",
-        "works+1"
+        "works+1",
+        "dexterity+1"
        ]
       },
       {
@@ -5136,7 +5216,8 @@ window.FGW_LORE = {
        "text": "Hand them to the captain and go back to the wagon",
        "needs": "",
        "effects": [
-        "law+1"
+        "law+1",
+        "trade+1"
        ]
       }
      ]
@@ -5262,7 +5343,8 @@ window.FGW_LORE = {
        "text": "Catch up with the wagons",
        "needs": "",
        "effects": [
-        "ledger+1"
+        "ledger+1",
+        "intelligence+1"
        ]
       }
      ]
@@ -5296,7 +5378,8 @@ window.FGW_LORE = {
        "effects": [
         "coins+2",
         "stealth+1",
-        "chaos+1"
+        "chaos+1",
+        "item:ledger"
        ]
       },
       {
@@ -5338,7 +5421,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "speech+1",
-        "works+1"
+        "works+1",
+        "charisma+1"
        ]
       },
       {
@@ -5378,7 +5462,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "trade+1",
-        "ledger+1"
+        "ledger+1",
+        "item:ledger"
        ]
       },
       {
@@ -5387,7 +5472,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "ledger+1",
-        "works+1"
+        "works+1",
+        "item:ledger"
        ]
       }
      ]
@@ -5420,7 +5506,10 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "good+1",
-        "coins-2"
+        "coins-2",
+        "ledger+1",
+        "item:purse",
+        "intelligence+1"
        ]
       },
       {
@@ -5429,7 +5518,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "evil+2",
-        "coins+1"
+        "coins+1",
+        "trade+1"
        ]
       },
       {
@@ -5485,7 +5575,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "good+1",
-        "charisma+1"
+        "charisma+1",
+        "item:bread"
        ]
       },
       {
@@ -5494,7 +5585,9 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "coins+3",
-        "trade+1"
+        "trade+1",
+        "item:salt",
+        "charisma+1"
        ]
       }
      ]
@@ -5527,7 +5620,8 @@ window.FGW_LORE = {
        "effects": [
         "coins+3",
         "horde+1",
-        "evil+1"
+        "evil+1",
+        "trade+1"
        ]
       },
       {
@@ -5536,7 +5630,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "good+1",
-        "stealth+1"
+        "stealth+1",
+        "dexterity+1"
        ]
       }
      ]
@@ -5580,7 +5675,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "coins+4",
-        "evil+1"
+        "evil+1",
+        "trade+1"
        ]
       },
       {
@@ -5589,7 +5685,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "coins+1",
-        "ledger+1"
+        "ledger+1",
+        "intelligence+1"
        ]
       }
      ]
@@ -5622,7 +5719,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "good+1",
-        "works+1"
+        "works+1",
+        "charisma+1"
        ]
       }
      ]
@@ -5646,7 +5744,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "law+1",
-        "works+1"
+        "works+1",
+        "speech+1"
        ]
       },
       {
@@ -5655,7 +5754,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "horde+1",
-        "chaos+1"
+        "chaos+1",
+        "charisma+1"
        ]
       }
      ]
@@ -5703,7 +5803,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "good+1",
-        "forge+1"
+        "forge+1",
+        "strength+1"
        ]
       },
       {
@@ -5747,7 +5848,8 @@ window.FGW_LORE = {
        "effects": [
         "law+1",
         "forge+1",
-        "coins-1"
+        "coins-1",
+        "strength+1"
        ]
       },
       {
@@ -5783,7 +5885,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "forge+1",
-        "works+1"
+        "works+1",
+        "item:crossbow"
        ]
       },
       {
@@ -5792,7 +5895,9 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "forge+1",
-        "good+1"
+        "good+1",
+        "item:tools",
+        "strength+1"
        ]
       }
      ]
@@ -5846,7 +5951,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "forge+1",
-        "coins+1"
+        "coins+1",
+        "strength+1"
        ]
       }
      ]
@@ -5910,7 +6016,9 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "law+1",
-        "works+1"
+        "works+1",
+        "runes+1",
+        "item:lantern"
        ]
       }
      ]
@@ -5933,7 +6041,8 @@ window.FGW_LORE = {
        "text": "Teach battle runes",
        "needs": "",
        "effects": [
-        "runes+1"
+        "runes+1",
+        "intelligence+1"
        ]
       },
       {
@@ -5996,7 +6105,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "law+1",
-        "works+1"
+        "works+1",
+        "charisma+1"
        ]
       }
      ]
@@ -6049,9 +6159,10 @@ window.FGW_LORE = {
        "text": "Try Juno's untested rune cure",
        "needs": "",
        "effects": [
-        "runes+1",
+        "runes+2",
         "health-1",
-        "trap"
+        "trap",
+        "item:herbs"
        ]
       }
      ]
@@ -6074,7 +6185,9 @@ window.FGW_LORE = {
        "text": "Grow every herb in the books",
        "needs": "",
        "effects": [
-        "healing+1"
+        "healing+1",
+        "item:herbs",
+        "health+1"
        ]
       },
       {
@@ -6116,7 +6229,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "good+1",
-        "healing+1"
+        "healing+1",
+        "health+1"
        ]
       }
      ]
@@ -6149,7 +6263,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "law+1",
-        "grave+1"
+        "grave+1",
+        "intelligence+1"
        ]
       }
      ]
@@ -6181,7 +6296,8 @@ window.FGW_LORE = {
        "text": "Stop before it is too late",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "charisma+1"
        ]
       }
      ]
@@ -6259,7 +6375,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "works+1",
-        "stealth+1"
+        "stealth+1",
+        "dexterity+1"
        ]
       }
      ]
@@ -6283,7 +6400,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "ledger+1",
-        "law+1"
+        "law+1",
+        "item:ledger"
        ]
       },
       {
@@ -6314,7 +6432,8 @@ window.FGW_LORE = {
        "effects": [
         "trade+1",
         "horde+1",
-        "works+1"
+        "works+1",
+        "charisma+1"
        ]
       },
       {
@@ -6323,7 +6442,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "speech+1",
-        "good+1"
+        "good+1",
+        "item:letter"
        ]
       }
      ]
@@ -6370,7 +6490,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "horde+1",
-        "speech+1"
+        "speech+1",
+        "charisma+1"
        ]
       }
      ]
@@ -6424,7 +6545,8 @@ window.FGW_LORE = {
        "effects": [
         "spear+1",
         "health-1",
-        "trap"
+        "trap",
+        "charisma+1"
        ]
       }
      ]
@@ -6449,7 +6571,8 @@ window.FGW_LORE = {
        "effects": [
         "defence+1",
         "good+1",
-        "works+1"
+        "works+1",
+        "item:lantern"
        ]
       },
       {
@@ -6489,7 +6612,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "ledger+1",
-        "law+1"
+        "law+1",
+        "item:purse"
        ]
       },
       {
@@ -6539,7 +6663,9 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "coins+2",
-        "chaos+1"
+        "chaos+1",
+        "stealth+1",
+        "dexterity+1"
        ]
       }
      ]
@@ -6602,7 +6728,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "horde+1",
-        "healing+1"
+        "healing+1",
+        "health+1"
        ]
       },
       {
@@ -6734,7 +6861,9 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "evil+2",
-        "grave+1"
+        "grave+1",
+        "item:crown",
+        "intelligence+1"
        ]
       },
       {
@@ -6778,7 +6907,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "good+1",
-        "works+1"
+        "works+1",
+        "charisma+1"
        ]
       },
       {
@@ -6854,7 +6984,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "forge+1",
-        "works+1"
+        "works+1",
+        "strength+1"
        ]
       }
      ]
@@ -6917,7 +7048,9 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "ledger+1",
-        "law+1"
+        "law+1",
+        "item:ledger",
+        "intelligence+1"
        ]
       },
       {
@@ -6926,7 +7059,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "stealth+1",
-        "coins+2"
+        "coins+2",
+        "item:salt"
        ]
       }
      ]
@@ -6949,7 +7083,9 @@ window.FGW_LORE = {
        "text": "Keep the watch strict",
        "needs": "",
        "effects": [
-        "law+1"
+        "law+1",
+        "spear+1",
+        "strength+1"
        ]
       },
       {
@@ -6964,7 +7100,9 @@ window.FGW_LORE = {
        "to": 181,
        "text": "Chase the cattle thieves into the hills",
        "needs": "",
-       "effects": []
+       "effects": [
+        "charisma+1"
+       ]
       }
      ]
     },
@@ -7074,7 +7212,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "horde+1",
-        "coins+2"
+        "coins+2",
+        "charisma+1"
        ]
       }
      ]
@@ -7149,7 +7288,10 @@ window.FGW_LORE = {
        "to": 183,
        "text": "Go out to the fever villages yourself",
        "needs": "",
-       "effects": []
+       "effects": [
+        "healing+1",
+        "health+1"
+       ]
       }
      ]
     },
@@ -7201,7 +7343,8 @@ window.FGW_LORE = {
        "text": "Go back to Lisk with the maps",
        "needs": "",
        "effects": [
-        "runes+1"
+        "runes+1",
+        "item:map"
        ]
       }
      ]
@@ -7248,7 +7391,9 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "good+1",
-        "horde+1"
+        "horde+1",
+        "speech+1",
+        "charisma+1"
        ]
       },
       {
@@ -7257,7 +7402,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "law+1",
-        "works+1"
+        "works+1",
+        "charisma+1"
        ]
       },
       {
@@ -7273,7 +7419,10 @@ window.FGW_LORE = {
        "to": 185,
        "text": "Take the Baron's purse to vote his way",
        "needs": "",
-       "effects": []
+       "effects": [
+        "speech+1",
+        "item:purse"
+       ]
       }
      ]
     },
@@ -7336,7 +7485,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "coins+2",
-        "ledger+1"
+        "ledger+1",
+        "intelligence+1"
        ]
       }
      ]
@@ -7368,7 +7518,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "good+1",
-        "law+1"
+        "law+1",
+        "charisma+1"
        ]
       }
      ]
@@ -7501,7 +7652,8 @@ window.FGW_LORE = {
         "coins+3",
         "horde+1",
         "chaos+1",
-        "trade+1"
+        "trade+1",
+        "charisma+1"
        ]
       }
      ]
@@ -7537,14 +7689,17 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "forge+1",
-        "intelligence+1"
+        "intelligence+1",
+        "item:gear"
        ]
       },
       {
        "to": 172,
        "text": "Go down to the old wall, where a lost Horde company has camped",
        "needs": "",
-       "effects": []
+       "effects": [
+        "spear+1"
+       ]
       }
      ]
     },
@@ -7582,7 +7737,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "trade+1",
-        "coins+1"
+        "coins+1",
+        "charisma+1"
        ]
       }
      ]
@@ -7649,7 +7805,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "trade+1",
-        "charisma+1"
+        "charisma+1",
+        "item:bread"
        ]
       },
       {
@@ -7658,7 +7815,9 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "horde+1",
-        "coins+1"
+        "coins+1",
+        "trade+1",
+        "item:bread"
        ]
       }
      ]
@@ -7682,14 +7841,17 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "coins+1",
-        "law+1"
+        "law+1",
+        "charisma+1"
        ]
       },
       {
        "to": 165,
        "text": "Bet everything on one more throw",
        "needs": "",
-       "effects": []
+       "effects": [
+        "charisma+1"
+       ]
       }
      ]
     },
@@ -7725,7 +7887,8 @@ window.FGW_LORE = {
         "stealth+1",
         "chaos+1",
         "coins-2",
-        "trap"
+        "trap",
+        "dexterity+1"
        ]
       }
      ]
@@ -7758,7 +7921,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "speech+1",
-        "good+1"
+        "good+1",
+        "item:songbook"
        ]
       }
      ]
@@ -7783,7 +7947,8 @@ window.FGW_LORE = {
        "effects": [
         "good+1",
         "health-1",
-        "works+1"
+        "works+1",
+        "spear+2"
        ]
       },
       {
@@ -7799,7 +7964,10 @@ window.FGW_LORE = {
        "to": 168,
        "text": "Lead a sortie into the mist",
        "needs": "",
-       "effects": []
+       "effects": [
+        "runes+1",
+        "intelligence+1"
+       ]
       }
      ]
     },
@@ -7868,7 +8036,8 @@ window.FGW_LORE = {
        "effects": [
         "forge+1",
         "coins-1",
-        "trap"
+        "trap",
+        "item:gear"
        ]
       },
       {
@@ -7877,7 +8046,10 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "coins-3",
-        "chaos+1"
+        "chaos+1",
+        "ledger+1",
+        "item:purse",
+        "intelligence+1"
        ]
       }
      ]
@@ -7936,7 +8108,8 @@ window.FGW_LORE = {
        "effects": [
         "horde+1",
         "speech+1",
-        "good+1"
+        "good+1",
+        "charisma+1"
        ]
       },
       {
@@ -7977,7 +8150,8 @@ window.FGW_LORE = {
        "text": "Keep them apart, each with its own captain",
        "needs": "",
        "effects": [
-        "law+1"
+        "law+1",
+        "charisma+1"
        ]
       }
      ]
@@ -8001,7 +8175,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "good+1",
-        "horde+1"
+        "horde+1",
+        "healing+1"
        ]
       },
       {
@@ -8010,7 +8185,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "law+1",
-        "works+1"
+        "works+1",
+        "charisma+1"
        ]
       }
      ]
@@ -8035,7 +8211,8 @@ window.FGW_LORE = {
        "effects": [
         "law+1",
         "coins-2",
-        "trap"
+        "trap",
+        "charisma+1"
        ]
       },
       {
@@ -8045,7 +8222,9 @@ window.FGW_LORE = {
        "effects": [
         "chaos+1",
         "horde-1",
-        "trap"
+        "trap",
+        "stealth+1",
+        "dexterity+1"
        ]
       }
      ]
@@ -8161,7 +8340,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "law+1",
-        "spear+1"
+        "spear+1",
+        "strength+1"
        ]
       },
       {
@@ -8250,7 +8430,9 @@ window.FGW_LORE = {
        "effects": [
         "law+1",
         "good+1",
-        "works+1"
+        "works+1",
+        "speech+1",
+        "charisma+1"
        ]
       },
       {
@@ -8316,7 +8498,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "grave+1",
-        "evil+1"
+        "evil+1",
+        "intelligence+1"
        ]
       },
       {
@@ -8325,7 +8508,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "evil+1",
-        "horde+1"
+        "horde+1",
+        "charisma+1"
        ]
       }
      ]
@@ -8382,7 +8566,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "works+1",
-        "good+1"
+        "good+1",
+        "charisma+1"
        ]
       },
       {
@@ -8391,7 +8576,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "runes+1",
-        "item:heartbook"
+        "item:heartbook",
+        "intelligence+1"
        ]
       }
      ]
@@ -8415,7 +8601,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "law+1",
-        "works+1"
+        "works+1",
+        "speech+1"
        ]
       },
       {
@@ -8424,7 +8611,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "charisma+1",
-        "coins+1"
+        "coins+1",
+        "item:purse"
        ]
       }
      ]
@@ -8448,7 +8636,8 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "speech+1",
-        "works+1"
+        "works+1",
+        "charisma+1"
        ]
       },
       {
@@ -8480,7 +8669,7 @@ window.FGW_LORE = {
        "text": "Save the moulds",
        "needs": "",
        "effects": [
-        "forge+1",
+        "forge+2",
         "health-1",
         "trap"
        ]
@@ -8525,7 +8714,9 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "law+1",
-        "works+1"
+        "works+1",
+        "spear+1",
+        "strength+1"
        ]
       }
      ]
@@ -8574,6 +8765,31 @@ window.FGW_LORE = {
      "speech"
     ],
     "cap": 9,
+    "start_points": 10,
+    "start_max": 5,
+    "item_bonus": {
+     "lantern": {
+      "runes": 1
+     },
+     "heartbook": {
+      "runes": 1
+     },
+     "notes": {
+      "runes": 1
+     },
+     "songbook": {
+      "speech": 1
+     },
+     "badge": {
+      "charisma": 1
+     },
+     "shield": {
+      "defence": 1
+     },
+     "crossbow": {
+      "defence": 1
+     }
+    },
     "early": [
      47,
      48,

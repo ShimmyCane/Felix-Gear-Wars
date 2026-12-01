@@ -16,5 +16,5 @@ The foundry cannot build both. Not this year. The tanks would win the war faster
 
 ## Choices
 
-- [195] Build the tanks {forge+1, coins+2}
+- [195] Build the tanks {forge+1, coins+2, strength+1}
 - [131] Build Osric's bridge {forge+1, good+1}

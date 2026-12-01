@@ -23,4 +23,4 @@ The girl at the well is watching you, to see which way you go.
 ## Choices
 
 - [81] Stay the winter and help them plant {good+1, charisma+1, speech+1}
-- [82] Catch up with the wagons {ledger+1}
+- [82] Catch up with the wagons {ledger+1, intelligence+1}

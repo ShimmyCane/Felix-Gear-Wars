@@ -23,4 +23,4 @@ Oda says nothing at all. She is watching you, to see what you will do.
 ## Choices
 
 - [11] Show it to Oda {forge+1, good+1}
-- [11] Sell it to the trader for silver {coins+2, trade+1}
+- [11] Sell it to the trader for silver {coins+2, trade+1, item:purse, charisma+1}

@@ -4,5 +4,5 @@ You crown yourself lord of the Reed Sea. A month later, across the water, lights
 
 ## Choices
 
-- [38] Lead your army through the dark reeds and destroy hers {grave+1, evil+1}
-- [38] Share the marsh with her, a court on each shore {evil+1, horde+1}
+- [38] Lead your army through the dark reeds and destroy hers {grave+1, evil+1, intelligence+1}
+- [38] Share the marsh with her, a court on each shore {evil+1, horde+1, charisma+1}

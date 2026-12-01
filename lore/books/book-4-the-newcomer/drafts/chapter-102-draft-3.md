@@ -5,4 +5,4 @@ Fever runs through the wagons. Juno says she has a rune cure that might work. Sh
 ## Choices
 
 - [103] Boil the water and burn the bedding {healing+1, intelligence+1}
-- [103] Try Juno's untested rune cure {runes+1, health-1, trap}
+- [103] Try Juno's untested rune cure {runes+2, health-1, trap, item:herbs}

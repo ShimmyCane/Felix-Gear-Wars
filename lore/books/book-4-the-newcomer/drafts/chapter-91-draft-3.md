@@ -24,5 +24,5 @@ He says it a little too quickly.
 
 ## Choices
 
-- [93] Give the design to Sela freely {good+1, forge+1}
+- [93] Give the design to Sela freely {good+1, forge+1, strength+1}
 - [170] Sell it to the Brass Hills smiths {coins+3, trade+1}

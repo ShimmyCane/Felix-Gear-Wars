@@ -138,8 +138,9 @@ const { chromium } = require('playwright');
     errs = [];
     await p.goto('file://' + root + '/lore.html#' + book + '-' + n); await p.reload(); await p.waitForTimeout(150);
     const r = await p.evaluate(() => ({ title: document.getElementById('loreTitle').textContent, paras: document.querySelectorAll('#loreCard p').length, wide: document.documentElement.scrollWidth,
-      choices: document.getElementById('loreChoices').hidden ? null : document.querySelectorAll('#loreChoices button').length }));
-    out.push({ n, title: r.title, paras: r.paras, wide: r.wide, choices: r.choices, errs });
+      choices: document.getElementById('loreChoices').hidden ? null : document.querySelectorAll('#loreChoices button').length,
+      make: document.querySelectorAll('.makeRow').length }));
+    out.push({ n, title: r.title, paras: r.paras, wide: r.wide, choices: r.choices, make: r.make, errs });
   }
   console.log(JSON.stringify(out)); await b.close();
 })();
@@ -162,7 +163,9 @@ def check_page(book, res, data):
         if row['paras'] != want.get(row['n']):
             res['fail'].append('book %d chapter %d: the page shows %d paragraphs, expected %d' % (book, row['n'], row['paras'], want.get(row['n'])))
         ok_buttons = (1, 2) if buttons.get(row['n']) == 2 else (buttons.get(row['n']),)      # an ending: "go back" shows once a knot is passed
-        if buttons and row['choices'] not in ok_buttons:
+        if buttons and row.get('make'):
+            pass                       # book 4 page 1 opens with making a character (spend the points), not the page's choices
+        elif buttons and row['choices'] not in ok_buttons:
             res['fail'].append('book %d page %d: the page shows %s choice buttons, expected %d' % (book, row['n'], row['choices'], buttons[row['n']]))
         if row['wide'] > 390:
             res['fail'].append('book %d chapter %d: the page scrolls sideways at phone width (%dpx)' % (book, row['n'], row['wide']))

@@ -4,6 +4,6 @@ The little key fits. The chest is full of silver, enough to buy the bakery twice
 
 ## Choices
 
-- [11] Bury the silver and wait {coins+2, stealth+1}
-- [163] Buy Linnet a share in the bakery {good+2, charisma+1, coins-1}
-- [11] Spend it all at the fair {charisma+2, coins-2}
+- [11] Bury the silver and wait {coins+2, stealth+1, item:purse}
+- [163] Buy Linnet a share in the bakery {good+2, charisma+1, coins-1, item:bread}
+- [11] Spend it all at the fair {charisma+2, coins-2, lose:purse}

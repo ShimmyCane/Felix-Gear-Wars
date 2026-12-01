@@ -18,6 +18,6 @@ Grub starts another verse about the general's trousers.
 
 ## Choices
 
-- [11] Learn their songs and their words {horde+1, speech+1}
-- [11] Steal the map and creep home (needs dexterity 2) {stealth+1, works+1, item:map}
+- [11] Learn their songs and their words {horde+1, speech+1, item:songbook}
+- [11] Steal the map and creep home (needs dexterity 2) {stealth+1, works+1, item:map, dexterity+1}
 - [63] Grab the map and run for it

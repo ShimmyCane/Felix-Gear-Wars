@@ -5,4 +5,4 @@ You say the grave runes over one grave, very quietly. The earth moves. An old so
 ## Choices
 
 - [106] Make him dig for you {grave+1, evil+1}
-- [105] Lay him to rest again {good+1, healing+1}
+- [105] Lay him to rest again {good+1, healing+1, health+1}

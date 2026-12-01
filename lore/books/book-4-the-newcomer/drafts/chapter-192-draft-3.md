@@ -4,5 +4,5 @@ After a year of nights, the book is finished: every rune of the Heart's tick, wr
 
 ## Choices
 
-- [98] Give a copy to the Works {works+1, good+1}
-- [98] Keep the only copy {runes+1, item:heartbook}
+- [98] Give a copy to the Works {works+1, good+1, charisma+1}
+- [98] Keep the only copy {runes+1, item:heartbook, intelligence+1}
