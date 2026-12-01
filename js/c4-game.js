@@ -13,8 +13,12 @@
   function $(id) { return document.getElementById(id); }
   function previewOn() { try { return !!(+JSON.parse(localStorage.getItem('fgw.settings') || '{}').preview); } catch (e) { return false; } }
   function campaign3Done() { try { var pr = JSON.parse(localStorage.getItem('fgw.progress') || '{}'); return !!(pr.stars && pr.stars['b3c10l5'] > 0); } catch (e) { return false; } }
-  function campaignOpen() { return previewOn() || campaign3Done(); }
-  function levelOpen(i) { if (!campaignOpen()) return false; if (i === 0) return true; return (P.stars[D.LEVELS[i - 1].id] || 0) > 0; }
+  // Testing mode (settings toggle, off by default): every level is open to try, in any order.
+  var TEST_KEY = 'fgw.c4test';
+  function testOn() { try { return localStorage.getItem(TEST_KEY) === '1'; } catch (e) { return false; } }
+  function setTest(on) { try { localStorage.setItem(TEST_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ } }
+  function campaignOpen() { return testOn() || previewOn() || campaign3Done(); }
+  function levelOpen(i) { if (testOn()) return true; if (!campaignOpen()) return false; if (i === 0) return true; return (P.stars[D.LEVELS[i - 1].id] || 0) > 0; }
   function starsText(n) { return (n >= 1 ? '★' : '☆') + (n >= 2 ? '★' : '☆') + (n >= 3 ? '★' : '☆'); }
 
   function show(name) {
@@ -61,7 +65,7 @@
   }
 
   // ---- play state ----
-  var S = null, paused = false, speed = 1, last = 0, endT = 0, raf = 0, selType = null, msgT = 0, selVillager = null;
+  var S = null, paused = false, speed = 1, last = 0, endT = 0, raf = 0, selType = null, msgT = 0, selVillager = null, selFarm = null;
   var cv = $('cv'), ctx = cv.getContext('2d'), DPR = 1;
   // The camera: a base fit (Z0, centre TX0/TY0) and the player's zoom and pan on top of it.
   var Z0 = 1, TX0 = 0, TY0 = 0, zoom = 1, panX = 0, panY = 0, Z = 1, TX = 0, TY = 0;
@@ -102,11 +106,49 @@
     try { localStorage.setItem(COST_KEY, String(v)); } catch (e) { /* ignore */ }
     $('costLabel').textContent = v + '×';
   }
-  function startLevel(id) {
+  // Three save slots. A save is the whole valley as data (see SIM.serialize); it is kept in this browser.
+  var SAVE_KEY = 'fgw.c4save.';
+  function readSlot(n) { try { return JSON.parse(localStorage.getItem(SAVE_KEY + n) || 'null'); } catch (e) { return null; } }
+  function writeSlot(n, rec) { try { localStorage.setItem(SAVE_KEY + n, JSON.stringify(rec)); return true; } catch (e) { return false; } }
+  function renderSlots() {
+    var box = $('saveSlots'); if (!box) return;
+    box.innerHTML = '';
+    [1, 2, 3].forEach(function (n) {
+      var rec = readSlot(n), row = document.createElement('div'); row.className = 'slotRow';
+      var label = document.createElement('span');
+      label.textContent = 'Slot ' + n + ': ' + (rec ? rec.name + ' (' + rec.when + ')' : 'empty');
+      var save = document.createElement('button'); save.type = 'button'; save.textContent = 'Save';
+      save.addEventListener('click', function () {
+        if (!S) { say('Start a level first, then save.'); return; }
+        var data = SIM.serialize(S);
+        var when = new Date().toLocaleString();
+        if (writeSlot(n, { name: current ? current.ch + '-' + current.lv + ' ' + current.title : 'the valley', when: when, data: data })) say('Saved to slot ' + n + '.');
+        else say('The save did not fit in this browser.');
+        renderSlots();
+      });
+      var load = document.createElement('button'); load.type = 'button'; load.textContent = 'Load';
+      load.disabled = !rec;
+      load.addEventListener('click', function () {
+        try {
+          var world = SIM.deserialize(readSlot(n).data);
+          drawerClose();
+          startLevel(world.level.id, world);
+        } catch (e) { say('That save could not be loaded.'); }
+      });
+      row.appendChild(label); row.appendChild(save); row.appendChild(load); box.appendChild(row);
+    });
+  }
+  function drawerClose() { $('drawer').hidden = true; }
+  function startLevel(id, loaded) {
+    // the valley carries on: a level that follows a finished one begins in the same world; any other level starts fresh
+    var nextIdx = current ? D.LEVELS.indexOf(current) + 1 : -1;
+    var carry = !!(S && S.done && !loaded && nextIdx >= 0 && D.LEVELS[nextIdx] && D.LEVELS[nextIdx].id === id);
     current = D.levelById(id);
     D.WORK.costMult = costSetting();
-    S = SIM.create(id);
-    selType = current.allow[0]; selVillager = null;
+    if (loaded) S = loaded;
+    else if (carry) SIM.nextLevel(S, id);
+    else S = SIM.create(id);
+    selType = current.allow[0]; selVillager = null; selFarm = null;
     paused = false; speed = 1; endT = 0; zoom = 1; panX = 0; panY = 0;
     $('playTitle').textContent = current.ch + '-' + current.lv + ' · ' + current.title;
     buildTray();
@@ -166,6 +208,14 @@
       else say(why === 'taken' ? 'Someone is already working there.' : why.charAt(0).toUpperCase() + why.slice(1) + '.');
       updateHud(); return;
     }
+    // tapping a farm chooses it: the crop button then changes what it grows
+    var occAt = S.occ[c.cx + ',' + c.cy];
+    if (occAt && occAt.kind === 'building' && occAt.ref.plots) {
+      selFarm = occAt.ref;
+      say('Farm selected. Tap the crop button to choose what it grows.');
+      updateHud(); return;
+    }
+    selFarm = null;
     var res = SIM.place(S, selType, c.cx, c.cy);
     if (res === 'ok') say(D.BUILD[selType].name + ' started. The builders will bring the materials.');
     else if (res === 'taken') {
@@ -252,8 +302,8 @@
       else if (v.job.kind === 'rock') { o.role = 'quarrier'; o.tool = 'pick'; }
       if (o.tool !== 'none') o.arm = Math.floor(t * 2) % 2;     // the work stroke
     }
-    var q = v.job && v.job.kind === 'building' ? (D.BUILD[v.job.ref.type].quality || 0) : 0;
-    o.star = q > 0 || (S && SIM.effOf(S, v.id) >= 1.25);
+    // a specialist: expert in two trades that pair up (see TRADE_PAIRS)
+    o.star = !!(S && v.job && v.job.kind === 'building' && SIM.crossBonus(v, v.job.ref.type) > 1);
     return o;
   }
   // Where a villager stands, in valley units: at their workplace, else at home (or the stockpile).
@@ -317,6 +367,12 @@
     S.trees.forEach(function (tr) { if (tr.phase > 0) items.push({ d: depth(tr.cx, tr.cy), draw: function () { var p = toScreen(tr.cx + 0.5, tr.cy + 0.5); var tk = 'tree-' + (tr.variant || 'round');
       drawAnch(ART.sprite(tk, 0, ART.model(tk).top), p[0], p[1]); } }); });
     S.rocks.forEach(function (r) { if (r.phase > 0) items.push({ d: depth(r.cx, r.cy), draw: function () { var p = toScreen(r.cx + 0.5, r.cy + 0.5); drawAnch(ART.sprite('rock', 0, ART.model('rock').top), p[0], p[1]); } }); });
+    // ponds: a blue two by two of water (fishing spots)
+    (S.ponds || []).forEach(function (pd) {
+      var wq = [[pd.cx, pd.cy], [pd.cx + 2, pd.cy], [pd.cx + 2, pd.cy + 2], [pd.cx, pd.cy + 2]].map(function (c) { return toScreen(c[0], c[1]); });
+      ctx.beginPath(); wq.forEach(function (c, n) { if (n) ctx.lineTo(c[0], c[1]); else ctx.moveTo(c[0], c[1]); }); ctx.closePath();
+      ctx.fillStyle = pd.fish > 0 ? '#4f8fb8' : '#8fb0c0'; ctx.fill();
+    });
     items.push({ d: depth(SIM.STOCK.x, SIM.STOCK.y), draw: function () { var p = toScreen(SIM.STOCK.x + 0.5, SIM.STOCK.y + 0.5); drawAnch(ART.sprite('crate', 0, ART.model('crate').top), p[0], p[1]); } });
     S.buildings.forEach(function (b) {
       items.push({ d: depth(b.cx, b.cy), draw: function () {
@@ -394,6 +450,8 @@
       (cen.hungry ? ' · hungry ' + cen.hungry : '') +
       (sel ? ' · selected ' + (sel.job ? 'working on ' + sel.job.kind : 'idle') : '');
     $('stopBtn').hidden = !(sel && sel.job);
+    $('cropBtn').hidden = !selFarm;
+    if (selFarm) $('cropBtn').textContent = 'Grows: ' + D.CROPS[selFarm.crop].name;
     $('deselectBtn').hidden = !selVillager;
     $('timeText').textContent = Math.floor(S.t / 60) + ':' + String(Math.floor(S.t % 60)).padStart(2, '0') + ' · par ' + current.par + ' s';
     $('pauseBtn').textContent = paused ? 'Play' : 'Pause';
@@ -418,6 +476,14 @@
     $('storyBack').addEventListener('click', buildMap);
     $('pauseBtn').addEventListener('click', function () { paused = !paused; updateHud(); });
     $('speedBtn').addEventListener('click', function () { speed = speed === 1 ? 2 : 1; $('speedBtn').textContent = speed + '×'; });
+    $('cropBtn').addEventListener('click', function () {
+      if (!selFarm) return;
+      var ready = Object.keys(D.CROPS).filter(function (k) { return D.CROPS[k].ready; });
+      var next = ready[(ready.indexOf(selFarm.crop) + 1) % ready.length];
+      SIM.setCrop(S, selFarm, next);
+      say('The farm now grows ' + D.CROPS[next].name.toLowerCase() + '.');
+      updateHud();
+    });
     $('stopBtn').addEventListener('click', function () {
       var sel = selVillager ? SIM.villagerAt(S, selVillager) : null;
       if (sel) SIM.assign(S, sel.id, null);
@@ -429,11 +495,14 @@
     $('quitBtn').addEventListener('click', function () { cancelAnimationFrame(raf); S = null; buildMap(); });
     $('resRetry').addEventListener('click', function () { startLevel(current.id); });
     $('resMap').addEventListener('click', buildMap);
-    $('resNext').addEventListener('click', function () { var i = D.LEVELS.indexOf(current) + 1; if (i < D.LEVELS.length) openStory(D.LEVELS[i].id); });
-    $('gear').addEventListener('click', function () { $('drawer').hidden = !$('drawer').hidden; });
+    $('resNext').addEventListener('click', function () { var i = D.LEVELS.indexOf(current) + 1; if (i < D.LEVELS.length) startLevel(D.LEVELS[i].id); });
+    renderSlots();
+    $('gear').addEventListener('click', function () { $('drawer').hidden = !$('drawer').hidden; renderSlots(); });
     $('closeDrawer').addEventListener('click', function () { $('drawer').hidden = true; });
     $('btnMap').addEventListener('click', function () { $('drawer').hidden = true; buildMap(); });
     $('costSlider').value = String(costSetting());
+    $('testToggle').checked = testOn();
+    $('testToggle').addEventListener('change', function () { setTest(this.checked); buildMap(); });
     setCostSetting(costSetting());
     $('costSlider').addEventListener('input', function () { setCostSetting(parseFloat(this.value)); });
     $('btnReset').addEventListener('click', function () {

@@ -12,9 +12,10 @@
   'use strict';
   var D = root.C4DATA || (typeof require === 'function' ? require('./c4-data.js') : null);
   var N = 16, STOCK = { x: 1, y: 1 };
-  var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy',
-    'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts'];
-  var FOOD = ['bread', 'meat', 'cheese'];
+  var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy', 'eggs',
+    'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts', 'care', 'oil', 'brass', 'runes', 'corn'];
+  var PAIRS = D.TRADE_PAIRS || {};
+  var FOOD = ['bread', 'meat', 'cheese', 'eggs'];
   var W = D.WORK, ADULT = W.adultAge;
 
   function zero() { var o = {}; RES.forEach(function (k) { o[k] = 0; }); return o; }
@@ -45,8 +46,12 @@
       nextId: 1, nextBirth: W.birthEvery, nextImmigrant: W.immigrantEvery, dispatchT: 0, violations: 0, lastViolation: null
     };
     for (var k in lv.start) S.stock[k] = lv.start[k];
+    S.allowed = lv.allow.slice();
+    S.levelStart = 0;
     S.occ[key(STOCK.x, STOCK.y)] = { kind: 'stock' };
     // the buildings the level starts with are placed first, so the trees and rocks can grow near them
+    S.woods = [];
+    S.ponds = [];
     ['townhall'].concat(lv.startBuildings || []).forEach(function (type) {
       var c = nearestFree(S, type);
       if (!c) return;
@@ -77,10 +82,12 @@
       if (!free.length) break;
       var seed = free[Math.floor(S.rng() * Math.min(free.length, 30))];
       var size = S.rng() < 0.6 ? Math.min(treesLeft, 3 + Math.floor(S.rng() * 3)) : 1;
+      var grp = [];
       free.slice().sort(function (a, b) { return dist(a, seed) - dist(b, seed); }).slice(0, size).forEach(function (q) {
         var tr = { kind: 'tree', cx: q.x, cy: q.y, phase: W.treePhases, worker: null, t: 0, variant: VARIANTS[Math.floor(S.rng() * VARIANTS.length)] };
-        S.trees.push(tr); S.occ[key(q.x, q.y)] = { kind: 'tree', ref: tr }; treesLeft--;
+        S.trees.push(tr); S.occ[key(q.x, q.y)] = { kind: 'tree', ref: tr }; treesLeft--; grp.push(tr);
       });
+      if (grp.length) S.woods.push(newWood(S, grp));
     }
     // Rocks: single rocks and small outcrops of two.
     var rocksLeft = lv.rocks; guard = 0;
@@ -94,13 +101,48 @@
         S.rocks.push(rk); S.occ[key(q.x, q.y)] = { kind: 'rock', ref: rk }; rocksLeft--;
       });
     }
+    // ponds: a two by two pond on free ground, with fish in it
+    for (n = 0; n < (lv.ponds || 1); n++) {
+      var pond = null;
+      for (var px = 2; px < N - 2 && !pond; px++) for (var py = 2; py < N - 2 && !pond; py++) {
+        if (Math.abs(px - STOCK.x) + Math.abs(py - STOCK.y) >= 6 && freeArea(S, px, py, 2) === null) pond = { x: px, y: py };
+      }
+      if (!pond) break;
+      for (var wx = pond.x; wx < pond.x + 2; wx++) for (var wy = pond.y; wy < pond.y + 2; wy++) S.occ[key(wx, wy)] = { kind: 'water' };
+      S.ponds.push({ cx: pond.x, cy: pond.y, size: 2, fish: D.WILD.pondStart, cap: D.WILD.fishCap, worker: null });
+    }
     for (n = 0; n < (lv.villagers || 2); n++) addPerson(S, { age: 18 + Math.floor(S.rng() * 17), home: null, hungry: true });
     return S;
   }
 
+  // A wood (a group of trees) with the game that lives in it: rabbits, and sometimes a deer.
+  function newWood(S, trees) {
+    var cx = 0, cy = 0;
+    trees.forEach(function (t) { cx += t.cx; cy += t.cy; });
+    var game = { rabbit: 3, deer: S.rng() < 0.5 ? 1 : 0 };
+    return { cx: cx / trees.length, cy: cy / trees.length, trees: trees, game: game };
+  }
+  function gameIn(w) { return (w.game.rabbit || 0) + (w.game.deer || 0); }
+  // The nearest wood with game in it, anywhere on the map (hunters scour the whole map).
+  function takeGame(S, b) {
+    var best = null, bd = 1e9;
+    S.woods.forEach(function (w) { if (gameIn(w) > 0) { var d = dist({ x: w.cx, y: w.cy }, pointOf(b)); if (d < bd) { bd = d; best = w; } } });
+    if (!best) return null;
+    var kind = best.game.deer > 0 && S.rng() < 0.5 ? 'deer' : (best.game.rabbit > 0 ? 'rabbit' : 'deer');
+    best.game[kind] -= 1;
+    return { meat: D.GAME[kind].meat, at: { x: best.cx, y: best.cy }, what: kind };
+  }
+  // The nearest pond with fish in it.
+  function takeFish(S, b) {
+    var best = null, bd = 1e9;
+    S.ponds.forEach(function (p) { if (p.fish > 0) { var d = dist({ x: p.cx + 1, y: p.cy + 1 }, pointOf(b)); if (d < bd) { bd = d; best = p; } } });
+    if (!best) return null;
+    best.fish -= 1;
+    return { meat: D.WILD.fishMeat, at: { x: best.cx + 1, y: best.cy + 1 }, what: 'fish' };
+  }
   function addPerson(S, o) {
     var v = { id: S.nextId++, age: o.age, sex: o.sex || (S.rng() < 0.5 ? 'f' : 'm'), home: o.home || null,
-      job: null, task: null, x: STOCK.x + 0.5, y: STOCK.y + 0.5, waiting: false, trained: 0, yearMark: Math.floor(o.age),
+      job: null, task: null, x: STOCK.x + 0.5, y: STOCK.y + 0.5, waiting: false, trained: 0, trades: {}, yearMark: Math.floor(o.age),
       // the people who start the level are hungry until they are fed; the ones born or moved in are fed
       lastMeal: o.hungry ? -1e9 : S.t };
     S.villagers.push(v);
@@ -122,16 +164,41 @@
   function happiness(S, v) {
     var h = 50 + 10 * homeQ(v);
     if (S.buildings.some(function (b) { return b.type === 'townhall'; })) h += 5;   // the Town hall: everyone is a little happier
+    if (S.buildings.some(function (b) { return b.type === 'keep'; })) h += 3;        // the keep: the valley feels safer
+    if ((S.stock.care || 0) > 0) h += 3;                                              // the hospital's care
     if (S.t - v.lastMeal > W.hungry) h -= 20; else if (S.t - v.lastMeal < 20) h += 5;
     return h;
   }
-  function speedOf(S, v) { return clamp(1 + (happiness(S, v) - 50) / 200, 0.8, 1.2); }
+  // A child starts working at 25% of an adult's speed at twelve, and grows to 100% by eighteen.
+  function workRate(v) {
+    if (v.age >= W.childFull) return 1;
+    if (v.age < W.childWork) return W.childStart;
+    return W.childStart + (1 - W.childStart) * (v.age - W.childWork) / (W.childFull - W.childWork);
+  }
+  function speedOf(S, v) {
+    return clamp(1 + (happiness(S, v) - 50) / 200, 0.8, 1.2) * workRate(v);
+  }
   function speedOfId(S, id) { var v = villagerOf(S, id); return v ? speedOf(S, v) : 1; }
+  // The trading post, every twenty seconds: buy one of what is short (3 coins), and sell one of what is in surplus (2 coins).
+  var BUY_IN = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'iron', 'ore', 'herbs', 'honey'];
+  var SELL_OFF = ['cheese', 'beer', 'cloth', 'tools', 'brass', 'oil'];
+  function trade(S) {
+    var short = BUY_IN.filter(function (i) { return S.stock[i] < 2; })[0];
+    if (short && S.stock.coins >= 3) { S.stock.coins -= 3; S.stock[short] += 1; S.log.push({ t: S.t, text: 'the trading post bought ' + short }); }
+    var big = SELL_OFF.filter(function (i) { return S.stock[i] > 40; })[0];
+    if (big) { S.stock[big] -= 1; S.stock.coins += 2; S.log.push({ t: S.t, text: 'the trading post sold ' + big }); }
+  }
   // Efficiency: 1 for a new hand, rising with time on a job to 1 + expertBonus for an expert.
-  function effOf(S, id) {
+  function effOf(S, id, type) {
     var v = villagerOf(S, id);
     if (!v) return 1;
-    return 1 + W.expertBonus * Math.min(1, v.trained / W.train);
+    return (1 + W.expertBonus * Math.min(1, v.trained / W.train)) * crossBonus(v, type);
+  }
+  // Two trades: a worker expert in a building and in its partner (see TRADE_PAIRS) works that building 25% better.
+  function crossBonus(v, type) {
+    var partner = PAIRS[type];
+    if (!partner || !v.trades) return 1;
+    return (v.trades[type] || 0) >= W.train && (v.trades[partner] || 0) >= W.train ? 1.25 : 1;
   }
   // Output for one craft: at 150% efficiency, every other craft gives one extra item.
   function yieldOut(S, b, item, eff) {
@@ -175,7 +242,7 @@
   }
   function canPlace(S, type, cx, cy) {
     if (!def(type)) return 'no such building';
-    if (S.level.allow.indexOf(type) < 0) return 'not in this level';
+    if ((S.allowed || S.level.allow).indexOf(type) < 0) return 'not in this level';
     var need = missingNeeds(S, type);
     if (need) return need;
     return freeArea(S, cx, cy, sizeOf(type));
@@ -208,20 +275,86 @@
     return 'unknown';
   }
   function releaseJob(v) {
-    if (v.job) { if (v.job.ref.worker === v.id) v.job.ref.worker = null; v.job = null; }
+    if (v.job) {
+      if (v.job.ref.worker === v.id) v.job.ref.worker = null;
+      if (v.job.ref.worker2 === v.id) v.job.ref.worker2 = null;
+      v.job = null;
+    }
   }
   function assign(S, vid, kind, ref) {
     var v = villagerOf(S, vid);
     if (!v) return 'no such villager';
     if (!kind) { releaseJob(v); return 'ok'; }
-    if (!isAdult(v)) return 'too young to work';
+    if (v.age < W.childWork) return 'too young to work';
+    if (!isAdult(v)) {
+      // a school takes the children until sixteen; a child with no school takes only the simple jobs
+      if (S.buildings.some(function (b) { return b.type === 'school'; })) return 'in school until sixteen';
+      if (kind === 'building' && (D.TIER1.indexOf(ref.type) < 0)) return 'a child takes a simple job';
+    }
     var why = workable(S, kind, ref);
     if (why) return why;
     if (kind === 'building' && (def(ref.type).quality || 0) > homeQ(v)) return 'needs a better home';
-    if (ref.worker) return 'taken';
+    if (ref.worker) {
+      // a stage 2 building has room for a second worker
+      if (kind === 'building' && (ref.stage || 1) >= 3 && !ref.worker2 && ref.worker !== v.id) {
+        releaseJob(v); cancelTask(S, v);
+        ref.worker2 = v.id; v.job = { kind: kind, ref: ref };
+        return 'ok';
+      }
+      return 'taken';
+    }
     releaseJob(v); cancelTask(S, v);
     ref.worker = v.id; v.job = { kind: kind, ref: ref };
     return 'ok';
+  }
+  // Upgrade a production building one stage. Stage 2 costs the base build plus coins and gives a second worker slot;
+  // stage 3 costs 1.5 times the base build plus coins and adds an output bonus. Returns 'ok' or the reason it cannot.
+  function upgrade(S, b) {
+    var d = def(b.type);
+    if (!(d.every || d.farm)) return 'that does not upgrade';
+    if (D.LEVELS.indexOf(S.level) < D.UPGRADE.fromLevel) return 'upgrades open later in the campaign';
+    var stage = b.stage || 1;
+    if (stage >= 3) return 'already at the top stage';
+    if (b.upgrading) return 'already being upgraded';
+    var mult = stage === 1 ? D.UPGRADE.mult2 : D.UPGRADE.mult3;
+    var cost = {};
+    for (var k in d.cost) cost[k] = Math.ceil(d.cost[k] * mult);
+    cost.coins = stage === 1 ? D.UPGRADE.coins2 : D.UPGRADE.coins3;
+    var site = { type: b.type, cx: b.cx, cy: b.cy, size: b.size, cost: cost, got: zero(), claimed: zero(),
+      labour: 0, need: W.labourBase + 2 * b.size * b.size, crew: 0, upgrade: b };
+    b.upgrading = site;
+    S.sites.push(site);   // workers haul the materials to the building and build the new stage; no new cells are used
+    S.log.push({ t: S.t, text: def(b.type).name + ' is being upgraded' });
+    return 'ok';
+  }
+  // Stage speed: stage 2 is 50% faster; a second worker at stage 3 doubles it (300% faster than stage 1 with two workers).
+  function stageSpeed(b) {
+    var st = b.stage || 1;
+    return (st >= 2 ? D.UPGRADE.speed2 : 1) * (b.worker2 && st >= 3 ? D.UPGRADE.speed3 : 1);
+  }
+  // Damage: a building loses hit points; at zero it falls to rubble. (Nothing calls this yet: tacos will.)
+  function damage(S, b, amount) {
+    b.hp = (b.hp === undefined ? D.UPGRADE.hp * b.size * b.size : b.hp) - amount;
+    if (b.hp <= 0) ruin(S, b);
+  }
+  // A ruined building becomes rubble. Workers clear it for 25% of the build's resources, then the cells are free again.
+  function ruin(S, b) {
+    var d = def(b.type);
+    if (b.upgrading) S.sites.splice(S.sites.indexOf(b.upgrading), 1);
+    S.villagers.forEach(function (v) {
+      if (v.job && v.job.ref === b) releaseJob(v);
+      if (v.task && v.task.ref === b) cancelTask(S, v);
+      if (v.home === b) v.home = null;
+    });
+    S.buildings.splice(S.buildings.indexOf(b), 1);
+    S.stores = S.stores.filter(function (st) { return st.ref !== b; });
+    var cost25 = {};
+    for (var k in d.cost) cost25[k] = Math.ceil(d.cost[k] * 0.25);
+    var rubble = { type: 'rubble', cx: b.cx, cy: b.cy, size: b.size, cost: cost25, got: zero(), claimed: zero(),
+      labour: 0, need: W.labourBase + 2 * b.size * b.size, crew: 0, rubble: true };
+    for (var x = b.cx; x < b.cx + b.size; x++) for (var y = b.cy; y < b.cy + b.size; y++) S.occ[key(x, y)] = { kind: 'site', ref: rubble };
+    S.sites.push(rubble);
+    S.log.push({ t: S.t, text: d.name + ' fell to rubble' });
   }
   function unassignedCount(S) { return S.villagers.filter(function (v) { return !v.job && isAdult(v); }).length; }
   function targetAt(S, x, y) {
@@ -406,7 +539,7 @@
       var d = def(b.type);
       if (d.store) return;
       if (b.buffer > 0) R.push({ kind: 'haul', ref: b, prio: b.buffer >= b.cap ? 1 : 2, urgency: b.buffer / b.cap, at: pointOf(b) });
-      if (d.uses && b.worker) for (var item in d.uses) {
+      if ((d.uses || d.alt) && b.worker) for (var item in Object.assign({}, d.uses, d.alt)) {
         var have = b.inbox[item] || 0, cap2 = 2 * d.uses[item];
         if (have < cap2 && available(S, item) > 0) R.push({ kind: 'run', ref: b, item: item, prio: 2, urgency: 1 - have / cap2, at: pointOf(b) });
       }
@@ -474,11 +607,23 @@
   }
 
   // ---- buildings, farms and production ----
+  function UPGRADE_HP(size) { return D.UPGRADE.hp * size * size; }
   function finish(S, s) {
     S.sites.splice(S.sites.indexOf(s), 1);
     S.villagers.forEach(function (v) { if (v.task && v.task.ref === s) cancelTask(S, v); });
+    if (s.upgrade) {                     // the new stage is built
+      s.upgrade.stage = (s.upgrade.stage || 1) + 1;
+      s.upgrade.upgrading = null;
+      S.log.push({ t: S.t, text: def(s.type).name + ' reached stage ' + s.upgrade.stage });
+      return;
+    }
+    if (s.rubble) {                      // the rubble is cleared: the cells can be built on again
+      for (var rx = s.cx; rx < s.cx + s.size; rx++) for (var ry = s.cy; ry < s.cy + s.size; ry++) delete S.occ[key(rx, ry)];
+      S.log.push({ t: S.t, text: 'the rubble is cleared' });
+      return;
+    }
     var d = def(s.type);
-    var b = { type: s.type, cx: s.cx, cy: s.cy, size: s.size, t: 0, worker: null, buffer: 0, cap: d.buffer || W.buffer,
+    var b = { type: s.type, cx: s.cx, cy: s.cy, size: s.size, t: 0, worker: null, buffer: 0, cap: d.buffer || W.buffer, stage: 1, hp: UPGRADE_HP(s.size),
       inbox: {}, haulers: 0, runners: 0, meals: 0, act: 0, crop: 'grain' };
     if (d.farm) {
       b.plots = [];
@@ -492,7 +637,7 @@
     if (d.store) S.stores.push({ x: s.cx, y: s.cy, ref: b });
     if (d.home) {
       addPerson(S, { age: 22 + Math.floor(S.rng() * 12), sex: 'f', home: b });
-      addPerson(S, { age: 22 + Math.floor(S.rng() * 12), sex: 'm', home: b });
+      if (!d.single) addPerson(S, { age: 22 + Math.floor(S.rng() * 12), sex: 'm', home: b });   // a lodge starts with one young worker
     }
     S.log.push({ t: S.t, text: 'built ' + d.name });
   }
@@ -537,17 +682,40 @@
     else if (bare) { bare.ph = 'sprout'; bare.t = 0; b.act = 0; }
     else b.act = W.farmAct;                                   // nothing to do yet
   }
+  function harvest(S, b, dt, d) {
+    if (!b.worker) return;
+    b.pending = b.pending || [];
+    b.t += dt * speedOfId(S, b.worker) * stageSpeed(b);
+    if (b.t < d.every) return;
+    if (b.buffer + b.pending.reduce(function (a, p) { return a + p.meat; }, 0) >= b.cap) { b.t = d.every; return; }
+    b.t = 0;
+    var got = d.hunt ? takeGame(S, b) : takeFish(S, b);
+    if (!got) return;                                     // nothing left to catch: the hunter waits
+    var walk = dist(got.at, pointOf(b)) * W.walk * 2;      // there and back, carrying the catch
+    b.pending.push({ at: S.t + walk, meat: got.meat });
+  }
+  // A building takes its inputs from one recipe: its usual inputs (uses), or its alternative (alt, such as corn for a barn).
+  function inputSource(b, d) {
+    var covered = function (rec) { return !!rec && Object.keys(rec).every(function (i) { return (b.inbox[i] || 0) >= rec[i]; }); };
+    if (!d.uses && !d.alt) return 'uses';
+    if (covered(d.uses)) return 'uses';
+    if (covered(d.alt)) return 'alt';
+    return null;
+  }
   function produce(S, b, dt) {
     var d = def(b.type);
-    if (d.farm) return farmStep(S, b, dt, b.worker ? speedOfId(S, b.worker) : 1, b.worker ? effOf(S, b.worker) : 1);
+    if (d.hunt || d.fish) return harvest(S, b, dt, d);
+    if (d.farm) return farmStep(S, b, dt, (b.worker ? speedOfId(S, b.worker) : 1) * stageSpeed(b), b.worker ? effOf(S, b.worker, b.type) : 1);
     if (!d.every || !b.worker) return;
-    if (d.uses) for (var item in d.uses) if ((b.inbox[item] || 0) < d.uses[item]) return;   // waiting for input
+    var src = inputSource(b, d);
+    if (!src) return;                                          // waiting for input
     if (b.buffer >= b.cap) { b.t = d.every; return; }
-    b.t += dt * speedOfId(S, b.worker);
+    b.t += dt * speedOfId(S, b.worker) * stageSpeed(b);
     if (b.t < d.every) return;
     b.t = 0;
-    if (d.uses) for (var u in d.uses) b.inbox[u] -= d.uses[u];
-    yieldOut(S, b, d.makes, effOf(S, b.worker) * (d.multiplier || 1));   // a barn's multiplier: more feed from the same grain
+    var used = d[src] || d.uses;
+    for (var u in used) b.inbox[u] -= used[u];
+    yieldOut(S, b, d.makes, effOf(S, b.worker, b.type) * (d.multiplier || 1));   // a barn's multiplier: more feed from the same grain
   }
 
   // ---- trees and rocks (a worker on a job cuts or quarries them) ----
@@ -648,7 +816,8 @@
     if (S.rng() >= W.immigrantChance) return;
     var homes = S.buildings.filter(function (b) { return roomIn(S, b); });
     if (!homes.length) return;
-    var h = homes[Math.floor(S.rng() * homes.length)];
+    var single = homes.filter(function (b) { return adultsIn(S, b) === 1; });
+    var h = single.length && S.rng() < 0.7 ? single[Math.floor(S.rng() * single.length)] : homes[Math.floor(S.rng() * homes.length)];
     addPerson(S, { age: 20 + Math.floor(S.rng() * 15), home: h });
     S.log.push({ t: S.t, text: 'a family from the road moved in' });
   }
@@ -668,8 +837,104 @@
     S.goalsDone = S.level.goals.map(function (g) { return goalValue(S, g) >= g.n; });
     if (S.goalsDone.every(Boolean) && !S.done) {
       S.done = true;
-      S.stars = S.t <= S.level.par * 0.7 ? 3 : S.t <= S.level.par ? 2 : 1;
+      var took = S.t - (S.levelStart || 0);                  // par counts from when this level began
+      S.stars = took <= S.level.par * 0.7 ? 3 : took <= S.level.par ? 2 : 1;
     }
+  }
+
+  // ---- saving and loading the valley. Objects that refer to each other are saved as their index in a list. ----
+  // Tasks in progress are not saved: the people go back to waiting for work when a save is loaded.
+  function serialize(S) {
+    var bIdx = new Map(), tIdx = new Map(), rIdx = new Map(), sIdx = new Map();
+    S.buildings.forEach(function (b, i) { bIdx.set(b, i); });
+    S.trees.forEach(function (t, i) { tIdx.set(t, i); });
+    S.rocks.forEach(function (r, i) { rIdx.set(r, i); });
+    S.sites.forEach(function (s, i) { sIdx.set(s, i); });
+    function refOf(o) {
+      if (bIdx.has(o)) return ['b', bIdx.get(o)];
+      if (tIdx.has(o)) return ['t', tIdx.get(o)];
+      if (rIdx.has(o)) return ['r', rIdx.get(o)];
+      return null;
+    }
+    return {
+      v: 1, level: S.level.id, allowed: S.allowed, t: S.t, levelStart: S.levelStart, done: S.done, stars: S.stars,
+      stock: S.stock, made: S.made, fedRun: S.fedRun, nextId: S.nextId, nextBirth: S.nextBirth, nextImmigrant: S.nextImmigrant,
+      dispatchT: S.dispatchT, regrowT: S.regrowT || 0, fishT: S.fishT || 0, tradeT: S.tradeT || 0, taxT: S.taxT || 0,
+      villagers: S.villagers.map(function (v) {
+        return { id: v.id, age: v.age, sex: v.sex, home: v.home ? bIdx.get(v.home) : null, waiting: !!v.waiting, trained: v.trained,
+          trades: v.trades, lastMeal: v.lastMeal, yearMark: v.yearMark, x: v.x, y: v.y, job: v.job ? { kind: v.job.kind, ref: refOf(v.job.ref) } : null };
+      }),
+      buildings: S.buildings.map(function (b) {
+        var o = Object.assign({}, b);
+        delete o.upgrading;
+        o.haulers = 0; o.runners = 0; o.meals = 0;
+        return o;
+      }),
+      sites: S.sites.map(function (s) {
+        var o = Object.assign({}, s);
+        o.upgrade = s.upgrade ? bIdx.get(s.upgrade) : null;
+        return o;
+      }),
+      trees: S.trees.map(function (t) { return Object.assign({}, t); }),
+      rocks: S.rocks.map(function (r) { return Object.assign({}, r); }),
+      woods: S.woods.map(function (w) { return { cx: w.cx, cy: w.cy, game: w.game, trees: w.trees.map(function (t) { return tIdx.get(t); }) }; }),
+      ponds: S.ponds.map(function (p) { return Object.assign({}, p); }),
+      stores: S.stores.map(function (st) { return { x: st.x, y: st.y, start: !!st.start, ref: st.ref ? bIdx.get(st.ref) : null }; })
+    };
+  }
+  function deserialize(d) {
+    var lv = D.levelById(d.level);
+    if (!lv || d.v !== 1) throw new Error('not a valley save');
+    var S = {
+      level: lv, t: d.t, rng: rng(hashId(d.level) + Math.floor(d.t)), stock: d.stock, reserved: zero(), made: d.made,
+      sites: [], buildings: [], stores: [], trees: [], rocks: [], woods: [], ponds: [], occ: {}, villagers: [], builders: [],
+      camp: { camp: true, cx: STOCK.x, cy: STOCK.y, size: 1, meals: 0 }, done: d.done, stars: d.stars, goalsDone: [],
+      fedRun: d.fedRun, log: [], nextId: d.nextId, nextBirth: d.nextBirth, nextImmigrant: d.nextImmigrant, dispatchT: d.dispatchT,
+      violations: 0, lastViolation: null, allowed: d.allowed, levelStart: d.levelStart, regrowT: d.regrowT, fishT: d.fishT,
+      tradeT: d.tradeT, taxT: d.taxT
+    };
+    RES.forEach(function (k) { if (S.stock[k] === undefined) S.stock[k] = 0; if (S.made[k] === undefined) S.made[k] = 0; });
+    S.trees = d.trees.map(function (t) { return Object.assign({}, t); });
+    S.rocks = d.rocks.map(function (r) { return Object.assign({}, r); });
+    S.buildings = d.buildings.map(function (b) { return Object.assign({}, b, { haulers: 0, runners: 0, meals: 0 }); });
+    S.ponds = d.ponds.map(function (p) { return Object.assign({}, p); });
+    S.woods = d.woods.map(function (w) { return { cx: w.cx, cy: w.cy, game: w.game, trees: w.trees.map(function (i) { return S.trees[i]; }) }; });
+    S.stores = d.stores.map(function (st) { return { x: st.x, y: st.y, start: st.start, ref: st.ref != null ? S.buildings[st.ref] : undefined }; });
+    S.sites = d.sites.map(function (s) { return Object.assign({}, s, { upgrade: s.upgrade != null ? S.buildings[s.upgrade] : undefined }); });
+    S.sites.forEach(function (s) { if (s.upgrade) s.upgrade.upgrading = s; });
+    S.villagers = d.villagers.map(function (v) {
+      return { id: v.id, age: v.age, sex: v.sex, home: v.home != null ? S.buildings[v.home] : null, waiting: v.waiting, trained: v.trained,
+        trades: v.trades || {}, lastMeal: v.lastMeal, yearMark: v.yearMark, x: v.x, y: v.y, job: null, task: null };
+    });
+    d.villagers.forEach(function (v, i) {
+      if (!v.job) return;
+      var r = v.job.ref;
+      var ref = r[0] === 'b' ? S.buildings[r[1]] : r[0] === 't' ? S.trees[r[1]] : S.rocks[r[1]];
+      S.villagers[i].job = { kind: v.job.kind, ref: ref };
+    });
+    // the map: every cell that is taken, as it was
+    S.occ[key(STOCK.x, STOCK.y)] = { kind: 'stock' };
+    S.buildings.forEach(function (b) { for (var x = b.cx; x < b.cx + b.size; x++) for (var y = b.cy; y < b.cy + b.size; y++) S.occ[key(x, y)] = { kind: 'building', ref: b }; });
+    S.sites.forEach(function (s) { if (s.upgrade) return; for (var x = s.cx; x < s.cx + s.size; x++) for (var y = s.cy; y < s.cy + s.size; y++) S.occ[key(x, y)] = { kind: 'site', ref: s }; });
+    S.trees.forEach(function (t) { S.occ[key(t.cx, t.cy)] = { kind: 'tree', ref: t }; });
+    S.rocks.forEach(function (r) { S.occ[key(r.cx, r.cy)] = { kind: 'rock', ref: r }; });
+    S.ponds.forEach(function (p) { for (var x = p.cx; x < p.cx + 2; x++) for (var y = p.cy; y < p.cy + 2; y++) S.occ[key(x, y)] = { kind: 'water' }; });
+    S.builders = [];
+    S.goalsDone = lv.goals.map(function () { return false; });
+    return S;
+  }
+  // The valley carries on: the next level begins in the same world (the same map, buildings, people and stock).
+  // The buildings it allows are added to those already allowed; its goals and par are its own.
+  function nextLevel(S, id) {
+    var lv = D.levelById(id);
+    if (!lv) return 'no such level';
+    S.level = lv;
+    S.levelStart = S.t;
+    S.done = false;
+    S.stars = 0;
+    S.goalsDone = [];
+    S.allowed = (S.allowed || []).concat(lv.allow).filter(function (t, i, a) { return a.indexOf(t) === i; });
+    return 'ok';
   }
   // Checks that the rules hold: no negative stock, no full buffer over its cap, no home over its cap.
   function check(S) {
@@ -694,8 +959,48 @@
     growPeople(S, dt);
     gather(S, dt);
     S.buildings.forEach(function (b) { produce(S, b, dt); });
+    // catches arrive at the lodge after the walk
+    S.buildings.forEach(function (b) {
+      if (!b.pending) return;
+      b.pending = b.pending.filter(function (p) {
+        if (S.t < p.at) return true;
+        b.buffer = Math.min(b.cap, b.buffer + p.meat);
+        S.made[b.makes || 'meat'] = (S.made[b.makes || 'meat'] || 0) + p.meat;
+        return false;
+      });
+    });
+    S.regrowT = (S.regrowT || 0) + dt;
+    if (S.regrowT >= D.WILD.refill) {
+      S.regrowT = 0;
+      S.woods.forEach(function (w) { if (gameIn(w) < D.WILD.cap) { if (S.rng() < 0.6) w.game.rabbit = (w.game.rabbit || 0) + 1; else w.game.deer = (w.game.deer || 0) + 1; } });
+    }
+    S.fishT = (S.fishT || 0) + dt;
+    if (S.fishT >= D.WILD.fishRefill) {
+      S.fishT = 0;
+      S.ponds.forEach(function (p) { if (p.fish < p.cap) p.fish += 1; });
+    }
+    // The tax collector: while the counting house has a worker, every cottage and manor with people in it pays a coin each minute.
+    if (S.buildings.some(function (b) { return b.type === 'counting' && b.worker; })) {
+      S.taxT = (S.taxT || 0) + dt;
+      if (S.taxT >= 60) {
+        S.taxT = 0;
+        S.buildings.forEach(function (h) {
+          var rate = D.TAX[h.type];
+          if (rate && members(S, h).length > 0) S.stock.coins += rate;
+        });
+      }
+    }
+    if (S.buildings.some(function (b) { return b.type === 'trading'; })) {
+      S.tradeT = (S.tradeT || 0) + dt;
+      if (S.tradeT >= 20) { S.tradeT = 0; trade(S); }
+    }
     var school = S.buildings.some(function (b) { return b.type === 'school'; });
-    S.villagers.forEach(function (v) { if (v.job) v.trained += dt * (school ? W.schoolBonus : 1); });   // time on a job makes an expert; a school speeds it
+    S.villagers.forEach(function (v) {
+      if (!v.job) return;
+      v.trained += dt * (school ? W.schoolBonus : 1);   // time on a job makes an expert; a school speeds it
+      var bt = v.job.kind === 'building' ? v.job.ref.type : v.job.kind;
+      v.trades[bt] = (v.trades[bt] || 0) + dt * (school ? W.schoolBonus : 1);   // and trains in that trade
+    });
     S.dispatchT += dt;
     if (S.dispatchT >= 0.5) { S.dispatchT = 0; dispatch(S); }
     S.villagers.forEach(function (v) { if (v.task) stepTask(S, v, dt); });
@@ -711,7 +1016,7 @@
     goalProgress: goalProgress, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
     freeArea: freeArea, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
-    effOf: effOf, deathChance: deathChance, setCrop: setCrop, yieldOut: yieldOut, tierOf: tierOf, brings: brings };
+    nextLevel: nextLevel, serialize: serialize, deserialize: deserialize, workRate: workRate, upgrade: upgrade, damage: damage, ruin: ruin, effOf: effOf, crossBonus: crossBonus, deathChance: deathChance, setCrop: setCrop, yieldOut: yieldOut, tierOf: tierOf, brings: brings };
   root.C4SIM = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

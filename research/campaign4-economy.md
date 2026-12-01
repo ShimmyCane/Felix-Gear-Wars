@@ -12,7 +12,6 @@ Costs are the base costs. The settings slider multiplies them (3x by default).
 | Farm | 2 x 2 | 6 wood, 2 stone | farmer | - | Grain | - | - | Four plots of wheat. A farmer plants them, one plant for every two plots, and brings the harvest in. |
 | Pasture | 2 x 2 | 4 wood, 1 stone | cowherd | 1 feed | Milk | 1.00 | 8 | Cows eat feed and give milk, one for one. A cowherd tends them. |
 | Cheese maker | 2 x 2 | 3 wood, 2 stone | cheesemaker | 2 Milk | Cheese | 0.50 | 6 | Two milk make a cheese. |
-| Hunting lodge | 2 x 2 | 3 wood, 1 stone | hunter | - | Meat | - | 9 | A hunter brings in game from the woods. |
 | Store | 2 x 2 | 3 wood | - | - | - (stockpile) | - | - | A second stockpile. Carriers bring the stock here. |
 | Barn | 2 x 2 | 4 wood | farmer | 1 Grain | feed | 1.50 | 4 | One grain makes one and a half feed for the animals: the barn is the efficient way to feed them. |
 | Mill | 2 x 2 | 2 wood, 3 stone | miller | 2 Grain | Flour | 0.50 | 3 | Two grain make one flour. |
@@ -20,18 +19,23 @@ Costs are the base costs. The settings slider multiplies them (3x by default).
 | Brewery | 2 x 2 | 3 wood, 2 stone | brewer | 2 Grain | Beer | 0.50 | 5 | Two grain make a jug of beer. |
 | Sawmill | 2 x 2 | 3 wood, 2 stone | sawyer | 2 Wood | Planks | 0.50 | 4 | Two logs make a plank. |
 | Smithy | 2 x 2 | 3 wood, 3 stone | ironsmith | 1 Iron, 1 Wood | Tools | 0.50 | 6 | Iron and wood make a tool. Workers need tools. |
-| Fishery | 2 x 2 | 3 wood, 1 stone | fisher | - | Meat | - | 6 | Fish and game for the table. |
-| Tailor | 2 x 2 | 4 wood, 2 stone | tailor | 1 Grain | Cloth | 1.00 | 8 | Cloth for the valley. Needs a cottage. |
-| Apothecary | 2 x 2 | 4 wood, 3 stone | apothecary | 1 Herbs | Remedy | 1.00 | 12 | Herbs make a remedy. Needs a manor. |
+| Tailor | 2 x 2 | 4 wood, 2 stone | tailor | 1 Grain | Cloth | 1.00 | 8 | Cloth for the valley. Two trades make a specialist. |
+| Apothecary | 2 x 2 | 4 wood, 3 stone | apothecary | 1 Herbs | Remedy | 1.00 | 12 | Herbs make a remedy. Two trades make a specialist. |
 | Charcoal kiln | 2 x 2 | 3 wood, 1 stone | charcoal burner | 4 Wood | Charcoal | 0.25 | 12 | Four logs slow-burned make one charcoal for the forge. |
 | Mine | 2 x 2 | 3 wood, 3 stone | miner | - | Ore | - | 8 | Ore from the hillside. A miner works the face. |
 | Forge | 2 x 2 | 2 wood, 4 stone | ironsmith | 2 Ore, 1 Charcoal | Iron | 0.33 | 8 | Two ore and a charcoal make one bar of iron. |
 | Pig sty | 2 x 2 | 3 wood, 1 stone | pig keeper | 2 feed | Meat | 0.50 | 12 | Pigs fatten on feed: two feed make one meat. Slow, but a good store of meat. |
-| Herb garden | 2 x 2 | 2 wood, 1 stone | herbalist | - | Herbs | - | 8 | Herbs for the apothecary. |
+| Garden hall | 2 x 2 | 2 wood, 1 stone | herbalist | - | Herbs | - | 8 | Herbs for the apothecary. |
 | Apiary | 2 x 2 | 2 wood, 1 stone | beekeeper | - | Honey | - | 10 | Hives of bees. Honey keeps well. |
 | School | 2 x 2 | 5 wood, 4 stone | teacher | - | - (training 1.5x) | - | - | Teachers train the workers. Everyone who works in a valley with a school gains expertise faster. |
 | Cart house | 2 x 2 | 4 wood, 2 stone | wheelwright | 1 Planks, 1 Iron | carts | 0.50 | 10 | A cart carries twice what a carrier carries on one trip. |
 | Market | 2 x 2 | 4 wood, 1 stone | trader | 1 Bread | Coins | 1.00 | 6 | Bread and cheese sold for coins at a price that moves with stock. |
+| Hospital | 2 x 2 | 4 wood, 4 stone | healer | 1 Remedy, 1 oil | care | 0.50 | 10 | Remedies and oil heal the hurt and the sick. The valley is happier for it. |
+| Keep | 2 x 2 | 4 wood, 4 stone | guard | - | - | - | - | The town watch: guards on the wall and at the gate. The valley feels safer. |
+| Oil press | 2 x 2 | 2 wood, 1 stone | pressman | 2 Honey | oil | 0.50 | 8 | Two honey press one oil, for lamps and the hospital. |
+| Brass works | 2 x 2 | 3 wood, 3 stone | brassmaker | 1 Ore, 1 Iron | brass | 0.50 | 10 | Ore and iron make brass: fittings, gears and the big homes. |
+| Rune tower | 2 x 2 | 4 wood, 4 stone | rune scholar | - | runes | - | 12 | Rune stones are read and cut here. Runes keep the far ring. |
+| Trading post | 2 x 2 | 3 wood, 2 stone | trader | - | - | - | - | Buys what the valley is short of, and sells what it has too much of, for coins. Automatic. |
 | Counting house | 2 x 2 | 4 wood, 4 stone | clerk | 1 Planks | Coins | 1.00 | 8 | Clerks keep the books. Planks sold make coins. |
 
 ## Homes
@@ -42,6 +46,8 @@ Costs are the base costs. The settings slider multiplies them (3x by default).
 | Shack | 1 x 1 | 2 | 2 | 1 | 4 wood, 1 stone |
 | Cottage | 2 x 2 | 3 | 4 | 2 | 8 wood, 5 stone |
 | Manor | 2 x 2 | 4 | 6 | 3 | 12 wood, 8 stone |
+| Hunting lodge | 2 x 2 | 2 | 2 | 0 | 3 wood, 1 stone |
+| Fishery | 2 x 2 | 2 | 2 | 0 | 3 wood, 1 stone |
 
 ## Resources
 
@@ -59,12 +65,12 @@ Costs are the base costs. The settings slider multiplies them (3x by default).
 | Beer | Brewery | eaten (meals) or stored |
 | Tools | Smithy | eaten (meals) or stored |
 | Cloth | Tailor | eaten (meals) or stored |
-| Remedy | Apothecary | eaten (meals) or stored |
+| Remedy | Apothecary | Hospital |
 | Charcoal | Charcoal kiln | Forge |
-| Ore | Mine | Forge |
-| Iron | Forge | Smithy, Cart house |
-| Herbs | Herb garden | Apothecary |
-| Honey | Apiary | eaten (meals) or stored |
+| Ore | Mine | Forge, Brass works |
+| Iron | Forge | Smithy, Cart house, Brass works |
+| Herbs | Garden hall | Apothecary |
+| Honey | Apiary | Oil press |
 | Coins | Market, Counting house | eaten (meals) or stored |
 
 ## Jobs
@@ -88,11 +94,17 @@ Costs are the base costs. The settings slider multiplies them (3x by default).
 | Miner | Mine | novice to specialist to expert (240 s to expert) |
 | Ironsmith | Forge | novice to specialist to expert (240 s to expert) |
 | Pig keeper | Pig sty | novice to specialist to expert (240 s to expert) |
-| Herbalist | Herb garden | novice to specialist to expert (240 s to expert) |
+| Herbalist | Garden hall | novice to specialist to expert (240 s to expert) |
 | Beekeeper | Apiary | novice to specialist to expert (240 s to expert) |
 | Teacher | School | novice to specialist to expert (240 s to expert) |
 | Wheelwright | Cart house | novice to specialist to expert (240 s to expert) |
 | Trader | Market | novice to specialist to expert (240 s to expert) |
+| Healer | Hospital | novice to specialist to expert (240 s to expert) |
+| Guard | Keep | novice to specialist to expert (240 s to expert) |
+| Pressman | Oil press | novice to specialist to expert (240 s to expert) |
+| Brassmaker | Brass works | novice to specialist to expert (240 s to expert) |
+| Rune scholar | Rune tower | novice to specialist to expert (240 s to expert) |
+| Trader | Trading post | novice to specialist to expert (240 s to expert) |
 | Clerk | Counting house | novice to specialist to expert (240 s to expert) |
 | Woodcutter | (trees) | novice to expert |
 | Quarrier | (rocks) | novice to expert |

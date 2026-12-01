@@ -128,10 +128,11 @@ class Campaign4Rules(unittest.TestCase):
         self.assertEqual(r["carry"], 4)
         self.assertEqual(r["buffer"], 3)
 
-    def test_specialist_buildings_need_a_better_home(self):
-        r = node_eval("return {apothecary: D.BUILD.apothecary.quality, tailor: D.BUILD.tailor.quality, baker: D.BUILD.bakery.quality || 0};")
-        self.assertEqual(r["tailor"], 2, "a tailor needs a courtyard house")
-        self.assertEqual(r["apothecary"], 3, "an apothecary needs a manor")
+    def test_two_trades_make_a_specialist(self):
+        r = node_eval("var one={trades:{counting:300}};var both={trades:{counting:300,market:300}};"
+                      "return {one: SIM.crossBonus(one,'counting'), both: SIM.crossBonus(both,'counting')};")
+        self.assertEqual(r["one"], 1, "one trade alone is not a specialist")
+        self.assertEqual(r["both"], 1.25, "expert in both trades of a pair works 25% better")
 
     def test_every_input_has_a_source_and_every_output_is_used(self):
         import subprocess as sp
@@ -161,6 +162,19 @@ class Campaign4Rules(unittest.TestCase):
             self.assertIn(t, r)
         self.assertIn("townhall", r)
 
+    def test_children_grow_from_a_quarter_to_full_speed_by_eighteen(self):
+        r = node_eval("return [12, 15, 18, 30].map(function(a){return SIM.workRate({age: a});});")
+        self.assertAlmostEqual(r[0], 0.25)
+        self.assertAlmostEqual(r[2], 1.0)
+        self.assertAlmostEqual(r[3], 1.0)
+        self.assertGreater(r[1], r[0])
+
+    def test_the_valley_carries_on_into_the_next_level(self):
+        r = node_eval("var S=SIM.create('1-1');S.stock.wood=0;var h=SIM.nearestFree(S,'house');SIM.place(S,'house',h.cx,h.cy);"
+                      "var before=S.buildings.length;SIM.nextLevel(S,'1-2');return {before:before, after:S.buildings.length, level:S.level.id};")
+        self.assertEqual(r["level"], "1-2")
+        self.assertGreaterEqual(r["after"], r["before"], "buildings made in one level stay in the next")
+
     def test_each_level_has_its_own_par(self):
         r = node_eval("return D.LEVELS.map(function(l){return [l.id, l.par];});")
         self.assertTrue(all(p > 0 for _, p in r))
@@ -177,8 +191,8 @@ class Campaign4Rules(unittest.TestCase):
 
     def test_valley_starts_with_the_level_villagers(self):
         r = node_eval("return {l11:SIM.census(SIM.create('1-1')).people, l33:SIM.census(SIM.create('3-3')).people};")
-        self.assertEqual(r["l11"], 2)
-        self.assertEqual(r["l33"], 5)
+        self.assertEqual(r["l11"], 4, "two wanderers, and one young worker in each of the hunting lodge and the fishery")
+        self.assertEqual(r["l33"], 7, "five wanderers, and one young worker in each of the fishery and the hunting lodge")
 
 
 if __name__ == "__main__":

@@ -33,3 +33,20 @@ Working notes from the Campaign 4 sessions (research, the town prototype, the as
 ## Model fit (honest, from these sessions)
 
 These sessions ran on Haiku 5.5. The work was mostly generators, page code, tests and long research notes. It did well on repetitive and mechanical work, and on the test loops that caught real bugs. The slips were mostly careless checks: a stale description left in a doc, a file edited after another tool had written it, and a test that asserted the wrong thing. Those are checkable steps, so they are now in the process list above.
+
+## Lessons from the valley rounds (1 to 2 Dec 2026)
+
+Written after the valley plays in headless tests and the bot's runs. Each lesson says what happened and what to do next time.
+
+1. **Staffing decides more than buildings do.** A workplace with no worker makes nothing, and a level can stall on a single missing worker (2-3 had four people for four workplaces). Check who is on which job before changing any number. The bot's staffing order (farm, bakery, mill, then the rest) and its one-spare-carrier rule are now part of the test.
+2. **Run the bot after every rule change.** A change that looks local can move a level from finished to stuck: the new hunting lodge and the new pond both moved 2-3, and a different random draw moved it again. Keep a margin on the levels nearest the edge.
+3. **Random placement is shared.** Every new random draw (woods, ponds, the first villagers) shifts the rest of the map. Expect small shifts in the bot's times after any such change, and check the levels that were close.
+4. **The economy check catches "making from nothing".** The rule that no recipe creates items unless it has a multiplier found the barn's grain problem in one run. Keep the table generated from the data, so it can't drift.
+5. **Goals can be impossible without a rule being wrong.** Level 3-3 was stuck on "nobody hungry for a minute", not on food: meals reached the homes too slowly, and the valley had run out of wood. Work out which resource or path is actually short before changing the goal or the economy.
+6. **A test that expects a fixed number breaks when the rules change.** Several tests (starting people, sizes, par) needed updating when the rules moved. Tests for rules should check the rule (for example, that a cottage needs cheese and cloth), not a number that might change.
+7. **Commit what the tools write.** The building data is written by a generator and was left out of two commits. Check `git status` before committing, and include `assets/` when the generator runs.
+8. **A file the page reads must be a file it can read without a server.** The building art is data in a script (`js/c4-building-art.js`), not JSON fetched at run time, so it works from a local file.
+9. **Ask before building a whole system.** Several rounds were built from a short note (tax, upgrades, families). The notes that worked best listed the decisions and the open questions, and the user answered them before the code was written.
+10. **Keep the plan in the repo and the plan's status up to date.** The chain plan was revised three times in one day. Each revision names what is built and what is still a draft, so nobody reads a plan as built.
+11. **Save the whole state as plain data, and link the objects back up on load.** The valley saves by index (a worker's job points to a building by its place in the list). Tasks in progress are not saved, and people go back to waiting for work on load.
+12. **Test the page after each change.** A headless run caught a function used before it was defined, a button that stayed disabled, and a farm tap that placed a building over a farm. Run `headless-page-check` after each page change, not only at the end.
