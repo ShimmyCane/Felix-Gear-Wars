@@ -8,10 +8,13 @@
   var notes = [];
   try { notes = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { notes = []; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(notes)); } catch (e) { /* storage full or blocked */ } }
+  // Other parts of a page (the Books page's draft notes) write to the same key: read it again before each change.
+  function load() { try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (Array.isArray(v)) notes = v; } catch (e) { /* keep what we have */ } }
   function $(id) { return document.getElementById(id); }
   function setContext(ctx) { where = Object.assign({}, where, ctx); }
 
   function render() {
+    load();
     var filter = $('noteFilter').value, list = $('noteList');
     list.textContent = '';
     notes.filter(function (n) { return filter === 'all' || n.status === 'open'; })
@@ -31,6 +34,7 @@
       });
   }
   function setStatus(id, status) {
+    load();
     notes.forEach(function (n) { if (n.id === id) n.status = status; });
     save(); render();
     if (window.Family && Family.signedIn()) Family.setStatus(id, status).catch(function (e) { GW.err('Could not update the note in the family database', e); });
@@ -39,7 +43,8 @@
     var box = $('noteText'), text = box.value.trim();
     if (!text) return;
     var note = { id: 'n-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
-      at: new Date().toISOString(), status: 'open', text: text, where: where, version: GW.version };
+      at: new Date().toISOString(), status: 'open', text: text, where: where, version: (window.GW && GW.version) || '' };
+    load();
     notes.push(note);
     box.value = ''; save(); render();
     if (window.Family && Family.signedIn()) {
@@ -76,5 +81,5 @@
     });
     render();
   });
-  window.AppNotes = { setContext: setContext, add: addNote, merge: merge, all: function () { return notes.slice(); } };
+  window.AppNotes = { setContext: setContext, add: addNote, merge: merge, all: function () { load(); return notes.slice(); } };
 })();
