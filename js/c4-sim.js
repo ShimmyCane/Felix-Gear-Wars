@@ -13,7 +13,7 @@
   var D = root.C4DATA || (typeof require === 'function' ? require('./c4-data.js') : null);
   var N = 9, STOCK = { x: 1, y: 1 };
   var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy',
-    'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed'];
+    'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts'];
   var FOOD = ['bread', 'meat', 'cheese'];
   var W = D.WORK, ADULT = W.adultAge;
 
@@ -207,9 +207,15 @@
   function actLeg(at, dur, fn, carry) { return { type: 'act', at: at, dur: dur, fn: fn, carry: !!carry }; }
 
   // Give back what a task holds when it stops early.
+  // A cart: if one is in stock and free, a trip carries twice the load. The cart is reserved while the trip runs.
+  function takeCart(S) {
+    if (S.stock.carts - (S.cartsOut || 0) > 0) { S.cartsOut = (S.cartsOut || 0) + 1; return true; }
+    return false;
+  }
   function closeTask(S, v, cancelled) {
     var k = v.task;
     if (!k) return;
+    if (k.cart) { S.cartsOut--; k.cart = false; }
     if (cancelled && k.amt) {
       if (k.picked) S.stock[k.item] += k.amt;                   // carried goods return to the stock
       else if (k.reserve) S.reserved[k.item] -= k.amt;          // not yet picked up: drop the reservation
@@ -226,11 +232,12 @@
 
   function assignSupply(S, v, site, item) {
     var need = site.cost[item] - site.got[item] - site.claimed[item];
-    var amt = Math.min(W.carry, need, available(S, item));
-    if (amt <= 0) return false;
+    var cart = takeCart(S);
+    var amt = Math.min(W.carry * (cart ? 2 : 1), need, available(S, item));
+    if (amt <= 0) { if (cart) S.cartsOut--; return false; }
     S.reserved[item] += amt; site.claimed[item] += amt;
     var sp = storePt(nearestStore(S, pointOf(site))), tp = pointOf(site);
-    var k = { kind: 'supply', ref: site, site: site, item: item, amt: amt, reserve: true, picked: false, dropped: false, i: 0, t: 0, end: tp };
+    var k = { kind: 'supply', ref: site, site: site, item: item, amt: amt, reserve: true, picked: false, dropped: false, i: 0, t: 0, end: tp, cart: cart };
     k.legs = [
       walkLeg(vpos(v), sp),
       actLeg(sp, 0.5, function () { S.stock[item] -= amt; S.reserved[item] -= amt; k.picked = true; return true; }),
@@ -243,12 +250,13 @@
   function assignHaul(S, v, b) {
     if (b.buffer <= 0) return false;
     var item = def(b.type).makes, bp = pointOf(b), sp = storePt(nearestStore(S, bp));
-    var k = { kind: 'haul', ref: b, item: item, amt: 0, reserve: false, picked: false, i: 0, t: 0, end: sp };
+    var cart = takeCart(S);
+    var k = { kind: 'haul', ref: b, item: item, amt: 0, reserve: false, picked: false, i: 0, t: 0, end: sp, cart: cart };
     k.legs = [
       walkLeg(vpos(v), bp),
       actLeg(bp, 0.5, function () {
         if (b.buffer < 1) return false;
-        var n = Math.min(W.carry, b.buffer); b.buffer -= n; k.amt = n; k.picked = true; return true;
+        var n = Math.min(W.carry * (cart ? 2 : 1), b.buffer); b.buffer -= n; k.amt = n; k.picked = true; return true;
       }),
       walkLeg(bp, sp, true),
       actLeg(sp, 0.5, function () { S.stock[item] += k.amt; k.amt = 0; return true; })
@@ -258,11 +266,12 @@
   }
   function assignRun(S, v, b, item) {
     var need = def(b.type).uses[item], have = b.inbox[item] || 0;
-    var amt = Math.min(W.carry, 2 * need - have, available(S, item));
-    if (amt <= 0) return false;
+    var cart = takeCart(S);
+    var amt = Math.min(W.carry * (cart ? 2 : 1), 2 * need - have, available(S, item));
+    if (amt <= 0) { if (cart) S.cartsOut--; return false; }
     S.reserved[item] += amt;
     var bp = pointOf(b), sp = storePt(nearestStore(S, bp));
-    var k = { kind: 'run', ref: b, item: item, amt: amt, reserve: true, picked: false, i: 0, t: 0, end: bp };
+    var k = { kind: 'run', ref: b, item: item, amt: amt, reserve: true, picked: false, i: 0, t: 0, end: bp, cart: cart };
     k.legs = [
       walkLeg(vpos(v), sp),
       actLeg(sp, 0.5, function () { S.stock[item] -= k.amt; S.reserved[item] -= k.amt; k.picked = true; return true; }),
@@ -277,10 +286,12 @@
     if (!hungry.length) return false;
     var item = bestFood(S);
     if (!item) return false;
-    var amt = Math.min(W.carry, hungry.length, available(S, item));
+    var cart = takeCart(S);
+    var amt = Math.min(W.carry * (cart ? 2 : 1), hungry.length, available(S, item));
+    if (amt <= 0) { if (cart) S.cartsOut--; return false; }
     S.reserved[item] += amt;
     var hp = pointOf(h), sp = storePt(nearestStore(S, hp));
-    var k = { kind: 'meal', ref: h, item: item, amt: amt, reserve: true, picked: false, i: 0, t: 0, end: hp };
+    var k = { kind: 'meal', ref: h, item: item, amt: amt, reserve: true, picked: false, i: 0, t: 0, end: hp, cart: cart };
     k.legs = [
       walkLeg(vpos(v), sp),
       actLeg(sp, 0.5, function () { S.stock[item] -= k.amt; S.reserved[item] -= k.amt; k.picked = true; return true; }),
@@ -310,8 +321,9 @@
 
   function stepTask(S, v, dt) {
     var k = v.task, sp = speedOf(S, v);
+    if (k.kind !== 'labour') sp *= W.courierBonus;      // a courier: carrying on foot is quicker
     if (k.kind === 'labour' && k.i >= k.legs.length) {
-      k.ref.labour += dt * sp;
+      k.ref.labour += dt * sp * W.masonBonus;   // a mason: building is quicker
       if (k.ref.labour >= k.ref.need) { var s = k.ref; closeTask(S, v, false); finish(S, s); }
       return;
     }

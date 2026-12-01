@@ -244,7 +244,7 @@
     var o = { leg: 's', carry: false, tool: 'none', arm: 0, role: 'none', star: false };
     if (mv) { o.leg = Math.floor(t * 5) % 2 ? '1' : '0'; o.carry = !!mv.carry; }
     if (v.task) {
-      o.role = v.task.kind === 'labour' || v.task.kind === 'build' ? 'builder' : 'carrier';
+      o.role = v.task.kind === 'labour' ? 'mason' : 'courier';          // masons build; couriers carry
       o.tool = v.task.kind === 'labour' ? 'hammer' : 'none';
     } else if (v.job) {
       if (v.job.kind === 'building') { var type = v.job.ref.type; o.role = ART.ROLE_OF[type] || 'none'; o.tool = ART.TOOL_OF[o.role] || 'none'; }

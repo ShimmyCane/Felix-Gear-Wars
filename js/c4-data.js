@@ -50,6 +50,8 @@
     herbs:      { name: 'Herb garden',    size: 2, role: 'herbalist', cost: { wood: 2, stone: 1 }, every: 8, makes: 'herbs', note: 'Herbs for the apothecary.' },
     apiary:     { name: 'Apiary',         size: 2, role: 'beekeeper', cost: { wood: 2, stone: 1 }, every: 10, makes: 'honey', note: 'Hives of bees. Honey keeps well.' },
     school:     { name: 'School',         size: 2, role: 'teacher', cost: { wood: 5, stone: 4 }, school: true, note: 'Teachers train the workers. Everyone who works in a valley with a school gains expertise faster.' },
+    cart:       { name: 'Cart house',    size: 2, role: 'wheelwright', cost: { wood: 4, stone: 2 }, every: 10, uses: { planks: 1, iron: 1 }, makes: 'carts', note: 'A cart carries twice what a carrier carries on one trip.' },
+    market:     { name: 'Market',         size: 2, role: 'trader', cost: { wood: 4, stone: 1 }, every: 6, uses: { bread: 1 }, makes: 'coins', note: 'Bread and cheese sold for coins at a price that moves with stock.' },
     counting:   { name: 'Counting house', size: 2, role: 'clerk', cost: { wood: 4, stone: 4 }, every: 8, uses: { planks: 1 }, makes: 'coins', note: 'Clerks keep the books. Planks sold make coins.' },
   };
 
@@ -62,6 +64,7 @@
     rockPhases: 2, rockStone: 5, rockEvery: 5,
     train: 240, expertBonus: 0.5,  // seconds on a job to become an expert; an expert makes 150% of the output per input
     schoolBonus: 1.5,              // training speed where a school stands
+    courierBonus: 1.25, masonBonus: 1.5,   // couriers walk 25% faster on carries; masons build 50% faster
     walk: 0.6, buffer: 3, carry: 4,              // seconds a cell; buffer a workplace keeps; items a carrier takes in one trip
     farmAct: 2, sprout: 8, grow: 16, rest: 10, plotYield: 3,   // a ripe plot is a harvest of three grain   // farm: one action (plant or harvest) and the plant's stages
     birthEvery: 60, birthChance: 0.35,           // a couple may have a child this often
@@ -136,6 +139,7 @@
   LEVELS.forEach(function (l) {
     if (l.allow.indexOf('townhall') < 0) l.allow.push('townhall');
     if (l.ch >= 2) ['brewery', 'smithy', 'charcoal', 'mine', 'forge', 'sty', 'herbs', 'apiary', 'school', 'counting'].forEach(function (t) { if (l.allow.indexOf(t) < 0) l.allow.push(t); });
+    if (l.ch >= 3) ['cart', 'market'].forEach(function (t) { if (l.allow.indexOf(t) < 0) l.allow.push(t); });
   });
 
   var api = { CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById };

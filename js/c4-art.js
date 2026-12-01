@@ -100,7 +100,10 @@
     hunter:      { shirt: 0x7a5a32, hat: 0x3d5a2a, pants: 0x4d3d2a },
     cowherd:     { shirt: 0xc9a77a, hat: 0x6b4a2a, pants: 0x5c4a3a },
     cheesemaker: { shirt: 0xfbf3dc, hat: 0xfbf3dc, pants: 0x4a4a52, apron: 0xf0e6b8 },
-    carrier:     { shirt: 0x8c7a5a, hat: 0x6b5a3a, pants: 0x4a4540, sack: true },
+    courier:     { shirt: 0x8c7a5a, hat: 0x6b5a3a, pants: 0x4a4540, sack: true },
+    mason:       { shirt: 0x9a9a92, hat: 0xb8a070, pants: 0x4a4a52, apron: 0x7a7a72 },   // grey stone dust and a leather apron
+    wheelwright: { shirt: 0x7a5a32, hat: 0x3a2a1c, pants: 0x3a3028, apron: 0x5a4028 },
+    trader:      { shirt: 0xb0503a, hat: 0x3a2a1c, pants: 0x3a3028, apron: 0xe0c070 },
     tailor:      { shirt: 0x7a4a9a, hat: 0x4a2e6a, pants: 0x3a3050, apron: 0x9a7ab8 },
     apothecary:  { shirt: 0x3f7a5a, hat: 0x2a5a3e, pants: 0x2a4a3e, apron: 0xe8e0c8 },
     'charcoal burner': { shirt: 0x4a4035, hat: 0x2a2620, pants: 0x3a3530 },
@@ -133,12 +136,12 @@
   };
   // Which role works which building, and the tool that role carries.
   const ROLE_OF = { farm: 'farmer', barn: 'farmer', mill: 'miller', bakery: 'baker', sawmill: 'sawyer', fishery: 'fisher',
-    hunting: 'hunter', pasture: 'cowherd', cheesemaker: 'cheesemaker', tailor: 'tailor', apothecary: 'apothecary', store: 'carrier',
+    hunting: 'hunter', pasture: 'cowherd', cheesemaker: 'cheesemaker', tailor: 'tailor', apothecary: 'apothecary', store: 'courier',
     brewery: 'brewer', smithy: 'ironsmith', forge: 'ironsmith', charcoal: 'charcoal burner', mine: 'miner', sty: 'pig keeper',
-    herbs: 'herbalist', apiary: 'beekeeper', counting: 'clerk', school: 'teacher' };
+    herbs: 'herbalist', apiary: 'beekeeper', counting: 'clerk', school: 'teacher', cart: 'wheelwright', market: 'trader' };
   const TOOL_OF = { farmer: 'hoe', miller: 'none', baker: 'peel', sawyer: 'saw', fisher: 'rod', hunter: 'bow', cowherd: 'stick',
     cheesemaker: 'pail', tailor: 'shears', apothecary: 'bottle', carrier: 'none', builder: 'hammer', woodcutter: 'axe', quarrier: 'pick', none: 'none',
-    brewer: 'stick', ironsmith: 'hammer', 'charcoal burner': 'stick', miner: 'pick', 'pig keeper': 'stick', herbalist: 'sickle', beekeeper: 'none', teacher: 'none', clerk: 'none' };
+    courier: 'none', mason: 'hammer', wheelwright: 'saw', trader: 'none', brewer: 'stick', ironsmith: 'hammer', 'charcoal burner': 'stick', miner: 'pick', 'pig keeper': 'stick', herbalist: 'sickle', beekeeper: 'none', teacher: 'none', clerk: 'none' };
 
   // A builder or worker. leg: 's' stands, 0 or 1 is a stride. tool: a TOOL name or 'none'. arm: 1 raises the tool.
   // carry: a load on the back. role: the wardrobe. star: a specialist's star above the head.

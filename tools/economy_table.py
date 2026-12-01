@@ -48,7 +48,7 @@ def check(build):
         for item in (d.get('uses') or {}):
             if item not in made and item not in NATURE:
                 problems.append(f"{key} needs {item}, which nothing makes")
-    used = {i for d in build.values() for i in (d.get('uses') or {})}
+    used = {i for d in build.values() for i in (d.get('uses') or {})} | {'carts'}   # carriers use carts
     for item in made:
         if item not in used and item not in ('grain', 'bread', 'meat', 'cheese', 'remedy', 'cloth', 'beer', 'honey', 'coins', 'tools'):
             problems.append(f"{item} is made but not used")

@@ -30,6 +30,8 @@ Costs are the base costs. The settings slider multiplies them (3x by default).
 | Herb garden | 2 x 2 | 2 wood, 1 stone | herbalist | - | Herbs | - | 8 | Herbs for the apothecary. |
 | Apiary | 2 x 2 | 2 wood, 1 stone | beekeeper | - | Honey | - | 10 | Hives of bees. Honey keeps well. |
 | School | 2 x 2 | 5 wood, 4 stone | teacher | - | - (training 1.5x) | - | - | Teachers train the workers. Everyone who works in a valley with a school gains expertise faster. |
+| Cart house | 2 x 2 | 4 wood, 2 stone | wheelwright | 1 Planks, 1 Iron | carts | 0.50 | 10 | A cart carries twice what a carrier carries on one trip. |
+| Market | 2 x 2 | 4 wood, 1 stone | trader | 1 Bread | Coins | 1.00 | 6 | Bread and cheese sold for coins at a price that moves with stock. |
 | Counting house | 2 x 2 | 4 wood, 4 stone | clerk | 1 Planks | Coins | 1.00 | 8 | Clerks keep the books. Planks sold make coins. |
 
 ## Homes
@@ -49,8 +51,8 @@ Costs are the base costs. The settings slider multiplies them (3x by default).
 | Stone | nature | building costs |
 | Grain | Farm | Barn, Mill, Brewery, Tailor |
 | Flour | Mill | Bakery |
-| Bread | Bakery | eaten (meals) or stored |
-| Planks | Sawmill | Counting house |
+| Bread | Bakery | Market |
+| Planks | Sawmill | Cart house, Counting house |
 | Meat | Hunting lodge, Fishery, Pig sty | eaten (meals) or stored |
 | Milk | Pasture | Cheese maker |
 | Cheese | Cheese maker | eaten (meals) or stored |
@@ -60,10 +62,10 @@ Costs are the base costs. The settings slider multiplies them (3x by default).
 | Remedy | Apothecary | eaten (meals) or stored |
 | Charcoal | Charcoal kiln | Forge |
 | Ore | Mine | Forge |
-| Iron | Forge | Smithy |
+| Iron | Forge | Smithy, Cart house |
 | Herbs | Herb garden | Apothecary |
 | Honey | Apiary | eaten (meals) or stored |
-| Coins | Counting house | eaten (meals) or stored |
+| Coins | Market, Counting house | eaten (meals) or stored |
 
 ## Jobs
 
@@ -89,6 +91,8 @@ Costs are the base costs. The settings slider multiplies them (3x by default).
 | Herbalist | Herb garden | novice to specialist to expert (240 s to expert) |
 | Beekeeper | Apiary | novice to specialist to expert (240 s to expert) |
 | Teacher | School | novice to specialist to expert (240 s to expert) |
+| Wheelwright | Cart house | novice to specialist to expert (240 s to expert) |
+| Trader | Market | novice to specialist to expert (240 s to expert) |
 | Clerk | Counting house | novice to specialist to expert (240 s to expert) |
 | Woodcutter | (trees) | novice to expert |
 | Quarrier | (rocks) | novice to expert |
