@@ -106,22 +106,22 @@ class Campaign4Rules(unittest.TestCase):
         self.assertEqual(r["cheesemaker"], [2, "cheese"])
 
 
-    def test_farm_is_four_by_four_with_half_planted(self):
+    def test_farm_is_two_by_two_with_four_plots(self):
         r = node_eval("var S=SIM.create('1-1');var c=SIM.nearestFree(S,'farm');SIM.place(S,'farm',c.cx,c.cy);"
                       "for(var i=0;i<400;i++){SIM.step(S,0.1);} var f=S.buildings.find(function(b){return b.plots;});"
                       "return {size:f?f.size:null, plots:f?f.plots.length:0, plantable:f?f.plots.filter(function(p){return p.ph!=='fallow';}).length:0, cap:f?f.cap:null};")
         if r["size"] is None:
             self.skipTest("farm not built in this run")
-        self.assertEqual(r["size"], 4)
-        self.assertEqual(r["plots"], 16)
-        self.assertEqual(r["plantable"], 8, "one plant for every two plots")
-        self.assertEqual(r["cap"], 8, "a season of wheat: eight in the buffer")
+        self.assertEqual(r["size"], 2, "no building is larger than two by two")
+        self.assertEqual(r["plots"], 4, "a farm has four plots")
+        self.assertEqual(r["plantable"], 4, "every plot is planted")
+        self.assertEqual(r["cap"], 4, "a season of wheat: four in the buffer")
 
-    def test_home_holds_adults_and_kids_within_its_size(self):
+    def test_home_holds_adults_and_kids_within_its_size_(hut_and_manor)(self):
         r = node_eval("var D2=D.BUILD;return {hut:[D2.house.adults,D2.house.kids], manor:[D2.manor.adults,D2.manor.kids], "
                       "sizes:[D2.house.size,D2.shack.size,D2.cottage.size,D2.manor.size]};")
         self.assertEqual(r["hut"], [2, 3])
-        self.assertEqual(r["sizes"], [1, 2, 3, 4], "hut 1x1, shack 2x2, cottage 3x3, manor 4x4")
+        self.assertEqual(r["sizes"], [1, 1, 2, 2], "hut and shack 1x1, cottage and manor 2x2")
 
     def test_carrier_takes_four_items_a_trip(self):
         r = node_eval("return {carry: D.WORK.carry, buffer: D.WORK.buffer};")
@@ -132,6 +132,15 @@ class Campaign4Rules(unittest.TestCase):
         r = node_eval("return {apothecary: D.BUILD.apothecary.quality, tailor: D.BUILD.tailor.quality, baker: D.BUILD.bakery.quality || 0};")
         self.assertEqual(r["tailor"], 2, "a tailor needs a courtyard house")
         self.assertEqual(r["apothecary"], 3, "an apothecary needs a manor")
+
+    def test_no_building_is_larger_than_two_by_two(self):
+        r = node_eval("return Object.keys(D.BUILD).map(function(k){return [k, D.BUILD[k].size || 1];});")
+        too_big = [k for k, size in r if size > 2]
+        self.assertEqual(too_big, [], "buildings larger than two by two")
+
+    def test_the_town_hall_is_part_of_every_world(self):
+        r = node_eval("return SIM.create('2-1').buildings.map(function(b){return b.type;});")
+        self.assertIn("townhall", r)
 
     def test_valley_starts_with_the_level_villagers(self):
         r = node_eval("return {l11:SIM.census(SIM.create('1-1')).people, l33:SIM.census(SIM.create('3-3')).people};")

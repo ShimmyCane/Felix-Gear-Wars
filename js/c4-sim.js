@@ -12,7 +12,7 @@
   'use strict';
   var D = root.C4DATA || (typeof require === 'function' ? require('./c4-data.js') : null);
   var N = 9, STOCK = { x: 1, y: 1 };
-  var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'cloth', 'remedy'];
+  var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy'];
   var FOOD = ['bread', 'meat', 'cheese'];
   var W = D.WORK, ADULT = W.adultAge;
 
@@ -61,7 +61,7 @@
     }
     for (n = 0; n < (lv.villagers || 2); n++) addPerson(S, { age: 18 + Math.floor(S.rng() * 17), home: null, hungry: true });
     // buildings the level starts with: finished at once, with no worker yet
-    (lv.startBuildings || []).forEach(function (type) {
+    ['townhall'].concat(lv.startBuildings || []).forEach(function (type) {
       var c = nearestFree(S, type);
       if (!c) return;
       place(S, type, c.cx, c.cy);
@@ -95,6 +95,7 @@
   function homeQ(v) { return v.home ? (def(v.home.type).quality || 0) : 0; }
   function happiness(S, v) {
     var h = 50 + 10 * homeQ(v);
+    if (S.buildings.some(function (b) { return b.type === 'townhall'; })) h += 5;   // the Town hall: everyone is a little happier
     if (S.t - v.lastMeal > W.hungry) h -= 20; else if (S.t - v.lastMeal < 20) h += 5;
     return h;
   }
@@ -432,8 +433,8 @@
       inbox: {}, haulers: 0, runners: 0, meals: 0, act: 0, crop: 'grain' };
     if (d.farm) {
       b.plots = [];
-      for (var i = 0; i < 16; i++) {
-        var px = i % 4, py = Math.floor(i / 4);
+      for (var i = 0; i < def(s.type).plots; i++) {
+        var px = i % 2, py = Math.floor(i / 2);
         b.plots.push({ x: px, y: py, ph: 'bare', t: 0 });
       }
     }
@@ -459,8 +460,8 @@
   // Which plots a farmer of this tier brings in. A plot the farmer skips is lost that season.
   function brings(tier, p) {
     if (tier === 'expert') return true;
-    if (tier === 'specialist') return !(p.x % 2 === 1 && p.y % 2 === 1);   // 12 of 16
-    return p.x % 2 === 0;                                                   // 8 of 16
+    if (tier === 'specialist') return !(p.x === 1 && p.y === 1);             // 3 of 4
+    return p.x === 0;                                                       // 2 of 4
   }
   function farmStep(S, b, dt, sp, eff) {
     b.plots.forEach(function (p) {

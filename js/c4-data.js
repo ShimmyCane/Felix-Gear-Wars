@@ -24,20 +24,23 @@
 
   var BUILD = {
     house:      { name: 'Hut',            size: 1, cost: { wood: 3, stone: 1 }, home: true, quality: 0, adults: 2, kids: 3, note: 'A small home for a couple and their children.' },
-    shack:      { name: 'Shack',         size: 2, cost: { wood: 5, stone: 2 }, home: true, quality: 1, adults: 2, kids: 2, note: 'A bigger hut: a little room for the children.' },
-    cottage:    { name: 'Cottage',        size: 3, cost: { wood: 8, stone: 5 }, home: true, quality: 2, adults: 4, kids: 6, note: 'Several rooms round a yard. Tailors work here, and families are happier.' },
-    manor:      { name: 'Manor',          size: 4, cost: { wood: 12, stone: 8 }, home: true, quality: 3, adults: 8, kids: 10, note: 'The top home. Apothecaries, merchants, teachers and priests.' },
-    farm:       { name: 'Farm',           size: 4, cost: { wood: 6, stone: 2 }, farm: true, makes: 'grain', buffer: 8, note: 'Wheat grows in plots, one plant for every two plots. A farmer plants and harvests.' },
-    pasture:    { name: 'Pasture',        size: 3, cost: { wood: 4, stone: 1 }, every: 8, makes: 'milk', note: 'Cows graze here and give milk. A cowherd tends them.' },
+    shack:      { name: 'Shack',          size: 1, cost: { wood: 4, stone: 1 }, home: true, quality: 1, adults: 2, kids: 2, note: 'A little bigger than a hut, with a stove and a loft for the children.' },
+    cottage:    { name: 'Cottage',        size: 2, cost: { wood: 8, stone: 5 }, home: true, quality: 2, adults: 3, kids: 4, note: 'Two rooms round a yard. Tailors work here, and families are happier.' },
+    manor:      { name: 'Manor',          size: 2, cost: { wood: 12, stone: 8 }, home: true, quality: 3, adults: 4, kids: 6, note: 'The top home: several apartments under one roof. Apothecaries live here.' },
+    townhall:   { name: 'Town hall',      size: 2, cost: { wood: 6, stone: 6 }, townhall: true, note: 'The Works gathers here. The Great Heart gear turns in its face and keeps the year. Everyone is a little happier for it.' },
+    farm:       { name: 'Farm',           size: 2, cost: { wood: 6, stone: 2 }, farm: true, makes: 'grain', buffer: 4, plots: 4, note: 'Four plots of wheat. A farmer plants them, one plant for every two plots, and brings the harvest in.' },
+    pasture:    { name: 'Pasture',        size: 2, cost: { wood: 4, stone: 1 }, every: 8, makes: 'milk', note: 'Cows graze inside a fence and give milk. A cowherd tends them.' },
     cheesemaker: { name: 'Cheese maker', size: 2, cost: { wood: 3, stone: 2 }, every: 6, uses: { milk: 2 }, makes: 'cheese', note: 'Two milk make a cheese.' },
     hunting:    { name: 'Hunting lodge', size: 2, cost: { wood: 3, stone: 1 }, every: 9, makes: 'meat', note: 'A hunter brings in game from the woods.' },
     store:      { name: 'Store',          size: 2, cost: { wood: 3 }, store: true, note: 'A second stockpile. Carriers bring the stock here.' },
     barn:       { name: 'Barn',           size: 2, cost: { wood: 4 }, every: 2.5, makes: 'grain', note: 'Makes grain.' },
     mill:       { name: 'Mill',           size: 2, cost: { wood: 2, stone: 3 }, every: 3, uses: { grain: 2 }, makes: 'flour', note: 'Two grain make one flour.' },
     bakery:     { name: 'Bakery',         size: 2, cost: { wood: 3, stone: 2 }, every: 3, uses: { flour: 1 }, makes: 'bread', note: 'Flour makes bread.' },
+    brewery:    { name: 'Brewery',        size: 2, cost: { wood: 3, stone: 2 }, every: 5, uses: { grain: 2 }, makes: 'beer', note: 'Two grain make a jug of beer.' },
     sawmill:    { name: 'Sawmill',        size: 2, cost: { wood: 3, stone: 2 }, every: 4, uses: { wood: 2 }, makes: 'planks', note: 'Two logs make a plank.' },
+    smithy:     { name: 'Smithy',         size: 2, cost: { wood: 3, stone: 3 }, every: 6, uses: { wood: 1, stone: 1 }, makes: 'tools', note: 'Wood and stone make a tool. Workers need tools.' },
     fishery:    { name: 'Fishery',        size: 2, cost: { wood: 3, stone: 1 }, every: 6, makes: 'meat', note: 'Fish and game for the table.' },
-    tailor:     { name: 'Tailor',         size: 2, cost: { wood: 4, stone: 2 }, every: 8, uses: { grain: 1 }, makes: 'cloth', quality: 2, note: 'Cloth for the valley. Needs a courtyard house.' },
+    tailor:     { name: 'Tailor',         size: 2, cost: { wood: 4, stone: 2 }, every: 8, uses: { grain: 1 }, makes: 'cloth', quality: 2, note: 'Cloth for the valley. Needs a cottage.' },
     apothecary: { name: 'Apothecary',     size: 2, cost: { wood: 4, stone: 3 }, every: 12, uses: { grain: 1 }, makes: 'remedy', quality: 3, note: 'Remedies. Needs a manor.' }
   };
 
@@ -118,6 +121,12 @@
     for (var i = 0; i < LEVELS.length; i++) if (LEVELS[i].id === id) return LEVELS[i];
     return null;
   }
+
+  // The Town hall is part of every world (the sim places it at the start). Later trades open from chapter 2.
+  LEVELS.forEach(function (l) {
+    if (l.allow.indexOf('townhall') < 0) l.allow.push('townhall');
+    if (l.ch >= 2) ['brewery', 'smithy'].forEach(function (t) { if (l.allow.indexOf(t) < 0) l.allow.push(t); });
+  });
 
   var api = { CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById };
   root.C4DATA = api;
