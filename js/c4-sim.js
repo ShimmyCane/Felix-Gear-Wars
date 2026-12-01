@@ -11,7 +11,7 @@
 (function (root) {
   'use strict';
   var D = root.C4DATA || (typeof require === 'function' ? require('./c4-data.js') : null);
-  var N = 9, STOCK = { x: 1, y: 1 };
+  var N = 12, STOCK = { x: 1, y: 1 };
   var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy',
     'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts'];
   var FOOD = ['bread', 'meat', 'cheese'];
@@ -139,9 +139,20 @@
     }
     return null;
   }
+  // The amenities a home needs before it can be built: goods made so far, and buildings standing.
+  function missingNeeds(S, type) {
+    var n = def(type).needs;
+    if (!n) return null;
+    var miss = [];
+    (n.made || []).forEach(function (g) { if (!S.made[g]) miss.push(g); });
+    (n.built || []).forEach(function (b) { if (!S.buildings.some(function (x) { return x.type === b; })) miss.push(b); });
+    return miss.length ? 'needs ' + miss.join(' and ') : null;
+  }
   function canPlace(S, type, cx, cy) {
     if (!def(type)) return 'no such building';
     if (S.level.allow.indexOf(type) < 0) return 'not in this level';
+    var need = missingNeeds(S, type);
+    if (need) return need;
     return freeArea(S, cx, cy, sizeOf(type));
   }
   function place(S, type, cx, cy) {

@@ -64,7 +64,9 @@ function staffAll(S) {
     S.trees.forEach(function (t) { if (t.phase > 0 && !t.worker) targets.push({ kind: 'tree', ref: t }); });
     S.rocks.forEach(function (r) { if (r.phase > 0 && !r.worker) targets.push({ kind: 'rock', ref: r }); });
   };
-  if (short) { addWork(); addBuildings(); } else { addBuildings(); addWork(); }
+  // A goal that still needs wood or stone also puts people on the trees and rocks first.
+  const wantsWork = S.level.goals.some(function (g) { return g.t === 'made' && (g.item === 'wood' || g.item === 'stone') && (S.made[g.item] || 0) < g.n; });
+  if (short || wantsWork) { addWork(); addBuildings(); } else { addBuildings(); addWork(); }
   // One adult stays free to carry: the dispatcher needs a carrier on duty.
   const producing = S.buildings.some(function (b) { const d = D.BUILD[b.type]; return d.every || d.farm; });
   const makers = S.buildings.filter(function (b) { const d = D.BUILD[b.type]; return d.every || d.farm; }).length;
