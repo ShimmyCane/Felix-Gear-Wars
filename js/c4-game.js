@@ -300,6 +300,7 @@
     var o = { leg: 's', carry: false, tool: 'none', arm: 0, role: 'none', star: false, sex: v.sex, kid: v.age < 16,
       hair: v.genes ? SIM.hairOf(v.genes) : '', cloth: v.genes ? SIM.clothOf(v.genes) : '' };
     if (mv) { o.leg = Math.floor(t * 5) % 2 ? '1' : '0'; o.carry = !!mv.carry; }
+    if (o.kid && !v.task && !v.job) { o.leg = Math.floor(t * 6) % 2 ? '1' : '0'; o.arm = Math.floor(t * 4) % 2; }   // a child at play swings their arms
     if (v.task) {
       o.role = v.task.kind === 'labour' ? 'mason' : 'courier';          // masons build; couriers carry
       o.tool = v.task.kind === 'labour' ? 'hammer' : 'none';
@@ -425,17 +426,52 @@
     // villagers: at their workplace, or idle at home (or the stockpile)
     S.villagers.forEach(function (v, idx) {
       var spot = villagerSpot(v, idx), mv = S && SIM.taskPosition(S, v);
+      var playing = v.age < 16 && !v.task && !v.job;
+      if (playing) {                                   // a child plays round their home, with a ball
+        var pt = performance.now() / 1000 + idx;
+        spot = { cx: spot.cx + Math.sin(pt * 1.7) * 0.35, cy: spot.cy + Math.cos(pt * 2.3) * 0.25 };
+      }
       var p = toScreen(spot.cx, spot.cy), key = ART.personKey(lookOf(v, mv, t));
       items.push({ d: depth(spot.cx, spot.cy) + 0.01, draw: function () {
         drawAnch(ART.sprite(key, 0, ART.model(key).top), p[0], p[1]);
+        if (playing) {
+          var bounce = Math.abs(Math.sin((performance.now() / 1000 + idx) * 4));
+          ctx.beginPath(); ctx.arc(p[0] + 9 / Z, p[1] - (2 + bounce * 12) / Z, 2.6 / Z, 0, Math.PI * 2);
+          ctx.fillStyle = '#e8483a'; ctx.fill();
+        }
         if (v.id === selVillager) {
           ctx.beginPath(); ctx.arc(p[0], p[1] - 14, 16, 0, Math.PI * 2); ctx.strokeStyle = '#e0a020'; ctx.lineWidth = 2.5; ctx.stroke();
         }
       } });
     });
+    // workplaces: a dot per worker place on the front tile (blue empty, green worked), orange when materials are missing
+    S.buildings.forEach(function (b) {
+      var bd = D.BUILD[b.type];
+      if (!(bd.every || bd.farm)) return;
+      items.push({ d: depth(b.cx + b.size, b.cy + b.size) + 0.5, draw: function () {
+        var q = toScreen(b.cx + b.size - 0.5, b.cy + b.size - 0.5), slots = (b.stage || 1) >= 3 ? 2 : 1;
+        var short = !!bd.uses && !Object.keys(bd.uses).every(function (i) { return (b.inbox[i] || 0) >= bd.uses[i]; });
+        var colours = [];
+        for (var s = 0; s < slots; s++) colours.push((s === 0 ? b.worker : b.worker2) ? '#2e9e4f' : '#2b6cb0');
+        if (short) colours.push('#e88a1c');
+        colours.forEach(function (col, n) {
+          ctx.beginPath(); ctx.arc(q[0] + (n - (colours.length - 1) / 2) * 7 / Z, q[1], 3.4 / Z, 0, Math.PI * 2);
+          ctx.fillStyle = col; ctx.fill();
+        });
+      } });
+    });
     items.sort(function (a, b) { return a.d - b.d; });
     items.forEach(function (it) { it.draw(); });
+    // the sun crosses the sky from east to west in the day; the night is dark and the sun is down
+    var phase = (S.t % D.WORK.year) / D.WORK.year, night = phase >= (D.WORK.year - D.WORK.nightLength) / D.WORK.year;
+    var sw = cv.width, sh = cv.height;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (night) { ctx.fillStyle = 'rgba(18,24,60,0.35)'; ctx.fillRect(0, 0, sw, sh); }
+    else {
+      var dayP = phase / ((D.WORK.year - D.WORK.nightLength) / D.WORK.year);
+      var sx = sw * (0.08 + 0.84 * dayP), sy = sh * (0.12 + 0.1 * Math.sin(Math.PI * dayP));
+      ctx.beginPath(); ctx.arc(sx, sy, 12 * DPR, 0, Math.PI * 2); ctx.fillStyle = '#f4c542'; ctx.fill();
+    }
   }
   function drawPlot(cx, cy, sz) {
     sz = sz || 1;

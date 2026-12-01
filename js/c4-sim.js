@@ -623,6 +623,13 @@
     return { x: leg.at.x, y: leg.at.y, phase: 'act', carry: leg.carry };
   }
 
+  // Labourers: the people carrying, building or fetching (not working a trade). No more than a quarter of the adults.
+  var LABOUR = { supply: 1, labour: 1, haul: 1, run: 1, meal: 1 };
+  function laborCap(S) { return Math.max(1, Math.floor(W.laborShare * S.villagers.filter(isAdult).length)); }
+  function laborers(S) { return S.villagers.filter(function (v) { return v.task && LABOUR[v.task.kind]; }).length; }
+  // The day: the last nightLength seconds of each year are night.
+  function isNight(S) { return (S.t % W.year) >= W.year - W.nightLength; }
+
   // ---- the dispatcher: what needs doing, most urgent first ----
   function requests(S) {
     var R = [];
@@ -642,7 +649,11 @@
     S.buildings.forEach(function (b) {
       var d = def(b.type);
       if (d.store) return;
-      if (b.buffer >= b.cap) R.push({ kind: 'haul', ref: b, prio: 1, urgency: 1, at: pointOf(b) });   // only when its own storage is full
+      // hauled only when its own storage is full; a load that a building needs goes before a load for the store
+      if (b.buffer >= b.cap) {
+        var load = d.makes || b.crop, wanted = !!consumerFor(S, b, load);
+        R.push({ kind: 'haul', ref: b, prio: wanted || FOOD.indexOf(load) >= 0 ? 1 : 2, urgency: 1, at: pointOf(b) });
+      }
       if ((d.uses || d.alt) && b.worker) for (var item in Object.assign({}, d.uses, d.alt)) {
         var have = b.inbox[item] || 0, cap2 = storeOf(b);
         if (have < cap2 && available(S, item) > 0) R.push({ kind: 'run', ref: b, item: item, prio: 2, urgency: 1 - have / cap2, at: pointOf(b) });
@@ -704,9 +715,11 @@
   function suitability(S, v, b) {
     return (v.trades[b.type] || 0) + 0.1 * (v.trained || 0) + S.rng() * 1;
   }
+  // Every vacancy is filled at once by the idle adult best suited to it, specialised or not.
   function fillBoard(S) {
     S.jobBoard = S.jobBoard.filter(function (b) { return S.buildings.indexOf(b) >= 0 && !b.worker; });
-    S.jobBoard.forEach(function (b) {
+    S.buildings.forEach(function (b) {
+      if (b.worker) return;
       var best = null, score = -1;
       S.villagers.forEach(function (v) {
         if (v.job || v.task || !isAdult(v)) return;
@@ -719,6 +732,7 @@
   }
   function dispatch(S) {
     requests(S).forEach(function (r) {
+      if (LABOUR[r.kind] && r.kind !== 'meal' && laborers(S) >= laborCap(S)) return;   // a quarter of the adults at most on carrying and building (families carry their own meals)
       var idle = S.villagers.filter(function (v) { return !v.job && !v.task && isAdult(v); });
       var v = nearestTo(idle, r.at), pulledNow = false;
       // a building that fetches its own inputs (the bakery): its worker goes, if free
@@ -1097,10 +1111,13 @@
 
   function step(S, dt) {
     if (S.done) return;
+    var night = isNight(S);
+    if (night) dt = dt * W.nightSpeed;     // night: people sleep at home and the world runs fast
+    if (night) S.villagers.forEach(function (v) { v.lastMeal += dt; });   // asleep, nobody gets hungry
     S.t += dt;
     growPeople(S, dt);
-    gather(S, dt);
-    S.buildings.forEach(function (b) {
+    if (!night) gather(S, dt);
+    if (!night) S.buildings.forEach(function (b) {
       if (!def(b.type).forester || !b.worker) return;
       b.t += dt * speedOfId(S, b.worker);
       if (b.t < def(b.type).every) return;
@@ -1109,7 +1126,7 @@
       S.trees.forEach(function (tr) { if (tr.phase <= 0) { var d = dist({ x: tr.cx, y: tr.cy }, pointOf(b)); if (d < sd) { sd = d; stump = tr; } } });
       if (stump) { stump.phase = W.treePhases; stump.t = 0; S.log.push({ t: S.t, text: 'a seedling was planted' }); }
     });
-    S.buildings.forEach(function (b) { produce(S, b, dt); });
+    if (!night) S.buildings.forEach(function (b) { produce(S, b, dt); });
     // catches arrive at the lodge after the walk
     S.buildings.forEach(function (b) {
       if (!b.pending) return;
@@ -1146,7 +1163,7 @@
       if (S.tradeT >= 20) { S.tradeT = 0; trade(S); }
     }
     var school = S.buildings.some(function (b) { return b.type === 'school'; });
-    S.villagers.forEach(function (v) {
+    if (!night) S.villagers.forEach(function (v) {
       if (!v.job) return;
       v.trained += dt * (school ? W.schoolBonus : 1);   // time on a job makes an expert; a school speeds it
       var bt = v.job.kind === 'building' ? v.job.ref.type : v.job.kind;
@@ -1159,8 +1176,8 @@
       if (b.vacantSince == null) b.vacantSince = S.t;
       if (S.t - b.vacantSince >= W.postAfter && S.jobBoard.indexOf(b) < 0) S.jobBoard.push(b);
     });
-    if (S.dispatchT >= 0.5) { S.dispatchT = 0; dispatch(S); fillBoard(S); }
-    S.villagers.forEach(function (v) { if (v.task) stepTask(S, v, dt); });
+    if (S.dispatchT >= 0.5 && !night) { S.dispatchT = 0; dispatch(S); fillBoard(S); }
+    if (!night) S.villagers.forEach(function (v) { if (v.task) stepTask(S, v, dt); });
     if (S.t >= S.nextBirth) { S.nextBirth += W.birthEvery; births(S); }
     if (S.t >= S.nextImmigrant) { S.nextImmigrant += W.immigrantEvery; immigrate(S); }
     S.fedRun += dt;

@@ -78,7 +78,9 @@
   var WILD = { cap: 6, refill: 30, fishCap: 10, fishRefill: 20, fishMeat: 2, pondStart: 6 };
 
   var WORK = {
-    year: 180,                     // seconds for a year of age (one year every three minutes)
+    year: 180,                     // a year is one day: 165 seconds of sun, then the night (below)
+    nightLength: 15, nightSpeed: 4, // the last 15 seconds of each day: people sleep at home and the world runs four times faster
+    laborShare: 0.25,              // no more than a quarter of the adults carry and build at once (the rest work their trades)
     postAfter: 120,               // a vacancy open this long goes on the job board (seconds)
     childWork: 12,                 // children can take tier 1 jobs from this age, at 25% speed, growing to 100% by 18
     childStart: 0.25, childFull: 18,
