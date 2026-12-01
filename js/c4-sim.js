@@ -213,7 +213,7 @@
   var BASE_STOCK = 25, GOLD_RESERVE = 30;
   function marketFloor(S) { return Math.max(BASE_STOCK, Math.floor(S.stock.coins / 10)); }
   function caravan(S, b) {
-    var units = W.caravanUnits, sold = 0, bought = 0, floor = marketFloor(S);
+    var stage = (b.upgrade && b.upgrade.stage) || b.stage || 1, units = Math.round(W.caravanUnits * (1 + 0.5 * (stage - 1))), sold = 0, bought = 0, floor = marketFloor(S);
     while (sold < units) {
       var big = null;
       RES.forEach(function (i) { if (i !== 'coins' && S.stock[i] > floor && (!big || S.stock[i] > S.stock[big])) big = i; });
@@ -1512,7 +1512,7 @@
     }
     S.buildings.forEach(function (b) {
       if (!def(b.type).bank) return;
-      b.caravanT = (b.caravanT || 0) + dt;
+      b.caravanT = (b.caravanT || 0) + dt * stageSpeed(b);   // an upgraded market's caravans come sooner and carry more
       if (b.caravanT >= W.caravanEvery) { b.caravanT = 0; caravan(S, b); }
     });
     var school = S.buildings.some(function (b) { return b.type === 'school'; });
