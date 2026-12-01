@@ -65,7 +65,7 @@
   }
 
   // ---- play state ----
-  var S = null, paused = false, speed = 1, last = 0, endT = 0, raf = 0, selType = null, msgT = 0, selVillager = null;
+  var S = null, paused = false, speed = 1, last = 0, endT = 0, raf = 0, selType = null, msgT = 0, selVillager = null, selFarm = null;
   var cv = $('cv'), ctx = cv.getContext('2d'), DPR = 1;
   // The camera: a base fit (Z0, centre TX0/TY0) and the player's zoom and pan on top of it.
   var Z0 = 1, TX0 = 0, TY0 = 0, zoom = 1, panX = 0, panY = 0, Z = 1, TX = 0, TY = 0;
@@ -148,7 +148,7 @@
     if (loaded) S = loaded;
     else if (carry) SIM.nextLevel(S, id);
     else S = SIM.create(id);
-    selType = current.allow[0]; selVillager = null;
+    selType = current.allow[0]; selVillager = null; selFarm = null;
     paused = false; speed = 1; endT = 0; zoom = 1; panX = 0; panY = 0;
     $('playTitle').textContent = current.ch + '-' + current.lv + ' · ' + current.title;
     buildTray();
@@ -208,6 +208,14 @@
       else say(why === 'taken' ? 'Someone is already working there.' : why.charAt(0).toUpperCase() + why.slice(1) + '.');
       updateHud(); return;
     }
+    // tapping a farm chooses it: the crop button then changes what it grows
+    var occAt = S.occ[c.cx + ',' + c.cy];
+    if (occAt && occAt.kind === 'building' && occAt.ref.plots) {
+      selFarm = occAt.ref;
+      say('Farm selected. Tap the crop button to choose what it grows.');
+      updateHud(); return;
+    }
+    selFarm = null;
     var res = SIM.place(S, selType, c.cx, c.cy);
     if (res === 'ok') say(D.BUILD[selType].name + ' started. The builders will bring the materials.');
     else if (res === 'taken') {
@@ -442,6 +450,8 @@
       (cen.hungry ? ' · hungry ' + cen.hungry : '') +
       (sel ? ' · selected ' + (sel.job ? 'working on ' + sel.job.kind : 'idle') : '');
     $('stopBtn').hidden = !(sel && sel.job);
+    $('cropBtn').hidden = !selFarm;
+    if (selFarm) $('cropBtn').textContent = 'Grows: ' + D.CROPS[selFarm.crop].name;
     $('deselectBtn').hidden = !selVillager;
     $('timeText').textContent = Math.floor(S.t / 60) + ':' + String(Math.floor(S.t % 60)).padStart(2, '0') + ' · par ' + current.par + ' s';
     $('pauseBtn').textContent = paused ? 'Play' : 'Pause';
@@ -466,6 +476,14 @@
     $('storyBack').addEventListener('click', buildMap);
     $('pauseBtn').addEventListener('click', function () { paused = !paused; updateHud(); });
     $('speedBtn').addEventListener('click', function () { speed = speed === 1 ? 2 : 1; $('speedBtn').textContent = speed + '×'; });
+    $('cropBtn').addEventListener('click', function () {
+      if (!selFarm) return;
+      var ready = Object.keys(D.CROPS).filter(function (k) { return D.CROPS[k].ready; });
+      var next = ready[(ready.indexOf(selFarm.crop) + 1) % ready.length];
+      SIM.setCrop(S, selFarm, next);
+      say('The farm now grows ' + D.CROPS[next].name.toLowerCase() + '.');
+      updateHud();
+    });
     $('stopBtn').addEventListener('click', function () {
       var sel = selVillager ? SIM.villagerAt(S, selVillager) : null;
       if (sel) SIM.assign(S, sel.id, null);

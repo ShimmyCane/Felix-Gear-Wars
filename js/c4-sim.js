@@ -13,7 +13,7 @@
   var D = root.C4DATA || (typeof require === 'function' ? require('./c4-data.js') : null);
   var N = 16, STOCK = { x: 1, y: 1 };
   var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy', 'eggs',
-    'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts', 'care', 'oil', 'brass', 'runes'];
+    'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts', 'care', 'oil', 'brass', 'runes', 'corn'];
   var PAIRS = D.TRADE_PAIRS || {};
   var FOOD = ['bread', 'meat', 'cheese', 'eggs'];
   var W = D.WORK, ADULT = W.adultAge;
@@ -539,7 +539,7 @@
       var d = def(b.type);
       if (d.store) return;
       if (b.buffer > 0) R.push({ kind: 'haul', ref: b, prio: b.buffer >= b.cap ? 1 : 2, urgency: b.buffer / b.cap, at: pointOf(b) });
-      if (d.uses && b.worker) for (var item in d.uses) {
+      if ((d.uses || d.alt) && b.worker) for (var item in Object.assign({}, d.uses, d.alt)) {
         var have = b.inbox[item] || 0, cap2 = 2 * d.uses[item];
         if (have < cap2 && available(S, item) > 0) R.push({ kind: 'run', ref: b, item: item, prio: 2, urgency: 1 - have / cap2, at: pointOf(b) });
       }
@@ -694,17 +694,27 @@
     var walk = dist(got.at, pointOf(b)) * W.walk * 2;      // there and back, carrying the catch
     b.pending.push({ at: S.t + walk, meat: got.meat });
   }
+  // A building takes its inputs from one recipe: its usual inputs (uses), or its alternative (alt, such as corn for a barn).
+  function inputSource(b, d) {
+    var covered = function (rec) { return !!rec && Object.keys(rec).every(function (i) { return (b.inbox[i] || 0) >= rec[i]; }); };
+    if (!d.uses && !d.alt) return 'uses';
+    if (covered(d.uses)) return 'uses';
+    if (covered(d.alt)) return 'alt';
+    return null;
+  }
   function produce(S, b, dt) {
     var d = def(b.type);
     if (d.hunt || d.fish) return harvest(S, b, dt, d);
     if (d.farm) return farmStep(S, b, dt, (b.worker ? speedOfId(S, b.worker) : 1) * stageSpeed(b), b.worker ? effOf(S, b.worker, b.type) : 1);
     if (!d.every || !b.worker) return;
-    if (d.uses) for (var item in d.uses) if ((b.inbox[item] || 0) < d.uses[item]) return;   // waiting for input
+    var src = inputSource(b, d);
+    if (!src) return;                                          // waiting for input
     if (b.buffer >= b.cap) { b.t = d.every; return; }
     b.t += dt * speedOfId(S, b.worker) * stageSpeed(b);
     if (b.t < d.every) return;
     b.t = 0;
-    if (d.uses) for (var u in d.uses) b.inbox[u] -= d.uses[u];
+    var used = d[src] || d.uses;
+    for (var u in used) b.inbox[u] -= used[u];
     yieldOut(S, b, d.makes, effOf(S, b.worker, b.type) * (d.multiplier || 1));   // a barn's multiplier: more feed from the same grain
   }
 
