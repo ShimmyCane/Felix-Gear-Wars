@@ -6,7 +6,7 @@ Sources (read every run, nothing is typed in by hand):
   book 1:    lore/books/book-1-the-waking-heart/arc.md ("Three acts", "The ten chapters at a glance")
   book 2:    lore/books/book-2-the-gear-works/arc.md (acts, gameplay echoes) and published chapter titles
   book 3:    lore/books/book-3-the-lanes/arc.md (acts, the chapter table) and published chapter titles
-  book 4:    the map block in each lore/books/book-4-the-newcomer/outline-drafts/outline-*.md (three directions for review)
+  book 4:    the map block in outline-a/b/c, and the pages block of outline-d (the chosen 50-page book), in lore/books/book-4-the-newcomer/outline-drafts/
   lore workflow: tools/lore.py (the steps), CHANGELOG.md (0.17.0 and 0.18.0)
 Also copies the art and music pipeline schematics from creative/schematics/ (run tools/make_assets.py first).
 
@@ -241,81 +241,99 @@ def book4_map(letter, fname):
     return c.svg(FOOT % (TODAY, rel + ' (the map block)'), height=c.h)
 
 
-def book4_lanes(fname):
-    """Book 4 outline D as lanes: one lane per path that reaches the end, the four campaigns as columns, the four knots as gold
-    columns every lane crosses, and each path's branches under the campaign where they happen (x ends, loop back, switch path).
-    Source: the ```paths and ```branches blocks of lore/books/book-4-the-newcomer/outline-drafts/<fname>."""
+def book4_pages(fname):
+    """Book 4 outline D as a page tree: every page a box, every choice an arrow, read left to right. Knots are gold, endings stone,
+    early endings rust. Under a page reached through a knot: what you need to take that road. Early endings are tags, not arrows.
+    Source: the ```pages block of lore/books/book-4-the-newcomer/outline-drafts/<fname> (parsed by tools/lore_cyoa.py)."""
+    import lore_cyoa
     rel = 'lore/books/book-4-the-newcomer/outline-drafts/' + fname
-    text = read(rel)
-    title = text.split('\n')[0].lstrip('# ').strip()
-    paths = [[s.strip() for s in l.split('|')] for l in re.search(r'```paths\n(.*?)```', text, re.S).group(1).strip().split('\n')]
-    branches = [[s.strip() for s in l.split('|')] for l in re.search(r'```branches\n(.*?)```', text, re.S).group(1).strip().split('\n')]
-    knots = ['Knot 1: the Heart leaves the meadow', 'Knot 2: the gate opens', "Knot 3: the Horde's people are neighbours", "Knot 4: the Heart's second voice"]
-    camps = ['Campaign One: the Gear Wars', 'Campaign Two: the long road and the Works', 'Campaign Three: the gate and the lanes', 'Campaign Four: the settled town']
-    W, M, G = 1400, 30, 8
-    LW, SW, KW, EW = 205, 92, 34, 158
-    CW = (W - 2 * M - LW - SW - 4 * KW - EW - 10 * G) // 4
-    xs = {}; x = M
-    for key, w in [('label', LW), ('start', SW)] + sum([[('c%d' % i, CW), ('k%d' % i, KW)] for i in range(1, 5)], []) + [('end', EW)]:
-        xs[key] = (x, w); x += w + G
-    c = Canvas(W, title, 'Ten paths that reach the end (first pass), twenty branches that end, loop back or switch, and the four knots every living path crosses.')
-    top, LH, CH = 150, 102, 50
-    # column heads
-    for i in range(1, 5):
-        cx, cw = xs['c%d' % i]
-        for k, line in enumerate(wrap(camps[i - 1], 12, cw)):
-            c.text(cx + cw // 2, 104 + k * 15, line, 12, 700, 'middle', fill='#b5482f')
-    c.text(xs['start'][0] + SW // 2, 112, 'Start', 12, 700, 'middle', fill='#b5482f')
-    c.text(xs['end'][0] + EW // 2, 112, 'Ending', 12, 700, 'middle', fill='#b5482f')
-    c.text(xs['label'][0], 112, 'Path (alignment)', 12, 700, fill='#b5482f')
-    bottom = top + len(paths) * LH
-    def colour(al):
-        last = al.split(' to ')[-1]
-        return '#b5482f' if 'evil' in last else ('#4f7a34' if 'good' in last else '#8a7356')
-    lane_y = {}
-    # tracks behind everything
-    for k, p in enumerate(paths):
-        y = top + k * LH; lane_y[p[0]] = y
-        c.parts.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="5" stroke-linecap="round"/>'
-                       % (xs['start'][0] + SW, y + CH // 2 + 4, xs['end'][0], y + CH // 2 + 4, colour(p[2])))
-    # knots: gold columns with the name written up the column
-    for i in range(1, 5):
-        kx, kw = xs['k%d' % i]
-        c.parts.append('<rect x="%d" y="%d" width="%d" height="%d" rx="10" fill="%s" stroke="%s" stroke-width="2"/>' % (kx, top - 6, kw, bottom - top, FILL['gold'], INK))
-        c.parts.append('<text transform="translate(%d,%d) rotate(-90)" font-size="13" font-weight="700" text-anchor="middle" fill="%s">%s</text>'
-                       % (kx + kw // 2 + 5, (top + bottom) // 2, INK, knots[i - 1]))
-    # the start: one tall box every path leaves from
-    sx, sw = xs['start']
-    c.box(sx, top - 6, sw, bottom - top, 'Arrive in the meadow', 'The Heart\'s first tick. Choose a trade and a health; the stats start low.', FILL['home'], title_size=13, sub_size=12)
-    cells = {}
-    for k, p in enumerate(paths):
-        pid, name, al = p[0], p[1], p[2]
-        y = lane_y[pid] + 4
-        lx, lw = xs['label']
-        c.box(lx, y, lw, CH, '%s %s' % (pid, name), al, FILL['plain'], title_size=12, sub_size=11)
-        for i in range(1, 5):
-            cx, cw = xs['c%d' % i]
-            c.box(cx, y, cw, CH, '', p[2 + i], FILL['open'], title_size=1, sub_size=11)
-            cells[(pid, i)] = (cx, y, cw)
-        ex, ew = xs['end']
-        c.box(ex, y, ew, CH, '', p[7], FILL['stone'], title_size=1, sub_size=11)
-    glyph = {'exit': '✕', 'loop': '↺', 'reinvent': '⇄'}
-    for b in branches:
-        pid, stage, kind, label = b[0], int(b[1]), b[2].split()[0], b[3]
-        cx, y, cw = cells[(pid, stage)]
-        lines = wrap(glyph[kind] + ' ' + label + (' (to %s)' % b[2].split()[1] if kind == 'reinvent' else ''), 10.5, cw)
-        for n, line in enumerate(lines[:3]):
-            c.text(cx + 4, y + CH + 13 + n * 12, line, 10.5, 700 if n == 0 else 400, fill='#b5482f')
-        if kind == 'reinvent':
-            tgt = b[2].split()[1]; nxt = min(stage + 1, 4)
-            tx, ty, tw = cells[(tgt, nxt)]
-            c.parts.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#b5482f" stroke-width="1.6" stroke-dasharray="5 4" opacity=".8" marker-end="url(#ah)"/>' % (cx + cw - 6, y + CH + 8, tx - 3, ty + CH // 2))
-    yl = bottom + 26
+    pages = lore_cyoa.parse_plan(os.path.join(ROOT, rel))
+    early = sorted(lore_cyoa.EARLY)
+    cols = [[1], [2, 3, 4], list(range(5, 11)), [11], [12, 13, 14], list(range(15, 22)), [22], list(range(23, 31)), [31],
+            list(range(32, 38)), [38], [n for n in range(39, 51)]]
+    heads = ['Start', 'Act 1', 'Campaign 1', '', 'Act 2', 'Campaign 2', '', 'Act 3: the gate', '', 'Act 4: the town', '', 'Endings']
+    W, M, G = 1900, 30, 34
+    widths = [118 if len(col) > 1 or col[0] == 1 else 92 for col in cols]
+    widths[-1] = 150
+    G = (W - 2 * M - sum(widths)) // (len(cols) - 1)
+    top, BH, BG = 120, 66, 12
+    rows = max(len(col) for col in cols)
+    height = rows * (BH + BG)
+    c = Canvas(W, 'Book 4, Option D: fifty pages, every page a decision',
+               'Read left to right. Every arrow is a choice; gold knots are where the Heart moves on; what you have learned decides which roads open.')
+    # what each page needs (the needs on the choice that leads to it, when it is gated), and its early exits
+    need, exits, incoming = {}, {}, {}
+    for n, p in pages.items():
+        for ch in p['choices']:
+            if ch['target'] in early and not (p['kind'] == 'knot'):
+                exits.setdefault(n, []).append(ch['target'])
+            else:
+                incoming.setdefault(ch['target'], []).append(ch['needs'])
+    for t, ns in incoming.items():   # shown only when every road in is gated (otherwise someone walks in freely)
+        if all(ns):
+            need[t] = ns[0]
+    pos, x = {}, M
+    for i, col in enumerate(cols):
+        w = widths[i]
+        if heads[i]:
+            c.text(x + w // 2, top - 12, heads[i], 13, 700, 'middle', fill='#b5482f')
+        knot = pages[col[0]]['kind'] == 'knot'
+        if knot:
+            c.parts.append('<rect x="%d" y="%d" width="%d" height="%d" rx="10" fill="%s" stroke="%s" stroke-width="2"/>' % (x, top, w, height - BG, FILL['gold'], INK))
+            pos[col[0]] = (x, top, w, height - BG)
+            title = pages[col[0]]['title'].replace('Knot ', 'Knot ')
+            c.parts.append('<text transform="translate(%d,%d) rotate(-90)" font-size="15" font-weight="700" text-anchor="middle" fill="%s">%d  %s</text>'
+                           % (x + w // 2 + 5, top + (height - BG) // 2, INK, col[0], title))
+        else:
+            y0 = top + (height - len(col) * (BH + BG)) // 2
+            for k, n in enumerate(col):
+                pos[n] = (x, y0 + k * (BH + BG), w, BH)
+        x += w + G
+    # arrows first (behind the boxes): one per page pair, curved
+    pairs = set()
+    for n, p in pages.items():
+        for ch in p['choices']:
+            t = ch['target']
+            if (t in early and p['kind'] != 'knot') or (n, t) in pairs:
+                continue
+            if p['kind'] == 'knot' and t in early and n != 38:
+                continue
+            pairs.add((n, t))
+            x1, y1, w1, h1 = pos[n]; x2, y2, w2, h2 = pos[t]
+            ya = y1 + h1 // 2 if pages[n]['kind'] != 'knot' else y2 + h2 // 2
+            yb = y2 + h2 // 2 if pages[t]['kind'] != 'knot' else ya
+            if pages[n]['kind'] == 'knot' and pages[t]['kind'] != 'knot':
+                ya = yb
+            xa, xb = x1 + w1, x2 - 3
+            if xb <= xa:   # a choice that goes back or sideways (none in the plan, but draw it plainly)
+                xa, xb = x1 + w1 // 2, x2 + w2 // 2
+            mid = (xa + xb) // 2
+            c.parts.append('<path d="M %d %d C %d %d, %d %d, %d %d" fill="none" stroke="%s" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>'
+                           % (xa, ya, mid, ya, mid, yb, xb, yb, INK))
+    # boxes
+    for n, p in pages.items():
+        if p['kind'] == 'knot':
+            continue
+        x0, y0, w, h = pos[n]
+        fill = FILL['home'] if n == 1 else (FILL['red'] if n in early else (FILL['stone'] if p['kind'] == 'end' else FILL['plain']))
+        c.parts.append('<rect x="%d" y="%d" width="%d" height="%d" rx="9" fill="%s" stroke="%s" stroke-width="1.6"/>' % (x0, y0, w, h, fill, INK))
+        lines = wrap('%d %s' % (n, p['title']), 11.5, w + 6)[:2]
+        for k, line in enumerate(lines):
+            c.text(x0 + w // 2, y0 + 16 + k * 13, line, 11.5, 700, 'middle')
+        yy = y0 + 18 + len(lines) * 13
+        if n in need:
+            for line in wrap('needs ' + need[n], 9.5, w + 8)[:2]:
+                c.text(x0 + w // 2, yy, line, 9.5, 400, 'middle', fill='#5a4632', italic=True); yy += 11
+        if n in exits:
+            c.text(x0 + w - 6, y0 + h - 6, ' '.join('✕%d' % t for t in exits[n]), 10, 700, 'end', fill='#b5482f')
+        if n in early:
+            c.text(x0 + w // 2, y0 + h - 8, 'open at every knot' if n == 50 else 'an early end', 9.5, 400, 'middle', fill='#5a4632', italic=True)
+    yl = top + height + 14
     c.band(M, yl, W - 2 * M, 84, ['How to read it',
-        'Each lane is a path that reaches the end. Its colour is where it ends on the alignment grid: green good, brown neutral, rust evil. Gold columns are the knots: every path still alive passes through them.',
-        'Under a campaign: ✕ the story ends there, ↺ a loop back to the next knot, ⇄ a switch to another path (the dashed line shows where it joins). More branches grow where readers go.'], fill=FILL['plain'])
+        'Each box is one page of the book and ends with a choice; arrows are the choices. Gold columns are the knots: every reader still alive passes through all four, and what you have learned (your sheet) decides which roads open there.',
+        'Italic lines under a page: what you need to take that road. ✕47 Fallen, ✕48 Lost, ✕49 Exiled: a risky choice that ends the story early (rust boxes). 50 A Quiet Life is open at every knot.'], fill=FILL['plain'])
     c.h = yl + 84 + 44
-    return c.svg(FOOT % (TODAY, rel + ' (the paths and branches blocks)'), height=c.h)
+    return c.svg(FOOT % (TODAY, rel + ' (the pages block, checked by tools/lore_cyoa.py)'), height=c.h)
 
 
 def lore_workflow():
@@ -416,7 +434,7 @@ def main():
         'book-4-a.svg': book4_map('a', 'outline-a-the-long-life.md'),
         'book-4-b.svg': book4_map('b', 'outline-b-four-lives.md'),
         'book-4-c.svg': book4_map('c', 'outline-c-the-town-desk.md'),
-        'book-4-d.svg': book4_lanes('outline-d-one-life-many-trades.md'),
+        'book-4-d.svg': book4_pages('outline-d-one-life-many-trades.md'),
     }
     for name, svg in files.items():
         save(name, svg)

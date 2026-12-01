@@ -1,258 +1,265 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1324" width="1400" height="1324">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1198" width="1900" height="1198">
 <defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b1a12"/></marker></defs>
-<rect width="1400" height="1324" fill="#f4e7c4"/>
-<text x="30" y="42" font-size="22" font-weight="700" fill="#2b1a12">Book 4, outline D: One Life, Many Trades</text>
-<text x="30" y="66" font-size="14" fill="#2b1a12" font-style="italic">Ten paths that reach the end (first pass), twenty branches that end, loop back or switch, and the four knots every living path crosses.</text>
-<text x="426" y="104" font-size="12" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Campaign One: the Gear</text>
-<text x="426" y="119" font-size="12" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Wars</text>
-<text x="643" y="104" font-size="12" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Campaign Two: the long</text>
-<text x="643" y="119" font-size="12" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">road and the Works</text>
-<text x="860" y="104" font-size="12" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Campaign Three: the</text>
-<text x="860" y="119" font-size="12" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">gate and the lanes</text>
-<text x="1077" y="104" font-size="12" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Campaign Four: the</text>
-<text x="1077" y="119" font-size="12" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">settled town</text>
-<text x="289" y="112" font-size="12" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Start</text>
-<text x="1290" y="112" font-size="12" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Ending</text>
-<text x="30" y="112" font-size="12" font-weight="700" text-anchor="start" fill="#b5482f" opacity="1">Path (alignment)</text>
-<line x1="335" y1="179" x2="1211" y2="179" stroke="#4f7a34" stroke-width="5" stroke-linecap="round"/>
-<line x1="335" y1="281" x2="1211" y2="281" stroke="#8a7356" stroke-width="5" stroke-linecap="round"/>
-<line x1="335" y1="383" x2="1211" y2="383" stroke="#b5482f" stroke-width="5" stroke-linecap="round"/>
-<line x1="335" y1="485" x2="1211" y2="485" stroke="#4f7a34" stroke-width="5" stroke-linecap="round"/>
-<line x1="335" y1="587" x2="1211" y2="587" stroke="#8a7356" stroke-width="5" stroke-linecap="round"/>
-<line x1="335" y1="689" x2="1211" y2="689" stroke="#8a7356" stroke-width="5" stroke-linecap="round"/>
-<line x1="335" y1="791" x2="1211" y2="791" stroke="#4f7a34" stroke-width="5" stroke-linecap="round"/>
-<line x1="335" y1="893" x2="1211" y2="893" stroke="#4f7a34" stroke-width="5" stroke-linecap="round"/>
-<line x1="335" y1="995" x2="1211" y2="995" stroke="#4f7a34" stroke-width="5" stroke-linecap="round"/>
-<line x1="335" y1="1097" x2="1211" y2="1097" stroke="#4f7a34" stroke-width="5" stroke-linecap="round"/>
-<rect x="518" y="144" width="34" height="1020" rx="10" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
-<text transform="translate(540,660) rotate(-90)" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12">Knot 1: the Heart leaves the meadow</text>
-<rect x="735" y="144" width="34" height="1020" rx="10" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
-<text transform="translate(757,660) rotate(-90)" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12">Knot 2: the gate opens</text>
-<rect x="952" y="144" width="34" height="1020" rx="10" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
-<text transform="translate(974,660) rotate(-90)" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12">Knot 3: the Horde's people are neighbours</text>
-<rect x="1169" y="144" width="34" height="1020" rx="10" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
-<text transform="translate(1191,660) rotate(-90)" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12">Knot 4: the Heart's second voice</text>
-<rect x="243" y="144" width="92" height="1020" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
-<text x="289" y="168" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Arrive in</text>
-<text x="289" y="185" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">the meadow</text>
-<text x="289" y="206" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">The Heart's</text>
-<text x="289" y="221" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">first tick.</text>
-<text x="289" y="236" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Choose a</text>
-<text x="289" y="251" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">trade and a</text>
-<text x="289" y="266" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">health; the</text>
-<text x="289" y="281" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">stats start</text>
-<text x="289" y="296" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">low.</text>
-<rect x="30" y="154" width="205" height="50" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
-<text x="132" y="178" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">P1 The Wall-Warden</text>
-<text x="132" y="198" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">lawful good</text>
-<rect x="343" y="154" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="426" y="182" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Spearman at the wall</text>
-<rect x="560" y="154" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="643" y="182" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Wagon guard on the long</text>
-<text x="643" y="196" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">road</text>
-<rect x="777" y="154" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="860" y="182" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Sergeant through the</text>
-<text x="860" y="196" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">gate</text>
-<rect x="994" y="154" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="1077" y="182" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Warden of the Stone Gate</text>
-<rect x="1211" y="154" width="158" height="50" rx="12" fill="#cdb8a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="1290" y="182" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Keeper of the Wall</text>
-<rect x="30" y="256" width="205" height="50" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
-<text x="132" y="280" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">P2 The Rogue's Fortune</text>
-<text x="132" y="300" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">chaotic neutral to lawful</text>
-<text x="132" y="314" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">neutral</text>
-<rect x="343" y="256" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="426" y="284" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Pickpocket at the meadow</text>
-<text x="426" y="298" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">market</text>
-<rect x="560" y="256" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="643" y="284" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Smuggler with a ledger</text>
-<rect x="777" y="256" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="860" y="284" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Supply runner with Lisk</text>
-<rect x="994" y="256" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="1077" y="284" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Owner of the brass works</text>
-<rect x="1211" y="256" width="158" height="50" rx="12" fill="#cdb8a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="1290" y="284" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Master manufacturer</text>
-<rect x="30" y="358" width="205" height="50" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
-<text x="132" y="382" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">P3 The Dark Road</text>
-<text x="132" y="402" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">chaotic evil</text>
-<rect x="343" y="358" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="426" y="386" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Grave-digger's</text>
-<text x="426" y="400" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">apprentice</text>
-<rect x="560" y="358" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="643" y="386" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Finds the grave runes in</text>
-<text x="643" y="400" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the marsh</text>
-<rect x="777" y="358" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="860" y="386" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Wakes the rusted fallen:</text>
-<text x="860" y="400" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">a dark army</text>
-<rect x="994" y="358" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="1077" y="386" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Dark lord of the Reed</text>
-<text x="1077" y="400" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Sea</text>
-<rect x="1211" y="358" width="158" height="50" rx="12" fill="#cdb8a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="1290" y="386" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Dark lord, or the</text>
-<text x="1290" y="400" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">lantern penitent</text>
-<rect x="30" y="460" width="205" height="50" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
-<text x="132" y="484" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">P4 The Healer</text>
-<text x="132" y="504" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">neutral good</text>
-<rect x="343" y="460" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="426" y="488" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Oda's helper with the</text>
-<text x="426" y="502" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">wounded</text>
-<rect x="560" y="460" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="643" y="488" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Healer on the long road</text>
-<rect x="777" y="460" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="860" y="488" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Field healer with Sefa</text>
-<rect x="994" y="460" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="1077" y="488" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Founder of the town's</text>
-<text x="1077" y="502" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">hospital</text>
-<rect x="1211" y="460" width="158" height="50" rx="12" fill="#cdb8a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="1290" y="488" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">The valley's healer</text>
-<rect x="30" y="562" width="205" height="50" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
-<text x="132" y="586" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">P5 The Rune Scholar</text>
-<text x="132" y="606" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">true neutral</text>
-<rect x="343" y="562" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="426" y="590" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Learns letters at Oda's</text>
-<text x="426" y="604" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">school</text>
-<rect x="560" y="562" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="643" y="590" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Student in the wizards'</text>
-<text x="643" y="604" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">tower</text>
-<rect x="777" y="562" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="860" y="590" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Battlemage at the Stone</text>
-<text x="860" y="604" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Gate</text>
-<rect x="994" y="562" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="1077" y="590" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Listener to the second</text>
-<text x="1077" y="604" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">voice</text>
-<rect x="1211" y="562" width="158" height="50" rx="12" fill="#cdb8a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="1290" y="590" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Through the far ring</text>
-<rect x="30" y="664" width="205" height="50" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
-<text x="132" y="688" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">P6 The Merchant</text>
-<text x="132" y="708" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">lawful neutral</text>
-<rect x="343" y="664" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="426" y="692" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Farm child at market</text>
-<rect x="560" y="664" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="643" y="692" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Trader at Bramley Cross</text>
-<rect x="777" y="664" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="860" y="692" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Quartermaster and</text>
-<text x="860" y="706" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">paymaster of the war</text>
-<rect x="994" y="664" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="1077" y="692" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Treasurer of the town</text>
-<rect x="1211" y="664" width="158" height="50" rx="12" fill="#cdb8a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="1290" y="692" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Banker of the valley</text>
-<rect x="30" y="766" width="205" height="50" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
-<text x="132" y="790" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">P7 The Turncoat</text>
-<text x="132" y="810" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">neutral evil to neutral good</text>
-<rect x="343" y="766" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="426" y="794" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Runs with the Horde's</text>
-<text x="426" y="808" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">scouts</text>
-<rect x="560" y="766" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="643" y="794" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Spy inside the Works</text>
-<rect x="777" y="766" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="860" y="794" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Double agent in the Gate</text>
-<text x="860" y="808" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">War</text>
-<rect x="994" y="766" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="1077" y="794" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Go-between for the Horde</text>
-<text x="1077" y="808" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">folk</text>
-<rect x="1211" y="766" width="158" height="50" rx="12" fill="#cdb8a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="1290" y="794" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Exile, or the bridge</text>
-<text x="1290" y="808" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">between</text>
-<rect x="30" y="868" width="205" height="50" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
-<text x="132" y="892" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">P8 The Smith-Inventor</text>
-<text x="132" y="912" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">lawful good</text>
-<rect x="343" y="868" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="426" y="896" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Apprentice in the Brass</text>
-<text x="426" y="910" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Hills</text>
-<rect x="560" y="868" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="643" y="896" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Sela's forge at the new</text>
-<text x="643" y="910" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Works</text>
-<rect x="777" y="868" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="860" y="896" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Foundry for the tanks</text>
-<rect x="994" y="868" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="1077" y="896" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Clockmaker and printer</text>
-<rect x="1211" y="868" width="158" height="50" rx="12" fill="#cdb8a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="1290" y="896" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">The clockmaker</text>
-<rect x="30" y="970" width="205" height="50" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
-<text x="132" y="994" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">P9 The Voice</text>
-<text x="132" y="1014" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">chaotic good</text>
-<rect x="343" y="970" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="426" y="998" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Sings with the Whistle</text>
-<text x="426" y="1012" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Thief</text>
-<rect x="560" y="970" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="643" y="998" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Messenger on the long</text>
-<text x="643" y="1012" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">road</text>
-<rect x="777" y="970" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="860" y="998" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Whistles the signals</text>
-<text x="860" y="1012" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">between roads</text>
-<rect x="994" y="970" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="1077" y="998" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Festival master, then</text>
-<text x="1077" y="1012" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">mayor</text>
-<rect x="1211" y="970" width="158" height="50" rx="12" fill="#cdb8a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="1290" y="998" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Voice of the valley</text>
-<rect x="30" y="1072" width="205" height="50" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
-<text x="132" y="1096" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">P10 The Second Life</text>
-<text x="132" y="1116" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">neutral good</text>
-<rect x="343" y="1072" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="426" y="1100" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Farmer, hurt in the</text>
-<text x="426" y="1114" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">first winter</text>
-<rect x="560" y="1072" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="643" y="1100" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Learns to teach while</text>
-<text x="643" y="1114" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">healing</text>
-<rect x="777" y="1072" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="860" y="1100" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Trainer of the green</text>
-<text x="860" y="1114" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">squads</text>
-<rect x="994" y="1072" width="167" height="50" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="1077" y="1100" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Founder of the</text>
-<text x="1077" y="1114" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">newcomers' school</text>
-<rect x="1211" y="1072" width="158" height="50" rx="12" fill="#cdb8a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="1290" y="1100" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Teacher of the next</text>
-<text x="1290" y="1114" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">newcomers</text>
-<text x="347" y="217" font-size="10.5" font-weight="700" text-anchor="start" fill="#b5482f" opacity="1">✕ Charges alone off the</text>
-<text x="347" y="229" font-size="10.5" font-weight="400" text-anchor="start" fill="#b5482f" opacity="1">rise</text>
-<text x="781" y="217" font-size="10.5" font-weight="700" text-anchor="start" fill="#b5482f" opacity="1">⇄ Wounded at the Iron</text>
-<text x="781" y="229" font-size="10.5" font-weight="400" text-anchor="start" fill="#b5482f" opacity="1">Wall: becomes a trainer</text>
-<text x="781" y="241" font-size="10.5" font-weight="400" text-anchor="start" fill="#b5482f" opacity="1">(to P10)</text>
-<line x1="938" y1="212" x2="991" y2="1097" stroke="#b5482f" stroke-width="1.6" stroke-dasharray="5 4" opacity=".8" marker-end="url(#ah)"/>
-<text x="347" y="319" font-size="10.5" font-weight="700" text-anchor="start" fill="#b5482f" opacity="1">⇄ Caught by the Horde:</text>
-<text x="347" y="331" font-size="10.5" font-weight="400" text-anchor="start" fill="#b5482f" opacity="1">made to scout for them (to</text>
-<text x="347" y="343" font-size="10.5" font-weight="400" text-anchor="start" fill="#b5482f" opacity="1">P7)</text>
-<line x1="504" y1="314" x2="557" y2="791" stroke="#b5482f" stroke-width="1.6" stroke-dasharray="5 4" opacity=".8" marker-end="url(#ah)"/>
-<text x="564" y="319" font-size="10.5" font-weight="700" text-anchor="start" fill="#b5482f" opacity="1">↺ A debtor's year at the</text>
-<text x="564" y="331" font-size="10.5" font-weight="400" text-anchor="start" fill="#b5482f" opacity="1">Works; back at Knot 2</text>
-<text x="564" y="421" font-size="10.5" font-weight="700" text-anchor="start" fill="#b5482f" opacity="1">✕ The marsh lanterns go</text>
-<text x="564" y="433" font-size="10.5" font-weight="400" text-anchor="start" fill="#b5482f" opacity="1">out: lost in the reeds</text>
-<text x="998" y="421" font-size="10.5" font-weight="700" text-anchor="start" fill="#b5482f" opacity="1">⇄ Lays down the grave</text>
-<text x="998" y="433" font-size="10.5" font-weight="400" text-anchor="start" fill="#b5482f" opacity="1">runes: the lantern</text>
-<text x="998" y="445" font-size="10.5" font-weight="400" text-anchor="start" fill="#b5482f" opacity="1">penitent (to P4)</text>
-<line x1="1155" y1="416" x2="991" y2="485" stroke="#b5482f" stroke-width="1.6" stroke-dasharray="5 4" opacity=".8" marker-end="url(#ah)"/>
-<text x="564" y="523" font-size="10.5" font-weight="700" text-anchor="start" fill="#b5482f" opacity="1">↺ Fever on the long road;</text>
-<text x="564" y="535" font-size="10.5" font-weight="400" text-anchor="start" fill="#b5482f" opacity="1">back at Knot 2</text>
-<text x="781" y="523" font-size="10.5" font-weight="700" text-anchor="start" fill="#b5482f" opacity="1">✕ Stays with the wounded</text>
-<text x="781" y="535" font-size="10.5" font-weight="400" text-anchor="start" fill="#b5482f" opacity="1">at the Silent Bell</text>
-<text x="347" y="625" font-size="10.5" font-weight="700" text-anchor="start" fill="#b5482f" opacity="1">✕ Reads a rune too strong:</text>
-<text x="347" y="637" font-size="10.5" font-weight="400" text-anchor="start" fill="#b5482f" opacity="1">the gift is gone</text>
-<text x="781" y="625" font-size="10.5" font-weight="700" text-anchor="start" fill="#b5482f" opacity="1">↺ Frozen by Vell in the</text>
-<text x="781" y="637" font-size="10.5" font-weight="400" text-anchor="start" fill="#b5482f" opacity="1">reeds; wakes at Knot 3</text>
-<text x="564" y="727" font-size="10.5" font-weight="700" text-anchor="start" fill="#b5482f" opacity="1">✕ The wagon tips:</text>
-<text x="564" y="739" font-size="10.5" font-weight="400" text-anchor="start" fill="#b5482f" opacity="1">everything lost</text>
-<text x="781" y="727" font-size="10.5" font-weight="700" text-anchor="start" fill="#b5482f" opacity="1">↺ Clatter's pay goes</text>
-<text x="781" y="739" font-size="10.5" font-weight="400" text-anchor="start" fill="#b5482f" opacity="1">missing; back at Knot 3</text>
-<text x="564" y="829" font-size="10.5" font-weight="700" text-anchor="start" fill="#b5482f" opacity="1">✕ Unmasked at the Works:</text>
-<text x="564" y="841" font-size="10.5" font-weight="400" text-anchor="start" fill="#b5482f" opacity="1">exiled</text>
-<text x="781" y="829" font-size="10.5" font-weight="700" text-anchor="start" fill="#b5482f" opacity="1">⇄ Quits both sides: a</text>
-<text x="781" y="841" font-size="10.5" font-weight="400" text-anchor="start" fill="#b5482f" opacity="1">smuggler's life (to P2)</text>
-<line x1="938" y1="824" x2="991" y2="281" stroke="#b5482f" stroke-width="1.6" stroke-dasharray="5 4" opacity=".8" marker-end="url(#ah)"/>
-<text x="347" y="931" font-size="10.5" font-weight="700" text-anchor="start" fill="#b5482f" opacity="1">↺ Burned at the forge;</text>
-<text x="347" y="943" font-size="10.5" font-weight="400" text-anchor="start" fill="#b5482f" opacity="1">back at Knot 1</text>
-<text x="998" y="931" font-size="10.5" font-weight="700" text-anchor="start" fill="#b5482f" opacity="1">✕ The press is smashed by</text>
-<text x="998" y="943" font-size="10.5" font-weight="400" text-anchor="start" fill="#b5482f" opacity="1">a frightened crowd</text>
-<text x="564" y="1033" font-size="10.5" font-weight="700" text-anchor="start" fill="#b5482f" opacity="1">✕ Follows Fogblade into</text>
-<text x="564" y="1045" font-size="10.5" font-weight="400" text-anchor="start" fill="#b5482f" opacity="1">the fog and stays</text>
-<text x="998" y="1033" font-size="10.5" font-weight="700" text-anchor="start" fill="#b5482f" opacity="1">↺ The festival goes wrong;</text>
-<text x="998" y="1045" font-size="10.5" font-weight="400" text-anchor="start" fill="#b5482f" opacity="1">back at Knot 4</text>
-<text x="347" y="1135" font-size="10.5" font-weight="700" text-anchor="start" fill="#b5482f" opacity="1">✕ The first winter is too</text>
-<text x="347" y="1147" font-size="10.5" font-weight="400" text-anchor="start" fill="#b5482f" opacity="1">hard</text>
-<text x="781" y="1135" font-size="10.5" font-weight="700" text-anchor="start" fill="#b5482f" opacity="1">↺ A trainee squad breaks;</text>
-<text x="781" y="1147" font-size="10.5" font-weight="400" text-anchor="start" fill="#b5482f" opacity="1">start again at Knot 3</text>
-<rect x="30" y="1196" width="1340" height="84" rx="10" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
-<text x="46" y="1218" font-size="14" font-weight="700" text-anchor="start" fill="#2b1a12" opacity="1">How to read it</text>
-<text x="46" y="1237" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">Each lane is a path that reaches the end. Its colour is where it ends on the alignment grid: green good, brown neutral, rust evil. Gold columns are the knots: every path still alive passes through them.</text>
-<text x="46" y="1256" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">Under a campaign: ✕ the story ends there, ↺ a loop back to the next knot, ⇄ a switch to another path (the dashed line shows where it joins). More branches grow where readers go.</text>
-<text x="30" y="1308" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-12-01. Source: lore/books/book-4-the-newcomer/outline-drafts/outline-d-one-life-many-trades.md (the paths and branches blocks)</text>
+<rect width="1900" height="1198" fill="#f4e7c4"/>
+<text x="30" y="42" font-size="22" font-weight="700" fill="#2b1a12">Book 4, Option D: fifty pages, every page a decision</text>
+<text x="30" y="66" font-size="14" fill="#2b1a12" font-style="italic">Read left to right. Every arrow is a choice; gold knots are where the Heart moves on; what you have learned decides which roads open.</text>
+<text x="89" y="108" font-size="13" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Start</text>
+<text x="252" y="108" font-size="13" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Act 1</text>
+<text x="415" y="108" font-size="13" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Campaign 1</text>
+<rect x="519" y="120" width="92" height="924" rx="10" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text transform="translate(570,582) rotate(-90)" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">11  Knot 1: The Heart Leaves the Meadow</text>
+<text x="715" y="108" font-size="13" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Act 2</text>
+<text x="878" y="108" font-size="13" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Campaign 2</text>
+<rect x="982" y="120" width="92" height="924" rx="10" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text transform="translate(1033,582) rotate(-90)" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">22  Knot 2: The Gate Opens</text>
+<text x="1178" y="108" font-size="13" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Act 3: the gate</text>
+<rect x="1282" y="120" width="92" height="924" rx="10" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text transform="translate(1333,582) rotate(-90)" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">31  Knot 3: The Truce</text>
+<text x="1478" y="108" font-size="13" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Act 4: the town</text>
+<rect x="1582" y="120" width="92" height="924" rx="10" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text transform="translate(1633,582) rotate(-90)" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">38  Knot 4: The Heart's Second Voice</text>
+<text x="1794" y="108" font-size="13" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Endings</text>
+<path d="M 148 582 C 169 582, 169 504, 190 504" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 148 582 C 169 582, 169 582, 190 582" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 148 582 C 169 582, 169 660, 190 660" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 311 504 C 332 504, 332 387, 353 387" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 311 504 C 332 504, 332 465, 353 465" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 311 582 C 332 582, 332 543, 353 543" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 311 582 C 332 582, 332 621, 353 621" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 311 660 C 332 660, 332 699, 353 699" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 311 660 C 332 660, 332 777, 353 777" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 474 387 C 495 387, 495 387, 516 387" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 474 465 C 495 465, 495 465, 516 465" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 474 543 C 495 543, 495 543, 516 543" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 474 621 C 495 621, 495 621, 516 621" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 474 699 C 495 699, 495 699, 516 699" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 474 777 C 495 777, 495 777, 516 777" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 611 504 C 632 504, 632 504, 653 504" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 611 582 C 632 582, 632 582, 653 582" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 611 660 C 632 660, 632 660, 653 660" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 774 504 C 795 504, 795 348, 816 348" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 774 504 C 795 504, 795 426, 816 426" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 774 582 C 795 582, 795 582, 816 582" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 774 582 C 795 582, 795 660, 816 660" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 774 582 C 795 582, 795 738, 816 738" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 774 582 C 795 582, 795 426, 816 426" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 774 660 C 795 660, 795 504, 816 504" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 774 660 C 795 660, 795 816, 816 816" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 774 660 C 795 660, 795 348, 816 348" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 937 348 C 958 348, 958 348, 979 348" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 937 426 C 958 426, 958 426, 979 426" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 937 504 C 958 504, 958 504, 979 504" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 937 582 C 958 582, 958 582, 979 582" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 937 660 C 958 660, 958 660, 979 660" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 937 738 C 958 738, 958 738, 979 738" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 937 816 C 958 816, 958 816, 979 816" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1074 309 C 1095 309, 1095 309, 1116 309" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1074 387 C 1095 387, 1095 387, 1116 387" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1074 465 C 1095 465, 1095 465, 1116 465" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1074 543 C 1095 543, 1095 543, 1116 543" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1074 621 C 1095 621, 1095 621, 1116 621" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1074 699 C 1095 699, 1095 699, 1116 699" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1074 777 C 1095 777, 1095 777, 1116 777" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1074 855 C 1095 855, 1095 855, 1116 855" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1237 309 C 1258 309, 1258 309, 1279 309" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1237 387 C 1258 387, 1258 387, 1279 387" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1237 465 C 1258 465, 1258 465, 1279 465" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1237 543 C 1258 543, 1258 543, 1279 543" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1237 621 C 1258 621, 1258 621, 1279 621" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1237 699 C 1258 699, 1258 699, 1279 699" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1237 777 C 1258 777, 1258 777, 1279 777" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1237 855 C 1258 855, 1258 855, 1279 855" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1374 387 C 1395 387, 1395 387, 1416 387" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1374 465 C 1395 465, 1395 465, 1416 465" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1374 543 C 1395 543, 1395 543, 1416 543" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1374 621 C 1395 621, 1395 621, 1416 621" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1374 699 C 1395 699, 1395 699, 1416 699" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1374 777 C 1395 777, 1395 777, 1416 777" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1537 387 C 1558 387, 1558 387, 1579 387" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1537 465 C 1558 465, 1558 465, 1579 465" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1537 543 C 1558 543, 1558 543, 1579 543" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1537 621 C 1558 621, 1558 621, 1579 621" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1537 699 C 1558 699, 1558 699, 1579 699" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1537 777 C 1558 777, 1558 777, 1579 777" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1674 153 C 1695 153, 1695 153, 1716 153" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1674 231 C 1695 231, 1695 231, 1716 231" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1674 309 C 1695 309, 1695 309, 1716 309" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1674 387 C 1695 387, 1695 387, 1716 387" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1674 465 C 1695 465, 1695 465, 1716 465" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1674 543 C 1695 543, 1695 543, 1716 543" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1674 621 C 1695 621, 1695 621, 1716 621" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1674 699 C 1695 699, 1695 699, 1716 699" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<path d="M 1674 1011 C 1695 1011, 1695 1011, 1716 1011" fill="none" stroke="#2b1a12" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+<rect x="30" y="549" width="118" height="66" rx="9" fill="#c9d9a4" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="89" y="565" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">1 The Morning the</text>
+<text x="89" y="578" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Heart Ticked</text>
+<rect x="193" y="471" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="252" y="487" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">2 The Wall</text>
+<rect x="193" y="549" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="252" y="565" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">3 Oda's Workshop</text>
+<rect x="193" y="627" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="252" y="643" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">4 The Meadow</text>
+<text x="252" y="656" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Market</text>
+<rect x="356" y="354" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="415" y="370" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">5 The First Wave</text>
+<text x="468" y="414" font-size="10" font-weight="700" text-anchor="end" fill="#b5482f" opacity="1">✕47</text>
+<rect x="356" y="432" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="415" y="448" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">6 Among the</text>
+<text x="415" y="461" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Scouts</text>
+<rect x="356" y="510" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="415" y="526" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">7 The Pegboard</text>
+<rect x="356" y="588" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="415" y="604" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">8 The Wounded</text>
+<rect x="356" y="666" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="415" y="682" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">9 Quick Hands</text>
+<text x="468" y="726" font-size="10" font-weight="700" text-anchor="end" fill="#b5482f" opacity="1">✕49</text>
+<rect x="356" y="744" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="415" y="760" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">10 The Miller's</text>
+<text x="415" y="773" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Sacks</text>
+<rect x="656" y="471" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="715" y="487" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">12 The Works'</text>
+<text x="715" y="500" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Guard</text>
+<text x="715" y="515" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs spear 1 or</text>
+<text x="715" y="526" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">defence 2</text>
+<rect x="656" y="549" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="715" y="565" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">13 The Works'</text>
+<text x="715" y="578" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Halls</text>
+<text x="715" y="593" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs forge 1 or</text>
+<text x="715" y="604" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">runes 1 or healing 1</text>
+<rect x="656" y="627" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="715" y="643" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">14 The Empty</text>
+<text x="715" y="656" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Meadow</text>
+<text x="768" y="687" font-size="10" font-weight="700" text-anchor="end" fill="#b5482f" opacity="1">✕50</text>
+<rect x="819" y="315" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="878" y="331" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">15 The Ford</text>
+<rect x="819" y="393" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="878" y="409" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">16 The Count</text>
+<rect x="819" y="471" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="878" y="487" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">17 The Back Roads</text>
+<text x="878" y="502" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs stealth 1 or</text>
+<text x="878" y="513" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">trade 1</text>
+<rect x="819" y="549" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="878" y="565" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">18 Sela's Forge</text>
+<text x="878" y="580" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs forge 1</text>
+<rect x="819" y="627" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="878" y="643" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">19 The Wizards'</text>
+<text x="878" y="656" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Tower</text>
+<text x="878" y="671" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs runes 1</text>
+<text x="931" y="687" font-size="10" font-weight="700" text-anchor="end" fill="#b5482f" opacity="1">✕48</text>
+<rect x="819" y="705" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="878" y="721" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">20 The Healers'</text>
+<text x="878" y="734" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Hall</text>
+<text x="878" y="749" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs healing 1</text>
+<text x="931" y="765" font-size="10" font-weight="700" text-anchor="end" fill="#b5482f" opacity="1">✕50</text>
+<rect x="819" y="783" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="878" y="799" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">21 The Grave</text>
+<text x="878" y="812" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Field</text>
+<text x="878" y="827" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs grave 1</text>
+<rect x="1119" y="276" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1178" y="292" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">23 The Iron Wall</text>
+<text x="1178" y="307" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs spear 2 or</text>
+<text x="1178" y="318" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">defence 3</text>
+<text x="1231" y="336" font-size="10" font-weight="700" text-anchor="end" fill="#b5482f" opacity="1">✕47</text>
+<rect x="1119" y="354" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1178" y="370" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">24 Clatter's Pay</text>
+<text x="1178" y="385" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs ledger 2 or</text>
+<text x="1178" y="396" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">ledger 1 and coins 3</text>
+<text x="1231" y="414" font-size="10" font-weight="700" text-anchor="end" fill="#b5482f" opacity="1">✕49</text>
+<rect x="1119" y="432" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1178" y="448" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">25 The Bell Road</text>
+<text x="1178" y="463" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs healing 2</text>
+<rect x="1119" y="510" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1178" y="526" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">26 Bea's Batch</text>
+<text x="1178" y="541" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs speech 1 or</text>
+<text x="1178" y="552" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">item:scar</text>
+<rect x="1119" y="588" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1178" y="604" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">27 Night on the</text>
+<text x="1178" y="617" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Hill</text>
+<text x="1178" y="632" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs runes 2</text>
+<text x="1231" y="648" font-size="10" font-weight="700" text-anchor="end" fill="#b5482f" opacity="1">✕48</text>
+<rect x="1119" y="666" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1178" y="682" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">28 The Rusted</text>
+<text x="1178" y="695" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Army</text>
+<text x="1178" y="710" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs grave 2 and</text>
+<text x="1178" y="721" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">evil 1</text>
+<rect x="1119" y="744" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1178" y="760" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">29 Two Masters</text>
+<text x="1178" y="775" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs stealth 2 or</text>
+<text x="1178" y="786" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">stealth 1 and horde 1</text>
+<text x="1231" y="804" font-size="10" font-weight="700" text-anchor="end" fill="#b5482f" opacity="1">✕49</text>
+<rect x="1119" y="822" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1178" y="838" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">30 The Foundry</text>
+<text x="1178" y="853" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs forge 2</text>
+<rect x="1419" y="354" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1478" y="370" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">32 The Old Wall</text>
+<text x="1478" y="385" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs spear 2 or</text>
+<text x="1478" y="396" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">defence 3</text>
+<rect x="1419" y="432" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1478" y="448" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">33 The Brass</text>
+<text x="1478" y="461" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Works</text>
+<text x="1478" y="476" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs ledger 2 and</text>
+<text x="1478" y="487" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">coins 4 or forge 3</text>
+<rect x="1419" y="510" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1478" y="526" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">34 The Dark Court</text>
+<text x="1478" y="541" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs grave 2 and</text>
+<text x="1478" y="552" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">evil 2</text>
+<rect x="1419" y="588" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1478" y="604" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">35 The Hospital</text>
+<text x="1478" y="619" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs healing 2 or</text>
+<text x="1478" y="630" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">speech 2</text>
+<rect x="1419" y="666" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1478" y="682" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">36 The Far Ring</text>
+<text x="1478" y="697" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs runes 3</text>
+<rect x="1419" y="744" width="118" height="66" rx="9" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1478" y="760" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">37 The Town</text>
+<text x="1478" y="773" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Square</text>
+<text x="1478" y="788" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs charisma 2 or</text>
+<text x="1478" y="799" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">horde 2 or works 2</text>
+<rect x="1719" y="120" width="150" height="66" rx="9" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1794" y="136" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">39 Keeper of the Wall</text>
+<text x="1794" y="151" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs spear 2 and law 1 or</text>
+<text x="1794" y="162" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">spear 3</text>
+<rect x="1719" y="198" width="150" height="66" rx="9" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1794" y="214" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">40 Master of the Brass</text>
+<text x="1794" y="227" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Works</text>
+<text x="1794" y="242" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs ledger 2 and coins 6</text>
+<text x="1794" y="253" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">or ledger 2 and good 2 or</text>
+<rect x="1719" y="276" width="150" height="66" rx="9" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1794" y="292" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">41 Dark Lord of the</text>
+<text x="1794" y="305" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Reed Sea</text>
+<text x="1794" y="320" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs grave 2 and evil 2</text>
+<rect x="1719" y="354" width="150" height="66" rx="9" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1794" y="370" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">42 The Lantern</text>
+<text x="1794" y="383" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Penitent</text>
+<text x="1794" y="398" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs grave 1 and good 1</text>
+<rect x="1719" y="432" width="150" height="66" rx="9" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1794" y="448" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">43 The Valley's Healer</text>
+<text x="1794" y="463" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs healing 2 or speech 2</text>
+<rect x="1719" y="510" width="150" height="66" rx="9" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1794" y="526" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">44 Through the Far</text>
+<text x="1794" y="539" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Ring</text>
+<text x="1794" y="554" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs runes 3</text>
+<rect x="1719" y="588" width="150" height="66" rx="9" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1794" y="604" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">45 Voice of the Valley</text>
+<text x="1794" y="619" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs charisma 3 or works 3</text>
+<rect x="1719" y="666" width="150" height="66" rx="9" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1794" y="682" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">46 The Bridge Between</text>
+<text x="1794" y="697" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">needs horde 2</text>
+<rect x="1719" y="744" width="150" height="66" rx="9" fill="#e9b3a0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1794" y="760" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">47 Fallen</text>
+<text x="1794" y="802" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">an early end</text>
+<rect x="1719" y="822" width="150" height="66" rx="9" fill="#e9b3a0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1794" y="838" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">48 Lost</text>
+<text x="1794" y="880" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">an early end</text>
+<rect x="1719" y="900" width="150" height="66" rx="9" fill="#e9b3a0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1794" y="916" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">49 Exiled</text>
+<text x="1794" y="958" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">an early end</text>
+<rect x="1719" y="978" width="150" height="66" rx="9" fill="#e9b3a0" stroke="#2b1a12" stroke-width="1.6"/>
+<text x="1794" y="994" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">50 A Quiet Life</text>
+<text x="1794" y="1036" font-size="9.5" font-weight="400" text-anchor="middle" fill="#5a4632" font-style="italic" opacity="1">open at every knot</text>
+<rect x="30" y="1070" width="1840" height="84" rx="10" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
+<text x="46" y="1092" font-size="14" font-weight="700" text-anchor="start" fill="#2b1a12" opacity="1">How to read it</text>
+<text x="46" y="1111" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">Each box is one page of the book and ends with a choice; arrows are the choices. Gold columns are the knots: every reader still alive passes through all four, and what you have learned (your sheet) decides which roads open there.</text>
+<text x="46" y="1130" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">Italic lines under a page: what you need to take that road. ✕47 Fallen, ✕48 Lost, ✕49 Exiled: a risky choice that ends the story early (rust boxes). 50 A Quiet Life is open at every knot.</text>
+<text x="30" y="1182" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-12-01. Source: lore/books/book-4-the-newcomer/outline-drafts/outline-d-one-life-many-trades.md (the pages block, checked by tools/lore_cyoa.py)</text>
 </svg>
