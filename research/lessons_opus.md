@@ -99,6 +99,11 @@ narration setup (a voice per character, sound cues, music on the Lore page). Sho
 
 ## Tools made from these lessons
 
+- **The `write` skill** (`.claude/skills/write/SKILL.md`): every lesson above as steps, from finding the newest plan to recording.
+- `tools/write_check.py` (`lore.py test N --page`): one test of a book end to end. It covers continuity, a speaker for every line, the Lore page
+  data against what is published, timing files against the text, lengths, repeated formulas, the game table, the epilogue, and a headless
+  load of every chapter at phone width. It was proved on planted faults (a missing speaker, stale page data, a broken page).
+
 - `tools/lore_check.py`: pronouns on cards and plan lines, retired names, unpublished drafts, stale speaker fixes; warnings for
   repeated phrases, night/day mix-ups and guessed speakers. Run it before publishing or recording.
 - `tools/audio_status.py`: which chapters and cards need recording again, and the commands to do it. No model needed.

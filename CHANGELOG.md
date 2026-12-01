@@ -2,6 +2,18 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.18.2
+
+- **The `write` skill** (`.claude/skills/write/SKILL.md`). It covers writing for the lore with its narration and tests, from the lessons in `research/lessons_opus.md`: find the newest plan; outline first and show it; draft so the narrator gets it right; review; publish; add an epilogue if needed; narration (cast, speakers, a sample recording); test; follow every file that draws the story; finish.
+- **`tools/write_check.py`** (`python3 -I tools/lore.py test N --page`) tests a book end to end. It fails on:
+  - continuity errors;
+  - a line with no speaker;
+  - stale Lore page data;
+  - a recording that no longer fits its text;
+  - a chapter that will not load at phone width.
+
+  It warns on guessed speakers, lengths, repeated formulas, gaps in the game table and a missing epilogue. All three books pass.
+
 ## 0.18.1
 
 - **An epilogue for each of books 1 to 3** (chapter 11 of each; each book is now published as v003). The games do things the books never
