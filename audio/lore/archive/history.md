@@ -8,3 +8,6 @@ Each set of narration clips is kept here. The live clips in `audio/lore/` are th
 - **v002**, 2026-12-01: Re-recorded from the new published text and the new narration tool (a voice for each character, with
   timing files). Books 1 and 2 are at text v003 (story fixes and the epilogue, chapter 11). Book 3 is recorded for the first
   time, chapters 1 to 11, text v001 plus its epilogue. Clips and timing files are in `archive/v002/`.
+- **v003**, 2026-12-02: Book 4 (The Newcomer) narration, first recording: the 106 pages that are written in full (50 polished
+  and 56 drafts, from `planning/book.json`). The 79 sketch pages have only a plot line, so they are not recorded yet. Clips
+  and timing files are in `archive/v003/`.

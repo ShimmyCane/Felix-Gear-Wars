@@ -7910,8 +7910,73 @@ window.FGW_LORE = {
       "Down at the wall, someone is handing out spears from a barrel, one to anyone with two hands. Up on the hill, an old woman with an oil can in one hand is climbing slowly towards the wooden roof, as if nothing in the world could hurry her. And right beside you, in the market, a baker is pulling the shutters down over a tray of warm bread, and nobody is watching the bread at all.",
       "You have nothing. No trade, no friends, no coins worth counting. Whatever you become starts with the next thing you do."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch01.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.41,
+        5.01
+       ],
+       [
+        5.51,
+        13.06
+       ],
+       [
+        13.56,
+        14.16
+       ],
+       [
+        14.66,
+        32.73
+       ],
+       [
+        33.23,
+        33.83
+       ],
+       [
+        34.33,
+        43.16
+       ],
+       [
+        43.66,
+        57.87
+       ],
+       [
+        58.37,
+        65.73
+       ],
+       [
+        66.23,
+        69.75
+       ],
+       [
+        70.25,
+        89.5
+       ],
+       [
+        90.6,
+        97.94
+       ]
+      ],
+      "cues": [
+       [
+        4.46,
+        "tick",
+        1
+       ],
+       [
+        13.61,
+        "tick",
+        1
+       ],
+       [
+        33.28,
+        "tick",
+        1
+       ]
+      ],
+      "duration": 98.54
+     },
      "prompts": [],
      "kind": "start",
      "status": "polished",
@@ -7962,8 +8027,53 @@ window.FGW_LORE = {
       "Thorne snorts. \"Nobody goes out there,\" she says. \"You'd be mad.\"",
       "Rook looks along the line, and stops at you."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch02.mp3",
+     "timing": {
+      "paras": [
+       [
+        3.53,
+        8.33
+       ],
+       [
+        8.83,
+        22.15
+       ],
+       [
+        22.65,
+        29.23
+       ],
+       [
+        29.73,
+        50.74
+       ],
+       [
+        51.24,
+        61.87
+       ],
+       [
+        62.37,
+        73.61
+       ],
+       [
+        74.11,
+        81.02
+       ],
+       [
+        81.52,
+        92.17
+       ],
+       [
+        92.67,
+        98.98
+       ],
+       [
+        100.08,
+        103.13
+       ]
+      ],
+      "cues": [],
+      "duration": 103.73
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -8007,8 +8117,68 @@ window.FGW_LORE = {
       "\"Ivo,\" says Oda. \"We have a helper.\"",
       "\"Good,\" says Ivo. \"We need about ten.\""
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch03.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.11,
+        8.74
+       ],
+       [
+        9.24,
+        16.81
+       ],
+       [
+        17.31,
+        28.02
+       ],
+       [
+        28.52,
+        43.62
+       ],
+       [
+        44.12,
+        44.72
+       ],
+       [
+        45.22,
+        58.87
+       ],
+       [
+        59.37,
+        84.09
+       ],
+       [
+        84.59,
+        85.74
+       ],
+       [
+        86.24,
+        102.9
+       ],
+       [
+        103.4,
+        107.73
+       ],
+       [
+        108.65,
+        112.85
+       ]
+      ],
+      "cues": [
+       [
+        44.17,
+        "tick",
+        1
+       ],
+       [
+        65.39,
+        "click",
+        3
+       ]
+      ],
+      "duration": 113.45
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -8053,8 +8223,61 @@ window.FGW_LORE = {
       "The purse on his belt is very loose. He is looking at his pie.",
       "\"I'm not saying do it,\" says Linnet quickly. \"I'm saying people do.\""
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch04.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.05,
+        7.91
+       ],
+       [
+        8.41,
+        17.47
+       ],
+       [
+        17.97,
+        22.45
+       ],
+       [
+        22.95,
+        32.38
+       ],
+       [
+        32.88,
+        34.6
+       ],
+       [
+        35.1,
+        45.77
+       ],
+       [
+        46.27,
+        60.33
+       ],
+       [
+        60.83,
+        63.18
+       ],
+       [
+        63.68,
+        79.63
+       ],
+       [
+        80.13,
+        92.69
+       ],
+       [
+        93.19,
+        97.3
+       ],
+       [
+        98.4,
+        103.29
+       ]
+      ],
+      "cues": [],
+      "duration": 103.89
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -8099,8 +8322,57 @@ window.FGW_LORE = {
       "Behind you, two farmers are carrying a wounded boy up the hill towards Ivo's camp beds, and they need a third pair of hands.",
       "\"Hold the line,\" says Thorne, as if she can hear what you are thinking. \"Just hold it.\""
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch05.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.09,
+        7.65
+       ],
+       [
+        8.15,
+        20.97
+       ],
+       [
+        21.47,
+        39.73
+       ],
+       [
+        40.23,
+        46.33
+       ],
+       [
+        46.83,
+        55.33
+       ],
+       [
+        55.83,
+        61.92
+       ],
+       [
+        62.42,
+        72.39
+       ],
+       [
+        72.89,
+        86.62
+       ],
+       [
+        87.12,
+        91.31
+       ],
+       [
+        91.81,
+        99.27
+       ],
+       [
+        100.37,
+        107.05
+       ]
+      ],
+      "cues": [],
+      "duration": 107.65
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -8155,8 +8427,65 @@ window.FGW_LORE = {
       "\"I'm Grub,\" he says. \"I'm supposed to be a scout too. I'm not very good at it.\" He nods at the camp. \"Come and sit by the fire if you like. It's warmer than the reeds. Nobody'll notice one more. They never notice me.\"",
       "Behind you, far away, the bell on the bridge begins to ring again. The wall needs to know what you have seen. But the fire looks very warm."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch06.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.07,
+        8.44
+       ],
+       [
+        8.94,
+        20.8
+       ],
+       [
+        21.3,
+        37.83
+       ],
+       [
+        38.33,
+        43.8
+       ],
+       [
+        44.3,
+        48.02
+       ],
+       [
+        48.34,
+        52.21
+       ],
+       [
+        52.71,
+        64.89
+       ],
+       [
+        65.39,
+        68.34
+       ],
+       [
+        68.66,
+        70.89
+       ],
+       [
+        71.21,
+        72.73
+       ],
+       [
+        73.23,
+        78.73
+       ],
+       [
+        79.23,
+        93.97
+       ],
+       [
+        95.07,
+        103.21
+       ]
+      ],
+      "cues": [],
+      "duration": 103.81
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -8200,8 +8529,49 @@ window.FGW_LORE = {
       "You have heard of him. Everybody in the meadow has. He built the first gears, a hundred years ago. Ivo told you that the notes are hard to read; the handwriting is tiny and full of drawings and strange marks, like a language of its own.",
       "You could untie the string. Or you could do what Oda would want, and get on with the board, and see if you can make one gear better than any gear she has."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch07.mp3",
+     "timing": {
+      "paras": [
+       [
+        3.87,
+        9.34
+       ],
+       [
+        9.84,
+        30.12
+       ],
+       [
+        30.62,
+        36.25
+       ],
+       [
+        36.75,
+        42.37
+       ],
+       [
+        42.87,
+        46.96
+       ],
+       [
+        47.46,
+        61.63
+       ],
+       [
+        62.13,
+        77.21
+       ],
+       [
+        77.71,
+        90.74
+       ],
+       [
+        91.84,
+        100.12
+       ]
+      ],
+      "cues": [],
+      "duration": 100.72
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -8242,8 +8612,49 @@ window.FGW_LORE = {
       "\"I'll need a hand tomorrow,\" says Crow, to you, not to Ivo. \"There's more than one I'm digging for. Pays a silver a grave. Most won't do it.\" He looks at Arn, and then away. \"Somebody has to.\"",
       "Arn is asking again whether the wall held. Somebody should stay with him."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch08.mp3",
+     "timing": {
+      "paras": [
+       [
+        3.66,
+        13.28
+       ],
+       [
+        13.78,
+        32.62
+       ],
+       [
+        33.12,
+        40.99
+       ],
+       [
+        41.49,
+        45.37
+       ],
+       [
+        45.87,
+        56.9
+       ],
+       [
+        57.4,
+        62.48
+       ],
+       [
+        62.98,
+        76.99
+       ],
+       [
+        77.49,
+        93.68
+       ],
+       [
+        94.78,
+        99.58
+       ]
+      ],
+      "cues": [],
+      "duration": 100.18
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -8286,8 +8697,49 @@ window.FGW_LORE = {
       "You could slip back to the cart, while everyone is watching him, and try the key. You would need very quick hands. You could walk straight back out there with a smile and give him his purse, as if you had found it on the ground, and see what happens. Or you could run, now, out of the meadow and down the road with a purse full of silver, and never come back.",
       "The paymaster's face is going red. \"Thieves!\" he roars. \"There are thieves in this meadow!\""
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch09.mp3",
+     "timing": {
+      "paras": [
+       [
+        3.87,
+        7.07
+       ],
+       [
+        7.57,
+        22.36
+       ],
+       [
+        22.86,
+        35.36
+       ],
+       [
+        35.86,
+        37.48
+       ],
+       [
+        37.98,
+        45.45
+       ],
+       [
+        45.95,
+        57.43
+       ],
+       [
+        57.93,
+        70.68
+       ],
+       [
+        71.18,
+        88.16
+       ],
+       [
+        89.26,
+        96.85
+       ]
+      ],
+      "cues": [],
+      "duration": 97.45
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -8337,8 +8789,53 @@ window.FGW_LORE = {
       "\"You know Bartle never checks the little sacks,\" she says. \"The half-sacks, for the bakers. If one or two were a bit lighter, nobody would know. There's a man at the inn who buys flour cheap and asks no questions.\" She grins. \"Just a little. A scoop here and there.\"",
       "The big book is waiting on the table. The scoop is hanging on its nail."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch10.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.09,
+        9.85
+       ],
+       [
+        10.35,
+        21.25
+       ],
+       [
+        21.75,
+        42.47
+       ],
+       [
+        42.97,
+        54.02
+       ],
+       [
+        54.52,
+        60.32
+       ],
+       [
+        60.82,
+        76.94
+       ],
+       [
+        77.44,
+        80.64
+       ],
+       [
+        81.14,
+        86.37
+       ],
+       [
+        86.87,
+        103.49
+       ],
+       [
+        104.59,
+        109.2
+       ]
+      ],
+      "cues": [],
+      "duration": 109.8
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -8384,8 +8881,61 @@ window.FGW_LORE = {
       "And Baron Brassback's wagons are going the other way, east, to the villages where the friendly Horde companies live. They will take anyone who knows the Horde's ways, or who carries a letter from one of them.",
       "The wagon leaves at dawn."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch11.mp3",
+     "timing": {
+      "paras": [
+       [
+        5.13,
+        8.55
+       ],
+       [
+        9.05,
+        25.75
+       ],
+       [
+        26.25,
+        36.06
+       ],
+       [
+        36.56,
+        40.77
+       ],
+       [
+        41.27,
+        53.15
+       ],
+       [
+        53.65,
+        60.26
+       ],
+       [
+        60.76,
+        65.19
+       ],
+       [
+        65.69,
+        67.91
+       ],
+       [
+        68.41,
+        85.48
+       ],
+       [
+        85.98,
+        102.81
+       ],
+       [
+        103.31,
+        114.17
+       ],
+       [
+        115.27,
+        117.62
+       ]
+      ],
+      "cues": [],
+      "duration": 118.22
+     },
      "prompts": [],
      "kind": "knot",
      "status": "polished",
@@ -8430,8 +8980,45 @@ window.FGW_LORE = {
       "The captain of the guard, Greaves, calls you in.",
       "\"Two jobs,\" says Captain Greaves. \"I need guards on the Heart's wagon, all the way up the long road. It's weeks of walking, and the Horde will hear the Heart ticking from miles off, and they will come. Or,\" and she looks at you sideways, \"Mara Quill wants a guard of her own, for the stores wagon. She says anyone who stands next to her all day had better learn to count.\""
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch12.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.07,
+        8.72
+       ],
+       [
+        9.22,
+        27.09
+       ],
+       [
+        27.59,
+        46.24
+       ],
+       [
+        46.74,
+        51.08
+       ],
+       [
+        51.58,
+        63.72
+       ],
+       [
+        64.22,
+        76.6
+       ],
+       [
+        77.1,
+        80.45
+       ],
+       [
+        81.55,
+        104.4
+       ]
+      ],
+      "cues": [],
+      "duration": 105.0
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -8471,8 +9058,49 @@ window.FGW_LORE = {
       "\"Where are you going, then?\" asks a girl sweeping the yard, watching you stand at the crossroads in the middle of the Works. \"Everyone has to go somewhere.\"",
       "The years in the Works will be long, and busy, and good. But they start with a door."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch13.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.17,
+        9.83
+       ],
+       [
+        10.33,
+        16.68
+       ],
+       [
+        17.18,
+        30.18
+       ],
+       [
+        30.68,
+        44.8
+       ],
+       [
+        45.3,
+        51.63
+       ],
+       [
+        52.13,
+        62.87
+       ],
+       [
+        63.37,
+        73.56
+       ],
+       [
+        74.06,
+        83.27
+       ],
+       [
+        84.37,
+        89.49
+       ]
+      ],
+      "cues": [],
+      "duration": 90.09
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -8528,8 +9156,49 @@ window.FGW_LORE = {
       "Word comes that the Works is hiring wagon guards for the long road, and that its guard will even take a raw recruit and teach them the spear, for pay. Word comes that the traders on the back roads are hiring too, for jobs nobody asks too many questions about. Crow is looking at you from the grave field as if he wants to ask you something.",
       "You are old enough now to decide what the rest of your life looks like."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch14.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.24,
+        7.74
+       ],
+       [
+        8.24,
+        26.63
+       ],
+       [
+        27.13,
+        35.94
+       ],
+       [
+        36.44,
+        40.79
+       ],
+       [
+        41.29,
+        61.77
+       ],
+       [
+        62.27,
+        71.08
+       ],
+       [
+        71.58,
+        78.88
+       ],
+       [
+        79.38,
+        96.68
+       ],
+       [
+        97.78,
+        102.2
+       ]
+      ],
+      "cues": [],
+      "duration": 102.8
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -8595,8 +9264,53 @@ window.FGW_LORE = {
       "You have about half a second.",
       "You could hold your place in the line, where you are needed, and trust Lew to his luck. If the line breaks, the wagon goes. Or you could throw yourself sideways and take the axe meant for Lew, and see what is left of you after. Or you could let the line break, and get yourself out of the river while you still can."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch15.mp3",
+     "timing": {
+      "paras": [
+       [
+        3.77,
+        7.33
+       ],
+       [
+        7.83,
+        24.92
+       ],
+       [
+        25.42,
+        27.62
+       ],
+       [
+        28.12,
+        38.19
+       ],
+       [
+        38.69,
+        43.01
+       ],
+       [
+        43.51,
+        52.13
+       ],
+       [
+        52.63,
+        57.7
+       ],
+       [
+        58.2,
+        76.04
+       ],
+       [
+        76.54,
+        78.97
+       ],
+       [
+        80.07,
+        95.39
+       ]
+      ],
+      "cues": [],
+      "duration": 95.99
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -8648,8 +9362,57 @@ window.FGW_LORE = {
       "That night, you count the stores, and there is more than the road needs. Not much more. But enough to share, if you share it carefully. Or enough to sell. There is a trader in Bramley Cross who would pay good silver for spare grain, because it is scarce here, and the silver would buy things the Works will need when it gets to the Keep.",
       "Mara is asleep. The ledger is in front of you. The numbers do not care which you choose."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch16.mp3",
+     "timing": {
+      "paras": [
+       [
+        3.9,
+        12.19
+       ],
+       [
+        12.69,
+        25.03
+       ],
+       [
+        25.53,
+        30.53
+       ],
+       [
+        30.85,
+        33.98
+       ],
+       [
+        34.48,
+        35.55
+       ],
+       [
+        36.05,
+        39.91
+       ],
+       [
+        40.41,
+        52.1
+       ],
+       [
+        52.6,
+        55.93
+       ],
+       [
+        56.43,
+        69.25
+       ],
+       [
+        69.75,
+        86.11
+       ],
+       [
+        87.21,
+        92.76
+       ]
+      ],
+      "cues": [],
+      "duration": 93.36
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -8692,8 +9455,49 @@ window.FGW_LORE = {
       "You think of the Works, and the Heart, and the people walking up the long road behind it. Then you think of the purse.",
       "Or you could take the work you know is honest, more or less, and keep the books straight for every trader who pays you, even when what they are trading is not."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch17.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.26,
+        8.31
+       ],
+       [
+        8.81,
+        28.29
+       ],
+       [
+        28.79,
+        36.53
+       ],
+       [
+        37.03,
+        44.99
+       ],
+       [
+        45.49,
+        48.26
+       ],
+       [
+        48.76,
+        64.57
+       ],
+       [
+        65.07,
+        78.87
+       ],
+       [
+        79.37,
+        85.92
+       ],
+       [
+        87.02,
+        95.64
+       ]
+      ],
+      "cues": [],
+      "duration": 96.24
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -8746,8 +9550,45 @@ window.FGW_LORE = {
       "\"Sela says you're the quickest on the hammer,\" he says. \"The order's late. If you cut a few corners, skip the tempering, you could have twenty done by Friday. Nobody'd know the difference.\" He drops a purse on the bench. \"Bonus, for speed.\"",
       "The pieces of the trigger are still lying on the bench, waiting."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch18.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.24,
+        9.61
+       ],
+       [
+        10.11,
+        28.03
+       ],
+       [
+        28.53,
+        39.39
+       ],
+       [
+        39.89,
+        52.33
+       ],
+       [
+        52.83,
+        67.68
+       ],
+       [
+        68.18,
+        72.47
+       ],
+       [
+        72.97,
+        86.99
+       ],
+       [
+        88.09,
+        92.08
+       ]
+      ],
+      "cues": [],
+      "duration": 92.68
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -8788,8 +9629,45 @@ window.FGW_LORE = {
       "Juno is pulling on her boots to go out to them tonight, and she looks at you as if there might be room for one more.",
       "The lanterns are bobbing out on the marsh. They are not far."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch19.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.39,
+        13.71
+       ],
+       [
+        14.21,
+        35.88
+       ],
+       [
+        36.38,
+        46.71
+       ],
+       [
+        47.21,
+        58.73
+       ],
+       [
+        59.23,
+        71.54
+       ],
+       [
+        72.04,
+        84.55
+       ],
+       [
+        85.05,
+        91.4
+       ],
+       [
+        92.5,
+        96.26
+       ]
+      ],
+      "cues": [],
+      "duration": 96.86
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -8834,8 +9712,41 @@ window.FGW_LORE = {
       "\"Someone has to stay,\" she says to you, one evening, as the lamps are lit. \"There will still be people here. Old ones who won't leave. Sick ones who can't. The hall needs a keeper. I would like it to be you.\"",
       "The wagons leave at the end of the month. The hall would be yours for the rest of your days. It is a good life, and a quiet one, and it would not be a small thing."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch20.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.11,
+        9.66
+       ],
+       [
+        10.16,
+        24.98
+       ],
+       [
+        25.48,
+        35.53
+       ],
+       [
+        36.03,
+        47.19
+       ],
+       [
+        47.69,
+        60.0
+       ],
+       [
+        60.5,
+        73.73
+       ],
+       [
+        74.83,
+        83.28
+       ]
+      ],
+      "cues": [],
+      "duration": 83.88
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -8870,8 +9781,41 @@ window.FGW_LORE = {
       "The book is warm in your hands. The marks are moving.",
       "Out on the old battlefield, under the grass, a great many rusted helmets are waiting."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch21.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.3,
+        9.12
+       ],
+       [
+        9.62,
+        21.1
+       ],
+       [
+        21.6,
+        46.57
+       ],
+       [
+        47.07,
+        58.4
+       ],
+       [
+        58.9,
+        81.77
+       ],
+       [
+        82.27,
+        85.73
+       ],
+       [
+        86.83,
+        92.25
+       ]
+      ],
+      "cues": [],
+      "duration": 92.85
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -8914,8 +9858,49 @@ window.FGW_LORE = {
       "And there is a little farm going spare, on the slope below the Keep, for anyone who has done enough, and would like to watch the young ones go.",
       "You look at the silver ring. Your knees ache. Your heart is going faster than it has in years."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch22.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.96,
+        10.51
+       ],
+       [
+        11.01,
+        30.61
+       ],
+       [
+        31.11,
+        34.14
+       ],
+       [
+        34.64,
+        55.55
+       ],
+       [
+        56.05,
+        70.24
+       ],
+       [
+        70.74,
+        92.27
+       ],
+       [
+        92.77,
+        106.25
+       ],
+       [
+        106.75,
+        114.58
+       ],
+       [
+        115.68,
+        121.27
+       ]
+      ],
+      "cues": [],
+      "duration": 121.87
+     },
      "prompts": [],
      "kind": "knot",
      "status": "polished",
@@ -9004,8 +9989,53 @@ window.FGW_LORE = {
       "The squad is lying in the grass, waiting for dawn. Tobin is drawing in the dirt with a stick: the long wall, its thin end, everyone striking it together.",
       "But Teodor is right there. If somebody broke his ring in the dark, before dawn, the whole Horde might lose heart. Somebody old enough to know what they are doing. Somebody who has held a wall before."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch23.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.28,
+        9.81
+       ],
+       [
+        10.31,
+        38.67
+       ],
+       [
+        39.17,
+        42.05
+       ],
+       [
+        42.55,
+        44.96
+       ],
+       [
+        45.46,
+        58.6
+       ],
+       [
+        59.1,
+        65.21
+       ],
+       [
+        65.71,
+        75.67
+       ],
+       [
+        76.17,
+        88.61
+       ],
+       [
+        89.11,
+        98.34
+       ],
+       [
+        99.44,
+        110.32
+       ]
+      ],
+      "cues": [],
+      "duration": 110.92
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9045,8 +10075,57 @@ window.FGW_LORE = {
       "You could pay them out of your own savings, if you have enough. You could tell Clatter the truth, show her the ledger, every coin of it, and ask her to wait. She might not like it.",
       "Or, the thought comes to you very quietly, there is still a great deal of money in that chest. More than you will ever earn. And the long road is long, and nobody knows these books but you."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch24.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.28,
+        9.34
+       ],
+       [
+        9.84,
+        19.16
+       ],
+       [
+        19.66,
+        25.45
+       ],
+       [
+        25.95,
+        40.54
+       ],
+       [
+        41.04,
+        44.43
+       ],
+       [
+        44.93,
+        56.04
+       ],
+       [
+        56.54,
+        65.3
+       ],
+       [
+        65.8,
+        77.51
+       ],
+       [
+        78.01,
+        82.83
+       ],
+       [
+        83.33,
+        92.8
+       ],
+       [
+        93.9,
+        103.93
+       ]
+      ],
+      "cues": [],
+      "duration": 104.53
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9095,8 +10174,45 @@ window.FGW_LORE = {
       "Hal Brennick is limping in through the door. His bad knee has given out at last. He is staying here, with the monks, to hold the bell road. He looks at the rows of wounded and shakes his head.",
       "\"We could use a healer,\" says Hal, quietly. \"We're going to be a long time on this road.\""
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch25.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.22,
+        14.61
+       ],
+       [
+        15.11,
+        35.41
+       ],
+       [
+        35.91,
+        38.77
+       ],
+       [
+        39.27,
+        52.33
+       ],
+       [
+        52.83,
+        61.62
+       ],
+       [
+        62.12,
+        71.36
+       ],
+       [
+        71.86,
+        82.27
+       ],
+       [
+        83.37,
+        91.08
+       ]
+      ],
+      "cues": [],
+      "duration": 91.68
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9135,8 +10251,49 @@ window.FGW_LORE = {
       "\"We could do it,\" says Bea, in a small voice. \"If you thought we could.\"",
       "You could send them, on their own, to hold the Ash Road. It would be the first time. Some of them might not come back, and the ones who do will never be green again. Or you could keep them here, safe at the Keep, drilling, until they are truly ready, and find somebody else for the Ash Road."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch26.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.26,
+        22.95
+       ],
+       [
+        23.45,
+        26.2
+       ],
+       [
+        26.7,
+        46.58
+       ],
+       [
+        47.08,
+        55.15
+       ],
+       [
+        55.65,
+        59.83
+       ],
+       [
+        60.33,
+        71.59
+       ],
+       [
+        72.09,
+        76.31
+       ],
+       [
+        76.81,
+        82.28
+       ],
+       [
+        83.38,
+        97.95
+       ]
+      ],
+      "cues": [],
+      "duration": 98.55
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9177,8 +10334,49 @@ window.FGW_LORE = {
       "\"Not yet,\" says Lisk. \"Not this one. Not until we know.\"",
       "The gold is humming."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch27.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.51,
+        13.99
+       ],
+       [
+        14.49,
+        28.93
+       ],
+       [
+        29.43,
+        39.2
+       ],
+       [
+        39.7,
+        55.29
+       ],
+       [
+        55.79,
+        62.41
+       ],
+       [
+        62.91,
+        72.74
+       ],
+       [
+        73.24,
+        92.89
+       ],
+       [
+        93.39,
+        97.99
+       ],
+       [
+        99.09,
+        101.16
+       ]
+      ],
+      "cues": [],
+      "duration": 101.76
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9216,8 +10414,53 @@ window.FGW_LORE = {
       "Or you could turn it the other way. Against the Horde, beside the Works, the people you grew up among. They might not thank you. They might be frightened of you for the rest of your life. But they would win.",
       "The rusted army waits. Its helmets do not blink."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch28.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.34,
+        9.66
+       ],
+       [
+        10.16,
+        23.51
+       ],
+       [
+        24.01,
+        26.61
+       ],
+       [
+        27.11,
+        51.03
+       ],
+       [
+        51.53,
+        52.57
+       ],
+       [
+        53.07,
+        59.73
+       ],
+       [
+        60.23,
+        70.43
+       ],
+       [
+        70.93,
+        82.75
+       ],
+       [
+        83.25,
+        93.27
+       ],
+       [
+        94.37,
+        98.0
+       ]
+      ],
+      "cues": [],
+      "duration": 98.6
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9258,8 +10501,45 @@ window.FGW_LORE = {
       "\"You've been on the far side a lot,\" says Tobin quietly. \"Further than any scout I've sent.\" He doesn't say anything else. He doesn't need to.",
       "You could tell him everything. All of it. It would cost you the purse, and maybe more. You could carry on as you are, walking the line between both sides, which would take every bit of skill you have. Or you could go to the Rust Gate, and sell Teodor the plan, and be richer than you ever dreamed."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch29.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.3,
+        8.8
+       ],
+       [
+        9.3,
+        28.74
+       ],
+       [
+        29.24,
+        32.74
+       ],
+       [
+        33.24,
+        45.84
+       ],
+       [
+        46.34,
+        56.2
+       ],
+       [
+        56.7,
+        64.64
+       ],
+       [
+        65.14,
+        75.27
+       ],
+       [
+        76.37,
+        91.13
+       ]
+      ],
+      "cues": [],
+      "duration": 91.73
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9307,8 +10587,41 @@ window.FGW_LORE = {
       "\"After the war,\" says Osric, \"people will need to get across that river. To farms, and markets, and each other. Every year it isn't built, someone drowns.\" He grins. \"And I have a joke I want to carve on the keystone.\"",
       "The foundry cannot build both. Not this year. The tanks would win the war faster. The bridge would last for a hundred years."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch30.mp3",
+     "timing": {
+      "paras": [
+       [
+        3.94,
+        11.77
+       ],
+       [
+        12.27,
+        29.1
+       ],
+       [
+        29.6,
+        33.18
+       ],
+       [
+        33.68,
+        50.07
+       ],
+       [
+        50.57,
+        64.24
+       ],
+       [
+        64.74,
+        78.73
+       ],
+       [
+        79.83,
+        87.38
+       ]
+      ],
+      "cues": [],
+      "duration": 87.98
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9347,8 +10660,41 @@ window.FGW_LORE = {
       "Dunya Sable is keeping the Stone Gate on the far side, and making it a castle; she needs old soldiers on the wall. Up in the Brass Hills, a new brass works is selling shares. Out past the Stone Gate is the Reed Sea, a great flat marsh, wide and empty, where nobody lives and nobody rules, and where an army that does not eat could hold the land for ever. The valley needs a hospital, and a school, more than anything. And Lisk, who went looking for where the rings came from, came back with talk of eleven old rings and one that ticks, and then went out to it again; somebody who knows runes might follow him. The town is choosing a council, too, and anyone with enough friends can stand. And the new market needs trading houses, for anyone who knows the roads, or the secrets.",
       "Or you could do none of it. You could sit in the sun, and rest, and let the young ones build."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch31.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.75,
+        7.52
+       ],
+       [
+        8.02,
+        31.49
+       ],
+       [
+        31.99,
+        41.29
+       ],
+       [
+        41.79,
+        55.79
+       ],
+       [
+        56.29,
+        59.74
+       ],
+       [
+        60.24,
+        100.73
+       ],
+       [
+        101.83,
+        107.18
+       ]
+      ],
+      "cues": [],
+      "duration": 107.78
+     },
      "prompts": [],
      "kind": "knot",
      "status": "polished",
@@ -9418,8 +10764,49 @@ window.FGW_LORE = {
       "Below the east tower, there is a strip of earth between the wall and the moat, about as wide as a road. Nothing grows on it. It has been trampled flat by forty years of soldiers. But one of the trainees, a girl with dirt under her fingernails, has planted a row of beans along it, and they are coming up.",
       "\"Could grow a lot more than beans there,\" says the girl, when she sees you looking. \"If it wasn't a wall any more. If it was just a place.\""
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch32.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.28,
+        11.75
+       ],
+       [
+        12.25,
+        18.81
+       ],
+       [
+        19.31,
+        32.77
+       ],
+       [
+        33.27,
+        39.82
+       ],
+       [
+        40.32,
+        51.16
+       ],
+       [
+        51.66,
+        65.06
+       ],
+       [
+        65.56,
+        73.58
+       ],
+       [
+        74.08,
+        90.06
+       ],
+       [
+        91.16,
+        99.35
+       ]
+      ],
+      "cues": [],
+      "duration": 99.95
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9461,8 +10848,49 @@ window.FGW_LORE = {
       "\"We don't want to be rich,\" she says. \"We want to be safe. Fair pay, a short day on Saturdays, and somebody to fix the pouring ladle before it kills someone. That's all.\"",
       "You look at the books. You can see both futures, clear as a sum."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch33.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.3,
+        8.8
+       ],
+       [
+        9.3,
+        25.99
+       ],
+       [
+        26.49,
+        42.59
+       ],
+       [
+        43.09,
+        52.99
+       ],
+       [
+        53.49,
+        56.39
+       ],
+       [
+        56.89,
+        68.16
+       ],
+       [
+        68.66,
+        77.03
+       ],
+       [
+        77.53,
+        88.6
+       ],
+       [
+        89.7,
+        93.91
+       ]
+      ],
+      "cues": [],
+      "duration": 94.51
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9506,8 +10934,45 @@ window.FGW_LORE = {
       "One is an iron crown. Your followers made it from the armour of your own dead soldiers, beaten flat and twisted together. They want you to wear it. Crown yourself lord of the Reed Sea, they say, and the whole marsh is yours for ever, and then the valley, and then more.",
       "The other is a lantern. A little brass one, old and dented, that you found in the tower on the first day. It has no oil in it. If you lit it and set it in the window, everyone in the valley would see it, all the way from the Keep. They would know you were still there. They would know you remembered."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch34.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.24,
+        9.66
+       ],
+       [
+        10.16,
+        27.46
+       ],
+       [
+        27.96,
+        40.57
+       ],
+       [
+        41.07,
+        44.52
+       ],
+       [
+        45.02,
+        61.09
+       ],
+       [
+        61.59,
+        64.29
+       ],
+       [
+        64.79,
+        78.68
+       ],
+       [
+        79.78,
+        94.67
+       ]
+      ],
+      "cues": [],
+      "duration": 95.27
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9549,8 +11014,45 @@ window.FGW_LORE = {
       "Your students are watching. They are learning from what you do, every day, more than from anything you say.",
       "There are two kinds of keeper you could be now, and both of them are good. You could pour everything into the students, and make a hundred healers to go out into the valley. Or you could fight for the ones nobody else will treat."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch35.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.24,
+        14.54
+       ],
+       [
+        15.04,
+        32.51
+       ],
+       [
+        33.01,
+        49.82
+       ],
+       [
+        50.32,
+        52.54
+       ],
+       [
+        53.04,
+        67.31
+       ],
+       [
+        67.81,
+        74.62
+       ],
+       [
+        75.12,
+        81.16
+       ],
+       [
+        82.26,
+        93.55
+       ]
+      ],
+      "cues": [],
+      "duration": 94.15
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9592,8 +11094,59 @@ window.FGW_LORE = {
       "\"I couldn't go through,\" says Lisk. \"Not alone. Not without telling someone.\" He looks at you. \"But you could. Or you could go back and tell them what we found. One of us should.\"",
       "The gold is humming. You could sit beside it, and listen, and learn what the second tick is saying. Or you could sit down with your notebook, and write down everything, every ring and every road, before anything else happens."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch36.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.28,
+        8.99
+       ],
+       [
+        9.49,
+        26.22
+       ],
+       [
+        26.72,
+        35.23
+       ],
+       [
+        35.73,
+        51.65
+       ],
+       [
+        52.15,
+        53.34
+       ],
+       [
+        53.84,
+        54.44
+       ],
+       [
+        54.94,
+        67.95
+       ],
+       [
+        68.45,
+        75.07
+       ],
+       [
+        75.57,
+        87.1
+       ],
+       [
+        88.2,
+        99.98
+       ]
+      ],
+      "cues": [
+       [
+        53.89,
+        "tick",
+        1
+       ]
+      ],
+      "duration": 100.58
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9632,8 +11185,49 @@ window.FGW_LORE = {
       "A young Horde man with a farmer's hands stands up. \"I was carried down from the hills in a basket,\" he says. \"I don't remember any fields. I only want my children to be safe.\"",
       "Everyone is looking at you. Both sides think you are on theirs."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch37.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.41,
+        14.69
+       ],
+       [
+        15.19,
+        23.13
+       ],
+       [
+        23.63,
+        36.0
+       ],
+       [
+        36.5,
+        38.83
+       ],
+       [
+        39.33,
+        58.06
+       ],
+       [
+        58.56,
+        67.47
+       ],
+       [
+        67.97,
+        78.01
+       ],
+       [
+        78.51,
+        90.45
+       ],
+       [
+        91.55,
+        95.6
+       ]
+      ],
+      "cues": [],
+      "duration": 96.2
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9678,8 +11272,80 @@ window.FGW_LORE = {
       "There are not many years left. But there are a few. And what you can do with them depends on everything you have done so far.",
       "Some roads are open to you now, and some are closed, and that is the shape of a life."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch38.mp3",
+     "timing": {
+      "paras": [
+       [
+        5.3,
+        7.29
+       ],
+       [
+        7.79,
+        18.9
+       ],
+       [
+        19.4,
+        22.39
+       ],
+       [
+        22.89,
+        37.72
+       ],
+       [
+        38.22,
+        42.29
+       ],
+       [
+        42.79,
+        45.99
+       ],
+       [
+        46.49,
+        47.09
+       ],
+       [
+        47.59,
+        56.27
+       ],
+       [
+        56.77,
+        57.37
+       ],
+       [
+        57.87,
+        66.11
+       ],
+       [
+        66.61,
+        80.86
+       ],
+       [
+        81.36,
+        94.92
+       ],
+       [
+        95.42,
+        102.31
+       ],
+       [
+        103.41,
+        108.66
+       ]
+      ],
+      "cues": [
+       [
+        46.54,
+        "tick",
+        1
+       ],
+       [
+        56.82,
+        "tick",
+        1
+       ]
+      ],
+      "duration": 109.26
+     },
      "prompts": [],
      "kind": "knot",
      "status": "polished",
@@ -9761,8 +11427,49 @@ window.FGW_LORE = {
       "When you die, very old, in the east tower with the window open, the watch carries you down the wall on their shoulders, all the way along it, so you can see the road one last time. They ring the bell once for every year you held it. It takes a long time.",
       "The wall is still there. Children climb on it now. And on the top stone, by the east tower, somebody has carved your trade, and nothing else: *Keeper.*"
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch39.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.49,
+        6.63
+       ],
+       [
+        7.13,
+        17.62
+       ],
+       [
+        18.12,
+        35.34
+       ],
+       [
+        35.84,
+        53.72
+       ],
+       [
+        54.22,
+        59.51
+       ],
+       [
+        60.01,
+        71.82
+       ],
+       [
+        72.32,
+        75.15
+       ],
+       [
+        75.65,
+        89.14
+       ],
+       [
+        90.24,
+        98.68
+       ]
+      ],
+      "cues": [],
+      "duration": 99.28
+     },
      "prompts": [],
      "kind": "end:life",
      "status": "polished",
@@ -9782,8 +11489,45 @@ window.FGW_LORE = {
       "When you die, you leave the works to the people who work in it, every one of them a share. They argue about it for a year, and then they hold a meeting, and then they put a brass plate on the gate with your name on it.",
       "Under the name, they have stamped the little mark: a hammer and a ledger, crossed. And under that, a line from the ledger you kept for forty years, the line you wrote at the bottom of every page: *Counted twice.*"
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch40.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.69,
+        9.42
+       ],
+       [
+        9.92,
+        25.67
+       ],
+       [
+        26.17,
+        38.28
+       ],
+       [
+        38.78,
+        47.98
+       ],
+       [
+        48.48,
+        64.41
+       ],
+       [
+        64.91,
+        68.8
+       ],
+       [
+        69.3,
+        80.18
+       ],
+       [
+        81.28,
+        92.99
+       ]
+      ],
+      "cues": [],
+      "duration": 93.59
+     },
      "prompts": [],
      "kind": "end:life",
      "status": "polished",
@@ -9804,8 +11548,49 @@ window.FGW_LORE = {
       "The people of the marsh come out of their houses, very slowly, and look at the tower. Nobody goes in for a long time.",
       "In the end, the reeds grow over everything. The crown rusts. Your name is a story the valley tells its children at bedtime: the lord of the Reed Sea, who could have been anything, and chose to be alone."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch41.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.88,
+        9.46
+       ],
+       [
+        9.96,
+        25.05
+       ],
+       [
+        25.55,
+        30.92
+       ],
+       [
+        31.42,
+        44.69
+       ],
+       [
+        45.19,
+        60.55
+       ],
+       [
+        61.05,
+        72.81
+       ],
+       [
+        73.31,
+        83.25
+       ],
+       [
+        83.75,
+        90.89
+       ],
+       [
+        91.99,
+        102.9
+       ]
+      ],
+      "cues": [],
+      "duration": 103.5
+     },
      "prompts": [],
      "kind": "end:life",
      "status": "polished",
@@ -9826,8 +11611,49 @@ window.FGW_LORE = {
       "When you die, on a road somewhere in the hills, a farmer finds you sitting against a wall with the lantern beside you, still lit. Nobody knows how it is still lit. It has no oil in it.",
       "They hang it at the crossroads, where the three roads meet. It is still there. Every night, somebody lights it, and nobody remembers any more whose job that is. Everybody's, now."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch42.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.6,
+        7.33
+       ],
+       [
+        7.83,
+        21.93
+       ],
+       [
+        22.43,
+        41.38
+       ],
+       [
+        41.88,
+        53.33
+       ],
+       [
+        53.83,
+        58.21
+       ],
+       [
+        58.71,
+        65.94
+       ],
+       [
+        66.44,
+        75.83
+       ],
+       [
+        76.33,
+        86.78
+       ],
+       [
+        87.88,
+        97.7
+       ]
+      ],
+      "cues": [],
+      "duration": 98.3
+     },
      "prompts": [],
      "kind": "end:life",
      "status": "polished",
@@ -9848,8 +11674,49 @@ window.FGW_LORE = {
       "You laugh so hard you have to have a rest.",
       "When you die, there is no grave. You asked for none. Instead, your students plant a herb garden behind every hospital in the valley, with a bench in the middle, so that anyone who is tired of waiting, or worrying, or watching someone they love, can go out and sit in the sun for a while."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch43.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.41,
+        9.25
+       ],
+       [
+        9.75,
+        21.38
+       ],
+       [
+        21.88,
+        37.86
+       ],
+       [
+        38.36,
+        48.53
+       ],
+       [
+        49.03,
+        61.3
+       ],
+       [
+        61.8,
+        72.85
+       ],
+       [
+        73.35,
+        78.41
+       ],
+       [
+        78.91,
+        81.77
+       ],
+       [
+        82.87,
+        97.99
+       ]
+      ],
+      "cues": [],
+      "duration": 98.59
+     },
      "prompts": [],
      "kind": "end:life",
      "status": "polished",
@@ -9871,8 +11738,53 @@ window.FGW_LORE = {
       "You do not come back. You are too old for that, and you are needed here. But sometimes, late at night, you sit beside this world's Heart and listen, and underneath its tick, very faintly, you can hear the other one, the one you heard on your first morning, still answering.",
       "And on the Keep's side of the ring, people leave things for you: a loaf, a gear, a note. Every week, something new."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch44.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.39,
+        5.94
+       ],
+       [
+        6.44,
+        20.27
+       ],
+       [
+        20.77,
+        24.05
+       ],
+       [
+        24.55,
+        40.68
+       ],
+       [
+        41.18,
+        48.93
+       ],
+       [
+        49.43,
+        50.6
+       ],
+       [
+        51.1,
+        64.11
+       ],
+       [
+        64.61,
+        74.19
+       ],
+       [
+        74.69,
+        88.19
+       ],
+       [
+        89.29,
+        95.87
+       ]
+      ],
+      "cues": [],
+      "duration": 96.47
+     },
      "prompts": [],
      "kind": "end:life",
      "status": "polished",
@@ -9891,8 +11803,41 @@ window.FGW_LORE = {
       "When you die, every bell in the valley rings at once: the bell at the Stone Gate, the bell on the bridge in the old meadow, the bell at the Silent Bell on the hill. People stop in the fields and stand still and listen.",
       "The council keeps one chair empty at the table, every meeting, for a hundred years. They say it is for whoever comes next: someone who arrives knowing nothing, and asks a great many questions."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch45.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.54,
+        8.35
+       ],
+       [
+        8.85,
+        30.64
+       ],
+       [
+        31.14,
+        45.02
+       ],
+       [
+        45.52,
+        58.9
+       ],
+       [
+        59.4,
+        70.47
+       ],
+       [
+        70.97,
+        82.62
+       ],
+       [
+        83.72,
+        94.9
+       ]
+      ],
+      "cues": [],
+      "duration": 95.5
+     },
      "prompts": [],
      "kind": "end:life",
      "status": "polished",
@@ -9913,8 +11858,49 @@ window.FGW_LORE = {
       "You walk across slowly, with your stick, and people from both sides line the rails and watch. In the middle, under the little roof, you stop and look back. You can't tell, from here, which side is which.",
       "When you die, they name the bridge after you. Most people just call it the Bridge Between."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch46.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.6,
+        8.27
+       ],
+       [
+        8.77,
+        23.96
+       ],
+       [
+        24.46,
+        37.83
+       ],
+       [
+        38.33,
+        50.79
+       ],
+       [
+        51.29,
+        66.72
+       ],
+       [
+        67.22,
+        79.51
+       ],
+       [
+        80.01,
+        82.54
+       ],
+       [
+        83.04,
+        94.01
+       ],
+       [
+        95.11,
+        100.42
+       ]
+      ],
+      "cues": [],
+      "duration": 101.02
+     },
      "prompts": [],
      "kind": "end:life",
      "status": "polished",
@@ -9938,8 +11924,67 @@ window.FGW_LORE = {
       "It is a short story. You could have had a longer one.",
       "You can go back to the last knot, and choose again."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch47.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.09,
+        7.1
+       ],
+       [
+        7.6,
+        19.48
+       ],
+       [
+        19.98,
+        23.01
+       ],
+       [
+        23.51,
+        39.93
+       ],
+       [
+        40.43,
+        44.81
+       ],
+       [
+        45.31,
+        49.55
+       ],
+       [
+        50.05,
+        50.65
+       ],
+       [
+        51.95,
+        57.37
+       ],
+       [
+        57.87,
+        68.94
+       ],
+       [
+        69.44,
+        82.24
+       ],
+       [
+        82.74,
+        86.09
+       ],
+       [
+        87.19,
+        90.65
+       ]
+      ],
+      "cues": [
+       [
+        50.1,
+        "tick",
+        1
+       ]
+      ],
+      "duration": 91.25
+     },
      "prompts": [],
      "kind": "end:early",
      "status": "polished",
@@ -9962,8 +12007,57 @@ window.FGW_LORE = {
       "What you left behind: an empty chair. A desk covered in notes nobody else can read. A question.",
       "You can go back to the last knot, and choose again."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch48.mp3",
+     "timing": {
+      "paras": [
+       [
+        3.79,
+        7.48
+       ],
+       [
+        7.98,
+        22.36
+       ],
+       [
+        22.86,
+        24.37
+       ],
+       [
+        24.87,
+        39.08
+       ],
+       [
+        39.58,
+        43.17
+       ],
+       [
+        43.67,
+        46.12
+       ],
+       [
+        46.62,
+        49.07
+       ],
+       [
+        50.37,
+        60.8
+       ],
+       [
+        61.3,
+        71.74
+       ],
+       [
+        72.24,
+        78.61
+       ],
+       [
+        79.71,
+        83.17
+       ]
+      ],
+      "cues": [],
+      "duration": 83.77
+     },
      "prompts": [],
      "kind": "end:early",
      "status": "polished",
@@ -9985,8 +12079,53 @@ window.FGW_LORE = {
       "What you left behind: a debt, and some people who trusted you, and stopped.",
       "You can go back to the last knot, and choose again."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch49.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.13,
+        6.37
+       ],
+       [
+        6.87,
+        17.03
+       ],
+       [
+        17.53,
+        20.49
+       ],
+       [
+        20.99,
+        35.69
+       ],
+       [
+        36.19,
+        45.47
+       ],
+       [
+        45.97,
+        60.31
+       ],
+       [
+        60.81,
+        67.61
+       ],
+       [
+        68.91,
+        77.93
+       ],
+       [
+        78.43,
+        83.38
+       ],
+       [
+        84.48,
+        87.94
+       ]
+      ],
+      "cues": [],
+      "duration": 88.54
+     },
      "prompts": [],
      "kind": "end:early",
      "status": "polished",
@@ -10008,8 +12147,59 @@ window.FGW_LORE = {
       "It is a small life. It is not a bad one. There are others you could have had.",
       "You can go back to the last knot, and choose again."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch50.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.05,
+        11.68
+       ],
+       [
+        12.18,
+        27.97
+       ],
+       [
+        28.47,
+        46.62
+       ],
+       [
+        47.12,
+        56.51
+       ],
+       [
+        57.01,
+        65.5
+       ],
+       [
+        66.0,
+        66.6
+       ],
+       [
+        67.9,
+        74.41
+       ],
+       [
+        74.91,
+        83.97
+       ],
+       [
+        84.47,
+        89.21
+       ],
+       [
+        90.31,
+        93.77
+       ]
+      ],
+      "cues": [
+       [
+        66.05,
+        "tick",
+        1
+       ]
+      ],
+      "duration": 94.37
+     },
      "prompts": [],
      "kind": "end:small",
      "status": "polished",
@@ -10031,8 +12221,59 @@ window.FGW_LORE = {
       "It stops. It goes on. It is coming towards the meadow, slowly, along the ditch by the old stone field.",
       "The dice rattle. The guards cheer. Nobody else has seen the light."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch51.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.22,
+        10.68
+       ],
+       [
+        11.18,
+        17.11
+       ],
+       [
+        17.61,
+        32.33
+       ],
+       [
+        32.83,
+        47.72
+       ],
+       [
+        48.22,
+        51.74
+       ],
+       [
+        52.24,
+        67.11
+       ],
+       [
+        67.61,
+        73.18
+       ],
+       [
+        73.68,
+        85.58
+       ],
+       [
+        86.08,
+        92.61
+       ],
+       [
+        93.71,
+        98.19
+       ]
+      ],
+      "cues": [
+       [
+        48.27,
+        "tick",
+        1
+       ]
+      ],
+      "duration": 98.79
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -10082,8 +12323,45 @@ window.FGW_LORE = {
       "There is a man in the market, everybody knows him, who buys and sells what other people do not want to talk about. He pays in silver, and he never asks where you heard it.",
       "Rook is waiting, pencil in hand, to see if there is anything more."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch52.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.58,
+        12.17
+       ],
+       [
+        12.67,
+        17.65
+       ],
+       [
+        18.15,
+        32.12
+       ],
+       [
+        32.62,
+        43.8
+       ],
+       [
+        44.3,
+        49.47
+       ],
+       [
+        49.97,
+        66.63
+       ],
+       [
+        67.13,
+        77.07
+       ],
+       [
+        78.17,
+        82.84
+       ]
+      ],
+      "cues": [],
+      "duration": 83.44
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -10125,8 +12403,45 @@ window.FGW_LORE = {
       "You could learn their songs, and their words, and go home with something nobody else in the meadow has. Or you could take the map. If you were quick, and quiet, and very careful where you put your feet, you could be back in the reeds before anyone looked round. If you were not, you would have to run for it.",
       "Grub starts another verse about the general's trousers."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch53.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.32,
+        12.98
+       ],
+       [
+        13.48,
+        27.44
+       ],
+       [
+        27.94,
+        34.91
+       ],
+       [
+        35.41,
+        43.18
+       ],
+       [
+        43.68,
+        61.07
+       ],
+       [
+        61.57,
+        67.12
+       ],
+       [
+        67.62,
+        82.34
+       ],
+       [
+        83.44,
+        87.4
+       ]
+      ],
+      "cues": [],
+      "duration": 88.0
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -10176,8 +12491,53 @@ window.FGW_LORE = {
       "Hask smiles. He has a gold tooth. \"I'll give you a silver for it,\" he says. \"Two. And two more for every one you cut me after.\"",
       "Oda says nothing at all. She is watching you, to see what you will do."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch54.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.22,
+        9.89
+       ],
+       [
+        10.39,
+        29.95
+       ],
+       [
+        30.45,
+        32.07
+       ],
+       [
+        32.57,
+        40.0
+       ],
+       [
+        40.5,
+        49.16
+       ],
+       [
+        49.66,
+        64.53
+       ],
+       [
+        65.03,
+        70.32
+       ],
+       [
+        70.82,
+        72.35
+       ],
+       [
+        72.85,
+        81.92
+       ],
+       [
+        83.02,
+        87.54
+       ]
+      ],
+      "cues": [],
+      "duration": 88.14
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -10218,8 +12578,45 @@ window.FGW_LORE = {
       "You go and look at the floor under the wheel. You have walked across it a hundred times. And there, under a sack of pegs, half-hidden, there is a square of wood with an iron ring in it.",
       "Oda is asleep. The Heart ticks under your feet. You could pull the ring. Or you could tie up the notebooks with their string, put them back on the shelf exactly where they were, and never tell anybody what you read."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch55.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.51,
+        8.16
+       ],
+       [
+        8.66,
+        28.08
+       ],
+       [
+        28.58,
+        42.93
+       ],
+       [
+        43.43,
+        54.51
+       ],
+       [
+        55.01,
+        63.58
+       ],
+       [
+        64.08,
+        65.45
+       ],
+       [
+        65.95,
+        75.7
+       ],
+       [
+        76.8,
+        88.12
+       ]
+      ],
+      "cues": [],
+      "duration": 88.72
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -10260,8 +12657,49 @@ window.FGW_LORE = {
       "But you have read something. In one of Oda's old books, there is a strong cure, made from the dark weed that grows in the marsh. It works in a single night, the book says. It also says, in smaller letters, that it is dangerous to the one who makes it, because the steam is bitter and burns the lungs.",
       "The goat boy is very hot. You could learn the herbs properly, one by one, and wait. Or you could go down to the marsh tonight, and boil the weed yourself."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch56.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.41,
+        7.76
+       ],
+       [
+        8.26,
+        22.15
+       ],
+       [
+        22.65,
+        30.15
+       ],
+       [
+        30.65,
+        43.26
+       ],
+       [
+        43.76,
+        48.0
+       ],
+       [
+        48.5,
+        62.39
+       ],
+       [
+        62.89,
+        69.97
+       ],
+       [
+        70.47,
+        86.28
+       ],
+       [
+        87.38,
+        95.8
+       ]
+      ],
+      "cues": [],
+      "duration": 96.4
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -10302,8 +12740,41 @@ window.FGW_LORE = {
       "The Horde was buried in its coats, and its coats had a great many brass buttons. Brass is worth a lot in the meadow; Oda needs it for gears, and Hask the trader buys it by the sack. There must be thousands of buttons down there. Nobody would ever know. The dead do not need buttons.",
       "Crow is asleep on his bucket, with the black book open on his knees. You could creep over and read it, properly, while he sleeps. Or you could fill your pockets."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch57.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.37,
+        9.25
+       ],
+       [
+        9.75,
+        29.91
+       ],
+       [
+        30.41,
+        45.36
+       ],
+       [
+        45.86,
+        55.97
+       ],
+       [
+        56.47,
+        61.17
+       ],
+       [
+        61.67,
+        76.94
+       ],
+       [
+        78.04,
+        86.92
+       ]
+      ],
+      "cues": [],
+      "duration": 87.52
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -10390,8 +12861,49 @@ window.FGW_LORE = {
       "\"The Baron's companies need somebody in the meadow,\" says the paymaster. \"Somebody to carry messages. Buy the bread. Carry the pay, now and then, when I'm too fat to walk up the hill. It pays well, and you'd learn a great deal about the Horde, the friendly part of it.\" He taps his nose. \"Or, if you'd rather, I could teach you to count like I do. Every coin, in your head. A paymaster's trick. Useful, for somebody with your hands.\"",
       "The pie is very good."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch59.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.49,
+        12.73
+       ],
+       [
+        13.23,
+        16.0
+       ],
+       [
+        16.5,
+        26.95
+       ],
+       [
+        27.45,
+        40.33
+       ],
+       [
+        40.83,
+        43.97
+       ],
+       [
+        44.47,
+        63.22
+       ],
+       [
+        63.72,
+        68.45
+       ],
+       [
+        68.95,
+        98.52
+       ],
+       [
+        99.62,
+        101.78
+       ]
+      ],
+      "cues": [],
+      "duration": 102.38
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -10432,8 +12944,53 @@ window.FGW_LORE = {
       "\"Well?\" says Bartle. \"Can you make sense of it?\"",
       "You could tell him there is something wrong, and offer to find out who. It would take time, and it might mean finding out something you would rather not know. Or you could tell him the book is a mess, but you can keep it from now on, if he pays you properly for it."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch60.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.05,
+        12.92
+       ],
+       [
+        13.42,
+        22.66
+       ],
+       [
+        23.16,
+        36.66
+       ],
+       [
+        37.16,
+        38.42
+       ],
+       [
+        38.92,
+        54.69
+       ],
+       [
+        55.19,
+        60.92
+       ],
+       [
+        61.42,
+        68.49
+       ],
+       [
+        68.99,
+        74.28
+       ],
+       [
+        74.78,
+        79.18
+       ],
+       [
+        80.28,
+        93.48
+       ]
+      ],
+      "cues": [],
+      "duration": 94.08
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -10477,8 +13034,53 @@ window.FGW_LORE = {
       "Then you think about Bartle on his knees, weighing the sacks, his eyes screwed up because he cannot see the numbers any more.",
       "You could keep going. Corby is waiting. Or you could stop, now, today, and take every coin you have saved back to Bartle, and tell him, and see what happens."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch61.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.47,
+        11.19
+       ],
+       [
+        11.69,
+        20.64
+       ],
+       [
+        21.14,
+        32.98
+       ],
+       [
+        33.48,
+        41.6
+       ],
+       [
+        42.1,
+        44.83
+       ],
+       [
+        45.33,
+        59.76
+       ],
+       [
+        60.26,
+        67.45
+       ],
+       [
+        67.95,
+        74.12
+       ],
+       [
+        74.62,
+        81.4
+       ],
+       [
+        82.5,
+        91.59
+       ]
+      ],
+      "cues": [],
+      "duration": 92.19
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -10564,8 +13166,53 @@ window.FGW_LORE = {
       "In the meadow, Sergeant Thorne writes your name in the wall book, under the ones who did not come back. Under it she writes: *Ran too far.*",
       "You can go back to the last knot, and choose again."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch63.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.51,
+        5.71
+       ],
+       [
+        6.21,
+        21.97
+       ],
+       [
+        22.47,
+        25.42
+       ],
+       [
+        25.92,
+        36.71
+       ],
+       [
+        37.21,
+        40.9
+       ],
+       [
+        41.4,
+        46.06
+       ],
+       [
+        47.36,
+        59.37
+       ],
+       [
+        59.87,
+        75.23
+       ],
+       [
+        75.73,
+        83.39
+       ],
+       [
+        84.49,
+        87.94
+       ]
+      ],
+      "cues": [],
+      "duration": 88.54
+     },
      "prompts": [],
      "kind": "end:early",
      "status": "draft",
@@ -10586,8 +13233,55 @@ window.FGW_LORE = {
       "You stand in the cold room for a long time. You have found something nobody in the meadow knows about, except perhaps Oda, who never says anything.",
       "You could climb back up the stair and wake her and tell her what you found. Or you could go on down, into the dark, and find out what is answering."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch64.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.13,
+        12.54
+       ],
+       [
+        13.04,
+        21.72
+       ],
+       [
+        22.22,
+        22.82
+       ],
+       [
+        23.32,
+        41.84
+       ],
+       [
+        42.34,
+        47.05
+       ],
+       [
+        47.55,
+        62.8
+       ],
+       [
+        63.3,
+        69.23
+       ],
+       [
+        69.73,
+        78.12
+       ],
+       [
+        79.22,
+        87.05
+       ]
+      ],
+      "cues": [
+       [
+        22.27,
+        "tick",
+        1
+       ]
+      ],
+      "duration": 87.65
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -10625,8 +13319,53 @@ window.FGW_LORE = {
       "What you left behind: an empty bed in the loft, a half-read notebook, and a trapdoor with a sack of pegs on top of it.",
       "You can go back to the last knot, and choose again."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch65.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.56,
+        5.9
+       ],
+       [
+        6.4,
+        19.88
+       ],
+       [
+        20.38,
+        24.07
+       ],
+       [
+        24.57,
+        42.35
+       ],
+       [
+        42.85,
+        45.66
+       ],
+       [
+        46.16,
+        51.6
+       ],
+       [
+        52.9,
+        66.32
+       ],
+       [
+        66.82,
+        74.97
+       ],
+       [
+        75.47,
+        82.79
+       ],
+       [
+        83.89,
+        87.34
+       ]
+      ],
+      "cues": [],
+      "duration": 87.94
+     },
      "prompts": [],
      "kind": "end:trap",
      "status": "draft",
@@ -10649,8 +13388,57 @@ window.FGW_LORE = {
       "You leave before breakfast, with your bag and the silver, which suddenly is not worth very much.",
       "You can go back to the last knot, and choose again."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch66.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.77,
+        9.95
+       ],
+       [
+        10.45,
+        23.15
+       ],
+       [
+        23.65,
+        29.62
+       ],
+       [
+        30.12,
+        32.36
+       ],
+       [
+        32.86,
+        45.92
+       ],
+       [
+        46.42,
+        51.56
+       ],
+       [
+        51.88,
+        58.92
+       ],
+       [
+        59.42,
+        68.44
+       ],
+       [
+        68.94,
+        81.19
+       ],
+       [
+        81.69,
+        87.42
+       ],
+       [
+        88.52,
+        91.98
+       ]
+      ],
+      "cues": [],
+      "duration": 92.58
+     },
      "prompts": [],
      "kind": "end:trap",
      "status": "draft",
@@ -10672,8 +13460,53 @@ window.FGW_LORE = {
       "On the road, a long way off, you think you hear the Heart ticking. It sounds the same as it always did. It does not care what you did. Somehow that makes it worse.",
       "You can go back to the last knot, and choose again."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch67.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.54,
+        7.69
+       ],
+       [
+        8.19,
+        19.09
+       ],
+       [
+        19.59,
+        26.98
+       ],
+       [
+        27.48,
+        32.28
+       ],
+       [
+        32.78,
+        44.19
+       ],
+       [
+        44.69,
+        50.29
+       ],
+       [
+        50.79,
+        59.13
+       ],
+       [
+        59.63,
+        67.51
+       ],
+       [
+        68.01,
+        77.29
+       ],
+       [
+        78.39,
+        81.84
+       ]
+      ],
+      "cues": [],
+      "duration": 82.44
+     },
      "prompts": [],
      "kind": "end:trap",
      "status": "draft",
@@ -10692,8 +13525,41 @@ window.FGW_LORE = {
       "Nobody here speaks your words, except a few of the soldiers, and those badly. If you are going to stay, you will need to learn theirs. It is a strange language, full of clicks and long vowels, and the children laugh every time you try.",
       "Or there is another way to make yourself useful. The Baron's brass goes west along this road to the Works, and the Works charges a toll on every cartload at the bridge. The Baron does not like paying tolls. He would pay well for somebody who knew a quieter way across the river."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch68.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.41,
+        12.94
+       ],
+       [
+        13.44,
+        27.56
+       ],
+       [
+        28.06,
+        43.98
+       ],
+       [
+        44.48,
+        52.69
+       ],
+       [
+        53.19,
+        66.48
+       ],
+       [
+        66.98,
+        79.46
+       ],
+       [
+        80.56,
+        95.05
+       ]
+      ],
+      "cues": [],
+      "duration": 95.65
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -10735,8 +13601,53 @@ window.FGW_LORE = {
       "There are two ways to go up. Straight up the slope with every spear the wagon can spare, shouting, so the raiders have to fight before they are ready. Or one person, alone, quietly, through the trees, to find out how many there are and where they are camped, and come back before anyone knows they were there.",
       "Holm looks at you. You have been on the road long enough for him to ask."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch69.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.26,
+        8.01
+       ],
+       [
+        8.51,
+        23.66
+       ],
+       [
+        24.16,
+        28.41
+       ],
+       [
+        28.91,
+        35.03
+       ],
+       [
+        35.53,
+        45.13
+       ],
+       [
+        45.63,
+        59.07
+       ],
+       [
+        59.57,
+        64.07
+       ],
+       [
+        64.57,
+        71.56
+       ],
+       [
+        72.06,
+        87.57
+       ],
+       [
+        88.67,
+        92.83
+       ]
+      ],
+      "cues": [],
+      "duration": 93.43
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -10776,8 +13687,49 @@ window.FGW_LORE = {
       "\"Show me,\" says Lew. \"How you stood. How you knew to move. I want to be able to do that. For somebody else.\"",
       "You look at your crooked arm. You could spend the long winter on the road learning to fight with your other hand, slowly, starting again from the beginning, until you are a soldier again. Or you could do what Lew is asking, and teach him everything you know, and let your arm rest."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch70.mp3",
+     "timing": {
+      "paras": [
+       [
+        3.85,
+        11.13
+       ],
+       [
+        11.63,
+        24.51
+       ],
+       [
+        25.01,
+        32.76
+       ],
+       [
+        33.26,
+        35.82
+       ],
+       [
+        36.32,
+        49.42
+       ],
+       [
+        49.92,
+        56.58
+       ],
+       [
+        57.08,
+        59.64
+       ],
+       [
+        60.14,
+        66.67
+       ],
+       [
+        67.77,
+        82.0
+       ]
+      ],
+      "cues": [],
+      "duration": 82.6
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -10818,8 +13770,53 @@ window.FGW_LORE = {
       "What you left behind: a board by the river, and a boy who learned to hold his place.",
       "You can go back to the last knot, and choose again."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch71.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.54,
+        11.62
+       ],
+       [
+        12.12,
+        14.89
+       ],
+       [
+        15.39,
+        30.3
+       ],
+       [
+        30.8,
+        38.89
+       ],
+       [
+        39.39,
+        41.74
+       ],
+       [
+        43.04,
+        51.46
+       ],
+       [
+        51.96,
+        65.36
+       ],
+       [
+        65.86,
+        76.93
+       ],
+       [
+        77.43,
+        82.66
+       ],
+       [
+        83.76,
+        87.21
+       ]
+      ],
+      "cues": [],
+      "duration": 87.81
+     },
      "prompts": [],
      "kind": "end:early",
      "status": "draft",
@@ -10839,8 +13836,45 @@ window.FGW_LORE = {
       "But they are so tired. Some of them have walked thirty miles in two days. A tired soldier is a slow soldier, and a slow soldier is a dead one, and an hour's more sleep might be worth more than an hour's more drill.",
       "Dawn is coming. The guard is waking up, one by one, looking at you to see what kind of sergeant you are going to be."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch72.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.43,
+        13.54
+       ],
+       [
+        14.04,
+        27.25
+       ],
+       [
+        27.75,
+        45.42
+       ],
+       [
+        45.92,
+        52.85
+       ],
+       [
+        53.35,
+        61.57
+       ],
+       [
+        62.07,
+        73.37
+       ],
+       [
+        73.87,
+        85.99
+       ],
+       [
+        87.09,
+        93.94
+       ]
+      ],
+      "cues": [],
+      "duration": 94.54
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -10944,8 +13978,49 @@ window.FGW_LORE = {
       "\"Three things want doing,\" says Greaves. \"Somebody has to hold this gate all winter, in the cold, on short food. Somebody has to ride out after them, to the ford, and push them back into their mist.\" She looks along the line. \"And some of you have earned your pay twice over on that road. If you want to take it, and buy a bit of land below the Keep, and never hold a spear again, nobody here will think less of you.\"",
       "She means it. You can see that she means it."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch76.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.37,
+        9.17
+       ],
+       [
+        9.67,
+        27.88
+       ],
+       [
+        28.38,
+        37.94
+       ],
+       [
+        38.44,
+        41.17
+       ],
+       [
+        41.67,
+        55.05
+       ],
+       [
+        55.55,
+        60.67
+       ],
+       [
+        61.17,
+        67.35
+       ],
+       [
+        67.85,
+        92.7
+       ],
+       [
+        93.8,
+        96.74
+       ]
+      ],
+      "cues": [],
+      "duration": 97.34
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -10992,8 +14067,45 @@ window.FGW_LORE = {
       "On the day you die, in the stone house with the red door, the apple trees are tall and heavy with fruit. Somebody else's children climb them now.",
       "What you left behind: a straight furrow, a row of apple trees, and a spear on two nails that never needed to come down."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch77.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.39,
+        13.35
+       ],
+       [
+        13.85,
+        20.55
+       ],
+       [
+        21.05,
+        35.66
+       ],
+       [
+        36.16,
+        57.36
+       ],
+       [
+        57.86,
+        65.15
+       ],
+       [
+        65.65,
+        68.34
+       ],
+       [
+        68.84,
+        77.08
+       ],
+       [
+        78.18,
+        85.54
+       ]
+      ],
+      "cues": [],
+      "duration": 86.14
+     },
      "prompts": [],
      "kind": "end:small",
      "status": "draft",
@@ -11029,8 +14141,53 @@ window.FGW_LORE = {
       "Or you could run and catch the wagons. The Works needs every pair of hands, and there are a lot of people further up the road who are hungry too.",
       "The girl at the well is watching you, to see which way you go."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch79.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.37,
+        7.27
+       ],
+       [
+        7.77,
+        22.87
+       ],
+       [
+        23.37,
+        27.15
+       ],
+       [
+        27.65,
+        40.75
+       ],
+       [
+        41.25,
+        46.28
+       ],
+       [
+        46.78,
+        49.76
+       ],
+       [
+        50.26,
+        62.53
+       ],
+       [
+        63.03,
+        74.06
+       ],
+       [
+        74.56,
+        82.65
+       ],
+       [
+        83.75,
+        87.61
+       ]
+      ],
+      "cues": [],
+      "duration": 88.21
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -11072,8 +14229,53 @@ window.FGW_LORE = {
       "The silver is in your bag. It is about a hand's width from her elbow.",
       "You could tell her. Right now. Take the bag out and put it on the ledger and explain. She might understand. She might not. Or you could pick up the pencil and find a quiet place in the ledger, a line that looks just like all the others, and make the numbers come right again."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch80.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.17,
+        10.4
+       ],
+       [
+        10.9,
+        25.35
+       ],
+       [
+        25.85,
+        28.75
+       ],
+       [
+        29.25,
+        38.38
+       ],
+       [
+        38.88,
+        44.25
+       ],
+       [
+        44.75,
+        49.11
+       ],
+       [
+        49.61,
+        58.89
+       ],
+       [
+        59.39,
+        65.09
+       ],
+       [
+        65.59,
+        70.14
+       ],
+       [
+        71.24,
+        85.15
+       ]
+      ],
+      "cues": [],
+      "duration": 85.75
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -11116,8 +14318,53 @@ window.FGW_LORE = {
       "\"We need a reeve,\" says the oldest. \"Somebody to keep the stores and settle the quarrels and count the harvest. We'd like it to be you.\"",
       "Up the long road, the Works is at the Keep by now. Pim will be keeping Mara's ledger. There will be a hundred things to learn there that you could never learn here."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch81.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.45,
+        7.42
+       ],
+       [
+        7.92,
+        21.08
+       ],
+       [
+        21.58,
+        26.95
+       ],
+       [
+        27.45,
+        44.82
+       ],
+       [
+        45.32,
+        49.83
+       ],
+       [
+        50.15,
+        59.37
+       ],
+       [
+        59.87,
+        66.47
+       ],
+       [
+        66.97,
+        71.87
+       ],
+       [
+        72.37,
+        81.9
+       ],
+       [
+        83.0,
+        91.49
+       ]
+      ],
+      "cues": [],
+      "duration": 92.09
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -11157,8 +14404,49 @@ window.FGW_LORE = {
       "She takes off her spectacles and folds them.",
       "\"I'm going to sit by the fire,\" says Mara, \"and watch the two of you, and only interfere a little.\""
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch82.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.43,
+        12.3
+       ],
+       [
+        12.8,
+        15.13
+       ],
+       [
+        15.63,
+        29.79
+       ],
+       [
+        30.29,
+        34.69
+       ],
+       [
+        35.01,
+        37.62
+       ],
+       [
+        37.94,
+        43.37
+       ],
+       [
+        43.69,
+        74.42
+       ],
+       [
+        74.92,
+        78.27
+       ],
+       [
+        79.37,
+        85.95
+       ]
+      ],
+      "cues": [],
+      "duration": 86.55
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -11201,8 +14489,53 @@ window.FGW_LORE = {
       "The silver is still in your bag, under your bed, every coin.",
       "You could pay it all back, quietly, into the Works' chest, and ask Pim to keep it between the two of you. You could say it must have been the cartwright, who left at the ford. He will never know. Or you could take the strongbox, tonight, while everyone sleeps, and be gone before Pim tells anybody."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch83.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.22,
+        12.62
+       ],
+       [
+        13.12,
+        23.08
+       ],
+       [
+        23.58,
+        25.99
+       ],
+       [
+        26.49,
+        40.43
+       ],
+       [
+        40.93,
+        49.74
+       ],
+       [
+        50.24,
+        55.01
+       ],
+       [
+        55.51,
+        58.03
+       ],
+       [
+        58.53,
+        75.8
+       ],
+       [
+        76.3,
+        80.33
+       ],
+       [
+        81.43,
+        96.13
+       ]
+      ],
+      "cues": [],
+      "duration": 96.73
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -11250,8 +14583,41 @@ window.FGW_LORE = {
       "When you die, the whole village walks behind you to the little graveyard on the hill. They put the felt hat with the feather on top of your stone.",
       "Nobody writes a book about a reeve. But Ada keeps one, every page of it in a bent notebook, and the last line says: *Counted twice. Never short.*"
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch84.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.62,
+        8.18
+       ],
+       [
+        8.68,
+        30.91
+       ],
+       [
+        31.41,
+        43.53
+       ],
+       [
+        44.03,
+        56.47
+       ],
+       [
+        56.97,
+        67.57
+       ],
+       [
+        68.07,
+        76.09
+       ],
+       [
+        77.19,
+        86.15
+       ]
+      ],
+      "cues": [],
+      "duration": 86.75
+     },
      "prompts": [],
      "kind": "end:small",
      "status": "draft",
@@ -11270,8 +14636,41 @@ window.FGW_LORE = {
       "The farmers who come to your counter are poor. They need what you sell, and they cannot pay very much. You could keep your prices fair, the same as always, and be the counter everybody trusts.",
       "Or you could buy up every sack of salt on the back roads now, while it is cheap, and wait for the snow."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch85.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.58,
+        11.68
+       ],
+       [
+        12.18,
+        23.85
+       ],
+       [
+        24.35,
+        40.63
+       ],
+       [
+        41.13,
+        50.17
+       ],
+       [
+        50.67,
+        66.8
+       ],
+       [
+        67.3,
+        77.63
+       ],
+       [
+        78.73,
+        84.83
+       ]
+      ],
+      "cues": [],
+      "duration": 85.43
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -11314,8 +14713,49 @@ window.FGW_LORE = {
       "And they would know it was you. And they would never forget it.",
       "Vask is waiting."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch86.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.39,
+        8.67
+       ],
+       [
+        9.17,
+        29.97
+       ],
+       [
+        30.47,
+        33.93
+       ],
+       [
+        34.43,
+        38.03
+       ],
+       [
+        38.53,
+        52.54
+       ],
+       [
+        53.04,
+        64.82
+       ],
+       [
+        65.32,
+        77.03
+       ],
+       [
+        77.53,
+        81.07
+       ],
+       [
+        82.17,
+        83.9
+       ]
+      ],
+      "cues": [],
+      "duration": 84.5
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -11359,8 +14799,53 @@ window.FGW_LORE = {
       "It is a moment you will remember for the rest of your life, whatever you choose.",
       "You could open the store to everyone, and give them what they need, and take whatever they can pay, which is nothing much. You would be poorer in the spring. You could charge what the winter is worth, which is a great deal, and be the richest person in the hills by the thaw. Or you could lend it all, flour and salt, against their harvest in the autumn, written down properly, with interest."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch87.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.3,
+        6.37
+       ],
+       [
+        6.87,
+        19.88
+       ],
+       [
+        20.38,
+        26.08
+       ],
+       [
+        26.58,
+        40.4
+       ],
+       [
+        40.9,
+        47.18
+       ],
+       [
+        47.68,
+        49.4
+       ],
+       [
+        49.9,
+        58.14
+       ],
+       [
+        58.64,
+        61.43
+       ],
+       [
+        61.93,
+        66.64
+       ],
+       [
+        67.74,
+        86.45
+       ]
+      ],
+      "cues": [],
+      "duration": 87.05
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -11498,8 +14983,57 @@ window.FGW_LORE = {
       "You could give the design to Sela, for the Works, for nothing, because she taught you everything you know. Or you could sell it to Hask, and be rich, and still give Sela the trigger for her crossbows too. Hask says that would be quite all right.",
       "He says it a little too quickly."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch91.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.26,
+        6.31
+       ],
+       [
+        6.81,
+        22.08
+       ],
+       [
+        22.58,
+        31.18
+       ],
+       [
+        31.68,
+        32.87
+       ],
+       [
+        33.37,
+        38.07
+       ],
+       [
+        38.57,
+        49.02
+       ],
+       [
+        49.52,
+        68.26
+       ],
+       [
+        68.76,
+        72.96
+       ],
+       [
+        73.46,
+        78.26
+       ],
+       [
+        78.76,
+        90.51
+       ],
+       [
+        91.61,
+        94.2
+       ]
+      ],
+      "cues": [],
+      "duration": 94.8
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -11542,8 +15076,57 @@ window.FGW_LORE = {
       "Sela still has not said a word. She has gone back to her own forge and started hitting something very hard.",
       "You could take the whole batch off the wagon tonight, tell Sela everything, and remake them properly. It would take weeks, and cost you the bonus and more. Or you could leave them where they are. Two in twenty. Some always break."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch92.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.39,
+        6.16
+       ],
+       [
+        6.66,
+        23.57
+       ],
+       [
+        24.07,
+        28.62
+       ],
+       [
+        29.12,
+        31.15
+       ],
+       [
+        31.65,
+        47.05
+       ],
+       [
+        47.55,
+        50.64
+       ],
+       [
+        51.14,
+        53.49
+       ],
+       [
+        53.99,
+        67.18
+       ],
+       [
+        67.68,
+        72.03
+       ],
+       [
+        72.53,
+        78.98
+       ],
+       [
+        80.08,
+        91.98
+       ]
+      ],
+      "cues": [],
+      "duration": 92.58
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -11580,8 +15163,41 @@ window.FGW_LORE = {
       "Farmers bring the other kind. The Works is building itself again on bare ground, and the farms need ploughs and hoes and scythes and the iron bands for barrels and the hinges for barn doors. They need them before the spring, or nothing gets planted, and there is no harvest, and the barracks has no bread.",
       "You have one forge, one fire, and one pair of hands. Each order is important. Each one would keep you busy all winter."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch93.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.56,
+        8.23
+       ],
+       [
+        8.73,
+        24.07
+       ],
+       [
+        24.57,
+        28.77
+       ],
+       [
+        29.27,
+        31.4
+       ],
+       [
+        31.9,
+        46.51
+       ],
+       [
+        47.01,
+        63.12
+       ],
+       [
+        64.22,
+        71.77
+       ]
+      ],
+      "cues": [],
+      "duration": 72.37
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -11637,8 +15253,45 @@ window.FGW_LORE = {
       "Or you could send her away, gently, and work alone. You are fast alone. You have been fast alone all your life. The orders are piling up, and the Horde keeps coming out of the mist, and the farms need their ploughs.",
       "Mab is still standing in the doorway, waiting."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch95.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.37,
+        9.53
+       ],
+       [
+        10.03,
+        21.04
+       ],
+       [
+        21.54,
+        25.06
+       ],
+       [
+        25.56,
+        41.94
+       ],
+       [
+        42.44,
+        50.5
+       ],
+       [
+        51.0,
+        65.79
+       ],
+       [
+        66.29,
+        77.79
+       ],
+       [
+        78.89,
+        82.21
+       ]
+      ],
+      "cues": [],
+      "duration": 82.81
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -11832,8 +15485,45 @@ window.FGW_LORE = {
       "When you are old, a young healer comes down the road from the Keep, with a bag of herbs and a list of questions. She has heard there is an old hall in the empty valley where they still do things the old way. You teach her everything.",
       "What you left behind: a hall that never closed, and a valley where nobody who stayed was ever left alone."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch101.mp3",
+     "timing": {
+      "paras": [
+       [
+        5.28,
+        7.8
+       ],
+       [
+        8.3,
+        23.4
+       ],
+       [
+        23.9,
+        26.66
+       ],
+       [
+        27.16,
+        38.87
+       ],
+       [
+        39.37,
+        51.51
+       ],
+       [
+        52.01,
+        66.34
+       ],
+       [
+        66.84,
+        78.77
+       ],
+       [
+        79.87,
+        86.63
+       ]
+      ],
+      "cues": [],
+      "duration": 87.23
+     },
      "prompts": [],
      "kind": "end:small",
      "status": "draft",
@@ -12216,8 +15906,41 @@ window.FGW_LORE = {
       "Years later, people who were young soldiers then bring their own children to the farm below the Keep and say: this is where I stopped, the night I came back. This is where somebody gave me bread.",
       "What you left behind: a long table by the road, and a great many people who came home a little less alone."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch114.mp3",
+     "timing": {
+      "paras": [
+       [
+        5.3,
+        8.38
+       ],
+       [
+        8.88,
+        24.73
+       ],
+       [
+        25.23,
+        43.13
+       ],
+       [
+        43.63,
+        53.67
+       ],
+       [
+        54.17,
+        63.47
+       ],
+       [
+        63.97,
+        74.47
+       ],
+       [
+        75.57,
+        82.23
+       ]
+      ],
+      "cues": [],
+      "duration": 82.83
+     },
      "prompts": [],
      "kind": "end:small",
      "status": "draft",
@@ -12307,8 +16030,45 @@ window.FGW_LORE = {
       "Somebody between the Works and the army is stealing. Quietly, carefully, for a long time.",
       "You could go through every soldier's pay, line by line, to the last coin, and know the cost of the war exactly. Or you could go looking for the leak, and find out who has been helping themselves while the squads go short."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch117.mp3",
+     "timing": {
+      "paras": [
+       [
+        5.26,
+        10.0
+       ],
+       [
+        10.5,
+        19.37
+       ],
+       [
+        19.87,
+        25.89
+       ],
+       [
+        26.39,
+        47.19
+       ],
+       [
+        47.69,
+        49.93
+       ],
+       [
+        50.43,
+        60.95
+       ],
+       [
+        61.45,
+        67.15
+       ],
+       [
+        68.25,
+        79.89
+       ]
+      ],
+      "cues": [],
+      "duration": 80.49
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -12349,8 +16109,45 @@ window.FGW_LORE = {
       "Or you could find the money. There is always a way, if you are clever and do not ask too many questions. Sell the Keep's silver plate. Borrow from the Brass Hills smiths at a terrible rate. Quietly stop paying the riders until the end. Nobody would ever have to know how close it came.",
       "Pim is watching you."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch118.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.54,
+        9.68
+       ],
+       [
+        10.18,
+        26.11
+       ],
+       [
+        26.61,
+        29.69
+       ],
+       [
+        30.19,
+        42.28
+       ],
+       [
+        42.78,
+        48.37
+       ],
+       [
+        48.87,
+        61.33
+       ],
+       [
+        61.83,
+        76.82
+       ],
+       [
+        77.92,
+        79.97
+       ]
+      ],
+      "cues": [],
+      "duration": 80.57
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -12465,8 +16262,53 @@ window.FGW_LORE = {
       "Bea has seen it too. She is looking at the gap in the hedge, and then at you.",
       "You could trust her. Let her choose: hold here, where she promised, or slip through the gap with half the line to help the next road. Or you could give every order yourself, the way you always have."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch121.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.94,
+        16.18
+       ],
+       [
+        16.68,
+        23.55
+       ],
+       [
+        24.05,
+        27.49
+       ],
+       [
+        27.99,
+        35.95
+       ],
+       [
+        36.45,
+        39.92
+       ],
+       [
+        40.42,
+        57.02
+       ],
+       [
+        57.52,
+        62.32
+       ],
+       [
+        62.82,
+        74.32
+       ],
+       [
+        74.82,
+        79.51
+       ],
+       [
+        80.61,
+        91.15
+       ]
+      ],
+      "cues": [],
+      "duration": 91.75
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -12743,8 +16585,37 @@ window.FGW_LORE = {
       "Your trading house can be two things. It can be the most honest house in the valley, the one with the books that always balance, where a Horde grandmother and a council clerk get exactly the same price.",
       "Or it can trade in something worth more than wool and honey. Because everybody who comes through your door also brings news, whether they mean to or not. Who is buying iron. Who is short of money. Which councillor is quarrelling with which. In a new valley, with a new council and an old war only just over, knowing things first is worth a great deal."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch133.mp3",
+     "timing": {
+      "paras": [
+       [
+        5.2,
+        12.24
+       ],
+       [
+        12.74,
+        24.79
+       ],
+       [
+        25.29,
+        44.75
+       ],
+       [
+        45.25,
+        55.83
+       ],
+       [
+        56.33,
+        67.23
+       ],
+       [
+        68.33,
+        85.8
+       ]
+      ],
+      "cues": [],
+      "duration": 86.4
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -12827,8 +16698,45 @@ window.FGW_LORE = {
       "When you retire, you hand the badge to a girl you trained yourself, who reminds you of Thorne.",
       "When you die, the whole watch lines the road to the graveyard, in their blue coats, saluting. The town bell rings once."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch136.mp3",
+     "timing": {
+      "paras": [
+       [
+        5.5,
+        11.02
+       ],
+       [
+        11.52,
+        20.91
+       ],
+       [
+        21.41,
+        24.18
+       ],
+       [
+        24.68,
+        47.74
+       ],
+       [
+        48.24,
+        59.02
+       ],
+       [
+        59.52,
+        71.93
+       ],
+       [
+        72.43,
+        77.94
+       ],
+       [
+        79.04,
+        86.16
+       ]
+      ],
+      "cues": [],
+      "duration": 86.76
+     },
      "prompts": [],
      "kind": "end:life",
      "status": "draft",
@@ -12850,8 +16758,53 @@ window.FGW_LORE = {
       "There is a third thing too, and you have been thinking about it for a while. You never wanted to be a share-holder, really. You wanted to make things. Out in the town there is an empty shop with a small forge in the back. You could leave the brass works to the others, and make ploughs and hinges and gears with your own hands, the way you used to.",
       "The ladle is waiting by the furnace."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch137.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.94,
+        16.46
+       ],
+       [
+        16.96,
+        18.56
+       ],
+       [
+        19.06,
+        30.01
+       ],
+       [
+        30.51,
+        36.7
+       ],
+       [
+        37.2,
+        49.78
+       ],
+       [
+        50.28,
+        61.05
+       ],
+       [
+        61.55,
+        66.97
+       ],
+       [
+        67.47,
+        68.6
+       ],
+       [
+        69.1,
+        85.76
+       ],
+       [
+        86.86,
+        89.74
+       ]
+      ],
+      "cues": [],
+      "duration": 90.34
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -12898,8 +16851,49 @@ window.FGW_LORE = {
       "Or you could put on your coat, and go down the stairs, and walk out into the rain to the gate, and stand in front of them, and listen.",
       "It is still raining. Nobody at the gate has moved."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch138.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.79,
+        7.48
+       ],
+       [
+        7.98,
+        20.91
+       ],
+       [
+        21.41,
+        31.75
+       ],
+       [
+        32.25,
+        35.48
+       ],
+       [
+        35.98,
+        45.45
+       ],
+       [
+        45.95,
+        57.09
+       ],
+       [
+        57.59,
+        64.4
+       ],
+       [
+        64.9,
+        72.17
+       ],
+       [
+        73.27,
+        77.03
+       ]
+      ],
+      "cues": [],
+      "duration": 77.63
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -12953,8 +16947,45 @@ window.FGW_LORE = {
       "When you die, there is hardly a farm in the valley without something of yours in it. A plough in a barn. A hinge on a door. A gear in a mill wheel, turning. They will go on turning for a very long time.",
       "People still find your mark, sometimes, on old iron. They run their thumbs over it and wonder who you were."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch141.mp3",
+     "timing": {
+      "paras": [
+       [
+        5.13,
+        11.02
+       ],
+       [
+        11.52,
+        29.38
+       ],
+       [
+        29.88,
+        37.19
+       ],
+       [
+        37.69,
+        49.81
+       ],
+       [
+        50.31,
+        57.63
+       ],
+       [
+        58.13,
+        67.13
+       ],
+       [
+        67.63,
+        78.66
+       ],
+       [
+        79.76,
+        86.14
+       ]
+      ],
+      "cues": [],
+      "duration": 86.74
+     },
      "prompts": [],
      "kind": "end:life",
      "status": "draft",
@@ -13016,8 +17047,45 @@ window.FGW_LORE = {
       "In the end you die among your jars and your notebooks, very old, and your students copy the notebooks out a hundred times and send them everywhere. Healers who were not born when you died still make your remedies, from your recipes, in your words.",
       "Somewhere in every healer's bag in the valley, there is a little piece of you."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch146.mp3",
+     "timing": {
+      "paras": [
+       [
+        5.37,
+        13.3
+       ],
+       [
+        13.8,
+        29.25
+       ],
+       [
+        29.75,
+        45.28
+       ],
+       [
+        45.78,
+        50.99
+       ],
+       [
+        51.49,
+        64.39
+       ],
+       [
+        64.89,
+        68.54
+       ],
+       [
+        69.04,
+        82.05
+       ],
+       [
+        83.15,
+        87.55
+       ]
+      ],
+      "cues": [],
+      "duration": 88.15
+     },
      "prompts": [],
      "kind": "end:life",
      "status": "draft",
@@ -13086,8 +17154,53 @@ window.FGW_LORE = {
       "And there is one more thing you could do, the thing that people who have power have always done: take the chair yourself, as head of the council, and decide every tied vote from now on, for ever, so that it never has to be argued again.",
       "The rain drips onto the old farmer's head."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch149.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.71,
+        9.42
+       ],
+       [
+        9.92,
+        22.44
+       ],
+       [
+        22.94,
+        27.15
+       ],
+       [
+        27.65,
+        29.74
+       ],
+       [
+        30.24,
+        40.93
+       ],
+       [
+        41.43,
+        56.72
+       ],
+       [
+        57.22,
+        70.32
+       ],
+       [
+        70.82,
+        73.83
+       ],
+       [
+        74.33,
+        86.94
+       ],
+       [
+        88.04,
+        91.09
+       ]
+      ],
+      "cues": [],
+      "duration": 91.69
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -13162,8 +17275,49 @@ window.FGW_LORE = {
       "Or you could lend them the money anyway, at a good rate of interest, and let the council sort out its own mess. They would owe your house a great deal, for a long time. That is a kind of power too.",
       "Or you could stay out of it. Keep trading, keep your books honest, keep your counter open to everyone, and let somebody else count the council's coins."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch151.mp3",
+     "timing": {
+      "paras": [
+       [
+        5.07,
+        17.42
+       ],
+       [
+        17.92,
+        21.14
+       ],
+       [
+        21.64,
+        33.55
+       ],
+       [
+        34.05,
+        37.55
+       ],
+       [
+        38.05,
+        39.62
+       ],
+       [
+        40.12,
+        56.36
+       ],
+       [
+        56.86,
+        67.08
+       ],
+       [
+        67.58,
+        78.05
+       ],
+       [
+        79.15,
+        87.47
+       ]
+      ],
+      "cues": [],
+      "duration": 88.07
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -13245,8 +17399,45 @@ window.FGW_LORE = {
       "When you are old, Pim comes to visit, also old, and you sit together in the back room with the ledgers and a pot of tea, comparing columns, perfectly happy.",
       "When you die, the council hangs your pencil on the wall of the hall, in a little glass box. Under it, someone has written: *Counted twice.*"
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch153.mp3",
+     "timing": {
+      "paras": [
+       [
+        5.47,
+        8.12
+       ],
+       [
+        8.62,
+        24.47
+       ],
+       [
+        24.97,
+        39.29
+       ],
+       [
+        39.79,
+        48.79
+       ],
+       [
+        49.29,
+        51.4
+       ],
+       [
+        51.9,
+        68.37
+       ],
+       [
+        68.87,
+        78.11
+       ],
+       [
+        79.21,
+        87.27
+       ]
+      ],
+      "cues": [],
+      "duration": 87.87
+     },
      "prompts": [],
      "kind": "end:life",
      "status": "draft",
@@ -13265,8 +17456,41 @@ window.FGW_LORE = {
       "When you die, every trading house in the valley closes its doors for a day.",
       "Your house still trades. It still keeps honest books. The first page of every new ledger has one line on it, in your handwriting, copied out each time: *Same price for everybody.*"
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch154.mp3",
+     "timing": {
+      "paras": [
+       [
+        5.24,
+        8.91
+       ],
+       [
+        9.41,
+        27.37
+       ],
+       [
+        27.87,
+        41.53
+       ],
+       [
+        42.03,
+        56.92
+       ],
+       [
+        57.42,
+        67.94
+       ],
+       [
+        68.44,
+        73.19
+       ],
+       [
+        74.29,
+        85.17
+       ]
+      ],
+      "cues": [],
+      "duration": 85.77
+     },
      "prompts": [],
      "kind": "end:life",
      "status": "draft",
@@ -13286,8 +17510,45 @@ window.FGW_LORE = {
       "Nobody ever finds out it was you.",
       "When you die, your neighbours say you were a quiet sort who kept to yourself. The bakery misses you. Somewhere, a great many secrets go quiet all at once, and the valley never even notices."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch155.mp3",
+     "timing": {
+      "paras": [
+       [
+        5.5,
+        7.99
+       ],
+       [
+        8.49,
+        21.33
+       ],
+       [
+        21.83,
+        24.33
+       ],
+       [
+        24.83,
+        41.26
+       ],
+       [
+        41.76,
+        58.7
+       ],
+       [
+        59.2,
+        72.23
+       ],
+       [
+        72.73,
+        75.57
+       ],
+       [
+        76.67,
+        87.29
+       ]
+      ],
+      "cues": [],
+      "duration": 87.89
+     },
      "prompts": [],
      "kind": "end:life",
      "status": "draft",
@@ -13335,8 +17596,45 @@ window.FGW_LORE = {
       "\"We heard you sell boots,\" says the soldier, in very careful words. \"We have gold. Our captain does not pay us. Our feet are bleeding.\"",
       "Tobin's soldiers would not like it. The Horde is the enemy. But the gold is real, and so are the feet."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch158.mp3",
+     "timing": {
+      "paras": [
+       [
+        5.24,
+        14.18
+       ],
+       [
+        14.68,
+        32.64
+       ],
+       [
+        33.14,
+        43.04
+       ],
+       [
+        43.54,
+        58.11
+       ],
+       [
+        58.61,
+        63.69
+       ],
+       [
+        64.19,
+        73.81
+       ],
+       [
+        74.31,
+        83.55
+       ],
+       [
+        84.65,
+        91.01
+       ]
+      ],
+      "cues": [],
+      "duration": 91.61
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -13378,8 +17676,41 @@ window.FGW_LORE = {
       "And there is one more thing. Down at the old wall this morning, Tomas says, a Horde company came wandering up the road. A small one, ragged and lost, with no captain and no idea where they were. They are camped by the wall now, and nobody knows what to do with them.",
       "The bell on the bridge rings once, out of habit, and then is quiet."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch159.mp3",
+     "timing": {
+      "paras": [
+       [
+        5.13,
+        10.21
+       ],
+       [
+        10.71,
+        25.17
+       ],
+       [
+        25.67,
+        38.24
+       ],
+       [
+        38.74,
+        51.43
+       ],
+       [
+        51.93,
+        65.29
+       ],
+       [
+        65.79,
+        79.87
+       ],
+       [
+        80.97,
+        85.28
+       ]
+      ],
+      "cues": [],
+      "duration": 85.88
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -13424,8 +17755,45 @@ window.FGW_LORE = {
       "You could keep doing this: the farm, the bread, the wall. It is a small thing, but it is a thing.",
       "Or you could load your cart and follow them through. They need bread on the other side too."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch160.mp3",
+     "timing": {
+      "paras": [
+       [
+        5.24,
+        13.13
+       ],
+       [
+        13.63,
+        31.57
+       ],
+       [
+        32.07,
+        41.48
+       ],
+       [
+        41.98,
+        49.04
+       ],
+       [
+        49.54,
+        51.89
+       ],
+       [
+        52.39,
+        71.85
+       ],
+       [
+        72.35,
+        78.15
+       ],
+       [
+        79.25,
+        84.35
+       ]
+      ],
+      "cues": [],
+      "duration": 84.95
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -13464,8 +17832,45 @@ window.FGW_LORE = {
       "One warm afternoon you fall asleep on the bench in the sun and do not wake. Afterwards, somebody puts a small brass plate on the back of it. It says your name and nothing else. Children still sit there.",
       "There were other lives you could have had, with more in them. You can go back to the last knot, and choose again."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch161.mp3",
+     "timing": {
+      "paras": [
+       [
+        5.22,
+        9.17
+       ],
+       [
+        9.67,
+        26.05
+       ],
+       [
+        26.55,
+        27.94
+       ],
+       [
+        28.44,
+        42.67
+       ],
+       [
+        43.17,
+        59.83
+       ],
+       [
+        60.33,
+        63.78
+       ],
+       [
+        64.28,
+        75.59
+       ],
+       [
+        76.69,
+        82.56
+       ]
+      ],
+      "cues": [],
+      "duration": 83.16
+     },
      "prompts": [],
      "kind": "end:small",
      "status": "draft",
@@ -13486,8 +17891,49 @@ window.FGW_LORE = {
       "After the war, they let you out. But everyone in the valley knows, and everyone in the valley remembers. You spend the rest of your life explaining.",
       "You can go back to the last knot, and choose again."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch162.mp3",
+     "timing": {
+      "paras": [
+       [
+        5.18,
+        6.78
+       ],
+       [
+        7.28,
+        20.31
+       ],
+       [
+        20.81,
+        22.37
+       ],
+       [
+        22.87,
+        36.39
+       ],
+       [
+        36.89,
+        47.56
+       ],
+       [
+        48.06,
+        54.42
+       ],
+       [
+        54.92,
+        68.29
+       ],
+       [
+        68.79,
+        76.86
+       ],
+       [
+        77.96,
+        81.41
+       ]
+      ],
+      "cues": [],
+      "duration": 82.01
+     },
      "prompts": [],
      "kind": "end:early",
      "status": "draft",
