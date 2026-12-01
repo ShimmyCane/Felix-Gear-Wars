@@ -28,9 +28,22 @@ def cost_text(cost):
     return ', '.join(f"{v} {k}" for k, v in cost.items()) if cost else 'free'
 
 
+def ratio(d):
+    """Output per input for one craft: the items made (times any multiplier) over the items taken in."""
+    takes = sum((d.get('uses') or {}).values())
+    if not takes or not d.get('makes'):
+        return None
+    return (1 * (d.get('multiplier') or 1)) / takes
+
+
 def check(build):
     made = {d.get('makes') for d in build.values() if d.get('makes')}
     problems = []
+    # balance: a building never makes more than it takes in, except where it has a multiplier (the barn)
+    for key, d in build.items():
+        r = ratio(d)
+        if r is not None and r > 1 and not d.get('multiplier'):
+            problems.append(f"{key} makes {r:.2f} for each item in: it creates items from nothing")
     for key, d in build.items():
         for item in (d.get('uses') or {}):
             if item not in made and item not in NATURE:
@@ -43,8 +56,8 @@ def check(build):
 
 
 def table(build, work):
-    rows = ['| Building | Size | Cost (base) | Worker | Takes in | Makes | Seconds an item | Notes |',
-            '|---|---|---|---|---|---|---|---|']
+    rows = ['| Building | Size | Cost (base) | Worker | Takes in | Makes | Out per in | Seconds an item | Notes |',
+            '|---|---|---|---|---|---|---|---|---|']
     for key, d in build.items():
         if d.get('home'):
             continue
@@ -62,7 +75,9 @@ def table(build, work):
             makes, takes, secs = '- (training 1.5x)', '-', '-'
         if d.get('store'):
             makes, takes, secs = '- (stockpile)', '-', '-'
-        rows.append(f"| {d['name']} | {size} | {cost_text(d['cost'])} | {worker} | {takes} | {makes} | {secs} | {note} |")
+        r = ratio(d)
+        rs = f"{r:.2f}" if r is not None else '-'
+        rows.append(f"| {d['name']} | {size} | {cost_text(d['cost'])} | {worker} | {takes} | {makes} | {rs} | {secs} | {note} |")
     homes = ['| Home | Size | Adults | Kids | Quality | Cost (base) |', '|---|---|---|---|---|---|']
     for key, d in build.items():
         if d.get('home'):

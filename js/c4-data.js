@@ -29,11 +29,11 @@
     manor:      { name: 'Manor',          size: 2, cost: { wood: 12, stone: 8 }, home: true, quality: 3, adults: 4, kids: 6, note: 'The top home: several apartments under one roof. Apothecaries live here.' },
     townhall:   { name: 'Town hall',      size: 2, cost: { wood: 6, stone: 6 }, townhall: true, note: 'The Works gathers here. The Great Heart gear turns in its face and keeps the year. Everyone is a little happier for it.' },
     farm:       { name: 'Farm',           size: 2, role: 'farmer', cost: { wood: 6, stone: 2 }, farm: true, makes: 'grain', buffer: 4, plots: 4, note: 'Four plots of wheat. A farmer plants them, one plant for every two plots, and brings the harvest in.' },
-    pasture:    { name: 'Pasture',        size: 2, role: 'cowherd', cost: { wood: 4, stone: 1 }, every: 8, makes: 'milk', note: 'Cows graze inside a fence and give milk. A cowherd tends them.' },
+    pasture:    { name: 'Pasture',        size: 2, role: 'cowherd', cost: { wood: 4, stone: 1 }, every: 8, uses: { feed: 1 }, makes: 'milk', note: 'Cows eat feed and give milk, one for one. A cowherd tends them.' },
     cheesemaker: { name: 'Cheese maker', size: 2, role: 'cheesemaker', cost: { wood: 3, stone: 2 }, every: 6, uses: { milk: 2 }, makes: 'cheese', note: 'Two milk make a cheese.' },
     hunting:    { name: 'Hunting lodge', size: 2, role: 'hunter', cost: { wood: 3, stone: 1 }, every: 9, makes: 'meat', note: 'A hunter brings in game from the woods.' },
     store:      { name: 'Store',          size: 2, cost: { wood: 3 }, store: true, note: 'A second stockpile. Carriers bring the stock here.' },
-    barn:       { name: 'Barn',           size: 2, role: 'farmer', cost: { wood: 4 }, every: 2.5, makes: 'grain', note: 'Makes grain.' },
+    barn:       { name: 'Barn',           size: 2, role: 'farmer', cost: { wood: 4 }, every: 4, uses: { grain: 1 }, makes: 'feed', multiplier: 1.5, note: 'One grain makes one and a half feed for the animals: the barn is the efficient way to feed them.' },
     mill:       { name: 'Mill',           size: 2, role: 'miller', cost: { wood: 2, stone: 3 }, every: 3, uses: { grain: 2 }, makes: 'flour', note: 'Two grain make one flour.' },
     bakery:     { name: 'Bakery',         size: 2, role: 'baker', cost: { wood: 3, stone: 2 }, every: 3, uses: { flour: 1 }, makes: 'bread', note: 'Flour makes bread.' },
     brewery:    { name: 'Brewery',        size: 2, role: 'brewer', cost: { wood: 3, stone: 2 }, every: 5, uses: { grain: 2 }, makes: 'beer', note: 'Two grain make a jug of beer.' },
@@ -46,7 +46,7 @@
     charcoal:   { name: 'Charcoal kiln', size: 2, role: 'charcoal burner', cost: { wood: 3, stone: 1 }, every: 12, uses: { wood: 4 }, makes: 'charcoal', note: 'Four logs slow-burned make one charcoal for the forge.' },
     mine:       { name: 'Mine',           size: 2, role: 'miner', cost: { wood: 3, stone: 3 }, every: 8, makes: 'ore', note: 'Ore from the hillside. A miner works the face.' },
     forge:      { name: 'Forge',          size: 2, role: 'ironsmith', cost: { wood: 2, stone: 4 }, every: 8, uses: { ore: 2, charcoal: 1 }, makes: 'iron', note: 'Two ore and a charcoal make one bar of iron.' },
-    sty:        { name: 'Pig sty',        size: 2, role: 'pig keeper', cost: { wood: 3, stone: 1 }, every: 12, uses: { grain: 2 }, makes: 'meat', note: 'Pigs fatten on grain. Slow, but a good store of meat.' },
+    sty:        { name: 'Pig sty',        size: 2, role: 'pig keeper', cost: { wood: 3, stone: 1 }, every: 12, uses: { feed: 2 }, makes: 'meat', note: 'Pigs fatten on feed: two feed make one meat. Slow, but a good store of meat.' },
     herbs:      { name: 'Herb garden',    size: 2, role: 'herbalist', cost: { wood: 2, stone: 1 }, every: 8, makes: 'herbs', note: 'Herbs for the apothecary.' },
     apiary:     { name: 'Apiary',         size: 2, role: 'beekeeper', cost: { wood: 2, stone: 1 }, every: 10, makes: 'honey', note: 'Hives of bees. Honey keeps well.' },
     school:     { name: 'School',         size: 2, role: 'teacher', cost: { wood: 5, stone: 4 }, school: true, note: 'Teachers train the workers. Everyone who works in a valley with a school gains expertise faster.' },
@@ -63,7 +63,7 @@
     train: 240, expertBonus: 0.5,  // seconds on a job to become an expert; an expert makes 150% of the output per input
     schoolBonus: 1.5,              // training speed where a school stands
     walk: 0.6, buffer: 3, carry: 4,              // seconds a cell; buffer a workplace keeps; items a carrier takes in one trip
-    farmAct: 2, sprout: 8, grow: 16, rest: 10,   // farm: one action (plant or harvest) and the plant's stages
+    farmAct: 2, sprout: 8, grow: 16, rest: 10, plotYield: 3,   // a ripe plot is a harvest of three grain   // farm: one action (plant or harvest) and the plant's stages
     birthEvery: 60, birthChance: 0.35,           // a couple may have a child this often
     immigrantEvery: 90, immigrantChance: 0.3,    // a family from the road may move into a home with room
     // Old age: the chance a person dies in a year, at each age (log-linear between points). Nobody dies before 50.

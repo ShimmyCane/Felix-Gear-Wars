@@ -13,7 +13,7 @@
   var D = root.C4DATA || (typeof require === 'function' ? require('./c4-data.js') : null);
   var N = 9, STOCK = { x: 1, y: 1 };
   var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy',
-    'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins'];
+    'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed'];
   var FOOD = ['bread', 'meat', 'cheese'];
   var W = D.WORK, ADULT = W.adultAge;
 
@@ -481,7 +481,7 @@
     });
     var tier = tierOf(eff);
     if (ripe && brings(tier, ripe)) {
-      if (b.buffer < b.cap) { ripe.ph = 'rest'; ripe.t = 0; yieldOut(S, b, b.crop, eff); b.act = 0; }
+      if (b.buffer < b.cap) { ripe.ph = 'rest'; ripe.t = 0; yieldOut(S, b, b.crop, eff * W.plotYield); b.act = 0; }
       else if (bare) { bare.ph = 'sprout'; bare.t = 0; b.act = 0; }
       else b.act = W.farmAct;
     }
@@ -499,7 +499,7 @@
     if (b.t < d.every) return;
     b.t = 0;
     if (d.uses) for (var u in d.uses) b.inbox[u] -= d.uses[u];
-    yieldOut(S, b, d.makes, effOf(S, b.worker));
+    yieldOut(S, b, d.makes, effOf(S, b.worker) * (d.multiplier || 1));   // a barn's multiplier: more feed from the same grain
   }
 
   // ---- trees and rocks (a worker on a job cuts or quarries them) ----

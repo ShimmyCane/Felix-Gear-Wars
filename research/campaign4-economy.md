@@ -6,31 +6,31 @@ Costs are the base costs. The settings slider multiplies them (3x by default).
 
 ## Buildings
 
-| Building | Size | Cost (base) | Worker | Takes in | Makes | Seconds an item | Notes |
-|---|---|---|---|---|---|---|---|
-| Town hall | 2 x 2 | 6 wood, 6 stone | - | - | - (everyone happier) | - | The Works gathers here. The Great Heart gear turns in its face and keeps the year. Everyone is a little happier for it. |
-| Farm | 2 x 2 | 6 wood, 2 stone | farmer | - | Grain | - | Four plots of wheat. A farmer plants them, one plant for every two plots, and brings the harvest in. |
-| Pasture | 2 x 2 | 4 wood, 1 stone | cowherd | - | Milk | 8 | Cows graze inside a fence and give milk. A cowherd tends them. |
-| Cheese maker | 2 x 2 | 3 wood, 2 stone | cheesemaker | 2 Milk | Cheese | 6 | Two milk make a cheese. |
-| Hunting lodge | 2 x 2 | 3 wood, 1 stone | hunter | - | Meat | 9 | A hunter brings in game from the woods. |
-| Store | 2 x 2 | 3 wood | - | - | - (stockpile) | - | A second stockpile. Carriers bring the stock here. |
-| Barn | 2 x 2 | 4 wood | farmer | - | Grain | 2.5 | Makes grain. |
-| Mill | 2 x 2 | 2 wood, 3 stone | miller | 2 Grain | Flour | 3 | Two grain make one flour. |
-| Bakery | 2 x 2 | 3 wood, 2 stone | baker | 1 Flour | Bread | 3 | Flour makes bread. |
-| Brewery | 2 x 2 | 3 wood, 2 stone | brewer | 2 Grain | Beer | 5 | Two grain make a jug of beer. |
-| Sawmill | 2 x 2 | 3 wood, 2 stone | sawyer | 2 Wood | Planks | 4 | Two logs make a plank. |
-| Smithy | 2 x 2 | 3 wood, 3 stone | ironsmith | 1 Iron, 1 Wood | Tools | 6 | Iron and wood make a tool. Workers need tools. |
-| Fishery | 2 x 2 | 3 wood, 1 stone | fisher | - | Meat | 6 | Fish and game for the table. |
-| Tailor | 2 x 2 | 4 wood, 2 stone | tailor | 1 Grain | Cloth | 8 | Cloth for the valley. Needs a cottage. |
-| Apothecary | 2 x 2 | 4 wood, 3 stone | apothecary | 1 Herbs | Remedy | 12 | Herbs make a remedy. Needs a manor. |
-| Charcoal kiln | 2 x 2 | 3 wood, 1 stone | charcoal burner | 4 Wood | Charcoal | 12 | Four logs slow-burned make one charcoal for the forge. |
-| Mine | 2 x 2 | 3 wood, 3 stone | miner | - | Ore | 8 | Ore from the hillside. A miner works the face. |
-| Forge | 2 x 2 | 2 wood, 4 stone | ironsmith | 2 Ore, 1 Charcoal | Iron | 8 | Two ore and a charcoal make one bar of iron. |
-| Pig sty | 2 x 2 | 3 wood, 1 stone | pig keeper | 2 Grain | Meat | 12 | Pigs fatten on grain. Slow, but a good store of meat. |
-| Herb garden | 2 x 2 | 2 wood, 1 stone | herbalist | - | Herbs | 8 | Herbs for the apothecary. |
-| Apiary | 2 x 2 | 2 wood, 1 stone | beekeeper | - | Honey | 10 | Hives of bees. Honey keeps well. |
-| School | 2 x 2 | 5 wood, 4 stone | teacher | - | - (training 1.5x) | - | Teachers train the workers. Everyone who works in a valley with a school gains expertise faster. |
-| Counting house | 2 x 2 | 4 wood, 4 stone | clerk | 1 Planks | Coins | 8 | Clerks keep the books. Planks sold make coins. |
+| Building | Size | Cost (base) | Worker | Takes in | Makes | Out per in | Seconds an item | Notes |
+|---|---|---|---|---|---|---|---|---|
+| Town hall | 2 x 2 | 6 wood, 6 stone | - | - | - (everyone happier) | - | - | The Works gathers here. The Great Heart gear turns in its face and keeps the year. Everyone is a little happier for it. |
+| Farm | 2 x 2 | 6 wood, 2 stone | farmer | - | Grain | - | - | Four plots of wheat. A farmer plants them, one plant for every two plots, and brings the harvest in. |
+| Pasture | 2 x 2 | 4 wood, 1 stone | cowherd | 1 feed | Milk | 1.00 | 8 | Cows eat feed and give milk, one for one. A cowherd tends them. |
+| Cheese maker | 2 x 2 | 3 wood, 2 stone | cheesemaker | 2 Milk | Cheese | 0.50 | 6 | Two milk make a cheese. |
+| Hunting lodge | 2 x 2 | 3 wood, 1 stone | hunter | - | Meat | - | 9 | A hunter brings in game from the woods. |
+| Store | 2 x 2 | 3 wood | - | - | - (stockpile) | - | - | A second stockpile. Carriers bring the stock here. |
+| Barn | 2 x 2 | 4 wood | farmer | 1 Grain | feed | 1.50 | 4 | One grain makes one and a half feed for the animals: the barn is the efficient way to feed them. |
+| Mill | 2 x 2 | 2 wood, 3 stone | miller | 2 Grain | Flour | 0.50 | 3 | Two grain make one flour. |
+| Bakery | 2 x 2 | 3 wood, 2 stone | baker | 1 Flour | Bread | 1.00 | 3 | Flour makes bread. |
+| Brewery | 2 x 2 | 3 wood, 2 stone | brewer | 2 Grain | Beer | 0.50 | 5 | Two grain make a jug of beer. |
+| Sawmill | 2 x 2 | 3 wood, 2 stone | sawyer | 2 Wood | Planks | 0.50 | 4 | Two logs make a plank. |
+| Smithy | 2 x 2 | 3 wood, 3 stone | ironsmith | 1 Iron, 1 Wood | Tools | 0.50 | 6 | Iron and wood make a tool. Workers need tools. |
+| Fishery | 2 x 2 | 3 wood, 1 stone | fisher | - | Meat | - | 6 | Fish and game for the table. |
+| Tailor | 2 x 2 | 4 wood, 2 stone | tailor | 1 Grain | Cloth | 1.00 | 8 | Cloth for the valley. Needs a cottage. |
+| Apothecary | 2 x 2 | 4 wood, 3 stone | apothecary | 1 Herbs | Remedy | 1.00 | 12 | Herbs make a remedy. Needs a manor. |
+| Charcoal kiln | 2 x 2 | 3 wood, 1 stone | charcoal burner | 4 Wood | Charcoal | 0.25 | 12 | Four logs slow-burned make one charcoal for the forge. |
+| Mine | 2 x 2 | 3 wood, 3 stone | miner | - | Ore | - | 8 | Ore from the hillside. A miner works the face. |
+| Forge | 2 x 2 | 2 wood, 4 stone | ironsmith | 2 Ore, 1 Charcoal | Iron | 0.33 | 8 | Two ore and a charcoal make one bar of iron. |
+| Pig sty | 2 x 2 | 3 wood, 1 stone | pig keeper | 2 feed | Meat | 0.50 | 12 | Pigs fatten on feed: two feed make one meat. Slow, but a good store of meat. |
+| Herb garden | 2 x 2 | 2 wood, 1 stone | herbalist | - | Herbs | - | 8 | Herbs for the apothecary. |
+| Apiary | 2 x 2 | 2 wood, 1 stone | beekeeper | - | Honey | - | 10 | Hives of bees. Honey keeps well. |
+| School | 2 x 2 | 5 wood, 4 stone | teacher | - | - (training 1.5x) | - | - | Teachers train the workers. Everyone who works in a valley with a school gains expertise faster. |
+| Counting house | 2 x 2 | 4 wood, 4 stone | clerk | 1 Planks | Coins | 1.00 | 8 | Clerks keep the books. Planks sold make coins. |
 
 ## Homes
 
@@ -47,7 +47,7 @@ Costs are the base costs. The settings slider multiplies them (3x by default).
 |---|---|---|
 | Wood | nature | Sawmill, Smithy, Charcoal kiln |
 | Stone | nature | building costs |
-| Grain | Farm, Barn | Mill, Brewery, Tailor, Pig sty |
+| Grain | Farm | Barn, Mill, Brewery, Tailor |
 | Flour | Mill | Bakery |
 | Bread | Bakery | eaten (meals) or stored |
 | Planks | Sawmill | Counting house |

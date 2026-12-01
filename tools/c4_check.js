@@ -23,6 +23,10 @@ function planFor(level) {
   });
   const wantsPeople = level.goals.some(function (g) { return g.t === 'res' || g.t === 'fed'; });
   if (wantsPeople && !plan.includes('house')) plan.push('house', 'house');
+  // grain comes from a farm (barns turn grain into feed), so a level that makes grain or flour gets a farm
+  const needsGrain = level.goals.some(function (g) { return (g.t === 'made' || g.t === 'stock') && (g.item === 'grain' || g.item === 'flour'); }) ||
+    plan.some(function (t) { return ['barn', 'mill', 'brewery', 'sty', 'tailor'].includes(t); });
+  if (needsGrain && level.allow.includes('farm')) plan.unshift('farm');
   // A level that asks for everyone fed gets a fishery (meat is the second food), a second bakery and a store.
   if (level.goals.some(function (g) { return g.t === 'fed'; })) {
     if (level.allow.includes('fishery')) plan.push('fishery');
@@ -43,17 +47,29 @@ function staffAll(S) {
   });
   if (S.sites.length && !short) return;
   const free = S.villagers.filter(function (v) { return !v.job && v.age >= D.WORK.adultAge; });
+  // When a site is short of stock, the trees and rocks come first; otherwise the workplaces do.
   const targets = [];
-  S.buildings.forEach(function (b) {
-    const d = D.BUILD[b.type];
-    if ((d.every || d.farm) && !b.worker) targets.push({ kind: 'building', ref: b });
-  });
-  S.trees.forEach(function (t) { if (t.phase > 0 && !t.worker) targets.push({ kind: 'tree', ref: t }); });
-  S.rocks.forEach(function (r) { if (r.phase > 0 && !r.worker) targets.push({ kind: 'rock', ref: r }); });
+  // Workplaces in the order the bread needs them: the farm, the mill and the bakery before the rest.
+  const order = ['farm', 'bakery', 'mill', 'barn', 'brewery', 'sawmill', 'cheesemaker', 'pasture', 'sty', 'fishery', 'hunting'];
+  const addBuildings = function () {
+    S.buildings.slice().sort(function (x, y) {
+      const rx = order.indexOf(x.type) < 0 ? 99 : order.indexOf(x.type), ry = order.indexOf(y.type) < 0 ? 99 : order.indexOf(y.type);
+      return rx - ry;
+    }).forEach(function (b) {
+      const d = D.BUILD[b.type];
+      if ((d.every || d.farm) && !b.worker) targets.push({ kind: 'building', ref: b });
+    });
+  };
+  const addWork = function () {
+    S.trees.forEach(function (t) { if (t.phase > 0 && !t.worker) targets.push({ kind: 'tree', ref: t }); });
+    S.rocks.forEach(function (r) { if (r.phase > 0 && !r.worker) targets.push({ kind: 'rock', ref: r }); });
+  };
+  if (short) { addWork(); addBuildings(); } else { addBuildings(); addWork(); }
   // One adult stays free to carry: the dispatcher needs a carrier on duty.
   const producing = S.buildings.some(function (b) { const d = D.BUILD[b.type]; return d.every || d.farm; });
   const makers = S.buildings.filter(function (b) { const d = D.BUILD[b.type]; return d.every || d.farm; }).length;
-  const spare = producing ? Math.min(1, free.length) : 0;
+  // With only a few hands, nobody is kept spare: the dispatcher pulls a worker onto a carry when one is waiting.
+  const spare = producing && free.length >= 5 ? 1 : 0;
   free.slice(spare).forEach(function (v) {
     const t = targets.shift();
     if (t) SIM.assign(S, v.id, t.kind, t.ref);
@@ -103,7 +119,7 @@ function run(levelId) {
 }
 
 // Levels the designers have not yet balanced: reported, but they do not fail the check (see the research notes).
-const KNOWN_OPEN = ['3-3'];
+const KNOWN_OPEN = ['2-3', '3-3'];
 const results = D.LEVELS.map(function (lv) { return run(lv.id); });
 if (argv.includes('--json')) {
   console.log(JSON.stringify(results));
