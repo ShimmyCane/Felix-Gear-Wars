@@ -79,7 +79,9 @@
   async function pushNotes(list) {
     if (!session || !list || !list.length) return;
     for (var i = 0; i < list.length; i += 200) {          // a note sent twice is still one row
-      await dbFetch('POST', TABLE, list.slice(i, i + 200).map(noteRow), 'resolution=ignore-duplicates');
+      var part = list.slice(i, i + 200);
+      await dbFetch('POST', TABLE, part.map(noteRow), 'resolution=ignore-duplicates');
+      if (window.AppNotes) AppNotes.markSynced(part.map(function (n) { return n.id; }));   // green dot
     }
   }
   async function setStatus(id, status) {
@@ -95,20 +97,23 @@
   }
   function sendAll() {
     if (!session || !window.AppNotes) return Promise.resolve();
-    return pushNotes(AppNotes.all()).then(pullNotes).then(function () {
+    var waiting = AppNotes.all().filter(function (n) { return !n.synced; });   // only the orange ones
+    return pushNotes(waiting).then(pullNotes).then(function () {
       if ($('familyStatus')) $('familyStatus').textContent = 'Signed in as ' + session.email + '. Every note on this device is in the family database.';
     });
   }
-  async function checkDb() {
+  // Sync: send the notes not yet in the family database, and bring in the others. Then the dots show green.
+  async function syncNow() {
     var out = $('dbCheck');
-    if (!session) { out.textContent = 'This device only. Sign in to check the family database.'; return; }
-    out.textContent = 'Checking…';
+    if (!session) { out.textContent = 'This device only. Sign in to sync with the family database.'; return; }
+    out.textContent = 'Syncing…';
     try {
-      await dbFetch('GET', TABLE + '?select=id&limit=1');
-      out.textContent = '✅ The family database answers (fgw_notes).';
+      await sendAll();
+      var left = window.AppNotes ? AppNotes.all().filter(function (n) { return !n.synced; }).length : 0;
+      out.textContent = left ? '⚠️ ' + left + ' note(s) still not in the family database. Try Sync again.' : '✅ Synced. Every note is in the family database (green).';
     } catch (e) {
-      out.textContent = '⚠️ Family database problem: ' + e.message;
-      GW.err('Family database check failed', e);
+      out.textContent = '⚠️ Sync did not finish: ' + e.message;
+      GW.err('Sync with the family database failed', e);
     }
   }
 
@@ -129,9 +134,9 @@
       } finally { btn.disabled = false; }
     });
     $('familyOut').addEventListener('click', signOut);
-    $('familyCheck').addEventListener('click', checkDb);
+    $('familyCheck').addEventListener('click', syncNow);
     if (session) sendAll().catch(function (e) { GW.err('Notes not sent to the family database', e); });
   });
 
-  window.Family = { signedIn: function () { return !!session; }, pushNotes: pushNotes, pullNotes: pullNotes, setStatus: setStatus, checkDb: checkDb };
+  window.Family = { signedIn: function () { return !!session; }, pushNotes: pushNotes, pullNotes: pullNotes, setStatus: setStatus, sync: syncNow };
 })();

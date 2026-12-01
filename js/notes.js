@@ -22,6 +22,13 @@
       .forEach(function (n) {
         var li = document.createElement('li');
         li.className = n.status === 'done' ? 'done' : '';
+        li.style.position = 'relative'; li.style.paddingRight = '28px';
+        var dot = document.createElement('span');
+        dot.className = 'syncDot';
+        dot.title = n.synced ? 'In the family database' : 'Not yet in the family database';
+        dot.setAttribute('aria-label', dot.title);
+        dot.style.cssText = 'position:absolute;top:8px;right:8px;width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.35);background:' + (n.synced ? '#2e9e4f' : '#e8871e');
+        li.appendChild(dot);
         var btn = document.createElement('button');
         btn.type = 'button'; btn.className = 'doneBtn';
         btn.textContent = n.status === 'done' ? 'Reopen' : 'Done';
@@ -33,6 +40,13 @@
         list.appendChild(li);
       });
   }
+  // green when the note is in the family database, orange when it is not yet
+  function markSynced(ids) {
+    load();
+    var changed = false;
+    notes.forEach(function (n) { if (ids.indexOf(n.id) >= 0 && !n.synced) { n.synced = true; changed = true; } });
+    if (changed) { save(); render(); }
+  }
   function setStatus(id, status) {
     load();
     notes.forEach(function (n) { if (n.id === id) n.status = status; });
@@ -43,7 +57,7 @@
     var box = $('noteText'), text = box.value.trim();
     if (!text) return;
     var note = { id: 'n-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
-      at: new Date().toISOString(), status: 'open', text: text, where: where, version: (window.GW && GW.version) || '' };
+      at: new Date().toISOString(), status: 'open', synced: false, text: text, where: where, version: (window.GW && GW.version) || '' };
     load();
     notes.push(note);
     box.value = ''; save(); render();
@@ -59,9 +73,10 @@
       var n = byId[r.id];
       if (n) {
         if (r.status && n.status !== r.status) { n.status = r.status; changed = true; }
+        if (!n.synced) { n.synced = true; changed = true; }          // it is in the table, so it is synced
         if (r.status === 'done' && r.text && n.text !== r.text && /^Done- /.test(r.text)) { n.text = r.text; changed = true; }
       } else {
-        notes.push({ id: r.id, at: new Date(r.noted_at).toISOString(), status: r.status || 'open', text: r.text,
+        notes.push({ id: r.id, at: new Date(r.noted_at).toISOString(), status: r.status || 'open', synced: true, text: r.text,
           where: { page: r.page || '', item: r.item || '', label: r.label || '' }, version: r.version || '' });
         changed = true;
       }
@@ -81,5 +96,5 @@
     });
     render();
   });
-  window.AppNotes = { setContext: setContext, add: addNote, merge: merge, all: function () { load(); return notes.slice(); } };
+  window.AppNotes = { setContext: setContext, add: addNote, merge: merge, markSynced: markSynced, all: function () { load(); return notes.slice(); } };
 })();

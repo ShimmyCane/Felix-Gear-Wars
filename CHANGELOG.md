@@ -2,6 +2,11 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.19.5
+
+- **Sync button:** the family sign-in has a **Sync** button (it replaces Check database). Sync sends the notes not yet in the family database and brings in the others.
+- **Sync dots:** each note in the notes list has a dot in its upper right corner: **green** when it is in the family database, **orange** when it is not yet.
+
 ## 0.19.4
 
 - **Books: draft-mode notes reach the family database** when you are signed in (they were kept on the device only).
