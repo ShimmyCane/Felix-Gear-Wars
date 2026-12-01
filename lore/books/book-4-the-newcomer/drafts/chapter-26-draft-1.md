@@ -1,0 +1,24 @@
+# Page 26: Bea's Batch
+
+The trainees come through the little rings in batches, blinking, green as grass, from places nobody has heard of. A farm boy with a pitchfork. Twin sisters who argue about everything. A very tall young man who is afraid of horses. And a girl called Bea, about fifteen, with a shield she can barely lift, who freezes every time somebody shouts.
+
+They are yours. You are to train them.
+
+You do not have a book for it. You have only what you have learned in your own long life, at the wall or on the road or in your own trade, and that will have to do. You teach them to stand. You teach them to hold. You teach them to look at the one in front of them, just the one, and not at the whole Horde.
+
+Some of it you can show them. Some of it, if you carry an old scar, you show them that, and tell them how you got it, and they go very quiet.
+
+The weeks go by. The batch gets better. Not good. Better.
+
+Then a rider comes from Tobin. The Ash Road, between two of the lanes, has been left open. A small Horde company is coming down it. It is not a big fight. But there is nobody else to send.
+
+The trainees look at you. Bea looks at you. Her shield is shaking.
+
+"We could do it," says Bea, in a small voice. "If you thought we could."
+
+You could send them, on their own, to hold the Ash Road. It would be the first time. Some of them might not come back, and the ones who do will never be green again. Or you could keep them here, safe at the Keep, drilling, until they are truly ready, and find somebody else for the Ash Road.
+
+## Choices
+
+- [31] Send them to hold the road alone {speech+1, good+1}
+- [31] Keep them close and safe {law+1, speech+1}

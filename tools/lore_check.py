@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
-BOOKS = {1: 'book-1-the-waking-heart', 2: 'book-2-the-gear-works', 3: 'book-3-the-lanes'}
+BOOKS = {1: 'book-1-the-waking-heart', 2: 'book-2-the-gear-works', 3: 'book-3-the-lanes', 4: 'book-4-the-newcomer'}
 # Names that were changed. Old drafts, archives and reviews keep them on purpose and are not checked.
 RETIRED = {
     'Wren': 'the book 3 archer is Ada now (Wend and Wren sounded alike)',

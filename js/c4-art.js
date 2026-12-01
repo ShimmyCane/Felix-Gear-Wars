@@ -3,7 +3,7 @@
 (function (root) {
   'use strict';
   // ---- Grid and projection. Units: one cell is 64 wide and 32 tall on screen. ----
-  const N = 12;                 // cells per side
+  const N = 16;                 // cells per side
   const TW = 64, TH = 32;       // a cell on screen (2:1)
   const S = 10;                 // voxels across one cell
   const HW = TW / (2 * S);      // half the width of one voxel on screen (3.2)
@@ -36,8 +36,8 @@
   }
   function iso(vx, vy) { return [(vx - vy) * TW / 2, (vx + vy) * TH / 2]; }
 
-  function rotVox(v, f) {               // a voxel in a model's own footprint, turned to facing f
-    const m = S - 1;
+  function rotVox(v, f, span) {         // a voxel in a model's own footprint (span voxels across), turned to facing f
+    const m = span - 1;
     switch (f & 3) {
       case 0: return v;
       case 1: return { x: v.y, y: m - v.x, z: v.z, c: v.c };
@@ -86,36 +86,110 @@
 
   // A builder or miner. leg: 's' stands, 0 or 1 is a stride. tool: 'none', 'hammer' or 'pick'.
   // arm: 1 raises the tool. carry: a stone on the back.
-  function personVox(leg, carry, tool, arm) {
+  // Wardrobe per role: the colours of the shirt, hat and trousers, and an apron or a sack when the job has one.
+  const ROLE = {
+    none:        { shirt: 0x8a7a66, hat: 0x4a3a2a, pants: 0x35405a },
+    builder:     { shirt: 0xe0782a, hat: 0xf2d13a, pants: 0x35405a },       // hi-vis and a yellow hard hat
+    farmer:      { shirt: 0x6d9a3a, hat: 0xd9b45a, pants: 0x5a4a30, apron: 0x8a6a3a },   // green smock, straw hat
+    baker:       { shirt: 0xf5f0e6, hat: 0xf5f0e6, pants: 0x3f3f47, apron: 0xd8d2c0 },   // white coat and cap
+    miller:      { shirt: 0xe9e2cf, hat: 0x9d8c72, pants: 0x6b5a48, apron: 0xc8bca0 },   // flour-white
+    woodcutter:  { shirt: 0xb83c2e, hat: 0x3d2f22, pants: 0x3d3a40 },                    // red check shirt
+    quarrier:    { shirt: 0x7d7f84, hat: 0x5d5f63, pants: 0x3f3f47 },
+    sawyer:      { shirt: 0x6a4a2e, hat: 0x3a2a1c, pants: 0x3a3a3a, apron: 0x4a3420 },
+    fisher:      { shirt: 0x3e7fa6, hat: 0x2b5a78, pants: 0x35405a },
+    hunter:      { shirt: 0x7a5a32, hat: 0x3d5a2a, pants: 0x4d3d2a },
+    cowherd:     { shirt: 0xc9a77a, hat: 0x6b4a2a, pants: 0x5c4a3a },
+    cheesemaker: { shirt: 0xfbf3dc, hat: 0xfbf3dc, pants: 0x4a4a52, apron: 0xf0e6b8 },
+    courier:     { shirt: 0x8c7a5a, hat: 0x6b5a3a, pants: 0x4a4540, sack: true },
+    mason:       { shirt: 0x9a9a92, hat: 0xb8a070, pants: 0x4a4a52, apron: 0x7a7a72 },   // grey stone dust and a leather apron
+    wheelwright: { shirt: 0x7a5a32, hat: 0x3a2a1c, pants: 0x3a3028, apron: 0x5a4028 },
+    trader:      { shirt: 0xb0503a, hat: 0x3a2a1c, pants: 0x3a3028, apron: 0xe0c070 },
+    tailor:      { shirt: 0x7a4a9a, hat: 0x4a2e6a, pants: 0x3a3050, apron: 0x9a7ab8 },
+    apothecary:  { shirt: 0x3f7a5a, hat: 0x2a5a3e, pants: 0x2a4a3e, apron: 0xe8e0c8 },
+    'charcoal burner': { shirt: 0x4a4035, hat: 0x2a2620, pants: 0x3a3530 },
+    miner:       { shirt: 0x6b6e74, hat: 0xe8c040, pants: 0x3f3f47 },                 // helmet with a lamp
+    ironsmith:   { shirt: 0x5a2e22, hat: 0x2a1a14, pants: 0x2f2a28, apron: 0x3a2a22 },
+    'pig keeper': { shirt: 0x9a7a52, hat: 0x6b5a3a, pants: 0x5a4a32, apron: 0x7a6040 },
+    herbalist:   { shirt: 0x5f8f5f, hat: 0x8a6a3a, pants: 0x4a5a3a, apron: 0x6e8e4e },
+    beekeeper:   { shirt: 0xf2f2e8, hat: 0xf2f2e8, pants: 0x4a4a4a },                  // a white veil
+    teacher:     { shirt: 0x3a5a8a, hat: 0x2a3a5a, pants: 0x2a2f3f },
+    clerk:       { shirt: 0x4a4a52, hat: 0x2a2a30, pants: 0x3a3a42 },
+    brewer:      { shirt: 0x8a5a2a, hat: 0x5a3a1a, pants: 0x3a2a1a, apron: 0xc8a040 },
+    healer:      { shirt: 0xf2f2ea, hat: 0xf2f2ea, pants: 0x4a5a5a, apron: 0xd8e0d8 },
+    guard:       { shirt: 0x6a6a74, hat: 0x4a4a52, pants: 0x3a3a42, apron: 0x5a4a32 },
+    pressman:    { shirt: 0xb08a4a, hat: 0x6b5a3a, pants: 0x4a3a2a, apron: 0x8a6a3a },
+    brassmaker:  { shirt: 0xb0883a, hat: 0x4a3a2a, pants: 0x3a3028, apron: 0x6a5030 },
+    'rune scholar': { shirt: 0x3a3a6a, hat: 0x2a2a4a, pants: 0x2a2a3a, apron: 0x5a5a8a },
+    'poultry keeper': { shirt: 0x9a8a5a, hat: 0x8a6a3a, pants: 0x4a3a2a, apron: 0x6a5a3a }
+  };
+  C.star = 0xf4c542;                                   // the specialist's star (one voxel above the head)
+
+  // The tool in hand for each job, and its head: [x0, y0, dz0, x1, y1, dz1, colour] relative to the hand.
+  const TOOL = {
+    hammer:  { handle: 1, head: [-1, -1, 0, 1, 2, 1, 'steel'] },
+    pick:    { handle: 1, head: [-2, -1, 0, 2, 2, 1, 'steel'] },
+    axe:     { handle: 1, head: [-1, -2, 0, 2, 0, 2, 'steel'] },
+    hoe:     { handle: 1, head: [-1, -2, -1, 2, 1, 0, 'steel'] },
+    sickle:  { handle: 0, head: [-1, 0, 0, 1, 2, 1, 'steel'] },
+    peel:    { handle: 1, head: [-1, -2, -1, 2, 2, 0, 'wood'] },
+    saw:     { handle: 1, head: [-2, 0, 0, 2, 1, 1, 'steel'] },
+    rod:     { handle: 0, head: [0, 0, 0, 1, 1, 4, 'wood'] },
+    bow:     { handle: 0, head: [1, -2, 0, 2, 2, 2, 'wood'] },
+    stick:   { handle: 1, head: [0, 0, -2, 1, 1, 1, 'wood'] },
+    pail:    { handle: 0, head: [-1, 0, -2, 1, 1, -1, 'steel'] },
+    shears:  { handle: 0, head: [-1, 0, 0, 2, 1, 1, 'steel'] },
+    bottle:  { handle: 0, head: [0, 0, 0, 1, 1, 2, 'glass'] }
+  };
+  // Which role works which building, and the tool that role carries.
+  const ROLE_OF = { farm: 'farmer', barn: 'farmer', mill: 'miller', bakery: 'baker', sawmill: 'sawyer', fishery: 'fisher',
+    hunting: 'hunter', pasture: 'cowherd', cheesemaker: 'cheesemaker', tailor: 'tailor', apothecary: 'apothecary', store: 'courier',
+    hospital: 'healer', keep: 'guard', oilpress: 'pressman', brassworks: 'brassmaker', runetower: 'rune scholar', trading: 'trader', coop: 'poultry keeper',
+    brewery: 'brewer', smithy: 'ironsmith', forge: 'ironsmith', charcoal: 'charcoal burner', mine: 'miner', sty: 'pig keeper',
+    herbs: 'herbalist', apiary: 'beekeeper', counting: 'clerk', school: 'teacher', cart: 'wheelwright', market: 'trader' };
+  const TOOL_OF = { farmer: 'hoe', miller: 'none', baker: 'peel', sawyer: 'saw', fisher: 'rod', hunter: 'bow', cowherd: 'stick',
+    cheesemaker: 'pail', tailor: 'shears', apothecary: 'bottle', carrier: 'none', builder: 'hammer', woodcutter: 'axe', quarrier: 'pick', none: 'none',
+    courier: 'none', mason: 'hammer', wheelwright: 'saw', trader: 'none', healer: 'none', guard: 'stick', pressman: 'stick', brassmaker: 'hammer', 'rune scholar': 'none', 'poultry keeper': 'stick', brewer: 'stick', ironsmith: 'hammer', 'charcoal burner': 'stick', miner: 'pick', 'pig keeper': 'stick', herbalist: 'sickle', beekeeper: 'none', teacher: 'none', clerk: 'none' };
+
+  // A builder or worker. leg: 's' stands, 0 or 1 is a stride. tool: a TOOL name or 'none'. arm: 1 raises the tool.
+  // carry: a load on the back. role: the wardrobe. star: a specialist's star above the head.
+  function personVox(leg, carry, tool, arm, role, star) {
     const v = new Vox();
+    const w = ROLE[role] || ROLE.none;
+    const shirt = w.shirt, hat = w.hat, pants = w.pants;
     const stride = leg === '1' ? 1 : 0;
     if (leg === 's') {
-      v.box(4, 4, 0, 5, 5, 4, C.pants);
-      v.box(5, 4, 0, 6, 5, 4, C.pants);
+      v.box(4, 4, 0, 5, 5, 4, pants);
+      v.box(5, 4, 0, 6, 5, 4, pants);
     } else {
-      v.box(4, 4 + stride, 0, 5, 5 + stride, 4, C.pants);
-      v.box(5, 4 + (1 - stride), 0, 6, 5 + (1 - stride), 4, C.pants);
+      v.box(4, 4 + stride, 0, 5, 5 + stride, 4, pants);
+      v.box(5, 4 + (1 - stride), 0, 6, 5 + (1 - stride), 4, pants);
     }
-    v.box(4, 4, 4, 6, 6, 8, C.shirt);                   // body
-    v.box(3, 4, 4, 4, 6, 7, C.shirt);                   // left arm, down
+    v.box(4, 4, 4, 6, 6, 8, shirt);                     // body
+    if (w.apron) v.box(4, 3, 3, 6, 4, 7, w.apron);      // apron on the front
+    v.box(3, 4, 4, 4, 6, 7, shirt);                     // left arm, down
     v.box(4, 4, 8, 6, 6, 10, C.skin);                   // head
-    v.box(4, 4, 10, 6, 6, 11, C.hat);
-    if (carry) v.box(4, 2, 5, 6, 4, 8, C.carry);        // a stone on the back
-    if (tool === 'none') {
-      v.box(6, 4, 4, 7, 6, 7, C.shirt);                 // right arm, down
+    v.box(4, 4, 10, 6, 6, 11, hat);
+    if (star) v.set(5, 5, 11, C.star);                  // a specialist's star: one voxel above the head
+    if (carry) {
+      if (w.sack) v.box(4, 2, 4, 6, 4, 8, 0x9c7a46);   // a sack on the back
+      else v.box(4, 2, 5, 6, 4, 8, C.carry);           // a stone on the back
+    }
+    if (!TOOL[tool]) {
+      v.box(6, 4, 4, 7, 6, 7, shirt);                   // right arm, down
     } else {
       const up = arm === 1;
       const zTop = up ? 10 : 7;
-      v.box(6, 4, up ? 7 : 4, 7, 6, zTop, C.shirt);     // right arm, raised or down
-      if (tool === 'hammer') {
-        v.box(7, 4, zTop - 1, 8, 5, zTop, C.handle);    // handle
-        v.box(7, 3, zTop, 8, 6, zTop + 1, C.steel);     // head
-      } else {
-        v.box(7, 4, zTop - 1, 8, 5, zTop, C.handle);    // pick handle
-        v.box(6, 3, zTop, 9, 6, zTop + 1, C.steel);     // pick head
-      }
+      v.box(6, 4, up ? 7 : 4, 7, 6, zTop, shirt);       // right arm, raised or down
+      const t = TOOL[tool];
+      if (t.handle) v.box(7, 4, zTop - 1, 8, 5, zTop, C.handle);
+      const h = t.head, col = h[6] === 'steel' ? C.steel : h[6] === 'wood' ? C.handle : h[6] === 'glass' ? C.glass : C.handle;
+      v.box(7 + h[0], 4 + h[1], zTop - 1 + h[2], 8 + h[3], 4 + h[4], zTop - 1 + h[5], col);
     }
     return v;
+  }
+  // The key that names a person's look: pose, load, tool, arm, role and star. Used by the page and the showcase.
+  function personKey(o) {
+    return ['person', o.leg || 's', o.carry ? 1 : 0, o.tool || 'none', o.arm || 0, o.role || 'none', o.star ? 1 : 0].join('-');
   }
 
   function buildVox(key) {
@@ -161,60 +235,167 @@
       v.box(8, 4, 0, 9, 6, 3, C.trunk);
     } else if (key === 'plank') {
       v.box(2, 3, 0, 8, 7, 1, C.planks);
+    } else if (key === 'cottage') {
+      v.box(1, 1, 0, 9, 9, 5, C.cream);
+      for (let k = 0; k < 4; k++) v.box(1 + k, 1 + k, 5 + k, 9 - k, 9 - k, 6 + k, C.roof);
+      v.box(4, 8, 0, 6, 9, 3, C.dark);
+      v.box(7, 1, 2, 8, 2, 4, C.glass);                   // two windows
+      v.box(1, 4, 2, 2, 6, 4, C.glass);
+    } else if (key === 'longhouse') {
+      v.box(0, 1, 0, 10, 9, 4, C.barnWood);
+      for (let k = 0; k < 3; k++) v.box(k, 1 + k, 4 + k, 10 - k, 9 - k, 5 + k, C.roof);
+      v.box(3, 8, 0, 5, 9, 3, C.dark);
+      v.box(6, 8, 0, 8, 9, 3, C.dark);                    // two doors, two families
+    } else if (key === 'courtyard') {
+      v.box(0, 0, 0, 10, 10, 4, C.stone);                 // a ring of rooms
+      v.box(3, 3, 0, 7, 7, 4, C.grass || C.leaf);         // the yard
+      for (let k = 0; k < 3; k++) v.box(k, 0 + k, 4 + k, 10 - k, 10 - k, 5 + k, C.roof);
+    } else if (key === 'manor') {
+      v.box(0, 0, 0, 10, 10, 6, C.stone);
+      v.box(2, 2, 6, 8, 8, 8, C.cream);
+      for (let k = 0; k < 3; k++) v.box(2 + k, 2 + k, 8 + k, 8 - k, 8 - k, 9 + k, C.roof);
+      v.box(4, 9, 0, 6, 10, 3, C.dark);                   // great door
+    } else if (key === 'fishery') {
+      v.box(1, 1, 0, 9, 9, 3, C.wood);                    // the drying shed
+      v.box(1, 1, 3, 9, 9, 4, C.darkRoof);
+      v.box(6, 6, 0, 10, 10, 1, C.glass);                 // the pond
+      v.box(7, 2, 3, 8, 3, 8, C.wood);                    // net poles
+    } else if (key === 'tailor') {
+      v.box(1, 1, 0, 9, 9, 4, C.cream);
+      for (let k = 0; k < 3; k++) v.box(1 + k, 1 + k, 4 + k, 9 - k, 9 - k, 5 + k, C.roof);
+      v.box(7, 6, 0, 9, 8, 3, C.cloth || C.glass);       // cloth in the window
+    } else if (key === 'apothecary') {
+      v.box(1, 1, 0, 9, 9, 4, C.stone);
+      for (let k = 0; k < 2; k++) v.box(1 + k, 1 + k, 4 + k, 9 - k, 9 - k, 5 + k, C.darkRoof);
+      v.box(6, 7, 1, 8, 8, 3, C.leaf);                   // herbs by the door
+      v.box(3, 1, 0, 5, 2, 3, C.dark);
+    } else if (key === 'farm') {
+      v.box(0, 0, 0, 10, 10, 1, C.hay);                     // the field
+      for (let k = 0; k < 4; k++) v.box(1 + 2 * k, 1, 1, 2 + 2 * k, 3, 3, C.hay);   // grain
+      v.box(6, 5, 1, 9, 9, 5, C.barnWood);                // shed
+      v.box(6, 5, 5, 9, 9, 6, C.darkRoof);
+    } else if (key === 'store') {
+      v.box(1, 1, 0, 9, 9, 3, C.planks);                  // the stockpile floor
+      v.box(2, 2, 3, 5, 5, 6, C.crate);
+      v.box(5, 4, 3, 8, 7, 5, C.crate);
     } else if (key.indexOf('person') === 0) {
       // person-<leg>-<carry>-<tool>-<arm>
       const p = key.split('-');
-      return personVox(p[1], p[2] === '1', p[3], parseInt(p[4], 10)).list();
+      return personVox(p[1], p[2] === '1', p[3], parseInt(p[4], 10), p[5] || 'none', p[6] === '1').list();
     }
     return v.list();
   }
 
+  // A model for a footprint of size x size cells: each voxel of the one-cell model becomes size x size voxels,
+  // so a 2 x 2 building has a 20 x 20 voxel footprint (ten voxels per cell, as the rest of the art).
+  // The page's voxels per cell for buildings: 10 (low) or 30 (high). People and props stay at 10.
+  let RES = 10;
+  function setRes(r) { RES = r === 30 ? 30 : 10; }
+  function geom(res) { const hw = TW / (2 * res), hh = TH / (2 * res); return { hw: hw, hh: hh, vs: hw }; }
+
+  // A designed building: its boxes (from js/c4-building-art.js) become voxels at this resolution. Only the shell is
+  // kept (a voxel with an open side); at 30 voxels per cell the wall, roof and plank colours get a little speckle.
+  function designVox(id, res) {
+    const d = root.C4BUILDINGS && root.C4BUILDINGS[id];
+    if (!d) return null;
+    const pal = root.C4PALETTE || {}, tex = root.C4TEXTURED || [];
+    const k = res / 10, cells = new Map();
+    for (const b of d.boxes) {
+      for (let x = Math.round(b[0] * k); x < Math.round(b[3] * k); x++)
+        for (let y = Math.round(b[1] * k); y < Math.round(b[4] * k); y++)
+          for (let z = Math.round(b[2] * k); z < Math.round(b[5] * k); z++)
+            cells.set(x + ',' + y + ',' + z, { x: x, y: y, z: z, name: b[6] });
+    }
+    const out = [];
+    const dirs = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+    for (const c of cells.values()) {
+      const open = dirs.some(function (q) { return !cells.has((c.x + q[0]) + ',' + (c.y + q[1]) + ',' + (c.z + q[2])); });
+      if (!open) continue;
+      let col = parseInt(pal[c.name] || 'b8bcc2', 16);
+      if (res >= 30 && tex.indexOf(c.name) >= 0) {
+        const h = (Math.imul(c.x, 73856093) ^ Math.imul(c.y, 19349663) ^ Math.imul(c.z, 83492791)) & 0xffff;
+        const sh = 0.92 + (h % 16) / 100;
+        const r = Math.min(255, Math.floor(((col >> 16) & 255) * sh)), g = Math.min(255, Math.floor(((col >> 8) & 255) * sh)),
+          bl = Math.min(255, Math.floor((col & 255) * sh));
+        col = (r << 16) | (g << 8) | bl;
+      }
+      out.push({ x: c.x, y: c.y, z: c.z, c: col });
+    }
+    return out;
+  }
+
   const modelCache = {};
-  function model(key) {
-    let m = modelCache[key];
+  function model(key, size, res) {
+    size = size || 1;
+    const designed = !!(root.C4BUILDINGS && root.C4BUILDINGS[key]);
+    res = designed ? (res || RES) : 10;
+    const id = key + '@' + size + '@' + res;
+    let m = modelCache[id];
     if (m) return m;
-    const vox = buildVox(key);
+    let vox;
+    if (designed) vox = designVox(key, res);
+    else {
+      vox = buildVox(key);
+      if (size > 1) {
+        const out = [];
+        for (const v of vox) for (let dx = 0; dx < size; dx++) for (let dy = 0; dy < size; dy++)
+          out.push({ x: v.x * size + dx, y: v.y * size + dy, z: v.z, c: v.c });
+        vox = out;
+      }
+    }
     let top = 0;
     for (const v of vox) if (v.z + 1 > top) top = v.z + 1;
-    m = { vox: vox, top: top };
-    modelCache[key] = m;
+    m = { vox: vox, top: top, size: size, res: res };
+    modelCache[id] = m;
     return m;
   }
 
-  // ---- Baking: draw the first k layers of a model at one facing into a canvas. Cached. ----
-  function drawCube(g, ox, oy, v) {
-    const cx = ox + (v.x - v.y) * HW;
-    const cy = oy + (v.x + v.y + 1) * HH - (v.z + 1) * VS;
+  // ---- Baking: one voxel as three faces, in the given geometry. ----
+  function drawCube(g, ox, oy, v, G) {
+    const cx = ox + (v.x - v.y) * G.hw;
+    const cy = oy + (v.x + v.y + 1) * G.hh - (v.z + 1) * G.vs;
     const c = v.c;
-    g.beginPath(); g.moveTo(cx, cy - HH); g.lineTo(cx + HW, cy); g.lineTo(cx, cy + HH); g.lineTo(cx - HW, cy); g.closePath();
+    g.beginPath(); g.moveTo(cx, cy - G.hh); g.lineTo(cx + G.hw, cy); g.lineTo(cx, cy + G.hh); g.lineTo(cx - G.hw, cy); g.closePath();
     paint(g, shade(c, 1.12));
-    g.beginPath(); g.moveTo(cx - HW, cy); g.lineTo(cx, cy + HH); g.lineTo(cx, cy + HH + VS); g.lineTo(cx - HW, cy + VS); g.closePath();
+    g.beginPath(); g.moveTo(cx - G.hw, cy); g.lineTo(cx, cy + G.hh); g.lineTo(cx, cy + G.hh + G.vs); g.lineTo(cx - G.hw, cy + G.vs); g.closePath();
     paint(g, shade(c, 0.86));
-    g.beginPath(); g.moveTo(cx, cy + HH); g.lineTo(cx + HW, cy); g.lineTo(cx + HW, cy + VS); g.lineTo(cx, cy + HH + VS); g.closePath();
+    g.beginPath(); g.moveTo(cx, cy + G.hh); g.lineTo(cx + G.hw, cy); g.lineTo(cx + G.hw, cy + G.vs); g.lineTo(cx, cy + G.hh + G.vs); g.closePath();
     paint(g, shade(c, 0.66));
   }
   function paint(g, col) { g.fillStyle = col; g.fill(); g.strokeStyle = col; g.lineWidth = 0.35; g.stroke(); }
 
   const sprites = new Map();
-  function sprite(key, f, k) {
-    const id = key + '|' + (f & 3) + '|' + k;
+  // A sprite for a footprint of size x size cells at a resolution. Its own anchor (ax, ay), size (dw, dh) and the
+  // footprint's centre on the ground are stored on the canvas, so the page draws it in the right place.
+  function sprite(key, f, k, size, res) {
+    size = size || 1;
+    const designed = !!(root.C4BUILDINGS && root.C4BUILDINGS[key]);
+    res = designed ? (res || RES) : 10;
+    const id = key + '|' + (f & 3) + '|' + k + '|' + size + '|' + res;
     let cv = sprites.get(id);
     if (cv) return cv;
-    const m = model(key);
+    const m = model(key, size, res);
+    const G = geom(res), span = res * size;            // voxels across the footprint
+    const w = size * TW + 8;                            // on screen, the same width as one cell is wide
+    const oy = Math.ceil(m.top * G.vs) + 4;             // room for the tallest voxel
+    const ay = oy + span * G.hh;
+    const h = Math.ceil(oy + 2 * span * G.hh + 4);
     cv = document.createElement('canvas');
-    cv.width = Math.ceil(CANVAS_W * SPRITE_Q);
-    cv.height = Math.ceil(CANVAS_H * SPRITE_Q);
+    cv.width = Math.ceil(w * SPRITE_Q);
+    cv.height = Math.ceil(h * SPRITE_Q);
     const g = cv.getContext('2d');
     g.setTransform(SPRITE_Q, 0, 0, SPRITE_Q, 0, 0);
-    const vs = m.vox.map(function (v) { return rotVox(v, f); })
+    const vs = m.vox.map(function (v) { return rotVox(v, f, span); })
       .filter(function (v) { return v.z < k; })
       .sort(function (a, b) { return (a.x + a.y) - (b.x + b.y) || a.z - b.z; });
-    for (const v of vs) drawCube(g, CANVAS_AX, CANVAS_OY, v);
+    for (const v of vs) drawCube(g, w / 2, oy, v, G);
+    cv.dw = w; cv.dh = h; cv.ax = w / 2; cv.ay = ay;
     sprites.set(id, cv);
     return cv;
   }
 
   root.C4ART = { N: N, TW: TW, TH: TH, HW: HW, HH: HH, VS: VS, CANVAS_W: CANVAS_W, CANVAS_H: CANVAS_H,
     CANVAS_AX: CANVAS_AX, CANVAS_AY: CANVAS_AY, SPRITE_Q: SPRITE_Q, model: model, sprite: sprite, iso: iso,
+    setRes: setRes, designVox: designVox, geom: geom, personKey: personKey, ROLE: ROLE, TOOL: TOOL, ROLE_OF: ROLE_OF, TOOL_OF: TOOL_OF,
     shade: shade, hash2: hash2, C: C };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

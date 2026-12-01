@@ -1,0 +1,8 @@
+# Page 111: The Two Peoples
+
+The Horde villages and the Works begin to trade, a cart at a time, and both of them trust you. Somebody has to carry the first loads, and somebody has to teach the children each other's letters.
+
+## Choices
+
+- [22] Carry the first trade between them {trade+1, horde+1, works+1}
+- [22] Teach Horde children the Works' letters {speech+1, good+1, item:letter}
