@@ -24,7 +24,7 @@
   .loreCard { background: var(--panel); border: var(--line) solid var(--ink); border-radius: 18px; padding: 18px 20px; box-shadow: 0 4px 0 rgba(43,26,18,.25); }
   .loreCard p { font-size: 19px; line-height: 1.55; margin: 0 0 14px; border-radius: 8px; transition: background .25s; padding: 2px 6px; margin-left: -6px; margin-right: -6px; }
   .loreCard p.reading { background: #fff0a6; box-shadow: inset 4px 0 0 var(--gold); }
-  .loreFab { position: fixed; right: 18px; bottom: 18px; width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--ink); background: var(--btn); color: var(--ink); box-shadow: 0 4px 0 rgba(43,26,18,.35); font-size: 30px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 5; }
+  .loreFab { position: fixed; right: 18px; bottom: 102px; width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--ink); background: var(--btn); color: var(--ink); box-shadow: 0 4px 0 rgba(43,26,18,.35); font-size: 30px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 5; }
   .loreFab[hidden] { display: none; }
   .loreFab:active { transform: translateY(2px); }
   .loreAudio { width: 100%; margin: 6px 0 14px; }
@@ -32,9 +32,24 @@
   .loreSteps button { min-height: 48px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 14px; background: var(--btn); font-weight: 800; font-size: 16px; color: var(--ink); }
   .loreSteps button[disabled] { opacity: .35; }
   .loreNote { font-size: 14px; opacity: .7; margin-top: 10px; }
-  .loreSetBtn { min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 12px; background: var(--panel); color: var(--ink); font-weight: 800; font-size: 15px; }
+  .loreSetBtn { position: fixed; right: 18px; bottom: 18px; z-index: 6; min-height: 48px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 14px; background: var(--panel); color: var(--ink); font-weight: 800; font-size: 16px; box-shadow: 0 4px 0 rgba(43,26,18,.3); }
   .loreSetBtn[aria-expanded="true"] { background: var(--btn); }
-  .loreSettings { background: var(--panel); border: 2px solid var(--ink); border-radius: 16px; padding: 14px 16px; margin: 0 0 12px; }
+  .loreSettings { position: fixed; right: 0; top: 0; bottom: 0; width: min(420px, 100vw); z-index: 40; overflow-y: auto; background: var(--panel); border-left: 2px solid var(--ink); box-shadow: -6px 0 0 rgba(0,0,0,.2); padding: 14px 16px calc(120px + env(safe-area-inset-bottom)); margin: 0; box-sizing: border-box; }
+  .loreSetHead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .loreSetHead button { min-height: 40px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--btn); color: var(--ink); font-weight: 800; font-size: 15px; }
+  .loreSettings input[type=email], .loreSettings input[type=password], .loreSettings textarea, .loreSettings select { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; min-height: 44px; padding: 6px 10px; margin: 0 0 8px; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); color: var(--ink); }
+  .loreSettings textarea { min-height: 72px; resize: vertical; }
+  .loreSettings .wideBtn { width: 100%; min-height: 44px; margin: 6px 0; border: 2px solid var(--ink); border-radius: 12px; background: var(--btn); color: var(--ink); font-weight: 800; font-size: 16px; }
+  .loreSettings .wideBtn[hidden] { display: none; }
+  .loreSettings .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .loreSettings .row .wideBtn { width: auto; flex: 1 1 140px; }
+  .loreSettings .row select { width: auto; flex: 0 0 auto; }
+  .loreSettings #noteList { list-style: none; padding: 0; margin: 8px 0 0; font-size: 14px; }
+  .loreSettings #noteList li { padding: 6px 0; border-top: 1px dashed rgba(43,26,18,.35); white-space: pre-wrap; }
+  .loreSettings #noteList li.done { opacity: .6; }
+  .loreSettings #noteList .doneBtn { display: block; min-height: 36px; margin-bottom: 4px; padding: 0 10px; border: 2px solid var(--ink); border-radius: 8px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 13px; }
+  .loreSettings .hint { font-size: 14px; opacity: .8; }
+  .loreWrap { padding-bottom: 150px; }
   .loreSettings[hidden] { display: none; }
   .loreSettings h2 { margin: 0 0 8px; font-size: 18px; }
   .speedRow { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 800; font-size: 16px; }
@@ -90,7 +105,27 @@
 <div class="loreWrap">
   <div class="loreTop"><a href="index.html">&larr; Felix Gear Wars</a><span id="loreProgress" class="loreNote"></span><button id="loreSetBtn" class="loreSetBtn" type="button" aria-expanded="false" aria-controls="loreSettings">&#9881;&#65039; Settings</button></div>
   <section id="loreSettings" class="loreSettings" aria-label="Settings" hidden>
-    <h2>Audio</h2>
+    <div class="loreSetHead"><h2>Settings</h2><button id="loreSetClose" type="button">Close &#10006;</button></div>
+    <h2>Family sign-in</h2>
+    <p id="familyStatus" class="loreNote"></p>
+    <form id="familyForm" autocomplete="on">
+      <input id="familyEmail" type="email" autocomplete="username" placeholder="Email" required>
+      <input id="familyPassword" type="password" autocomplete="current-password" placeholder="Password" required>
+      <button type="submit" class="wideBtn">Sign in</button>
+    </form>
+    <button id="familyOut" type="button" class="wideBtn" hidden>Sign out</button>
+    <button id="familyCheck" type="button" class="wideBtn">Check database</button>
+    <p id="dbCheck" class="loreNote">This device only.</p>
+    <h2 class="picsHead">Notes</h2>
+    <p class="loreNote">Notes are kept on this device and sent to the family database when you are signed in. Draft-mode notes on each page show here too.</p>
+    <textarea id="noteText" rows="3" placeholder="What would make this better?"></textarea>
+    <div class="row"><button id="noteSave" type="button" class="wideBtn">Save note</button><button id="noteCopy" type="button" class="wideBtn">Copy notes</button>
+      <select id="noteFilter" aria-label="Which notes"><option value="open">Open</option><option value="all">All</option></select></div>
+    <ul id="noteList"></ul>
+    <h2 class="picsHead">Version</h2>
+    <p id="verInfo" class="loreNote"></p>
+    <ul id="verBooks" class="loreNote" style="padding-left:18px;margin:4px 0 0"></ul>
+    <h2 class="picsHead">Audio</h2>
     <div class="speedRow"><label for="speedSlider">Playback speed</label><output id="speedOut" for="speedSlider">1&times;</output></div>
     <input id="speedSlider" type="range" min="0.75" max="2" step="0.05" value="1" aria-label="Playback speed">
     <div id="speedBtns" class="speedBtns" role="group" aria-label="Quick speeds"></div>
@@ -129,6 +164,10 @@
     <ul id="draftList" class="draftList" aria-label="Your notes on this page"></ul>
   </section>
 </div>
+<script src="js/data.js"></script>
+<script>window.GW = window.GW || { version: FGW.version, err: function (m, e) { if (window.console) console.error(m, e); } };</script>
+<script src="js/notes.js"></script>
+<script src="js/family.js"></script>
 <script src="js/lore_data.js"></script>
 <script src="js/audio.js"></script>
 <script>
@@ -258,6 +297,13 @@
     setPanel.hidden = !open; setBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
   setSpeed(speed);
+  document.getElementById('loreSetClose').addEventListener('click', function () { setPanel.hidden = true; setBtn.setAttribute('aria-expanded', 'false'); });
+  if (window.AppNotes) AppNotes.setContext({ page: 'lore.html', item: '', label: 'Books' });
+  document.getElementById('verInfo').textContent = 'Felix Gear Wars ' + FGW.version;
+  document.getElementById('verBooks').innerHTML = '';
+  (window.FGW_LORE && FGW_LORE.books || []).forEach(function (bk) {
+    var li = document.createElement('li'); li.textContent = 'Book ' + bk.no + ' (' + bk.title + '): version ' + (bk.version || 0); document.getElementById('verBooks').appendChild(li);
+  });
   var memRead = [];   // fallback if storage is blocked
   function readSet() { try { return JSON.parse(localStorage.getItem('fgw.lore.read') || '[]'); } catch (e) { return memRead; } }
   function markRead(bi, k) {

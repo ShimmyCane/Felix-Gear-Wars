@@ -2,6 +2,12 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.19.1
+
+- **Books: settings in the corner.** The Settings button sits in the bottom right corner, with the play button above it (as on the game's gear).
+- **Books: the settings drawer** now has the family sign-in (sign in, check the database, sign out), the notes list (save, copy, open or all, done) and the version log (the app version and each book's version).
+- **Notes sync:** the notes list re-reads the shared store before each change, so draft notes from the Books pages and game notes stay together.
+
 ## 0.19.0
 
 - **Home screen.** The game opens on a home screen with campaigns and books.
