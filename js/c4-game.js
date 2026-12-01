@@ -268,8 +268,19 @@
     if (sel) {
       S.trees.forEach(function (tr) { if (tr.phase > 0 && !tr.worker) outline(tr.cx, tr.cy, '#e0a020'); });
       S.rocks.forEach(function (r) { if (r.phase > 0 && !r.worker) outline(r.cx, r.cy, '#e0a020'); });
-      S.buildings.forEach(function (b) { if (D.BUILD[b.type].every && !b.worker) outline(b.cx, b.cy, '#e0a020', D.BUILD[b.type].size); });
+      S.buildings.forEach(function (b) { var d = D.BUILD[b.type]; if ((d.every || d.farm) && !b.worker) outline(b.cx, b.cy, '#e0a020', d.size); });
     }
+    // farm plots: each plot is coloured by its stage (bare, sprouting, growing, ripe, resting)
+    var PLOT = { bare: '#b98a50', sprout: '#a6d872', grow: '#5fb84a', ripe: '#e8c040', rest: '#8a7044' };
+    S.buildings.forEach(function (b) {
+      if (!b.plots) return;
+      b.plots.forEach(function (p) {
+        if (p.ph === 'fallow') return;
+        var q = [[b.cx + p.x, b.cy + p.y], [b.cx + p.x + 1, b.cy + p.y], [b.cx + p.x + 1, b.cy + p.y + 1], [b.cx + p.x, b.cy + p.y + 1]].map(function (c) { return toScreen(c[0], c[1]); });
+        ctx.beginPath(); q.forEach(function (c, n) { if (n) ctx.lineTo(c[0], c[1]); else ctx.moveTo(c[0], c[1]); }); ctx.closePath();
+        ctx.fillStyle = PLOT[p.ph]; ctx.globalAlpha = 0.85; ctx.fill(); ctx.globalAlpha = 1;
+      });
+    });
     var items = [];
     function depth(cx, cy) { return cx + cy; }
     S.trees.forEach(function (tr) { if (tr.phase > 0) items.push({ d: depth(tr.cx, tr.cy), draw: function () { var p = toScreen(tr.cx + 0.5, tr.cy + 0.5); drawAnch(ART.sprite('tree0', 0, ART.model('tree0').top), p[0], p[1]); } }); });
@@ -340,7 +351,9 @@
     $('stockText').textContent = stock || 'Nothing in the stockpile';
     var free = SIM.unassignedCount(S);
     var sel = selVillager ? SIM.villagerAt(S, selVillager) : null;
-    $('villagerText').textContent = 'Villagers ' + S.villagers.length + ' · free ' + free +
+    var cen = SIM.census(S);
+    $('villagerText').textContent = 'People ' + cen.people + ' (adults ' + cen.adults + ', children ' + cen.kids + ') · free ' + free +
+      (cen.hungry ? ' · hungry ' + cen.hungry : '') +
       (sel ? ' · selected ' + (sel.job ? 'working on ' + sel.job.kind : 'idle') : '');
     $('stopBtn').hidden = !(sel && sel.job);
     $('deselectBtn').hidden = !selVillager;

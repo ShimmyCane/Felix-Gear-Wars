@@ -74,11 +74,33 @@ Working names, for Jimmy to pick:
 - This file.
 - `tests/test_campaign4_balance.py`: runs every level through the bot, checks that each level finishes and the time against par.
 
-## 9. Still to build (not in this round)
+## 9. Built in this round, and what is still open
 
-- The farm cycle (plant, grow, harvest, rest) and its 4 x 4 drawing.
-- The dispatcher queue and the dedicated hauler.
-- Ages, sexes, families, children and the family limit.
-- Home tiers and specialists by home size.
-- Meat and the food-carrying family meal.
-- Happiness.
+Built (`js/c4-sim.js`, `js/c4-data.js`, `js/c4-art.js`, `js/c4-game.js`):
+
+- **Farm, 4 x 4:** sixteen plots, every other plot planted (eight plants). Plant, sprout (8 s), grow (16 s), ripe, harvest, rest (10 s), bare, planted again. One farmer action (plant or harvest) takes 2 s. The buffer holds eight wheat. Plots are coloured by stage on the ground.
+- **Dispatcher:** requests in priority order: a site's supply trips and its labour (priority 0), meals and carries when urgent (1), output and input runs (2). Idle adults take requests nearest first. A worker on a job is called off only for an urgent build, or when no one is carrying and a carry waits (trees and rocks first). Carriers per building rise with urgency.
+- **Tasks walk:** every leg costs distance x 0.6 s, scaled by happiness (0.8 to 1.2). A carrier takes four items a trip.
+- **Families:** each person has an age and a sex. A couple may have a child (every 60 s, 35%), only when everyone in the home has eaten lately. Children grow up at 16 (10 s a year) and move into a home with room, or wait for one. A home holds its adults and kids together: hut 2 + 3, cottage 2 + 4, longhouse 4 + 4, courtyard 6 + 8, manor 8 + 10. Immigrant families come to a home with room, when there is bread or meat to spare.
+- **Food:** bread and meat (fishery). A person who has not eaten for 90 s is hungry. Carriers bring food from the store to the home. People with no home eat at the stockpile. The people who start a level are hungry until they are fed.
+- **Specialists:** a tailor needs a courtyard house (quality 2), an apothecary a manor (quality 3). Other workplaces need no particular home.
+- **Invariants:** the sim checks every step that stock and reservations are not negative, buffers stay within their caps, and no home is over its people cap. The balance tool reports any broken rule.
+
+Balance results (normal costs, `node tools/c4_check.js`): every level finishes within par, except 3-3.
+
+- **3-3 is open.** The valley starts with five people and four full huts, so it begins at 25 people. Keeping all of them fed for a full minute needs more food than this economy makes, and the carrying chain is the limit. Options for you to choose: fewer starting people, slower immigration, a third bakery, or a longer goal.
+- **Costs at five times** (your "five to ten" note): 1-1 and 1-2 finish but over par, and 2-3, 3-2 and 3-3 do not finish with this bot. Ten times is harder still. The tests check the rules at five times; they do not require those levels to finish.
+
+Still open:
+
+- Multi-trunk trees, and regrowth from trunks later on.
+- Crop choice on the farm (wheat only for now).
+- The bakery's milk input (flour only for now).
+- Workers animate inside buildings. Only walking and the tool are drawn.
+- Assigned workers carry less efficiently (not yet: assigned workers do not carry).
+- Old age: people age but do not die yet.
+- The names of the home tiers (hut, cottage, longhouse, courtyard, manor).
+- Larger buildings draw with their one-cell models (placeholder art).
+- Happiness is only a speed and a home bonus so far; the cloth and remedy outputs are stored but do nothing yet.
+
+Python tests: `python3 -m unittest tests/test_campaign4_balance.py` (11 tests; the 3-3 test is an expected failure until the gap closes).

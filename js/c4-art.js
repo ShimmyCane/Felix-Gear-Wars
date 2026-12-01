@@ -161,6 +161,40 @@
       v.box(8, 4, 0, 9, 6, 3, C.trunk);
     } else if (key === 'plank') {
       v.box(2, 3, 0, 8, 7, 1, C.planks);
+    } else if (key === 'cottage') {
+      v.box(1, 1, 0, 9, 9, 5, C.cream);
+      for (let k = 0; k < 4; k++) v.box(1 + k, 1 + k, 5 + k, 9 - k, 9 - k, 6 + k, C.roof);
+      v.box(4, 8, 0, 6, 9, 3, C.dark);
+      v.box(7, 1, 2, 8, 2, 4, C.glass);                   // two windows
+      v.box(1, 4, 2, 2, 6, 4, C.glass);
+    } else if (key === 'longhouse') {
+      v.box(0, 1, 0, 10, 9, 4, C.barnWood);
+      for (let k = 0; k < 3; k++) v.box(k, 1 + k, 4 + k, 10 - k, 9 - k, 5 + k, C.roof);
+      v.box(3, 8, 0, 5, 9, 3, C.dark);
+      v.box(6, 8, 0, 8, 9, 3, C.dark);                    // two doors, two families
+    } else if (key === 'courtyard') {
+      v.box(0, 0, 0, 10, 10, 4, C.stone);                 // a ring of rooms
+      v.box(3, 3, 0, 7, 7, 4, C.grass || C.leaf);         // the yard
+      for (let k = 0; k < 3; k++) v.box(k, 0 + k, 4 + k, 10 - k, 10 - k, 5 + k, C.roof);
+    } else if (key === 'manor') {
+      v.box(0, 0, 0, 10, 10, 6, C.stone);
+      v.box(2, 2, 6, 8, 8, 8, C.cream);
+      for (let k = 0; k < 3; k++) v.box(2 + k, 2 + k, 8 + k, 8 - k, 8 - k, 9 + k, C.roof);
+      v.box(4, 9, 0, 6, 10, 3, C.dark);                   // great door
+    } else if (key === 'fishery') {
+      v.box(1, 1, 0, 9, 9, 3, C.wood);                    // the drying shed
+      v.box(1, 1, 3, 9, 9, 4, C.darkRoof);
+      v.box(6, 6, 0, 10, 10, 1, C.glass);                 // the pond
+      v.box(7, 2, 3, 8, 3, 8, C.wood);                    // net poles
+    } else if (key === 'tailor') {
+      v.box(1, 1, 0, 9, 9, 4, C.cream);
+      for (let k = 0; k < 3; k++) v.box(1 + k, 1 + k, 4 + k, 9 - k, 9 - k, 5 + k, C.roof);
+      v.box(7, 6, 0, 9, 8, 3, C.cloth || C.glass);       // cloth in the window
+    } else if (key === 'apothecary') {
+      v.box(1, 1, 0, 9, 9, 4, C.stone);
+      for (let k = 0; k < 2; k++) v.box(1 + k, 1 + k, 4 + k, 9 - k, 9 - k, 5 + k, C.darkRoof);
+      v.box(6, 7, 1, 8, 8, 3, C.leaf);                   // herbs by the door
+      v.box(3, 1, 0, 5, 2, 3, C.dark);
     } else if (key === 'farm') {
       v.box(0, 0, 0, 10, 10, 1, C.hay);                     // the field
       for (let k = 0; k < 4; k++) v.box(1 + 2 * k, 1, 1, 2 + 2 * k, 3, 3, C.hay);   // grain
