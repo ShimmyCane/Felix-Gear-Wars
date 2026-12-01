@@ -6,6 +6,7 @@ Sources (read every run, nothing is typed in by hand):
   book 1:    lore/books/book-1-the-waking-heart/arc.md ("Three acts", "The ten chapters at a glance")
   book 2:    lore/books/book-2-the-gear-works/arc.md (acts, gameplay echoes) and published chapter titles
   book 3:    lore/books/book-3-the-lanes/arc.md (acts, the chapter table) and published chapter titles
+  book 4:    the map block in each lore/books/book-4-the-newcomer/outline-drafts/outline-*.md (three directions for review)
   lore workflow: tools/lore.py (the steps), CHANGELOG.md (0.17.0 and 0.18.0)
 Also copies the art and music pipeline schematics from creative/schematics/ (run tools/make_assets.py first).
 
@@ -168,6 +169,78 @@ def book_3():
     return c.svg(FOOT % (TODAY, 'lore/books/book-3-the-lanes/arc.md, published chapters'))
 
 
+def book4_map(letter, fname):
+    """A branch-and-knot diagram of a book 4 outline, from the ```map block in lore/books/book-4-the-newcomer/outline-drafts/<fname>.
+    Rows run top to bottom. Start green, choices and scenes sand, knots gold and wide (branches meet again there), endings stone.
+    A dashed red line is a later return, a thing carried into another life, or a choice to wait."""
+    rel = 'lore/books/book-4-the-newcomer/outline-drafts/' + fname
+    text = read(rel)
+    title = text.split('\n')[0].lstrip('# ').strip()
+    one = re.search(r'\*\*One line:\*\* (.+)', text)
+    block = re.search(r'```map\n(.*?)```', text, re.S).group(1)
+    acts, nodes, order = {}, {}, []
+    for line in block.strip().split('\n'):
+        if line.startswith('@act'):
+            row, label = line[4:].split('|', 1); acts[int(row)] = label.strip(); continue
+        row, nid, kind, label, targets = [s.strip() for s in line.split('|')]
+        nodes[nid] = dict(row=int(row), kind=kind, label=label, targets=[x.strip() for x in targets.split(',') if x.strip()])
+        order.append(nid)
+    W, top, NH, GAP, M = 1100, 130, 64, 58, 30
+    fill = {'start': FILL['home'], 'choice': FILL['open'], 'scene': FILL['plain'], 'knot': FILL['gold'], 'end': FILL['stone']}
+    sub = (one.group(1) if one else '')
+    sub = sub[0].upper() + sub[1:] if sub else sub
+    c = Canvas(W, title, sub if len(sub) <= 118 else sub[:115].rsplit(' ', 1)[0] + '...')
+    rows = sorted({n['row'] for n in nodes.values()})
+    y_of = {r: top + i * (NH + GAP) for i, r in enumerate(rows)}
+    for r in rows:
+        ids = [i for i in order if nodes[i]['row'] == r]
+        if len(ids) == 1 and nodes[ids[0]]['kind'] in ('knot', 'start'):
+            w = int((W - 2 * M - 40) * 0.72); xs = [(W - w) // 2]; ws = [w]
+        else:
+            n = len(ids); w = min(250, (W - 2 * M - 40 - (n - 1) * 18) // n)
+            total = n * w + (n - 1) * 18; x0 = (W - 40 - total) // 2
+            xs = [x0 + k * (w + 18) for k in range(n)]; ws = [w] * n
+        for i, x, w in zip(ids, xs, ws):
+            nodes[i].update(x=x, y=y_of[r], w=w)
+    # edges first, boxes on top
+    lane = 0
+    for i in order:
+        a = nodes[i]
+        for t in a['targets']:
+            dashed = t.startswith('~'); b = nodes[t.lstrip('~')]
+            adjacent = rows.index(b['row']) == rows.index(a['row']) + 1
+            if adjacent and not dashed:
+                x1 = a['x'] + a['w'] // 2; x2 = b['x'] + b['w'] // 2
+                if b['kind'] == 'knot': x2 = max(b['x'] + 20, min(b['x'] + b['w'] - 20, x1))
+                if a['kind'] == 'knot': x1 = max(a['x'] + 20, min(a['x'] + a['w'] - 20, x2))
+                c.arrow(x1, a['y'] + NH + 1, x2, b['y'] - 3)
+            elif a is max((n for n in nodes.values() if n['row'] == a['row']), key=lambda n: n['x']) and b['x'] + b['w'] > W - 200:
+                # the last box in its row, going down the right-hand side: route along the edge
+                lane += 1; xm = W - 26 + (lane % 3) * 7 - 7
+                ya, yb = a['y'] + NH // 2 + (lane % 2) * 8, b['y'] + NH // 2 - (lane % 2) * 8
+                c.path([(a['x'] + a['w'], ya), (xm, ya), (xm, yb), (b['x'] + b['w'] + 4, yb)], colour='#b5482f', dashed=dashed)
+            else:
+                # a short direct line between neighbours, clipped to the two boxes' edges
+                ax, ay, bx, by = a['x'] + a['w'] / 2, a['y'] + NH / 2, b['x'] + b['w'] / 2, b['y'] + NH / 2
+                def clip(cx, cy, w, h, dx, dy):
+                    s = min((w / 2) / abs(dx) if dx else 1e9, (h / 2) / abs(dy) if dy else 1e9)
+                    return cx + dx * s, cy + dy * s
+                dx, dy = bx - ax, by - ay
+                x1, y1 = clip(ax, ay, a['w'], NH, dx, dy); x2, y2 = clip(bx, by, b['w'] + 8, NH + 8, -dx, -dy)
+                c.path([(x1, y1), (x2, y2)], colour='#b5482f' if dashed else INK, dashed=dashed)
+    for i in order:
+        a = nodes[i]
+        c.box(a['x'], a['y'], a['w'], NH, a['label'], '', fill[a['kind']], title_size=13 if a['kind'] == 'knot' else 12)
+    for r, label in acts.items():                           # act labels last, with a paper-coloured edge so arrows don't cross them
+        c.parts.append('<text x="%d" y="%d" font-size="13" font-weight="700" fill="#b5482f" stroke="#f4e7c4" stroke-width="5" paint-order="stroke">%s</text>'
+                       % (M, y_of[r] - 14, label.replace('&', '&amp;').replace('<', '&lt;')))
+    yl = top + len(rows) * (NH + GAP) - 10
+    c.band(M, yl, W - 2 * M, 66, ['How to read it', 'Green: the start. Sand: a choice or a scene. Gold: a knot, where every path still in the story meets again. Stone: an ending.',
+                                  'Solid arrows: the next station. Dashed red: a later return, something carried into the next life, or a choice to wait.'], fill=FILL['plain'])
+    c.h = yl + 66 + 44
+    return c.svg(FOOT % (TODAY, rel + ' (the map block)'), height=c.h)
+
+
 def lore_workflow():
     """The chapter-book workflow: before version 0.18, now (tools/lore.py), and the story cards beside it.
     Source: tools/lore.py (the steps), CHANGELOG.md (0.17.0 and 0.18.0)."""
@@ -263,6 +336,9 @@ def main():
         'campaign-1.svg': campaign_1(d), 'campaign-2.svg': campaign_2(d), 'campaign-3.svg': campaign_3(d),
         'book-1.svg': book_1(), 'book-2.svg': book_2(), 'book-3.svg': book_3(),
         'lore-workflow.svg': lore_workflow(),
+        'book-4-a.svg': book4_map('a', 'outline-a-the-long-life.md'),
+        'book-4-b.svg': book4_map('b', 'outline-b-four-lives.md'),
+        'book-4-c.svg': book4_map('c', 'outline-c-the-town-desk.md'),
     }
     for name, svg in files.items():
         save(name, svg)

@@ -14,6 +14,8 @@ Newest first. The version number is `F.version` in `js/data.js`; the balance num
 
   It warns on guessed speakers, lengths, repeated formulas, gaps in the game table and a missing epilogue. All three books pass.
 
+- **Book 4: three outline drafts for review** (`lore/books/book-4-the-newcomer/outline-drafts/`): A, The Long Life (one life across Campaigns One to Four); B, Four Lives (four short lives, one per campaign, linked by things left behind); C, The Town Desk (the new keeper of the settled town, solving its problems through other people's memories). Each has a branch-and-knot map drawn from the outline (`planning/schematics/book-4-a.svg`, `-b`, `-c`).
+
 ## 0.18.1
 
 - **An epilogue for each of books 1 to 3** (chapter 11 of each; each book is now published as v003). The games do things the books never
