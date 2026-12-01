@@ -133,3 +133,18 @@ narration setup (a voice per character, sound cues, music on the Lore page). Sho
   repeated phrases, night/day mix-ups and guessed speakers. Run it before publishing or recording.
 - `tools/audio_status.py`: which chapters and cards need recording again, and the commands to do it. No model needed.
 - `tools/make_lore_voice.py --plan --guesses`: who says each line, before spending time on a recording.
+
+## Narration versions and book 4 (session of 2026-12-01, PR #20)
+
+11. **Re-recording is a test.** Recording books 1 and 2 again from the published text gave byte-identical MP3s, which proved
+    the existing narration already matched the text. Before recording, check the text stamps; after a merge, check them again.
+12. **A merge can delete the stamps.** Main removed the `.src` stamp files that a branch had added, so every chapter looked out of
+    date. Run `tools/audio_status.py` after every merge, before recording.
+13. **Version the narration like the text.** Keep each set in `audio/lore/archive/vNNN/` with an entry in `archive/history.md`:
+    v001 the first set, v002 books 1 to 3 with the epilogues, v003 book 4. The live files are always the latest version.
+14. **Record only pages that have a narrative.** A page's status in `planning/book.json` says how far it has come. Record
+    `draft` and `polished` pages (106 in book 4). Sketches are a plot line (16 to 61 words), so they wait until written.
+15. **Long recordings need bounded polling.** Book 4 took about 100 seconds a page, so run the recorder in the background and check
+    with a bounded loop on `pgrep`. A bare `sleep` over the limit is blocked, and a killed wait does not stop the recorder.
+16. **Merge main before any recording.** The narration tool and the page tree both moved on main, so a recording made on an old
+    branch would have used the wrong tool and text.
