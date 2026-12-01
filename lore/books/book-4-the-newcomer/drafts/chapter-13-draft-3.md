@@ -20,7 +20,7 @@ The years in the Works will be long, and busy, and good. But they start with a d
 
 ## Choices
 
-- [18] Work at Sela's forge (needs forge 1) {forge+1}
+- [18] Work at Sela's forge (needs forge 1) {forge+1, strength+1}
 - [19] Climb the wizards' tower (needs runes 1) {runes+1}
-- [20] Join the healers' hall (needs healing 1) {healing+1}
+- [20] Join the healers' hall (needs healing 1) {healing+1, health+1}
 - [16] Keep the stores with Mara (needs ledger 1 or trade 1) {ledger+1}

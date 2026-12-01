@@ -4,5 +4,5 @@ Alone among the trees, you move quietly, the way you learned. The pines are olde
 
 ## Choices
 
-- [72] Find their camp and bring back the count {stealth+1, works+1}
+- [72] Find their camp and bring back the count {stealth+1, works+1, dexterity+1}
 - [78] Follow the singing deeper in

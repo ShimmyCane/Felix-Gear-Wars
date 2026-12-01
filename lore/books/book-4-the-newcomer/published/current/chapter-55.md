@@ -19,4 +19,4 @@ Oda is asleep. The Heart ticks under your feet. You could pull the ring. Or you 
 ## Choices
 
 - [64] Climb down the stair under the wheel {runes+1}
-- [11] Put the notes back and say nothing {law+1}
+- [11] Put the notes back and say nothing {law+1, runes+1, item:notes, intelligence+1}

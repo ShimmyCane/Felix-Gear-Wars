@@ -37,6 +37,10 @@ DEFAULT_CONFIG = {
         "choices": {"2": 0.70, "3": 0.20, "4": 0.10},     # share of choice pages with 2, 3, 4 or more choices
         "endings": [30, 50], "kinds": {"life": 16, "early": 12, "trap": 6, "small": 6},
         "longest": 25, "full_length": [18, 25], "max_share": 0.05, "favourite": 0.70, "obvious_trap": 0.25,
+        # what one choice gives (not counting knots, or choices into endings): net stat and skill points, and how often a thing carried
+        "points_per_choice": [1, 2], "item_share": 0.5,
+        # the six stats added up at the end of a life, for the readers who build the most (90th percentile)
+        "end_stats": 25,
     },
     # the wording rubric: a choice scores 1 + the weight of each pull its wording shows (each pull once)
     "pulls": [
@@ -48,6 +52,11 @@ DEFAULT_CONFIG = {
     ],
     "momentum": 1.0,          # at a knot, a road that goes on (not an ending) scores this much more
     "start_jitter": 1,        # simulated readers start with each stat moved by up to this much, up or down (never below 1)
+    # character creation (point-buy): start_points spread over the stats, each from 0 to start_max. When set, simulated readers build
+    # their own characters (even, focused or random), and the audit walks from each of audit_starts (or an even spread).
+    "start_points": None, "start_max": 5, "audit_starts": {},
+    # things carried that count towards needs: {"spear": {"spear": 1}} means a spear in your pack counts as one more point of spear
+    "item_bonus": {},
 }
 
 
@@ -173,13 +182,56 @@ def to_markdown_block(book, block='tree'):
 
 
 # ---- the reader's sheet --------------------------------------------------------------------------------------------
-def start_state(cfg):
+def start_state(cfg, alloc=None):
+    """The sheet on the first page. alloc: {stat: points} from character creation (replaces the config's start stats)."""
     s = {k: 0 for k in cfg.get('skills', [])}
     s.update({k: v for k, v in cfg['start'].items()})
+    if alloc:
+        for k in cfg.get('stats', []):
+            s[k] = int(alloc.get(k, 0))
     for key, _ in cfg['axes'].values():
         s.setdefault(key, 0)
     s['items'] = set()
     return s
+
+
+def even_allocation(cfg):
+    """start_points spread as evenly as the stats allow (the first stats get the remainder)."""
+    st, pts = cfg.get('stats', []), cfg.get('start_points') or 0
+    base, extra = divmod(pts, max(1, len(st)))
+    return {k: base + (1 if i < extra else 0) for i, k in enumerate(st)}
+
+
+def build_character(cfg, rnd, style=None):
+    """A simulated reader's character: start_points over the stats, each 0 to start_max. Styles: even (spread out), focused
+    (most points in two or three stats, some at zero), random (anything)."""
+    st, pts, mx = list(cfg.get('stats', [])), cfg.get('start_points') or 0, cfg.get('start_max', 5)
+    style = style or rnd.choice(['even', 'focused', 'random'])
+    a = {k: 0 for k in st}
+    if style == 'even':
+        a = even_allocation(cfg); keys = st[:]; rnd.shuffle(keys)
+        vals = sorted(a.values(), reverse=True); a = dict(zip(keys, vals))
+        return a
+    weights = {k: (rnd.random() ** 3 if style == 'focused' else rnd.random()) + 0.01 for k in st}
+    left = pts
+    while left > 0:
+        k = rnd.choices(st, [weights[x] if a[x] < mx else 0 for x in st])[0]
+        a[k] += 1; left -= 1
+    return a
+
+
+def audit_starts(cfg):
+    """The characters the audit walks from: config audit_starts, else an even spread, else the config's start."""
+    if cfg.get('audit_starts'):
+        return dict(cfg['audit_starts'])
+    if cfg.get('start_points'):
+        return {'even': even_allocation(cfg)}
+    return {'start': None}
+
+
+def item_bonus(state, name, cfg):
+    b = cfg.get('item_bonus') or {}
+    return sum(b.get(i, {}).get(name, 0) for i in state['items']) if b else 0
 
 
 def needs_ok(state, needs, cfg):
@@ -197,7 +249,7 @@ def needs_ok(state, needs, cfg):
                 key, sign = cfg['axes'][name]
                 ok = ok and state.get(key, 0) * sign >= num
             else:
-                ok = ok and state.get(name, 0) >= num
+                ok = ok and state.get(name, 0) + item_bonus(state, name, cfg) >= num
         if ok:
             return True
     return False
@@ -209,6 +261,8 @@ def apply(state, effects, cfg):
     for e in effects:
         if e.startswith('item:'):
             s['items'].add(e[5:]); continue
+        if e.startswith('lose:'):                       # a thing lost, used up or taken
+            s['items'].discard(e[5:]); continue
         m = re.match(r'^([a-z_]+)([+-])(\d+)$', e)
         if not m:
             continue                                   # a tag ("trap") changes nothing
@@ -236,6 +290,9 @@ def needs_keys(needs, cfg):
             out.add(part); continue
         name = part.split(' ')[0]
         out.add(cfg['axes'][name][0] if name in cfg['axes'] else name)
+        for item, bon in (cfg.get('item_bonus') or {}).items():
+            if name in bon:
+                out.add('item:' + item)                 # carrying this item changes whether the need is met
     return out
 
 
@@ -252,8 +309,58 @@ def live_keys(book):
     return live
 
 
-def live_key(s, live):
-    return tuple(sorted((k, s.get(k, 0)) for k in live if not k.startswith('item:'))) + \
+def clamps(book):
+    """For each page and sheet key: the range outside which values are all the same to the future. Past the highest threshold any
+    later need checks (plus the most that later choices can take away), every value passes the same needs; below the lowest (minus the
+    most later choices can add), every value fails them. Returns {page: {key: (low, high)}}."""
+    pages, cfg = book['pages'], book['config']
+    cut, inc, dec = {}, {}, {}
+    def deltas(c):
+        d = {}
+        for e in c['effects']:
+            m = re.match(r'^([a-z_]+)([+-])(\d+)$', e)
+            if m:
+                k, v = m.group(1), int(m.group(3)) * (1 if m.group(2) == '+' else -1)
+                if k in cfg['axes']:
+                    k, sg = cfg['axes'][k]; v *= sg
+                d[k] = d.get(k, 0) + v
+        return d
+    def cuts(needs):
+        out = {}
+        for part in re.split(r'\s+(?:and|or)\s+', needs.strip()) if needs else []:
+            part = part.strip()
+            if part.startswith('item:'):
+                continue
+            name, _, num = part.partition(' '); num = int(num or 1)
+            if name in cfg['axes']:
+                k, sg = cfg['axes'][name]; t = num if sg > 0 else -num
+            else:
+                k, t = name, num
+            out.setdefault(k, set()).add(t)
+        return out
+    for n in reversed(topo_order(book)):
+        c_n, i_n, d_n = {}, {}, {}
+        for c in pages[n]['choices']:
+            for k, ts in cuts(c['needs']).items():
+                c_n.setdefault(k, set()).update(ts)
+            t = c['target']; dl = deltas(c)
+            for k, ts in cut.get(t, {}).items():
+                c_n.setdefault(k, set()).update(ts)
+            for k in set(dl) | set(inc.get(t, {})) | set(dec.get(t, {})):
+                i_n[k] = max(i_n.get(k, 0), max(dl.get(k, 0), 0) + inc.get(t, {}).get(k, 0))
+                d_n[k] = max(d_n.get(k, 0), max(-dl.get(k, 0), 0) + dec.get(t, {}).get(k, 0))
+        cut[n], inc[n], dec[n] = c_n, i_n, d_n
+    return {n: {k: (min(ts) - inc[n].get(k, 0) - 1, max(ts) + dec[n].get(k, 0) + 1) for k, ts in cut[n].items()} for n in pages}
+
+
+def live_key(s, live, clamp=None):
+    clamp = clamp or {}
+    def v(k):
+        x = s.get(k, 0)
+        if k in clamp:
+            lo, hi = clamp[k]; x = lo if x < lo else hi if x > hi else x
+        return x
+    return tuple(sorted((k, v(k)) for k in live if not k.startswith('item:'))) + \
         (tuple(sorted(i for i in s['items'] if 'item:' + i in live)),)
 
 
@@ -287,11 +394,12 @@ def walk(book, start=None):
     cfg, pages = book['config'], book['pages']
     sys.setrecursionlimit(20000)
     memo, states = {}, set()
-    first = start or min(n for n, p in pages.items() if p['kind'] == 'start')
+    first = min(n for n, p in pages.items() if p['kind'] == 'start')
     live = live_keys(book)
+    clamp = clamps(book)
 
     def go(n, s):
-        k = (n, live_key(s, live[n]))
+        k = (n, live_key(s, live[n], clamp.get(n)))
         if k in memo:
             return memo[k]
         states.add(k)
@@ -310,12 +418,53 @@ def walk(book, start=None):
         memo[k] = (roads, lens, prob)
         return memo[k]
 
-    roads, lens, prob = go(first, start_state(cfg))
+    roads, lens, prob = go(first, start if isinstance(start, dict) and 'items' in start else start_state(cfg, start))
     return roads, lens, prob, states
 
 
+_WALK_BOOK = None
+
+
+def _walk_one(item):
+    name, alloc = item
+    r, l, pr, st = walk(_WALK_BOOK, alloc)
+    return name, r, l, pr, st
+
+
+def walk_all(book):
+    """Walk from every audit start (in parallel when there are several), and merge: roads and lengths are added up, the chance of
+    each ending is averaged over the starts, and the (page, sheet) sets are joined. Returns the merged four, plus per-start states."""
+    global _WALK_BOOK
+    starts = list(audit_starts(book['config']).items())
+    if len(starts) == 1:
+        res = [_walk_one_direct(book, *starts[0])]
+    else:
+        _WALK_BOOK = book
+        import multiprocessing as mp
+        try:
+            with mp.get_context('fork').Pool(min(len(starts), os.cpu_count() or 1)) as pool:
+                res = pool.map(_walk_one, starts)
+        except (ValueError, OSError):           # no fork on this system: one at a time
+            res = [_walk_one_direct(book, *x) for x in starts]
+    roads, lens, prob, states, per = {}, {}, {}, set(), {}
+    for name, r, l, pr, st in res:
+        for e, v in r.items(): roads[e] = roads.get(e, 0) + v
+        for e, v in l.items(): lens[e] = lens.get(e, 0) + v
+        for e, v in pr.items(): prob[e] = prob.get(e, 0) + v / len(res)
+        states |= st; per[name] = st
+    return roads, lens, prob, states, per
+
+
+def _walk_one_direct(book, name, alloc):
+    r, l, pr, st = walk(book, alloc)
+    return name, r, l, pr, st
+
+
 def jittered_start(cfg, rnd):
-    """The start sheet, each stat moved by up to config start_jitter (never below 1): readers do not all begin the same."""
+    """A simulated reader's first sheet: a character built from start_points if the book has character creation, else the start
+    sheet with each stat moved by up to config start_jitter (never below 1)."""
+    if cfg.get('start_points'):
+        return start_state(cfg, build_character(cfg, rnd))
     s = start_state(cfg)
     j = int(cfg.get('start_jitter', 0) or 0)
     for k in cfg.get('stats', []):
@@ -351,6 +500,60 @@ def simulate(book, readers=20000, seed=1, expect=None):
 
 
 # ---- the audit --------------------------------------------------------------------------------------------------------
+def choice_points(book, c):
+    """Net stat and skill points a choice gives (losses count against), and the things it gives and takes."""
+    cfg = book['config']; names = set(cfg.get('stats', [])) | set(cfg.get('skills', []))
+    pts, gets, loses = 0, [], []
+    for e in c['effects']:
+        if e.startswith('item:'):
+            gets.append(e[5:]); continue
+        if e.startswith('lose:'):
+            loses.append(e[5:]); continue
+        m = re.match(r'^([a-z_]+)([+-])(\d+)$', e)
+        if m and m.group(1) in names:
+            pts += int(m.group(3)) * (1 if m.group(2) == '+' else -1)
+    return pts, gets, loses
+
+
+def balance(book, readers=5000, seed=11):
+    """How the sheet grows: points and items per choice (from the plan), the six stats added up at each ending and how often each
+    gate can be taken by the readers who reach it (from simulated readers, who build their own characters)."""
+    cfg, pages = book['config'], book['pages']
+    counted = [(n, i, c) for n, p in pages.items() if p['kind'] != 'knot' for i, c in enumerate(p['choices'])
+               if not pages[c['target']]['kind'].startswith('end')]
+    pts = Counter(); items = 0; losses = 0
+    for n, i, c in counted:
+        v, g, l = choice_points(book, c); pts[v] += 1; items += bool(g); losses += bool(l) or v < 0
+    rnd = random.Random(seed)
+    first = min(n for n, p in pages.items() if p['kind'] == 'start')
+    arrive, open_ = Counter(), Counter(); totals = []
+    stats = cfg.get('stats', [])
+    for _ in range(readers):
+        n, s, steps = first, jittered_start(cfg, rnd), 0
+        while pages[n]['choices'] and steps < 500:
+            steps += 1
+            op = []
+            for i, c in enumerate(pages[n]['choices']):
+                if c['needs']:
+                    arrive[(n, i)] += 1
+                if needs_ok(s, c['needs'], cfg):
+                    op.append((i, c))
+                    if c['needs']:
+                        open_[(n, i)] += 1
+            if not op:
+                break
+            i, c = rnd.choices(op, [score(book, n, c) for _, c in op])[0]
+            s = apply(s, c['effects'], cfg); n = c['target']
+        if pages[n]['kind'] == 'end:life':
+            totals.append(sum(s.get(k, 0) for k in stats))
+    totals.sort()
+    pct = lambda q: totals[int(q * (len(totals) - 1))] if totals else 0
+    gates = {k: (open_[k] / arrive[k], arrive[k]) for k in arrive}
+    return dict(points=dict(pts), counted=len(counted), item_choices=items, loss_choices=losses,
+                end_stats=dict(mean=round(sum(totals) / len(totals), 1) if totals else 0, p10=pct(0.1), p50=pct(0.5), p90=pct(0.9), max=totals[-1] if totals else 0),
+                gates=gates)
+
+
 def audit(book):
     """Structure, reachability, takeable choices, stranded readers, the targets and the rubric.
     Returns a dict: fail, warn, info (lists of strings) and the numbers behind them."""
@@ -371,7 +574,7 @@ def audit(book):
         fail.append('no page has kind "start"')
     if fail:
         return dict(fail=fail, warn=warn, info=info)
-    roads, lens, prob, states = walk(book)
+    roads, lens, prob, states, per_start = walk_all(book)
     reached = {n for n, _ in states}
     for n in sorted(pages):
         if n not in reached:
@@ -431,6 +634,19 @@ def audit(book):
     ncp = max(1, len(choice_pages))
     for p in blanks:
         warn.append('page %d is blank: a choice leads here, but it is not written yet' % p['n'])
+    bal = balance(book)
+    lo_p, hi_p = T.get('points_per_choice', [1, 2])
+    off = sum(v for k, v in bal['points'].items() if not lo_p <= k <= hi_p)
+    if off:
+        warn.append('%d of %d choices give net points outside %d to %d: %s' % (off, bal['counted'], lo_p, hi_p,
+                    ', '.join('%+d on %d' % (k, v) for k, v in sorted(bal['points'].items()) if not lo_p <= k <= hi_p)))
+    if bal['counted'] and bal['item_choices'] / bal['counted'] < T.get('item_share', 0) * 0.8:
+        warn.append('a thing carried on %d%% of choices (target about %d%%)' % (100 * bal['item_choices'] / bal['counted'], 100 * T.get('item_share', 0)))
+    if T.get('end_stats') and abs(bal['end_stats']['p90'] - T['end_stats']) > 4:
+        warn.append('the six stats add up to %d at the end for the readers who build most (90th percentile; target about %d)' % (bal['end_stats']['p90'], T['end_stats']))
+    shut = [(k, v) for k, v in bal['gates'].items() if v[1] >= 20 and v[0] < 0.03 and pages[k[0]]['kind'] != 'knot']
+    for (n, i), (r, cnt) in sorted(shut):
+        warn.append('page %d: "%s" (needs %s) is open to %d%% of the readers who get there' % (n, pages[n]['choices'][i]['text'], pages[n]['choices'][i]['needs'], round(100 * r)))
     info += ['pages %d by status: %s; choice pages %d; endings %d' % (len(pages), ', '.join('%s %d' % (k, by_status.get(k, 0)) for k in STATUS_NAMES),
              len(choice_pages), len(endings)) + ('; roads that end at a blank page (unfinished): %d' % unfinished if blanks else ''),
              'choices %d; per page: 2 on %d%%, 3 on %d%%, 4 or more on %d%% (target %s)' % (sum(len(p['choices']) for p in choice_pages),
@@ -438,8 +654,11 @@ def audit(book):
              'endings by kind: %s (target %s)' % (', '.join('%s %d' % (k, kinds.get(k, 0)) for k in T['kinds']), ', '.join('%s %d' % kv for kv in T['kinds'].items())),
              'roads a reader can walk: %d; longest %d choice pages; full roads within %d to %d pages: %d%%' % (sum(roads.values()), longest, lo, hi,
              round(100 * full_in / max(1, full_roads))),
-             'reader sheets explored: %d (only the parts of a sheet that a later choice reads)' % len(states)]
-    return dict(fail=fail, warn=warn, info=info, roads=roads, lens=lens, prob=prob, dist=dist, kinds=dict(kinds), longest=longest, by_status=dict(by_status),
+             'reader sheets explored: %d (only the parts of a sheet that a later choice reads), from %d starting characters (%s)' % (len(states), len(per_start), ', '.join(per_start)),
+             'per choice: net points %s; a thing carried on %d%%; a loss on %d; the six stats at the end of a life: median %s, 90th percentile %s (target about %s)' % (
+                 ', '.join('%+d x%d' % kv for kv in sorted(bal['points'].items())), round(100 * bal['item_choices'] / max(1, bal['counted'])), bal['loss_choices'],
+                 bal['end_stats']['p50'], bal['end_stats']['p90'], T.get('end_stats', '-'))]
+    return dict(fail=fail, warn=warn, info=info, roads=roads, lens=lens, prob=prob, dist=dist, kinds=dict(kinds), longest=longest, by_status=dict(by_status), balance=bal,
                 endings=endings, choice_pages=choice_pages, fav=fav, obvious=obvious, states=len(states))
 
 
@@ -512,6 +731,8 @@ def analysis(book, a=None, readers=20000):
         lens.setdefault(str(d), {}); k = pages[e]['kind'][4:]; lens[str(d)][k] = lens[str(d)].get(k, 0) + v
     out.update(
         statuses=[dict(name=k, text=t, count=a['by_status'].get(k, 0)) for k, t in STATUSES],
+        balance=dict((k, v) for k, v in a['balance'].items() if k != 'gates'),
+        gates={'%d.%d' % k: [round(v[0], 3), v[1]] for k, v in a['balance']['gates'].items()},
         flags=[f for f in book.get('flags', []) if not f.get('done')],
         readers=readers, longest=a['longest'], dist={str(k): v for k, v in a['dist'].items()}, kinds=a['kinds'],
         roads_total=sum(a['roads'].values()), lengths=lens, states=a['states'],

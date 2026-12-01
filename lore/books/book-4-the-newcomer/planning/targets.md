@@ -33,6 +33,14 @@ No single ending above 5% of readers; none below 0.5% unless it is meant to be r
 written: make the roads that go on more tempting than the small endings beside them, move two or three trap endings into non-ending
 setbacks, and keep early ends rare per page.
 
+## Characters and growth (agreed 1 December 2026)
+| | Target | Now |
+|---|---|---|
+| Starting character | 10 points over the six stats, 0 to 5 each (even, focused, or random) | as targeted (`start_points` 10, `start_max` 5) |
+| What a choice gives | 1 to 2 net points (losses count against), often a thing carried; losses and injuries now and then | +1 on 130, +2 on 118; a thing on 26%; 4 losses |
+| The six stats at the end | about 25 for the readers who build most | median 19, 90th percentile 22 |
+| What the reader sees | nothing of the numbers; only the roads their sheet allows (draft mode shows the sheet and greys out the rest) | as targeted |
+
 ## 3. The rubric (how likely a choice is, from its wording)
 A choice scores 1, plus each pull its wording shows (each once):
 

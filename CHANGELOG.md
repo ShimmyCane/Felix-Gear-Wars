@@ -4,6 +4,17 @@ Newest first. The version number is `F.version` in `js/data.js`; the balance num
 
 ## 0.18.2
 
+- **Book 4: characters and balance.**
+  - **Making a character:** you begin by spending 10 points on the six stats (0 to 5 in each; spread them, focus them, or press
+    "Surprise me").
+  - **What a choice gives:** every ordinary choice now gives 1 or 2 points, and many give a thing to carry (some take one away). Some
+    things count towards a need: a spear in your pack is one more point of spear.
+  - **Hidden numbers:** outside draft mode, the sheet and the stat requirements are hidden, and a road your sheet does not allow simply
+    isn't shown. Draft mode shows the sheet, and greys out the roads you can't take yet with what they need.
+  - **Testing:** the audit walks from four sample characters (even, fighter, scholar, rogue) in parallel; simulated readers build their
+    own characters. Targets are 1 to 2 points per choice, a thing carried on about half of the choices, and about 25 for the six stats
+    added up at the end of a life (for the readers who build most). The map's reader panel uses the same 10-point character.
+
 - **Read as a reader, in the storyline map** (`planning/tree.html`):
   - choose your starting stats, or nudge them at random, then read page by page; each choice changes your sheet, and only the choices
     your sheet allows are shown;

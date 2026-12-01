@@ -20,5 +20,5 @@ The pie is very good.
 
 ## Choices
 
-- [11] Run errands for Baron Brassback's companies {horde+1, trade+1}
+- [11] Run errands for Baron Brassback's companies {horde+1, trade+1, charisma+1}
 - [11] Ask him to teach you his counting {ledger+1}

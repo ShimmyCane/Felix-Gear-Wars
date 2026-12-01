@@ -16,5 +16,5 @@ Or there is another way to make yourself useful. The Baron's brass goes west alo
 
 ## Choices
 
-- [109] Learn the Horde's tongue {horde+1, speech+1}
+- [109] Learn the Horde's tongue {horde+1, speech+1, charisma+1}
 - [110] Smuggle brass for the Baron {coins+2, stealth+1}

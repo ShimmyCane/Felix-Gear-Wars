@@ -1,0 +1,9 @@
+# Page 98: The Rune School
+
+At the Keep, Juno opens a tower of her own beside the mine and needs a teacher. You could teach battle runes, or dig into the cold blue runes of the mine. Or you could go home to the old crooked tower in the marsh, with your books.
+
+## Choices
+
+- [22] Teach battle runes {runes+1}
+- [22] Study the cold blue runes of the mine {runes+1, intelligence+1}
+- [157] Go back to the old marsh tower with your books

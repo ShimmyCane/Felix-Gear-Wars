@@ -16,5 +16,5 @@ Crow is asleep on his bucket, with the black book open on his knees. You could c
 
 ## Choices
 
-- [11] Read the black book over Crow's shoulder {grave+1, intelligence+1}
+- [11] Read the black book over Crow's shoulder {grave+1, intelligence+1, item:gravebook}
 - [66] Dig up the brass buttons to sell {coins+2, evil+1}

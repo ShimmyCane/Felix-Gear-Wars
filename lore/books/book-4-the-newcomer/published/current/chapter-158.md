@@ -19,4 +19,4 @@ Tobin's soldiers would not like it. The Horde is the enemy. But the gold is real
 ## Choices
 
 - [31] Sell to the squads at fair prices {good+1, trade+1, works+1}
-- [31] Sell to the Horde too, at night {coins+3, horde+1, chaos+1, trade+1}
+- [31] Sell to the Horde too, at night {coins+3, horde+1, chaos+1, trade+1, charisma+1}

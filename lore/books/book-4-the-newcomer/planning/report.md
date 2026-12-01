@@ -7,63 +7,64 @@ Made by tools/cyoa. Do not edit by hand.
 - pages 185 by status: blank 0, sketch 79, outline 0, draft 56, polished 50; choice pages 135; endings 50
 - choices 326; per page: 2 on 77%, 3 on 18%, 4 or more on 5% (target 70, 20, 10)
 - endings by kind: life 16, early 16, trap 11, small 7 (target life 16, early 12, trap 6, small 6)
-- roads a reader can walk: 2857489; longest 26 choice pages; full roads within 18 to 25 pages: 92%
-- reader sheets explored: 913467 (only the parts of a sheet that a later choice reads)
+- roads a reader can walk: 15537307; longest 26 choice pages; full roads within 18 to 25 pages: 90%
+- reader sheets explored: 924353 (only the parts of a sheet that a later choice reads), from 4 starting characters (even, fighter, scholar, rogue)
+- per choice: net points +1 x130, +2 x118; a thing carried on 26%; a loss on 4; the six stats at the end of a life: median 19, 90th percentile 22 (target about 25)
 
 ## Endings
 
 | Page | Ending | Kind | Status | Roads | Shortest | Longest | Predicted readers |
 |---|---|---|---|---|---|---|---|
-| 71 | Drowned at the Ford | early | draft | 52 | 7 | 10 | 6.8% |
-| 49 | Exiled | early | polished | 55 | 3 | 12 | 5.2% |
-| 63 | Taken by the Horde | early | draft | 2 | 4 | 5 | 4.6% |
-| 47 | Fallen | early | polished | 2059 | 3 | 18 | 4.6% |
-| 162 | Clapped in Irons | early | draft | 735 | 10 | 16 | 2.7% |
-| 130 | Sold Out | early | sketch | 1939 | 11 | 19 | 1.2% |
-| 48 | Lost | early | polished | 4 | 7 | 10 | 1.0% |
-| 90 | Hunted | early | sketch | 17 | 9 | 11 | 1.0% |
-| 78 | Lost in the Pines | early | sketch | 52 | 9 | 12 | 1.0% |
-| 184 | The Fever Year | early | sketch | 24076 | 15 | 23 | 0.5% |
-| 178 | Caught Between | early | sketch | 1939 | 12 | 20 | 0.4% |
-| 123 | Lost in the Ring | early | sketch | 116 | 11 | 17 | 0.3% |
-| 182 | The Last Ridge | early | sketch | 32741 | 15 | 24 | 0.2% |
-| 179 | The Arrow You Didn't Hear | early | sketch | 512 | 11 | 17 | 0.2% |
-| 124 | Struck by the Ash | early | sketch | 116 | 12 | 18 | 0.1% |
-| 108 | Buried by Your Own | early | sketch | 1 | 10 | 10 | 0.1% |
-| 154 | The Honest Smuggler | life | draft | 108660 | 13 | 25 | 4.2% |
-| 40 | Master of the Brass Works | life | polished | 289260 | 14 | 26 | 3.4% |
-| 43 | The Valley's Healer | life | polished | 340350 | 14 | 25 | 2.0% |
-| 45 | Voice of the Valley | life | polished | 515233 | 14 | 26 | 1.8% |
-| 46 | The Bridge Between | life | polished | 173949 | 14 | 26 | 0.8% |
-| 153 | Auditor of the Valley | life | draft | 17734 | 14 | 23 | 0.6% |
-| 155 | The Shadow Broker | life | draft | 17379 | 13 | 23 | 0.5% |
-| 39 | Keeper of the Wall | life | polished | 366550 | 14 | 26 | 0.5% |
-| 141 | The Toolmaker | life | draft | 11682 | 14 | 23 | 0.3% |
-| 42 | The Lantern Penitent | life | polished | 10857 | 14 | 24 | 0.3% |
-| 146 | The Herbal Alchemist | life | draft | 4810 | 14 | 21 | 0.2% |
-| 156 | Ambassador to the Horde | life | sketch | 35361 | 14 | 24 | 0.2% |
-| 136 | Captain of the Watch | life | draft | 23713 | 14 | 23 | 0.1% |
-| 44 | Through the Far Ring | life | polished | 15088 | 15 | 25 | 0.1% |
-| 148 | Keeper of the Rings | life | sketch | 1346 | 15 | 22 | 0.1% |
-| 41 | Dark Lord of the Reed Sea | life | polished | 158 | 16 | 22 | 0.0% |
-| 50 | A Quiet Life | small | polished | 599134 | 7 | 26 | 8.4% |
-| 161 | A Rest Well Earned | small | draft | 49844 | 11 | 21 | 6.7% |
-| 114 | Bread for the Squads | small | draft | 3166 | 10 | 18 | 6.3% |
-| 101 | Keeper of the Old Hall | small | draft | 10 | 7 | 9 | 5.1% |
-| 84 | Reeve of Bramley Cross | small | draft | 54 | 9 | 12 | 4.0% |
-| 77 | The Guard's Farm | small | draft | 416 | 10 | 14 | 3.5% |
-| 157 | The Old Tower | small | sketch | 20 | 9 | 13 | 0.5% |
-| 66 | Caught in the Grave Field | trap | draft | 1 | 4 | 4 | 5.1% |
-| 65 | The Bottom of the Hill | trap | draft | 1 | 5 | 5 | 3.4% |
-| 67 | The Miller Finds Out | trap | draft | 1 | 4 | 4 | 3.1% |
-| 150 | The Last Councillor | trap | sketch | 186856 | 13 | 24 | 2.7% |
-| 129 | Teodor's Bargain | trap | sketch | 1465 | 10 | 18 | 2.0% |
-| 139 | The Pouring Accident | trap | sketch | 19514 | 14 | 23 | 1.7% |
-| 94 | The Bow That Broke | trap | sketch | 32 | 8 | 12 | 1.5% |
-| 112 | The Baron's Dungeon | trap | sketch | 5 | 7 | 8 | 0.6% |
-| 99 | The Heart Skips | trap | sketch | 4 | 8 | 11 | 0.3% |
-| 169 | The Wrong Side of the Mist | trap | sketch | 416 | 12 | 16 | 0.1% |
-| 127 | The Crown That Rusted | trap | sketch | 4 | 12 | 14 | 0.0% |
+| 71 | Drowned at the Ford | early | draft | 224 | 7 | 10 | 7.1% |
+| 47 | Fallen | early | polished | 10322 | 3 | 18 | 6.2% |
+| 49 | Exiled | early | polished | 244 | 3 | 12 | 5.2% |
+| 63 | Taken by the Horde | early | draft | 8 | 4 | 5 | 4.6% |
+| 162 | Clapped in Irons | early | draft | 3638 | 10 | 16 | 2.7% |
+| 130 | Sold Out | early | sketch | 8164 | 11 | 19 | 1.0% |
+| 78 | Lost in the Pines | early | sketch | 224 | 9 | 12 | 1.0% |
+| 48 | Lost | early | polished | 24 | 7 | 10 | 1.0% |
+| 90 | Hunted | early | sketch | 68 | 9 | 11 | 0.9% |
+| 123 | Lost in the Ring | early | sketch | 1268 | 10 | 17 | 0.8% |
+| 182 | The Last Ridge | early | sketch | 174907 | 14 | 24 | 0.5% |
+| 184 | The Fever Year | early | sketch | 113904 | 15 | 23 | 0.4% |
+| 124 | Struck by the Ash | early | sketch | 1268 | 11 | 18 | 0.4% |
+| 178 | Caught Between | early | sketch | 8164 | 12 | 20 | 0.4% |
+| 179 | The Arrow You Didn't Hear | early | sketch | 2120 | 11 | 17 | 0.2% |
+| 108 | Buried by Your Own | early | sketch | 4 | 10 | 10 | 0.1% |
+| 154 | The Honest Smuggler | life | draft | 533112 | 13 | 25 | 3.3% |
+| 40 | Master of the Brass Works | life | polished | 1510751 | 13 | 26 | 3.0% |
+| 45 | Voice of the Valley | life | polished | 2880669 | 13 | 26 | 2.6% |
+| 43 | The Valley's Healer | life | polished | 2026997 | 14 | 25 | 2.3% |
+| 39 | Keeper of the Wall | life | polished | 2145275 | 13 | 26 | 1.1% |
+| 46 | The Bridge Between | life | polished | 845070 | 13 | 26 | 0.7% |
+| 153 | Auditor of the Valley | life | draft | 102338 | 13 | 23 | 0.6% |
+| 155 | The Shadow Broker | life | draft | 88112 | 13 | 23 | 0.5% |
+| 42 | The Lantern Penitent | life | polished | 303564 | 14 | 26 | 0.4% |
+| 44 | Through the Far Ring | life | polished | 168112 | 14 | 25 | 0.3% |
+| 136 | Captain of the Watch | life | draft | 120300 | 13 | 23 | 0.3% |
+| 141 | The Toolmaker | life | draft | 48814 | 14 | 23 | 0.2% |
+| 148 | Keeper of the Rings | life | sketch | 12692 | 14 | 22 | 0.2% |
+| 156 | Ambassador to the Horde | life | sketch | 234595 | 14 | 25 | 0.2% |
+| 146 | The Herbal Alchemist | life | draft | 28788 | 14 | 21 | 0.2% |
+| 41 | Dark Lord of the Reed Sea | life | polished | 1241 | 15 | 22 | 0.0% |
+| 50 | A Quiet Life | small | polished | 2935848 | 7 | 26 | 7.8% |
+| 114 | Bread for the Squads | small | draft | 13340 | 10 | 18 | 5.5% |
+| 161 | A Rest Well Earned | small | draft | 224536 | 11 | 21 | 5.4% |
+| 101 | Keeper of the Old Hall | small | draft | 40 | 7 | 9 | 4.8% |
+| 84 | Reeve of Bramley Cross | small | draft | 240 | 9 | 12 | 4.2% |
+| 77 | The Guard's Farm | small | draft | 1792 | 10 | 14 | 3.7% |
+| 157 | The Old Tower | small | sketch | 120 | 9 | 13 | 0.5% |
+| 66 | Caught in the Grave Field | trap | draft | 4 | 4 | 4 | 5.1% |
+| 65 | The Bottom of the Hill | trap | draft | 4 | 5 | 5 | 3.4% |
+| 67 | The Miller Finds Out | trap | draft | 4 | 4 | 4 | 3.1% |
+| 150 | The Last Councillor | trap | sketch | 888424 | 13 | 24 | 2.7% |
+| 129 | Teodor's Bargain | trap | sketch | 6166 | 10 | 18 | 1.7% |
+| 139 | The Pouring Accident | trap | sketch | 89826 | 13 | 23 | 1.5% |
+| 94 | The Bow That Broke | trap | sketch | 128 | 8 | 12 | 1.4% |
+| 112 | The Baron's Dungeon | trap | sketch | 20 | 7 | 8 | 0.6% |
+| 99 | The Heart Skips | trap | sketch | 24 | 8 | 11 | 0.2% |
+| 169 | The Wrong Side of the Mist | trap | sketch | 1792 | 12 | 16 | 0.1% |
+| 127 | The Crown That Rusted | trap | sketch | 18 | 12 | 14 | 0.0% |
 
 ## Eras (the letters in road codes)
 
@@ -86,55 +87,55 @@ From 5,000 simulated readers. Read one with `cyoa.py road PLAN CODE`, or paste i
 
 | Ending | Typical road | Readers |
 |---|---|---|
-| 50 A Quiet Life | `A02010202B04C0501` | 397 |
-| 71 Drowned at the Ford | `A02010202B04C0401D03` | 318 |
-| 161 A Rest Well Earned | `A02010202B04C050302DEF11G0201H08` | 354 |
-| 114 Bread for the Squads | `A02020201B04C02010201DEF11G01` | 331 |
-| 49 Exiled | `A030103` | 248 |
-| 101 Keeper of the Old Hall | `A02020201B02C0302` | 262 |
-| 66 Caught in the Grave Field | `A02020202` | 248 |
-| 63 Taken by the Horde | `A01020203` | 240 |
-| 47 Fallen | `A010103` | 250 |
-| 154 The Honest Smuggler | `A02010202B04C050302DEF11G0201H07I0102` | 213 |
-| 84 Reeve of Bramley Cross | `A02010202B04C0402D010102` | 211 |
-| 77 The Guard's Farm | `A02010202B04C0401D01020101E03` | 171 |
-| 65 The Bottom of the Hill | `A0201020102` | 167 |
-| 40 Master of the Brass Works | `A03020202B02C04D0202E01F10G02H02I0101J02` | 178 |
-| 67 The Miller Finds Out | `A03020201` | 147 |
-| 150 The Last Councillor | `A03020101B02C04D020101E01F02G02020101H06I0203` | 141 |
-| 162 Clapped in Irons | `A03010202B02C04D010101E01F02G03` | 125 |
-| 43 The Valley's Healer | `A01020202B03C0102DE02F11G0201H04I02J05` | 106 |
-| 129 Teodor's Bargain | `A01020202B01C02D0102E02F07G03` | 114 |
-| 45 Voice of the Valley | `A0101010201B04C0402D010101E01F01G010101H04I02J07` | 78 |
-| 139 The Pouring Accident | `A03010202B02C04D0202E02F10G01H02I0103` | 106 |
-| 94 The Bow That Broke | `A02010202B02C010202` | 65 |
-| 130 Sold Out | `A01020202B03C010101DE02F07G0103` | 53 |
-| 48 Lost | `A02010202B02C0203` | 52 |
-| 90 Hunted | `A03020202B04C0102D0101` | 47 |
+| 50 A Quiet Life | `A02010202B04C0501` | 394 |
+| 71 Drowned at the Ford | `A02010202B04C0401D03` | 316 |
+| 47 Fallen | `A010103` | 269 |
+| 114 Bread for the Squads | `A02020201B04C020202DEF11G01` | 277 |
+| 161 A Rest Well Earned | `A03020102B02C04D0102E02F11G0201H08` | 314 |
+| 49 Exiled | `A030103` | 256 |
+| 66 Caught in the Grave Field | `A02020202` | 254 |
+| 101 Keeper of the Old Hall | `A02020201B02C0302` | 277 |
+| 63 Taken by the Horde | `A01020203` | 248 |
+| 84 Reeve of Bramley Cross | `A02010202B04C0402D010102` | 206 |
+| 77 The Guard's Farm | `A03020102B04C0401D020102E03` | 172 |
+| 65 The Bottom of the Hill | `A0201020102` | 170 |
+| 154 The Honest Smuggler | `A02020201B04C0401D010101E02F11G0201H07I020202` | 157 |
+| 67 The Miller Finds Out | `A03020201` | 159 |
+| 40 Master of the Brass Works | `A03020102B04C050301DEF11G0201H02I0101J02` | 150 |
+| 150 The Last Councillor | `A02020201B04C02010202DEF03G0202H06I0103` | 118 |
+| 162 Clapped in Irons | `A03010202B02C04D0202E02F02G03` | 137 |
+| 45 Voice of the Valley | `A03020101B02C04D010101E01F04G0102H04I02J07` | 109 |
+| 43 The Valley's Healer | `A0201020101B02C010101DE0101F04G0101H06I0201J05` | 109 |
+| 129 Teodor's Bargain | `A01020102B01C02D010101E02F07G03` | 90 |
+| 139 The Pouring Accident | `A03020202B02C04D0202E01F10G01H02I0103` | 74 |
+| 94 The Bow That Broke | `A02010202B02C010202` | 82 |
+| 39 Keeper of the Wall | `A01010202B01C01D020202E0102F01G010202H06I0202J01` | 43 |
+| 130 Sold Out | `A01020102B04C010301D01EF07G0203` | 50 |
 | 78 Lost in the Pines | `A02010202B04C0401D010202` | 48 |
-| 46 The Bridge Between | `A03010202B04C050302DEF11G0202H06I0101J08` | 38 |
-| 153 Auditor of the Valley | `A03020102B04C010102D02EF02G010101H07I0101` | 27 |
-| 112 The Baron's Dungeon | `A01020202B03C0202` | 24 |
-| 155 The Shadow Broker | `A01020202B01C02D0102E02F02G02020102H07I0201` | 26 |
-| 39 Keeper of the Wall | `A01010202B01C01D020202E0102F01G010202H06I0202J01` | 30 |
-| 184 The Fever Year | `A01020102B04C050301DEF04G0101H04I010302` | 24 |
-| 157 The Old Tower | `A02010202B02C020202DE03` | 19 |
-| 178 Caught Between | `A03020202B04C0102D0202EF07G010202` | 18 |
-| 141 The Toolmaker | `A02010101B02C010101DE0102F11G0201H02I0102` | 19 |
-| 123 Lost in the Ring | `A0201020101B02C02020102DE02F05G02` | 9 |
-| 42 The Lantern Penitent | `A02020201B04C020202DEF11G0202H04I02J04` | 14 |
-| 99 The Heart Skips | `A02010202B02C020102` | 20 |
-| 146 The Herbal Alchemist | `A02020102B04C050302DEF03G020102H04I0102` | 6 |
-| 182 The Last Ridge | `A01010201B02C0301D0201E01F01G010202H01I010302` | 12 |
-| 179 The Arrow You Didn't Hear | `A02020201B04C020202DEF03G0103` | 5 |
-| 156 Ambassador to the Horde | `A03020102B04C0102D0202EF09G020201H04I010301J09` | 8 |
-| 124 Struck by the Ash | `A0201020101B02C02010102DE01F05G0102` | 10 |
-| 169 The Wrong Side of the Mist | `A01020102B04C0401D020102E010302` | 5 |
-| 136 Captain of the Watch | `A01020101B01C01D020202E0101F04G020102H01I0102` | 8 |
-| 44 Through the Far Ring | `A0201020101B04C050301DEF04G0102H05I01J06` | 4 |
+| 48 Lost | `A02010202B02C0203` | 72 |
+| 90 Hunted | `A03020202B04C0102D0101` | 48 |
+| 123 Lost in the Ring | `A02010202B04C050302DEF05G02` | 53 |
+| 46 The Bridge Between | `A03020202B02C04D010101E02F09G0101H06I010401J08` | 46 |
+| 153 Auditor of the Valley | `A03010201B02C04D0202E01F11G0201H07I0101` | 36 |
+| 112 The Baron's Dungeon | `A01020202B03C0202` | 28 |
+| 155 The Shadow Broker | `A01020202B01C02D0102E02F11G0202H07I0201` | 22 |
+| 182 The Last Ridge | `A01010201B02C0301D0201E01F01G010202H01I010302` | 24 |
+| 157 The Old Tower | `A02010202B02C020202DE03` | 22 |
+| 184 The Fever Year | `A02010102B02C04D010101E01F09G0101H04I010302` | 17 |
+| 124 Struck by the Ash | `A02010202B02C010101DE0102F05G0102` | 17 |
+| 178 Caught Between | `A01020102B04C0402D0102E02F07G020202` | 13 |
+| 42 The Lantern Penitent | `A02020201B04C0402D020101E02F11G0201H02I0101J04` | 13 |
+| 44 Through the Far Ring | `A02010202B02C02020102DE01F11G0202H06I0201J06` | 21 |
+| 136 Captain of the Watch | `A03020101B04C0401D020202E02F10G01H01I0102` | 9 |
+| 99 The Heart Skips | `A02010202B02C020102` | 15 |
+| 141 The Toolmaker | `A02010101B02C010101DE0101F08G010102H02I0102` | 10 |
+| 148 Keeper of the Rings | `A02010202B02C010201DE0101F04G0101H05I0201` | 14 |
+| 156 Ambassador to the Horde | `A03020202B02C04D010101E02F09G0201H04I02J09` | 11 |
+| 146 The Herbal Alchemist | `A02020201B02C0301D0201E01F11G0202H04I0102` | 10 |
+| 179 The Arrow You Didn't Hear | `A02020201B04C020201DEF03G0103` | 9 |
+| 169 The Wrong Side of the Mist | `A01010202B04C0401D020102E010302` | 5 |
 | 108 Buried by Your Own | `A02020201B04C0201010102` | 2 |
-| 127 The Crown That Rusted | `A02020201B04C0402D020102E02F06G0102` | 1 |
-| 41 Dark Lord of the Reed Sea | `A02020201B04C02010102DEF06G0101H03I0101J03` | 1 |
+| 127 The Crown That Rusted | `A02020201B04C0201010101DEF06G0102` | 4 |
 
 ## The rubric on each page
 
@@ -436,11 +437,12 @@ From 5,000 simulated readers. Read one with `cyoa.py road PLAN CODE`, or paste i
 
 ## Warnings
 
-- ending 50 (A Quiet Life) is predicted 8.4% of readers (target: under 5%)
-- ending 71 (Drowned at the Ford) is predicted 6.8% of readers (target: under 5%)
-- ending 161 (A Rest Well Earned) is predicted 6.7% of readers (target: under 5%)
-- ending 114 (Bread for the Squads) is predicted 6.3% of readers (target: under 5%)
+- ending 50 (A Quiet Life) is predicted 7.8% of readers (target: under 5%)
+- ending 71 (Drowned at the Ford) is predicted 7.1% of readers (target: under 5%)
+- ending 47 (Fallen) is predicted 6.2% of readers (target: under 5%)
+- ending 114 (Bread for the Squads) is predicted 5.5% of readers (target: under 5%)
+- ending 161 (A Rest Well Earned) is predicted 5.4% of readers (target: under 5%)
 - ending 49 (Exiled) is predicted 5.2% of readers (target: under 5%)
-- ending 101 (Keeper of the Old Hall) is predicted 5.1% of readers (target: under 5%)
 - ending 66 (Caught in the Grave Field) is predicted 5.1% of readers (target: under 5%)
 - the longest road is 26 choice pages (target: 25 at most)
+- a thing carried on 25% of choices (target about 50%)

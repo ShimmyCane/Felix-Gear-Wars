@@ -4,5 +4,5 @@ The leak leads to the army's quartermaster, a cheerful man everyone likes, who h
 
 ## Choices
 
-- [118] Tell Pim the truth and turn him in {law+1, works+1}
-- [118] Make him pay it back quietly and keep him on {charisma+1, coins+1}
+- [118] Tell Pim the truth and turn him in {law+1, works+1, speech+1}
+- [118] Make him pay it back quietly and keep him on {charisma+1, coins+1, item:purse}

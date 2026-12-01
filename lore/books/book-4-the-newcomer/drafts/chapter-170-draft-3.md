@@ -4,5 +4,5 @@ Hask's contract has small writing at the bottom, and you did not read it. It say
 
 ## Choices
 
-- [93] Work off the contract, gear by gear {forge+1, coins-1, trap}
-- [93] Break the contract and pay the fine {coins-3, chaos+1}
+- [93] Work off the contract, gear by gear {forge+1, coins-1, trap, item:gear}
+- [93] Break the contract and pay the fine {coins-3, chaos+1, ledger+1, item:purse, intelligence+1}

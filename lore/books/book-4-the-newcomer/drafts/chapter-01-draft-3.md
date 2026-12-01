@@ -24,6 +24,6 @@ You have nothing. No trade, no friends, no coins worth counting. Whatever you be
 
 ## Choices
 
-- [2] Run to the wall, where spears are being handed out {strength+1, spear+1}
+- [2] Run to the wall, where spears are being handed out {strength+1, spear+1, item:spear}
 - [3] Follow the old woman with the oil can up the hill {intelligence+1}
-- [4] Stay in the market, where the bread is {dexterity+1, coins+1}
+- [4] Stay in the market, where the bread is {dexterity+1, coins+1, item:bread}

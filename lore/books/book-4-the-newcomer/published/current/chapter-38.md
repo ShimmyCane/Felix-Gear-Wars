@@ -30,7 +30,7 @@ Some roads are open to you now, and some are closed, and that is the shape of a 
 
 ## Choices
 
-- [39] Keep the wall to the end (needs spear 2 and law 1 or spear 3)
+- [39] Keep the wall to the end (needs spear 2 and law 1 or spear 3 or defence 4)
 - [40] Run the brass works to the end (needs ledger 2 and coins 6 or ledger 2 and good 2 or forge 4 or forge 3 and coins 5)
 - [41] Rule the Reed Sea (needs grave 2 and evil 2)
 - [42] Carry the lantern (needs grave 1 and good 1 or item:lantern and good 2)

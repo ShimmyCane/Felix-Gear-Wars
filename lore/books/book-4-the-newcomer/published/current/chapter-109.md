@@ -5,4 +5,4 @@ The Horde at home is farmers and grandmothers, children and goats. They are curi
 ## Choices
 
 - [166] Live among them as a friend {horde+1, charisma+1, good+1}
-- [111] Carry their news to the Works {works+1, stealth+1}
+- [111] Carry their news to the Works {works+1, stealth+1, dexterity+1}

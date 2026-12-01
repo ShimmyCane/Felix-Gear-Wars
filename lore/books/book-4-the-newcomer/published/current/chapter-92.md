@@ -24,5 +24,5 @@ You could take the whole batch off the wagon tonight, tell Sela everything, and 
 
 ## Choices
 
-- [93] Own up and remake the batch {law+1, forge+1, coins-1}
+- [93] Own up and remake the batch {law+1, forge+1, coins-1, strength+1}
 - [94] Hide the bad batch in the wagon

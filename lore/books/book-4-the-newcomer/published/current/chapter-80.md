@@ -22,5 +22,5 @@ You could tell her. Right now. Take the bag out and put it on the ledger and exp
 
 ## Choices
 
-- [83] Hide the silver in a false line of the ledger {coins+2, stealth+1, chaos+1}
+- [83] Hide the silver in a false line of the ledger {coins+2, stealth+1, chaos+1, item:ledger}
 - [82] Tell Mara what you did {law+1, charisma+1}

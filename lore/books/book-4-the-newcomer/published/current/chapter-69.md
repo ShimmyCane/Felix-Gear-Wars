@@ -23,4 +23,4 @@ Holm looks at you. You have been on the road long enough for him to ask.
 ## Choices
 
 - [72] Lead the counter-charge up the slope {spear+1, defence+1}
-- [73] Track the raiders into the pines alone {stealth+1}
+- [73] Track the raiders into the pines alone {stealth+1, dexterity+1}

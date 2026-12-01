@@ -19,5 +19,5 @@ You could tell him everything. All of it. It would cost you the purse, and maybe
 ## Choices
 
 - [128] Confess everything to Tobin {good+1, law+1, works+1, charisma+1}
-- [128] Keep selling to both sides, carefully (needs stealth 3) {coins+3, horde+1, chaos+1}
+- [128] Keep selling to both sides, carefully (needs stealth 3) {coins+3, horde+1, chaos+1, trade+1}
 - [129] Sell the Works' plan to Gate Captain Teodor

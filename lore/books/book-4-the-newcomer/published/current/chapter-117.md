@@ -18,5 +18,5 @@ You could go through every soldier's pay, line by line, to the last coin, and kn
 
 ## Choices
 
-- [118] Count every soldier's pay to the coin {ledger+1, law+1}
+- [118] Count every soldier's pay to the coin {ledger+1, law+1, item:purse}
 - [193] Find the quartermaster who is stealing {ledger+1, intelligence+1, works+1}

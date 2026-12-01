@@ -23,5 +23,5 @@ You could hold your place in the line, where you are needed, and trust Lew to hi
 ## Choices
 
 - [69] Hold the ford against the Horde's wave {spear+1, defence+1, works+1}
-- [70] Take a blow meant for your friend {health-1, speech+1, good+1, item:scar}
+- [70] Take a blow meant for your friend {health-1, speech+1, good+1, item:scar, charisma+1}
 - [71] Let the line break and save yourself

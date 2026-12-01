@@ -4,5 +4,5 @@ Cattle thieves come down in the night and drive half the town's cows up into the
 
 ## Choices
 
-- [38] Bring them back for trial {law+1, spear+1}
+- [38] Bring them back for trial {law+1, spear+1, strength+1}
 - [182] Follow them over the last ridge alone

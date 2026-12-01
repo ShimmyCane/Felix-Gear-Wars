@@ -4,5 +4,5 @@ A spark catches the timber roof of the foundry on the night the first tank is in
 
 ## Choices
 
-- [131] Save the moulds {forge+1, health-1, trap}
+- [131] Save the moulds {forge+2, health-1, trap}
 - [131] Save the workers first {good+1, charisma+1}

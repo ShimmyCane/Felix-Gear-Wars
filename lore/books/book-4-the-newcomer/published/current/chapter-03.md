@@ -24,5 +24,5 @@ Behind the wheel, under a blanket on a camp bed, someone is groaning. And anothe
 
 ## Choices
 
-- [7] Learn the pegboard, gear by gear {forge+1, intelligence+1}
-- [8] Help Oda with the wounded {healing+1, good+1}
+- [7] Learn the pegboard, gear by gear {forge+1, intelligence+1, item:gear}
+- [8] Help Oda with the wounded {healing+1, good+1, health+1}

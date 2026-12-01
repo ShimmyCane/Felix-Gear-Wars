@@ -22,5 +22,5 @@ The big book is waiting on the table. The scoop is hanging on its nail.
 
 ## Choices
 
-- [60] Learn to keep the mill's ledger {ledger+1, intelligence+1}
-- [61] Skim a little flour to sell on the side {coins+2, trade+1, chaos+1}
+- [60] Learn to keep the mill's ledger {ledger+1, intelligence+1, item:ledger}
+- [61] Skim a little flour to sell on the side {coins+2, trade+1, chaos+1, charisma+1}

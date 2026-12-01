@@ -98,3 +98,13 @@ begin at page 1, and read through the map. Each choice applies its effects to yo
 (a checkbox shows the others, greyed, with what they need). Beside your sheet is what simulated readers have when they reach the same
 page: the average and the usual range (10th to 90th percentile). Simulated readers start with jittered stats too, so the ranges show
 real variety. Your road code builds as you go; **Back one step** and **Start again** do what they say.
+
+## Characters, items and balance
+- **Character creation:** `start_points` (Book 4: 10) spent on the stats, each 0 to `start_max` (5). The reader makes a character on
+  page 1; simulated readers build their own (an even spread, a focused one with some stats at 0, or a random one); the audit walks from
+  each of `audit_starts` (Book 4: even, fighter, scholar, rogue) in parallel and merges the results.
+- **Things carried:** `item:x` gives one, `lose:x` takes it away (spent, broken, stolen). `item_bonus` lets a thing count towards a need
+  (`{"spear": {"spear": 1}}`: a spear in your pack is one more point of spear).
+- **Balance targets** (`targets`): `points_per_choice` (net stat and skill points per ordinary choice; Book 4: 1 to 2, losses count
+  against), `item_share` (how often a choice gives a thing), `end_stats` (the six stats added up at the end of a life, for the readers who
+  build most). The audit reports each, and warns about any gate that almost no reader who gets there can pass.

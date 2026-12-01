@@ -20,5 +20,5 @@ She takes off her spectacles and folds them.
 
 ## Choices
 
-- [22] Keep the Keep's market books {trade+1, ledger+1}
-- [22] Help Pim with the new ledger {ledger+1, works+1}
+- [22] Keep the Keep's market books {trade+1, ledger+1, item:ledger}
+- [22] Help Pim with the new ledger {ledger+1, works+1, item:ledger}

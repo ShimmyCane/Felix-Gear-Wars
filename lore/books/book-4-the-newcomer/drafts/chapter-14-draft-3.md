@@ -20,8 +20,8 @@ You are old enough now to decide what the rest of your life looks like.
 
 ## Choices
 
-- [17] Run goods along the back roads (needs stealth 1 or trade 1) {trade+1}
+- [17] Run goods along the back roads (needs stealth 1 or trade 1) {trade+1, charisma+1}
 - [21] Keep the grave field with the old digger (needs grave 1) {grave+1}
 - [15] Walk to the Works and sign on as a wagon guard (needs spear 1) {defence+1}
-- [191] Walk to the Works and learn the spear in the guard, for pay {strength+1, defence+1}
-- [159] Settle in the meadow for good
+- [191] Walk to the Works and learn the spear in the guard, for pay {strength+1, defence+1, item:spear}
+- [159] Settle in the meadow for good {charisma+1}

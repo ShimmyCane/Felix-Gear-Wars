@@ -20,6 +20,6 @@ Or you could take the work you know is honest, more or less, and keep the books 
 
 ## Choices
 
-- [85] Keep honest books, even for smuggled goods (needs ledger 1) {ledger+1, coins+2, law+1}
+- [85] Keep honest books, even for smuggled goods (needs ledger 1) {ledger+1, coins+2, law+1, item:ledger, intelligence+1}
 - [86] Ride with the Horde's raiders against the Works' convoys {stealth+1, horde+1, evil+1}
-- [85] Carry whatever pays and ask no questions {coins+2, trade+1}
+- [85] Carry whatever pays and ask no questions {coins+2, trade+1, charisma+1}

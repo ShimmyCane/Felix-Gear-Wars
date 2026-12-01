@@ -4,5 +4,5 @@ The night before the Rust Gate, the army waits on the last hill. Tobin's little 
 
 ## Choices
 
-- [31] Guard Tobin's lantern on the hill {defence+1, good+1, works+1}
+- [31] Guard Tobin's lantern on the hill {defence+1, good+1, works+1, item:lantern}
 - [31] Lead the last charge at dawn {spear+1, strength+1}

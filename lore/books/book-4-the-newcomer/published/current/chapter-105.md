@@ -5,4 +5,4 @@ With the book burned, Crow dies more easily, holding your hand. You have an empt
 ## Choices
 
 - [22] Walk to the Keep and join the healers {healing+1, works+1}
-- [22] Keep the field honestly and tend the graves {law+1, grave+1}
+- [22] Keep the field honestly and tend the graves {law+1, grave+1, intelligence+1}

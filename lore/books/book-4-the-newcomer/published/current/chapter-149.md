@@ -22,7 +22,7 @@ The rain drips onto the old farmer's head.
 
 ## Choices
 
-- [38] Give the Horde folk their seat {good+1, horde+1}
-- [38] Make them wait a year {law+1, works+1}
+- [38] Give the Horde folk their seat {good+1, horde+1, speech+1, charisma+1}
+- [38] Make them wait a year {law+1, works+1, charisma+1}
 - [150] Take the chair yourself and never give it up {evil+1, law+1}
-- [185] Take the Baron's purse to vote his way
+- [185] Take the Baron's purse to vote his way {speech+1, item:purse}

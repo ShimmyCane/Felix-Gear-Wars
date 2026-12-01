@@ -22,5 +22,5 @@ Rook looks along the line, and stops at you.
 
 ## Choices
 
-- [5] Take a spear and climb onto the wall {spear+1, defence+1, law+1}
+- [5] Take a spear and climb onto the wall {spear+1, defence+1, law+1, item:spear}
 - [6] Volunteer to creep out and spy on the Horde's camp {stealth+1, dexterity+1}
