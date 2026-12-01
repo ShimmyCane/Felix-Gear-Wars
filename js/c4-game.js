@@ -106,13 +106,48 @@
     try { localStorage.setItem(COST_KEY, String(v)); } catch (e) { /* ignore */ }
     $('costLabel').textContent = v + '×';
   }
-  function startLevel(id) {
+  // Three save slots. A save is the whole valley as data (see SIM.serialize); it is kept in this browser.
+  var SAVE_KEY = 'fgw.c4save.';
+  function readSlot(n) { try { return JSON.parse(localStorage.getItem(SAVE_KEY + n) || 'null'); } catch (e) { return null; } }
+  function writeSlot(n, rec) { try { localStorage.setItem(SAVE_KEY + n, JSON.stringify(rec)); return true; } catch (e) { return false; } }
+  function renderSlots() {
+    var box = $('saveSlots'); if (!box) return;
+    box.innerHTML = '';
+    [1, 2, 3].forEach(function (n) {
+      var rec = readSlot(n), row = document.createElement('div'); row.className = 'slotRow';
+      var label = document.createElement('span');
+      label.textContent = 'Slot ' + n + ': ' + (rec ? rec.name + ' (' + rec.when + ')' : 'empty');
+      var save = document.createElement('button'); save.type = 'button'; save.textContent = 'Save';
+      save.addEventListener('click', function () {
+        if (!S) { say('Start a level first, then save.'); return; }
+        var data = SIM.serialize(S);
+        var when = new Date().toLocaleString();
+        if (writeSlot(n, { name: current ? current.ch + '-' + current.lv + ' ' + current.title : 'the valley', when: when, data: data })) say('Saved to slot ' + n + '.');
+        else say('The save did not fit in this browser.');
+        renderSlots();
+      });
+      var load = document.createElement('button'); load.type = 'button'; load.textContent = 'Load';
+      load.disabled = !rec;
+      load.addEventListener('click', function () {
+        try {
+          var world = SIM.deserialize(readSlot(n).data);
+          drawerClose();
+          startLevel(world.level.id, world);
+        } catch (e) { say('That save could not be loaded.'); }
+      });
+      row.appendChild(label); row.appendChild(save); row.appendChild(load); box.appendChild(row);
+    });
+  }
+  function drawerClose() { $('drawer').hidden = true; }
+  function startLevel(id, loaded) {
     // the valley carries on: a level that follows a finished one begins in the same world; any other level starts fresh
     var nextIdx = current ? D.LEVELS.indexOf(current) + 1 : -1;
-    var carry = !!(S && S.done && nextIdx >= 0 && D.LEVELS[nextIdx] && D.LEVELS[nextIdx].id === id);
+    var carry = !!(S && S.done && !loaded && nextIdx >= 0 && D.LEVELS[nextIdx] && D.LEVELS[nextIdx].id === id);
     current = D.levelById(id);
     D.WORK.costMult = costSetting();
-    if (carry) SIM.nextLevel(S, id); else S = SIM.create(id);
+    if (loaded) S = loaded;
+    else if (carry) SIM.nextLevel(S, id);
+    else S = SIM.create(id);
     selType = current.allow[0]; selVillager = null;
     paused = false; speed = 1; endT = 0; zoom = 1; panX = 0; panY = 0;
     $('playTitle').textContent = current.ch + '-' + current.lv + ' · ' + current.title;
@@ -442,8 +477,9 @@
     $('quitBtn').addEventListener('click', function () { cancelAnimationFrame(raf); S = null; buildMap(); });
     $('resRetry').addEventListener('click', function () { startLevel(current.id); });
     $('resMap').addEventListener('click', buildMap);
-    $('resNext').addEventListener('click', function () { var i = D.LEVELS.indexOf(current) + 1; if (i < D.LEVELS.length) openStory(D.LEVELS[i].id); });
-    $('gear').addEventListener('click', function () { $('drawer').hidden = !$('drawer').hidden; });
+    $('resNext').addEventListener('click', function () { var i = D.LEVELS.indexOf(current) + 1; if (i < D.LEVELS.length) startLevel(D.LEVELS[i].id); });
+    renderSlots();
+    $('gear').addEventListener('click', function () { $('drawer').hidden = !$('drawer').hidden; renderSlots(); });
     $('closeDrawer').addEventListener('click', function () { $('drawer').hidden = true; });
     $('btnMap').addEventListener('click', function () { $('drawer').hidden = true; buildMap(); });
     $('costSlider').value = String(costSetting());

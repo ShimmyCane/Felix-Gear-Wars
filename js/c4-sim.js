@@ -831,6 +831,88 @@
       S.stars = took <= S.level.par * 0.7 ? 3 : took <= S.level.par ? 2 : 1;
     }
   }
+
+  // ---- saving and loading the valley. Objects that refer to each other are saved as their index in a list. ----
+  // Tasks in progress are not saved: the people go back to waiting for work when a save is loaded.
+  function serialize(S) {
+    var bIdx = new Map(), tIdx = new Map(), rIdx = new Map(), sIdx = new Map();
+    S.buildings.forEach(function (b, i) { bIdx.set(b, i); });
+    S.trees.forEach(function (t, i) { tIdx.set(t, i); });
+    S.rocks.forEach(function (r, i) { rIdx.set(r, i); });
+    S.sites.forEach(function (s, i) { sIdx.set(s, i); });
+    function refOf(o) {
+      if (bIdx.has(o)) return ['b', bIdx.get(o)];
+      if (tIdx.has(o)) return ['t', tIdx.get(o)];
+      if (rIdx.has(o)) return ['r', rIdx.get(o)];
+      return null;
+    }
+    return {
+      v: 1, level: S.level.id, allowed: S.allowed, t: S.t, levelStart: S.levelStart, done: S.done, stars: S.stars,
+      stock: S.stock, made: S.made, fedRun: S.fedRun, nextId: S.nextId, nextBirth: S.nextBirth, nextImmigrant: S.nextImmigrant,
+      dispatchT: S.dispatchT, regrowT: S.regrowT || 0, fishT: S.fishT || 0, tradeT: S.tradeT || 0, taxT: S.taxT || 0,
+      villagers: S.villagers.map(function (v) {
+        return { id: v.id, age: v.age, sex: v.sex, home: v.home ? bIdx.get(v.home) : null, waiting: !!v.waiting, trained: v.trained,
+          trades: v.trades, lastMeal: v.lastMeal, yearMark: v.yearMark, x: v.x, y: v.y, job: v.job ? { kind: v.job.kind, ref: refOf(v.job.ref) } : null };
+      }),
+      buildings: S.buildings.map(function (b) {
+        var o = Object.assign({}, b);
+        delete o.upgrading;
+        o.haulers = 0; o.runners = 0; o.meals = 0;
+        return o;
+      }),
+      sites: S.sites.map(function (s) {
+        var o = Object.assign({}, s);
+        o.upgrade = s.upgrade ? bIdx.get(s.upgrade) : null;
+        return o;
+      }),
+      trees: S.trees.map(function (t) { return Object.assign({}, t); }),
+      rocks: S.rocks.map(function (r) { return Object.assign({}, r); }),
+      woods: S.woods.map(function (w) { return { cx: w.cx, cy: w.cy, game: w.game, trees: w.trees.map(function (t) { return tIdx.get(t); }) }; }),
+      ponds: S.ponds.map(function (p) { return Object.assign({}, p); }),
+      stores: S.stores.map(function (st) { return { x: st.x, y: st.y, start: !!st.start, ref: st.ref ? bIdx.get(st.ref) : null }; })
+    };
+  }
+  function deserialize(d) {
+    var lv = D.levelById(d.level);
+    if (!lv || d.v !== 1) throw new Error('not a valley save');
+    var S = {
+      level: lv, t: d.t, rng: rng(hashId(d.level) + Math.floor(d.t)), stock: d.stock, reserved: zero(), made: d.made,
+      sites: [], buildings: [], stores: [], trees: [], rocks: [], woods: [], ponds: [], occ: {}, villagers: [], builders: [],
+      camp: { camp: true, cx: STOCK.x, cy: STOCK.y, size: 1, meals: 0 }, done: d.done, stars: d.stars, goalsDone: [],
+      fedRun: d.fedRun, log: [], nextId: d.nextId, nextBirth: d.nextBirth, nextImmigrant: d.nextImmigrant, dispatchT: d.dispatchT,
+      violations: 0, lastViolation: null, allowed: d.allowed, levelStart: d.levelStart, regrowT: d.regrowT, fishT: d.fishT,
+      tradeT: d.tradeT, taxT: d.taxT
+    };
+    RES.forEach(function (k) { if (S.stock[k] === undefined) S.stock[k] = 0; if (S.made[k] === undefined) S.made[k] = 0; });
+    S.trees = d.trees.map(function (t) { return Object.assign({}, t); });
+    S.rocks = d.rocks.map(function (r) { return Object.assign({}, r); });
+    S.buildings = d.buildings.map(function (b) { return Object.assign({}, b, { haulers: 0, runners: 0, meals: 0 }); });
+    S.ponds = d.ponds.map(function (p) { return Object.assign({}, p); });
+    S.woods = d.woods.map(function (w) { return { cx: w.cx, cy: w.cy, game: w.game, trees: w.trees.map(function (i) { return S.trees[i]; }) }; });
+    S.stores = d.stores.map(function (st) { return { x: st.x, y: st.y, start: st.start, ref: st.ref != null ? S.buildings[st.ref] : undefined }; });
+    S.sites = d.sites.map(function (s) { return Object.assign({}, s, { upgrade: s.upgrade != null ? S.buildings[s.upgrade] : undefined }); });
+    S.sites.forEach(function (s) { if (s.upgrade) s.upgrade.upgrading = s; });
+    S.villagers = d.villagers.map(function (v) {
+      return { id: v.id, age: v.age, sex: v.sex, home: v.home != null ? S.buildings[v.home] : null, waiting: v.waiting, trained: v.trained,
+        trades: v.trades || {}, lastMeal: v.lastMeal, yearMark: v.yearMark, x: v.x, y: v.y, job: null, task: null };
+    });
+    d.villagers.forEach(function (v, i) {
+      if (!v.job) return;
+      var r = v.job.ref;
+      var ref = r[0] === 'b' ? S.buildings[r[1]] : r[0] === 't' ? S.trees[r[1]] : S.rocks[r[1]];
+      S.villagers[i].job = { kind: v.job.kind, ref: ref };
+    });
+    // the map: every cell that is taken, as it was
+    S.occ[key(STOCK.x, STOCK.y)] = { kind: 'stock' };
+    S.buildings.forEach(function (b) { for (var x = b.cx; x < b.cx + b.size; x++) for (var y = b.cy; y < b.cy + b.size; y++) S.occ[key(x, y)] = { kind: 'building', ref: b }; });
+    S.sites.forEach(function (s) { if (s.upgrade) return; for (var x = s.cx; x < s.cx + s.size; x++) for (var y = s.cy; y < s.cy + s.size; y++) S.occ[key(x, y)] = { kind: 'site', ref: s }; });
+    S.trees.forEach(function (t) { S.occ[key(t.cx, t.cy)] = { kind: 'tree', ref: t }; });
+    S.rocks.forEach(function (r) { S.occ[key(r.cx, r.cy)] = { kind: 'rock', ref: r }; });
+    S.ponds.forEach(function (p) { for (var x = p.cx; x < p.cx + 2; x++) for (var y = p.cy; y < p.cy + 2; y++) S.occ[key(x, y)] = { kind: 'water' }; });
+    S.builders = [];
+    S.goalsDone = lv.goals.map(function () { return false; });
+    return S;
+  }
   // The valley carries on: the next level begins in the same world (the same map, buildings, people and stock).
   // The buildings it allows are added to those already allowed; its goals and par are its own.
   function nextLevel(S, id) {
@@ -924,7 +1006,7 @@
     goalProgress: goalProgress, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
     freeArea: freeArea, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
-    nextLevel: nextLevel, workRate: workRate, upgrade: upgrade, damage: damage, ruin: ruin, effOf: effOf, crossBonus: crossBonus, deathChance: deathChance, setCrop: setCrop, yieldOut: yieldOut, tierOf: tierOf, brings: brings };
+    nextLevel: nextLevel, serialize: serialize, deserialize: deserialize, workRate: workRate, upgrade: upgrade, damage: damage, ruin: ruin, effOf: effOf, crossBonus: crossBonus, deathChance: deathChance, setCrop: setCrop, yieldOut: yieldOut, tierOf: tierOf, brings: brings };
   root.C4SIM = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
