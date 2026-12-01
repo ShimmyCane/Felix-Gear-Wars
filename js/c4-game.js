@@ -77,7 +77,7 @@
     wood: '🪵', stone: '🪨', grain: '🌾', flour: '⚪', bread: '🍞', planks: '🪚', meat: '🥩', milk: '🥛', cheese: '🧀',
     beer: '🍺', tools: '🔧', cloth: '🧶', remedy: '💊', eggs: '🥚', ore: '⛏️', iron: '🔩', honey: '🍯',
     coins: '🪙', feed: '🥣', carts: '🛒', care: '💗', oil: '🫒', brass: '🎺', runes: '᛭', corn: '🌽', look: '👁️',
-    villager: '🙂', child: '🧒', adult: '🧑'
+    caravan: '🐪', villager: '🙂', child: '🧒', adult: '🧑'
   };
   function icon(k) { return ICON[k] || '▫️'; }
   // A fixed colour for each building type, for the simple drawing used when zoomed far out.
@@ -321,6 +321,7 @@
     }
     if (S) draw();
     if (msgT > 0) { msgT -= dt; if (msgT <= 0) $('playMsg').textContent = ''; }
+    if (S) drawCaravans();
     if (S && !S.done) updateHud();
     raf = requestAnimationFrame(frame);
   }
@@ -528,6 +529,17 @@
     });
     S.trees.forEach(function (tr) { if (tr.phase > 0) dot(toScreen(tr.cx + 0.5, tr.cy + 0.5), '#2f6b45', 2); });
     S.villagers.forEach(function (v, i) { var sp = villagerSpot(v, i); dot(toScreen(sp.cx, sp.cy), '#2b2118', 2.5); });
+  }
+  // A caravan crosses the top of the screen, from left to right, for a few seconds after it comes in.
+  function drawCaravans() {
+    if (!S || !S.caravans || !S.caravans.length) return;
+    S.caravans = S.caravans.filter(function (c) { return S.t - c.t < 8; });
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.font = '28px sans-serif'; ctx.textBaseline = 'middle';
+    S.caravans.forEach(function (c) {
+      var f = (S.t - c.t) / 8, x = -40 + f * (cv.clientWidth + 80);
+      ctx.fillText(icon('caravan'), x, 110);
+    });
   }
   function drawPlot(cx, cy, sz) {
     sz = sz || 1;

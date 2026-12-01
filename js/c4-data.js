@@ -57,13 +57,13 @@
     apiary:     { name: 'Apiary',         size: 2, role: 'beekeeper', cost: { wood: 2, stone: 1 }, every: 10, makes: 'honey', note: 'Hives of bees. Honey keeps well.' },
     school:     { name: 'School',         size: 2, role: 'teacher', cost: { wood: 5, stone: 4 }, school: true, note: 'Teachers train the workers. Everyone who works in a valley with a school gains expertise faster.' },
     cart:       { name: 'Cart house',    size: 2, role: 'wheelwright', cost: { wood: 4, stone: 2 }, every: 10, uses: { planks: 1, iron: 1 }, makes: 'carts', note: 'A cart carries twice what a carrier carries on one trip.' },
-    market:     { name: 'Market',         size: 2, role: 'trader', cost: { wood: 4, stone: 1 }, every: 6, uses: { bread: 1 }, makes: 'coins', note: 'Bread and cheese sold for coins at a price that moves with stock.' },
+    market:     { name: 'Market',         size: 2, cost: { wood: 4, stone: 1 }, bank: true, note: 'The bank. Every year a caravan comes in and takes up to 100 surplus units for coins, and brings up to 100 of what is short. No worker needed. More markets, more caravans.' },
     hospital:   { name: 'Hospital',       size: 2, role: 'healer', cost: { wood: 4, stone: 4 }, every: 10, uses: { remedy: 1, oil: 1 }, makes: 'care', note: 'Remedies and oil heal the hurt and the sick. The valley is happier for it.' },
     keep:       { name: 'Keep',           size: 2, role: 'guard', cost: { wood: 4, stone: 4 }, keep: true, note: 'The town watch: guards on the wall and at the gate. The valley feels safer.' },
     oilpress:   { name: 'Oil press',      size: 2, role: 'pressman', cost: { wood: 2, stone: 1 }, every: 8, uses: { honey: 2 }, makes: 'oil', note: 'Two honey press one oil, for lamps and the hospital.' },
     brassworks: { name: 'Brass works',    size: 2, role: 'brassmaker', cost: { wood: 3, stone: 3 }, every: 10, uses: { ore: 1, iron: 1 }, makes: 'brass', note: 'Ore and iron make brass: fittings, gears and the big homes.' },
     runetower:  { name: 'Rune tower',     size: 2, role: 'rune scholar', cost: { wood: 4, stone: 4 }, every: 12, makes: 'runes', note: 'Rune stones are read and cut here. Runes keep the far ring.' },
-    trading:    { name: 'Trading post',   size: 2, role: 'trader', cost: { wood: 3, stone: 2 }, trading: true, note: 'Buys what the valley is short of, and sells what it has too much of, for coins. Automatic.' },
+    trading:    { name: 'Trading post',   size: 2, role: 'trader', cost: { wood: 3, stone: 2 }, note: 'Old trading post: no longer trades. Use the market.' },
     bridge:     { name: 'Bridge', size: 1, cost: { wood: 2, stone: 2 }, bridge: true, note: 'A bridge carries the valley across a river, so the far bank can be built on.' },
     counting:   { name: 'Counting house', size: 2, role: 'clerk', cost: { wood: 4, stone: 4 }, every: 8, uses: { planks: 1 }, makes: 'coins', note: 'Clerks keep the books. Planks sold make coins.' },
   };
@@ -83,6 +83,8 @@
     nightLength: 15, nightSpeed: 4, // the last 15 seconds of each day: people sleep at home and the world runs four times faster
     laborShare: 0.25,              // no more than a quarter of the adults carry and build at once (the rest work their trades)
     postAfter: 120,               // a vacancy open this long goes on the job board (seconds)
+    caravanUnits: 100,             // a market's caravan takes up to this many surplus units, and brings up to this many of what is short
+    caravanEvery: 180,             // and it comes once a year (one 180-second day)
     childWork: 6,                  // children can work from this age, at 25% speed, growing to 100% by 12 (they go to school until then)
     childStart: 0.25, childFull: 12,
     adultAge: 16,                  // children grow up at this age and may move out

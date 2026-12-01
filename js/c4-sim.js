@@ -206,18 +206,29 @@
     return clamp(1 + (happiness(S, v) - 50) / 200, 0.8, 1.2) * workRate(v);
   }
   function speedOfId(S, id) { var v = villagerOf(S, id); return v ? speedOf(S, v) : 1; }
-  // The market, every twenty seconds: buy one of what is short (3 coins); and sell one unit of the biggest stock above
-  // its floor for 2 coins. The floor is the base stockpile (25), or a tenth of the gold, whichever is more: so with
-  // 500 gold there are always at least 50 of each product. Selling stops where the floor catches up with the stock.
+  // The market is the bank. Each market sends a caravan every caravanEvery seconds. The caravan takes up to caravanUnits of
+  // surplus above the floor (the base stockpile, or a tenth of the gold: whichever is more) for 2 coins each, and brings up
+  // to caravanUnits of what is short (below the base stockpile) for 3 coins each. So the gold always keeps the valley even.
   var BUY_IN = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'iron', 'ore', 'herbs', 'honey'];
-  var BASE_STOCK = 25;
+  var BASE_STOCK = 25, GOLD_RESERVE = 30;
   function marketFloor(S) { return Math.max(BASE_STOCK, Math.floor(S.stock.coins / 10)); }
-  function trade(S) {
-    var short = BUY_IN.filter(function (i) { return S.stock[i] < 2; })[0];
-    if (short && S.stock.coins >= 3) { S.stock.coins -= 3; S.stock[short] += 1; S.log.push({ t: S.t, text: 'the market bought ' + short }); }
-    var floor = marketFloor(S), big = null;
-    RES.forEach(function (i) { if (i !== 'coins' && S.stock[i] > floor && (!big || S.stock[i] > S.stock[big])) big = i; });
-    if (big) { S.stock[big] -= 1; S.stock.coins += 2; S.log.push({ t: S.t, text: 'the market sold ' + big }); }
+  function caravan(S, b) {
+    var units = W.caravanUnits, sold = 0, bought = 0, floor = marketFloor(S);
+    while (sold < units) {
+      var big = null;
+      RES.forEach(function (i) { if (i !== 'coins' && S.stock[i] > floor && (!big || S.stock[i] > S.stock[big])) big = i; });
+      if (!big) break;
+      S.stock[big] -= 1; S.stock.coins += 2; sold++;
+    }
+    while (bought < units && S.stock.coins >= 3 + GOLD_RESERVE) {     // the bank keeps a reserve of gold for upgrades
+      var low = null;
+      BUY_IN.forEach(function (i) { if (S.stock[i] < BASE_STOCK && (!low || S.stock[i] < S.stock[low])) low = i; });
+      if (!low) break;
+      S.stock[low] += 1; S.stock.coins -= 3; bought++;
+    }
+    S.caravans = S.caravans || [];
+    S.caravans.push({ t: S.t, sold: sold, bought: bought });
+    S.log.push({ t: S.t, text: 'a caravan sold ' + sold + ' and bought ' + bought });
   }
   // Efficiency: 1 for a new hand, rising with time on a job to 1 + expertBonus for an expert.
   function effOf(S, id, type) {
@@ -1499,10 +1510,11 @@
         });
       }
     }
-    if (S.buildings.some(function (b) { return b.type === 'trading'; })) {
-      S.tradeT = (S.tradeT || 0) + dt;
-      if (S.tradeT >= 20) { S.tradeT = 0; trade(S); }
-    }
+    S.buildings.forEach(function (b) {
+      if (!def(b.type).bank) return;
+      b.caravanT = (b.caravanT || 0) + dt;
+      if (b.caravanT >= W.caravanEvery) { b.caravanT = 0; caravan(S, b); }
+    });
     var school = S.buildings.some(function (b) { return b.type === 'school'; });
     if (!night) S.villagers.forEach(function (v) {
       if (!v.job) return;
