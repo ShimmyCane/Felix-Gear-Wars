@@ -46,10 +46,27 @@
     };
     for (var k in lv.start) S.stock[k] = lv.start[k];
     S.occ[key(STOCK.x, STOCK.y)] = { kind: 'stock' };
-    // natural resources: shuffled with the level's own seed, away from the stockpile
+    // the buildings the level starts with are placed first, so the trees and rocks can grow near them
+    ['townhall'].concat(lv.startBuildings || []).forEach(function (type) {
+      var c = nearestFree(S, type);
+      if (!c) return;
+      place(S, type, c.cx, c.cy);
+      var site = S.sites[S.sites.length - 1];
+      site.got = costOf(type); site.labour = site.need;
+      finish(S, site);
+    });
+    // natural resources: shuffled with the level's own seed, away from the stockpile; the ones near the starting buildings first
     var cells = [], x, y, i, j, n, c = 0;
     for (x = 0; x < N; x++) for (y = 0; y < N; y++) if (dist({ x: x, y: y }, STOCK) > 2) cells.push({ x: x, y: y });
     for (i = cells.length - 1; i > 0; i--) { j = Math.floor(S.rng() * (i + 1)); var tmp = cells[i]; cells[i] = cells[j]; cells[j] = tmp; }
+    // the nearest cells to a starting building (with a little chance) come first, so the valley starts with wood and stone close by
+    var near = S.buildings.map(pointOf);
+    if (near.length) {
+      cells.forEach(function (c) {
+        c.score = Math.min.apply(null, near.map(function (p) { return dist(c, p); })) + S.rng() * 4;
+      });
+      cells.sort(function (p, q) { return p.score - q.score; });
+    }
     for (n = 0; n < lv.trees && c < cells.length; c++) {
       var p = cells[c]; if (S.occ[key(p.x, p.y)]) continue;
       var tr = { kind: 'tree', cx: p.x, cy: p.y, phase: W.treePhases, worker: null, t: 0 };
@@ -61,15 +78,6 @@
       S.rocks.push(rk); S.occ[key(q.x, q.y)] = { kind: 'rock', ref: rk }; n++;
     }
     for (n = 0; n < (lv.villagers || 2); n++) addPerson(S, { age: 18 + Math.floor(S.rng() * 17), home: null, hungry: true });
-    // buildings the level starts with: finished at once, with no worker yet
-    ['townhall'].concat(lv.startBuildings || []).forEach(function (type) {
-      var c = nearestFree(S, type);
-      if (!c) return;
-      place(S, type, c.cx, c.cy);
-      var site = S.sites[S.sites.length - 1];
-      site.got = costOf(type); site.labour = site.need;
-      finish(S, site);
-    });
     return S;
   }
 
