@@ -52,6 +52,11 @@ function run(levelId) {
 }
 
 let failures = 0;
+const results = D.LEVELS.map(function (lv) { return run(lv.id); });
+if (process.argv.includes('--json')) {
+  console.log(JSON.stringify(results));
+  process.exit(results.every(function (r) { return r.done; }) ? 0 : 1);
+}
 D.LEVELS.forEach(function (lv) {
   const r = run(lv.id);
   if (!r.done) failures++;
