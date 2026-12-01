@@ -117,7 +117,7 @@ class Campaign4Rules(unittest.TestCase):
         self.assertEqual(r["plantable"], 4, "every plot is planted")
         self.assertEqual(r["cap"], 4, "a season of wheat: four in the buffer")
 
-    def test_home_holds_adults_and_kids_within_its_size_(hut_and_manor)(self):
+    def test_home_holds_adults_and_kids_within_its_size(self):
         r = node_eval("var D2=D.BUILD;return {hut:[D2.house.adults,D2.house.kids], manor:[D2.manor.adults,D2.manor.kids], "
                       "sizes:[D2.house.size,D2.shack.size,D2.cottage.size,D2.manor.size]};")
         self.assertEqual(r["hut"], [2, 3])
