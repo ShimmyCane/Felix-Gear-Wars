@@ -189,7 +189,22 @@
   // Tier 1: the simple jobs a child can do (no skill, no home needed).
   var TIER1 = ['farm', 'barn', 'mill', 'pasture', 'fishery', 'hunting', 'sawmill', 'herbs', 'apiary', 'charcoal', 'mine', 'mason', 'coop', 'sty'];
 
-  var api = { TIER1: TIER1, GAME: GAME, WILD: WILD, UPGRADE: UPGRADE, TAX: TAX, CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById, TRADE_PAIRS: TRADE_PAIRS };
+  // The version log, newest first. Shown in the Settings drawer of Campaign 4.
+  var VERSIONS = [
+    { v: '0.3.0', when: '2026-12-01', notes: [
+      'Look is the default tool: panning never places a building; tap a building to see inside it',
+      'Building panel: empty or occupied, inputs, what it makes, and how many of each building the valley has',
+      'Icons for buildings, resources and people; speeds 1×, 2×, 3×, 4× and 8× as buttons',
+      'Zoom out without a limit; far out, houses are hatched blocks and people are dots',
+      'Restore the last completed level from the Saves panel',
+      'The market is a bank: a caravan a year takes surplus for gold and brings what is short; upgrades make caravans bigger and sooner',
+      'Miners and stone masons walk out to dig; full buildings have their load hauled first',
+      'Children work from six, at full output from twelve',
+      'Walking goes round water, rivers and buildings; trees slow people; turns cost a little',
+      'Level 1-1 starts empty, with more stock to build with'
+    ] }
+  ];
+  var api = { VERSIONS: VERSIONS, TIER1: TIER1, GAME: GAME, WILD: WILD, UPGRADE: UPGRADE, TAX: TAX, CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById, TRADE_PAIRS: TRADE_PAIRS };
   root.C4DATA = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
