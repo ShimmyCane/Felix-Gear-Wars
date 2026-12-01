@@ -64,7 +64,9 @@ function staffAll(S) {
     S.trees.forEach(function (t) { if (t.phase > 0 && !t.worker) targets.push({ kind: 'tree', ref: t }); });
     S.rocks.forEach(function (r) { if (r.phase > 0 && !r.worker) targets.push({ kind: 'rock', ref: r }); });
   };
-  if (short) { addWork(); addBuildings(); } else { addBuildings(); addWork(); }
+  // A goal that still needs wood or stone also puts people on the trees and rocks first.
+  const wantsWork = S.level.goals.some(function (g) { return g.t === 'made' && (g.item === 'wood' || g.item === 'stone') && (S.made[g.item] || 0) < g.n; });
+  if (short || wantsWork) { addWork(); addBuildings(); } else { addBuildings(); addWork(); }
   // One adult stays free to carry: the dispatcher needs a carrier on duty.
   const producing = S.buildings.some(function (b) { const d = D.BUILD[b.type]; return d.every || d.farm; });
   const makers = S.buildings.filter(function (b) { const d = D.BUILD[b.type]; return d.every || d.farm; }).length;
@@ -119,7 +121,7 @@ function run(levelId) {
 }
 
 // Levels the designers have not yet balanced: reported, but they do not fail the check (see the research notes).
-const KNOWN_OPEN = ['3-3'];
+const KNOWN_OPEN = [];
 const results = D.LEVELS.map(function (lv) { return run(lv.id); });
 if (argv.includes('--json')) {
   console.log(JSON.stringify(results));

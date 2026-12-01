@@ -11,7 +11,7 @@
 (function (root) {
   'use strict';
   var D = root.C4DATA || (typeof require === 'function' ? require('./c4-data.js') : null);
-  var N = 9, STOCK = { x: 1, y: 1 };
+  var N = 16, STOCK = { x: 1, y: 1 };
   var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy',
     'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts'];
   var FOOD = ['bread', 'meat', 'cheese'];
@@ -46,22 +46,7 @@
     };
     for (var k in lv.start) S.stock[k] = lv.start[k];
     S.occ[key(STOCK.x, STOCK.y)] = { kind: 'stock' };
-    // natural resources: shuffled with the level's own seed, away from the stockpile
-    var cells = [], x, y, i, j, n, c = 0;
-    for (x = 0; x < N; x++) for (y = 0; y < N; y++) if (dist({ x: x, y: y }, STOCK) > 2) cells.push({ x: x, y: y });
-    for (i = cells.length - 1; i > 0; i--) { j = Math.floor(S.rng() * (i + 1)); var tmp = cells[i]; cells[i] = cells[j]; cells[j] = tmp; }
-    for (n = 0; n < lv.trees && c < cells.length; c++) {
-      var p = cells[c]; if (S.occ[key(p.x, p.y)]) continue;
-      var tr = { kind: 'tree', cx: p.x, cy: p.y, phase: W.treePhases, worker: null, t: 0 };
-      S.trees.push(tr); S.occ[key(p.x, p.y)] = { kind: 'tree', ref: tr }; n++;
-    }
-    for (n = 0; n < lv.rocks && c < cells.length; c++) {
-      var q = cells[c]; if (S.occ[key(q.x, q.y)]) continue;
-      var rk = { kind: 'rock', cx: q.x, cy: q.y, phase: W.rockPhases, worker: null, t: 0 };
-      S.rocks.push(rk); S.occ[key(q.x, q.y)] = { kind: 'rock', ref: rk }; n++;
-    }
-    for (n = 0; n < (lv.villagers || 2); n++) addPerson(S, { age: 18 + Math.floor(S.rng() * 17), home: null, hungry: true });
-    // buildings the level starts with: finished at once, with no worker yet
+    // the buildings the level starts with are placed first, so the trees and rocks can grow near them
     ['townhall'].concat(lv.startBuildings || []).forEach(function (type) {
       var c = nearestFree(S, type);
       if (!c) return;
@@ -70,6 +55,46 @@
       site.got = costOf(type); site.labour = site.need;
       finish(S, site);
     });
+    // natural resources: shuffled with the level's own seed, away from the stockpile; the ones near the starting buildings first
+    var cells = [], x, y, i, j, n, c = 0;
+    for (x = 0; x < N; x++) for (y = 0; y < N; y++) if (dist({ x: x, y: y }, STOCK) > 2) cells.push({ x: x, y: y });
+    for (i = cells.length - 1; i > 0; i--) { j = Math.floor(S.rng() * (i + 1)); var tmp = cells[i]; cells[i] = cells[j]; cells[j] = tmp; }
+    // the nearest cells to a starting building (with a little chance) come first, so the valley starts with wood and stone close by
+    var near = S.buildings.map(pointOf);
+    if (near.length) {
+      cells.forEach(function (c) {
+        c.score = Math.min.apply(null, near.map(function (p) { return dist(c, p); })) + S.rng() * 4;
+      });
+      cells.sort(function (p, q) { return p.score - q.score; });
+    }
+    // Woods: most trees stand in groups of three to five on neighbouring cells; some stand alone.
+    // Each tree is one of several designs (variants), picked at random.
+    var VARIANTS = ['round', 'pine', 'birch', 'bush'];
+    var treesLeft = lv.trees, guard = 0;
+    var freeCells = function () { return cells.filter(function (q) { return !S.occ[key(q.x, q.y)]; }); };
+    while (treesLeft > 0 && guard++ < 400) {
+      var free = freeCells();
+      if (!free.length) break;
+      var seed = free[Math.floor(S.rng() * Math.min(free.length, 30))];
+      var size = S.rng() < 0.6 ? Math.min(treesLeft, 3 + Math.floor(S.rng() * 3)) : 1;
+      free.slice().sort(function (a, b) { return dist(a, seed) - dist(b, seed); }).slice(0, size).forEach(function (q) {
+        var tr = { kind: 'tree', cx: q.x, cy: q.y, phase: W.treePhases, worker: null, t: 0, variant: VARIANTS[Math.floor(S.rng() * VARIANTS.length)] };
+        S.trees.push(tr); S.occ[key(q.x, q.y)] = { kind: 'tree', ref: tr }; treesLeft--;
+      });
+    }
+    // Rocks: single rocks and small outcrops of two.
+    var rocksLeft = lv.rocks; guard = 0;
+    while (rocksLeft > 0 && guard++ < 400) {
+      var freeR = freeCells();
+      if (!freeR.length) break;
+      var rs = freeR[Math.floor(S.rng() * Math.min(freeR.length, 30))];
+      var rsize = S.rng() < 0.5 ? 1 : 2;
+      freeR.slice().sort(function (a, b) { return dist(a, rs) - dist(b, rs); }).slice(0, Math.min(rsize, rocksLeft)).forEach(function (q) {
+        var rk = { kind: 'rock', cx: q.x, cy: q.y, phase: W.rockPhases, worker: null, t: 0 };
+        S.rocks.push(rk); S.occ[key(q.x, q.y)] = { kind: 'rock', ref: rk }; rocksLeft--;
+      });
+    }
+    for (n = 0; n < (lv.villagers || 2); n++) addPerson(S, { age: 18 + Math.floor(S.rng() * 17), home: null, hungry: true });
     return S;
   }
 
@@ -139,9 +164,20 @@
     }
     return null;
   }
+  // The amenities a home needs before it can be built: goods made so far, and buildings standing.
+  function missingNeeds(S, type) {
+    var n = def(type).needs;
+    if (!n) return null;
+    var miss = [];
+    (n.made || []).forEach(function (g) { if (!S.made[g]) miss.push(g); });
+    (n.built || []).forEach(function (b) { if (!S.buildings.some(function (x) { return x.type === b; })) miss.push(b); });
+    return miss.length ? 'needs ' + miss.join(' and ') : null;
+  }
   function canPlace(S, type, cx, cy) {
     if (!def(type)) return 'no such building';
     if (S.level.allow.indexOf(type) < 0) return 'not in this level';
+    var need = missingNeeds(S, type);
+    if (need) return need;
     return freeArea(S, cx, cy, sizeOf(type));
   }
   function place(S, type, cx, cy) {

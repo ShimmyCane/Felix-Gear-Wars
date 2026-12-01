@@ -1,6 +1,6 @@
 {
  "id": "campaign4-buildings",
- "version": 5,
+ "version": 6,
  "unit": {
   "voxels_per_cell": 10,
   "largest_building_cells": 2
@@ -31,7 +31,13 @@
   "cheese": "e5c75a",
   "soil": "8a6242",
   "wheat": "d9b45a",
-  "sail": "efe6d0"
+  "sail": "efe6d0",
+  "leaf": "4f9a4a",
+  "leaf2": "7cb34b",
+  "pine": "2f6b45",
+  "birch": "efe9da",
+  "berry": "c8323a",
+  "bark": "6b4a30"
  },
  "buildings": [
   {

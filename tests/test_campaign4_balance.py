@@ -37,11 +37,10 @@ class Campaign4Balance(unittest.TestCase):
     def setUpClass(cls):
         cls.normal = run_bot()
 
-    def test_every_level_but_the_known_open_ones_can_be_finished(self):
-        unfinished = [k for k, r in self.normal.items() if not r["done"] and k != "3-3"]
+    def test_every_level_can_be_finished(self):
+        unfinished = [k for k, r in self.normal.items() if not r["done"]]
         self.assertEqual(unfinished, [], "levels the bot cannot finish at normal costs")
 
-    @unittest.expectedFailure
     def test_level_3_3_can_be_finished(self):
         # Open balance gap: a 25-person valley cannot be kept fed for a full minute by this economy.
         self.assertTrue(self.normal["3-3"]["done"])
@@ -138,6 +137,34 @@ class Campaign4Rules(unittest.TestCase):
         import subprocess as sp
         out = sp.run(["python3", str(ROOT / "tools" / "economy_table.py"), "--check"], capture_output=True, text=True, cwd=ROOT)
         self.assertEqual(out.returncode, 0, out.stdout)
+
+    def test_first_five_levels_have_only_huts_and_shacks_for_housing(self):
+        r = node_eval("return D.LEVELS.slice(0,5).map(function(l){return l.allow.filter(function(t){return D.BUILD[t].home;});});")
+        for allowed in r:
+            self.assertNotIn("cottage", allowed)
+            self.assertNotIn("manor", allowed)
+            self.assertIn("shack", allowed)
+
+    def test_cottage_needs_cheese_and_cloth_and_manor_needs_medicine_and_school(self):
+        r = node_eval("var S=SIM.create('3-1');var out={};var c=SIM.nearestFree(S,'cottage');var m=SIM.nearestFree(S,'manor');"
+                      "out.cottageBefore=SIM.canPlace(S,'cottage',c.cx,c.cy);"
+                      "S.made.cheese=1;S.made.cloth=1;out.cottageAfter=SIM.canPlace(S,'cottage',c.cx,c.cy);"
+                      "out.manorBefore=SIM.canPlace(S,'manor',m.cx,m.cy);"
+                      "S.made.remedy=1;out.manorNoSchool=SIM.canPlace(S,'manor',m.cx,m.cy);return out;")
+        self.assertIn("cheese", r["cottageBefore"])
+        self.assertIsNone(r["cottageAfter"], "no reason given: the cottage can be placed")
+        self.assertIn("school", r["manorNoSchool"])
+
+    def test_chapter_one_starts_with_farm_hunting_and_fishery(self):
+        r = node_eval("var S=SIM.create('1-1');return S.buildings.map(function(b){return b.type;});")
+        for t in ("farm", "hunting", "fishery"):
+            self.assertIn(t, r)
+        self.assertIn("townhall", r)
+
+    def test_each_level_has_its_own_par(self):
+        r = node_eval("return D.LEVELS.map(function(l){return [l.id, l.par];});")
+        self.assertTrue(all(p > 0 for _, p in r))
+        self.assertGreater(len(set(p for _, p in r)), 1, "par is per level, not one value for all")
 
     def test_no_building_is_larger_than_two_by_two(self):
         r = node_eval("return Object.keys(D.BUILD).map(function(k){return [k, D.BUILD[k].size || 1];});")
