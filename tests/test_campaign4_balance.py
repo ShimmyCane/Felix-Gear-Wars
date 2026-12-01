@@ -37,11 +37,10 @@ class Campaign4Balance(unittest.TestCase):
     def setUpClass(cls):
         cls.normal = run_bot()
 
-    def test_every_level_but_the_known_open_ones_can_be_finished(self):
-        unfinished = [k for k, r in self.normal.items() if not r["done"] and k != "3-3"]
+    def test_every_level_can_be_finished(self):
+        unfinished = [k for k, r in self.normal.items() if not r["done"]]
         self.assertEqual(unfinished, [], "levels the bot cannot finish at normal costs")
 
-    @unittest.expectedFailure
     def test_level_3_3_can_be_finished(self):
         # Open balance gap: a 25-person valley cannot be kept fed for a full minute by this economy.
         self.assertTrue(self.normal["3-3"]["done"])

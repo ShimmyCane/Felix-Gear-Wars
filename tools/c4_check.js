@@ -121,7 +121,7 @@ function run(levelId) {
 }
 
 // Levels the designers have not yet balanced: reported, but they do not fail the check (see the research notes).
-const KNOWN_OPEN = ['3-3'];
+const KNOWN_OPEN = [];
 const results = D.LEVELS.map(function (lv) { return run(lv.id); });
 if (argv.includes('--json')) {
   console.log(JSON.stringify(results));
