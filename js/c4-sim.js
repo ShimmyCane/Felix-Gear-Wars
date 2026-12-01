@@ -63,7 +63,7 @@
     ['townhall'].concat(lv.startBuildings || []).forEach(function (type) {
       var c = nearestFree(S, type);
       if (!c) return;
-      place(S, type, c.cx, c.cy);
+      place(S, type, c.cx, c.cy, true);
       var site = S.sites[S.sites.length - 1];
       site.got = costOf(type); site.labour = site.need;
       finish(S, site);
@@ -322,7 +322,7 @@
       }
     }
   }
-  function canPlace(S, type, cx, cy) {
+  function canPlace(S, type, cx, cy, setup) {
     if (!def(type)) return 'no such building';
     if ((S.allowed || S.level.allow).indexOf(type) < 0) return 'not in this level';
     var need = missingNeeds(S, type);
@@ -337,26 +337,69 @@
       o = S.occ[key(x, y)];
       if (o && o.kind === 'river') return 'a river is in the way: build a bridge over it';
     }
-    return freeArea(S, cx, cy, size);
+    var fa = freeArea(S, cx, cy, size);
+    if (fa) return fa;
+    return !setup && wallsOff(S, type, cx, cy) ? 'that would cut part of the valley off: leave a way through' : null;
   }
-  function place(S, type, cx, cy) {
-    var why = canPlace(S, type, cx, cy);
+  // The cells a person can walk to from the stock (through open ground, trees and bridges).
+  function reach(S, closed) {
+    var seen = {}, q = [STOCK.x, STOCK.y], dd = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+    seen[key(STOCK.x, STOCK.y)] = true;
+    for (var i = 0; i < q.length; i += 2) {
+      for (var j = 0; j < 4; j++) {
+        var nx = q[i] + dd[j][0], ny = q[i + 1] + dd[j][1], k = key(nx, ny);
+        if (!seen[k] && !(closed && closed(nx, ny)) && openCell(S, nx, ny)) { seen[k] = true; q.push(nx, ny); }
+      }
+    }
+    return seen;
+  }
+  // A new building must have a walkable side to be built from, and may not shut any building, site, tree or rock off from the walkers.
+  function wallsOff(S, type, cx, cy) {
+    var size = sizeOf(type);
+    var inFoot = function (x, y) { return x >= cx && x < cx + size && y >= cy && y < cy + size; };
+    var before = reach(S, null), after = reach(S, inFoot), side = false;
+    for (var x = cx - 1; x <= cx + size; x++) for (var y = cy - 1; y <= cy + size; y++) {
+      if (inFoot(x, y) || (x !== cx - 1 && x !== cx + size && y !== cy - 1 && y !== cy + size)) continue;
+      if (after[key(x, y)]) side = true;
+    }
+    if (!side) return true;
+    // a building, a site, a tree or a rock that could be reached must still be reachable from one side
+    var touches = function (set, o, n) {
+      for (var x = o.cx - 1; x <= o.cx + n; x++) for (var y = o.cy - 1; y <= o.cy + n; y++) {
+        if (x >= o.cx && x < o.cx + n && y >= o.cy && y < o.cy + n) continue;
+        if (set[key(x, y)]) return true;
+      }
+      return false;
+    };
+    var things = S.buildings.concat(S.sites, S.trees, S.rocks);
+    for (var i = 0; i < things.length; i++) {
+      var st = things[i], n = st.type ? sizeOf(st.type) : 1;
+      if (st.cx < cx + size && cx < st.cx + n && st.cy < cy + size && cy < st.cy + n) continue;   // the footprint itself
+      if (touches(before, st, n) && !touches(after, st, n)) return true;
+    }
+    return false;
+  }
+  function place(S, type, cx, cy, setup) {
+    var why = canPlace(S, type, cx, cy, setup);
     if (why) return why;
     var size = sizeOf(type);
     var site = { type: type, cx: cx, cy: cy, size: size, cost: costOf(type), got: zero(), claimed: zero(),
       labour: 0, need: W.labourBase + 2 * size * size, crew: 0 };
     S.sites.push(site);
     for (var x = cx; x < cx + size; x++) for (var y = cy; y < cy + size; y++) S.occ[key(x, y)] = { kind: 'site', ref: site };
+    // a walk still to come that goes through the new site is dropped (no one walks through a building)
+    S.villagers.forEach(function (v) { if (v.task && crosses(v.task, cx, cy, size)) cancelTask(S, v); });
     return 'ok';
   }
   function nearestFree(S, type) {
-    var size = sizeOf(type || 'house'), best = null, bd = 1e9;
-    for (var x = 0; x < S.N; x++) for (var y = 0; y < S.N; y++) {
-      if (freeArea(S, x, y, size)) continue;
-      var d = Math.abs(x - STOCK.x) + Math.abs(y - STOCK.y);
-      if (d < bd) { bd = d; best = { cx: x, cy: y }; }
+    var size = sizeOf(type || 'house'), cells = [];
+    for (var x = 0; x < S.N; x++) for (var y = 0; y < S.N; y++) cells.push({ cx: x, cy: y, d: Math.abs(x - STOCK.x) + Math.abs(y - STOCK.y) });
+    cells.sort(function (a, b) { return a.d - b.d; });
+    for (var i = 0; i < cells.length; i++) {
+      var c = cells[i];
+      if (!freeArea(S, c.cx, c.cy, size) && !wallsOff(S, type || 'house', c.cx, c.cy)) return { cx: c.cx, cy: c.cy };
     }
-    return best;
+    return null;
   }
 
   // ---- jobs (the player's choice) ----
@@ -464,8 +507,120 @@
       free: unassignedCount(S), hungry: S.villagers.filter(function (v) { return S.t - v.lastMeal > W.hungry; }).length };
   }
 
+  // Does a task still to walk go through this square?
+  function crosses(k, cx, cy, size) {
+    for (var i = k.i || 0; i < k.legs.length; i++) {
+      var leg = k.legs[i];
+      if (leg.type !== 'walk' || !leg.pts) continue;
+      for (var j = 0; j < leg.pts.length; j++) {
+        var x = Math.floor(leg.pts[j].x), y = Math.floor(leg.pts[j].y);
+        if (x >= cx && x < cx + size && y >= cy && y < cy + size) return true;
+      }
+    }
+    return false;
+  }
   // ---- tasks: legs that walk, pick up, and drop ----
-  function walkLeg(from, to, carry) { return { type: 'walk', from: from, to: to, dur: dist(from, to) * W.walk, carry: !!carry }; }
+  // Walking goes round things. Water, a river and any building or site are closed (a bridge is open); trees are open but slow;
+  // each turn costs a little, so a straight walk is the quickest. A closed goal (a hut, a site) is reached from a cell next to it.
+  function openCell(S, x, y) {
+    if (x < 0 || y < 0 || x >= S.N || y >= S.N) return false;
+    var o = S.occ[key(x, y)];
+    if (!o) return true;
+    if (o.kind === 'water' || o.kind === 'river') return false;
+    if (o.kind === 'building' || o.kind === 'site') return !!(o.ref && o.ref.type === 'bridge');
+    return true;
+  }
+  // A* over the cells: returns the cells from the start to the goal and the cost in steps, or null when there is no way.
+  function route(S, from, to) {
+    var N = S.N, sx = Math.floor(from.x), sy = Math.floor(from.y), gx = Math.floor(to.x), gy = Math.floor(to.y);
+    var goalOpen = openCell(S, gx, gy), DX = [1, 0, -1, 0], DY = [0, 1, 0, -1], START = 4;
+    // a closed goal (a hut, a site) is reached from any open cell beside it: the goal is the whole structure
+    var goalObj = goalOpen ? null : ((S.occ[key(gx, gy)] || {}).ref || null);
+    function h(x, y) { var d = Math.abs(x - gx) + Math.abs(y - gy); return goalOpen ? d : Math.max(0, d - 3); }
+    function isGoal(x, y) {
+      if (goalOpen) return x === gx && y === gy;
+      if (!goalObj) return Math.abs(x - gx) + Math.abs(y - gy) === 1;
+      for (var d = 0; d < 4; d++) { var o = S.occ[key(x + DX[d], y + DY[d])]; if (o && o.ref === goalObj) return true; }
+      return false;
+    }
+    if (sx < 0 || sy < 0 || sx >= N || sy >= N) return null;
+    var total = N * N * 5, g = new Array(total).fill(Infinity), prev = new Array(total).fill(-1), heap = [];
+    function push(f, s) {
+      heap.push([f, s]);
+      for (var i = heap.length - 1; i > 0;) { var p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; var t = heap[p]; heap[p] = heap[i]; heap[i] = t; i = p; }
+    }
+    function pop() {
+      var top = heap[0], last = heap.pop();
+      if (heap.length) {
+        heap[0] = last;
+        for (var i = 0;;) {
+          var l = 2 * i + 1, r = l + 1, m = i;
+          if (l < heap.length && heap[l][0] < heap[m][0]) m = l;
+          if (r < heap.length && heap[r][0] < heap[m][0]) m = r;
+          if (m === i) break;
+          var t = heap[m]; heap[m] = heap[i]; heap[i] = t; i = m;
+        }
+      }
+      return top;
+    }
+    var start = (sy * N + sx) * 5 + START, end = -1;
+    g[start] = 0; push(h(sx, sy), start);
+    while (heap.length) {
+      var cur = pop(), s = cur[1], dir = s % 5, cell = (s - dir) / 5, x = cell % N, y = Math.floor(cell / N);
+      if (cur[0] > g[s] + h(x, y) + 1e-9) continue;               // an old entry
+      if (isGoal(x, y)) { end = s; break; }
+      for (var d = 0; d < 4; d++) {
+        var nx = x + DX[d], ny = y + DY[d];
+        if (!openCell(S, nx, ny)) continue;
+        var o = S.occ[key(nx, ny)], step = (o && o.kind === 'tree' ? W.walkWoods : 1) + (dir !== START && dir !== d ? W.walkTurn : 0);
+        var ns = (ny * N + nx) * 5 + d, ng = g[s] + step;
+        if (ng < g[ns]) { g[ns] = ng; prev[ns] = s; push(ng + h(nx, ny), ns); }
+      }
+    }
+    if (end < 0) return null;
+    var cells = [];
+    for (var q = end; q !== -1; q = prev[q]) { var qd = q % 5, qc = (q - qd) / 5; cells.push({ x: qc % N, y: Math.floor(qc / N) }); if (q === start) break; }
+    return { cells: cells.reverse(), cost: g[end] };
+  }
+  // A walk from one point to another, by the cells. The leg's time is its cost in steps times the walk time.
+  function walkLeg(S, from, to, carry) {
+    var r = route(S, from, to), pts = [from], cost = dist(from, to);
+    if (r) {
+      r.cells.forEach(function (c) { pts.push({ x: c.x + 0.5, y: c.y + 0.5 }); });
+      var closed = !openCell(S, Math.floor(to.x), Math.floor(to.y));   // a hut or site: the walk ends at its door
+      if (!closed) pts.push(to);
+      cost = r.cost + dist(from, pts[1]) + (closed ? 0 : dist(pts[pts.length - 2], to));
+    } else {
+      pts.push(to);                                            // no way round: the straight line (the goal cannot be reached on foot)
+    }
+    return { type: 'walk', from: from, to: to, pts: pts, dur: cost * W.walk, carry: !!carry, blocked: !r };
+  }
+  // The point a fraction p (0 to 1) of the way along a walk's path.
+  function walkAt(leg, p) {
+    var pts = leg.pts, total = 0, i, seg;
+    for (i = 1; i < pts.length; i++) total += dist(pts[i - 1], pts[i]);
+    var want = clamp(p, 0, 1) * total, acc = 0;
+    for (i = 1; i < pts.length; i++) {
+      seg = dist(pts[i - 1], pts[i]);
+      if (acc + seg >= want || i === pts.length - 1) {
+        var f = seg ? clamp((want - acc) / seg, 0, 1) : 1;
+        return { x: pts[i - 1].x + (pts[i].x - pts[i - 1].x) * f, y: pts[i - 1].y + (pts[i].y - pts[i - 1].y) * f };
+      }
+      acc += seg;
+    }
+    return { x: leg.to.x, y: leg.to.y };
+  }
+  // The open cell next to a pond, nearest to a point: where a fisher stands to cast.
+  function pondEdge(S, pond, hp) {
+    var best = null, bd = 1e9;
+    for (var x = pond.cx - 1; x <= pond.cx + 2; x++) for (var y = pond.cy - 1; y <= pond.cy + 2; y++) {
+      var inX = x >= pond.cx && x < pond.cx + 2, inY = y >= pond.cy && y < pond.cy + 2;
+      if (inX === inY || !openCell(S, x, y)) continue;      // not a corner, not in the pond
+      var q = dist({ x: x + 0.5, y: y + 0.5 }, hp);
+      if (q < bd) { bd = q; best = { x: x, y: y }; }
+    }
+    return best;
+  }
   function actLeg(at, dur, fn, carry) { return { type: 'act', at: at, dur: dur, fn: fn, carry: !!carry }; }
 
   // Give back what a task holds when it stops early.
@@ -506,9 +661,9 @@
     var sp = storePt(nearestStore(S, pointOf(site))), tp = pointOf(site);
     var k = { kind: 'supply', ref: site, site: site, item: item, src: src, amt: amt, reserve: true, picked: false, dropped: false, i: 0, t: 0, end: tp, cart: cart };
     k.legs = [
-      walkLeg(vpos(v), sp),
+      walkLeg(S, vpos(v), sp),
       actLeg(sp, 0.5, function () { S.stock[src] -= amt; S.reserved[src] -= amt; k.picked = true; return true; }),
-      walkLeg(sp, tp, true),
+      walkLeg(S, sp, tp, true),
       actLeg(tp, 0.5, function () { site.got[item] += amt; site.claimed[item] -= amt; k.dropped = true; k.amt = 0; return true; })
     ];
     v.task = k;
@@ -543,12 +698,12 @@
     var carry = carryOf(S, v, b) * (cart ? 2 : 1);
     var k = { kind: 'haul', ref: b, item: item, amt: 0, reserve: false, picked: false, i: 0, t: 0, end: dest, cart: cart };
     k.legs = [
-      walkLeg(vpos(v), bp),
+      walkLeg(S, vpos(v), bp),
       actLeg(bp, 0.5, function () {
         if (b.buffer < 1) return false;
         var n = Math.min(carry, b.buffer); b.buffer -= n; k.amt = n; k.picked = true; return true;
       }),
-      walkLeg(bp, dest, true),
+      walkLeg(S, bp, dest, true),
       actLeg(dest, 0.5, function () {
         if (c && S.buildings.indexOf(c) >= 0) {
           var give = Math.min(k.amt, Math.max(0, storeOf(c) - (c.inbox[item] || 0)));
@@ -570,9 +725,9 @@
     var bp = pointOf(b), sp = storePt(nearestStore(S, bp));
     var k = { kind: 'run', ref: b, item: item, amt: amt, reserve: true, picked: false, i: 0, t: 0, end: bp, cart: cart };
     k.legs = [
-      walkLeg(vpos(v), sp),
+      walkLeg(S, vpos(v), sp),
       actLeg(sp, 0.5, function () { S.stock[item] -= k.amt; S.reserved[item] -= k.amt; k.picked = true; return true; }),
-      walkLeg(sp, bp, true),
+      walkLeg(S, sp, bp, true),
       actLeg(bp, 0.5, function () { b.inbox[item] = (b.inbox[item] || 0) + k.amt; k.amt = 0; return true; })
     ];
     v.task = k;
@@ -590,9 +745,9 @@
     var hp = pointOf(h), sp = storePt(nearestStore(S, hp));
     var k = { kind: 'meal', ref: h, item: item, amt: amt, reserve: true, picked: false, i: 0, t: 0, end: hp, cart: cart };
     k.legs = [
-      walkLeg(vpos(v), sp),
+      walkLeg(S, vpos(v), sp),
       actLeg(sp, 0.5, function () { S.stock[item] -= k.amt; S.reserved[item] -= k.amt; k.picked = true; return true; }),
-      walkLeg(sp, hp, true),
+      walkLeg(S, sp, hp, true),
       actLeg(hp, 2, function () {
         var list = members(S, h).filter(function (m) { return S.t - m.lastMeal > W.hungry; })
           .sort(function (a, b) { return a.lastMeal - b.lastMeal; });
@@ -608,7 +763,7 @@
     if (site.crew >= 2) return false;
     site.crew++;
     var tp = pointOf(site);
-    v.task = { kind: 'labour', ref: site, i: 0, t: 0, end: tp, legs: [walkLeg(vpos(v), tp)] };
+    v.task = { kind: 'labour', ref: site, i: 0, t: 0, end: tp, legs: [walkLeg(S, vpos(v), tp)] };
     return true;
   }
   function complete(site) {
@@ -641,8 +796,8 @@
     var leg = k.legs[k.i];
     if (!leg) return null;
     if (leg.type === 'walk') {
-      var p = leg.dur ? clamp(k.t / leg.dur, 0, 1) : 1;
-      return { x: leg.from.x + (leg.to.x - leg.from.x) * p, y: leg.from.y + (leg.to.y - leg.from.y) * p, phase: 'walk', carry: leg.carry };
+      var p = leg.dur ? clamp(k.t / leg.dur, 0, 1) : 1, at = walkAt(leg, p);
+      return { x: at.x, y: at.y, phase: 'walk', carry: leg.carry };
     }
     return { x: leg.at.x, y: leg.at.y, phase: 'act', carry: leg.carry };
   }
@@ -718,7 +873,14 @@
     }
     return (r.kind === 'haul' || r.kind === 'run' || r.kind === 'meal') && !carrierOnDuty(S);
   }
+  // A task whose walk has no way round is not started.
+  function blockedTask(k) { return !!k && k.legs.some(function (l) { return l.blocked; }); }
   function assignRequest(S, v, r) {
+    var ok = assignRequestRaw(S, v, r);
+    if (ok && blockedTask(v.task)) { cancelTask(S, v); return false; }
+    return ok;
+  }
+  function assignRequestRaw(S, v, r) {
     if (r.kind === 'supply') return assignSupply(S, v, r.ref, r.item);
     if (r.kind === 'labour') return assignLabour(S, v, r.ref);
     if (r.kind === 'haul') {
@@ -901,14 +1063,17 @@
     var hp = pointOf(b), pond = null, pd = 1e9;
     S.ponds.forEach(function (p) { if (p.fish > 0) { var q = dist({ x: p.cx + 1, y: p.cy + 1 }, hp); if (q < pd) { pd = q; pond = p; } } });
     if (!pond) return;
+    var edge = pondEdge(S, pond, hp);
+    if (!edge) return;                                       // no open ground by this pond
     b.t = 0;
-    var wp = { x: pond.cx + 1, y: pond.cy + 1 }, k = { kind: 'fish', ref: b, i: 0, t: 0, end: hp, catch: 0 };
+    var wp = { x: edge.x + 0.5, y: edge.y + 0.5 }, k = { kind: 'fish', ref: b, i: 0, t: 0, end: hp, catch: 0 };
     k.legs = [
-      walkLeg(hp, wp),
+      walkLeg(S, hp, wp),
       actLeg(wp, 1, function () { if (pond.fish <= 0) return false; pond.fish -= 1; k.catch = D.WILD.fishMeat; return true; }),
-      walkLeg(wp, hp, true),
+      walkLeg(S, wp, hp, true),
       actLeg(hp, 0.5, function () { b.buffer = Math.min(b.cap, b.buffer + k.catch); S.made.meat += k.catch; k.catch = 0; return true; })
     ];
+    if (blockedTask(k)) return;
     v.task = k;
   }
   // The outcrops within reach of a miner (ore) or a stone mason (stone) that still have something in them.
@@ -942,7 +1107,7 @@
     var ore = wantOre === undefined ? S.rng() < 0.85 : wantOre, cp = { x: cell.x + 0.5, y: cell.y + 0.5 };
     var k = { kind: 'prospect', ref: b, i: 0, t: 0, end: hp };
     k.legs = [
-      walkLeg(hp, cp),
+      walkLeg(S, hp, cp),
       actLeg(cp, 2, function () {
         if (S.occ[key(cell.x, cell.y)]) return true;
         var rk = { kind: 'rock', cx: cell.x, cy: cell.y, phase: ore ? W.orePhases : W.rockPhases, worker: null, t: 0, ore: ore };
@@ -950,8 +1115,9 @@
         S.log.push({ t: S.t, text: 'a new ' + (ore ? 'ore' : 'stone') + ' outcrop was found' });
         return true;
       }),
-      walkLeg(cp, hp, true)
+      walkLeg(S, cp, hp, true)
     ];
+    if (blockedTask(k)) return false;
     v.task = k;
     return true;
   }
@@ -968,14 +1134,15 @@
     var tp = { x: target.cx + 0.5, y: target.cy + 0.5 }, planting = !!stump;
     var k = { kind: 'forest', ref: b, i: 0, t: 0, end: hp };
     k.legs = [
-      walkLeg(hp, tp),
+      walkLeg(S, hp, tp),
       actLeg(tp, 1, function () {
         if (planting) { if (target.phase <= 0) { target.phase = W.treePhases; target.t = 0; S.log.push({ t: S.t, text: 'a seedling was planted' }); } }
         else if (target.phase >= W.treePhases && !target.worker) { target.phase -= 1; S.stock.wood += W.treeWood; S.made.wood += W.treeWood; }
         return true;
       }),
-      walkLeg(tp, hp, true)
+      walkLeg(S, tp, hp, true)
     ];
+    if (blockedTask(k)) return false;
     v.task = k;
     return true;
   }

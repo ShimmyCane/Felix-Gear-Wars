@@ -92,7 +92,8 @@
     train: 240, expertBonus: 0.5,  // seconds on a job to become an expert; an expert makes 150% of the output per input
     schoolBonus: 1.5,              // training speed where a school stands
     courierBonus: 1.25, masonBonus: 1.5,   // couriers walk 25% faster on carries; masons build 50% faster
-    walk: 0.6, buffer: 8, carry: 4,              // seconds a cell; a workplace keeps eight of its output (and eight of each input); items a carrier takes in one trip for supplies, meals and runs
+    walk: 0.6, walkWoods: 2, walkTurn: 0.5,      // a step is walk seconds; a tree cell costs two steps; each turn costs half a step, so straight lines are quickest
+    buffer: 8, carry: 4,                         // seconds a cell; a workplace keeps eight of its output (and eight of each input); items a carrier takes in one trip for supplies, meals and runs
     minorRadius: 6, minorKeep: 3, prospectEvery: 5, orePhases: 6,   // a minor keeps three ore outcrops within six cells; ore takes four digs
     carryOut: 2, carryIn: 4,                     // output moves carry 2 (specialists +1, experts +2, a cart doubles); input runs carry 4
     farmAct: 2, sprout: 8, grow: 16, rest: 10, plotYield: 3,   // a ripe plot is a harvest of three grain   // farm: one action (plant or harvest) and the plant's stages
@@ -108,7 +109,7 @@
 
   var LEVELS = [
     { id: '1-1', ch: 1, lv: 1, title: 'A roof', par: 180, trees: 12, rocks: 4,
-      start: { wood: 20, stone: 8, grain: 40, bread: 10, meat: 10 }, startBuildings: ['farm', 'hunting', 'fishery'], allow: ['house', 'shack', 'farm', 'hunting', 'fishery'],
+      start: { wood: 20, stone: 8, grain: 40, bread: 10, meat: 10 }, startBuildings: ['farm', 'hunting', 'fishery'], allow: ['house', 'forester', 'mason', 'hunting', 'shack', 'farm', 'fishery'],
       story: 'The first family asks for a roof. Place a house on a green square, and the valley will send its builders.',
       done: 'A roof over the first family.',
       goals: [{ t: 'built', b: 'house', n: 1, text: 'Build 1 house' }] },
