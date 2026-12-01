@@ -6,6 +6,11 @@
 <title>Felix Gear Wars: Campaign 4, The Settled Valley</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
+  /* drawer rows: links and labels must be blocks so the full-width rows lay out */
+  .drawer .wideBtn { display: block; text-align: left; text-decoration: none; color: inherit; box-sizing: border-box; }
+  .drawer .wideBtn small { display: block; margin: 2px 0 0; }
+  .drawer label.wideBtn input[type="range"] { display: block; margin-top: 6px; }
+  .drawer label.wideBtn input[type="checkbox"] { display: inline-block; margin-top: 4px; }
   /* Campaign 4 additions: chapters, level rows, the play screen and its panels */
   .c4Chapter { max-width: 1180px; margin: 18px auto 4px; }
   .c4Chapter h2 { font: 900 22px Georgia, serif; margin: 0; }
@@ -114,6 +119,7 @@
     <div class="pBody">
       <a class="wideBtn" href="assets/viewer/index.html">Asset viewer <small>every asset, by level</small></a>
       <a class="wideBtn" href="settled-valley.html">Town prototype <small>the first sandbox</small></a>
+      <a class="wideBtn" href="tools/edit-asset.html">Edit asset <small>paste an item, check it, preview its animations</small></a>
     </div>
   </section>
 </aside>

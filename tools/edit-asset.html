@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Study sheet</title>
+<title>Edit asset</title>
 <style>
   :root {
     --bg: #f6efe0; --ink: #2b2118; --muted: #6d5c49; --card: #fffaf0; --line: #d9c9a8;
@@ -38,11 +38,14 @@
   .tab { display: inline-flex; align-items: center; gap: 6px; }
   .tab .x { min-height: 0; padding: 2px 8px; }
   .small { font-size: 0.85rem; color: var(--muted); }
+  nav.links { margin: 4px 0 8px; font-size: 0.95rem; }
+  nav.links a { color: var(--accent); }
 </style>
 </head>
 <body>
 <main>
-  <h1>Study sheet</h1>
+  <nav class="links"><a href="../campaign4.html">&larr; Back to Campaign 4</a></nav>
+  <h1>Edit asset</h1>
   <p class="hint">Paste one item (an object) or the whole items file (an array). Each item opens in its own tab, is checked, and plays its animations. Motion here is a generic preview, not the drawn frames.</p>
 
   <textarea id="paste" spellcheck="false" aria-label="Paste item JSON" placeholder='{"id": "deer", "boxes": [[1,2,0,2,3,4,"brown"]], "colours": {"brown": "#95613B"}, "animation": [{"id": "walk", "frames": 2, "fps": 2}]}'></textarea>

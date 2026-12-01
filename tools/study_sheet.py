@@ -9,7 +9,7 @@ Run:
 
 Missing = an animal named in js/c4-data.js (GAME) with no entry in
 assets/specs/campaign4-items.json, or a name you pass that has no entry there.
-Nothing is changed in the repo. Paste the replies into study-sheet.html.
+Nothing is changed in the repo. Paste the replies into tools/edit-asset.html.
 """
 import argparse
 import json
@@ -89,7 +89,7 @@ def sheet(extra):
     lines = ["# Study sheet", "", "## Missing elements", "", "| Item | Kind | Still needed |", "|---|---|---|"]
     lines += ["| %s | %s | %s |" % r for r in rows] or ["| (none) | | |"]
     fill = TEMPLATE.format(name="ITEM NAME", id="item_id", kind="KIND", hint="one line about it").rstrip()
-    lines += ["", "## Template prompt", "", "Fill in the item name, kind and hint, then paste the reply into study-sheet.html.", "", "```", fill, "```", ""]
+    lines += ["", "## Template prompt", "", "Fill in the item name, kind and hint, then paste the reply into tools/edit-asset.html.", "", "```", fill, "```", ""]
     return "\n".join(lines)
 
 
