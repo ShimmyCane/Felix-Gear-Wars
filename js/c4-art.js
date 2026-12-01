@@ -145,7 +145,7 @@
   const ROLE_OF = { farm: 'farmer', barn: 'farmer', mill: 'miller', bakery: 'baker', sawmill: 'sawyer', fishery: 'fisher',
     hunting: 'hunter', pasture: 'cowherd', cheesemaker: 'cheesemaker', tailor: 'tailor', apothecary: 'apothecary', store: 'courier',
     hospital: 'healer', keep: 'guard', oilpress: 'pressman', brassworks: 'brassmaker', runetower: 'rune scholar', trading: 'trader', coop: 'poultry keeper', forester: 'forester',
-    brewery: 'brewer', smithy: 'ironsmith', forge: 'ironsmith', charcoal: 'charcoal burner', mine: 'miner', sty: 'pig keeper',
+    brewery: 'brewer', smithy: 'ironsmith', forge: 'ironsmith', charcoal: 'charcoal burner', mine: 'miner', mason: 'mason', sty: 'pig keeper',
     herbs: 'herbalist', apiary: 'beekeeper', counting: 'clerk', school: 'teacher', cart: 'wheelwright', market: 'trader' };
   const TOOL_OF = { farmer: 'hoe', miller: 'none', baker: 'peel', sawyer: 'saw', fisher: 'rod', hunter: 'bow', cowherd: 'stick',
     cheesemaker: 'pail', tailor: 'shears', apothecary: 'bottle', carrier: 'none', builder: 'hammer', woodcutter: 'axe', quarrier: 'pick', none: 'none',
