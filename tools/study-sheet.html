@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study sheet</title>
+<style>
+  :root {
+    --bg: #f6efe0; --ink: #2b2118; --muted: #6d5c49; --card: #fffaf0; --line: #d9c9a8;
+    --accent: #8a4b1f; --ok: #2f6b3a; --bad: #9b2b1f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1f1812; --ink: #f1e6d0; --muted: #b8a88e; --card: #2a2119; --line: #5a4a36;
+      --accent: #e0a060; --ok: #8fd39b; --bad: #ff9a8a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1f1812; --ink: #f1e6d0; --muted: #b8a88e; --card: #2a2119; --line: #5a4a36;
+    --accent: #e0a060; --ok: #8fd39b; --bad: #ff9a8a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.4 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.4rem; margin: 0 0 8px; }
+  p.hint { color: var(--muted); margin: 4px 0 12px; font-size: 0.95rem; }
+  textarea { width: 100%; min-height: 160px; font: 14px/1.4 ui-monospace, monospace; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+  button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; min-height: 40px; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-top: 12px; }
+  .status { font-size: 0.95rem; }
+  .ok { color: var(--ok); font-weight: 600; }
+  .bad { color: var(--bad); }
+  ul.reasons { margin: 6px 0 0 18px; padding: 0; color: var(--bad); font-size: 0.92rem; }
+  canvas { width: 100%; height: 300px; display: block; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+  .tab { display: inline-flex; align-items: center; gap: 6px; }
+  .tab .x { min-height: 0; padding: 2px 8px; }
+  .small { font-size: 0.85rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Study sheet</h1>
+  <p class="hint">Paste one item (an object) or the whole items file (an array). Each item opens in its own tab, is checked, and plays its animations. Motion here is a generic preview, not the drawn frames.</p>
+
+  <textarea id="paste" spellcheck="false" aria-label="Paste item JSON" placeholder='{"id": "deer", "boxes": [[1,2,0,2,3,4,"brown"]], "colours": {"brown": "#95613B"}, "animation": [{"id": "walk", "frames": 2, "fps": 2}]}'></textarea>
+  <div class="row">
+    <button class="primary" id="add">Open in new tab</button>
+    <button id="clear">Clear text</button>
+    <span class="small" id="msg"></span>
+  </div>
+
+  <div class="row" id="tabs" role="tablist"></div>
+
+  <div id="view" hidden>
+    <div class="panel">
+      <div class="status" id="status"></div>
+      <canvas id="cv" aria-label="Preview of the item"></canvas>
+      <div class="row" id="anims"></div>
+      <div class="small" id="info"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var items = [];      // { id, data, reasons }
+  var current = -1;    // index of the open tab
+  var playing = null;  // animation id, or null for still
+  var t0 = performance.now();
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Same rules as .claude/skills/animate-missing-elements/check_reply.py
+  function check(d, expectedId) {
+    var reasons = [];
+    if (!d || typeof d !== "object" || Array.isArray(d)) return ["the top level must be one object { ... }"];
+    if (expectedId && d.id !== expectedId) reasons.push("id is " + JSON.stringify(d.id) + ", expected " + JSON.stringify(expectedId));
+    var colours = d.colours;
+    if (!colours || typeof colours !== "object" || Array.isArray(colours) || !Object.keys(colours).length) {
+      reasons.push("colours must be a non-empty object");
+      colours = {};
+    }
+    Object.keys(colours).forEach(function (k) {
+      if (!/^#[0-9A-Fa-f]{6}$/.test(String(colours[k]))) reasons.push("colour " + k + " is not #RRGGBB: " + JSON.stringify(colours[k]));
+    });
+    var boxes = d.boxes;
+    if (!Array.isArray(boxes) || !boxes.length) { reasons.push("boxes must be a non-empty list"); boxes = []; }
+    boxes.forEach(function (b, i) {
+      var n = i + 1;
+      if (!Array.isArray(b) || b.length !== 7) { reasons.push("box " + n + " is not a list of 7 values: " + JSON.stringify(b)); return; }
+      var nums = b.slice(0, 6);
+      var whole = nums.every(function (v) { return typeof v === "number" && Number.isInteger(v); });
+      if (!whole) { reasons.push("box " + n + " has a value that is not a whole number: " + JSON.stringify(b)); return; }
+      if (nums.some(function (v) { return v < 0 || v > 10; })) reasons.push("box " + n + " is outside 0-10: " + JSON.stringify(b));
+      if (nums[0] > nums[3] || nums[1] > nums[4] || nums[2] > nums[5]) reasons.push("box " + n + " has a start bigger than its end: " + JSON.stringify(b));
+      if (!Object.prototype.hasOwnProperty.call(colours, b[6])) reasons.push("box " + n + " colour " + JSON.stringify(b[6]) + " is not in colours");
+    });
+    var anim = d.animation;
+    if (!Array.isArray(anim) || !anim.length) { reasons.push("animation must be a non-empty list of objects"); anim = []; }
+    anim.forEach(function (a) {
+      if (!a || typeof a !== "object" || !("id" in a) || !("frames" in a) || !("fps" in a)) {
+        reasons.push("animation entry needs id, frames and fps: " + JSON.stringify(a)); return;
+      }
+      if (!(Number.isInteger(a.frames) && a.frames > 0 && typeof a.fps === "number" && a.fps > 0)) {
+        reasons.push("animation " + a.id + " needs frames > 0 and fps > 0");
+      }
+    });
+    return reasons;
+  }
+
+  function parseInput(text) {
+    if (!text.trim()) return { error: "Paste some JSON first." };
+    if (/[“”‘’]/.test(text)) return { error: 'Curly quotes found. Use straight quotes (").' };
+    var d;
+    try { d = JSON.parse(text); } catch (e) { return { error: "Not valid JSON: " + e.message }; }
+    if (d && !Array.isArray(d) && Array.isArray(d.items)) d = d.items;   // the items file
+    return { data: Array.isArray(d) ? d : [d] };
+  }
+
+  function addItems(list) {
+    list.forEach(function (d) {
+      var id = d && d.id ? String(d.id) : "item";
+      items.push({ id: id, data: d, reasons: check(d, null) });
+    });
+    current = items.length - list.length;
+    selectItem(current);
+  }
+
+  function renderTabs() {
+    var tabs = $("tabs");
+    tabs.innerHTML = "";
+    items.forEach(function (it, i) {
+      var wrap = document.createElement("span");
+      wrap.className = "tab";
+      var b = document.createElement("button");
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-pressed", i === current ? "true" : "false");
+      b.textContent = (it.data && it.data.name ? it.data.name : it.id) + (it.reasons.length ? " (check)" : "");
+      b.addEventListener("click", function () { selectItem(i); });
+      var x = document.createElement("button");
+      x.className = "x";
+      x.setAttribute("aria-label", "Close tab " + it.id);
+      x.textContent = "×";
+      x.addEventListener("click", function () { closeItem(i); });
+      wrap.appendChild(b);
+      wrap.appendChild(x);
+      tabs.appendChild(wrap);
+    });
+  }
+
+  function closeItem(i) {
+    items.splice(i, 1);
+    if (current >= items.length) current = items.length - 1;
+    if (i < current) current -= 1;
+    selectItem(current);
+  }
+
+  function selectItem(i) {
+    current = i;
+    playing = null;
+    renderTabs();
+    var view = $("view");
+    if (current < 0 || !items[current]) { view.hidden = true; return; }
+    view.hidden = false;
+    var it = items[current];
+    var st = $("status");
+    if (it.reasons.length) {
+      st.innerHTML = '<span class="bad">Check failed:</span><ul class="reasons"></ul>';
+      var ul = st.querySelector("ul");
+      it.reasons.forEach(function (r) { var li = document.createElement("li"); li.textContent = r; ul.appendChild(li); });
+    } else {
+      st.innerHTML = '<span class="ok">Check passed</span> · boxes ' + it.data.boxes.length + ", colours " + Object.keys(it.data.colours).length + ", animations " + it.data.animation.length;
+    }
+    var anims = $("anims");
+    anims.innerHTML = "";
+    var still = document.createElement("button");
+    still.textContent = "Still";
+    still.setAttribute("aria-pressed", "true");
+    still.addEventListener("click", function () { playing = null; markAnim(); });
+    anims.appendChild(still);
+    (Array.isArray(it.data.animation) ? it.data.animation : []).forEach(function (a) {
+      var b = document.createElement("button");
+      b.textContent = String(a.id);
+      b.dataset.anim = String(a.id);
+      b.addEventListener("click", function () { playing = String(a.id); t0 = performance.now(); markAnim(); });
+      anims.appendChild(b);
+    });
+    markAnim();
+    $("info").textContent = it.data.description ? String(it.data.description) : "";
+  }
+
+  function markAnim() {
+    var buttons = $("anims").querySelectorAll("button");
+    buttons.forEach(function (b) {
+      var on = (b.dataset.anim === undefined && playing === null) || (b.dataset.anim === playing);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  // Isometric drawing: x goes down-right, y down-left, z up. Each box: top, and the two faces toward the viewer.
+  function hexToRgb(h) {
+    var n = parseInt(h.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function shade(rgb, f) { return "rgb(" + rgb.map(function (c) { return Math.max(0, Math.min(255, Math.round(c * f))); }).join(",") + ")"; }
+  function lift(rgb, f) { return "rgb(" + rgb.map(function (c) { return Math.round(c + (255 - c) * f); }).join(",") + ")"; }
+
+  function draw(now) {
+    requestAnimationFrame(draw);
+    if (current < 0 || !items[current] || $("view").hidden) return;
+    var it = items[current];
+    var cv = $("cv");
+    var dpr = window.devicePixelRatio || 1;
+    var w = cv.clientWidth, h = cv.clientHeight;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    var g = cv.getContext("2d");
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, h);
+    if (it.reasons.length || !Array.isArray(it.data.boxes)) return;
+
+    // Motion preview: a generic bob and shift for each animation, the same for every item.
+    var dx = 0, dz = 0;
+    if (playing) {
+      var anim = it.data.animation.filter(function (a) { return String(a.id) === playing; })[0];
+      if (anim) {
+        var frame = Math.floor(((now - t0) / 1000) * anim.fps) % anim.frames;
+        dz = (frame % 2) * 0.5;
+        dx = (frame / anim.frames) * 0.6;
+      }
+    }
+
+    var boxes = it.data.boxes.slice().sort(function (a, b) { return (a[0] + a[1] + a[2]) - (b[0] + b[1] + b[2]); });
+    var k = Math.min(w / 16, h / 16);
+    var ox = w / 2, oy = h * 0.62;
+    function P(x, y, z) { return [ox + (x - y) * k * 0.87, oy + ((x + y) * 0.5 - z) * k]; }
+    function poly(pts, fill) {
+      g.beginPath();
+      pts.forEach(function (p, i) { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); });
+      g.closePath();
+      g.fillStyle = fill;
+      g.fill();
+      g.strokeStyle = "rgba(40,28,18,0.45)";
+      g.lineWidth = 0.6;
+      g.stroke();
+    }
+    boxes.forEach(function (b) {
+      var x0 = b[0] + dx, y0 = b[1], z0 = b[2] + dz, x1 = b[3] + dx, y1 = b[4], z1 = b[5] + dz;
+      var base = it.data.colours[b[6]] ? hexToRgb(it.data.colours[b[6]]) : [128, 128, 128];
+      poly([P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)], lift(base, 0.18));
+      poly([P(x1, y0, z0), P(x1, y1, z0), P(x1, y1, z1), P(x1, y0, z1)], shade(base, 0.86));
+      poly([P(x0, y1, z0), P(x1, y1, z0), P(x1, y1, z1), P(x0, y1, z1)], shade(base, 0.7));
+    });
+    $("info").textContent = (it.data.description ? String(it.data.description) + " " : "") + (playing ? "Previewing: " + playing + " (generic motion)." : "Still.");
+  }
+
+  $("add").addEventListener("click", function () {
+    var r = parseInput($("paste").value);
+    if (r.error) { $("msg").textContent = r.error; return; }
+    $("msg").textContent = "";
+    addItems(r.data);
+  });
+  $("clear").addEventListener("click", function () { $("paste").value = ""; $("msg").textContent = ""; });
+
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

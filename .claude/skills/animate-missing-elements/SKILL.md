@@ -51,6 +51,11 @@ Fix any FAIL and check again. Never import a FAIL.
 - Name the changed files. Do not commit unless the user asks, or unless a standing hook asks for untracked files to be committed.
 - If the user named several items, do them one at a time and report at the end; list any that need a decision from the user.
 
+## Study sheet tools (paper route)
+
+- `python3 tools/study_sheet.py` prints the missing list and the template prompt. `python3 tools/study_sheet.py deer` prints the filled prompt for one item. `--out sheet.md` writes the whole sheet to a file to copy out and tweak.
+- `tools/study-sheet.html` (open it from disk): paste an item or the whole items file. Each item opens in its own tab, is checked with the same rules, and plays its animations. Motion is a generic preview only.
+
 ## Study-sheet prompt (only for the helper-chat route)
 
 Used only when the user asks for it. Keep it short:
