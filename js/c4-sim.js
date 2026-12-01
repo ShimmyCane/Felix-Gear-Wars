@@ -362,7 +362,7 @@
   // ---- jobs (the player's choice) ----
   function workable(S, kind, ref) {
     if (kind === 'tree') return ref.phase > 0 ? null : 'that tree is down';
-    if (kind === 'rock' && ref.ore) return 'that is ore: the minor works it';
+    if (kind === 'rock' && ref.ore) return 'that is ore: the miner works it';
     if (kind === 'rock') return ref.phase > 0 ? null : 'that rock is quarried out';
     if (kind === 'building') { var d = def(ref.type); return (d.every || d.farm) ? null : 'that does not need a worker'; }
     return 'unknown';
@@ -519,7 +519,8 @@
   // Output moves carry 2; a specialist carrier carries 3 and an expert 4.
   function carryOf(S, v, b) {
     var tier = tierOf(effOf(S, v.id, b.type));
-    return W.carryOut + (tier === 'expert' ? 2 : tier === 'specialist' ? 1 : 0);
+    var c = W.carryOut + (tier === 'expert' ? 2 : tier === 'specialist' ? 1 : 0);
+    return isAdult(v) ? c : Math.max(1, Math.round(c * workRate(v)));   // a child carries at their pace, and at least one unit
   }
   // The nearest building that takes this item in and has room for it, or null.
   function consumerFor(S, b, item) {
@@ -649,7 +650,7 @@
   // Labourers: the people carrying, building or fetching (not working a trade). No more than a quarter of the adults.
   var LABOUR = { supply: 1, labour: 1, haul: 1, run: 1, meal: 1 };
   function laborCap(S) { return Math.max(1, Math.floor(W.laborShare * S.villagers.filter(isAdult).length)); }
-  function laborers(S) { return S.villagers.filter(function (v) { return v.task && LABOUR[v.task.kind]; }).length; }
+  function laborers(S) { return S.villagers.filter(function (v) { return v.task && isAdult(v) && LABOUR[v.task.kind]; }).length; }
   // The day: the last nightLength seconds of each year are night.
   function isNight(S) { return (S.t % W.year) >= W.year - W.nightLength; }
 
@@ -756,7 +757,7 @@
   function dispatch(S) {
     requests(S).forEach(function (r) {
       if (LABOUR[r.kind] && r.kind !== 'meal' && laborers(S) >= laborCap(S)) return;   // a quarter of the adults at most on carrying and building (families carry their own meals)
-      var idle = S.villagers.filter(function (v) { return !v.job && !v.task && isAdult(v); });
+      var idle = S.villagers.filter(function (v) { return !v.job && !v.task && (isAdult(v) || (LABOUR[r.kind] && v.age >= W.childWork)); });
       var v = nearestTo(idle, r.at), pulledNow = false;
       // a building that fetches its own inputs (the bakery): its worker goes, if free
       if (r.kind === 'run' && def(r.ref.type).ownInputs && r.ref.worker) {
@@ -873,9 +874,10 @@
   }
   function produce(S, b, dt) {
     var d = def(b.type);
+    if (b.worker) { var pv = villagerOf(S, b.worker); if (pv && pv.task) return; }   // the output is made in the shop: on a trip, none
     if (d.fish) return fishStep(S, b, dt, d);
     if (d.hunt) return harvest(S, b, dt, d);
-    if (d.minor) return minorStep(S, b, dt, d);
+    if (d.miner || d.mason) return digStep(S, b, dt, d);
     if (d.farm) return farmStep(S, b, dt, (b.worker ? speedOfId(S, b.worker) : 1) * stageSpeed(b), b.worker ? effOf(S, b.worker, b.type) : 1);
     if (!d.every || !b.worker) return;
     var src = inputSource(b, d);
@@ -909,26 +911,27 @@
     ];
     v.task = k;
   }
-  // The ore outcrops within reach of a minor hut that still have ore in them.
-  function oreNear(S, b) {
+  // The outcrops within reach of a miner (ore) or a stone mason (stone) that still have something in them.
+  function outcropNear(S, b, ore) {
     var hp = pointOf(b);
-    return S.rocks.filter(function (r) { return r.ore && r.phase > 0 && dist({ x: r.cx, y: r.cy }, hp) <= W.minorRadius; });
+    return S.rocks.filter(function (r) { return !!r.ore === ore && r.phase > 0 && dist({ x: r.cx, y: r.cy }, hp) <= W.minorRadius; });
   }
-  // The minor digs one ore at a time from the nearest outcrop; ore is hauled like anything else.
-  function minorStep(S, b, dt, d) {
+  // The miner or the stone mason digs one unit at a time from the nearest outcrop of its kind; the output is hauled like anything else.
+  function digStep(S, b, dt, d) {
+    var ore = !!d.miner;
     if (!b.worker) return;
     b.t += dt * speedOfId(S, b.worker) * stageSpeed(b);
     if (b.t < d.every) return;
-    var ores = oreNear(S, b);
+    var ores = outcropNear(S, b, ore);
     if (!ores.length || b.buffer >= b.cap) { b.t = d.every; return; }
     b.t = 0;
     var hp = pointOf(b), best = ores[0];
     ores.forEach(function (r) { if (dist({ x: r.cx, y: r.cy }, hp) < dist({ x: best.cx, y: best.cy }, hp)) best = r; });
     best.phase -= 1;
-    yieldOut(S, b, 'ore', effOf(S, b.worker, b.type));
+    yieldOut(S, b, ore ? 'ore' : 'stone', effOf(S, b.worker, b.type));
   }
   // The minor walks out to a cell near the hut and finds a new outcrop there (mostly ore, sometimes stone).
-  function prospect(S, v, b) {
+  function prospect(S, v, b, wantOre) {
     var hp = pointOf(b), cell = null;
     for (var tries = 0; tries < 30 && !cell; tries++) {
       var x = Math.floor(hp.x + (S.rng() * 2 - 1) * W.minorRadius), y = Math.floor(hp.y + (S.rng() * 2 - 1) * W.minorRadius);
@@ -936,7 +939,7 @@
       cell = { x: x, y: y };
     }
     if (!cell) return false;
-    var ore = S.rng() < 0.85, cp = { x: cell.x + 0.5, y: cell.y + 0.5 };
+    var ore = wantOre === undefined ? S.rng() < 0.85 : wantOre, cp = { x: cell.x + 0.5, y: cell.y + 0.5 };
     var k = { kind: 'prospect', ref: b, i: 0, t: 0, end: hp };
     k.legs = [
       walkLeg(hp, cp),
@@ -944,7 +947,7 @@
         if (S.occ[key(cell.x, cell.y)]) return true;
         var rk = { kind: 'rock', cx: cell.x, cy: cell.y, phase: ore ? W.orePhases : W.rockPhases, worker: null, t: 0, ore: ore };
         S.rocks.push(rk); S.occ[key(cell.x, cell.y)] = { kind: 'rock', ref: rk };
-        S.log.push({ t: S.t, text: 'the minor found ' + (ore ? 'an ore outcrop' : 'a stone outcrop') });
+        S.log.push({ t: S.t, text: 'a new ' + (ore ? 'ore' : 'stone') + ' outcrop was found' });
         return true;
       }),
       walkLeg(cp, hp, true)
@@ -1252,7 +1255,7 @@
     if (!night) gather(S, dt);
     if (!night) S.buildings.forEach(function (b) {
       var bd = def(b.type);
-      if (!b.worker || !(bd.forester || bd.minor)) return;
+      if (!b.worker || !(bd.forester || bd.miner || bd.mason)) return;
       var v = villagerOf(S, b.worker);
       if (!v || v.task) return;
       if (bd.forester) {
@@ -1260,9 +1263,10 @@
         if (b.t >= bd.every && forestTrip(S, v, b)) b.t = 0;
         return;
       }
-      // the minor keeps three ore outcrops near the hut: when there are fewer, it goes out to prospect (its own timer)
+      // the miner keeps three ore outcrops (the mason three stone ones) near the hut: when there are fewer, it goes out to prospect
+      var ore = !!bd.miner;
       b.prospectT = (b.prospectT || 0) + dt;
-      if (b.prospectT >= W.prospectEvery && oreNear(S, b).length < W.minorKeep) { if (prospect(S, v, b)) b.prospectT = 0; }
+      if (b.prospectT >= W.prospectEvery && outcropNear(S, b, ore).length < W.minorKeep) { if (prospect(S, v, b, ore)) b.prospectT = 0; }
     });
     if (!night) S.buildings.forEach(function (b) { produce(S, b, dt); });
     // catches arrive at the lodge after the walk

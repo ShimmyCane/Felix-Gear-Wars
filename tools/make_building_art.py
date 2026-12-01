@@ -413,11 +413,18 @@ def forester_hut(g):
     g.box(8, 1, 2, 9, 2, 4, 'leaf')
 
 
-def minor_hut(g):
+def miner_hut(g):
     g.box(1, 1, 0, 9, 9, 5, 'stone')
     g.roof(1, 1, 9, 9, 5, 'darkRoof', 3)
     g.box(4, 8, 0, 6, 9, 3, 'dark')             # the adit door
     g.box(1, 1, 0, 3, 3, 2, 'crate')            # a heap of spoil
+
+
+def mason_hut(g):
+    g.box(1, 1, 0, 9, 9, 5, 'stone')
+    g.roof(1, 1, 9, 9, 5, 'darkRoof', 3)
+    g.box(6, 8, 0, 9, 9, 3, 'dark')             # the yard gate
+    g.box(1, 1, 0, 4, 4, 3, 'stone')            # a stack of cut blocks by the wall
 
 
 def bridge(g):
@@ -508,7 +515,7 @@ BUILDINGS = [
      'Four logs slow-burned make one charcoal for the forge. A mound of earth and smoke.',
      'A two-by-two charcoal kiln: a low mound of earth with a dark stack of smoking charcoal, logs stacked round the edge, storybook folk style.',
      [('smoke', 3, 2, 'smoke from the stack in three steps')]),
-    ('mine', 'Minor hut', 1, minor_hut,
+    ('mine', 'Miner hut', 1, miner_hut,
      'Ore comes out of the hillside. A timber-framed adit, a spoil heap, and a miner at the face.',
      'A two-by-two mine built into a hill: stone face, a dark adit with a timber frame, a heap of spoil beside it, storybook folk style.',
      [('lamp', 2, 2, 'the miner lamp flickers in the adit')]),
@@ -564,6 +571,9 @@ BUILDINGS = [
      'A forester replants the stumps in the woods with seedlings, so the wood renews itself.',
      'A two-by-two forester hut: a timber hut with a dark roof, a tray of seedlings by the door, storybook folk style.',
      [('sapling', 3, 2, 'a seedling is set into the ground')]),
+    ('mason', 'Stone mason hut', 1, mason_hut, 'A stone mason cuts the stone outcrops nearby, and goes out to find new ones.',
+     'A one-cell stone mason hut: a grey stone hut with a dark roof and a stack of cut blocks by the wall, storybook folk style.',
+     [('chisel', 2, 2, 'the mason taps the stone with a chisel')]),
     ('bridge', 'Bridge', 1, bridge, 'A bridge of planks over a river, so the far bank can be built on.',
      'A one-cell bridge: a plank deck over blue water with two dark rails, storybook folk style.',
      [('sway', 2, 1, 'the planks give a little under a walker')]),
@@ -598,6 +608,9 @@ DETAIL = {
     'charcoal': {'layout': 'A round kiln of earth on a cleared patch of ground, with logs stacked round the edge.',
                  'outdoors': 'Logs carried in from the wood, a burner raking the mound, a smell of smoke.',
                  'moving': ['the smoke from the stack', 'the burner raking the mound']},
+    'mason': {'layout': 'A stone hut with a yard, and a stack of cut blocks by the wall.',
+              'outdoors': 'Blocks cut and stacked, a mason with a chisel and mallet.',
+              'moving': ['the mason', 'the chisel']},
     'bridge': {'layout': 'A plank bridge over the river: a deck across one cell, with a dark rail on each side.',
                'outdoors': 'Water runs under the deck.',
                'moving': ['the planks give a little under a walker']},
@@ -734,6 +747,7 @@ ANIM_TEXT = {
     ('runetower', 'glow'): 'The rune in the window pulses blue in three steps.',
     ('trading', 'scale'): 'The scale swings as goods change hands, two steps.',
     ('charcoal', 'smoke'): 'Smoke rises from the stack in three steps, thinning as it goes.',
+    ('mason', 'chisel'): 'The mason taps the stone with a chisel, two frames.',
     ('bridge', 'sway'): 'The planks give a little as a villager crosses.',
     ('mine', 'lamp'): 'The lamp in the adit flickers, two frames, as the miner moves inside.',
     ('forge', 'furnace'): 'The furnace glow brightens and dims in three steps.',
