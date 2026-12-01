@@ -7,6 +7,8 @@
 <link rel="stylesheet" href="css/style.css">
 <style>
   /* the lore page: one chapter at a time */
+  /* style.css sets html to overflow hidden; the lore page must scroll, so the root scrolls too */
+  html { overflow: auto; height: auto; }
   body.lore { overflow: auto; height: auto; min-height: 100%; background: var(--paper); }
   .loreWrap { max-width: 720px; margin: 0 auto; padding: 18px 16px 110px; }
   .loreTop { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -95,8 +97,8 @@
     <p class="loreNote">Speed changes the narration only, and the pitch stays the same. Your choice is remembered on this device.</p>
     <label class="loreCheck"><input id="optMusic" type="checkbox" checked> Quiet music under the story</label>
     <label class="loreCheck"><input id="optSounds" type="checkbox" checked> Story sounds (the tick, the bell, the clap)</label>
-    <h2 class="picsHead">Draft mode</h2>
-    <label class="loreCheck"><input id="optDraft" type="checkbox" checked> Draft mode: rate each page and leave a note (at the bottom of the page); in book 4, also show your sheet and the choices it does not allow yet</label>
+    <h2 class="picsHead">Page ratings</h2>
+    <label class="loreCheck"><input id="optDraft" type="checkbox" checked> Page ratings: rate each page and leave a note (at the bottom of the page); in book 4, also show your sheet and the choices it does not allow yet</label>
     <p class="loreNote">Notes are kept on this device with the game's notes (⚙️ in the game), and sent to the family database when you are signed in there.</p>
     <p class="loreNote">The music and sounds are made in the page, like the game's. The music gets a little louder in the long pauses.</p>
     <h2 class="picsHead">Pictures for this chapter</h2>
@@ -118,8 +120,8 @@
     <button id="loreNext" type="button">Next &rarr;</button>
   </div>
   <p class="loreNote" id="loreHelp">Chapters read one at a time. Start at chapter 1; the link keeps your place (for example, lore.html#2-3 for book 2, chapter 3).</p>
-  <section id="loreDraft" class="loreDraft" aria-label="Draft mode: rate this page">
-    <h2>Draft mode</h2>
+  <section id="loreDraft" class="loreDraft" aria-label="Page ratings: rate this page">
+    <h2>Page ratings</h2>
     <p class="loreNote" id="draftAsk">How was this page?</p>
     <div id="draftStars" class="draftStars" role="group" aria-label="Rate this page from 1 to 5"></div>
     <textarea id="draftNote" placeholder="A quick note: what to change, what you loved, a word that's wrong…" aria-label="A note about this page"></textarea>
@@ -160,15 +162,19 @@
   // while paused, scrolling moves the narration to the earliest visible paragraph, and play resumes there.
   // While playing, scrolling changes nothing.
   var pendingFrac = null, scrollQueued = false;
-  function earliestVisible() {
-    var ps = card.children;
-    for (var i = 0; i < ps.length; i++) { if (ps[i].getBoundingClientRect().bottom > 0) return i; }
-    return ps.length - 1;
+  // the paragraph whose top edge is nearest the top of the screen: a whole paragraph, not one cut in half
+  function topParagraph() {
+    var ps = card.children, best = -1, bestDist = Infinity;
+    for (var i = 0; i < ps.length; i++) {
+      var d = Math.abs(ps[i].getBoundingClientRect().top);
+      if (d < bestDist) { bestDist = d; best = i; }
+    }
+    return best;
   }
   function followScroll() {
     scrollQueued = false;
     if (!audio.paused || !weights.length || !audio.getAttribute('src')) return;
-    var i = earliestVisible(); if (i < 0) return;
+    var i = topParagraph(); if (i < 0) return;
     pendingFrac = weights[i].from; pendingSec = timing ? timing.paras[i][0] : null;
     if (audio.duration && isFinite(audio.duration)) audio.currentTime = pendingSec !== null ? pendingSec : pendingFrac * audio.duration;
   }
@@ -261,10 +267,19 @@
     try { localStorage.setItem('fgw.lore.read', JSON.stringify(s)); } catch (e) { /* storage blocked: keep it for this visit */ }
   }
   // a book opens when every chapter of the book before it has been read
+  // Draft mode in the game's Settings (⚙️ on the home page) opens every book, for testing and drafts.
+  function gameDraft() { try { return !!(+JSON.parse(localStorage.getItem('fgw.settings') || '{}').preview); } catch (e) { return false; } }
   function bookOpen(bi) {
-    if (bi === 0) return true;
+    if (bi === 0 || gameDraft()) return true;
     var prev = books[bi - 1], s = readSet();
     return prev.chapters.every(function (c) { return c.epilogue || s.indexOf(prev.no + '-' + c.n) >= 0; });   // the epilogue is a bonus, not a lock
+  }
+  // the home page reads which books are open from here (book numbers), so a book stays open once it has opened
+  function noteOpen() {
+    if (gameDraft()) return;
+    var open = [];
+    for (var i = 0; i < books.length; i++) if (bookOpen(i)) open.push(books[i].no);
+    try { localStorage.setItem('fgw.lore.open', JSON.stringify(open)); } catch (e) { /* storage blocked: the home page shows them closed */ }
   }
   function firstUnread() {
     var s = readSet(), bi = 0;
@@ -307,6 +322,7 @@
     var book = books[bi], c = book.chapters.find(function (x) { return x.n === k; }) || book.chapters[0]; k = c.n;
     b = bi; n = k;
     markRead(bi, k);
+    noteOpen();
     document.getElementById('loreBook').textContent = 'Book ' + book.no + ': ' + book.title;
     var head = c.epilogue ? 'Epilogue' : (book.cyoa ? 'Page ' : 'Chapter ') + c.n;
     document.getElementById('loreTitle').textContent = head + ': ' + c.title;
