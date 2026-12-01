@@ -207,16 +207,17 @@
   }
   function speedOfId(S, id) { var v = villagerOf(S, id); return v ? speedOf(S, v) : 1; }
   // The market, every twenty seconds: buy one of what is short (3 coins); and sell one unit of the biggest stock above
-  // the base stockpile (25) for 2 coins, until the gold reaches ten times the base stockpile.
+  // its floor for 2 coins. The floor is the base stockpile (25), or a tenth of the gold, whichever is more: so with
+  // 500 gold there are always at least 50 of each product. Selling stops where the floor catches up with the stock.
   var BUY_IN = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'iron', 'ore', 'herbs', 'honey'];
-  var BASE_STOCK = 25, GOLD_CAP = 10 * BASE_STOCK;
+  var BASE_STOCK = 25;
+  function marketFloor(S) { return Math.max(BASE_STOCK, Math.floor(S.stock.coins / 10)); }
   function trade(S) {
     var short = BUY_IN.filter(function (i) { return S.stock[i] < 2; })[0];
     if (short && S.stock.coins >= 3) { S.stock.coins -= 3; S.stock[short] += 1; S.log.push({ t: S.t, text: 'the market bought ' + short }); }
-    if (S.stock.coins >= GOLD_CAP) return;
-    var big = null;
-    RES.forEach(function (i) { if (i !== 'coins' && S.stock[i] > BASE_STOCK && (!big || S.stock[i] > S.stock[big])) big = i; });
-    if (big) { S.stock[big] -= 1; S.stock.coins = Math.min(GOLD_CAP, S.stock.coins + 2); S.log.push({ t: S.t, text: 'the market sold ' + big }); }
+    var floor = marketFloor(S), big = null;
+    RES.forEach(function (i) { if (i !== 'coins' && S.stock[i] > floor && (!big || S.stock[i] > S.stock[big])) big = i; });
+    if (big) { S.stock[big] -= 1; S.stock.coins += 2; S.log.push({ t: S.t, text: 'the market sold ' + big }); }
   }
   // Efficiency: 1 for a new hand, rising with time on a job to 1 + expertBonus for an expert.
   function effOf(S, id, type) {
