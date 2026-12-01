@@ -712,6 +712,16 @@
     growPeople(S, dt);
     gather(S, dt);
     S.buildings.forEach(function (b) { produce(S, b, dt); });
+    // The tax collector: while the counting house has a worker, every cottage and manor with people in it pays a coin each minute.
+    if (S.buildings.some(function (b) { return b.type === 'counting' && b.worker; })) {
+      S.taxT = (S.taxT || 0) + dt;
+      if (S.taxT >= 60) {
+        S.taxT = 0;
+        S.buildings.forEach(function (h) {
+          if ((h.type === 'cottage' || h.type === 'manor') && members(S, h).length > 0) S.stock.coins += 1;
+        });
+      }
+    }
     if (S.buildings.some(function (b) { return b.type === 'trading'; })) {
       S.tradeT = (S.tradeT || 0) + dt;
       if (S.tradeT >= 20) { S.tradeT = 0; trade(S); }
