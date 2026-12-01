@@ -4,6 +4,13 @@ Newest first. The version number is `F.version` in `js/data.js`; the balance num
 
 ## 0.18.2
 
+- **Draft mode on the Lore page** (on by default; turn it off in ⚙️ Settings). At the very bottom of every chapter and every book 4 page:
+  - rate it from 1 to 5 stars, write a quick note, and Save;
+  - your earlier notes on that page are listed under it, and your rating is remembered;
+  - notes go into the game's notes (`fgw.notes`, the same format as ⚙️ notes in the game), labelled with the book, page and version,
+    and are sent to the family database the next time the game is opened while signed in. No database change: the rating is part
+    of the note's text.
+
 - **Book 4's framework (version 2)** in `lore/books/book-4-the-newcomer/planning/`. It is 160 pages: the 50 written pages and 110 stubs,
   each with a title, a one-line plot and choices. There are 45 endings (16 lives, 12 early, 10 traps, 7 small lives). The longest road
   is 21 choice pages, and choices are 2 on 78% of pages. `targets.md` has the agreed targets, `roads.md` the plot of every trade's road,

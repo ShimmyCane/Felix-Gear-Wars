@@ -8,7 +8,7 @@
 <style>
   /* the lore page: one chapter at a time */
   body.lore { overflow: auto; height: auto; min-height: 100%; background: var(--paper); }
-  .loreWrap { max-width: 720px; margin: 0 auto; padding: 18px 16px 48px; }
+  .loreWrap { max-width: 720px; margin: 0 auto; padding: 18px 16px 110px; }
   .loreTop { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .loreTop a { color: var(--ink); font-weight: 800; }
   .loreBook { margin: 8px 0 4px; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
@@ -63,6 +63,18 @@
   .loreSheet dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 6px 0 10px; font-size: 15px; }
   .loreSheet dt { font-weight: 800; }
   .loreSheet dd { margin: 0; }
+  /* draft mode: rate each page 1 to 5 and leave a quick note, at the very bottom (on by default; Settings turns it off) */
+  .loreDraft { margin: 22px 0 0; background: var(--panel); border: 2px dashed var(--ink); border-radius: 16px; padding: 12px 14px 14px; }
+  .loreDraft[hidden] { display: none; }
+  .loreDraft h2 { margin: 0 0 2px; font-size: 17px; }
+  .draftStars { display: flex; gap: 6px; margin: 8px 0 10px; }
+  .draftStars button { width: 48px; height: 48px; border: 2px solid var(--ink); border-radius: 12px; background: var(--paper); color: var(--ink); font-size: 24px; line-height: 1; }
+  .draftStars button[aria-pressed="true"] { background: var(--gold); }
+  .loreDraft textarea { width: 100%; min-height: 72px; font: inherit; font-size: 16px; padding: 8px 10px; border: 2px solid var(--ink); border-radius: 12px; background: var(--paper); color: var(--ink); resize: vertical; }
+  .draftRow { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+  .draftRow button { min-height: 44px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 12px; background: var(--btn); color: var(--ink); font-weight: 800; font-size: 16px; }
+  .draftList { list-style: none; padding: 0; margin: 10px 0 0; font-size: 14px; }
+  .draftList li { padding: 6px 0; border-top: 1px dashed rgba(43,26,18,.35); white-space: pre-wrap; }
   @media (max-width: 480px) { .loreTitle { font-size: 24px; } .loreCard p { font-size: 17px; } }
 </style>
 </head>
@@ -77,6 +89,9 @@
     <p class="loreNote">Speed changes the narration only, and the pitch stays the same. Your choice is remembered on this device.</p>
     <label class="loreCheck"><input id="optMusic" type="checkbox" checked> Quiet music under the story</label>
     <label class="loreCheck"><input id="optSounds" type="checkbox" checked> Story sounds (the tick, the bell, the clap)</label>
+    <h2 class="picsHead">Draft mode</h2>
+    <label class="loreCheck"><input id="optDraft" type="checkbox" checked> Draft mode: rate each page and leave a note (at the bottom of the page)</label>
+    <p class="loreNote">Notes are kept on this device with the game's notes (⚙️ in the game), and sent to the family database when you are signed in there.</p>
     <p class="loreNote">The music and sounds are made in the page, like the game's. The music gets a little louder in the long pauses.</p>
     <h2 class="picsHead">Pictures for this chapter</h2>
     <p class="loreNote">Prompts for an image generator. Each one includes the style guide and the character looks, so the pictures match.</p>
@@ -96,6 +111,14 @@
     <button id="loreNext" type="button">Next &rarr;</button>
   </div>
   <p class="loreNote" id="loreHelp">Chapters read one at a time. Start at chapter 1; the link keeps your place (for example, lore.html#2-3 for book 2, chapter 3).</p>
+  <section id="loreDraft" class="loreDraft" aria-label="Draft mode: rate this page">
+    <h2>Draft mode</h2>
+    <p class="loreNote" id="draftAsk">How was this page?</p>
+    <div id="draftStars" class="draftStars" role="group" aria-label="Rate this page from 1 to 5"></div>
+    <textarea id="draftNote" placeholder="A quick note: what to change, what you loved, a word that's wrong…" aria-label="A note about this page"></textarea>
+    <div class="draftRow"><button id="draftSave" type="button">Save</button><span id="draftStatus" class="loreNote" role="status"></span></div>
+    <ul id="draftList" class="draftList" aria-label="Your notes on this page"></ul>
+  </section>
 </div>
 <script src="js/lore_data.js"></script>
 <script src="js/audio.js"></script>
@@ -303,6 +326,7 @@
     var tens = book.chapters.filter(function (x) { return !x.epilogue; }).length;
     document.getElementById('loreProgress').textContent = 'Book ' + book.no + ' \u00b7 ' + (c.epilogue ? 'epilogue' : (book.cyoa ? 'page ' : 'chapter ') + k + ' of ' + tens) + (book.version ? ' \u00b7 version ' + book.version : '');
     cyoaShow(book, c);
+    draftShow(book, c);
     if (push) history.replaceState(null, '', '#' + book.no + '-' + k);
     window.scrollTo(0, 0);
   }
@@ -421,6 +445,54 @@
       cyBtn('Start a new life', '', function () { cySave(cyFresh(book)); show(bi, 1, true); }, 'again');
     }
   }
+  // ---- draft mode: a rating (1 to 5) and a quick note for each page, saved with the game's notes (fgw.notes, js/notes.js format) ----
+  var DRAFT_KEY = 'fgw.lore.draft', RATE_KEY = 'fgw.lore.ratings', NOTES_KEY = 'fgw.notes';
+  var draftBox = document.getElementById('loreDraft'), optDraft = document.getElementById('optDraft'), starBox = document.getElementById('draftStars');
+  var draftNote = document.getElementById('draftNote'), draftStatus = document.getElementById('draftStatus'), draftList = document.getElementById('draftList');
+  var draftOn = true, picked = 0, here = null, memNotes = null, memRates = {};
+  try { draftOn = localStorage.getItem(DRAFT_KEY) !== 'off'; } catch (e) { /* storage blocked: on */ }
+  function readJSON(k, d) { try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch (e) { return d; } }
+  function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function allNotes() { return readJSON(NOTES_KEY, memNotes || []); }
+  function stars(n) { return '\u2605\u2605\u2605\u2605\u2605'.slice(0, n) + '\u2606\u2606\u2606\u2606\u2606'.slice(0, 5 - n); }
+  for (var si = 1; si <= 5; si++) (function (v) {
+    var x = document.createElement('button'); x.type = 'button'; x.textContent = '\u2605'; x.setAttribute('aria-label', v + (v === 1 ? ' star' : ' stars')); x.setAttribute('aria-pressed', 'false');
+    x.addEventListener('click', function () { picked = picked === v ? 0 : v; drawStars(); draftStatus.textContent = picked ? stars(picked) + ' (not saved yet)' : ''; });
+    starBox.appendChild(x);
+  })(si);
+  function drawStars() { Array.prototype.forEach.call(starBox.children, function (x, i) { x.setAttribute('aria-pressed', i < picked ? 'true' : 'false'); }); }
+  function drawDraftList() {
+    draftList.textContent = '';
+    allNotes().filter(function (n) { return n.where && n.where.page === 'lore.html' && n.where.item === here.item; })
+      .sort(function (a, b) { return a.at < b.at ? 1 : -1; }).forEach(function (n) {
+        var li = document.createElement('li'); li.textContent = new Date(n.at).toLocaleString() + '\n' + n.text; draftList.appendChild(li);
+      });
+  }
+  function draftShow(book, c) {
+    draftBox.hidden = !draftOn;
+    here = { item: book.no + '-' + c.n, label: 'Lore · Book ' + book.no + ' · ' + (c.epilogue ? 'Epilogue' : (book.cyoa ? 'Page ' : 'Chapter ') + c.n) + ': ' + c.title, version: 'lore book ' + book.no + ' v' + (book.version || 0) };
+    document.getElementById('draftAsk').textContent = 'How was this ' + (book.cyoa ? 'page' : c.epilogue ? 'epilogue' : 'chapter') + '? Tap the stars, add a note if you like, then Save.';
+    picked = readJSON(RATE_KEY, memRates)[here.item] || 0; drawStars();
+    draftNote.value = ''; draftStatus.textContent = picked ? 'Your rating: ' + stars(picked) : '';
+    drawDraftList();
+  }
+  document.getElementById('draftSave').addEventListener('click', function () {
+    var text = draftNote.value.trim();
+    if (!picked && !text) { draftStatus.textContent = 'Tap a star or write a note first.'; return; }
+    var rates = readJSON(RATE_KEY, memRates); if (picked) rates[here.item] = picked; memRates = rates; writeJSON(RATE_KEY, rates);
+    var note = { id: 'n-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7), at: new Date().toISOString(), status: 'open',
+      text: (picked ? stars(picked) + ' ' + picked + '/5' : 'No rating') + (text ? ' \u00b7 ' + text : ''),
+      where: { page: 'lore.html', item: here.item, label: here.label }, version: here.version };
+    var list = allNotes(); list.push(note); memNotes = list;
+    var kept = writeJSON(NOTES_KEY, list);
+    draftNote.value = ''; draftStatus.textContent = kept ? 'Saved \u2713' : 'Saved for this visit (this browser is not keeping data)';
+    drawDraftList();
+  });
+  optDraft.checked = draftOn;
+  optDraft.addEventListener('change', function () {
+    draftOn = optDraft.checked; draftBox.hidden = !draftOn;
+    try { localStorage.setItem(DRAFT_KEY, draftOn ? 'on' : 'off'); } catch (e) { /* storage blocked: this visit only */ }
+  });
   buildBookBar();
   buildNav(0);
   prev.addEventListener('click', function () {
