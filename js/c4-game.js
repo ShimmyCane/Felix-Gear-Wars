@@ -240,7 +240,8 @@
   function drawAnch(c, sx, sy, scale) {
     ctx.save();
     if (scale && scale !== 1) { ctx.translate(sx, sy); ctx.scale(1, scale); ctx.translate(-sx, -sy); }
-    ctx.drawImage(c, sx - ART.CANVAS_AX, sy - ART.CANVAS_AY, ART.CANVAS_W, ART.CANVAS_H);
+    var ax = c.ax != null ? c.ax : ART.CANVAS_AX, ay = c.ay != null ? c.ay : ART.CANVAS_AY;
+    ctx.drawImage(c, sx - ax, sy - ay, c.dw || ART.CANVAS_W, c.dh || ART.CANVAS_H);
     ctx.restore();
   }
   function toScreen(cx, cy) { return ART.iso(cx, cy); }
@@ -290,7 +291,7 @@
       items.push({ d: depth(b.cx, b.cy), draw: function () {
         var h = (D.BUILD[b.type].size || 1) / 2, p = toScreen(b.cx + h, b.cy + h);
         var breathe = 1 + 0.012 * Math.sin(t * 2.1 + b.cx * 3 + b.cy);
-        drawAnch(ART.sprite(b.type, 0, ART.model(b.type).top), p[0], p[1], breathe);
+        drawAnch(ART.sprite(b.type, 0, ART.model(b.type, b.size).top, b.size), p[0], p[1], breathe);
       } });
     });
     S.sites.forEach(function (s) {
@@ -299,8 +300,8 @@
         for (var k in s.cost) { total += s.cost[k]; got += s.got[k] || 0; }
         var frac = total ? got / total : 0;
         if (frac <= 0) { drawPlot(s.cx, s.cy, sz); return; }
-        var top = ART.model(s.type).top;
-        drawAnch(ART.sprite(s.type, 0, Math.max(1, Math.ceil(frac * top))), p[0], p[1]);
+        var top = ART.model(s.type, s.size).top;
+        drawAnch(ART.sprite(s.type, 0, Math.max(1, Math.ceil(frac * top)), s.size), p[0], p[1]);
       } });
     });
     S.builders.forEach(function (w) {

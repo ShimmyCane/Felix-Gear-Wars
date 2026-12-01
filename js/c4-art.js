@@ -36,8 +36,8 @@
   }
   function iso(vx, vy) { return [(vx - vy) * TW / 2, (vx + vy) * TH / 2]; }
 
-  function rotVox(v, f) {               // a voxel in a model's own footprint, turned to facing f
-    const m = S - 1;
+  function rotVox(v, f, size) {         // a voxel in a model's own footprint (size cells across), turned to facing f
+    const m = S * (size || 1) - 1;
     switch (f & 3) {
       case 0: return v;
       case 1: return { x: v.y, y: m - v.x, z: v.z, c: v.c };
@@ -212,15 +212,25 @@
     return v.list();
   }
 
+  // A model for a footprint of size x size cells: each voxel of the one-cell model becomes size x size voxels,
+  // so a 2 x 2 building has a 20 x 20 voxel footprint (ten voxels per cell, as the rest of the art).
   const modelCache = {};
-  function model(key) {
-    let m = modelCache[key];
+  function model(key, size) {
+    size = size || 1;
+    const id = key + '@' + size;
+    let m = modelCache[id];
     if (m) return m;
-    const vox = buildVox(key);
+    let vox = buildVox(key);
+    if (size > 1) {
+      const out = [];
+      for (const v of vox) for (let dx = 0; dx < size; dx++) for (let dy = 0; dy < size; dy++)
+        out.push({ x: v.x * size + dx, y: v.y * size + dy, z: v.z, c: v.c });
+      vox = out;
+    }
     let top = 0;
     for (const v of vox) if (v.z + 1 > top) top = v.z + 1;
-    m = { vox: vox, top: top };
-    modelCache[key] = m;
+    m = { vox: vox, top: top, size: size };
+    modelCache[id] = m;
     return m;
   }
 
@@ -239,20 +249,27 @@
   function paint(g, col) { g.fillStyle = col; g.fill(); g.strokeStyle = col; g.lineWidth = 0.35; g.stroke(); }
 
   const sprites = new Map();
-  function sprite(key, f, k) {
-    const id = key + '|' + (f & 3) + '|' + k;
+  // A sprite for a footprint of size x size cells. Its own anchor (ax, ay), size (dw, dh) and the
+  // footprint's centre on the ground are stored on the canvas, so the page draws it in the right place.
+  function sprite(key, f, k, size) {
+    size = size || 1;
+    const id = key + '|' + (f & 3) + '|' + k + '|' + size;
     let cv = sprites.get(id);
     if (cv) return cv;
-    const m = model(key);
+    const m = model(key, size);
+    const w = size === 1 ? CANVAS_W : 2 * S * size * HW + 8;
+    const ay = CANVAS_OY + S * size * HH;
+    const h = Math.ceil(ay + S * size * HH + 4);
     cv = document.createElement('canvas');
-    cv.width = Math.ceil(CANVAS_W * SPRITE_Q);
-    cv.height = Math.ceil(CANVAS_H * SPRITE_Q);
+    cv.width = Math.ceil(w * SPRITE_Q);
+    cv.height = Math.ceil(h * SPRITE_Q);
     const g = cv.getContext('2d');
     g.setTransform(SPRITE_Q, 0, 0, SPRITE_Q, 0, 0);
-    const vs = m.vox.map(function (v) { return rotVox(v, f); })
+    const vs = m.vox.map(function (v) { return rotVox(v, f, size); })
       .filter(function (v) { return v.z < k; })
       .sort(function (a, b) { return (a.x + a.y) - (b.x + b.y) || a.z - b.z; });
-    for (const v of vs) drawCube(g, CANVAS_AX, CANVAS_OY, v);
+    for (const v of vs) drawCube(g, w / 2, CANVAS_OY, v);
+    cv.dw = w; cv.dh = h; cv.ax = w / 2; cv.ay = ay;
     sprites.set(id, cv);
     return cv;
   }

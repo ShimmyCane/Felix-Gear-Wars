@@ -13,6 +13,15 @@
   // uses: what the building takes in (delivered by a runner). makes: what it puts in its buffer.
   // buffer: how much it keeps for a hauler (default WORK.buffer). quality: the home quality a worker needs.
   // Homes: adults and kids are how many a home holds. quality: 0 hut, 1 cottage or longhouse, 2 courtyard, 3 manor.
+  // Crops for the farm. Only wheat is open now; the others are planned (see research/campaign4-design-round3.md).
+  // makes: what the crop yields. use: the drink or feed it is for (future buildings take it in).
+  var CROPS = {
+    grain:  { name: 'Wheat',  ready: true,  makes: 'grain', use: 'bread' },
+    barley: { name: 'Barley', ready: false, makes: 'barley', use: 'beer' },
+    grapes: { name: 'Grapes', ready: false, makes: 'grapes', use: 'wine' },
+    corn:   { name: 'Corn',   ready: false, makes: 'corn', use: 'feed' }
+  };
+
   var BUILD = {
     house:      { name: 'Hut',            size: 1, cost: { wood: 3, stone: 1 }, home: true, quality: 0, adults: 2, kids: 3, note: 'A small home for a couple and their children.' },
     cottage:    { name: 'Cottage',        size: 2, cost: { wood: 5, stone: 2 }, home: true, quality: 1, adults: 2, kids: 4, note: 'A bigger home. Families are happier here.' },
@@ -20,6 +29,8 @@
     courtyard:  { name: 'Courtyard house', size: 3, cost: { wood: 8, stone: 5 }, home: true, quality: 2, adults: 6, kids: 8, note: 'Several apartments round a yard. Weavers and tailors live here.' },
     manor:      { name: 'Manor',          size: 4, cost: { wood: 12, stone: 8 }, home: true, quality: 3, adults: 8, kids: 10, note: 'The top home. Apothecaries, merchants, teachers and priests.' },
     farm:       { name: 'Farm',           size: 4, cost: { wood: 6, stone: 2 }, farm: true, makes: 'grain', buffer: 8, note: 'Wheat grows in plots, one plant for every two plots. A farmer plants and harvests.' },
+    pasture:    { name: 'Pasture',        size: 3, cost: { wood: 4, stone: 1 }, every: 8, makes: 'milk', note: 'Cows graze here and give milk. A cowherd tends them.' },
+    dairy:      { name: 'Dairy',          size: 2, cost: { wood: 3, stone: 2 }, every: 6, uses: { milk: 2 }, makes: 'cheese', note: 'Two milk make a cheese.' },
     store:      { name: 'Store',          size: 2, cost: { wood: 3 }, store: true, note: 'A second stockpile. Carriers bring the stock here.' },
     barn:       { name: 'Barn',           size: 2, cost: { wood: 4 }, every: 2.5, makes: 'grain', note: 'Makes grain.' },
     mill:       { name: 'Mill',           size: 2, cost: { wood: 2, stone: 3 }, every: 3, uses: { grain: 2 }, makes: 'flour', note: 'Two grain make one flour.' },
@@ -37,10 +48,13 @@
     hungry: 90,                    // seconds without a meal before a person is hungry
     treePhases: 3, treeWood: 4, treeEvery: 6,
     rockPhases: 2, rockStone: 3, rockEvery: 5,
+    train: 240, expertBonus: 0.5,  // seconds on a job to become an expert; an expert makes 150% of the output per input
     walk: 0.6, buffer: 3, carry: 4,              // seconds a cell; buffer a workplace keeps; items a carrier takes in one trip
     farmAct: 2, sprout: 8, grow: 16, rest: 10,   // farm: one action (plant or harvest) and the plant's stages
     birthEvery: 60, birthChance: 0.35,           // a couple may have a child this often
     immigrantEvery: 90, immigrantChance: 0.3,    // a family from the road may move into a home with room
+    // Old age: the chance a person dies in a year, at each age (log-linear between points). Nobody dies before 50.
+    deathCurve: [[50, 0.002], [60, 0.01], [70, 0.05], [80, 0.15], [90, 0.35], [100, 1]],
     labourBase: 4,                               // a site needs labourBase + 2 x size x size seconds of building
     costMult: 1                                  // scales every building cost (the balance tests try other values)
   };
@@ -63,33 +77,33 @@
       goals: [{ t: 'made', item: 'wood', n: 12, text: 'Chop 12 wood' }, { t: 'made', item: 'stone', n: 6, text: 'Quarry 6 stone' }] },
 
     { id: '2-1', ch: 2, lv: 1, title: 'The barn', par: 240, trees: 4, rocks: 2,
-      start: { wood: 12, stone: 6 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'store', 'fishery'],
+      start: { wood: 12, stone: 6 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'store', 'fishery', 'pasture', 'dairy'],
       story: 'Grain needs a barn. Build one, and let the grain come in.',
       done: 'The barn is full of grain.',
       goals: [{ t: 'built', b: 'barn', n: 1, text: 'Build a barn' }, { t: 'made', item: 'grain', n: 6, text: 'Make 6 grain' }] },
     { id: '2-2', ch: 2, lv: 2, title: 'Flour', par: 300, trees: 4, rocks: 2,
-      start: { wood: 12, stone: 8 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'store', 'fishery'],
+      start: { wood: 12, stone: 8 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'store', 'fishery', 'pasture', 'dairy'],
       story: 'The mill grinds two grain into one flour. The barn needs to keep up.',
       done: 'Flour for the bakers.',
       goals: [{ t: 'built', b: 'barn', n: 1, text: 'A barn' }, { t: 'built', b: 'mill', n: 1, text: 'Build a mill' }, { t: 'made', item: 'flour', n: 6, text: 'Make 6 flour' }] },
     { id: '2-3', ch: 2, lv: 3, title: 'Bread for everyone', par: 320, trees: 4, rocks: 2,
-      start: { wood: 14, stone: 8 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'store', 'fishery'],
+      start: { wood: 14, stone: 8 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'store', 'fishery', 'pasture', 'dairy'],
       story: 'The bakery turns flour into bread. Six loaves for the valley.',
       done: 'Six loaves, warm from the oven.',
       goals: [{ t: 'built', b: 'barn', n: 1, text: 'A barn' }, { t: 'built', b: 'mill', n: 1, text: 'A mill' }, { t: 'built', b: 'bakery', n: 1, text: 'Build a bakery' }, { t: 'made', item: 'bread', n: 6, text: 'Bake 6 bread' }] },
 
     { id: '3-1', ch: 3, lv: 1, title: 'Planks', par: 300, trees: 5, rocks: 2,
-      start: { wood: 14, stone: 6 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'sawmill', 'store', 'fishery', 'cottage', 'courtyard', 'manor', 'tailor', 'apothecary'],
+      start: { wood: 14, stone: 6 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'sawmill', 'store', 'fishery', 'pasture', 'dairy', 'cottage', 'courtyard', 'manor', 'tailor', 'apothecary'],
       story: 'Good planks come from the sawmill. Build one and make eight.',
       done: 'Eight planks, stacked and dry.',
       goals: [{ t: 'built', b: 'sawmill', n: 1, text: 'Build a sawmill' }, { t: 'made', item: 'planks', n: 8, text: 'Make 8 planks' }] },
     { id: '3-2', ch: 3, lv: 2, title: 'The town plan', par: 420, trees: 5, rocks: 2,
-      start: { wood: 16, stone: 8 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'sawmill', 'store', 'fishery', 'cottage', 'courtyard', 'manor', 'tailor', 'apothecary'],
+      start: { wood: 16, stone: 8 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'sawmill', 'store', 'fishery', 'pasture', 'dairy', 'cottage', 'courtyard', 'manor', 'tailor', 'apothecary'],
       story: 'The valley needs a plan: houses, a barn, a mill, a bakery and a sawmill, with people to live in them.',
       done: 'A real town, with its work in place.',
       goals: [{ t: 'built', b: 'house', n: 3, text: '3 houses' }, { t: 'built', b: 'barn', n: 1, text: 'A barn' }, { t: 'built', b: 'mill', n: 1, text: 'A mill' }, { t: 'built', b: 'bakery', n: 1, text: 'A bakery' }, { t: 'built', b: 'sawmill', n: 1, text: 'A sawmill' }, { t: 'res', n: 6, text: '6 residents' }] },
     { id: '3-3', ch: 3, lv: 3, title: 'Settled', par: 480, trees: 6, rocks: 2,
-      start: { wood: 18, stone: 10 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'sawmill', 'store', 'fishery', 'cottage', 'courtyard', 'manor', 'tailor', 'apothecary'],
+      start: { wood: 18, stone: 10 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'sawmill', 'store', 'fishery', 'pasture', 'dairy', 'cottage', 'courtyard', 'manor', 'tailor', 'apothecary'],
       story: 'Eight people and their bread. Keep everyone fed for a full minute, and the valley is settled.',
       done: 'The valley is settled, and nobody goes hungry.',
       goals: [{ t: 'built', b: 'house', n: 4, text: '4 houses' }, { t: 'built', b: 'barn', n: 2, text: '2 barns' }, { t: 'built', b: 'mill', n: 1, text: 'A mill' }, { t: 'built', b: 'bakery', n: 1, text: 'A bakery' }, { t: 'res', n: 8, text: '8 residents' }, { t: 'fed', n: 60, text: 'Nobody hungry for 60 s' }] }
@@ -103,7 +117,7 @@
     return null;
   }
 
-  var api = { CHAPTERS: CHAPTERS, BUILD: BUILD, WORK: WORK, LEVELS: LEVELS, levelById: levelById };
+  var api = { CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById };
   root.C4DATA = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

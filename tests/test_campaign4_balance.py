@@ -67,6 +67,44 @@ class Campaign4Balance(unittest.TestCase):
 
 
 class Campaign4Rules(unittest.TestCase):
+    def test_expertise_rises_to_one_and_a_half(self):
+        r = node_eval("var at=function(t){return SIM.effOf({villagers:[{id:1,trained:t}]},1);};"
+                      "return {novice: at(0), halfway: at(D.WORK.train/2), expert: at(D.WORK.train), veteran: at(10*D.WORK.train)};")
+        self.assertEqual(r["novice"], 1.0)
+        self.assertEqual(r["expert"], 1.5, "an expert makes 150% of the output per input")
+        self.assertEqual(r["veteran"], 1.5, "expertise stops at 150%")
+
+    def test_an_expert_makes_fifteen_from_ten_crafts(self):
+        r = node_eval("var S={made:{grain:0}};var b={buffer:0,cap:999,extra:0};"
+                      "for(var i=0;i<10;i++){SIM.yieldOut(S,b,'grain',1.5);}return {made:S.made.grain};")
+        self.assertEqual(r["made"], 15)
+
+    def test_a_novice_makes_one_for_one(self):
+        r = node_eval("var S={made:{grain:0}};var b={buffer:0,cap:999,extra:0};"
+                      "for(var i=0;i<10;i++){SIM.yieldOut(S,b,'grain',1.0);}return {made:S.made.grain};")
+        self.assertEqual(r["made"], 10)
+
+    def test_old_age_death_curve(self):
+        r = node_eval("return {a49:SIM.deathChance(49), a50:SIM.deathChance(50), a70:SIM.deathChance(70), "
+                      "a80:SIM.deathChance(80), a100:SIM.deathChance(100)};")
+        self.assertEqual(r["a49"], 0)
+        self.assertAlmostEqual(r["a50"], 0.002)
+        self.assertAlmostEqual(r["a70"], 0.05)
+        self.assertAlmostEqual(r["a80"], 0.15)
+        self.assertEqual(r["a100"], 1)
+
+    def test_only_ready_crops_can_be_grown(self):
+        r = node_eval("var S={};var b={type:'farm',crop:'grain'};return {barley: SIM.setCrop(S,b,'barley'), "
+                      "wheat: SIM.setCrop(S,b,'grain'), corn: SIM.setCrop(S,b,'corn')};")
+        self.assertEqual(r["barley"], "not yet")
+        self.assertEqual(r["wheat"], "ok")
+
+    def test_dairy_chain_is_in_the_data(self):
+        r = node_eval("return {pasture: D.BUILD.pasture.makes, dairy: [D.BUILD.dairy.uses.milk, D.BUILD.dairy.makes]};")
+        self.assertEqual(r["pasture"], "milk")
+        self.assertEqual(r["dairy"], [2, "cheese"])
+
+
     def test_farm_is_four_by_four_with_half_planted(self):
         r = node_eval("var S=SIM.create('1-1');var c=SIM.nearestFree(S,'farm');SIM.place(S,'farm',c.cx,c.cy);"
                       "for(var i=0;i<400;i++){SIM.step(S,0.1);} var f=S.buildings.find(function(b){return b.plots;});"

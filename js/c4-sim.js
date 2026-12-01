@@ -12,7 +12,8 @@
   'use strict';
   var D = root.C4DATA || (typeof require === 'function' ? require('./c4-data.js') : null);
   var N = 9, STOCK = { x: 1, y: 1 };
-  var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'cloth', 'remedy'];
+  var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'cloth', 'remedy'];
+  var FOOD = ['bread', 'meat', 'cheese'];
   var W = D.WORK, ADULT = W.adultAge;
 
   function zero() { var o = {}; RES.forEach(function (k) { o[k] = 0; }); return o; }
@@ -64,7 +65,7 @@
 
   function addPerson(S, o) {
     var v = { id: S.nextId++, age: o.age, sex: o.sex || (S.rng() < 0.5 ? 'f' : 'm'), home: o.home || null,
-      job: null, task: null, x: STOCK.x + 0.5, y: STOCK.y + 0.5, waiting: false,
+      job: null, task: null, x: STOCK.x + 0.5, y: STOCK.y + 0.5, waiting: false, trained: 0, yearMark: Math.floor(o.age),
       // the people who start the level are hungry until they are fed; the ones born or moved in are fed
       lastMeal: o.hungry ? -1e9 : S.t };
     S.villagers.push(v);
@@ -79,6 +80,8 @@
     return S.villagers.filter(function (v) { return v.home === h; });
   }
   function adultsIn(S, h) { return members(S, h).filter(function (v) { return isAdult(v) && !v.waiting; }).length; }
+  // A home has room for another person when its people (adults and kids together) are under its size.
+  function roomIn(S, h) { return def(h.type).home && members(S, h).length < def(h.type).adults + def(h.type).kids && adultsIn(S, h) < def(h.type).adults; }
   function kidsIn(S, h) { return members(S, h).filter(function (v) { return !isAdult(v); }).length; }
   function homeQ(v) { return v.home ? (def(v.home.type).quality || 0) : 0; }
   function happiness(S, v) {
@@ -88,9 +91,31 @@
   }
   function speedOf(S, v) { return clamp(1 + (happiness(S, v) - 50) / 200, 0.8, 1.2); }
   function speedOfId(S, id) { var v = villagerOf(S, id); return v ? speedOf(S, v) : 1; }
+  // Efficiency: 1 for a new hand, rising with time on a job to 1 + expertBonus for an expert.
+  function effOf(S, id) {
+    var v = villagerOf(S, id);
+    if (!v) return 1;
+    return 1 + W.expertBonus * Math.min(1, v.trained / W.train);
+  }
+  // Output for one craft: at 150% efficiency, every other craft gives one extra item.
+  function yieldOut(S, b, item, eff) {
+    b.extra = (b.extra || 0) + Math.max(0, eff - 1);
+    var bonus = Math.floor(b.extra);
+    b.extra -= bonus;
+    var n = Math.min(1 + bonus, b.cap - b.buffer);
+    if (n < 1) return;
+    b.buffer += n;
+    S.made[item] += n;
+  }
 
   // ---- the valley's stock, stores and placing ----
   function available(S, item) { return S.stock[item] - S.reserved[item]; }
+  // The food with the most to spare, or null when there is none.
+  function bestFood(S) {
+    var best = null, n = 0;
+    FOOD.forEach(function (f) { if (available(S, f) > n) { n = available(S, f); best = f; } });
+    return best;
+  }
   function nearestStore(S, p) {
     var best = S.stores[0], bd = 1e9;
     S.stores.forEach(function (s) { var d = dist(storePt(s), p); if (d < bd) { bd = d; best = s; } });
@@ -239,9 +264,8 @@
   function assignMeal(S, v, h) {
     var hungry = members(S, h).filter(function (m) { return S.t - m.lastMeal > W.hungry; });
     if (!hungry.length) return false;
-    var item = available(S, 'bread') >= available(S, 'meat') ? 'bread' : 'meat';
-    if (available(S, item) <= 0) item = item === 'bread' ? 'meat' : 'bread';
-    if (available(S, item) <= 0) return false;
+    var item = bestFood(S);
+    if (!item) return false;
     var amt = Math.min(W.carry, hungry.length, available(S, item));
     S.reserved[item] += amt;
     var hp = pointOf(h), sp = storePt(nearestStore(S, hp));
@@ -331,7 +355,7 @@
     S.buildings.concat([S.camp]).forEach(function (h) {
       if (!h.camp && !def(h.type).home) return;
       var hungry = members(S, h).filter(function (m) { return S.t - m.lastMeal > W.hungry; }).length;
-      if (hungry && (available(S, 'bread') > 0 || available(S, 'meat') > 0))
+      if (hungry && bestFood(S))
         R.push({ kind: 'meal', ref: h, prio: 1, urgency: Math.min(1, hungry / 2), at: pointOf(h) });
     });
     R.sort(function (a, b) { return a.prio - b.prio || b.urgency - a.urgency; });
@@ -380,6 +404,11 @@
     requests(S).forEach(function (r) {
       var idle = S.villagers.filter(function (v) { return !v.job && !v.task && isAdult(v); });
       var v = nearestTo(idle, r.at);
+      // the worker of a building fetches its own inputs or takes away its own output when nobody else does
+      if (!v && r.ref && r.ref.worker && ((r.kind === 'run' && !r.ref.runners) || (r.kind === 'haul' && !r.ref.haulers))) {
+        var own = villagerOf(S, r.ref.worker);
+        if (own && !own.task) v = own;
+      }
       if (!v && canPull(S, r)) v = pullWorker(S, r.at);
       if (v) assignRequest(S, v, r);
     });
@@ -391,7 +420,7 @@
     S.villagers.forEach(function (v) { if (v.task && v.task.ref === s) cancelTask(S, v); });
     var d = def(s.type);
     var b = { type: s.type, cx: s.cx, cy: s.cy, size: s.size, t: 0, worker: null, buffer: 0, cap: d.buffer || W.buffer,
-      inbox: {}, haulers: 0, runners: 0, meals: 0, act: 0 };
+      inbox: {}, haulers: 0, runners: 0, meals: 0, act: 0, crop: 'grain' };
     if (d.farm) {
       b.plots = [];
       for (var i = 0; i < 16; i++) {
@@ -408,7 +437,15 @@
     }
     S.log.push({ t: S.t, text: 'built ' + d.name });
   }
-  function farmStep(S, b, dt, sp) {
+  // Choose what a farm grows. Only the crops marked ready in the data can be chosen.
+  function setCrop(S, b, crop) {
+    if (!def(b.type).farm) return 'not a farm';
+    if (!D.CROPS[crop]) return 'no such crop';
+    if (!D.CROPS[crop].ready) return 'not yet';
+    b.crop = crop;
+    return 'ok';
+  }
+  function farmStep(S, b, dt, sp, eff) {
     b.plots.forEach(function (p) {
       if (p.ph === 'fallow') return;
       p.t += dt;
@@ -424,13 +461,13 @@
       if (!ripe && p.ph === 'ripe') ripe = p;
       if (!bare && p.ph === 'bare') bare = p;
     });
-    if (ripe && b.buffer < b.cap) { ripe.ph = 'rest'; ripe.t = 0; b.buffer++; S.made.grain++; b.act = 0; }
+    if (ripe && b.buffer < b.cap) { ripe.ph = 'rest'; ripe.t = 0; yieldOut(S, b, b.crop, eff); b.act = 0; }
     else if (bare) { bare.ph = 'sprout'; bare.t = 0; b.act = 0; }
     else b.act = W.farmAct;                                   // nothing to do yet
   }
   function produce(S, b, dt) {
     var d = def(b.type);
-    if (d.farm) return farmStep(S, b, dt, b.worker ? speedOfId(S, b.worker) : 1);
+    if (d.farm) return farmStep(S, b, dt, b.worker ? speedOfId(S, b.worker) : 1, b.worker ? effOf(S, b.worker) : 1);
     if (!d.every || !b.worker) return;
     if (d.uses) for (var item in d.uses) if ((b.inbox[item] || 0) < d.uses[item]) return;   // waiting for input
     if (b.buffer >= b.cap) { b.t = d.every; return; }
@@ -438,7 +475,7 @@
     if (b.t < d.every) return;
     b.t = 0;
     if (d.uses) for (var u in d.uses) b.inbox[u] -= d.uses[u];
-    b.buffer++; S.made[d.makes]++;
+    yieldOut(S, b, d.makes, effOf(S, b.worker));
   }
 
   // ---- trees and rocks (a worker on a job cuts or quarries them) ----
@@ -481,17 +518,41 @@
   function moveOut(S, v) {
     var h = null, here = pointOf(v.home || { cx: 0, cy: 0, size: 1 });
     S.buildings.forEach(function (b) {
-      if (!def(b.type).home || b === v.home || adultsIn(S, b) >= def(b.type).adults) return;
+      if (!def(b.type).home || b === v.home || !roomIn(S, b)) return;
       if (!h || dist(pointOf(b), here) < dist(pointOf(h), here)) h = b;
     });
     if (h) { v.home = h; v.waiting = false; S.log.push({ t: S.t, text: 'a grown child moved into a home' }); }
     else if (!v.waiting) { v.waiting = true; S.log.push({ t: S.t, text: 'a grown child needs a house' }); }
   }
+  // The chance of dying in a year at this age: log-linear between the points in W.deathCurve.
+  function deathChance(age) {
+    var c = W.deathCurve;
+    if (age < c[0][0]) return 0;
+    if (age >= c[c.length - 1][0]) return 1;
+    for (var i = 0; i < c.length - 1; i++) {
+      if (age >= c[i][0] && age < c[i + 1][0]) {
+        var f = (age - c[i][0]) / (c[i + 1][0] - c[i][0]);
+        return Math.exp(Math.log(c[i][1]) + f * (Math.log(c[i + 1][1]) - Math.log(c[i][1])));
+      }
+    }
+    return 0;
+  }
+  function passAway(S, v) {
+    cancelTask(S, v);
+    releaseJob(v);
+    S.villagers.splice(S.villagers.indexOf(v), 1);
+    S.log.push({ t: S.t, text: 'an elder passed away at ' + Math.floor(v.age) });
+  }
   function growPeople(S, dt) {
-    S.villagers.forEach(function (v) {
+    S.villagers.slice().forEach(function (v) {
       var was = isAdult(v);
       v.age += dt / W.year;
       if (!was && isAdult(v) && v.home) moveOut(S, v);
+      // once a year (on each birthday from 50), an old person may die
+      if (Math.floor(v.age) > v.yearMark) {
+        v.yearMark = Math.floor(v.age);
+        if (S.rng() < deathChance(v.age)) passAway(S, v);
+      }
     });
   }
   function births(S) {
@@ -513,7 +574,7 @@
     // families come to a valley that has bread or meat to spare
     if (available(S, 'bread') + available(S, 'meat') < 4) return;
     if (S.rng() >= W.immigrantChance) return;
-    var homes = S.buildings.filter(function (b) { return def(b.type).home && adultsIn(S, b) < def(b.type).adults; });
+    var homes = S.buildings.filter(function (b) { return roomIn(S, b); });
     if (!homes.length) return;
     var h = homes[Math.floor(S.rng() * homes.length)];
     addPerson(S, { age: 20 + Math.floor(S.rng() * 15), home: h });
@@ -561,6 +622,7 @@
     growPeople(S, dt);
     gather(S, dt);
     S.buildings.forEach(function (b) { produce(S, b, dt); });
+    S.villagers.forEach(function (v) { if (v.job) v.trained += dt; });   // time on a job makes an expert
     S.dispatchT += dt;
     if (S.dispatchT >= 0.5) { S.dispatchT = 0; dispatch(S); }
     S.villagers.forEach(function (v) { if (v.task) stepTask(S, v, dt); });
@@ -575,7 +637,8 @@
   var api = { N: N, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
     goalProgress: goalProgress, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
-    freeArea: freeArea, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests };
+    freeArea: freeArea, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
+    effOf: effOf, deathChance: deathChance, setCrop: setCrop, yieldOut: yieldOut };
   root.C4SIM = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

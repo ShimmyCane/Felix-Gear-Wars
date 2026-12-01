@@ -93,14 +93,32 @@ Balance results (normal costs, `node tools/c4_check.js`): every level finishes w
 
 Still open:
 
-- Multi-trunk trees, and regrowth from trunks later on.
-- Crop choice on the farm (wheat only for now).
-- The bakery's milk input (flour only for now).
-- Workers animate inside buildings. Only walking and the tool are drawn.
-- Assigned workers carry less efficiently (not yet: assigned workers do not carry).
-- Old age: people age but do not die yet.
+- Crops: barley (beer), grapes (wine), corn (feed). Only wheat is open; the others are in the data, marked not ready.
+- Cheese into the meals is in; other dairy products are not.
+- Interior animations: planned in `assets/specs/campaign4-scenes.json`; not drawn yet.
 - The names of the home tiers (hut, cottage, longhouse, courtyard, manor).
 - Larger buildings draw with their one-cell models (placeholder art).
 - Happiness is only a speed and a home bonus so far; the cloth and remedy outputs are stored but do nothing yet.
 
 Python tests: `python3 -m unittest tests/test_campaign4_balance.py` (11 tests; the 3-3 test is an expected failure until the gap closes).
+
+## 10. Round 4 (2 Dec 2026)
+
+Built:
+
+- **Trees and regrowth removed from this round.** Trees are cut in three phases and then gone. A forester who replants is future work.
+- **Crops:** `CROPS` in the data. Wheat is ready; barley (beer), grapes (wine) and corn (feed) are planned. `setCrop` refuses crops that are not ready.
+- **Dairy:** a pasture (3 x 3, a cowherd) makes milk; a dairy (2 x 2) makes cheese from two milk. Cheese is a food for the meals.
+- **Expertise:** each person's time on a job counts toward training (`WORK.train`, 240 s). A novice makes one for one. An expert makes 150% of the output per input: every other craft gives one extra item, so 10 crafts give 15. Expertise stops there. Training in school is future work.
+- **Assigned workers take care of their own needs:** when a building has no carrier on duty, its worker fetches its inputs or takes away its output, and goes back to the job after.
+- **Old age:** nobody dies before 50. The yearly chance rises with age: 0.2% at 50, 1% at 60, 5% at 70, 15% at 80, 35% at 90, certain by 100 (`WORK.deathCurve`, log-linear between the points).
+- **Art, footprint:** a building of size N x N is drawn at ten voxels per cell, so a 2 x 2 building has a 20 x 20 base. The bigger models are scaled copies of the one-cell models for now. The art brief is in `research/campaign4-art-brief.md`.
+- **Interior animations:** planned per building in `assets/specs/campaign4-scenes.json` (interior props, worker tasks, loops). Not drawn yet.
+
+Still open:
+
+- Real art for the large buildings (detail at each footprint, not scaled copies).
+- Drawing the interior animations and the worker's expertise mark.
+- Other crops and their buildings (beer, wine, feed), and other dairy products.
+- The forester (replanting trees) — future work.
+- Level 3-3 is still the known balance gap.
