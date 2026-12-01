@@ -12,7 +12,8 @@
   'use strict';
   var D = root.C4DATA || (typeof require === 'function' ? require('./c4-data.js') : null);
   var N = 9, STOCK = { x: 1, y: 1 };
-  var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy'];
+  var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy',
+    'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins'];
   var FOOD = ['bread', 'meat', 'cheese'];
   var W = D.WORK, ADULT = W.adultAge;
 
@@ -645,7 +646,8 @@
     growPeople(S, dt);
     gather(S, dt);
     S.buildings.forEach(function (b) { produce(S, b, dt); });
-    S.villagers.forEach(function (v) { if (v.job) v.trained += dt; });   // time on a job makes an expert
+    var school = S.buildings.some(function (b) { return b.type === 'school'; });
+    S.villagers.forEach(function (v) { if (v.job) v.trained += dt * (school ? W.schoolBonus : 1); });   // time on a job makes an expert; a school speeds it
     S.dispatchT += dt;
     if (S.dispatchT >= 0.5) { S.dispatchT = 0; dispatch(S); }
     S.villagers.forEach(function (v) { if (v.task) stepTask(S, v, dt); });

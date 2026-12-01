@@ -133,6 +133,11 @@ class Campaign4Rules(unittest.TestCase):
         self.assertEqual(r["tailor"], 2, "a tailor needs a courtyard house")
         self.assertEqual(r["apothecary"], 3, "an apothecary needs a manor")
 
+    def test_every_input_has_a_source_and_every_output_is_used(self):
+        import subprocess as sp
+        out = sp.run(["python3", str(ROOT / "tools" / "economy_table.py"), "--check"], capture_output=True, text=True, cwd=ROOT)
+        self.assertEqual(out.returncode, 0, out.stdout)
+
     def test_no_building_is_larger_than_two_by_two(self):
         r = node_eval("return Object.keys(D.BUILD).map(function(k){return [k, D.BUILD[k].size || 1];});")
         too_big = [k for k, size in r if size > 2]

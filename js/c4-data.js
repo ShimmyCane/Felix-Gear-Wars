@@ -28,20 +28,29 @@
     cottage:    { name: 'Cottage',        size: 2, cost: { wood: 8, stone: 5 }, home: true, quality: 2, adults: 3, kids: 4, note: 'Two rooms round a yard. Tailors work here, and families are happier.' },
     manor:      { name: 'Manor',          size: 2, cost: { wood: 12, stone: 8 }, home: true, quality: 3, adults: 4, kids: 6, note: 'The top home: several apartments under one roof. Apothecaries live here.' },
     townhall:   { name: 'Town hall',      size: 2, cost: { wood: 6, stone: 6 }, townhall: true, note: 'The Works gathers here. The Great Heart gear turns in its face and keeps the year. Everyone is a little happier for it.' },
-    farm:       { name: 'Farm',           size: 2, cost: { wood: 6, stone: 2 }, farm: true, makes: 'grain', buffer: 4, plots: 4, note: 'Four plots of wheat. A farmer plants them, one plant for every two plots, and brings the harvest in.' },
-    pasture:    { name: 'Pasture',        size: 2, cost: { wood: 4, stone: 1 }, every: 8, makes: 'milk', note: 'Cows graze inside a fence and give milk. A cowherd tends them.' },
-    cheesemaker: { name: 'Cheese maker', size: 2, cost: { wood: 3, stone: 2 }, every: 6, uses: { milk: 2 }, makes: 'cheese', note: 'Two milk make a cheese.' },
-    hunting:    { name: 'Hunting lodge', size: 2, cost: { wood: 3, stone: 1 }, every: 9, makes: 'meat', note: 'A hunter brings in game from the woods.' },
+    farm:       { name: 'Farm',           size: 2, role: 'farmer', cost: { wood: 6, stone: 2 }, farm: true, makes: 'grain', buffer: 4, plots: 4, note: 'Four plots of wheat. A farmer plants them, one plant for every two plots, and brings the harvest in.' },
+    pasture:    { name: 'Pasture',        size: 2, role: 'cowherd', cost: { wood: 4, stone: 1 }, every: 8, makes: 'milk', note: 'Cows graze inside a fence and give milk. A cowherd tends them.' },
+    cheesemaker: { name: 'Cheese maker', size: 2, role: 'cheesemaker', cost: { wood: 3, stone: 2 }, every: 6, uses: { milk: 2 }, makes: 'cheese', note: 'Two milk make a cheese.' },
+    hunting:    { name: 'Hunting lodge', size: 2, role: 'hunter', cost: { wood: 3, stone: 1 }, every: 9, makes: 'meat', note: 'A hunter brings in game from the woods.' },
     store:      { name: 'Store',          size: 2, cost: { wood: 3 }, store: true, note: 'A second stockpile. Carriers bring the stock here.' },
-    barn:       { name: 'Barn',           size: 2, cost: { wood: 4 }, every: 2.5, makes: 'grain', note: 'Makes grain.' },
-    mill:       { name: 'Mill',           size: 2, cost: { wood: 2, stone: 3 }, every: 3, uses: { grain: 2 }, makes: 'flour', note: 'Two grain make one flour.' },
-    bakery:     { name: 'Bakery',         size: 2, cost: { wood: 3, stone: 2 }, every: 3, uses: { flour: 1 }, makes: 'bread', note: 'Flour makes bread.' },
-    brewery:    { name: 'Brewery',        size: 2, cost: { wood: 3, stone: 2 }, every: 5, uses: { grain: 2 }, makes: 'beer', note: 'Two grain make a jug of beer.' },
-    sawmill:    { name: 'Sawmill',        size: 2, cost: { wood: 3, stone: 2 }, every: 4, uses: { wood: 2 }, makes: 'planks', note: 'Two logs make a plank.' },
-    smithy:     { name: 'Smithy',         size: 2, cost: { wood: 3, stone: 3 }, every: 6, uses: { wood: 1, stone: 1 }, makes: 'tools', note: 'Wood and stone make a tool. Workers need tools.' },
-    fishery:    { name: 'Fishery',        size: 2, cost: { wood: 3, stone: 1 }, every: 6, makes: 'meat', note: 'Fish and game for the table.' },
-    tailor:     { name: 'Tailor',         size: 2, cost: { wood: 4, stone: 2 }, every: 8, uses: { grain: 1 }, makes: 'cloth', quality: 2, note: 'Cloth for the valley. Needs a cottage.' },
-    apothecary: { name: 'Apothecary',     size: 2, cost: { wood: 4, stone: 3 }, every: 12, uses: { grain: 1 }, makes: 'remedy', quality: 3, note: 'Remedies. Needs a manor.' }
+    barn:       { name: 'Barn',           size: 2, role: 'farmer', cost: { wood: 4 }, every: 2.5, makes: 'grain', note: 'Makes grain.' },
+    mill:       { name: 'Mill',           size: 2, role: 'miller', cost: { wood: 2, stone: 3 }, every: 3, uses: { grain: 2 }, makes: 'flour', note: 'Two grain make one flour.' },
+    bakery:     { name: 'Bakery',         size: 2, role: 'baker', cost: { wood: 3, stone: 2 }, every: 3, uses: { flour: 1 }, makes: 'bread', note: 'Flour makes bread.' },
+    brewery:    { name: 'Brewery',        size: 2, role: 'brewer', cost: { wood: 3, stone: 2 }, every: 5, uses: { grain: 2 }, makes: 'beer', note: 'Two grain make a jug of beer.' },
+    sawmill:    { name: 'Sawmill',        size: 2, role: 'sawyer', cost: { wood: 3, stone: 2 }, every: 4, uses: { wood: 2 }, makes: 'planks', note: 'Two logs make a plank.' },
+    smithy:     { name: 'Smithy',         size: 2, role: 'ironsmith', cost: { wood: 3, stone: 3 }, every: 6, uses: { iron: 1, wood: 1 }, makes: 'tools', note: 'Iron and wood make a tool. Workers need tools.' },
+    fishery:    { name: 'Fishery',        size: 2, role: 'fisher', cost: { wood: 3, stone: 1 }, every: 6, makes: 'meat', note: 'Fish and game for the table.' },
+    tailor:     { name: 'Tailor',         size: 2, role: 'tailor', cost: { wood: 4, stone: 2 }, every: 8, uses: { grain: 1 }, makes: 'cloth', quality: 2, note: 'Cloth for the valley. Needs a cottage.' },
+    apothecary: { name: 'Apothecary',     size: 2, role: 'apothecary', cost: { wood: 4, stone: 3 }, every: 12, uses: { herbs: 1 }, makes: 'remedy', quality: 3, note: 'Herbs make a remedy. Needs a manor.' },
+    // Resources and trades: the book's specialisms (smithing, healing, banking, teaching) and the food they need.
+    charcoal:   { name: 'Charcoal kiln', size: 2, role: 'charcoal burner', cost: { wood: 3, stone: 1 }, every: 12, uses: { wood: 4 }, makes: 'charcoal', note: 'Four logs slow-burned make one charcoal for the forge.' },
+    mine:       { name: 'Mine',           size: 2, role: 'miner', cost: { wood: 3, stone: 3 }, every: 8, makes: 'ore', note: 'Ore from the hillside. A miner works the face.' },
+    forge:      { name: 'Forge',          size: 2, role: 'ironsmith', cost: { wood: 2, stone: 4 }, every: 8, uses: { ore: 2, charcoal: 1 }, makes: 'iron', note: 'Two ore and a charcoal make one bar of iron.' },
+    sty:        { name: 'Pig sty',        size: 2, role: 'pig keeper', cost: { wood: 3, stone: 1 }, every: 12, uses: { grain: 2 }, makes: 'meat', note: 'Pigs fatten on grain. Slow, but a good store of meat.' },
+    herbs:      { name: 'Herb garden',    size: 2, role: 'herbalist', cost: { wood: 2, stone: 1 }, every: 8, makes: 'herbs', note: 'Herbs for the apothecary.' },
+    apiary:     { name: 'Apiary',         size: 2, role: 'beekeeper', cost: { wood: 2, stone: 1 }, every: 10, makes: 'honey', note: 'Hives of bees. Honey keeps well.' },
+    school:     { name: 'School',         size: 2, role: 'teacher', cost: { wood: 5, stone: 4 }, school: true, note: 'Teachers train the workers. Everyone who works in a valley with a school gains expertise faster.' },
+    counting:   { name: 'Counting house', size: 2, role: 'clerk', cost: { wood: 4, stone: 4 }, every: 8, uses: { planks: 1 }, makes: 'coins', note: 'Clerks keep the books. Planks sold make coins.' },
   };
 
   // The valley's own work, which needs no building. Walking takes time (walk seconds a cell).
@@ -52,6 +61,7 @@
     treePhases: 3, treeWood: 4, treeEvery: 6,
     rockPhases: 2, rockStone: 5, rockEvery: 5,
     train: 240, expertBonus: 0.5,  // seconds on a job to become an expert; an expert makes 150% of the output per input
+    schoolBonus: 1.5,              // training speed where a school stands
     walk: 0.6, buffer: 3, carry: 4,              // seconds a cell; buffer a workplace keeps; items a carrier takes in one trip
     farmAct: 2, sprout: 8, grow: 16, rest: 10,   // farm: one action (plant or harvest) and the plant's stages
     birthEvery: 60, birthChance: 0.35,           // a couple may have a child this often
@@ -125,7 +135,7 @@
   // The Town hall is part of every world (the sim places it at the start). Later trades open from chapter 2.
   LEVELS.forEach(function (l) {
     if (l.allow.indexOf('townhall') < 0) l.allow.push('townhall');
-    if (l.ch >= 2) ['brewery', 'smithy'].forEach(function (t) { if (l.allow.indexOf(t) < 0) l.allow.push(t); });
+    if (l.ch >= 2) ['brewery', 'smithy', 'charcoal', 'mine', 'forge', 'sty', 'herbs', 'apiary', 'school', 'counting'].forEach(function (t) { if (l.allow.indexOf(t) < 0) l.allow.push(t); });
   });
 
   var api = { CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById };

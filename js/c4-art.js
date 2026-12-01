@@ -102,7 +102,16 @@
     cheesemaker: { shirt: 0xfbf3dc, hat: 0xfbf3dc, pants: 0x4a4a52, apron: 0xf0e6b8 },
     carrier:     { shirt: 0x8c7a5a, hat: 0x6b5a3a, pants: 0x4a4540, sack: true },
     tailor:      { shirt: 0x7a4a9a, hat: 0x4a2e6a, pants: 0x3a3050, apron: 0x9a7ab8 },
-    apothecary:  { shirt: 0x3f7a5a, hat: 0x2a5a3e, pants: 0x2a4a3e, apron: 0xe8e0c8 }
+    apothecary:  { shirt: 0x3f7a5a, hat: 0x2a5a3e, pants: 0x2a4a3e, apron: 0xe8e0c8 },
+    'charcoal burner': { shirt: 0x4a4035, hat: 0x2a2620, pants: 0x3a3530 },
+    miner:       { shirt: 0x6b6e74, hat: 0xe8c040, pants: 0x3f3f47 },                 // helmet with a lamp
+    ironsmith:   { shirt: 0x5a2e22, hat: 0x2a1a14, pants: 0x2f2a28, apron: 0x3a2a22 },
+    'pig keeper': { shirt: 0x9a7a52, hat: 0x6b5a3a, pants: 0x5a4a32, apron: 0x7a6040 },
+    herbalist:   { shirt: 0x5f8f5f, hat: 0x8a6a3a, pants: 0x4a5a3a, apron: 0x6e8e4e },
+    beekeeper:   { shirt: 0xf2f2e8, hat: 0xf2f2e8, pants: 0x4a4a4a },                  // a white veil
+    teacher:     { shirt: 0x3a5a8a, hat: 0x2a3a5a, pants: 0x2a2f3f },
+    clerk:       { shirt: 0x4a4a52, hat: 0x2a2a30, pants: 0x3a3a42 },
+    brewer:      { shirt: 0x8a5a2a, hat: 0x5a3a1a, pants: 0x3a2a1a, apron: 0xc8a040 }
   };
   C.star = 0xf4c542;                                   // the specialist's star (one voxel above the head)
 
@@ -124,9 +133,12 @@
   };
   // Which role works which building, and the tool that role carries.
   const ROLE_OF = { farm: 'farmer', barn: 'farmer', mill: 'miller', bakery: 'baker', sawmill: 'sawyer', fishery: 'fisher',
-    hunting: 'hunter', pasture: 'cowherd', cheesemaker: 'cheesemaker', tailor: 'tailor', apothecary: 'apothecary', store: 'carrier' };
+    hunting: 'hunter', pasture: 'cowherd', cheesemaker: 'cheesemaker', tailor: 'tailor', apothecary: 'apothecary', store: 'carrier',
+    brewery: 'brewer', smithy: 'ironsmith', forge: 'ironsmith', charcoal: 'charcoal burner', mine: 'miner', sty: 'pig keeper',
+    herbs: 'herbalist', apiary: 'beekeeper', counting: 'clerk', school: 'teacher' };
   const TOOL_OF = { farmer: 'hoe', miller: 'none', baker: 'peel', sawyer: 'saw', fisher: 'rod', hunter: 'bow', cowherd: 'stick',
-    cheesemaker: 'pail', tailor: 'shears', apothecary: 'bottle', carrier: 'none', builder: 'hammer', woodcutter: 'axe', quarrier: 'pick', none: 'none' };
+    cheesemaker: 'pail', tailor: 'shears', apothecary: 'bottle', carrier: 'none', builder: 'hammer', woodcutter: 'axe', quarrier: 'pick', none: 'none',
+    brewer: 'stick', ironsmith: 'hammer', 'charcoal burner': 'stick', miner: 'pick', 'pig keeper': 'stick', herbalist: 'sickle', beekeeper: 'none', teacher: 'none', clerk: 'none' };
 
   // A builder or worker. leg: 's' stands, 0 or 1 is a stride. tool: a TOOL name or 'none'. arm: 1 raises the tool.
   // carry: a load on the back. role: the wardrobe. star: a specialist's star above the head.

@@ -223,6 +223,73 @@ def apothecary(g):
     g.box(8, 19, 0, 12, 20, 3, 'dark')
 
 
+def charcoal(g):
+    g.box(1, 1, 0, 19, 19, 4, 'soil')           # a kiln mound
+    g.box(4, 4, 4, 16, 16, 6, 'dark')           # the stack, smoking
+    g.box(8, 8, 6, 12, 12, 9, 'dark')
+    g.box(0, 0, 0, 20, 1, 1, 'wood')            # logs round the edge
+    g.box(0, 19, 0, 20, 20, 1, 'wood')
+
+
+def mine(g):
+    g.box(0, 0, 0, 20, 20, 5, 'stone')          # a hillside
+    g.box(7, 0, 0, 13, 2, 4, 'dark')            # the adit
+    g.box(6, 0, 4, 14, 1, 6, 'wood')            # the timber frame
+    g.box(3, 12, 5, 9, 18, 7, 'trunk')          # a spoil heap
+
+
+def forge(g):
+    g.box(1, 1, 0, 19, 19, 5, 'stone')
+    g.roof(1, 1, 19, 19, 5, 'darkRoof', 2)
+    g.box(12, 14, 0, 18, 19, 6, 'brick')        # the furnace
+    g.box(8, 19, 0, 12, 20, 4, 'dark')
+    g.box(2, 2, 6, 6, 6, 9, 'steel')            # bars of iron, stacked outside
+
+
+def sty(g):
+    g.box(0, 1, 0, 20, 19, 3, 'wood')           # the fence round the pen
+    g.box(1, 2, 3, 19, 18, 4, 'trunk')          # the floor of the pen
+    g.box(2, 3, 4, 8, 9, 6, 'brick')            # a pig
+    g.box(11, 11, 4, 17, 16, 6, 'brick')        # a second pig
+    g.box(4, 15, 4, 9, 18, 5, 'hay')            # straw in the corner
+
+
+def herbs(g):
+    g.box(0, 0, 0, 20, 20, 1, 'grass')
+    g.box(2, 2, 1, 9, 9, 2, 'green')            # beds
+    g.box(11, 2, 1, 18, 9, 2, 'green')
+    g.box(2, 11, 1, 9, 18, 2, 'green')
+    g.box(11, 11, 1, 18, 18, 2, 'green')
+    g.box(0, 0, 2, 20, 1, 3, 'wood')            # a low border
+    g.box(0, 19, 2, 20, 20, 3, 'wood')
+
+
+def apiary(g):
+    g.box(0, 0, 0, 20, 20, 1, 'grass')
+    for x, y in ((3, 3), (12, 3), (3, 12), (12, 12)):
+        g.box(x, y, 1, x + 5, y + 5, 3, 'hay')  # straw skeps
+        g.box(x + 1, y + 1, 3, x + 4, y + 4, 4, 'wheat')
+    g.box(0, 0, 2, 20, 1, 3, 'wood')
+
+
+def school(g):
+    g.box(1, 1, 0, 19, 19, 6, 'cream')
+    g.roof(1, 1, 19, 19, 6, 'darkRoof', 4)
+    g.box(8, 19, 0, 12, 20, 4, 'dark')
+    g.box(3, 19, 3, 6, 20, 5, 'glass')
+    g.box(15, 19, 3, 17, 20, 5, 'glass')
+    g.box(9, 9, 11, 11, 11, 13, 'gold')          # a bell in a small cupola
+
+
+def counting(g):
+    g.box(1, 1, 0, 19, 19, 6, 'stone')
+    g.roof(1, 1, 19, 19, 6, 'green', 3)
+    g.box(8, 19, 0, 12, 20, 4, 'dark')
+    g.box(3, 19, 3, 6, 20, 6, 'glass')
+    g.box(14, 19, 3, 17, 20, 6, 'glass')
+    g.box(12, 6, 6, 16, 10, 7, 'planks')         # the ledger shelf inside, seen through the roof gap
+
+
 # id, name, cells across, design, description, prompt, animation plan (id, frames, fps, what)
 BUILDINGS = [
     ('house', 'Hut', 1, hut,
@@ -307,6 +374,30 @@ BUILDINGS = [
 # Design descriptions for the next pass: the layout (a building and its yard, not just the footprint),
 # what happens outdoors, and the parts that move. The drawings are a first pass and will be redone.
 DETAIL = {
+    'charcoal': {'layout': 'A round kiln of earth on a cleared patch of ground, with logs stacked round the edge.',
+                 'outdoors': 'Logs carried in from the wood, a burner raking the mound, a smell of smoke.',
+                 'moving': ['the smoke from the stack', 'the burner raking the mound']},
+    'mine': {'layout': 'A timber-framed adit into a hillside, with a spoil heap and a track down to the cart road.',
+             'outdoors': 'Carts of ore going down the track, a miner coming out of the adit with a lamp.',
+             'moving': ['the lamp in the adit', 'the ore carts on the track', 'the miner']},
+    'forge': {'layout': 'A stone workshop with a brick furnace on one side and a yard of iron bars outside.',
+              'outdoors': 'Iron bars stacked for carting, a bellows pumping at the door, sparks at the anvil.',
+              'moving': ['the furnace glow', 'the bellows', 'the hammer']},
+    'sty': {'layout': 'A fenced pen of planks with a small straw shelter, next to a trough.',
+            'outdoors': 'Pigs root in the yard, a keeper carrying the feed bucket, the gate swinging.',
+            'moving': ['the pigs', 'the gate', 'the feed bucket']},
+    'herbs': {'layout': 'Four beds of herbs inside a low border, with a bench and a hut for the drying racks.',
+              'outdoors': 'Herbs cut and tied for drying, a basket on the bench, bees visiting the flowers.',
+              'moving': ['the herbs in the breeze', 'the gardener at the beds']},
+    'apiary': {'layout': 'Four straw skeps on a grass patch, set apart from the paths.',
+               'outdoors': 'Bees going in and out, a beekeeper in a veil, a comb being lifted from a skep.',
+               'moving': ['the bees', 'the beekeeper']},
+    'school': {'layout': 'A cream hall with a yard for the children, a bench under the windows and a bell in a cupola.',
+               'outdoors': 'Children in the yard, a teacher at the door, the bell rung at the start of the day.',
+               'moving': ['the bell', 'the children', 'the teacher']},
+    'counting': {'layout': 'A stone office with a green roof, a door onto the square and a ledger shelf inside.',
+                 'outdoors': 'Carts of planks being weighed, clerks coming and going with tallies.',
+                 'moving': ['a page turning in the window', 'the clerk at the door']},
     'house': {
         'layout': 'One room in a small yard. A low fence of posts and rails runs round a patch of garden.',
         'outdoors': 'A washing line, a water butt by the door, and a hen or two pecking at the fence.',
@@ -406,6 +497,15 @@ DETAIL = {
 
 # Each animation, described in full: what moves, how, and what the player sees at each quality.
 ANIM_TEXT = {
+    ('charcoal', 'smoke'): 'Smoke rises from the stack in three steps, thinning as it goes.',
+    ('mine', 'lamp'): 'The lamp in the adit flickers, two frames, as the miner moves inside.',
+    ('forge', 'furnace'): 'The furnace glow brightens and dims in three steps.',
+    ('forge', 'sparks'): 'Sparks fly from the hammer in two bursts.',
+    ('sty', 'pigs'): 'The pigs root and shuffle in the straw, three steps.',
+    ('herbs', 'leaves'): 'The herbs sway in the breeze in three steps.',
+    ('apiary', 'bees'): 'A few bees circle the hives in four steps, going in and out.',
+    ('school', 'bell'): 'The small bell rings at the start of the day, three swings.',
+    ('counting', 'ledger'): 'A page turns in the window, two frames.',
     ('house', 'hearth'): 'The window flickers as if a fire is lit inside, two frames, a slow warm beat.',
     ('shack', 'smoke'): 'Smoke rises from the stove pipe in two puffs; the top curls to the side in the second frame.',
     ('cottage', 'smoke'): 'Two puffs from the chimney; the second drifts further up and thins.',
