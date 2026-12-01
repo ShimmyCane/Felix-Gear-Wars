@@ -161,6 +161,15 @@
       v.box(8, 4, 0, 9, 6, 3, C.trunk);
     } else if (key === 'plank') {
       v.box(2, 3, 0, 8, 7, 1, C.planks);
+    } else if (key === 'farm') {
+      v.box(0, 0, 0, 10, 10, 1, C.hay);                     // the field
+      for (let k = 0; k < 4; k++) v.box(1 + 2 * k, 1, 1, 2 + 2 * k, 3, 3, C.hay);   // grain
+      v.box(6, 5, 1, 9, 9, 5, C.barnWood);                // shed
+      v.box(6, 5, 5, 9, 9, 6, C.darkRoof);
+    } else if (key === 'store') {
+      v.box(1, 1, 0, 9, 9, 3, C.planks);                  // the stockpile floor
+      v.box(2, 2, 3, 5, 5, 6, C.crate);
+      v.box(5, 4, 3, 8, 7, 5, C.crate);
     } else if (key.indexOf('person') === 0) {
       // person-<leg>-<carry>-<tool>-<arm>
       const p = key.split('-');

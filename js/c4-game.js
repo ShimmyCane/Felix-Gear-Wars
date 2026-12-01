@@ -230,7 +230,9 @@
   function villagerSpot(v, idx) {
     // spread out, so each villager can be tapped on its own (at least 0.4 of a cell apart)
     var sx = (idx % 4) * 0.4 - 0.6, sy = Math.floor(idx / 4) * 0.4, cx, cy;
-    if (v.job) { cx = v.job.ref.cx + 0.5 + sx * 0.5; cy = v.job.ref.cy + 0.5 + sy * 0.5; }
+    var moving = S && SIM.taskPosition(S, v);
+    if (moving) { cx = moving.x + sx * 0.3; cy = moving.y + sy * 0.3; }
+    else if (v.job) { var sz = v.job.kind === 'building' ? (v.job.ref.size || 1) : 1; cx = v.job.ref.cx + sz / 2 + sx * 0.5; cy = v.job.ref.cy + sz / 2 + sy * 0.5; }
     else if (v.home) { cx = v.home.cx + 0.5 + sx; cy = v.home.cy + 1.2 + sy; }
     else { cx = SIM.STOCK.x + 0.5 + sx; cy = SIM.STOCK.y + 1.5 + sy; }
     return { cx: cx, cy: cy };
@@ -242,8 +244,9 @@
     ctx.restore();
   }
   function toScreen(cx, cy) { return ART.iso(cx, cy); }
-  function outline(cx, cy, color) {
-    var pts = [[cx, cy], [cx + 1, cy], [cx + 1, cy + 1], [cx, cy + 1]].map(function (p) { return toScreen(p[0], p[1]); });
+  function outline(cx, cy, color, sz) {
+    sz = sz || 1;
+    var pts = [[cx, cy], [cx + sz, cy], [cx + sz, cy + sz], [cx, cy + sz]].map(function (p) { return toScreen(p[0], p[1]); });
     ctx.beginPath(); pts.forEach(function (p, n) { if (n) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath();
     ctx.setLineDash([4, 3]); ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]);
   }
@@ -263,47 +266,47 @@
     // when a villager is chosen, the places they can work are outlined in gold
     var sel = selVillager ? SIM.villagerAt(S, selVillager) : null;
     if (sel) {
-      S.trees.forEach(function (tr) { if (tr.left > 0 && !tr.worker) outline(tr.cx, tr.cy, '#e0a020'); });
-      S.rocks.forEach(function (r) { if (r.left > 0 && !r.worker) outline(r.cx, r.cy, '#e0a020'); });
-      S.buildings.forEach(function (b) { if (D.BUILD[b.type].every && !b.worker) outline(b.cx, b.cy, '#e0a020'); });
+      S.trees.forEach(function (tr) { if (tr.phase > 0 && !tr.worker) outline(tr.cx, tr.cy, '#e0a020'); });
+      S.rocks.forEach(function (r) { if (r.phase > 0 && !r.worker) outline(r.cx, r.cy, '#e0a020'); });
+      S.buildings.forEach(function (b) { if (D.BUILD[b.type].every && !b.worker) outline(b.cx, b.cy, '#e0a020', D.BUILD[b.type].size); });
     }
     var items = [];
     function depth(cx, cy) { return cx + cy; }
-    S.trees.forEach(function (tr) { if (tr.left > 0) items.push({ d: depth(tr.cx, tr.cy), draw: function () { var p = toScreen(tr.cx + 0.5, tr.cy + 0.5); drawAnch(ART.sprite('tree0', 0, ART.model('tree0').top), p[0], p[1]); } }); });
-    S.rocks.forEach(function (r) { if (r.left > 0) items.push({ d: depth(r.cx, r.cy), draw: function () { var p = toScreen(r.cx + 0.5, r.cy + 0.5); drawAnch(ART.sprite('rock', 0, ART.model('rock').top), p[0], p[1]); } }); });
+    S.trees.forEach(function (tr) { if (tr.phase > 0) items.push({ d: depth(tr.cx, tr.cy), draw: function () { var p = toScreen(tr.cx + 0.5, tr.cy + 0.5); drawAnch(ART.sprite('tree0', 0, ART.model('tree0').top), p[0], p[1]); } }); });
+    S.rocks.forEach(function (r) { if (r.phase > 0) items.push({ d: depth(r.cx, r.cy), draw: function () { var p = toScreen(r.cx + 0.5, r.cy + 0.5); drawAnch(ART.sprite('rock', 0, ART.model('rock').top), p[0], p[1]); } }); });
     items.push({ d: depth(SIM.STOCK.x, SIM.STOCK.y), draw: function () { var p = toScreen(SIM.STOCK.x + 0.5, SIM.STOCK.y + 0.5); drawAnch(ART.sprite('crate', 0, ART.model('crate').top), p[0], p[1]); } });
     S.buildings.forEach(function (b) {
       items.push({ d: depth(b.cx, b.cy), draw: function () {
-        var p = toScreen(b.cx + 0.5, b.cy + 0.5);
+        var h = (D.BUILD[b.type].size || 1) / 2, p = toScreen(b.cx + h, b.cy + h);
         var breathe = 1 + 0.012 * Math.sin(t * 2.1 + b.cx * 3 + b.cy);
         drawAnch(ART.sprite(b.type, 0, ART.model(b.type).top), p[0], p[1], breathe);
       } });
     });
     S.sites.forEach(function (s) {
       items.push({ d: depth(s.cx, s.cy), draw: function () {
-        var p = toScreen(s.cx + 0.5, s.cy + 0.5), got = 0, total = 0;
+        var sz = D.BUILD[s.type].size || 1, p = toScreen(s.cx + sz / 2, s.cy + sz / 2), got = 0, total = 0;
         for (var k in s.cost) { total += s.cost[k]; got += s.got[k] || 0; }
         var frac = total ? got / total : 0;
-        if (frac <= 0) { drawPlot(s.cx, s.cy); return; }
+        if (frac <= 0) { drawPlot(s.cx, s.cy, sz); return; }
         var top = ART.model(s.type).top;
         drawAnch(ART.sprite(s.type, 0, Math.max(1, Math.ceil(frac * top))), p[0], p[1]);
       } });
     });
-    S.builders.forEach(function (b) {
-      items.push({ d: depth(b.x, b.y), draw: function () {
-        var p = toScreen(b.x, b.y), key;
-        if (b.phase === 'out' || b.phase === 'back') {
-          var carry = b.item ? 1 : 0, step = Math.floor(t * 5) % 2;
-          key = 'person-' + step + '-' + carry + '-none-0';
-          if (b.phase === 'back' && b.t < 0.4) key = 'person-s-0-hammer-' + (Math.floor(t * 4) % 2);
-        } else key = 'person-s-0-none-0';
+    S.builders.forEach(function (w) {
+      var pos = SIM.taskPosition(S, w) || { x: SIM.STOCK.x + 0.5, y: SIM.STOCK.y + 1.5, phase: 'idle', carry: false };
+      items.push({ d: depth(pos.x, pos.y), draw: function () {
+        var p = toScreen(pos.x, pos.y), key;
+        if (pos.phase === 'work') key = 'person-s-0-hammer-' + (Math.floor(t * 4) % 2);
+        else if (pos.phase === 'idle') key = 'person-s-0-none-0';
+        else key = 'person-' + (Math.floor(t * 5) % 2) + '-' + (pos.carry ? 1 : 0) + '-none-0';
         drawAnch(ART.sprite(key, 0, ART.model(key).top), p[0], p[1]);
       } });
     });
     // villagers: at their workplace, or idle at home (or the stockpile)
     S.villagers.forEach(function (v, idx) {
       var spot = villagerSpot(v, idx), tool = v.job ? (v.job.kind === 'building' ? 'hammer' : 'pick') : 'none';
-      var p = toScreen(spot.cx, spot.cy), key = 'person-s-0-' + tool + '-' + (tool === 'none' ? 0 : Math.floor(t * 2) % 2);
+      var mv = S && SIM.taskPosition(S, v), moving = !!mv, carryNow = !!(mv && mv.carry);
+      var p = toScreen(spot.cx, spot.cy), key = moving ? 'person-' + (Math.floor(t * 5) % 2) + '-' + (carryNow ? 1 : 0) + '-none-0' : 'person-s-0-' + tool + '-' + (tool === 'none' ? 0 : Math.floor(t * 2) % 2);
       items.push({ d: depth(spot.cx, spot.cy) + 0.01, draw: function () {
         drawAnch(ART.sprite(key, 0, ART.model(key).top), p[0], p[1]);
         if (v.id === selVillager) {
@@ -315,8 +318,9 @@
     items.forEach(function (it) { it.draw(); });
     ctx.setTransform(1, 0, 0, 1, 0, 0);
   }
-  function drawPlot(cx, cy) {
-    var pts = [[cx, cy], [cx + 1, cy], [cx + 1, cy + 1], [cx, cy + 1]].map(function (p) { return toScreen(p[0], p[1]); });
+  function drawPlot(cx, cy, sz) {
+    sz = sz || 1;
+    var pts = [[cx, cy], [cx + sz, cy], [cx + sz, cy + sz], [cx, cy + sz]].map(function (p) { return toScreen(p[0], p[1]); });
     ctx.beginPath(); pts.forEach(function (p, n) { if (n) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath();
     ctx.fillStyle = 'rgba(255,240,200,0.55)'; ctx.fill();
     ctx.setLineDash([3, 3]); ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]);
@@ -339,6 +343,7 @@
     $('villagerText').textContent = 'Villagers ' + S.villagers.length + ' · free ' + free +
       (sel ? ' · selected ' + (sel.job ? 'working on ' + sel.job.kind : 'idle') : '');
     $('stopBtn').hidden = !(sel && sel.job);
+    $('deselectBtn').hidden = !selVillager;
     $('timeText').textContent = Math.floor(S.t / 60) + ':' + String(Math.floor(S.t % 60)).padStart(2, '0') + ' · par ' + current.par + ' s';
     $('pauseBtn').textContent = paused ? 'Play' : 'Pause';
   }
@@ -367,6 +372,7 @@
       if (sel) SIM.assign(S, sel.id, null);
       say('Put down the work. The villager is free now.'); updateHud();
     });
+    $('deselectBtn').addEventListener('click', function () { selVillager = null; say('Nobody selected.'); updateHud(); });
     $('zoomIn').addEventListener('click', function () { zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, zoom * 1.25); });
     $('zoomOut').addEventListener('click', function () { zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, zoom / 1.25); });
     $('quitBtn').addEventListener('click', function () { cancelAnimationFrame(raf); S = null; buildMap(); });

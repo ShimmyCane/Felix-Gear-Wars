@@ -25,8 +25,8 @@ function assignAll(S) {
   const free = S.villagers.filter(function (v) { return !v.job; });
   const targets = [];
   S.buildings.forEach(function (b) { if (D.BUILD[b.type].every && !b.worker) targets.push({ kind: 'building', ref: b }); });
-  S.trees.forEach(function (t) { if (t.left > 0 && !t.worker) targets.push({ kind: 'tree', ref: t }); });
-  S.rocks.forEach(function (r) { if (r.left > 0 && !r.worker) targets.push({ kind: 'rock', ref: r }); });
+  S.trees.forEach(function (t) { if (t.phase > 0 && !t.worker) targets.push({ kind: 'tree', ref: t }); });
+  S.rocks.forEach(function (r) { if (r.phase > 0 && !r.worker) targets.push({ kind: 'rock', ref: r }); });
   free.forEach(function (v) {
     const t = targets.shift();
     if (t) SIM.assign(S, v.id, t.kind, t.ref);
@@ -37,7 +37,7 @@ function run(levelId) {
   const lv = D.levelById(levelId);
   const S = SIM.create(levelId);
   planFor(lv).forEach(function (type) {
-    const cell = SIM.nearestFree(S);
+    const cell = SIM.nearestFree(S, type);
     if (cell) SIM.place(S, type, cell.cx, cell.cy);
   });
   const dt = 0.1;
@@ -48,7 +48,7 @@ function run(levelId) {
     since -= dt;
   }
   return { id: levelId, title: lv.title, done: S.done, t: Math.round(S.t), par: lv.par, stars: S.stars,
-    stock: Object.assign({}, S.stock), made: Object.assign({}, S.made), residents: S.residents };
+    stock: Object.assign({}, S.stock), made: Object.assign({}, S.made), residents: S.villagers.length, buffers: S.buildings.map(function (b) { return b.type + ':' + b.buffer; }) };
 }
 
 let failures = 0;
