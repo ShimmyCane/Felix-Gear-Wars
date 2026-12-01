@@ -37,6 +37,10 @@ section{display:none;padding:12px 16px 30px}section.on{display:block}
 #side{border:2px solid var(--line);border-radius:12px;background:var(--panel);padding:12px;max-height:72vh;overflow:auto}
 #side h2{margin:0 0 4px;font-size:18px}#side .plot{font-style:italic;margin:6px 0 10px}
 .ch{border-top:1px dashed var(--soft);padding:8px 0}.ch b{cursor:pointer;text-decoration:underline}.meta{font-size:13px;color:var(--soft)}
+.rd input[type=number]{width:64px;min-height:34px;font:inherit;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:0 6px}
+.rd .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 0}.rd button{font:inherit;min-height:40px;border:2px solid var(--line);border-radius:10px;background:var(--gold);color:#2b1a12;padding:0 12px;margin:4px 4px 4px 0;font-weight:700}
+.rd .opt{display:block;width:100%;text-align:left;background:var(--panel);color:var(--ink);font-weight:600}.rd .opt.locked{opacity:.5}.rd table{font-size:13px}.rd td.hi{font-weight:700}
+.rd .lo{color:var(--red)}.rd .up{color:#3f6b2c}
 .bar{height:8px;background:var(--gold);border:1px solid var(--line);border-radius:4px;margin-top:4px}
 svg text{fill:var(--ink);font-family:Georgia,serif}
 .node rect{stroke:var(--line);stroke-width:1.3}.node.st-blank rect{stroke-dasharray:2 3}.node.st-sketch rect{stroke-dasharray:6 3}
@@ -53,6 +57,7 @@ ul.audit li{margin-bottom:4px}.fail{color:var(--red);font-weight:700}
 <nav role="tablist"><button data-v="tree" aria-selected="true">Tree</button><button data-v="charts">Charts</button><button data-v="endings">Endings</button><button data-v="flags">Flags</button><button data-v="audit">Audit</button></nav>
 <section id="v-tree" class="on">
  <div class="tools"><input id="find" placeholder="Find a page: number or words" aria-label="Find a page"><button id="zin">Zoom in</button><button id="zout">Zoom out</button>
+  <button id="readBtn" title="Choose your starting stats and read through the map">Read as a reader</button>
   <input id="roadIn" placeholder="Road code, e.g. A0102B01CD03" aria-label="Road code" size="30"><button id="roadGo">Show road</button>
   <label><input type="checkbox" id="heat"> Heat: shade by readers</label><label><input type="checkbox" id="bystatus"> Colour by status</label><label><input type="checkbox" id="stubs" checked> Show unfinished pages</label></div>
  <div class="legend" id="legend2"></div>
@@ -127,7 +132,7 @@ function mark(id){ Object.keys(nodes).forEach(function(k){nodes[k].classList.rem
  if(id===null)return;
  var near={}; near[id]=1; edges.forEach(function(e){var on=e._from==id||e._to==id; e.classList.toggle('hot',on); e.classList.toggle('dim',!on); if(on){near[e._from]=1;near[e._to]=1;}});
  Object.keys(nodes).forEach(function(k){ if(!near[k])nodes[k].classList.add('dim'); }); if(nodes[id])nodes[id].classList.add('sel'); }
-function pick(id){ sel=id; road=null; mark(id); var p=P[id], q=AP[id]||{}, side=document.getElementById('side'); side.textContent='';
+function pick(id){ sel=id; road=null; mark(id); document.getElementById('side').className=''; var p=P[id], q=AP[id]||{}, side=document.getElementById('side'); side.textContent='';
  side.appendChild(h('h2',p.id+'. '+p.title)); side.appendChild(h('div',(KINDS[p.kind]||p.kind)+' · '+(ST[p.status]||p.status)+(q.period?' · era '+q.period+(ERA[q.period]?' ('+ERA[q.period]+')':''):'')+' · simulated readers who pass here: '+pct(q.visit||0),'meta'));
  if(p.plot)side.appendChild(h('p',p.plot,'plot'));
  var into=B.pages.filter(function(x){return (x.choices||[]).some(function(c){return c.to===id;});});
@@ -136,7 +141,10 @@ function pick(id){ sel=id; road=null; mark(id); var p=P[id], q=AP[id]||{}, side=
   var t=P[c.to]; box.appendChild(h('div','to '+(t?t.title+' ('+(KINDS[t.kind]||t.kind)+')':'a missing page'),'meta'));
   if(c.needs)box.appendChild(h('div','needs: '+c.needs,'meta')); if(c.effects&&c.effects.length)box.appendChild(h('div','does: '+c.effects.join(', '),'meta'));
   var pl=(q.pulls||[])[i]||[]; box.appendChild(h('div','rubric: '+(pl.length?pl.join(', '):'no pull')+' · predicted '+pct((q.shares||[])[i]||0)+' · simulated '+pct((q.taken||[])[i]||0),'meta'));
-  var bar=h('div','','bar'); bar.style.width=Math.max(2,Math.round(100*((q.taken||[])[i]||0)))+'%'; box.appendChild(bar); side.appendChild(box); }); }
+  var bar=h('div','','bar'); bar.style.width=Math.max(2,Math.round(100*((q.taken||[])[i]||0)))+'%'; box.appendChild(bar); side.appendChild(box); });
+ var ex=q.expect||{}, ek=Object.keys(ex); if(ek.length){ side.appendChild(h('h3','Readers who reach this page')); var et=document.createElement('table');
+  ek.forEach(function(k){ var e=ex[k], r=h('tr'); r.appendChild(h('td',k)); r.appendChild(h('td',e[0]+' ('+e[1]+(e[1]!==e[2]?' to '+e[2]:'')+')')); et.appendChild(r); });
+  side.appendChild(et); side.appendChild(h('div','Average, and the usual range (10th to 90th percentile) of simulated readers, who start with slightly different stats.','meta')); } }
 var ERA={}; (A.periods||[]).forEach(function(e){ERA[e.letter]=e.name;});
 var START=(B.pages.find(function(p){return p.kind==='start';})||{}).id, road=null;
 function decode(code){ var n=START, out=[], re=/([A-Z])(\d*)/g, m, txt=code.trim().toUpperCase();
@@ -157,8 +165,60 @@ function showRoad(code){ var side=document.getElementById('side'); side.textCont
   var d=h('div','','step'); var b=h('b',p.id+' '+p.title); b.style.cursor='pointer'; b.addEventListener('click',function(){pick(p.id);focus(p.id);});
   d.appendChild(b); d.appendChild(document.createTextNode('  '+('0'+(st[1]+1)).slice(-2)+' → '+c.text)); side.appendChild(d); });
  focus(r.end); }
+// ---- read as a reader: starting stats (chosen, nudged at random), effects applied, only the choices your sheet allows ----
+var CFG=B.config||{}, R=null, showLocked=false;
+function startSheet(){ var s={}; (CFG.skills||[]).forEach(function(k){s[k]=0;}); Object.keys(CFG.start||{}).forEach(function(k){s[k]=CFG.start[k];});
+ Object.keys(CFG.axes||{}).forEach(function(a){var k=CFG.axes[a][0]; if(s[k]===undefined)s[k]=0;}); s.items=[]; return s; }
+function needsOk(s,needs){ if(!needs)return true; return needs.split(/\s+or\s+/).some(function(alt){ return alt.split(/\s+and\s+/).every(function(part){
+  part=part.trim(); if(part.indexOf('item:')===0)return s.items.indexOf(part.slice(5))>=0; var w=part.split(' '), name=w[0], num=+(w[1]||1);
+  if(CFG.axes&&CFG.axes[name])return (s[CFG.axes[name][0]]||0)*CFG.axes[name][1]>=num; return (s[name]||0)>=num; }); }); }
+function applyFx(s,fx){ s=JSON.parse(JSON.stringify(s)); var cap=CFG.cap||9; (fx||[]).forEach(function(e){
+  if(e.indexOf('item:')===0){ if(s.items.indexOf(e.slice(5))<0)s.items.push(e.slice(5)); return; }
+  var m=/^([a-z_]+)([+-])(\d+)$/.exec(e); if(!m)return; var d=(m[2]==='+'?1:-1)*(+m[3]), k=m[1];
+  if(CFG.axes&&CFG.axes[k]){d*=CFG.axes[k][1]; k=CFG.axes[k][0];} s[k]=Math.max(-cap,Math.min(cap,(s[k]||0)+d)); }); return s; }
+function codeOf(path){ var g={}, letters=(A.periods||[]).map(function(x){return x.letter;}); path.forEach(function(st){var L=(AP[st[0]]||{}).period||'A'; (g[L]=g[L]||[]).push(st[1]+1);});
+ var used=Object.keys(g).sort(); if(!used.length)return ''; var last=used[used.length-1], out='';
+ for(var i=0;i<letters.length&&letters[i]<=last;i++){ out+=letters[i]+(g[letters[i]]||[]).map(function(v){return ('0'+v).slice(-2);}).join(''); } return out; }
+function readerSetup(){ R=null; road=null; sel=null; mark(null); var side=document.getElementById('side'); side.textContent=''; side.className='rd';
+ side.appendChild(h('h2','Read as a reader')); side.appendChild(h('p','Choose your starting stats, or nudge them at random, then begin. Each choice changes your sheet, and only the choices your sheet allows are shown.','meta'));
+ var keys=(CFG.stats||[]).concat(['coins']), inputs={};
+ keys.forEach(function(k){ var r=h('div','','row'); r.appendChild(h('span',k.charAt(0).toUpperCase()+k.slice(1))); var inp=document.createElement('input'); inp.type='number'; inp.min=0; inp.max=CFG.cap||9;
+  inp.value=(CFG.start||{})[k]!==undefined?CFG.start[k]:0; inp.setAttribute('aria-label',k); inputs[k]=inp; r.appendChild(inp); side.appendChild(r); });
+ var j=CFG.start_jitter||1, b1=h('button','Randomize slightly (\u00b1'+j+')'), b2=h('button','Begin at page '+START), b3=h('button','Reset');
+ b1.onclick=function(){ (CFG.stats||[]).forEach(function(k){ var base=(CFG.start||{})[k]||1; inputs[k].value=Math.max(1,base+Math.floor(Math.random()*(2*j+1))-j); }); };
+ b3.onclick=function(){ keys.forEach(function(k){ inputs[k].value=(CFG.start||{})[k]||0; }); };
+ b2.onclick=function(){ var s=startSheet(); keys.forEach(function(k){ s[k]=Math.max(0,Math.min(CFG.cap||9,parseInt(inputs[k].value,10)||0)); }); R={sheet:s,page:START,path:[],hist:[]}; readerShow(); };
+ side.appendChild(b1); side.appendChild(b3); side.appendChild(b2); }
+function readerShow(){ var side=document.getElementById('side'); side.textContent=''; side.className='rd'; var p=P[R.page], q=AP[R.page]||{}, ex=q.expect||{};
+ road={road:R.path,end:R.page}; sel=null; mark(null); if(nodes[R.page])nodes[R.page].classList.add('sel'); focus(R.page);
+ side.appendChild(h('h2',p.id+'. '+p.title)); side.appendChild(h('div',(KINDS[p.kind]||p.kind)+' \u00b7 '+(ST[p.status]||p.status)+(q.period?' \u00b7 era '+q.period:''),'meta'));
+ if(p.plot)side.appendChild(h('p',p.plot,'plot'));
+ var code=codeOf(R.path); if(code){ var c=h('div','Your road so far: ','meta'); c.appendChild(h('code',code)); side.appendChild(c); }
+ // the sheet: yours against the readers who reach this page (average, and the usual range: 10th to 90th percentile)
+ var keys=(CFG.stats||[]).concat(['coins']).concat((CFG.skills||[]).filter(function(k){return R.sheet[k]||(ex[k]&&ex[k][2]);}));
+ Object.keys(CFG.axes||{}).forEach(function(a){var k=CFG.axes[a][0]; if(keys.indexOf(k)<0)keys.push(k);});
+ ['works','horde'].forEach(function(k){ if(keys.indexOf(k)<0&&(R.sheet[k]||ex[k]))keys.push(k); });
+ var t=document.createElement('table'), hr=h('tr'); ['','You','Readers here: average (usual range)'].forEach(function(x){hr.appendChild(h('th',x));}); t.appendChild(hr);
+ var AXN={ge:'good (+) / evil (\u2212)', lc:'law (+) / chaos (\u2212)'};
+ keys.forEach(function(k){ var r=h('tr'), you=R.sheet[k]||0, e=ex[k]; r.appendChild(h('td',AXN[k]||k)); var td=h('td',String(you)); td.className='hi'+(e?(you<e[1]?' lo':you>e[2]?' up':''):''); r.appendChild(td);
+  r.appendChild(h('td',e?e[0]+' ('+e[1]+(e[1]!==e[2]?' to '+e[2]:'')+')':(P[R.page].choices.length?'\u2014':'')));
+  t.appendChild(r); });
+ side.appendChild(t); if(R.sheet.items.length)side.appendChild(h('div','Carrying: '+R.sheet.items.join(', '),'meta'));
+ side.appendChild(h('div','Red: below most readers here; green: above them.','meta'));
+ if(p.choices&&p.choices.length){ side.appendChild(h('h3','What do you do?'));
+  var shown=0; p.choices.forEach(function(c,i){ var ok=needsOk(R.sheet,c.needs); if(!ok&&!showLocked)return; shown++;
+   var b=h('button','\u2192 '+c.text,'opt'+(ok?'':' locked')); if(c.effects&&c.effects.length)b.appendChild(h('div',c.effects.join(', '),'meta'));
+   if(!ok){ b.disabled=true; b.appendChild(h('div','needs '+c.needs,'meta')); } else b.onclick=function(){ R.hist.push({sheet:R.sheet,page:R.page}); R.path.push([R.page,i]); R.sheet=applyFx(R.sheet,c.effects); R.page=c.to; readerShow(); };
+   side.appendChild(b); });
+  var hidden=p.choices.filter(function(c){return !needsOk(R.sheet,c.needs);}).length;
+  if(hidden){ var lk=document.createElement('label'); var cb=document.createElement('input'); cb.type='checkbox'; cb.checked=showLocked; cb.onchange=function(){showLocked=cb.checked; readerShow();};
+   lk.appendChild(cb); lk.appendChild(document.createTextNode(' Show the '+hidden+' choice'+(hidden>1?'s':'')+' your sheet does not allow yet')); side.appendChild(lk); } }
+ else side.appendChild(h('h3', p.status==='blank'?'This road is not written yet.':'The end'));
+ var bk=h('button','Back one step'); bk.disabled=!R.hist.length; bk.onclick=function(){ var hh=R.hist.pop(); R.path.pop(); R.sheet=hh.sheet; R.page=hh.page; readerShow(); };
+ var rs=h('button','Start again'); rs.onclick=readerSetup; side.appendChild(bk); side.appendChild(rs); }
 function focus(id){ var box=document.getElementById('treeBox'); if(!AP[id])return; box.scrollTo({left:Math.max(0,X(id)*zoom-box.clientWidth/2),top:Math.max(0,Y(id)*zoom-box.clientHeight/2),behavior:'smooth'}); }
 document.getElementById('zin').onclick=function(){zoom=Math.min(2.5,zoom*1.25);draw();}; document.getElementById('zout').onclick=function(){zoom=Math.max(0.25,zoom/1.25);draw();};
+document.getElementById('readBtn').onclick=function(){ document.querySelector('nav button[data-v=tree]').click(); readerSetup(); };
 document.getElementById('roadGo').onclick=function(){showRoad(document.getElementById('roadIn').value);};
 document.getElementById('roadIn').addEventListener('keydown',function(e){if(e.key==='Enter')showRoad(this.value);});
 document.getElementById('heat').onchange=draw; document.getElementById('stubs').onchange=draw; document.getElementById('bystatus').onchange=draw;

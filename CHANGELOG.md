@@ -4,6 +4,13 @@ Newest first. The version number is `F.version` in `js/data.js`; the balance num
 
 ## 0.18.2
 
+- **Read as a reader, in the storyline map** (`planning/tree.html`):
+  - choose your starting stats, or nudge them at random, then read page by page; each choice changes your sheet, and only the choices
+    your sheet allows are shown;
+  - beside your sheet are the expected stats for that page: the average and usual range of simulated readers, who now start with
+    slightly randomized stats (`start_jitter`);
+  - clicking any page shows the same expected stats.
+
 - **A status for every book 4 page:** blank, sketch, outline, draft, polished. 50 pages are polished, 56 are drafts and 79 are sketches.
   - **On the Lore page:** each status but polished shows a badge.
   - **In the map (`tree.html`):** a "Colour by status" switch, a border style for each status, a pages-by-status chart, and a Flags tab.

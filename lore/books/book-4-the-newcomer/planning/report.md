@@ -4,7 +4,7 @@ Made by tools/cyoa. Do not edit by hand.
 
 ## Summary
 
-- pages 185 (written 106, stubs 79); choice pages 135; endings 50
+- pages 185 by status: blank 0, sketch 79, outline 0, draft 56, polished 50; choice pages 135; endings 50
 - choices 326; per page: 2 on 77%, 3 on 18%, 4 or more on 5% (target 70, 20, 10)
 - endings by kind: life 16, early 16, trap 11, small 7 (target life 16, early 12, trap 6, small 6)
 - roads a reader can walk: 2857489; longest 26 choice pages; full roads within 18 to 25 pages: 92%
@@ -14,56 +14,56 @@ Made by tools/cyoa. Do not edit by hand.
 
 | Page | Ending | Kind | Status | Roads | Shortest | Longest | Predicted readers |
 |---|---|---|---|---|---|---|---|
-| 71 | Drowned at the Ford | early | written | 52 | 7 | 10 | 6.8% |
-| 49 | Exiled | early | written | 55 | 3 | 12 | 5.2% |
-| 63 | Taken by the Horde | early | written | 2 | 4 | 5 | 4.6% |
-| 47 | Fallen | early | written | 2059 | 3 | 18 | 4.6% |
-| 162 | Clapped in Irons | early | written | 735 | 10 | 16 | 2.7% |
-| 130 | Sold Out | early | stub | 1939 | 11 | 19 | 1.2% |
-| 48 | Lost | early | written | 4 | 7 | 10 | 1.0% |
-| 90 | Hunted | early | stub | 17 | 9 | 11 | 1.0% |
-| 78 | Lost in the Pines | early | stub | 52 | 9 | 12 | 1.0% |
-| 184 | The Fever Year | early | stub | 24076 | 15 | 23 | 0.5% |
-| 178 | Caught Between | early | stub | 1939 | 12 | 20 | 0.4% |
-| 123 | Lost in the Ring | early | stub | 116 | 11 | 17 | 0.3% |
-| 182 | The Last Ridge | early | stub | 32741 | 15 | 24 | 0.2% |
-| 179 | The Arrow You Didn't Hear | early | stub | 512 | 11 | 17 | 0.2% |
-| 124 | Struck by the Ash | early | stub | 116 | 12 | 18 | 0.1% |
-| 108 | Buried by Your Own | early | stub | 1 | 10 | 10 | 0.1% |
-| 154 | The Honest Smuggler | life | written | 108660 | 13 | 25 | 4.2% |
-| 40 | Master of the Brass Works | life | written | 289260 | 14 | 26 | 3.4% |
-| 43 | The Valley's Healer | life | written | 340350 | 14 | 25 | 2.0% |
-| 45 | Voice of the Valley | life | written | 515233 | 14 | 26 | 1.8% |
-| 46 | The Bridge Between | life | written | 173949 | 14 | 26 | 0.8% |
-| 153 | Auditor of the Valley | life | written | 17734 | 14 | 23 | 0.6% |
-| 155 | The Shadow Broker | life | written | 17379 | 13 | 23 | 0.5% |
-| 39 | Keeper of the Wall | life | written | 366550 | 14 | 26 | 0.5% |
-| 141 | The Toolmaker | life | written | 11682 | 14 | 23 | 0.3% |
-| 42 | The Lantern Penitent | life | written | 10857 | 14 | 24 | 0.3% |
-| 146 | The Herbal Alchemist | life | written | 4810 | 14 | 21 | 0.2% |
-| 156 | Ambassador to the Horde | life | stub | 35361 | 14 | 24 | 0.2% |
-| 136 | Captain of the Watch | life | written | 23713 | 14 | 23 | 0.1% |
-| 44 | Through the Far Ring | life | written | 15088 | 15 | 25 | 0.1% |
-| 148 | Keeper of the Rings | life | stub | 1346 | 15 | 22 | 0.1% |
-| 41 | Dark Lord of the Reed Sea | life | written | 158 | 16 | 22 | 0.0% |
-| 50 | A Quiet Life | small | written | 599134 | 7 | 26 | 8.4% |
-| 161 | A Rest Well Earned | small | written | 49844 | 11 | 21 | 6.7% |
-| 114 | Bread for the Squads | small | written | 3166 | 10 | 18 | 6.3% |
-| 101 | Keeper of the Old Hall | small | written | 10 | 7 | 9 | 5.1% |
-| 84 | Reeve of Bramley Cross | small | written | 54 | 9 | 12 | 4.0% |
-| 77 | The Guard's Farm | small | written | 416 | 10 | 14 | 3.5% |
-| 157 | The Old Tower | small | stub | 20 | 9 | 13 | 0.5% |
-| 66 | Caught in the Grave Field | trap | written | 1 | 4 | 4 | 5.1% |
-| 65 | The Bottom of the Hill | trap | written | 1 | 5 | 5 | 3.4% |
-| 67 | The Miller Finds Out | trap | written | 1 | 4 | 4 | 3.1% |
-| 150 | The Last Councillor | trap | stub | 186856 | 13 | 24 | 2.7% |
-| 129 | Teodor's Bargain | trap | stub | 1465 | 10 | 18 | 2.0% |
-| 139 | The Pouring Accident | trap | stub | 19514 | 14 | 23 | 1.7% |
-| 94 | The Bow That Broke | trap | stub | 32 | 8 | 12 | 1.5% |
-| 112 | The Baron's Dungeon | trap | stub | 5 | 7 | 8 | 0.6% |
-| 99 | The Heart Skips | trap | stub | 4 | 8 | 11 | 0.3% |
-| 169 | The Wrong Side of the Mist | trap | stub | 416 | 12 | 16 | 0.1% |
-| 127 | The Crown That Rusted | trap | stub | 4 | 12 | 14 | 0.0% |
+| 71 | Drowned at the Ford | early | draft | 52 | 7 | 10 | 6.8% |
+| 49 | Exiled | early | polished | 55 | 3 | 12 | 5.2% |
+| 63 | Taken by the Horde | early | draft | 2 | 4 | 5 | 4.6% |
+| 47 | Fallen | early | polished | 2059 | 3 | 18 | 4.6% |
+| 162 | Clapped in Irons | early | draft | 735 | 10 | 16 | 2.7% |
+| 130 | Sold Out | early | sketch | 1939 | 11 | 19 | 1.2% |
+| 48 | Lost | early | polished | 4 | 7 | 10 | 1.0% |
+| 90 | Hunted | early | sketch | 17 | 9 | 11 | 1.0% |
+| 78 | Lost in the Pines | early | sketch | 52 | 9 | 12 | 1.0% |
+| 184 | The Fever Year | early | sketch | 24076 | 15 | 23 | 0.5% |
+| 178 | Caught Between | early | sketch | 1939 | 12 | 20 | 0.4% |
+| 123 | Lost in the Ring | early | sketch | 116 | 11 | 17 | 0.3% |
+| 182 | The Last Ridge | early | sketch | 32741 | 15 | 24 | 0.2% |
+| 179 | The Arrow You Didn't Hear | early | sketch | 512 | 11 | 17 | 0.2% |
+| 124 | Struck by the Ash | early | sketch | 116 | 12 | 18 | 0.1% |
+| 108 | Buried by Your Own | early | sketch | 1 | 10 | 10 | 0.1% |
+| 154 | The Honest Smuggler | life | draft | 108660 | 13 | 25 | 4.2% |
+| 40 | Master of the Brass Works | life | polished | 289260 | 14 | 26 | 3.4% |
+| 43 | The Valley's Healer | life | polished | 340350 | 14 | 25 | 2.0% |
+| 45 | Voice of the Valley | life | polished | 515233 | 14 | 26 | 1.8% |
+| 46 | The Bridge Between | life | polished | 173949 | 14 | 26 | 0.8% |
+| 153 | Auditor of the Valley | life | draft | 17734 | 14 | 23 | 0.6% |
+| 155 | The Shadow Broker | life | draft | 17379 | 13 | 23 | 0.5% |
+| 39 | Keeper of the Wall | life | polished | 366550 | 14 | 26 | 0.5% |
+| 141 | The Toolmaker | life | draft | 11682 | 14 | 23 | 0.3% |
+| 42 | The Lantern Penitent | life | polished | 10857 | 14 | 24 | 0.3% |
+| 146 | The Herbal Alchemist | life | draft | 4810 | 14 | 21 | 0.2% |
+| 156 | Ambassador to the Horde | life | sketch | 35361 | 14 | 24 | 0.2% |
+| 136 | Captain of the Watch | life | draft | 23713 | 14 | 23 | 0.1% |
+| 44 | Through the Far Ring | life | polished | 15088 | 15 | 25 | 0.1% |
+| 148 | Keeper of the Rings | life | sketch | 1346 | 15 | 22 | 0.1% |
+| 41 | Dark Lord of the Reed Sea | life | polished | 158 | 16 | 22 | 0.0% |
+| 50 | A Quiet Life | small | polished | 599134 | 7 | 26 | 8.4% |
+| 161 | A Rest Well Earned | small | draft | 49844 | 11 | 21 | 6.7% |
+| 114 | Bread for the Squads | small | draft | 3166 | 10 | 18 | 6.3% |
+| 101 | Keeper of the Old Hall | small | draft | 10 | 7 | 9 | 5.1% |
+| 84 | Reeve of Bramley Cross | small | draft | 54 | 9 | 12 | 4.0% |
+| 77 | The Guard's Farm | small | draft | 416 | 10 | 14 | 3.5% |
+| 157 | The Old Tower | small | sketch | 20 | 9 | 13 | 0.5% |
+| 66 | Caught in the Grave Field | trap | draft | 1 | 4 | 4 | 5.1% |
+| 65 | The Bottom of the Hill | trap | draft | 1 | 5 | 5 | 3.4% |
+| 67 | The Miller Finds Out | trap | draft | 1 | 4 | 4 | 3.1% |
+| 150 | The Last Councillor | trap | sketch | 186856 | 13 | 24 | 2.7% |
+| 129 | Teodor's Bargain | trap | sketch | 1465 | 10 | 18 | 2.0% |
+| 139 | The Pouring Accident | trap | sketch | 19514 | 14 | 23 | 1.7% |
+| 94 | The Bow That Broke | trap | sketch | 32 | 8 | 12 | 1.5% |
+| 112 | The Baron's Dungeon | trap | sketch | 5 | 7 | 8 | 0.6% |
+| 99 | The Heart Skips | trap | sketch | 4 | 8 | 11 | 0.3% |
+| 169 | The Wrong Side of the Mist | trap | sketch | 416 | 12 | 16 | 0.1% |
+| 127 | The Crown That Rusted | trap | sketch | 4 | 12 | 14 | 0.0% |
 
 ## Eras (the letters in road codes)
 

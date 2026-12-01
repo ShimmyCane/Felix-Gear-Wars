@@ -47,6 +47,7 @@ DEFAULT_CONFIG = {
         ["safe", 0.5, r"\b(stay|rest|keep|settle|wait|home|quiet|farm|safe|close|plant|stop)\b"],
     ],
     "momentum": 1.0,          # at a knot, a road that goes on (not an ending) scores this much more
+    "start_jitter": 1,        # simulated readers start with each stat moved by up to this much, up or down (never below 1)
 }
 
 
@@ -313,17 +314,33 @@ def walk(book, start=None):
     return roads, lens, prob, states
 
 
-def simulate(book, readers=20000, seed=1):
-    """Send readers through the book, each picking open choices in proportion to the rubric. Returns how many visit each page,
-    take each choice, and finish at each ending (used for the heat map; quick to run when tuning)."""
+def jittered_start(cfg, rnd):
+    """The start sheet, each stat moved by up to config start_jitter (never below 1): readers do not all begin the same."""
+    s = start_state(cfg)
+    j = int(cfg.get('start_jitter', 0) or 0)
+    for k in cfg.get('stats', []):
+        if j:
+            s[k] = max(1, s.get(k, 1) + rnd.randint(-j, j))
+    return s
+
+
+def simulate(book, readers=20000, seed=1, expect=None):
+    """Send readers through the book, each picking open choices in proportion to the rubric (starting stats jittered). Returns how
+    many visit each page, take each choice, and finish at each ending. With expect={} it also fills, per page, a Counter of each sheet
+    value of the readers arriving there (for the expected stats and their range)."""
     cfg, pages = book['config'], book['pages']
     rnd = random.Random(seed)
     first = min(n for n, p in pages.items() if p['kind'] == 'start')
     visits, picks, ends = Counter(), Counter(), Counter()
     for _ in range(readers):
-        n, s, seen = first, start_state(cfg), 0
+        n, s, seen = first, jittered_start(cfg, rnd), 0
         while pages[n]['choices'] and seen < 500:
             visits[n] += 1; seen += 1
+            if expect is not None:
+                e = expect.setdefault(n, {})
+                for k, v in s.items():
+                    if k != 'items':
+                        e.setdefault(k, Counter())[v] += 1
             op = [(i, c) for i, c in enumerate(pages[n]['choices']) if needs_ok(s, c['needs'], cfg)]
             if not op:
                 break
@@ -482,8 +499,14 @@ def analysis(book, a=None, readers=20000):
         return out
     pos = layout(book)
     per = periods(book)
-    visits, picks, ends = simulate(book, readers)
+    exp = {}
+    visits, picks, ends = simulate(book, readers, expect=exp)
     sampled = sample_roads(book, readers)
+
+    def summary(counter):              # mean, 10th and 90th percentile of one sheet value at one page
+        tot = sum(counter.values()); vals = sorted(counter.elements())
+        return [round(sum(vals) / tot, 2), vals[int(0.1 * (tot - 1))], vals[int(0.9 * (tot - 1))]]
+    expected = {n: {k: summary(c) for k, c in e.items() if any(v for v in c)} for n, e in exp.items()}
     lens = {}
     for (e, d), v in a['lens'].items():
         lens.setdefault(str(d), {}); k = pages[e]['kind'][4:]; lens[str(d)][k] = lens[str(d)].get(k, 0) + v
@@ -494,7 +517,7 @@ def analysis(book, a=None, readers=20000):
         roads_total=sum(a['roads'].values()), lengths=lens, states=a['states'],
         periods=[dict(letter=p['letter'], name=p.get('name', '')) for p in book['config'].get('periods', [])] or
                 [dict(letter=L, name='') for L in sorted(set(per.values()))],
-        pages={str(n): dict(pos.get(n, {}), period=per.get(n), visit=visits.get(n, 0) / readers,
+        pages={str(n): dict(pos.get(n, {}), period=per.get(n), visit=visits.get(n, 0) / readers, expect=expected.get(n, {}),
                             shares=[round(v, 3) for v in page_shares(book, n)] if p['choices'] else [],
                             taken=[picks.get((n, i), 0) / max(1, visits.get(n, 0)) for i in range(len(p['choices']))],
                             pulls=[pulls(c['text'], book['config']) for c in p['choices']])

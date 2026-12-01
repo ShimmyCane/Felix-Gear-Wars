@@ -91,3 +91,10 @@ python3 -I cyoa.py flags tree.md   /   done tree.md 3
 ```
 New pages get the next free number; retired numbers are refused. In a repo, wrap these so the page files follow the tree (Felix Gear
 Wars: `tools/lore_cyoa.py edit ...` then `sync`).
+
+## Reading through the map
+`tree.html` has **Read as a reader**: choose your starting stats (or **Randomize slightly**, up or down by the config's `start_jitter`),
+begin at page 1, and read through the map. Each choice applies its effects to your sheet; only the choices your sheet allows are shown
+(a checkbox shows the others, greyed, with what they need). Beside your sheet is what simulated readers have when they reach the same
+page: the average and the usual range (10th to 90th percentile). Simulated readers start with jittered stats too, so the ranges show
+real variety. Your road code builds as you go; **Back one step** and **Start again** do what they say.

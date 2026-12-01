@@ -76,6 +76,10 @@ Gathered while planning book 4 of Felix Gear Wars (50 written pages, then a 160-
     a page left with one choice); the map shows them; a writer marks them done.
 35. **Sync pages from the plan; never let them drift.** Page text is the writer's, titles and choice lines are the plan's. A sync that
     keeps one and rewrites the other made the scratch assemblers unnecessary.
+36. **Let the writer be a reader inside the map.** Reading through with a chosen sheet (only open choices shown) and the expected stats
+    beside it shows at once when a gate is too high for most readers who get there, or a reader is far ahead of the pack.
+37. **Start simulated readers a little differently.** With every reader starting at the same numbers, "the usual range" was a single
+    value; a small random nudge to each starting stat shows the real spread a gate has to allow for.
 
 ## Naming roads
 24. **Name a road by time and choice.** Letters for the eras of a life, two digits for each choice's place on its page: a code is short,
