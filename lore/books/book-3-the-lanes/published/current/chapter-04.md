@@ -1,109 +1,105 @@
-# Chapter 4: The Gatekeeper Dozes
+# Chapter 4: Lanterns on the River
 
-The fog was still there in the morning. It had settled over the left road like porridge in a bowl, thick and white and warm, and the squad walked into it in a line, each holding the coat of the one in front.
+The river was wide and slow and brown, and the fog lay on it like a lid.
 
-"I can't see my own feet," said Osric.
+Across it, from bank to bank, stretched a boom: a long chain of logs bolted together, with iron spikes sticking up along the top like the teeth of a comb. No boat could pass it. No column could cross while it was there. And beyond the boom, moored in a long row along the far bank, waited the Horde's boats, full of soldiers, ready to row out the moment anybody tried.
 
-"Your feet are still there," said Sefa. "I checked."
-
-The left road ran through the marsh here, flat and soft, with reeds on both sides. Somewhere ahead was the place where the road began to climb, up into the high rocks. But first there was the sound.
+In the middle of the boom, lying on a heap of old coats with a woolly hat over their eyes, was somebody fast asleep.
 
 *Zzzzzzzzz-HONK.*
 
-It was so loud that the reeds shook. Brask jumped so high he nearly left the ground.
+"Mott the Gatekeeper," said Pell. "They keep the river crossing. They're always asleep."
 
-*Zzzzzzzzz-HONK.*
+"Can we wake them up?" asked Osric.
 
-They came round a bend, and there was a gate across the road. It was made of iron bars, tall and black, with sharp spikes along the top and spikes along the bottom, and spikes set in rows across the road in front of it, like the teeth of a comb. Nobody could walk through that.
+"Not in living memory," said Pell. "And if we did, they'd just call the boats."
 
-And lying right across the front of the gate, on a heap of old coats, was the Gatekeeper.
+It was night by the time Tobin's squad joined Dunya's column on the bank. Pim had sent Osric's builders through the gate that afternoon, with their hammers and saws and a cart full of spike walls, and they had spent the evening trying to think of a way across. None of them had a good one.
 
 ---
 
-Mott the Gatekeeper was large and round and wrapped in a patched grey cloak, with a big iron key on a chain round their neck and a woolly hat pulled down over their eyes. Their mouth was open. Their hands were folded on their tummy. They were very, very asleep.
+Then, out of the fog, came a voice.
 
-*Zzzzzzzzz-HONK.*
+"Don't shoot! Don't shoot! White flag! I've got a white flag!"
 
-"Excuse me," said Tobin politely.
+A short, square woman came walking along the bank towards them, holding up a stick with a dirty white rag tied to the end of it. She had a red Horde coat, very faded, with the buttons done up wrong, and a long stick with notches cut into it hanging from her belt.
 
-Nothing.
+"Sergeant Pocket," she said, when she reached them. "Golden Farms company. Well, what's left of it. You won't remember me."
 
-"EXCUSE ME!" shouted Osric, so loudly that a heron took off out of the reeds.
+"I know the stories," said Hal slowly. "You were with Corporal Rivet. On the hill. You counted the steps."
 
-Mott turned over, said "Five more minutes," and went on snoring.
+"A hundred and forty-one," said Pocket, and something like a smile went across her face. "Long time ago. I've still got the stick." She patted the notched stick at her belt. Then her face went serious again. "Listen. My company's camped on the far bank, by the boats. Forty of us. We've been in the Horde all our lives, and we're tired. We're tired of being shouted at. We're tired of marching up and down. Most of all, we're tired of being hungry. The captains eat first, and we eat last, and lately there hasn't been a last."
 
-"Right," said Osric, rubbing his hands together. "Leave this to me. I'm the funniest person in the squad. Everybody says so."
+"And Brask the Thin has gone home," Pocket added. "Ran all the way back to his mother's after the first day. Says he's never running for the Horde again."
 
-"You say so," said Ada.
+She looked at the cooking fires along the bank, where Dunya's column was heating soup.
 
-"Everybody who matters says so," said Osric. He cleared his throat and leaned over the sleeping Gatekeeper. "Why did the gate go to bed early? Because it was un-hinged!"
+"We heard you feed people," said Pocket. "Even the ones who aren't yours. Is it true?"
 
-*Zzzzzzzzz-HONK.*
+"It's true," said Dunya.
 
-"What do you call a gatekeeper with no key? Locked out!"
-
-*Zzzzzzzzz-HONK.*
-
-"Knock knock!"
-
-*Zzzzzzzzz-HONK.*
-
-Osric tried for a long time. He told jokes about gates, and jokes about keys, and a very long joke about a goose that went on for so long that even Brask sat down. Nothing worked. Mott slept on, peacefully, like somebody who had not slept properly in a hundred years and was making up for it.
-
-At last Osric stopped. He sat down on a rock beside the road, and he did not tell another joke, which was strange, because Osric always told another joke.
+"Then we'll come over," said Pocket. "All of us. For bread. And we'll help you get across. But we need a way past those boats, or they'll see us leave and come after us."
 
 ---
 
-"Osric?" said Dunya. "What's wrong?"
+So they made a plan, all of them together, round the fire, in the fog. And it was Osric who had the idea.
 
-Osric was looking past the gate, to where the fog was thinning. Beyond it, the left road went up. It went up very steeply, in zigzags, between great grey rocks, higher and higher, until it disappeared into the cloud.
+"Lanterns," said Osric. "The Horde's boats are waiting for something to come down the river. So let's give them something. We make rafts. Little ones, out of the spare logs. Put a lantern on each one, and push them out into the current, upstream of the boom. In the fog, all they'll see is the lights, coming down the river towards them, dozens of them. They'll think it's us."
 
-"That's where the road goes next," said Osric quietly. "Up there. Right up the rocks."
+"And they'll row out to stop them," said Tobin slowly, "into the middle of the river, in the dark, in the fog."
 
-"Yes," said Tobin. "It's the quickest way down the valley."
+"Where there are sandbanks," said Pocket. "I know every one of them. They'll be stuck till morning."
 
-Osric rubbed his hands on his knees. "I don't like high places," he said. "I've never liked them. I tell jokes so nobody notices. I was telling jokes so that I wouldn't have to think about the rocks."
+"And while they're stuck," said Osric, "my builders burn the boom. Just the logs. Not the boats, not anybody. Just the boom."
 
-Nobody laughed. Nobody said "don't be silly." Instead, one by one, the squad came and sat down round him.
+They worked all night. Osric's builders made the rafts, small and flat, out of logs and rope, and Pocket's company crept along the far bank and set a lantern on each one. Pell lit the wicks, one by one, cupping each little flame with their hands. By midnight there were forty little rafts waiting in the shallows, each with a light that flickered in the fog like a star.
 
-Dunya sat on one side. Hal sat on the other, stretching out his sore leg. Sefa put a hand on Osric's shoulder. Ada sat at his feet, and Brask squeezed in next to Ada, and Pell perched on a rock behind, and Tobin stood at the front, very close.
+"Now," whispered Tobin.
 
-"Then we'll climb it together," said Tobin. "And you can hold on to my coat the whole way, the way we did in the fog."
-
-"And if you get scared halfway," said Hal, "you tell us. Out loud. That's allowed."
-
-Osric looked round at all of them, huddled up close on a cold road in the fog, like a hen with her chicks.
-
-"Thank you," he said, in a very small voice.
+They pushed the rafts out into the current, all at once.
 
 ---
 
-Behind them, the snoring stopped.
+The lanterns drifted down the dark river, forty little lights in the fog, bobbing and turning. From the far bank came a shout, and then another, and then a great deal of shouting.
 
-There was a long pause. Then came a laugh. It was a deep, slow, bubbling laugh, like a kettle that has just started to boil, and it went on and on.
+"Boats coming! Hundreds of them! Row out! Row out!"
 
-The squad turned round. Mott the Gatekeeper had pushed their woolly hat up off their eyes, and they were sitting up on their heap of coats, laughing so hard that the iron key bounced on their chest.
+The Horde's boats pushed off from the bank, oars splashing, and rowed hard into the middle of the river towards the lights. They rowed and rowed. And one after another, with a soft crunch, they ran onto the sandbanks that Pocket had known were there, and stuck fast in the mud, while the little lantern-rafts floated gently past them and away downstream.
 
-"Oh," said Mott, wiping their eyes. "Oh, look at you all. All squashed up round him like that. Like a hen with her chicks. That's the funniest thing I've seen in years."
+*Thud.*
 
-"Funnier than the goose joke?" asked Osric, a little hurt.
+On the boom, Osric's builders got to work. They did not burn the boats, and they did not burn the bank. They lit a fire only on the logs of the boom itself, and the old dry wood caught quickly, and the chain sagged, and with a hiss of steam, the spiked boom broke apart and drifted away in pieces.
 
-"I didn't hear the goose joke," said Mott. "I was asleep. I'm always asleep. Nobody tells you that keeping a gate is so tiring." They yawned, enormously. "You know, I'm not cross with anybody. I'm not lonely. I'm just very, very tired. But that woke me up."
+The noise woke Mott up.
 
-Mott stood up, stretched until their back went *crack*, and unlocked the gate with the big iron key. Then they pulled the spikes out of the road, one row at a time, and laid them neatly by the hedge.
+The Gatekeeper sat up on their heap of coats, which was now on the riverbank where Dunya's soldiers had kindly carried it, pushed the woolly hat off their eyes, and looked around. The boom was gone. The boats were stuck on sandbanks, with their crews shouting at each other. Forty little lanterns were floating away down the river.
 
-"Go on," said Mott. "Up you go. Mind the rocks." And they lay back down on their heap of coats, pulled their hat over their eyes, and were snoring again before the squad had even gone through the gate.
+Mott began to laugh. It was a deep, slow, bubbling laugh, like a kettle starting to boil.
+
+"Oh," said Mott, wiping their eyes. "Oh, that's the funniest thing I've seen in years. All those big boats, chasing little lights." They yawned, enormously. "Well. That's my boom gone. I suppose that means I can have a proper sleep."
+
+And they lay back down on their coats, pulled the hat over their eyes, and were snoring again before anybody could say goodbye.
 
 ---
 
-The climb was steep, and the rocks were high, and Osric held on to Tobin's coat the whole way up. Halfway, he said "I'm scared," out loud, and everybody stopped and waited until he was ready, and then they went on. At the top, he looked back down at the marsh, very small and far below.
+By dawn the column was across the river, and Pocket's company with it. Forty hungry Horde soldiers sat round Dunya's cooking fires with bowls of soup, eating as if they had never eaten before. Some of them were crying a little. Pocket ate three bowls, very slowly, and then sat looking at the empty bowl as if it were a treasure.
 
-"I did it," said Osric.
+"Thank you," said Pocket.
 
-"You did," said Tobin.
+Pell sat down beside Tobin, a little apart from the others. Pell had been quiet all night, ever since the boats ran aground.
 
-"I'm still the funniest person in the squad," said Osric.
+"Tobin," said Pell. "Was that fair?"
 
-Ada wrote it down, just to be kind.
+"Was what fair?"
 
-From the top of the rocks, they could see across the valley to where a narrow road branched off the middle road and wound away towards the river. Something on that road was ringing. It was a bell, a big iron one, and with every *clang* the sound rolled across all three roads at once.
+"The lanterns. We tricked them. We made them think we were coming, and we weren't. They rowed out in the dark because of a lie we told them."
+
+Tobin did not answer straight away. He looked at the river, and at the boats still stuck on the sandbanks, with their crews sitting on the sides, bored and wet but perfectly safe.
+
+"Nobody was hurt," he said slowly. "And a trick on an enemy isn't the same as a lie to a friend. I'd never lie to you. Or to Dunya, or to Pocket." He stopped. "But I'm not sure. I think it's a good question, Pell. I think you should keep asking it."
+
+Pell nodded, and pulled their scarf up round their chin, and kept asking it, quietly, to themselves.
+
+Back at the Keep, Pim wrote: *The river: open. The Golden Farms company: with us. Forty, and hungry.* Then Pim looked at the next line in the ledger, where Mara had written something in small, worried letters.
+
+*Convoy of food on the bell road tomorrow. Twelve wagons. Something has been following our wagons in the shadows.*

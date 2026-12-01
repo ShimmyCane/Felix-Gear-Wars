@@ -3,3 +3,4 @@
 Each publish is archived. Older versions are in `archive/`.
 
 - **v001**, 2026-11-30: First publish: ten chapters, planned against the lessons from books 1 and 2 (reviews/plan-review.md), drafted, reviewed (reviews/book-review.md) and finalised. Chapters changed: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10.
+- **v002**, 2026-12-01: The Gate War replaces the captain-a-chapter book (v001): outline draft D approved with changes (old characters updated, comings and goings, four squads a turn growing, up to 2,000 words); plan review, ten chapters drafted, reviewed and finalised. Chapters changed: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10.

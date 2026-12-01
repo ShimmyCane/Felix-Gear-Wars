@@ -141,18 +141,18 @@ def book_3():
     """Book 3 from its arc (acts, the chapter table with each game chapter and boss) and the published chapter titles."""
     arc = read('lore/books/book-3-the-lanes/arc.md')
     echo = {int(m.group(1)): (m.group(2).strip(), m.group(3).strip()) for m in re.finditer(r'^\| (\d+) \| (.+?) \| (.+?) \|$', arc, re.M)}
-    acts = [(m.group(1).capitalize(), int(m.group(2)), int(m.group(3)), m.group(4).strip()) for m in
-            re.finditer(r'^- \*\*(Act \w+, [^(]+?) \(chapters (\d+) to (\d+)\):\*\* (.+)$', arc, re.M)]
+    acts = [(m.group(1).capitalize(), int(m.group(2)), int(m.group(3)), ' '.join(m.group(4).split())) for m in
+            re.finditer(r'^- \*\*(Act \w+, [^(]+?) \(chapters (\d+) to (\d+)\):\*\* (.+?)(?=\n- |\n\n|\Z)', arc, re.M | re.S)]
     titles = {}
     for n in range(1, 11):
         first = read('lore/books/book-3-the-lanes/published/current/chapter-%02d.md' % n).split('\n')[0]
         titles[n] = re.sub(r'^#\s*Chapter \d+:\s*', '', first).strip()
-    c = Canvas(1100, 'Book 3: The Lanes', 'Ten chapters, one for each of the game\'s chapters, each with that chapter\'s boss.')
+    c = Canvas(1100, 'Book 3: The Gate War', 'Ten chapters, one for each Campaign 3 chapter, with its boss and new units. Three roads; four squads a turn at first.')
     aw = 326
     for i, (name, a, b, text) in enumerate(acts):
         text = text[0].upper() + text[1:]
-        sub = 'Chapters %d to %d. ' % (a, b) + (text if len(text) < 150 else text[:147].rsplit(' ', 1)[0] + '...')
-        c.box(30 + i * (aw + 30), 90, aw, 110, name, sub, FILL['gold'] if i == 1 else FILL['open'], title_size=15, sub_size=11)
+        sub = 'Chapters %d to %d. ' % (a, b) + (text if len(text) <= 330 else text[:327].rsplit(' ', 1)[0] + '...')
+        c.box(30 + i * (aw + 30), 90, aw, 140, name, sub, FILL['gold'] if i == 1 else FILL['open'], title_size=15, sub_size=11)
     def act_of(n): return next((i for i, (_, a, b, _) in enumerate(acts) if a <= n <= b), 0)
     def draw(c, i, item, x, y, w, h):
         n = i + 1
@@ -160,10 +160,11 @@ def book_3():
         part, boss = (game.rsplit(';', 1) + [''])[:2] if ';' in game else (game, '')
         m = re.match(r'(.+?) \((.+)\)$', boss.strip())
         boss = '%s, %s' % (m.group(2), m.group(1)) if m else boss.strip()
-        c.box(x, y, w, h, 'Chapter %d: %s' % (n, titles[n]), 'Game: ' + part.strip(), FILL['home'] if act_of(n) != 1 else FILL['open'], title_size=13, sub_size=11,
+        units = part.split(':', 1)[1].strip() if ':' in part else ''
+        c.box(x, y, w, h, 'Chapter %d: %s' % (n, titles[n]), story + ('. New: ' + units if units else ''), FILL['home'] if act_of(n) != 1 else FILL['open'], title_size=13, sub_size=11,
               extra=['Boss: ' + boss] if boss else None)
-    grid(c, list(range(10)), 30, 240, 5, 188, 160, drawer=draw)
-    c.h = 680
+    grid(c, list(range(10)), 30, 260, 5, 188, 160, drawer=draw)
+    c.h = 700
     return c.svg(FOOT % (TODAY, 'lore/books/book-3-the-lanes/arc.md, published chapters'))
 
 

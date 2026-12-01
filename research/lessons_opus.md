@@ -74,6 +74,20 @@ narration setup (a voice per character, sound cues, music on the Lore page). Sho
 26. **A fix can bring its own slip.** The fix for Hal's line said the Iron Captain passed "this afternoon"; she had left the day before.
     Re-read each fix against the time of day.
 
+## Book 3, second time: The Gate War
+
+27. **Find the newest plan before writing.** The first book 3 was written from the oldest plan in the folder (`arc.md` and `beats.md`).
+    Three outline drafts, the tactics research and a world bible came after it. Read `git log` on the plan files, and check
+    `outline-drafts/`, `research/` and `planning/` before calling a plan the plan.
+28. **Each book should do something different.** Book 3 at first had the same shape as books 1 and 2: a grumpy captain each chapter, won
+    by kindness. The plan review now asks how a book differs from the others (shape, lead, problem, how it is solved, captains, feeling).
+29. **Show the outline before writing the book.** An outline is cheap to change. The author added people coming and going, and
+    trainees, to the outline; that would have meant rewriting ten chapters after the fact.
+30. **The checker guards its own rules.** `lore.py publish` refused to publish because the bible named the retired names while
+    explaining the rule. Reword; don't add an exception.
+31. **When you touch a world, follow every file that draws it.** The world bible and the animated map still said six squads a turn,
+    an angry Battlemage King and 21 months of war; the book says four, a friend, and two weeks.
+
 ## Tools made from these lessons
 
 - `tools/lore_check.py`: pronouns on cards and plan lines, retired names, unpublished drafts, stale speaker fixes; warnings for

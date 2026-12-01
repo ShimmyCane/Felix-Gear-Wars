@@ -1,94 +1,108 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" width="1100" height="680">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" width="1100" height="700">
 <defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b1a12"/></marker></defs>
-<rect width="1100" height="680" fill="#f4e7c4"/>
-<text x="30" y="42" font-size="22" font-weight="700" fill="#2b1a12">Book 3: The Lanes</text>
-<text x="30" y="66" font-size="14" fill="#2b1a12" font-style="italic">Ten chapters, one for each of the game's chapters, each with that chapter's boss.</text>
-<rect x="30" y="90" width="326" height="110" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="193" y="114" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Act one, the roads split</text>
-<text x="193" y="137" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Chapters 1 to 3. The squad leaves the Keep with the</text>
-<text x="193" y="151" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">lane whistle. Brask runs off alone and is waited</text>
-<text x="193" y="165" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">for, the frost on the middle road shows Tobin he is</text>
-<text x="193" y="179" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">not...</text>
-<rect x="386" y="90" width="326" height="110" rx="12" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
-<text x="549" y="114" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Act two, the lanes fight</text>
-<text x="549" y="137" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Chapters 4 to 8. Mott sleeps at the gate, Captain</text>
-<text x="549" y="151" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Ring rings the bell road and Hal stays behind, Lisk</text>
-<text x="549" y="165" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">slips through the gap Hal left, the Iron Captain</text>
-<text x="549" y="179" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">repeats...</text>
-<rect x="742" y="90" width="326" height="110" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="905" y="114" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Act three, the last crossing</text>
-<text x="905" y="137" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Chapters 9 to 10. The Three-Lane Captain attacks</text>
-<text x="905" y="151" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">every road at once. The squad splits, and Tobin</text>
-<text x="905" y="165" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">trusts them. At the Rust Throne, old Captain Rivet</text>
-<text x="905" y="179" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">guards the...</text>
-<rect x="30" y="240" width="188" height="160" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
-<text x="124" y="264" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 1: Three Roads</text>
-<text x="124" y="285" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Game: Three Roads: the</text>
-<text x="124" y="299" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">lanes, the first flank</text>
-<text x="124" y="388" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Boss: Brask the Thin</text>
-<line x1="221" y1="320" x2="239" y2="320" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="242" y="240" width="188" height="160" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
-<text x="336" y="264" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 2: Frost on the</text>
-<text x="336" y="281" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Middle Road</text>
-<text x="336" y="302" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Game: Mages on the Middle</text>
-<text x="336" y="316" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Road: freezers and frost</text>
-<text x="336" y="388" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Boss: Frostmane Vell</text>
-<line x1="433" y1="320" x2="451" y2="320" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="454" y="240" width="188" height="160" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
-<text x="548" y="264" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 3: Sir Hobb's</text>
-<text x="548" y="281" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Very Polite Insult</text>
-<text x="548" y="302" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Game: The Flank: the high</text>
-<text x="548" y="316" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">ground</text>
-<text x="548" y="388" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Boss: Sir Hobb Greywater</text>
-<line x1="645" y1="320" x2="663" y2="320" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="666" y="240" width="188" height="160" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="760" y="264" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 4: The</text>
-<text x="760" y="281" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Gatekeeper Dozes</text>
-<text x="760" y="302" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Game: Fog on the Lanes:</text>
-<text x="760" y="316" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">spike walls in the fog</text>
-<text x="760" y="388" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Boss: Mott the Gatekeeper</text>
-<line x1="857" y1="320" x2="875" y2="320" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="878" y="240" width="188" height="160" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="972" y="264" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 5: Captain Ring</text>
-<text x="972" y="281" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Sings</text>
-<text x="972" y="302" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Game: The Bell Road: monks</text>
-<text x="972" y="316" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">and the church</text>
-<text x="972" y="388" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Boss: Captain Ring</text>
-<rect x="30" y="434" width="188" height="160" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="124" y="458" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 6: Shadow Lisk</text>
-<text x="124" y="475" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Giggles</text>
-<text x="124" y="496" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Game: Shadows and Shields:</text>
-<text x="124" y="510" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">an assassin through a shield</text>
-<text x="124" y="524" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">line</text>
-<text x="124" y="582" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Boss: Shadow Lisk</text>
-<line x1="221" y1="514" x2="239" y2="514" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="242" y="434" width="188" height="160" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="336" y="458" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 7: The Iron</text>
-<text x="336" y="475" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Captain Repeats Herself</text>
-<text x="336" y="496" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Game: Crossbows in Three</text>
-<text x="336" y="510" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Lanes: a tank across a lane</text>
-<text x="336" y="582" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Boss: the Iron Captain</text>
-<line x1="433" y1="514" x2="451" y2="514" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="454" y="434" width="188" height="160" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="548" y="458" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 8: The Rust Gate</text>
-<text x="548" y="479" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Game: The Rust Gate: shield</text>
-<text x="548" y="493" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">casters at the gate</text>
-<text x="548" y="582" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Boss: Gate Captain Teodor</text>
-<line x1="645" y1="514" x2="663" y2="514" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="666" y="434" width="188" height="160" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
-<text x="760" y="458" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 9: Every Road at</text>
-<text x="760" y="475" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Once</text>
-<text x="760" y="496" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Game: Every Road at Once:</text>
-<text x="760" y="510" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the queue on three buildings</text>
-<text x="760" y="582" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Boss: the Three-Lane Captain</text>
-<line x1="857" y1="514" x2="875" y2="514" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="878" y="434" width="188" height="160" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
-<text x="972" y="458" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 10: The Last</text>
-<text x="972" y="475" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Crossing</text>
-<text x="972" y="496" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Game: The Last Crossing: the</text>
-<text x="972" y="510" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">battlemage and the</text>
-<text x="972" y="524" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">three-lane signal</text>
-<text x="972" y="582" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Boss: Rivet, the last Lane Captain</text>
-<path d="M 972 400 L 972 417 L 124 417 L 124 434" fill="none" stroke="#2b1a12" stroke-width="3" marker-end="url(#ah)"/>
-<text x="30" y="664" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-11-30. Source: lore/books/book-3-the-lanes/arc.md, published chapters</text>
+<rect width="1100" height="700" fill="#f4e7c4"/>
+<text x="30" y="42" font-size="22" font-weight="700" fill="#2b1a12">Book 3: The Gate War</text>
+<text x="30" y="66" font-size="14" fill="#2b1a12" font-style="italic">Ten chapters, one for each Campaign 3 chapter, with its boss and new units. Three roads; four squads a turn at first.</text>
+<rect x="30" y="90" width="326" height="140" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="193" y="114" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Act one, through the gate</text>
+<text x="193" y="137" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Chapters 1 to 3. Four squads a turn. The Ash Road</text>
+<text x="193" y="151" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">chooses its ground; the Reed Road crosses the Reed</text>
+<text x="193" y="165" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Sea on a hidden causeway; the Hill Road comes</text>
+<text x="193" y="179" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">early, and a pretend retreat leads the Horde's</text>
+<text x="193" y="193" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">riders into the fog.</text>
+<rect x="386" y="90" width="326" height="140" rx="12" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text x="549" y="114" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Act two, the army changes</text>
+<text x="549" y="137" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Chapters 4 to 8. A Horde company changes sides; a</text>
+<text x="549" y="151" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">rearguard holds the bell road and Hal goes home;</text>
+<text x="549" y="165" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">green trainees arrive; the farms are restored and</text>
+<text x="549" y="179" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">mercenaries hired; the courier is lost and the</text>
+<text x="549" y="193" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">mercenaries leave; a night crossing with one shared</text>
+<text x="549" y="207" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">lantern takes the hill before the Rust Gate.</text>
+<rect x="742" y="90" width="326" height="140" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="905" y="114" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Act three, every road at once</text>
+<text x="905" y="137" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Chapters 9 to 10. All three roads strike together;</text>
+<text x="905" y="151" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the green trainees hold a road; at the Stone Gate,</text>
+<text x="905" y="165" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the shield column holds, the King asks for a truce,</text>
+<text x="905" y="179" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">and almost everyone goes somewhere new.</text>
+<rect x="30" y="260" width="188" height="160" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
+<text x="124" y="284" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 1: The Gate</text>
+<text x="124" y="301" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Opens</text>
+<text x="124" y="322" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">The gate opens; the Ash Road</text>
+<text x="124" y="336" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">chooses its ground. New:</text>
+<text x="124" y="350" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">spearmen and archers</text>
+<text x="124" y="408" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Boss: Brask the Thin</text>
+<line x1="221" y1="340" x2="239" y2="340" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="242" y="260" width="188" height="160" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
+<text x="336" y="284" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 2: Through the</text>
+<text x="336" y="301" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Reed Sea</text>
+<text x="336" y="322" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">The causeway through the</text>
+<text x="336" y="336" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">frozen Reed Sea. New: mages</text>
+<text x="336" y="350" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">and freezers</text>
+<text x="336" y="408" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Boss: Frostmane Vell</text>
+<line x1="433" y1="340" x2="451" y2="340" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="454" y="260" width="188" height="160" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
+<text x="548" y="284" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 3: The Road That</text>
+<text x="548" y="301" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Ran Away</text>
+<text x="548" y="322" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">The pretend retreat into the</text>
+<text x="548" y="336" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">fog. New: knights and</text>
+<text x="548" y="350" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">summoners</text>
+<text x="548" y="408" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Boss: Sir Hobb Greywater</text>
+<line x1="645" y1="340" x2="663" y2="340" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="666" y="260" width="188" height="160" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="760" y="284" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 4: Lanterns on</text>
+<text x="760" y="301" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">the River</text>
+<text x="760" y="322" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Lantern rafts on the river;</text>
+<text x="760" y="336" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Pocket's company changes</text>
+<text x="760" y="350" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">sides. New: builders and</text>
+<text x="760" y="364" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">fighters</text>
+<text x="760" y="408" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Boss: Mott the Gatekeeper</text>
+<line x1="857" y1="340" x2="875" y2="340" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="878" y="260" width="188" height="160" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="972" y="284" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 5: The Bell Road</text>
+<text x="972" y="305" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">The rearguard on the bell</text>
+<text x="972" y="319" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">road; Hal goes home; the</text>
+<text x="972" y="333" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">first trainees. New:</text>
+<text x="972" y="347" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">flankers and catapults</text>
+<text x="972" y="408" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Boss: Captain Ring</text>
+<rect x="30" y="454" width="188" height="160" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="124" y="478" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 6: Shadows and</text>
+<text x="124" y="495" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Shields</text>
+<text x="124" y="516" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">The supply road; the farms</text>
+<text x="124" y="530" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">restored; mercenaries hired.</text>
+<text x="124" y="544" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">New: apprentices and riders</text>
+<text x="124" y="602" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Boss: Shadow Lisk</text>
+<line x1="221" y1="534" x2="239" y2="534" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="242" y="454" width="188" height="160" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="336" y="478" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 7: The Iron Wall</text>
+<text x="336" y="499" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">The Iron Wall; the courier</text>
+<text x="336" y="513" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">lost; the mercenaries leave.</text>
+<text x="336" y="527" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">New: monks and tanks</text>
+<text x="336" y="602" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Boss: the Iron Captain</text>
+<line x1="433" y1="534" x2="451" y2="534" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="454" y="454" width="188" height="160" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="548" y="478" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 8: Night on the</text>
+<text x="548" y="495" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Hill</text>
+<text x="548" y="516" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">The night crossing with one</text>
+<text x="548" y="530" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">lantern; the reserve. New:</text>
+<text x="548" y="544" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">assassins and shield casters</text>
+<text x="548" y="602" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Boss: Gate Captain Teodor</text>
+<line x1="645" y1="534" x2="663" y2="534" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="666" y="454" width="188" height="160" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
+<text x="760" y="478" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 9: Every Road at</text>
+<text x="760" y="495" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Once</text>
+<text x="760" y="516" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">All three roads strike one</text>
+<text x="760" y="530" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">point together. New:</text>
+<text x="760" y="544" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">crossbowmen and healers</text>
+<text x="760" y="602" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Boss: the Three-Lane Captain</text>
+<line x1="857" y1="534" x2="875" y2="534" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="878" y="454" width="188" height="160" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
+<text x="972" y="478" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 10: The Stone</text>
+<text x="972" y="495" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Gate</text>
+<text x="972" y="516" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">The Stone Gate; the truce;</text>
+<text x="972" y="530" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">everyone goes home (or</text>
+<text x="972" y="544" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">doesn't). New: the</text>
+<text x="972" y="558" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">battlemage</text>
+<text x="972" y="602" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Boss: Captain Rivet</text>
+<path d="M 972 420 L 972 437 L 124 437 L 124 454" fill="none" stroke="#2b1a12" stroke-width="3" marker-end="url(#ah)"/>
+<text x="30" y="684" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-12-01. Source: lore/books/book-3-the-lanes/arc.md, published chapters</text>
 </svg>

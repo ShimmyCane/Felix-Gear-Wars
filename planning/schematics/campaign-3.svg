@@ -4,27 +4,29 @@
 <text x="30" y="42" font-size="22" font-weight="700" fill="#2b1a12">Campaign 3: The Lanes</text>
 <text x="30" y="66" font-size="14" fill="#2b1a12" font-style="italic">10 chapters, 5 levels each. Three lanes, and buildings that are placed for you.</text>
 <rect x="30" y="100" width="188" height="150" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
-<text x="124" y="124" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 1: Three Roads</text>
-<text x="124" y="146" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Three lanes. Prebuilt</text>
-<text x="124" y="161" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">buildings you can upgrade.</text>
+<text x="124" y="124" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 1: The Gate</text>
+<text x="124" y="142" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Opens</text>
+<text x="124" y="164" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Three lanes. Prebuilt</text>
+<text x="124" y="179" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">buildings you can upgrade.</text>
 <text x="124" y="238" font-size="11" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">5 levels</text>
 <line x1="221" y1="175" x2="239" y2="175" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
 <rect x="242" y="100" width="188" height="150" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
-<text x="336" y="124" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 2: Mages on</text>
-<text x="336" y="142" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">the Middle Road</text>
+<text x="336" y="124" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 2: Through the</text>
+<text x="336" y="142" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Reed Sea</text>
 <text x="336" y="164" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Three lanes. Prebuilt</text>
 <text x="336" y="179" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">buildings you can upgrade.</text>
 <text x="336" y="238" font-size="11" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">5 levels</text>
 <line x1="433" y1="175" x2="451" y2="175" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
 <rect x="454" y="100" width="188" height="150" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
-<text x="548" y="124" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 3: The Flank</text>
-<text x="548" y="146" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Three lanes. Prebuilt</text>
-<text x="548" y="161" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">buildings you can upgrade.</text>
+<text x="548" y="124" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 3: The Road</text>
+<text x="548" y="142" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">That Ran Away</text>
+<text x="548" y="164" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Three lanes. Prebuilt</text>
+<text x="548" y="179" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">buildings you can upgrade.</text>
 <text x="548" y="238" font-size="11" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">5 levels</text>
 <line x1="645" y1="175" x2="663" y2="175" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
 <rect x="666" y="100" width="188" height="150" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
-<text x="760" y="124" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 4: Fog on the</text>
-<text x="760" y="142" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Lanes</text>
+<text x="760" y="124" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 4: Lanterns on</text>
+<text x="760" y="142" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">the River</text>
 <text x="760" y="164" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Three lanes. Prebuilt</text>
 <text x="760" y="179" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">buildings you can upgrade.</text>
 <text x="760" y="238" font-size="11" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">5 levels</text>
@@ -43,15 +45,15 @@
 <text x="124" y="422" font-size="11" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">5 levels</text>
 <line x1="221" y1="359" x2="239" y2="359" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
 <rect x="242" y="284" width="188" height="150" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="336" y="308" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 7: Crossbows</text>
-<text x="336" y="326" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">in Three Lanes</text>
+<text x="336" y="308" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 7: The Iron</text>
+<text x="336" y="326" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Wall</text>
 <text x="336" y="348" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Three lanes. Prebuilt</text>
 <text x="336" y="363" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">buildings you can upgrade.</text>
 <text x="336" y="422" font-size="11" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">5 levels</text>
 <line x1="433" y1="359" x2="451" y2="359" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
 <rect x="454" y="284" width="188" height="150" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="548" y="308" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 8: The Rust</text>
-<text x="548" y="326" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Gate</text>
+<text x="548" y="308" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 8: Night on</text>
+<text x="548" y="326" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">the Hill</text>
 <text x="548" y="348" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Three lanes. Prebuilt</text>
 <text x="548" y="363" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">buildings you can upgrade.</text>
 <text x="548" y="422" font-size="11" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">5 levels</text>
@@ -64,8 +66,8 @@
 <text x="760" y="422" font-size="11" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">5 levels</text>
 <line x1="857" y1="359" x2="875" y2="359" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
 <rect x="878" y="284" width="188" height="150" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
-<text x="972" y="308" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 10: The Last</text>
-<text x="972" y="326" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Crossing</text>
+<text x="972" y="308" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 10: The Stone</text>
+<text x="972" y="326" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Gate</text>
 <text x="972" y="348" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Three lanes. Prebuilt</text>
 <text x="972" y="363" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">buildings you can upgrade.</text>
 <text x="972" y="422" font-size="11" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">5 levels</text>
@@ -74,5 +76,5 @@
 <text x="46" y="492" font-size="14" font-weight="700" text-anchor="start" fill="#2b1a12" opacity="1">Unlocks</text>
 <text x="46" y="511" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">Campaign 3 opens after campaign 2, chapter 15, level 5.</text>
 <text x="46" y="530" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">Chapter 10 is the last chapter in the build.</text>
-<text x="30" y="564" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-11-30. Source: js/data.js (F.B3_CHAPTERS, F.B3_LV)</text>
+<text x="30" y="564" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-12-01. Source: js/data.js (F.B3_CHAPTERS, F.B3_LV)</text>
 </svg>

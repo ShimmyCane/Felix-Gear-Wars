@@ -1,99 +1,117 @@
-# Chapter 1: Three Roads
+# Chapter 1: The Gate Opens
 
-Pim had the ledger open on the wall of the Keep when Tobin came up the steps, and Pim did not look up, which meant the news was bad.
+Under the Battlemage Keep, below the kitchens and the wine racks and the room where the old brooms lived, there was a cellar that nobody had used for a hundred years. That morning, before the sun was up, it was full of people.
 
-"The Horde has taken the old King," said Pim.
+In the middle of the floor stood a ring of old gears, taller than a door, set on its edge like a great brass wheel. Mara Quill held a lamp up to it. Her hair was grey now, and she wore her spectacles on a string. Beside her, Pim had the ledger open on a barrel.
 
-Tobin stopped. "Taken him where?"
+"Turn it," said Mara.
 
-"From his nap at the Keeping Wheel, in Cogsworth Meadow. They carried him off, chair and blanket and all, down to the Rust Throne at the bottom of the Lanes." Pim turned the ledger round. On the page, in Pim's careful hand, it said: *King: gone. Horde: coming.* "Now they are marching up the Lanes behind him, as if he were their flag. Bring him home, Tobin. And hold the Lanes, so they do not reach the Heart."
+Pim put both hands on the biggest gear and pushed. It did not want to move. Then, with a sound like a very old door, it did.
 
-Tobin was twenty-three, with a brown coat that had been patched at both elbows and a way of looking at the ground as if it were a book. He had led a squad before. He had never led one this far.
+*Click.*
 
-"We go this morning," he said.
+The gears began to turn, one after another, faster and faster, until the space inside the ring went silver, like the top of a pond on a still day. And through it, as if through a window, they could see a wet green plain under a grey sky, and a long way off, a line of red coats.
 
----
+"The Horde's land," said Pim quietly.
 
-The squad was waiting at the gate. There were six of them, and Tobin knew each one the way you know your own boots.
+Tobin Ashgrove stepped closer. He was twenty-three, with a brown coat patched at both elbows, and he looked at the plain through the gate the way he looked at all ground: carefully, as if it might tell him something.
 
-Hal Brennick, the flanker, leaned on the gatepost with his arms folded. Ada Odell, the archer, sat on a barrel with a bent notebook on her knee, writing something she did not show anyone. Dunya Sable, the shieldbearer, stood very still with her big round shield on her back. Osric Fenn, the builder, was telling a joke to a goat. Sefa Marrow, the healer, said nothing at all, which was normal for Sefa.
+"How many can go through?" he asked.
 
-The sixth was new. Pell was nineteen, with ink on their fingers and a wizard's grey scarf wound twice round their neck. In their hands was a small silver whistle on a cord.
+Pim watched the silver ring for a long time, and counted on their fingers, and wrote it down.
 
-"From the wizards' school," said Pell. "It is the old lane whistle. When it is blown, every road hears it at once, as if it were right beside you."
+"Four squads," said Pim. "Four a turn. Then the gears need to rest before they can turn again."
 
-"Then I'll keep it," said Tobin, and he held out his hand. "Only I decide when it is blown."
+"Four," said Dunya Sable, from the back. She was big and quiet, with her grandmother's round shield on her back. "Against the whole Horde."
 
-Pell hesitated. Then they put the whistle in his hand, and the cord slid through their fingers, and they looked at their boots.
+"Against the whole Horde," said Pim. "And you know why." Pim turned the ledger round so that everyone could see the page. It said: *The old King: taken.* "They carried him off from his nap at the Keeping Wheel, chair and blanket and all, down to the Rust Throne. Now they march behind him as if he were their flag. Every Horde company in the land is gathering under him. If we wait, they will come here."
 
-Tam Greer came hurrying down from the stables with a rolled-up map. Tam was older now, and less nervous of roads, but he still held his hat on with one hand when he was excited. "Every road in the Lanes," he said. "I drew it myself. I drove the old wagon up half of them."
+Mara looked at the faces round the gate, one by one.
 
-Behind him, an old friend of the Keep waved from the wall. It was Ivo, grey at the temples now, with a tiny spearman in a tin helmet riding on one shoulder. The spearman saluted the whole squad, one at a time.
+"Who goes first?" she asked.
 
-"Good luck," called Ivo. "Bring him home. He likes his blanket tucked in at the corners."
-
----
-
-The Lanes began where the hill ended. Tobin unrolled Tam's map on a flat stone, and the squad crowded round.
-
-It was a long green valley, and three roads ran down it side by side, a field apart. Between the roads were hedges and low stone walls, and every so often there was a gap, just wide enough for a person to slip through.
-
-"The middle road is straight and paved," said Tobin, tracing it with his finger. "The left road dips through the marsh, then climbs the high rocks. The right road wanders over the hills and along the edge of the Whistling Wood. All three meet again at the Rust Gate, at the bottom."
-
-"Which one do we take?" asked Osric.
-
-"All of them," said Tobin.
-
-Osric blinked. "We're seven people, Tobin. That's two and a third people a road."
-
-"We walk the middle road together," said Tobin, "and when the Horde comes down another road, we slip through a gap and meet it there. That's a flank."
-
-They had not gone a mile when the first Horde scouts came marching down the left road, in red coats and silly hats. Tobin pointed. Hal and Dunya slipped through the nearest gap in the hedge, quick as foxes, and met the scouts head on. The scouts took one look at Dunya's shield and ran back the way they had come.
-
-Hal and Dunya came back through the gap. Hal was limping, just a little.
-
-"Your knee," said Sefa. It was the first thing she had said all day.
-
-"It's nothing," said Hal.
-
-Tobin did not look at the knee. He was thinking about the middle road, which had been empty while Hal and Dunya were gone. Anything could have walked up it.
-
-"Here is the rule," said Tobin. "Every flank is a promise. When you leave your road to help another one, you promise to come back to the road you left."
+"I will," said Tobin.
 
 ---
 
-Just then, something came pelting up the middle road.
+There was not much time to say goodbye. Tam Greer, who drove the Keep's wagons, pressed a rolled-up map into Tobin's hands. "Three roads," said Tam. "Ash on the left, Reed in the middle, Hill on the right. They all meet at the Stone Gate, in front of the throne. I drew it from the old stories. Don't trust the middle. It's all mud."
 
-It was a Horde soldier, the thinnest one any of them had ever seen, all knees and elbows, running as fast as his legs would go. He ran straight past the squad without even looking at them.
+And at the top of the cellar steps, an old friend waved. It was Ivo, grey at the temples now, with a tiny spearman in a tin helmet standing very straight on one shoulder. The spearman saluted every squad as it passed.
 
-"Brask the Thin," said Ada, reading from her notebook. "Fastest runner in the Horde. Always at the back."
+"Bring him home," called Ivo. "He likes his blanket tucked in at the corners."
 
-"He's running towards the Keep!" said Osric. "Alone!"
+Then the first four squads went through the gate.
 
-Tobin took three steps after him, and stopped. If he chased Brask, the middle road would be empty again. He had just made a promise about that.
+Tobin's squad went first: Tobin, and Hal Brennick, the flanker, who walked with a small limp he said was nothing; Osric Fenn, the builder, who was telling a joke about a wheel; Sefa Marrow, the healer, who said nothing at all; and Pell, nineteen, from the wizards' school, with a grey scarf wound twice round their neck. Behind them came three squads of Dunya's shield column, with Dunya in front.
 
-"He's not attacking," said Hal quietly. "Look at him. He's trying to be first. Just once. I know that run. It's the run of somebody who is always last."
+The fourth turn of the gears finished. The silver flickered. Behind them, in the cellar, Wend Tarrow and her archers would have to wait.
 
-Tobin looked at the road, and at his squad, and at the thin figure getting smaller and smaller.
+---
 
-"Then we wait," he said.
+The plain on the other side was wet and cold, and it smelled of reeds. Tobin's boots sank into the ground at once.
 
-So they waited. It was the hardest thing Tobin had done all day. A bird sang. Osric whistled. Ada wrote something down.
+He did not move. He stood still and looked.
 
-Far up the road, Brask slowed. He turned round. He saw seven people standing in the middle of the road, not chasing him, not shouting, just waiting.
+To the left, the ground rose into a long, low bank of firm grass, with the start of a road along the top of it, grey with old ash. In front of them, the plain sank into a great sea of reeds, taller than a person, where the middle road disappeared into mud. And down at the bottom of the slope, not far at all, the Horde was waiting: a long line of red coats and silly hats, with spears, shouting rude things about the weather.
 
-He walked back, very slowly, with his hands in his pockets.
+"There are a lot of them," said Osric. "Shall I tell them a joke? Distract them?"
 
-"Nobody waits for me," said Brask. "They always go on without me."
+"Up," said Tobin. "Everyone up onto the rise. Now."
 
-"We waited," said Tobin.
+They climbed. It was harder than it looked, with the wet grass slipping under their boots, but in a few minutes Tobin's squad stood on top of the bank, on firm ground, with the whole slope below them.
 
-Brask looked at his feet. "I'm very fast," he said. "Could I run messages for you? Between the roads?"
+Dunya's column had not been so lucky. They had come through the gate lower down, at the edge of the reeds, and their boots were already sinking. Dunya shouted something, and her shields came together in a wall, but they could not climb out of the mud quickly. They were stuck where they were.
 
-"Yes," said Tobin, and Brask grinned so wide that his ears moved.
+"Dunya can't move," said Hal.
 
-That evening, as the sun went down behind the hills, Pell sat beside Tobin and looked at the silver whistle hanging round his neck.
+"Then we make sure nobody reaches her," said Tobin.
 
-"When will you blow it?" asked Pell.
+---
 
-Tobin did not have an answer.
+Down below, one of the Horde soldiers broke out of the line and ran. He was the thinnest person any of them had ever seen, all knees and elbows, and he ran faster than anybody had a right to run.
+
+"Brask the Thin," said Pell, who had read every report the wizards' school had on the Horde. "Their fastest scout. He's seen how few we are. He's gone to fetch the rest."
+
+Tobin watched Brask go, a little thin shape getting smaller across the plain.
+
+"Then we have until he comes back," said Tobin.
+
+He did not waste the time. He put his archers in a line along the top of the bank, where they could see the whole slope. He put Hal and the spearmen in front of them. He told everybody to wait, and not to shoot until he said, and to shoot all together when he did.
+
+"All together?" said Osric. "Not one at a time? It's very hard to wait when someone's shouting about your hat."
+
+"All together," said Tobin. "One arrow is a nuisance. Forty arrows at once is a wall."
+
+The Horde came up the slope.
+
+They came up slowly, because the grass was wet and the bank was steep, and by the time they were halfway up they were puffing and slipping and grabbing at each other's coats. Tobin waited. Osric bit his lip. Pell held their breath.
+
+"Now," said Tobin.
+
+Forty arrows went up at once, and came down at once, in a hiss like rain on a roof. They did not have to hit anybody. The Horde saw them coming, all together, and the whole front line sat down on the wet grass at the same moment and slid, very fast and not at all on purpose, all the way back to the bottom.
+
+"Again," said Tobin.
+
+The second time, the Horde did not even get halfway.
+
+---
+
+It was nearly midday when Brask came back. He came running across the plain with a crowd of Horde soldiers puffing along behind him, but not as many as he had hoped, and they arrived just in time to see their friends sitting in the mud at the bottom of the slope, rubbing their bruises and looking very cross.
+
+Brask looked up at the line of archers on the rise. He looked at the soldiers he had fetched. He looked at the steep, wet bank.
+
+Then he turned round and ran again, the other way, and most of the Horde ran with him.
+
+On the bank, Tobin let out a breath he felt he had been holding all morning.
+
+"You chose the hill," said Hal.
+
+"I chose the ground," said Tobin. "The hill just happened to be there."
+
+Down at the edge of the reeds, Dunya's column was still stuck, but safe. Dunya looked up at the rise and lifted one hand, very slightly, which for Dunya was like shouting thank you.
+
+Back in the cellar, Pim watched the silver ring flicker and dim as the gears slowed for their rest. Pim dipped the pen and wrote a new line in the ledger.
+
+*Ash Road: through, and holding. Reed Road: one turn behind.*
+
+Then, far off across the Horde's land, a bell began to ring. It was not the clang of a Horde bell. It was softer and older, the bell of a village, and it rang and rang, as if it were asking somebody, anybody, for help.

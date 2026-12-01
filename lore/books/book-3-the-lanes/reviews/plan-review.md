@@ -1,76 +1,52 @@
-# Book 3 plan review (before drafting)
+# Book 3 plan review: The Gate War (before drafting)
 
-The lessons from the books 1 and 2 review (`research/lessons_opus.md`) applied to the book 3 plan, before a word of the
-chapters is written. Each finding has the fix that went into `bible.md`, `arc.md` and `beats.md`.
+Reviewed: `bible.md`, `arc.md`, `beats.md`, made from `outline-drafts/outline-draft-d.md` (approved with changes: mostly old characters,
+updated; up to about 2,000 words a chapter; Campaign 3 cards rewritten). Checked against `research/lessons_opus.md`, books 1 and 2, the
+tactics research (`research/tactics/`), the world bible (`planning/world/`) and the game (`js/data.js`).
 
-## 1. Names that sound alike (lesson 5)
-| Problem | Fix |
-|---|---|
-| **Hal** (the flanker) and **Harl** (Shadow Harl) are one letter apart, and both are in the shield-line chapter. | Shadow Harl is now **Shadow Lisk**. |
-| **Osk** (the Gatekeeper) and **Osric** (the builder) start the same way, and both are the heart of chapter 4 (the gate, Osric's fear). | Osk the Gatekeeper is now **Mott the Gatekeeper** (they/them). |
-| Pell and Pim are both they/them and start with P. | Kept: Pim is only in chapter 1, and says one line. |
+The previous book 3 (published v001, a captain-a-chapter plan) is replaced; its review is in git history.
 
-## 2. The game link (checklist item 6)
-The plan had the captains in a different order from the game, and chapter 1 had no captain while the game's chapter 1 boss
-is Brask. The game's order is set by which fighters unlock when, so the book follows the game:
-
-| Ch | Game chapter | Boss | Book chapter |
+## Against the earlier books (lesson 3: returning characters remember)
+| Character | Last seen | Update in book 3 | OK? |
 |---|---|---|---|
-| 1 | Three Roads | Brask the Thin | Three roads, the whistle, the first flank, and Brask runs alone |
-| 2 | Mages on the Middle Road | Frostmane Vell | Frost on the middle road (Pell sees it first) |
-| 3 | The Flank | Sir Hobb Greywater | Sir Hobb's very polite insult (Dunya) |
-| 4 | Fog on the Lanes | Mott the Gatekeeper | The gatekeeper dozes in the fog (Osric's fear) |
-| 5 | The Bell Road | Captain Ring | Captain Ring sings; Hal stays behind |
-| 6 | Shadows and Shields | Shadow Lisk | Shadow Lisk giggles (Ada's tally) |
-| 7 | Crossbows in Three Lanes | The Iron Captain | The Iron Captain repeats herself (Sefa) |
-| 8 | The Rust Gate | Gate Captain Teodor | The Rust Gate (Pell asks a real question) |
-| 9 | Every Road at Once | The Three-Lane Captain | Every road at once (Tobin trusts the squad) |
-| 10 | The Last Crossing | the last Lane Captain | The last crossing: Captain Rivet and the Rust King |
+| Corporal Rivet | book 1, a grumpy scout who loved biscuits | old Captain Rivet, the last Lane Captain; carried the King off out of kindness | yes |
+| Pocket | book 1, Rivet's scout with the notched stick, came second in the race | sergeant of the Golden Farms company; changes sides for bread; settles on a farm | yes |
+| Captain Clatter | book 1, loved to win; learned to share a race | runs a hired free company; still wants to win; leaves when unpaid, without malice | yes |
+| Fogblade | book 1, lived in the fog, felt held still | lives in the Pines' fog; lends it (chooses to help: not held still now) | yes |
+| The Ash Wizard | book 1, star keeper who covered the sky; lit the stars again | lays one cloud for one night, to help: a gift, not a sulk | yes |
+| The Bell Keeper | book 2, stole the tune; learned to sing with others | a monk of the Silent Bell; out-rings Ring | yes |
+| The Bronze Warden | book 2, shared one shield | sends shield casters (sharing again) | yes |
+| The Whistle Thief, Wend | books 1 and 2, friends again | Wend leads the Hill Road; the Thief whistles signals | yes |
+| The Battlemage King | book 2, reformed, a friend | sends Corra; no longer raids farms (draft C and the world bible had him angry: fixed) | fixed |
+| The Rust King | book 1, asleep at the Keeping Wheel, rest is shared | carried off as a banner; teaches the lesson; asks for a truce | yes |
+| Pim, Mara, Tam, Juno, Ivo, Tin | book 2 (Ivo and Tin from book 1) | the gate's count, the ledger, the wagons, the causeway, the send-off | yes |
 
-Chapter 2 of the old plan (Brask) now closes chapter 1. Hal stays behind in chapter 5 instead of 7, so he is gone longer and
-his return in chapter 10 means more.
+## Names (lesson 5)
+- Hal and Lisk, Mott and Osric, Ada and Wend: kept apart (the old Harl, Osk and Wren are retired; `tools/lore_check.py` checks).
+- **Pim, Pell and Pocket** all start with P. Pim is at the Keep and Pocket is on the far side, so they rarely share a scene; Pell and Pocket
+  meet in chapter 4. Kept, but chapter 4 always gives Pocket her notched stick or her title, so the ear can tell.
+- **Tobin and Teodor** start alike on the page; they are never in the same sentence without a title ("Gate Captain Teodor").
 
-## 3. Where is everyone? (lesson 1)
-The plan never said what happens to a captain after their chapter, or who walks with the squad.
+## Where is everyone (lesson 1)
+The table in the outline is followed chapter by chapter (`beats.md`, the **Count** line). Checked: everyone who leaves has a reason
+(hurt, settled, unpaid, own quest, taking the wounded), and everyone who comes back says how (Hal through the gate; Sefa with healers).
 
-| Who | Ch 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Tobin, Ada, Dunya, Osric, Sefa, Pell | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Hal | ✓ | ✓ | ✓ | ✓ | stays on the bell road | – | – | – | – | comes back |
-| Brask | runs off, comes back, joins as the runner | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | carries word between roads | ✓ |
-| Shadow Lisk | | | | | | second chance, walks with the squad | ✓ | ✓ | holds the right road with Dunya | ✓ |
-| Captain Ring | | | | | stays on the bell road with Hal | – | – | – | – | comes back with Hal |
-| Corra (the battlemage) | | | | | | | | | | catches up, sent by the Battlemage King |
-| Vell, Hobb, Mott, the Iron Captain, Teodor, the Three-Lane Captain | stay on their own roads after their chapter, and answer the whistle in chapter 10 |
-| Pim, Tam, Ivo, Tin | at the Keep (chapter 1 only) |
+## The route (lesson 2)
+Order on the roads: gate plain (1); Reed Sea (2); the Pines (3); the river (4); the bell road and the Silent Bell (5); the Golden Farms on
+the Hill Road (6); the Iron Wall across all three (7); the river again and the hill before the Rust Gate (8); beyond the gate (9); the
+Stone Gate and the Rust Throne (10). The river is crossed twice (4, by the boom; 8, at night, further down): stated in chapter 8.
 
-## 4. The route (lesson 2)
-The plan named three roads but not how a squad walks them at once. Now: the Lanes are a long valley between the Keep and
-the Rust Throne. Three roads run down it side by side, a field apart, with hedges and low stone walls between them. A gap in
-the hedge lets a fighter slip from one road to the next: that is a flank. The middle road is straight and paved; the left road
-dips through the marsh and climbs the rocks; the right road wanders over the hills and along the edge of the Whistling Wood.
-The bell road leaves the middle road for the river and the Crossing. The three roads meet again at the Rust Gate.
+## Time (lesson 6)
+1 dawn to midday; 2 a cold dawn; 3 a misty morning; 4 a foggy night; 5 afternoon to evening; 6 a week of dusks; 7 noon; 8 sunset to dawn;
+9 the next morning; 10 sunset to the first stars.
 
-## 5. Returning characters remember (lesson 3)
-- **The Rust King** fell asleep, happy, at the Keeping Wheel at the end of book 1. The plan had him behind the gate again, asking
-  for rest, as if book 1 never happened. Now the Horde's last captain has carried him to the Rust Throne as a banner, and the
-  squad's job is to bring him home. He does not need the lesson again: he teaches it ("I am resting, not stopping").
-- **Corporal Rivet** (book 1, the grumpy scout who loved biscuits) is the last Lane Captain, a captain now and old. He carried the
-  King off because he thought the King was lonely in the meadow, not to do harm.
-- **The Keep is home** (book 2). The plan sent the King back to the Keeping Wheel, but the Heart lives at the Keep now; he asks to
-  be walked home to the Keep, where the Heart is.
-- **The Whistle Thief and Wend** are friends now (books 1 and 2). They sing *with* Hal on the bell road; no quarrel.
+## Game link
+Each chapter is the Campaign 3 chapter with the same boss, and its arrivals are that chapter's new units (checked against `F.b3Unlocked`).
+Game chapter titles change to the book's titles, and the fifty Campaign 3 cards are rewritten to match.
 
-## 6. A goal for the whole book (checklist item 1)
-The plan had a road but no reason to walk it. Now: in chapter 1, Pim tells Tobin the Horde has carried the old Rust King
-off from the meadow and is marching up the Lanes behind him, as if he were their flag. Bring him home, and hold the Lanes.
+## Formula watch (lesson 8)
+Captains: outmanoeuvred (Brask, Vell, Hobb, Ring, the Iron Captain, the Three-Lane Captain), changed sides (Pocket's company, Lisk, some
+crossbowmen), curious (Teodor), asleep (Mott), kind and wrong (Rivet). No "nobody has ever" lines.
 
-## 7. Formula watch (lesson 8)
-Book 2's five captains were all lonely. Book 3 varies the need: Brask wants to be first, Vell wants silence and is beaten by the
-sun (not by kindness), Hobb is rude and is won by kindness, Mott is just very tired, Ring needs a choir, Lisk wants a second
-chance, the Iron Captain needs to be heard once, Teodor is bored, the Three-Lane Captain cannot agree with itself, and Rivet
-was trying to be kind and got it wrong. The ending is the roads answering the whistle, not another round of cheering.
-
-## 8. Night and day (lesson 6)
-Each chapter's time is set before drafting: 1 morning; 2 a cold dawn, then sun; 3 midday; 4 foggy morning; 5 afternoon;
-6 dusk and a campfire; 7 the next noon; 8 dusk at the gate; 9 the next morning; 10 sunset, then the first stars.
+## World bible
+`planning/world/world.json` was built on draft C (eight chapters, six squads a turn, an angry Battlemage King). It is updated to this plan.

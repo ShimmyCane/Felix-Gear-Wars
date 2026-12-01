@@ -1,107 +1,121 @@
-# Chapter 6: Shadow Lisk Giggles
+# Chapter 6: Shadows and Shields
 
-At dusk, the shadows in the Lanes grew long. They stretched across the roads from the hedges like dark fingers, and the squad walked a little closer together without anyone saying why.
+The Golden Farms lay along the Hill Road, in a long valley of wheat fields and orchards and red-roofed barns. Once they had fed the whole old kingdom. Now the Horde lived off them.
 
-They walked in their usual line on the middle road: Dunya in front with her shield, Tobin, Osric, Sefa and Pell in the middle, Ada and Brask behind. It was the way they always walked.
+"That's why they're so strong," said Pocket, standing on a hill with Tobin and Wend and looking down at the valley. "Every company that marches against you has a full belly, from these farms. And every farmer in that valley has an empty one."
 
-But it did not feel the same. Something was missing at the side, where Hal used to walk.
+"Then we take the farms," said Tobin.
 
-They had just reached a long stretch between two tall hedges when they heard it.
+"Not take them," said Mara.
 
-A giggle.
+She had come through the gate that morning herself, for the first time, with her ledger under her arm and her spectacles on a string. She was older than anyone else in the army, and slower on the hills, but she had wanted to see the farms.
 
-It was a small, sneaky giggle, like somebody trying very hard not to laugh in a quiet room. It seemed to come from everywhere at once.
-
-"Who's there?" called Tobin.
-
-"Nobody," said a voice, and giggled again.
-
-Something snatched Osric's hat. Something tugged Pell's scarf loose. Something untied both of Brask's bootlaces at once, and Brask fell flat on his face.
-
-"Shields!" called Tobin. "Close up!"
-
-Dunya swung her shield round, but there was nothing there. Only shadows, and the giggle, which was now behind them.
+"We don't take them," said Mara. "We give them back. And then we feed the people who stayed."
 
 ---
 
-"I can't see him," said Dunya. Her voice was tight. Dunya did not like what she could not see. "He's behind the line. How does he keep getting behind the line?"
+So that was what the army did, for a week.
 
-A slim figure flitted from one shadow to the next. All they saw was a flash of grey cloak and a grin.
+Tam drove the wagons down the Hill Road, and at every farm they stopped. The soldiers mended fences and dug ditches and planted seed. The builders fixed the roofs of the barns. The cooks made soup for the farmers who had stayed behind, thin and tired people who had hidden in their cellars when the Horde came. And Mara sat at the tailboard of the last wagon each evening and wrote it all in her ledger.
 
-"Shadow Lisk," said Ada, very quietly. "The sneakiest captain in the Horde."
+It was not the kind of ledger she had kept in the old days. It did not count only sacks. It said things like: *Farm with the blue door: roof mended. Six people fed. One cow found.* And: *Orchard by the stream: two families home.* Every evening the count of people went up.
 
-"Actually, I prefer *cleverest*," said the voice, and Osric's hat came flying back out of the dark and landed on Osric's head, back to front.
+And every evening, the Horde companies that came to the farms for their supper found the barns empty and the farmers gone over to the other side, and went away hungry. Without the farms, they could not all march together. They had to split up and go looking for food, one company here and one company there. And one company at a time, Tobin's squads met them, and beat them, and sent them home.
 
-They tried everything. They turned in a circle. They stood back to back. They lit a lantern. But Lisk always found a way round, slipping in at the side, giggling, tugging, untying, and slipping out again before anyone could catch him.
+"Defeat in detail," said Pell, who liked to know the names of things. "You can't beat a big army all at once. So you wait until it splits into small ones."
 
-The sky was nearly dark now. Tobin made the squad stop and light a fire at the side of the road, in a ring of stones, and they all sat round it with their backs to the flames, facing out, watching the shadows.
+"I call it waiting until they're hungry," said Osric.
 
 ---
 
-It was then that Ada opened her notebook.
+With the first gold from the farms, Mara did something nobody expected. She hired help.
 
-She had never shown it to anyone. Not once, not in all the time she had been in the squad. She had kept it since she was a girl at the well in Bramley Cross, the year a wagon came through and shared its grain. A woman called Mara had written everything down in a ledger, and Ada had thought it was the most wonderful thing she had ever seen. So she had started a notebook of her own.
+The help arrived on the third morning in a great clatter of hooves: forty riders on tall horses, with bright armour and feathered helmets, and a woman at the front with a grin as wide as the valley.
 
-Now she held it in both hands and took a deep breath.
+"CAPTAIN CLATTER!" she shouted, before anybody had asked. "Free company, riders for hire! Fastest horses in all the land! We've won against the wind, and the rain, and my own shadow, and a goat called Gerald, though he says he won."
 
-"I write everything down," said Ada. "Where we stand. Who goes through which gap. How long it takes." She turned the pages. "Here. This is us yesterday, walking the middle road. Dunya in front. Hal on the left side, where the hedge has the most gaps. Brask at the back."
+"You're Captain Clatter," said Pell, delighted. "From the old stories. The big race."
+
+"The very same," said Clatter. "Older, wiser, faster. The Horde never paid me properly. Your Mara pays in gold, on time, every week. That's a contract I like." She winked at Mara. "As long as the gold keeps coming, my riders are yours."
+
+Mara wrote it in the ledger: *Clatter's riders: hired. Forty. Paid weekly. Do not be late.*
+
+Through the gate that week also came a squad of apprentices from the wizards' school, young and eager, who threw sparks instead of fire. And every time the gate turned, it brought six squads now, because the old portal in the Pines was turning too.
+
+---
+
+But every night, things went missing.
+
+It happened at dusk, when the shadows of the barns grew long across the fields. A sack of flour would vanish from a wagon. A basket of apples. A coil of rope. The guards never saw anyone. Sometimes, just as the light went, they heard a giggle.
+
+"He's coming through the line," said Dunya grimly, on the fifth evening. "I don't know how. My shields are all in their places."
+
+Ada said nothing for a while. Then she took out her bent notebook, the one she never showed anyone, and opened it on the tailboard of the wagon.
+
+"I write everything down," said Ada. "Where we stand. Who goes where." She turned the pages. "Look. Here's our line on the bell road, before the rearguard. Dunya in the middle. Hal on the left end, where the hedges have the most gaps."
 
 She turned another page.
 
-"And this is us today."
+"And here's our line now."
 
-She held it up in the firelight so everyone could see. There was the little drawing of the squad, in its line. There was Dunya in front. There was Brask at the back.
+There was Dunya in the middle. There were the shields. And on the left end, where Hal used to stand, there was nothing at all. Just a gap.
 
-And on the left side, where Hal used to walk, there was nothing. Just a gap, where the hedge had the most holes.
+"Nobody's been standing there since Hal went home," said Ada. "That's where he comes in."
 
-"That's where Lisk comes in," said Ada. "Every time. Through the gap Hal left. Nobody's been standing there since the bell road."
+Dunya looked at the notebook for a long moment. Then she picked up her shield.
 
----
+"Then somebody stands there," she said.
 
-Everyone was quiet. Then Dunya stood up, and picked up her shield.
+"Me," said a voice, a bit shakily. It was Bea, the young trainee, holding her short spear tightly. "I'm a flanker. Hal was a flanker. It should be a flanker."
 
-"Then somebody stands there," said Dunya.
+Dunya looked at her. She remembered the bell road, and the girl who froze.
 
-"I'll go," said Brask, jumping up. "I'm fast. I can see him coming."
-
-So Dunya stood on the left side of the line, with her shield, where the hedge was full of gaps. And Brask stood beside her, with his long thin legs ready to run. Tobin did not give an order. He did not need to. Ada had shown them where the gap was, and they had filled it themselves.
-
-They did not have to wait long.
-
-A shadow moved. A grey cloak flitted through the hedge, low and quick, heading straight for the gap that had always been there.
-
-And ran right into Dunya's shield. *Thump.*
-
-Lisk sat down hard in the road, with his hood fallen back. He was younger than they had expected, with a thin, clever face and a lot of untidy hair. Brask was standing over him before he could even think about running away.
-
-Lisk looked up at them. He did not giggle.
-
-"Fair's fair," he said. "You found the gap."
-
-"Ada found it," said Tobin.
-
-Lisk looked at Ada, and at her notebook, and then he laughed, but it was not a sneaky laugh this time. It was a real one. "Written down," he said. "Of course. I never thought of that. I just look for where people aren't."
+"All right," said Dunya. "But I'll stand next to you."
 
 ---
 
-They sat round the fire, all of them, Lisk too. Nobody was quite sure what to do with him.
+That night, Dunya and Bea stood at the left end of the line, in the gap where Hal used to be, with Dunya's big round shield beside Bea's small one.
 
-"The Horde says I'm a sneak," said Lisk, poking the fire with a stick. "And I am. I'm the best sneak there is. But I'm tired of sneaking about on my own. Everyone in the Horde watches me in case I take their hat."
+They did not have long to wait.
 
-"You did take my hat," said Osric.
+A shadow moved among the barns. A grey cloak flitted low and fast along the hedge, heading straight for the gap that had always been there. Bea saw it coming. Her legs did not freeze. She looked at the one in front of her, just the one, the way Ada had told her, and she stepped into its way.
 
-"I gave it back," said Lisk.
+*Thump.*
 
-"Back to front," said Osric.
+The shadow ran straight into Bea's shield and sat down hard on the ground. Its hood fell back. It was a young man with a thin, clever face and a lot of untidy hair, and his arms were full of apples.
 
-Tobin thought for a long time. Then he said, "You know how lines get broken. That means you know how they get mended. Walk with us, Lisk. One chance. If you sneak off with anybody's hat again, you go back to the Horde."
+"Oh," he said. "There's somebody there now."
 
-Lisk looked into the fire. "A second chance," he said. "I'll try not to waste it."
+"Shadow Lisk," said Pell, coming up with a lantern. "The Horde's best raider."
 
-"Well," said Tobin, "now somebody has."
+Lisk looked up at them all. He did not giggle. He looked at the apples in his arms, and at Bea's shield, and at Ada's notebook, which she was still holding.
 
-Ada wrote it down. *Lisk: second chance.* Then, under it, very small, she wrote something else, and this time she turned the notebook round and showed it to everybody.
+"Fair's fair," said Lisk. "You found the gap." He sighed. "The thing is, the Horde captains don't feed us either. I've been taking from your wagons to feed the scouts. They're as hungry as Pocket's lot were."
 
-*The gap where Hal was. Dunya and Brask: holding it.*
+"You could have asked," said Mara.
 
-Long after the others had gone to sleep, Tobin lay awake by the fire. Far away down the valley, a voice was booming, very faintly, the same word over and over. And every time it said the word, something went *clang*.
+Lisk blinked. It had clearly never occurred to him.
+
+Tobin crouched down beside him. "You know how a line gets broken," said Tobin. "So you know how it gets mended. And you can slip anywhere without being seen. Would you scout for us, instead of stealing from us?"
+
+Lisk looked at him for a long time. "A second chance," he said slowly. "I'll try not to waste it."
+
+---
+
+At the end of the week, the Golden Farms were green again, and the barns were full, and the farmers were home.
+
+Pocket came to Tobin that last evening, turning her notched stick over in her hands.
+
+"Half my company want to stay," she said. "Here, on the farms. They've been soldiers all their lives, and they've never had a home. They've been planting seed all week, and they say it's the first thing they've done that they're proud of." She looked down at the stick. "I want to stay too. If that's all right."
+
+Tobin was sorry to lose them. Twenty fewer soldiers was a lot, when you were always the smaller army. But he thought about the farm with the blue door, and the orchard by the stream, and the soup.
+
+"It's more than all right," said Tobin. "It's what we came for."
+
+So Pocket stayed on the Golden Farms with twenty of her company, and the rest marched on with the army.
+
+That night, Pim wrote: *Six squads a turn. Clatter's riders: hired. Lisk: our scout. Half the Golden Farms company: home, on the farms.* And then Ada came back from the top of the highest hill with her notebook open.
+
+"There's another ring of gears," she said, "in the Brass Hills. Far off. I could see it shine."
+
+From somewhere across the roads, as the dark came down, they heard a voice. It was a huge, flat, clanging voice, and it was saying the same word over and over, and every time it said the word, something went *clang*.

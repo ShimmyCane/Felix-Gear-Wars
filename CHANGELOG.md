@@ -27,14 +27,18 @@ Newest first. The version number is `F.version` in `js/data.js`; the balance num
   - Music and sounds can each be switched off in ⚙️ Settings.
 - **New checks:** `tools/lore_check.py` (pronouns on cards and plan lines, retired names, unpublished drafts, speaker fixes that no longer match; warnings for repeated phrases, night/day mix-ups and guessed speakers) and `tools/audio_status.py` (which chapters and cards need recording again). Lessons from this work: `research/lessons_opus.md`.
 - **One command for the chapter books:** `tools/lore.py` (check, publish, voices, record, status), with a diagram of the workflow before and after (`planning/schematics/lore-workflow.svg`). Book 3 is known to the publish and Lore-page tools.
-- **Book 3 is written and published** (The Lanes, v001). The plan was reviewed with the lessons from books 1 and 2 first (`lore/books/book-3-the-lanes/reviews/plan-review.md`):
-  - The chapters now follow the game's chapters and bosses one for one.
-  - Names that sounded alike were changed: Shadow Harl is now Shadow Lisk, and Osk is now Mott.
-  - The book has a goal: bring the old Rust King home.
-  - The last Lane Captain is old Captain Rivet from book 1.
-  - Then ten chapters were drafted, reviewed (`reviews/book-review.md`) and finalised.
-  - Speaker fixes are in `speakers.json`; Captain Rivet and Corra have voices.
-  - The book 3 diagram is drawn from the published book.
+- **Book 3 is The Gate War** (published v002; v001, an earlier captain-a-chapter version, is archived):
+  - It follows the later planning (outline draft C, the tactics research, the world bible), as outline draft D, approved with changes.
+  - Each of the ten chapters is a Campaign 3 chapter, with its boss and its new units.
+  - A gate in the Keep's cellar carries four squads a turn at first. Three armies take three roads: Tobin on the Ash Road, Dunya on the Reed Road, and Wend on the Hill Road.
+  - The army grows and shrinks. Allies are found, mercenaries are hired, and green trainees come through new portals. People leave too: hurt, settling down, unpaid, or on their own quests.
+  - Mostly old characters, given an update: Captain Rivet, Pocket, Captain Clatter, Fogblade, the Ash Wizard, the Bell Keeper, the Whistle Thief, the Bronze Warden.
+  - New characters: Bea, a trainee, and Corra, a battlemage.
+  - The plan was reviewed first (`reviews/plan-review.md`), then the chapters (`reviews/book-review.md`).
+  - Speaker fixes and voices are ready for narration.
+  - The fifty Campaign 3 story cards and the chapter titles are rewritten to match.
+  - The world bible and the animated world map (`planning/world/`) follow the book. The map now counts days, not months, the Keep is home again, and the health check passes 220 of 220.
+  - The book 3 diagram is drawn from the new arc.
 - Recorded so far with the new narration: book 1 chapter 1 (a sample). Everything else, and the story cards, need `tools/make_lore_voice.py` and `tools/make_voice.py` run again.
 
 ## 0.17.0

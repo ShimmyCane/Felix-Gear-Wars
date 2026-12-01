@@ -1,10 +1,12 @@
 {
- "_about": "Who says a line, where tools/make_lore_voice.py would guess wrong. Chapter, then the first words of the quote. \"Narrator\" is for words in quotes that nobody says aloud (a thought, a word quoted in the narration). Check with: python3 -I tools/lore.py voices 3",
- "03": {"with respect": "Narrator"},
- "04": {"What do you call a gatekeeper": "Osric", "Knock knock": "Osric", "don't be silly": "Narrator"},
- "06": {"Nobody,": "Shadow Lisk", "Actually, I prefer": "Shadow Lisk", "And this is us today": "Ada"},
- "07": {"LEFT ROAD!": "Iron Captain", "Watch their feet": "Sefa", "left": "Narrator", "Why didn't you say anything sooner": "Tobin"},
+ "_about": "Who says a line, where tools/make_lore_voice.py would guess wrong. Chapter, then the first words of the quote. \"Narrator\" is for words in quotes that nobody in the scene says (a word quoted in the narration, a far-off shout). Check with: python3 -I tools/lore.py voices 3",
+ "02": {"Tobin. The frost is coming": "Pell"},
+ "03": {"I can put a few surprises": "Summoner", "Oh, it's you lot": "Fogblade"},
+ "04": {"Don't shoot!": "Pocket", "Sergeant Pocket,": "Pocket", "Boats coming!": "Narrator", "Was what fair?": "Tobin"},
+ "05": {"Come down, my Horde": "Captain Ring", "Bea,": "Bea"},
+ "06": {"CAPTAIN CLATTER!": "Captain Clatter", "And here's our line now": "Ada", "Me,": "Bea", "Oh,": "Shadow Lisk"},
+ "07": {"HOLD!": "Iron Captain", "ADVANCE!": "Iron Captain", "advance,": "Narrator", "A promise to people": "Mara", "Watch their feet": "Sefa", "Fall back.": "Iron Captain"},
  "08": {"LEFT!": "Three-Lane Captain", "RIGHT!": "Three-Lane Captain", "NO, MIDDLE!": "Three-Lane Captain"},
- "09": {"We attack on the": "Three-Lane Captain", "We attack in the middle": "Three-Lane Captain", "We do not!": "Three-Lane Captain", "We do too!": "Three-Lane Captain", "Well, we never agree": "Three-Lane Captain", "The left road goes up": "Tobin", "One, two, three": "Osric", "They held every road": "Three-Lane Captain", "Because they agreed": "Three-Lane Captain", "Each one did their own road": "Three-Lane Captain", "Do you suppose": "Three-Lane Captain", "Let's go home": "Three-Lane Captain"},
- "10": {"Halt,": "Captain Rivet", "Corra,": "Corra", "*King: gone.": "Ada", "With the greatest respect": "Sir Hobb", "Well done,": "Iron Captain", "Hooray!": "Three-Lane Captain"}
+ "09": {"We hold the": "Three-Lane Captain", "We do not!": "Three-Lane Captain", "We do too!": "Three-Lane Captain", "Well, we never agree": "Three-Lane Captain", "We were the Iron Captain's": "Crossbow Sergeant", "Dunya, the Reed Road is yours": "Tobin", "LEFT!": "Three-Lane Captain", "RIGHT!": "Three-Lane Captain", "MIDDLE!": "Three-Lane Captain", "They didn't argue": "Three-Lane Captain", "They each did their own road": "Three-Lane Captain", "Because they agreed": "Three-Lane Captain", "Do you suppose": "Three-Lane Captain", "Let's go home": "Three-Lane Captain"},
+ "10": {"Corra,": "Corra", "Halt,": "Captain Rivet"}
 }
