@@ -59,7 +59,7 @@
   var WORK = {
     year: 30,                      // seconds for a year of age (a child takes 8 minutes to grow up)
     adultAge: 16,                  // children grow up at this age and may move out
-    hungry: 90,                    // seconds without a meal before a person is hungry
+    hungry: 180,                   // seconds without a meal before a person is hungry (people eat every three minutes)
     treePhases: 3, treeWood: 4, treeEvery: 6,
     rockPhases: 2, rockStone: 5, rockEvery: 5,
     train: 240, expertBonus: 0.5,  // seconds on a job to become an expert; an expert makes 150% of the output per input
@@ -78,49 +78,49 @@
   };
 
   var LEVELS = [
-    { id: '1-1', ch: 1, lv: 1, title: 'A roof', par: 600, trees: 4, rocks: 2,
+    { id: '1-1', ch: 1, lv: 1, title: 'A roof', par: 600, trees: 8, rocks: 4,
       start: { wood: 20, stone: 8, grain: 40, bread: 10, meat: 10 }, startBuildings: ['farm', 'hunting', 'fishery'], allow: ['house', 'shack', 'farm', 'hunting', 'fishery'],
       story: 'The first family asks for a roof. Place a house on a green square, and the valley will send its builders.',
       done: 'A roof over the first family.',
       goals: [{ t: 'built', b: 'house', n: 1, text: 'Build 1 house' }] },
-    { id: '1-2', ch: 1, lv: 2, title: 'Two homes', par: 600, trees: 4, rocks: 2,
+    { id: '1-2', ch: 1, lv: 2, title: 'Two homes', par: 600, trees: 8, rocks: 4,
       start: { wood: 24, stone: 8, grain: 40, bread: 10, meat: 10 }, startBuildings: ['farm', 'hunting', 'fishery'], allow: ['house', 'shack', 'farm', 'hunting', 'fishery'],
       story: 'A second family is on the road. Two houses, and room for four people.',
       done: 'Two homes, and four neighbours.',
       goals: [{ t: 'built', b: 'house', n: 2, text: 'Build 2 houses' }, { t: 'res', n: 4, text: '4 residents' }] },
-    { id: '1-3', ch: 1, lv: 3, title: 'Wood for the walls', par: 600, trees: 5, rocks: 2,
+    { id: '1-3', ch: 1, lv: 3, title: 'Wood for the walls', par: 600, trees: 10, rocks: 4,
       start: { wood: 12, stone: 4, grain: 40, bread: 10, meat: 10 }, startBuildings: ['farm', 'hunting', 'fishery'], allow: ['house', 'shack', 'farm', 'hunting', 'fishery'],
       story: 'The trees and the quarry work all day. Keep the wood and stone coming in for the walls.',
       done: 'Plenty of wood and stone for the walls.',
       goals: [{ t: 'made', item: 'wood', n: 12, text: 'Chop 12 wood' }, { t: 'made', item: 'stone', n: 6, text: 'Quarry 6 stone' }] },
 
-    { id: '2-1', ch: 2, lv: 1, title: 'The barn', par: 600, trees: 4, rocks: 2,
+    { id: '2-1', ch: 2, lv: 1, title: 'The barn', par: 600, trees: 8, rocks: 4,
       start: { wood: 24, stone: 12 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'store', 'fishery', 'pasture', 'cheesemaker', 'hunting'],
       story: 'Grain needs a barn. Build one, and let the grain come in.',
       done: 'The barn is full of grain.',
       goals: [{ t: 'built', b: 'barn', n: 1, text: 'Build a barn' }, { t: 'made', item: 'grain', n: 6, text: 'Make 6 grain' }] },
-    { id: '2-2', ch: 2, lv: 2, title: 'Flour', par: 600, trees: 4, rocks: 2,
+    { id: '2-2', ch: 2, lv: 2, title: 'Flour', par: 600, trees: 8, rocks: 4,
       start: { wood: 24, stone: 16 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'store', 'fishery', 'pasture', 'cheesemaker', 'hunting'],
       story: 'The mill grinds two grain into one flour. The barn needs to keep up.',
       done: 'Flour for the bakers.',
       goals: [{ t: 'built', b: 'barn', n: 1, text: 'A barn' }, { t: 'built', b: 'mill', n: 1, text: 'Build a mill' }, { t: 'made', item: 'flour', n: 6, text: 'Make 6 flour' }] },
-    { id: '2-3', ch: 2, lv: 3, title: 'Bread for everyone', par: 600, trees: 4, rocks: 2,
+    { id: '2-3', ch: 2, lv: 3, title: 'Bread for everyone', par: 600, trees: 8, rocks: 4,
       start: { wood: 28, stone: 16 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'store', 'fishery', 'pasture', 'cheesemaker', 'hunting'],
       story: 'The bakery turns flour into bread. Six loaves for the valley.',
       done: 'Six loaves, warm from the oven.',
       goals: [{ t: 'built', b: 'barn', n: 1, text: 'A barn' }, { t: 'built', b: 'mill', n: 1, text: 'A mill' }, { t: 'built', b: 'bakery', n: 1, text: 'Build a bakery' }, { t: 'made', item: 'bread', n: 6, text: 'Bake 6 bread' }] },
 
-    { id: '3-1', ch: 3, lv: 1, title: 'Planks', par: 600, trees: 5, rocks: 2,
+    { id: '3-1', ch: 3, lv: 1, title: 'Planks', par: 600, trees: 10, rocks: 4,
       start: { wood: 28, stone: 12 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'sawmill', 'store', 'fishery', 'pasture', 'cheesemaker', 'hunting', 'shack', 'cottage', 'manor', 'tailor', 'apothecary'],
       story: 'Good planks come from the sawmill. Build one and make eight.',
       done: 'Eight planks, stacked and dry.',
       goals: [{ t: 'built', b: 'sawmill', n: 1, text: 'Build a sawmill' }, { t: 'made', item: 'planks', n: 8, text: 'Make 8 planks' }] },
-    { id: '3-2', ch: 3, lv: 2, title: 'The town plan', par: 600, trees: 5, rocks: 2,
+    { id: '3-2', ch: 3, lv: 2, title: 'The town plan', par: 600, trees: 10, rocks: 4,
       start: { wood: 32, stone: 16 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'sawmill', 'store', 'fishery', 'pasture', 'cheesemaker', 'hunting', 'shack', 'cottage', 'manor', 'tailor', 'apothecary'],
       story: 'The valley needs a plan: houses, a barn, a mill, a bakery and a sawmill, with people to live in them.',
       done: 'A real town, with its work in place.',
       goals: [{ t: 'built', b: 'house', n: 3, text: '3 houses' }, { t: 'built', b: 'barn', n: 1, text: 'A barn' }, { t: 'built', b: 'mill', n: 1, text: 'A mill' }, { t: 'built', b: 'bakery', n: 1, text: 'A bakery' }, { t: 'built', b: 'sawmill', n: 1, text: 'A sawmill' }, { t: 'res', n: 6, text: '6 residents' }] },
-    { id: '3-3', ch: 3, lv: 3, title: 'Settled', par: 600, trees: 6, rocks: 2,
+    { id: '3-3', ch: 3, lv: 3, title: 'Settled', par: 600, trees: 12, rocks: 4,
       start: { wood: 40, stone: 20, grain: 30, bread: 6, meat: 6 }, startBuildings: ['farm', 'fishery', 'hunting'], allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'sawmill', 'store', 'fishery', 'pasture', 'cheesemaker', 'hunting', 'shack', 'cottage', 'manor', 'tailor', 'apothecary'],
       story: 'Eight people and their bread. Keep everyone fed for a full minute, and the valley is settled.',
       done: 'The valley is settled, and nobody goes hungry.',

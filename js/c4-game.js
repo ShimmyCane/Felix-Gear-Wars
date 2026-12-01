@@ -314,7 +314,8 @@
     });
     var items = [];
     function depth(cx, cy) { return cx + cy; }
-    S.trees.forEach(function (tr) { if (tr.phase > 0) items.push({ d: depth(tr.cx, tr.cy), draw: function () { var p = toScreen(tr.cx + 0.5, tr.cy + 0.5); drawAnch(ART.sprite('tree0', 0, ART.model('tree0').top), p[0], p[1]); } }); });
+    S.trees.forEach(function (tr) { if (tr.phase > 0) items.push({ d: depth(tr.cx, tr.cy), draw: function () { var p = toScreen(tr.cx + 0.5, tr.cy + 0.5); var tk = 'tree-' + (tr.variant || 'round');
+      drawAnch(ART.sprite(tk, 0, ART.model(tk).top), p[0], p[1]); } }); });
     S.rocks.forEach(function (r) { if (r.phase > 0) items.push({ d: depth(r.cx, r.cy), draw: function () { var p = toScreen(r.cx + 0.5, r.cy + 0.5); drawAnch(ART.sprite('rock', 0, ART.model('rock').top), p[0], p[1]); } }); });
     items.push({ d: depth(SIM.STOCK.x, SIM.STOCK.y), draw: function () { var p = toScreen(SIM.STOCK.x + 0.5, SIM.STOCK.y + 0.5); drawAnch(ART.sprite('crate', 0, ART.model('crate').top), p[0], p[1]); } });
     S.buildings.forEach(function (b) {

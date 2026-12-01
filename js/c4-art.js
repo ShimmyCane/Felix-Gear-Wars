@@ -3,7 +3,7 @@
 (function (root) {
   'use strict';
   // ---- Grid and projection. Units: one cell is 64 wide and 32 tall on screen. ----
-  const N = 12;                 // cells per side
+  const N = 16;                 // cells per side
   const TW = 64, TH = 32;       // a cell on screen (2:1)
   const S = 10;                 // voxels across one cell
   const HW = TW / (2 * S);      // half the width of one voxel on screen (3.2)
