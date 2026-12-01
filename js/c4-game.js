@@ -13,8 +13,12 @@
   function $(id) { return document.getElementById(id); }
   function previewOn() { try { return !!(+JSON.parse(localStorage.getItem('fgw.settings') || '{}').preview); } catch (e) { return false; } }
   function campaign3Done() { try { var pr = JSON.parse(localStorage.getItem('fgw.progress') || '{}'); return !!(pr.stars && pr.stars['b3c10l5'] > 0); } catch (e) { return false; } }
-  function campaignOpen() { return previewOn() || campaign3Done(); }
-  function levelOpen(i) { if (!campaignOpen()) return false; if (i === 0) return true; return (P.stars[D.LEVELS[i - 1].id] || 0) > 0; }
+  // Testing mode (settings toggle, off by default): every level is open to try, in any order.
+  var TEST_KEY = 'fgw.c4test';
+  function testOn() { try { return localStorage.getItem(TEST_KEY) === '1'; } catch (e) { return false; } }
+  function setTest(on) { try { localStorage.setItem(TEST_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ } }
+  function campaignOpen() { return testOn() || previewOn() || campaign3Done(); }
+  function levelOpen(i) { if (testOn()) return true; if (!campaignOpen()) return false; if (i === 0) return true; return (P.stars[D.LEVELS[i - 1].id] || 0) > 0; }
   function starsText(n) { return (n >= 1 ? '★' : '☆') + (n >= 2 ? '★' : '☆') + (n >= 3 ? '★' : '☆'); }
 
   function show(name) {
@@ -434,6 +438,8 @@
     $('closeDrawer').addEventListener('click', function () { $('drawer').hidden = true; });
     $('btnMap').addEventListener('click', function () { $('drawer').hidden = true; buildMap(); });
     $('costSlider').value = String(costSetting());
+    $('testToggle').checked = testOn();
+    $('testToggle').addEventListener('change', function () { setTest(this.checked); buildMap(); });
     setCostSetting(costSetting());
     $('costSlider').addEventListener('input', function () { setCostSetting(parseFloat(this.value)); });
     $('btnReset').addEventListener('click', function () {
