@@ -6,6 +6,11 @@
 <title>Felix Gear Wars: Campaign 4, The Settled Valley</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
+  /* drawer rows: links and labels must be blocks so the full-width rows lay out */
+  .drawer .wideBtn { display: block; text-align: left; text-decoration: none; color: inherit; box-sizing: border-box; }
+  .drawer .wideBtn small { display: block; margin: 2px 0 0; }
+  .drawer label.wideBtn input[type="range"] { display: block; margin-top: 6px; }
+  .drawer label.wideBtn input[type="checkbox"] { display: inline-block; margin-top: 4px; }
   /* Campaign 4 additions: chapters, level rows, the play screen and its panels */
   .c4Chapter { max-width: 1180px; margin: 18px auto 4px; }
   .c4Chapter h2 { font: 900 22px Georgia, serif; margin: 0; }
@@ -65,7 +70,7 @@
 <section id="screenPlay" class="screen" hidden>
   <canvas id="cv"></canvas>
   <div class="playHud">
-    <div class="playPanel"><strong id="playTitle"></strong><br><span id="timeText"></span><ul id="goalsList" class="goalsList"></ul><div id="stockText"></div><div id="villagerText"></div><button id="stopBtn" type="button" hidden>Put down the work</button><button id="cropBtn" type="button" hidden>Grows: Wheat</button><button id="deselectBtn" type="button" hidden>Deselect</button></div>
+    <div class="playPanel"><strong id="playTitle"></strong><br><span id="timeText"></span><ul id="goalsList" class="goalsList"></ul><div id="stockText"></div><div id="villagerText"></div><button id="stopBtn" type="button" hidden>Put down the work</button><button id="cropBtn" type="button" hidden>Grows: Wheat</button><button id="expediteBtn" type="button" hidden>Expedite</button><button id="deselectBtn" type="button" hidden>Deselect</button></div>
   </div>
   <div class="playBottom">
     <div id="tray" class="tray"></div>
@@ -98,6 +103,7 @@
       <label class="wideBtn" for="testToggle">Testing mode <small>Open every level, in any order, to try them. Off by default.</small>
         <input id="testToggle" type="checkbox" style="width:auto">
       </label>
+      <button id="cheatBtn" type="button" class="wideBtn">Cheat: +25 of every resource <small>testing only, for this level</small></button>
       <button id="btnReset" type="button" class="wideBtn danger">Reset Campaign 4 stars <small>other campaigns are not changed</small></button>
     </div>
   </section>
@@ -113,12 +119,14 @@
     <div class="pBody">
       <a class="wideBtn" href="assets/viewer/index.html">Asset viewer <small>every asset, by level</small></a>
       <a class="wideBtn" href="settled-valley.html">Town prototype <small>the first sandbox</small></a>
+      <a class="wideBtn" href="tools/edit-asset.html">Edit asset <small>paste an item, check it, preview its animations</small></a>
     </div>
   </section>
 </aside>
 
 <script src="js/c4-data.js"></script>
 <script src="js/c4-sim.js"></script>
+<script src="js/c4-building-art.js"></script>
 <script src="js/c4-art.js"></script>
 <script src="js/c4-game.js"></script>
 </body>

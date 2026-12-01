@@ -3459,6 +3459,95 @@
    ]
   },
   {
+   "id": "forester",
+   "name": "Forester hut",
+   "size": 2,
+   "description": "A forester replants the stumps in the woods with seedlings, so the wood renews itself.",
+   "prompt": "A two-by-two forester hut: a timber hut with a dark roof, a tray of seedlings by the door, storybook folk style.",
+   "design": {
+    "layout": "A timber hut at the edge of the woods, with a tray of seedlings by the door.",
+    "outdoors": "The forester carries seedlings into the woods and sets them in the stumps.",
+    "moving_parts": [
+     "the seedlings",
+     "the forester"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
+   "boxes": [
+    [
+     1,
+     1,
+     0,
+     19,
+     19,
+     5,
+     "wood"
+    ],
+    [
+     1,
+     1,
+     5,
+     19,
+     19,
+     6,
+     "darkRoof"
+    ],
+    [
+     2,
+     2,
+     6,
+     18,
+     18,
+     7,
+     "darkRoof"
+    ],
+    [
+     3,
+     3,
+     7,
+     17,
+     17,
+     8,
+     "darkRoof"
+    ],
+    [
+     8,
+     19,
+     0,
+     12,
+     20,
+     4,
+     "dark"
+    ],
+    [
+     14,
+     14,
+     0,
+     17,
+     17,
+     3,
+     "green"
+    ],
+    [
+     15,
+     14,
+     3,
+     16,
+     17,
+     6,
+     "leaf"
+    ]
+   ],
+   "animations": [
+    {
+     "id": "sapling",
+     "frames": 3,
+     "fps": 2,
+     "what": "A seedling is set into a stump, one step at a time."
+    }
+   ]
+  },
+  {
    "id": "trading",
    "name": "Trading post",
    "size": 2,
