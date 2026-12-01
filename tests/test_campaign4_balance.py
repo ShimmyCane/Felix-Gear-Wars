@@ -147,11 +147,11 @@ class Campaign4Rules(unittest.TestCase):
             self.assertIn("shack", allowed)
 
     def test_cottage_needs_cheese_and_cloth_and_manor_needs_medicine_and_school(self):
-        r = node_eval("var S=SIM.create('3-1');var out={};"
-                      "out.cottageBefore=SIM.canPlace(S,'cottage',3,3);"
-                      "S.made.cheese=1;S.made.cloth=1;out.cottageAfter=SIM.canPlace(S,'cottage',3,3);"
-                      "out.manorBefore=SIM.canPlace(S,'manor',3,3);"
-                      "S.made.remedy=1;out.manorNoSchool=SIM.canPlace(S,'manor',3,3);return out;")
+        r = node_eval("var S=SIM.create('3-1');var out={};var c=SIM.nearestFree(S,'cottage');var m=SIM.nearestFree(S,'manor');"
+                      "out.cottageBefore=SIM.canPlace(S,'cottage',c.cx,c.cy);"
+                      "S.made.cheese=1;S.made.cloth=1;out.cottageAfter=SIM.canPlace(S,'cottage',c.cx,c.cy);"
+                      "out.manorBefore=SIM.canPlace(S,'manor',m.cx,m.cy);"
+                      "S.made.remedy=1;out.manorNoSchool=SIM.canPlace(S,'manor',m.cx,m.cy);return out;")
         self.assertIn("cheese", r["cottageBefore"])
         self.assertIsNone(r["cottageAfter"], "no reason given: the cottage can be placed")
         self.assertIn("school", r["manorNoSchool"])
