@@ -46,7 +46,7 @@ VERBS = (r'said|asked|called|whispered|shouted|cried|gasped|grumbled|squeaked|br
 def read_chapter(path):
     """(title, [(paragraph, scene break before it)]). The paragraphs match tools/make_lore.py's, one for one."""
     lines = open(path, encoding='utf-8').read().split('\n')
-    title = re.sub(r'^#\s*Chapter \d+:\s*', '', lines[0]).strip()
+    title = re.sub(r'^#\s*(Chapter \d+:\s*)?', '', lines[0]).strip()    # an epilogue keeps "Epilogue: ..." here
     out, scene = [], False
     for block in re.split(r'\n\s*\n', '\n'.join(lines[1:])):
         b = block.strip()
@@ -246,7 +246,7 @@ def record(kokoro, book, n, cast_all, force):
             add(V.speak(kokoro, s, nar['voice'], nar['speed']))
 
     add(V.silence(0.3))
-    say('Chapter %d. %s.' % (n, title))
+    say(re.sub(r'^Epilogue:\s*', 'Epilogue. ', title) + '.' if title.startswith('Epilogue') else 'Chapter %d. %s.' % (n, title))
     title_span = [0.3, round(t, 2)]
     add(V.silence(TITLE_GAP))
     spans, cues, last_talk = [], [], False
@@ -273,7 +273,7 @@ def record(kokoro, book, n, cast_all, force):
     audio = __import__('numpy').concatenate(chunks)
     V.write_mp3(audio, out)
     meta = {'hash': h, 'duration': round(t, 2), 'title': title_span, 'paras': spans, 'cues': cues,
-            'voices': sorted({p[1] for pieces, _, _ in plan for p in pieces if p[0] == 'voice' and p[1]})}
+            'voices': sorted({p[1] for pieces, _, _ in plan for p in pieces if p[0] == 'voice' and p[1] and p[1] != 'Narrator'})}
     with open(meta_path, 'w') as f:
         json.dump(meta, f, separators=(',', ':'))
     old_stamp = out + '.src'

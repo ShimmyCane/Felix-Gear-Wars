@@ -2,6 +2,17 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.18.1
+
+- **An epilogue for each of books 1 to 3** (chapter 11 of each; each book is now published as v003). The games do things the books never
+  showed, so each epilogue shows what its campaign adds, and leads into the next book:
+  - Book 1, *The Wall and the Wheel*, bridges to Campaign 1. Waves come to the wall, and Oda shows Ivo the pegboard, where every gear makes a fighter. It covers gear prices, merging, the special gears, the champion, the travellers from eight lands, the monks and the shield casters. A stranger who asks questions arrives (book 4's newcomer), and the Works asks for the Heart.
+  - Book 2, *The New Works*, bridges to Campaign 2. It covers Pim's first year building the Works at the Keep: food first, the four stores, buildings that train fighters, upgrades and terrain. The Horde comes out of nowhere at the ford. Ada arrives, and the ring of gears is found in the new cellar.
+  - Book 3, *The Roads Stay Open*, bridges to Campaign 3 and then Campaign 4. The lanes stay busy after the truce: the castle sends a hero, the buildings are already up, and flanking is taught as a promise. Then the war becomes a valley. Lisk finds a portal that ticks in time with the Heart, and Teodor's missing story hands over to book 4: "It could be yours."
+- **The Lore page handles an epilogue.** It shows as an "Epilogue" button after chapter 10, and chapter 10's Next leads to it. A book still opens when the ten chapters before it are read, so the new epilogues lock nobody out.
+- **The tools handle an epilogue too.** `publish_lore.py` and `make_lore.py` find the chapters on disk, and the narrator reads the title as "Epilogue. ...".
+- **Series outline** (`lore/outline.md`) has the four-book shape: a child meets the world; a keeper grows into the job; into the Horde's own land; one newcomer's own story.
+
 ## 0.18.0
 
 - **Story fixes, books 1 and 2** (published as v002 of each; v001 is archived):

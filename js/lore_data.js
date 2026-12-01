@@ -4,11 +4,12 @@ window.FGW_LORE = {
   {
    "no": 1,
    "title": "The Keeper of the Wheel",
-   "version": 2,
+   "version": 3,
    "chapters": [
     {
      "n": 1,
      "title": "The Wheel",
+     "epilogue": false,
      "paragraphs": [
       "\"My legs have gone on strike,\" said Oda.",
       "Ivo frowned. \"Can't you make them go back to work?\"",
@@ -399,6 +400,7 @@ window.FGW_LORE = {
     {
      "n": 2,
      "title": "The Pike Lord Counts",
+     "epilogue": false,
      "paragraphs": [
       "The next morning, Ivo and Nell were sitting on the bridge, eating toast, when they heard the counting.",
       "\"One. Two. Stamp. One. Two. Stamp.\"",
@@ -440,6 +442,7 @@ window.FGW_LORE = {
     {
      "n": 3,
      "title": "The Whistle Thief",
+     "epilogue": false,
      "paragraphs": [
       "Whistling came out of the Whistling Wood.",
       "It was a tune Ivo had never heard, but it was clever and bright and very, very loud. It went up, and then up again, and then did a little trill at the top, like a bird that wanted a biscuit.",
@@ -484,6 +487,7 @@ window.FGW_LORE = {
     {
      "n": 4,
      "title": "The Shiny Shield Captain",
+     "epilogue": false,
      "paragraphs": [
       "The Brass Hills rang like a kitchen full of spoons.",
       "Ivo, Nell and Wend walked up the hill road, and at the top they found a captain standing in the middle of the path with his arms crossed, and his nose in the air, and a stack of shields on his back so tall that he had to lean forward to keep his balance.",
@@ -527,6 +531,7 @@ window.FGW_LORE = {
     {
      "n": 5,
      "title": "The Foggy Path",
+     "epilogue": false,
      "paragraphs": [
       "The Fog Path was grey, damp and very, very quiet.",
       "Ivo walked into the fog with Nell right behind them and a lantern in Nell's hand. The lantern made a little round room of light, and outside the room, the fog pressed close like wet wool. Nell did not like the dark, and fog, she decided, was just the dark wearing a grey coat. She held the lantern very tightly.",
@@ -567,6 +572,7 @@ window.FGW_LORE = {
     {
      "n": 6,
      "title": "The Big Race",
+     "epilogue": false,
      "paragraphs": [
       "The Big Plain was so wide that the sky seemed to sit on it like a lid on a pot.",
       "In the middle of the plain stood Captain Clatter, and her horses were clanging.",
@@ -610,6 +616,7 @@ window.FGW_LORE = {
     {
      "n": 7,
      "title": "The Sleepy Wall",
+     "epilogue": false,
      "paragraphs": [
       "The mountain pass was narrow, and cold, and very high, and right across the middle of it stood a wall.",
       "It was made of grey stone, with plates of iron riveted across it, and a face carved in the middle with a tiny wrinkle over one eye.",
@@ -649,6 +656,7 @@ window.FGW_LORE = {
     {
      "n": 8,
      "title": "Oda's Notebook",
+     "epilogue": false,
      "paragraphs": [
       "That night, Oda could not sleep. Ivo could hear her coughing through the wall, and then the creak of her chair, and then the scrape of a drawer being opened.",
       "\"Ivo,\" she called softly. \"Come and help me with something.\"",
@@ -690,6 +698,7 @@ window.FGW_LORE = {
     {
      "n": 9,
      "title": "The Grumpy Wizard and the Stars",
+     "epilogue": false,
      "paragraphs": [
       "The cloud over the hill was thick enough to sit on, and it smelled of burnt toast and old chimneys.",
       "In the middle of the cloud stood the Ash Wizard. He wore a sooty robe that trailed on the ground, and a tall hat that was smoking gently at the top, and he was leaning on a staff shaped like a crooked chimney.",
@@ -734,6 +743,7 @@ window.FGW_LORE = {
     {
      "n": 10,
      "title": "The Rust Throne",
+     "epilogue": false,
      "paragraphs": [
       "The Rust Throne stood on top of a hill of old broken gears, and its gates were made of rust so thick and lacy that the sun came through them in patterns on the ground.",
       "Ivo walked up to the gate with Nell on one side and Tin on the other, and Oda's lantern still in their hand, because nobody had told them to put it down.",
@@ -778,17 +788,60 @@ window.FGW_LORE = {
        "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Ivo: about twelve, short brown hair, a loose green jumper, a copper handle in one hand, a small oil can in the other. Oda: a grey-haired grandmother in a blue shawl and a big apron with a pocket. Nell: a girl with two plaits and a yellow raincoat, usually carrying a little bell. The little spearman: thumb-sized, a tin helmet, a pointy spear, very serious face. Rust Horde soldiers: rust-red coats, odd hats with bells, scarves torn at the ends, boots that are slightly too big. Captains: each has one clear feature. Rust Pike Lord: a very long pike and a huge counting frown. Whistle Thief: a feathered hat and a cheeky whistle. Baron Brassback: a stack of shiny shields on his back. Fogblade: a grey hooded cloak that fades at the edges. Captain Clatter: a jolly grin and clanking horseshoes. The Walking Wall: a stone wall with a face and a snore-bubble. Ash Wizard: a sooty robe and a tall smoky hat. Rust King: a crown of old gears and a sleepy face. An old king with a crown of gears sits on a throne of big brass cogs, yawning. A boy sits beside him, both of them holding the handle of a huge wheel. A little spearman stands guard. A warm glowing heart behind them."
       }
      ]
+    },
+    {
+     "n": 11,
+     "title": "The Wall and the Wheel",
+     "epilogue": true,
+     "paragraphs": [
+      "Not every captain in the Rust Horde liked biscuits.",
+      "That was the first thing Ivo learned after the King went to sleep. The Pike Lord counted slowly now, and the Whistle Thief whistled nicely, and Baron Brassback lent his shields to anyone who asked. But the Horde was very big, and it had a great many companies, and some of them had never met Ivo at all. They had not been clapped for, or counted with, or given a handkerchief. They had only heard that the Heart was ticking again. And they did not like it one bit.",
+      "So they came, one company after another, marching up the road to the meadow in their red coats, stamping and grumbling and waving their spears.",
+      "\"Waves,\" said Nell, watching from the bridge. \"They come in waves. Like the sea, but grumpier.\"",
+      "\"Then we need a wall,\" said Oda.",
+      "The village built the wall together. Tomas brought stones in the goat cart. The smiths of the Brass Hills sent iron for the gate. Baron Brassback sent three shields, and then, after a long think, a fourth. By the end of the summer there was a good stone wall across the bottom of the meadow, with a little tower at each end, and a gate in the middle that Nell rang the bell beside.",
+      "But a wall only stands still. Somebody has to hold it.",
+      "\"Come up the hill,\" said Oda one morning. \"There's something I have been waiting to show you.\"",
+      "Under the wooden roof on the hill, beside the Keeping Wheel, there was a board that Ivo had never really looked at. It was made of dark old wood, and it was covered all over in little brass pegs, row after row, like the holes in a pie crust. In the middle of it, where the Heart's own gear came through, a big golden gear was turning, slow and steady.",
+      "\"The pegboard,\" said Oda. \"Captain Cogsworth made it. The Heart turns the big gear. Put a gear on a peg beside it, so that the teeth meet, and the Heart turns that one too.\"",
+      "She took a small brass gear from her apron pocket and pressed it onto a peg. Its teeth caught. It began to turn.",
+      "*Click. Click. Click.*",
+      "And with every turn, a little window in the gear filled up, and filled up, until, with a *clack*, it tipped open, and out tumbled a spearman.",
+      "He was not Tin. He was a new one, with a slightly crooked helmet. He saluted Oda, and then Ivo, and then marched off down the hill towards the wall, as if he knew exactly where he was needed.",
+      "Tin, on Ivo's shoulder, saluted back very hard.",
+      "\"Every gear on the board makes a fighter,\" said Oda. \"Spearmen from the first gears. Archers, when the Whistling Wood sends us their gears. Shield fighters, from the Brass Hills. Quiet ones from the fog. Knights, tanks, mages, catapults: every one the old Keepers ever made. They all come from the Heart, turning. And they all go down to the wall.\"",
+      "It was harder than it looked.",
+      "Gears cost brass, and brass was not free. Every gear Ivo put on the board cost a little more than the one before, because the easy brass went first. So Ivo had to think before every peg. Two gears side by side made two spearmen. Two gears pressed together into one made a single spearman who was bigger and faster. Which was better? It depended on what was coming up the road.",
+      "\"Archers are good against spearmen,\" said Nell, counting on her fingers, \"and knights are good against archers, and spearmen are good against knights. It's like a game where everyone beats somebody.\"",
+      "\"Then we always need the next gear,\" said Ivo.",
+      "Some gears were special. In an old tower in the Brass Hills, Ivo found a gear that crackled with sparks, and when it turned long enough, it called down a bolt of lightning on whoever came nearest the wall. The Fog Path sent a gear with a spinning blade that rolled along the ground. And the Ash Wizard, who was not grumpy at all now, sent a box of rocket gears from the Tower of Stars, which went off like fireworks when the Horde came close.",
+      "Once, only once, a gear arrived with a little crown on it. Oda turned it over in her hands for a long time before she let Ivo put it on the board. When it turned, out came a champion: a tall, brave fighter, a little different every time, as if the Heart had picked them out especially.",
+      "The years went by, and the meadow got busier.",
+      "People came from far away to help hold the wall: travellers from eight distant lands, each with their own hats and helmets and their own shapes of blade. Every land had one kind of fighter it was especially proud of, and Ivo learned to put that one in the right place. The monks of the Bell Monastery walked down from their hill with staffs and little brass bells, and could turn a Horde soldier round to fight for the meadow, for a while. The shield casters of the Bronze Hall held up their round shields in a ring so that the Horde's stones bounced off.",
+      "And among the people who came was somebody nobody knew. They arrived at the gate one morning with a bag on their back and dust on their boots, and they asked a great many questions. What is the Heart? Why do the gears turn? Who decides where the pegs go? Ivo answered every question they could. The stranger wrote the answers down, and stayed.",
+      "The Horde kept coming, wave after wave. Sometimes there was a big captain at the end of a wave, three times the size of anyone, and then everybody on the wall held their breath. But the gears kept turning, and the wall held, and the bell on the bridge rang every morning.",
+      "One evening, when Ivo was older and Tin was still exactly the same size, a letter came from three valleys away.",
+      "It was from a village called the Gear Works. It said: *We have heard about your Heart. We have mills and forges and a granary, and a great many people. If the Heart ever needs more hands to keep it than one meadow can give, it would be welcome here.*",
+      "Ivo read it twice. Then they climbed the hill and stood beside the Keeping Wheel, and listened to the Heart ticking under the floor, steady and kind.",
+      "\"A Heart should live where the most people can keep it,\" said Ivo.",
+      "Oda, who was very old now, smiled, and did not argue.",
+      "But that is the beginning of another story."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": []
     }
    ]
   },
   {
    "no": 2,
    "title": "The Long Road",
-   "version": 2,
+   "version": 3,
    "chapters": [
     {
      "n": 1,
      "title": "The Wagon Leaves the Valley",
+     "epilogue": false,
      "paragraphs": [
       "The sky was still dark blue when Mara Quill counted the sacks.",
       "There were twenty-two sacks of flour stacked on the wagon. She counted them out loud, one finger at a time, while the lamp\nswung on its hook above her head. Then she counted them again. Counting once was how a village got surprised, and Mara did\nnot like surprises.",
@@ -848,6 +901,7 @@ window.FGW_LORE = {
     {
      "n": 2,
      "title": "The Lantern at the First Stop",
+     "epilogue": false,
      "paragraphs": [
       "The wagon reached the first stop just after noon. The road had turned to thick, sucking mud, and the wagon crawled through it\nlike a tired snail. Then the wheel made a very unhappy noise.",
       "*Crack.*",
@@ -911,6 +965,7 @@ window.FGW_LORE = {
     {
      "n": 3,
      "title": "The Marsh Witch",
+     "epilogue": false,
      "paragraphs": [
       "Mara did not like the marsh.",
       "The reeds were taller than her head, and they whispered when the wind came through them. The water was black and still, and it\nsmelled of old leaves and cold pennies. Every step made a wet sound, *squelch*, as if the ground was trying to keep her.",
@@ -969,6 +1024,7 @@ window.FGW_LORE = {
     {
      "n": 4,
      "title": "The Granary on Wheels",
+     "epilogue": false,
      "paragraphs": [
       "Before the wagon left the valley, Hesper Vale had taken Mara's hand and put a heavy iron key into it.",
       "\"That opens the grain chest on the back of the wagon,\" Hesper had said. \"It is the Works' granary, on wheels. Forty years I\nhave kept that key. Now you keep it.\"",
@@ -1027,6 +1083,7 @@ window.FGW_LORE = {
     {
      "n": 5,
      "title": "The Forge at Night",
+     "epilogue": false,
      "paragraphs": [
       "Sela Brand had a rule. If a job was hard, you did it yourself, and you did it before anybody else woke up.",
       "That was why the old forge at Bramley Cross, which nobody had lit since the smith went away in the autumn, was glowing at midnight. Sela stood in front of the fire in her leather\napron, with sweat running down her face and a hammer as heavy as a loaf of bread in her hand. The anvil rang. *Clang.\nClang. Clang.*",
@@ -1088,6 +1145,7 @@ window.FGW_LORE = {
     {
      "n": 6,
      "title": "The Lord of the Pines",
+     "epilogue": false,
      "paragraphs": [
       "The pine forest began where the road went up. The trees were tall and dark, and their branches reached over the road like\na roof made of needles.",
       "Wend Tarrow had met the wagon at the edge of the pines with twelve archers from the Whistling Wood, as she had promised\nMara long ago. Now she walked at the front, with her bow across her back and her quiver full of arrows. The archers walked behind her in\na long, careful line. Nobody spoke. Even the goats were quiet.",
@@ -1154,6 +1212,7 @@ window.FGW_LORE = {
     {
      "n": 7,
      "title": "The Bell at the Crossing",
+     "epilogue": false,
      "paragraphs": [
       "At the Crossing, the river was wide and brown, and the bridge was old and grey. Halfway across, in a stone tower, hung the\nbell.",
       "Brother Anselm had learned to ring on this bell when he was a boy, long before he went to the Works and rang its bell every\nmorning for thirty years. He had sung the hours with it: dawn, midday, and evening. The bell said the hour, Anselm sang the\nwords, and the whole river valley knew what time it was. He had been looking forward to ringing it again for the whole trip.",
@@ -1218,6 +1277,7 @@ window.FGW_LORE = {
     {
      "n": 8,
      "title": "The Bronze Warden Counts",
+     "epilogue": false,
      "paragraphs": [
       "The Bronze Hall was round, like a pot turned upside down, and every inch of its walls was covered in shields.",
       "There were big shields and small shields. There were shields with painted birds and shields with plain iron rims. And every\nsingle one of them was polished so brightly that the wagon's lamps seemed to dim when they walked in.",
@@ -1271,6 +1331,7 @@ window.FGW_LORE = {
     {
      "n": 9,
      "title": "The Keeper's Choice",
+     "epilogue": false,
      "paragraphs": [
       "Mara had not slept properly since the valley.",
       "She knew this because she had written it down. Every night, in small neat letters at the bottom of the page: *sleep: two\nhours*. Then *sleep: one hour and a half*. Then, on the night after the bell, *sleep: none, but the book was very well kept.*",
@@ -1328,6 +1389,7 @@ window.FGW_LORE = {
     {
      "n": 10,
      "title": "Home at the Battlemage Keep",
+     "epilogue": false,
      "paragraphs": [
       "The Battlemage Keep stood on the highest hill on the whole road, with a view of everything. It had tall windows, and\ntowers with pointed roofs, and a great stone door with a knocker shaped like a lightning bolt.",
       "At the top of the steps, in front of the door, stood the Battlemage King.",
@@ -1384,17 +1446,59 @@ window.FGW_LORE = {
        "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Mara Quill: a bookkeeper with a long dark plait, round glasses on a string, a ledger tucked under one arm. Juno Reyes: a rune-reader with a lantern on a stick and a long green scarf. Dov Halloran: a stocky miller with flour on his sleeves and a bunch of keys on a belt. Hesper Vale: the oldest woman in the village, white hair in a bun, a shawl, and a big iron key on a cord. Sela Brand: the smith, strong arms, a leather apron, and a hammer over one shoulder. Pim: eleven, a short cap, a big ledger held close, and an inky thumb. Tam Greer: a young driver with a wide-brimmed hat and a long whip he never uses. Wend Tarrow: captain of the archers, a long bow, and a braid with a red ribbon. The Whistle Thief (from book 1): a feathered hat and a cheeky whistle. Brother Anselm: an old bell keeper with a long grey beard and a small brass bell in his hands. The Marsh Witch: a lonely figure in a patched cloak, with a lantern on a long pole. The Lord of the Pines: a cranky old lord with a crown of pine branches and a sad frown. The Bronze Warden: a strict, tall woman in bronze armour with a clipboard of shields. The Battlemage King: a showy wizard with a tall purple hat and sparks in his hands. The whole village walks up a green hill to a tall stone keep with pointed towers and a great door. A showy wizard in a tall purple hat waves with sparks in his hands. A bookkeeper and an apprentice walk at the front, side by side, sharing a ledger."
       }
      ]
+    },
+    {
+     "n": 11,
+     "title": "The New Works",
+     "epilogue": true,
+     "paragraphs": [
+      "The first page of Pim's new ledger said *Home.* The second page said *Now what?*",
+      "The Works had arrived at the Battlemage Keep with one wagon, one Heart, a cart of goats and a great deal of hope. The rest of the village followed over the next month, cart by cart, along the road the wagon had taken, and every cart that came up the hill had the same question for Pim.",
+      "\"Where do we put the mill?\"",
+      "\"Where do we put the forge?\"",
+      "\"Where do we put the goats?\" That one was Tomas, and the goats had already decided for themselves.",
+      "Pim looked at the hill, which was wide and green and empty except for the Keep, and then at the ledger, and then at Mara, who had promised not to keep the count any more but had not promised not to help.",
+      "\"Food first,\" said Mara. \"Always food first. Nobody builds anything on an empty stomach.\"",
+      "So the first building on the hill was a farm.",
+      "Dov dug the fields himself, grumbling about the soil, and Hesper chose where the granary would go, and by the end of the first week there were rows of green shoots and a barn with a red door. The farm made food, a little at a time, every day, and Pim wrote it in the ledger every evening: *Food: a little more.*",
+      "Then a sawmill, down by the stream, for timber. Then a mine in the rocks behind the Keep, where Juno found the cold blue runes the mages needed. Then a market on the square, where traders from the valleys came to buy bread and pay in gold.",
+      "\"Four stores,\" said Pim, writing them across the top of a page, the way Mara had on the first morning of the long road. *Food. Wood. Gold. Runes.* \"Everything we build or train costs some of each. If one runs out, everything slows down.\"",
+      "\"And if you want more,\" said Mara, \"you make the building better. A bigger farm. A deeper mine. It costs something now, and it pays you back for years. That is the hardest kind of sum, Pim: spending today to have more tomorrow.\"",
+      "Pim underlined it twice.",
+      "It was a good thing they had started with food. Because the Horde came back.",
+      "It came out of the mist at the river ford, one evening in the autumn: a line of red coats and silly hats, with torches and rusty spears. Nobody knew where they had come from. The scouts who followed their tracks back found that they simply stopped, in the middle of a field, as if the Horde had stepped out of nowhere.",
+      "\"They're not from round here,\" said Wend Tarrow, who had come up from the Whistling Wood to help, and had stayed. \"They're not from anywhere I know.\"",
+      "There was no pegboard at the Keep, and no Keeping Wheel. The Heart had come, but the old way of putting gears on pegs had stayed behind in the meadow. So the Works did what the Works was good at. It built.",
+      "Sela built a barracks, where spearmen trained, and every spearman cost a sack of bread, a bundle of timber and a little gold, and took time to train. Wend built an archery workshop, and the archers came out with yew bows. Juno built a wizards' tower beside the mine, and the mages who studied there spent runes on every spell. Later there were stables for riders and knights, and a church where Brother Anselm's monks rang their bells, and a forge for crossbows, and a hall for healers. Each building could train more than one kind of fighter, once it was made bigger.",
+      "Pim learned the rhythm of it. Keep the farm busy before you train the barracks. Don't build a tower you cannot feed. Put the archers behind the spears, and the mages behind the archers.",
+      "The land helped too, if you knew it. Arrows stuck in the trees by the stream, so the Horde could not shoot through the wood. The marsh slowed everybody who walked into it. And archers on the high ground could shoot further than archers down below. Pim drew the hill in the ledger, with every tree and bog and slope, and planned around them.",
+      "The Horde came wave after wave, all that winter and into the next year. At the ford. In the wood. Up the ridge. Once with catapults hidden in the pines, once with riders racing along the hills, once in a fog so thick you could not see your own hand. Each time there was a captain at the end of it, bigger than the rest, and each time the Works held.",
+      "The Battlemage King helped. He would come out onto the Keep's steps when the Horde came, sparks fizzing from his fingers, and throw great sheets of fire over the wall, and then turn round to see if anybody was cheering. Somebody always was. Pim made sure of it.",
+      "One spring morning, a girl came up the hill road with a bow over her shoulder and a bent notebook in her pocket. She was about thirteen, and she had walked all the way from Bramley Cross.",
+      "\"My name is Ada,\" she said to Pim. \"You came through our village once, with a wagon. You shared your grain. My brother cried. I want to learn to be an archer, and to keep a book like Mara's.\"",
+      "Pim looked at her for a long time, and then at Wend, who nodded.",
+      "\"There's room,\" said Pim.",
+      "That summer, the Works needed a bigger cellar, for the grain.",
+      "They dug under the Keep, below the kitchens and the wine racks and the room where the old brooms lived. Dov's spade went through a wall that should not have been there, into a room that nobody had known about. And in the middle of the room, standing on its edge, taller than a door, was a ring of old gears, rusted and silent, the same shape as the gears in the old stories of the Keeping Wheel.",
+      "Pim stood in front of it with a lamp for a long time.",
+      "\"Mara,\" Pim said at last. \"Come and look at this. I don't think it's for grain.\"",
+      "But that is the beginning of another story."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": []
     }
    ]
   },
   {
    "no": 3,
    "title": "The Lanes",
-   "version": 2,
+   "version": 3,
    "chapters": [
     {
      "n": 1,
      "title": "The Gate Opens",
+     "epilogue": false,
      "paragraphs": [
       "Under the Battlemage Keep, below the kitchens and the wine racks and the room where the old brooms lived, there was a cellar that nobody had used for a hundred years. That morning, before the sun was up, it was full of people.",
       "In the middle of the floor stood a ring of old gears, taller than a door, set on its edge like a great brass wheel. Mara Quill held a lamp up to it. Her hair was grey now, and she wore her spectacles on a string. Beside her, Pim had the ledger open on a barrel.",
@@ -1458,6 +1562,7 @@ window.FGW_LORE = {
     {
      "n": 2,
      "title": "Through the Reed Sea",
+     "epilogue": false,
      "paragraphs": [
       "The next morning was so cold that the reeds crackled.",
       "Tobin woke on the rise with frost on his blanket. Below him, the Reed Sea stretched away into the mist, grey and silent, and in the middle of it, where it had been green and wet the day before, everything had turned white.",
@@ -1518,6 +1623,7 @@ window.FGW_LORE = {
     {
      "n": 3,
      "title": "The Road That Ran Away",
+     "epilogue": false,
      "paragraphs": [
       "Pim gave the next four places to the Hill Road.",
       "It was not an easy choice. Dunya's column needed help. But Pim had looked at Tam's map, and at the reports from the rise, and seen something the others had not: the Horde had riders, and riders would come down the Ash Road next, where it was firm and fast. And the Ash Road ran along the edge of the Pines.",
@@ -1580,6 +1686,7 @@ window.FGW_LORE = {
     {
      "n": 4,
      "title": "Lanterns on the River",
+     "epilogue": false,
      "paragraphs": [
       "The river was wide and slow and brown, and the fog lay on it like a lid.",
       "Across it, from bank to bank, stretched a boom: a long chain of logs bolted together, with iron spikes sticking up along the top like the teeth of a comb. No boat could pass it. No column could cross while it was there. And beyond the boom, moored in a long row along the far bank, waited the Horde's boats, full of soldiers, ready to row out the moment anybody tried.",
@@ -1637,6 +1744,7 @@ window.FGW_LORE = {
     {
      "n": 5,
      "title": "The Bell Road",
+     "epilogue": false,
      "paragraphs": [
       "The bell road left the Reed Road just past the river, and wound away across the fields to a grey stone monastery on a little hill. The monastery was called the Silent Bell, because its great bronze bell had not rung for years. It was the bell they had heard on the first day, far off, asking for help. Somebody inside had been ringing it as hard as they could, and then it had stopped.",
       "That afternoon, Tam Greer's convoy came along the bell road: twelve wagons of flour and dried apples and salted fish from the Keep, for the army and for Pocket's hungry company. Tam drove the first wagon himself, with his hat pulled down over his ears.",
@@ -1703,6 +1811,7 @@ window.FGW_LORE = {
     {
      "n": 6,
      "title": "Shadows and Shields",
+     "epilogue": false,
      "paragraphs": [
       "The Golden Farms lay along the Hill Road, in a long valley of wheat fields and orchards and red-roofed barns. Once they had fed the whole old kingdom. Now the Horde lived off them.",
       "\"That's why they're so strong,\" said Pocket, standing on a hill with Tobin and Wend and looking down at the valley. \"Every company that marches against you has a full belly, from these farms. And every farmer in that valley has an empty one.\"",
@@ -1767,6 +1876,7 @@ window.FGW_LORE = {
     {
      "n": 7,
      "title": "The Iron Wall",
+     "epilogue": false,
      "paragraphs": [
       "\"HOLD! HOLD! HOLD! ADVANCE! HOLD! HOLD!\"",
       "*Clang.*",
@@ -1832,6 +1942,7 @@ window.FGW_LORE = {
     {
      "n": 8,
      "title": "Night on the Hill",
+     "epilogue": false,
      "paragraphs": [
       "The man on the stool was Gate Captain Teodor, and he had held the hill in front of the Rust Gate for longer than anyone could remember.",
       "He was tall and thin and beautifully dressed, in a long velvet coat and boots so shiny you could see your face in them. Around him, across the top of the hill, stood his shield casters, holding up a ring of round bronze shields that overlapped like the scales of a fish. Nothing could get through that ring. Arrows bounced off it. Stones bounced off it.",
@@ -1894,6 +2005,7 @@ window.FGW_LORE = {
     {
      "n": 9,
      "title": "Every Road at Once",
+     "epilogue": false,
      "paragraphs": [
       "The Three-Lane Captain was everywhere at once, and they were arguing with themselves.",
       "\"We hold the left road,\" said the first voice, gruff and low, from somewhere on the Ash Road.",
@@ -1968,6 +2080,7 @@ window.FGW_LORE = {
     {
      "n": 10,
      "title": "The Stone Gate",
+     "epilogue": false,
      "paragraphs": [
       "The Stone Gate was the oldest thing in the Horde's land. It was a fort of grey stone, built so long ago that moss grew in every crack, with one great arch in the middle where all three roads went through, and a thick wall on either side. Behind it, on a mound of rusted gears, stood the Rust Throne. And across the arch, shoulder to shoulder, stood the Horde's last line.",
       "The sun was going down when the army came to it.",
@@ -2023,6 +2136,44 @@ window.FGW_LORE = {
       "At the front, Tobin carried the little brass lantern, still lit.",
       "On the other side of the gate, in the cellar of the Keep, Pim and Mara were waiting with the ledger open. Above them, the Heart was ticking, steady and slow, like a kind heartbeat under the floor of the world.",
       "\"I should like to hear it properly,\" said the King, listening. \"I find I sleep better when it ticks.\""
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": []
+    },
+    {
+     "n": 11,
+     "title": "The Roads Stay Open",
+     "epilogue": true,
+     "paragraphs": [
+      "A truce is a promise, and not everybody keeps every promise at once.",
+      "Most of the Horde went home after the Stone Gate, the way the old King had asked. Brask stayed with his mother. Sir Hobb sat on his hill and admired the view. Mott slept. The Three-Lane Captain argued only on Tuesdays. But the Horde's land was wide, and some of its companies had been marching for so long that they did not know how to stop, and some had never heard the King at all. Every so often, a company would come stamping down one of the three roads, or down two of them, or down all three at once, as if nobody had told them the war was over.",
+      "So the roads stayed open, and somebody had to keep them.",
+      "Dunya kept the Stone Gate. She made the old fort into a castle, with a flag on top and a bell in the arch, and a stable of good horses. Whenever a Horde company came down the roads, the bell rang, and a rider went out from the castle along whichever road needed help, a hero for the morning. Dunya never went herself. She said she was better at staying, and she was right.",
+      "Along the three roads, the Works built for the long haul. Pim and Tam sent wagons through the gate all summer, and at every place where the roads ran close together, a building went up: a barracks here, an archery workshop there, a wizards' tower, a stable, a church, an ice house for the frost-throwers. There were farms and sawmills behind them, and a mine in the Brass Hills, and a market at the crossroads. Nobody in the lanes had to build anything any more. It was all ready. The squads only had to train from what was there, one at a time, and make the buildings better when they could.",
+      "Bea trained the new trainees. She taught them the first thing Ada had taught her (look at the one in front of you, just the one) and the thing she had learned for herself on the Ash Road: when to slip through a gap in the hedge to help the next road, and when to stay where you promised. \"Every flank is a promise,\" she told them, the way Tobin had said it on the first day, before she was even there to hear it. Nobody had told her he said it. She had worked it out.",
+      "And when the companies came, the roads held, wave after wave, on and on, the way the sea keeps coming back to the shore.",
+      "The rest of the army went home, or did not.",
+      "Hal went back to the Keep and opened a school for flankers with a very comfortable chair. Sefa went with the healers to the Silent Bell. Osric finished his bridge. It had seven arches and a little roof in the middle where travellers could shelter from the rain, and he carved a joke into the keystone that is so old-fashioned no one can work out the ending. Pocket grew wheat on the Golden Farms and was the best farmer in the valley by the second year. Captain Clatter's riders raced the Hill Road every spring, for a prize of biscuits.",
+      "Tobin walked the old King home to the Keep, as he had promised. The King sat in a chair by the Heart and slept better than he had in a hundred years, and Captain Rivet brought the biscuits every afternoon. Sometimes, when he was awake, the King asked Tobin what the old kingdom looked like now. Tobin took to walking out along the roads to find out, so he would have something true to tell him.",
+      "What he found was that the war had turned into a valley.",
+      "Soldiers who had marched for years were putting down their spears and picking up spades. Pocket's company had farms. The trainees who had come through the portals, green as grass, were building houses with their own hands. Mills went up beside the rivers, and bakeries beside the mills, and a tavern beside the bakery, because people like to sit down at the end of the day. Nobody had planned it. It grew, the way a garden grows when people keep showing up to tend it.",
+      "Late that autumn, Lisk came back.",
+      "He had been gone since the night of the truce, looking for where the portals had come from. He came through the ring of gears in the Brass Hills one evening, thinner than before, with a strange look on his face. He went straight to the cellar of the Keep, where Pim was counting, and sat down on a barrel.",
+      "\"I followed the rings,\" said Lisk. \"The gate, and the Pines, and the Brass Hills. There are more. Old ones, hidden, all over the Horde's land. I found eleven.\" He turned his cap round in his hands. \"Most of them only open onto places we know. But one of them doesn't.\"",
+      "\"Where does it open?\" asked Pim.",
+      "\"I don't know,\" said Lisk. \"Somewhere none of us has been. There were lights, and a sound like bells, very far off. And a tick.\" He looked up at the ceiling, towards the room where the Heart was. \"Pim, it ticked in time with ours.\"",
+      "Pim went very still.",
+      "Upstairs, the Heart was ticking, as it always did, steady and slow. Pim had heard it every day for years. But that night, sitting very quietly in the cellar beside Lisk, Pim listened harder than ever before. And underneath the Heart's own tick, so faint that you could only hear it if you were already listening, there was another one, answering.",
+      "Teodor wrote it all down. He had a whole shelf of notebooks by then: the gate that carried four, the road that ran away, the lanterns on the river, the night on the hill. When he had finished the last one, he went back to the beginning and read it all again, and found that something was missing.",
+      "\"It's all about the leaders,\" he said to the old King, one afternoon by the Heart. \"Tobin, and Dunya, and Wend, and Pim, and the rest. It's a good story. But it isn't everyone's story.\"",
+      "\"Whose story is missing?\" asked the King.",
+      "Teodor thought about it. He thought about all the people who had come and gone: the refugees in the Pines, the trainees, the farmers who stayed, the soldiers who settled. Thousands of people, each with a story nobody had written down.",
+      "\"Somebody who arrived knowing nothing,\" said Teodor slowly. \"Who didn't know what the Heart was, or why the gears turned, or who to trust. Who had to find it all out, one choice at a time.\" He frowned. \"Ivo told me about someone like that, once. Somebody who came to the meadow with dust on their boots, on the very first morning, and asked a great many questions.\"",
+      "\"What happened to them?\" asked the King.",
+      "\"I don't know,\" said Teodor. \"It depends what they chose.\"",
+      "That is somebody else's story. It begins a long time ago, on the morning the Heart first ticked, with a stranger at the edge of a meadow, a bag on their back, and no idea at all how anything works.",
+      "It could be yours."
      ],
      "audio": null,
      "timing": null,

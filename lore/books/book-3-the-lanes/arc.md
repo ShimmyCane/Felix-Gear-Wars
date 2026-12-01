@@ -78,5 +78,11 @@ changes as people join and leave (chapters 4 to 8); Tobin trusts the other leade
 - The ruse question (4) is answered by Tobin telling the King exactly what the army did (10).
 - The shared lantern (8) is still lit at the Stone Gate (10).
 
+## Epilogue: The Roads Stay Open (chapter 11)
+Bridges the book to Campaign 3, which keeps the lanes busy after the truce: some companies never heard the King, so the roads are kept.
+Dunya's castle sends out a hero; the buildings are already up along the roads; Bea teaches flanking as a promise; the waves keep coming.
+Then the war becomes a valley (Campaign 4): soldiers settle, mills and bakeries and a tavern go up. Lisk finds a ring that opens somewhere
+unknown, ticking in time with the Heart. Teodor's missing story is the newcomer from book 1's epilogue: book 4. "It could be yours."
+
 ## Open for later
 Where the portals came from. What the old kingdom looks like with its power back.

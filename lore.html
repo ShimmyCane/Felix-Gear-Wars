@@ -218,7 +218,7 @@
   function bookOpen(bi) {
     if (bi === 0) return true;
     var prev = books[bi - 1], s = readSet();
-    return prev.chapters.every(function (c) { return s.indexOf(prev.no + '-' + c.n) >= 0; });
+    return prev.chapters.every(function (c) { return c.epilogue || s.indexOf(prev.no + '-' + c.n) >= 0; });   // the epilogue is a bonus, not a lock
   }
   function firstUnread() {
     var s = readSet(), bi = 0;
@@ -260,8 +260,9 @@
     b = bi; n = k; var book = books[bi], c = book.chapters[k - 1];
     markRead(bi, k);
     document.getElementById('loreBook').textContent = 'Book ' + book.no + ': ' + book.title;
-    document.getElementById('loreTitle').textContent = 'Chapter ' + c.n + ': ' + c.title;
-    document.title = 'Lore: Book ' + book.no + ', Chapter ' + c.n + ' \u00b7 ' + c.title;
+    var head = c.epilogue ? 'Epilogue' : 'Chapter ' + c.n;
+    document.getElementById('loreTitle').textContent = head + ': ' + c.title;
+    document.title = 'Lore: Book ' + book.no + ', ' + head + ' \u00b7 ' + c.title;
     card.textContent = '';
     c.paragraphs.forEach(function (t) {
       var p = document.createElement('p');
@@ -282,14 +283,15 @@
     Array.prototype.forEach.call(nav.children, function (x, i) { x.setAttribute('aria-current', i === k - 1 ? 'true' : 'false'); });
     buildBookBar();
     Array.prototype.forEach.call(bookBar.children, function (x) { x.setAttribute('aria-current', +x.getAttribute('data-bi') === bi ? 'true' : 'false'); });
-    document.getElementById('loreProgress').textContent = 'Book ' + book.no + ' \u00b7 chapter ' + k + ' of ' + book.chapters.length + (book.version ? ' \u00b7 version ' + book.version : '');
+    var tens = book.chapters.filter(function (x) { return !x.epilogue; }).length;
+    document.getElementById('loreProgress').textContent = 'Book ' + book.no + ' \u00b7 ' + (c.epilogue ? 'epilogue' : 'chapter ' + k + ' of ' + tens) + (book.version ? ' \u00b7 version ' + book.version : '');
     if (push) history.replaceState(null, '', '#' + book.no + '-' + k);
     window.scrollTo(0, 0);
   }
   function buildNav(bi) {
     nav.textContent = '';
     books[bi].chapters.forEach(function (c) {
-      var x = document.createElement('button'); x.type = 'button'; x.textContent = c.n; x.setAttribute('aria-label', 'Chapter ' + c.n + ': ' + c.title);
+      var x = document.createElement('button'); x.type = 'button'; x.textContent = c.epilogue ? 'Epilogue' : c.n; x.setAttribute('aria-label', (c.epilogue ? 'Epilogue' : 'Chapter ' + c.n) + ': ' + c.title);
       x.addEventListener('click', function () { show(bi, c.n, true); });
       nav.appendChild(x);
     });

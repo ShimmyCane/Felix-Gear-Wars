@@ -57,6 +57,13 @@ to stop the Heart so he can rest. Ivo asks the golden-rule question. The answer 
 The village winds the wheel together, in turns, each morning. The spearman stands guard at the roof. The Rust Horde marches off, still
 grumbling, and still on speaking terms with Ivo.
 
+## Epilogue: The Wall and the Wheel (chapter 11)
+Bridges the book to Campaign 1, which is about defending the meadow rather than winning captains over: the Horde companies who never met Ivo
+keep coming in waves, so the village builds a wall and towers, and Oda shows Ivo the pegboard, where every gear the Heart turns makes a
+fighter. Gears cost more each time; two gears or one merged gear; counters; lightning, spinning-blade and rocket gears; the crown gear's
+champion; travellers from eight lands; the monks and the shield casters. A stranger arrives asking questions (book 4's newcomer).
+Ends with the Works' letter: the Heart should live where the most people can keep it (book 2).
+
 ## Open threads (left for later books)
 - What is at the bottom of the hill, under the Keeping Wheel.
 - Where the Abbot of the Bell and the Bronze Bulwark come from. They're further down the road.
