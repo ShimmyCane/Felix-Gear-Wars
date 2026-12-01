@@ -1,0 +1,3865 @@
+{
+ "title": "Book 4: the tree (framework, version 2)",
+ "fail": [],
+ "warn": [
+  "ending 50 (A Quiet Life) is predicted 10.2% of readers (target: under 5%)",
+  "ending 161 (A Rest Well Earned) is predicted 6.7% of readers (target: under 5%)",
+  "ending 114 (Bread for the Squads) is predicted 6.0% of readers (target: under 5%)",
+  "ending 49 (Exiled) is predicted 5.4% of readers (target: under 5%)",
+  "ending 71 (Drowned at the Ford) is predicted 5.3% of readers (target: under 5%)",
+  "ending 101 (Keeper of the Old Hall) is predicted 5.2% of readers (target: under 5%)",
+  "ending 66 (Caught in the Grave Field) is predicted 5.1% of readers (target: under 5%)"
+ ],
+ "info": [
+  "pages 160 (written 50, stubs 110); choice pages 115; endings 45",
+  "choices 279; per page: 2 on 78%, 3 on 17%, 4 or more on 5% (target 70, 20, 10)",
+  "endings by kind: life 16, early 12, trap 10, small 7 (target life 16, early 12, trap 6, small 6)",
+  "roads a reader can walk: 865019; longest 21 choice pages; full roads within 18 to 25 pages: 70%",
+  "reader sheets explored: 1306107"
+ ],
+ "targets": {
+  "choices": {
+   "2": 0.7,
+   "3": 0.2,
+   "4": 0.1
+  },
+  "endings": [
+   30,
+   50
+  ],
+  "kinds": {
+   "life": 16,
+   "early": 12,
+   "trap": 6,
+   "small": 6
+  },
+  "longest": 25,
+  "full_length": [
+   18,
+   25
+  ],
+  "max_share": 0.05,
+  "favourite": 0.7,
+  "obvious_trap": 0.25
+ },
+ "readers": 20000,
+ "longest": 21,
+ "dist": {
+  "2": 90,
+  "3": 19,
+  "4": 6
+ },
+ "kinds": {
+  "early": 12,
+  "trap": 10,
+  "small": 7,
+  "life": 16
+ },
+ "roads_total": 865019,
+ "lengths": {
+  "18": {
+   "life": 200094,
+   "small": 59426,
+   "trap": 16256
+  },
+  "17": {
+   "life": 132872,
+   "trap": 15312,
+   "small": 40508
+  },
+  "15": {
+   "small": 9987,
+   "life": 11184,
+   "trap": 3007,
+   "early": 384
+  },
+  "12": {
+   "early": 608,
+   "small": 1078,
+   "trap": 203
+  },
+  "16": {
+   "life": 32213,
+   "trap": 10665,
+   "small": 15376,
+   "early": 48
+  },
+  "14": {
+   "small": 5467,
+   "early": 700,
+   "life": 978,
+   "trap": 1293
+  },
+  "10": {
+   "small": 143,
+   "early": 60,
+   "trap": 41
+  },
+  "19": {
+   "life": 172523,
+   "small": 57562,
+   "trap": 4648
+  },
+  "13": {
+   "early": 920,
+   "trap": 275,
+   "small": 1931,
+   "life": 14
+  },
+  "11": {
+   "small": 401,
+   "early": 179,
+   "trap": 104
+  },
+  "9": {
+   "early": 47,
+   "small": 22,
+   "trap": 2
+  },
+  "7": {
+   "early": 17,
+   "small": 27,
+   "trap": 3
+  },
+  "20": {
+   "life": 46771,
+   "small": 15864,
+   "trap": 384
+  },
+  "8": {
+   "early": 27,
+   "small": 3,
+   "trap": 5
+  },
+  "21": {
+   "life": 4068,
+   "small": 1312
+  },
+  "5": {
+   "early": 1,
+   "trap": 1
+  },
+  "3": {
+   "early": 2
+  },
+  "4": {
+   "early": 1,
+   "trap": 2
+  }
+ },
+ "states": 1306107,
+ "pages": {
+  "1": {
+   "col": 0,
+   "row": 0.0,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 1.0,
+   "shares": [
+    0.327,
+    0.385,
+    0.288
+   ],
+   "taken": [
+    0.32595,
+    0.3791,
+    0.29495
+   ],
+   "pulls": [
+    [
+     "danger"
+    ],
+    [
+     "curiosity"
+    ],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "2": {
+   "col": 1,
+   "row": -1.0,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.32595,
+   "shares": [
+    0.37,
+    0.63
+   ],
+   "taken": [
+    0.3620187145267679,
+    0.6379812854732321
+   ],
+   "pulls": [
+    [],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "3": {
+   "col": 1,
+   "row": 0.0,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.3791,
+   "shares": [
+    0.526,
+    0.474
+   ],
+   "taken": [
+    0.5279609601688209,
+    0.4720390398311791
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "4": {
+   "col": 1,
+   "row": 1.0,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.29495,
+   "shares": [
+    0.409,
+    0.591
+   ],
+   "taken": [
+    0.40464485506017966,
+    0.5953551449398203
+   ],
+   "pulls": [
+    [
+     "reward"
+    ],
+    [
+     "reward",
+     "right"
+    ]
+   ]
+  },
+  "5": {
+   "col": 2,
+   "row": -2.5,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.118,
+   "shares": [
+    0.364,
+    0.327,
+    0.309
+   ],
+   "taken": [
+    0.3389830508474576,
+    0.3402542372881356,
+    0.3207627118644068
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "right"
+    ],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "6": {
+   "col": 2,
+   "row": -1.5,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.20795,
+   "shares": [
+    0.439,
+    0.561
+   ],
+   "taken": [
+    0.44121182976677087,
+    0.5587881702332291
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "right",
+     "safe"
+    ]
+   ]
+  },
+  "7": {
+   "col": 2,
+   "row": -0.5,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.20015,
+   "shares": [
+    0.333,
+    0.667
+   ],
+   "taken": [
+    0.3382463152635523,
+    0.6617536847364477
+   ],
+   "pulls": [
+    [],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "8": {
+   "col": 2,
+   "row": 0.5,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.17895,
+   "shares": [
+    0.409,
+    0.591
+   ],
+   "taken": [
+    0.41464096116233584,
+    0.5853590388376642
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "reward",
+     "right"
+    ]
+   ]
+  },
+  "9": {
+   "col": 2,
+   "row": 1.5,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.11935,
+   "shares": [
+    0.228,
+    0.456,
+    0.316
+   ],
+   "taken": [
+    0.2073732718894009,
+    0.4750733137829912,
+    0.31755341432760786
+   ],
+   "pulls": [
+    [
+     "reward"
+    ],
+    [
+     "curiosity",
+     "reward",
+     "right"
+    ],
+    [
+     "reward",
+     "danger"
+    ]
+   ]
+  },
+  "10": {
+   "col": 2,
+   "row": 2.5,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.1756,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.4977220956719818,
+    0.5022779043280182
+   ],
+   "pulls": [
+    [
+     "curiosity",
+     "safe"
+    ],
+    [
+     "reward",
+     "danger"
+    ]
+   ]
+  },
+  "51": {
+   "col": 3,
+   "row": -5.0,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.04,
+   "shares": [
+    0.362,
+    0.213,
+    0.426
+   ],
+   "taken": [
+    0.3275,
+    0.2325,
+    0.44
+   ],
+   "pulls": [
+    [
+     "danger"
+    ],
+    [],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "62": {
+   "col": 4,
+   "row": -1.5,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.0176,
+   "shares": [
+    0.213,
+    0.426,
+    0.362
+   ],
+   "taken": [
+    0.20738636363636365,
+    0.4403409090909091,
+    0.3522727272727273
+   ],
+   "pulls": [
+    [],
+    [
+     "curiosity"
+    ],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "63": {
+   "col": 5,
+   "row": -0.5,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.045,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "52": {
+   "col": 3,
+   "row": -4.0,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.09175,
+   "shares": [
+    0.305,
+    0.695
+   ],
+   "taken": [
+    0.2959128065395095,
+    0.7040871934604904
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "curiosity",
+     "reward",
+     "right",
+     "safe"
+    ]
+   ]
+  },
+  "53": {
+   "col": 3,
+   "row": -3.0,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.1162,
+   "shares": [
+    0.253,
+    0.405,
+    0.342
+   ],
+   "taken": [
+    0.25903614457831325,
+    0.4070567986230637,
+    0.33390705679862304
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "curiosity",
+     "danger",
+     "safe"
+    ],
+    [
+     "curiosity",
+     "danger"
+    ]
+   ]
+  },
+  "54": {
+   "col": 3,
+   "row": -1.0,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.0677,
+   "shares": [
+    0.357,
+    0.643
+   ],
+   "taken": [
+    0.3567208271787297,
+    0.6432791728212703
+   ],
+   "pulls": [
+    [],
+    [
+     "reward"
+    ]
+   ]
+  },
+  "55": {
+   "col": 3,
+   "row": 0.0,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.13245,
+   "shares": [
+    0.417,
+    0.583
+   ],
+   "taken": [
+    0.4095885239713099,
+    0.59041147602869
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "curiosity",
+     "right"
+    ]
+   ]
+  },
+  "64": {
+   "col": 4,
+   "row": -0.5,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.05425,
+   "shares": [
+    0.4,
+    0.6
+   ],
+   "taken": [
+    0.38433179723502303,
+    0.6156682027649769
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "curiosity",
+     "danger"
+    ]
+   ]
+  },
+  "65": {
+   "col": 5,
+   "row": 0.5,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.0334,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "56": {
+   "col": 3,
+   "row": -2.0,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.11435,
+   "shares": [
+    0.667,
+    0.333
+   ],
+   "taken": [
+    0.6633143856580673,
+    0.33668561434193267
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    []
+   ]
+  },
+  "57": {
+   "col": 3,
+   "row": 1.0,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.10475,
+   "shares": [
+    0.526,
+    0.474
+   ],
+   "taken": [
+    0.5231503579952267,
+    0.47684964200477326
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "reward"
+    ]
+   ]
+  },
+  "66": {
+   "col": 4,
+   "row": 0.5,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.04995,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "58": {
+   "col": 3,
+   "row": 2.0,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.02475,
+   "shares": [
+    0.343,
+    0.388,
+    0.269
+   ],
+   "taken": [
+    0.3939393939393939,
+    0.3515151515151515,
+    0.2545454545454545
+   ],
+   "pulls": [
+    [
+     "reward",
+     "safe"
+    ],
+    [
+     "reward",
+     "right"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "59": {
+   "col": 3,
+   "row": 3.0,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.0567,
+   "shares": [
+    0.378,
+    0.622
+   ],
+   "taken": [
+    0.36948853615520283,
+    0.6305114638447972
+   ],
+   "pulls": [
+    [
+     "danger"
+    ],
+    [
+     "curiosity",
+     "right"
+    ]
+   ]
+  },
+  "60": {
+   "col": 3,
+   "row": 4.0,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.0874,
+   "shares": [
+    0.417,
+    0.583
+   ],
+   "taken": [
+    0.39359267734553777,
+    0.6064073226544623
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "curiosity",
+     "reward"
+    ]
+   ]
+  },
+  "61": {
+   "col": 3,
+   "row": 5.0,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.0882,
+   "shares": [
+    0.367,
+    0.633
+   ],
+   "taken": [
+    0.3577097505668934,
+    0.6422902494331065
+   ],
+   "pulls": [
+    [
+     "reward"
+    ],
+    [
+     "reward",
+     "right",
+     "safe"
+    ]
+   ]
+  },
+  "67": {
+   "col": 4,
+   "row": 1.5,
+   "stage": 0,
+   "knot_column": false,
+   "visit": 0.03155,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "11": {
+   "col": 6,
+   "row": 0.0,
+   "stage": 0,
+   "knot_column": true,
+   "visit": 0.76435,
+   "shares": [
+    0.235,
+    0.235,
+    0.235,
+    0.294
+   ],
+   "taken": [
+    0.11866291620331,
+    0.3053574932949565,
+    0.04350101393340747,
+    0.532478576568326
+   ],
+   "pulls": [
+    [],
+    [],
+    [],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "12": {
+   "col": 8,
+   "row": 0.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.28135,
+   "shares": [
+    0.333,
+    0.667
+   ],
+   "taken": [
+    0.34121201350630886,
+    0.6587879864936911
+   ],
+   "pulls": [
+    [],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "13": {
+   "col": 9,
+   "row": 0.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.27805,
+   "shares": [
+    0.222,
+    0.222,
+    0.222,
+    0.333
+   ],
+   "taken": [
+    0.2503146916022298,
+    0.09206977162380867,
+    0.26649883114547745,
+    0.3911167056284841
+   ],
+   "pulls": [
+    [],
+    [],
+    [],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "14": {
+   "col": 7,
+   "row": -0.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.407,
+   "shares": [
+    0.243,
+    0.243,
+    0.097,
+    0.272,
+    0.146
+   ],
+   "taken": [
+    0.20601965601965602,
+    0.027886977886977887,
+    0.04176904176904177,
+    0.46842751842751845,
+    0.2558968058968059
+   ],
+   "pulls": [
+    [
+     "danger",
+     "right"
+    ],
+    [
+     "curiosity",
+     "safe"
+    ],
+    [],
+    [
+     "curiosity",
+     "reward"
+    ],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "15": {
+   "col": 9,
+   "row": 1.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.113,
+   "shares": [
+    0.263,
+    0.263,
+    0.474
+   ],
+   "taken": [
+    0.2570796460176991,
+    0.270353982300885,
+    0.4725663716814159
+   ],
+   "pulls": [
+    [],
+    [],
+    [
+     "right"
+    ]
+   ]
+  },
+  "71": {
+   "col": 10,
+   "row": 5.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0534,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "69": {
+   "col": 10,
+   "row": 3.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.02905,
+   "shares": [
+    0.386,
+    0.614
+   ],
+   "taken": [
+    0.3958691910499139,
+    0.6041308089500861
+   ],
+   "pulls": [
+    [
+     "danger"
+    ],
+    [
+     "curiosity",
+     "danger"
+    ]
+   ]
+  },
+  "73": {
+   "col": 11,
+   "row": 5.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.01755,
+   "shares": [
+    0.583,
+    0.417
+   ],
+   "taken": [
+    0.6011396011396012,
+    0.39886039886039887
+   ],
+   "pulls": [
+    [
+     "curiosity",
+     "right"
+    ],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "78": {
+   "col": 12,
+   "row": 4.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.007,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "70": {
+   "col": 10,
+   "row": 4.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.03055,
+   "shares": [
+    0.526,
+    0.474
+   ],
+   "taken": [
+    0.5384615384615384,
+    0.46153846153846156
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "72": {
+   "col": 12,
+   "row": 2.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0385,
+   "shares": [
+    0.37,
+    0.63
+   ],
+   "taken": [
+    0.37792207792207794,
+    0.6220779220779221
+   ],
+   "pulls": [
+    [],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "75": {
+   "col": 11,
+   "row": 6.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0141,
+   "shares": [
+    0.357,
+    0.643
+   ],
+   "taken": [
+    0.3900709219858156,
+    0.6099290780141844
+   ],
+   "pulls": [
+    [],
+    [
+     "right"
+    ]
+   ]
+  },
+  "76": {
+   "col": 13,
+   "row": 3.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0526,
+   "shares": [
+    0.233,
+    0.233,
+    0.535
+   ],
+   "taken": [
+    0.2262357414448669,
+    0.22908745247148288,
+    0.5446768060836502
+   ],
+   "pulls": [
+    [],
+    [],
+    [
+     "reward",
+     "safe"
+    ]
+   ]
+  },
+  "77": {
+   "col": 14,
+   "row": 0.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.02865,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "16": {
+   "col": 10,
+   "row": 2.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.2941,
+   "shares": [
+    0.591,
+    0.409
+   ],
+   "taken": [
+    0.583134988099286,
+    0.41686501190071407
+   ],
+   "pulls": [
+    [
+     "reward",
+     "right"
+    ],
+    [
+     "reward"
+    ]
+   ]
+  },
+  "79": {
+   "col": 11,
+   "row": 3.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.1715,
+   "shares": [
+    0.697,
+    0.303
+   ],
+   "taken": [
+    0.7,
+    0.3
+   ],
+   "pulls": [
+    [
+     "right",
+     "safe"
+    ],
+    []
+   ]
+  },
+  "80": {
+   "col": 11,
+   "row": 4.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.1226,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.5048939641109299,
+    0.49510603588907015
+   ],
+   "pulls": [
+    [
+     "reward"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "81": {
+   "col": 12,
+   "row": 1.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.12005,
+   "shares": [
+    0.625,
+    0.375
+   ],
+   "taken": [
+    0.6255726780508122,
+    0.3744273219491878
+   ],
+   "pulls": [
+    [
+     "curiosity",
+     "safe"
+    ],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "84": {
+   "col": 13,
+   "row": 0.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.04495,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "83": {
+   "col": 12,
+   "row": 3.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0619,
+   "shares": [
+    0.571,
+    0.159,
+    0.27
+   ],
+   "taken": [
+    0.5525040387722132,
+    0.15024232633279483,
+    0.2972536348949919
+   ],
+   "pulls": [
+    [
+     "curiosity",
+     "reward",
+     "right"
+    ],
+    [],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "82": {
+   "col": 13,
+   "row": 2.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.23075,
+   "shares": [
+    0.455,
+    0.545
+   ],
+   "taken": [
+    0.4539544962080173,
+    0.5460455037919827
+   ],
+   "pulls": [
+    [
+     "safe"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "17": {
+   "col": 8,
+   "row": -2.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.08385,
+   "shares": [
+    0.383,
+    0.283,
+    0.333
+   ],
+   "taken": [
+    0.12224209898628503,
+    0.4180083482409064,
+    0.4597495527728086
+   ],
+   "pulls": [
+    [
+     "right",
+     "safe"
+    ],
+    [
+     "danger"
+    ],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "85": {
+   "col": 9,
+   "row": -3.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0488,
+   "shares": [
+    0.591,
+    0.409
+   ],
+   "taken": [
+    0.5799180327868853,
+    0.42008196721311475
+   ],
+   "pulls": [
+    [
+     "reward",
+     "right"
+    ],
+    [
+     "reward"
+    ]
+   ]
+  },
+  "87": {
+   "col": 10,
+   "row": -5.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0488,
+   "shares": [
+    0.263,
+    0.474,
+    0.263
+   ],
+   "taken": [
+    0.257172131147541,
+    0.5010245901639344,
+    0.24180327868852458
+   ],
+   "pulls": [
+    [],
+    [
+     "reward"
+    ],
+    []
+   ]
+  },
+  "86": {
+   "col": 9,
+   "row": -2.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.03505,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.514978601997147,
+    0.48502139800285304
+   ],
+   "pulls": [
+    [
+     "danger"
+    ],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "88": {
+   "col": 10,
+   "row": -4.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.01805,
+   "shares": [
+    0.591,
+    0.409
+   ],
+   "taken": [
+    0.5484764542936288,
+    0.4515235457063712
+   ],
+   "pulls": [
+    [
+     "reward",
+     "right"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "90": {
+   "col": 11,
+   "row": -6.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0099,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "89": {
+   "col": 11,
+   "row": -5.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.02515,
+   "shares": [
+    0.643,
+    0.357
+   ],
+   "taken": [
+    0.6202783300198808,
+    0.3797216699801193
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    []
+   ]
+  },
+  "18": {
+   "col": 10,
+   "row": -1.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0696,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.5222701149425287,
+    0.47772988505747127
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "91": {
+   "col": 11,
+   "row": -3.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.03635,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.5075653370013755,
+    0.4924346629986245
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "reward"
+    ]
+   ]
+  },
+  "92": {
+   "col": 11,
+   "row": -2.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.03325,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.5037593984962406,
+    0.49624060150375937
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "94": {
+   "col": 12,
+   "row": -2.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0165,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "93": {
+   "col": 12,
+   "row": -3.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0531,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.4755178907721281,
+    0.524482109227872
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "95": {
+   "col": 13,
+   "row": -3.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0531,
+   "shares": [
+    0.514,
+    0.486
+   ],
+   "taken": [
+    0.524482109227872,
+    0.4755178907721281
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "19": {
+   "col": 10,
+   "row": 0.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0256,
+   "shares": [
+    0.299,
+    0.299,
+    0.403
+   ],
+   "taken": [
+    0.3203125,
+    0.29296875,
+    0.38671875
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "curiosity"
+    ],
+    [
+     "curiosity",
+     "danger"
+    ]
+   ]
+  },
+  "96": {
+   "col": 11,
+   "row": -0.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0082,
+   "shares": [
+    0.667,
+    0.333
+   ],
+   "taken": [
+    0.6707317073170732,
+    0.32926829268292684
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    []
+   ]
+  },
+  "99": {
+   "col": 12,
+   "row": -1.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0027,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "97": {
+   "col": 11,
+   "row": 0.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0075,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.4866666666666667,
+    0.5133333333333333
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "98": {
+   "col": 12,
+   "row": -0.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.013,
+   "shares": [
+    0.368,
+    0.263,
+    0.368
+   ],
+   "taken": [
+    0.39615384615384613,
+    0.22692307692307692,
+    0.3769230769230769
+   ],
+   "pulls": [
+    [
+     "curiosity",
+     "right"
+    ],
+    [
+     "curiosity"
+    ],
+    [
+     "curiosity",
+     "right"
+    ]
+   ]
+  },
+  "157": {
+   "col": 13,
+   "row": -2.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0049,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "20": {
+   "col": 10,
+   "row": 1.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0741,
+   "shares": [
+    0.312,
+    0.688
+   ],
+   "taken": [
+    0.32860998650472334,
+    0.6713900134952766
+   ],
+   "pulls": [
+    [],
+    [
+     "danger",
+     "safe"
+    ]
+   ]
+  },
+  "101": {
+   "col": 11,
+   "row": 2.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.04975,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "100": {
+   "col": 11,
+   "row": 1.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.02435,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.5503080082135524,
+    0.44969199178644764
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "102": {
+   "col": 12,
+   "row": 0.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.02435,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.5154004106776181,
+    0.48459958932238195
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "103": {
+   "col": 13,
+   "row": -1.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.02435,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.5359342915811088,
+    0.46406570841889117
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "21": {
+   "col": 8,
+   "row": -1.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.01135,
+   "shares": [
+    0.667,
+    0.333
+   ],
+   "taken": [
+    0.6960352422907489,
+    0.3039647577092511
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    []
+   ]
+  },
+  "104": {
+   "col": 9,
+   "row": -1.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0079,
+   "shares": [
+    0.4,
+    0.6
+   ],
+   "taken": [
+    0.3924050632911392,
+    0.6075949367088608
+   ],
+   "pulls": [
+    [],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "105": {
+   "col": 10,
+   "row": -3.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.00825,
+   "shares": [
+    0.395,
+    0.605
+   ],
+   "taken": [
+    0.3939393939393939,
+    0.6060606060606061
+   ],
+   "pulls": [
+    [
+     "safe"
+    ],
+    [
+     "right",
+     "safe"
+    ]
+   ]
+  },
+  "106": {
+   "col": 10,
+   "row": -2.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0031,
+   "shares": [
+    0.4,
+    0.6
+   ],
+   "taken": [
+    0.4032258064516129,
+    0.5967741935483871
+   ],
+   "pulls": [
+    [],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "107": {
+   "col": 11,
+   "row": -4.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.00125,
+   "shares": [
+    0.469,
+    0.531
+   ],
+   "taken": [
+    0.48,
+    0.52
+   ],
+   "pulls": [
+    [
+     "safe"
+    ],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "108": {
+   "col": 12,
+   "row": -4.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.00065,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "68": {
+   "col": 7,
+   "row": 0.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.03325,
+   "shares": [
+    0.667,
+    0.333
+   ],
+   "taken": [
+    0.6541353383458647,
+    0.3458646616541353
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    []
+   ]
+  },
+  "109": {
+   "col": 8,
+   "row": 1.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.02175,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.49885057471264366,
+    0.5011494252873563
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "110": {
+   "col": 8,
+   "row": 2.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0115,
+   "shares": [
+    0.469,
+    0.531
+   ],
+   "taken": [
+    0.48695652173913045,
+    0.5130434782608696
+   ],
+   "pulls": [
+    [
+     "safe"
+    ],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "112": {
+   "col": 9,
+   "row": 3.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0059,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "111": {
+   "col": 9,
+   "row": 2.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.02735,
+   "shares": [
+    0.357,
+    0.643
+   ],
+   "taken": [
+    0.3180987202925046,
+    0.6819012797074955
+   ],
+   "pulls": [
+    [],
+    [
+     "right"
+    ]
+   ]
+  },
+  "22": {
+   "col": 15,
+   "row": 0.0,
+   "stage": 1,
+   "knot_column": true,
+   "visit": 0.45225,
+   "shares": [
+    0.077,
+    0.077,
+    0.077,
+    0.097,
+    0.077,
+    0.104,
+    0.104,
+    0.097,
+    0.077,
+    0.116,
+    0.097
+   ],
+   "taken": [
+    0.02863460475400774,
+    0.13466003316749586,
+    0.04123825317855168,
+    0.0863460475400774,
+    0.012271973466003316,
+    0.0028745163073521283,
+    0.0962962962962963,
+    0.053178551686014375,
+    0.0568269762299613,
+    0.18032061912658928,
+    0.3073521282476506
+   ],
+   "pulls": [
+    [],
+    [],
+    [],
+    [
+     "safe"
+    ],
+    [],
+    [
+     "danger"
+    ],
+    [
+     "danger"
+    ],
+    [
+     "safe"
+    ],
+    [],
+    [
+     "curiosity"
+    ],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "158": {
+   "col": 17,
+   "row": 5.0,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.1604,
+   "shares": [
+    0.591,
+    0.409
+   ],
+   "taken": [
+    0.5801122194513716,
+    0.4198877805486284
+   ],
+   "pulls": [
+    [
+     "reward",
+     "right"
+    ],
+    [
+     "reward"
+    ]
+   ]
+  },
+  "159": {
+   "col": 8,
+   "row": -0.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.10415,
+   "shares": [
+    0.556,
+    0.444
+   ],
+   "taken": [
+    0.5712914066250601,
+    0.42870859337494
+   ],
+   "pulls": [
+    [
+     "curiosity",
+     "safe"
+    ],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "160": {
+   "col": 16,
+   "row": 4.5,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.139,
+   "shares": [
+    0.429,
+    0.571
+   ],
+   "taken": [
+    0.4327338129496403,
+    0.5672661870503597
+   ],
+   "pulls": [
+    [
+     "safe"
+    ],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "161": {
+   "col": 20,
+   "row": 3.5,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.0689,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "114": {
+   "col": 17,
+   "row": 8.0,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.06015,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "23": {
+   "col": 16,
+   "row": -4.5,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.01295,
+   "shares": [
+    0.426,
+    0.574
+   ],
+   "taken": [
+    0.4555984555984556,
+    0.5444015444015444
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "curiosity",
+     "danger"
+    ]
+   ]
+  },
+  "115": {
+   "col": 17,
+   "row": -8.0,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.0059,
+   "shares": [
+    0.37,
+    0.63
+   ],
+   "taken": [
+    0.3559322033898305,
+    0.6440677966101694
+   ],
+   "pulls": [
+    [],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "116": {
+   "col": 18,
+   "row": -2.0,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.0059,
+   "shares": [
+    0.541,
+    0.459
+   ],
+   "taken": [
+    0.4915254237288136,
+    0.5084745762711864
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "24": {
+   "col": 16,
+   "row": -3.5,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.0609,
+   "shares": [
+    0.321,
+    0.268,
+    0.411
+   ],
+   "taken": [
+    0.21510673234811165,
+    0.31773399014778325,
+    0.4671592775041051
+   ],
+   "pulls": [
+    [
+     "reward"
+    ],
+    [
+     "safe"
+    ],
+    [
+     "reward",
+     "safe"
+    ]
+   ]
+  },
+  "117": {
+   "col": 17,
+   "row": -6.0,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.03245,
+   "shares": [
+    0.474,
+    0.526
+   ],
+   "taken": [
+    0.49768875192604006,
+    0.50231124807396
+   ],
+   "pulls": [
+    [
+     "reward"
+    ],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "118": {
+   "col": 18,
+   "row": -1.0,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.03245,
+   "shares": [
+    0.474,
+    0.526
+   ],
+   "taken": [
+    0.48228043143297383,
+    0.5177195685670262
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "25": {
+   "col": 16,
+   "row": -2.5,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.01865,
+   "shares": [
+    0.4,
+    0.6
+   ],
+   "taken": [
+    0.38873994638069703,
+    0.6112600536193029
+   ],
+   "pulls": [
+    [],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "119": {
+   "col": 17,
+   "row": -4.0,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.00725,
+   "shares": [
+    0.34,
+    0.66
+   ],
+   "taken": [
+    0.36551724137931035,
+    0.6344827586206897
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "curiosity",
+     "danger",
+     "right"
+    ]
+   ]
+  },
+  "120": {
+   "col": 17,
+   "row": -3.0,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.0114,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.5043859649122807,
+    0.4956140350877193
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "26": {
+   "col": 16,
+   "row": -1.5,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.03905,
+   "shares": [
+    0.531,
+    0.469
+   ],
+   "taken": [
+    0.5236875800256082,
+    0.47631241997439183
+   ],
+   "pulls": [
+    [
+     "danger"
+    ],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "121": {
+   "col": 17,
+   "row": -2.0,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.03905,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.5172855313700384,
+    0.4827144686299616
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "27": {
+   "col": 16,
+   "row": -0.5,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.00555,
+   "shares": [
+    0.474,
+    0.526
+   ],
+   "taken": [
+    0.3963963963963964,
+    0.6036036036036037
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "123": {
+   "col": 17,
+   "row": 0.0,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.00335,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "122": {
+   "col": 17,
+   "row": -1.0,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.0022,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.4772727272727273,
+    0.5227272727272727
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "124": {
+   "col": 18,
+   "row": 0.0,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.00115,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "28": {
+   "col": 16,
+   "row": 0.5,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.0013,
+   "shares": [
+    0.63,
+    0.37
+   ],
+   "taken": [
+    0.6538461538461539,
+    0.34615384615384615
+   ],
+   "pulls": [
+    [
+     "danger"
+    ],
+    []
+   ]
+  },
+  "125": {
+   "col": 17,
+   "row": 1.0,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.00085,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.5882352941176471,
+    0.4117647058823529
+   ],
+   "pulls": [
+    [
+     "reward"
+    ],
+    [
+     "reward"
+    ]
+   ]
+  },
+  "127": {
+   "col": 18,
+   "row": 1.0,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.00035,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "126": {
+   "col": 17,
+   "row": 2.0,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.00045,
+   "shares": [
+    0.4,
+    0.6
+   ],
+   "taken": [
+    0.5555555555555556,
+    0.4444444444444444
+   ],
+   "pulls": [
+    [],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "29": {
+   "col": 16,
+   "row": 1.5,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.04355,
+   "shares": [
+    0.353,
+    0.294,
+    0.353
+   ],
+   "taken": [
+    0.41676234213547647,
+    0.14351320321469574,
+    0.4397244546498278
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "safe"
+    ],
+    [
+     "reward"
+    ]
+   ]
+  },
+  "162": {
+   "col": 17,
+   "row": -5.0,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.02845,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "129": {
+   "col": 17,
+   "row": 4.0,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.01915,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "128": {
+   "col": 17,
+   "row": 3.0,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.0244,
+   "shares": [
+    0.27,
+    0.27,
+    0.459
+   ],
+   "taken": [
+    0.25614754098360654,
+    0.27459016393442626,
+    0.4692622950819672
+   ],
+   "pulls": [
+    [],
+    [],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "130": {
+   "col": 18,
+   "row": 2.0,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.01145,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "30": {
+   "col": 16,
+   "row": 2.5,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.02405,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.49272349272349275,
+    0.5072765072765073
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "131": {
+   "col": 17,
+   "row": 6.0,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.02405,
+   "shares": [
+    0.4,
+    0.6
+   ],
+   "taken": [
+    0.3866943866943867,
+    0.6133056133056133
+   ],
+   "pulls": [
+    [],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "113": {
+   "col": 16,
+   "row": 3.5,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.0257,
+   "shares": [
+    0.37,
+    0.63
+   ],
+   "taken": [
+    0.3638132295719844,
+    0.6361867704280155
+   ],
+   "pulls": [
+    [],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "132": {
+   "col": 17,
+   "row": 7.0,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.0257,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.4883268482490272,
+    0.5116731517509727
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "31": {
+   "col": 19,
+   "row": 0.0,
+   "stage": 2,
+   "knot_column": true,
+   "visit": 0.32115,
+   "shares": [
+    0.134,
+    0.194,
+    0.108,
+    0.108,
+    0.161,
+    0.108,
+    0.108,
+    0.081
+   ],
+   "taken": [
+    0.036898645492760396,
+    0.2198349680834501,
+    0.001712595360423478,
+    0.1114743889148373,
+    0.00856297680211739,
+    0.22450568270278687,
+    0.18246925112875603,
+    0.21454149151486845
+   ],
+   "pulls": [
+    [
+     "safe"
+    ],
+    [
+     "reward",
+     "right"
+    ],
+    [],
+    [],
+    [
+     "curiosity"
+    ],
+    [],
+    [],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "32": {
+   "col": 20,
+   "row": -3.5,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.01185,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.5147679324894515,
+    0.48523206751054854
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "134": {
+   "col": 21,
+   "row": -5.0,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.0061,
+   "shares": [
+    0.6,
+    0.4
+   ],
+   "taken": [
+    0.680327868852459,
+    0.319672131147541
+   ],
+   "pulls": [
+    [
+     "safe"
+    ],
+    []
+   ]
+  },
+  "136": {
+   "col": 22,
+   "row": -3.5,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.00195,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "135": {
+   "col": 21,
+   "row": -4.0,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.00575,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.4608695652173913,
+    0.5391304347826087
+   ],
+   "pulls": [
+    [
+     "safe"
+    ],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "33": {
+   "col": 20,
+   "row": -2.5,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.0706,
+   "shares": [
+    0.591,
+    0.409
+   ],
+   "taken": [
+    0.5771954674220963,
+    0.4228045325779037
+   ],
+   "pulls": [
+    [
+     "reward",
+     "right"
+    ],
+    [
+     "reward"
+    ]
+   ]
+  },
+  "137": {
+   "col": 21,
+   "row": -3.0,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.04075,
+   "shares": [
+    0.357,
+    0.238,
+    0.405
+   ],
+   "taken": [
+    0.3987730061349693,
+    0.10429447852760736,
+    0.49693251533742333
+   ],
+   "pulls": [
+    [
+     "safe"
+    ],
+    [],
+    [
+     "danger"
+    ]
+   ]
+  },
+  "139": {
+   "col": 22,
+   "row": -2.5,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.02025,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "141": {
+   "col": 22,
+   "row": -1.5,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.00425,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "138": {
+   "col": 21,
+   "row": -2.0,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.02985,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.5058626465661642,
+    0.49413735343383586
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "34": {
+   "col": 20,
+   "row": -1.5,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.00055,
+   "shares": [
+    0.474,
+    0.526
+   ],
+   "taken": [
+    0.6363636363636364,
+    0.36363636363636365
+   ],
+   "pulls": [
+    [
+     "reward"
+    ],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "142": {
+   "col": 21,
+   "row": -1.0,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.00035,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.8571428571428571,
+    0.14285714285714285
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "143": {
+   "col": 21,
+   "row": 0.0,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.0002,
+   "shares": [
+    0.571,
+    0.429
+   ],
+   "taken": [
+    0.75,
+    0.25
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "35": {
+   "col": 20,
+   "row": -0.5,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.0358,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.49441340782122906,
+    0.505586592178771
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "144": {
+   "col": 21,
+   "row": 1.0,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.0177,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.7966101694915254,
+    0.2033898305084746
+   ],
+   "pulls": [
+    [],
+    []
+   ]
+  },
+  "146": {
+   "col": 22,
+   "row": -0.5,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.0036,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "145": {
+   "col": 21,
+   "row": 2.0,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.0181,
+   "shares": [
+    0.357,
+    0.643
+   ],
+   "taken": [
+    0.3287292817679558,
+    0.6712707182320442
+   ],
+   "pulls": [
+    [],
+    [
+     "reward"
+    ]
+   ]
+  },
+  "36": {
+   "col": 20,
+   "row": 0.5,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.00275,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "taken": [
+    0.45454545454545453,
+    0.5454545454545454
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "147": {
+   "col": 21,
+   "row": 3.0,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.0015,
+   "shares": [
+    0.472,
+    0.528
+   ],
+   "taken": [
+    0.5,
+    0.5
+   ],
+   "pulls": [
+    [
+     "curiosity",
+     "safe"
+    ],
+    [
+     "curiosity",
+     "right"
+    ]
+   ]
+  },
+  "148": {
+   "col": 22,
+   "row": 0.5,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.00075,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "37": {
+   "col": 20,
+   "row": 1.5,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.0721,
+   "shares": [
+    0.333,
+    0.667
+   ],
+   "taken": [
+    0.32662968099861306,
+    0.673370319001387
+   ],
+   "pulls": [
+    [],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "149": {
+   "col": 21,
+   "row": 4.0,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.0721,
+   "shares": [
+    0.353,
+    0.294,
+    0.353
+   ],
+   "taken": [
+    0.35159500693481277,
+    0.29403606102635227,
+    0.35436893203883496
+   ],
+   "pulls": [
+    [
+     "right"
+    ],
+    [
+     "safe"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "150": {
+   "col": 22,
+   "row": 2.5,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.02555,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "133": {
+   "col": 20,
+   "row": 2.5,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.0586,
+   "shares": [
+    0.535,
+    0.465
+   ],
+   "taken": [
+    0.5255972696245734,
+    0.47440273037542663
+   ],
+   "pulls": [
+    [
+     "right",
+     "safe"
+    ],
+    [
+     "curiosity"
+    ]
+   ]
+  },
+  "151": {
+   "col": 22,
+   "row": 1.5,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.05345,
+   "shares": [
+    0.303,
+    0.697
+   ],
+   "taken": [
+    0.1449953227315248,
+    0.8550046772684752
+   ],
+   "pulls": [
+    [],
+    [
+     "right",
+     "safe"
+    ]
+   ]
+  },
+  "153": {
+   "col": 23,
+   "row": -0.5,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.00775,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "154": {
+   "col": 23,
+   "row": 0.5,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.0457,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "152": {
+   "col": 21,
+   "row": 5.0,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.0278,
+   "shares": [
+    0.526,
+    0.474
+   ],
+   "taken": [
+    0.18525179856115107,
+    0.814748201438849
+   ],
+   "pulls": [
+    [
+     "curiosity"
+    ],
+    [
+     "right"
+    ]
+   ]
+  },
+  "155": {
+   "col": 22,
+   "row": 3.5,
+   "stage": 3,
+   "knot_column": false,
+   "visit": 0.00515,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "38": {
+   "col": 24,
+   "row": 0.0,
+   "stage": 3,
+   "knot_column": true,
+   "visit": 0.1373,
+   "shares": [
+    0.111,
+    0.126,
+    0.074,
+    0.148,
+    0.133,
+    0.074,
+    0.074,
+    0.074,
+    0.074,
+    0.111
+   ],
+   "taken": [
+    0.035324107793153675,
+    0.26984705025491623,
+    0.0014566642388929353,
+    0.016023306627822288,
+    0.13911143481427532,
+    0.008375819373634377,
+    0.1314639475600874,
+    0.061908230152949745,
+    0.012745812090313183,
+    0.3237436270939548
+   ],
+   "pulls": [
+    [
+     "safe"
+    ],
+    [
+     "danger"
+    ],
+    [],
+    [
+     "curiosity"
+    ],
+    [
+     "right"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "156": {
+   "col": 25,
+   "row": 4.5,
+   "stage": 4,
+   "knot_column": false,
+   "visit": 0.00175,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "39": {
+   "col": 25,
+   "row": -3.5,
+   "stage": 4,
+   "knot_column": false,
+   "visit": 0.00485,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "40": {
+   "col": 25,
+   "row": -2.5,
+   "stage": 4,
+   "knot_column": false,
+   "visit": 0.03705,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "41": {
+   "col": 25,
+   "row": -1.5,
+   "stage": 4,
+   "knot_column": false,
+   "visit": 0.0002,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "42": {
+   "col": 25,
+   "row": -0.5,
+   "stage": 4,
+   "knot_column": false,
+   "visit": 0.0022,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "43": {
+   "col": 25,
+   "row": 0.5,
+   "stage": 4,
+   "knot_column": false,
+   "visit": 0.0191,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "44": {
+   "col": 25,
+   "row": 1.5,
+   "stage": 4,
+   "knot_column": false,
+   "visit": 0.00115,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "45": {
+   "col": 25,
+   "row": 2.5,
+   "stage": 4,
+   "knot_column": false,
+   "visit": 0.01805,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "46": {
+   "col": 25,
+   "row": 3.5,
+   "stage": 4,
+   "knot_column": false,
+   "visit": 0.0085,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "47": {
+   "col": 17,
+   "row": -7.0,
+   "stage": 2,
+   "knot_column": false,
+   "visit": 0.0449,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "48": {
+   "col": 11,
+   "row": -1.5,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0099,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "49": {
+   "col": 13,
+   "row": 1.0,
+   "stage": 1,
+   "knot_column": false,
+   "visit": 0.0563,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  },
+  "50": {
+   "col": 25,
+   "row": -4.5,
+   "stage": 4,
+   "knot_column": false,
+   "visit": 0.10395,
+   "shares": [],
+   "taken": [],
+   "pulls": []
+  }
+ },
+ "endings": [
+  {
+   "id": 50,
+   "title": "A Quiet Life",
+   "kind": "end:small",
+   "status": "written",
+   "roads": 183530,
+   "shortest": 7,
+   "longest": 21,
+   "predicted": 0.10210877873623614,
+   "simulated": 0.10395
+  },
+  {
+   "id": 161,
+   "title": "A Rest Well Earned",
+   "kind": "end:small",
+   "status": "stub",
+   "roads": 23308,
+   "shortest": 11,
+   "longest": 18,
+   "predicted": 0.06701967348770636,
+   "simulated": 0.0689
+  },
+  {
+   "id": 114,
+   "title": "Bread for the Squads",
+   "kind": "end:small",
+   "status": "stub",
+   "roads": 1840,
+   "shortest": 10,
+   "longest": 15,
+   "predicted": 0.0598310528628718,
+   "simulated": 0.06015
+  },
+  {
+   "id": 49,
+   "title": "Exiled",
+   "kind": "end:early",
+   "status": "written",
+   "roads": 48,
+   "shortest": 3,
+   "longest": 11,
+   "predicted": 0.05350233502299874,
+   "simulated": 0.0563
+  },
+  {
+   "id": 71,
+   "title": "Drowned at the Ford",
+   "kind": "end:early",
+   "status": "stub",
+   "roads": 45,
+   "shortest": 7,
+   "longest": 9,
+   "predicted": 0.052929010769305535,
+   "simulated": 0.0534
+  },
+  {
+   "id": 101,
+   "title": "Keeper of the Old Hall",
+   "kind": "end:small",
+   "status": "stub",
+   "roads": 10,
+   "shortest": 7,
+   "longest": 9,
+   "predicted": 0.052395514447055924,
+   "simulated": 0.04975
+  },
+  {
+   "id": 66,
+   "title": "Caught in the Grave Field",
+   "kind": "end:trap",
+   "status": "stub",
+   "roads": 1,
+   "shortest": 4,
+   "longest": 4,
+   "predicted": 0.050994711659531594,
+   "simulated": 0.04995
+  },
+  {
+   "id": 154,
+   "title": "The Honest Smuggler",
+   "kind": "end:life",
+   "status": "stub",
+   "roads": 28514,
+   "shortest": 13,
+   "longest": 21,
+   "predicted": 0.04676144747109315,
+   "simulated": 0.0457
+  },
+  {
+   "id": 63,
+   "title": "Taken by the Horde",
+   "kind": "end:early",
+   "status": "stub",
+   "roads": 2,
+   "shortest": 4,
+   "longest": 5,
+   "predicted": 0.046241853978517725,
+   "simulated": 0.045
+  },
+  {
+   "id": 84,
+   "title": "Reeve of Bramley Cross",
+   "kind": "end:small",
+   "status": "stub",
+   "roads": 47,
+   "shortest": 9,
+   "longest": 11,
+   "predicted": 0.04521313680289829,
+   "simulated": 0.04495
+  },
+  {
+   "id": 47,
+   "title": "Fallen",
+   "kind": "end:early",
+   "status": "written",
+   "roads": 971,
+   "shortest": 3,
+   "longest": 15,
+   "predicted": 0.0446806018922258,
+   "simulated": 0.0449
+  },
+  {
+   "id": 40,
+   "title": "Master of the Brass Works",
+   "kind": "end:life",
+   "status": "written",
+   "roads": 93203,
+   "shortest": 15,
+   "longest": 21,
+   "predicted": 0.034716796936476016,
+   "simulated": 0.03705
+  },
+  {
+   "id": 65,
+   "title": "The Bottom of the Hill",
+   "kind": "end:trap",
+   "status": "stub",
+   "roads": 1,
+   "shortest": 5,
+   "longest": 5,
+   "predicted": 0.033738191632928474,
+   "simulated": 0.0334
+  },
+  {
+   "id": 67,
+   "title": "The Miller Finds Out",
+   "kind": "end:trap",
+   "status": "stub",
+   "roads": 1,
+   "shortest": 4,
+   "longest": 4,
+   "predicted": 0.031307977736549156,
+   "simulated": 0.03155
+  },
+  {
+   "id": 162,
+   "title": "Clapped in Irons",
+   "kind": "end:early",
+   "status": "stub",
+   "roads": 613,
+   "shortest": 10,
+   "longest": 14,
+   "predicted": 0.029161091210829947,
+   "simulated": 0.02845
+  },
+  {
+   "id": 77,
+   "title": "The Guard's Farm",
+   "kind": "end:small",
+   "status": "stub",
+   "roads": 360,
+   "shortest": 10,
+   "longest": 13,
+   "predicted": 0.027435088166700893,
+   "simulated": 0.02865
+  },
+  {
+   "id": 150,
+   "title": "The Last Councillor",
+   "kind": "end:trap",
+   "status": "stub",
+   "roads": 41252,
+   "shortest": 13,
+   "longest": 20,
+   "predicted": 0.025411615082171317,
+   "simulated": 0.02555
+  },
+  {
+   "id": 43,
+   "title": "The Valley's Healer",
+   "kind": "end:life",
+   "status": "written",
+   "roads": 100106,
+   "shortest": 15,
+   "longest": 21,
+   "predicted": 0.02049077032695156,
+   "simulated": 0.0191
+  },
+  {
+   "id": 129,
+   "title": "Teodor's Bargain",
+   "kind": "end:trap",
+   "status": "stub",
+   "roads": 834,
+   "shortest": 10,
+   "longest": 15,
+   "predicted": 0.019369308614123268,
+   "simulated": 0.01915
+  },
+  {
+   "id": 139,
+   "title": "The Pouring Accident",
+   "kind": "end:trap",
+   "status": "stub",
+   "roads": 10071,
+   "shortest": 14,
+   "longest": 20,
+   "predicted": 0.019040639782008068,
+   "simulated": 0.02025
+  },
+  {
+   "id": 45,
+   "title": "Voice of the Valley",
+   "kind": "end:life",
+   "status": "written",
+   "roads": 148231,
+   "shortest": 14,
+   "longest": 21,
+   "predicted": 0.018265999768424395,
+   "simulated": 0.01805
+  },
+  {
+   "id": 94,
+   "title": "The Bow That Broke",
+   "kind": "end:trap",
+   "status": "stub",
+   "roads": 29,
+   "shortest": 8,
+   "longest": 11,
+   "predicted": 0.017429199724104318,
+   "simulated": 0.0165
+  },
+  {
+   "id": 130,
+   "title": "Sold Out",
+   "kind": "end:early",
+   "status": "stub",
+   "roads": 1102,
+   "shortest": 11,
+   "longest": 16,
+   "predicted": 0.011508332810079024,
+   "simulated": 0.01145
+  },
+  {
+   "id": 48,
+   "title": "Lost",
+   "kind": "end:early",
+   "status": "written",
+   "roads": 4,
+   "shortest": 7,
+   "longest": 10,
+   "predicted": 0.010820579336628224,
+   "simulated": 0.0099
+  },
+  {
+   "id": 90,
+   "title": "Hunted",
+   "kind": "end:early",
+   "status": "stub",
+   "roads": 15,
+   "shortest": 9,
+   "longest": 10,
+   "predicted": 0.01014499438501993,
+   "simulated": 0.0099
+  },
+  {
+   "id": 153,
+   "title": "Auditor of the Valley",
+   "kind": "end:life",
+   "status": "stub",
+   "roads": 11586,
+   "shortest": 14,
+   "longest": 20,
+   "predicted": 0.008965280851362879,
+   "simulated": 0.00775
+  },
+  {
+   "id": 46,
+   "title": "The Bridge Between",
+   "kind": "end:life",
+   "status": "written",
+   "roads": 66045,
+   "shortest": 14,
+   "longest": 21,
+   "predicted": 0.008383257715487709,
+   "simulated": 0.0085
+  },
+  {
+   "id": 78,
+   "title": "Lost in the Pines",
+   "kind": "end:early",
+   "status": "stub",
+   "roads": 45,
+   "shortest": 9,
+   "longest": 11,
+   "predicted": 0.007518325393367263,
+   "simulated": 0.007
+  },
+  {
+   "id": 112,
+   "title": "The Baron's Dungeon",
+   "kind": "end:trap",
+   "status": "stub",
+   "roads": 4,
+   "shortest": 7,
+   "longest": 8,
+   "predicted": 0.005682713954380064,
+   "simulated": 0.0059
+  },
+  {
+   "id": 155,
+   "title": "The Shadow Broker",
+   "kind": "end:life",
+   "status": "stub",
+   "roads": 8284,
+   "shortest": 13,
+   "longest": 20,
+   "predicted": 0.005680934048598907,
+   "simulated": 0.00515
+  },
+  {
+   "id": 157,
+   "title": "The Old Tower",
+   "kind": "end:small",
+   "status": "stub",
+   "roads": 12,
+   "shortest": 9,
+   "longest": 12,
+   "predicted": 0.004921641023807507,
+   "simulated": 0.0049
+  },
+  {
+   "id": 39,
+   "title": "Keeper of the Wall",
+   "kind": "end:life",
+   "status": "written",
+   "roads": 104531,
+   "shortest": 15,
+   "longest": 21,
+   "predicted": 0.004775012041466776,
+   "simulated": 0.00485
+  },
+  {
+   "id": 141,
+   "title": "The Toolmaker",
+   "kind": "end:life",
+   "status": "stub",
+   "roads": 5210,
+   "shortest": 14,
+   "longest": 20,
+   "predicted": 0.003897615265882742,
+   "simulated": 0.00425
+  },
+  {
+   "id": 146,
+   "title": "The Herbal Alchemist",
+   "kind": "end:life",
+   "status": "stub",
+   "roads": 2306,
+   "shortest": 14,
+   "longest": 19,
+   "predicted": 0.0030281823945708043,
+   "simulated": 0.0036
+  },
+  {
+   "id": 123,
+   "title": "Lost in the Ring",
+   "kind": "end:early",
+   "status": "stub",
+   "roads": 74,
+   "shortest": 11,
+   "longest": 15,
+   "predicted": 0.0029614335441541175,
+   "simulated": 0.00335
+  },
+  {
+   "id": 42,
+   "title": "The Lantern Penitent",
+   "kind": "end:life",
+   "status": "written",
+   "roads": 3334,
+   "shortest": 15,
+   "longest": 20,
+   "predicted": 0.002727508925960462,
+   "simulated": 0.0022
+  },
+  {
+   "id": 99,
+   "title": "The Heart Skips",
+   "kind": "end:trap",
+   "status": "stub",
+   "roads": 4,
+   "shortest": 8,
+   "longest": 11,
+   "predicted": 0.002671747984352647,
+   "simulated": 0.0027
+  },
+  {
+   "id": 136,
+   "title": "Captain of the Watch",
+   "kind": "end:life",
+   "status": "stub",
+   "roads": 9641,
+   "shortest": 14,
+   "longest": 20,
+   "predicted": 0.001961476441748984,
+   "simulated": 0.00195
+  },
+  {
+   "id": 156,
+   "title": "Ambassador to the Horde",
+   "kind": "end:life",
+   "status": "stub",
+   "roads": 14066,
+   "shortest": 15,
+   "longest": 20,
+   "predicted": 0.0017923052721905768,
+   "simulated": 0.00175
+  },
+  {
+   "id": 124,
+   "title": "Struck by the Ash",
+   "kind": "end:early",
+   "status": "stub",
+   "roads": 74,
+   "shortest": 12,
+   "longest": 16,
+   "predicted": 0.001332645094869353,
+   "simulated": 0.00115
+  },
+  {
+   "id": 44,
+   "title": "Through the Far Ring",
+   "kind": "end:life",
+   "status": "written",
+   "roads": 4926,
+   "shortest": 15,
+   "longest": 21,
+   "predicted": 0.001218054905769409,
+   "simulated": 0.00115
+  },
+  {
+   "id": 148,
+   "title": "Keeper of the Rings",
+   "kind": "end:life",
+   "status": "stub",
+   "roads": 642,
+   "shortest": 15,
+   "longest": 20,
+   "predicted": 0.0008176196835127957,
+   "simulated": 0.00075
+  },
+  {
+   "id": 108,
+   "title": "Buried by Your Own",
+   "kind": "end:early",
+   "status": "stub",
+   "roads": 1,
+   "shortest": 10,
+   "longest": 10,
+   "predicted": 0.0006557961890371863,
+   "simulated": 0.00065
+  },
+  {
+   "id": 127,
+   "title": "The Crown That Rusted",
+   "kind": "end:trap",
+   "status": "stub",
+   "roads": 4,
+   "shortest": 12,
+   "longest": 14,
+   "predicted": 0.0004206406962556324,
+   "simulated": 0.00035
+  },
+  {
+   "id": 41,
+   "title": "Dark Lord of the Reed Sea",
+   "kind": "end:life",
+   "status": "written",
+   "roads": 92,
+   "shortest": 16,
+   "longest": 19,
+   "predicted": 6.910592978831285e-05,
+   "simulated": 0.0002
+  }
+ ]
+}

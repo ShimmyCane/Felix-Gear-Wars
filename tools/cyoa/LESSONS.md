@@ -1,0 +1,55 @@
+# Lessons: writing a choose-your-own-adventure with a checker
+
+Gathered while planning book 4 of Felix Gear Wars (50 written pages, then a 160-page framework). Each lesson cost something to learn.
+
+## Shape
+1. **Draw what the reader can do, not what the writer planned.** "Paths" drawn as lanes looked as if a reader could jump from soldier to
+   wizard. A page tree (every page a box, every choice an arrow) shows the real rule: you move a step or two from where you are.
+2. **Cap the longest road, not the book.** "50 pages" was the wrong limit. The right ones: a full life in 18 to 25 choice pages, and the
+   book as big as the roads need (hundreds of pages, because most roads never cross).
+3. **Choices: mostly two.** About 70% of pages with two choices, 20% with three, the rest more (knots, where a whole life is weighed).
+4. **Many endings, of different kinds.** Life endings (one or two per trade), early ends, traps (tempting, then costly), small lives.
+   Thirty to fifty in all, so no ending is everyone's.
+5. **Knots bring roads back together.** Four of them carry a life through four acts; between knots most roads stay apart.
+6. **Stubs make it a framework.** A stub has a title, a one-line plot and its choices, so the tree can be checked and drawn before a
+   word of it is written. Numbers are never reused; written pages keep theirs, so recordings never break.
+
+## The sheet
+7. **Gates teach continuity.** A choice that needs "spear 2" can only be taken by someone who has been a soldier; that is what stops a
+   reader jumping trades. Every gate must be reachable by someone, and the checker proves it.
+8. **Walk every reader, not every page.** A page check misses readers whose sheet shuts every useful door. Exploring every reachable
+   (page, sheet) found old soldiers who reached the last knot with only early endings open.
+9. **Check every knot, not the first one.** A check that stopped at the first stuck knot hid two more.
+10. **Give each trade a way through each knot.** Traders had no door at the gate (knot 2) until a sutler's wagon was added; a merchant's
+    "go straight" led into a knot where nothing fitted them. Read each knot as each trade arriving.
+11. **Memoise on (page, sheet).** Hundreds of thousands of roads come from tens of thousands of sheets; counting roads and chances on
+    the memo takes seconds, not hours.
+
+## Wording (the rubric)
+12. **A choice's wording decides who takes it.** Score each choice for curiosity, reward, danger, doing right and staying safe; predict
+    shares from the scores; warn when one choice wins easily (a dull decision) or a trap looks obvious.
+13. **Rubric words can lie.** "Down" counted as curiosity, so "Lay down your work and rest" looked exciting. Read the pulls a choice
+    is given, not only the totals.
+14. **Momentum at knots.** A reader with their trade's road open usually takes it; without a bonus for roads that go on, a knot's
+    "rest" ending drew far too many readers.
+15. **Small endings offered early hog readers.** "Settle for good", offered right after the first knot, took a fifth of all readers.
+    Put a page in front of it (a last look at what you are leaving) with one more road out.
+16. **One ending reached from many places is everyone's ending.** "A Quiet Life" was open at every knot and took 40% of readers. Give
+    each place its own small ending.
+17. **Simulate to find where readers go.** Twenty thousand simulated readers answer "where is this ending's share coming from" in
+    seconds; the exact walk gives the totals.
+
+## Writing pages
+18. **A page with many ways in must be true for each.** "You come home to the Keep" is wrong for a reader who marched an army on the
+    gate. Read a shared page as each road arriving; endings that follow young and old lives give no age.
+19. **Copy the choices from the plan, never type them twice.** The page text is written by hand; its choice lines come from the plan
+    by script, so book and checker cannot drift.
+20. **Name every speaking part.** A narrator voice tool cannot find "the woman with the scar"; give two speakers' lines different
+    first words if a speaker fix keys on them.
+21. **When a written page's choices change, its text needs an edit.** The plan says which; the checker compares the two.
+
+## The map
+22. **Lay out by act, not by longest road.** A longest-path layout put knots in shared columns and lost them. Columns by act (pages,
+    then the act's knot in a column of its own) keep the four knots visible.
+23. **Make diagrams from JSON.** One engine writes book.json and analysis.json; the HTML map, the SVG diagrams and the reports all read
+    them, so nothing can show an old tree.

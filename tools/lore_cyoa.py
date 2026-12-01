@@ -3,6 +3,8 @@
 
     python3 -I tools/lore_cyoa.py plan             # check the plan (the ```pages block of outline D)
     python3 -I tools/lore_cyoa.py pages [--drafts] # check the written pages (published, or the draft-3 files) against the plan
+    python3 -I tools/lore_cyoa.py tree             # the whole framework (planning/tree.md) through tools/cyoa: roads, branches, the
+                                                   # rubric, predicted shares; writes planning/book.json, analysis.json, tree.html, report.md
 
 A page is a markdown file whose last section is "## Choices", one choice per line:
     - [15] Ride guard on the Heart's wagon down the long road {spear+1, defence+1}
@@ -22,6 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 BOOK = os.path.join(ROOT, 'lore', 'books', 'book-4-the-newcomer')
 PLAN = os.path.join(BOOK, 'outline-drafts', 'outline-d-one-life-many-trades.md')
+TREE = os.path.join(BOOK, 'planning', 'tree.md')
 STATS = ['health', 'strength', 'dexterity', 'defence', 'intelligence', 'charisma']
 SKILLS = ['spear', 'forge', 'ledger', 'trade', 'runes', 'grave', 'healing', 'stealth', 'speech']
 OTHER = ['coins', 'works', 'horde']
@@ -94,6 +97,8 @@ def apply(state, effects):
         if e.startswith('item:'):
             s['items'].add(e[5:]); continue
         m = re.match(r'^([a-z]+)([+-])(\d+)$', e)
+        if not m:
+            continue                  # a tag such as "trap" (a setback that does not end the story) changes nothing
         name, sign, num = m.group(1), m.group(2), int(m.group(3))
         d = num if sign == '+' else -num
         if name == 'good': s['ge'] += d
@@ -189,8 +194,27 @@ def compare(plan, pages):
     return fail
 
 
+# ---- the framework (version 2): planning/tree.md, through the portable tools in tools/cyoa/ -------------------------
+CONFIG = os.path.join(BOOK, 'planning', 'cyoa_config.json')
+OUTDIR = os.path.join(BOOK, 'planning')
+
+
+def tree_build():
+    """Audit the tree and write planning/book.json, analysis.json, tree.html and report.md (tools/cyoa/cyoa.py build)."""
+    sys.path.insert(0, os.path.join(HERE, 'cyoa'))
+    import cyoa
+    return cyoa.build(TREE, CONFIG, OUTDIR)
+
+
 def main():
     args = sys.argv[1:] or ['plan']
+    if args[0] == 'tree':
+        sys.path.insert(0, os.path.join(HERE, 'cyoa'))
+        import cyoa
+        _, a = tree_build()
+        cyoa.print_audit(a)
+        print('wrote planning/book.json, analysis.json, tree.html, report.md')
+        sys.exit(1 if a['fail'] else 0)
     plan = parse_plan()
     fail, warn, _ = check(plan, 'plan')
     if args[0] == 'pages':

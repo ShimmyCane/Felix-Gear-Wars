@@ -1,0 +1,665 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3648 1124" width="3648" height="1124">
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b1a12"/></marker></defs>
+<rect width="3648" height="1124" fill="#f4e7c4"/>
+<text x="30" y="42" font-size="22" font-weight="700" fill="#2b1a12">Book 4: the whole tree (framework)</text>
+<text x="30" y="66" font-size="14" fill="#2b1a12" font-style="italic">Every page written or planned: 160 pages, 45 endings. Read left to right; dashed boxes are stubs, still to be written.</text>
+<rect x="858" y="110" width="112" height="918" rx="10" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text transform="translate(919,569) rotate(-90)" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">11  Knot 1: The Heart Leaves the Meadow</text>
+<rect x="2100" y="110" width="112" height="918" rx="10" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text transform="translate(2161,569) rotate(-90)" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">22  Knot 2: The Gate Opens</text>
+<rect x="2652" y="110" width="112" height="918" rx="10" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text transform="translate(2713,569) rotate(-90)" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">31  Knot 3: The Truce</text>
+<rect x="3342" y="110" width="112" height="918" rx="10" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text transform="translate(3403,569) rotate(-90)" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">38  Knot 4: The Heart's Second Voice</text>
+<path d="M 142 564 C 154 564, 154 510, 166 510" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 142 564 C 154 564, 154 564, 166 564" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 142 564 C 154 564, 154 618, 166 618" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 280 510 C 292 510, 292 429, 304 429" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 280 510 C 292 510, 292 483, 304 483" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 280 564 C 292 564, 292 537, 304 537" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 280 564 C 292 564, 292 591, 304 591" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 280 618 C 292 618, 292 645, 304 645" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 280 618 C 292 618, 292 699, 304 699" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 418 429 C 430 429, 430 294, 442 294" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 418 429 C 430 429, 430 456, 442 456" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 418 429 C 1396 429, 1396 186, 2374 186" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 418 483 C 430 483, 430 348, 442 348" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 418 483 C 430 483, 430 402, 442 402" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 418 537 C 430 537, 430 510, 442 510" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 418 537 C 430 537, 430 564, 442 564" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 418 591 C 430 591, 430 456, 442 456" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 418 591 C 430 591, 430 618, 442 618" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 418 645 C 430 645, 430 672, 442 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 418 645 C 430 645, 430 726, 442 726" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 418 645 C 1120 645, 1120 618, 1822 618" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 418 699 C 430 699, 430 780, 442 780" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 418 699 C 430 699, 430 834, 442 834" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 970 591 C 1051 591, 1051 591, 1132 591" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 970 564 C 1120 564, 1120 564, 1270 564" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 970 591 C 982 591, 982 591, 994 591" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 970 537 C 982 537, 982 537, 994 537" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1246 591 C 1258 591, 1258 618, 1270 618" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1246 591 C 1327 591, 1327 672, 1408 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1384 564 C 1396 564, 1396 510, 1408 510" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1384 564 C 1396 564, 1396 564, 1408 564" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1384 564 C 1396 564, 1396 618, 1408 618" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1384 564 C 1396 564, 1396 672, 1408 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1108 537 C 1120 537, 1120 429, 1132 429" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1108 537 C 1120 537, 1120 483, 1132 483" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1108 537 C 1189 537, 1189 618, 1270 618" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1108 537 C 1120 537, 1120 591, 1132 591" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1108 537 C 1120 537, 1120 537, 1132 537" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1384 618 C 1396 618, 1396 726, 1408 726" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1384 618 C 1396 618, 1396 780, 1408 780" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1384 618 C 1396 618, 1396 834, 1408 834" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1522 672 C 1534 672, 1534 753, 1546 753" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1522 672 C 1534 672, 1534 807, 1546 807" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1246 429 C 1258 429, 1258 402, 1270 402" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1246 429 C 1258 429, 1258 456, 1270 456" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1246 429 C 1258 429, 1258 402, 1270 402" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1522 510 C 1534 510, 1534 375, 1546 375" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1522 510 C 1534 510, 1534 429, 1546 429" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1522 564 C 1534 564, 1534 537, 1546 537" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1522 564 C 1534 564, 1534 591, 1546 591" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1522 564 C 1534 564, 1534 483, 1546 483" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1522 618 C 1534 618, 1534 645, 1546 645" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1522 618 C 1534 618, 1534 699, 1546 699" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1246 483 C 1258 483, 1258 510, 1270 510" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1246 483 C 1327 483, 1327 402, 1408 402" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2212 321 C 2224 321, 2224 321, 2236 321" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2212 375 C 2224 375, 2224 375, 2236 375" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2212 429 C 2224 429, 2224 429, 2236 429" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2212 483 C 2224 483, 2224 483, 2236 483" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2212 537 C 2224 537, 2224 537, 2236 537" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2212 591 C 2224 591, 2224 591, 2236 591" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2212 645 C 2224 645, 2224 645, 2236 645" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2212 699 C 2224 699, 2224 699, 2236 699" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2212 753 C 2224 753, 2224 753, 2236 753" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2212 834 C 2293 834, 2293 834, 2374 834" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2212 807 C 2224 807, 2224 807, 2236 807" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2350 321 C 2362 321, 2362 132, 2374 132" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2350 321 C 2362 321, 2362 186, 2374 186" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2350 375 C 2362 375, 2362 240, 2374 240" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2350 375 C 2362 375, 2362 240, 2374 240" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2350 375 C 2362 375, 2362 294, 2374 294" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2350 429 C 2362 429, 2362 348, 2374 348" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2350 429 C 2362 429, 2362 402, 2374 402" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2350 483 C 2362 483, 2362 456, 2374 456" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2350 483 C 2362 483, 2362 456, 2374 456" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2350 537 C 2362 537, 2362 510, 2374 510" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2350 537 C 2362 537, 2362 564, 2374 564" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2350 591 C 2362 591, 2362 618, 2374 618" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2350 591 C 2362 591, 2362 672, 2374 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2350 645 C 2362 645, 2362 726, 2374 726" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2350 645 C 2362 645, 2362 726, 2374 726" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2350 645 C 2362 645, 2362 780, 2374 780" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2350 699 C 2362 699, 2362 888, 2374 888" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2350 699 C 2362 699, 2362 888, 2374 888" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2764 375 C 2776 375, 2776 375, 2788 375" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2764 429 C 2776 429, 2776 429, 2788 429" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2764 483 C 2776 483, 2776 483, 2788 483" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2764 537 C 2776 537, 2776 537, 2788 537" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2764 591 C 2776 591, 2776 591, 2788 591" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2764 645 C 2776 645, 2776 645, 2788 645" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2764 699 C 2776 699, 2776 699, 2788 699" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2764 753 C 2776 753, 2776 753, 2788 753" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2902 375 C 2914 375, 2914 294, 2926 294" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2902 375 C 2914 375, 2914 348, 2926 348" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2902 429 C 2914 429, 2914 402, 2926 402" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2902 429 C 2914 429, 2914 456, 2926 456" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2902 483 C 2914 483, 2914 510, 2926 510" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2902 483 C 2914 483, 2914 564, 2926 564" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2902 537 C 2914 537, 2914 618, 2926 618" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2902 537 C 2914 537, 2914 672, 2926 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2902 591 C 3121 591, 3121 591, 3340 591" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2902 591 C 2914 591, 2914 726, 2926 726" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2902 645 C 2914 645, 2914 780, 2926 780" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2902 645 C 2914 645, 2914 780, 2926 780" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3454 375 C 3466 375, 3466 375, 3478 375" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3454 429 C 3466 429, 3466 429, 3478 429" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3454 483 C 3466 483, 3466 483, 3478 483" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3454 537 C 3466 537, 3466 537, 3478 537" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3454 591 C 3466 591, 3466 591, 3478 591" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3454 645 C 3466 645, 3466 645, 3478 645" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3454 699 C 3466 699, 3466 699, 3478 699" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3454 753 C 3466 753, 3466 753, 3478 753" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3454 807 C 3466 807, 3466 807, 3478 807" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3454 321 C 3466 321, 3466 321, 3478 321" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 294 C 706 294, 706 294, 856 294" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 294 C 706 294, 706 294, 856 294" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 294 C 568 294, 568 483, 580 483" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 348 C 706 348, 706 348, 856 348" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 348 C 706 348, 706 348, 856 348" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 402 C 706 402, 706 402, 856 402" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 402 C 706 402, 706 402, 856 402" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 402 C 637 402, 637 537, 718 537" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 510 C 706 510, 706 510, 856 510" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 510 C 706 510, 706 510, 856 510" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 564 C 568 564, 568 537, 580 537" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 564 C 706 564, 706 564, 856 564" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 456 C 706 456, 706 456, 856 456" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 456 C 706 456, 706 456, 856 456" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 618 C 706 618, 706 618, 856 618" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 618 C 568 618, 568 591, 580 591" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 672 C 706 672, 706 672, 856 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 672 C 706 672, 706 672, 856 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 672 C 706 672, 706 672, 856 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 726 C 706 726, 706 726, 856 726" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 726 C 706 726, 706 726, 856 726" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 780 C 706 780, 706 780, 856 780" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 780 C 706 780, 706 780, 856 780" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 834 C 568 834, 568 645, 580 645" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 556 834 C 706 834, 706 834, 856 834" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 694 483 C 775 483, 775 483, 856 483" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 694 483 C 775 483, 775 483, 856 483" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 694 483 C 706 483, 706 537, 718 537" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 694 537 C 775 537, 775 537, 856 537" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 694 537 C 706 537, 706 591, 718 591" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1108 591 C 1120 591, 1120 645, 1132 645" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1108 591 C 1120 591, 1120 699, 1132 699" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1522 726 C 1603 726, 1603 699, 1684 699" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1522 726 C 1534 726, 1534 861, 1546 861" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1522 780 C 1603 780, 1603 699, 1684 699" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1522 780 C 1534 780, 1534 915, 1546 915" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1798 699 C 1810 699, 1810 726, 1822 726" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1798 699 C 1810 699, 1810 726, 1822 726" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1660 861 C 1672 861, 1672 699, 1684 699" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1660 861 C 1672 861, 1672 807, 1684 807" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1660 915 C 1741 915, 1741 726, 1822 726" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1660 915 C 1741 915, 1741 726, 1822 726" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1936 726 C 2017 726, 2017 726, 2098 726" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1936 726 C 2017 726, 2017 726, 2098 726" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1936 726 C 1948 726, 1948 564, 1960 564" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1660 753 C 1672 753, 1672 645, 1684 645" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1660 753 C 1741 753, 1741 672, 1822 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1660 807 C 1672 807, 1672 753, 1684 753" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1660 807 C 1741 807, 1741 672, 1822 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1798 645 C 1810 645, 1810 672, 1822 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1798 645 C 1810 645, 1810 564, 1822 564" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1936 672 C 2017 672, 2017 672, 2098 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1936 672 C 2017 672, 2017 672, 2098 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1798 753 C 1810 753, 1810 672, 1822 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1798 753 C 1810 753, 1810 672, 1822 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1798 753 C 1810 753, 1810 618, 1822 618" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1384 402 C 1396 402, 1396 294, 1408 294" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1384 402 C 1396 402, 1396 294, 1408 294" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1384 456 C 1396 456, 1396 348, 1408 348" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1384 456 C 1465 456, 1465 267, 1546 267" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1522 294 C 1810 294, 1810 294, 2098 294" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1522 294 C 1810 294, 1810 294, 2098 294" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1522 294 C 1810 294, 1810 294, 2098 294" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1522 348 C 1534 348, 1534 213, 1546 213" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1522 348 C 1534 348, 1534 267, 1546 267" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1660 267 C 1879 267, 1879 267, 2098 267" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1660 267 C 1879 267, 1879 267, 2098 267" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1660 375 C 1672 375, 1672 375, 1684 375" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1660 375 C 1672 375, 1672 375, 1684 375" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1660 429 C 1672 429, 1672 375, 1684 375" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1660 429 C 1672 429, 1672 429, 1684 429" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1798 375 C 1810 375, 1810 402, 1822 402" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1798 375 C 1810 375, 1810 402, 1822 402" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1936 402 C 2017 402, 2017 402, 2098 402" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1936 402 C 2017 402, 2017 402, 2098 402" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1660 537 C 1672 537, 1672 537, 1684 537" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1660 537 C 1672 537, 1672 483, 1684 483" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1660 591 C 1672 591, 1672 537, 1684 537" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1660 591 C 1672 591, 1672 537, 1684 537" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1798 537 C 1948 537, 1948 537, 2098 537" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1798 537 C 1948 537, 1948 537, 2098 537" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1798 537 C 1810 537, 1810 456, 1822 456" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1660 645 C 1672 645, 1672 591, 1684 591" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1660 645 C 1672 645, 1672 591, 1684 591" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1798 591 C 1810 591, 1810 510, 1822 510" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1798 591 C 1810 591, 1810 510, 1822 510" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1936 510 C 2017 510, 2017 510, 2098 510" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1936 510 C 2017 510, 2017 510, 2098 510" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1384 510 C 1396 510, 1396 456, 1408 456" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1384 510 C 1396 510, 1396 402, 1408 402" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1522 402 C 1810 402, 1810 402, 2098 402" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1522 402 C 1810 402, 1810 402, 2098 402" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1522 456 C 1534 456, 1534 321, 1546 321" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1522 456 C 1810 456, 1810 456, 2098 456" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1660 321 C 1879 321, 1879 321, 2098 321" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1660 321 C 1672 321, 1672 321, 1684 321" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1246 645 C 1258 645, 1258 672, 1270 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1246 645 C 1258 645, 1258 672, 1270 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1246 699 C 1258 699, 1258 672, 1270 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1246 699 C 1258 699, 1258 726, 1270 726" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1384 672 C 1741 672, 1741 672, 2098 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1384 672 C 1741 672, 1741 672, 2098 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2350 753 C 2362 753, 2362 942, 2374 942" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2350 753 C 2362 753, 2362 942, 2374 942" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 132 C 2500 132, 2500 456, 2512 456" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 132 C 2500 132, 2500 456, 2512 456" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2626 456 C 2638 456, 2638 456, 2650 456" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2626 456 C 2638 456, 2638 456, 2650 456" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 240 C 2500 240, 2500 510, 2512 510" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 240 C 2500 240, 2500 510, 2512 510" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2626 510 C 2638 510, 2638 510, 2650 510" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2626 510 C 2638 510, 2638 510, 2650 510" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 348 C 2569 348, 2569 348, 2650 348" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 348 C 2569 348, 2569 348, 2650 348" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 402 C 2569 402, 2569 402, 2650 402" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 402 C 2569 402, 2569 402, 2650 402" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 456 C 2569 456, 2569 456, 2650 456" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 456 C 2569 456, 2569 456, 2650 456" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 510 C 2569 510, 2569 510, 2650 510" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 510 C 2500 510, 2500 564, 2512 564" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 618 C 2569 618, 2569 618, 2650 618" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 618 C 2500 618, 2500 618, 2512 618" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 672 C 2569 672, 2569 672, 2650 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 672 C 2569 672, 2569 672, 2650 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 726 C 2569 726, 2569 726, 2650 726" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 726 C 2569 726, 2569 726, 2650 726" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 726 C 2500 726, 2500 672, 2512 672" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 888 C 2569 888, 2569 888, 2650 888" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 888 C 2569 888, 2569 888, 2650 888" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 942 C 2569 942, 2569 942, 2650 942" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 942 C 2569 942, 2569 942, 2650 942" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2902 699 C 2983 699, 2983 645, 3064 645" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2902 699 C 2914 699, 2914 834, 2926 834" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 294 C 3190 294, 3190 294, 3340 294" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 294 C 3052 294, 3052 375, 3064 375" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 348 C 3190 348, 3190 348, 3340 348" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 348 C 3190 348, 3190 348, 3340 348" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 402 C 3190 402, 3190 402, 3340 402" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 402 C 3052 402, 3052 483, 3064 483" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 402 C 3052 402, 3052 429, 3064 429" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 456 C 3190 456, 3190 456, 3340 456" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 456 C 3190 456, 3190 456, 3340 456" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 510 C 3190 510, 3190 510, 3340 510" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 510 C 3190 510, 3190 510, 3340 510" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 564 C 3190 564, 3190 564, 3340 564" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 564 C 3190 564, 3190 564, 3340 564" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 618 C 3190 618, 3190 618, 3340 618" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 618 C 3052 618, 3052 537, 3064 537" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 672 C 3190 672, 3190 672, 3340 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 672 C 3190 672, 3190 672, 3340 672" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 726 C 3052 726, 3052 591, 3064 591" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 726 C 3190 726, 3190 726, 3340 726" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 780 C 3190 780, 3190 780, 3340 780" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 780 C 3190 780, 3190 780, 3340 780" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 780 C 3052 780, 3052 699, 3064 699" fill="none" stroke="#b5482f" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3178 645 C 3190 645, 3190 537, 3202 537" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3178 645 C 3190 645, 3190 591, 3202 591" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 834 C 3052 834, 3052 753, 3064 753" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 3040 834 C 3052 834, 3052 645, 3064 645" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 834 C 2569 834, 2569 834, 2650 834" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2488 834 C 2569 834, 2569 834, 2650 834" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1246 537 C 2362 537, 2362 321, 3478 321" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 1246 537 C 1258 537, 1258 564, 1270 564" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2350 807 C 2362 807, 2362 996, 2374 996" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<path d="M 2350 807 C 2362 807, 2362 834, 2374 834" fill="none" stroke="#2b1a12" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>
+<rect x="30" y="542" width="112" height="44" rx="7" fill="#c9d9a4" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="86" y="555" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">1 The Morning the</text>
+<text x="86" y="566" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Heart Ticked</text>
+<rect x="168" y="488" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="224" y="501" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">2 The Wall</text>
+<rect x="168" y="542" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="224" y="555" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">3 Oda's Workshop</text>
+<rect x="168" y="596" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="224" y="609" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">4 The Meadow Market</text>
+<rect x="306" y="407" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="362" y="420" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">5 The First Wave</text>
+<rect x="306" y="461" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="362" y="474" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">6 Among the Scouts</text>
+<rect x="306" y="515" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="362" y="528" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">7 The Pegboard</text>
+<rect x="306" y="569" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="362" y="582" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">8 The Wounded</text>
+<rect x="306" y="623" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="362" y="636" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">9 Quick Hands</text>
+<rect x="306" y="677" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="362" y="690" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">10 The Miller's Sacks</text>
+<rect x="1134" y="569" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="1190" y="582" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">12 The Works' Guard</text>
+<rect x="1272" y="542" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="1328" y="555" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">13 The Works' Halls</text>
+<rect x="996" y="515" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="1052" y="528" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">14 The Empty Meadow</text>
+<rect x="1272" y="596" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="1328" y="609" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">15 The Ford</text>
+<rect x="1410" y="650" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="1466" y="663" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">16 The Count</text>
+<rect x="1134" y="407" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="1190" y="420" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">17 The Back Roads</text>
+<rect x="1410" y="488" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="1466" y="501" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">18 Sela's Forge</text>
+<rect x="1410" y="542" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="1466" y="555" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">19 The Wizards' Tower</text>
+<rect x="1410" y="596" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="1466" y="609" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">20 The Healers' Hall</text>
+<rect x="1134" y="461" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="1190" y="474" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">21 The Grave Field</text>
+<rect x="2238" y="299" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="2294" y="312" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">23 The Iron Wall</text>
+<rect x="2238" y="353" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="2294" y="366" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">24 Clatter's Pay</text>
+<rect x="2238" y="407" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="2294" y="420" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">25 The Bell Road</text>
+<rect x="2238" y="461" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="2294" y="474" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">26 Bea's Batch</text>
+<rect x="2238" y="515" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="2294" y="528" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">27 Night on the Hill</text>
+<rect x="2238" y="569" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="2294" y="582" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">28 The Rusted Army</text>
+<rect x="2238" y="623" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="2294" y="636" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">29 Two Masters</text>
+<rect x="2238" y="677" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="2294" y="690" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">30 The Foundry</text>
+<rect x="2790" y="353" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="2846" y="366" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">32 The Old Wall</text>
+<rect x="2790" y="407" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="2846" y="420" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">33 The Brass Works</text>
+<rect x="2790" y="461" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="2846" y="474" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">34 The Dark Court</text>
+<rect x="2790" y="515" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="2846" y="528" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">35 The Hospital</text>
+<rect x="2790" y="569" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="2846" y="582" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">36 The Far Ring</text>
+<rect x="2790" y="623" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="2846" y="636" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">37 The Town Square</text>
+<rect x="3480" y="353" width="112" height="44" rx="7" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="3536" y="366" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">39 Keeper of the Wall</text>
+<rect x="3480" y="407" width="112" height="44" rx="7" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="3536" y="420" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">40 Master of the</text>
+<text x="3536" y="431" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Brass Works</text>
+<rect x="3480" y="461" width="112" height="44" rx="7" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="3536" y="474" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">41 Dark Lord of the</text>
+<text x="3536" y="485" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Reed Sea</text>
+<rect x="3480" y="515" width="112" height="44" rx="7" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="3536" y="528" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">42 The Lantern</text>
+<text x="3536" y="539" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Penitent</text>
+<rect x="3480" y="569" width="112" height="44" rx="7" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="3536" y="582" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">43 The Valley's</text>
+<text x="3536" y="593" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Healer</text>
+<rect x="3480" y="623" width="112" height="44" rx="7" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="3536" y="636" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">44 Through the Far</text>
+<text x="3536" y="647" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Ring</text>
+<rect x="3480" y="677" width="112" height="44" rx="7" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="3536" y="690" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">45 Voice of the</text>
+<text x="3536" y="701" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Valley</text>
+<rect x="3480" y="731" width="112" height="44" rx="7" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="3536" y="744" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">46 The Bridge Between</text>
+<rect x="2376" y="164" width="112" height="44" rx="7" fill="#e9b3a0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="2432" y="177" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">47 Fallen</text>
+<rect x="1548" y="461" width="112" height="44" rx="7" fill="#e9b3a0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="1604" y="474" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">48 Lost</text>
+<rect x="1824" y="596" width="112" height="44" rx="7" fill="#e9b3a0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="1880" y="609" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">49 Exiled</text>
+<rect x="3480" y="299" width="112" height="44" rx="7" fill="#cfe0c0" stroke="#2b1a12" stroke-width="1.4"/>
+<text x="3536" y="312" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">50 A Quiet Life</text>
+<rect x="444" y="272" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="500" y="285" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">51 The Night Watch</text>
+<rect x="444" y="326" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="500" y="339" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">52 The Captain's</text>
+<text x="500" y="350" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Questions</text>
+<rect x="444" y="380" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="500" y="393" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">53 Grub's Fire</text>
+<rect x="444" y="488" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="500" y="501" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">54 The Crooked Gear</text>
+<rect x="444" y="542" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="500" y="555" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">55 Cogsworth's Notes</text>
+<rect x="444" y="434" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="500" y="447" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">56 Ivo's Herbs</text>
+<rect x="444" y="596" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="500" y="609" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">57 Crow's Shovel</text>
+<rect x="444" y="650" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="500" y="663" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">58 The Paymaster's</text>
+<text x="500" y="674" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Chest</text>
+<rect x="444" y="704" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="500" y="717" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">59 Brassback's Thanks</text>
+<rect x="444" y="758" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="500" y="771" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">60 Bartle's Book</text>
+<rect x="444" y="812" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="500" y="825" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">61 The Inn's Back</text>
+<text x="500" y="836" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Door</text>
+<rect x="582" y="461" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="638" y="474" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">62 The Light on the</text>
+<text x="638" y="485" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Slope</text>
+<rect x="720" y="515" width="112" height="44" rx="7" fill="#e9b3a0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="776" y="528" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">63 Taken by the Horde</text>
+<rect x="582" y="515" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="638" y="528" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">64 Under the Hill</text>
+<rect x="720" y="569" width="112" height="44" rx="7" fill="#d9c0e3" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="776" y="582" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">65 The Bottom of the</text>
+<text x="776" y="593" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Hill</text>
+<rect x="582" y="569" width="112" height="44" rx="7" fill="#d9c0e3" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="638" y="582" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">66 Caught in the</text>
+<text x="638" y="593" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Grave Field</text>
+<rect x="582" y="623" width="112" height="44" rx="7" fill="#d9c0e3" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="638" y="636" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">67 The Miller Finds</text>
+<text x="638" y="647" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Out</text>
+<rect x="996" y="569" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1052" y="582" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">68 Brassback's Wagons</text>
+<rect x="1410" y="704" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1466" y="717" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">69 The Pine Road</text>
+<rect x="1410" y="758" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1466" y="771" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">70 The Scar</text>
+<rect x="1410" y="812" width="112" height="44" rx="7" fill="#e9b3a0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1466" y="825" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">71 Drowned at the</text>
+<text x="1466" y="836" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Ford</text>
+<rect x="1686" y="677" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1742" y="690" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">72 Sergeant's Stripes</text>
+<rect x="1548" y="839" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1604" y="852" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">73 Into the Pines</text>
+<rect x="1548" y="893" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1604" y="906" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">75 Lew's Squad</text>
+<rect x="1824" y="704" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1880" y="717" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">76 The Keep's Gate</text>
+<rect x="1962" y="542" width="112" height="44" rx="7" fill="#cfe0c0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2018" y="555" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">77 The Guard's Farm</text>
+<rect x="1686" y="785" width="112" height="44" rx="7" fill="#e9b3a0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1742" y="798" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">78 Lost in the Pines</text>
+<rect x="1548" y="731" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1604" y="744" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">79 Bramley Cross</text>
+<rect x="1548" y="785" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1604" y="798" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">80 The Silver Wagon</text>
+<rect x="1686" y="623" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1742" y="636" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">81 The Well at</text>
+<text x="1742" y="647" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Bramley</text>
+<rect x="1824" y="650" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1880" y="663" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">82 Mara's Last Count</text>
+<rect x="1686" y="731" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1742" y="744" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">83 The Missing Line</text>
+<rect x="1824" y="542" width="112" height="44" rx="7" fill="#cfe0c0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1880" y="555" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">84 Reeve of Bramley</text>
+<text x="1880" y="566" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Cross</text>
+<rect x="1272" y="380" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1328" y="393" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">85 The Crossroads</text>
+<text x="1328" y="404" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Post</text>
+<rect x="1272" y="434" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1328" y="447" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">86 The Raiders' Guide</text>
+<rect x="1410" y="272" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1466" y="285" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">87 The Long Winter</text>
+<rect x="1410" y="326" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1466" y="339" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">88 The Pine Road Raid</text>
+<rect x="1548" y="245" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1604" y="258" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">89 The Marsh Trick</text>
+<rect x="1548" y="191" width="112" height="44" rx="7" fill="#e9b3a0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1604" y="204" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">90 Hunted</text>
+<rect x="1548" y="353" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1604" y="366" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">91 The New Trigger</text>
+<rect x="1548" y="407" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1604" y="420" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">92 The Rushed Order</text>
+<rect x="1686" y="353" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1742" y="366" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">93 The Forge on the</text>
+<text x="1742" y="377" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Hill</text>
+<rect x="1686" y="407" width="112" height="44" rx="7" fill="#d9c0e3" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1742" y="420" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">94 The Bow That Broke</text>
+<rect x="1824" y="380" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1880" y="393" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">95 The Apprentice</text>
+<rect x="1548" y="515" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1604" y="528" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">96 The Heart's Words</text>
+<rect x="1548" y="569" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1604" y="582" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">97 The Marsh Witch</text>
+<rect x="1686" y="515" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1742" y="528" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">98 The Rune School</text>
+<rect x="1686" y="461" width="112" height="44" rx="7" fill="#d9c0e3" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1742" y="474" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">99 The Heart Skips</text>
+<rect x="1548" y="623" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1604" y="636" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">100 The Road Healer</text>
+<rect x="1548" y="677" width="112" height="44" rx="7" fill="#cfe0c0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1604" y="690" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">101 Keeper of the Old</text>
+<text x="1604" y="701" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Hall</text>
+<rect x="1686" y="569" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1742" y="582" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">102 The Fever Camp</text>
+<rect x="1824" y="488" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1880" y="501" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">103 The Hall on the</text>
+<text x="1880" y="512" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Hill</text>
+<rect x="1272" y="488" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1328" y="501" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">104 The First Riser</text>
+<rect x="1410" y="380" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1466" y="393" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">105 The Ashes</text>
+<rect x="1410" y="434" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1466" y="447" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">106 The Silent</text>
+<text x="1466" y="458" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Workers</text>
+<rect x="1548" y="299" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1604" y="312" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">107 The Pit Opens</text>
+<rect x="1686" y="299" width="112" height="44" rx="7" fill="#e9b3a0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1742" y="312" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">108 Buried by Your</text>
+<text x="1742" y="323" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Own</text>
+<rect x="1134" y="623" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1190" y="636" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">109 The Horde</text>
+<text x="1190" y="647" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Villages</text>
+<rect x="1134" y="677" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1190" y="690" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">110 The Baron's Brass</text>
+<rect x="1272" y="650" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1328" y="663" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">111 The Two Peoples</text>
+<rect x="1272" y="704" width="112" height="44" rx="7" fill="#d9c0e3" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1328" y="717" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">112 The Baron's</text>
+<text x="1328" y="728" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Dungeon</text>
+<rect x="2238" y="731" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2294" y="744" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">113 The Envoy</text>
+<rect x="2376" y="974" width="112" height="44" rx="7" fill="#cfe0c0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2432" y="987" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">114 Bread for the</text>
+<text x="2432" y="998" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Squads</text>
+<rect x="2376" y="110" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2432" y="123" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">115 The Thin End</text>
+<rect x="2514" y="434" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2570" y="447" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">116 The Last Hill</text>
+<rect x="2376" y="218" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2432" y="231" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">117 The Army's Ledger</text>
+<rect x="2514" y="488" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2570" y="501" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">118 The Cost</text>
+<rect x="2376" y="326" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2432" y="339" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">119 Captain Ring's</text>
+<text x="2432" y="350" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Bell</text>
+<rect x="2376" y="380" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2432" y="393" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">120 The Silent Bell</text>
+<rect x="2376" y="434" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2432" y="447" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">121 The Ash Road</text>
+<rect x="2376" y="488" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2432" y="501" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">122 The Ash Cloud</text>
+<rect x="2376" y="542" width="112" height="44" rx="7" fill="#e9b3a0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2432" y="555" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">123 Lost in the Ring</text>
+<rect x="2514" y="542" width="112" height="44" rx="7" fill="#e9b3a0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2570" y="555" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">124 Struck by the Ash</text>
+<rect x="2376" y="596" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2432" y="609" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">125 The Iron Crown</text>
+<rect x="2376" y="650" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2432" y="663" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">126 The Grave Allies</text>
+<rect x="2514" y="596" width="112" height="44" rx="7" fill="#d9c0e3" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2570" y="609" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">127 The Crown That</text>
+<text x="2570" y="620" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Rusted</text>
+<rect x="2376" y="704" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2432" y="717" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">128 The Night Letter</text>
+<rect x="2376" y="758" width="112" height="44" rx="7" fill="#d9c0e3" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2432" y="771" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">129 Teodor's Bargain</text>
+<rect x="2514" y="650" width="112" height="44" rx="7" fill="#e9b3a0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2570" y="663" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">130 Sold Out</text>
+<rect x="2376" y="866" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2432" y="879" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">131 The Great Clank</text>
+<rect x="2376" y="920" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2432" y="933" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">132 The Truce Talks</text>
+<rect x="2790" y="677" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2846" y="690" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">133 The Trading House</text>
+<rect x="2928" y="272" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2984" y="285" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">134 The Town Watch</text>
+<rect x="2928" y="326" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2984" y="339" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">135 The Garden Wall</text>
+<rect x="3066" y="353" width="112" height="44" rx="7" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="3122" y="366" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">136 Captain of the</text>
+<text x="3122" y="377" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Watch</text>
+<rect x="2928" y="380" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2984" y="393" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">137 The Ladle</text>
+<rect x="2928" y="434" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2984" y="447" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">138 The Strike</text>
+<rect x="3066" y="407" width="112" height="44" rx="7" fill="#d9c0e3" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="3122" y="420" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">139 The Pouring</text>
+<text x="3122" y="431" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Accident</text>
+<rect x="3066" y="461" width="112" height="44" rx="7" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="3122" y="474" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">141 The Toolmaker</text>
+<rect x="2928" y="488" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2984" y="501" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">142 The Reed Throne</text>
+<rect x="2928" y="542" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2984" y="555" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">143 The Lantern</text>
+<text x="2984" y="566" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Window</text>
+<rect x="2928" y="596" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2984" y="609" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">144 The Healers'</text>
+<text x="2984" y="620" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">School</text>
+<rect x="2928" y="650" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2984" y="663" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">145 The Horde Ward</text>
+<rect x="3066" y="515" width="112" height="44" rx="7" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="3122" y="528" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">146 The Herbal</text>
+<text x="3122" y="539" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Alchemist</text>
+<rect x="2928" y="704" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2984" y="717" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">147 The Ring Maps</text>
+<rect x="3066" y="569" width="112" height="44" rx="7" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="3122" y="582" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">148 Keeper of the</text>
+<text x="3122" y="593" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Rings</text>
+<rect x="2928" y="758" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2984" y="771" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">149 The Vote</text>
+<rect x="3066" y="677" width="112" height="44" rx="7" fill="#d9c0e3" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="3122" y="690" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">150 The Last</text>
+<text x="3122" y="701" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Councillor</text>
+<rect x="3066" y="623" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="3122" y="636" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">151 The Valley's</text>
+<text x="3122" y="647" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Books</text>
+<rect x="2928" y="812" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2984" y="825" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">152 The Secret Trade</text>
+<rect x="3204" y="515" width="112" height="44" rx="7" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="3260" y="528" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">153 Auditor of the</text>
+<text x="3260" y="539" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Valley</text>
+<rect x="3204" y="569" width="112" height="44" rx="7" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="3260" y="582" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">154 The Honest</text>
+<text x="3260" y="593" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Smuggler</text>
+<rect x="3066" y="731" width="112" height="44" rx="7" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="3122" y="744" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">155 The Shadow Broker</text>
+<rect x="3480" y="785" width="112" height="44" rx="7" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="3536" y="798" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">156 Ambassador to the</text>
+<text x="3536" y="809" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Horde</text>
+<rect x="1824" y="434" width="112" height="44" rx="7" fill="#cfe0c0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1880" y="447" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">157 The Old Tower</text>
+<rect x="2376" y="812" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2432" y="825" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">158 The Sutler's</text>
+<text x="2432" y="836" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Wagon</text>
+<rect x="1134" y="515" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1190" y="528" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">159 The Quiet Meadow</text>
+<rect x="2238" y="785" width="112" height="44" rx="7" fill="#f8edd0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2294" y="798" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">160 The Farm Below</text>
+<text x="2294" y="809" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">the Keep</text>
+<rect x="2790" y="731" width="112" height="44" rx="7" fill="#cfe0c0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2846" y="744" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">161 A Rest Well</text>
+<text x="2846" y="755" font-size="9.5" font-weight="600" text-anchor="middle" fill="#2b1a12" opacity="1">Earned</text>
+<rect x="2376" y="272" width="112" height="44" rx="7" fill="#e9b3a0" stroke="#2b1a12" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="2432" y="285" font-size="9.5" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">162 Clapped in Irons</text>
+<rect x="30" y="1044" width="22" height="16" rx="4" fill="#c9d9a4" stroke="#2b1a12"/>
+<text x="58" y="1057" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">start</text>
+<rect x="105" y="1044" width="22" height="16" rx="4" fill="#f8edd0" stroke="#2b1a12"/>
+<text x="133" y="1057" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">a page with a choice</text>
+<rect x="285" y="1044" width="22" height="16" rx="4" fill="#f0c85a" stroke="#2b1a12"/>
+<text x="313" y="1057" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">a knot: every road still alive passes through</text>
+<rect x="640" y="1044" width="22" height="16" rx="4" fill="#cdb8a0" stroke="#2b1a12"/>
+<text x="668" y="1057" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">a life ending</text>
+<rect x="771" y="1044" width="22" height="16" rx="4" fill="#e9b3a0" stroke="#2b1a12"/>
+<text x="799" y="1057" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">an early end</text>
+<rect x="895" y="1044" width="22" height="16" rx="4" fill="#d9c0e3" stroke="#2b1a12"/>
+<text x="923" y="1057" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">a trap (looks tempting, ends badly)</text>
+<rect x="1180" y="1044" width="22" height="16" rx="4" fill="#cfe0c0" stroke="#2b1a12"/>
+<text x="1208" y="1057" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">a small life</text>
+<rect x="1304" y="1044" width="22" height="16" rx="4" fill="none" stroke="#2b1a12" stroke-dasharray="5 3"/>
+<text x="1332" y="1057" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">dashed: a stub (title, plot and choices; text still to write)</text>
+<text x="30" y="1082" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">Red arrows lead to an early end or a trap. The interactive version (click a page, heat map, search) is planning/tree.html.</text>
+<text x="30" y="1108" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-12-01. Source: lore/books/book-4-the-newcomer/planning/book.json and analysis.json</text>
+</svg>

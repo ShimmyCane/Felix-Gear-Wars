@@ -1,0 +1,454 @@
+#!/usr/bin/env python3
+"""cyoa_lib: plan, map and audit a choose-your-own-adventure book. No dependencies beyond Python 3.8; nothing here knows about
+any particular repo, so the folder tools/cyoa/ can be copied into another project as it is.
+
+A book is a set of pages. Each page has an id (a number that never changes once given), a title, a kind, a status (written or stub),
+a one-line plot, and choices. A choice goes to another page, may need something on the reader's sheet, and may change the sheet.
+
+    import cyoa_lib as L
+    book = L.load('tree.md', config='cyoa_config.json')     # or a .json written by L.save()
+    a = L.audit(book)                                         # roads, branches, rubric, predicted shares, warnings
+    L.save(book, 'tree.json'); L.save_analysis(book, a, 'analysis.json')
+
+Markdown source: a fenced block (```tree by default) with one page per line:
+    id | title | kind | status | plot | choices          (choices: `target text (needs ...) {effects}; ...`)
+    id | title | kind | choices                          (the short form: status written, no plot)
+Kinds: start, page, knot, end:<anything> (end:life, end:early, end:trap, end:small are the usual four).
+Needs: `skill N`, axis words (`good 2`, `evil 1`, ...: see config "axes"), `item:name`; joined with `and`, alternatives with `or`
+       ("and" binds tighter: "ledger 1 and coins 5 or forge 3").
+Effects: `name+N`, `name-N`, axis words (`good+1`), `item:name`; a bare word (such as `trap`) is a tag and changes nothing.
+"""
+import json, os, random, re, sys
+from collections import Counter
+
+DEFAULT_CONFIG = {
+    "title": "A choose-your-own-adventure",
+    "stats": ["health", "strength", "dexterity", "defence", "intelligence", "charisma"],
+    "skills": [],
+    "start": {"health": 1, "strength": 1, "dexterity": 1, "defence": 1, "intelligence": 1, "charisma": 1, "coins": 0},
+    "cap": 9,
+    # axis words -> [sheet key, direction]. "good 2" needs ge >= 2; "evil 2" needs ge <= -2; "evil+1" moves ge by -1.
+    "axes": {"good": ["ge", 1], "evil": ["ge", -1], "law": ["lc", 1], "chaos": ["lc", -1]},
+    # endings that count as "a real way to finish": every reader at a knot should have at least one of these open
+    "full_endings": ["end:life"],
+    "targets": {
+        "choices": {"2": 0.70, "3": 0.20, "4": 0.10},     # share of choice pages with 2, 3, 4 or more choices
+        "endings": [30, 50], "kinds": {"life": 16, "early": 12, "trap": 6, "small": 6},
+        "longest": 25, "full_length": [18, 25], "max_share": 0.05, "favourite": 0.70, "obvious_trap": 0.25,
+    },
+    # the wording rubric: a choice scores 1 + the weight of each pull its wording shows (each pull once)
+    "pulls": [
+        ["curiosity", 1.0, r"\b(follow|study|read|listen|secrets?|strange|hidden|old|explore|ask|learn|rings?|lantern|maps?|deeper|under|notes|runes|light|singing|why|find|track|write)\b"],
+        ["reward", 0.8, r"\b(coins?|silver|gold|purse|pay|paid|bonus|rich|share|sell|price|prize|reward|chest|crown|buy|profits?|wages)\b"],
+        ["danger", 0.7, r"\b(charge|alone|steal|run|dark|creep|spy|sneak|raid|raiders|chase|grab|wake|lead|skim|march|pour|bolts?)\b"],
+        ["right", 0.8, r"\b(help|share|save|sit with|warn|honest|honestly|fair|protect|give|back|confess|heal|teach|tell|truth|trust|tend)\b"],
+        ["safe", 0.5, r"\b(stay|rest|keep|settle|wait|home|quiet|farm|safe|close|plant|stop)\b"],
+    ],
+    "momentum": 1.0,          # at a knot, a road that goes on (not an ending) scores this much more
+}
+
+
+# ---- loading and saving -------------------------------------------------------------------------------------------
+def merge_config(cfg=None):
+    out = json.loads(json.dumps(DEFAULT_CONFIG))
+    if isinstance(cfg, str):
+        cfg = json.load(open(cfg, encoding='utf-8'))
+    for k, v in (cfg or {}).items():
+        if isinstance(v, dict) and isinstance(out.get(k), dict):
+            out[k] = dict(out[k], **v)
+        else:
+            out[k] = v
+    return out
+
+
+def parse_choice(text):
+    """'15 Ride guard (needs spear 1) {spear+1}' or '[15] Ride guard ...' -> dict(target, text, needs, effects)."""
+    m = re.match(r'^\s*\[?(\d+)\]?\s+(.*)$', text.strip())
+    if not m:
+        raise ValueError('a choice must start with the page it goes to: %r' % text)
+    target, rest = int(m.group(1)), m.group(2)
+    effects = re.search(r'\{([^}]*)\}\s*$', rest)
+    if effects:
+        rest = rest[:effects.start()].strip()
+    needs = re.search(r'\(needs ([^)]*)\)\s*$', rest)
+    if needs:
+        rest = rest[:needs.start()].strip()
+    return dict(target=target, text=rest.strip().rstrip('.'), needs=needs.group(1).strip() if needs else '',
+                effects=[e.strip() for e in effects.group(1).split(',') if e.strip()] if effects else [])
+
+
+def choice_line(c):
+    return '%d %s%s%s' % (c['target'], c['text'], ' (needs %s)' % c['needs'] if c['needs'] else '',
+                         ' {%s}' % ', '.join(c['effects']) if c['effects'] else '')
+
+
+def load_markdown(path, block='tree', config=None):
+    text = open(path, encoding='utf-8').read()
+    m = re.search(r'```%s\n(.*?)```' % re.escape(block), text, re.S)
+    if not m:
+        raise ValueError('no ```%s block in %s' % (block, path))
+    pages = {}
+    for line in m.group(1).strip().split('\n'):
+        if not line.strip():
+            continue
+        cols = [x.strip() for x in line.split('|')]
+        if len(cols) >= 6:
+            n, title, kind, status, plot = cols[:5]; choices = '|'.join(cols[5:])
+        else:
+            n, title, kind = cols[:3]; choices = '|'.join(cols[3:]); status, plot = 'written', ''
+        pages[int(n)] = dict(n=int(n), title=title, kind=kind, status=status, plot=plot,
+                             choices=[parse_choice(c) for c in choices.split(';') if c.strip()])
+    cfg = merge_config(config)
+    title = re.search(r'^#\s+(.+)$', text, re.M)
+    return dict(title=title.group(1).strip() if title else cfg['title'], config=cfg, pages=pages)
+
+
+def load(path, config=None, block='tree'):
+    """A book from a markdown plan (.md) or from JSON written by save()."""
+    if path.endswith('.json'):
+        d = json.load(open(path, encoding='utf-8'))
+        cfg = merge_config(dict(d.get('config', {}), **(merge_config(config) if config else {})) if config else d.get('config'))
+        pages = {int(p['id']): dict(n=int(p['id']), title=p['title'], kind=p['kind'], status=p.get('status', 'written'), plot=p.get('plot', ''),
+                                    choices=[dict(target=int(c['to']), text=c['text'], needs=c.get('needs', ''), effects=c.get('effects', []))
+                                             for c in p.get('choices', [])]) for p in d['pages']}
+        return dict(title=d.get('title', cfg['title']), config=cfg, pages=pages)
+    return load_markdown(path, block, config)
+
+
+def to_json(book):
+    return {'title': book['title'], 'config': book['config'],
+            'pages': [{'id': p['n'], 'title': p['title'], 'kind': p['kind'], 'status': p['status'], 'plot': p['plot'],
+                       'choices': [{'to': c['target'], 'text': c['text'], 'needs': c['needs'], 'effects': c['effects']} for c in p['choices']]}
+                      for _, p in sorted(book['pages'].items())]}
+
+
+def save(book, path):
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(to_json(book), f, ensure_ascii=False, indent=1)
+
+
+def to_markdown_block(book, block='tree'):
+    """The pages as a markdown block again (for writing a JSON-edited book back into a plan file)."""
+    lines = ['```' + block]
+    for _, p in sorted(book['pages'].items()):
+        lines.append(' | '.join([str(p['n']), p['title'], p['kind'], p['status'], p['plot'], '; '.join(choice_line(c) for c in p['choices'])]).rstrip(' |'))
+    return '\n'.join(lines + ['```'])
+
+
+# ---- the reader's sheet --------------------------------------------------------------------------------------------
+def start_state(cfg):
+    s = {k: 0 for k in cfg.get('skills', [])}
+    s.update({k: v for k, v in cfg['start'].items()})
+    for key, _ in cfg['axes'].values():
+        s.setdefault(key, 0)
+    s['items'] = set()
+    return s
+
+
+def needs_ok(state, needs, cfg):
+    if not needs:
+        return True
+    for alt in re.split(r'\s+or\s+', needs.strip()):
+        ok = True
+        for part in re.split(r'\s+and\s+', alt):
+            part = part.strip()
+            if part.startswith('item:'):
+                ok = ok and part[5:] in state['items']; continue
+            name, _, num = part.partition(' ')
+            num = int(num or 1)
+            if name in cfg['axes']:
+                key, sign = cfg['axes'][name]
+                ok = ok and state.get(key, 0) * sign >= num
+            else:
+                ok = ok and state.get(name, 0) >= num
+        if ok:
+            return True
+    return False
+
+
+def apply(state, effects, cfg):
+    s = dict(state, items=set(state['items']))
+    cap = cfg['cap']
+    for e in effects:
+        if e.startswith('item:'):
+            s['items'].add(e[5:]); continue
+        m = re.match(r'^([a-z_]+)([+-])(\d+)$', e)
+        if not m:
+            continue                                   # a tag ("trap") changes nothing
+        name, d = m.group(1), int(m.group(3)) * (1 if m.group(2) == '+' else -1)
+        if name in cfg['axes']:
+            name, sign = cfg['axes'][name]; d *= sign
+        s[name] = max(-cap, min(cap, s.get(name, 0) + d))
+    return s
+
+
+def key(s):
+    return tuple(sorted((k, v) for k, v in s.items() if k != 'items')) + (tuple(sorted(s['items'])),)
+
+
+def unkey(k):
+    s = dict(k[:-1]); s['items'] = set(k[-1]); return s
+
+
+# ---- the wording rubric -------------------------------------------------------------------------------------------
+def pulls(text, cfg):
+    t = text.lower()
+    return [name for name, _, rx in cfg['pulls'] if re.search(rx, t)]
+
+
+def score(book, n, c):
+    """How tempting a choice reads: 1 + its pulls, + momentum at a knot for a road that goes on."""
+    cfg, pages = book['config'], book['pages']
+    t = c['text'].lower()
+    v = 1.0 + sum(w for _, w, rx in cfg['pulls'] if re.search(rx, t))
+    if pages[n]['kind'] == 'knot' and not pages[c['target']]['kind'].startswith('end'):
+        v += cfg.get('momentum', 0)
+    return v
+
+
+def page_shares(book, n):
+    """Predicted share of each choice on a page if every choice were open (the rubric alone)."""
+    sc = [score(book, n, c) for c in book['pages'][n]['choices']]
+    tot = sum(sc) or 1
+    return [v / tot for v in sc]
+
+
+# ---- walking every reader -------------------------------------------------------------------------------------------
+def walk(book, start=None):
+    """Every road a reader can walk (the sheet opens and shuts choices), memoised on (page, sheet).
+    Returns roads per ending, {(ending, length): roads}, the predicted chance of each ending, and every (page, sheet) reached."""
+    cfg, pages = book['config'], book['pages']
+    sys.setrecursionlimit(20000)
+    memo, states = {}, set()
+    first = start or min(n for n, p in pages.items() if p['kind'] == 'start')
+
+    def go(n, s):
+        k = (n, key(s))
+        if k in memo:
+            return memo[k]
+        states.add(k)
+        p = pages[n]
+        if not p['choices']:
+            memo[k] = ({n: 1}, {(n, 0): 1}, {n: 1.0}); return memo[k]
+        open_ = [c for c in p['choices'] if needs_ok(s, c['needs'], cfg)]
+        tot = sum(score(book, n, c) for c in open_) or 1
+        roads, lens, prob = {}, {}, {}
+        for c in open_:
+            r, l, pr = go(c['target'], apply(s, c['effects'], cfg))
+            w = score(book, n, c) / tot
+            for e, v in r.items(): roads[e] = roads.get(e, 0) + v
+            for (e, d), v in l.items(): lens[(e, d + 1)] = lens.get((e, d + 1), 0) + v
+            for e, v in pr.items(): prob[e] = prob.get(e, 0) + w * v
+        memo[k] = (roads, lens, prob)
+        return memo[k]
+
+    roads, lens, prob = go(first, start_state(cfg))
+    return roads, lens, prob, states
+
+
+def simulate(book, readers=20000, seed=1):
+    """Send readers through the book, each picking open choices in proportion to the rubric. Returns how many visit each page,
+    take each choice, and finish at each ending (used for the heat map; quick to run when tuning)."""
+    cfg, pages = book['config'], book['pages']
+    rnd = random.Random(seed)
+    first = min(n for n, p in pages.items() if p['kind'] == 'start')
+    visits, picks, ends = Counter(), Counter(), Counter()
+    for _ in range(readers):
+        n, s, seen = first, start_state(cfg), 0
+        while pages[n]['choices'] and seen < 500:
+            visits[n] += 1; seen += 1
+            op = [(i, c) for i, c in enumerate(pages[n]['choices']) if needs_ok(s, c['needs'], cfg)]
+            if not op:
+                break
+            i, c = rnd.choices(op, [score(book, n, c) for _, c in op])[0]
+            picks[(n, i)] += 1; s = apply(s, c['effects'], cfg); n = c['target']
+        visits[n] += 1; ends[n] += 1
+    return visits, picks, ends
+
+
+# ---- the audit --------------------------------------------------------------------------------------------------------
+def audit(book):
+    """Structure, reachability, takeable choices, stranded readers, the targets and the rubric.
+    Returns a dict: fail, warn, info (lists of strings) and the numbers behind them."""
+    cfg, pages = book['config'], book['pages']
+    T = cfg['targets']
+    fail, warn, info = [], [], []
+    for n, p in sorted(pages.items()):
+        for c in p['choices']:
+            if c['target'] not in pages:
+                fail.append('page %d: a choice goes to page %d, which is not in the book' % (n, c['target']))
+        if p['kind'].startswith('end') and p['choices']:
+            fail.append('page %d is an ending but has choices' % n)
+        if not p['kind'].startswith('end') and len(p['choices']) < 2:
+            fail.append('page %d: a choice page needs at least two choices' % n)
+    if not any(p['kind'] == 'start' for p in pages.values()):
+        fail.append('no page has kind "start"')
+    if fail:
+        return dict(fail=fail, warn=warn, info=info)
+    roads, lens, prob, states = walk(book)
+    reached = {n for n, _ in states}
+    for n in sorted(pages):
+        if n not in reached:
+            fail.append('page %d (%s): no reader can reach it' % (n, pages[n]['title']))
+    taken, stuck, open_at = set(), {}, {}
+    for n, kk in states:
+        st = unkey(kk)
+        opens = [i for i, c in enumerate(pages[n]['choices']) if needs_ok(st, c['needs'], cfg)]
+        taken.update((n, i) for i in opens)
+        if pages[n]['kind'] == 'knot':
+            kinds = {pages[pages[n]['choices'][i]['target']]['kind'] for i in opens}
+            goes_on = any(not k.startswith('end') for k in kinds)
+            if not goes_on and not (kinds & set(cfg['full_endings'])):
+                stuck[n] = stuck.get(n, 0) + 1
+    for n in sorted(reached):
+        for i, c in enumerate(pages[n]['choices']):
+            if (n, i) not in taken:
+                fail.append('page %d: no reader can take "%s" (needs %s)' % (n, c['text'], c['needs']))
+    for n, cnt in sorted(stuck.items()):
+        warn.append('page %d (%s): %d reader sheets arrive with only early, trap or small endings open' % (n, pages[n]['title'], cnt))
+    choice_pages = [p for p in pages.values() if p['choices']]
+    endings = [p for p in pages.values() if p['kind'].startswith('end')]
+    dist = {2: 0, 3: 0, 4: 0}
+    for p in choice_pages:
+        dist[min(4, len(p['choices']))] += 1
+    longest = max(d for (_, d) in lens)
+    full = set(cfg['full_endings'])
+    lo, hi = T['full_length']
+    full_roads = sum(v for (e, d), v in lens.items() if pages[e]['kind'] in full)
+    full_in = sum(v for (e, d), v in lens.items() if pages[e]['kind'] in full and lo <= d <= hi)
+    kinds = Counter(p['kind'][4:] for p in endings)
+    fav, obvious = [], []
+    for n, p in sorted(pages.items()):
+        if len(p['choices']) < 2 or p['kind'] == 'knot':
+            continue
+        sh = page_shares(book, n)
+        if max(sh) > T['favourite']:
+            fav.append((n, max(sh)))
+        for c, v in zip(p['choices'], sh):
+            if pages[c['target']]['kind'] == 'end:trap' and v < T['obvious_trap']:
+                obvious.append((n, c['text']))
+    for n, sh in fav:
+        warn.append('page %d: one choice is predicted %d%% (a dull decision; make another more tempting)' % (n, sh * 100))
+    for n, t in obvious:
+        warn.append('page %d: the trap "%s" looks too obvious (predicted under %d%%)' % (n, t, T['obvious_trap'] * 100))
+    for e, v in sorted(prob.items(), key=lambda x: -x[1]):
+        if v > T['max_share']:
+            warn.append('ending %d (%s) is predicted %.1f%% of readers (target: under %d%%)' % (e, pages[e]['title'], v * 100, T['max_share'] * 100))
+    if longest > T['longest']:
+        warn.append('the longest road is %d choice pages (target: %d at most)' % (longest, T['longest']))
+    if not T['endings'][0] <= len(endings) <= T['endings'][1]:
+        warn.append('%d endings (target %d to %d)' % (len(endings), T['endings'][0], T['endings'][1]))
+    ncp = max(1, len(choice_pages))
+    info += ['pages %d (written %d, stubs %d); choice pages %d; endings %d' % (len(pages), sum(p['status'] == 'written' for p in pages.values()),
+             sum(p['status'] != 'written' for p in pages.values()), len(choice_pages), len(endings)),
+             'choices %d; per page: 2 on %d%%, 3 on %d%%, 4 or more on %d%% (target %s)' % (sum(len(p['choices']) for p in choice_pages),
+             *(round(100 * dist[k] / ncp) for k in (2, 3, 4)), ', '.join('%d' % round(100 * v) for v in T['choices'].values())),
+             'endings by kind: %s (target %s)' % (', '.join('%s %d' % (k, kinds.get(k, 0)) for k in T['kinds']), ', '.join('%s %d' % kv for kv in T['kinds'].items())),
+             'roads a reader can walk: %d; longest %d choice pages; full roads within %d to %d pages: %d%%' % (sum(roads.values()), longest, lo, hi,
+             round(100 * full_in / max(1, full_roads))),
+             'reader sheets explored: %d' % len(states)]
+    return dict(fail=fail, warn=warn, info=info, roads=roads, lens=lens, prob=prob, dist=dist, kinds=dict(kinds), longest=longest,
+                endings=endings, choice_pages=choice_pages, fav=fav, obvious=obvious, states=len(states))
+
+
+# ---- the map ---------------------------------------------------------------------------------------------------------
+def layout(book):
+    """A column and a row for every page, read left to right. Columns go by act: the stage is how many knots lie behind a page, the
+    local step counts from the start of its act, and each act's knot gets a column of its own. Rows are sorted by where a page's
+    parents are, which keeps most arrows short."""
+    pages = book['pages']
+    first = min(n for n, p in pages.items() if p['kind'] == 'start')
+    stage, local = {first: 0}, {first: 0}
+    changed, guard = True, 0
+    while changed and guard < 10000:
+        changed, guard = False, guard + 1
+        for n in list(stage):
+            for c in pages[n]['choices']:
+                t = c['target']
+                knot = pages[n]['kind'] == 'knot'
+                st, ld = stage[n] + (1 if knot else 0), (0 if knot else local[n] + 1)
+                if pages[t]['kind'] == 'knot':
+                    st, ld = stage[n], 0
+                if (stage.get(t, -1), local.get(t, -1)) < (st, ld):
+                    stage[t], local[t] = st, ld; changed = True
+    width = {}
+    for n in stage:
+        if pages[n]['kind'] != 'knot':
+            width[stage[n]] = max(width.get(stage[n], 0), local[n] + 1)
+    for n in stage:
+        width.setdefault(stage[n], 0)
+    offset, x = {}, 0
+    for st in sorted(width):
+        offset[st] = x; x += width[st] + 1
+    col = {n: (offset[stage[n]] + width[stage[n]] if pages[n]['kind'] == 'knot' else offset[stage[n]] + local[n]) for n in stage}
+    parents = {}
+    for n, p in pages.items():
+        for c in p['choices']:
+            parents.setdefault(c['target'], set()).add(n)
+    cols = {}
+    for n, cc in col.items():
+        cols.setdefault(cc, []).append(n)
+    row = {}
+    for cc in sorted(cols):
+        nodes = cols[cc]
+        nodes.sort(key=lambda n: (sum(row.get(p, 0) for p in parents.get(n, [])) / max(1, len(parents.get(n, []))), n))
+        h = len(nodes)
+        for i, n in enumerate(nodes):
+            row[n] = i - (h - 1) / 2.0          # centred on 0
+    return {n: {'col': col[n], 'row': row[n], 'stage': stage[n], 'knot_column': pages[n]['kind'] == 'knot'} for n in col}
+
+
+# ---- analysis as JSON (for the HTML map) ----------------------------------------------------------------------------
+def analysis(book, a=None, readers=20000):
+    a = a or audit(book)
+    pages = book['pages']
+    out = dict(title=book['title'], fail=a['fail'], warn=a['warn'], info=a['info'], targets=book['config']['targets'])
+    if a['fail']:
+        return out
+    pos = layout(book)
+    visits, picks, ends = simulate(book, readers)
+    lens = {}
+    for (e, d), v in a['lens'].items():
+        lens.setdefault(str(d), {}); k = pages[e]['kind'][4:]; lens[str(d)][k] = lens[str(d)].get(k, 0) + v
+    out.update(
+        readers=readers, longest=a['longest'], dist={str(k): v for k, v in a['dist'].items()}, kinds=a['kinds'],
+        roads_total=sum(a['roads'].values()), lengths=lens, states=a['states'],
+        pages={str(n): dict(pos.get(n, {}), visit=visits.get(n, 0) / readers,
+                            shares=[round(v, 3) for v in page_shares(book, n)] if p['choices'] else [],
+                            taken=[picks.get((n, i), 0) / max(1, visits.get(n, 0)) for i in range(len(p['choices']))],
+                            pulls=[pulls(c['text'], book['config']) for c in p['choices']])
+               for n, p in pages.items()},
+        endings=[dict(id=p['n'], title=p['title'], kind=p['kind'], status=p['status'], roads=a['roads'].get(p['n'], 0),
+                      shortest=min([d for (e, d) in a['lens'] if e == p['n']] or [0]), longest=max([d for (e, d) in a['lens'] if e == p['n']] or [0]),
+                      predicted=a['prob'].get(p['n'], 0), simulated=ends.get(p['n'], 0) / readers)
+                 for p in sorted(a['endings'], key=lambda p: -a['prob'].get(p['n'], 0))])
+    return out
+
+
+def save_analysis(book, a, path, readers=20000):
+    data = analysis(book, a, readers)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+    return data
+
+
+def report_markdown(book, a):
+    """The numbers as a markdown report."""
+    pages = book['pages']
+    L = ['# %s: the tree in numbers' % book['title'], '', 'Made by tools/cyoa. Do not edit by hand.', '', '## Summary', '']
+    L += ['- ' + x for x in a['info']] + ['']
+    if a['fail']:
+        return '\n'.join(L + ['## Failures', ''] + ['- ' + x for x in a['fail']] + [''])
+    L += ['## Endings', '', '| Page | Ending | Kind | Status | Roads | Shortest | Longest | Predicted readers |', '|---|---|---|---|---|---|---|---|']
+    for p in sorted(a['endings'], key=lambda p: (p['kind'], -a['prob'].get(p['n'], 0))):
+        ds = [d for (e, d) in a['lens'] if e == p['n']]
+        L.append('| %d | %s | %s | %s | %d | %s | %s | %.1f%% |' % (p['n'], p['title'], p['kind'][4:], p['status'], a['roads'].get(p['n'], 0),
+                 min(ds) if ds else '-', max(ds) if ds else '-', 100 * a['prob'].get(p['n'], 0)))
+    L += ['', '## The rubric on each page', '', '| Page | Choice | Pulls | Predicted |', '|---|---|---|---|']
+    for n, p in sorted(pages.items()):
+        if len(p['choices']) < 2 or p['kind'] == 'knot':
+            continue
+        for c, v in zip(p['choices'], page_shares(book, n)):
+            L.append('| %d | %s | %s | %d%% |' % (n, c['text'], ', '.join(pulls(c['text'], book['config'])) or '-', round(100 * v)))
+    L += ['', '## Warnings', ''] + (['- ' + w for w in a['warn']] or ['None.']) + ['']
+    return '\n'.join(L)

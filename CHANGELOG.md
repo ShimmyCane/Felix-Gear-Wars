@@ -4,6 +4,20 @@ Newest first. The version number is `F.version` in `js/data.js`; the balance num
 
 ## 0.18.2
 
+- **Book 4's framework (version 2)** in `lore/books/book-4-the-newcomer/planning/`. It is 160 pages: the 50 written pages and 110 stubs,
+  each with a title, a one-line plot and choices. There are 45 endings (16 lives, 12 early, 10 traps, 7 small lives). The longest road
+  is 21 choice pages, and choices are 2 on 78% of pages. `targets.md` has the agreed targets, `roads.md` the plot of every trade's road,
+  and `tree.md` the pages.
+- **`tools/cyoa/`, portable choose-your-own-adventure tools** (no packages; copy the folder into any repo):
+  - `cyoa.py build | audit | sim | json | md | html | new`;
+  - the engine `cyoa_lib.py`: load a markdown or JSON plan, the reader's sheet, every road, a wording rubric that predicts which choice
+    readers take, simulated readers, the audit, the layout;
+  - `cyoa_html.py` writes an interactive map from `book.json` and `analysis.json`: the tree (click, search, heat map, zoom), charts,
+    endings and audit, working from `file://`;
+  - `LESSONS.md` holds 23 lessons for writing one.
+
+  `python3 -I tools/lore_cyoa.py tree` builds book 4's JSON, HTML and report. The diagrams `book-4-tree.svg` and `book-4-charts.svg`
+  are drawn from the same JSON.
 - **Book 4, The Newcomer, is written and published** (v001): a choose-your-own-adventure of fifty pages, every page a decision,
   15,463 words. You arrive in the meadow knowing nothing and live a whole life through books 1 to 3: four acts, four knots, twelve endings
   (eight lives, four early ends). What you choose adds to a hidden sheet (stats, skills, coins, things carried, trust, good and evil,

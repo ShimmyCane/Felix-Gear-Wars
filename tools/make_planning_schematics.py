@@ -6,13 +6,15 @@ Sources (read every run, nothing is typed in by hand):
   book 1:    lore/books/book-1-the-waking-heart/arc.md ("Three acts", "The ten chapters at a glance")
   book 2:    lore/books/book-2-the-gear-works/arc.md (acts, gameplay echoes) and published chapter titles
   book 3:    lore/books/book-3-the-lanes/arc.md (acts, the chapter table) and published chapter titles
-  book 4:    the map block in outline-a/b/c, and the pages block of outline-d (the chosen 50-page book), in lore/books/book-4-the-newcomer/outline-drafts/
+  book 4:    the map block in outline-a/b/c, and the pages block of outline-d (the published 50 pages), in lore/books/book-4-the-newcomer/outline-drafts/;
+             the whole framework (book-4-tree, book-4-charts) from lore/books/book-4-the-newcomer/planning/tree.md
   lore workflow: tools/lore.py (the steps), CHANGELOG.md (0.17.0 and 0.18.0)
 Also copies the art and music pipeline schematics from creative/schematics/ (run tools/make_assets.py first).
 
     python3 tools/make_planning_schematics.py
 """
 import datetime, json, os, re, shutil, subprocess, sys
+from xml.sax.saxutils import escape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from schematic_lib import Canvas, FILL, INK, wrap
@@ -336,6 +338,138 @@ def book4_pages(fname):
     return c.svg(FOOT % (TODAY, rel + ' (the pages block, checked by tools/lore_cyoa.py)'), height=c.h)
 
 
+KIND_FILL = {'start': FILL['home'], 'page': FILL['plain'], 'knot': FILL['gold'], 'end:life': FILL['stone'], 'end:early': FILL['red'],
+             'end:trap': '#d9c0e3', 'end:small': '#cfe0c0'}
+KIND_NAME = {'end:life': 'a life ending', 'end:early': 'an early end', 'end:trap': 'a trap', 'end:small': 'a small life'}
+
+
+def book4_tree_data():
+    """Book 4's framework as JSON: planning/book.json and planning/analysis.json (made by tools/cyoa: python3 -I tools/lore_cyoa.py tree)."""
+    d = os.path.join(ROOT, 'lore', 'books', 'book-4-the-newcomer', 'planning')
+    book = json.load(open(os.path.join(d, 'book.json'), encoding='utf-8'))
+    an = json.load(open(os.path.join(d, 'analysis.json'), encoding='utf-8'))
+    return {p['id']: p for p in book['pages']}, an
+
+
+def book4_tree(pages, an):
+    """The whole framework of book 4 as a tree, read left to right: columns by act (from tools/cyoa's layout), gold knots, endings
+    coloured by kind, stubs dashed. Source: planning/book.json and analysis.json."""
+    rel = 'lore/books/book-4-the-newcomer/planning/book.json and analysis.json'
+    pos = {int(k): v for k, v in an['pages'].items() if 'col' in v}
+    W_BOX, H_BOX, GX, GY = 112, 44, 26, 10
+    rows = [v['row'] for v in pos.values() if not v['knot_column']]
+    lo, hi = min(rows), max(rows)
+    top, height = 110, int((hi - lo + 1) * (H_BOX + GY))
+    W = 60 + (max(v['col'] for v in pos.values()) + 1) * (W_BOX + GX)
+    c = Canvas(W, 'Book 4: the whole tree (framework)', 'Every page written or planned: %d pages, %d endings. Read left to right; dashed boxes are stubs, still to be written.'
+               % (len(pages), sum(p['kind'].startswith('end') for p in pages.values())))
+    x_of = {n: 30 + v['col'] * (W_BOX + GX) for n, v in pos.items()}
+    y_of = {n: (top + height // 2 if v['knot_column'] else top + int((v['row'] - lo) * (H_BOX + GY)) + H_BOX // 2) for n, v in pos.items()}
+    for n, p in pages.items():
+        if p['kind'] == 'knot' and n in pos:
+            x = x_of[n]
+            c.parts.append('<rect x="%d" y="%d" width="%d" height="%d" rx="10" fill="%s" stroke="%s" stroke-width="2"/>' % (x, top, W_BOX, height, FILL['gold'], INK))
+            c.parts.append('<text transform="translate(%d,%d) rotate(-90)" font-size="15" font-weight="700" text-anchor="middle" fill="%s">%d  %s</text>'
+                           % (x + W_BOX // 2 + 5, top + height // 2, INK, n, escape(p['title'])))
+    for n, p in pages.items():          # arrows behind the boxes
+        for ch in p['choices']:
+            t = ch['to']
+            if n not in pos or t not in pos:
+                continue
+            x1 = x_of[n] + W_BOX; x2 = x_of[t] - 2
+            y2 = y_of[t] if pages[t]['kind'] != 'knot' else y_of[n]
+            y1 = y2 if p['kind'] == 'knot' else y_of[n]
+            mid = (x1 + x2) / 2
+            col = '#b5482f' if pages[t]['kind'] in ('end:early', 'end:trap') else INK
+            c.parts.append('<path d="M %d %d C %d %d, %d %d, %d %d" fill="none" stroke="%s" stroke-width="1.1" opacity=".55" marker-end="url(#ah)"/>'
+                           % (x1, y1, mid, y1, mid, y2, x2, y2, col))
+    for n, p in pages.items():
+        if p['kind'] == 'knot' or n not in pos:
+            continue
+        x, y = x_of[n], y_of[n] - H_BOX // 2
+        dash = ' stroke-dasharray="5 3"' if p['status'] != 'written' else ''
+        c.parts.append('<rect x="%d" y="%d" width="%d" height="%d" rx="7" fill="%s" stroke="%s" stroke-width="1.4"%s/>' % (x, y, W_BOX, H_BOX, KIND_FILL.get(p['kind'], FILL['open']), INK, dash))
+        for k, line in enumerate(wrap('%d %s' % (n, p['title']), 9.5, W_BOX + 14)[:3]):
+            c.text(x + W_BOX // 2, y + 13 + k * 11, line, 9.5, 700 if k == 0 else 600, 'middle')
+    yl = top + height + 16
+    legend = [('start', 'start'), ('page', 'a page with a choice'), ('knot', 'a knot: every road still alive passes through'), ('end:life', 'a life ending'),
+              ('end:early', 'an early end'), ('end:trap', 'a trap (looks tempting, ends badly)'), ('end:small', 'a small life')]
+    x = 30
+    for k, label in legend:
+        c.parts.append('<rect x="%d" y="%d" width="22" height="16" rx="4" fill="%s" stroke="%s"/>' % (x, yl, KIND_FILL[k], INK))
+        c.text(x + 28, yl + 13, label, 13); x += 40 + len(label) * 7
+    c.parts.append('<rect x="%d" y="%d" width="22" height="16" rx="4" fill="none" stroke="%s" stroke-dasharray="5 3"/>' % (x, yl, INK))
+    c.text(x + 28, yl + 13, 'dashed: a stub (title, plot and choices; text still to write)', 13)
+    c.text(30, yl + 38, 'Red arrows lead to an early end or a trap. The interactive version (click a page, heat map, search) is planning/tree.html.', 13)
+    c.h = yl + 80
+    return c.svg(FOOT % (TODAY, rel), height=c.h)
+
+
+def book4_charts(pages, an):
+    """The tree's numbers against the targets: choices per page, endings by kind, road lengths, and the predicted share of readers
+    at each ending (the wording rubric). Source: planning/analysis.json (tools/cyoa)."""
+    T = an['targets']
+    W = 1500
+    c = Canvas(W, 'Book 4: the tree in numbers', 'The framework (planning/tree.md) against the targets (planning/targets.md). Bars: the tree now; black lines: the target.')
+    def bars(x0, y0, w, h, title, rows, maxv, fmt, colours=None, note=''):
+        c.text(x0, y0, title, 16, 700)
+        if note:
+            c.text(x0, y0 + 18, note, 12, 400, italic=True)
+        top = y0 + 34; bh = min(26, (h - 40) // max(1, len(rows)) - 4)
+        lw = 210
+        for i, (label, v, tgt) in enumerate(rows):
+            y = top + i * (bh + 4)
+            c.text(x0 + lw - 8, y + bh - 7, label, 12, 600, 'end')
+            bw = (w - lw - 60) * v / maxv
+            c.parts.append('<rect x="%d" y="%d" width="%d" height="%d" rx="3" fill="%s" stroke="%s" stroke-width="1"/>' % (x0 + lw, y, max(1, bw), bh, (colours or {}).get(label, '#c9a25a'), INK))
+            c.text(x0 + lw + bw + 6, y + bh - 7, fmt(v), 12)
+            if tgt is not None:
+                tx = x0 + lw + (w - lw - 60) * tgt / maxv
+                c.parts.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="3"/>' % (tx, y - 2, tx, y + bh + 2, INK))
+    dist = {int(k): v for k, v in an['dist'].items()}; n_cp = sum(dist.values())
+    rows = [('%s choices' % k if k < 4 else '4 or more', dist[k] / n_cp, T['choices'][str(k)]) for k in (2, 3, 4)]
+    bars(40, 110, 700, 170, 'Choices per page', rows, 1.0, lambda v: '%d%%' % round(v * 100), note='%d choice pages' % n_cp)
+    kc = {'life': FILL['stone'], 'early': FILL['red'], 'trap': '#d9c0e3', 'small': '#cfe0c0'}
+    nends = len(an['endings'])
+    rows = [(k, an['kinds'].get(k, 0), T['kinds'][k]) for k in ('life', 'early', 'trap', 'small')]
+    bars(760, 110, 700, 170, 'Endings by kind', rows, 20, lambda v: str(v), colours=kc, note='%d endings (target %d to %d)' % (nends, T['endings'][0], T['endings'][1]))
+    y0 = 330
+    c.text(40, y0, 'Road lengths: choice pages from page 1 to an ending', 16, 700)
+    c.text(40, y0 + 18, 'Share of all %d roads a reader can walk, by length and by the kind of ending. Target: a full life in %d to %d pages, none over %d.'
+           % (an['roads_total'], T['full_length'][0], T['full_length'][1], T['longest']), 12, 400, italic=True)
+    by = {int(d): v for d, v in an['lengths'].items()}
+    tot = an['roads_total']; maxd = max(26, an['longest'] + 1)
+    peak = max(sum(v.values()) for v in by.values()) / tot
+    gx0, gy0, gw, gh = 90, y0 + 40, 1360, 260
+    c.parts.append('<rect x="%d" y="%d" width="%d" height="%d" fill="%s" stroke="%s" stroke-width="1"/>' % (gx0 - 2, gy0, gw + 4, gh, FILL['plain'], INK))
+    for d in range(maxd + 1):
+        x = gx0 + d * gw / (maxd + 1); bw = gw / (maxd + 1) - 6; yb = gy0 + gh
+        for k in ('life', 'small', 'trap', 'early'):
+            hh = gh * 0.92 * (by.get(d, {}).get(k, 0) / tot) / peak
+            if hh > 0:
+                c.parts.append('<rect x="%d" y="%d" width="%d" height="%d" fill="%s" stroke="%s" stroke-width=".6"/>' % (x + 3, yb - hh, bw, hh, kc[k], INK))
+            yb -= hh
+        c.text(x + 3 + bw / 2, gy0 + gh + 15, str(d), 11, 400, 'middle')
+    for lim, lab in ((T['full_length'][0], 'a full life from here'), (T['longest'], 'longest allowed')):
+        x = gx0 + (lim + 0.5) * gw / (maxd + 1) - 3
+        c.parts.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="2" stroke-dasharray="6 4"/>' % (x, gy0, x, gy0 + gh, INK))
+        c.text(x + 4, gy0 + 14, lab, 12, 700)
+    lx = gx0
+    for k in ('life', 'small', 'trap', 'early'):
+        c.parts.append('<rect x="%d" y="%d" width="16" height="12" fill="%s" stroke="%s"/>' % (lx, gy0 + gh + 26, kc[k], INK)); c.text(lx + 22, gy0 + gh + 37, k, 12); lx += 90
+    y0 = gy0 + gh + 70
+    ends = an['endings']; half = (len(ends) + 1) // 2
+    c.text(40, y0, 'Predicted readers at each ending (the wording rubric)', 16, 700)
+    c.text(40, y0 + 18, 'Readers pick open choices in proportion to how tempting the wording is (curiosity, reward, danger, doing right, staying safe). Line: the %d%% cap.' % (T['max_share'] * 100), 12, 400, italic=True)
+    colours = {('%d %s' % (e['id'], e['title']))[:30]: kc.get(e['kind'][4:], FILL['open']) for e in ends}
+    top_v = max(0.12, max(e['predicted'] for e in ends) * 1.05)
+    for j, part in enumerate((ends[:half], ends[half:])):
+        rows = [(('%d %s' % (e['id'], e['title']))[:30], e['predicted'], T['max_share']) for e in part]
+        bars(40 + j * 730, y0 + 10, 720, 30 + len(rows) * 22, '', rows, top_v, lambda v: '%.1f%%' % (v * 100), colours=colours)
+    c.h = y0 + 60 + half * 22 + 60
+    return c.svg(FOOT % (TODAY, 'lore/books/book-4-the-newcomer/planning/analysis.json (tools/cyoa)'), height=c.h)
+
+
 def lore_workflow():
     """The chapter-book workflow: before version 0.18, now (tools/lore.py), and the story cards beside it.
     Source: tools/lore.py (the steps), CHANGELOG.md (0.17.0 and 0.18.0)."""
@@ -436,6 +570,9 @@ def main():
         'book-4-c.svg': book4_map('c', 'outline-c-the-town-desk.md'),
         'book-4-d.svg': book4_pages('outline-d-one-life-many-trades.md'),
     }
+    tree, ta = book4_tree_data()                 # book 4's framework: planning/book.json and analysis.json (tools/cyoa)
+    files['book-4-tree.svg'] = book4_tree(tree, ta)
+    files['book-4-charts.svg'] = book4_charts(tree, ta)
     for name, svg in files.items():
         save(name, svg)
     for name in ['art-pipeline.svg', 'music-pipeline.svg']:

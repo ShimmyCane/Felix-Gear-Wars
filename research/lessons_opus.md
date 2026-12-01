@@ -110,6 +110,10 @@ narration setup (a voice per character, sound cues, music on the Lore page). Sho
 39. **Unnamed speakers can't be voiced.** "The woman with the scar" said four lines; the narration tool cannot find her. Name speaking
     parts (Sergeant Thorne), or fix each line in speakers.json; and give two speakers' identical first words different openings.
 
+40. **The framework lessons travel with the tool.** Planning a 160-page tree taught 23 more lessons (roads not pages, gates, every knot,
+    the wording rubric and its false words, momentum, small endings that hog readers, layout by act, diagrams from JSON). They are in
+    `tools/cyoa/LESSONS.md`, so they go with the tools into other repos.
+
 ## Tools made from these lessons
 
 - **The `write` skill** (`.claude/skills/write/SKILL.md`): every lesson above as steps, from finding the newest plan to recording.
@@ -117,6 +121,8 @@ narration setup (a voice per character, sound cues, music on the Lore page). Sho
   data against what is published, timing files against the text, lengths, repeated formulas, the game table, the epilogue, and a headless
   load of every chapter at phone width. It was proved on planted faults (a missing speaker, stale page data, a broken page).
 
+- `tools/cyoa/` (portable: copy it into any repo): `cyoa.py build | audit | sim | json | md | html | new`; the engine `cyoa_lib.py`
+  (load, sheet, roads, rubric, simulate, audit, layout) and `cyoa_html.py` (an interactive map page made from the JSON files).
 - `tools/lore_cyoa.py`: walks every reader through a choose-your-own-adventure plan (and the written pages): unreachable pages,
   choices nobody can take, readers stranded at a knot, pages that differ from the plan.
 - `tools/lore_check.py`: pronouns on cards and plan lines, retired names, unpublished drafts, stale speaker fixes; warnings for

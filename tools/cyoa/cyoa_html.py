@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""cyoa_html: write one self-contained HTML page (no server, no libraries, works from file://) from a book's JSON files.
+
+    python3 -I tools/cyoa/cyoa_html.py book.json analysis.json out.html
+
+book.json comes from cyoa_lib.save(), analysis.json from cyoa_lib.save_analysis(). The page has four views:
+  Tree     every page in place (columns by act, gold knots, endings coloured by kind, stubs dashed); click a page for its plot,
+           choices, needs, effects, the rubric's prediction and what simulated readers did; heat mode shades pages by readers;
+           search by number or title; zoom.
+  Charts   choices per page, endings by kind, road lengths, readers at each ending, each against its target.
+  Endings  every ending with its roads, lengths and predicted readers.
+  Audit    failures, warnings and the summary.
+"""
+import html, json, sys
+
+TEMPLATE = r'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{--paper:#f4e7c4;--panel:#f8edd0;--ink:#2b1a12;--soft:#6b5642;--gold:#f0c85a;--line:#2b1a12;--red:#b5482f;
+ --k-start:#c9d9a4;--k-page:#f8edd0;--k-knot:#f0c85a;--k-life:#cdb8a0;--k-early:#e9b3a0;--k-trap:#d9c0e3;--k-small:#cfe0c0;--k-other:#e8d7a0}
+@media (prefers-color-scheme: dark){:root{--paper:#1f1915;--panel:#2a221c;--ink:#f1e6cf;--soft:#c2b096;--line:#d8c7a6;
+ --k-start:#56653a;--k-page:#3a2f26;--k-knot:#8a6a1e;--k-life:#6b5845;--k-early:#7e3d2c;--k-trap:#5d4569;--k-small:#4a5a3f;--k-other:#5b4d33}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Georgia,"Times New Roman",serif}
+header{padding:14px 16px 6px}h1{margin:0 0 4px;font-size:24px}.sub{color:var(--soft);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{border:1.5px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--panel);font-size:13px}
+nav{display:flex;gap:6px;padding:0 16px;flex-wrap:wrap}nav button,.tools button,.tools input{font:inherit;min-height:38px;border:2px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:0 12px}
+nav button[aria-selected=true]{background:var(--gold);color:#2b1a12;font-weight:700}
+section{display:none;padding:12px 16px 30px}section.on{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}.tools label{display:flex;gap:6px;align-items:center}
+#treeWrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px}
+@media (max-width:900px){#treeWrap{grid-template-columns:minmax(0,1fr)}}
+#treeBox{overflow:auto;border:2px solid var(--line);border-radius:12px;background:var(--panel);height:72vh;touch-action:pan-x pan-y}
+#side{border:2px solid var(--line);border-radius:12px;background:var(--panel);padding:12px;max-height:72vh;overflow:auto}
+#side h2{margin:0 0 4px;font-size:18px}#side .plot{font-style:italic;margin:6px 0 10px}
+.ch{border-top:1px dashed var(--soft);padding:8px 0}.ch b{cursor:pointer;text-decoration:underline}.meta{font-size:13px;color:var(--soft)}
+.bar{height:8px;background:var(--gold);border:1px solid var(--line);border-radius:4px;margin-top:4px}
+svg text{fill:var(--ink);font-family:Georgia,serif}
+.node rect{stroke:var(--line);stroke-width:1.3}.node.stub rect{stroke-dasharray:5 3}.node{cursor:pointer}.node.sel rect{stroke-width:3.5}
+.node.dim{opacity:.25}.edge{fill:none;stroke:var(--line);stroke-width:1;opacity:.45}.edge.bad{stroke:var(--red)}.edge.hot{opacity:1;stroke-width:2.4}.edge.dim{opacity:.08}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:5px 6px;border-bottom:1px solid color-mix(in srgb,var(--line) 30%,transparent)}th{border-bottom:2px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;margin:8px 0}.legend span{display:inline-flex;gap:5px;align-items:center}.sw{width:16px;height:12px;border:1px solid var(--line);display:inline-block}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px}.card{border:2px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 12px}
+.card.wide{grid-column:1/-1}.card h3{margin:0 0 2px}.card p{margin:0 0 6px;color:var(--soft);font-size:13px}
+ul.audit li{margin-bottom:4px}.fail{color:var(--red);font-weight:700}
+</style></head><body>
+<header><h1 id="title"></h1><p class="sub">A choose-your-own-adventure, mapped and audited by tools/cyoa.</p><div class="chips" id="chips"></div></header>
+<nav role="tablist"><button data-v="tree" aria-selected="true">Tree</button><button data-v="charts">Charts</button><button data-v="endings">Endings</button><button data-v="audit">Audit</button></nav>
+<section id="v-tree" class="on">
+ <div class="tools"><input id="find" placeholder="Find a page: number or words" aria-label="Find a page"><button id="zin">Zoom in</button><button id="zout">Zoom out</button>
+  <label><input type="checkbox" id="heat"> Heat: shade by readers</label><label><input type="checkbox" id="stubs" checked> Show stubs</label></div>
+ <div class="legend" id="legend"></div>
+ <div id="treeWrap"><div id="treeBox"><svg id="tree"></svg></div><aside id="side"><h2>Click a page</h2><p class="meta">Its plot, its choices, what each needs and does, the rubric's prediction, and what simulated readers did.</p></aside></div>
+</section>
+<section id="v-charts"><div class="charts" id="charts"></div></section>
+<section id="v-endings"><table id="endTable"></table></section>
+<section id="v-audit"><div id="auditBox"></div></section>
+<script id="book" type="application/json">__BOOK__</script>
+<script id="analysis" type="application/json">__ANALYSIS__</script>
+<script>
+(function(){
+var B=JSON.parse(document.getElementById('book').textContent), A=JSON.parse(document.getElementById('analysis').textContent);
+var P={}; B.pages.forEach(function(p){P[p.id]=p;});
+var KINDS={'start':'start','page':'a page with a choice','knot':'a knot (every road alive passes through)','end:life':'a life ending','end:early':'an early end','end:trap':'a trap','end:small':'a small life'};
+function kc(k){var m={'start':'--k-start','page':'--k-page','knot':'--k-knot','end:life':'--k-life','end:early':'--k-early','end:trap':'--k-trap','end:small':'--k-small'};return 'var('+(m[k]||'--k-other')+')';}
+function el(t,a,txt){var e=document.createElementNS('http://www.w3.org/2000/svg',t);for(var k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;return e;}
+function h(t,txt,cls){var e=document.createElement(t);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e;}
+function pct(v){return (Math.round(v*1000)/10)+'%';}
+document.getElementById('title').textContent=B.title; document.title=B.title;
+var chips=document.getElementById('chips'), ends=B.pages.filter(function(p){return p.kind.indexOf('end')===0;});
+[B.pages.length+' pages', B.pages.filter(function(p){return p.status==='written';}).length+' written', B.pages.filter(function(p){return p.status!=='written';}).length+' stubs',
+ ends.length+' endings', (A.roads_total||0).toLocaleString()+' roads', 'longest '+(A.longest||'?')+' choice pages', A.fail.length+' failed', A.warn.length+' warnings'].forEach(function(t){chips.appendChild(h('span',t,'chip'));});
+Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(b){b.addEventListener('click',function(){
+ Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(x){x.setAttribute('aria-selected',x===b?'true':'false');});
+ Array.prototype.forEach.call(document.querySelectorAll('section'),function(s){s.classList.toggle('on',s.id==='v-'+b.getAttribute('data-v'));});});});
+var lg=document.getElementById('legend');Object.keys(KINDS).forEach(function(k){var s=h('span');var w=h('i','', 'sw');w.style.background=kc(k);s.appendChild(w);s.appendChild(document.createTextNode(KINDS[k]));lg.appendChild(s);});
+var s2=h('span');var w2=h('i','','sw');w2.style.border='1.5px dashed currentColor';s2.appendChild(w2);s2.appendChild(document.createTextNode('dashed: a stub, still to write'));lg.appendChild(s2);
+// ---- tree ----
+var svg=document.getElementById('tree'), BW=118, BH=44, GX=34, GY=10, zoom=1, sel=null;
+var AP=A.pages||{}, maxCol=0, minRow=0, maxRow=0;
+Object.keys(AP).forEach(function(k){var q=AP[k];if(q.col===undefined)return;maxCol=Math.max(maxCol,q.col);if(!q.knot_column){minRow=Math.min(minRow,q.row);maxRow=Math.max(maxRow,q.row);}});
+var H=(maxRow-minRow+1)*(BH+GY)+40, W=(maxCol+1)*(BW+GX)+40, TOP=20;
+function X(id){return 20+AP[id].col*(BW+GX);} function Y(id){var q=AP[id];return q.knot_column?TOP+H/2:TOP+(q.row-minRow)*(BH+GY)+BH/2+(H-(maxRow-minRow+1)*(BH+GY))/2;}
+var edges=[], nodes={};
+function draw(){
+ svg.textContent=''; svg.setAttribute('width',W*zoom); svg.setAttribute('height',(H+40)*zoom); svg.setAttribute('viewBox','0 0 '+W+' '+(H+40));
+ var showStubs=document.getElementById('stubs').checked, heat=document.getElementById('heat').checked, gE=el('g'), gN=el('g'); edges=[]; nodes={};
+ B.pages.forEach(function(p){ if(p.kind==='knot'&&AP[p.id]){var g=el('g',{'class':'node'+(p.status!=='written'?' stub':''),'data-id':p.id});
+   g.appendChild(el('rect',{x:X(p.id),y:TOP,width:BW,height:H,rx:10,fill:kc('knot')}));
+   var t=el('text',{transform:'translate('+(X(p.id)+BW/2+5)+','+(TOP+H/2)+') rotate(-90)','text-anchor':'middle','font-size':15,'font-weight':700},p.id+'  '+p.title);g.appendChild(t);
+   g.addEventListener('click',function(){pick(p.id);});gN.appendChild(g);nodes[p.id]=g;}});
+ B.pages.forEach(function(p){ if(!AP[p.id]||AP[p.id].col===undefined)return; (p.choices||[]).forEach(function(c,i){ var t=P[c.to]; if(!t||!AP[c.to])return;
+   if(!showStubs&&(t.status!=='written'||p.status!=='written'))return;
+   var x1=X(p.id)+BW, x2=X(c.to)-2, y2=t.kind==='knot'?Y(p.id):Y(c.to), y1=p.kind==='knot'?y2:Y(p.id), m=(x1+x2)/2;
+   var bad=t.kind==='end:early'||t.kind==='end:trap'; var e=el('path',{d:'M'+x1+' '+y1+' C'+m+' '+y1+','+m+' '+y2+','+x2+' '+y2,'class':'edge'+(bad?' bad':'')});
+   e._from=p.id; e._to=c.to; gE.appendChild(e); edges.push(e);});});
+ var vmax=0; Object.keys(AP).forEach(function(k){if(P[k]&&P[k].kind!=='start')vmax=Math.max(vmax,AP[k].visit||0);});
+ B.pages.forEach(function(p){ if(p.kind==='knot'||!AP[p.id]||AP[p.id].col===undefined)return; if(!showStubs&&p.status!=='written')return;
+   var g=el('g',{'class':'node'+(p.status!=='written'?' stub':''),'data-id':p.id}), x=X(p.id), y=Y(p.id)-BH/2;
+   var r=el('rect',{x:x,y:y,width:BW,height:BH,rx:7,fill:kc(p.kind)});
+   if(heat){var v=(AP[p.id].visit||0)/(vmax||1);r.setAttribute('fill','rgba(181,72,47,'+(0.08+0.85*Math.sqrt(v)).toFixed(3)+')');}
+   g.appendChild(r); var words=(p.id+' '+p.title).split(' '), lines=[''], i;
+   for(i=0;i<words.length;i++){ if((lines[lines.length-1]+' '+words[i]).length>20&&lines[lines.length-1])lines.push(words[i]); else lines[lines.length-1]=(lines[lines.length-1]+' '+words[i]).trim(); }
+   lines.slice(0,3).forEach(function(l,k){g.appendChild(el('text',{x:x+BW/2,y:y+14+k*11.5,'text-anchor':'middle','font-size':10,'font-weight':k?600:700},l));});
+   var ttl=el('title',{},p.id+' '+p.title+' ('+(KINDS[p.kind]||p.kind)+', '+p.status+') readers '+pct(AP[p.id].visit||0)); g.appendChild(ttl);
+   g.addEventListener('click',function(){pick(p.id);}); gN.appendChild(g); nodes[p.id]=g;});
+ svg.appendChild(gE); svg.appendChild(gN); if(sel)mark(sel);
+}
+function mark(id){ Object.keys(nodes).forEach(function(k){nodes[k].classList.remove('sel');nodes[k].classList.remove('dim');});
+ var near={}; near[id]=1; edges.forEach(function(e){var on=e._from==id||e._to==id; e.classList.toggle('hot',on); e.classList.toggle('dim',!on); if(on){near[e._from]=1;near[e._to]=1;}});
+ Object.keys(nodes).forEach(function(k){ if(!near[k])nodes[k].classList.add('dim'); }); if(nodes[id])nodes[id].classList.add('sel'); }
+function pick(id){ sel=id; mark(id); var p=P[id], q=AP[id]||{}, side=document.getElementById('side'); side.textContent='';
+ side.appendChild(h('h2',p.id+'. '+p.title)); side.appendChild(h('div',(KINDS[p.kind]||p.kind)+' · '+p.status+' · simulated readers who pass here: '+pct(q.visit||0),'meta'));
+ if(p.plot)side.appendChild(h('p',p.plot,'plot'));
+ var into=B.pages.filter(function(x){return (x.choices||[]).some(function(c){return c.to===id;});});
+ if(into.length){var d=h('div','','meta');d.appendChild(document.createTextNode('Reached from: '));into.forEach(function(x,i){var b=h('b',x.id+' '+x.title);b.style.cursor='pointer';b.addEventListener('click',function(){pick(x.id);focus(x.id);});d.appendChild(b);if(i<into.length-1)d.appendChild(document.createTextNode(' · '));});side.appendChild(d);}
+ (p.choices||[]).forEach(function(c,i){ var box=h('div','','ch'), b=h('b','→ '+c.to+'  '+c.text); b.addEventListener('click',function(){pick(c.to);focus(c.to);}); box.appendChild(b);
+  var t=P[c.to]; box.appendChild(h('div','to '+(t?t.title+' ('+(KINDS[t.kind]||t.kind)+')':'a missing page'),'meta'));
+  if(c.needs)box.appendChild(h('div','needs: '+c.needs,'meta')); if(c.effects&&c.effects.length)box.appendChild(h('div','does: '+c.effects.join(', '),'meta'));
+  var pl=(q.pulls||[])[i]||[]; box.appendChild(h('div','rubric: '+(pl.length?pl.join(', '):'no pull')+' · predicted '+pct((q.shares||[])[i]||0)+' · simulated '+pct((q.taken||[])[i]||0),'meta'));
+  var bar=h('div','','bar'); bar.style.width=Math.max(2,Math.round(100*((q.taken||[])[i]||0)))+'%'; box.appendChild(bar); side.appendChild(box); }); }
+function focus(id){ var box=document.getElementById('treeBox'); if(!AP[id])return; box.scrollTo({left:Math.max(0,X(id)*zoom-box.clientWidth/2),top:Math.max(0,Y(id)*zoom-box.clientHeight/2),behavior:'smooth'}); }
+document.getElementById('zin').onclick=function(){zoom=Math.min(2.5,zoom*1.25);draw();}; document.getElementById('zout').onclick=function(){zoom=Math.max(0.25,zoom/1.25);draw();};
+document.getElementById('heat').onchange=draw; document.getElementById('stubs').onchange=draw;
+document.getElementById('find').addEventListener('keydown',function(e){ if(e.key!=='Enter')return; var v=this.value.trim().toLowerCase(); if(!v)return;
+ var hit=B.pages.find(function(p){return String(p.id)===v;})||B.pages.find(function(p){return p.title.toLowerCase().indexOf(v)>=0||(p.plot||'').toLowerCase().indexOf(v)>=0;}); if(hit){pick(hit.id);focus(hit.id);} });
+draw();
+// ---- charts ----
+var C=document.getElementById('charts'), T=A.targets||{};
+function card(title,note,wide){var c=h('div','',wide?'card wide':'card');c.appendChild(h('h3',title));if(note)c.appendChild(h('p',note));C.appendChild(c);return c;}
+function hbars(c,rows,maxv,fmt){ var bh=20, lw=190, w=560, s=el('svg',{viewBox:'0 0 '+w+' '+(rows.length*(bh+6)+6),width:'100%'});
+ rows.forEach(function(r,i){var y=4+i*(bh+6), bw=(w-lw-70)*r.v/(maxv||1); s.appendChild(el('text',{x:lw-6,y:y+bh-6,'text-anchor':'end','font-size':12},r.label));
+  s.appendChild(el('rect',{x:lw,y:y,width:Math.max(1,bw),height:bh,rx:3,fill:r.fill||'var(--gold)',stroke:'var(--line)'})); s.appendChild(el('text',{x:lw+bw+5,y:y+bh-6,'font-size':12},fmt(r.v)));
+  if(r.t!==undefined){var tx=lw+(w-lw-70)*r.t/(maxv||1);s.appendChild(el('line',{x1:tx,x2:tx,y1:y-2,y2:y+bh+2,stroke:'var(--line)','stroke-width':3}));}});
+ c.appendChild(s); }
+if(A.dist){ var ncp=(+A.dist['2'])+(+A.dist['3'])+(+A.dist['4']); var tc=T.choices||{};
+ hbars(card('Choices per page',ncp+' choice pages. Bar: the book; line: the target.'),[{label:'2 choices',v:A.dist['2']/ncp,t:tc['2']},{label:'3 choices',v:A.dist['3']/ncp,t:tc['3']},{label:'4 or more',v:A.dist['4']/ncp,t:tc['4']}],1,pct);
+ var tk=T.kinds||{}, ks=Object.keys(tk); Object.keys(A.kinds||{}).forEach(function(k){if(ks.indexOf(k)<0)ks.push(k);});
+ hbars(card('Endings by kind',ends.length+' endings (target '+(T.endings||[]).join(' to ')+').'),ks.map(function(k){return {label:k,v:A.kinds[k]||0,t:tk[k],fill:kc('end:'+k)};}),Math.max.apply(null,ks.map(function(k){return Math.max(A.kinds[k]||0,tk[k]||0);}))*1.15,function(v){return String(v);});
+ var lc=card('Road lengths','Every road a reader can walk ('+(A.roads_total||0).toLocaleString()+'), by choice pages from the start, coloured by the kind of ending. Dashed: a full life begins; the longest allowed.');
+ var Ls=A.lengths||{}, maxd=Math.max(T.longest||25, A.longest||0)+1, tot=A.roads_total||1, peak=0, kinds=['life','small','trap','early'];
+ Object.keys(Ls).forEach(function(d){var s=0;Object.keys(Ls[d]).forEach(function(k){s+=Ls[d][k];});peak=Math.max(peak,s/tot);});
+ var w=560,gh=200,s=el('svg',{viewBox:'0 0 '+w+' '+(gh+40),width:'100%'}), bw=(w-20)/(maxd+1);
+ for(var d=0;d<=maxd;d++){ var yb=gh; kinds.concat(Object.keys(Ls[d]||{}).filter(function(k){return kinds.indexOf(k)<0;})).forEach(function(k){ var v=((Ls[d]||{})[k]||0)/tot, hh=gh*0.92*v/(peak||1); if(hh>0){s.appendChild(el('rect',{x:10+d*bw+1,y:yb-hh,width:bw-2,height:hh,fill:kc('end:'+k),stroke:'var(--line)','stroke-width':.5}));} yb-=hh;});
+  if(d%2===0)s.appendChild(el('text',{x:10+d*bw+bw/2,y:gh+14,'text-anchor':'middle','font-size':10},String(d))); }
+ [[(T.full_length||[18])[0],'full life'],[T.longest||25,'longest']].forEach(function(l){var x=10+(l[0]+0.5)*bw;s.appendChild(el('line',{x1:x,x2:x,y1:0,y2:gh,stroke:'var(--line)','stroke-dasharray':'5 4'}));s.appendChild(el('text',{x:x+3,y:12,'font-size':11,'font-weight':700},l[1]));});
+ lc.appendChild(s);
+ var ec=card('Readers at each ending','Predicted by the wording rubric (bar) against the cap of '+pct(T.max_share||0.05)+' (line).',true);
+ hbars(ec,(A.endings||[]).map(function(e){return {label:(e.id+' '+e.title).slice(0,28),v:e.predicted,t:T.max_share,fill:kc(e.kind)};}),Math.max(0.1,Math.max.apply(null,(A.endings||[{predicted:0}]).map(function(e){return e.predicted;}))*1.05),pct);
+}
+// ---- endings ----
+var et=document.getElementById('endTable'), hr=h('tr');['Page','Ending','Kind','Status','Roads','Shortest','Longest','Predicted','Simulated'].forEach(function(t){hr.appendChild(h('th',t));});et.appendChild(hr);
+(A.endings||[]).forEach(function(e){var r=h('tr');[e.id,e.title,e.kind.replace('end:',''),e.status,e.roads.toLocaleString(),e.shortest,e.longest,pct(e.predicted),pct(e.simulated)].forEach(function(v){r.appendChild(h('td',String(v)));});
+ r.style.cursor='pointer';r.addEventListener('click',function(){document.querySelector('nav button[data-v=tree]').click();pick(e.id);focus(e.id);});et.appendChild(r);});
+// ---- audit ----
+var ab=document.getElementById('auditBox');[['Failures',A.fail,'fail'],['Warnings',A.warn,''],['Summary',A.info,'']].forEach(function(s){ab.appendChild(h('h3',s[0]+' ('+s[1].length+')'));var u=h('ul','','audit');(s[1].length?s[1]:['None.']).forEach(function(t){u.appendChild(h('li',t,s[2]));});ab.appendChild(u);});
+})();
+</script></body></html>
+'''
+
+
+def render(book_json, analysis_json):
+    def safe(d):
+        return json.dumps(d, ensure_ascii=False).replace('</', '<\\/')
+    return (TEMPLATE.replace('__TITLE__', html.escape(book_json.get('title', 'Book'))).replace('__BOOK__', safe(book_json))
+            .replace('__ANALYSIS__', safe(analysis_json)))
+
+
+def write(book_path, analysis_path, out_path):
+    b = json.load(open(book_path, encoding='utf-8'))
+    a = json.load(open(analysis_path, encoding='utf-8'))
+    with open(out_path, 'w', encoding='utf-8') as f:
+        f.write(render(b, a))
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 4:
+        raise SystemExit(__doc__)
+    write(*sys.argv[1:])

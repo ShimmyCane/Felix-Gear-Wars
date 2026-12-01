@@ -1,0 +1,60 @@
+# tools/cyoa: plan, map and audit a choose-your-own-adventure
+
+Portable: copy this folder into any repo. Python 3.8+, no packages; the HTML page needs no server or libraries (works from `file://`).
+Read `LESSONS.md` before you start a book.
+
+| File | What it does |
+|---|---|
+| `cyoa_lib.py` | The engine: load a plan (markdown or JSON), the reader's sheet (needs and effects), walk every road, the wording rubric, simulate readers, audit, lay out the map, write the analysis |
+| `cyoa_html.py` | Writes one HTML page from `book.json` and `analysis.json`: the tree (click, search, heat map, zoom), charts, endings, audit |
+| `cyoa.py` | The command line (below) |
+
+## Commands
+```
+python3 -I cyoa.py new mybook.md                                       # a starter plan and config
+python3 -I cyoa.py build mybook.md --config mybook_config.json --out dir   # book.json, analysis.json, tree.html, report.md
+python3 -I cyoa.py audit mybook.md --config mybook_config.json         # exit 1 on failures (use it in tests or CI)
+python3 -I cyoa.py sim   mybook.md --readers 20000                     # quick: where readers end up, for tuning wording
+python3 -I cyoa.py json  mybook.md book.json  /  md book.json          # convert between the markdown plan and JSON
+python3 -I cyoa.py html  book.json analysis.json tree.html             # only the page, from the JSON files
+```
+
+## The plan (markdown)
+A fenced block (```tree) with one page per line: `id | title | kind | status | plot | choices`.
+- **id:** a number, never reused or renumbered (recordings, links and tracking hang on it).
+- **kind:** `start`, `page`, `knot` (a place where roads meet again), `end:life`, `end:early`, `end:trap`, `end:small` (any `end:` name works).
+- **status:** `written` or `stub` (a title, plot and choices; the text comes later).
+- **choices:** `target text (needs ...) {effects}`, separated by `;`.
+  - needs: `skill 2`, `good 1` (axes from the config), `item:map`; `and` binds tighter than `or`: `ledger 1 and coins 5 or forge 3`.
+  - effects: `skill+1`, `coins-2`, `evil+1`, `item:map`; a bare word such as `trap` is a tag (a setback marker) and changes nothing.
+
+The short form `id | title | kind | choices` also loads (status written, no plot).
+
+## The config (JSON)
+`stats`, `skills`, `start` (the sheet on page 1), `cap` (the most any number can reach), `axes` (words like `good`/`evil` mapped to one
+sheet key and a direction), `full_endings` (kinds that count as finishing; every reader at a knot should have one open or a road that
+goes on), `targets` (choices per page, endings and kinds, the longest road, the length of a full life, the cap on any one ending's share,
+when a decision is dull, when a trap is too obvious), `pulls` (the rubric: name, weight, regular expression), `momentum`.
+
+## What the audit checks
+- **Fails:** a choice to a missing page; an ending with choices; a choice page with fewer than two choices; no start; a page nobody can
+  reach; a choice nobody can ever take (its needs are never met).
+- **Warns:** readers who reach a knot with no full ending and no road on; a decision one choice wins by more than the `favourite` share;
+  a trap that looks too obvious; an ending above the `max_share`; a road longer than `longest`; too few or too many endings.
+- **Counts:** pages (written, stubs), choices per page, endings by kind, every road a reader can walk, their lengths, sheets explored.
+
+## The rubric
+A choice scores 1, plus each pull its wording shows (once each): curiosity 1.0, reward 0.8, danger 0.7, doing right 0.8, staying safe
+0.5; at a knot, +`momentum` for a road that goes on. Readers are predicted to pick the open choices in proportion to their scores.
+It is a guess from wording, not a fact: when real readers are tracked, use their choices instead.
+
+## Using it from another tool
+```python
+import cyoa_lib as L
+book = L.load('tree.md', config='config.json')
+a = L.audit(book)                      # dict: fail, warn, info, roads, lens, prob, dist, kinds, longest, endings, ...
+pos = L.layout(book)                   # {page: {col, row, stage, knot_column}}
+visits, picks, ends = L.simulate(book, 5000)
+L.save(book, 'book.json'); L.save_analysis(book, a, 'analysis.json')
+```
+Felix Gear Wars uses it through `tools/lore_cyoa.py tree` (book 4) and `tools/make_planning_schematics.py` (the SVG diagrams read the same JSON).

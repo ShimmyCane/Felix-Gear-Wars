@@ -1,0 +1,91 @@
+{
+ "title": "Book 4: The Newcomer",
+ "stats": [
+  "health",
+  "strength",
+  "dexterity",
+  "defence",
+  "intelligence",
+  "charisma"
+ ],
+ "skills": [
+  "spear",
+  "forge",
+  "ledger",
+  "trade",
+  "runes",
+  "grave",
+  "healing",
+  "stealth",
+  "speech"
+ ],
+ "start": {
+  "health": 1,
+  "strength": 1,
+  "dexterity": 1,
+  "defence": 1,
+  "intelligence": 1,
+  "charisma": 1,
+  "spear": 0,
+  "forge": 0,
+  "ledger": 0,
+  "trade": 0,
+  "runes": 0,
+  "grave": 0,
+  "healing": 0,
+  "stealth": 0,
+  "speech": 0,
+  "coins": 1,
+  "works": 0,
+  "horde": 0,
+  "ge": 0,
+  "lc": 0
+ },
+ "cap": 9,
+ "axes": {
+  "good": [
+   "ge",
+   1
+  ],
+  "evil": [
+   "ge",
+   -1
+  ],
+  "law": [
+   "lc",
+   1
+  ],
+  "chaos": [
+   "lc",
+   -1
+  ]
+ },
+ "full_endings": [
+  "end:life"
+ ],
+ "targets": {
+  "choices": {
+   "2": 0.7,
+   "3": 0.2,
+   "4": 0.1
+  },
+  "endings": [
+   30,
+   50
+  ],
+  "kinds": {
+   "life": 16,
+   "early": 12,
+   "trap": 6,
+   "small": 6
+  },
+  "longest": 25,
+  "full_length": [
+   18,
+   25
+  ],
+  "max_share": 0.05,
+  "favourite": 0.7,
+  "obvious_trap": 0.25
+ }
+}
