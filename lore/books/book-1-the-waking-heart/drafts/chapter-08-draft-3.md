@@ -44,12 +44,12 @@ Oda looked at the cupboard, and the notebook, and at Ivo's hands on the stair ra
 
 "To be kept by many hands," she said quietly. "That is what Cogsworth wrote. That is what I think, too."
 
-Upstairs, a door banged. Someone was running. Nell's voice came up the stairs, breathless and loud. "Ivo! Ivo! Are you awake? Because the Walking Wall is awake, and it's sent us a card, and it says it wants to know what breakfast is!"
+The front door banged. Someone was running. Nell's voice came down the hall, breathless and loud. "Ivo! Ivo! Are you awake? Because the Walking Wall is awake, and it's sent us a card, and it says it wants to know what breakfast is!"
 
-Then she stopped, halfway through the door, because she had heard the last words, and she was looking at the notebook, and then at Oda's face.
+Then she stopped, halfway down the hall, because she had heard the last words, and she was looking at the notebook, and then at Oda's face.
 
 "Keep it with many hands," said Nell slowly. "Is that a rule?"
 
 "It's a rule," said Ivo. "And we're going to start keeping it right now."
 
-Outside, a thick grey cloud rolled over the top of the hill and blotted out the morning. Somewhere in its middle, a tall voice began to laugh a long, cross, smoky laugh.
+Outside, a thick grey cloud rolled over the top of the hill and blotted out the moon. Somewhere in its middle, a tall voice began to laugh a long, cross, smoky laugh.

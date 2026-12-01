@@ -13,7 +13,7 @@ Usage:
 import argparse, datetime, hashlib, os, re, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BOOKS = {1: 'book-1-the-waking-heart', 2: 'book-2-the-gear-works'}
+BOOKS = {1: 'book-1-the-waking-heart', 2: 'book-2-the-gear-works', 3: 'book-3-the-lanes'}
 CHAPTERS = 10
 
 

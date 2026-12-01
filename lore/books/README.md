@@ -11,8 +11,13 @@ Each book folder has three files:
 
 ## Director's notes (borrowed from the Voice repo)
 The Voice stories carry director's notes: short notes per paragraph about **motivation** (why a character speaks), **acting** (how it
-is read), **sound** (a cue), and **thought** (what a character is thinking). They are how Voice keeps a read-aloud steady. Each
-chapter in `beats.md` has the same notes for its key moments, so the narration (Kokoro, as in Voice) can be pointed the same way.
+is read), **sound** (a cue), and **thought** (what a character is thinking). They are how Voice keeps a read-aloud steady. Here they are a
+writing aid for the key moments of a chapter; the recording itself is steered by:
+- `tools/lore_voices.json`: the narrator for each book, and a voice for each character (a character keeps their voice across books).
+- `lore/books/<book>/speakers.json`: who says a line, where the narration tool would guess wrong. Check the guesses with
+  `python3 -I tools/make_lore_voice.py --plan --guesses --book N`.
+- Sound words alone in italics (`*Tick.*`, `*DING! DING!*`): the voice leaves a gap and the Lore page plays a synthesized sound.
+  A sound word inside a sentence ("went *tick*, *tick*") is read out instead.
 
 Kinds used here:
 - `motivation`: why the character acts now.

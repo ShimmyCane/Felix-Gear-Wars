@@ -18,7 +18,7 @@
 ## Plants and payoffs (all checked)
 | Plant | Where | Payoff |
 |---|---|---|
-| Mara's question mark (runes) | 1 | 10 (the word *Home* answers it) |
+| Mara's question mark (the Keep: will it be home?) | 1 | 10 (the word *Home* answers it) |
 | Dov's flood | 1 | 4 (he opens the granary) |
 | Pim reads the ledger in secret | 1 | 5 (honest count), 9 (keeps the count) |
 | Hesper's key and "pass it on" | 1, 4 | 9 (Mara gives it to Pim) |

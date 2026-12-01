@@ -23,22 +23,24 @@ ends at the Rust Throne, where Ivo finds that the old King wanted the Heart to s
 Ivo says no. Rest and stopping are not the same thing.
 
 ### Book 2: The Gear Works
-Years later, **Mara Quill** runs the Gear Works, a village three valleys away. The Heart is carried there in a wagon. Mara
+Years later, **Mara Quill** keeps the books of the Gear Works, a village three valleys away, where the Heart has lived since it
+was lifted out of its hill. The valley floods, so the Works moves up the long road to the old Battlemage Keep, and the Heart
+goes first, in a wagon. Mara
 counts everything, because she is afraid of being surprised. Along the way she learns that a village is counted by the people
-in it, not by the sacks of grain. The book follows her through the marsh, the pines and the bell tower, and ends with her
-handing the ledger to someone younger.
+in it, not by the sacks of grain. The book follows her through the marsh, the pines and the bell tower, and ends at the Keep, the
+Works' new home, with her handing the ledger to someone younger.
 
 ### Book 3: The Lanes
-Years later again, **Tobin Ashgrove** leads a small squad of six along three roads at once. He is good at reading the ground,
-and worse at listening to people. The book follows the squad through the lanes, and ends at the Rust Throne, where the Horde's
-last captain and the Heart are waiting. The squad learns to trust each other. Tobin learns that a leader is not the one who
+Years later again, **Tobin Ashgrove** leads a small squad of six (seven with him) along three roads at once. He is good at reading the ground,
+and worse at listening to people. The book follows the squad through the lanes, and ends at the Rust Gate, where the Horde's
+last captain has set the old Rust King on his throne as a banner, and the King speaks for himself. The squad learns to trust each other. Tobin learns that a leader is not the one who
 is everywhere, but the one whose people can act without him.
 
 ## How the books link
 The same people appear across the books, sometimes as children, sometimes as old friends. The same places come back, and the
-same captains meet the heroes again. Ivo is an old helper in book 2. Wend, the archer captain of book 2, was a girl in the wood in
-book 1. Wren, in book 3, sang back to a bird in the same wood. Oda's notes from book 1 are read by Mara in book 2. The bell rings in
-all three.
+same captains meet the heroes again. Ivo and Tin see the wagon off in book 2. Wend, the archer captain of book 2, was a girl in the wood in
+book 1, and makes up with the Whistle Thief in both. Ada, the girl at the well in book 2, is the squad's archer in book 3, and keeps a
+tally the way Mara kept her ledger. Pim, Mara's successor, sends the squad. The bell rings in all three.
 
 The full cast, with each Horde captain's voice, want and method, is in `cast.md`.
 

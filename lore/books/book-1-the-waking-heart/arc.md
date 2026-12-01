@@ -41,7 +41,7 @@ to stop the Heart so he can rest. Ivo asks the golden-rule question. The answer 
 7. **The Sleepy Wall.** A wall that snores in the pass. Ivo gives it a proper bed, and the pass opens.
 8. **Oda's Notebook.** Oda shows Ivo the old notes: the Heart was never meant to stop. Oda is sorry for keeping it secret.
 9. **The Grumpy Wizard and the Stars.** The Ash Wizard covers the sky. Ivo and Nell carry a lantern up the tower stair, and the stars come back.
-10. **The Rust Throne.** The King wants to nap. Ivo gives him a rest by making the wheel a shared job. The Heart ticks true.
+10. **The Rust Throne.** The King wants to nap. Ivo gives the King a rest by making the wheel a shared job. The Heart ticks true.
 
 ## Golden rule thread
 - Ch 3: Ivo applauds the Whistle Thief, because you would like to be applauded.

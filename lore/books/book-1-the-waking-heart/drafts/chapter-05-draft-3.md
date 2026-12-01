@@ -2,7 +2,7 @@
 
 The Fog Path was grey, damp and very, very quiet.
 
-Ivo walked into the fog with Nell right behind them and a lantern in Nell's hand. The lantern made a little round room of light, and outside the room, the fog pressed close like wet wool.
+Ivo walked into the fog with Nell right behind them and a lantern in Nell's hand. The lantern made a little round room of light, and outside the room, the fog pressed close like wet wool. Nell did not like the dark, and fog, she decided, was just the dark wearing a grey coat. She held the lantern very tightly.
 
 "Hello?" said Ivo.
 
@@ -48,6 +48,6 @@ Fogblade took it. They blew their nose so loudly that the fog jumped back in ala
 
 Then the fog began to thin, and grey turned to silver, and the path ahead was suddenly clear. Fogblade had gone, but the handkerchief was lying in the grass, folded very neatly, with a small brass gear tucked into the corner.
 
-Nell picked up the gear and turned it over in her fingers. "It's the same as the copper one," she said. "Only smaller. And it's going the wrong way."
+Nell picked up the gear and turned it over in her fingers. "It's the same as the copper one," she said. "Only smaller. Look, its teeth would fit right next to it."
 
-Ivo looked at the gear. Then they looked up the road, where a big, shiny shadow was lying in the grass with its arms folded.
+Ivo put the gear carefully in their pocket. Then they looked up the road, where the fog ended and a wide plain began, and somewhere far across it, something was going *clang, clang, clang*.

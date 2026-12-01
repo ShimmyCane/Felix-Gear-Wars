@@ -15,9 +15,14 @@ Run:
   python3 -I tools/make_voice.py --model <dir with model_q8.onnx and voices.npz> [--force] [--voice bm_fable] [--speed 0.92] [ids...]
 Without ids every level and the free-for-all card are recorded. A clip is skipped when its text and voice are unchanged
 (the text hash is kept in the manifest), unless --force.
+The voice reads British English (en-gb, like the bm_fable voice), says names the way tools/lore_voices.json spells them, and
+every clip is levelled to the same loudness as the Lore chapters (tools/voice_lib.py).
 """
-import argparse, datetime, hashlib, json, os, subprocess, tempfile
+import argparse, datetime, hashlib, json, os, subprocess, sys
 import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import voice_lib as V  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -46,17 +51,22 @@ def load_manifest():
     return json.loads(r.stdout) if r.returncode == 0 and r.stdout else {}
 
 
+def clip_hash(voice, speed, said):
+    """What a card clip depends on: the voice, its speed, the accent and the words as spoken."""
+    return hashlib.sha1((voice + str(speed) + V.LANG + said).encode()).hexdigest()[:10]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--model', required=True)
-    ap.add_argument('--voice', default='bm_fable')
-    ap.add_argument('--speed', type=float, default=0.92)
+    cards = V.load_cast()['cards']['narrator']
+    ap.add_argument('--voice', default=cards['voice'])
+    ap.add_argument('--speed', type=float, default=cards['speed'])
     ap.add_argument('--force', action='store_true')
     ap.add_argument('ids', nargs='*')
     a = ap.parse_args()
-    from kokoro_onnx import Kokoro
-    import soundfile as sf
-    kokoro = Kokoro(os.path.join(a.model, 'model_q8.onnx'), os.path.join(a.model, 'voices.npz'))
+    cast = V.load_cast()
+    kokoro = V.load_kokoro(a.model)
     stories = load_stories()
     manifest = load_manifest()
     os.makedirs(os.path.join(ROOT, 'audio'), exist_ok=True)
@@ -65,23 +75,21 @@ def main():
         entry = manifest.get(lid, {})
         for tier, key in TIERS:
             text = stories[lid][key]
-            h = hashlib.sha1((a.voice + str(a.speed) + text).encode()).hexdigest()[:10]
+            said = V.respell(text, cast)
+            h = clip_hash(a.voice, a.speed, said)
             rel = 'audio/%s.%s.mp3' % (lid, tier)
             out = os.path.join(ROOT, rel)
             if not a.force and entry.get(tier, {}).get('hash') == h and os.path.exists(out):
                 continue
-            audio, sr = kokoro.create(text, voice=a.voice, speed=a.speed, lang='en-us')
-            audio = np.concatenate([np.zeros(int(SR * LEAD), dtype=np.float32), audio.astype(np.float32), np.zeros(int(SR * 0.2), dtype=np.float32)])
+            audio = V.speak(kokoro, said, a.voice, a.speed)
+            audio = np.concatenate([V.silence(LEAD), audio, V.silence(0.2)])
             fade = int(SR * 0.025); audio[:fade + int(SR * LEAD)] *= np.linspace(0, 1, fade + int(SR * LEAD))
-            with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as tmp:
-                sf.write(tmp.name, audio, SR)
-            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp.name, '-ac', '1', '-b:a', '48k', out], check=True)
-            os.unlink(tmp.name)
+            V.write_mp3(audio, out)
             entry[tier] = {'src': rel, 'duration': round(len(audio) / SR, 2), 'hash': h}
             print('recorded', rel, entry[tier]['duration'], 's')
         manifest[lid] = entry
-    body = ('// Made by tools/make_voice.py (Kokoro %s, speed %s). Which story clips exist and how long they are.\n'
-            'window.FGW_AUDIO = %s;\n') % (a.voice, a.speed, json.dumps(manifest, indent=1, sort_keys=True))
+    body = ('// Made by tools/make_voice.py (Kokoro %s, speed %s, %s). Which story clips exist and how long they are.\n'
+            'window.FGW_AUDIO = %s;\n') % (a.voice, a.speed, V.LANG, json.dumps(manifest, indent=1, sort_keys=True))
     with open(os.path.join(ROOT, 'js', 'audio_manifest.js'), 'w') as f:
         f.write(body)
     print('manifest written, made', datetime.date.today())

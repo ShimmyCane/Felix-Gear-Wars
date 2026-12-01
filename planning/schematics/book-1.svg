@@ -90,10 +90,10 @@
 <text x="972" y="488" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Chapter 10: The Rust</text>
 <text x="972" y="505" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Throne</text>
 <text x="972" y="526" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">The King wants to nap. Ivo</text>
-<text x="972" y="540" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">gives him a rest by making</text>
-<text x="972" y="554" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the wheel a shared job. The</text>
-<text x="972" y="568" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">Heart ticks true.</text>
+<text x="972" y="540" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">gives the King a rest by</text>
+<text x="972" y="554" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">making the wheel a shared</text>
+<text x="972" y="568" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">job. The Heart ticks true.</text>
 <text x="972" y="652" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Act three</text>
 <path d="M 972 430 L 972 447 L 124 447 L 124 464" fill="none" stroke="#2b1a12" stroke-width="3" marker-end="url(#ah)"/>
-<text x="30" y="704" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-11-30. Source: lore/books/book-1-the-waking-heart/arc.md</text>
+<text x="30" y="704" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-12-01. Source: lore/books/book-1-the-waking-heart/arc.md</text>
 </svg>

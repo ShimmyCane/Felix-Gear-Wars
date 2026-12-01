@@ -13,7 +13,7 @@ turn), **End** (the golden-rule moment and a small hook into the next chapter).
 - **Start:** the Rust Pike Lord marches up the road counting, "one, two, stamp," and loses his count.
 - **Middle:** he is grumpy that nobody will count with him. He tries to shout the numbers, and gets to forty and starts again.
 - **End:** Ivo and Nell count with him, and he finishes. He says, "Do not be nice to me," and then smiles behind his pike.
-- **Golden rule:** Ivo counts with him, because Ivo would want someone to count with.
+- **Golden rule:** Ivo counts with the Pike Lord, because Ivo would want someone to count with.
 
 ## 3. The Whistle Thief
 - **Start:** the Whistle Thief steals the Whistling Wood's song so the Horde can march quietly. She whistles very loudly to show off.
@@ -23,7 +23,7 @@ turn), **End** (the golden-rule moment and a small hook into the next chapter).
 
 ## 4. The Shiny Shield Captain
 - **Start:** Baron Brassback wears the shields of three villages. He polishes them and says "mine" every time he looks at them.
-- **Middle:** he has no one to say the shields are lovely. Ivo asks what he would like to hear, and says, "Your shields are lovely."
+- **Middle:** Brassback has no one to say the shields are lovely. Ivo asks what Brassback would like to hear, and says, "Your shields are lovely."
 - **End:** he gives one shield to a cold village boy, because it is raining and the boy's shield is broken. Brassback says, "Mine... for now."
 - **Golden rule:** a kind word and a shared shield, because you would like to be kept dry.
 

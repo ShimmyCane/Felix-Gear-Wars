@@ -43,6 +43,7 @@ Diagrams in this repo are generated, not drawn by hand. Each set has a generator
 ## Current sets
 
 - `planning/schematics/campaign-1.svg`, `campaign-2.svg`, `campaign-3.svg`: the campaigns, from `js/data.js`.
-- `planning/schematics/book-1.svg`, `book-2.svg`, `book-3.svg`: the lore books. Book 3 is a swimlane: each column a chapter, each row a road or side, cells from `world.json`.
+- `planning/schematics/book-1.svg`, `book-2.svg`, `book-3.svg`: the lore books, from each book's `arc.md` and published chapter titles (book 3 shows each chapter's game boss).
+- `planning/schematics/lore-workflow.svg`: how a chapter goes from draft to the Lore page (before 0.18 and now, with `tools/lore.py`).
 - `planning/schematics/art-pipeline.svg`, `music-pipeline.svg`: copied from `creative/schematics/` (made by `tools/make_assets.py`).
 - `lore/books/book-2-the-gear-works/schematics/draft-1..5.svg`: the earlier book 2 outline drafts (made by `tools/make_schematics.py`).

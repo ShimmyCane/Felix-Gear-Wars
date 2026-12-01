@@ -3,8 +3,9 @@
 At the Crossing, the river was wide and brown, and the bridge was old and grey. Halfway across, in a stone tower, hung the
 bell.
 
-Every morning for thirty years, Brother Anselm had climbed the tower and rung it, and sung the hours with it. Dawn, midday,
-and evening. The bell said the hour, Anselm sang the words, and the whole valley knew what time it was.
+Brother Anselm had learned to ring on this bell when he was a boy, long before he went to the Works and rang its bell every
+morning for thirty years. He had sung the hours with it: dawn, midday, and evening. The bell said the hour, Anselm sang the
+words, and the whole river valley knew what time it was. He had been looking forward to ringing it again for the whole trip.
 
 But this morning, Anselm stood at the bottom of the tower with his hand on the cold stone, and he did not climb the stairs.
 
@@ -28,7 +29,7 @@ Then a voice came from the top of the tower, rich and rolling, and full of jokes
 A man came out onto the high window ledge, waving his arms. He wore a long coat covered in tiny bells, and every time he moved,
 they jingled. He had a big nose, a bigger grin, and a pair of spectacles that had been mended with string.
 
-"This is the Bell Keeper," said Anselm, not smiling. "And that is my bell."
+"This is the Bell Keeper," said Anselm, not smiling. "And that is my old bell."
 
 "Not any more!" said the Bell Keeper cheerfully. "I borrowed its tune. The bell was far too lonely up here. Why did the bell go to the doctor?"
 
@@ -73,20 +74,20 @@ them stared at each other across the wet boards, and for a long moment, nobody m
 
 "Wend," said the Thief.
 
-"You left," said Wend. Her voice was not angry. It was just very tired. "You left the wood and never came back. And nobody
-listened to you, so you took the song."
+"You left," said Wend. Her voice was not angry. It was just very tired. "The Keeper clapped for you, and you sang with us
+for one whole summer. Then you left the wood and never came back."
 
-"You never listened either," said the Thief. "You always said, *oh do be quiet, Thief*."
+"The Keeper went home," said the Thief. "And you never clapped. Not once. You always said, *oh do be quiet, Thief*."
 
 Wend opened her mouth. Then she closed it again. She looked at the bell tower, and the Bell Keeper, and Anselm, and then at
 the plums in the Thief's basket.
 
 "I am listening now," said Wend quietly. "Tell me what you wanted."
 
-The Thief's hat slipped sideways. "To be heard," she whispered. "I wanted somebody to clap. And you never did. You only ever
-hummed the old song, and I was not allowed to join in."
+The Thief's hat slipped sideways. "To be heard," she whispered. "By you. The Keeper was kind, but you were my friend. And
+when we sang, you always had the top line, and I always had the hum underneath, where nobody could hear it."
 
-"I did not know you wanted to join in," said Wend. "I thought you wanted to be the loudest one."
+"I did not know you minded," said Wend. "I thought you wanted to be the loudest one."
 
 "I do," said the Thief, very small. "I do. But I also wanted you."
 

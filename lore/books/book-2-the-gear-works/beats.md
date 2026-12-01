@@ -33,7 +33,7 @@ Each chapter is about five minutes read aloud (600 to 700 words). Three parts: *
 ## 6. The Lord of the Pines
 - **Start:** the Lord of the Pines throws stones at the Works from his branches. He is cranky, and creaks as he moves.
 - **Middle:** the archers cannot reach him. He grumbles that his name was taken away by the Horde, and nobody will call him by it.
-- **End:** Wend remembers his real name, and says it kindly. The Lord sways, sighs, and goes to sleep.
+- **End:** Wend remembers the Lord's real name, and says it kindly. The Lord sways, sighs, and goes to sleep.
 - **Moral:** calling someone by their real name is respect.
 
 ## 7. The Bell Keeper's Joke

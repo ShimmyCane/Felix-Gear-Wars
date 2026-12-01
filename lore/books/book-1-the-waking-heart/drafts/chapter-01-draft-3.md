@@ -92,7 +92,7 @@ Oda put her cup down very slowly. She looked up at the wooden roof on the hill, 
 
 "Started what?" asked Nell.
 
-"The thing your grandfather's grandfather was always afraid of," said Oda. "The Heart waking up."
+"The thing the old Keepers waited a hundred years for," said Oda. "The Heart waking up." She pulled her shawl tight. "And if we can hear it, so can the Horde."
 
 At the bottom of the meadow, the long grass rustled. Four figures came out of it, one after another. They wore red coats, funny hats with bells on them, and scarves that were torn at the ends.
 

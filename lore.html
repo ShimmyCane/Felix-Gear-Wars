@@ -41,6 +41,8 @@
   .speedBtns button { min-height: 44px; min-width: 64px; padding: 0 10px; border: 2px solid var(--ink); border-radius: 12px; background: var(--panel); color: var(--ink); font-weight: 800; font-size: 15px; }
   .speedBtns button[aria-pressed="true"] { background: var(--btn); }
   .loreSettings .loreNote { margin-top: 8px; }
+  .loreCheck { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 800; font-size: 16px; }
+  .loreCheck input { width: 22px; height: 22px; accent-color: var(--gold); }
   .picsHead { margin-top: 18px; padding-top: 14px; border-top: 2px solid var(--ink); }
   .pic { padding: 10px 0; border-bottom: 1px dashed rgba(43,26,18,.35); }
   .pic:last-child { border-bottom: 0; }
@@ -59,6 +61,9 @@
     <input id="speedSlider" type="range" min="0.75" max="2" step="0.05" value="1" aria-label="Playback speed">
     <div id="speedBtns" class="speedBtns" role="group" aria-label="Quick speeds"></div>
     <p class="loreNote">Speed changes the narration only, and the pitch stays the same. Your choice is remembered on this device.</p>
+    <label class="loreCheck"><input id="optMusic" type="checkbox" checked> Quiet music under the story</label>
+    <label class="loreCheck"><input id="optSounds" type="checkbox" checked> Story sounds (the tick, the bell, the clap)</label>
+    <p class="loreNote">The music and sounds are made in the page, like the game's. The music gets a little louder in the long pauses.</p>
     <h2 class="picsHead">Pictures for this chapter</h2>
     <p class="loreNote">Prompts for an image generator. Each one includes the style guide and the character looks, so the pictures match.</p>
     <div id="lorePics" class="lorePics"></div>
@@ -77,22 +82,32 @@
   <p class="loreNote">Chapters read one at a time. Start at chapter 1; the link keeps your place (for example, lore.html#2-3 for book 2, chapter 3).</p>
 </div>
 <script src="js/lore_data.js"></script>
+<script src="js/audio.js"></script>
 <script>
 (function () {
   var books = window.FGW_LORE.books;
   var bookBar = document.getElementById('loreBooks'), nav = document.getElementById('loreNav'), card = document.getElementById('loreCard');
   var audio = document.getElementById('loreAudio'), prev = document.getElementById('lorePrev'), next = document.getElementById('loreNext');
   var fab = document.getElementById('loreFab');
-  var weights = [];   // share of the chapter each paragraph takes, by its length
+  var weights = [];   // share of the chapter each paragraph takes, by its length (used when a chapter has no timing file)
+  var timing = null;  // from tools/make_lore_voice.py: [start, end] seconds per paragraph, and the sound cues
+  var chapterNo = 1;
   function paragraphWeights(paras) {
     var lens = paras.map(function (t) { return Math.max(1, t.length); }), total = lens.reduce(function (a, x) { return a + x; }, 0), acc = 0;
     return lens.map(function (x) { var from = acc / total; acc += x; return { from: from, to: acc / total }; });
   }
   function stopReading() { Array.prototype.forEach.call(card.children, function (p) { p.classList.remove('reading'); }); }
+  function paraAt(sec) {
+    var idx = 0, i;
+    if (timing) { for (i = 0; i < timing.paras.length; i++) { if (sec >= timing.paras[i][0] - 0.05) idx = i; } return idx; }
+    var f = sec / audio.duration;
+    for (i = 0; i < weights.length; i++) { if (f >= weights[i].from) idx = i; }
+    return idx;
+  }
+  function paraStart(i) { return timing ? timing.paras[i][0] : weights[i].from * audio.duration; }
   function highlight() {
     if (!audio.duration || !isFinite(audio.duration) || !weights.length) return;
-    var f = audio.currentTime / audio.duration, idx = 0;
-    for (var i = 0; i < weights.length; i++) { if (f >= weights[i].from) idx = i; }
+    var idx = paraAt(audio.currentTime);
     Array.prototype.forEach.call(card.children, function (p, i) { p.classList.toggle('reading', i === idx && !audio.paused); });
   }
   audio.addEventListener('timeupdate', highlight);
@@ -108,12 +123,58 @@
     scrollQueued = false;
     if (!audio.paused || !weights.length || !audio.getAttribute('src')) return;
     var i = earliestVisible(); if (i < 0) return;
-    pendingFrac = weights[i].from;
-    if (audio.duration && isFinite(audio.duration)) audio.currentTime = pendingFrac * audio.duration;
+    pendingFrac = weights[i].from; pendingSec = timing ? timing.paras[i][0] : null;
+    if (audio.duration && isFinite(audio.duration)) audio.currentTime = pendingSec !== null ? pendingSec : pendingFrac * audio.duration;
   }
+  var pendingSec = null;
+  function resumeAt() { return pendingSec !== null ? pendingSec : pendingFrac * audio.duration; }
   window.addEventListener('scroll', function () { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(followScroll); } }, { passive: true });
-  audio.addEventListener('loadedmetadata', function () { if (pendingFrac !== null && isFinite(audio.duration)) audio.currentTime = pendingFrac * audio.duration; });
-  audio.addEventListener('play', function () { if (pendingFrac !== null && isFinite(audio.duration)) { audio.currentTime = pendingFrac * audio.duration; } pendingFrac = null; });
+  audio.addEventListener('loadedmetadata', function () { if (pendingFrac !== null && isFinite(audio.duration)) audio.currentTime = resumeAt(); });
+  audio.addEventListener('play', function () { if (pendingFrac !== null && isFinite(audio.duration)) { audio.currentTime = resumeAt(); } pendingFrac = null; pendingSec = null; });
+  // ---- music under the story, and the story sounds at the cues (js/audio.js; nothing is loaded) ----
+  var BED = 0.14, BED_UP = 0.32, OPT_KEY = 'fgw.lore.opts', opts = { music: true, sounds: true };
+  try { var so = JSON.parse(localStorage.getItem(OPT_KEY) || 'null'); if (so) { opts.music = so.music !== false; opts.sounds = so.sounds !== false; } } catch (e) { /* storage blocked: defaults */ }
+  var optMusic = document.getElementById('optMusic'), optSounds = document.getElementById('optSounds');
+  optMusic.checked = opts.music; optSounds.checked = opts.sounds;
+  function saveOpts() { try { localStorage.setItem(OPT_KEY, JSON.stringify(opts)); } catch (e) { /* storage blocked: keep for this visit */ } }
+  var GA = window.GAudio, lastT = 0, bedUp = null, loop = 0;
+  function startBed() {
+    if (!GA) return;
+    GA.init(); GA.setVolumes(opts.sounds ? 0.8 : 0, 0);
+    if (opts.music) { GA.mood('calm', chapterNo); GA.musicLevel(BED, 1.5); bedUp = false; } else GA.mood('off');
+  }
+  function stopBed() { if (GA) GA.mood('off'); bedUp = null; }
+  function inLongPause(sec) {
+    if (!timing) return false;
+    var ps = timing.paras;
+    if (sec < ps[0][0] - 0.2) return true;                                            // the title and the pause after it
+    for (var i = 0; i + 1 < ps.length; i++) { if (sec > ps[i][1] + 0.1 && sec < ps[i + 1][0] - 0.25 && ps[i + 1][0] - ps[i][1] > 0.9) return true; }
+    return false;
+  }
+  function tick() {
+    loop = 0;
+    if (audio.paused) return;
+    var now = audio.currentTime;
+    if (timing && opts.sounds && GA && now >= lastT && now - lastT < 1.5) {
+      timing.cues.forEach(function (c) {
+        if (c[0] > lastT && c[0] <= now) {
+          for (var k = 0; k < c[2]; k++) setTimeout(function () { GA.play('s_' + c[1]); }, k * 420 / (audio.playbackRate || 1));
+        }
+      });
+    }
+    lastT = now;
+    if (opts.music && GA && bedUp !== null) {
+      var up = inLongPause(now);
+      if (up !== bedUp) { bedUp = up; GA.musicLevel(up ? BED_UP : BED, up ? 0.8 : 0.5); }
+    }
+    loop = requestAnimationFrame(tick);
+  }
+  audio.addEventListener('play', function () { lastT = audio.currentTime; startBed(); if (!loop) loop = requestAnimationFrame(tick); });
+  audio.addEventListener('pause', stopBed);
+  audio.addEventListener('ended', stopBed);
+  audio.addEventListener('seeked', function () { lastT = audio.currentTime; });
+  optMusic.addEventListener('change', function () { opts.music = optMusic.checked; saveOpts(); if (!audio.paused) startBed(); });
+  optSounds.addEventListener('change', function () { opts.sounds = optSounds.checked; saveOpts(); if (GA) GA.setVolumes(opts.sounds ? 0.8 : 0, opts.music ? BED : 0); });
   audio.addEventListener('play', function () { fab.innerHTML = '&#10074;&#10074;'; fab.setAttribute('aria-label', 'Pause'); highlight(); });
   audio.addEventListener('pause', function () { fab.innerHTML = '&#9654;'; fab.setAttribute('aria-label', 'Play chapter'); stopReading(); });
   audio.addEventListener('ended', function () { fab.innerHTML = '&#9654;'; fab.setAttribute('aria-label', 'Play chapter'); stopReading(); });
@@ -202,8 +263,15 @@
     document.getElementById('loreTitle').textContent = 'Chapter ' + c.n + ': ' + c.title;
     document.title = 'Lore: Book ' + book.no + ', Chapter ' + c.n + ' \u00b7 ' + c.title;
     card.textContent = '';
-    c.paragraphs.forEach(function (t) { var p = document.createElement('p'); p.textContent = t; card.appendChild(p); });
-    pendingFrac = null;
+    c.paragraphs.forEach(function (t) {
+      var p = document.createElement('p');
+      t.split(/\*([^*]+)\*/).forEach(function (s, i) {            // *words* in the text are shown in italics
+        if (!s) return;
+        if (i % 2) { var em = document.createElement('em'); em.textContent = s; p.appendChild(em); } else p.appendChild(document.createTextNode(s));
+      });
+      card.appendChild(p);
+    });
+    pendingFrac = null; pendingSec = null; timing = c.timing || null; chapterNo = c.n; stopBed();
     buildPics(c);
     if (c.audio) { audio.src = c.audio; audio.preload = 'metadata'; audio.playbackRate = speed; audio.hidden = false; fab.hidden = false; } else { audio.removeAttribute('src'); audio.hidden = true; fab.hidden = true; }
     stopReading(); weights = paragraphWeights(c.paragraphs);

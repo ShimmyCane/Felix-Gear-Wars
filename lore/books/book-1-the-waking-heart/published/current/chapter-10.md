@@ -18,7 +18,7 @@ He wore a crown made of tiny gears, and a cloak that had once been very grand. H
 
 "Sometimes," said Ivo.
 
-"Then you will understand," said the King, and his voice dropped very low. "I was the first keeper of the Heart. I wound it, every morning, for years and years. And one day I could not do it any more, and I thought, if the Heart would only stop, I could rest. So I tried to stop it. And the rust came, and I could not stop being tired. I could only stop being anything else."
+"Then you will understand," said the King, and his voice dropped very low. "Captain Cogsworth made the Heart, and I was its first keeper. He told me it should be kept by many hands. I did not listen. I thought a keeper should do it alone. So I wound it alone, every morning, for years and years. And one day I could not do it any more, and I thought, if the Heart would only stop, I could rest. So I tried to stop it. And the rust came, and I could not stop being tired. I could only stop being anything else."
 
 "So stop the Heart," said the King gently. "Please. Stop it for me, Keeper. Let me sleep."
 
@@ -44,7 +44,9 @@ So Ivo took the copper handle from their pocket, and they walked with the King, 
 
 Under the roof, the wheel was still. The wrong-way gear was turning, very quietly, in its dark little corner, going backwards, as it always had.
 
-Ivo knelt down and looked at it. Then Ivo looked up at the King, and at Nell, and at Oda, who had come up the hill on her stick, very slowly, with her shawl pulled tight.
+Ivo knelt down and looked at it. There was a gap beside it, a small empty space where one more gear should have been. Ivo took Fogblade's little brass gear out of their pocket, and it fitted the gap exactly, *clink*, with its teeth between the copper gear and the wheel.
+
+Then Ivo looked up at the King, and at Nell, and at Oda, who had come up the hill on her stick, very slowly, with her shawl pulled tight.
 
 "Turn it," said Oda. "Together."
 
@@ -60,7 +62,7 @@ The little copper gear went round the right way at last. Every gear on the wheel
 
 Then he yawned, and sank back into the cushions, and fell fast asleep, with the blanket over his knees and the crown on the arm of his chair. Nobody woke him up. Nobody needed to.
 
-Far away in the mountain pass, a big, grumpy voice began to count again. Then it stopped, and started again, and this time it counted slowly, and it did not stamp at all.
+Far away by the bridge, a big, grumpy voice began to count again. Then it stopped, and started again, and this time it counted slowly, and it did not stamp at all.
 
 In the morning, the village wound the Keeping Wheel together. Oda did it on her good days, and Ivo on the others, and Nell held the handle while Tin counted the turns out loud, very seriously, all the way to one hundred and forty-one.
 

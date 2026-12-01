@@ -2,6 +2,7 @@
 """Build js/lore_data.js for lore.html from the published chapters (published/current) and the narration in audio/lore/.
 
 Run after tools/make_lore_voice.py: python3 tools/make_lore.py
+Each chapter with a recording also gets its timing (audio/lore/<book>-chNN.json): when each paragraph is read, and the sound cues.
 """
 import json, os, re
 
@@ -9,6 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOOKS = [
     dict(no=1, folder='book-1-the-waking-heart', id='book1', title='The Keeper of the Wheel'),
     dict(no=2, folder='book-2-the-gear-works', id='book2', title='The Long Road'),
+    dict(no=3, folder='book-3-the-lanes', id='book3', title='The Lanes'),
 ]
 CHAPTERS = 10
 
@@ -49,13 +51,21 @@ def read_prompts(folder):
 def main():
     books = []
     for b in BOOKS:
+        if not os.path.exists(os.path.join(ROOT, 'lore', 'books', b['folder'], 'published', 'current', 'chapter-01.md')):
+            continue                            # a book shows on the page once it is published
         chapters = []
         prompts = read_prompts(b['folder'])
         for n in range(1, CHAPTERS + 1):
             title, paras = read_chapter(b['folder'], n)
             audio = 'audio/lore/%s-ch%02d.mp3' % (b['id'], n)
             has_audio = os.path.exists(os.path.join(ROOT, audio))
-            chapters.append({'n': n, 'title': title, 'paragraphs': paras, 'audio': audio if has_audio else None, 'prompts': prompts.get(n, [])})
+            timing = None                       # from tools/make_lore_voice.py: paragraph times, sound cues
+            tpath = os.path.join(ROOT, audio[:-4] + '.json')
+            if has_audio and os.path.exists(tpath):
+                tj = json.load(open(tpath))
+                if len(tj.get('paras', [])) == len(paras):      # an old recording of different text keeps the estimate
+                    timing = {'paras': tj['paras'], 'cues': tj.get('cues', []), 'duration': tj.get('duration')}
+            chapters.append({'n': n, 'title': title, 'paragraphs': paras, 'audio': audio if has_audio else None, 'timing': timing, 'prompts': prompts.get(n, [])})
         vfile = os.path.join(ROOT, 'lore', 'books', b['folder'], 'published', 'current', 'VERSION')
         version = int(open(vfile).read().strip()) if os.path.exists(vfile) else 0
         books.append({'no': b['no'], 'title': b['title'], 'version': version, 'chapters': chapters})

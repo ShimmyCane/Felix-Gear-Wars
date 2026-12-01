@@ -44,7 +44,7 @@ Then, very quietly, she began to hum too.
 
 The trees began to hum. They hummed low, then louder, until the whole wood was humming like a big warm kettle. The archers in the bracken started to sing along, and their voices came out of the trees like birds coming home.
 
-When the song finished, the Whistle Thief was quiet for a long time. Then she said, in a small, surprised voice, "Nobody ever listened to me before."
+When the song finished, the Whistle Thief was quiet for a long time. Then she said, in a small, surprised voice, "I had forgotten what it feels like to be listened to."
 
 "We're listening now," said Ivo.
 
