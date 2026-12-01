@@ -1,26 +1,64 @@
 ---
 name: animate-missing-elements
-description: Find a Felix Gear Wars element (animal, unit or building) that lacks a drawing, animation, movement or simple build, and fill it one item at a time through the study-sheet round trip - a short prompt for a helper, a reply check, then import into the source. Use when asked to animate, draw or fill in a missing element, to process the study sheet, or to run the deer or rabbit items.
+description: Fill missing Felix Gear Wars elements (animals, vessels, units, buildings) that lack a drawing, animation, movement or simple build. The user names items ("rabbit is missing", "a keep is missing"); Claude checks the repo, writes the item's boxes, colours, movement and animations itself, checks them, and saves them to the items file. Use when asked to animate, draw or fill in a missing element, or to process the study sheet.
 ---
 
 # Animate missing elements
 
-Process one item per run. Never batch several items into one prompt.
+The user names an item ("deer is missing"). Claude does the work: check what exists, make the item, check it, save it. One item per pass unless the user lists several. The old route (a helper chat with a pasted reply) is still allowed when the user asks for it.
 
-## 1. Pick the item
+## 1. Find out what is missing
 
-- Take the item the user names (for example `deer`). If none is named, list the candidates and ask which one.
-- Note what is missing for it: drawing, animation, movement, simple build. Check the repo before assuming (`js/c4-art.js`, `tools/make_building_art.py`, `assets/specs/campaign4-scenes.json`).
-- Read `research/study-sheet/test-deer.md` for the last worked example.
+- Read the item's status in the repo before making anything:
+  - Animals: `GAME` in `js/c4-data.js` (rabbit and deer are there, with no drawing yet).
+  - Buildings: `BUILDINGS` in `tools/make_building_art.py`, with `DETAIL` and `ANIM_TEXT` for movement and animation text.
+  - Items already made: `assets/specs/campaign4-items.json`.
+- If the name does not exist in the game or the design notes, stop and ask what it is (a building? a unit? where it sits, what it does). Do not invent a game rule for it. Example: "firefighters shop" is not in the game or the research notes yet.
+- If the item exists but a part is only planned (for example a building drawn but its animation only written as text), say which part is missing and make only that part.
 
-## 2. Write the prompt
+## 2. Make the item
 
-Use the template below. Fill in ITEM, KIND, and a one-line HINT. Keep it short. Do not add rules the checker does not test.
+Write one item as an object with these keys. Use only whole numbers 0 to 10 for box coordinates. Each box is `[x0, y0, z0, x1, y1, z1, "colour"]`, with the end values exclusive (z up is the third number). Ground is z 0.
+
+- `id`, `name`, `kind` (animal, vessel, unit, building)
+- `description`: one or two sentences, original wording
+- `boxes`: 3 to 15 boxes for an animal or vessel, at phone-readable size
+- `colours`: named colours, each `#RRGGBB`
+- `movement`: short text for idle, walk and any action
+- `animation`: 2 to 4 entries, each with `id`, `frames` (at least 1) and `fps` (above 0)
+
+Keep to the style: low density, storybook, original art, no copied designs.
+
+## 3. Check
+
+Save the item to a scratchpad JSON file and run:
+
+```
+python3 -I /home/user/Felix-Gear-Wars/.claude/skills/animate-missing-elements/check_reply.py <file> <id>
+```
+
+Fix any FAIL and check again. Never import a FAIL.
+
+## 4. Save
+
+- Add the passing item to `assets/specs/campaign4-items.json` (keep the list, add the item, keep the other items unchanged).
+- For a building, its drawing is in `tools/make_building_art.py`. Only change it when the user asks; then run `python3 tools/make_building_art.py`.
+- Game rules (cost, what it produces, who works it) go in `js/c4-data.js` and `js/c4-sim.js` only, never in the art.
+
+## 5. Report
+
+- Name each item done, what was made, and what is still missing for it (for example the in-game renderer does not draw animals yet).
+- Name the changed files. Do not commit unless the user asks, or unless a standing hook asks for untracked files to be committed.
+- If the user named several items, do them one at a time and report at the end; list any that need a decision from the user.
+
+## Study-sheet prompt (only for the helper-chat route)
+
+Used only when the user asks for it. Keep it short:
 
 ```
 Felix Gear Wars, Campaign 4. Family game. Original art, drawn only as voxel boxes. No images.
 
-Item: ITEM (KIND, HINT).
+Item: ITEM_NAME (KIND, HINT).
 
 Reply with ONE JSON object and nothing else. Use straight quotes only. Shape:
 
@@ -41,32 +79,3 @@ Rules:
 - Give 2 or 3 animations (for example walk, idle, flee). Each has frames and fps.
 - Keep it simple and readable at phone size.
 ```
-
-Show the prompt to the user to copy into a helper chat. Ask them to paste the reply back.
-
-## 3. Save the reply as pasted
-
-- Save the reply exactly as pasted to a file in the scratchpad, for example `<scratchpad>/ITEM_ID-reply.json`. Do not fix quotes or brackets in that file.
-
-## 4. Check the reply
-
-```
-python3 -I /home/user/Felix-Gear-Wars/.claude/skills/animate-missing-elements/check_reply.py <file> ITEM_ID
-```
-
-- **PASS:** go to step 5.
-- **FAIL:** list each reason to the user in plain words. Ask for a new reply with the same prompt, plus one line naming the failure. Do not repair the reply silently. Do not import.
-
-## 5. Import (only after PASS and the user says go)
-
-- Draw the boxes as an animal or unit design in the generator (`tools/make_building_art.py`), following the existing design pattern there. Set the colours from `colours`.
-- Write the animations and movement into `assets/specs/campaign4-scenes.json`.
-- Regenerate: `python3 tools/make_building_art.py`.
-- Check the page with the `headless-page-check` skill if any page or art output changed.
-- If game rules changed, run `python3 -m unittest tests/test_campaign4_balance.py` and `node tools/c4_check.js all 10`.
-
-## 6. Report
-
-- Say which item is done, which files changed, and what is still missing for it.
-- Do not commit or push unless the user asks. Name the changed files so they can review them.
-- Next item: start again at step 1.
