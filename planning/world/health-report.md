@@ -20,69 +20,8 @@ None. The world is covered and plays out.
 
 ## Changes since the last snapshot
 
-- Compared with snapshot-2026-11-30.json.
-- + factions: free_company added
-- + factions: hobb added
-- + factions: lisk added
-- + factions: monks added
-- + factions: ring added
-- + factions: rivet added
-- ~ factions: ash_road changed
-- ~ factions: battlemage_king changed
-- ~ factions: farm_company changed
-- ~ factions: frostmane changed
-- ~ factions: hill_road changed
-- ~ factions: horde_main changed
-- ~ factions: iron_captain changed
-- ~ factions: osk changed
-- ~ factions: reed_road changed
-- ~ factions: refugees changed
-- ~ factions: rust_king changed
-- ~ factions: teodor changed
-- ~ factions: three_lane changed
-- ~ factions: works changed
-- ~ viewpoints: ivo changed
-- ~ viewpoints: mara changed
-- ~ viewpoints: pell changed
-- ~ creatures: pine_owls changed
-- ~ regions: bronze changed
-- ~ regions: keep changed
-- ~ regions: throne changed
-- ~ regions: valley changed
-- + motivations: m_clatter_pay added
-- + motivations: m_lisk_chance added
-- + motivations: m_rivet_kind added
-- ~ motivations: m_battlemage_fire changed
-- ~ motivations: m_dunya_causeway changed
-- ~ motivations: m_farm_switch changed
-- ~ motivations: m_frostmane_silent changed
-- ~ motivations: m_iron_orders changed
-- ~ motivations: m_refugees_home changed
-- ~ motivations: m_rust_rest changed
-- ~ motivations: m_three_lane_split changed
-- ~ motivations: m_tobin_hold changed
-- ~ motivations: m_wend_portal changed
-- + events: ev_every_road added
-- + events: ev_first_skirmish added
-- + events: ev_hills_portal added
-- + events: ev_hired added
-- + events: ev_lisk_caught added
-- + events: ev_pines_found added
-- ~ events: ev_causeway changed
-- ~ events: ev_convoy_raid changed
-- ~ events: ev_courier_lost changed
-- ~ events: ev_farm_switch changed
-- ~ events: ev_farms_back changed
-- ~ events: ev_fog_retreat changed
-- ~ events: ev_gate_open changed
-- ~ events: ev_hills_found changed
-- ~ events: ev_night_crossing changed
-- ~ events: ev_osk_asleep changed
-- ~ events: ev_pines_portal changed
-- ~ events: ev_refugees changed
-- ~ events: ev_river_fire changed
-- ~ events: ev_stone_gate changed
-- ~ events: ev_wall_orders changed
+- Compared with snapshot-2026-12-01.json.
+- Nothing has changed since the last snapshot.
 
 ## Checks passed
 
