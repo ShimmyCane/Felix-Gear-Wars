@@ -2,6 +2,10 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.19.3
+
+- **Books: the Settings button is a round gear**, centred in its circle, in the bottom right corner (as on the game's gear).
+
 ## 0.19.2
 
 - **Books, book 4: the phone's back gesture goes back a page.** Each page of book 4 is now a history entry that keeps the reader's sheet and path, so back returns to the page before and its choices.
