@@ -1,0 +1,12 @@
+{
+ "_about": "Who says a line, where tools/make_lore_voice.py would guess wrong. Chapter, then the first words of the quote. Check with: python3 -I tools/make_lore_voice.py --plan --guesses --book 1",
+ "01": {"Private Tin, reporting": "Tin", "Oda! There was a tick": "Ivo", "Ahem!": "Corporal Rivet", "It's uphill": "Pocket", "One. Two. Stamp. One. Two. Stamp. Wait": "Rust Pike Lord"},
+ "02": {"One. Two. Stamp. One. Two. Stamp.": "Rust Pike Lord", "One,": "Rust Pike Lord"},
+ "03": {"So they can be heard": "Whistle Thief", "Nobody has ever clapped for me": "Whistle Thief"},
+ "04": {"It is not a good morning": "Baron Brassback", "They are mine": "Baron Brassback", "Hello? Is that the Keeper": "Fogblade"},
+ "05": {"Hello,": "Fogblade", "Ah-ah-AH-CHOO": "Fogblade", "Oh, sorry. Sorry.": "Fogblade", "Fogblade,": "Fogblade", "Thank you,": "Fogblade"},
+ "07": {"Oh, that's a *nice* pillow": "Rust Pike Lord"},
+ "08": {"Ivo,": "Oda"},
+ "09": {"Those stars": "Ash Wizard", "I should like to sleep now": "Rust King"},
+ "10": {"Come in": "Rust King", "No,": "Rust King", "Be good to the gears, and they will": "Oda", "And be good to each other": "Oda"}
+}

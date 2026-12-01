@@ -1,0 +1,9 @@
+{
+ "_about": "Who says a line, where tools/make_lore_voice.py would guess wrong. Chapter, then the first words of the quote. Check with: python3 -I tools/make_lore_voice.py --plan --guesses --book 2",
+ "03": {"Go away": "Marsh Witch", "I know who you are": "Marsh Witch", "The Heart needs light": "Mara", "Come back tomorrow": "Marsh Witch"},
+ "05": {"Again.": "Sela", "Pim,": "Mara"},
+ "06": {"OW.": "Lord of the Pines"},
+ "07": {"Good morning, good morning": "Bell Keeper", "Next time": "Whistle Thief"},
+ "08": {"One,": "Bronze Warden"},
+ "11": {"Where do we put the mill": "Narrator", "Where do we put the forge": "Narrator", "Where do we put the goats": "Tomas", "My name is Ada": "Ada"}
+}

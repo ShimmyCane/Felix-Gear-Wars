@@ -33,7 +33,7 @@
 <body>
 <header>
   <h1 id="title"></h1>
-  <p class="sub">Each step is a month. The map animates between chapters. Fog clears when an army explores a region, and returns when no army is near it. Dotted lines show where each army has been; dashed arrows show the plans at the start of a chapter.</p>
+  <p class="sub">Each step is a day. The map animates between chapters. Fog clears when an army explores a region, and returns when no army is near it. Dotted lines show where each army has been; dashed arrows show the plans at the start of a chapter.</p>
 </header>
 <div class="wrap">
   <div>
@@ -42,7 +42,7 @@
       <button id="play" type="button">Play</button>
       <button id="back" type="button">&larr; Chapter</button>
       <button id="fwd" type="button">Chapter &rarr;</button>
-      <input id="month" type="range" min="0" max="21" step="0.25" value="0" aria-label="Month of the war">
+      <input id="month" type="range" min="0" max="16" step="0.1" value="0" aria-label="Day of the war">
       <span id="when" class="note"></span>
     </div>
     <div class="panel legend">
@@ -66,7 +66,7 @@
     </div>
     <div class="panel" style="margin-top:12px">
       <h2>Battles and setbacks (so far)</h2>
-      <table><thead><tr><th>Month</th><th>Where</th><th>Battle</th><th>Result</th></tr></thead><tbody id="log"></tbody></table>
+      <table><thead><tr><th>Day</th><th>Where</th><th>Battle</th><th>Result</th></tr></thead><tbody id="log"></tbody></table>
     </div>
   </aside>
 </div>
@@ -74,39 +74,39 @@
 <script>
 (function () {
   var W = window.FGW_WORLD, svg = document.getElementById('map'), NS = 'http://www.w3.org/2000/svg';
-  var PLAN_SPAN = 0.75; // months at the start of a chapter when its plans are shown
+  var PLAN_SPAN = 0.4; // days at the start of a chapter when its plans are shown
   var slider = document.getElementById('month'), playBtn = document.getElementById('play'), timer = null;
   document.getElementById('title').textContent = W.title;
   function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; }
   function pts(poly) { return poly.map(function (p) { return p.join(','); }).join(' '); }
   function centre(poly) { var x = 0, y = 0; poly.forEach(function (p) { x += p[0]; y += p[1]; }); return [x / poly.length, y / poly.length]; }
   function labelPoint(r) { return r.labelAt || centre(r.poly); }
-  function chapterAt(m) { var c = W.chapters[0]; W.chapters.forEach(function (ch) { if (m >= ch.month) c = ch; }); return c; }
+  function chapterAt(m) { var c = W.chapters[0]; W.chapters.forEach(function (ch) { if (m >= ch.day) c = ch; }); return c; }
   // armies move smoothly between the chapter they just left and the one they are heading to
   function armiesAt(m) {
     var cur = chapterAt(m), idx = W.chapters.indexOf(cur), next = W.chapters[idx + 1];
     if (!next) return cur.armies;
-    var t = Math.max(0, Math.min(1, (m - cur.month) / (next.month - cur.month)));
+    var t = Math.max(0, Math.min(1, (m - cur.day) / (next.day - cur.day)));
     return cur.armies.map(function (a, i) { var b = next.armies[i] || a; return { id: a.id, name: a.name, x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, state: t < 0.5 ? a.state : b.state }; });
   }
   // history: where each army has been at the chapters already reached
   function trailsAt(m) {
     var out = {};
     W.chapters.forEach(function (ch) {
-      if (ch.month > m) return;
+      if (ch.day > m) return;
       ch.armies.forEach(function (a) { (out[a.id] = out[a.id] || []).push([a.x, a.y]); });
     });
     return out;
   }
   // a region is in fog if it was never explored; it is 'remembered' if explored but no army is near it now
-  function revealedBy(m) { var seen = {}; W.chapters.forEach(function (ch) { if (ch.month <= m) ch.fog.forEach(function (r) { seen[r] = true; }); }); return seen; }
+  function revealedBy(m) { var seen = {}; W.chapters.forEach(function (ch) { if (ch.day <= m) ch.fog.forEach(function (r) { seen[r] = true; }); }); return seen; }
   function near(poly, a) { var c = centre(poly); return Math.hypot(c[0] - a.x, c[1] - a.y) < 140; }
   function portalColour(state) { return state === 'held' || state === 'captured' ? '#2e6f5e' : state === 'found' ? '#d6a21e' : state === 'unknown' ? '#bbb' : '#777'; }
   function halo(t) { t.setAttribute('stroke', '#f4e7c4'); t.setAttribute('stroke-width', '4'); t.setAttribute('paint-order', 'stroke'); t.setAttribute('stroke-linejoin', 'round'); return t; }
   function draw(m) {
     svg.textContent = '';
     var armies = armiesAt(m), seen = revealedBy(m), ch = chapterAt(m), trails = trailsAt(m);
-    var sinceStart = m - ch.month, planT = ch.plans && sinceStart < PLAN_SPAN ? sinceStart / PLAN_SPAN : null;
+    var sinceStart = m - ch.day, planT = ch.plans && sinceStart < PLAN_SPAN ? sinceStart / PLAN_SPAN : null;
     el('rect', { x: 0, y: 0, width: 1200, height: 800, fill: '#e9dcaf' });
     // 1. land
     var fills = { home: '#c9d9a4', open: '#e8d7a0', mud: '#b8a878', forest: '#9fbf8a', hills: '#d7b37a', farm: '#e3d08a', city: '#cdb8a0', mountain: '#b9b1a6', fortress: '#c7a890', capital: '#c79a84', sea: '#a9c7d6' };
@@ -135,7 +135,7 @@
     // 5. portals
     W.portals.forEach(function (p) {
       var state = p.start;
-      W.chapters.forEach(function (c) { if (c.month <= m && c.portals && c.portals[p.id]) state = c.portals[p.id]; });
+      W.chapters.forEach(function (c) { if (c.day <= m && c.portals && c.portals[p.id]) state = c.portals[p.id]; });
       el('circle', { cx: p.x, cy: p.y, r: 11, fill: portalColour(state), stroke: '#2b1a12', 'stroke-width': 2 });
       var left = p.id === 'pines_portal'; var lbl = el('text', left ? { x: p.x - 16, y: p.y + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#2b1a12' } : { x: p.x, y: p.y + 27, 'text-anchor': 'middle', 'font-size': 12, fill: '#2b1a12' });
       lbl.textContent = p.name + ' (' + state + ')'; halo(lbl);
@@ -172,15 +172,15 @@
     document.getElementById('plans').innerHTML = ch.plans ? '<p class="plan"><b>Plans at the start:</b></p><ul>' + ch.plans.map(function (p) { return '<li>' + p.text + '</li>'; }).join('') + '</ul>' : '';
     document.getElementById('armies').innerHTML = armies.map(function (a) { return '<li>' + a.name + ': ' + a.state + '</li>'; }).join('');
     document.getElementById('events').innerHTML = ch.events.map(function (e) { return '<li>' + e + '</li>'; }).join('');
-    var months = Math.floor(m); document.getElementById('when').textContent = 'Month ' + months + ' of the war (about ' + (months / 12).toFixed(1) + ' years in)';
-    document.getElementById('log').innerHTML = W.battles.filter(function (b) { return b.month <= m; }).map(function (b) {
-      return '<tr class="' + (b.scale === 'pivotal' ? 'pivotal' : '') + '"><td>' + b.month + '</td><td>' + b.region + '</td><td>' + b.name + (b.note ? '<div class="note">' + b.note + '</div>' : '') + '</td><td class="' + b.result + '">' + b.result + '</td></tr>';
+    var months = Math.floor(m); document.getElementById('when').textContent = 'Day ' + months + ' of the war';
+    document.getElementById('log').innerHTML = W.battles.filter(function (b) { return b.day <= m; }).map(function (b) {
+      return '<tr class="' + (b.scale === 'pivotal' ? 'pivotal' : '') + '"><td>' + b.day + '</td><td>' + b.region + '</td><td>' + b.name + (b.note ? '<div class="note">' + b.note + '</div>' : '') + '</td><td class="' + b.result + '">' + b.result + '</td></tr>';
     }).join('');
   }
   function go(m) { slider.value = m; draw(parseFloat(m)); }
   slider.addEventListener('input', function () { draw(parseFloat(slider.value)); });
-  document.getElementById('back').addEventListener('click', function () { var i = W.chapters.indexOf(chapterAt(+slider.value)); go(W.chapters[Math.max(0, i - 1)].month); });
-  document.getElementById('fwd').addEventListener('click', function () { var i = W.chapters.indexOf(chapterAt(+slider.value)); go(W.chapters[Math.min(W.chapters.length - 1, i + 1)].month); });
+  document.getElementById('back').addEventListener('click', function () { var i = W.chapters.indexOf(chapterAt(+slider.value)); go(W.chapters[Math.max(0, i - 1)].day); });
+  document.getElementById('fwd').addEventListener('click', function () { var i = W.chapters.indexOf(chapterAt(+slider.value)); go(W.chapters[Math.min(W.chapters.length - 1, i + 1)].day); });
   playBtn.addEventListener('click', function () {
     if (timer) { clearInterval(timer); timer = null; playBtn.textContent = 'Play'; return; }
     playBtn.textContent = 'Pause';

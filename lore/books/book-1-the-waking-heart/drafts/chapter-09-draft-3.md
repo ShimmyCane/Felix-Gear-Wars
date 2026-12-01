@@ -4,7 +4,7 @@ The cloud over the hill was thick enough to sit on, and it smelled of burnt toas
 
 In the middle of the cloud stood the Ash Wizard. He wore a sooty robe that trailed on the ground, and a tall hat that was smoking gently at the top, and he was leaning on a staff shaped like a crooked chimney.
 
-"Those stars," he said, pointing his staff up at the sky, where the first stars were starting to peep through the morning. "They are far too bright. They wake me up. They are rude."
+"Those stars," he said, pointing his staff up at the sky, where the first stars were starting to peep through the smoke. "They are far too bright. They wake me up. They are rude."
 
 "They're stars," said Nell. "They don't mean to be rude. They just shine."
 
@@ -26,7 +26,7 @@ The wizard blinked. Smoke came out of his eyes, which was a surprise to everybod
 
 "Then we'll count them," said Ivo. "Every step. Out loud. So you always know where you are."
 
-"And we'll take a lantern," said Oda, who had come out to the door in her shawl. She handed Nell a small brass lantern with a glass front and a wick that was already lit. "A light is the easiest thing in the world to carry, if you do it together."
+"And we'll take a lantern," said Oda, who had come out to the door in her shawl. She handed Ivo a small brass lantern with a glass front and a wick that was already lit. "A light is the easiest thing in the world to carry, if you do it together."
 
 So they went. Ivo carried the lantern, and Nell held onto the back of Ivo's jumper, and the Ash Wizard walked slowly behind them, with his smoking hat in his hands, looking very surprised to be going up a tower at all.
 
@@ -48,7 +48,7 @@ The Ash Wizard came up the last step, gasped, and looked at the stars. For a lon
 
 Then Ivo lifted the lantern, and Nell carefully touched the first brass star, and it gave a little shiver and a glow, and then, very softly, the star began to shine.
 
-One star lit. Then another. The smoke around the tower thinned, and the sky grew clear and blue, and a second star came out in the sky, and then a third, and a fourth, all the way down the hill and across the meadow.
+One star lit. Then another. The smoke around the tower thinned, and the night sky grew clear and deep, and a second star came out, and then a third, and a fourth, all the way down the hill and across the meadow.
 
 "Oh," said the Ash Wizard. He sat down on the top step, very suddenly, and put his smoking hat over his face. "Oh, oh. Oh."
 

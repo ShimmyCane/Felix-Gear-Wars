@@ -62,5 +62,10 @@ The book answers in three steps: Mara counts alone (chapters 1 to 3), Mara count
 - The Thief's song (7) is in Anselm's book (7) and is sung at the keep (10).
 - The lantern line from the first stop (2) shows the King the way out (10).
 
+## Epilogue: The New Works (chapter 11)
+Bridges the book to Campaign 2, which is about building the Works and defending it: Pim's first year as keeper. Food first; the four
+stores; a farm, sawmill, mine and market, then buildings that train fighters, made bigger over time; the land (trees, marsh, hills).
+The Horde comes in waves out of nowhere at the ford. Ada arrives to learn archery. Ends with a ring of old gears in the new cellar (book 3).
+
 ## Open for later
 Who first lit the Witch's lanterns, and why they only go out in one direction.

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 903" width="1300" height="903">
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b1a12"/></marker></defs>
+<rect width="1300" height="903" fill="#f4e7c4"/>
+<text x="30" y="42" font-size="22" font-weight="700" fill="#2b1a12">Chapter books: how text becomes the Lore page</text>
+<text x="30" y="66" font-size="14" fill="#2b1a12" font-style="italic">Before version 0.18, and now. Edit by hand; each step is one command.</text>
+<text x="30" y="100" font-size="16" font-weight="700" text-anchor="start" fill="#2b1a12" opacity="1">Before (0.17): five separate tools, no checks</text>
+<rect x="30" y="112" width="181" height="112" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
+<text x="120" y="136" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Edit draft-3</text>
+<text x="120" y="158" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">drafts/chapter-NN-draft-3.md,</text>
+<text x="120" y="173" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">by hand</text>
+<rect x="241" y="112" width="181" height="112" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="331" y="136" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">publish_lore.py</text>
+<text x="331" y="158" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">copies drafts to</text>
+<text x="331" y="173" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">published/, archives the</text>
+<text x="331" y="188" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">old version</text>
+<line x1="213" y1="168" x2="237" y2="168" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="452" y="112" width="181" height="112" rx="12" fill="#e9b3a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="542" y="136" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">make_lore_voice.py</text>
+<text x="542" y="158" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">one voice for everyone,</text>
+<text x="542" y="173" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">American accent, sound</text>
+<text x="542" y="188" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">words read out</text>
+<line x1="424" y1="168" x2="448" y2="168" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="663" y="112" width="181" height="112" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="753" y="136" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">make_lore.py</text>
+<text x="753" y="158" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">builds the Lore page</text>
+<text x="753" y="173" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">data</text>
+<line x1="635" y1="168" x2="659" y2="168" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="874" y="112" width="181" height="112" rx="12" fill="#cdb8a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="964" y="136" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Lore page</text>
+<text x="964" y="158" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">highlight guessed from</text>
+<text x="964" y="173" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">paragraph length; no</text>
+<text x="964" y="188" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">sounds, no music</text>
+<line x1="846" y1="168" x2="870" y2="168" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1085" y="112" width="181" height="112" rx="12" fill="#e9b3a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="1175" y="136" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Nothing checks</text>
+<text x="1175" y="158" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">pronouns, old names and</text>
+<text x="1175" y="173" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">two-places mistakes</text>
+<text x="1175" y="188" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">reached the page</text>
+<text x="30" y="258" font-size="16" font-weight="700" text-anchor="start" fill="#2b1a12" opacity="1">Now (0.18): one command, tools/lore.py &lt;step&gt;</text>
+<rect x="30" y="270" width="181" height="130" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
+<text x="120" y="294" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">1. Edit draft-3</text>
+<text x="120" y="316" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the story, by hand, in</text>
+<text x="120" y="331" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">each book's drafts</text>
+<text x="120" y="346" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">folder:</text>
+<text x="120" y="361" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">chapter-NN-draft-3.md</text>
+<rect x="241" y="270" width="181" height="130" rx="12" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text x="331" y="294" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">2. lore.py check</text>
+<text x="331" y="316" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">pronouns, retired names,</text>
+<text x="331" y="331" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">unpublished drafts,</text>
+<text x="331" y="346" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">stale speaker fixes</text>
+<line x1="213" y1="335" x2="237" y2="335" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="452" y="270" width="181" height="130" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
+<text x="542" y="294" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">3. lore.py publish</text>
+<text x="542" y="316" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">checks, publishes,</text>
+<text x="542" y="331" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">archives the old</text>
+<text x="542" y="346" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">version, rebuilds the</text>
+<text x="542" y="361" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">page</text>
+<line x1="424" y1="335" x2="448" y2="335" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="663" y="270" width="181" height="130" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
+<text x="753" y="294" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">4. lore.py voices</text>
+<text x="753" y="316" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">who says each line; only</text>
+<text x="753" y="331" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the guesses are shown</text>
+<line x1="635" y1="335" x2="659" y2="335" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="874" y="270" width="181" height="130" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
+<text x="964" y="294" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">5. lore.py record</text>
+<text x="964" y="316" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">a voice per character,</text>
+<text x="964" y="331" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">British accent, sound</text>
+<text x="964" y="346" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">cues, timing</text>
+<line x1="846" y1="335" x2="870" y2="335" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1085" y="270" width="181" height="130" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
+<text x="1175" y="294" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Lore page</text>
+<text x="1175" y="316" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">exact follow-along,</text>
+<text x="1175" y="331" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">synthesized sounds,</text>
+<text x="1175" y="346" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">quiet music</text>
+<line x1="1057" y1="335" x2="1081" y2="335" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M 331 400 L 331 420 L 120 420 L 120 402" fill="none" stroke="#b5482f" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<text x="225" y="440" font-size="14" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">errors: fix the text</text>
+<path d="M 1175 270 L 1175 248 L 994 248 L 994 268" fill="none" stroke="#b5482f" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<text x="1004" y="240" font-size="14" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">lore.py status: what to record again</text>
+<text x="30" y="505" font-size="14" font-weight="700" text-anchor="start" fill="#2b1a12" opacity="1">Files the steps read and write</text>
+<text x="30" y="525" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">(speakers.json and lore_voices.json</text>
+<text x="30" y="543" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">are edited by hand too)</text>
+<rect x="663" y="485" width="181" height="104" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="753" y="509" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">speakers.json</text>
+<text x="753" y="530" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">lore/books/&lt;book&gt;/: who</text>
+<text x="753" y="544" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">says a line, where the</text>
+<text x="753" y="558" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">guess is wrong</text>
+<rect x="874" y="485" width="181" height="104" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="964" y="509" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">lore_voices.json</text>
+<text x="964" y="530" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">tools/: the narrator and a</text>
+<text x="964" y="544" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">voice for each character</text>
+<rect x="452" y="485" width="181" height="104" rx="12" fill="#cdb8a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="542" y="509" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">published/</text>
+<text x="542" y="530" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">current/ is what the page</text>
+<text x="542" y="544" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">and the voice read;</text>
+<text x="542" y="558" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">archive/ keeps every</text>
+<text x="542" y="572" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">version</text>
+<rect x="1085" y="485" width="181" height="104" rx="12" fill="#cdb8a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="1175" y="509" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">audio/lore/</text>
+<text x="1175" y="530" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">chapter .mp3 plus a .json</text>
+<text x="1175" y="544" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">with paragraph times and</text>
+<text x="1175" y="558" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">cues</text>
+<line x1="753" y1="483" x2="753" y2="404" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="964" y1="483" x2="964" y2="404" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="542" y1="402" x2="542" y2="481" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="1004" y1="402" x2="1155" y2="481" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="1175" y1="483" x2="1175" y2="404" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<text x="30" y="623" font-size="14" font-weight="700" text-anchor="start" fill="#2b1a12" opacity="1">Story cards in the game (beside the books)</text>
+<rect x="30" y="635" width="181" height="96" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
+<text x="120" y="659" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Edit js/data.js</text>
+<text x="120" y="681" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">F.STORIES, F.B2_STORIES,</text>
+<text x="120" y="696" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">F.B3_STORIES</text>
+<rect x="241" y="635" width="181" height="96" rx="12" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text x="331" y="659" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">lore.py check</text>
+<text x="331" y="681" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">card pronouns match the</text>
+<text x="331" y="696" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">cast</text>
+<line x1="213" y1="683" x2="237" y2="683" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="452" y="635" width="181" height="96" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="542" y="659" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">make_voice.py</text>
+<text x="542" y="681" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">British accent, same</text>
+<text x="542" y="696" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">loudness as the books</text>
+<line x1="424" y1="683" x2="448" y2="683" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="663" y="635" width="181" height="96" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
+<text x="753" y="659" font-size="14" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Game story screen</text>
+<text x="753" y="681" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">the card is read aloud</text>
+<text x="753" y="696" font-size="12" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">before a level</text>
+<line x1="635" y1="683" x2="659" y2="683" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="30" y="761" width="1240" height="92" rx="10" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text x="46" y="783" font-size="14" font-weight="700" text-anchor="start" fill="#2b1a12" opacity="1">Going forward</text>
+<text x="46" y="802" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">Edit the story only in drafts/chapter-NN-draft-3.md (never in published/: publishing copies over it). Then: check, publish, voices, record.</text>
+<text x="46" y="821" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">A new book (book 3) uses the same steps: write the ten draft-3 chapters, add its cast to lore_voices.json, then lore.py publish 3.</text>
+<text x="46" y="840" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">lore.py status (or tools/audio_status.py) lists what still needs recording; the old tools still work on their own.</text>
+<text x="30" y="887" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-12-01. Source: tools/lore.py, CHANGELOG.md (0.17.0, 0.18.0)</text>
+</svg>

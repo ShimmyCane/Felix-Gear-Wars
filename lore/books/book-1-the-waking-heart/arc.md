@@ -41,7 +41,7 @@ to stop the Heart so he can rest. Ivo asks the golden-rule question. The answer 
 7. **The Sleepy Wall.** A wall that snores in the pass. Ivo gives it a proper bed, and the pass opens.
 8. **Oda's Notebook.** Oda shows Ivo the old notes: the Heart was never meant to stop. Oda is sorry for keeping it secret.
 9. **The Grumpy Wizard and the Stars.** The Ash Wizard covers the sky. Ivo and Nell carry a lantern up the tower stair, and the stars come back.
-10. **The Rust Throne.** The King wants to nap. Ivo gives him a rest by making the wheel a shared job. The Heart ticks true.
+10. **The Rust Throne.** The King wants to nap. Ivo gives the King a rest by making the wheel a shared job. The Heart ticks true.
 
 ## Golden rule thread
 - Ch 3: Ivo applauds the Whistle Thief, because you would like to be applauded.
@@ -56,6 +56,13 @@ to stop the Heart so he can rest. Ivo asks the golden-rule question. The answer 
 ## Ending
 The village winds the wheel together, in turns, each morning. The spearman stands guard at the roof. The Rust Horde marches off, still
 grumbling, and still on speaking terms with Ivo.
+
+## Epilogue: The Wall and the Wheel (chapter 11)
+Bridges the book to Campaign 1, which is about defending the meadow rather than winning captains over: the Horde companies who never met Ivo
+keep coming in waves, so the village builds a wall and towers, and Oda shows Ivo the pegboard, where every gear the Heart turns makes a
+fighter. Gears cost more each time; two gears or one merged gear; counters; lightning, spinning-blade and rocket gears; the crown gear's
+champion; travellers from eight lands; the monks and the shield casters. A stranger arrives asking questions (book 4's newcomer).
+Ends with the Works' letter: the Heart should live where the most people can keep it (book 2).
 
 ## Open threads (left for later books)
 - What is at the bottom of the hill, under the Keeping Wheel.

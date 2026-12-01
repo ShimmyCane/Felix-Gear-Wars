@@ -118,14 +118,14 @@ was lit, all the way back to the marsh.
 
 "Write it," said Mara. "You are the keeper now."
 
-Pim opened the new ledger on the flat stone wall of the roof, where the evening sun was still warm.
+Pim opened the new ledger on the flat stone wall of the roof, which was still warm from the day's sun.
 They took the pencil from behind their ear. They thought for a long time, the way Mara always did.
 
 Then, very carefully, in their own neat hand, Pim wrote the first line of the new book.
 
 *Bread: enough. And everyone was counted.*
 
-And underneath it, Mara's small question mark, which had been waiting since the valley, was answered at last with one word,
-written in the smallest and happiest letters of all.
+Then Mara opened the old ledger at its first page, where her small question mark had been waiting beside *the Keep* since
+the valley. She answered it at last with one word, written in the smallest and happiest letters of all.
 
 *Home.*

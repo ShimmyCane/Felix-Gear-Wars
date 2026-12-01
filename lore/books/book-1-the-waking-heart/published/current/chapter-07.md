@@ -34,7 +34,7 @@ The wall thought about this. The goats thought about it too. A goat in the front
 
 "Oda's," said Nell. "Obviously. But she'll want it back."
 
-So Ivo and Nell went back down the pass, and they went to the village, and they knocked on every door. They came back with the cart, pulled by Tomas, who had brought the goats along to help, and the cart was full of hay, and three blankets, and a pillow that Oda had sewn out of an old shawl, and it was very much the shape of a hill, because Oda had made it that way on purpose.
+So Ivo and Nell went back down the pass, and they went to the village, and they knocked on every door. They came back with the cart, pulled by Tomas, who had brought the goats along to help, and the cart was full of hay, and two blankets, and Ivo's own patchwork blanket, which Ivo had slept under every night of their whole life and did not really want to give away, and a pillow that Oda had sewn out of an old shawl, and it was very much the shape of a hill, because Oda had made it that way on purpose.
 
 "Is it a hill?" asked the wall, when it saw the pillow.
 
@@ -42,7 +42,7 @@ So Ivo and Nell went back down the pass, and they went to the village, and they 
 
 The wall was quiet for a long time. Then, very carefully, it lowered itself down, one plate at a time, until it was lying across the pass like a sleeping dog, with its head on the pillow and its eyes shut.
 
-"Thank you," it said, sleepily. "Nobody has ever asked me that before. Wake me up at breakfast."
+"Thank you," it said, sleepily, and pulled Ivo's patchwork blanket up to its chin. "That was the first sensible question anybody has asked me in a hundred years. Wake me up at breakfast."
 
 "We will," said Ivo.
 

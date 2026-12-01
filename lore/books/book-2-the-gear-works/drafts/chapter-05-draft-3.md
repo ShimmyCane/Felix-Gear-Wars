@@ -2,7 +2,7 @@
 
 Sela Brand had a rule. If a job was hard, you did it yourself, and you did it before anybody else woke up.
 
-That was why the forge by the crossing, where the road met the river, was still glowing at midnight. Sela stood in front of the fire in her leather
+That was why the old forge at Bramley Cross, which nobody had lit since the smith went away in the autumn, was glowing at midnight. Sela stood in front of the fire in her leather
 apron, with sweat running down her face and a hammer as heavy as a loaf of bread in her hand. The anvil rang. *Clang.
 Clang. Clang.*
 
@@ -12,11 +12,9 @@ visors, and shields with no paint, and arms that were only half fitted, so they 
 "Six knights," muttered Sela. "Six knights in one night. Easy."
 
 It was not easy. Knights are made in a line. Each one needs its iron shoes and its iron gloves, its helmet, its shield, and
-its strong, bent sword. One knight at a time. The forge can only make one piece at a time, and the line is only six long.
-If the line gets longer than six, the wagon has to wait, and the Heart gets hungry while it waits.
+its strong, bent sword. One knight at a time, one piece at a time, and nobody can jump the line.
 
-"Queue of six," said Sela, to nobody at all. "That is the limit." A queue is a line of things that wait for their turn, one
-behind the other, and a queue cannot be pushed to the front. Sela had learned that the hard way.
+"Six in a row," said Sela, to nobody at all. "That is the limit."
 
 *Clang.*
 
@@ -37,7 +35,7 @@ She was very tired. She could feel it in her arms, and in her back, and in the b
 
 "I can do it," she said. "I have always done it."
 
-"I know," said Pim. "That's what Dov says. He says you would hammer all day and forget to come home."
+"I know," said Pim. "That's what Dov says. He says you would hammer all day and forget to sleep."
 
 "Dov says a lot of things."
 
@@ -97,8 +95,12 @@ Sela thought about this. She rubbed her eyes with the back of her wrist, which l
 
 ---
 
-When the sun came up, the last two knights were finished. They stood in the row, shining, with their shields on their arms and
-their visors up. Tam came to the door with the wagon's horses, and stopped, and whistled through his teeth.
+When the sun came up, Sela did something she had never done before. She put down her hammer with two knights still
+unfinished, and lay down on a sack in the corner, and went to sleep.
+
+At noon she woke up, rested, and she and Pim finished the last two knights in an hour. They stood in the row, shining, with
+their shields on their arms and their visors up. Tam came to the door with the wagon's horses, and stopped, and whistled
+through his teeth.
 
 "Did you do all that?" he asked.
 
