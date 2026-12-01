@@ -32,7 +32,8 @@
   .loreSteps button { min-height: 48px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 14px; background: var(--btn); font-weight: 800; font-size: 16px; color: var(--ink); }
   .loreSteps button[disabled] { opacity: .35; }
   .loreNote { font-size: 14px; opacity: .7; margin-top: 10px; }
-  .loreSetBtn { position: fixed; right: 18px; bottom: 18px; z-index: 6; min-height: 48px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 14px; background: var(--panel); color: var(--ink); font-weight: 800; font-size: 16px; box-shadow: 0 4px 0 rgba(43,26,18,.3); }
+  .loreSetBtn { position: fixed; right: 18px; bottom: 18px; z-index: 6; width: 68px; height: 68px; padding: 0; border: 3px solid var(--ink); border-radius: 50%; background: var(--btn); color: var(--ink); font-size: 30px; line-height: 1; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 0 rgba(0,0,0,.3); }
+  .loreSetBtn:active { transform: translateY(3px); }
   .loreSetBtn[aria-expanded="true"] { background: var(--btn); }
   .loreSettings { position: fixed; right: 0; top: 0; bottom: 0; width: min(420px, 100vw); z-index: 40; overflow-y: auto; background: var(--panel); border-left: 2px solid var(--ink); box-shadow: -6px 0 0 rgba(0,0,0,.2); padding: 14px 16px calc(120px + env(safe-area-inset-bottom)); margin: 0; box-sizing: border-box; }
   .loreSetHead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
@@ -103,7 +104,7 @@
 </head>
 <body class="lore">
 <div class="loreWrap">
-  <div class="loreTop"><a href="index.html">&larr; Felix Gear Wars</a><span id="loreProgress" class="loreNote"></span><button id="loreSetBtn" class="loreSetBtn" type="button" aria-expanded="false" aria-controls="loreSettings">&#9881;&#65039; Settings</button></div>
+  <div class="loreTop"><a href="index.html">&larr; Felix Gear Wars</a><span id="loreProgress" class="loreNote"></span><button id="loreSetBtn" class="loreSetBtn" type="button" aria-label="Settings" aria-expanded="false" aria-controls="loreSettings">&#9881;&#65039;</button></div>
   <section id="loreSettings" class="loreSettings" aria-label="Settings" hidden>
     <div class="loreSetHead"><h2>Settings</h2><button id="loreSetClose" type="button">Close &#10006;</button></div>
     <h2>Family sign-in</h2>
@@ -114,7 +115,7 @@
       <button type="submit" class="wideBtn">Sign in</button>
     </form>
     <button id="familyOut" type="button" class="wideBtn" hidden>Sign out</button>
-    <button id="familyCheck" type="button" class="wideBtn">Check database</button>
+    <button id="familyCheck" type="button" class="wideBtn">Sync</button>
     <p id="dbCheck" class="loreNote">This device only.</p>
     <h2 class="picsHead">Notes</h2>
     <p class="loreNote">Notes are kept on this device and sent to the family database when you are signed in. Draft-mode notes on each page show here too.</p>
@@ -610,6 +611,8 @@
       where: { page: 'lore.html', item: here.item, label: here.label }, version: here.version };
     var list = allNotes(); list.push(note); memNotes = list;
     var kept = writeJSON(NOTES_KEY, list);
+    // signed in: send it to the family database too, as the game's notes do
+    if (window.Family && Family.signedIn()) Family.pushNotes([note]).catch(function (e) { if (window.GW && GW.err) GW.err('Draft note not sent to the family database', e); });
     draftNote.value = ''; draftStatus.textContent = kept ? 'Saved \u2713' : 'Saved for this visit (this browser is not keeping data)';
     drawDraftList();
   });

@@ -2,6 +2,20 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.19.5
+
+- **Sync button:** the family sign-in has a **Sync** button (it replaces Check database). Sync sends the notes not yet in the family database and brings in the others.
+- **Sync dots:** each note in the notes list has a dot in its upper right corner: **green** when it is in the family database, **orange** when it is not yet.
+
+## 0.19.4
+
+- **Books: draft-mode notes reach the family database** when you are signed in (they were kept on the device only).
+- **Hook for notes:** a prompt hook reminds Claude to read the notes table by story, progression history, time, hearts and other comments (`.claude/hooks/notes_reminder.py`).
+
+## 0.19.3
+
+- **Books: the Settings button is a round gear**, centred in its circle, in the bottom right corner (as on the game's gear).
+
 ## 0.19.2
 
 - **Books, book 4: the phone's back gesture goes back a page.** Each page of book 4 is now a history entry that keeps the reader's sheet and path, so back returns to the page before and its choices.
