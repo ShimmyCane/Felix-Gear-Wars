@@ -11,12 +11,25 @@
 
 <!-- campaign map -->
 <main id="screenMap" class="screen">
-  <header class="screenHead"><h1>Felix Gear Wars</h1><p>Pick a level. Each chapter brings a new fighter.</p>
-    <p class="loreLink"><a class="lvBtn loreBtn" href="lore.html">Read the Lore: Book 1, The Keeper of the Wheel</a></p>
-    <p class="loreLink"><a class="lvBtn" id="jumpCamp4" href="campaign4.html" hidden>Campaign 4: The Settled Valley (levels and asset viewer)</a></p>
-    <p class="bookJump"><button id="jump1" type="button" class="lvBtn">Campaign 1</button> <button id="jump2" type="button" class="lvBtn">Campaign 2: The Gear Works</button> <button id="jump3" type="button" class="lvBtn">Campaign 3: The Lanes</button></p></header>
-  <div id="mapGrid" class="mapGrid"></div>
-  <div class="mapFoot"><button id="mapFree" type="button" class="big">Free-for-all <small id="freeBest"></small></button></div>
+  <header class="screenHead"><h1>Felix Gear Wars</h1><p id="homeSub">Pick a campaign. Each chapter brings a new fighter.</p></header>
+
+  <!-- home: the campaigns (campaign 1, then More), and the books -->
+  <section id="homeView" class="homeView">
+    <h2 class="sectionHead">Campaigns</h2>
+    <div id="campList" class="homeList"></div>
+    <button id="moreBtn" type="button" class="big moreBtn" aria-expanded="false" aria-controls="campMore">More</button>
+    <div id="campMore" class="homeList" hidden></div>
+    <h2 class="sectionHead">Books</h2>
+    <p class="hint homeHint">Books open one after another. Turn on Draft mode in ⚙️ Settings to open them all.</p>
+    <div id="bookList" class="homeList"></div>
+    <div class="mapFoot"><button id="mapFree" type="button" class="big">Free-for-all <small id="freeBest"></small></button></div>
+  </section>
+
+  <!-- a campaign's map (campaign 1 or 2 here; campaign 3 and 4 have their own pages) -->
+  <section id="campView" class="campView" hidden>
+    <div class="campTop"><button id="backHome" type="button" class="big">&larr; Campaigns</button></div>
+    <div id="mapGrid" class="mapGrid"></div>
+  </section>
 </main>
 
 <!-- story card -->
@@ -47,11 +60,11 @@
   <section class="panel" data-collapsed="false">
     <button class="pHead" type="button" aria-expanded="true"><span class="icon">🗺️</span><span class="title">Levels and books</span><span class="mark">▾</span></button>
     <div class="pBody">
-      <button id="btnMap" type="button" class="wideBtn">Chapter select (book 1)</button>
+      <div class="setting"><label>Draft mode <small>Off: each campaign and book opens after the one before it. On: every campaign and every book is open, for testing and drafts</small></label><div class="seg" data-key="preview"><button data-v="0">Off</button><button data-v="1">On</button></div></div>
+      <button id="btnMap" type="button" class="wideBtn">Campaigns and books (home)</button>
       <button id="btnBook2" type="button" class="wideBtn">Campaign 2: The Gear Works <small>buildings, resources, terrain</small></button>
       <button id="btnBook3" type="button" class="wideBtn">Campaign 3: The Lanes <small>top-down, three lanes, flanking</small></button>
       <a class="wideBtn" id="btnCamp4" href="campaign4.html" hidden>Campaign 4: The Settled Valley <small>levels, sub-levels, asset viewer. Opens when campaign 3 is complete</small></a>
-      <div class="setting"><label>Campaigns 2 and 3 <small>each campaign opens when the one before it is complete. Preview (for testing) opens them all</small></label><div class="seg" data-key="preview"><button data-v="1">Preview</button><button data-v="0">Locked</button></div></div>
       <button id="btnFree" type="button" class="wideBtn">Free-for-all level <small>every fighter, harder foes</small></button>
       <button id="btnReset" type="button" class="wideBtn danger">Reset progress</button>
     </div>
@@ -140,13 +153,13 @@
 </aside>
 <pre id="errorsPanel" class="errorsPanel" hidden></pre>
 
-<script src="js/data.js?v=0.18.3"></script>
-<script src="js/sim.js?v=0.18.3"></script>
-<script src="js/audio.js?v=0.18.3"></script>
-<script src="js/art.js?v=0.18.3"></script>
-<script src="js/audio_manifest.js?v=0.18.3"></script>
-<script src="js/notes.js?v=0.18.3"></script>
-<script src="js/family.js?v=0.18.3"></script>
-<script src="js/game.js?v=0.18.3"></script>
+<script src="js/data.js?v=0.19.1"></script>
+<script src="js/sim.js?v=0.19.1"></script>
+<script src="js/audio.js?v=0.19.1"></script>
+<script src="js/art.js?v=0.19.1"></script>
+<script src="js/audio_manifest.js?v=0.19.1"></script>
+<script src="js/notes.js?v=0.19.1"></script>
+<script src="js/family.js?v=0.19.1"></script>
+<script src="js/game.js?v=0.19.1"></script>
 </body>
 </html>

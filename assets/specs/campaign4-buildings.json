@@ -2328,8 +2328,8 @@
   },
   {
    "id": "mine",
-   "name": "Mine",
-   "size": 2,
+   "name": "Miner hut",
+   "size": 1,
    "description": "Ore comes out of the hillside. A timber-framed adit, a spoil heap, and a miner at the face.",
    "prompt": "A two-by-two mine built into a hill: stone face, a dark adit with a timber frame, a heap of spoil beside it, storybook folk style.",
    "design": {
@@ -2344,40 +2344,58 @@
    },
    "boxes": [
     [
+     1,
+     1,
      0,
-     0,
-     0,
-     20,
-     20,
+     9,
+     9,
      5,
      "stone"
     ],
     [
-     7,
-     0,
-     0,
-     13,
-     2,
-     4,
-     "dark"
+     1,
+     1,
+     5,
+     9,
+     9,
+     6,
+     "darkRoof"
     ],
     [
+     2,
+     2,
      6,
-     0,
-     4,
-     14,
-     1,
-     6,
-     "wood"
+     8,
+     8,
+     7,
+     "darkRoof"
     ],
     [
      3,
-     12,
-     5,
-     9,
-     18,
+     3,
      7,
-     "trunk"
+     7,
+     7,
+     8,
+     "darkRoof"
+    ],
+    [
+     4,
+     8,
+     0,
+     6,
+     9,
+     3,
+     "dark"
+    ],
+    [
+     1,
+     1,
+     0,
+     3,
+     3,
+     2,
+     "crate"
     ]
    ],
    "animations": [
@@ -3461,7 +3479,7 @@
   {
    "id": "forester",
    "name": "Forester hut",
-   "size": 2,
+   "size": 1,
    "description": "A forester replants the stumps in the woods with seedlings, so the wood renews itself.",
    "prompt": "A two-by-two forester hut: a timber hut with a dark roof, a tray of seedlings by the door, storybook folk style.",
    "design": {
@@ -3478,8 +3496,8 @@
      1,
      1,
      0,
-     19,
-     19,
+     9,
+     9,
      5,
      "wood"
     ],
@@ -3487,8 +3505,8 @@
      1,
      1,
      5,
-     19,
-     19,
+     9,
+     9,
      6,
      "darkRoof"
     ],
@@ -3496,8 +3514,8 @@
      2,
      2,
      6,
-     18,
-     18,
+     8,
+     8,
      7,
      "darkRoof"
     ],
@@ -3505,36 +3523,36 @@
      3,
      3,
      7,
-     17,
-     17,
+     7,
+     7,
      8,
      "darkRoof"
     ],
     [
-     8,
-     19,
-     0,
-     12,
-     20,
      4,
+     8,
+     0,
+     6,
+     9,
+     3,
      "dark"
     ],
     [
-     14,
-     14,
+     7,
+     1,
      0,
-     17,
-     17,
+     9,
      3,
+     2,
      "green"
     ],
     [
-     15,
-     14,
-     3,
-     16,
-     17,
-     6,
+     8,
+     1,
+     2,
+     9,
+     2,
+     4,
      "leaf"
     ]
    ],
@@ -3544,6 +3562,138 @@
      "frames": 3,
      "fps": 2,
      "what": "A seedling is set into a stump, one step at a time."
+    }
+   ]
+  },
+  {
+   "id": "mason",
+   "name": "Stone mason hut",
+   "size": 1,
+   "description": "A stone mason cuts the stone outcrops nearby, and goes out to find new ones.",
+   "prompt": "A one-cell stone mason hut: a grey stone hut with a dark roof and a stack of cut blocks by the wall, storybook folk style.",
+   "design": {
+    "layout": "A stone hut with a yard, and a stack of cut blocks by the wall.",
+    "outdoors": "Blocks cut and stacked, a mason with a chisel and mallet.",
+    "moving_parts": [
+     "the mason",
+     "the chisel"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
+   "boxes": [
+    [
+     1,
+     1,
+     0,
+     9,
+     9,
+     5,
+     "stone"
+    ],
+    [
+     1,
+     1,
+     5,
+     9,
+     9,
+     6,
+     "darkRoof"
+    ],
+    [
+     2,
+     2,
+     6,
+     8,
+     8,
+     7,
+     "darkRoof"
+    ],
+    [
+     3,
+     3,
+     7,
+     7,
+     7,
+     8,
+     "darkRoof"
+    ],
+    [
+     6,
+     8,
+     0,
+     9,
+     9,
+     3,
+     "dark"
+    ],
+    [
+     1,
+     1,
+     0,
+     4,
+     4,
+     3,
+     "stone"
+    ]
+   ],
+   "animations": [
+    {
+     "id": "chisel",
+     "frames": 2,
+     "fps": 2,
+     "what": "The mason taps the stone with a chisel, two frames."
+    }
+   ]
+  },
+  {
+   "id": "bridge",
+   "name": "Bridge",
+   "size": 1,
+   "description": "A bridge of planks over a river, so the far bank can be built on.",
+   "prompt": "A one-cell bridge: a plank deck over blue water with two dark rails, storybook folk style.",
+   "design": {
+    "layout": "A plank bridge over the river: a deck across one cell, with a dark rail on each side.",
+    "outdoors": "Water runs under the deck.",
+    "moving_parts": [
+     "the planks give a little under a walker"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
+   "boxes": [
+    [
+     0,
+     0,
+     3,
+     10,
+     10,
+     4,
+     "planks"
+    ],
+    [
+     0,
+     0,
+     4,
+     10,
+     1,
+     5,
+     "dark"
+    ],
+    [
+     0,
+     9,
+     4,
+     10,
+     10,
+     5,
+     "dark"
+    ]
+   ],
+   "animations": [
+    {
+     "id": "sway",
+     "frames": 2,
+     "fps": 1,
+     "what": "The planks give a little as a villager crosses."
     }
    ]
   },

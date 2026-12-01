@@ -12,6 +12,12 @@
   'use strict';
   var D = root.C4DATA || (typeof require === 'function' ? require('./c4-data.js') : null);
   var N = 16, STOCK = { x: 1, y: 1 };
+  // The map grows outward by a ring of two or three cells on each level after the first (alternating, so it is always 2 to 3).
+  // It grows to the right and down, so every cell keeps its place.
+  function ringWidth(j) { return j % 2 === 0 ? 2 : 3; }
+  function sizeFor(idx) { var n = N; for (var j = 1; j <= idx; j++) n += 2 * ringWidth(j); return n; }   // a ring on every side
+  function levelIndex(id) { for (var i = 0; i < D.LEVELS.length; i++) if (D.LEVELS[i].id === id) return i; return 0; }
+  function gridN(S) { return S.N || N; }
   var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy', 'eggs',
     'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts', 'care', 'oil', 'brass', 'runes', 'corn'];
   var PAIRS = D.TRADE_PAIRS || {};
@@ -38,8 +44,10 @@
   function create(levelId) {
     var lv = D.levelById(levelId);
     if (!lv) throw new Error('no level ' + levelId);
+    // the stockpile and the Town hall sit in the middle of the valley; each ring grows out around it
+    STOCK.x = STOCK.y = Math.floor(sizeFor(levelIndex(levelId)) / 2);
     var S = {
-      level: lv, t: 0, rng: rng(hashId(levelId)), stock: zero(), reserved: zero(), made: zero(),
+      level: lv, t: 0, rng: rng(hashId(levelId)), stock: zero(), reserved: zero(), made: zero(), N: sizeFor(levelIndex(levelId)), rivers: [],
       sites: [], buildings: [], stores: [{ x: STOCK.x, y: STOCK.y, start: true }], trees: [], rocks: [],
       camp: { camp: true, cx: STOCK.x, cy: STOCK.y, size: 1, meals: 0 },
       occ: {}, villagers: [], builders: [], done: false, stars: 0, goalsDone: [], fedRun: 0, log: [],
@@ -53,16 +61,17 @@
     S.woods = [];
     S.ponds = [];
     ['townhall'].concat(lv.startBuildings || []).forEach(function (type) {
-      var c = nearestFree(S, type);
+      var c = nearestFree(S, type, true);
       if (!c) return;
-      place(S, type, c.cx, c.cy);
+      place(S, type, c.cx, c.cy, true);
       var site = S.sites[S.sites.length - 1];
       site.got = costOf(type); site.labour = site.need;
       finish(S, site);
     });
     // natural resources: shuffled with the level's own seed, away from the stockpile; the ones near the starting buildings first
     var cells = [], x, y, i, j, n, c = 0;
-    for (x = 0; x < N; x++) for (y = 0; y < N; y++) if (dist({ x: x, y: y }, STOCK) > 2) cells.push({ x: x, y: y });
+    var walkable = reach(S, null);                          // trees and rocks only where people can walk to them
+    for (x = 0; x < S.N; x++) for (y = 0; y < S.N; y++) if (dist({ x: x, y: y }, STOCK) > 2 && walkable[key(x, y)]) cells.push({ x: x, y: y });
     for (i = cells.length - 1; i > 0; i--) { j = Math.floor(S.rng() * (i + 1)); var tmp = cells[i]; cells[i] = cells[j]; cells[j] = tmp; }
     // the nearest cells to a starting building (with a little chance) come first, so the valley starts with wood and stone close by
     var near = S.buildings.map(pointOf);
@@ -104,7 +113,7 @@
     // ponds: a two by two pond on free ground, with fish in it
     for (n = 0; n < (lv.ponds || 1); n++) {
       var pond = null;
-      for (var px = 2; px < N - 2 && !pond; px++) for (var py = 2; py < N - 2 && !pond; py++) {
+      for (var px = 2; px < S.N - 2 && !pond; px++) for (var py = 2; py < S.N - 2 && !pond; py++) {
         if (Math.abs(px - STOCK.x) + Math.abs(py - STOCK.y) >= 6 && freeArea(S, px, py, 2) === null) pond = { x: px, y: py };
       }
       if (!pond) break;
@@ -197,14 +206,29 @@
     return clamp(1 + (happiness(S, v) - 50) / 200, 0.8, 1.2) * workRate(v);
   }
   function speedOfId(S, id) { var v = villagerOf(S, id); return v ? speedOf(S, v) : 1; }
-  // The trading post, every twenty seconds: buy one of what is short (3 coins), and sell one of what is in surplus (2 coins).
+  // The market is the bank. Each market sends a caravan every caravanEvery seconds. The caravan takes up to caravanUnits of
+  // surplus above the floor (the base stockpile, or a tenth of the gold: whichever is more) for 2 coins each, and brings up
+  // to caravanUnits of what is short (below the base stockpile) for 3 coins each. So the gold always keeps the valley even.
   var BUY_IN = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'iron', 'ore', 'herbs', 'honey'];
-  var SELL_OFF = ['cheese', 'beer', 'cloth', 'tools', 'brass', 'oil'];
-  function trade(S) {
-    var short = BUY_IN.filter(function (i) { return S.stock[i] < 2; })[0];
-    if (short && S.stock.coins >= 3) { S.stock.coins -= 3; S.stock[short] += 1; S.log.push({ t: S.t, text: 'the trading post bought ' + short }); }
-    var big = SELL_OFF.filter(function (i) { return S.stock[i] > 40; })[0];
-    if (big) { S.stock[big] -= 1; S.stock.coins += 2; S.log.push({ t: S.t, text: 'the trading post sold ' + big }); }
+  var BASE_STOCK = 25, GOLD_RESERVE = 30;
+  function marketFloor(S) { return Math.max(BASE_STOCK, Math.floor(S.stock.coins / 10)); }
+  function caravan(S, b) {
+    var stage = (b.upgrade && b.upgrade.stage) || b.stage || 1, units = Math.round(W.caravanUnits * (1 + 0.5 * (stage - 1))), sold = 0, bought = 0, floor = marketFloor(S);
+    while (sold < units) {
+      var big = null;
+      RES.forEach(function (i) { if (i !== 'coins' && S.stock[i] > floor && (!big || S.stock[i] > S.stock[big])) big = i; });
+      if (!big) break;
+      S.stock[big] -= 1; S.stock.coins += 2; sold++;
+    }
+    while (bought < units && S.stock.coins >= 3 + GOLD_RESERVE) {     // the bank keeps a reserve of gold for upgrades
+      var low = null;
+      BUY_IN.forEach(function (i) { if (S.stock[i] < BASE_STOCK && (!low || S.stock[i] < S.stock[low])) low = i; });
+      if (!low) break;
+      S.stock[low] += 1; S.stock.coins -= 3; bought++;
+    }
+    S.caravans = S.caravans || [];
+    S.caravans.push({ t: S.t, sold: sold, bought: bought });
+    S.log.push({ t: S.t, text: 'a caravan sold ' + sold + ' and bought ' + bought });
   }
   // Efficiency: 1 for a new hand, rising with time on a job to 1 + expertBonus for an expert.
   function effOf(S, id, type) {
@@ -237,6 +261,8 @@
     FOOD.forEach(function (f) { if (available(S, f) > n) { n = available(S, f); best = f; } });
     return best;
   }
+  // A building's storage: eight of its output and eight of each input, plus storeGain for each stage it has grown.
+  function storeOf(b) { return D.WORK.buffer + D.UPGRADE.storeGain * ((b.stage || 1) - 1); }
   function nearestStore(S, p) {
     var best = S.stores[0], bd = 1e9;
     S.stores.forEach(function (s) { var d = dist(storePt(s), p); if (d < bd) { bd = d; best = s; } });
@@ -244,7 +270,7 @@
   }
   function freeArea(S, x0, y0, size) {
     for (var x = x0; x < x0 + size; x++) for (var y = y0; y < y0 + size; y++) {
-      if (x < 0 || y < 0 || x >= N || y >= N) return 'off the grid';
+      if (x < 0 || y < 0 || x >= S.N || y >= S.N) return 'off the grid';
       if (S.occ[key(x, y)]) return 'taken';
     }
     return null;
@@ -258,36 +284,159 @@
     (n.built || []).forEach(function (b) { if (!S.buildings.some(function (x) { return x.type === b; })) miss.push(b); });
     return miss.length ? 'needs ' + miss.join(' and ') : null;
   }
-  function canPlace(S, type, cx, cy) {
+  // Everything in the valley moves by w when a ring is added on the left and top, so the middle stays the middle.
+  // Tasks in progress are dropped (their walks are measured from the old cells).
+  function shiftWorld(S, w) {
+    S.villagers.forEach(function (v) { if (v.task) cancelTask(S, v); });
+    [S.buildings, S.sites, S.trees, S.rocks, S.ponds, S.woods, S.rivers, S.stores].forEach(function (list) {
+      list.forEach(function (o) { if (o.cx !== undefined) { o.cx += w; o.cy += w; } if (o.x !== undefined) { o.x += w; o.y += w; } });
+    });
+    S.camp.cx += w; S.camp.cy += w;
+    STOCK.x += w; STOCK.y += w;
+    S.occ = {};
+    S.occ[key(STOCK.x, STOCK.y)] = { kind: 'stock' };
+    S.buildings.forEach(function (b) { for (var x = b.cx; x < b.cx + b.size; x++) for (var y = b.cy; y < b.cy + b.size; y++) S.occ[key(x, y)] = { kind: 'building', ref: b }; });
+    S.sites.forEach(function (s) { if (s.upgrade) return; for (var x = s.cx; x < s.cx + s.size; x++) for (var y = s.cy; y < s.cy + s.size; y++) S.occ[key(x, y)] = { kind: 'site', ref: s }; });
+    S.trees.forEach(function (t) { S.occ[key(t.cx, t.cy)] = { kind: 'tree', ref: t }; });
+    S.rocks.forEach(function (r) { S.occ[key(r.cx, r.cy)] = { kind: 'rock', ref: r }; });
+    S.ponds.forEach(function (p) { for (var x = p.cx; x < p.cx + 2; x++) for (var y = p.cy; y < p.cy + 2; y++) S.occ[key(x, y)] = { kind: 'water' }; });
+    S.rivers.forEach(function (r) { if (!S.occ[key(r.x, r.y)]) S.occ[key(r.x, r.y)] = { kind: 'river' }; });
+  }
+  // The ring a level adds, on every side: trees and rocks here and there, at most one lake, and a river across one side half the time.
+  function growRing(S, oldN, w) {
+    var n = S.N, x, y, r, VAR = ['round', 'pine', 'birch', 'bush'];
+    function inside(px, py) { return px >= w && px < w + oldN && py >= w && py < w + oldN; }
+    for (x = 0; x < n; x++) for (y = 0; y < n; y++) {
+      if (inside(x, y)) continue;
+      if (dist({ x: x, y: y }, STOCK) <= 2 || S.occ[key(x, y)]) continue;
+      r = S.rng();
+      if (r < 0.14) {
+        var tr = { kind: 'tree', cx: x, cy: y, phase: W.treePhases, worker: null, t: 0, variant: VAR[Math.floor(S.rng() * VAR.length)] };
+        S.trees.push(tr); S.occ[key(x, y)] = { kind: 'tree', ref: tr }; S.woods.push(newWood(S, [tr]));
+      } else if (r < 0.2) {
+        var rk = { kind: 'rock', cx: x, cy: y, phase: W.rockPhases, worker: null, t: 0 };
+        S.rocks.push(rk); S.occ[key(x, y)] = { kind: 'rock', ref: rk };
+      }
+    }
+    if (S.rng() < 0.5) {                                   // one lake, if a free two by two fits in the ring
+      for (var tries = 0; tries < 40; tries++) {
+        var lx = Math.floor(S.rng() * (n - 1)), ly = Math.floor(S.rng() * (n - 1));
+        var ok = lx >= 0 && ly >= 0 && lx + 1 < n && ly + 1 < n;
+        for (x = lx; ok && x < lx + 2; x++) for (y = ly; ok && y < ly + 2; y++) if (S.occ[key(x, y)] || inside(x, y) || dist({ x: x, y: y }, STOCK) <= 2) ok = false;
+        if (ok) {
+          for (x = lx; x < lx + 2; x++) for (y = ly; y < ly + 2; y++) S.occ[key(x, y)] = { kind: 'water' };
+          S.ponds.push({ cx: lx, cy: ly, size: 2, fish: D.WILD.pondStart, cap: D.WILD.fishCap, worker: null });
+          break;
+        }
+      }
+    }
+    if (S.rng() < 0.5) {                                   // one river across the ring on its left or right side
+      var rx = S.rng() < 0.5 ? w - 1 : w + oldN, yEnd = Math.floor(n * (0.6 + 0.4 * S.rng()));
+      for (y = 0; y < yEnd && y < n; y++) {
+        if (S.occ[key(rx, y)] || dist({ x: rx, y: y }, STOCK) <= 2) continue;
+        S.occ[key(rx, y)] = { kind: 'river' }; S.rivers.push({ x: rx, y: y });
+      }
+    }
+  }
+  function canPlace(S, type, cx, cy, setup) {
     if (!def(type)) return 'no such building';
     if ((S.allowed || S.level.allow).indexOf(type) < 0) return 'not in this level';
     var need = missingNeeds(S, type);
     if (need) return need;
-    return freeArea(S, cx, cy, sizeOf(type));
+    var size = sizeOf(type), x, y, o;
+    if (def(type).bridge) {
+      o = S.occ[key(cx, cy)];
+      if (!o || o.kind !== 'river') return o ? 'taken' : 'a bridge goes over a river';
+      return null;
+    }
+    for (x = cx; x < cx + size; x++) for (y = cy; y < cy + size; y++) {
+      o = S.occ[key(x, y)];
+      if (o && o.kind === 'river') return 'a river is in the way: build a bridge over it';
+    }
+    var fa = freeArea(S, cx, cy, size);
+    if (fa) return fa;
+    return !setup && wallsOff(S, type, cx, cy) ? 'that would cut part of the valley off: leave a way through' : null;
   }
-  function place(S, type, cx, cy) {
-    var why = canPlace(S, type, cx, cy);
+  // The cells a person can walk to from the stock (through open ground, trees and bridges).
+  function reach(S, closed) {
+    var seen = {}, q = [STOCK.x, STOCK.y], dd = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+    seen[key(STOCK.x, STOCK.y)] = true;
+    for (var i = 0; i < q.length; i += 2) {
+      for (var j = 0; j < 4; j++) {
+        var nx = q[i] + dd[j][0], ny = q[i + 1] + dd[j][1], k = key(nx, ny);
+        if (!seen[k] && !(closed && closed(nx, ny)) && openCell(S, nx, ny)) { seen[k] = true; q.push(nx, ny); }
+      }
+    }
+    return seen;
+  }
+  // A new building must have a walkable side to be built from, and may not shut any building, site, tree or rock off from the walkers.
+  function wallsOff(S, type, cx, cy, strict) {
+    var size = sizeOf(type);
+    var inFoot = function (x, y) { return x >= cx && x < cx + size && y >= cy && y < cy + size; };
+    var before = reach(S, null), after = reach(S, inFoot), side = false;
+    for (var x = cx - 1; x <= cx + size; x++) for (var y = cy - 1; y <= cy + size; y++) {
+      if (inFoot(x, y) || (x !== cx - 1 && x !== cx + size && y !== cy - 1 && y !== cy + size)) continue;
+      if (after[key(x, y)]) side = true;
+    }
+    if (!side) return true;
+    // strict (the level's own start): no walkable cell may be cut off from the stock at all
+    if (strict) for (var k in before) { var p = k.split(','); if (!inFoot(+p[0], +p[1]) && !after[k]) return true; }
+    // a building, a site, a tree or a rock that could be reached must still be reachable from one side
+    var touches = function (set, o, n) {
+      for (var x = o.cx - 1; x <= o.cx + n; x++) for (var y = o.cy - 1; y <= o.cy + n; y++) {
+        if (x >= o.cx && x < o.cx + n && y >= o.cy && y < o.cy + n) continue;
+        if (set[key(x, y)]) return true;
+      }
+      return false;
+    };
+    var things = S.buildings.concat(S.sites, S.trees, S.rocks, [{ cx: STOCK.x, cy: STOCK.y }]);
+    for (var i = 0; i < things.length; i++) {
+      var st = things[i], n = st.type ? sizeOf(st.type) : 1;   // the stock has no type: one cell
+      if (st.cx < cx + size && cx < st.cx + n && st.cy < cy + size && cy < st.cy + n) continue;   // the footprint itself
+      if (touches(before, st, n) && !touches(after, st, n)) return true;
+    }
+    return false;
+  }
+  function place(S, type, cx, cy, setup) {
+    var why = canPlace(S, type, cx, cy, setup);
     if (why) return why;
     var size = sizeOf(type);
     var site = { type: type, cx: cx, cy: cy, size: size, cost: costOf(type), got: zero(), claimed: zero(),
       labour: 0, need: W.labourBase + 2 * size * size, crew: 0 };
     S.sites.push(site);
     for (var x = cx; x < cx + size; x++) for (var y = cy; y < cy + size; y++) S.occ[key(x, y)] = { kind: 'site', ref: site };
+    // a walk still to come that goes through the new site is dropped (no one walks through a building)
+    S.villagers.forEach(function (v) { if (v.task && crosses(v.task, cx, cy, size)) cancelTask(S, v); });
+    // someone standing where the new site goes steps out to the nearest open cell beside it
+    S.villagers.forEach(function (v) {
+      if (v.task || Math.floor(v.x) < cx || Math.floor(v.x) >= cx + size || Math.floor(v.y) < cy || Math.floor(v.y) >= cy + size) return;
+      var best = null, bd = 1e9;
+      for (var x = cx - 1; x <= cx + size; x++) for (var y = cy - 1; y <= cy + size; y++) {
+        if (x >= cx && x < cx + size && y >= cy && y < cy + size) continue;      // inside the site
+        if (x !== cx - 1 && x !== cx + size && y !== cy - 1 && y !== cy + size) continue;   // not beside it
+        if (!openCell(S, x, y)) continue;
+        var d = dist({ x: x + 0.5, y: y + 0.5 }, v);
+        if (d < bd) { bd = d; best = { x: x + 0.5, y: y + 0.5 }; }
+      }
+      if (best) { v.x = best.x; v.y = best.y; }
+    });
     return 'ok';
   }
-  function nearestFree(S, type) {
-    var size = sizeOf(type || 'house'), best = null, bd = 1e9;
-    for (var x = 0; x < N; x++) for (var y = 0; y < N; y++) {
-      if (freeArea(S, x, y, size)) continue;
-      var d = Math.abs(x - STOCK.x) + Math.abs(y - STOCK.y);
-      if (d < bd) { bd = d; best = { cx: x, cy: y }; }
+  function nearestFree(S, type, strict) {
+    var size = sizeOf(type || 'house'), cells = [];
+    for (var x = 0; x < S.N; x++) for (var y = 0; y < S.N; y++) cells.push({ cx: x, cy: y, d: Math.abs(x - STOCK.x) + Math.abs(y - STOCK.y) });
+    cells.sort(function (a, b) { return a.d - b.d; });
+    for (var i = 0; i < cells.length; i++) {
+      var c = cells[i];
+      if (!freeArea(S, c.cx, c.cy, size) && !wallsOff(S, type || 'house', c.cx, c.cy, strict)) return { cx: c.cx, cy: c.cy };
     }
-    return best;
+    return null;
   }
 
   // ---- jobs (the player's choice) ----
   function workable(S, kind, ref) {
     if (kind === 'tree') return ref.phase > 0 ? null : 'that tree is down';
+    if (kind === 'rock' && ref.ore) return 'that is ore: the miner works it';
     if (kind === 'rock') return ref.phase > 0 ? null : 'that rock is quarried out';
     if (kind === 'building') { var d = def(ref.type); return (d.every || d.farm) ? null : 'that does not need a worker'; }
     return 'unknown';
@@ -389,8 +538,123 @@
       free: unassignedCount(S), hungry: S.villagers.filter(function (v) { return S.t - v.lastMeal > W.hungry; }).length };
   }
 
+  // Does a task still to walk go through this square?
+  function crosses(k, cx, cy, size) {
+    for (var i = k.i || 0; i < k.legs.length; i++) {
+      var leg = k.legs[i];
+      if (leg.type !== 'walk' || !leg.pts) continue;
+      for (var j = 0; j < leg.pts.length; j++) {
+        var x = Math.floor(leg.pts[j].x), y = Math.floor(leg.pts[j].y);
+        if (x >= cx && x < cx + size && y >= cy && y < cy + size) return true;
+      }
+    }
+    return false;
+  }
   // ---- tasks: legs that walk, pick up, and drop ----
-  function walkLeg(from, to, carry) { return { type: 'walk', from: from, to: to, dur: dist(from, to) * W.walk, carry: !!carry }; }
+  // Walking goes round things. Water, a river and any building or site are closed (a bridge is open); trees are open but slow;
+  // each turn costs a little, so a straight walk is the quickest. A closed goal (a hut, a site) is reached from a cell next to it.
+  function openCell(S, x, y) {
+    if (x < 0 || y < 0 || x >= S.N || y >= S.N) return false;
+    var o = S.occ[key(x, y)];
+    if (!o) return true;
+    if (o.kind === 'water' || o.kind === 'river') return false;
+    if (o.kind === 'building' || o.kind === 'site') return !!(o.ref && o.ref.type === 'bridge');
+    return true;
+  }
+  // A* over the cells: returns the cells from the start to the goal and the cost in steps, or null when there is no way.
+  function route(S, from, to) {
+    var N = S.N, sx = Math.floor(from.x), sy = Math.floor(from.y), gx = Math.floor(to.x), gy = Math.floor(to.y);
+    var goalOpen = openCell(S, gx, gy), DX = [1, 0, -1, 0], DY = [0, 1, 0, -1], START = 4;
+    // a closed goal (a hut, a site) is reached from any open cell beside it: the goal is the whole structure
+    var goalObj = goalOpen ? null : ((S.occ[key(gx, gy)] || {}).ref || null);
+    // a person standing inside a building or site may walk out through that same structure
+    var startObj = ((S.occ[key(sx, sy)] || {}).ref) || null;
+    function h(x, y) { var d = Math.abs(x - gx) + Math.abs(y - gy); return goalOpen ? d : Math.max(0, d - 3); }
+    function isGoal(x, y) {
+      if (goalOpen) return x === gx && y === gy;
+      if (!goalObj) return Math.abs(x - gx) + Math.abs(y - gy) === 1;
+      for (var d = 0; d < 4; d++) { var o = S.occ[key(x + DX[d], y + DY[d])]; if (o && o.ref === goalObj) return true; }
+      return false;
+    }
+    if (sx < 0 || sy < 0 || sx >= N || sy >= N) return null;
+    var total = N * N * 5, g = new Array(total).fill(Infinity), prev = new Array(total).fill(-1), heap = [];
+    function push(f, s) {
+      heap.push([f, s]);
+      for (var i = heap.length - 1; i > 0;) { var p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; var t = heap[p]; heap[p] = heap[i]; heap[i] = t; i = p; }
+    }
+    function pop() {
+      var top = heap[0], last = heap.pop();
+      if (heap.length) {
+        heap[0] = last;
+        for (var i = 0;;) {
+          var l = 2 * i + 1, r = l + 1, m = i;
+          if (l < heap.length && heap[l][0] < heap[m][0]) m = l;
+          if (r < heap.length && heap[r][0] < heap[m][0]) m = r;
+          if (m === i) break;
+          var t = heap[m]; heap[m] = heap[i]; heap[i] = t; i = m;
+        }
+      }
+      return top;
+    }
+    var start = (sy * N + sx) * 5 + START, end = -1;
+    g[start] = 0; push(h(sx, sy), start);
+    while (heap.length) {
+      var cur = pop(), s = cur[1], dir = s % 5, cell = (s - dir) / 5, x = cell % N, y = Math.floor(cell / N);
+      if (cur[0] > g[s] + h(x, y) + 1e-9) continue;               // an old entry
+      if (isGoal(x, y)) { end = s; break; }
+      for (var d = 0; d < 4; d++) {
+        var nx = x + DX[d], ny = y + DY[d];
+        var o = S.occ[key(nx, ny)];
+        if (!openCell(S, nx, ny) && !(startObj && o && o.ref === startObj)) continue;
+        var step = (o && o.kind === 'tree' ? W.walkWoods : 1) + (dir !== START && dir !== d ? W.walkTurn : 0);
+        var ns = (ny * N + nx) * 5 + d, ng = g[s] + step;
+        if (ng < g[ns]) { g[ns] = ng; prev[ns] = s; push(ng + h(nx, ny), ns); }
+      }
+    }
+    if (end < 0) return null;
+    var cells = [];
+    for (var q = end; q !== -1; q = prev[q]) { var qd = q % 5, qc = (q - qd) / 5; cells.push({ x: qc % N, y: Math.floor(qc / N) }); if (q === start) break; }
+    return { cells: cells.reverse(), cost: g[end] };
+  }
+  // A walk from one point to another, by the cells. The leg's time is its cost in steps times the walk time.
+  function walkLeg(S, from, to, carry) {
+    var r = route(S, from, to), pts = [from], cost = dist(from, to);
+    if (r) {
+      r.cells.forEach(function (c) { pts.push({ x: c.x + 0.5, y: c.y + 0.5 }); });
+      var closed = !openCell(S, Math.floor(to.x), Math.floor(to.y));   // a hut or site: the walk ends at its door
+      if (!closed) pts.push(to);
+      cost = r.cost + dist(from, pts[1]) + (closed ? 0 : dist(pts[pts.length - 2], to));
+    } else {
+      pts.push(to);                                            // no way round: the straight line (the goal cannot be reached on foot)
+    }
+    return { type: 'walk', from: from, to: to, pts: pts, dur: cost * W.walk, carry: !!carry, blocked: !r };
+  }
+  // The point a fraction p (0 to 1) of the way along a walk's path.
+  function walkAt(leg, p) {
+    var pts = leg.pts, total = 0, i, seg;
+    for (i = 1; i < pts.length; i++) total += dist(pts[i - 1], pts[i]);
+    var want = clamp(p, 0, 1) * total, acc = 0;
+    for (i = 1; i < pts.length; i++) {
+      seg = dist(pts[i - 1], pts[i]);
+      if (acc + seg >= want || i === pts.length - 1) {
+        var f = seg ? clamp((want - acc) / seg, 0, 1) : 1;
+        return { x: pts[i - 1].x + (pts[i].x - pts[i - 1].x) * f, y: pts[i - 1].y + (pts[i].y - pts[i - 1].y) * f };
+      }
+      acc += seg;
+    }
+    return { x: leg.to.x, y: leg.to.y };
+  }
+  // The open cell next to a pond, nearest to a point: where a fisher stands to cast.
+  function pondEdge(S, pond, hp) {
+    var best = null, bd = 1e9;
+    for (var x = pond.cx - 1; x <= pond.cx + 2; x++) for (var y = pond.cy - 1; y <= pond.cy + 2; y++) {
+      var inX = x >= pond.cx && x < pond.cx + 2, inY = y >= pond.cy && y < pond.cy + 2;
+      if (inX === inY || !openCell(S, x, y)) continue;      // not a corner, not in the pond
+      var q = dist({ x: x + 0.5, y: y + 0.5 }, hp);
+      if (q < bd) { bd = q; best = { x: x, y: y }; }
+    }
+    return best;
+  }
   function actLeg(at, dur, fn, carry) { return { type: 'act', at: at, dur: dur, fn: fn, carry: !!carry }; }
 
   // Give back what a task holds when it stops early.
@@ -404,8 +668,8 @@
     if (!k) return;
     if (k.cart) { S.cartsOut--; k.cart = false; }
     if (cancelled && k.amt) {
-      if (k.picked) S.stock[k.item] += k.amt;                   // carried goods return to the stock
-      else if (k.reserve) S.reserved[k.item] -= k.amt;          // not yet picked up: drop the reservation
+      if (k.picked) S.stock[k.src || k.item] += k.amt;          // carried goods return to the stock
+      else if (k.reserve) S.reserved[k.src || k.item] -= k.amt; // not yet picked up: drop the reservation
       if (k.kind === 'supply' && !k.dropped) k.site.claimed[k.item] -= k.amt;
     }
     if (!cancelled && k.end) { v.x = k.end.x; v.y = k.end.y; }
@@ -417,52 +681,87 @@
   }
   function cancelTask(S, v) { closeTask(S, v, true); }
 
+  // One plank stands in for one wood when the logs are gone.
+  function supplySource(S, item) {
+    return item === 'wood' && available(S, 'wood') <= 0 && available(S, 'planks') > 0 ? 'planks' : item;
+  }
   function assignSupply(S, v, site, item) {
     var need = site.cost[item] - site.got[item] - site.claimed[item];
+    var src = supplySource(S, item);
     var cart = takeCart(S);
-    var amt = Math.min(W.carry * (cart ? 2 : 1), need, available(S, item));
+    var amt = Math.min(W.carry * (cart ? 2 : 1), need, available(S, src));
     if (amt <= 0) { if (cart) S.cartsOut--; return false; }
-    S.reserved[item] += amt; site.claimed[item] += amt;
+    S.reserved[src] += amt; site.claimed[item] += amt;
     var sp = storePt(nearestStore(S, pointOf(site))), tp = pointOf(site);
-    var k = { kind: 'supply', ref: site, site: site, item: item, amt: amt, reserve: true, picked: false, dropped: false, i: 0, t: 0, end: tp, cart: cart };
+    var k = { kind: 'supply', ref: site, site: site, item: item, src: src, amt: amt, reserve: true, picked: false, dropped: false, i: 0, t: 0, end: tp, cart: cart };
     k.legs = [
-      walkLeg(vpos(v), sp),
-      actLeg(sp, 0.5, function () { S.stock[item] -= amt; S.reserved[item] -= amt; k.picked = true; return true; }),
-      walkLeg(sp, tp, true),
+      walkLeg(S, vpos(v), sp),
+      actLeg(sp, 0.5, function () { S.stock[src] -= amt; S.reserved[src] -= amt; k.picked = true; return true; }),
+      walkLeg(S, sp, tp, true),
       actLeg(tp, 0.5, function () { site.got[item] += amt; site.claimed[item] -= amt; k.dropped = true; k.amt = 0; return true; })
     ];
     v.task = k;
     return true;
   }
+  // What a building makes: a farm its crop, a hunting lodge or fishery meat, anything else its product.
+  function outputOf(b) { var d = def(b.type); return d.farm ? b.crop : (d.hunt || d.fish) ? 'meat' : (d.makes || null); }
+  // Output moves carry 2; a specialist carrier carries 3 and an expert 4.
+  function carryOf(S, v, b) {
+    var tier = tierOf(effOf(S, v.id, b.type));
+    var c = W.carryOut + (tier === 'expert' ? 2 : tier === 'specialist' ? 1 : 0);
+    return isAdult(v) ? c : Math.max(1, Math.round(c * workRate(v)));   // a child carries at their pace, and at least one unit
+  }
+  // The nearest building that takes this item in and has room for it, or null.
+  function consumerFor(S, b, item) {
+    var best = null, bd = 1e9, bp = pointOf(b);
+    S.buildings.forEach(function (c) {
+      if (c === b || !def(c.type).uses || !def(c.type).uses[item]) return;
+      if ((c.inbox[item] || 0) >= storeOf(c)) return;
+      var d = dist(pointOf(c), bp);
+      if (d < bd) { bd = d; best = c; }
+    });
+    return best;
+  }
+  // A carrier takes a full building's output to the nearest building that uses it (if it has room), else to the nearest store.
   function assignHaul(S, v, b) {
     if (b.buffer <= 0) return false;
-    var item = def(b.type).makes, bp = pointOf(b), sp = storePt(nearestStore(S, bp));
+    var item = outputOf(b), bp = pointOf(b);
+    var c = consumerFor(S, b, item);
+    var dest = c ? pointOf(c) : storePt(nearestStore(S, bp));
     var cart = takeCart(S);
-    var k = { kind: 'haul', ref: b, item: item, amt: 0, reserve: false, picked: false, i: 0, t: 0, end: sp, cart: cart };
+    var carry = carryOf(S, v, b) * (cart ? 2 : 1);
+    var k = { kind: 'haul', ref: b, item: item, amt: 0, reserve: false, picked: false, i: 0, t: 0, end: dest, cart: cart };
     k.legs = [
-      walkLeg(vpos(v), bp),
+      walkLeg(S, vpos(v), bp),
       actLeg(bp, 0.5, function () {
         if (b.buffer < 1) return false;
-        var n = Math.min(W.carry * (cart ? 2 : 1), b.buffer); b.buffer -= n; k.amt = n; k.picked = true; return true;
+        var n = Math.min(carry, b.buffer); b.buffer -= n; k.amt = n; k.picked = true; return true;
       }),
-      walkLeg(bp, sp, true),
-      actLeg(sp, 0.5, function () { S.stock[item] += k.amt; k.amt = 0; return true; })
+      walkLeg(S, bp, dest, true),
+      actLeg(dest, 0.5, function () {
+        if (c && S.buildings.indexOf(c) >= 0) {
+          var give = Math.min(k.amt, Math.max(0, storeOf(c) - (c.inbox[item] || 0)));
+          c.inbox[item] = (c.inbox[item] || 0) + give;
+          S.stock[item] += k.amt - give;
+        } else S.stock[item] += k.amt;
+        k.amt = 0; return true;
+      })
     ];
     v.task = k;
     return true;
   }
   function assignRun(S, v, b, item) {
-    var need = def(b.type).uses[item], have = b.inbox[item] || 0;
+    var have = b.inbox[item] || 0;
     var cart = takeCart(S);
-    var amt = Math.min(W.carry * (cart ? 2 : 1), 2 * need - have, available(S, item));
+    var amt = Math.min(W.carryIn * (cart ? 2 : 1), storeOf(b) - have, available(S, item));
     if (amt <= 0) { if (cart) S.cartsOut--; return false; }
     S.reserved[item] += amt;
     var bp = pointOf(b), sp = storePt(nearestStore(S, bp));
     var k = { kind: 'run', ref: b, item: item, amt: amt, reserve: true, picked: false, i: 0, t: 0, end: bp, cart: cart };
     k.legs = [
-      walkLeg(vpos(v), sp),
+      walkLeg(S, vpos(v), sp),
       actLeg(sp, 0.5, function () { S.stock[item] -= k.amt; S.reserved[item] -= k.amt; k.picked = true; return true; }),
-      walkLeg(sp, bp, true),
+      walkLeg(S, sp, bp, true),
       actLeg(bp, 0.5, function () { b.inbox[item] = (b.inbox[item] || 0) + k.amt; k.amt = 0; return true; })
     ];
     v.task = k;
@@ -480,9 +779,9 @@
     var hp = pointOf(h), sp = storePt(nearestStore(S, hp));
     var k = { kind: 'meal', ref: h, item: item, amt: amt, reserve: true, picked: false, i: 0, t: 0, end: hp, cart: cart };
     k.legs = [
-      walkLeg(vpos(v), sp),
+      walkLeg(S, vpos(v), sp),
       actLeg(sp, 0.5, function () { S.stock[item] -= k.amt; S.reserved[item] -= k.amt; k.picked = true; return true; }),
-      walkLeg(sp, hp, true),
+      walkLeg(S, sp, hp, true),
       actLeg(hp, 2, function () {
         var list = members(S, h).filter(function (m) { return S.t - m.lastMeal > W.hungry; })
           .sort(function (a, b) { return a.lastMeal - b.lastMeal; });
@@ -498,7 +797,7 @@
     if (site.crew >= 2) return false;
     site.crew++;
     var tp = pointOf(site);
-    v.task = { kind: 'labour', ref: site, i: 0, t: 0, end: tp, legs: [walkLeg(vpos(v), tp)] };
+    v.task = { kind: 'labour', ref: site, i: 0, t: 0, end: tp, legs: [walkLeg(S, vpos(v), tp)] };
     return true;
   }
   function complete(site) {
@@ -531,11 +830,18 @@
     var leg = k.legs[k.i];
     if (!leg) return null;
     if (leg.type === 'walk') {
-      var p = leg.dur ? clamp(k.t / leg.dur, 0, 1) : 1;
-      return { x: leg.from.x + (leg.to.x - leg.from.x) * p, y: leg.from.y + (leg.to.y - leg.from.y) * p, phase: 'walk', carry: leg.carry };
+      var p = leg.dur ? clamp(k.t / leg.dur, 0, 1) : 1, at = walkAt(leg, p);
+      return { x: at.x, y: at.y, phase: 'walk', carry: leg.carry };
     }
     return { x: leg.at.x, y: leg.at.y, phase: 'act', carry: leg.carry };
   }
+
+  // Labourers: the people carrying, building or fetching (not working a trade). No more than a quarter of the adults.
+  var LABOUR = { supply: 1, labour: 1, haul: 1, run: 1, meal: 1 };
+  function laborCap(S) { return Math.max(1, Math.floor(W.laborShare * S.villagers.filter(isAdult).length)); }
+  function laborers(S) { return S.villagers.filter(function (v) { return v.task && isAdult(v) && LABOUR[v.task.kind]; }).length; }
+  // The day: the last nightLength seconds of each year are night.
+  function isNight(S) { return (S.t % W.year) >= W.year - W.nightLength; }
 
   // ---- the dispatcher: what needs doing, most urgent first ----
   function requests(S) {
@@ -548,7 +854,7 @@
       }
       var sent = 0;
       miss.forEach(function (it) {
-        if (sent < 2 && available(S, it) > 0) { R.push({ kind: 'supply', ref: site, item: it, prio: 0, urgency: 1, at: pointOf(site) }); sent++; }
+        if (sent < 2 && available(S, supplySource(S, it)) > 0) { R.push({ kind: 'supply', ref: site, item: it, prio: 0, urgency: 1, at: pointOf(site) }); sent++; }
       });
       if (!miss.length && complete(site) && site.labour < site.need && site.crew < 2)
         R.push({ kind: 'labour', ref: site, prio: 0, urgency: 1, at: pointOf(site) });
@@ -556,9 +862,12 @@
     S.buildings.forEach(function (b) {
       var d = def(b.type);
       if (d.store) return;
-      if (b.buffer > 0) R.push({ kind: 'haul', ref: b, prio: b.buffer >= b.cap ? 1 : 2, urgency: b.buffer / b.cap, at: pointOf(b) });
+      // hauled only when its own storage is full; a load that a building needs goes before a load for the store
+      if (b.buffer >= b.cap) {
+          R.push({ kind: 'haul', ref: b, prio: 1, urgency: 1, at: pointOf(b) });   // a full building stops making: its load goes first
+      }
       if ((d.uses || d.alt) && b.worker) for (var item in Object.assign({}, d.uses, d.alt)) {
-        var have = b.inbox[item] || 0, cap2 = 2 * d.uses[item];
+        var have = b.inbox[item] || 0, cap2 = storeOf(b);
         if (have < cap2 && available(S, item) > 0) R.push({ kind: 'run', ref: b, item: item, prio: 2, urgency: 1 - have / cap2, at: pointOf(b) });
       }
     });
@@ -597,7 +906,14 @@
     }
     return (r.kind === 'haul' || r.kind === 'run' || r.kind === 'meal') && !carrierOnDuty(S);
   }
+  // A task whose walk has no way round is not started.
+  function blockedTask(k) { return !!k && k.legs.some(function (l) { return l.blocked; }); }
   function assignRequest(S, v, r) {
+    var ok = assignRequestRaw(S, v, r);
+    if (ok && blockedTask(v.task)) { cancelTask(S, v); return false; }
+    return ok;
+  }
+  function assignRequestRaw(S, v, r) {
     if (r.kind === 'supply') return assignSupply(S, v, r.ref, r.item);
     if (r.kind === 'labour') return assignLabour(S, v, r.ref);
     if (r.kind === 'haul') {
@@ -618,9 +934,11 @@
   function suitability(S, v, b) {
     return (v.trades[b.type] || 0) + 0.1 * (v.trained || 0) + S.rng() * 1;
   }
+  // Every vacancy is filled at once by the idle adult best suited to it, specialised or not.
   function fillBoard(S) {
     S.jobBoard = S.jobBoard.filter(function (b) { return S.buildings.indexOf(b) >= 0 && !b.worker; });
-    S.jobBoard.forEach(function (b) {
+    S.buildings.forEach(function (b) {
+      if (b.worker) return;
       var best = null, score = -1;
       S.villagers.forEach(function (v) {
         if (v.job || v.task || !isAdult(v)) return;
@@ -633,8 +951,14 @@
   }
   function dispatch(S) {
     requests(S).forEach(function (r) {
-      var idle = S.villagers.filter(function (v) { return !v.job && !v.task && isAdult(v); });
+      if (LABOUR[r.kind] && r.kind !== 'meal' && laborers(S) >= laborCap(S)) return;   // a quarter of the adults at most on carrying and building (families carry their own meals)
+      var idle = S.villagers.filter(function (v) { return !v.job && !v.task && (isAdult(v) || (LABOUR[r.kind] && v.age >= W.childWork)); });
       var v = nearestTo(idle, r.at), pulledNow = false;
+      // a building that fetches its own inputs (the bakery): its worker goes, if free
+      if (r.kind === 'run' && def(r.ref.type).ownInputs && r.ref.worker) {
+        var mine = villagerOf(S, r.ref.worker);
+        if (mine && !mine.task) v = mine;
+      }
       // the worker of a building fetches its own inputs or takes away its own output when nobody else does
       if (!v && r.ref && r.ref.worker && ((r.kind === 'run' && !r.ref.runners) || (r.kind === 'haul' && !r.ref.haulers))) {
         var own = villagerOf(S, r.ref.worker);
@@ -653,6 +977,7 @@
     S.villagers.forEach(function (v) { if (v.task && v.task.ref === s) cancelTask(S, v); });
     if (s.upgrade) {                     // the new stage is built
       s.upgrade.stage = (s.upgrade.stage || 1) + 1;
+      s.upgrade.cap = storeOf(s.upgrade);
       s.upgrade.upgrading = null;
       S.log.push({ t: S.t, text: def(s.type).name + ' reached stage ' + s.upgrade.stage });
       return;
@@ -744,7 +1069,10 @@
   }
   function produce(S, b, dt) {
     var d = def(b.type);
-    if (d.hunt || d.fish) return harvest(S, b, dt, d);
+    if (b.worker) { var pv = villagerOf(S, b.worker); if (pv && pv.task) return; }   // the output is made in the shop: on a trip, none
+    if (d.fish) return fishStep(S, b, dt, d);
+    if (d.hunt) return harvest(S, b, dt, d);
+    if (d.miner || d.mason) return digStep(S, b, dt, d);
     if (d.farm) return farmStep(S, b, dt, (b.worker ? speedOfId(S, b.worker) : 1) * stageSpeed(b), b.worker ? effOf(S, b.worker, b.type) : 1);
     if (!d.every || !b.worker) return;
     var src = inputSource(b, d);
@@ -758,11 +1086,134 @@
     yieldOut(S, b, d.makes, effOf(S, b.worker, b.type) * (d.multiplier || 1));   // a barn's multiplier: more feed from the same grain
   }
 
+  // A fisher walks to the nearest pond with fish in it, fishes, and walks the catch back to the fishery.
+  function fishStep(S, b, dt, d) {
+    if (!b.worker) return;
+    var v = villagerOf(S, b.worker);
+    if (!v) return;
+    b.t += dt * speedOfId(S, b.worker) * stageSpeed(b);
+    if (b.t < d.every || v.task || b.buffer >= b.cap) return;
+    var hp = pointOf(b), pond = null, pd = 1e9;
+    S.ponds.forEach(function (p) { if (p.fish > 0) { var q = dist({ x: p.cx + 1, y: p.cy + 1 }, hp); if (q < pd) { pd = q; pond = p; } } });
+    if (!pond) return;
+    var edge = pondEdge(S, pond, hp);
+    if (!edge) return;                                       // no open ground by this pond
+    b.t = 0;
+    var wp = { x: edge.x + 0.5, y: edge.y + 0.5 }, k = { kind: 'fish', ref: b, i: 0, t: 0, end: hp, catch: 0 };
+    k.legs = [
+      walkLeg(S, hp, wp),
+      actLeg(wp, 1, function () { if (pond.fish <= 0) return false; pond.fish -= 1; k.catch = D.WILD.fishMeat; return true; }),
+      walkLeg(S, wp, hp, true),
+      actLeg(hp, 0.5, function () { b.buffer = Math.min(b.cap, b.buffer + k.catch); S.made.meat += k.catch; k.catch = 0; return true; })
+    ];
+    if (blockedTask(k)) return;
+    v.task = k;
+  }
+  // The outcrops within reach of a miner (ore) or a stone mason (stone) that still have something in them.
+  function outcropNear(S, b, ore) {
+    var hp = pointOf(b);
+    return S.rocks.filter(function (r) { return !!r.ore === ore && r.phase > 0 && dist({ x: r.cx, y: r.cy }, hp) <= W.minorRadius; });
+  }
+  // The miner or the stone mason digs one unit at a time from the nearest outcrop of its kind; the output is hauled like anything else.
+  // The miner or the stone mason walks out to the nearest outcrop of its kind, digs one unit, and walks it back to the hut.
+  function digStep(S, b, dt, d) {
+    var ore = !!d.miner;
+    if (!b.worker) return;
+    b.t += dt * speedOfId(S, b.worker) * stageSpeed(b);
+    if (b.t < d.every) return;
+    var v = villagerOf(S, b.worker);
+    if (!v || v.task) return;
+    var ores = outcropNear(S, b, ore);
+    if (!ores.length || b.buffer >= b.cap) { b.t = d.every; return; }
+    var hp = pointOf(b), best = ores[0];
+    ores.forEach(function (r) { if (dist({ x: r.cx, y: r.cy }, hp) < dist({ x: best.cx, y: best.cy }, hp)) best = r; });
+    b.t = 0;
+    var cp = { x: best.cx + 0.5, y: best.cy + 0.5 }, k = { kind: 'dig', ref: b, i: 0, t: 0, end: hp, dug: false };
+    k.legs = [
+      walkLeg(S, hp, cp),
+      actLeg(cp, 1, function () { if (best.phase <= 0) return false; best.phase -= 1; k.dug = true; return true; }),
+      walkLeg(S, cp, hp, true),
+      actLeg(hp, 0.5, function () { if (k.dug) yieldOut(S, b, ore ? 'ore' : 'stone', effOf(S, b.worker, b.type)); return true; })
+    ];
+    if (blockedTask(k)) return;
+    v.task = k;
+  }
+  // The minor walks out to a cell near the hut and finds a new outcrop there (mostly ore, sometimes stone).
+  function prospect(S, v, b, wantOre) {
+    var hp = pointOf(b), cell = null;
+    for (var tries = 0; tries < 30 && !cell; tries++) {
+      var x = Math.floor(hp.x + (S.rng() * 2 - 1) * W.minorRadius), y = Math.floor(hp.y + (S.rng() * 2 - 1) * W.minorRadius);
+      if (x < 0 || y < 0 || x >= S.N || y >= S.N || S.occ[key(x, y)] || dist({ x: x, y: y }, STOCK) <= 2 || dist({ x: x, y: y }, hp) < 2 || dist({ x: x, y: y }, hp) > W.minorRadius) continue;
+      cell = { x: x, y: y };
+    }
+    if (!cell) return false;
+    var ore = wantOre === undefined ? S.rng() < 0.85 : wantOre, cp = { x: cell.x + 0.5, y: cell.y + 0.5 };
+    var k = { kind: 'prospect', ref: b, i: 0, t: 0, end: hp };
+    k.legs = [
+      walkLeg(S, hp, cp),
+      actLeg(cp, 2, function () {
+        if (S.occ[key(cell.x, cell.y)]) return true;
+        var rk = { kind: 'rock', cx: cell.x, cy: cell.y, phase: ore ? W.orePhases : W.rockPhases, worker: null, t: 0, ore: ore };
+        S.rocks.push(rk); S.occ[key(cell.x, cell.y)] = { kind: 'rock', ref: rk };
+        S.log.push({ t: S.t, text: 'a new ' + (ore ? 'ore' : 'stone') + ' outcrop was found' });
+        return true;
+      }),
+      walkLeg(S, cp, hp, true)
+    ];
+    if (blockedTask(k)) return false;
+    v.task = k;
+    return true;
+  }
+  // A forester walks out from the hut: plants a seedling in a stump, or fells a mature tree (one that has grown all its phases).
+  function forestTrip(S, v, b) {
+    var hp = pointOf(b), stump = null, sd = 1e9, mature = null, md = 1e9;
+    S.trees.forEach(function (tr) {
+      var q = dist({ x: tr.cx, y: tr.cy }, hp);
+      if (tr.phase <= 0 && q < sd) { sd = q; stump = tr; }
+      if (tr.phase >= W.treePhases && !tr.worker && q < md) { md = q; mature = tr; }
+    });
+    var target = stump || mature;
+    if (!target) return false;
+    var tp = { x: target.cx + 0.5, y: target.cy + 0.5 }, planting = !!stump;
+    var k = { kind: 'forest', ref: b, i: 0, t: 0, end: hp };
+    k.legs = [
+      walkLeg(S, hp, tp),
+      actLeg(tp, 1, function () {
+        if (planting) { if (target.phase <= 0) { target.phase = W.treePhases; target.t = 0; S.log.push({ t: S.t, text: 'a seedling was planted' }); } }
+        else if (target.phase >= W.treePhases && !target.worker) { target.phase -= 1; S.stock.wood += W.treeWood; S.made.wood += W.treeWood; }
+        return true;
+      }),
+      walkLeg(S, tp, hp, true)
+    ];
+    if (blockedTask(k)) return false;
+    v.task = k;
+    return true;
+  }
+  // Pull a building down. Refused for the Town hall, a building being upgraded, and a home with people in it.
+  // What it held goes back to the stock; its cells are cleared; its workers are free for other work.
+  function demolish(S, b) {
+    if (S.buildings.indexOf(b) < 0) return 'no such building';
+    var d = def(b.type);
+    if (b.type === 'townhall') return 'the Town hall stays';
+    if (b.upgrading) return 'it is being upgraded';
+    if (d.home && members(S, b).length) return 'people live here: move them out first';
+    S.villagers.forEach(function (v) { if (v.task && v.task.ref === b) cancelTask(S, v); });
+    S.villagers.forEach(function (v) { if (v.job && v.job.ref === b) v.job = null; });
+    var out = outputOf(b);
+    if (out && b.buffer) S.stock[out] += b.buffer;
+    for (var it in b.inbox) S.stock[it] += b.inbox[it];
+    S.buildings.splice(S.buildings.indexOf(b), 1);
+    S.stores = S.stores.filter(function (s) { return s.ref !== b; });
+    for (var x = b.cx; x < b.cx + b.size; x++) for (var y = b.cy; y < b.cy + b.size; y++) delete S.occ[key(x, y)];
+    S.log.push({ t: S.t, text: 'pulled down the ' + d.name.toLowerCase() });
+    return 'ok';
+  }
+
   // ---- trees and rocks (a worker on a job cuts or quarries them) ----
   function nextNear(S, v, kind, from) {
     var list = kind === 'tree' ? S.trees : S.rocks, best = null, bd = 5;
     list.forEach(function (r) {
-      if (r.phase <= 0 || r.worker) return;
+      if (r.phase <= 0 || r.worker || r.ore) return;
       var d = Math.max(Math.abs(r.cx - from.cx), Math.abs(r.cy - from.cy));
       if (d < bd) { bd = d; best = r; }
     });
@@ -923,13 +1374,14 @@
       trees: S.trees.map(function (t) { return Object.assign({}, t); }),
       rocks: S.rocks.map(function (r) { return Object.assign({}, r); }),
       woods: S.woods.map(function (w) { return { cx: w.cx, cy: w.cy, game: w.game, trees: w.trees.map(function (t) { return tIdx.get(t); }) }; }),
-      ponds: S.ponds.map(function (p) { return Object.assign({}, p); }),
+      ponds: S.ponds.map(function (p) { return Object.assign({}, p); }), N: S.N, rivers: S.rivers, stockAt: [STOCK.x, STOCK.y],
       stores: S.stores.map(function (st) { return { x: st.x, y: st.y, start: !!st.start, ref: st.ref ? bIdx.get(st.ref) : null }; })
     };
   }
   function deserialize(d) {
     var lv = D.levelById(d.level);
     if (!lv || d.v !== 1) throw new Error('not a valley save');
+    if (d.stockAt) { STOCK.x = d.stockAt[0]; STOCK.y = d.stockAt[1]; }
     var S = {
       level: lv, t: d.t, rng: rng(hashId(d.level) + Math.floor(d.t)), stock: d.stock, reserved: zero(), made: d.made,
       sites: [], buildings: [], stores: [], trees: [], rocks: [], woods: [], ponds: [], occ: {}, villagers: [], builders: [],
@@ -943,6 +1395,7 @@
     S.rocks = d.rocks.map(function (r) { return Object.assign({}, r); });
     S.buildings = d.buildings.map(function (b) { return Object.assign({}, b, { haulers: 0, runners: 0, meals: 0 }); });
     S.ponds = d.ponds.map(function (p) { return Object.assign({}, p); });
+    S.N = d.N || N; S.rivers = d.rivers || [];
     S.woods = d.woods.map(function (w) { return { cx: w.cx, cy: w.cy, game: w.game, trees: w.trees.map(function (i) { return S.trees[i]; }) }; });
     S.stores = d.stores.map(function (st) { return { x: st.x, y: st.y, start: st.start, ref: st.ref != null ? S.buildings[st.ref] : undefined }; });
     S.sites = d.sites.map(function (s) { return Object.assign({}, s, { upgrade: s.upgrade != null ? S.buildings[s.upgrade] : undefined }); });
@@ -958,6 +1411,7 @@
       S.villagers[i].job = { kind: v.job.kind, ref: ref };
     });
     // the map: every cell that is taken, as it was
+    S.rivers.forEach(function (r) { S.occ[key(r.x, r.y)] = { kind: 'river' }; });
     S.occ[key(STOCK.x, STOCK.y)] = { kind: 'stock' };
     S.buildings.forEach(function (b) { for (var x = b.cx; x < b.cx + b.size; x++) for (var y = b.cy; y < b.cy + b.size; y++) S.occ[key(x, y)] = { kind: 'building', ref: b }; });
     S.sites.forEach(function (s) { if (s.upgrade) return; for (var x = s.cx; x < s.cx + s.size; x++) for (var y = s.cy; y < s.cy + s.size; y++) S.occ[key(x, y)] = { kind: 'site', ref: s }; });
@@ -975,6 +1429,8 @@
     var lv = D.levelById(id);
     if (!lv) return 'no such level';
     S.level = lv;
+    var oldN = gridN(S), newN = sizeFor(levelIndex(id));
+    if (newN > oldN) { var w = (newN - oldN) / 2; shiftWorld(S, w); S.N = newN; growRing(S, oldN, w); S.log.push({ t: S.t, text: 'the valley grew by a ring' }); }
     S.levelStart = S.t;
     S.done = false;
     S.stars = 0;
@@ -1001,19 +1457,28 @@
 
   function step(S, dt) {
     if (S.done) return;
+    var night = isNight(S);
+    if (night) dt = dt * W.nightSpeed;     // night: people sleep at home and the world runs fast
+    if (night) S.villagers.forEach(function (v) { v.lastMeal += dt; });   // asleep, nobody gets hungry
     S.t += dt;
-    growPeople(S, dt);
-    gather(S, dt);
-    S.buildings.forEach(function (b) {
-      if (!def(b.type).forester || !b.worker) return;
-      b.t += dt * speedOfId(S, b.worker);
-      if (b.t < def(b.type).every) return;
-      b.t = 0;
-      var stump = null, sd = 1e9;
-      S.trees.forEach(function (tr) { if (tr.phase <= 0) { var d = dist({ x: tr.cx, y: tr.cy }, pointOf(b)); if (d < sd) { sd = d; stump = tr; } } });
-      if (stump) { stump.phase = W.treePhases; stump.t = 0; S.log.push({ t: S.t, text: 'a seedling was planted' }); }
+    if (!night) growPeople(S, dt);
+    if (!night) gather(S, dt);
+    if (!night) S.buildings.forEach(function (b) {
+      var bd = def(b.type);
+      if (!b.worker || !(bd.forester || bd.miner || bd.mason)) return;
+      var v = villagerOf(S, b.worker);
+      if (!v || v.task) return;
+      if (bd.forester) {
+        b.t += dt * speedOfId(S, b.worker);
+        if (b.t >= bd.every && forestTrip(S, v, b)) b.t = 0;
+        return;
+      }
+      // the miner keeps three ore outcrops (the mason three stone ones) near the hut: when there are fewer, it goes out to prospect
+      var ore = !!bd.miner;
+      b.prospectT = (b.prospectT || 0) + dt;
+      if (b.prospectT >= W.prospectEvery && outcropNear(S, b, ore).length < W.minorKeep) { if (prospect(S, v, b, ore)) b.prospectT = 0; }
     });
-    S.buildings.forEach(function (b) { produce(S, b, dt); });
+    if (!night) S.buildings.forEach(function (b) { produce(S, b, dt); });
     // catches arrive at the lodge after the walk
     S.buildings.forEach(function (b) {
       if (!b.pending) return;
@@ -1045,12 +1510,13 @@
         });
       }
     }
-    if (S.buildings.some(function (b) { return b.type === 'trading'; })) {
-      S.tradeT = (S.tradeT || 0) + dt;
-      if (S.tradeT >= 20) { S.tradeT = 0; trade(S); }
-    }
+    S.buildings.forEach(function (b) {
+      if (!def(b.type).bank) return;
+      b.caravanT = (b.caravanT || 0) + dt * stageSpeed(b);   // an upgraded market's caravans come sooner and carry more
+      if (b.caravanT >= W.caravanEvery) { b.caravanT = 0; caravan(S, b); }
+    });
     var school = S.buildings.some(function (b) { return b.type === 'school'; });
-    S.villagers.forEach(function (v) {
+    if (!night) S.villagers.forEach(function (v) {
       if (!v.job) return;
       v.trained += dt * (school ? W.schoolBonus : 1);   // time on a job makes an expert; a school speeds it
       var bt = v.job.kind === 'building' ? v.job.ref.type : v.job.kind;
@@ -1063,17 +1529,17 @@
       if (b.vacantSince == null) b.vacantSince = S.t;
       if (S.t - b.vacantSince >= W.postAfter && S.jobBoard.indexOf(b) < 0) S.jobBoard.push(b);
     });
-    if (S.dispatchT >= 0.5) { S.dispatchT = 0; dispatch(S); fillBoard(S); }
-    S.villagers.forEach(function (v) { if (v.task) stepTask(S, v, dt); });
-    if (S.t >= S.nextBirth) { S.nextBirth += W.birthEvery; births(S); }
-    if (S.t >= S.nextImmigrant) { S.nextImmigrant += W.immigrantEvery; immigrate(S); }
+    if (S.dispatchT >= 0.5 && !night) { S.dispatchT = 0; dispatch(S); fillBoard(S); }
+    if (!night) S.villagers.forEach(function (v) { if (v.task) stepTask(S, v, dt); });
+    if (!night && S.t >= S.nextBirth) { S.nextBirth += W.birthEvery; births(S); }
+    if (!night && S.t >= S.nextImmigrant) { S.nextImmigrant += W.immigrantEvery; immigrate(S); }
     S.fedRun += dt;
     if (S.villagers.some(function (v) { return S.t - v.lastMeal > W.hungry; })) S.fedRun = 0;
     check(S);
     checkGoals(S);
   }
 
-  var api = { N: N, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
+  var api = { N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
     goalProgress: goalProgress, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
     freeArea: freeArea, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,

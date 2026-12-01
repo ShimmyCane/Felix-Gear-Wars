@@ -27,6 +27,10 @@
   .playPanel { display: inline-block; max-width: min(360px, 92vw); background: var(--panel, #fff8e8); border: 2px solid var(--ink, #3a2a1a); border-radius: 12px; padding: 6px 10px; font-size: 14px; }
   .playBottom { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 8px 80px calc(10px + env(safe-area-inset-bottom)); background: var(--panel, #fff8e8); border-top: 2px solid var(--ink, #3a2a1a);
 
+  .ico { font-size: 26px; line-height: 1; display: block; }
+  .infoPanel { position: fixed; right: 8px; top: 8px; z-index: 5; max-width: 240px; background: var(--card, #fffaf0); border: 2px solid var(--ink, #3a2a1a); border-radius: 12px; padding: 8px 10px; font-size: 14px; pointer-events: auto; }
+  .infoPanel .infoHead { font-size: 16px; margin-bottom: 4px; }
+  .infoPanel .infoChains { margin-top: 6px; border-top: 1px solid #b8a88e; padding-top: 4px; line-height: 1.6; }
   .tray { display: flex; gap: 8px; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding: 2px 2px 6px; }
   .trayBtn { flex: 0 0 auto; min-width: 104px; min-height: 52px; border: 2px solid var(--ink, #3a2a1a); border-radius: 12px; background: var(--btn, #fffaf0); font: inherit; padding: 6px 10px; }
   .trayBtn[aria-pressed="true"] { background: #f3d98a; }
@@ -69,8 +73,9 @@
 <!-- play: the valley and its goals -->
 <section id="screenPlay" class="screen" hidden>
   <canvas id="cv"></canvas>
+  <div id="infoPanel" class="infoPanel" hidden></div>
   <div class="playHud">
-    <div class="playPanel"><strong id="playTitle"></strong><br><span id="timeText"></span><ul id="goalsList" class="goalsList"></ul><div id="stockText"></div><div id="villagerText"></div><button id="stopBtn" type="button" hidden>Put down the work</button><button id="cropBtn" type="button" hidden>Grows: Wheat</button><button id="expediteBtn" type="button" hidden>Expedite</button><button id="deselectBtn" type="button" hidden>Deselect</button></div>
+    <div class="playPanel"><strong id="playTitle"></strong><br><span id="timeText"></span><ul id="goalsList" class="goalsList"></ul><div id="stockText"></div><div id="villagerText"></div><button id="stopBtn" type="button" hidden>Put down the work</button><button id="cropBtn" type="button" hidden>Grows: Wheat</button><button id="demolishBtn" type="button" hidden>Pull down</button><button id="expediteBtn" type="button" hidden>Expedite</button><button id="deselectBtn" type="button" hidden>Deselect</button></div>
   </div>
   <div class="playBottom">
     <div id="tray" class="tray"></div>
@@ -112,6 +117,9 @@
     <div class="pBody">
       <p class="wideBtn" style="cursor:default">Three save slots. A save keeps the whole valley: the map, the buildings, the people and the stock.</p>
       <div id="saveSlots"></div>
+      <button id="autoLoad" type="button" class="wideBtn">Restore the last completed level <small>reopens that level from its save, if the game crashed or went wrong</small></button>
+      <button id="autoBtn" type="button" class="wideBtn">Last completed level <span id="autoText">none yet</span> <small>tap to show the save as text, to copy and send</small></button>
+      <textarea id="autoOut" hidden style="width:100%;min-height:120px;font:12px monospace"></textarea>
     </div>
   </section>
   <section class="panel" data-collapsed="false">
@@ -119,6 +127,7 @@
     <div class="pBody">
       <a class="wideBtn" href="assets/viewer/index.html">Asset viewer <small>every asset, by level</small></a>
       <a class="wideBtn" href="settled-valley.html">Town prototype <small>the first sandbox</small></a>
+      <a class="wideBtn" href="tools/snapshot.html">Snapshot <small>every saved valley, with its map and stock</small></a>
       <a class="wideBtn" href="tools/edit-asset.html">Edit asset <small>paste an item, check it, preview its animations</small></a>
     </div>
   </section>

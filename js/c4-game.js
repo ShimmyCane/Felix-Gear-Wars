@@ -65,11 +65,29 @@
   }
 
   // ---- play state ----
-  var S = null, paused = false, speed = 1, last = 0, endT = 0, raf = 0, selType = null, msgT = 0, selVillager = null, selFarm = null, selSite = null;
+  var S = null, paused = false, speed = 1, last = 0, endT = 0, raf = 0, selType = null, msgT = 0, selVillager = null, selFarm = null, selSite = null, selBuilding = null;
   var cv = $('cv'), ctx = cv.getContext('2d'), DPR = 1;
+  // Icons, not words: every building, resource and person has one (a glyph, not an image file).
+  var ICON = {
+    house: '🏠', shack: '🛖', cottage: '🏡', manor: '🏰', townhall: '🏛️', farm: '🌾', pasture: '🐑', cheesemaker: '🧀',
+    hunting: '🏹', store: '📦', barn: '🌽', mill: '⚙️', bakery: '🥖', brewery: '🍺', sawmill: '🪵', smithy: '🔨',
+    fishery: '🎣', tailor: '🧵', apothecary: '🧪', forester: '🌲', charcoal: '🪨', mine: '⛏️', forge: '🔥', sty: '🐖',
+    coop: '🐔', herbs: '🌿', apiary: '🐝', school: '🎓', cart: '🛒', market: '🏪', hospital: '🏥', keep: '🏯',
+    oilpress: '🫒', brassworks: '🥁', runetower: '🗼', trading: '💱', counting: '🧮', mason: '🧱', bridge: '🌉',
+    wood: '🪵', stone: '🪨', grain: '🌾', flour: '⚪', bread: '🍞', planks: '🪚', meat: '🥩', milk: '🥛', cheese: '🧀',
+    beer: '🍺', tools: '🔧', cloth: '🧶', remedy: '💊', eggs: '🥚', ore: '⛏️', iron: '🔩', honey: '🍯',
+    coins: '🪙', feed: '🥣', carts: '🛒', care: '💗', oil: '🫒', brass: '🎺', runes: '᛭', corn: '🌽', look: '👁️',
+    caravan: '🐪', villager: '🙂', child: '🧒', adult: '🧑'
+  };
+  function icon(k) { return ICON[k] || '▫️'; }
+  // A fixed colour for each building type, for the simple drawing used when zoomed far out.
+  function typeColour(t) { var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 360; return 'hsl(' + h + ',45%,55%)'; }
+
   // The camera: a base fit (Z0, centre TX0/TY0) and the player's zoom and pan on top of it.
   var Z0 = 1, TX0 = 0, TY0 = 0, zoom = 1, panX = 0, panY = 0, Z = 1, TX = 0, TY = 0;
-  var MIN_ZOOM = 0.6, MAX_ZOOM = 3.5;
+  var SPEEDS = [1, 2, 3, 4, 8];
+  var MIN_ZOOM = 0.02, MAX_ZOOM = 6;          // zoom out as far as you like; zoom in close to see the people
+  var LOD_ZOOM = 0.6;                         // zoomed out below this (the player's zoom, not the screen fit): houses as hatched blocks, people as dots
 
   function applyCamera() { Z = Z0 * zoom; TX = TX0 + panX; TY = TY0 + panY; }
   function layout() {
@@ -77,7 +95,7 @@
     DPR = window.devicePixelRatio || 1;
     cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR);
     cv.style.width = w + 'px'; cv.style.height = h + 'px';
-    var N = ART.N, gridW = N * ART.TW, gridH = N * ART.TH + 90;
+    var N = S ? SIM.gridN(S) : ART.N, gridW = N * ART.TW, gridH = N * ART.TH + 90;
     // the valley fits between the top panel and the bottom panel (measured, so a tall tray is allowed for)
     var hud = document.querySelector('.playHud'), bot = document.querySelector('.playBottom');
     var top = (hud ? hud.offsetTop + hud.offsetHeight : 0) + 10;
@@ -148,13 +166,13 @@
     if (loaded) S = loaded;
     else if (carry) SIM.nextLevel(S, id);
     else S = SIM.create(id);
-    selType = current.allow[0]; selVillager = null; selFarm = null; selSite = null;
+    selType = null; selVillager = null; selFarm = null; selSite = null; selBuilding = null;   // starts in look mode: nothing is placed by accident
     paused = false; speed = 1; endT = 0; zoom = 1; panX = 0; panY = 0;
     $('playTitle').textContent = current.ch + '-' + current.lv + ' · ' + current.title;
     buildTray();
     show('screenPlay');
     layout();
-    say('Tap a green square to build ' + D.BUILD[selType].name.toLowerCase() + '. Tap a villager, then a tree, rock or workplace, to put them to work.');
+    say('Look mode: drag to pan. Pick a building in the tray to build it. Tap a building to see inside.');
     updateHud();
     cancelAnimationFrame(raf);
     last = performance.now();
@@ -162,15 +180,22 @@
   }
   function buildTray() {
     var tray = $('tray'); tray.innerHTML = '';
+    var look = document.createElement('button');
+    look.type = 'button'; look.className = 'trayBtn'; look.title = 'Look: pan and inspect, place nothing';
+    look.setAttribute('aria-pressed', selType ? 'false' : 'true');
+    look.innerHTML = '<span class="ico">' + icon('look') + '</span><small>look</small>';
+    look.addEventListener('click', function () { selType = null; Array.prototype.forEach.call(tray.children, function (c) { c.setAttribute('aria-pressed', c === look ? 'true' : 'false'); }); say('Look: drag to pan, tap a building to see inside it.'); });
+    tray.appendChild(look);
     current.allow.forEach(function (t) {
       var def = D.BUILD[t], b = document.createElement('button');
-      b.type = 'button'; b.className = 'trayBtn'; b.setAttribute('aria-pressed', t === selType ? 'true' : 'false');
-      var cost = Object.keys(def.cost).map(function (k) { return def.cost[k] + ' ' + k; }).join(', ');
-      b.innerHTML = '<strong>' + def.name + '</strong><small>' + cost + '</small>';
+      b.type = 'button'; b.className = 'trayBtn'; b.title = def.name; b.setAttribute('aria-label', def.name);
+      b.setAttribute('aria-pressed', t === selType ? 'true' : 'false');
+      var cost = Object.keys(def.cost).map(function (k) { return def.cost[k] + icon(k); }).join(' ');
+      b.innerHTML = '<span class="ico">' + icon(t) + '</span><small>' + cost + '</small>';
       b.addEventListener('click', function () {
-        selType = t;
-        Array.prototype.forEach.call(tray.children, function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
-        say('Tap a green square to build the ' + def.name.toLowerCase() + '. ' + def.note);
+        selType = (selType === t) ? null : t;                  // tapping the chosen building again puts the tool away
+        Array.prototype.forEach.call(tray.children, function (c) { c.setAttribute('aria-pressed', c === b && selType ? 'true' : (c === look && !selType ? 'true' : 'false')); });
+        say(selType ? 'Tap a green square to build the ' + def.name.toLowerCase() + '. ' + def.note : 'Look: drag to pan, tap a building to see inside it.');
       });
       tray.appendChild(b);
     });
@@ -222,6 +247,13 @@
       updateHud(); return;
     }
     selFarm = null;
+    if (occAt && occAt.kind === 'building') {                  // a building is chosen: it can be pulled down (with a confirmation)
+      selBuilding = occAt.ref;
+      say(D.BUILD[occAt.ref.type].name + ' chosen. Pull it down to clear the ground: you will be asked first.');
+      updateHud(); return;
+    }
+    selBuilding = null;
+    if (!selType) { selBuilding = null; say('Looking: tap a building to see what it makes, or pick a building in the tray to build.'); updateHud(); return; }
     var res = SIM.place(S, selType, c.cx, c.cy);
     if (res === 'ok') say(D.BUILD[selType].name + ' started. The builders will bring the materials.');
     else if (res === 'taken') {
@@ -289,6 +321,7 @@
     }
     if (S) draw();
     if (msgT > 0) { msgT -= dt; if (msgT <= 0) $('playMsg').textContent = ''; }
+    if (S) drawCaravans();
     if (S && !S.done) updateHud();
     raf = requestAnimationFrame(frame);
   }
@@ -300,6 +333,7 @@
     var o = { leg: 's', carry: false, tool: 'none', arm: 0, role: 'none', star: false, sex: v.sex, kid: v.age < 16,
       hair: v.genes ? SIM.hairOf(v.genes) : '', cloth: v.genes ? SIM.clothOf(v.genes) : '' };
     if (mv) { o.leg = Math.floor(t * 5) % 2 ? '1' : '0'; o.carry = !!mv.carry; }
+    if (o.kid && !v.task && !v.job) { o.leg = Math.floor(t * 6) % 2 ? '1' : '0'; o.arm = Math.floor(t * 4) % 2; }   // a child at play swings their arms
     if (v.task) {
       o.role = v.task.kind === 'labour' ? 'mason' : 'courier';          // masons build; couriers carry
       o.tool = v.task.kind === 'labour' ? 'hammer' : 'none';
@@ -344,10 +378,11 @@
     ctx.fillStyle = getComputedStyle(document.body).backgroundColor || '#f4ead6';
     ctx.fillRect(0, 0, cv.width, cv.height);
     ctx.setTransform(DPR * Z, 0, 0, DPR * Z, DPR * TX, DPR * TY);
-    for (var j = 0; j < SIM.N; j++) for (var i = 0; i < SIM.N; i++) {
+    var GN = SIM.gridN(S);
+    for (var j = 0; j < GN; j++) for (var i = 0; i < GN; i++) {
       var pts = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(function (p) { return toScreen(p[0], p[1]); });
       ctx.beginPath(); pts.forEach(function (p, n) { if (n) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath();
-      var base = (i <= 2 && j <= 2) ? 0xd7b98a : (((i + j) & 1) ? 0xa8d683 : 0x9ccb76);
+      var base = (Math.abs(i - SIM.STOCK.x) <= 2 && Math.abs(j - SIM.STOCK.y) <= 2) ? 0xd7b98a : (((i + j) & 1) ? 0xa8d683 : 0x9ccb76);
       ctx.fillStyle = ART.shade(base, 1); ctx.fill();
       ctx.strokeStyle = ART.shade(base, 0.97); ctx.lineWidth = 0.6; ctx.stroke();
     }
@@ -379,6 +414,12 @@
       var wq = [[pd.cx, pd.cy], [pd.cx + 2, pd.cy], [pd.cx + 2, pd.cy + 2], [pd.cx, pd.cy + 2]].map(function (c) { return toScreen(c[0], c[1]); });
       ctx.beginPath(); wq.forEach(function (c, n) { if (n) ctx.lineTo(c[0], c[1]); else ctx.moveTo(c[0], c[1]); }); ctx.closePath();
       ctx.fillStyle = pd.fish > 0 ? '#4f8fb8' : '#8fb0c0'; ctx.fill();
+    });
+    // rivers: blue water along the ring's edge (a bridge over one makes its cells buildable)
+    (S.rivers || []).forEach(function (rv) {
+      var rq = [[rv.x, rv.y], [rv.x + 1, rv.y], [rv.x + 1, rv.y + 1], [rv.x, rv.y + 1]].map(function (c) { return toScreen(c[0], c[1]); });
+      ctx.beginPath(); rq.forEach(function (c, n) { if (n) ctx.lineTo(c[0], c[1]); else ctx.moveTo(c[0], c[1]); }); ctx.closePath();
+      ctx.fillStyle = '#4f8fb8'; ctx.fill();
     });
     items.push({ d: depth(SIM.STOCK.x, SIM.STOCK.y), draw: function () { var p = toScreen(SIM.STOCK.x + 0.5, SIM.STOCK.y + 0.5); drawAnch(ART.sprite('crate', 0, ART.model('crate').top), p[0], p[1]); } });
     S.buildings.forEach(function (b) {
@@ -418,17 +459,87 @@
     // villagers: at their workplace, or idle at home (or the stockpile)
     S.villagers.forEach(function (v, idx) {
       var spot = villagerSpot(v, idx), mv = S && SIM.taskPosition(S, v);
+      var playing = v.age < 16 && !v.task && !v.job;
+      if (playing) {                                   // a child plays round their home, with a ball
+        var pt = performance.now() / 1000 + idx;
+        spot = { cx: spot.cx + Math.sin(pt * 1.7) * 0.35, cy: spot.cy + Math.cos(pt * 2.3) * 0.25 };
+      }
       var p = toScreen(spot.cx, spot.cy), key = ART.personKey(lookOf(v, mv, t));
       items.push({ d: depth(spot.cx, spot.cy) + 0.01, draw: function () {
         drawAnch(ART.sprite(key, 0, ART.model(key).top), p[0], p[1]);
+        if (playing) {
+          var bounce = Math.abs(Math.sin((performance.now() / 1000 + idx) * 4));
+          ctx.beginPath(); ctx.arc(p[0] + 9 / Z, p[1] - (2 + bounce * 12) / Z, 2.6 / Z, 0, Math.PI * 2);
+          ctx.fillStyle = '#e8483a'; ctx.fill();
+        }
         if (v.id === selVillager) {
           ctx.beginPath(); ctx.arc(p[0], p[1] - 14, 16, 0, Math.PI * 2); ctx.strokeStyle = '#e0a020'; ctx.lineWidth = 2.5; ctx.stroke();
         }
       } });
     });
+    // workplaces: a dot per worker place on the front tile (blue empty, green worked), orange when materials are missing
+    S.buildings.forEach(function (b) {
+      var bd = D.BUILD[b.type];
+      if (!(bd.every || bd.farm)) return;
+      items.push({ d: depth(b.cx + b.size, b.cy + b.size) + 0.5, draw: function () {
+        var q = toScreen(b.cx + b.size - 0.5, b.cy + b.size - 0.5), slots = (b.stage || 1) >= 3 ? 2 : 1;
+        var short = !!bd.uses && !Object.keys(bd.uses).every(function (i) { return (b.inbox[i] || 0) >= bd.uses[i]; });
+        var colours = [];
+        for (var s = 0; s < slots; s++) colours.push((s === 0 ? b.worker : b.worker2) ? '#2e9e4f' : '#2b6cb0');
+        if (short) colours.push('#e88a1c');
+        colours.forEach(function (col, n) {
+          ctx.beginPath(); ctx.arc(q[0] + (n - (colours.length - 1) / 2) * 7 / Z, q[1], 3.4 / Z, 0, Math.PI * 2);
+          ctx.fillStyle = col; ctx.fill();
+        });
+      } });
+    });
     items.sort(function (a, b) { return a.d - b.d; });
-    items.forEach(function (it) { it.draw(); });
+    if (zoom < LOD_ZOOM) lodPass(); else items.forEach(function (it) { it.draw(); });
+    // the sun crosses the sky from east to west in the day; the night is dark and the sun is down
+    var phase = (S.t % D.WORK.year) / D.WORK.year, night = phase >= (D.WORK.year - D.WORK.nightLength) / D.WORK.year;
+    var sw = cv.width, sh = cv.height;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (night) { ctx.fillStyle = 'rgba(18,24,60,0.35)'; ctx.fillRect(0, 0, sw, sh); }
+    else {
+      var dayP = phase / ((D.WORK.year - D.WORK.nightLength) / D.WORK.year);
+      var sx = sw * (0.08 + 0.84 * dayP), sy = sh * (0.12 + 0.1 * Math.sin(Math.PI * dayP));
+      ctx.beginPath(); ctx.arc(sx, sy, 12 * DPR, 0, Math.PI * 2); ctx.fillStyle = '#f4c542'; ctx.fill();
+    }
+  }
+  // Far out: each house is a hatched block in its own colour, each person a dot, each tree a dot. Keeps the frame fast.
+  var hatchPat = null;
+  function hatchFill() {
+    if (hatchPat) return hatchPat;
+    var c = document.createElement('canvas'); c.width = 6; c.height = 6;
+    var g = c.getContext('2d'); g.strokeStyle = '#2b2118'; g.lineWidth = 1.4;
+    g.beginPath(); g.moveTo(0, 6); g.lineTo(6, 0); g.moveTo(-3, 3); g.lineTo(3, -3); g.moveTo(3, 9); g.lineTo(9, 3); g.stroke();
+    hatchPat = ctx.createPattern(c, 'repeat');
+    return hatchPat;
+  }
+  function dot(p, col, r) { ctx.beginPath(); ctx.arc(p[0], p[1], r / Z, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill(); }
+  function lodPass() {
+    ctx.lineWidth = 1 / Z;
+    S.buildings.forEach(function (b) {
+      var n = D.BUILD[b.type].size || 1;
+      var pts = [[b.cx, b.cy], [b.cx + n, b.cy], [b.cx + n, b.cy + n], [b.cx, b.cy + n]].map(function (p) { return toScreen(p[0], p[1]); });
+      ctx.beginPath(); pts.forEach(function (p, k) { if (k) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath();
+      ctx.fillStyle = typeColour(b.type); ctx.fill();
+      ctx.fillStyle = hatchFill(); ctx.fill();
+      ctx.strokeStyle = '#2b2118'; ctx.stroke();
+    });
+    S.trees.forEach(function (tr) { if (tr.phase > 0) dot(toScreen(tr.cx + 0.5, tr.cy + 0.5), '#2f6b45', 2); });
+    S.villagers.forEach(function (v, i) { var sp = villagerSpot(v, i); dot(toScreen(sp.cx, sp.cy), '#2b2118', 2.5); });
+  }
+  // A caravan crosses the top of the screen, from left to right, for a few seconds after it comes in.
+  function drawCaravans() {
+    if (!S || !S.caravans || !S.caravans.length) return;
+    S.caravans = S.caravans.filter(function (c) { return S.t - c.t < 8; });
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.font = '28px sans-serif'; ctx.textBaseline = 'middle';
+    S.caravans.forEach(function (c) {
+      var f = (S.t - c.t) / 8, x = -40 + f * (cv.clientWidth + 80);
+      ctx.fillText(icon('caravan'), x, 110);
+    });
   }
   function drawPlot(cx, cy, sz) {
     sz = sz || 1;
@@ -448,8 +559,9 @@
       if (S.goalsDone[i]) li.className = 'done';
       list.appendChild(li);
     });
-    var stock = SIM.RES.filter(function (k) { return S.stock[k]; }).map(function (k) { return k + ' ' + S.stock[k]; }).join(' · ');
+    var stock = SIM.RES.filter(function (k) { return S.stock[k]; }).map(function (k) { return icon(k) + ' ' + S.stock[k]; }).join('  ');
     $('stockText').textContent = stock || 'Nothing in the stockpile';
+    renderInfo();
     var free = SIM.unassignedCount(S);
     var sel = selVillager ? SIM.villagerAt(S, selVillager) : null;
     var cen = SIM.census(S);
@@ -457,7 +569,9 @@
       (cen.hungry ? ' · hungry ' + cen.hungry : '') +
       (sel ? ' · selected ' + (sel.job ? 'working on ' + sel.job.kind : 'idle') : '');
     $('stopBtn').hidden = !(sel && sel.job);
+    if (selBuilding && S.buildings.indexOf(selBuilding) < 0) selBuilding = null;
     $('cropBtn').hidden = !selFarm;
+    $('demolishBtn').hidden = !selBuilding;
     $('expediteBtn').hidden = !selSite;
     if (selSite) $('expediteBtn').textContent = selSite.expedite ? 'Expedited' : 'Expedite';
     if (selFarm) $('cropBtn').textContent = 'Grows: ' + D.CROPS[selFarm.crop].name;
@@ -465,10 +579,64 @@
     $('timeText').textContent = Math.floor(S.t / 60) + ':' + String(Math.floor(S.t % 60)).padStart(2, '0') + ' · par ' + current.par + ' s';
     $('pauseBtn').textContent = paused ? 'Play' : 'Pause';
   }
+  // The building panel: who works it, what it takes in and makes, and how many of each building the valley has.
+  function renderInfo() {
+    var box = $('infoPanel'); if (!box) return;
+    if (!selBuilding || S.buildings.indexOf(selBuilding) < 0) { box.hidden = true; box.innerHTML = ''; return; }
+    var b = selBuilding, d = D.BUILD[b.type], lines = [];
+    var missing = d.uses && !Object.keys(d.uses).every(function (i) { return (b.inbox[i] || 0) >= d.uses[i]; });
+    if (d.home) lines.push('Home: ' + S.villagers.filter(function (v) { return v.home === b; }).length + ' people live here');
+    else if (!b.worker) lines.push('<b>Empty</b>: nobody works here');
+    else lines.push(missing ? '<b>Occupied</b>, waiting for inputs' : '<b>Occupied</b>, working');
+    if (d.uses) lines.push('Takes in: ' + Object.keys(d.uses).map(function (i) { return icon(i) + ' ' + (b.inbox[i] || 0) + '/' + d.uses[i]; }).join('  '));
+    var out = SIM.outputOf(b);
+    if (out) lines.push('Makes: ' + icon(out) + ' ' + b.buffer + '/' + b.cap + ' held');
+    var counts = {};
+    S.buildings.forEach(function (x) { counts[x.type] = (counts[x.type] || 0) + 1; });
+    var chains = Object.keys(counts).filter(function (k) { return counts[k] > 0; }).map(function (k) { return icon(k) + '×' + counts[k]; });
+    box.innerHTML = '<div class="infoHead">' + icon(b.type) + ' <strong>' + d.name + '</strong> <button id="infoClose" type="button" aria-label="Close">✖</button></div>' +
+      lines.map(function (l) { return '<div>' + l + '</div>'; }).join('') +
+      '<div class="infoChains">In the valley: ' + chains.join('  ') + '</div>';
+    box.hidden = false;
+    var c = $('infoClose'); if (c) c.onclick = function () { selBuilding = null; renderInfo(); };
+  }
+  // Show the last completed save as text, to copy out (for example to send it along to be looked at).
+  showAuto();
+  $('autoBtn') && $('autoBtn').addEventListener('click', function () {
+    var box = $('autoOut'), rec = readAuto();
+    if (!rec) { say('No level has been completed yet.'); return; }
+    box.hidden = !box.hidden;
+    box.value = JSON.stringify(rec);
+    box.select();
+  });
+  // The autosave: the valley as it was at the last completed level. Only the most recent is kept.
+  var AUTO_KEY = 'fgw.c4auto';
+  function autoSave() {
+    try {
+      localStorage.setItem(AUTO_KEY, JSON.stringify({ name: current.ch + '-' + current.lv + ' ' + current.title, level: current.id, when: new Date().toLocaleString(), stars: S.stars, data: SIM.serialize(S) }));
+    } catch (e) { /* no storage here: nothing kept */ }
+    showAuto();
+  }
+  $('autoLoad') && $('autoLoad').addEventListener('click', function () {
+    var rec = readAuto();
+    if (!rec || !rec.data) { say('No level has been completed yet.'); return; }
+    try {
+      var world = SIM.deserialize(rec.data);
+      $('drawer').hidden = true;
+      startLevel(rec.level || world.level.id, world);
+    } catch (e) { say('That save could not be restored.'); }
+  });
+  function readAuto() { try { return JSON.parse(localStorage.getItem(AUTO_KEY) || 'null'); } catch (e) { return null; } }
+  function showAuto() {
+    var el = $('autoText'); if (!el) return;
+    var rec = readAuto();
+    el.textContent = rec ? rec.name + ' (' + rec.stars + ' stars, ' + rec.when + ')' : 'none yet';
+  }
   function onDone() {
     var id = current.id, prev = P.stars[id] || 0;
     if (S.stars > prev) P.stars[id] = S.stars;
     saveP();
+    autoSave();
     setTimeout(function () { showResult(); }, 900);
   }
   function showResult() {
@@ -484,7 +652,16 @@
     $('storyPlay').addEventListener('click', function () { startLevel(current.id); });
     $('storyBack').addEventListener('click', buildMap);
     $('pauseBtn').addEventListener('click', function () { paused = !paused; updateHud(); });
-    $('speedBtn').addEventListener('click', function () { speed = speed === 1 ? 2 : 1; $('speedBtn').textContent = speed + '×'; });
+    $('speedBtn').addEventListener('click', function () { var k = SPEEDS.indexOf(speed); speed = SPEEDS[(k + 1) % SPEEDS.length]; $('speedBtn').textContent = speed + '×'; });
+    $('demolishBtn').addEventListener('click', function () {
+      if (!selBuilding || !S) return;
+      var name = D.BUILD[selBuilding.type].name.toLowerCase();
+      if (!window.confirm('Pull down the ' + name + '? What it holds goes back to the stock.')) return;
+      var res = SIM.demolish(S, selBuilding);
+      if (res === 'ok') { say('Pulled down the ' + name + '.'); selBuilding = null; }
+      else say(res.charAt(0).toUpperCase() + res.slice(1) + '.');
+      updateHud();
+    });
     $('expediteBtn').addEventListener('click', function () {
       if (!selSite) return;
       selSite.expedite = !selSite.expedite;
