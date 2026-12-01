@@ -27,6 +27,7 @@
   .playPanel { display: inline-block; max-width: min(360px, 92vw); background: var(--panel, #fff8e8); border: 2px solid var(--ink, #3a2a1a); border-radius: 12px; padding: 6px 10px; font-size: 14px; }
   .playBottom { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 8px 80px calc(10px + env(safe-area-inset-bottom)); background: var(--panel, #fff8e8); border-top: 2px solid var(--ink, #3a2a1a);
 
+  .speedRow button[aria-pressed="true"] { background: #f2c94c; font-weight: 700; }
   .ico { font-size: 26px; line-height: 1; display: block; }
   .infoPanel { position: fixed; right: 8px; top: 8px; z-index: 5; max-width: 240px; background: var(--card, #fffaf0); border: 2px solid var(--ink, #3a2a1a); border-radius: 12px; padding: 8px 10px; font-size: 14px; pointer-events: auto; }
   .infoPanel .infoHead { font-size: 16px; margin-bottom: 4px; }
@@ -79,7 +80,7 @@
   </div>
   <div class="playBottom">
     <div id="tray" class="tray"></div>
-    <div class="playRow"><button id="zoomOut" type="button" aria-label="Zoom out">−</button><button id="zoomIn" type="button" aria-label="Zoom in">+</button><button id="pauseBtn" type="button">Pause</button><button id="speedBtn" type="button">1×</button><button id="quitBtn" type="button">Back to the map</button></div>
+    <div class="playRow"><button id="zoomOut" type="button" aria-label="Zoom out">−</button><button id="zoomIn" type="button" aria-label="Zoom in">+</button><button id="pauseBtn" type="button">Pause</button><span class="speedRow" role="group" aria-label="Game speed"><button type="button" data-speed="1" aria-pressed="true">1×</button><button type="button" data-speed="2" aria-pressed="false">2×</button><button type="button" data-speed="3" aria-pressed="false">3×</button><button type="button" data-speed="4" aria-pressed="false">4×</button><button type="button" data-speed="8" aria-pressed="false">8×</button></span><button id="quitBtn" type="button">Back to the map</button></div>
     <div id="playMsg" aria-live="polite"></div>
   </div>
 </section>
@@ -122,8 +123,9 @@
       <textarea id="autoOut" hidden style="width:100%;min-height:120px;font:12px monospace"></textarea>
     </div>
   </section>
-  <section class="panel" data-collapsed="false">
-    <button class="pHead" type="button" aria-expanded="true"><span class="icon">🧰</span><span class="title">Tools</span><span class="mark">▾</span></button>
+  
+<section class="panel" data-collapsed="true">
+    <button class="pHead" type="button" aria-expanded="false"><span class="icon">🧰</span><span class="title">Tools</span><span class="mark">▸</span></button>
     <div class="pBody">
       <a class="wideBtn" href="assets/viewer/index.html">Asset viewer <small>every asset, by level</small></a>
       <a class="wideBtn" href="settled-valley.html">Town prototype <small>the first sandbox</small></a>
@@ -131,12 +133,47 @@
       <a class="wideBtn" href="tools/edit-asset.html">Edit asset <small>paste an item, check it, preview its animations</small></a>
     </div>
   </section>
+  <section class="panel" data-collapsed="true">
+    <button class="pHead" type="button" aria-expanded="false"><span class="icon">📝</span><span class="title">Notes for improvement</span><span class="mark">▸</span></button>
+    <div class="pBody">
+      <section id="notesBox" class="notesBox">
+        <textarea id="noteText" rows="3" placeholder="What would make this better?"></textarea>
+        <div class="row"><button id="noteSave" type="button" class="wideBtn">Save note</button><button id="noteCopy" type="button" class="wideBtn">Copy notes</button>
+          <select id="noteFilter" aria-label="Which notes"><option value="open">Open</option><option value="all">All</option></select></div>
+        <ul id="noteList"></ul>
+      </section>
+    </div>
+  </section>
+  <section class="panel" data-collapsed="true">
+    <button class="pHead" type="button" aria-expanded="false"><span class="icon">☁️</span><span class="title">Family sign-in</span><span class="mark">▸</span></button>
+    <div class="pBody">
+      <p id="familyStatus" class="hint"></p>
+      <form id="familyForm" autocomplete="on">
+        <input id="familyEmail" type="email" autocomplete="username" placeholder="Email" required>
+        <input id="familyPassword" type="password" autocomplete="current-password" placeholder="Password" required>
+        <button type="submit" class="wideBtn">Sign in</button>
+      </form>
+      <button id="familyOut" type="button" class="wideBtn" hidden>Sign out</button>
+      <button id="familyCheck" type="button" class="wideBtn">Check database</button>
+      <p id="dbCheck" class="hint">This device only.</p>
+    </div>
+  </section>
+  <section class="panel" data-collapsed="true">
+    <button class="pHead" type="button" aria-expanded="false"><span class="icon">📜</span><span class="title">Version log</span><span class="mark">▸</span></button>
+    <div class="pBody">
+      <p id="verInfo" class="hint"></p>
+      <ul id="versionList" class="versionList"></ul>
+    </div>
+  </section>
 </aside>
 
+<script>window.GW = { version: "0.3.0", err: function (m, e) { console.warn(m, e); } };</script>
 <script src="js/c4-data.js"></script>
 <script src="js/c4-sim.js"></script>
 <script src="js/c4-building-art.js"></script>
 <script src="js/c4-art.js"></script>
+<script src="js/notes.js"></script>
+<script src="js/family.js"></script>
 <script src="js/c4-game.js"></script>
 </body>
 </html>
