@@ -40,18 +40,24 @@
     sawmill:    { name: 'Sawmill',        size: 2, role: 'sawyer', cost: { wood: 3, stone: 2 }, every: 4, uses: { wood: 2 }, makes: 'planks', note: 'Two logs make a plank.' },
     smithy:     { name: 'Smithy',         size: 2, role: 'ironsmith', cost: { wood: 3, stone: 3 }, every: 6, uses: { iron: 1, wood: 1 }, makes: 'tools', note: 'Iron and wood make a tool. Workers need tools.' },
     fishery:    { name: 'Fishery',        size: 2, role: 'fisher', cost: { wood: 3, stone: 1 }, every: 6, makes: 'meat', note: 'Fish and game for the table.' },
-    tailor:     { name: 'Tailor',         size: 2, role: 'tailor', cost: { wood: 4, stone: 2 }, every: 8, uses: { grain: 1 }, makes: 'cloth', quality: 2, note: 'Cloth for the valley. Needs a cottage.' },
-    apothecary: { name: 'Apothecary',     size: 2, role: 'apothecary', cost: { wood: 4, stone: 3 }, every: 12, uses: { herbs: 1 }, makes: 'remedy', quality: 3, note: 'Herbs make a remedy. Needs a manor.' },
+    tailor:     { name: 'Tailor',         size: 2, role: 'tailor', cost: { wood: 4, stone: 2 }, every: 8, uses: { grain: 1 }, makes: 'cloth', note: 'Cloth for the valley. Two trades make a specialist.' },
+    apothecary: { name: 'Apothecary',     size: 2, role: 'apothecary', cost: { wood: 4, stone: 3 }, every: 12, uses: { herbs: 1 }, makes: 'remedy', note: 'Herbs make a remedy. Two trades make a specialist.' },
     // Resources and trades: the book's specialisms (smithing, healing, banking, teaching) and the food they need.
     charcoal:   { name: 'Charcoal kiln', size: 2, role: 'charcoal burner', cost: { wood: 3, stone: 1 }, every: 12, uses: { wood: 4 }, makes: 'charcoal', note: 'Four logs slow-burned make one charcoal for the forge.' },
     mine:       { name: 'Mine',           size: 2, role: 'miner', cost: { wood: 3, stone: 3 }, every: 8, makes: 'ore', note: 'Ore from the hillside. A miner works the face.' },
     forge:      { name: 'Forge',          size: 2, role: 'ironsmith', cost: { wood: 2, stone: 4 }, every: 8, uses: { ore: 2, charcoal: 1 }, makes: 'iron', note: 'Two ore and a charcoal make one bar of iron.' },
     sty:        { name: 'Pig sty',        size: 2, role: 'pig keeper', cost: { wood: 3, stone: 1 }, every: 12, uses: { feed: 2 }, makes: 'meat', note: 'Pigs fatten on feed: two feed make one meat. Slow, but a good store of meat.' },
-    herbs:      { name: 'Herb garden',    size: 2, role: 'herbalist', cost: { wood: 2, stone: 1 }, every: 8, makes: 'herbs', note: 'Herbs for the apothecary.' },
+    herbs:      { name: 'Garden hall',     size: 2, role: 'herbalist', cost: { wood: 2, stone: 1 }, every: 8, makes: 'herbs', note: 'Herbs for the apothecary.' },
     apiary:     { name: 'Apiary',         size: 2, role: 'beekeeper', cost: { wood: 2, stone: 1 }, every: 10, makes: 'honey', note: 'Hives of bees. Honey keeps well.' },
     school:     { name: 'School',         size: 2, role: 'teacher', cost: { wood: 5, stone: 4 }, school: true, note: 'Teachers train the workers. Everyone who works in a valley with a school gains expertise faster.' },
     cart:       { name: 'Cart house',    size: 2, role: 'wheelwright', cost: { wood: 4, stone: 2 }, every: 10, uses: { planks: 1, iron: 1 }, makes: 'carts', note: 'A cart carries twice what a carrier carries on one trip.' },
     market:     { name: 'Market',         size: 2, role: 'trader', cost: { wood: 4, stone: 1 }, every: 6, uses: { bread: 1 }, makes: 'coins', note: 'Bread and cheese sold for coins at a price that moves with stock.' },
+    hospital:   { name: 'Hospital',       size: 2, role: 'healer', cost: { wood: 4, stone: 4 }, every: 10, uses: { remedy: 1, oil: 1 }, makes: 'care', note: 'Remedies and oil heal the hurt and the sick. The valley is happier for it.' },
+    keep:       { name: 'Keep',           size: 2, role: 'guard', cost: { wood: 4, stone: 4 }, keep: true, note: 'The town watch: guards on the wall and at the gate. The valley feels safer.' },
+    oilpress:   { name: 'Oil press',      size: 2, role: 'pressman', cost: { wood: 2, stone: 1 }, every: 8, uses: { honey: 2 }, makes: 'oil', note: 'Two honey press one oil, for lamps and the hospital.' },
+    brassworks: { name: 'Brass works',    size: 2, role: 'brassmaker', cost: { wood: 3, stone: 3 }, every: 10, uses: { ore: 1, iron: 1 }, makes: 'brass', note: 'Ore and iron make brass: fittings, gears and the big homes.' },
+    runetower:  { name: 'Rune tower',     size: 2, role: 'rune scholar', cost: { wood: 4, stone: 4 }, every: 12, makes: 'runes', note: 'Rune stones are read and cut here. Runes keep the far ring.' },
+    trading:    { name: 'Trading post',   size: 2, role: 'trader', cost: { wood: 3, stone: 2 }, trading: true, note: 'Buys what the valley is short of, and sells what it has too much of, for coins. Automatic.' },
     counting:   { name: 'Counting house', size: 2, role: 'clerk', cost: { wood: 4, stone: 4 }, every: 8, uses: { planks: 1 }, makes: 'coins', note: 'Clerks keep the books. Planks sold make coins.' },
   };
 
@@ -144,10 +150,13 @@
   LEVELS.forEach(function (l) {
     if (l.allow.indexOf('townhall') < 0) l.allow.push('townhall');
     if (l.ch >= 2) ['brewery', 'smithy', 'charcoal', 'mine', 'forge', 'sty', 'herbs', 'apiary', 'school', 'counting'].forEach(function (t) { if (l.allow.indexOf(t) < 0) l.allow.push(t); });
-    if (l.ch >= 3) ['cart', 'market'].forEach(function (t) { if (l.allow.indexOf(t) < 0) l.allow.push(t); });
+    if (l.ch >= 3) ['cart', 'market', 'hospital', 'keep', 'oilpress', 'brassworks', 'runetower', 'trading'].forEach(function (t) { if (l.allow.indexOf(t) < 0) l.allow.push(t); });
   });
 
-  var api = { CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById };
+  // Trades that pair up. A worker who is expert in both trades of a pair is a specialist in that building (+25%).
+  var TRADE_PAIRS = { counting: 'market', market: 'counting', farm: 'smithy', smithy: 'farm', hospital: 'runetower', runetower: 'hospital' };
+
+  var api = { CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById, TRADE_PAIRS: TRADE_PAIRS };
   root.C4DATA = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

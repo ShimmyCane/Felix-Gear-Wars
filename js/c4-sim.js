@@ -13,7 +13,8 @@
   var D = root.C4DATA || (typeof require === 'function' ? require('./c4-data.js') : null);
   var N = 16, STOCK = { x: 1, y: 1 };
   var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy',
-    'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts'];
+    'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts', 'care', 'oil', 'brass', 'runes'];
+  var PAIRS = D.TRADE_PAIRS || {};
   var FOOD = ['bread', 'meat', 'cheese'];
   var W = D.WORK, ADULT = W.adultAge;
 
@@ -100,7 +101,7 @@
 
   function addPerson(S, o) {
     var v = { id: S.nextId++, age: o.age, sex: o.sex || (S.rng() < 0.5 ? 'f' : 'm'), home: o.home || null,
-      job: null, task: null, x: STOCK.x + 0.5, y: STOCK.y + 0.5, waiting: false, trained: 0, yearMark: Math.floor(o.age),
+      job: null, task: null, x: STOCK.x + 0.5, y: STOCK.y + 0.5, waiting: false, trained: 0, trades: {}, yearMark: Math.floor(o.age),
       // the people who start the level are hungry until they are fed; the ones born or moved in are fed
       lastMeal: o.hungry ? -1e9 : S.t };
     S.villagers.push(v);
@@ -122,16 +123,33 @@
   function happiness(S, v) {
     var h = 50 + 10 * homeQ(v);
     if (S.buildings.some(function (b) { return b.type === 'townhall'; })) h += 5;   // the Town hall: everyone is a little happier
+    if (S.buildings.some(function (b) { return b.type === 'keep'; })) h += 3;        // the keep: the valley feels safer
+    if ((S.stock.care || 0) > 0) h += 3;                                              // the hospital's care
     if (S.t - v.lastMeal > W.hungry) h -= 20; else if (S.t - v.lastMeal < 20) h += 5;
     return h;
   }
   function speedOf(S, v) { return clamp(1 + (happiness(S, v) - 50) / 200, 0.8, 1.2); }
   function speedOfId(S, id) { var v = villagerOf(S, id); return v ? speedOf(S, v) : 1; }
+  // The trading post, every twenty seconds: buy one of what is short (3 coins), and sell one of what is in surplus (2 coins).
+  var BUY_IN = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'iron', 'ore', 'herbs', 'honey'];
+  var SELL_OFF = ['cheese', 'beer', 'cloth', 'tools', 'brass', 'oil'];
+  function trade(S) {
+    var short = BUY_IN.filter(function (i) { return S.stock[i] < 2; })[0];
+    if (short && S.stock.coins >= 3) { S.stock.coins -= 3; S.stock[short] += 1; S.log.push({ t: S.t, text: 'the trading post bought ' + short }); }
+    var big = SELL_OFF.filter(function (i) { return S.stock[i] > 40; })[0];
+    if (big) { S.stock[big] -= 1; S.stock.coins += 2; S.log.push({ t: S.t, text: 'the trading post sold ' + big }); }
+  }
   // Efficiency: 1 for a new hand, rising with time on a job to 1 + expertBonus for an expert.
-  function effOf(S, id) {
+  function effOf(S, id, type) {
     var v = villagerOf(S, id);
     if (!v) return 1;
-    return 1 + W.expertBonus * Math.min(1, v.trained / W.train);
+    return (1 + W.expertBonus * Math.min(1, v.trained / W.train)) * crossBonus(v, type);
+  }
+  // Two trades: a worker expert in a building and in its partner (see TRADE_PAIRS) works that building 25% better.
+  function crossBonus(v, type) {
+    var partner = PAIRS[type];
+    if (!partner || !v.trades) return 1;
+    return (v.trades[type] || 0) >= W.train && (v.trades[partner] || 0) >= W.train ? 1.25 : 1;
   }
   // Output for one craft: at 150% efficiency, every other craft gives one extra item.
   function yieldOut(S, b, item, eff) {
@@ -539,7 +557,7 @@
   }
   function produce(S, b, dt) {
     var d = def(b.type);
-    if (d.farm) return farmStep(S, b, dt, b.worker ? speedOfId(S, b.worker) : 1, b.worker ? effOf(S, b.worker) : 1);
+    if (d.farm) return farmStep(S, b, dt, b.worker ? speedOfId(S, b.worker) : 1, b.worker ? effOf(S, b.worker, b.type) : 1);
     if (!d.every || !b.worker) return;
     if (d.uses) for (var item in d.uses) if ((b.inbox[item] || 0) < d.uses[item]) return;   // waiting for input
     if (b.buffer >= b.cap) { b.t = d.every; return; }
@@ -547,7 +565,7 @@
     if (b.t < d.every) return;
     b.t = 0;
     if (d.uses) for (var u in d.uses) b.inbox[u] -= d.uses[u];
-    yieldOut(S, b, d.makes, effOf(S, b.worker) * (d.multiplier || 1));   // a barn's multiplier: more feed from the same grain
+    yieldOut(S, b, d.makes, effOf(S, b.worker, b.type) * (d.multiplier || 1));   // a barn's multiplier: more feed from the same grain
   }
 
   // ---- trees and rocks (a worker on a job cuts or quarries them) ----
@@ -694,8 +712,17 @@
     growPeople(S, dt);
     gather(S, dt);
     S.buildings.forEach(function (b) { produce(S, b, dt); });
+    if (S.buildings.some(function (b) { return b.type === 'trading'; })) {
+      S.tradeT = (S.tradeT || 0) + dt;
+      if (S.tradeT >= 20) { S.tradeT = 0; trade(S); }
+    }
     var school = S.buildings.some(function (b) { return b.type === 'school'; });
-    S.villagers.forEach(function (v) { if (v.job) v.trained += dt * (school ? W.schoolBonus : 1); });   // time on a job makes an expert; a school speeds it
+    S.villagers.forEach(function (v) {
+      if (!v.job) return;
+      v.trained += dt * (school ? W.schoolBonus : 1);   // time on a job makes an expert; a school speeds it
+      var bt = v.job.kind === 'building' ? v.job.ref.type : v.job.kind;
+      v.trades[bt] = (v.trades[bt] || 0) + dt * (school ? W.schoolBonus : 1);   // and trains in that trade
+    });
     S.dispatchT += dt;
     if (S.dispatchT >= 0.5) { S.dispatchT = 0; dispatch(S); }
     S.villagers.forEach(function (v) { if (v.task) stepTask(S, v, dt); });
@@ -711,7 +738,7 @@
     goalProgress: goalProgress, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
     freeArea: freeArea, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
-    effOf: effOf, deathChance: deathChance, setCrop: setCrop, yieldOut: yieldOut, tierOf: tierOf, brings: brings };
+    effOf: effOf, crossBonus: crossBonus, deathChance: deathChance, setCrop: setCrop, yieldOut: yieldOut, tierOf: tierOf, brings: brings };
   root.C4SIM = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

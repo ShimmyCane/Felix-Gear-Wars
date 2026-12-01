@@ -324,6 +324,55 @@ NATURE = [
 ]
 
 
+def hospital(g):
+    g.box(1, 1, 0, 19, 19, 6, 'cream')
+    g.roof(1, 1, 19, 19, 6, 'roof', 3)
+    g.box(8, 19, 0, 12, 20, 4, 'dark')
+    g.box(9, 9, 6, 11, 11, 9, 'glass')            # a window with a cross
+    g.box(4, 1, 0, 6, 2, 4, 'green')              # a bed in the yard
+
+
+def keep(g):
+    g.box(1, 1, 0, 19, 19, 8, 'stone')
+    g.box(0, 0, 8, 20, 20, 9, 'darkRoof')        # a battlement
+    g.box(3, 3, 9, 6, 6, 12, 'stone')
+    g.box(14, 14, 9, 17, 17, 12, 'stone')
+    g.box(8, 19, 0, 12, 20, 4, 'dark')           # the gate
+
+
+def oilpress(g):
+    g.box(1, 1, 0, 19, 19, 5, 'wood')
+    g.roof(1, 1, 19, 19, 5, 'darkRoof', 2)
+    g.box(12, 12, 1, 18, 18, 4, 'steel')         # the press
+    g.box(3, 3, 0, 6, 6, 3, 'gold')              # jars of oil
+    g.box(8, 19, 0, 12, 20, 4, 'dark')
+
+
+def brassworks(g):
+    g.box(1, 1, 0, 19, 19, 6, 'stone')
+    g.roof(1, 1, 19, 19, 6, 'darkRoof', 3)
+    g.box(4, 12, 0, 9, 18, 4, 'gold')            # brass fittings in a heap
+    g.box(12, 14, 4, 17, 17, 9, 'brick')         # the furnace stack
+    g.box(8, 19, 0, 12, 20, 4, 'dark')
+
+
+def runetower(g):
+    g.box(5, 5, 0, 15, 15, 12, 'stone')          # a tall stone tower
+    g.roof(5, 5, 15, 15, 12, 'darkRoof', 3)
+    g.box(8, 14, 0, 12, 15, 4, 'dark')
+    g.box(9, 9, 6, 11, 10, 8, 'glass')           # a slit window with a rune stone inside
+    g.box(14, 2, 0, 19, 6, 3, 'stone')           # a rune stone in the yard
+
+
+def trading(g):
+    g.box(0, 0, 0, 20, 20, 1, 'planks')          # an open square
+    for x, y in ((2, 2), (12, 2)):
+        g.box(x, y, 1, x + 6, y + 6, 4, 'wood')  # two stalls
+        g.box(x - 1, y - 1, 4, x + 7, y + 7, 5, 'cloth')   # striped awnings
+    g.box(3, 13, 0, 17, 17, 1, 'crate')          # crates for trade
+    g.box(8, 10, 1, 12, 12, 3, 'steel')         # a weighing scale
+
+
 # id, name, cells across, design, description, prompt, animation plan (id, frames, fps, what)
 BUILDINGS = [
     ('house', 'Hut', 1, hut,
@@ -418,8 +467,8 @@ BUILDINGS = [
      'Pigs fatten on grain. A fenced pen with straw in the corner. Slow, but a good store of meat.',
      'A two-by-two pig sty: a wooden fence round a pen, two fat pigs and straw in the corner, storybook folk style.',
      [('pigs', 3, 1, 'the pigs root and shuffle in the straw')]),
-    ('herbs', 'Herb garden', 2, herbs,
-     'Herbs for the apothecary, in four beds with a low border.',
+    ('herbs', 'Garden hall', 2, herbs,
+     'Herbs for the apothecary, in four beds with a low border. The garden hall keeps the herbs dry in the winter.',
      'A two-by-two herb garden: four green beds with a low wooden border, herbs in flower, storybook folk style.',
      [('leaves', 3, 2, 'the herbs sway in three steps')]),
     ('apiary', 'Apiary', 2, apiary,
@@ -434,12 +483,54 @@ BUILDINGS = [
      'Clerks keep the books. Planks sold make coins. Stone walls, a green roof and a window on the ledgers.',
      'A two-by-two counting house: stone walls, a green roof, two tall windows and a door, a ledger shelf seen through the window, storybook folk style.',
      [('ledger', 2, 1, 'a page turns in the window')]),
+    ('hospital', 'Hospital', 2, hospital,
+     'Remedies and oil heal the hurt and the sick. A cream hall with a cross in the window and a bed in the yard.',
+     'A two-by-two hospital: cream walls, a red roof, a glowing window with a cross, a dark door and a bed under a green canopy in the yard, storybook folk style.',
+     [('lamp', 2, 1, 'a lamp burns in the window at night')]),
+    ('keep', 'Keep', 2, keep,
+     'The town watch. Stone walls with a battlement and a gate; the valley feels safer for it.',
+     'A two-by-two keep: stone walls, a dark battlement roof, two small towers and a dark gate, storybook folk style.',
+     [('watch', 2, 1, 'a watchman walks the battlement')]),
+    ('oilpress', 'Oil press', 2, oilpress,
+     'Two honey press one oil, for lamps and the hospital. A wooden press with jars of oil.',
+     'A two-by-two oil press: a wooden shed, a steel press, golden jars of oil by the door, storybook folk style.',
+     [('press', 3, 2, 'the press is turned in three steps')]),
+    ('brassworks', 'Brass works', 2, brassworks,
+     'Ore and iron make brass for fittings and gears. A stone works with a brick furnace stack.',
+     'A two-by-two brass works: stone walls, a dark roof, a heap of golden brass fittings, a brick furnace stack, storybook folk style.',
+     [('furnace', 3, 3, 'the furnace glows and the stack smokes')]),
+    ('runetower', 'Rune tower', 2, runetower,
+     'Rune stones are read and cut here. A tall stone tower with a slit window and a rune stone in the yard.',
+     'A two-by-two rune tower: a tall stone tower with a dark roof, a slit window glowing blue, a rune stone in the yard, storybook folk style.',
+     [('glow', 3, 2, 'the rune in the window glows')]),
+    ('trading', 'Trading post', 2, trading,
+     'Buys what the valley is short of and sells what it has too much of. An open square with stalls, crates and a scale.',
+     'A two-by-two trading post: a planked square, two stalls with striped awnings, crates and a steel scale, storybook folk style.',
+     [('scale', 2, 1, 'the scale swings as goods change hands')]),
 ]
 
 
 # Design descriptions for the next pass: the layout (a building and its yard, not just the footprint),
 # what happens outdoors, and the parts that move. The drawings are a first pass and will be redone.
 DETAIL = {
+    'hospital': {'layout': 'A cream hall with a yard and a bench under the windows; the beds are in the yard under canopies.',
+                 'outdoors': 'Carts of herbs coming in, a healer going from bed to bed.',
+                 'moving': ['the lamp in the window', 'the healer', 'the canopy in the wind']},
+    'keep': {'layout': 'A stone keep with a battlement and a gate, set at the edge of the square.',
+             'outdoors': 'A watchman walking the battlement, the gate opening and closing.',
+             'moving': ['the watchman', 'the gate']},
+    'oilpress': {'layout': 'A wooden shed with a press in the yard and jars stacked by the door.',
+                 'outdoors': 'Honey carried in, oil carried out in jars, the press turning.',
+                 'moving': ['the press', 'the jars']},
+    'brassworks': {'layout': 'A stone works with a yard of brass fittings in a heap and a brick furnace stack.',
+                   'outdoors': 'Carts of ore coming in, brass fittings carried out, smoke from the stack.',
+                   'moving': ['the furnace', 'the smoke from the stack']},
+    'runetower': {'layout': 'A tall stone tower with a rune stone set in the yard.',
+                  'outdoors': 'Readers coming down from the tower, a rune stone carried out for cutting.',
+                  'moving': ['the rune in the window', 'the reader on the stair']},
+    'trading': {'layout': 'An open planked square with two stalls, crates and a scale.',
+                'outdoors': 'Carts unloading, goods weighed on the scale, coins changing hands.',
+                'moving': ['the scale', 'the awnings']},
     'charcoal': {'layout': 'A round kiln of earth on a cleared patch of ground, with logs stacked round the edge.',
                  'outdoors': 'Logs carried in from the wood, a burner raking the mound, a smell of smoke.',
                  'moving': ['the smoke from the stack', 'the burner raking the mound']},
@@ -563,6 +654,12 @@ DETAIL = {
 
 # Each animation, described in full: what moves, how, and what the player sees at each quality.
 ANIM_TEXT = {
+    ('hospital', 'lamp'): 'The lamp in the window glows steadily; a healer crosses the yard, two frames.',
+    ('keep', 'watch'): 'A watchman walks the battlement in two steps.',
+    ('oilpress', 'press'): 'The press is turned in three steps, the jars rocking slightly.',
+    ('brassworks', 'furnace'): 'The furnace glows and the stack smokes in three steps.',
+    ('runetower', 'glow'): 'The rune in the window pulses blue in three steps.',
+    ('trading', 'scale'): 'The scale swings as goods change hands, two steps.',
     ('charcoal', 'smoke'): 'Smoke rises from the stack in three steps, thinning as it goes.',
     ('mine', 'lamp'): 'The lamp in the adit flickers, two frames, as the miner moves inside.',
     ('forge', 'furnace'): 'The furnace glow brightens and dims in three steps.',

@@ -256,8 +256,8 @@
       else if (v.job.kind === 'rock') { o.role = 'quarrier'; o.tool = 'pick'; }
       if (o.tool !== 'none') o.arm = Math.floor(t * 2) % 2;     // the work stroke
     }
-    var q = v.job && v.job.kind === 'building' ? (D.BUILD[v.job.ref.type].quality || 0) : 0;
-    o.star = q > 0 || (S && SIM.effOf(S, v.id) >= 1.25);
+    // a specialist: expert in two trades that pair up (see TRADE_PAIRS)
+    o.star = !!(S && v.job && v.job.kind === 'building' && SIM.crossBonus(v, v.job.ref.type) > 1);
     return o;
   }
   // Where a villager stands, in valley units: at their workplace, else at home (or the stockpile).

@@ -128,10 +128,11 @@ class Campaign4Rules(unittest.TestCase):
         self.assertEqual(r["carry"], 4)
         self.assertEqual(r["buffer"], 3)
 
-    def test_specialist_buildings_need_a_better_home(self):
-        r = node_eval("return {apothecary: D.BUILD.apothecary.quality, tailor: D.BUILD.tailor.quality, baker: D.BUILD.bakery.quality || 0};")
-        self.assertEqual(r["tailor"], 2, "a tailor needs a courtyard house")
-        self.assertEqual(r["apothecary"], 3, "an apothecary needs a manor")
+    def test_two_trades_make_a_specialist(self):
+        r = node_eval("var one={trades:{counting:300}};var both={trades:{counting:300,market:300}};"
+                      "return {one: SIM.crossBonus(one,'counting'), both: SIM.crossBonus(both,'counting')};")
+        self.assertEqual(r["one"], 1, "one trade alone is not a specialist")
+        self.assertEqual(r["both"], 1.25, "expert in both trades of a pair works 25% better")
 
     def test_every_input_has_a_source_and_every_output_is_used(self):
         import subprocess as sp
