@@ -107,9 +107,12 @@
     $('costLabel').textContent = v + '×';
   }
   function startLevel(id) {
+    // the valley carries on: a level that follows a finished one begins in the same world; any other level starts fresh
+    var nextIdx = current ? D.LEVELS.indexOf(current) + 1 : -1;
+    var carry = !!(S && S.done && nextIdx >= 0 && D.LEVELS[nextIdx] && D.LEVELS[nextIdx].id === id);
     current = D.levelById(id);
     D.WORK.costMult = costSetting();
-    S = SIM.create(id);
+    if (carry) SIM.nextLevel(S, id); else S = SIM.create(id);
     selType = current.allow[0]; selVillager = null;
     paused = false; speed = 1; endT = 0; zoom = 1; panX = 0; panY = 0;
     $('playTitle').textContent = current.ch + '-' + current.lv + ' · ' + current.title;

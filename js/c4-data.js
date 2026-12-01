@@ -76,9 +76,9 @@
   var WILD = { cap: 6, refill: 30, fishCap: 10, fishRefill: 20, fishMeat: 2, pondStart: 6 };
 
   var WORK = {
-    year: 60,                      // seconds for a year of age (a child takes 16 minutes to grow up)
-    childWork: 12,                 // children can take tier 1 jobs from this age, at half speed
-    childRate: 0.5,
+    year: 180,                     // seconds for a year of age (one year every three minutes)
+    childWork: 12,                 // children can take tier 1 jobs from this age, at 25% speed, growing to 100% by 18
+    childStart: 0.25, childFull: 18,
     adultAge: 16,                  // children grow up at this age and may move out
     hungry: 180,                   // seconds without a meal before a person is hungry (people eat every three minutes)
     treePhases: 3, treeWood: 4, treeEvery: 6,

@@ -46,6 +46,8 @@
       nextId: 1, nextBirth: W.birthEvery, nextImmigrant: W.immigrantEvery, dispatchT: 0, violations: 0, lastViolation: null
     };
     for (var k in lv.start) S.stock[k] = lv.start[k];
+    S.allowed = lv.allow.slice();
+    S.levelStart = 0;
     S.occ[key(STOCK.x, STOCK.y)] = { kind: 'stock' };
     // the buildings the level starts with are placed first, so the trees and rocks can grow near them
     S.woods = [];
@@ -167,9 +169,14 @@
     if (S.t - v.lastMeal > W.hungry) h -= 20; else if (S.t - v.lastMeal < 20) h += 5;
     return h;
   }
+  // A child starts working at 25% of an adult's speed at twelve, and grows to 100% by eighteen.
+  function workRate(v) {
+    if (v.age >= W.childFull) return 1;
+    if (v.age < W.childWork) return W.childStart;
+    return W.childStart + (1 - W.childStart) * (v.age - W.childWork) / (W.childFull - W.childWork);
+  }
   function speedOf(S, v) {
-    var s = clamp(1 + (happiness(S, v) - 50) / 200, 0.8, 1.2);
-    return isAdult(v) ? s : s * W.childRate;   // a child works at half speed
+    return clamp(1 + (happiness(S, v) - 50) / 200, 0.8, 1.2) * workRate(v);
   }
   function speedOfId(S, id) { var v = villagerOf(S, id); return v ? speedOf(S, v) : 1; }
   // The trading post, every twenty seconds: buy one of what is short (3 coins), and sell one of what is in surplus (2 coins).
@@ -235,7 +242,7 @@
   }
   function canPlace(S, type, cx, cy) {
     if (!def(type)) return 'no such building';
-    if (S.level.allow.indexOf(type) < 0) return 'not in this level';
+    if ((S.allowed || S.level.allow).indexOf(type) < 0) return 'not in this level';
     var need = missingNeeds(S, type);
     if (need) return need;
     return freeArea(S, cx, cy, sizeOf(type));
@@ -820,8 +827,22 @@
     S.goalsDone = S.level.goals.map(function (g) { return goalValue(S, g) >= g.n; });
     if (S.goalsDone.every(Boolean) && !S.done) {
       S.done = true;
-      S.stars = S.t <= S.level.par * 0.7 ? 3 : S.t <= S.level.par ? 2 : 1;
+      var took = S.t - (S.levelStart || 0);                  // par counts from when this level began
+      S.stars = took <= S.level.par * 0.7 ? 3 : took <= S.level.par ? 2 : 1;
     }
+  }
+  // The valley carries on: the next level begins in the same world (the same map, buildings, people and stock).
+  // The buildings it allows are added to those already allowed; its goals and par are its own.
+  function nextLevel(S, id) {
+    var lv = D.levelById(id);
+    if (!lv) return 'no such level';
+    S.level = lv;
+    S.levelStart = S.t;
+    S.done = false;
+    S.stars = 0;
+    S.goalsDone = [];
+    S.allowed = (S.allowed || []).concat(lv.allow).filter(function (t, i, a) { return a.indexOf(t) === i; });
+    return 'ok';
   }
   // Checks that the rules hold: no negative stock, no full buffer over its cap, no home over its cap.
   function check(S) {
@@ -903,7 +924,7 @@
     goalProgress: goalProgress, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
     freeArea: freeArea, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
-    upgrade: upgrade, damage: damage, ruin: ruin, effOf: effOf, crossBonus: crossBonus, deathChance: deathChance, setCrop: setCrop, yieldOut: yieldOut, tierOf: tierOf, brings: brings };
+    nextLevel: nextLevel, workRate: workRate, upgrade: upgrade, damage: damage, ruin: ruin, effOf: effOf, crossBonus: crossBonus, deathChance: deathChance, setCrop: setCrop, yieldOut: yieldOut, tierOf: tierOf, brings: brings };
   root.C4SIM = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -162,6 +162,19 @@ class Campaign4Rules(unittest.TestCase):
             self.assertIn(t, r)
         self.assertIn("townhall", r)
 
+    def test_children_grow_from_a_quarter_to_full_speed_by_eighteen(self):
+        r = node_eval("return [12, 15, 18, 30].map(function(a){return SIM.workRate({age: a});});")
+        self.assertAlmostEqual(r[0], 0.25)
+        self.assertAlmostEqual(r[2], 1.0)
+        self.assertAlmostEqual(r[3], 1.0)
+        self.assertGreater(r[1], r[0])
+
+    def test_the_valley_carries_on_into_the_next_level(self):
+        r = node_eval("var S=SIM.create('1-1');S.stock.wood=0;var h=SIM.nearestFree(S,'house');SIM.place(S,'house',h.cx,h.cy);"
+                      "var before=S.buildings.length;SIM.nextLevel(S,'1-2');return {before:before, after:S.buildings.length, level:S.level.id};")
+        self.assertEqual(r["level"], "1-2")
+        self.assertGreaterEqual(r["after"], r["before"], "buildings made in one level stay in the next")
+
     def test_each_level_has_its_own_par(self):
         r = node_eval("return D.LEVELS.map(function(l){return [l.id, l.par];});")
         self.assertTrue(all(p > 0 for _, p in r))
