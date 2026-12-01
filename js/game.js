@@ -847,15 +847,54 @@
       card.appendChild(row); box.appendChild(card);
     })(b3c);
     }
-    // books 2 and 3 are not shown at all until the book before them is complete
-    for (var hi = mark2; hi < mark3; hi++) box.children[hi].hidden = !bookUnlocked(2);
-    for (var hj = mark3; hj < box.children.length; hj++) box.children[hj].hidden = PAGE !== 'campaign3' ? !bookUnlocked(3) : false;
-    $('jump2').hidden = !bookUnlocked(2); $('btnBook2').hidden = !bookUnlocked(2);
-    $('jump3').hidden = !bookUnlocked(3); $('btnBook3').hidden = !bookUnlocked(3);
-    ['jumpCamp4', 'btnCamp4'].forEach(function (id) { var el = $(id); if (el) el.hidden = !campaign4Unlocked(); });
-    if (PAGE === 'campaign3') { ['jump1', 'jump2', 'jump3', 'btnBook2', 'btnBook3', 'btnMap', 'btnFree', 'mapFree'].forEach(function (id) { var el = $(id); if (el) el.hidden = true; }); }
+    // index.html is the home screen: it shows one campaign's map at a time (mapView). Campaigns 3 and 4 open on their own pages.
+    var atHome = !!$('homeView');
+    for (var hk = 0; hk < mark2; hk++) box.children[hk].hidden = atHome && mapView !== 'c1';
+    // campaign 2 is not shown until campaign 1 is complete (or draft mode is on)
+    for (var hi = mark2; hi < mark3; hi++) box.children[hi].hidden = !bookUnlocked(2) || (atHome && mapView !== 'c2');
+    for (var hj = mark3; hj < box.children.length; hj++) box.children[hj].hidden = PAGE !== 'campaign3';
+    $('btnBook2').hidden = !bookUnlocked(2);
+    $('btnBook3').hidden = !bookUnlocked(3);
+    ['btnCamp4'].forEach(function (id) { var el = $(id); if (el) el.hidden = !campaign4Unlocked(); });
+    if (PAGE === 'campaign3') { ['btnBook2', 'btnBook3', 'btnMap', 'btnFree', 'mapFree'].forEach(function (id) { var el = $(id); if (el) el.hidden = true; }); }
+    if (atHome) { $('homeView').hidden = mapView !== 'home'; $('campView').hidden = mapView === 'home'; buildHome(); $('screenMap').scrollTop = 0; }
     $('freeBest').textContent = P.freeBest ? 'best: wave ' + P.freeBest : '';
-    show('map'); if (window.AppNotes) AppNotes.setContext({ item: 'map', label: 'Campaign map' });
+    show('map'); if (window.AppNotes) AppNotes.setContext({ item: 'map', label: mapView === 'home' ? 'Home' : 'Campaign map' });
+  }
+  // ---- the home screen (index.html): campaign 1, More (campaigns 2 to 4), then the books ----------------
+  var mapView = 'home';   // 'home', or the campaign whose map is showing ('c1' or 'c2')
+  var BOOK_NAMES = ['The Keeper of the Wheel', 'The Long Road', 'The Lanes', 'The Newcomer'];
+  // a book opens once the one before it is read in the Lore (the Lore saves which books are open); draft mode opens all
+  function loreBookOpen(n) {
+    if (n <= 1 || +S.preview) return true;
+    try { return (JSON.parse(localStorage.getItem('fgw.lore.open') || '[]') || []).indexOf(n) >= 0; } catch (e) { return false; }
+  }
+  function starsOf(prefix, chapters, perChapter) {
+    var got = 0, all = 0;
+    for (var n = 1; n <= chapters; n++) for (var l = 1; l <= perChapter; l++) { all += 3; got += P.stars[prefix + n + 'l' + l] || 0; }
+    return got + ' of ' + all + ' stars';
+  }
+  function homeCard(parent, title, sub, lockedSub, open, go) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'homeCard'; b.disabled = !open;
+    var t = document.createElement('span'); t.className = 'hcTitle'; t.textContent = title;
+    var s = document.createElement('span'); s.className = 'hcSub'; s.textContent = open ? sub : lockedSub;
+    b.appendChild(t); b.appendChild(s);
+    if (open) b.addEventListener('click', function () { Au.init(); Au.play('tap'); go(); });
+    parent.appendChild(b);
+  }
+  function buildHome() {
+    var list = $('campList'), more = $('campMore'), books = $('bookList');
+    list.textContent = ''; more.textContent = ''; books.textContent = '';
+    var toC1 = function () { mapView = 'c1'; showMap(); }, toC2 = function () { mapView = 'c2'; showMap(); };
+    homeCard(list, 'Campaign 1: The Waking Heart', F.CHAPTERS.length + ' chapters · ' + starsOf('c', F.CHAPTERS.length, 3), '', true, toC1);
+    homeCard(more, 'Campaign 2: The Gear Works', starsOf('b2c', F.B2_CHAPTERS.length, F.B2_LV), 'Locked: finish campaign 1', bookUnlocked(2), toC2);
+    homeCard(more, 'Campaign 3: The Lanes', starsOf('b3c', F.B3_CHAPTERS.length, F.B3_LV), 'Locked: finish campaign 2', bookUnlocked(3), goCampaign3);
+    homeCard(more, 'Campaign 4: The Settled Valley', 'Levels, sub-levels, asset viewer', 'Locked: finish campaign 3', campaign4Unlocked(), function () { location.href = 'campaign4.html'; });
+    for (var n = 1; n <= 4; n++) (function (n) {
+      homeCard(books, 'Book ' + n + ': ' + BOOK_NAMES[n - 1],
+        n === 4 ? 'Choose your own adventure: make your character, then choose each page' : 'Read the chapters one at a time',
+        'Locked: finish book ' + (n - 1) + ' (or turn on Draft mode)', loreBookOpen(n), function () { location.href = 'lore.html#' + n + '-1'; });
+    })(n);
   }
   function showStory(c) {
     cfg = c; var tier = F.tierFor(c.idx, S.reading), st = c.story;
@@ -973,12 +1012,12 @@
       h.addEventListener('click', function () { var sec = h.parentNode, open = sec.getAttribute('data-collapsed') === 'true'; sec.setAttribute('data-collapsed', String(!open)); h.setAttribute('aria-expanded', String(open)); h.querySelector('.mark').textContent = open ? '▾' : '▸'; });
     });
     $('btnFree').addEventListener('click', function () { $('drawer').hidden = true; Au.init(); showStory(F.freeConfig({ quick: +S.quick, mode: S.mode })); });
-    $('btnMap').addEventListener('click', function () { $('drawer').hidden = true; leaveLevel(); showMap(); });
-    $('jump1').addEventListener('click', function () { var m = $('mapGrid'); if (m && m.scrollIntoView) m.scrollIntoView(); });
-    $('jump2').addEventListener('click', function () { var el = $('book2Head'); if (el && el.scrollIntoView) el.scrollIntoView(); });
-    $('jump3').addEventListener('click', goCampaign3);
-    function openBook(n) { if (!bookUnlocked(n)) return; $('drawer').hidden = true; leaveLevel(); showMap(); var el = $('book' + n + 'Head'); if (el && el.scrollIntoView) el.scrollIntoView(); }
-    $('btnBook2').addEventListener('click', function () { openBook(2); });
+    $('btnMap').addEventListener('click', function () { $('drawer').hidden = true; leaveLevel(); mapView = 'home'; showMap(); });
+    if ($('moreBtn')) $('moreBtn').addEventListener('click', function () {
+      var m = $('campMore'), open = m.hidden; m.hidden = !open; this.textContent = open ? 'Less' : 'More'; this.setAttribute('aria-expanded', String(open));
+    });
+    if ($('backHome')) $('backHome').addEventListener('click', function () { Au.init(); Au.play('tap'); mapView = 'home'; showMap(); });
+    $('btnBook2').addEventListener('click', function () { if (!bookUnlocked(2)) return; $('drawer').hidden = true; leaveLevel(); mapView = 'c2'; showMap(); });
     $('btnBook3').addEventListener('click', goCampaign3);
     if ($('btnCamp4')) $('btnCamp4').addEventListener('click', function () { if (campaign4Unlocked()) location.href = 'campaign4.html'; });
     if ($('jumpCamp4')) $('jumpCamp4').addEventListener('click', function (e) { if (!campaign4Unlocked()) { e.preventDefault(); return; } });

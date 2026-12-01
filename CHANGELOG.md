@@ -2,6 +2,15 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.19.0
+
+- **Home screen.** The game opens on a home screen with campaigns and books.
+  - **Campaigns:** Campaign 1 is shown; **More** shows campaigns 2, 3 and 4 under it. Each one opens its own campaign map (campaigns 3 and 4 open their own pages). Campaign 2 is locked until campaign 1 is complete, 3 until 2, 4 until 3.
+  - **Books:** Books 1 to 4 are listed. Books 2 to 4 are locked until the book before is read in the Lore (the Lore saves which books are open). Book 4 is the choose-your-own-adventure: its button opens the Lore at book 4, where the character is made first.
+  - **Draft mode** (⚙️ Settings, top of "Levels and books", default Off): On opens every campaign and every book, for testing and drafts. It replaces the old Preview switch.
+- **Lore scrolling fixed.** The Lore page could not scroll because the shared stylesheet locked the page root; the root now scrolls on the Lore page.
+- **Lore "Draft mode" is now "Page ratings"** (the page-rating switch), so the name no longer clashes with the game's Draft mode.
+
 ## 0.18.2
 
 - **Book 4: characters and balance.**
