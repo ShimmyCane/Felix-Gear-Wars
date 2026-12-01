@@ -12,10 +12,10 @@
   'use strict';
   var D = root.C4DATA || (typeof require === 'function' ? require('./c4-data.js') : null);
   var N = 16, STOCK = { x: 1, y: 1 };
-  var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy',
+  var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy', 'eggs',
     'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts', 'care', 'oil', 'brass', 'runes'];
   var PAIRS = D.TRADE_PAIRS || {};
-  var FOOD = ['bread', 'meat', 'cheese'];
+  var FOOD = ['bread', 'meat', 'cheese', 'eggs'];
   var W = D.WORK, ADULT = W.adultAge;
 
   function zero() { var o = {}; RES.forEach(function (k) { o[k] = 0; }); return o; }
@@ -48,6 +48,8 @@
     for (var k in lv.start) S.stock[k] = lv.start[k];
     S.occ[key(STOCK.x, STOCK.y)] = { kind: 'stock' };
     // the buildings the level starts with are placed first, so the trees and rocks can grow near them
+    S.woods = [];
+    S.ponds = [];
     ['townhall'].concat(lv.startBuildings || []).forEach(function (type) {
       var c = nearestFree(S, type);
       if (!c) return;
@@ -78,10 +80,12 @@
       if (!free.length) break;
       var seed = free[Math.floor(S.rng() * Math.min(free.length, 30))];
       var size = S.rng() < 0.6 ? Math.min(treesLeft, 3 + Math.floor(S.rng() * 3)) : 1;
+      var grp = [];
       free.slice().sort(function (a, b) { return dist(a, seed) - dist(b, seed); }).slice(0, size).forEach(function (q) {
         var tr = { kind: 'tree', cx: q.x, cy: q.y, phase: W.treePhases, worker: null, t: 0, variant: VARIANTS[Math.floor(S.rng() * VARIANTS.length)] };
-        S.trees.push(tr); S.occ[key(q.x, q.y)] = { kind: 'tree', ref: tr }; treesLeft--;
+        S.trees.push(tr); S.occ[key(q.x, q.y)] = { kind: 'tree', ref: tr }; treesLeft--; grp.push(tr);
       });
+      if (grp.length) S.woods.push(newWood(S, grp));
     }
     // Rocks: single rocks and small outcrops of two.
     var rocksLeft = lv.rocks; guard = 0;
@@ -95,10 +99,45 @@
         S.rocks.push(rk); S.occ[key(q.x, q.y)] = { kind: 'rock', ref: rk }; rocksLeft--;
       });
     }
+    // ponds: a two by two pond on free ground, with fish in it
+    for (n = 0; n < (lv.ponds || 1); n++) {
+      var pond = null;
+      for (var px = 2; px < N - 2 && !pond; px++) for (var py = 2; py < N - 2 && !pond; py++) {
+        if (Math.abs(px - STOCK.x) + Math.abs(py - STOCK.y) >= 6 && freeArea(S, px, py, 2) === null) pond = { x: px, y: py };
+      }
+      if (!pond) break;
+      for (var wx = pond.x; wx < pond.x + 2; wx++) for (var wy = pond.y; wy < pond.y + 2; wy++) S.occ[key(wx, wy)] = { kind: 'water' };
+      S.ponds.push({ cx: pond.x, cy: pond.y, size: 2, fish: D.WILD.pondStart, cap: D.WILD.fishCap, worker: null });
+    }
     for (n = 0; n < (lv.villagers || 2); n++) addPerson(S, { age: 18 + Math.floor(S.rng() * 17), home: null, hungry: true });
     return S;
   }
 
+  // A wood (a group of trees) with the game that lives in it: rabbits, and sometimes a deer.
+  function newWood(S, trees) {
+    var cx = 0, cy = 0;
+    trees.forEach(function (t) { cx += t.cx; cy += t.cy; });
+    var game = { rabbit: 3, deer: S.rng() < 0.5 ? 1 : 0 };
+    return { cx: cx / trees.length, cy: cy / trees.length, trees: trees, game: game };
+  }
+  function gameIn(w) { return (w.game.rabbit || 0) + (w.game.deer || 0); }
+  // The nearest wood with game in it, anywhere on the map (hunters scour the whole map).
+  function takeGame(S, b) {
+    var best = null, bd = 1e9;
+    S.woods.forEach(function (w) { if (gameIn(w) > 0) { var d = dist({ x: w.cx, y: w.cy }, pointOf(b)); if (d < bd) { bd = d; best = w; } } });
+    if (!best) return null;
+    var kind = best.game.deer > 0 && S.rng() < 0.5 ? 'deer' : (best.game.rabbit > 0 ? 'rabbit' : 'deer');
+    best.game[kind] -= 1;
+    return { meat: D.GAME[kind].meat, at: { x: best.cx, y: best.cy }, what: kind };
+  }
+  // The nearest pond with fish in it.
+  function takeFish(S, b) {
+    var best = null, bd = 1e9;
+    S.ponds.forEach(function (p) { if (p.fish > 0) { var d = dist({ x: p.cx + 1, y: p.cy + 1 }, pointOf(b)); if (d < bd) { bd = d; best = p; } } });
+    if (!best) return null;
+    best.fish -= 1;
+    return { meat: D.WILD.fishMeat, at: { x: best.cx + 1, y: best.cy + 1 }, what: 'fish' };
+  }
   function addPerson(S, o) {
     var v = { id: S.nextId++, age: o.age, sex: o.sex || (S.rng() < 0.5 ? 'f' : 'm'), home: o.home || null,
       job: null, task: null, x: STOCK.x + 0.5, y: STOCK.y + 0.5, waiting: false, trained: 0, trades: {}, yearMark: Math.floor(o.age),
@@ -628,8 +667,21 @@
     else if (bare) { bare.ph = 'sprout'; bare.t = 0; b.act = 0; }
     else b.act = W.farmAct;                                   // nothing to do yet
   }
+  function harvest(S, b, dt, d) {
+    if (!b.worker) return;
+    b.pending = b.pending || [];
+    b.t += dt * speedOfId(S, b.worker) * stageSpeed(b);
+    if (b.t < d.every) return;
+    if (b.buffer + b.pending.reduce(function (a, p) { return a + p.meat; }, 0) >= b.cap) { b.t = d.every; return; }
+    b.t = 0;
+    var got = d.hunt ? takeGame(S, b) : takeFish(S, b);
+    if (!got) return;                                     // nothing left to catch: the hunter waits
+    var walk = dist(got.at, pointOf(b)) * W.walk * 2;      // there and back, carrying the catch
+    b.pending.push({ at: S.t + walk, meat: got.meat });
+  }
   function produce(S, b, dt) {
     var d = def(b.type);
+    if (d.hunt || d.fish) return harvest(S, b, dt, d);
     if (d.farm) return farmStep(S, b, dt, (b.worker ? speedOfId(S, b.worker) : 1) * stageSpeed(b), b.worker ? effOf(S, b.worker, b.type) : 1);
     if (!d.every || !b.worker) return;
     if (d.uses) for (var item in d.uses) if ((b.inbox[item] || 0) < d.uses[item]) return;   // waiting for input
@@ -786,6 +838,26 @@
     growPeople(S, dt);
     gather(S, dt);
     S.buildings.forEach(function (b) { produce(S, b, dt); });
+    // catches arrive at the lodge after the walk
+    S.buildings.forEach(function (b) {
+      if (!b.pending) return;
+      b.pending = b.pending.filter(function (p) {
+        if (S.t < p.at) return true;
+        b.buffer = Math.min(b.cap, b.buffer + p.meat);
+        S.made[b.makes || 'meat'] = (S.made[b.makes || 'meat'] || 0) + p.meat;
+        return false;
+      });
+    });
+    S.regrowT = (S.regrowT || 0) + dt;
+    if (S.regrowT >= D.WILD.refill) {
+      S.regrowT = 0;
+      S.woods.forEach(function (w) { if (gameIn(w) < D.WILD.cap) { if (S.rng() < 0.6) w.game.rabbit = (w.game.rabbit || 0) + 1; else w.game.deer = (w.game.deer || 0) + 1; } });
+    }
+    S.fishT = (S.fishT || 0) + dt;
+    if (S.fishT >= D.WILD.fishRefill) {
+      S.fishT = 0;
+      S.ponds.forEach(function (p) { if (p.fish < p.cap) p.fish += 1; });
+    }
     // The tax collector: while the counting house has a worker, every cottage and manor with people in it pays a coin each minute.
     if (S.buildings.some(function (b) { return b.type === 'counting' && b.worker; })) {
       S.taxT = (S.taxT || 0) + dt;

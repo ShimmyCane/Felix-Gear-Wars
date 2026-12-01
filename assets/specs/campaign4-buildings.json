@@ -3379,6 +3379,86 @@
    ]
   },
   {
+   "id": "coop",
+   "name": "Chicken coop",
+   "size": 2,
+   "description": "Chickens eat feed and lay eggs. Eggs are food for the valley.",
+   "prompt": "A two-by-two chicken coop: a low wooden coop with a red-brown roof, cream nest boxes and a dark pop door, storybook folk style.",
+   "design": {
+    "layout": "A low wooden coop with a run fenced in grass and nest boxes along one wall.",
+    "outdoors": "Hens scratching in the run, eggs gathered from the nest boxes, feed carried in.",
+    "moving_parts": [
+     "the hens",
+     "the poultry keeper"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
+   "boxes": [
+    [
+     1,
+     1,
+     0,
+     19,
+     19,
+     4,
+     "wood"
+    ],
+    [
+     1,
+     1,
+     4,
+     19,
+     19,
+     5,
+     "darkRoof"
+    ],
+    [
+     2,
+     2,
+     5,
+     18,
+     18,
+     6,
+     "darkRoof"
+    ],
+    [
+     4,
+     4,
+     0,
+     8,
+     8,
+     2,
+     "cream"
+    ],
+    [
+     12,
+     4,
+     0,
+     16,
+     8,
+     2,
+     "cream"
+    ],
+    [
+     8,
+     19,
+     0,
+     12,
+     20,
+     3,
+     "dark"
+    ]
+   ],
+   "animations": [
+    {
+     "id": "hens",
+     "frames": 3,
+     "fps": 2,
+     "what": "The hens shuffle and peck in the run in three steps."
+    }
+   ]
+  },
+  {
    "id": "trading",
    "name": "Trading post",
    "size": 2,

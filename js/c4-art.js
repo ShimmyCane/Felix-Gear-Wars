@@ -119,7 +119,8 @@
     guard:       { shirt: 0x6a6a74, hat: 0x4a4a52, pants: 0x3a3a42, apron: 0x5a4a32 },
     pressman:    { shirt: 0xb08a4a, hat: 0x6b5a3a, pants: 0x4a3a2a, apron: 0x8a6a3a },
     brassmaker:  { shirt: 0xb0883a, hat: 0x4a3a2a, pants: 0x3a3028, apron: 0x6a5030 },
-    'rune scholar': { shirt: 0x3a3a6a, hat: 0x2a2a4a, pants: 0x2a2a3a, apron: 0x5a5a8a }
+    'rune scholar': { shirt: 0x3a3a6a, hat: 0x2a2a4a, pants: 0x2a2a3a, apron: 0x5a5a8a },
+    'poultry keeper': { shirt: 0x9a8a5a, hat: 0x8a6a3a, pants: 0x4a3a2a, apron: 0x6a5a3a }
   };
   C.star = 0xf4c542;                                   // the specialist's star (one voxel above the head)
 
@@ -142,12 +143,12 @@
   // Which role works which building, and the tool that role carries.
   const ROLE_OF = { farm: 'farmer', barn: 'farmer', mill: 'miller', bakery: 'baker', sawmill: 'sawyer', fishery: 'fisher',
     hunting: 'hunter', pasture: 'cowherd', cheesemaker: 'cheesemaker', tailor: 'tailor', apothecary: 'apothecary', store: 'courier',
-    hospital: 'healer', keep: 'guard', oilpress: 'pressman', brassworks: 'brassmaker', runetower: 'rune scholar', trading: 'trader',
+    hospital: 'healer', keep: 'guard', oilpress: 'pressman', brassworks: 'brassmaker', runetower: 'rune scholar', trading: 'trader', coop: 'poultry keeper',
     brewery: 'brewer', smithy: 'ironsmith', forge: 'ironsmith', charcoal: 'charcoal burner', mine: 'miner', sty: 'pig keeper',
     herbs: 'herbalist', apiary: 'beekeeper', counting: 'clerk', school: 'teacher', cart: 'wheelwright', market: 'trader' };
   const TOOL_OF = { farmer: 'hoe', miller: 'none', baker: 'peel', sawyer: 'saw', fisher: 'rod', hunter: 'bow', cowherd: 'stick',
     cheesemaker: 'pail', tailor: 'shears', apothecary: 'bottle', carrier: 'none', builder: 'hammer', woodcutter: 'axe', quarrier: 'pick', none: 'none',
-    courier: 'none', mason: 'hammer', wheelwright: 'saw', trader: 'none', healer: 'none', guard: 'stick', pressman: 'stick', brassmaker: 'hammer', 'rune scholar': 'none', brewer: 'stick', ironsmith: 'hammer', 'charcoal burner': 'stick', miner: 'pick', 'pig keeper': 'stick', herbalist: 'sickle', beekeeper: 'none', teacher: 'none', clerk: 'none' };
+    courier: 'none', mason: 'hammer', wheelwright: 'saw', trader: 'none', healer: 'none', guard: 'stick', pressman: 'stick', brassmaker: 'hammer', 'rune scholar': 'none', 'poultry keeper': 'stick', brewer: 'stick', ironsmith: 'hammer', 'charcoal burner': 'stick', miner: 'pick', 'pig keeper': 'stick', herbalist: 'sickle', beekeeper: 'none', teacher: 'none', clerk: 'none' };
 
   // A builder or worker. leg: 's' stands, 0 or 1 is a stride. tool: a TOOL name or 'none'. arm: 1 raises the tool.
   // carry: a load on the back. role: the wardrobe. star: a specialist's star above the head.

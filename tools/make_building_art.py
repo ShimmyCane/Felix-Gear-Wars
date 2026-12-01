@@ -383,6 +383,19 @@ def trading(g):
     g.box(8, 10, 1, 12, 12, 3, 'steel')         # a weighing scale
 
 
+def coop(g):
+    g.box(1, 1, 0, 19, 19, 4, 'wood')           # a low coop
+    g.roof(1, 1, 19, 19, 4, 'darkRoof', 2)
+    g.box(4, 4, 0, 8, 8, 2, 'cream')            # hens' nest boxes
+    g.box(12, 4, 0, 16, 8, 2, 'cream')
+    g.box(8, 19, 0, 12, 20, 3, 'dark')          # the pop door
+
+
+def coop_yard(g):
+    g.box(0, 0, 0, 20, 20, 1, 'grass')
+    g.box(0, 0, 1, 20, 1, 2, 'wood')            # a fence round the run
+
+
 # id, name, cells across, design, description, prompt, animation plan (id, frames, fps, what)
 BUILDINGS = [
     ('house', 'Hut', 1, hut,
@@ -513,6 +526,10 @@ BUILDINGS = [
      'Rune stones are read and cut here. A tall stone tower with a slit window and a rune stone in the yard.',
      'A two-by-two rune tower: a tall stone tower with a dark roof, a slit window glowing blue, a rune stone in the yard, storybook folk style.',
      [('glow', 3, 2, 'the rune in the window glows')]),
+    ('coop', 'Chicken coop', 2, coop,
+     'Chickens eat feed and lay eggs. Eggs are food for the valley.',
+     'A two-by-two chicken coop: a low wooden coop with a red-brown roof, cream nest boxes and a dark pop door, storybook folk style.',
+     [('hens', 3, 2, 'the hens shuffle and peck in the run')]),
     ('trading', 'Trading post', 2, trading,
      'Buys what the valley is short of and sells what it has too much of. An open square with stalls, crates and a scale.',
      'A two-by-two trading post: a planked square, two stalls with striped awnings, crates and a steel scale, storybook folk style.',
@@ -562,6 +579,9 @@ DETAIL = {
     'school': {'layout': 'A cream hall with a yard for the children, a bench under the windows and a bell in a cupola.',
                'outdoors': 'Children in the yard, a teacher at the door, the bell rung at the start of the day.',
                'moving': ['the bell', 'the children', 'the teacher']},
+    'coop': {'layout': 'A low wooden coop with a run fenced in grass and nest boxes along one wall.',
+             'outdoors': 'Hens scratching in the run, eggs gathered from the nest boxes, feed carried in.',
+             'moving': ['the hens', 'the poultry keeper']},
     'counting': {'layout': 'A stone office with a green roof, a door onto the square and a ledger shelf inside.',
                  'outdoors': 'Carts of planks being weighed, clerks coming and going with tallies.',
                  'moving': ['a page turning in the window', 'the clerk at the door']},
@@ -679,6 +699,7 @@ ANIM_TEXT = {
     ('apiary', 'bees'): 'A few bees circle the hives in four steps, going in and out.',
     ('school', 'bell'): 'The small bell rings at the start of the day, three swings.',
     ('counting', 'ledger'): 'A page turns in the window, two frames.',
+    ('coop', 'hens'): 'The hens shuffle and peck in the run in three steps.',
     ('house', 'hearth'): 'The window flickers as if a fire is lit inside, two frames, a slow warm beat.',
     ('shack', 'smoke'): 'Smoke rises from the stove pipe in two puffs; the top curls to the side in the second frame.',
     ('cottage', 'smoke'): 'Two puffs from the chimney; the second drifts further up and thins.',
