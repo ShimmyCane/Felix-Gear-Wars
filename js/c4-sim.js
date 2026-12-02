@@ -245,7 +245,7 @@
     var h = 50 + 10 * homeQ(v);
     if (v.home && v.home.candleUntil > S.t) h += 3;                                    // a candle lit in the home
     if (S.buildings.some(function (b) { return b.type === 'townhall'; })) h += 5;   // the Town hall: everyone is a little happier
-    if (S.buildings.some(function (b) { return b.type === 'keep'; })) h += 3;        // the keep: the valley feels safer
+    if (S.buildings.some(function (b) { return b.type === 'keep' && !!b.worker; })) h += 3;        // the keep: the valley feels safer
     if ((S.stock.care || 0) > 0) h += 3;                                              // the hospital's care
     if (S.t - v.lastMeal > hungerOf(v)) h -= 20; else if (S.t - v.lastMeal < 20) h += 5;
     return h;
@@ -521,12 +521,15 @@
   }
 
   // ---- jobs (the player's choice) ----
+  // A building that takes a worker: one that makes something, a farm, or a post (school, keep, market, tavern) that works only while someone is on it.
+  function needsWorker(d) { return !!(d.every || d.farm || d.post); }
+  function staffed(S, type) { return S.buildings.some(function (b) { return b.type === type && !!b.worker; }); }
   function workable(S, kind, ref) {
     if (kind === 'tree' && ref.sapling) return 'that sapling is too young to cut';
     if (kind === 'tree') return ref.phase > 0 ? null : 'that tree is down';
     if (kind === 'rock' && ref.ore) return 'that is ore: the miner works it';
     if (kind === 'rock') return ref.phase > 0 ? null : 'that rock is quarried out';
-    if (kind === 'building') { var d = def(ref.type); return (d.every || d.farm) ? null : 'that does not need a worker'; }
+    if (kind === 'building') { var d = def(ref.type); return needsWorker(d) ? null : 'that does not need a worker'; }
     return 'unknown';
   }
   function releaseJob(v) {
@@ -626,7 +629,7 @@
   function targetAt(S, x, y) {
     var o = S.occ[key(x, y)];
     if (!o) return null;
-    if (o.kind === 'building' && (def(o.ref.type).every || def(o.ref.type).farm)) return { kind: 'building', ref: o.ref };
+    if (o.kind === 'building' && needsWorker(def(o.ref.type))) return { kind: 'building', ref: o.ref };
     if (o.kind === 'tree' && o.ref.phase > 0) return { kind: 'tree', ref: o.ref };
     if (o.kind === 'rock' && o.ref.phase > 0) return { kind: 'rock', ref: o.ref };
     return null;
@@ -1216,7 +1219,7 @@
     // the bars: from the afternoon to the evening, people who have eaten some time ago go for one more meal
     var barHour = phase >= 90 && phase < W.year - W.nightLength - 30;
     if (barHour) S.buildings.forEach(function (h) {
-      if (!def(h.type).bar) return;
+      if (!def(h.type).bar || !h.worker) return;   // the tavern serves while a barkeep is there
       S.villagers.forEach(function (v) {
         if (v.task || !isAdult(v) || S.t - v.lastMeal < hungerOf(v) / 2) return;
         if (barGuests(S, h).length >= barCapacity(h)) return;         // every seat is taken or spoken for
@@ -1925,11 +1928,11 @@
       }
     }
     S.buildings.forEach(function (b) {
-      if (!def(b.type).bank) return;
+      if (!def(b.type).bank || !b.worker) return;   // the caravan comes while a merchant keeps the market
       b.caravanT = (b.caravanT || 0) + dt * stageSpeed(b);   // an upgraded market's caravans come sooner and carry more
       if (b.caravanT >= W.year) { b.caravanT = 0; caravan(S, b); }   // a caravan a day
     });
-    var school = S.buildings.some(function (b) { return b.type === 'school'; });
+    var school = staffed(S, 'school');       // a school teaches only while a teacher is on the job
     schoolEnrolment(S, school, dt);
     if (!night) S.villagers.forEach(function (v) {
       if (v.enrolled) { v.trained += dt * W.schoolBonus; return; }   // enrolled adults study; they do not work
@@ -1941,7 +1944,7 @@
     S.dispatchT += dt;
     S.buildings.forEach(function (b) {
       var d = def(b.type);
-      if (!(d.every || d.farm) || b.worker) { b.vacantSince = null; return; }
+      if (!needsWorker(d) || b.worker) { b.vacantSince = null; return; }
       if (b.vacantSince == null) b.vacantSince = S.t;
       if (S.t - b.vacantSince >= W.postAfter && S.jobBoard.indexOf(b) < 0) S.jobBoard.push(b);
     });

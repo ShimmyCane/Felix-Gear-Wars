@@ -589,7 +589,7 @@
     if (sel) {
       S.trees.forEach(function (tr) { if (tr.phase > 0 && !tr.worker && !tr.sapling) outline(tr.cx, tr.cy, '#e0a020'); });
       S.rocks.forEach(function (r) { if (r.phase > 0 && !r.worker) outline(r.cx, r.cy, '#e0a020'); });
-      S.buildings.forEach(function (b) { var d = D.BUILD[b.type], f = FOOT(b); if ((d.every || d.farm) && !b.worker) outline(b.cx, b.cy, '#e0a020', f.w, f.h); });
+      S.buildings.forEach(function (b) { var d = D.BUILD[b.type], f = FOOT(b); if ((d.every || d.farm || d.post) && !b.worker) outline(b.cx, b.cy, '#e0a020', f.w, f.h); });
     }
     // farm plots: each plot is coloured by its stage (bare, sprouting, growing, ripe, resting)
     var PLOT = { bare: '#b98a50', sprout: '#a6d872', grow: '#5fb84a', ripe: '#e8c040', rest: '#8a7044' };
@@ -699,7 +699,7 @@
     // workplaces: a dot per worker place on the front tile (blue empty, green worked), orange when materials are missing
     S.buildings.forEach(function (b) {
       var bd = D.BUILD[b.type];
-      if (!(bd.every || bd.farm)) return;
+      if (!(bd.every || bd.farm || bd.post)) return;
       var cf = FOOT(b);
       items.push({ d: depth(b.cx + cf.w, b.cy + cf.h) + 0.5, draw: function () {
         var q = toScreen(b.cx + cf.w - 0.5, b.cy + cf.h - 0.5), slots = (b.stage || 1) >= 3 ? 2 : 1;
@@ -906,7 +906,7 @@
     }
     if (focusB === b) lines.push('<b>Following</b> the worker. Drag the valley to stop.');
     var upRow = '';
-    if (d.every || d.farm || d.bar || d.tiers) {
+    if (d.every || d.farm || d.post || d.bar || d.tiers) {
       var stg = b.stage || 1;
       upRow = '<div class="infoButtons"><button id="infoUpgrade" type="button"' + (stg >= 3 || b.upgrading ? ' disabled' : '') + '>' + (stg >= 3 ? 'Top stage (3 of 3)' : b.upgrading ? 'Upgrading…' : 'Upgrade to stage ' + (stg + 1) + (d.bar ? ' (one more table)' : d.tiers ? ' (room for ' + d.tiers.adults + ' more adult' + (d.tiers.adults > 1 ? 's' : '') + ' and ' + d.tiers.kids + ' more child' + (d.tiers.kids > 1 ? 'ren' : '') + ')' : '')) + '</button> <small>Stage ' + stg + ' of 3</small></div>';
     }
