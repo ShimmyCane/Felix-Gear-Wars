@@ -31,3 +31,4 @@ You look at the silver ring. Your heart is going faster than it has since the mo
 - [113] Go through as an envoy to the Horde captains (needs horde 2 or speech 2)
 - [158] Follow the army with a trader's wagon (needs trade 2 or coins 4)
 - [160] Keep a small farm and let the young ones go
+- [360] Follow the hidden thread you have been wondering about (needs speech 1) {intelligence+1}

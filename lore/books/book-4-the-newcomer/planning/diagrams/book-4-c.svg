@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1694" width="1100" height="1694">
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b1a12"/></marker></defs>
+<rect width="1100" height="1694" fill="#f4e7c4"/>
+<text x="30" y="42" font-size="22" font-weight="700" fill="#2b1a12">Book 4, outline C: The Town Desk</text>
+<text x="30" y="66" font-size="14" fill="#2b1a12" font-style="italic">You are the new keeper of the settled valley's town, with a desk, a ledger and no idea how anything works. Each</text>
+<line x1="550" y1="195" x2="530" y2="249" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="530" y1="317" x2="262" y2="371" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="530" y1="317" x2="530" y2="371" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="530" y1="317" x2="798" y2="371" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="262" y1="439" x2="262" y2="493" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="530" y1="439" x2="530" y2="493" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="798" y1="439" x2="798" y2="493" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="530" y1="561" x2="530" y2="615" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="530" y1="683" x2="396" y2="737" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="530" y1="683" x2="664" y2="737" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="396" y1="805" x2="396" y2="859" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="664" y1="805" x2="664" y2="859" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="530" y1="927" x2="530" y2="981" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="530" y1="1049" x2="396" y2="1103" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="530" y1="1049" x2="664" y2="1103" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="396" y1="1171" x2="396" y2="1225" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="664" y1="1171" x2="664" y2="1225" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="550" y1="1293" x2="550" y2="1347" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="262" y1="1415" x2="262" y2="1469" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="530" y1="1415" x2="530" y2="1469" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="798" y1="1415" x2="798" y2="1469" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="190" y="130" width="720" height="64" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
+<text x="550" y="154" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Your first day at the town desk: a ledger, a key, and a queue at the door</text>
+<rect x="405" y="252" width="250" height="64" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="530" y="276" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Twelve families need roofs. Who do</text>
+<text x="530" y="292" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">you ask?</text>
+<rect x="137" y="374" width="250" height="64" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
+<text x="262" y="398" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Memory: Osric's bridge, at night</text>
+<text x="262" y="414" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">(book 3)</text>
+<rect x="405" y="374" width="250" height="64" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
+<text x="530" y="398" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Memory: Pocket's company comes over</text>
+<text x="530" y="414" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">for bread (book 3)</text>
+<rect x="673" y="374" width="250" height="64" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="798" y="398" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Decide alone (no card; faster,</text>
+<text x="798" y="414" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">riskier)</text>
+<rect x="190" y="496" width="720" height="64" rx="12" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text x="550" y="520" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Knot 1: market day. Your first choices show</text>
+<rect x="405" y="618" width="250" height="64" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="530" y="642" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">The mill and the bakery argue;</text>
+<text x="530" y="658" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">prices jump</text>
+<rect x="271" y="740" width="250" height="64" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
+<text x="396" y="764" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Memory: the granary on wheels (book</text>
+<text x="396" y="780" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">2)</text>
+<rect x="539" y="740" width="250" height="64" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
+<text x="664" y="764" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Memory: Pim's first year at the</text>
+<text x="664" y="780" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Keep (book 2)</text>
+<rect x="190" y="862" width="720" height="64" rx="12" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text x="550" y="886" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Knot 2: the two traditions' feast</text>
+<rect x="405" y="984" width="250" height="64" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="530" y="1008" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">A law for the town, and who to ask</text>
+<rect x="271" y="1106" width="250" height="64" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
+<text x="396" y="1130" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Memory: the Stone Gate (book 3)</text>
+<rect x="539" y="1106" width="250" height="64" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
+<text x="664" y="1130" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Memory: the old King's nap (book 1)</text>
+<rect x="190" y="1228" width="720" height="64" rx="12" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text x="550" y="1252" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Knot 3: the town law. Each rule has a cost</text>
+<rect x="190" y="1350" width="720" height="64" rx="12" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text x="550" y="1374" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Knot 4: the Heart's second voice</text>
+<rect x="137" y="1472" width="250" height="64" rx="12" fill="#cdb8a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="262" y="1496" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">A town that runs itself</text>
+<rect x="405" y="1472" width="250" height="64" rx="12" fill="#cdb8a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="530" y="1496" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">A town that trusts its neighbours</text>
+<rect x="673" y="1472" width="250" height="64" rx="12" fill="#cdb8a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="798" y="1496" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Through the far ring</text>
+<text x="30" y="238" font-size="13" font-weight="700" fill="#b5482f" stroke="#f4e7c4" stroke-width="5" paint-order="stroke">Chapter 1: First Houses</text>
+<text x="30" y="604" font-size="13" font-weight="700" fill="#b5482f" stroke="#f4e7c4" stroke-width="5" paint-order="stroke">Chapter 2: Bread and Trade</text>
+<text x="30" y="970" font-size="13" font-weight="700" fill="#b5482f" stroke="#f4e7c4" stroke-width="5" paint-order="stroke">Chapter 3: The Valley Settled</text>
+<rect x="30" y="1584" width="1040" height="66" rx="10" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
+<text x="46" y="1606" font-size="14" font-weight="700" text-anchor="start" fill="#2b1a12" opacity="1">How to read it</text>
+<text x="46" y="1625" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">Green: the start. Sand: a choice or a scene. Gold: a knot, where every path still in the story meets again. Stone: an ending.</text>
+<text x="46" y="1644" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">Solid arrows: the next station. Dashed red: a later return, something carried into the next life, or a choice to wait.</text>
+<text x="30" y="1678" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-12-01. Source: lore/books/book-4-the-newcomer/outline-drafts/outline-c-the-town-desk.md (the map block)</text>
+</svg>

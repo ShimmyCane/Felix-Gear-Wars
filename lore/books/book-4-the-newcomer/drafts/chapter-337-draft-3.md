@@ -19,4 +19,5 @@ You could pay it back before she finishes counting. You could admit it and ask f
 - [117] Pay it back before she counts {good+1}
 - [117] Admit it and ask for time {speech+1}
 - [162] Keep it and hope
-- [404] Count the riders' wages again, alone
+- [404] Follow the hidden thread: count the riders' wages again, alone
+- [404] Look into the strange old secret behind it all, and find out what is really there

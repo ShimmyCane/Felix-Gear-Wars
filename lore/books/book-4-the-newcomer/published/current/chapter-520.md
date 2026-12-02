@@ -4,5 +4,5 @@ Grub asks for grain.
 
 ## Choices
 
-- [521] Give the grain {good+1}
-- [522] Bargain hard {chaos+1}
+- [521] Give the grain {good+1, item:grubsong}
+- [522] Bargain hard {chaos+1, item:grubsong}

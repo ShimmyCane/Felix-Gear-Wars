@@ -14,5 +14,4 @@ You could try to step back through the mist, ahead of yourself, if you know how.
 
 ## Choices
 
-- [217] Step back through the mist, ahead of yourself (needs runes 1 and item:mistmap)
 - [211] Follow the smoke back to the Keep {runes+1}

@@ -17,4 +17,5 @@ You came to speak for the Works. You could start with Hobb on his hill, or you c
 - [132] Talk to Sir Hobb on his hill {speech+1, charisma+1}
 - [132] Wake Mott, who is always asleep {horde+1, speech+1, charisma+1}
 - [229] Settle into your calling: Rider of the Horde's Left (needs evil 1 and horde 1)
-- [524] Answer the sleeper's question
+- [524] Follow the hidden thread: answer the sleeper's question
+- [524] Look into the strange old secret behind it all, and find out what is really there

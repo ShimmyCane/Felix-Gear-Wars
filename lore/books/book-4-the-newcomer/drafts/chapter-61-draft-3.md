@@ -25,3 +25,4 @@ You could keep going. Corby is waiting. Or you could stop, now, today, and take 
 - [67] Sell him more and more {coins+3, chaos+1}
 - [209] Stop now and pay Bartle back {good+1, law+1, coins-1, ledger+1, item:purse}
 - [319] Sell more, and hide the money behind the mill {coins+3, evil+1, stealth+1}
+- [460] Follow the hidden thread that you noticed on the way here

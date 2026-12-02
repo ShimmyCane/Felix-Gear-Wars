@@ -59,6 +59,26 @@ def simulate_lengths(book, readers=20000, seed=3):
     return lens
 
 
+def find_cycle(pages):
+    """A choice that leads back to a page the reader is still on the road from (a loop), or None. The full walk cannot run on a big book, so look directly."""
+    import sys
+    sys.setrecursionlimit(max(10000, 4 * len(pages)))
+    color = {}
+    start = min(n for n, p in pages.items() if p['kind'] == 'start')
+
+    def dfs(n):
+        color[n] = 1
+        for c in pages[n]['choices']:
+            t = c['target']
+            if color.get(t) == 1:
+                return (n, t)
+            if t not in color:
+                r = dfs(t)
+                if r: return r
+        color[n] = 2
+    return dfs(start)
+
+
 def report(book, meta, readers=20000, seed=3, words=None):
     cfg, pages = book['config'], book['pages']
     roads = {r['key']: r for r in cfg.get('roads', [])}
@@ -82,6 +102,9 @@ def report(book, meta, readers=20000, seed=3, words=None):
         if not v:
             unreached.append(n)
     warn = []
+    cyc = find_cycle(pages)
+    if cyc:
+        warn.append('LOOP: page %d has a choice back to page %d (a reader can go round for ever)' % cyc)
     tgt = cfg.get('ending_target')
     if tgt and len(ends_all) != tgt:
         warn.append('%d endings, the target is %d' % (len(ends_all), tgt))

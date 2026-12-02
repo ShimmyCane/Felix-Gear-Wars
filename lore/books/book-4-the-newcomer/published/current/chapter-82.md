@@ -22,5 +22,4 @@ She takes off her spectacles and folds them.
 
 - [210] Keep the Keep's market books {trade+1, ledger+1, item:ledger}
 - [210] Help Pim with the new ledger {ledger+1, works+1, item:ledger}
-- [244] Reach for something rarer: The Auditor Who Found a Kingdom (needs ledger 1 and intelligence 1)
 - [252] Take the quiet way: The Quartermaster's Debt (needs ledger 1 and good 1)

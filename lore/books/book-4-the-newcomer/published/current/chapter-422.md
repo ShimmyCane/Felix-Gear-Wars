@@ -4,5 +4,5 @@ Boredom, then a pattern.
 
 ## Choices
 
-- [423] Check every bolt {good+1}
+- [423] Check every bolt {good+1, item:checkedbolt}
 - [423] Ship it and hope {chaos+1}

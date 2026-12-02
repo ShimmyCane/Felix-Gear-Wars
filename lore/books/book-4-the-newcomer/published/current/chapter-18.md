@@ -20,3 +20,4 @@ The pieces of the trigger are still lying on the bench, waiting.
 
 - [91] Invent a better crossbow trigger (needs intelligence 2) {forge+1, intelligence+1, item:crossbow}
 - [92] Rush the order and cut corners {coins+2, health-1, charisma+2}
+- [420] Follow the hidden thread that you noticed on the way here

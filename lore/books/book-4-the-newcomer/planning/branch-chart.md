@@ -6,7 +6,7 @@ Chart: `planning/schematics/book-4-branches.svg` (made by `python3 -I tools/make
 - **Big knots (11, 22, 31, 38):** every road passes through; what you have learned decides which doors are open.
 - **Small knots (209 to 212):** one gathering before each big knot; they introduce people by who you sit with.
 - **Side branches (20, four pages each):** a branch hovers over a page on its road, takes you through four pages, and rejoins the same road; no new road is created. The Warden has two (the Pine Hermit, the Ferryman's Daughter), and so does every other road.
-- **Crossings:** a few choices carry a reader from one road to a neighbouring one (a guard to a trainer, a clerk to a smuggler). There are 59 today, concentrated in two pairs.
+- **Crossings:** a few choices carry a reader from one road to a neighbouring one (a guard to a trainer, a clerk to a smuggler). There are 60 today, concentrated in two pairs.
 
 ## Opportunities for minor knots (proposed, not wired)
 A minor knot is a **shared stretch of two or three pages** where roads that do not meet today walk together for a while, then part. It is smaller than a small knot (which is a single page) and sits inside an act. Reserved ids 550 to 600.
@@ -30,6 +30,7 @@ A minor knot is a **shared stretch of two or three pages** where roads that do n
 ## Pairs of roads that never cross today, and the minor knot that would join them
 | Pair | Minor knot that joins them |
 |---|---|
+| Warden and Maker | The Forge Opens; The Brass Works Floor |
 | Warden and Rune-Reader | The Forge Opens |
 | Warden and Broker | The Brass Works Floor |
 | Warden and Grave Lord | The Night Before the Gate |
@@ -49,7 +50,7 @@ A minor knot is a **shared stretch of two or three pages** where roads that do n
 | Rune-Reader and Go-Between | The Fever Wagons; The Mist Field |
 | Grave Lord and Go-Between | The Fever Wagons; The Mist Field |
 
-23 pairs never cross today. The 13 minor knots join 18 of them; the remaining 5 are pairs with little in common (a candidate for a later knot or none).
+24 pairs never cross today. The 13 minor knots join 19 of them; the remaining 5 are pairs with little in common (a candidate for a later knot or none).
 
 ## Design rules for a minor knot
 - Two or three pages, then every road leaves through its own door; nobody is forced to meet anyone.

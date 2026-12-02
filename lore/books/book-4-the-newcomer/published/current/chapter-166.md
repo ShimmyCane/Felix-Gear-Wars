@@ -18,4 +18,5 @@ You could help Grub's village through the winter. Or you could teach the childre
 
 - [111] Help Grub's village through the winter {horde+1, charisma+1}
 - [111] Teach Grub's children the meadow's songs {speech+1, good+1, item:songbook}
-- [520] Ride out to Grub's hungry village with a cart
+- [520] Follow the hidden thread: ride out to Grub's hungry village with a cart
+- [520] Look into the strange old secret behind it all, and find out what is really there
