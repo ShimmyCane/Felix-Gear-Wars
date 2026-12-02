@@ -12,4 +12,6 @@ The tin runs low. Then, strangely, it fills. People who passed with nothing retu
 
 The road has never been so busy. The keeper, who turns out to be a good listener, keeps a kettle going day and night.
 
+The first hard winter, the tin runs thin. You go without a coat, and nobody has to know.
+
 The toll is paid, and the road is open. To be continued.

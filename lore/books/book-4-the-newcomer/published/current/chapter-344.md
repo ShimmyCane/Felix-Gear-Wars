@@ -14,4 +14,6 @@ He is a hard teacher. Too much salt, he says. Too little. The onions go in befor
 
 You still hold a line when one is needed. But the line is mostly queues, now, and the enemy mostly hunger.
 
+Your hand still reaches for the spear in the dark, and finds the spoon.
+
 The pot is on, and the spoon is yours. To be continued.

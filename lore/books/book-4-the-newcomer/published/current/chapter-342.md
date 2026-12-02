@@ -14,4 +14,6 @@ On the first frost, somebody leaves a bowl of soup at the gate of the field. It 
 
 You did a wrong thing, and put it right, and the field is quieter for it.
 
+Linnet never mentions the buttons. You never forget them.
+
 The spade is yours, and the field is green. To be continued.

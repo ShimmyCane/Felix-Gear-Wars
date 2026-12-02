@@ -7891,7 +7891,7 @@ window.FGW_LORE = {
   {
    "no": 4,
    "title": "The Newcomer",
-   "version": 12,
+   "version": 13,
    "chapters": [
     {
      "n": 1,
@@ -11677,12 +11677,13 @@ window.FGW_LORE = {
       "\"Two lanterns see further than one,\" says Juno, and falls in beside you, and does not leave.",
       "You never ask anyone to forgive you. Some of them do anyway.",
       "At the crossroads where the three roads meet, somebody has hung a lantern on a post. Every night, somebody lights it, and nobody remembers any more whose job that is. Everybody's, now.",
+      "Some doors still close when they see the lantern coming, and you have learned to knock twice.",
       "The roads are long, and you are not walking alone. To be continued."
      ],
      "audio": "audio/lore/book4-ch42.mp3",
      "timing": null,
      "prompts": [],
-     "kind": "end:life",
+     "kind": "end:small",
      "status": "polished",
      "choices": []
     },
@@ -21235,12 +21236,13 @@ window.FGW_LORE = {
       "Now they teach each other to fish. They stand in the river up to their knees in a long row, with nets and sticks and a great deal of shouting. Their leader, the thin man with the big knife, has put it away, and uses it only for cutting bread.",
       "You keep the best seat by the fire, a flat stone with a blanket, and every night a pot of fish stew comes round, and a place is kept beside you.",
       "\"For the captain,\" says the thin man, with a very small bow.",
+      "A few of the old raiders will not meet your eye, and you let them.",
       "The raiders have a river, and you have a stone by the fire. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end:life",
+     "kind": "end:small",
      "status": "draft",
      "choices": []
     },
@@ -21497,12 +21499,13 @@ window.FGW_LORE = {
       "\"I voted the way you wanted,\" he says. \"And then I thought: I would like to know the person who made me feel so important.\"",
       "He is a round, anxious man with ink-stained fingers and a laugh that comes in short bursts. He talks for three hours. He leaves a tin of biscuits.",
       "The bribe turns into a standing lunch. Every Thursday, at noon, he arrives with something in a napkin. You never mention the purse again.",
+      "You never quite shake the feeling that the lunch was bought, and you pay for it every week.",
       "You have made a friend in high places. It was not the plan. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end:life",
+     "kind": "end:small",
      "status": "draft",
      "choices": []
     },
@@ -22251,12 +22254,13 @@ window.FGW_LORE = {
       "The bean rows are beautiful. They climb up the headstones, green and tender, and by midsummer the whole field is a hum of bees.",
       "A digger from the next village comes to help, a broad grinning man with a barrow and a whistle. He comes every day. By the autumn, he has stopped pretending it is about the beans.",
       "\"Best field in the valley,\" he says, leaning on his spade. \"You know that? It is the only one with such good company.\"",
+      "The beans grow over one corner that still makes you stop, now and then, and stand very still.",
       "The field is green, and the friend is here. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end:life",
+     "kind": "end:small",
      "status": "draft",
      "choices": []
     },
@@ -22271,12 +22275,13 @@ window.FGW_LORE = {
       "Visitors come. People who remember. A woman with a basket and a limp. A man with a medal. A pair of old soldiers who sit side by side for an hour without speaking. They stand a long time in front of a stone, and then they turn to you, and say thank you.",
       "Often they stay to chat. You make tea. You find a second cup. They talk about the war, and the people in it, and what happened to the cook, and the dog.",
       "It is a good place. It is a very good one. It is full of friends.",
+      "Some visitors pass by on the far side of the road, and you wave to them anyway.",
       "The field is kept, and the kettle is on. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end:life",
+     "kind": "end:small",
      "status": "draft",
      "choices": []
     },
@@ -22291,12 +22296,13 @@ window.FGW_LORE = {
       "You did not ask for this. It began with one friend, in one village, who said: \"If you are going to walk all that way, you should have somewhere to stop.\" The next village heard, and the next.",
       "Now there is a chain of lights across the whole valley. When you come over the hill at dusk, you can see them all, small and warm and gold, stretching away towards the horizon.",
       "You stop at each. You sit by every fire. And at the end of each night, you leave the lantern in the window, and your friend leaves the lamp.",
+      "Not every window lights for you. You walk past those slowly, and you are not angry.",
       "The lanterns are lit, and the road is warm. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end:life",
+     "kind": "end:small",
      "status": "draft",
      "choices": []
     },
@@ -22311,12 +22317,13 @@ window.FGW_LORE = {
       "When it is done, it is as long as the village green. You unroll it in the hall, with the whole valley watching.",
       "They come, on the first spring Sunday, in their best coats. You read the names aloud, one after another, slowly, in the warm quiet of the afternoon. Whenever a family hears theirs, someone stands, and someone else takes their hand.",
       "By the end, there is hardly a dry eye in the hall. A girl in the second row has fallen asleep against her mother's arm, and nobody wakes her.",
+      "There are names you wrote with a shaking hand, and you check each one twice.",
       "The names are read, and the families are here. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end:life",
+     "kind": "end:small",
      "status": "draft",
      "choices": []
     },
@@ -22331,12 +22338,13 @@ window.FGW_LORE = {
       "By the second spring they are as high as your head. By the third they are a green haze, rustling, with silver on the undersides of the leaves. Birds come. Frogs come. The marsh, which was a place of rust and silence, becomes a place of whispering.",
       "A boat arrives every Saturday. It is a little flat boat, with a lantern on the prow and a hamper in the stern. Someone sits in it, patient, and waves.",
       "You climb in. You eat lunch on the water under the trees. It is the best day of the week.",
+      "The reeds still whisper on cold nights, and you answer them.",
       "The willows are green, and the boat is coming. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end:life",
+     "kind": "end:small",
      "status": "draft",
      "choices": []
     },
@@ -23723,12 +23731,13 @@ window.FGW_LORE = {
       "\"Enough,\" says Bartle. \"A person who pays like that is a person who is sorry. I would rather have an apprentice than a thief.\"",
       "He teaches you the scales. He teaches you how to feel the weight of a sack through the sacking, and how to tell good flour by the way it clings to a thumb. Linnet, at the bakery door, nods to you now, and on Saturdays she saves you the end of the loaf.",
       "You made a mistake, and mended it, and the meadow remembers both.",
+      "Bartle still counts the sacks twice. He says it is habit. You both know better.",
       "The mill is warm, and the scales are true. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end:life",
+     "kind": "end:small",
      "status": "draft",
      "choices": []
     },
@@ -23744,12 +23753,13 @@ window.FGW_LORE = {
       "\"Keep it,\" says Crow. \"It knows you now.\"",
       "On the first frost, somebody leaves a bowl of soup at the gate of the field. It is Linnet. She does not stay to see you eat it, which is how you know you are forgiven.",
       "You did a wrong thing, and put it right, and the field is quieter for it.",
+      "Linnet never mentions the buttons. You never forget them.",
       "The spade is yours, and the field is green. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end:life",
+     "kind": "end:small",
      "status": "draft",
      "choices": []
     },
@@ -23789,12 +23799,13 @@ window.FGW_LORE = {
       "The thin boy, who has been ladling stew with enormous seriousness, looks at you for a long moment. Then he hands you the spoon.",
       "He is a hard teacher. Too much salt, he says. Too little. The onions go in before the meat, not after. By the end of the month the Free Spears are the best-fed company in the valley, and the quartermaster has started to say please.",
       "You still hold a line when one is needed. But the line is mostly queues, now, and the enemy mostly hunger.",
+      "Your hand still reaches for the spear in the dark, and finds the spoon.",
       "The pot is on, and the spoon is yours. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end:life",
+     "kind": "end:small",
      "status": "draft",
      "choices": []
     },
@@ -23809,12 +23820,13 @@ window.FGW_LORE = {
       "By noon the bridge is packed. Children run between the stalls with their cheeks full of honey. Bartle gives a speech. A boy wins a goat. Linnet hands out bread by the armful. The baron's paymaster, red-faced and bewildered, tries to pay for a pie and is told he cannot.",
       "By evening, the whole valley is singing, and nobody is quite sure who paid for it.",
       "It turns out to have been very good business. Everyone who was fed remembers. Everyone who remembers sends a customer.",
+      "The silver is gone, and so is the winter you had planned with it; you manage.",
       "The money is gone, and the friends are many. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end:life",
+     "kind": "end:small",
      "status": "draft",
      "choices": []
     },
@@ -23829,12 +23841,13 @@ window.FGW_LORE = {
       "The next day, two more. The day after, five. You put a lamp in the window of the toll-keeper's cottage and a bowl of soup on the sill, and a small hand-painted sign on the post: *If you cannot pay, you can still pass.*",
       "The tin runs low. Then, strangely, it fills. People who passed with nothing return with something: a loaf, a ribbon, three copper coins, a story. A woman brings a cheese the size of a wheel.",
       "The road has never been so busy. The keeper, who turns out to be a good listener, keeps a kettle going day and night.",
+      "The first hard winter, the tin runs thin. You go without a coat, and nobody has to know.",
       "The toll is paid, and the road is open. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end:life",
+     "kind": "end:small",
      "status": "draft",
      "choices": []
     },
@@ -23850,12 +23863,13 @@ window.FGW_LORE = {
       "\"I saved you a seat,\" she says. \"Sit down. You have been in the wrong job for years.\"",
       "You sit. The stew is hot. The inn is warm. Nobody in the room asks what you used to be.",
       "By the end of the winter you are washing up, and by the spring you are cooking. The company writes, and you write back, and every time somebody passes through, there is always a bowl.",
+      "The company never quite forgives the leaving, and sends a stiff letter at midwinter.",
       "The spear is on the wall, and the soup is hot. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end:life",
+     "kind": "end:small",
      "status": "draft",
      "choices": []
     },
@@ -23872,12 +23886,13 @@ window.FGW_LORE = {
       "He looks at the crown for a very long time. Then he looks at you. His face is as kind as it is tired.",
       "\"It can be asked,\" says the King. \"And it can be given. Stand up.\"",
       "He sets the crown on a shelf, where it gathers dust. That night you sleep in the Keep's warm kitchen, with a bowl of soup and a heap of blankets, and nobody locks the door.",
+      "The King forgives you at once. The Keep takes longer, and for a year you sit at the end of the table.",
       "The crown is home, and the quiet is kind. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end:life",
+     "kind": "end:small",
      "status": "draft",
      "choices": []
     },
@@ -23892,12 +23907,13 @@ window.FGW_LORE = {
       "The marsh comes. Frogs first, then a heron, then a line of small blue lights drifting up from the reeds. Then people, very carefully, in ones and twos: a ferryman, a girl with a net, a woman with a kettle.",
       "Nobody says anything about the rusted army, standing in the water. It is simply not what they came for. They came because the lantern was lit.",
       "By the end of the evening there are forty people in the tower, and a fire in the grate, and somebody has found a fiddle. A boy is asleep on the stairs.",
+      "The rusted army still stands in the water, and some nights you cannot look at it.",
       "The door is open, and the lamp is lit. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end:life",
+     "kind": "end:small",
      "status": "draft",
      "choices": []
     },
