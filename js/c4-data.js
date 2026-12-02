@@ -191,6 +191,10 @@
 
   // The version log, newest first. Shown in the Settings drawer of Campaign 4.
   var VERSIONS = [
+    { v: '0.3.1', when: '2026-12-02', notes: [
+      'A workplace with nothing to work from asks for its input first (the sawmill gets its wood sooner)',
+      'The building panel shows how many of that kind are in use, out of how many there are, and what is stored on site'
+    ] },
     { v: '0.3.0', when: '2026-12-01', notes: [
       'Look is the default tool: panning never places a building; tap a building to see inside it',
       'Building panel: empty or occupied, inputs, what it makes, and how many of each building the valley has',

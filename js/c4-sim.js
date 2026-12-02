@@ -868,7 +868,8 @@
       }
       if ((d.uses || d.alt) && b.worker) for (var item in Object.assign({}, d.uses, d.alt)) {
         var have = b.inbox[item] || 0, cap2 = storeOf(b);
-        if (have < cap2 && available(S, item) > 0) R.push({ kind: 'run', ref: b, item: item, prio: 2, urgency: 1 - have / cap2, at: pointOf(b) });
+        // a worker with nothing in the inbox to work from: its input run goes first
+        if (have < cap2 && available(S, item) > 0) R.push({ kind: 'run', ref: b, item: item, prio: have === 0 ? 1 : 2, urgency: 1 - have / cap2, at: pointOf(b) });
       }
     });
     S.buildings.concat([S.camp]).forEach(function (h) {
