@@ -12,6 +12,17 @@ The whole book as a framework: every page written or planned, checked and drawn 
 | `tree.html` | The interactive map: click a page, search, heat map, charts, endings, audit | the same command |
 | `report.md` | The numbers as a table | the same command |
 
+**Version 8 (2 December 2026):**
+| File | What it is |
+|---|---|
+| `todo.md` | The reader notes of 1 December and the work list for v8 |
+| `v8-map.md` | What the diagram keeps and drops, the new stubs (197 to 215) and the timeline in months |
+| `endings.md` | The 150-ending plan (75 happy and young, 37 suboptimal, 15 serious, 23 special) and the 102 new ending stubs |
+| `endings-v8.json` | Those 102 stubs as data (the story editor loads them, unlinked) |
+| `major-roads.md` | The ten major roads: three good, three neutral, three evil, one dancer, each with a dimension |
+| `story-editor.html` | The map you can edit in the browser (move, add, delete, link, colour by road); `python3 -I tools/make_story_editor.py` rebuilds it from `tree.md`. Export JSON, then `python3 -I tools/cyoa/cyoa.py md story-map.json` gives a ```tree block for `tree.md` |
+| `screenshots/` | Headless screenshots of the editor |
+
 Diagrams: `planning/schematics/book-4-tree.svg` and `book-4-charts.svg` (`python3 tools/make_planning_schematics.py`, from the JSON).
 **Road codes** name every road: letters for the eras of the life (A youth in the meadow, B the Heart leaves, C the Works years,
 D the long road, E the new Keep, F the gate opens, G the Gate War, H the truce, I the settled valley, J the second voice), two digits
