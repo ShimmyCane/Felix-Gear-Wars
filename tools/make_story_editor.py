@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Build planning/story-editor.html for a book: the roads and knots as a map you can edit (move, add, delete, link pages, add small knots).
+
+    python3 -I tools/make_story_editor.py            # book 4: reads planning/tree.md (and planning/story-map.json if you saved one)
+
+The page works from file://. It saves in the browser and exports story-map.json (positions and all) and tree.md lines.
+The source of truth stays planning/tree.md; paste the exported lines back there (the small knots are written as pages).
+"""
+import json, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, 'cyoa'))
+import cyoa_lib as L
+
+PLAN = os.path.join(os.path.dirname(HERE), 'lore', 'books', 'book-4-the-newcomer', 'planning')
+SMALL = {209, 210, 211, 212}          # the v8 small knots (written to tree.md as pages)
+
+def main():
+    mp = os.path.join(PLAN, 'story-map.json')
+    if os.path.exists(mp):
+        data = json.load(open(mp, encoding='utf-8'))
+    else:
+        book = L.load(os.path.join(PLAN, 'tree.md'), os.path.join(PLAN, 'cyoa_config.json'))
+        pages = []
+        for n in sorted(book['pages']):
+            p = book['pages'][n]
+            pages.append(dict(id=n, title=p['title'], kind='smallknot' if n in SMALL else p['kind'], status=p['status'], plot=p['plot'],
+                              choices=[dict(to=c['target'], text=c['text'], needs=c['needs'], effects=c['effects']) for c in p['choices']]))
+        retired = [126, 135, 140, 142, 143, 145, 180, 186, 188, 190]
+        data = dict(title='Book 4: The Newcomer', retired=retired, layout={}, pages=pages)
+    tpl = open(os.path.join(HERE, 'story_editor_template.html'), encoding='utf-8').read()
+    out = tpl.replace('/*DATA*/null/*END*/', json.dumps(data).replace('</', '<\\/'))
+    path = os.path.join(PLAN, 'story-editor.html')
+    open(path, 'w', encoding='utf-8').write(out)
+    print('wrote', os.path.relpath(path), len(data['pages']), 'pages')
+
+main()
