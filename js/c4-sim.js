@@ -2040,9 +2040,18 @@
     return S.buildings.reduce(function (n, b) { var d = def(b.type); return n + (d.home ? (d.adults || 0) + (d.kids || 0) : 0); }, 0);
   }
   // The first thing the valley lacks, in order: the food chain, then a home, then the wood and stone to keep building.
+  // The tiers the balancer builds from, by population: tier 1 at the start; tier 2 from fifty people; tier 3 from a hundred.
+  // Goal buildings are not tiered (a level cannot be finished without them).
+  var BASE_BUILDINGS = ['house', 'shack', 'bakery', 'townhall', 'forester', 'store'];
   function balanceNeeds(S, st) {
     var people = S.villagers.length, food = FOOD_KINDS.reduce(function (n, f) { return n + (S.stock[f] || 0); }, 0);
-    var allowed = function (t) { return S.allowed.indexOf(t) >= 0; };
+    var tierOk = function (t) {
+      if (BASE_BUILDINGS.indexOf(t) >= 0 || D.TIER1.indexOf(t) >= 0) return true;
+      if (D.TIER2.indexOf(t) >= 0) return people >= D.UNLOCK.tier2 / 2;
+      if (D.TIER3.indexOf(t) >= 0) return people >= D.UNLOCK.tier2;
+      return false;
+    };
+    var allowed = function (t) { return S.allowed.indexOf(t) >= 0 && tierOk(t); };
     var out = [], add = function (t) { if (t && out.indexOf(t) < 0) out.push(t); };
     var homing = S.sites.concat(st.queue.map(function (t) { return { type: t }; })).some(function (x) { return x.type === 'house' || x.type === 'shack'; });
     // a goal's building is needed whatever the stock: the goal cannot be met without it
@@ -2057,13 +2066,20 @@
     // carriers: about a tenth of the people are free adults, to carry the stock while the rest work
     var freeAdults = S.villagers.filter(function (v) { return !v.job && isAdult(v); }).length;
     var carriers = Math.max(1, Math.ceil(CARRY_SHARE * people));
-    if ((people + 1 > homeCapacity(S) || freeAdults < carriers) && !homing && allowed('shack')) add('shack');
+    if ((people + 1 > homeCapacity(S) || freeAdults < carriers) && !homing) { if (allowed('house')) add('house'); if (allowed('shack')) add('shack'); }
     // food grows with the people: farms about one for every fifteen, a mill and a bakery for every two farms,
     // a hunting lodge for every twenty-five, and a fishery
     var farmsWant = Math.ceil(people / 15);
     if (food < FOOD_PER_PERSON * people || (S.level.free && food < 2 * people)) {   // free play keeps the grain chain running a little ahead
       [['farm', farmsWant], ['mill', Math.ceil(farmsWant / 2)], ['bakery', Math.ceil(farmsWant / 2)], ['hunting', Math.ceil(people / 25)], ['fishery', 1]]
         .forEach(function (c) { if (countOf(S, c[0]) < c[1] && allowed(c[0])) add(c[0]); });
+      // from fifty people a tavern serves the meat as sausages (a tier 2 food)
+      if (people >= D.UNLOCK.tier2 / 2 && food < FOOD_PER_PERSON * people) { if (allowed('bar')) add('bar'); }
+    }
+    // a surplus is used, not left to pile up: meat goes to the tavern, grain to the brewery (both tier 2, from fifty people)
+    if ((S.stock.meat || 0) >= 200 && countOf(S, 'bar') < 2) { if (allowed('bar')) add('bar'); }
+    if ((S.stock.grain || 0) >= 200 && countOf(S, 'brewery') < 1) { if (allowed('brewery')) add('brewery'); }
+    if (false) {
     }
     // surplus: wood and stone in stock go into homes and useful workplaces, not left to pile up
     var surplus = S.level.free && (S.stock.wood || 0) >= 300 && (S.stock.stone || 0) >= 150;   // free play only: the goals decide the levels
@@ -2092,6 +2108,16 @@
     else if ((S.stock.meat || 0) >= 150 && has('bar')) said = 'Meat is piling up. A tavern would serve it as a sausage.';
     else if ((S.stock.stone || 0) >= 200 && has('school')) said = 'Stone is building up. A school would train the workers.';
     if (said) { st.lastSuggest = S.t; st.log.push({ t: Math.round(S.t * 10) / 10, text: 'suggest: ' + said }); }
+  }
+  // From a hundred people, the food and home buildings are upgraded (a second stage makes more, a third more still).
+  function balanceUpgrades(S, st) {
+    if (S.villagers.length < D.UNLOCK.tier2 || S.sites.some(function (x) { return x.upgrade; })) return;
+    if (S.stock.coins < 10) return;
+    var order = ['mill', 'bakery', 'farm', 'hunting', 'fishery', 'bar'];
+    for (var i = 0; i < order.length; i++) {
+      var b = S.buildings.filter(function (x) { return x.type === order[i] && (x.stage || 1) < 3 && !x.upgrading; })[0];
+      if (b && upgrade(S, b) === 'ok') { st.log.push({ t: Math.round(S.t * 10) / 10, text: 'upgrade the ' + def(b.type).name.toLowerCase() + ': the valley is big enough to make more' }); return; }
+    }
   }
   // Pause one workplace when building work waits for someone and no one is free; start paused ones again when free.
   function balanceWorkers(S, st) {
@@ -2224,6 +2250,7 @@
     }
     balanceWorkers(S, st);
     balanceQueue(S, st);
+    balanceUpgrades(S, st);
     assistSuggest(S, st);
     autoplayAct(S, st.assist.plan, st);
     return st.log.slice(n).map(function (e) {
