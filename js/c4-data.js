@@ -259,6 +259,18 @@
 
   // The version log, newest first. Shown in the Settings drawer of Campaign 4.
   var VERSIONS = [
+    { v: '0.3.10', when: '2026-12-02', notes: [
+      'The market, cart house, trading post, hospital and keep are redrawn at four times the detail (the cart house and hospital have three stages)',
+      'A swinging scale and bunting at the market, a turning wheel at the cart house, a watchman on the keep wall'
+    ] },
+    { v: '0.3.9', when: '2026-12-02', notes: [
+      'The butcher, chandlery, school, counting house and bridge are redrawn at four times the detail (the butcher, chandlery and counting house have three stages)',
+      'A swinging gold bell on the school, candle flames, a turning ledger page, and ripples under the bridge'
+    ] },
+    { v: '0.3.8', when: '2026-12-02', notes: [
+      'The smithy, forge, charcoal kiln, garden hall and apiary are redrawn at four times the detail, with three stages each',
+      'Glowing hearths and furnaces, a hammer and sparks, a smoking kiln mound, swaying herbs and circling bees'
+    ] },
     { v: '0.3.7', when: '2026-12-02', notes: [
       'The tailor, apothecary, sheepfold, cotton weaver and chicken coop are redrawn at four times the detail, with three stages each',
       'Sheep and hens have their own drawings: sheep graze, hens peck and eggs appear in the basket'
