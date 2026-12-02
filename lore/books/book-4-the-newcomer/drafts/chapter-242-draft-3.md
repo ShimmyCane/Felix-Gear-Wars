@@ -16,4 +16,6 @@ None of them is quite right. The letter you write in the spring comes back unope
 
 What you left behind: a neat bunk, a leaning spear, and a sentence you never quite found.
 
+Why it ended this way: You pushed someone harder than they could bear, and they left. Pushing can help, but only when the other person knows you are on their side. Saying so, out loud, would have changed the ending.
+
 You can go back to the last knot, and choose again.

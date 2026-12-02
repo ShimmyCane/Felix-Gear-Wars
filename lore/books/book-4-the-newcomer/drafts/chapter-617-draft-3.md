@@ -18,4 +18,4 @@ You could reach for something rarer. Or you could go back to the road.
 
 - [223] Find the rarest ending of all: The Keeper of Second Chances (needs item:odasnote and item:wardkey)
 - [218] Find the rarest ending of all: The Remembered (needs item:odasnote and item:wardkey)
-- [212] Go back to the road {charisma+1}
+- [212] Go back to The Lantern Evening {charisma+1}

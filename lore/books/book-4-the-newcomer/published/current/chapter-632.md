@@ -14,6 +14,5 @@ There is a second thread you could follow, to a ring under snow, if you kept the
 
 ## Choices
 
-- [670] Carry what you have found to the next secret thread, and learn more (needs item:bluelight) {intelligence+1}
-- [670] Find out where the old, hidden thread leads, step by step (needs item:bluelight) {intelligence+1}
-- [98] Go back to the road {charisma+1}
+- [670] Carry what you have found to the next secret thread, help whoever is waiting, and learn more (needs item:bluelight) {intelligence+1}
+- [98] Go back to The Rune School {charisma+1}

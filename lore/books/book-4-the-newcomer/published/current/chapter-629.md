@@ -17,4 +17,4 @@ You could reach for something rarer. Or you could go back to the road, and let t
 - [310] Find the rarest ending of all: The Meadow's Second Heart (needs item:checkedbolt and item:toybird)
 - [264] Find the rarest ending of all: The Gear That Hears (needs item:checkedbolt and item:toybird)
 - [221] Find the rarest ending of all: The Mender of the Rings (needs item:checkedbolt and item:toybird)
-- [131] Go back to the road {charisma+1}
+- [131] Go back to The Great Clank {charisma+1}

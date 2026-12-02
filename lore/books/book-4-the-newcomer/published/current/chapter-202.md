@@ -17,4 +17,3 @@ You could sit up in the loft tonight and find out who it is. Or you could pay th
 - [197] Sit up in the loft and see who it is {health+1}
 - [200] Pay the missing sacks from your own wage and say nothing {strength+1}
 - [400] Follow the hidden thread: look for whoever has been fixing the numbers
-- [400] Look into the strange old secret behind it all, and find out what is really there

@@ -14,4 +14,6 @@ Nobody ever finds you. They just stop looking.
 
 What you left behind: a hood, a half-eaten loaf, and a very good drawing of someone you used to be.
 
+Why it ended this way: Taking your share and vanishing felt clever, but the people you left behind remembered your face. Choices made in secret have a way of becoming known. Telling the truth early is much easier than running for a long time.
+
 You can go back to the last knot, and choose again.

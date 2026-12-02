@@ -16,7 +16,5 @@ You could go back to the road. Or, if you kept the bird, you could follow where 
 
 ## Choices
 
-- [131] Go back to the road {intelligence+1}
-- [627] Study what you have found, and write it all down carefully (needs item:toybird) {intelligence+1}
-- [131] Go back to the road {charisma+1}
-- [627] Follow the secret thread deeper, and help whoever is waiting at the end (needs item:toybird) {intelligence+1}
+- [131] Go back to The Great Clank {charisma+1}
+- [627] Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end (needs item:toybird) {intelligence+1}

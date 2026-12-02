@@ -20,4 +20,6 @@ Years later, when Lew has a squad of his own, he tells them about the ford. He t
 
 What you left behind: a board by the river, and a boy who learned to hold his place.
 
+Why it ended this way: You let go of the line to save yourself, and the river does not wait. The people beside you were counting on you, and you were counting on them. A hand held out would have saved two.
+
 You can go back to the last knot, and choose again.

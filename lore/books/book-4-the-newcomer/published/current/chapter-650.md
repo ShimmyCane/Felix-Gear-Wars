@@ -14,6 +14,5 @@ There is a second thread you could follow, a duel at a ford, if you know his nam
 
 ## Choices
 
-- [676] Carry what you have found to the next secret thread, and learn more (needs item:boysname) {intelligence+1}
-- [676] Find out where the old, hidden thread leads, step by step (needs item:boysname) {intelligence+1}
-- [211] Go back to the road {charisma+1}
+- [676] Carry what you have found to the next secret thread, help whoever is waiting, and learn more (needs item:boysname) {intelligence+1}
+- [211] Go back to The Long Table at the Keep {charisma+1}

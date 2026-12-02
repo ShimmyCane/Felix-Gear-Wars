@@ -16,7 +16,5 @@ You could go back to the road. Or, if you kept Bea's whistle and the tune, you c
 
 ## Choices
 
-- [211] Go back to the road {intelligence+1}
-- [609] Study what you have found, and write it all down carefully (needs item:sharedtune) {intelligence+1}
-- [211] Go back to the road {charisma+1}
-- [609] Follow the secret thread deeper, and help whoever is waiting at the end (needs item:sharedtune) {intelligence+1}
+- [211] Go back to The Long Table at the Keep {charisma+1}
+- [609] Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end (needs item:sharedtune) {intelligence+1}

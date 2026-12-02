@@ -19,4 +19,3 @@ Either way, the hill will not be bare for long.
 - [210] Grow every herb in the books {healing+1, item:herbs, health+1}
 - [210] Train the young ones {speech+1, charisma+1}
 - [380] Follow the hidden thread: open the tin at the back of the shelf
-- [380] Look into the strange old secret behind it all, and find out what is really there

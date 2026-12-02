@@ -14,4 +14,6 @@ It is a good life, in its way. It is also a very quiet one. You eat alone. You h
 
 The valley is safe, and the street is quiet. There are other lives you could have had.
 
+Why it ended this way: You chose to be unseen, and that kept you safe and kept you alone. Secrets are lonely things to carry on your own. A second friend who knew you would have made the quiet less heavy.
+
 You can go back to the last knot, and choose again.

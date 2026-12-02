@@ -20,4 +20,3 @@ You could take him on and teach him what he needs. Or you could send him away, a
 - [211] Send him away and keep the grain safe {strength+1}
 - [344] Lay down the spear and ask the boy to teach you to cook (needs good 2) {good+1}
 - [500] Follow the hidden thread: let the thin boy stay for supper
-- [500] Look into the strange old secret behind it all, and find out what is really there

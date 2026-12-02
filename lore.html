@@ -578,6 +578,10 @@
       } else if (draftOn) cyBtn(ch.text, 'Needs ' + needsText(ch.needs), null);   // outside draft mode a shut road is simply not there
     });
     if ((c.kind || '').indexOf('end') === 0) {
+      if (st.knot) {
+        var hint = knotHint(book, st.knot, c.n);
+        if (hint) { var hp = document.createElement('p'); hp.className = 'loreNote knotHint'; hp.textContent = 'A hint, if you go back: ' + hint; choicesBox.appendChild(hp); }
+      }
       if (st.knot) cyBtn('Go back to the last knot (page ' + st.knot.page + ')', '', function () {
         var k = cyLoad(book), kn = k.knot; k.sheet = kn.sheet; k.path = kn.path.slice(); k.page = kn.page; cySave(k); show(bi, kn.page, true);
       }, 'again');
@@ -610,6 +614,26 @@
     });
     box.appendChild(ul);
     choicesBox.appendChild(box);
+  }
+  // when a reader is offered "go back to the last knot": look ahead from that knot, with the sheet they had there, for a redemption or special ending
+  // that is open to them, and give one-line hint (never the name). Bounded, so it is quick; nothing is shown if there is none.
+  var hintMap = null;
+  function knotHint(book, kn, here) {
+    if (!hintMap) { hintMap = {}; book.chapters.forEach(function (c) { hintMap[c.n] = c; }); }
+    var cap = book.cyoa.cap, seen = {}, queue = [{ n: kn.page, s: kn.sheet, d: 0 }], found = [], steps = 0;
+    while (queue.length && steps < 6000 && found.length < 6) {
+      var cur = queue.shift(), c = hintMap[cur.n]; steps++;
+      if (!c) continue;
+      if (c.hint && c.special) { if (c.n !== here) found.push(c); continue; }
+      if (cur.d > 16) continue;
+      var key = cur.n + '|' + cur.s.items.slice().sort().join(',') + '|' + ['ge', 'lc', 'works', 'horde', 'coins'].map(function (k) { return cur.s[k] || 0; }).join(',') + '|' + book.cyoa.skills.concat(book.cyoa.stats).map(function (k) { return cur.s[k] || 0; }).join(',');
+      if (seen[key]) continue; seen[key] = 1;
+      (c.choices || []).forEach(function (ch) {
+        if (needsOk(cur.s, ch.needs)) queue.push({ n: ch.to, s: applyFx(cur.s, ch.effects || [], cap), d: cur.d + 1 });
+      });
+    }
+    if (!found.length) return '';
+    return found[Math.floor(Math.random() * found.length)].hint;
   }
   // character creation: spend start_points on the stats (0 to start_max each), evenly, at random or by hand, then begin
   function makeCharacter(book, c, st) {

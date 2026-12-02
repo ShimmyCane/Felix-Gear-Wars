@@ -24,4 +24,4 @@ Holm looks at you. You have been on the road long enough for him to ask.
 
 - [72] Lead the counter-charge up the slope {spear+1, defence+1}
 - [73] Track the raiders into the pines alone {stealth+1, dexterity+1}
-- [540] Follow the hidden thread that you noticed on the way here
+- [540] On the way you noticed something: follow the smoke beyond the pines to a hermit's fire

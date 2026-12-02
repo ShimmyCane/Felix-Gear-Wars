@@ -14,6 +14,5 @@ There is a second thread you could follow, a toy for a child, if you kept the bo
 
 ## Choices
 
-- [668] Carry what you have found to the next secret thread, and learn more (needs item:checkedbolt) {intelligence+1}
-- [668] Find out where the old, hidden thread leads, step by step (needs item:checkedbolt) {intelligence+1}
-- [93] Go back to the road {charisma+1}
+- [668] Carry what you have found to the next secret thread, help whoever is waiting, and learn more (needs item:checkedbolt) {intelligence+1}
+- [93] Go back to The Forge on the Hill {charisma+1}

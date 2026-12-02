@@ -16,4 +16,6 @@ You spend the rest of the war in the cellar of the Keep, beside the barrels of s
 
 After the war, they let you out. But everyone in the valley knows, and everyone in the valley remembers. You spend the rest of your life explaining.
 
+Why it ended this way: You kept what was not yours, and the person counting noticed. Honest counting is the way a whole army trusts itself. Owning up before the count was done would have cost only a little pride.
+
 You can go back to the last knot, and choose again.

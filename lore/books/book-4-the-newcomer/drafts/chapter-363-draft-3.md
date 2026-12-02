@@ -16,7 +16,5 @@ You could go back to the road. Or you could follow where this leads, if you kept
 
 ## Choices
 
-- [121] Go back to the road {intelligence+1}
-- [606] Study what you have found, and write it all down carefully (needs item:drillwhistle) {intelligence+1}
-- [121] Go back to the road {charisma+1}
-- [606] Follow the secret thread deeper, and help whoever is waiting at the end (needs item:drillwhistle) {intelligence+1}
+- [121] Go back to The Ash Road {charisma+1}
+- [606] Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end (needs item:drillwhistle) {intelligence+1}

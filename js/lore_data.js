@@ -7891,7 +7891,7 @@ window.FGW_LORE = {
   {
    "no": 4,
    "title": "The Newcomer",
-   "version": 17,
+   "version": 19,
    "chapters": [
     {
      "n": 1,
@@ -9116,13 +9116,13 @@ window.FGW_LORE = {
       },
       {
        "to": 544,
-       "text": "Follow the hidden thread that you noticed on the way here",
+       "text": "On the way you noticed something: help a girl haul the ferry rope across the river",
        "needs": "",
        "effects": []
       },
       {
        "to": 504,
-       "text": "Follow the hidden thread that you noticed on the way here",
+       "text": "On the way you noticed something: accept the champion's challenge on the bank",
        "needs": "",
        "effects": []
       }
@@ -9351,19 +9351,19 @@ window.FGW_LORE = {
       },
       {
        "to": 544,
-       "text": "Follow the hidden thread that you noticed on the way here",
+       "text": "On the way you noticed something: help a girl haul the ferry rope across the river",
        "needs": "",
        "effects": []
       },
       {
        "to": 480,
-       "text": "Follow the hidden thread that you noticed on the way here",
+       "text": "On the way you noticed something: ask Crow about the black book under his bed",
        "needs": "",
        "effects": []
       },
       {
        "to": 504,
-       "text": "Follow the hidden thread that you noticed on the way here",
+       "text": "On the way you noticed something: accept the champion's challenge on the bank",
        "needs": "",
        "effects": []
       }
@@ -9494,18 +9494,6 @@ window.FGW_LORE = {
       {
        "to": 504,
        "text": "Follow the hidden thread: accept the champion's challenge on the bank",
-       "needs": "",
-       "effects": []
-      },
-      {
-       "to": 544,
-       "text": "Look into the strange old secret behind it all, and find out what is really there",
-       "needs": "",
-       "effects": []
-      },
-      {
-       "to": 504,
-       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -9781,7 +9769,7 @@ window.FGW_LORE = {
       },
       {
        "to": 420,
-       "text": "Follow the hidden thread that you noticed on the way here",
+       "text": "On the way you noticed something: check the bolt with the hair crack before it ships",
        "needs": "",
        "effects": []
       }
@@ -9871,7 +9859,7 @@ window.FGW_LORE = {
       },
       {
        "to": 440,
-       "text": "Follow the hidden thread that you noticed on the way here",
+       "text": "On the way you noticed something: follow the blue light that is trailing you home",
        "needs": "",
        "effects": []
       }
@@ -10026,14 +10014,8 @@ window.FGW_LORE = {
        "effects": []
       },
       {
-       "to": 480,
-       "text": "Look into the strange old secret behind it all, and find out what is really there",
-       "needs": "",
-       "effects": []
-      },
-      {
        "to": 484,
-       "text": "Follow the hidden thread that you noticed on the way here",
+       "text": "On the way you noticed something: take the first riser's letter to the next valley",
        "needs": "",
        "effects": []
       }
@@ -10392,7 +10374,7 @@ window.FGW_LORE = {
       },
       {
        "to": 404,
-       "text": "Follow the hidden thread that you noticed on the way here",
+       "text": "On the way you noticed something: count the riders' wages again, alone",
        "needs": "",
        "effects": []
       }
@@ -10582,12 +10564,6 @@ window.FGW_LORE = {
       {
        "to": 360,
        "text": "Follow the hidden thread: sit with the trainee who will not move",
-       "needs": "",
-       "effects": []
-      },
-      {
-       "to": 360,
-       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -10921,7 +10897,7 @@ window.FGW_LORE = {
       },
       {
        "to": 424,
-       "text": "Follow the hidden thread that you noticed on the way here",
+       "text": "On the way you noticed something: mend the burnt foundry's first small thing: a child's brass bird",
        "needs": "",
        "effects": []
       }
@@ -11395,12 +11371,6 @@ window.FGW_LORE = {
        "text": "Follow the hidden thread: visit the ward nobody visits",
        "needs": "",
        "effects": []
-      },
-      {
-       "to": 384,
-       "text": "Look into the strange old secret behind it all, and find out what is really there",
-       "needs": "",
-       "effects": []
       }
      ]
     },
@@ -11515,12 +11485,6 @@ window.FGW_LORE = {
       {
        "to": 444,
        "text": "Follow the hidden thread: go and look for the twelfth ring where the map says only a question mark",
-       "needs": "",
-       "effects": []
-      },
-      {
-       "to": 444,
-       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -11789,7 +11753,8 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:life",
      "status": "polished",
-     "choices": []
+     "choices": [],
+     "special": "soft"
     },
     {
      "n": 40,
@@ -11827,7 +11792,8 @@ window.FGW_LORE = {
       "One night, the lamps are the only thing in the world you want.",
       "It is not too late, not quite. The tower has a door, and the door is not locked. But a crown is heavy, and a person who has worn it for a season does not find it easy to put down.",
       "The people of the marsh watch the tower from their windows, very quietly, and wait.",
-      "Nobody knows what you will do. Even you don't. To be continued."
+      "Nobody knows what you will do. Even you don't. To be continued.",
+      "Why it ended this way: You took the crown, and a crown makes people afraid to argue with you. Power with nobody to say no to is lonely, and the lonely start to need more. Letting a friend disagree with you would have kept you company."
      ],
      "audio": "audio/lore/book4-ch41.mp3",
      "timing": null,
@@ -11859,7 +11825,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:small",
      "status": "polished",
-     "choices": []
+     "choices": [],
+     "hint": "A lantern carried through the valley can put right what was taken.",
+     "special": "redemption"
     },
     {
      "n": 43,
@@ -12009,69 +11977,11 @@ window.FGW_LORE = {
       "Your friends carry you back on a shield. Somebody closes your eyes. There is a little grave behind the hill, or beside the road, with your name on it and nothing else, and for a year or two people put flowers there.",
       "What you left behind: a spear, a pair of boots, a few coins. And a story people tell to young soldiers, when they are about to do something brave and stupid: *Hold the line. Just hold it. Don't run off on your own, like that one did.*",
       "It is a short story. You could have had a longer one.",
+      "Why it ended this way: You ran ahead of the line, and a line only holds when everyone stays in it. One brave person alone is easy to surround. Standing together was the safer kind of brave.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": "audio/lore/book4-ch47.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.09,
-        7.1
-       ],
-       [
-        7.6,
-        19.48
-       ],
-       [
-        19.98,
-        23.01
-       ],
-       [
-        23.51,
-        39.93
-       ],
-       [
-        40.43,
-        44.81
-       ],
-       [
-        45.31,
-        49.55
-       ],
-       [
-        50.05,
-        50.65
-       ],
-       [
-        51.95,
-        57.37
-       ],
-       [
-        57.87,
-        68.94
-       ],
-       [
-        69.44,
-        82.24
-       ],
-       [
-        82.74,
-        86.09
-       ],
-       [
-        87.19,
-        90.65
-       ]
-      ],
-      "cues": [
-       [
-        50.1,
-        "tick",
-        1
-       ]
-      ],
-      "duration": 91.25
-     },
+     "timing": null,
      "prompts": [],
      "kind": "end:early",
      "status": "polished",
@@ -12092,59 +12002,11 @@ window.FGW_LORE = {
       "They look for you for a long time. Your friends search with torches, out on the marsh and over the hills, calling. Someone sits where you were last seen for a month, in case you come back. You do not.",
       "Sometimes, on very still nights, people say they can see a figure out there, far away, in the light. Just standing. Just looking. But nobody can ever reach it, and it never answers.",
       "What you left behind: an empty chair. A desk covered in notes nobody else can read. A question.",
+      "Why it ended this way: You took something that was not yours to take, a light that belonged to the marsh, and the marsh does not give things back. Some wonders are best looked at and left alone.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": "audio/lore/book4-ch48.mp3",
-     "timing": {
-      "paras": [
-       [
-        3.79,
-        7.48
-       ],
-       [
-        7.98,
-        22.36
-       ],
-       [
-        22.86,
-        24.37
-       ],
-       [
-        24.87,
-        39.08
-       ],
-       [
-        39.58,
-        43.17
-       ],
-       [
-        43.67,
-        46.12
-       ],
-       [
-        46.62,
-        49.07
-       ],
-       [
-        50.37,
-        60.8
-       ],
-       [
-        61.3,
-        71.74
-       ],
-       [
-        72.24,
-        78.61
-       ],
-       [
-        79.71,
-        83.17
-       ]
-      ],
-      "cues": [],
-      "duration": 83.77
-     },
+     "timing": null,
      "prompts": [],
      "kind": "end:early",
      "status": "polished",
@@ -12164,55 +12026,11 @@ window.FGW_LORE = {
       "Some nights, lying awake, you think you hear the Heart, ticking. It is much too far away. But you hear it anyway.",
       "Back in the valley, someone wrote your name in a ledger once, a long time ago. Under it, there is now a single line, in very neat writing: *Gone. Owed.*",
       "What you left behind: a debt, and some people who trusted you, and stopped.",
+      "Why it ended this way: You ran with what was not yours, and the people who trusted you found out. Trust takes a long time to build and only a moment to spend. Handing it back would have kept your place at the table.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": "audio/lore/book4-ch49.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.13,
-        6.37
-       ],
-       [
-        6.87,
-        17.03
-       ],
-       [
-        17.53,
-        20.49
-       ],
-       [
-        20.99,
-        35.69
-       ],
-       [
-        36.19,
-        45.47
-       ],
-       [
-        45.97,
-        60.31
-       ],
-       [
-        60.81,
-        67.61
-       ],
-       [
-        68.91,
-        77.93
-       ],
-       [
-        78.43,
-        83.38
-       ],
-       [
-        84.48,
-        87.94
-       ]
-      ],
-      "cues": [],
-      "duration": 88.54
-     },
+     "timing": null,
      "prompts": [],
      "kind": "end:early",
      "status": "polished",
@@ -13159,7 +12977,7 @@ window.FGW_LORE = {
       },
       {
        "to": 460,
-       "text": "Follow the hidden thread that you noticed on the way here",
+       "text": "On the way you noticed something: talk to the fence's daughter with the slate",
        "needs": "",
        "effects": []
       }
@@ -13227,55 +13045,11 @@ window.FGW_LORE = {
       "They do not hurt you. That is the strange part. They tie your hands, not too tightly, and they put you on a cart, and in the morning the cart goes east, away from the meadow, away from the wall and the Heart and everything you know.",
       "The Horde's land is wide. You see a great deal of it. You learn to cook for forty soldiers, and to march, and to sing the songs with the rude words. You get older. Sometimes, on very still nights, you think you can hear the Heart, ticking, a very long way off. But you never find the road back.",
       "In the meadow, Sergeant Thorne writes your name in the wall book, under the ones who did not come back. Under it she writes: *Ran too far.*",
+      "Why it ended this way: You chased after something in the dark, far from anyone who knew where you were. Curiosity is a good thing, and a friend at your side makes it a safe one. A shout for help would have brought the others.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": "audio/lore/book4-ch63.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.51,
-        5.71
-       ],
-       [
-        6.21,
-        21.97
-       ],
-       [
-        22.47,
-        25.42
-       ],
-       [
-        25.92,
-        36.71
-       ],
-       [
-        37.21,
-        40.9
-       ],
-       [
-        41.4,
-        46.06
-       ],
-       [
-        47.36,
-        59.37
-       ],
-       [
-        59.87,
-        75.23
-       ],
-       [
-        75.73,
-        83.39
-       ],
-       [
-        84.49,
-        87.94
-       ]
-      ],
-      "cues": [],
-      "duration": 88.54
-     },
+     "timing": null,
      "prompts": [],
      "kind": "end:early",
      "status": "draft",
@@ -13380,55 +13154,11 @@ window.FGW_LORE = {
       "They look for you, of course. Oda finds the trapdoor open and the lantern gone, and she stands at the top of the stair for a long time, listening. Then she closes the trapdoor, and puts the sack of pegs back on top of it, and never opens it again.",
       "Down at the bottom of the hill, you sit beside the old thing, and you are not unhappy. That is the strangest part. You simply never come back up.",
       "What you left behind: an empty bed in the loft, a half-read notebook, and a trapdoor with a sack of pegs on top of it.",
+      "Why it ended this way: You went deeper after something you did not understand, with no light and nobody to call. Wanting to know is wonderful. Knowing when to come up and tell someone what you found is wonderful too.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": "audio/lore/book4-ch65.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.56,
-        5.9
-       ],
-       [
-        6.4,
-        19.88
-       ],
-       [
-        20.38,
-        24.07
-       ],
-       [
-        24.57,
-        42.35
-       ],
-       [
-        42.85,
-        45.66
-       ],
-       [
-        46.16,
-        51.6
-       ],
-       [
-        52.9,
-        66.32
-       ],
-       [
-        66.82,
-        74.97
-       ],
-       [
-        75.47,
-        82.79
-       ],
-       [
-        83.89,
-        87.34
-       ]
-      ],
-      "cues": [],
-      "duration": 87.94
-     },
+     "timing": null,
      "prompts": [],
      "kind": "end:trap",
      "status": "draft",
@@ -13686,7 +13416,7 @@ window.FGW_LORE = {
       },
       {
        "to": 540,
-       "text": "Follow the hidden thread that you noticed on the way here",
+       "text": "On the way you noticed something: follow the smoke beyond the pines to a hermit's fire",
        "needs": "",
        "effects": []
       }
@@ -13788,55 +13518,11 @@ window.FGW_LORE = {
       "They bury you on the bank, beside the long road, with your name on a board. Brother Anselm sings over you, which he does not do for everyone. Lew stays by the board for a long time, after the wagon has gone on, and when he catches up, he does not speak for a day.",
       "Years later, when Lew has a squad of his own, he tells them about the ford. He tells them about the axe, and about how the line held. He does not tell them about the step back. He never tells anybody that.",
       "What you left behind: a board by the river, and a boy who learned to hold his place.",
+      "Why it ended this way: You let go of the line to save yourself, and the river does not wait. The people beside you were counting on you, and you were counting on them. A hand held out would have saved two.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": "audio/lore/book4-ch71.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.54,
-        11.62
-       ],
-       [
-        12.12,
-        14.89
-       ],
-       [
-        15.39,
-        30.3
-       ],
-       [
-        30.8,
-        38.89
-       ],
-       [
-        39.39,
-        41.74
-       ],
-       [
-        43.04,
-        51.46
-       ],
-       [
-        51.96,
-        65.36
-       ],
-       [
-        65.86,
-        76.93
-       ],
-       [
-        77.43,
-        82.66
-       ],
-       [
-        83.76,
-        87.21
-       ]
-      ],
-      "cues": [],
-      "duration": 87.81
-     },
+     "timing": null,
      "prompts": [],
      "kind": "end:early",
      "status": "draft",
@@ -13972,12 +13658,6 @@ window.FGW_LORE = {
       {
        "to": 540,
        "text": "Follow the hidden thread: follow the smoke beyond the pines to a hermit's fire",
-       "needs": "",
-       "effects": []
-      },
-      {
-       "to": 540,
-       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -14188,7 +13868,8 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:small",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "special": "soft"
     },
     {
      "n": 78,
@@ -14202,6 +13883,7 @@ window.FGW_LORE = {
       "You do not starve. You do not freeze. You simply do not arrive.",
       "Far away, in the meadow, someone puts out a bowl on the wall for you. It is still there in the spring.",
       "What you left behind: a name on a list, a place at a table, and a road that went on without you.",
+      "Why it ended this way: You followed the song and stopped asking where it led. It is lovely to follow what pulls you, but a person who never checks the road can lose it. A marked path, or a friend to ask, would have shown the way out.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -15118,6 +14800,7 @@ window.FGW_LORE = {
       "It is the cold that finishes it, in the end, and the tiredness. You lie down one night in a haystack, and the bell for the morning watch rings a long way off.",
       "Nobody ever finds you. They just stop looking.",
       "What you left behind: a hood, a half-eaten loaf, and a very good drawing of someone you used to be.",
+      "Why it ended this way: Taking your share and vanishing felt clever, but the people you left behind remembered your face. Choices made in secret have a way of becoming known. Telling the truth early is much easier than running for a long time.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -15314,12 +14997,6 @@ window.FGW_LORE = {
        "text": "Follow the hidden thread: check the bolt with the hair crack before it ships",
        "needs": "",
        "effects": []
-      },
-      {
-       "to": 420,
-       "text": "Look into the strange old secret behind it all, and find out what is really there",
-       "needs": "",
-       "effects": []
       }
      ]
     },
@@ -15411,6 +15088,7 @@ window.FGW_LORE = {
       "You hid the bad batch in the wagon, because the order was late. You are not sure now why that seemed sensible.",
       "Sela never says your name again, and for a long time the forge on the hill is very quiet.",
       "What you left behind: a locked door, and a single bow on the wall, snapped clean in two.",
+      "Why it ended this way: You hid a bad batch to save a deadline, and a person got hurt. Hurry is the enemy of careful work. Owning a mistake early would have cost a late order, not a friend's trust.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -15596,12 +15274,6 @@ window.FGW_LORE = {
        "text": "Follow the hidden thread: follow the blue light that is trailing you home",
        "needs": "",
        "effects": []
-      },
-      {
-       "to": 440,
-       "text": "Look into the strange old secret behind it all, and find out what is really there",
-       "needs": "",
-       "effects": []
       }
      ]
     },
@@ -15675,6 +15347,7 @@ window.FGW_LORE = {
       "The wizards' tower, very quietly, asks you to leave. Juno is the one who tells you, with chalk on her sleeve and a face like stone.",
       "\"Not for ever,\" she says. \"But for a long time.\"",
       "What you left behind: a rune half drawn on a wall, and a place at the table that stays empty.",
+      "Why it ended this way: You tried to rush something that needed its own time. The Heart is not slow because it is lazy; it is steady because it must be. Learning to listen first would have shown you why.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -15854,7 +15527,7 @@ window.FGW_LORE = {
       },
       {
        "to": 380,
-       "text": "Follow the hidden thread that you noticed on the way here",
+       "text": "On the way you noticed something: open the tin at the back of the shelf",
        "needs": "",
        "effects": []
       }
@@ -15901,12 +15574,6 @@ window.FGW_LORE = {
       {
        "to": 380,
        "text": "Follow the hidden thread: open the tin at the back of the shelf",
-       "needs": "",
-       "effects": []
-      },
-      {
-       "to": 380,
-       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -15961,12 +15628,6 @@ window.FGW_LORE = {
       {
        "to": 484,
        "text": "Follow the hidden thread: take the first riser's letter to the next valley",
-       "needs": "",
-       "effects": []
-      },
-      {
-       "to": 484,
-       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -16122,6 +15783,7 @@ window.FGW_LORE = {
       "You step into the road to call them back. It is a small mistake. A marching line does not turn aside for one person, however loud.",
       "Afterwards, the villagers find you at the edge of the field, and carry you home. They are very kind about it. They say the dead did not mean it. They say the dead do not mean anything.",
       "What you left behind: a book of runes you never finished, and a field that nobody tends any more, where the beans have run wild.",
+      "Why it ended this way: You let something powerful go wherever it liked, with nobody holding the end of the rope. Great strength needs a steady hand and a clear word. Saying stop, firmly and early, would have kept everyone safe.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -16172,7 +15834,7 @@ window.FGW_LORE = {
       },
       {
        "to": 520,
-       "text": "Follow the hidden thread that you noticed on the way here",
+       "text": "On the way you noticed something: ride out to Grub's hungry village with a cart",
        "needs": "",
        "effects": []
       }
@@ -16295,6 +15957,7 @@ window.FGW_LORE = {
       "The cellar is dry, and warm enough, and has a good lamp. There is a desk with a ledger and a plate of bread. There are many other ledgers. The Baron has a great many accounts to put in order.",
       "It is not a dungeon, exactly. But the door locks.",
       "What you left behind: a green ribbon, a grudge, and the memory of one very good dinner.",
+      "Why it ended this way: You skimmed a little from someone who counts everything twice. A small cheat is still a cheat, and careful people notice small things. Keeping the books straight would have kept you a free person.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -16350,12 +16013,6 @@ window.FGW_LORE = {
       {
        "to": 524,
        "text": "Follow the hidden thread: answer the sleeper's question",
-       "needs": "",
-       "effects": []
-      },
-      {
-       "to": 524,
-       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -16764,7 +16421,7 @@ window.FGW_LORE = {
       },
       {
        "to": 364,
-       "text": "Follow the hidden thread that you noticed on the way here",
+       "text": "On the way you noticed something: hum the meadow's tune beside the Horde captain's bed",
        "needs": "",
        "effects": []
       }
@@ -16922,6 +16579,7 @@ window.FGW_LORE = {
       "You walk for a long time. You are never hungry. You never meet anyone. After a while you stop being able to remember what you were hurrying towards.",
       "On the Keep's side of the ring, Lisk waits by the gate for a week, with a lantern and a blanket and an umbrella. Then he goes on to the twelfth ring, alone.",
       "What you left behind: a name in one of his notebooks, with a question mark.",
+      "Why it ended this way: You stepped into something strange before it was ready, and before anyone knew you had gone. Wonders are better met with a friend who can fetch help. Waiting a little would have let Lisk come with you.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -16943,6 +16601,7 @@ window.FGW_LORE = {
       "The ash wizard finds you at the top of the hill, sitting against a stone with your hands in your lap and a smile on your face. You are still warm. You are not breathing.",
       "They carry you down on a shield, with the cloud still drifting behind. Nobody speaks for a long time.",
       "What you left behind: a hill, a victory, and two hands drawn very carefully on the wall of the tower.",
+      "Why it ended this way: You took the whole weight of the spell on yourself, because it felt braver. Sharing a heavy thing is not weakness; it is how heavy things get carried. Holding only your half would have let you walk down again.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -17021,6 +16680,7 @@ window.FGW_LORE = {
       "The crown slips from your head and rolls across the floor.",
       "Nobody punishes you. The King simply looks at you with great sadness, and nods, and says, \"Go home.\"",
       "What you left behind: an iron crown, a heap of red dust, and a question nobody has ever answered.",
+      "Why it ended this way: You put on a power that was not yours to wear, and the old King only asked why. When you cannot answer why, perhaps that is the answer. Asking first would have been wiser than wearing it.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -17087,6 +16747,7 @@ window.FGW_LORE = {
       "Nobody on either side will meet your eye. The Horde does not trust you because you sold the Works. The Works does not trust you because you sold the Horde.",
       "You walk away down the road. It is a long one.",
       "What you left behind: a promise, a purse, and two peoples who will remember.",
+      "Why it ended this way: You sold a secret to both sides, and in the end nobody on either side knew where you stood. Being trusted is the most valuable thing you own. Picking one honest side would have kept it.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -17108,6 +16769,7 @@ window.FGW_LORE = {
       "They have been looking for someone to blame, and you are exactly the right size.",
       "It is not a long trial. It is not a cruel one. They are tired, and they want it over, and you have nothing to say that they have not heard.",
       "What you left behind: a tent, a lantern, and a letter with two handwritings on the back.",
+      "Why it ended this way: You went alone to a meeting you did not understand, and you were the thing being talked about. Telling a friend where you are going is not fear. It is how people find each other when plans go wrong.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -17415,7 +17077,8 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:life",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "special": "soft"
     },
     {
      "n": 137,
@@ -17624,6 +17287,7 @@ window.FGW_LORE = {
       "Nobody shouts. That is the worst part. They stand round the cold furnace in the yard, in their ruined aprons, and look at you with the hurt, patient faces of people who trusted you.",
       "Every door in the valley closes quietly. Nobody hires a smith who broke a ladle.",
       "What you left behind: a furnace, a long list of apologies, and a line in a ledger that nobody will ever rub out.",
+      "Why it ended this way: You put off mending a broken tool because the work was busy, and someone was hurt. Safe work is never wasted time. A quick look at the ladle before the pour would have saved everyone.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -18018,6 +17682,7 @@ window.FGW_LORE = {
       "You sit in the chair until the sun goes down. Nobody comes. Outside, in the market, you can hear the valley talking, loud and cheerful, about everything under the sun, and none of it is about you.",
       "The valley meets somewhere else, and does very well.",
       "What you left behind: a chair, a gavel, and a very quiet hall.",
+      "Why it ended this way: You kept the chair for ever, and the valley simply moved on without you. Leadership is lending a seat, not owning one. Passing it on, with grace, would have kept you in the circle.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -18287,47 +17952,11 @@ window.FGW_LORE = {
       "You sell secrets, but you are careful about which, and to whom. You never sell a secret that would hurt a child. You never sell to anybody who wants a war. And twice a year, quietly, you give the most important ones away for nothing, and the valley is safer than it knows.",
       "It is a good life, in its way. It is also a very quiet one. You eat alone. You have a friend, one, who knows what you do, and who sits at your table on Thursdays and does not ask.",
       "The valley is safe, and the street is quiet. There are other lives you could have had.",
+      "Why it ended this way: You chose to be unseen, and that kept you safe and kept you alone. Secrets are lonely things to carry on your own. A second friend who knew you would have made the quiet less heavy.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": "audio/lore/book4-ch155.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.5,
-        7.99
-       ],
-       [
-        8.49,
-        21.33
-       ],
-       [
-        21.83,
-        24.33
-       ],
-       [
-        24.83,
-        41.26
-       ],
-       [
-        41.76,
-        58.7
-       ],
-       [
-        59.2,
-        72.23
-       ],
-       [
-        72.73,
-        75.57
-       ],
-       [
-        76.67,
-        87.29
-       ]
-      ],
-      "cues": [],
-      "duration": 87.89
-     },
+     "timing": null,
      "prompts": [],
      "kind": "end:small",
      "status": "draft",
@@ -18480,7 +18109,7 @@ window.FGW_LORE = {
       },
       {
        "to": 464,
-       "text": "Follow the hidden thread that you noticed on the way here",
+       "text": "On the way you noticed something: let a family with no coin through the bar",
        "needs": "",
        "effects": []
       }
@@ -18736,51 +18365,11 @@ window.FGW_LORE = {
       "Mara does not say anything. She just looks at you over her spectacles. It is much worse than shouting.",
       "You spend the rest of the war in the cellar of the Keep, beside the barrels of salt pork, with a lock on the door and a window the size of a book. Every day Clatter's riders gallop past the window on their way to the gate, and every day you hear them laughing.",
       "After the war, they let you out. But everyone in the valley knows, and everyone in the valley remembers. You spend the rest of your life explaining.",
+      "Why it ended this way: You kept what was not yours, and the person counting noticed. Honest counting is the way a whole army trusts itself. Owning up before the count was done would have cost only a little pride.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": "audio/lore/book4-ch162.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.18,
-        6.78
-       ],
-       [
-        7.28,
-        20.31
-       ],
-       [
-        20.81,
-        22.37
-       ],
-       [
-        22.87,
-        36.39
-       ],
-       [
-        36.89,
-        47.56
-       ],
-       [
-        48.06,
-        54.42
-       ],
-       [
-        54.92,
-        68.29
-       ],
-       [
-        68.79,
-        76.86
-       ],
-       [
-        77.96,
-        81.41
-       ]
-      ],
-      "cues": [],
-      "duration": 82.01
-     },
+     "timing": null,
      "prompts": [],
      "kind": "end:early",
      "status": "draft",
@@ -18951,12 +18540,6 @@ window.FGW_LORE = {
       {
        "to": 520,
        "text": "Follow the hidden thread: ride out to Grub's hungry village with a cart",
-       "needs": "",
-       "effects": []
-      },
-      {
-       "to": 520,
-       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -19282,12 +18865,6 @@ window.FGW_LORE = {
        "text": "Follow the hidden thread: hum the meadow's tune beside the Horde captain's bed",
        "needs": "",
        "effects": []
-      },
-      {
-       "to": 364,
-       "text": "Look into the strange old secret behind it all, and find out what is really there",
-       "needs": "",
-       "effects": []
       }
      ]
     },
@@ -19421,6 +18998,7 @@ window.FGW_LORE = {
       "They do not shout. They do not need to. They simply close the gap, from both sides, with a slow tread, and stop on either side of you. Nobody speaks.",
       "It is the first time in a long while that the two of them agree about anything.",
       "What you left behind: two purses, a very long list, and a candle still burning in the empty wall.",
+      "Why it ended this way: You sold secrets to both sides, and both sides learned the other half. It is hard to be trusted by people you are cheating. Telling one side the truth would have kept at least one friend.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -19442,6 +19020,7 @@ window.FGW_LORE = {
       "The wounded are found at dawn, by Sefa and a stretcher party, who follow the trail you made through the grass. All three are alive.",
       "You are found beside them, with the canteen still in your hand and a faint look of surprise.",
       "What you left behind: three people who lived, and a bell that rings a little longer than it used to.",
+      "Why it ended this way: You crawled out alone to help, and it was a brave and kind thing to do. Kindness without a plan can still be dangerous. Asking for a stretcher party first would have let you help, and come home.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -19501,6 +19080,7 @@ window.FGW_LORE = {
       "They do not hurt you much. They take your boots, and your purse, and your good coat. Then they walk you to the border, and point.",
       "You are very tired, and a long way from home, and nobody is coming.",
       "What you left behind: a town's cows, a watch with a brand-new captain, and a road that bends out of sight.",
+      "Why it ended this way: You followed thieves alone over a ridge, and they knew the hills better than you did. Courage is stronger with friends behind it. Bringing the watch would have turned a chase into a rescue.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -19908,12 +19488,6 @@ window.FGW_LORE = {
        "text": "Follow the hidden thread: mend the burnt foundry's first small thing: a child's brass bird",
        "needs": "",
        "effects": []
-      },
-      {
-       "to": 424,
-       "text": "Look into the strange old secret behind it all, and find out what is really there",
-       "needs": "",
-       "effects": []
       }
      ]
     },
@@ -20144,7 +19718,7 @@ window.FGW_LORE = {
       },
       {
        "to": 400,
-       "text": "Follow the hidden thread that you noticed on the way here",
+       "text": "On the way you noticed something: look for whoever has been fixing the numbers",
        "needs": "",
        "effects": []
       }
@@ -20187,12 +19761,6 @@ window.FGW_LORE = {
       {
        "to": 400,
        "text": "Follow the hidden thread: look for whoever has been fixing the numbers",
-       "needs": "",
-       "effects": []
-      },
-      {
-       "to": 400,
-       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -20737,7 +20305,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:special",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "There is a gate that remembers people who held it bravely and kindly.",
+     "special": "special"
     },
     {
      "n": 217,
@@ -20758,7 +20328,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:special",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "A map of the mist, in the right hands, might lead back to a morning you know.",
+     "special": "special"
     },
     {
      "n": 218,
@@ -20779,7 +20351,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:special",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "Someone is looking for you, and the road to the bridge is open to the curious.",
+     "special": "special"
     },
     {
      "n": 219,
@@ -20800,7 +20374,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:special",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "The sleeping king was a stranger here once, and he remembers it.",
+     "special": "special"
     },
     {
      "n": 220,
@@ -20821,7 +20397,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:special",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "A book of the Heart's own runes can start a new Heart a very long way off.",
+     "special": "special"
     },
     {
      "n": 221,
@@ -20841,7 +20419,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:special",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "A broken ring can be mended by someone who has learned both the forge and the runes.",
+     "special": "special"
     },
     {
      "n": 222,
@@ -20861,7 +20441,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:special",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "People who have helped both peoples may be met by both.",
+     "special": "special"
     },
     {
      "n": 223,
@@ -20881,7 +20463,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:special",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "A cup of tea may do what a sword cannot.",
+     "special": "special"
     },
     {
      "n": 224,
@@ -20900,7 +20484,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:special",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "Some walls will follow someone who guards with kindness.",
+     "special": "special"
     },
     {
      "n": 225,
@@ -20940,7 +20526,8 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:life",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "special": "soft"
     },
     {
      "n": 227,
@@ -20960,7 +20547,8 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:life",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "special": "soft"
     },
     {
      "n": 228,
@@ -20980,7 +20568,8 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:life",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "special": "soft"
     },
     {
      "n": 229,
@@ -21000,7 +20589,8 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:life",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "special": "soft"
     },
     {
      "n": 230,
@@ -21019,7 +20609,8 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:life",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "special": "soft"
     },
     {
      "n": 231,
@@ -21033,6 +20624,7 @@ window.FGW_LORE = {
       "Some evenings you stop at the top of the east tower and look at the road, and wish, just a little, that somebody would come up it.",
       "Nobody does. You go home, and put out the lantern.",
       "What you left behind: a clean wall, a very good view, and an unlit window beside your own.",
+      "Why it ended this way: You guarded a wall nobody needed guarded, and guarded it alone. A job well done is not the same as a life well lived. Walking down to the market sometimes would have given the wall some company.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -21054,6 +20646,7 @@ window.FGW_LORE = {
       "Everyone has been very kind. Nobody has asked whether you liked it.",
       "You sit on the bed with your boots on and listen to the Keep going quiet around you, a door at a time. The drawer is full of ribbons. The window is dark.",
       "What you left behind: a drawer of stripes, a polite smile, and a question nobody put to you.",
+      "Why it ended this way: You were thanked and promoted, and nobody asked what you wanted. People will often hand you a prize instead of a question. Telling them what you wanted would have changed the prize.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -21075,6 +20668,7 @@ window.FGW_LORE = {
       "Some evenings you sit on the bench and wish that somebody would knock.",
       "On a windy night in autumn, a shutter bangs against the wall, and for a moment your heart leaps. It is only the wind. You get up and mend the shutter.",
       "What you left behind: a tidy gatehouse, a long avenue of trees, and a gate that never needed to open.",
+      "Why it ended this way: You guarded a gate that no one used, and waited for a knock that never came. Waiting is not the same as asking. Leaving the gate for an afternoon would have let somebody find you.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -21103,7 +20697,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:special",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "Teaching well can lift a whole squad into captains.",
+     "special": "special"
     },
     {
      "n": 235,
@@ -21123,7 +20719,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:special",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "A song can cross a war.",
+     "special": "special"
     },
     {
      "n": 236,
@@ -21240,6 +20838,7 @@ window.FGW_LORE = {
       "You write them letters. Long ones, in your neat hand, about the weather and the new batch and whether the goat has eaten the gatepost. They write back, now and then, in a hurry, from the road.",
       "It is a good thing to have taught people so well that they go. It is also a very quiet one.",
       "What you left behind: a windowsill of small gifts, an empty yard, and a stack of unanswered letters.",
+      "Why it ended this way: Everyone you taught went on to their own roads. That is exactly what good teaching is for, and it can feel quiet afterwards. Sending your letters sooner would have kept the road warm.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -21262,6 +20861,7 @@ window.FGW_LORE = {
       "You spend the winter wondering what you could have said. In the evenings you sit by the stove and rehearse it, one version after another, aloud, to the empty room.",
       "None of them is quite right. The letter you write in the spring comes back unopened.",
       "What you left behind: a neat bunk, a leaning spear, and a sentence you never quite found.",
+      "Why it ended this way: You pushed someone harder than they could bear, and they left. Pushing can help, but only when the other person knows you are on their side. Saying so, out loud, would have changed the ending.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -21290,7 +20890,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:small",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "Raiders can learn to fish, with the right friend by the fire.",
+     "special": "redemption"
     },
     {
      "n": 244,
@@ -21309,7 +20911,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:special",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "A missing line in an old ledger points somewhere surprising.",
+     "special": "special"
     },
     {
      "n": 245,
@@ -21329,7 +20933,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:special",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "Debts can be forgiven in secret, in one night.",
+     "special": "redemption"
     },
     {
      "n": 246,
@@ -21442,6 +21048,7 @@ window.FGW_LORE = {
       "The footsteps go away down the passage.",
       "You turn back to the book. Not one number out of place.",
       "What you left behind: a perfect ledger, a cold supper, and a chair that nobody ever sits in.",
+      "Why it ended this way: You never made a mistake, and nobody dared to come close. Being perfect is a lonely hobby. A small, shared slip with a friend would have been warmer than a flawless page.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -21463,6 +21070,7 @@ window.FGW_LORE = {
       "By the end, your purse is empty. Your coat is thin. You have nothing at all in the world but a clean ledger and an honest name.",
       "It is very quiet at the Keep, in the evenings. Everything is paid. Nothing is owed. You sit in the lamplight and listen to the clock, and it is quite a peaceful feeling, though somewhat lonely.",
       "What you left behind: a clean book, a thin coat, and an empty purse that is nobody's debt.",
+      "Why it ended this way: You paid back every debt and kept nothing for yourself, not even company. Fairness matters, and so does being fair to yourself. Keeping one small thing, and sharing it, would have helped.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -21511,7 +21119,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:special",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "A fair road can make every village on it richer.",
+     "special": "special"
     },
     {
      "n": 255,
@@ -21532,7 +21142,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:special",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "The last hidden crate may hold something that was never meant to be sold.",
+     "special": "redemption"
     },
     {
      "n": 256,
@@ -21553,7 +21165,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:small",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "A bribe can turn into a lunch, and a lunch into a friend.",
+     "special": "redemption"
     },
     {
      "n": 257,
@@ -21646,6 +21260,7 @@ window.FGW_LORE = {
       "You eat alone. You do not sleep well. At night, you wake to the creak of the stair, and lie with one eye open, listening, until the dawn.",
       "It is a very comfortable cage.",
       "What you left behind: a locked drawer, a quiet street, and a great many people who would be surprised how much you know.",
+      "Why it ended this way: You made your money from secrets, and secrets are heavy to hold. A life lived with one eye open is tiring. Trusting even one person with the truth would have let you rest.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -21667,6 +21282,7 @@ window.FGW_LORE = {
       "You are invited to every feast. You are never asked to stay.",
       "In the evenings you sit in your very large chair, by your very large fire, with your very large cup of tea, and listen to the quiet. It is a good chair. It could seat two.",
       "What you left behind: a hat, a house, and a table that only ever has one plate.",
+      "Why it ended this way: You grew rich, and rich people are watched. Money makes some people careful around you and others hopeful. Spending a little on kindness would have changed the way they looked at you.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -21713,7 +21329,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:special",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "A gear tuned to the Heart can wake the machines in the valley.",
+     "special": "special"
     },
     {
      "n": 265,
@@ -21829,6 +21447,7 @@ window.FGW_LORE = {
       "The big orders go elsewhere. The queue at the door gets shorter. You do not mind. You tell yourself it is a different sort of craft.",
       "In the evenings you sit by the cooling forge and look at the crack, with its thin line of light, and tell yourself, again, that you do not mind.",
       "What you left behind: a broken anvil, a small bright pile of nails, and the sound of a big hammer, very far off.",
+      "Why it ended this way: The anvil cracked, and you made do rather than ask for help. Making small things well is honourable. A new anvil, and the courage to ask for one, would have brought back the big work.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -21850,6 +21469,7 @@ window.FGW_LORE = {
       "You watch a plough go out of the yard one morning, on a cart, and it is yours in every line. It will plough a thousand fields. Nobody will ever know who made it.",
       "It is a long contract. You still have a great deal of work to do.",
       "What you left behind: a signature on a long paper, a stack of good work, and a mark that nobody will ever see.",
+      "Why it ended this way: You signed a contract without reading how long it ran. Good work that is not yours to sign can feel very empty. Asking for the terms first would have let you choose with open eyes.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -21897,7 +21517,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:special",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "One kind act can be remembered longer than a long cruelty.",
+     "special": "redemption"
     },
     {
      "n": 274,
@@ -21918,7 +21540,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:special",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "The far rings can open from the other side.",
+     "special": "special"
     },
     {
      "n": 275,
@@ -22033,6 +21657,7 @@ window.FGW_LORE = {
       "You are not sorry. You tell yourself that it is good work, whether it opens or not. You sit on the step in the evening and watch the light go down on the hill.",
       "But you are tired. The year has been a long one. There was nobody to talk to, and no one came to see how you were getting on, and now, in the quiet, you realise you have not spoken aloud for a month.",
       "What you left behind: a tidy ring, a shut door, and a whole year gone quietly by.",
+      "Why it ended this way: You worked a year on something that never opened. Not every effort is rewarded, and that is not your fault. Asking a friend to look at it sooner might have shown a different door.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -22054,6 +21679,7 @@ window.FGW_LORE = {
       "Then you get up, and fetch a pen, and a stack of clean paper, and begin again. It takes the whole winter. You rebuild every ring from memory, one at a time, with your finger on the page.",
       "They are slightly wrong. A river a little too far east. A hill a little too high. But they are yours, and they are good enough, and you tell yourself that nobody will ever notice.",
       "What you left behind: a pile of grey pulp, a long winter, and a map with a few small mistakes in it.",
+      "Why it ended this way: A flood took your work, and you rebuilt it from memory. Nothing is ever lost entirely if you remember. Keeping a second copy somewhere dry would have saved you the winter.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -22082,7 +21708,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:special",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "Even a captain remembers being new.",
+     "special": "redemption"
     },
     {
      "n": 283,
@@ -22197,6 +21825,7 @@ window.FGW_LORE = {
       "You are very good at it. You are known in three valleys. You are quick, and kind, and you never turn anyone away. The shelf of herbs is always full, and the kettle is always on.",
       "But you are very tired. The tiredness has crept in like damp. You stop noticing your own sneezes. You forget to eat. You fall asleep in the chair with a bandage in your lap, and wake with someone's hand on your shoulder, and a faint, familiar voice saying: \"I'm sorry. It's an emergency.\"",
       "What you left behind: a full shelf, a long line, and a night's sleep that never quite came.",
+      "Why it ended this way: You were needed by everyone, and you could not say no. Helping is a gift only while you are rested enough to give it. Asking another healer to share the line would have kept you well.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -22218,6 +21847,7 @@ window.FGW_LORE = {
       "At the end of the month the doors are locked. You pack your bag, and the box of herbs, and go home.",
       "It is a small house, with a garden at the back. You plant the herbs in a row. In the evenings, people from the Horde villages come by, in ones and twos, with a cough, or a splinter, or a quiet question, and you let them in.",
       "What you left behind: a locked ward, a short letter, and a garden that never closed.",
+      "Why it ended this way: The council closed your ward, and you went home and kept the herbs. Sometimes people in charge cannot see what you see. Speaking up sooner, with others behind you, might have kept it open.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -22239,6 +21869,7 @@ window.FGW_LORE = {
       "You make the cure that night. By morning it is working. Within a week, three villages are better. The council sends a letter of thanks.",
       "You carry the lateness anyway. You will carry it for a long time. It is a small, grey, quiet weight, and you set it down at the end of every day, and pick it up in the morning.",
       "What you left behind: a grey-green plant, a lot of lives saved, and a name you cannot forget.",
+      "Why it ended this way: You found the cure a season too late, and you carry the lateness. It is hard to be late for people you care about. Their lives were still changed, and so were the lives you saved after.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -22266,7 +21897,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:special",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "The restless dead can all be laid to rest in one night, by someone patient.",
+     "special": "redemption"
     },
     {
      "n": 292,
@@ -22287,7 +21920,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:special",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "The sleeping king owes a favour to anyone who gave the dead their rest.",
+     "special": "redemption"
     },
     {
      "n": 293,
@@ -22308,7 +21943,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:small",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "A grave field can become a garden.",
+     "special": "redemption"
     },
     {
      "n": 294,
@@ -22329,7 +21966,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:small",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "An old battlefield can be kept kindly.",
+     "special": "redemption"
     },
     {
      "n": 295,
@@ -22350,7 +21989,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:small",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "A lantern walk is lit by friends along the way.",
+     "special": "redemption"
     },
     {
      "n": 296,
@@ -22371,7 +22012,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:small",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "Every name can be written down and read aloud.",
+     "special": "redemption"
     },
     {
      "n": 297,
@@ -22392,7 +22035,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:small",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "The Reed Sea can be planted with willows.",
+     "special": "redemption"
     },
     {
      "n": 298,
@@ -22406,6 +22051,7 @@ window.FGW_LORE = {
       "Sometimes, in the evenings, you go down to the cellar with a candle and look at the board. You do not open it. You just stand there for a while and listen to the quiet.",
       "It is a small secret. It is a heavy one. It is a long way from anything you would call peace.",
       "What you left behind: a locked chest, a small bent crown, and a great many people who will never know.",
+      "Why it ended this way: You locked the crown away and told no one. Some dangers are better shared with someone wise. A friend who knew would have helped you carry the secret.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -22427,6 +22073,7 @@ window.FGW_LORE = {
       "You wave from the wall. It is as close as anyone gets.",
       "It is not that anyone dislikes you. It is that you carry the dead around you, like a smell of earth and candle, and the living do not know where to put it.",
       "What you left behind: a tidy field, a wave from a wall, and a long clear distance that no one crosses.",
+      "Why it ended this way: People respected you and kept their distance, because you carried the dead around you. Respect and closeness are different things. Visiting the living once in a while would have closed the gap.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -22448,6 +22095,7 @@ window.FGW_LORE = {
       "You do not correct it. You sit at the back of the hall with a cup of tea and listen to the whole thing, nodding.",
       "It is a good story. It is a much better one than the truth. Perhaps that is all right.",
       "What you left behind: a true story, a better song, and a tall red-bearded man who never existed.",
+      "Why it ended this way: The valley told a wrong story and you let it. It is easy to let a good story stand over the true one. Telling the plain truth, gently, would have made the story kinder.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -22476,7 +22124,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:special",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "The mist has another side, and a meadow on it.",
+     "special": "special"
     },
     {
      "n": 302,
@@ -22591,6 +22241,7 @@ window.FGW_LORE = {
       "On a cold night in midwinter, one of them knocks on the door. You open it. He has a mug of mulled wine in one hand and a very awkward expression.",
       "\"Wrong room,\" he says, and goes.",
       "What you left behind: a good sword, a warm coat, and an unopened door at the end of the passage.",
+      "Why it ended this way: You were paid well for a job and left alone afterwards. A good wage buys a good coat, not a good friend. Staying for supper once would have changed the story.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -22612,6 +22263,7 @@ window.FGW_LORE = {
       "Sometimes you take the coat down and hold it up to the lamp. The buttons shine. The cloth smells of woodsmoke and wet dog. There is a tear in the left sleeve where somebody caught it on a nail.",
       "You are not sorry. You are not proud. You put the coat back on its peg, and blow out the lamp.",
       "What you left behind: a blue coat, a bright button, and a company that never knew why.",
+      "Why it ended this way: You kept the coat of a company you left, and carried the questions with you. Leaving in anger leaves things unsaid. A short letter would have eased your mind.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -22633,6 +22285,7 @@ window.FGW_LORE = {
       "You ride the length of the valley, and every inn door is shut. At the market, the whole square goes quiet, and the stalls are suddenly very interested in their own wares.",
       "At the last crossroads, a small child on a gate waves. Her mother snatches her down, and the gate swings, and creaks.",
       "What you left behind: a quiet road, a lot of shut doors, and one small wave nobody saw.",
+      "Why it ended this way: You wanted respect, and you got fear instead; they look alike from far away. Respect is given to people who are kind and fair. Offering a hand instead of a glare would have won it.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -22661,7 +22314,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:special",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "An empty meadow may wake a Heart of its own.",
+     "special": "special"
     },
     {
      "n": 311,
@@ -22725,7 +22380,8 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:life",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "special": "soft"
     },
     {
      "n": 314,
@@ -22765,7 +22421,8 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:life",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "special": "soft"
     },
     {
      "n": 316,
@@ -22779,6 +22436,7 @@ window.FGW_LORE = {
       "Sometimes you wish for a voice in the next room, or a pair of boots on the stairs. Sometimes, when the wind is right, you can hear the Heart, a long way off, ticking.",
       "You do not mind. You tell yourself that, over and over, until it is nearly true.",
       "What you left behind: a quiet bridge, a lamp in a window, and a meadow that remembers more than it says.",
+      "Why it ended this way: You kept the meadow, and the meadow kept you, and it was very quiet. Staying put is lovely when someone shares it. Going to see your friends once would have filled the quiet.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -22800,6 +22458,7 @@ window.FGW_LORE = {
       "The meadow needs you. The wall needs mending. The bell needs ringing, and the market needs minding, and a very small child needs to be shown where the beans go.",
       "The letters pile up. The chair, somewhere far away, stays empty.",
       "What you left behind: a box of letters, a half-written reply, and a chair that still has your name on it.",
+      "Why it ended this way: You meant to reply to your friends, and the letters piled up. Good intentions are not the same as a letter in the post. One short reply, even a bad one, would have kept the chair for you.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -22853,7 +22512,7 @@ window.FGW_LORE = {
       },
       {
        "to": 460,
-       "text": "Follow the hidden thread that you noticed on the way here",
+       "text": "On the way you noticed something: talk to the fence's daughter with the slate",
        "needs": "",
        "effects": []
       }
@@ -22896,12 +22555,6 @@ window.FGW_LORE = {
       {
        "to": 460,
        "text": "Follow the hidden thread: talk to the fence's daughter with the slate",
-       "needs": "",
-       "effects": []
-      },
-      {
-       "to": 460,
-       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -23037,12 +22690,6 @@ window.FGW_LORE = {
        "text": "Follow the hidden thread: let a family with no coin through the bar",
        "needs": "",
        "effects": []
-      },
-      {
-       "to": 464,
-       "text": "Look into the strange old secret behind it all, and find out what is really there",
-       "needs": "",
-       "effects": []
       }
      ]
     },
@@ -23136,7 +22783,7 @@ window.FGW_LORE = {
       },
       {
        "to": 500,
-       "text": "Follow the hidden thread that you noticed on the way here",
+       "text": "On the way you noticed something: let the thin boy stay for supper",
        "needs": "",
        "effects": []
       }
@@ -23190,12 +22837,6 @@ window.FGW_LORE = {
        "text": "Follow the hidden thread: let the thin boy stay for supper",
        "needs": "",
        "effects": []
-      },
-      {
-       "to": 500,
-       "text": "Look into the strange old secret behind it all, and find out what is really there",
-       "needs": "",
-       "effects": []
       }
      ]
     },
@@ -23243,7 +22884,7 @@ window.FGW_LORE = {
       },
       {
        "to": 500,
-       "text": "Follow the hidden thread that you noticed on the way here",
+       "text": "On the way you noticed something: let the thin boy stay for supper",
        "needs": "",
        "effects": []
       }
@@ -23715,12 +23356,6 @@ window.FGW_LORE = {
        "text": "Follow the hidden thread: count the riders' wages again, alone",
        "needs": "",
        "effects": []
-      },
-      {
-       "to": 404,
-       "text": "Look into the strange old secret behind it all, and find out what is really there",
-       "needs": "",
-       "effects": []
       }
      ]
     },
@@ -23822,6 +23457,7 @@ window.FGW_LORE = {
       "Linnet is at the bakery door when you walk past. She does not look at you either. Corby, at the inn, pretends he has never seen you before in his life.",
       "You walk out of the meadow with a bag of flour on your back, which is all you have, and a name that nobody in the meadow will say kindly again.",
       "On the road, a long way off, you think you hear the Heart ticking. It sounds the same as it always did. It does not care what you did. Somehow that makes it worse.",
+      "Why it ended this way: You took the flour and left, because staying meant facing what you had done. Running away feels like relief for a short while. Owning up to Bartle would have been harder and far better.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -23851,7 +23487,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:small",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "Honest work can win back a miller's trust.",
+     "special": "redemption"
     },
     {
      "n": 342,
@@ -23873,7 +23511,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:small",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "A spade can be a way of saying sorry.",
+     "special": "redemption"
     },
     {
      "n": 343,
@@ -23890,6 +23530,7 @@ window.FGW_LORE = {
       "She takes the sack. She does not take your arm. She just walks beside you, all the way back up to the meadow, and by the time the sun comes up, everybody knows.",
       "Nobody says anything to you. Nobody needs to. Linnet crosses the square so she does not have to pass you. Ivo looks at the ground. Crow, when you go to say sorry, just turns his back and goes on digging, filling in your hole.",
       "You leave before breakfast, with your bag and the silver, which suddenly is not worth very much.",
+      "Why it ended this way: You ran with the sack, and the meadow knew by morning. Taking from the resting is the opposite of care. Putting the buttons back and saying sorry would have kept you in the meadow.",
       "You can go back to the last knot, and choose again."
      ],
      "audio": null,
@@ -23919,7 +23560,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:small",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "A spear can be laid down, and a spoon picked up.",
+     "special": "redemption"
     },
     {
      "n": 345,
@@ -23940,7 +23583,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:small",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "Silver given away at a fair can pay for itself.",
+     "special": "redemption"
     },
     {
      "n": 346,
@@ -23961,7 +23606,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:small",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "A toll can be paid forward for those who cannot pay.",
+     "special": "redemption"
     },
     {
      "n": 347,
@@ -23983,7 +23630,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:small",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "A company can go on without you, and someone will save you a seat.",
+     "special": "redemption"
     },
     {
      "n": 348,
@@ -24006,7 +23655,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:small",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "A crown can be carried back to the one who lost it.",
+     "special": "redemption"
     },
     {
      "n": 349,
@@ -24027,7 +23678,9 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:small",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "hint": "A tower door can be opened, and a lantern lit.",
+     "special": "redemption"
     },
     {
      "n": 350,
@@ -24047,7 +23700,8 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:life",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "special": "soft"
     },
     {
      "n": 351,
@@ -24067,7 +23721,8 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:life",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "special": "soft"
     },
     {
      "n": 352,
@@ -24087,7 +23742,8 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:life",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "special": "soft"
     },
     {
      "n": 353,
@@ -24107,7 +23763,8 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:life",
      "status": "draft",
-     "choices": []
+     "choices": [],
+     "special": "soft"
     },
     {
      "n": 360,
@@ -24244,23 +23901,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 121,
-       "text": "Go back to the road",
-       "needs": "",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 606,
-       "text": "Study what you have found, and write it all down carefully",
-       "needs": "item:drillwhistle",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 121,
-       "text": "Go back to the road",
+       "text": "Go back to The Ash Road",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -24268,7 +23909,7 @@ window.FGW_LORE = {
       },
       {
        "to": 606,
-       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "text": "Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end",
        "needs": "item:drillwhistle",
        "effects": [
         "intelligence+1"
@@ -24412,23 +24053,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 211,
-       "text": "Go back to the road",
-       "needs": "",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 609,
-       "text": "Study what you have found, and write it all down carefully",
-       "needs": "item:sharedtune",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 211,
-       "text": "Go back to the road",
+       "text": "Go back to The Long Table at the Keep",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -24436,7 +24061,7 @@ window.FGW_LORE = {
       },
       {
        "to": 609,
-       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "text": "Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end",
        "needs": "item:sharedtune",
        "effects": [
         "intelligence+1"
@@ -24580,23 +24205,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 210,
-       "text": "Go back to the road",
-       "needs": "",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 612,
-       "text": "Study what you have found, and write it all down carefully",
-       "needs": "item:odasnote",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 210,
-       "text": "Go back to the road",
+       "text": "Go back to The Road Fires",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -24604,7 +24213,7 @@ window.FGW_LORE = {
       },
       {
        "to": 612,
-       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "text": "Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end",
        "needs": "item:odasnote",
        "effects": [
         "intelligence+1"
@@ -24747,23 +24356,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 212,
-       "text": "Go back to the road",
-       "needs": "",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 615,
-       "text": "Study what you have found, and write it all down carefully",
-       "needs": "item:wardkey",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 212,
-       "text": "Go back to the road",
+       "text": "Go back to The Lantern Evening",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -24771,7 +24364,7 @@ window.FGW_LORE = {
       },
       {
        "to": 615,
-       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "text": "Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end",
        "needs": "item:wardkey",
        "effects": [
         "intelligence+1"
@@ -24910,23 +24503,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 200,
-       "text": "Go back to the road",
-       "needs": "",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 618,
-       "text": "Study what you have found, and write it all down carefully",
-       "needs": "item:secondbook",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 200,
-       "text": "Go back to the road",
+       "text": "Go back to The Mill's New Book",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -24934,7 +24511,7 @@ window.FGW_LORE = {
       },
       {
        "to": 618,
-       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "text": "Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end",
        "needs": "item:secondbook",
        "effects": [
         "intelligence+1"
@@ -25077,23 +24654,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 118,
-       "text": "Go back to the road",
-       "needs": "",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 621,
-       "text": "Study what you have found, and write it all down carefully",
-       "needs": "item:wagepouch",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 118,
-       "text": "Go back to the road",
+       "text": "Go back to The Cost",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -25101,7 +24662,7 @@ window.FGW_LORE = {
       },
       {
        "to": 621,
-       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "text": "Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end",
        "needs": "item:wagepouch",
        "effects": [
         "intelligence+1"
@@ -25241,23 +24802,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 93,
-       "text": "Go back to the road",
-       "needs": "",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 624,
-       "text": "Study what you have found, and write it all down carefully",
-       "needs": "item:checkedbolt",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 93,
-       "text": "Go back to the road",
+       "text": "Go back to The Forge on the Hill",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -25265,7 +24810,7 @@ window.FGW_LORE = {
       },
       {
        "to": 624,
-       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "text": "Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end",
        "needs": "item:checkedbolt",
        "effects": [
         "intelligence+1"
@@ -25406,23 +24951,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 131,
-       "text": "Go back to the road",
-       "needs": "",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 627,
-       "text": "Study what you have found, and write it all down carefully",
-       "needs": "item:toybird",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 131,
-       "text": "Go back to the road",
+       "text": "Go back to The Great Clank",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -25430,7 +24959,7 @@ window.FGW_LORE = {
       },
       {
        "to": 627,
-       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "text": "Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end",
        "needs": "item:toybird",
        "effects": [
         "intelligence+1"
@@ -25571,23 +25100,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 98,
-       "text": "Go back to the road",
-       "needs": "",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 630,
-       "text": "Study what you have found, and write it all down carefully",
-       "needs": "item:bluelight",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 98,
-       "text": "Go back to the road",
+       "text": "Go back to The Rune School",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -25595,7 +25108,7 @@ window.FGW_LORE = {
       },
       {
        "to": 630,
-       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "text": "Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end",
        "needs": "item:bluelight",
        "effects": [
         "intelligence+1"
@@ -25737,23 +25250,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 38,
-       "text": "Go back to the road",
-       "needs": "",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 633,
-       "text": "Study what you have found, and write it all down carefully",
-       "needs": "item:twelfthmap",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 38,
-       "text": "Go back to the road",
+       "text": "Go back to Knot 4: The Heart's Second Voice",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -25761,7 +25258,7 @@ window.FGW_LORE = {
       },
       {
        "to": 633,
-       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "text": "Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end",
        "needs": "item:twelfthmap",
        "effects": [
         "intelligence+1"
@@ -25904,23 +25401,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 321,
-       "text": "Go back to the road",
-       "needs": "",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 636,
-       "text": "Study what you have found, and write it all down carefully",
-       "needs": "item:fenceslate",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 321,
-       "text": "Go back to the road",
+       "text": "Go back to The Dice Hall",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -25928,7 +25409,7 @@ window.FGW_LORE = {
       },
       {
        "to": 636,
-       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "text": "Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end",
        "needs": "item:fenceslate",
        "effects": [
         "intelligence+1"
@@ -26069,23 +25550,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 211,
-       "text": "Go back to the road",
-       "needs": "",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 639,
-       "text": "Study what you have found, and write it all down carefully",
-       "needs": "item:tollkey",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 211,
-       "text": "Go back to the road",
+       "text": "Go back to The Long Table at the Keep",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -26093,7 +25558,7 @@ window.FGW_LORE = {
       },
       {
        "to": 639,
-       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "text": "Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end",
        "needs": "item:tollkey",
        "effects": [
         "intelligence+1"
@@ -26233,23 +25698,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 105,
-       "text": "Go back to the road",
-       "needs": "",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 642,
-       "text": "Study what you have found, and write it all down carefully",
-       "needs": "item:tornpage",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 105,
-       "text": "Go back to the road",
+       "text": "Go back to The Ashes",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -26257,7 +25706,7 @@ window.FGW_LORE = {
       },
       {
        "to": 642,
-       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "text": "Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end",
        "needs": "item:tornpage",
        "effects": [
         "intelligence+1"
@@ -26400,23 +25849,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 106,
-       "text": "Go back to the road",
-       "needs": "",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 645,
-       "text": "Study what you have found, and write it all down carefully",
-       "needs": "item:redribbon",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 106,
-       "text": "Go back to the road",
+       "text": "Go back to The Silent Workers",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -26424,7 +25857,7 @@ window.FGW_LORE = {
       },
       {
        "to": 645,
-       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "text": "Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end",
        "needs": "item:redribbon",
        "effects": [
         "intelligence+1"
@@ -26566,23 +25999,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 211,
-       "text": "Go back to the road",
-       "needs": "",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 648,
-       "text": "Study what you have found, and write it all down carefully",
-       "needs": "item:boysname",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 211,
-       "text": "Go back to the road",
+       "text": "Go back to The Long Table at the Keep",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -26590,7 +26007,7 @@ window.FGW_LORE = {
       },
       {
        "to": 648,
-       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "text": "Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end",
        "needs": "item:boysname",
        "effects": [
         "intelligence+1"
@@ -26732,23 +26149,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 69,
-       "text": "Go back to the road",
-       "needs": "",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 651,
-       "text": "Study what you have found, and write it all down carefully",
-       "needs": "item:ford_towel",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 69,
-       "text": "Go back to the road",
+       "text": "Go back to The Pine Road",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -26756,7 +26157,7 @@ window.FGW_LORE = {
       },
       {
        "to": 651,
-       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "text": "Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end",
        "needs": "item:ford_towel",
        "effects": [
         "intelligence+1"
@@ -26898,23 +26299,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 111,
-       "text": "Go back to the road",
-       "needs": "",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 654,
-       "text": "Study what you have found, and write it all down carefully",
-       "needs": "item:grubsong",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 111,
-       "text": "Go back to the road",
+       "text": "Go back to The Two Peoples",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -26922,7 +26307,7 @@ window.FGW_LORE = {
       },
       {
        "to": 654,
-       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "text": "Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end",
        "needs": "item:grubsong",
        "effects": [
         "intelligence+1"
@@ -27065,23 +26450,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 132,
-       "text": "Go back to the road",
-       "needs": "",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 657,
-       "text": "Study what you have found, and write it all down carefully",
-       "needs": "item:mottriddle",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 132,
-       "text": "Go back to the road",
+       "text": "Go back to The Truce Talks",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -27089,7 +26458,7 @@ window.FGW_LORE = {
       },
       {
        "to": 657,
-       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "text": "Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end",
        "needs": "item:mottriddle",
        "effects": [
         "intelligence+1"
@@ -27232,23 +26601,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 72,
-       "text": "Go back to the road",
-       "needs": "",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 600,
-       "text": "Study what you have found, and write it all down carefully",
-       "needs": "item:hermitwhistle",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 72,
-       "text": "Go back to the road",
+       "text": "Go back to Sergeant's Stripes",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -27256,7 +26609,7 @@ window.FGW_LORE = {
       },
       {
        "to": 600,
-       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "text": "Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end",
        "needs": "item:hermitwhistle",
        "effects": [
         "intelligence+1"
@@ -27398,23 +26751,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 69,
-       "text": "Go back to the road",
-       "needs": "",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 603,
-       "text": "Study what you have found, and write it all down carefully",
-       "needs": "item:ferrybell",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 69,
-       "text": "Go back to the road",
+       "text": "Go back to The Pine Road",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -27422,7 +26759,7 @@ window.FGW_LORE = {
       },
       {
        "to": 603,
-       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "text": "Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end",
        "needs": "item:ferrybell",
        "effects": [
         "intelligence+1"
@@ -27536,7 +26873,7 @@ window.FGW_LORE = {
       },
       {
        "to": 72,
-       "text": "Go back to the road",
+       "text": "Go back to Sergeant's Stripes",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -27638,15 +26975,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 660,
-       "text": "Carry what you have found to the next secret thread, and learn more",
-       "needs": "item:ferrybell",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 660,
-       "text": "Find out where the old, hidden thread leads, step by step",
+       "text": "Carry what you have found to the next secret thread, help whoever is waiting, and learn more",
        "needs": "item:ferrybell",
        "effects": [
         "intelligence+1"
@@ -27654,7 +26983,7 @@ window.FGW_LORE = {
       },
       {
        "to": 69,
-       "text": "Go back to the road",
+       "text": "Go back to The Pine Road",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -27754,15 +27083,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 662,
-       "text": "Carry what you have found to the next secret thread, and learn more",
-       "needs": "item:drillwhistle",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 662,
-       "text": "Find out where the old, hidden thread leads, step by step",
+       "text": "Carry what you have found to the next secret thread, help whoever is waiting, and learn more",
        "needs": "item:drillwhistle",
        "effects": [
         "intelligence+1"
@@ -27770,7 +27091,7 @@ window.FGW_LORE = {
       },
       {
        "to": 121,
-       "text": "Go back to the road",
+       "text": "Go back to The Ash Road",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -27882,7 +27203,7 @@ window.FGW_LORE = {
       },
       {
        "to": 211,
-       "text": "Go back to the road",
+       "text": "Go back to The Long Table at the Keep",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -27983,15 +27304,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 664,
-       "text": "Carry what you have found to the next secret thread, and learn more",
-       "needs": "item:odasnote",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 664,
-       "text": "Find out where the old, hidden thread leads, step by step",
+       "text": "Carry what you have found to the next secret thread, help whoever is waiting, and learn more",
        "needs": "item:odasnote",
        "effects": [
         "intelligence+1"
@@ -27999,7 +27312,7 @@ window.FGW_LORE = {
       },
       {
        "to": 210,
-       "text": "Go back to the road",
+       "text": "Go back to The Road Fires",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -28112,7 +27425,7 @@ window.FGW_LORE = {
       },
       {
        "to": 212,
-       "text": "Go back to the road",
+       "text": "Go back to The Lantern Evening",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -28212,15 +27525,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 666,
-       "text": "Carry what you have found to the next secret thread, and learn more",
-       "needs": "item:secondbook",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 666,
-       "text": "Find out where the old, hidden thread leads, step by step",
+       "text": "Carry what you have found to the next secret thread, help whoever is waiting, and learn more",
        "needs": "item:secondbook",
        "effects": [
         "intelligence+1"
@@ -28228,7 +27533,7 @@ window.FGW_LORE = {
       },
       {
        "to": 200,
-       "text": "Go back to the road",
+       "text": "Go back to The Mill's New Book",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -28341,7 +27646,7 @@ window.FGW_LORE = {
       },
       {
        "to": 118,
-       "text": "Go back to the road",
+       "text": "Go back to The Cost",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -28441,15 +27746,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 668,
-       "text": "Carry what you have found to the next secret thread, and learn more",
-       "needs": "item:checkedbolt",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 668,
-       "text": "Find out where the old, hidden thread leads, step by step",
+       "text": "Carry what you have found to the next secret thread, help whoever is waiting, and learn more",
        "needs": "item:checkedbolt",
        "effects": [
         "intelligence+1"
@@ -28457,7 +27754,7 @@ window.FGW_LORE = {
       },
       {
        "to": 93,
-       "text": "Go back to the road",
+       "text": "Go back to The Forge on the Hill",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -28575,7 +27872,7 @@ window.FGW_LORE = {
       },
       {
        "to": 131,
-       "text": "Go back to the road",
+       "text": "Go back to The Great Clank",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -28675,15 +27972,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 670,
-       "text": "Carry what you have found to the next secret thread, and learn more",
-       "needs": "item:bluelight",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 670,
-       "text": "Find out where the old, hidden thread leads, step by step",
+       "text": "Carry what you have found to the next secret thread, help whoever is waiting, and learn more",
        "needs": "item:bluelight",
        "effects": [
         "intelligence+1"
@@ -28691,7 +27980,7 @@ window.FGW_LORE = {
       },
       {
        "to": 98,
-       "text": "Go back to the road",
+       "text": "Go back to The Rune School",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -28810,7 +28099,7 @@ window.FGW_LORE = {
       },
       {
        "to": 38,
-       "text": "Go back to the road",
+       "text": "Go back to Knot 4: The Heart's Second Voice",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -28911,15 +28200,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 672,
-       "text": "Carry what you have found to the next secret thread, and learn more",
-       "needs": "item:fenceslate",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 672,
-       "text": "Find out where the old, hidden thread leads, step by step",
+       "text": "Carry what you have found to the next secret thread, help whoever is waiting, and learn more",
        "needs": "item:fenceslate",
        "effects": [
         "intelligence+1"
@@ -28927,7 +28208,7 @@ window.FGW_LORE = {
       },
       {
        "to": 321,
-       "text": "Go back to the road",
+       "text": "Go back to The Dice Hall",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -29040,7 +28321,7 @@ window.FGW_LORE = {
       },
       {
        "to": 211,
-       "text": "Go back to the road",
+       "text": "Go back to The Long Table at the Keep",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -29140,15 +28421,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 674,
-       "text": "Carry what you have found to the next secret thread, and learn more",
-       "needs": "item:tornpage",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 674,
-       "text": "Find out where the old, hidden thread leads, step by step",
+       "text": "Carry what you have found to the next secret thread, help whoever is waiting, and learn more",
        "needs": "item:tornpage",
        "effects": [
         "intelligence+1"
@@ -29156,7 +28429,7 @@ window.FGW_LORE = {
       },
       {
        "to": 105,
-       "text": "Go back to the road",
+       "text": "Go back to The Ashes",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -29268,7 +28541,7 @@ window.FGW_LORE = {
       },
       {
        "to": 106,
-       "text": "Go back to the road",
+       "text": "Go back to The Silent Workers",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -29368,15 +28641,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 676,
-       "text": "Carry what you have found to the next secret thread, and learn more",
-       "needs": "item:boysname",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 676,
-       "text": "Find out where the old, hidden thread leads, step by step",
+       "text": "Carry what you have found to the next secret thread, help whoever is waiting, and learn more",
        "needs": "item:boysname",
        "effects": [
         "intelligence+1"
@@ -29384,7 +28649,7 @@ window.FGW_LORE = {
       },
       {
        "to": 211,
-       "text": "Go back to the road",
+       "text": "Go back to The Long Table at the Keep",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -29503,7 +28768,7 @@ window.FGW_LORE = {
       },
       {
        "to": 69,
-       "text": "Go back to the road",
+       "text": "Go back to The Pine Road",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -29605,15 +28870,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 678,
-       "text": "Carry what you have found to the next secret thread, and learn more",
-       "needs": "item:grubsong",
-       "effects": [
-        "intelligence+1"
-       ]
-      },
-      {
-       "to": 678,
-       "text": "Find out where the old, hidden thread leads, step by step",
+       "text": "Carry what you have found to the next secret thread, help whoever is waiting, and learn more",
        "needs": "item:grubsong",
        "effects": [
         "intelligence+1"
@@ -29621,7 +28878,7 @@ window.FGW_LORE = {
       },
       {
        "to": 111,
-       "text": "Go back to the road",
+       "text": "Go back to The Two Peoples",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -29735,7 +28992,7 @@ window.FGW_LORE = {
       },
       {
        "to": 132,
-       "text": "Go back to the road",
+       "text": "Go back to The Truce Talks",
        "needs": "",
        "effects": [
         "charisma+1"

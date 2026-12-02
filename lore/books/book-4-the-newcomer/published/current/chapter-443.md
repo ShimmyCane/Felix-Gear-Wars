@@ -14,7 +14,5 @@ You could go back to the road. Or, with the lantern, you could follow its thread
 
 ## Choices
 
-- [98] Go back to the road {intelligence+1}
-- [630] Study what you have found, and write it all down carefully (needs item:bluelight) {intelligence+1}
-- [98] Go back to the road {charisma+1}
-- [630] Follow the secret thread deeper, and help whoever is waiting at the end (needs item:bluelight) {intelligence+1}
+- [98] Go back to The Rune School {charisma+1}
+- [630] Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end (needs item:bluelight) {intelligence+1}

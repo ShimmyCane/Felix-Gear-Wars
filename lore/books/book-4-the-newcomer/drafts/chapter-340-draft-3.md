@@ -18,5 +18,6 @@ You walk out of the meadow with a bag of flour on your back, which is all you ha
 
 On the road, a long way off, you think you hear the Heart ticking. It sounds the same as it always did. It does not care what you did. Somehow that makes it worse.
 
+Why it ended this way: You took the flour and left, because staying meant facing what you had done. Running away feels like relief for a short while. Owning up to Bartle would have been harder and far better.
 
 You can go back to the last knot, and choose again.

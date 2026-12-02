@@ -20,5 +20,6 @@ Nobody says anything to you. Nobody needs to. Linnet crosses the square so she d
 
 You leave before breakfast, with your bag and the silver, which suddenly is not worth very much.
 
+Why it ended this way: You ran with the sack, and the meadow knew by morning. Taking from the resting is the opposite of care. Putting the buttons back and saying sorry would have kept you in the meadow.
 
 You can go back to the last knot, and choose again.

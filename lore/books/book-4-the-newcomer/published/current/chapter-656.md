@@ -14,6 +14,5 @@ There is a second thread you could follow, to a sleeping captain's three questio
 
 ## Choices
 
-- [678] Carry what you have found to the next secret thread, and learn more (needs item:grubsong) {intelligence+1}
-- [678] Find out where the old, hidden thread leads, step by step (needs item:grubsong) {intelligence+1}
-- [111] Go back to the road {charisma+1}
+- [678] Carry what you have found to the next secret thread, help whoever is waiting, and learn more (needs item:grubsong) {intelligence+1}
+- [111] Go back to The Two Peoples {charisma+1}

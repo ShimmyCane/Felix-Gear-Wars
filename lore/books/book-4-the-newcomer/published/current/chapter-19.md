@@ -21,4 +21,4 @@ The lanterns are bobbing out on the marsh. They are not far.
 - [96] Study the Heart's ticking (needs runes 2) {runes+1, intelligence+1}
 - [97] Follow Juno out to the Marsh Witch's lanterns {runes+1, charisma+1, item:lantern}
 - [48] Steal a lantern from the marsh to study it
-- [440] Follow the hidden thread that you noticed on the way here
+- [440] On the way you noticed something: follow the blue light that is trailing you home

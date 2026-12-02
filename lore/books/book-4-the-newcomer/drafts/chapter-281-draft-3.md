@@ -14,4 +14,6 @@ They are slightly wrong. A river a little too far east. A hill a little too high
 
 What you left behind: a pile of grey pulp, a long winter, and a map with a few small mistakes in it.
 
+Why it ended this way: A flood took your work, and you rebuilt it from memory. Nothing is ever lost entirely if you remember. Keeping a second copy somewhere dry would have saved you the winter.
+
 You can go back to the last knot, and choose again.

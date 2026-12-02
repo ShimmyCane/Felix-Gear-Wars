@@ -16,7 +16,5 @@ You could trust him, with the name and the rest. Or you could send him off, and 
 
 ## Choices
 
-- [211] Go back to the road {intelligence+1}
-- [648] Study what you have found, and write it all down carefully (needs item:boysname) {intelligence+1}
-- [211] Go back to the road {charisma+1}
-- [648] Follow the secret thread deeper, and help whoever is waiting at the end (needs item:boysname) {intelligence+1}
+- [211] Go back to The Long Table at the Keep {charisma+1}
+- [648] Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end (needs item:boysname) {intelligence+1}

@@ -20,4 +20,6 @@ Down at the bottom of the hill, you sit beside the old thing, and you are not un
 
 What you left behind: an empty bed in the loft, a half-read notebook, and a trapdoor with a sack of pegs on top of it.
 
+Why it ended this way: You went deeper after something you did not understand, with no light and nobody to call. Wanting to know is wonderful. Knowing when to come up and tell someone what you found is wonderful too.
+
 You can go back to the last knot, and choose again.

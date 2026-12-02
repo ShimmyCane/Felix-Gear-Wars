@@ -14,4 +14,6 @@ It is not a long trial. It is not a cruel one. They are tired, and they want it 
 
 What you left behind: a tent, a lantern, and a letter with two handwritings on the back.
 
+Why it ended this way: You went alone to a meeting you did not understand, and you were the thing being talked about. Telling a friend where you are going is not fear. It is how people find each other when plans go wrong.
+
 You can go back to the last knot, and choose again.

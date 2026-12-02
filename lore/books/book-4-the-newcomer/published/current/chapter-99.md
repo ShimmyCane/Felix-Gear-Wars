@@ -16,4 +16,6 @@ The wizards' tower, very quietly, asks you to leave. Juno is the one who tells y
 
 What you left behind: a rune half drawn on a wall, and a place at the table that stays empty.
 
+Why it ended this way: You tried to rush something that needed its own time. The Heart is not slow because it is lazy; it is steady because it must be. Learning to listen first would have shown you why.
+
 You can go back to the last knot, and choose again.
