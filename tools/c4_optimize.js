@@ -129,11 +129,11 @@ for (const id of CHAIN) {
   const res = search(startDoc, lv);
   const log = [];
   const again = play(startDoc, id, res.best.g, res.maxT, log);   // the same plan run again: the page is deterministic
-  if (!again.ok) throw new Error('no plan finishes ' + id + ': the search ended at score ' + res.best.time + '; try a bigger --budget or another --seed');
   if (again.time !== res.best.time && res.best.ok) throw new Error('non-deterministic run for ' + id + ': ' + res.best.time + ' vs ' + again.time);
+  if (!again.ok) console.error('WARNING: no plan finishes ' + id + ' within the budget (best score ' + res.best.time + '); the plan is saved anyway, marked unfinished');
   // save the state at the end of the best run: the next sub-level starts from it
   const end = SIM.serialize(again.S);
-  results.push({ id: id, title: lv.title, par: lv.par, time: res.best.time, stars: again.stars, genome: res.best.g, log: log, evals: res.evals, people: again.S.villagers.length, start: Object.assign({}, startDoc.stock) });
+  results.push({ id: id, title: lv.title, par: lv.par, ok: again.ok, time: again.ok ? again.time : null, stars: again.stars, genome: res.best.g, log: log, evals: res.evals, people: again.S.villagers.length, start: Object.assign({}, startDoc.stock) });
   // the next sub-level starts from this end state, with the next level's own growth
   const next = CHAIN[CHAIN.indexOf(id) + 1];
   if (next) {
@@ -149,7 +149,7 @@ for (const id of CHAIN) {
 }
 
 for (const r of results) {
-  console.log(r.id + ' ' + r.title + '  best ' + r.time + 's  par ' + r.par + 's  stars ' + r.stars + '  people ' + r.people + '  (' + r.evals + ' runs)');
+  console.log(r.id + ' ' + r.title + '  ' + (r.ok ? 'best ' + r.time + 's' : 'NOT FINISHED') + '  par ' + r.par + 's  stars ' + r.stars + '  people ' + r.people + '  (' + r.evals + ' runs)');
   console.log('  starts with: ' + Object.keys(r.start).filter(function (k) { return r.start[k]; }).map(function (k) { return k + ' ' + r.start[k]; }).join(', '));
   console.log('  gate ' + r.genome.gate + ' (sites open at once), trees first ' + r.genome.treesFirst + ', auto house ' + r.genome.autoHouse + ', free adults kept to carry ' + r.genome.spare);
   r.log.forEach(function (e) { console.log('    ' + e.t + 's  ' + e.text); });
