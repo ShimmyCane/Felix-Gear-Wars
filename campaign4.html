@@ -27,7 +27,6 @@
   .playPanel { display: inline-block; max-width: min(360px, 92vw); background: var(--panel, #fff8e8); border: 2px solid var(--ink, #3a2a1a); border-radius: 12px; padding: 6px 10px; font-size: 14px; }
   .playBottom { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 8px 80px calc(10px + env(safe-area-inset-bottom)); background: var(--panel, #fff8e8); border-top: 2px solid var(--ink, #3a2a1a); }
 
-  .speedRow button[aria-pressed="true"] { background: #f2c94c; font-weight: 700; }
   .ico { font-size: 26px; line-height: 1; display: block; }
   .infoPanel { position: fixed; right: 8px; left: auto; top: 8px; z-index: 30; width: 240px; max-width: 240px; box-sizing: border-box; background: var(--card, #fffaf0); border: 2px solid var(--ink, #3a2a1a); border-radius: 12px; padding: 8px 10px; font-size: 14px; pointer-events: auto; }
   .infoPanel .infoHead { font-size: 16px; margin-bottom: 4px; }
@@ -82,7 +81,7 @@
   </div>
   <div class="playBottom">
     <div id="tray" class="tray"></div>
-    <div class="playRow"><button id="zoomOut" type="button" aria-label="Zoom out">−</button><button id="zoomIn" type="button" aria-label="Zoom in">+</button><button id="pauseBtn" type="button">Pause</button><span class="speedRow" role="group" aria-label="Game speed"><button type="button" data-speed="1" aria-pressed="true">1×</button><button type="button" data-speed="2" aria-pressed="false">2×</button><button type="button" data-speed="3" aria-pressed="false">3×</button><button type="button" data-speed="4" aria-pressed="false">4×</button><button type="button" data-speed="8" aria-pressed="false">8×</button></span><button id="quitBtn" type="button">Back to the map</button></div>
+    <div class="playRow"><button id="zoomOut" type="button" aria-label="Zoom out">−</button><button id="zoomIn" type="button" aria-label="Zoom in">+</button><button id="pauseBtn" type="button">Pause</button><button id="speedBtn" type="button" aria-label="Game speed">1×</button><button id="quitBtn" type="button">Back to the map</button></div>
     <div id="playMsg" aria-live="polite"></div>
   </div>
 </section>

@@ -107,9 +107,10 @@
   var Z0 = 1, TX0 = 0, TY0 = 0, zoom = 1, panX = 0, panY = 0, Z = 1, TX = 0, TY = 0;
   // zoom is an absolute scale (the artwork's own size is 1), so the in-limit never moves as the valley grows
   var SPEEDS = [1, 2, 3, 4, 8];
+  // one button: it shows the speed, and each tap moves to the next
   function setSpeed(n) {
     speed = n;
-    Array.prototype.forEach.call(document.querySelectorAll('[data-speed]'), function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-speed') === n)); });
+    if ($('speedBtn')) $('speedBtn').textContent = n + '×';
   }
   function renderVersions() {
     var list = $('versionList'); if (!list) return;
@@ -762,9 +763,7 @@
     $('storyPlay').addEventListener('click', function () { startLevel(current.id); });
     $('storyBack').addEventListener('click', buildMap);
     $('pauseBtn').addEventListener('click', function () { paused = !paused; updateHud(); });
-    Array.prototype.forEach.call(document.querySelectorAll('[data-speed]'), function (b) {
-      b.addEventListener('click', function () { setSpeed(+b.getAttribute('data-speed')); });
-    });
+    $('speedBtn').addEventListener('click', function () { var k = SPEEDS.indexOf(speed); setSpeed(SPEEDS[(k + 1) % SPEEDS.length]); });
     // the drawer: each panel opens and closes from its header
     Array.prototype.forEach.call(document.querySelectorAll('#drawer .pHead'), function (h) {
       h.addEventListener('click', function () {
