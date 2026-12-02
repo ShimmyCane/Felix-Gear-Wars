@@ -18,3 +18,4 @@ Or you could buy up every sack of salt on the back roads now, while it is cheap,
 
 - [87] Sell bread at fair prices {good+1, charisma+1, item:bread}
 - [87] Buy up all the salt before winter {coins+3, trade+1, item:salt, charisma+1}
+- [250] Settle into your calling: The House That Always Wins (needs evil 2 and stealth 2)

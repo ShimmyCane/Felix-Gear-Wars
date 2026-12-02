@@ -20,3 +20,6 @@ Mab is still standing in the doorway, waiting.
 
 - [203] Teach her everything {speech+1, good+1}
 - [205] Work alone, and faster {forge+1, coins+1, strength+1}
+- [265] Settle into your calling: Mab's Hammer (needs forge 2 and item:tools)
+- [268] Settle into your calling: Osric's Partner (needs forge 3)
+- [271] Take the quiet way: The Contract Wins (needs forge 1 and coins 2)

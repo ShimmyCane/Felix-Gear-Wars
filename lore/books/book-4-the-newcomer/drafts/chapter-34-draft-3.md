@@ -20,3 +20,7 @@ The other is a lantern. A little brass one, old and dented, that you found in th
 
 - [189] Crown yourself lord of the Reed Sea {evil+2, grave+1, item:crown}
 - [212] Light a lantern on your tower {good+3, healing+1, item:lantern, health+1}
+- [291] Reach for something rarer: The Lantern of the Dead (needs grave 3 and good 2)
+- [294] Settle into your calling: The Quiet Caretaker (needs grave 2)
+- [297] Settle into your calling: The Reed Sea Garden (needs grave 2 and healing 1)
+- [300] Take the quiet way: The Field Remembered Wrong (needs grave 1)

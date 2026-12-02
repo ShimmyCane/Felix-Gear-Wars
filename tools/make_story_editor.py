@@ -33,6 +33,16 @@ def main():
         for p in json.load(open(ev, encoding='utf-8'))['pages']:
             if p['id'] not in have:
                 data['pages'].append({k: p[k] for k in ('id', 'title', 'kind', 'status', 'plot', 'choices', 'road', 'align') if k in p})
+    # roads from the version 2 sidecar (story-meta.json) and the config's roads: each page gets its road and alignment
+    cfgp = os.path.join(PLAN, 'cyoa_config.json')
+    metap = os.path.join(PLAN, 'story-meta.json')
+    if os.path.exists(cfgp) and os.path.exists(metap) and not os.path.exists(mp):
+        al = {r['key']: r['alignment'].split(' ')[0] for r in json.load(open(cfgp, encoding='utf-8')).get('roads', [])}
+        meta = json.load(open(metap, encoding='utf-8'))['pages']
+        for p in data['pages']:
+            m = meta.get(str(p['id']))
+            if m and m.get('road') in al:
+                p['road'] = m['road']; p['align'] = al[m['road']]
     tpl = open(os.path.join(HERE, 'story_editor_template.html'), encoding='utf-8').read()
     out = tpl.replace('/*DATA*/null/*END*/', json.dumps(data).replace('</', '<\\/'))
     path = os.path.join(PLAN, 'story-editor.html')

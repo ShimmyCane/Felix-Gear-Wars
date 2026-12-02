@@ -16,3 +16,9 @@ Or it can trade in something worth more than wool and honey. Because everybody w
 
 - [151] Keep honest books for everyone {ledger+1, law+1, item:ledger, intelligence+1}
 - [152] Trade in secrets as well as salt {stealth+1, coins+2, item:salt}
+- [245] Reach for something rarer: The Shadow Treasury (needs evil 2 and ledger 3 and good 2)
+- [251] Take the quiet way: Every Number Right (needs ledger 2)
+- [255] Reach for something rarer: The Smuggler's Secret Treasure (needs trade 3 and stealth 2)
+- [256] Settle into your calling: Friends in High Places (needs evil 1 and charisma 2)
+- [257] Settle into your calling: Prince of the Market (needs evil 2 and trade 3)
+- [261] Take the quiet way: The Shadow You Kept (needs stealth 2)

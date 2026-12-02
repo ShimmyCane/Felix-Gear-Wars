@@ -20,3 +20,4 @@ Pim is watching you.
 
 - [211] Tell Tobin the truth {charisma+1, works+1}
 - [211] Find the money somewhere, quietly {coins+2, chaos+1, stealth+1, dexterity+1}
+- [246] Settle into your calling: Pim's Partner (needs ledger 2)
