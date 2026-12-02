@@ -1,6 +1,20 @@
 # Page 320: Brassback's Dinner
 
-The Baron's table is long and the soup is excellent; he offers you a share of the quiet trade.
+The Baron's table is long, and the soup is excellent.
+
+He is at the head of it, a large cheerful man with a napkin tucked under his chin and a ring on every finger. Everyone in the room is eating with the careful, hungry politeness of people who owe somebody something. The candles are scented. A boy is playing a lute in the corner, badly.
+
+*Clink.*
+
+"Eat," says Baron Brassback. "Eat first. Business afterwards. I never discuss business on an empty stomach, and I will not let you discuss it on one either."
+
+The soup is leek and something smoky. It is the best you have ever tasted.
+
+When the bowls are cleared, he leans back and wipes his hands on the napkin, and smiles very kindly.
+
+"A third of the quiet trade," he says. "Yours. For a small favour, now and then."
+
+You could take the share. Or you could take the soup, and say no thank you.
 
 ## Choices
 

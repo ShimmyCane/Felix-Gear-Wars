@@ -1,6 +1,18 @@
 # Page 147: The Ring Maps
 
-Your maps show every ring, where it stands and where it opens. Lisk looks at them for a long time and says nobody has ever had all of it in one place before.
+Your maps show every ring, and where each one opens.
+
+They cover the whole table in the Keep's long room, a tangle of brown ink and gold thread, and every crossing is marked with a little circle. There are eleven rings. There is a twelfth, drawn in pencil with a question mark. And there is a thirteenth, which you have not drawn, which you can feel somewhere out beyond the paper like an itch.
+
+*Scratch.*
+
+Lisk is standing at the end of the table with his hat in his hands. He has been standing there a quarter of an hour without saying anything. It is the longest you have ever known him be quiet.
+
+"They're good," says Lisk, at last. "They're better than mine."
+
+The rings are the valley's now. Somebody has to keep them. Somebody has to say who goes through and who does not.
+
+You could stay and keep the rings for the valley. You could take the maps back to Lisk and go out with him, to the twelfth and the thirteenth. Or you could do something a little more daring.
 
 ## Choices
 

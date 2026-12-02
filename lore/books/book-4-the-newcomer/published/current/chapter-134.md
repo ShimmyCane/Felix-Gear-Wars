@@ -1,6 +1,16 @@
 # Page 134: The Town Watch
 
-The watch you trained keeps market day, and the pig arguments, and the peace. The old captain is retiring, and somebody will need the badge.
+The watch you trained keeps market day and the pig arguments.
+
+It is the best part of the week. Wagons roll in, stalls go up, a goose gets loose and runs the length of the street with three children behind it. The young watch, in their blue coats, stand at the corners with their spears at rest and look as fierce as they can manage, which is not very.
+
+*Honk.*
+
+A boy on the end of the line is trying not to laugh at the goose. You can hear him doing it from the other side of the square.
+
+Dunya, on the wall behind you, calls down that a cattle thief has been seen in the hills. Behind her, the captain of the watch is retiring, and the badge is yours if you want it.
+
+You could keep the watch strict, and make it the best in the valley. You could take the captain's badge and the long summer it brings. Or you could chase the cattle thieves into the hills yourself, alone.
 
 ## Choices
 

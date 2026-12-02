@@ -1,6 +1,18 @@
 # Page 144: The Healers' School
 
-Your students want to go out into the valley and heal on their own. And you have an idea for medicines nobody has made before.
+Your students want to go out into the valley.
+
+There are eleven of them now, in clean aprons, with boxes of herbs and bandages as neat as folded letters. They stand in a row in the courtyard of the hospital, and the oldest one, a girl with a plait down her back, clears her throat.
+
+"We have been here a long time," she says. "We think we know enough. We would like to go and do it."
+
+*Cough.*
+
+A boy at the back is looking at his boots. Another is trying to hide a jar of honey.
+
+The river villages have been calling for healers since the thaw. The Horde farms on the far bank have not seen a bandage in a year. And you have a shelf of herb remedies that only you know how to make.
+
+You could send your students to every village, and trust what they have learned. You could stay and make the medicines yourself. Or you could go out to the fever villages, in person, with a bag and a clean cloth.
 
 ## Choices
 

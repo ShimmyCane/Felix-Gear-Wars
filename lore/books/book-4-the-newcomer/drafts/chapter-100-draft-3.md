@@ -1,6 +1,18 @@
 # Page 100: The Road Healer
 
-On the long road, the wounded come to your fire from both sides, Works and Horde alike, and they all bleed the same.
+Wounded come to your fire on the long road, one at a time, then in threes.
+
+They come from both sides. A Works guard with a broken arm. A Horde boy with a cut across his scalp that has stopped bleeding because he is too frightened to bleed. A woman with a cough that sounds like a barrel being rolled downstairs. They sit in a ring around the flames and look at each other with the cold politeness of people who were trying to kill each other yesterday.
+
+*Crackle.*
+
+You have herbs for perhaps six people, and bandages for four. The Works' healer, on the next wagon, is watching you over the rim of her cup. She has not said anything. She has not needed to.
+
+The Horde boy has noticed the herbs. He has also noticed that the Works guard has noticed.
+
+"I don't mind waiting," he says, which is a lie, and he knows it is, and so does everyone.
+
+You could treat everyone, and spend what you have, and see what it buys. Or you could treat only the people of the Works, and keep the rest of the supplies for when you need them.
 
 ## Choices
 

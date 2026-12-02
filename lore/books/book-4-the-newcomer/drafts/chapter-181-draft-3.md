@@ -1,6 +1,18 @@
 # Page 181: The Hill Thieves
 
-Cattle thieves come down in the night and drive half the town's cows up into the hills. The watch goes after them at dawn, and you lead it, older and slower than you were, but still the one who knows the hill paths.
+Cattle thieves drive the town's cows into the hills, and the watch goes after them.
+
+It is a grey morning, and the field gate is wide open. A single cow stands in the middle of the road looking puzzled. Far up the slope, a cloud of dust drifts along the ridge: thirty cows, a hundred hoofbeats, and four riders in dark cloaks.
+
+*Moo.*
+
+The watch muster at the gate, panting. The captain, a young man with a very new badge, says the thieves have gone over the last ridge and into the rocks.
+
+"We could send a party," he says. "A big one. With the long spears."
+
+The hills are steep. The thieves know every path. You know, from the way the dust moves, that they will go to ground by nightfall.
+
+You could bring them back for a trial, with the watch behind you. Or you could follow them over the last ridge alone, and see what is on the other side.
 
 ## Choices
 

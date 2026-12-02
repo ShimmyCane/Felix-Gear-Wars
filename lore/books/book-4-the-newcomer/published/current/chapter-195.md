@@ -1,6 +1,16 @@
 # Page 195: The Foundry Fire
 
-A spark catches the timber roof of the foundry on the night the first tank is in the moulds. The fire runs along the beams, and there are workers asleep in the loft, and the moulds are a year's work.
+A fire starts in the foundry while the first tank is in the moulds.
+
+It starts in the far corner, by the coal heap, with a small orange flicker that nobody notices until it is the size of a barn door. Then the smoke, black and thick, and the crack of something splitting. And every smith in the foundry shouting at once.
+
+*Roar.*
+
+The tank is in its moulds at the centre, glowing red-hot, half poured. If the moulds crack, it is ruined, a year's work, all the brass in the valley. But the workers are still in the shed, five of them, and the roof is beginning to sag.
+
+Sela is at the door with a bucket in each hand, shouting something you cannot hear.
+
+You have a breath to decide. You could save the moulds, and the work of a year. Or you could save the workers first, and let the brass take care of itself.
 
 ## Choices
 

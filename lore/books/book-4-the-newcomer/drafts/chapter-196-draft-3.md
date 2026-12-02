@@ -1,6 +1,18 @@
 # Page 196: The Herb Thief
 
-Every night, some of your herbs go missing from the road healer's bag. On the fourth night you catch the thief: a Horde girl of about nine, from the wagons behind, with a fistful of feverfew for her mother.
+Someone steals your herbs every night.
+
+It is a small, tidy sort of theft. A handful of feverfew from the left of the shelf, three leaves of mint, a twist of willow bark, always a little, never the whole jar. You set a trap on the fourth night with a bell, and at midnight you hear it: one soft jingle, and then running feet.
+
+*Ting.*
+
+You catch her at the edge of the field, a thin girl in a patched cloak with her hands full of leaves. She is a Horde girl, perhaps ten. She does not try to run again. She stands there with her chin up and her eyes enormous.
+
+"It's for my mother," she says. "She has the cough. We have no healer. I did not know how to ask."
+
+She is shaking, but she is holding the herbs very carefully, as if they were eggs.
+
+You could teach her to gather her own and show her what each one does. Or you could report her to the wagon guard, as a thief.
 
 ## Choices
 

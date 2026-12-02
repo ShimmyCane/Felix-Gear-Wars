@@ -1,6 +1,18 @@
 # Page 194: The Old Squad
 
-Once a year Tobin's old squad meets at Dunya's castle: Hal in his comfortable chair, Osric with a new joke, Ada with her bent notebook. This year they ask you to come too, and the young watch crowd in at the door to hear the story.
+Tobin's old squad meets at Dunya's castle, and the young watch want to hear the story.
+
+There are six of them left, round the long table in the hall: Tobin, Dunya, Hal, Ada, Osric, and Sefa. They are quieter than they were, and every one of them is wearing something odd. Hal has a hat with a feather. Ada has an arrow in her belt that she will not explain.
+
+*Clink.*
+
+The young watch sit on the floor at their feet, in rows, like children at a fire. They want to hear about the gate, and the mist, and the night on the hill. They want to hear about the Iron Captain.
+
+"Tell it right," says Dunya, with a grin. "You were there."
+
+"Tell it big," says Hal. "It was better than that."
+
+You have been looking at the young faces for a quarter of an hour. You could tell them the true story, exactly as it was. Or you could tell it bigger and better, the way stories like it.
 
 ## Choices
 

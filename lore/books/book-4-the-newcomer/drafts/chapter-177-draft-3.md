@@ -1,6 +1,16 @@
 # Page 177: The Spy's Face
 
-You have bargained with both sides once too often. Now both of them know your face. A Horde soldier stares at you a little too long in the market; a Works scout follows you to your tent.
+Both sides now know your face.
+
+You find out on a Tuesday, in a market, when the man at the cheese stall stops talking mid-sentence and a woman across the street quietly shuts her shutters. A boy runs to fetch someone. Two soldiers in different coats look at you from opposite corners and then look at each other.
+
+*Creak.*
+
+It is a small town, and a small crowd, and nobody has said a word. But the whole street is holding its breath.
+
+You have a few moments. You have a purse and a very good secret, the biggest one yet, that two different people would give a great deal for.
+
+You could vanish into the Horde camps tonight and start again, alone. Or you could sell one more secret, the biggest yet, and see how far the money carries you.
 
 ## Choices
 

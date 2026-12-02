@@ -1,6 +1,16 @@
 # Page 211: The Long Table at the Keep
 
-The truce is a month old and the Keep sets one long table for both peoples: Tobin, Dunya, Teodor, Hobb, Mott, Bea and a Horde grandmother who says she has been waiting to meet you.
+The truce is a month old, and the Keep sets one long table for both peoples.
+
+It runs the whole length of the hall, with benches on both sides and a great pot of stew at each end. At the head sits Tobin Ashgrove, in a clean coat. Dunya Sable sits beside him, with her sleeves rolled up. Teodor is at the far end, looking pleased with himself. Sir Hobb has brought a barrel. Mott is asleep with his head on the table. Bea is passing round the bread.
+
+*Clink.*
+
+And on the Horde side, in the middle, there is a grandmother in a sheepskin with a ladle. She catches your eye across the whole room and beckons, with the plain commanding gesture of someone who has waited a long time.
+
+"You," she says. "Come. Sit. I have been waiting to meet you."
+
+You could sit with the captains. Or with the Horde folk. Or with the builders. Or you could take a season to learn what the valley needs first.
 
 ## Choices
 

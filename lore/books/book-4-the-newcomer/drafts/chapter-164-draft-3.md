@@ -1,6 +1,18 @@
 # Page 164: The Dice Game
 
-You win the first throw, and the second. Then you lose, and win again. By midnight the guards are not laughing any more, and the sergeant's whole purse is sitting on the edge of the brazier, waiting.
+You win, then lose, then win; by midnight the sergeant's whole purse is on the brazier.
+
+The dice are old, and the table is a barrel lid. Around it, six soldiers off duty watch every throw with the intensity of cats at a mousehole. The fire spits. Someone has brought a jug.
+
+*Clatter.*
+
+Your luck holds, and then it doesn't, and then it does, and every time the dice settle a little cheer goes up. In front of you, the pile of coins has grown tall enough to lean.
+
+The sergeant, a big man with a face like a sack of potatoes, pushes his whole purse across the barrel with the air of someone who has decided that today is the day.
+
+"One more throw," he says. "Just one."
+
+You could walk away with what you have, now, while the pile is high. Or you could bet everything on one more throw and see what the dice have to say.
 
 ## Choices
 

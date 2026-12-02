@@ -1,6 +1,16 @@
 # Page 329: The Warlord's Table
 
-The company eats at your table now, and the table is long; one chair is empty and everyone is looking at it.
+The company eats at your table now, and the table is long.
+
+It has taken a season to build. Planks on trestles, set end to end, with a bench down each side. The cook has found a cauldron the size of a barrel. The quartermaster has brought out her good bowls. The company sits in rows, forty strong, with their coats off and their boots under the bench.
+
+*Clink.*
+
+There is one chair at the head of the table, and nobody sits in it. There is one chair at your left hand, and nobody sits in that either. Everybody keeps glancing at it, and then at you.
+
+At the far end of the room, a thin boy in a coat three sizes too large is standing in the doorway with a bowl, not sure whether he is allowed in.
+
+You could fill the chair with the thin boy. Or you could keep it empty, as a warning to anyone who might want it.
 
 ## Choices
 

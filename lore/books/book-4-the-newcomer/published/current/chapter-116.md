@@ -1,6 +1,18 @@
 # Page 116: The Last Hill
 
-The night before the Rust Gate, the army waits on the last hill. Tobin's little brass lantern needs guarding, and the last charge at dawn needs someone to lead it.
+The night on the hill before the Rust Gate is clear and cold and full of stars.
+
+A small fire burns at the top, and around it the squads sleep in rows. Tobin sits apart, his lantern on his knee, going over his map by the light of one candle. Dunya is on watch. Hal is asleep in a barrel. Ada, the archer, is making arrows by feel, in the dark, one after another.
+
+*Tick.*
+
+The Heart is far away, but you can still hear it, if you keep very still. It is quieter here, and slower. Down in the valley, the gate glows silver and the Rust King's tower stands against the sky like a candlestick.
+
+"Tomorrow," says Tobin, without looking up. "I want the lantern guarded. Someone has to. Someone steady."
+
+"Or," says Dunya, from the watch, "someone has to lead the last charge. Someone loud."
+
+You have until dawn to decide which of them you are. You could guard Tobin's lantern on the hill. You could lead the charge at first light. Or you could slip away into the dark, and let someone else decide how the war ends.
 
 ## Choices
 

@@ -7891,7 +7891,7 @@ window.FGW_LORE = {
   {
    "no": 4,
    "title": "The Newcomer",
-   "version": 10,
+   "version": 11,
    "chapters": [
     {
      "n": 1,
@@ -12623,13 +12623,19 @@ window.FGW_LORE = {
      "title": "The Paymaster's Chest",
      "epilogue": false,
      "paragraphs": [
-      "The little key fits. The chest is full of silver, enough to buy the bakery twice over, and across the square the paymaster is roaring at everyone. You have about a minute to decide what kind of person you are going to be with it."
+      "The chest is bigger than you thought, and the lock gives on the second try.",
+      "Inside, the silver lies in neat stacks, each tied with red string. Out in the square, the paymaster is roaring about thieves, which is fair, and about his lunch, which is not.",
+      "*Clink.*",
+      "You close your hand on one stack and it is heavier than a loaf. Heavier than anything you have ever carried that was yours. A whole winter's supper sits in your palm, and the red string is warm from the sun through the window.",
+      "Over the roofs you can see the bakery with the flour-dusted sign. You can see the fair, with its flags. And you can see the road out of the meadow, empty and wide, with nobody on it.",
+      "The paymaster stops roaring. That is the worst sound of all. Somebody must have told him which way you went.",
+      "You could bury the silver in the orchard and wait until the shouting dies. You could put a share into somebody's oven and make it an honest business. Or you could spend it all, today, at the fair, and be somebody for an afternoon."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 209,
@@ -12941,13 +12947,19 @@ window.FGW_LORE = {
      "title": "The Light on the Slope",
      "epilogue": false,
      "paragraphs": [
-      "You creep down the slope. The light is a lantern, and the lantern belongs to a Horde runner, a boy younger than you, shaking, with a sealed letter held to his chest. He sees you and freezes like a rabbit."
+      "The light on the slope is not a lantern. It is a boy with a candle in a jar, and he is younger than you, and he is shaking so hard the flame jumps.",
+      "He wears the Horde's red coat, two sizes too big. He holds a letter against his chest with both hands, the wax seal as big as a coin.",
+      "\"Please,\" he says. \"I'm not supposed to be here. I'm supposed to be at the other camp. I got lost. It's all very bad.\"",
+      "Up on the wall, a horn blows once for the night watch. Captain Rook will be coming down the hill with a spear and a question, and the runner has seen the light of his lamp.",
+      "He bolts.",
+      "He doesn't bolt far. He trips over a root and sits there with the candle jar rolling away, and the letter still tight in both hands, and he looks up at you as if you were the tallest thing in the world.",
+      "You could take him in to Captain Rook and let the captain decide what happens to a boy and a letter. You could let him go and keep the letter, and see what a Horde captain writes to the Horde. Or he could get up and run again, and you could go after him."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 209,
@@ -13732,13 +13744,19 @@ window.FGW_LORE = {
      "title": "Into the Pines",
      "epilogue": false,
      "paragraphs": [
-      "Alone among the trees, you move quietly, the way you learned. The pines are older than the road. Somewhere ahead, someone is singing, low and slow, a song you almost know."
+      "The pines are older than the road. They stand so close that the light comes down in threads, and the floor is soft with a hundred years of needles.",
+      "Somewhere in them, someone is singing.",
+      "It is not a good song. It has too many verses, and the tune climbs up and falls down like a goat on a hill. But it is steady, and it comes from everywhere at once, and it makes your feet want to go towards it even when your head says no.",
+      "Behind you, the Pine Road wagons rattle on. Ahead, on a ridge, a thread of smoke goes up. A camp, then. The kind the Works would like counted.",
+      "*Crack.*",
+      "A branch breaks overhead, and you freeze, and nothing falls. But the singing stops for exactly as long as a held breath. Then it begins again, a little closer.",
+      "You could climb the ridge, find the camp and count its tents and its fires for the Works. You could follow the song itself, down into the dark where the pines are tallest. Or, if you have the stomach, you could make the forest yours."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 72,
@@ -13769,13 +13787,18 @@ window.FGW_LORE = {
      "title": "Lew's Squad",
      "epilogue": false,
      "paragraphs": [
-      "Lew has found five other farm boys who want to learn, and they turn up at your fire every evening, waiting for you to tell them what to do."
+      "Lew finds you on the fourth morning of the winter drills, with five boys behind him who still have straw in their hair.",
+      "\"We heard you can teach,\" says Lew. \"We're a squad now. Sort of. Sergeant Holm says we need someone to lead us who isn't me.\"",
+      "The boys line up. They are farm boys, every one, with big hands and big boots and spears they hold like hoes. One of them is crying a little, very quietly, and trying to hide it behind his sleeve. One is grinning like a gate. The other three are looking at you with the pure hope of people who have never been told no.",
+      "\"I'm not very good,\" says Lew, \"at telling them what to do.\"",
+      "\"We're fine,\" says the grinning one. \"We're not fine.\"",
+      "The wagon is leaving in a week, and the squad needs a leader before then. You could take them on and teach them in your own way, however long it takes. Or you could hand them to Captain Greaves and go back to the wagon, and trust that someone better will do it."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 76,
@@ -13968,13 +13991,20 @@ window.FGW_LORE = {
      "title": "Lost in the Pines",
      "epilogue": false,
      "paragraphs": [
-      "You follow the singing deeper in. The trees close behind you, and the path is gone, and the song never gets nearer and never stops. You walk in circles under the old pines until the snow comes."
+      "The old forest closes behind you, and the singing never stops.",
+      "You follow it for a day, and then another. The pines grow taller. The road is gone, and then the memory of the road, and then the idea that there had ever been one. Everywhere you turn, there is the same dark trunk and the same soft floor, and the song coming from just ahead.",
+      "*La, la, la.*",
+      "It is never quite near enough to reach. At night you sleep under a root. In the morning the song is still there, patient, a little sad, and you get up and follow it again.",
+      "You do not starve. You do not freeze. You simply do not arrive.",
+      "Far away, in the meadow, someone puts out a bowl on the wall for you. It is still there in the spring.",
+      "What you left behind: a name on a list, a place at a table, and a road that went on without you.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -14802,13 +14832,19 @@ window.FGW_LORE = {
      "title": "The Pine Road Raid",
      "epilogue": false,
      "paragraphs": [
-      "You lead them to the Pine Road. The wagon comes round the bend, and the boy guarding it is someone you know from the meadow, holding a spear the wrong way round."
+      "The wagon on the Pine Road is guarded by one boy.",
+      "You know him before you see his face. It is the way he stands, with his weight on one foot and his spear pointing at the ground, as if it might bite. You last saw him in the meadow, on the first morning, handing round bread to people who had no time to eat it.",
+      "The raiders are waiting in the pines. They have been waiting since dawn, and they do not like waiting. Their leader, a thin man with a very large knife, looks at you and holds up three fingers.",
+      "Three coins for the wagon. Three more if you do not make a fuss.",
+      "The boy has not seen you yet. He is whistling. It is the tune from the market, the one about the baker's cat, and he is whistling it a little out of key.",
+      "*Whistle, whistle.*",
+      "You could take your share and vanish into the pines before he looks round. Or you could cough, loudly, and let him know what is waiting for him, and see what the raiders do next."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 90,
@@ -14836,13 +14872,19 @@ window.FGW_LORE = {
      "title": "The Marsh Trick",
      "epilogue": false,
      "paragraphs": [
-      "You lead the raiders into the marsh instead, where they sink to their knees, then their waists, and swear terrible revenge on you. The wagons go by safely, far away."
+      "The raiders go into the marsh up to their knees, and then to their waists, and then they stop and say several things you will not repeat.",
+      "It was your idea, and it was a good one, and you are not sure now that it was kind. The thin man with the knife has lost a boot. He is holding the other one over his head like a trophy. The rest of them are stuck in a line like beads on a string, glaring at you across the green water.",
+      "\"We'll remember you,\" says the thin man. \"We'll remember your face. We'll remember everything.\"",
+      "\"Nobody will believe you,\" says another raider, miserably, \"because we look so stupid.\"",
+      "*Squelch.*",
+      "The boy from the meadow, safe on the wagon, has not stopped laughing for a quarter of an hour.",
+      "But the raiders are not finished. They know the pines and they know the roads, and by tomorrow they will be looking for you. You could go to the Works and confess everything before they do. Or you could vanish among the Horde villages, where nobody asks questions and a good story buys a good supper."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 210,
@@ -14871,13 +14913,20 @@ window.FGW_LORE = {
      "title": "Hunted",
      "epilogue": false,
      "paragraphs": [
-      "You take your share and vanish. But your face is on every inn door within a week, and the raiders want their share back, and the Works wants you, and there is nowhere left to stand still."
+      "Your face is on every inn door, and the raiders want their share back.",
+      "It starts with a drawing. A rough one, in charcoal, nailed to the post of the Crossroads Inn: a long nose, a sharp chin, and under it the words *WANTED, FOR THE PINE ROAD*. By the next market day it is on every door in the valley.",
+      "*Tap, tap.*",
+      "You wear a hood. You walk by night. You eat in the back of barns. The raiders, who were angry before, are furious now, because you took your share and ran, and they know how fast news travels.",
+      "It is the cold that finishes it, in the end, and the tiredness. You lie down one night in a haystack, and the bell for the morning watch rings a long way off.",
+      "Nobody ever finds you. They just stop looking.",
+      "What you left behind: a hood, a half-eaten loaf, and a very good drawing of someone you used to be.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -15144,13 +15193,21 @@ window.FGW_LORE = {
      "title": "The Bow That Broke",
      "epilogue": false,
      "paragraphs": [
-      "At the ford, your crossbows snap, one after another. A guard dies with a broken bow in his hands. Sela never says your name again, and the Works finds it does not need you either."
+      "At the ford, your crossbows snap.",
+      "It is a clear bright morning, and the line is steady. The first volley goes up, a hundred bolts at once, and in the same instant, with a sound like a handful of dry sticks, forty of the bows fail. The strings go slack. The limbs split. The bolts fall short, in the water, a hand's width from the Horde front rank.",
+      "*Crack, crack, crack.*",
+      "Behind you, a young guard is hit. He does not get up.",
+      "Sela is standing at the end of the line, with a bow in each hand. She looks at the broken limbs. She looks at you. She does not say anything at all.",
+      "You hid the bad batch in the wagon, because the order was late. You are not sure now why that seemed sensible.",
+      "Sela never says your name again, and for a long time the forge on the hill is very quiet.",
+      "What you left behind: a locked door, and a single bow on the wall, snapped clean in two.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:trap",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -15254,13 +15311,19 @@ window.FGW_LORE = {
      "title": "The Heart's Words",
      "epilogue": false,
      "paragraphs": [
-      "After a year of listening, you understand it: the Heart's tick is a rune, said over and over, like a word you repeat to remember it. And if you know the word, you might be able to change how it is said."
+      "You put your ear to the Heart one night, when everyone else is asleep, and you hear what the tick is.",
+      "It is not a sound. It is a word, said over and over so softly and so steadily that it has worn smooth as a river pebble. You have been hearing it for months without knowing it was a word. *Keep, keep, keep.* Or perhaps it is *Come, come, come.* The longer you listen, the less sure you are.",
+      "The runes on its bronze skin are cold under your fingers, and when you trace them, the tick answers, just a little, as if it were pleased.",
+      "*Tick.*",
+      "Juno finds you there at dawn, with chalk on your hands and the Heart warm under your cheek.",
+      "\"Careful,\" says Juno, very quietly. \"It remembers everyone who ever touched it. It will remember you.\"",
+      "There are two things you could do with what you have heard. You could write it all down, slowly, in a book that could outlast you. Or you could try to hurry it, to wake the Heart faster, and see what a quicker tick would give the Works."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 192,
@@ -15284,13 +15347,18 @@ window.FGW_LORE = {
      "title": "The Marsh Witch",
      "epilogue": false,
      "paragraphs": [
-      "Juno takes you out on the marsh at night, wading between the lanterns. The Marsh Witch is sitting on a stump, humming to them, and she asks who you are."
+      "The Marsh Witch lives in a house on stilts, and her lanterns hang from the reeds in rows.",
+      "They are not lanterns exactly. They are jars, and in each jar a small blue light turns slowly, like a fish. She hums to them as she walks the boards. When she sees you, she does not stop humming. She just lets the tune go on and asks, in the same voice, who you are.",
+      "\"They call me the Witch,\" she says, \"and it is fine. It is a good job. I look after what the marsh forgets.\"",
+      "She gives you a cup of something that tastes of moss and honey. It is better than it sounds.",
+      "\"The Works wants my lanterns out,\" says the Witch, pleasantly. \"They think they are a danger. Perhaps they are. Perhaps you will tell me what you think.\"",
+      "You could stay and talk until dawn, and hear what a woman who keeps lights has learned. Or you could do what the Works asks, quietly, one jar at a time, and let the marsh grow dark."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 171,
@@ -15320,13 +15388,19 @@ window.FGW_LORE = {
      "title": "The Rune School",
      "epilogue": false,
      "paragraphs": [
-      "At the Keep, Juno opens a tower of her own beside the mine and needs a teacher. You could teach battle runes, or dig into the cold blue runes of the mine. Or you could go home to the old crooked tower in the marsh, with your books."
+      "The rune school at the Keep is a tower with no stairs.",
+      "Juno stands at the bottom with a bucket of chalk and a look that says she has been waiting a long time for somebody sensible. Above her, a rope ladder swings. At the top, through the window, you can see a long room with a table in the middle and no chairs at all.",
+      "\"They keep arriving,\" says Juno. \"The young ones. From the rings. Every one with a head full of runes and not one who knows the first line. I can't teach them all. I can teach the ones who ask.\"",
+      "*Scratch.*",
+      "She draws a square on the flagstone, then a circle, then something between that makes your eyes ache.",
+      "\"The battle runes are fast and loud and they win wars,\" says Juno. \"The cold blue ones, from the mine, are slow and strange and they hold things still. I need someone to teach one of them. Perhaps both. Perhaps neither, and you go back to the marsh with your books and your lantern.\"",
+      "Whatever you choose, the tower will remember it."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 210,
@@ -15377,13 +15451,21 @@ window.FGW_LORE = {
      "title": "The Heart Skips",
      "epilogue": false,
      "paragraphs": [
-      "You try to make the Heart tick faster. It misses a beat. Every gear in the Works stops for one long breath, and every face in the tower turns to you. The rune-readers send you away for ever."
+      "You try to make the Heart tick faster, and it does.",
+      "For one beat, one single heartbeat, it is perfect. The note rings through the Works like a bell, and every gear in every mill spins at once, and everyone in the valley looks up from what they are doing. Then the Heart misses. It stops. It holds its breath.",
+      "*Tick.*",
+      "Everything stops with it. The mills, the forges, the clocks, the wheels, the carts on the road, for the space of one long breath. Then it ticks again, slowly, with a little shudder, and the world starts again.",
+      "Nobody is hurt. The Works is badly frightened.",
+      "The wizards' tower, very quietly, asks you to leave. Juno is the one who tells you, with chalk on her sleeve and a face like stone.",
+      "\"Not for ever,\" she says. \"But for a long time.\"",
+      "What you left behind: a rune half drawn on a wall, and a place at the table that stays empty.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:trap",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -15391,13 +15473,19 @@ window.FGW_LORE = {
      "title": "The Road Healer",
      "epilogue": false,
      "paragraphs": [
-      "On the long road, the wounded come to your fire from both sides, Works and Horde alike, and they all bleed the same."
+      "Wounded come to your fire on the long road, one at a time, then in threes.",
+      "They come from both sides. A Works guard with a broken arm. A Horde boy with a cut across his scalp that has stopped bleeding because he is too frightened to bleed. A woman with a cough that sounds like a barrel being rolled downstairs. They sit in a ring around the flames and look at each other with the cold politeness of people who were trying to kill each other yesterday.",
+      "*Crackle.*",
+      "You have herbs for perhaps six people, and bandages for four. The Works' healer, on the next wagon, is watching you over the rim of her cup. She has not said anything. She has not needed to.",
+      "The Horde boy has noticed the herbs. He has also noticed that the Works guard has noticed.",
+      "\"I don't mind waiting,\" he says, which is a lie, and he knows it is, and so does everyone.",
+      "You could treat everyone, and spend what you have, and see what it buys. Or you could treat only the people of the Works, and keep the rest of the supplies for when you need them."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 196,
@@ -15502,13 +15590,19 @@ window.FGW_LORE = {
      "title": "The Fever Camp",
      "epilogue": false,
      "paragraphs": [
-      "Fever runs through the wagons. Juno says she has a rune cure that might work. She has never tried it on a person."
+      "Fever runs through the wagons like rats through a barn.",
+      "It starts with the little ones, the ones who sleep on top of the sacks. Then the cook, then the cook's mate, then three of the guards. By the third morning the whole road has a smell of vinegar and wet wool, and the quiet is the loudest thing you have ever heard.",
+      "Juno comes to find you at dusk with a rune scratched on her sleeve in cold blue chalk.",
+      "\"I have a cure,\" says Juno. \"Probably. It is untested. It worked once, on a mouse. It was a very large mouse.\"",
+      "*Splash.*",
+      "Behind her, someone is boiling water in every pot the wagons own. The healers have already begun burning the bedding, bale by bale, and the smoke goes up grey into the evening.",
+      "You have a choice to make before the night is out. You could follow the old rules: boiled water, burned cloth, clean hands. Slow, sure, and unlikely to save everyone. Or you could try Juno's rune, and see what a mouse has taught you."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 103,
@@ -15555,13 +15649,19 @@ window.FGW_LORE = {
      "title": "The Hall on the Hill",
      "epilogue": false,
      "paragraphs": [
-      "At the Keep you plant the first herb garden on the hill, and the young ones start to gather at the door of your new hall."
+      "The hill below the Keep is stony and bare, and the wind comes straight across it with nothing to stop it.",
+      "You plant the first herb garden with your own hands, in rows no wider than a spade. Sage first, then thyme, then the grey-green mint that smells like a cold morning. A girl from the kitchens brings a bucket and stays to watch. By the afternoon she is asking which of the plants will cure a bellyache and which will give you one.",
+      "\"All of them,\" you say. \"Depending.\"",
+      "*Scrape, scrape.*",
+      "The hill is warmer by the second week. A line of stones holds the wind back. A bee finds the thyme.",
+      "The healers' books list four hundred herbs. You could try to grow every one, row after row, and make a garden that could answer any question. Or you could teach the young ones to grow what they need, and let the garden spread by their hands instead of yours.",
+      "Either way, the hill will not be bare for long."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 210,
@@ -15589,13 +15689,19 @@ window.FGW_LORE = {
      "title": "The First Riser",
      "epilogue": false,
      "paragraphs": [
-      "You say the grave runes over one grave, very quietly. The earth moves. An old soldier climbs out, rusted helmet and yellow bones, and stands there, waiting for orders."
+      "An old soldier climbs out of his grave and waits for orders.",
+      "He does it slowly, the way a man gets out of a chair. First a hand, rust-red and bare to the bone, then the dented helmet, then the shoulders, shedding earth. He stands in the grave field behind the hill with the moon behind him and his spear held perfectly straight, and he looks at you as if he has been waiting a very long time.",
+      "You spoke the grave runes aloud. You did not think it would work.",
+      "*Creak.*",
+      "\"Sir,\" says the soldier, in a voice like gravel in a bucket. \"Or madam. I am not sure which. It has been some time. What would you have me do?\"",
+      "He does not seem angry. He does not seem anything. Behind him, the grave field is quiet, and a long way off Crow is standing in the doorway of his hut with his mouth open.",
+      "You could make the soldier dig for you, and see what a dead man can do that a living one cannot. Or you could lay him to rest again, quickly, before the others hear."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 106,
@@ -15623,13 +15729,18 @@ window.FGW_LORE = {
      "title": "The Ashes",
      "epilogue": false,
      "paragraphs": [
-      "With the book burned, Crow dies more easily, holding your hand. You have an empty grave field, a little skill with the dying, and a long road to wherever you go next."
+      "With the book burned, Crow dies easier.",
+      "You are with him when it happens, in the hut behind the hill, on a night with no wind. He holds your hand and does not say anything about the grave runes. He says that the beans need picking and that the goat is a coward. He says, at the end, that it was a good field.",
+      "*Sigh.*",
+      "In the morning the grave field is yours. You have a spade, a dead man's boots, a bean row half dug and a skill you do not quite trust. The ashes of the black book are in the stove, and every so often a flake of them lifts and goes up the chimney like a small black bird.",
+      "The meadow is quiet. The Works is calling for healers. The graves need keeping.",
+      "You could walk to the Keep and join the healers, and put what you know to a use the living can see. Or you could keep the field honestly, as Crow did, and tend its graves and its beans for whoever needs them."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 210,
@@ -15657,13 +15768,18 @@ window.FGW_LORE = {
      "title": "The Silent Workers",
      "epilogue": false,
      "paragraphs": [
-      "Your dead dig and carry and never tire, and the field has never looked so tidy. The villagers have started locking their doors at night."
+      "Your dead dig and carry and never tire, and the villagers lock their doors.",
+      "You see it on the second day. Doors that were open are shut. A child that waved yesterday runs inside when she sees you. The baker, who used to give you a roll, puts the loaf on the sill and backs away.",
+      "*Thud.*",
+      "In the grave field the silent workers stand in rows, rust-red and patient, with their spades on their shoulders. They have finished the new wall in a night. They have mended the bridge. They have not said a word, because they cannot. They look at you with empty eyes, waiting for the next thing.",
+      "There is a pit behind the hill, an old battlefield, where hundreds more lie under the grass. You can feel them from here, a cold weight, like a stone at the bottom of a well. You could raise the whole Horde pit, and have more help than the valley has ever seen.",
+      "Or you could stop before it is too late, and ask what the villagers need from you that is not this."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 107,
@@ -15708,13 +15824,19 @@ window.FGW_LORE = {
      "title": "The Pit Opens",
      "epilogue": false,
      "paragraphs": [
-      "You read the runes over the whole Horde pit. Hundreds of rusted dead climb out of the old battlefield, rank on rank, and turn their empty helmets towards you."
+      "The pit opens at dawn, and hundreds of rusted dead climb out of the old battlefield.",
+      "They come up slowly, hand over hand, the dirt falling off them in grey sheets. Helmets, breastplates, spears, boots, all of it red with rust. They stand in the first light in rows as straight as barley, and their empty faces turn to you.",
+      "*Clank, clank, clank.*",
+      "The whole valley can hear it. From the hill, someone is ringing the bell, over and over, as fast as a hand can pull. In the meadow, doors bang. A dog runs by with a loaf in its mouth.",
+      "The captain of the dead, a tall figure with no jaw, steps forward and kneels. The rest of the army kneels with it, with a sound like a thousand pots being set down.",
+      "\"We wait,\" it says, in a voice like wind in a chimney. \"Command us.\"",
+      "You have one chance to say something that matters. You could command them to stand still and wait, and keep them there. Or you could let them go wherever they like, and see where hundreds of dead feet carry them."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 210,
@@ -15738,13 +15860,19 @@ window.FGW_LORE = {
      "title": "Buried by Your Own",
      "epilogue": false,
      "paragraphs": [
-      "You let them march. They do not stop for you, and they do not stop for anyone, and in the end they walk back over the place where you are standing."
+      "They do not stop for you.",
+      "You told them to go where they liked, because you did not know what else to say. Now you stand in the middle of the road and watch hundreds of rusted dead march past in a long, quiet column, their helmets turned straight ahead, their spears on their shoulders. None of them looks at you. None of them has ever needed to.",
+      "*Clank, clank, clank.*",
+      "You step into the road to call them back. It is a small mistake. A marching line does not turn aside for one person, however loud.",
+      "Afterwards, the villagers find you at the edge of the field, and carry you home. They are very kind about it. They say the dead did not mean it. They say the dead do not mean anything.",
+      "What you left behind: a book of runes you never finished, and a field that nobody tends any more, where the beans have run wild.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -15752,13 +15880,19 @@ window.FGW_LORE = {
      "title": "The Horde Villages",
      "epilogue": false,
      "paragraphs": [
-      "The Horde at home is farmers and grandmothers, children and goats. They are curious about you. They want to know what the Heart sounds like."
+      "The Horde at home is nothing like the Horde at the wall.",
+      "There are farmers, for a start. Rows of beans, a herd of goats, long houses of mud and thatch with smoke rising from the middle. There are grandmothers, one on every doorstep, who look you up and down and say something quick to their neighbours. There are children, many children, and not one of them has a spear.",
+      "*Baa.*",
+      "A goat follows you through the street and eats the corner of your map.",
+      "A woman with a ladle waves you into her kitchen without asking who you are, and fills a bowl, and puts it in your hands. It is a stew with too much barley and not enough salt, and you have never eaten anything so welcome.",
+      "\"The ones at the wall,\" she says, in the Horde's slow, kind speech, \"are the young men who could not get a farm. Don't take them for us.\"",
+      "You could stay here and live among these people as a friend. Or you could carry their news back to the Works, which has never heard any of it."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 166,
@@ -15787,13 +15921,18 @@ window.FGW_LORE = {
      "title": "The Baron's Brass",
      "epilogue": false,
      "paragraphs": [
-      "The Baron's brass slips past the Works' tolls on your wagons, and the Baron's purse gets heavier, and so does yours, a little."
+      "The Baron's brass slips past the Works' tolls on a Tuesday, in a wagon full of turnips.",
+      "You see it because you were counting. Nobody else was. The tollkeeper waves the cart through with a yawn, and under the turnips, under a layer of straw, you can see the dull gold of a hundred bars stacked like firewood.",
+      "*Rumble.*",
+      "The Baron's paymaster is sitting on the front bench, humming. He sees you looking, and smiles, and puts one finger to his lips. It is not a threat. It is something worse. It is an invitation.",
+      "You have the Baron's books on your lap. The numbers do not add up, and the difference between what the Baron says he has and what he has is exactly the size of a wagon.",
+      "You could keep the books straight, as an honest clerk should, and say what you saw. Or you could skim a little of the brass for yourself, and see how long the Baron stays quiet. Or you could make a far bigger bargain."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 111,
@@ -15824,13 +15963,19 @@ window.FGW_LORE = {
      "title": "The Two Peoples",
      "epilogue": false,
      "paragraphs": [
-      "The Horde villages and the Works begin to trade, a cart at a time, and both of them trust you. Somebody has to carry the first loads, and somebody has to teach the children each other's letters."
+      "The Horde villages and the Works begin to trade, and both of them trust you.",
+      "It happens slowly, the way a river finds its bed. First a basket of eggs over the ford. Then a cart of nails the other way. Then a hundred small things, a ribbon, a cheese, a knife, a song, carried between two peoples who have spent a long time throwing spears.",
+      "*Clink.*",
+      "You are the one who knows both languages. When the Horde grandmother says \"this is too dear\" and the Works' tradesman says \"this is a gift\", you are the one who gets them to say the same thing.",
+      "It is tiring and it is lovely.",
+      "The first trade is a bag of salt for a bolt of wool, and the whole street watches it change hands. Behind you, Horde children have found Works children, and between them they have invented a game with no rules at all.",
+      "You could carry the first great trade between the two peoples, and see how far it goes. Or you could teach the Horde children the Works' letters, so the next trade can be written down."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 210,
@@ -15872,13 +16017,20 @@ window.FGW_LORE = {
      "title": "The Baron's Dungeon",
      "epilogue": false,
      "paragraphs": [
-      "You skim a little of the Baron's brass. The Baron counts everything twice too. His dungeon is dry, at least, and the porridge is warm."
+      "The Baron counts everything twice too.",
+      "You find out on a Wednesday, in the Baron's own counting-room, with the door locked behind you. He is sitting at a desk with a ledger as long as his arm, and he is smiling, and he is not angry. He is delighted.",
+      "*Scratch.*",
+      "\"Skimmed a little,\" says the Baron, tapping a figure. \"Not much. Quite neatly. I rather admired it.\" He puts down the pen. \"I admire it still. That is why you will be staying here, in the cellar, for some time, until you are done with the work.\"",
+      "The cellar is dry, and warm enough, and has a good lamp. There is a desk with a ledger and a plate of bread. There are many other ledgers. The Baron has a great many accounts to put in order.",
+      "It is not a dungeon, exactly. But the door locks.",
+      "What you left behind: a green ribbon, a grudge, and the memory of one very good dinner.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:trap",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -15886,13 +16038,18 @@ window.FGW_LORE = {
      "title": "The Envoy",
      "epilogue": false,
      "paragraphs": [
-      "You go through the gate as the Works' voice, to talk to the Horde's captains where they sit. Sir Hobb is on his hill, very polite. Mott is asleep."
+      "You go to the Horde's captains as the Works' voice, with a white flag, a bag of salt and a very dry mouth.",
+      "The first captain is Sir Hobb, who sits on a hill the size of a barn, in a chair that was once a wheelbarrow. He has a belly like a barrel and a smile like a toast. He receives you as if you were a guest he had been expecting for a year.",
+      "*Pop.*",
+      "The second is Mott, who is asleep. He is always asleep. He sits on a stool at the back of the tent, chin on his chest, snoring softly through a beard like a bird's nest. Everyone says he is the cleverest of them all. Nobody has ever seen him open his eyes for long.",
+      "\"Welcome,\" says Hobb. \"Sit. Eat. Talk. There is no hurry. There is never a hurry. Except for Mott's soup, which does not keep.\"",
+      "You came to speak for the Works. You could start with Hobb on his hill, or you could wake Mott, and find out whether the stories are true."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 132,
@@ -15979,13 +16136,19 @@ window.FGW_LORE = {
      "title": "The Thin End",
      "epilogue": false,
      "paragraphs": [
-      "The Iron Wall breaks at its thin end, just as Tobin said it would, and the Iron Captain falls back into the marsh, shouting \"Advance\" at nobody."
+      "The wall breaks at its thin end, exactly where you said it would.",
+      "It goes with a sound like a great door closing. Stones tumble. Dust rises. And through the gap, tired and furious and a little surprised, steps the Iron Captain with her helm under her arm.",
+      "She sees the line closing in. She sees Dunya on the hill with the long spear. She sees you. And she does something nobody expected: she laughs, once, a short bark, and turns and walks back the way she came, into the marsh, with her soldiers falling in behind her in perfect order.",
+      "*Splash.*",
+      "\"She will be back,\" says Dunya, coming down the hill with mud to her knees. \"Not for the wall. For the road behind it. She is not stupid.\"",
+      "The marsh is dark and long and full of reeds. The hill behind you is high and quiet and has a view of the whole valley.",
+      "You could hold the hill with Dunya, and keep the road safe from above. Or you could go after the Iron Captain, into the marsh, where the reeds hide everything and the ground is a trick."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 116,
@@ -16014,13 +16177,19 @@ window.FGW_LORE = {
      "title": "The Last Hill",
      "epilogue": false,
      "paragraphs": [
-      "The night before the Rust Gate, the army waits on the last hill. Tobin's little brass lantern needs guarding, and the last charge at dawn needs someone to lead it."
+      "The night on the hill before the Rust Gate is clear and cold and full of stars.",
+      "A small fire burns at the top, and around it the squads sleep in rows. Tobin sits apart, his lantern on his knee, going over his map by the light of one candle. Dunya is on watch. Hal is asleep in a barrel. Ada, the archer, is making arrows by feel, in the dark, one after another.",
+      "*Tick.*",
+      "The Heart is far away, but you can still hear it, if you keep very still. It is quieter here, and slower. Down in the valley, the gate glows silver and the Rust King's tower stands against the sky like a candlestick.",
+      "\"Tomorrow,\" says Tobin, without looking up. \"I want the lantern guarded. Someone has to. Someone steady.\"",
+      "\"Or,\" says Dunya, from the watch, \"someone has to lead the last charge. Someone loud.\"",
+      "You have until dawn to decide which of them you are. You could guard Tobin's lantern on the hill. You could lead the charge at first light. Or you could slip away into the dark, and let someone else decide how the war ends."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 211,
@@ -16231,13 +16400,18 @@ window.FGW_LORE = {
      "title": "Captain Ring's Bell",
      "epilogue": false,
      "paragraphs": [
-      "At Captain Ring's bell the battle is everywhere at once, and Sefa needs both your hands, and there are more wounded than either of you can reach."
+      "The bell is ringing, and it will not stop.",
+      "It is Captain Ring's bell, hung in the monastery yard on a beam of black oak, and the Horde has found it. Arrows hum overhead. Stones bounce off the gate. In the middle of the courtyard Sefa is kneeling over a soldier with both hands pressed to his chest, and she looks up at you with blood to her elbows.",
+      "*Clang!*",
+      "\"I need both your hands,\" says Sefa. \"I need them now. I need them over here.\"",
+      "There are three people on the ground you can see, and two more you can hear. The bell sways, ringing a little less each time, as the rope frays. Beyond the wall, in the open ground between the lines, someone is calling for water.",
+      "You could sit with a dying man until the bell stops, and be there at the end. You could run the wounded back under the arrows, one after another, as fast as your legs will carry you. Or you could crawl out alone between the lines to the one who is calling."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 211,
@@ -16270,13 +16444,19 @@ window.FGW_LORE = {
      "title": "The Silent Bell",
      "epilogue": false,
      "paragraphs": [
-      "The Silent Bell fills with wounded from both sides. Hal holds the road outside on his bad knee. The monks have carried in a Horde captain, and nobody wants to touch him."
+      "The monastery fills with wounded from both sides, and Hal holds the road.",
+      "It is a long grey building with a cold floor and a kitchen full of monks, and by the second night there is no room to put a foot. Works soldiers lie on the left of the aisle, Horde soldiers on the right, and between them the monks go with buckets and cloths, saying the same quiet things to everyone.",
+      "Hal stands at the gate with his back to the bell, a spear in each hand, whistling a tune that has no beginning. Nobody gets past him without a good reason. A good reason, to Hal, is anything that makes him laugh.",
+      "*Drip.*",
+      "A monk comes to find you. He is a thin man with a face like a spoon.",
+      "\"We have a Horde captain,\" he says. \"Wounded. He does not speak. He has a plume in his hat. Will you come?\"",
+      "You could go to him and heal him, whoever he is, and see what comes of it. Or you could stay in the long room and teach the monks to stitch, so every bed has a pair of hands."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 174,
@@ -16414,13 +16594,18 @@ window.FGW_LORE = {
      "title": "The Ash Cloud",
      "epilogue": false,
      "paragraphs": [
-      "Twenty runes at once, and the cloud spreads over the whole sky. It holds. Then, slowly, it begins to tear, right above you."
+      "You speak twenty runes at once, and the ash cloud rises.",
+      "It goes up from the hill in a column, grey and soft, and spreads across the sky like a lid. For a moment nobody breathes. Then the first arrow drifts into it and goes soft and slow, and the second, and the third, and the whole air above the hill seems to sigh.",
+      "*Hush.*",
+      "It holds. For a long time it holds. Beside you, the ash wizard, a stooped man with a beard full of ash, is muttering the other half of the rune with his eyes closed. His hands are shaking.",
+      "Then, on the left edge of the cloud, something tears. A thin bright seam, like a ripped sleeve. The Horde arrows begin to fall faster, and the first of them lands in the grass beside your foot.",
+      "You can feel it clearly now. Half the cloud is yours. Half is his. And the whole cloud, if you want it, could be pulled onto yourself. You could hold your half until dawn, as steadily as you can. Or you could pull it all."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 211,
@@ -16444,13 +16629,20 @@ window.FGW_LORE = {
      "title": "Lost in the Ring",
      "epilogue": false,
      "paragraphs": [
-      "You step into the gold. It takes you somewhere with no name, and does not give you back."
+      "The gold takes you somewhere with no name, and does not give you back.",
+      "You step into Lisk's strange ring early, before the others, while the runes are still warming up. It is brighter than you expected, and quieter. The floor is gold. The sky is gold. There is a sound like a long soft note on a very large bell, and it goes on and on.",
+      "*Hum.*",
+      "You turn to look at the way you came. There is no way. There is only more gold, in every direction, smooth as a bowl.",
+      "You walk for a long time. You are never hungry. You never meet anyone. After a while you stop being able to remember what you were hurrying towards.",
+      "On the Keep's side of the ring, Lisk waits by the gate for a week, with a lantern and a blanket and an umbrella. Then he goes on to the twelfth ring, alone.",
+      "What you left behind: a name in one of his notebooks, with a question mark.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -16458,13 +16650,20 @@ window.FGW_LORE = {
      "title": "Struck by the Ash",
      "epilogue": false,
      "paragraphs": [
-      "You pull the whole cloud onto yourself, and it holds, and the army wins the hill. You do not come down from it."
+      "The cloud holds, and the army wins the hill.",
+      "It goes up from your two hands and the whole sky turns grey, and the arrows on both sides go soft and slow, and the Works' soldiers pour up the slope in a long unbroken line. They do not stop. They do not need to. The Horde falls back, and the hill is theirs by noon.",
+      "*Hush.*",
+      "You pulled the whole cloud onto yourself, because half would not have held. It was the right thing to do. It was also very heavy.",
+      "The ash wizard finds you at the top of the hill, sitting against a stone with your hands in your lap and a smile on your face. You are still warm. You are not breathing.",
+      "They carry you down on a shield, with the cloud still drifting behind. Nobody speaks for a long time.",
+      "What you left behind: a hill, a victory, and two hands drawn very carefully on the wall of the tower.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -16472,13 +16671,18 @@ window.FGW_LORE = {
      "title": "The Iron Crown",
      "epilogue": false,
      "paragraphs": [
-      "Your rusted army takes the Stone Gate. The Horde kneels in the mud. Somebody brings you a crown made of rusted iron, and holds it out."
+      "Your army takes the gate in an afternoon, and the Horde kneels.",
+      "It is almost too easy. The rusted soldiers march in, rank on rank, and the gate guards lay down their spears. Nobody fights. Everything is very quiet. The great doors of the Rust Gate stand open, the throne room beyond, and a long red carpet goes down the middle.",
+      "*Clank, clank.*",
+      "Somebody has put a crown on a cushion at the foot of the carpet. It is plain iron, a little bent, with a ring of old rust around the rim. A Horde captain stands beside it with her helmet in her hands.",
+      "\"Take it,\" she says. \"We would rather it were you.\"",
+      "You could take the crown and hold the gate for as long as you like. You could wear it into the throne room, where the old King is sleeping. Or you could do something stranger: leave the crown where it lies, or lock it away somewhere it will never be found, or walk out into the valley with a lantern and a friend."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 211,
@@ -16522,13 +16726,20 @@ window.FGW_LORE = {
      "title": "The Crown That Rusted",
      "epilogue": false,
      "paragraphs": [
-      "You wear the crown into the Rust Throne room. The old King looks at you, very tired, and asks you one question. You cannot answer it, and your army falls to dust around you."
+      "The old King looks at you, very tired, and asks one question.",
+      "It is only four words: *Why are you here?* He sits in his chair beside the throne, with his hands folded on his knee, and the crown you are wearing seems suddenly very heavy. You open your mouth to answer, and you find that you do not have one.",
+      "*Clink.*",
+      "Behind you, the rusted army begins to fall. It goes quietly, rank by rank, helmet by helmet, with a long sigh like sand through a sieve. A spear drops. A breastplate folds. Within a minute the whole room is a heap of red dust.",
+      "The crown slips from your head and rolls across the floor.",
+      "Nobody punishes you. The King simply looks at you with great sadness, and nods, and says, \"Go home.\"",
+      "What you left behind: an iron crown, a heap of red dust, and a question nobody has ever answered.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:trap",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -16536,13 +16747,18 @@ window.FGW_LORE = {
      "title": "The Night Letter",
      "epilogue": false,
      "paragraphs": [
-      "A letter lands in your tent in the night: a trap laid for Tobin's squad, with a time and a place, and an invitation to meet whoever wrote it."
+      "A letter lands in your tent in the middle of the night, flat on the ground as if someone had slid it under the flap.",
+      "You hold it close to the candle. It is written in a neat hand that you know. It says: *Tobin's squad will be at the ford at dawn. The Horde will be waiting. It is a trap. Tell no one. Come alone.*",
+      "*Rustle.*",
+      "Outside, the camp is asleep. A single guard walks the line, humming. The ford is three hours away on foot.",
+      "You turn the letter over. On the back there is a second line, in a different hand: *If you are reading this, someone wants you at the meeting more than they want Tobin at the ford.*",
+      "The night is very still. You could carry it to Tobin before dawn and warn him in plain words. You could use it, quietly, to bargain with both sides. Or you could go to the meeting alone, and find out who is so interested in you."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 211,
@@ -16576,13 +16792,20 @@ window.FGW_LORE = {
      "title": "Teodor's Bargain",
      "epilogue": false,
      "paragraphs": [
-      "Teodor pays very well. Then he tells the King exactly who sold him the plan. Nobody on either side trusts you again, ever."
+      "Teodor pays, and then tells the King.",
+      "You find out at the border, with a bag of coin in your hand and the road home stretching out in front of you. Behind you, in the Works' camp, a bell is ringing. A messenger is running, his cloak flying. Two guards at the gate look at you, and look at each other, and slowly lower their spears.",
+      "*Clink.*",
+      "It was a good bargain. It was also a very small one. Teodor kept his half, and you kept yours, and the King was told the whole of it by lunchtime.",
+      "Nobody on either side will meet your eye. The Horde does not trust you because you sold the Works. The Works does not trust you because you sold the Horde.",
+      "You walk away down the road. It is a long one.",
+      "What you left behind: a promise, a purse, and two peoples who will remember.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:trap",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -16590,13 +16813,20 @@ window.FGW_LORE = {
      "title": "Sold Out",
      "epilogue": false,
      "paragraphs": [
-      "You go to the meeting alone. The meeting was for you."
+      "The meeting was for you.",
+      "You go alone, as the letter said, to a small dark room above a tavern, with a single candle on the table. There is a chair for you. There is nobody else. You sit down, and the door closes quietly behind you, and the lock turns.",
+      "*Click.*",
+      "You hear footsteps on the stair. Two sets, then four, then six. Voices, low and polite. Some are in the Works' speech and some in the Horde's, and they are speaking, for once, to each other.",
+      "They have been looking for someone to blame, and you are exactly the right size.",
+      "It is not a long trial. It is not a cruel one. They are tired, and they want it over, and you have nothing to say that they have not heard.",
+      "What you left behind: a tent, a lantern, and a letter with two handwritings on the back.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -16604,13 +16834,18 @@ window.FGW_LORE = {
      "title": "The Great Clank",
      "epilogue": false,
      "paragraphs": [
-      "Your work rolls out through the gate, or stands over the river, and people stop and stare. It needs a mechanic, and the foundry needs a master."
+      "The great tank rolls through the gate on the first morning of the thaw, groaning like a goose.",
+      "It is a heap of brass and oak and rivets as big as a barn, and you built every inch of it. The first test, in the foundry yard, made the smiths cheer. The second, on the road, made the horses bolt. This one will take it through the silver ring and into the Horde's own land.",
+      "*Clank, clank, clank.*",
+      "On the other side of the river, the other work, Osric's bridge, stands half finished. Without the tank to haul the stones across, it will not be done before the winter.",
+      "Sela, the smith, stands at the foundry door with her arms folded and her head on one side. She is not saying anything. She is waiting to see what you do.",
+      "You could go with the tank as its mechanic and keep it running through the gate. Or you could stay and keep the foundry going, and trust that someone else will drive."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 176,
@@ -16662,13 +16897,20 @@ window.FGW_LORE = {
      "title": "The Truce Talks",
      "epilogue": false,
      "paragraphs": [
-      "The captains begin to listen to you. Then Gate Captain Teodor sends for you, and you can feel the whole war leaning on what you say next."
+      "The captains begin to listen.",
+      "It takes a month. Hobb is first, because Hobb likes to be asked. Then the others, in ones and twos, drift into the circle round the fire. They sit with their arms folded and their eyes elsewhere, but they sit, and when you speak, they stop talking.",
+      "*Hmm.*",
+      "Mott opens one eye, just once, at the end of the third night. He looks at you, closes it, and says, quite distinctly, \"Good.\" Then he is asleep again.",
+      "On the fourth morning, Teodor sends for you.",
+      "He is waiting at the gate in a good cloak, with the face of a man who has been planning something for a long time. He has a letter in his hand. It is sealed, and the seal is the Works', and the writing on the outside is the King's.",
+      "\"A truce,\" says Teodor. \"If you will carry it. If you will promise whatever you must.\"",
+      "You could carry the first word of a truce to the King, plainly, as you were asked. Or you could promise the captains anything at all to end the war fast, and trust you can keep every word."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 211,
@@ -16823,13 +17065,18 @@ window.FGW_LORE = {
      "title": "The Town Watch",
      "epilogue": false,
      "paragraphs": [
-      "The watch you trained keeps market day, and the pig arguments, and the peace. The old captain is retiring, and somebody will need the badge."
+      "The watch you trained keeps market day and the pig arguments.",
+      "It is the best part of the week. Wagons roll in, stalls go up, a goose gets loose and runs the length of the street with three children behind it. The young watch, in their blue coats, stand at the corners with their spears at rest and look as fierce as they can manage, which is not very.",
+      "*Honk.*",
+      "A boy on the end of the line is trying not to laugh at the goose. You can hear him doing it from the other side of the square.",
+      "Dunya, on the wall behind you, calls down that a cattle thief has been seen in the hills. Behind her, the captain of the watch is retiring, and the badge is yours if you want it.",
+      "You could keep the watch strict, and make it the best in the valley. You could take the captain's badge and the long summer it brings. Or you could chase the cattle thieves into the hills yourself, alone."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 194,
@@ -17141,13 +17388,20 @@ window.FGW_LORE = {
      "title": "The Pouring Accident",
      "epilogue": false,
      "paragraphs": [
-      "You pour one more batch. The ladle breaks. The burns are terrible, and the works closes, and so does every door in the valley to you."
+      "The ladle breaks.",
+      "It is a Tuesday, an ordinary one, with the furnace roaring and the pourers lined up in a row. The ladle is full, bright orange, heavy as a child. You have been meaning to mend it for a week. A crack runs down the handle, thin as a hair.",
+      "*Crack.*",
+      "It goes all at once. The burns are terrible. Three of the pourers are hurt, and one of them badly, and the works closes that afternoon, and does not open again for a year.",
+      "Nobody shouts. That is the worst part. They stand round the cold furnace in the yard, in their ruined aprons, and look at you with the hurt, patient faces of people who trusted you.",
+      "Every door in the valley closes quietly. Nobody hires a smith who broke a ladle.",
+      "What you left behind: a furnace, a long list of apologies, and a line in a ledger that nobody will ever rub out.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:trap",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -17213,13 +17467,19 @@ window.FGW_LORE = {
      "title": "The Healers' School",
      "epilogue": false,
      "paragraphs": [
-      "Your students want to go out into the valley and heal on their own. And you have an idea for medicines nobody has made before."
+      "Your students want to go out into the valley.",
+      "There are eleven of them now, in clean aprons, with boxes of herbs and bandages as neat as folded letters. They stand in a row in the courtyard of the hospital, and the oldest one, a girl with a plait down her back, clears her throat.",
+      "\"We have been here a long time,\" she says. \"We think we know enough. We would like to go and do it.\"",
+      "*Cough.*",
+      "A boy at the back is looking at his boots. Another is trying to hide a jar of honey.",
+      "The river villages have been calling for healers since the thaw. The Horde farms on the far bank have not seen a bandage in a year. And you have a shelf of herb remedies that only you know how to make.",
+      "You could send your students to every village, and trust what they have learned. You could stay and make the medicines yourself. Or you could go out to the fever villages, in person, with a bag and a clean cloth."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 212,
@@ -17331,13 +17591,19 @@ window.FGW_LORE = {
      "title": "The Ring Maps",
      "epilogue": false,
      "paragraphs": [
-      "Your maps show every ring, where it stands and where it opens. Lisk looks at them for a long time and says nobody has ever had all of it in one place before."
+      "Your maps show every ring, and where each one opens.",
+      "They cover the whole table in the Keep's long room, a tangle of brown ink and gold thread, and every crossing is marked with a little circle. There are eleven rings. There is a twelfth, drawn in pencil with a question mark. And there is a thirteenth, which you have not drawn, which you can feel somewhere out beyond the paper like an itch.",
+      "*Scratch.*",
+      "Lisk is standing at the end of the table with his hat in his hands. He has been standing there a quarter of an hour without saying anything. It is the longest you have ever known him be quiet.",
+      "\"They're good,\" says Lisk, at last. \"They're better than mine.\"",
+      "The rings are the valley's now. Somebody has to keep them. Somebody has to say who goes through and who does not.",
+      "You could stay and keep the rings for the valley. You could take the maps back to Lisk and go out with him, to the twelfth and the thirteenth. Or you could do something a little more daring."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 148,
@@ -17382,13 +17648,19 @@ window.FGW_LORE = {
      "title": "Keeper of the Rings",
      "epilogue": false,
      "paragraphs": [
-      "You stay and keep the rings for the valley. They open only when you say. Travellers come through from places nobody has heard of, and you write every one of them down."
+      "The rings open only when you say.",
+      "It takes a year to learn them all. Eleven rings, and then twelve, and then thirteen, each with its own mood and its own rune, and its own habit of opening a little late on Thursdays. You write them all down in a long brown book with a ribbon marker.",
+      "*Hum.*",
+      "Travellers come from places nobody has heard of. A woman in a coat of feathers, a boy with a blue bird on his shoulder, an old man pulling a cart of clocks. Each one is a little nervous. Each one asks the same thing: *Is this the right place?*",
+      "\"Yes,\" you say. \"Come in.\"",
+      "Lisk sits on the step beside the first ring with his umbrella across his knees, writing in a notebook, and does not look up. He says it is the best job in the world. You are inclined to agree.",
+      "The rings are open. The book is half full. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -17522,13 +17794,20 @@ window.FGW_LORE = {
      "title": "The Last Councillor",
      "epilogue": false,
      "paragraphs": [
-      "You take the chair yourself and never give it up. One day you come to the hall and it is empty. The valley is meeting somewhere else."
+      "You keep the chair for ever.",
+      "It is a good chair, high-backed and padded, at the head of the council table. You sit in it every day. At first you listen to everyone, and then to some, and then, slowly, to no one but the sound of your own voice saying yes.",
+      "*Creak.*",
+      "One morning, the hall is empty. You walk in and the benches are bare, and there is a note on the table in a round hand: *We meet at the bakery now. The bread is better.*",
+      "You sit in the chair until the sun goes down. Nobody comes. Outside, in the market, you can hear the valley talking, loud and cheerful, about everything under the sun, and none of it is about you.",
+      "The valley meets somewhere else, and does very well.",
+      "What you left behind: a chair, a gavel, and a very quiet hall.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:trap",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -17640,13 +17919,19 @@ window.FGW_LORE = {
      "title": "The Secret Trade",
      "epilogue": false,
      "paragraphs": [
-      "Everybody needs to know things, and you are very good at finding them out. Secrets sell better than salt."
+      "Everybody needs to know things.",
+      "The market is full of questions. Where does the miller buy his barley? Who is the baker's cousin? Why did the Baron's wagon take the long road on Tuesday? A man will pay a silver penny to know the answer to any of them, and two for the answer to something he did not know he wanted to ask.",
+      "You have found, to your surprise, that you know a great deal. You know it because you listen. A cough at a window, a letter left on a table, a pair of boots by the wrong door. They add up.",
+      "*Clink.*",
+      "A thin girl in a patched cloak puts a penny on the counter and says, \"Who is the Baron's new paymaster?\"",
+      "You tell her. She smiles, and puts down another.",
+      "It is a good trade, and quiet, and nobody will ever call it a crime. But it could grow into something larger, a business of secrets that the whole valley depends on. Or you could give it up, today, and go straight."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 155,
@@ -17842,13 +18127,18 @@ window.FGW_LORE = {
      "title": "Ambassador to the Horde",
      "epilogue": false,
      "paragraphs": [
-      "You go to live in the Horde's own lands as the valley's ambassador, and you stay there for the rest of your life, the valley's friend among them."
+      "You live in the Horde's own land, the valley's friend among them.",
+      "It is a long way off, over the mountains, in a place of wide grass and low hills and big skies. You are given a house on the edge of a village, with a goat and a garden, and a bench by the door. The children come to look at you on the first day, and again on the second, and by the fourth they have started to teach you words.",
+      "*Baa.*",
+      "Grub comes to supper every Friday, with a pie and a long story. Hobb sends a barrel at midwinter. Mott sends a message, once a year, written on a leaf, that says only: *Good.*",
+      "The valley's letters come in a long slow caravan. You answer every one. You are the only person who has ever been a friend to both sides, and you are surprised to find it is not a lonely thing at all.",
+      "The grass is wide, and the road goes on in both directions. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -17856,13 +18146,19 @@ window.FGW_LORE = {
      "title": "The Old Tower",
      "epilogue": false,
      "paragraphs": [
-      "You go back to the crooked tower in the marsh and read until you are very old. The lanterns come to your window at night, and you write down what they say."
+      "You read in the crooked tower all winter, and the marsh lights come to your window.",
+      "It is a leaning, drafty place, with a door that does not shut and a floor that tilts. The books are stacked to the ceiling. The stove smokes on windy days. You love it entirely.",
+      "*Tap, tap.*",
+      "The lights come at dusk. Little blue ones, a dozen at first, then a score, drifting up from the reeds like bubbles in a glass. They gather at the window. They do not want anything. They only want to be near somebody reading.",
+      "Juno comes on Thursdays with a pot of tea and a pile of notes, and sits on the other chair, and you read aloud to each other until the candle burns out.",
+      "You are not alone. You have never been less alone.",
+      "The tower is crooked, and the winter is long, and there is a great deal more to read. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -18284,13 +18580,18 @@ window.FGW_LORE = {
      "title": "Linnet's Bakery",
      "epilogue": false,
      "paragraphs": [
-      "Linnet's bakery opens on a cold morning, with your silver in its till and flour on everything. She is a terrible cook and a brilliant shopkeeper. She wants a partner, and the friendly Horde companies at the edge of the meadow want bread by the cartload."
+      "Linnet's bakery opens on a Thursday, with your silver in its till and flour on every surface.",
+      "The first loaf comes out lopsided, and Linnet holds it up with both hands as if it were a trophy. The second comes out round. By noon there is a queue to the end of the street, and Tomas, at the back, is already complaining that he cannot see what is happening.",
+      "*Pop.*",
+      "By the end of the week, a rider in a red coat leans over the counter and says, very politely, that the friendly Horde companies would like bread by the cartload. He puts down a bag of coins to prove it.",
+      "\"Partners?\" says Linnet, with flour on her nose. \"You'd do the books. I'd do the dough. Or we could do the Horde's order together and make something new.\"",
+      "You could learn to bake and keep the shop with Linnet. Or you could bake for the Horde companies, and learn their ways with every sack."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 209,
@@ -18320,13 +18621,19 @@ window.FGW_LORE = {
      "title": "The Dice Game",
      "epilogue": false,
      "paragraphs": [
-      "You win the first throw, and the second. Then you lose, and win again. By midnight the guards are not laughing any more, and the sergeant's whole purse is sitting on the edge of the brazier, waiting."
+      "You win, then lose, then win; by midnight the sergeant's whole purse is on the brazier.",
+      "The dice are old, and the table is a barrel lid. Around it, six soldiers off duty watch every throw with the intensity of cats at a mousehole. The fire spits. Someone has brought a jug.",
+      "*Clatter.*",
+      "Your luck holds, and then it doesn't, and then it does, and every time the dice settle a little cheer goes up. In front of you, the pile of coins has grown tall enough to lean.",
+      "The sergeant, a big man with a face like a sack of potatoes, pushes his whole purse across the barrel with the air of someone who has decided that today is the day.",
+      "\"One more throw,\" he says. \"Just one.\"",
+      "You could walk away with what you have, now, while the pile is high. Or you could bet everything on one more throw and see what the dice have to say."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 209,
@@ -18353,13 +18660,19 @@ window.FGW_LORE = {
      "title": "One More Throw",
      "epilogue": false,
      "paragraphs": [
-      "You lose. All of it, and then a little more that you did not have. The guards are very friendly about it. They say you can work it off: a month of night watches on the east tower, in the cold."
+      "You lose everything, and a little more.",
+      "The dice roll, and roll, and stop. For a moment nobody breathes. Then the sergeant lets out a long, slow whistle, and the whole barrel lid seems to sag with the weight of it.",
+      "*Click.*",
+      "The pile of coins is gone. The sergeant's purse is gone. Even the penny you came with is in somebody else's pocket. And a little further off, in the shadow by the wall, two of Thorne's guards have been listening with their arms folded.",
+      "\"You owe the watch,\" says the larger one. \"Twelve nights of it. Starting now.\"",
+      "It is not a cruel sentence. It is a fair one, and she is looking at you with the patient face of someone who has seen a great many fools and liked most of them.",
+      "You could work off the debt on the night watch, one cold hour at a time. Or you could slip away before dawn, and hope nobody counts the heads at breakfast."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 209,
@@ -18391,13 +18704,19 @@ window.FGW_LORE = {
      "title": "Grub Again",
      "epilogue": false,
      "paragraphs": [
-      "In the third village you find Grub. He is grown up, with a beard and a wife and two small children, and he is the headman's son, and he is still very bad at scouting. He hugs you so hard your ribs creak."
+      "In the Horde villages you meet Grub, and Grub has grown.",
+      "He is taller now, and thicker round the middle, and the red coat has been traded for a sheepskin. He is the headman's son, and he sits by the door of the biggest house with a bowl of soup and a face like a loaf of bread. When he sees you, he drops the soup.",
+      "*Splat.*",
+      "\"It's you,\" says Grub. \"It's you! I was awful. I was the worst scout the Horde ever had. I fell over you in a reed bed. I thought you would never speak to me again.\"",
+      "He is still bad at scouting. He is still very good at friends. By the second night he has introduced you to every person in the village, and half of them have given you a gift.",
+      "The winter is coming, and the village has grain for perhaps half of it. The children are asking for the songs of the meadow, which Grub swears you know.",
+      "You could help Grub's village through the winter. Or you could teach the children the meadow's songs, and let the grain look after itself."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 111,
@@ -18425,13 +18744,18 @@ window.FGW_LORE = {
      "title": "The First Winter",
      "epilogue": false,
      "paragraphs": [
-      "The first winter at the Keep is the worst you can remember. The gate is half built, the food is short, the guard is frozen, and every week the Horde comes out of the mist at the ford, from nowhere."
+      "The gate is half built and the food is short, and the Horde comes out of the mist every week.",
+      "It is a hard winter on the hill. The ring stands on its edge in the cellar, silver and silent, and the walls around it are only waist high. The guards are young, the youngest of them barely old enough to hold a spear, and every one of them is hungry.",
+      "*Hiss.*",
+      "Each Thursday the mist rolls in off the marsh, thick as wool. And each Thursday something steps out of it, a soldier in a red coat, then three, then twelve, with the glazed look of people who have walked a very long way.",
+      "You have a pot of soup and a short sword and a lot of stubbornness.",
+      "You could share your rations with the young guards and keep their spirits up. Or you could send the young ones home and hold the line with the old hands. Or you could take a lantern, and go into the mist to see where they are coming from."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 210,
@@ -18469,13 +18793,19 @@ window.FGW_LORE = {
      "title": "The Mist Sortie",
      "epilogue": false,
      "paragraphs": [
-      "You lead six spears into the mist after them. In a field by the river, you see it: the Horde soldiers are not marching out of the mist. They are stepping out of nothing, one at a time, as if through a door nobody can see."
+      "In the mist you find where the Horde comes from.",
+      "You walk a long way, with a rope tied round your waist and one hand on the rope. The air is cold and silent, and sounds go strange: your own footsteps come from behind you, and a long way off, someone is whistling.",
+      "*Tap, tap.*",
+      "Then the mist thins, and you are standing at the edge of a field. There is nothing in it. No barn, no fence, no road. Just grass, flat and green. And as you watch, a soldier steps out of the air at the far side of the field, blinks, looks around, and starts to walk.",
+      "Then another. Then another. They come out of nothing, one at a time, from a place a little to the left of the sun.",
+      "It is the strangest thing you have ever seen, and you are fairly sure it is the most important.",
+      "You could mark the place and bring back word to the Keep. You could step where they stepped and find out what is on the other side. Or you could do something much larger."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 210,
@@ -18506,13 +18836,18 @@ window.FGW_LORE = {
      "title": "The Wrong Side of the Mist",
      "epilogue": false,
      "paragraphs": [
-      "You step where they stepped. The air goes cold and tight, like going under water, and you come out somewhere else: a grey plain, full of red coats, where the Horde comes from. The door does not open the other way. You can go back to the last knot, and choose again."
+      "You step where they stepped, and the world turns inside out.",
+      "It is not painful. It is like going through a curtain. The air gets warmer, and the grass gets greener, and the sky is a shade you do not have a name for. You are standing in another field, with another sun, and a hundred paces off a Horde camp is cooking its supper.",
+      "*Sizzle.*",
+      "Nobody notices you. You are not a threat. You are a tired traveller in a bad coat, and the cooks wave you towards the fire as if you were somebody's cousin.",
+      "You sit. You eat. You watch the field behind you. And you notice, after a while, that the door you came through is still there: a faint ripple in the air, like heat over a road. It does not look like it opens easily in this direction. But it looks as if it might, if you remembered exactly where you were standing.",
+      "You could try to step back through the mist, ahead of yourself, if you know how. Or you could follow the smoke from the camp back to the Keep, the long way."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 217,
@@ -18535,13 +18870,19 @@ window.FGW_LORE = {
      "title": "The Brass Hills Contract",
      "epilogue": false,
      "paragraphs": [
-      "Hask's contract has small writing at the bottom, and you did not read it. It says the Brass Hills smiths own every gear you make for the next five years, including the ones you have not thought of yet."
+      "The smiths' contract says they own every gear you make for five years.",
+      "It is on the table in front of you, six pages, in a very small hand. The headsmith, a woman with a leather apron and a face like a closed door, taps it with one finger.",
+      "\"Standard,\" she says. \"Everyone signs. You get a forge and a bench and the best coal in the valley. We get your work.\"",
+      "*Tap, tap.*",
+      "You read it twice. The wording is very careful. Every gear, every bolt, every little hinge you make belongs to the smiths until the end of the fifth year. It is a good forge. It is a fair price. And it is a long time.",
+      "Out the window you can see the hill, and the sky, and a row of anvils singing in the sun.",
+      "You could work off the contract, gear by gear, and learn everything the smiths know. Or you could break it, pay the fine, and keep your own hands your own."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 93,
@@ -18573,13 +18914,19 @@ window.FGW_LORE = {
      "title": "The Witch's Gift",
      "epilogue": false,
      "paragraphs": [
-      "You talk with the Marsh Witch until the sky goes grey. She tells you who made the first lanterns, a long time ago, and why. At dawn she gives you one: small, dented, brass, with a light inside that has no oil and never goes out."
+      "At dawn the Marsh Witch gives you a lantern that never goes out.",
+      "She is waiting on the end of the boardwalk with a jar in her hands, and the little blue light inside is as steady as a star. It does not flicker. It does not smoke. It does not seem to need anything at all.",
+      "\"For you,\" says the Witch. \"I have a great many. This one is the best. It will show you where you are, and where you have been, and sometimes where you are going. Sometimes it is wrong. Mostly it is not.\"",
+      "*Hum.*",
+      "She puts it in your hands. It is warm and weighs nothing.",
+      "\"Don't tell the Works,\" she adds, with a smile. \"Or do. I do not mind. I only ask that you do not put it out.\"",
+      "You could keep it secret and learn what it knows alone. Or you could show it to Juno and ask what it is, and see what a rune-reader makes of a light that does not go out."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 98,
@@ -18607,13 +18954,19 @@ window.FGW_LORE = {
      "title": "The Lost Company",
      "epilogue": false,
      "paragraphs": [
-      "The Horde company by the old wall is twelve soldiers, ragged and thin, with no captain and one spear between three. They are more frightened of the meadow than the meadow is of them. Tomas is watching them over the wall with a pitchfork."
+      "A small Horde company camps by the old wall, ragged and lost and frightened of everyone.",
+      "There are perhaps thirty of them: a sergeant with one boot, a boy with a cooking pot, a woman with a baby wrapped in a spear-cloth. They have lit a fire in the middle of the road and are sitting round it in a ring, speaking in low voices. When they see you coming, they all stand up at once.",
+      "*Rustle.*",
+      "Tomas is beside you with his cart of stones and a face like a cheerful thundercloud. Behind you, in the meadow, the houses are half empty and the fields are going to seed.",
+      "The sergeant steps forward with his hands open.",
+      "\"We are not here to fight,\" he says. \"We got lost. The mist took the road. We were told there was land.\"",
+      "You could talk them into settling as farmers in the empty houses, and see what comes of it. Or you could hold the old wall against them with Tomas, and send them on their way."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 210,
@@ -18642,13 +18995,18 @@ window.FGW_LORE = {
      "title": "The Second Batch",
      "epilogue": false,
      "paragraphs": [
-      "A second batch of trainees comes through a ring before the first is ready, green as grass and twice as loud. The two batches take one look at each other and start arguing about everything: who sleeps where, who eats first, whose village is better."
+      "A second batch of trainees arrives through a ring, and the two batches quarrel.",
+      "The first batch, in its patched blue coats, has had a season to find its feet. The second, in new grey ones, has not. They meet in the yard, and for a moment nobody moves. Then one of the grey ones says something about the blue ones' boots, and the blue ones say something about the grey ones' mothers, and in a heartbeat the whole yard is a pile of boots and elbows.",
+      "*Thump.*",
+      "Bea is sitting on a barrel with her head in her hands. Captain Greaves has gone a colour you have not seen before.",
+      "\"They won't listen to each other,\" says Bea. \"They won't listen to me. I don't know what to do.\"",
+      "The yard is full of noise. You could mix the batches together, in mixed squads, and let them learn each other. Or you could keep them apart, each with its own captain, until the quarrel cools."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 121,
@@ -18675,13 +19033,18 @@ window.FGW_LORE = {
      "title": "The Plumed Captain",
      "epilogue": false,
      "paragraphs": [
-      "The Horde captain the monks carried in is old, and very ill, and he still has the great red plume on his helmet. You know him. He stood alone on the slope below the meadow wall, on your very first morning, shouting orders."
+      "The Horde captain the monks carried in is the plumed captain from your first wave, long ago.",
+      "You know him by the hat. It is a ridiculous hat, with a feather as long as your arm, and it sits on the bedpost above him like a sleeping bird. He is awake. His eyes follow you across the room with the weary good manners of a man who has been caught.",
+      "*Drip.*",
+      "\"You,\" he says, in the slow speech of the Horde. \"From the wall. The one who did not charge. I thought of you often. Every wave, I thought: that one is clever.\"",
+      "He has a bad cut along the ribs and a worse fever. He is not at all frightened. He has the calm of someone who has already decided what he thinks of the world.",
+      "You could heal him and let him go home. Or you could hand him to Tobin as a prisoner, and let the war decide what he is worth."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 211,
@@ -18710,13 +19073,19 @@ window.FGW_LORE = {
      "title": "Teodor's Price",
      "epilogue": false,
      "paragraphs": [
-      "You promised the Horde captains anything to end the war fast, and now Gate Captain Teodor holds out a list of everything you promised, very politely, and asks when it will arrive."
+      "Teodor holds you to everything you promised the captains.",
+      "He is sitting at a table in the Keep's long room, a pile of paper in front of him and a pen in his hand. The list is long. It says: a salt wagon for Hobb. A letter to Mott's mother. A school for the Horde children. A road. A bridge. A seat at the table.",
+      "*Scratch.*",
+      "\"You promised these,\" says Teodor. \"I wrote them down, because I thought you might. It is a great deal. Some of it is easy and some of it is very hard.\"",
+      "He puts down the pen and looks at you with his mild, unreadable eyes.",
+      "\"The Works will keep them if you do. If you do not, the captains will say that the Works lies, and then there will be no truce at all.\"",
+      "You could keep your word, whatever it costs. Or you could break it, and run back through the gate before anyone counts the list."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 211,
@@ -18748,13 +19117,18 @@ window.FGW_LORE = {
      "title": "The Tank That Stuck",
      "epilogue": false,
      "paragraphs": [
-      "On the Reed Road your tank goes into the marsh up to its belly and stops. The Horde archers on the bank think this is very funny, and start shooting at the crew."
+      "On the Reed Road your tank goes into the marsh up to its belly and stops.",
+      "It makes a noise like a cow being sat on. The great brass wheels turn once, twice, and sink, and the whole machine settles into the mud with a long wet sigh. Overhead, the sun goes behind a cloud.",
+      "*Glug.*",
+      "The Horde archers on the bank think this is very funny. They stand in a row with their bows hanging by their sides and watch, and one of them, a very small one, applauds. Then the first arrow comes over, thin and quick, and sticks in the mud a hand's width from the crew.",
+      "\"Well,\" says the driver, in a very small voice. \"That is not good.\"",
+      "You can see only two ways. You could dig the tank out under the arrows, as fast as your hands will go. Or you could leave it, and get the crew out before the archers stop laughing."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 206,
@@ -18782,13 +19156,18 @@ window.FGW_LORE = {
      "title": "The Spy's Face",
      "epilogue": false,
      "paragraphs": [
-      "You have bargained with both sides once too often. Now both of them know your face. A Horde soldier stares at you a little too long in the market; a Works scout follows you to your tent."
+      "Both sides now know your face.",
+      "You find out on a Tuesday, in a market, when the man at the cheese stall stops talking mid-sentence and a woman across the street quietly shuts her shutters. A boy runs to fetch someone. Two soldiers in different coats look at you from opposite corners and then look at each other.",
+      "*Creak.*",
+      "It is a small town, and a small crowd, and nobody has said a word. But the whole street is holding its breath.",
+      "You have a few moments. You have a purse and a very good secret, the biggest one yet, that two different people would give a great deal for.",
+      "You could vanish into the Horde camps tonight and start again, alone. Or you could sell one more secret, the biggest yet, and see how far the money carries you."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 211,
@@ -18812,13 +19191,20 @@ window.FGW_LORE = {
      "title": "Caught Between",
      "epilogue": false,
      "paragraphs": [
-      "You sell one more secret. On the same night, both sides come for you: the Horde from the east, the Works from the west, and you are in the middle. You can go back to the last knot, and choose again."
+      "Both sides come for you on the same night.",
+      "You have sold a secret to each of them, a good one, and a different one, and tonight both have been tested. A rider arrives from the Works at dusk with a grim face and a rope. A scout arrives from the Horde an hour later, with two friends and a bag.",
+      "*Knock, knock.*",
+      "You are in the middle of the old wall, in the dark, with a candle. There are footsteps on the left. There are footsteps on the right. There is nowhere to go.",
+      "They do not shout. They do not need to. They simply close the gap, from both sides, with a slow tread, and stop on either side of you. Nobody speaks.",
+      "It is the first time in a long while that the two of them agree about anything.",
+      "What you left behind: two purses, a very long list, and a candle still burning in the empty wall.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -18826,13 +19212,20 @@ window.FGW_LORE = {
      "title": "The Arrow You Didn't Hear",
      "epilogue": false,
      "paragraphs": [
-      "You crawl out alone to the wounded lying between the lines, because nobody else will. You reach the first one. You do not hear the arrow. You can go back to the last knot, and choose again."
+      "You crawl out alone to the wounded between the lines.",
+      "It is dark, and the ground is soft. Somewhere ahead, a voice is calling for water. You go on your elbows and knees with a canteen in your teeth, and a roll of bandage down your shirt, and your heart going like a drum.",
+      "*Whoosh.*",
+      "You find the first soldier, and the second, and give them what you have. You are on the third when the arrow comes. You never hear it. It is not a cruel arrow, and it does not hurt very much.",
+      "The wounded are found at dawn, by Sefa and a stretcher party, who follow the trail you made through the grass. All three are alive.",
+      "You are found beside them, with the canteen still in your hand and a faint look of surprise.",
+      "What you left behind: three people who lived, and a bell that rings a little longer than it used to.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -18840,13 +19233,19 @@ window.FGW_LORE = {
      "title": "The Hill Thieves",
      "epilogue": false,
      "paragraphs": [
-      "Cattle thieves come down in the night and drive half the town's cows up into the hills. The watch goes after them at dawn, and you lead it, older and slower than you were, but still the one who knows the hill paths."
+      "Cattle thieves drive the town's cows into the hills, and the watch goes after them.",
+      "It is a grey morning, and the field gate is wide open. A single cow stands in the middle of the road looking puzzled. Far up the slope, a cloud of dust drifts along the ridge: thirty cows, a hundred hoofbeats, and four riders in dark cloaks.",
+      "*Moo.*",
+      "The watch muster at the gate, panting. The captain, a young man with a very new badge, says the thieves have gone over the last ridge and into the rocks.",
+      "\"We could send a party,\" he says. \"A big one. With the long spears.\"",
+      "The hills are steep. The thieves know every path. You know, from the way the dust moves, that they will go to ground by nightfall.",
+      "You could bring them back for a trial, with the watch behind you. Or you could follow them over the last ridge alone, and see what is on the other side."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 212,
@@ -18871,13 +19270,21 @@ window.FGW_LORE = {
      "title": "The Last Ridge",
      "epilogue": false,
      "paragraphs": [
-      "You follow them over the last ridge alone, the way you would have done when you were young. They are waiting on the other side. You are not young. You can go back to the last knot, and choose again."
+      "Over the last ridge, the thieves are waiting.",
+      "You come over the top alone, breathing hard, with the cows ahead of you in a long brown line. The ridge falls away into a small green valley, quiet and sunlit, and at the bottom of it, sitting on a wall in a row, are eleven men in dark cloaks. They are eating apples. They look at you with polite interest.",
+      "*Crunch.*",
+      "\"Hello,\" says the tallest. \"We wondered when someone would come.\"",
+      "You turn to run, and there are four more on the ridge behind you. It was not a chase. It was a lure, and a very good one.",
+      "They do not hurt you much. They take your boots, and your purse, and your good coat. Then they walk you to the border, and point.",
+      "You are very tired, and a long way from home, and nobody is coming.",
+      "What you left behind: a town's cows, a watch with a brand-new captain, and a road that bends out of sight.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:early",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -18885,13 +19292,18 @@ window.FGW_LORE = {
      "title": "The Fever Villages",
      "epilogue": false,
      "paragraphs": [
-      "Fever comes to the Horde villages across the river, the bad kind, the kind you have not seen since the long road. Your students are frightened. So you go yourself."
+      "Fever comes to the Horde villages across the river, and you go yourself.",
+      "You cross at dawn with a bag of herbs on your back and a clean cloth round your face. The ferryman will not come further than the bank. He points at the smoke on the far side, and says, in a very small voice, that it has been three days since anyone went in.",
+      "*Splash.*",
+      "The first village is silent. Doors are shut and chimneys cold. Then a child's face appears at a window, and a woman with a bucket opens the door, and says, in the slow speech, that she did not think anyone would come.",
+      "There are twenty sick houses, and a well in the middle that tastes of iron.",
+      "You know the old way: boiled water, burned bedding, clean hands, and the patience of a stone. You could do all of that, as you always have. Or you could stay in the sick houses day and night, and see if it makes any difference."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 212,
@@ -18915,13 +19327,18 @@ window.FGW_LORE = {
      "title": "The Fever Year",
      "epilogue": false,
      "paragraphs": [
-      "You stay in the sick houses day and night, until the fever breaks in the village and starts in you. You are old; it does not let go. Every healer in the valley comes to the burying. You can go back to the last knot, and choose again."
+      "You stay too long in the sick houses, and the fever finds you.",
+      "It starts as a headache, and then a chill, and then the whole world goes soft and bright round the edges. You sit down on the step of a house and cannot remember getting up. Somebody takes your bag. Somebody puts a blanket round you. The last thing you hear is a child's voice saying, \"The healer is sick. Who will look after the healer?\"",
+      "*Tick.*",
+      "Then, much later, a spoon. And a woman's voice, in the slow speech, saying it is only broth, drink it, you have been very silly. You wake in a clean bed, in a clean house, with a line of faces round you: a dozen children, a grandmother with a ladle, a boy with a bandage.",
+      "You have been ill for a month. The camp has nursed you. Not one of the houses has lost anyone since you came.",
+      "You could get up, thinner and wiser, and go back to the Keep. Or you could stay on and run the camp, now that you are strong enough to stand."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 211,
@@ -18944,13 +19361,18 @@ window.FGW_LORE = {
      "title": "The Baron's Gift",
      "epilogue": false,
      "paragraphs": [
-      "The Baron's purse is on your kitchen table, heavy and polite. The vote is tomorrow. Nobody would ever know, unless you told them."
+      "The Baron's purse is on your table, and the vote is tomorrow.",
+      "It sits there, fat and brown, tied with a green ribbon. It has not been opened. Next to it is a note in the Baron's flowing hand: *With my compliments. A little encouragement. Vote as a sensible person would.*",
+      "*Clink.*",
+      "The council hall is quiet this evening. From the window you can see the lamps going on in the market, and the long bench where the Horde elders sit every Thursday, patiently, waiting to be heard.",
+      "Everyone knows how the Baron votes. Everyone knows he wants the seat for his own people and none for the Horde's. Everyone also knows he is not a villain, exactly. He just prefers things to stay as they are.",
+      "You could give the purse back, in front of the whole council. Or you could keep it, and vote however he likes, from now on, for ever."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 212,
@@ -18977,13 +19399,18 @@ window.FGW_LORE = {
      "title": "The Council's Debt",
      "epilogue": false,
      "paragraphs": [
-      "You lend the council the money, at a good rate. Now the council owes your house a great deal, and everybody in the valley knows it, and some of them have stopped saying good morning."
+      "You lend the council money at interest, and now the council owes your house a great deal.",
+      "It starts small: a few coins for a bridge, a few more for a well. Then the council needs a road, a school, a hall with a roof that does not leak. You lend it all, cheerfully, and write it in a long clean line in your best ledger.",
+      "*Scratch.*",
+      "Now there is a column of numbers that goes down the page and round the corner. Everyone in the council hall knows the figure. Nobody says it aloud.",
+      "The first payment is due on the first of the month. It is a very large payment. The councillors have been very quiet for several days, and one of them has started bringing you cakes.",
+      "You could forgive the debt and go back to honest trading. Or you could call it in, every coin, on the day it is due, and see what the council does."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 154,
@@ -19013,13 +19440,18 @@ window.FGW_LORE = {
      "title": "The Rival Court",
      "epilogue": false,
      "paragraphs": [
-      "You crown yourself lord of the Reed Sea. A month later, across the water, lights go up in another tower: another reader of grave runes, with her own rusted army, who sends you a crown of her own and a polite letter."
+      "Another necromancer rises across the Reed Sea, and sends you a crown.",
+      "It arrives on a black cushion, carried by a very small dead soldier in a very large helmet. He stops in front of you and holds out the cushion with both hands. The crown is made of marsh iron, green at the edges, and it has the faint look of having been worn.",
+      "*Clank.*",
+      "A note is tucked beneath it, in a hand like a row of crows: *A court on each shore. You have a rusted army; I have another. Together we could have the whole marsh, and a great deal more.*",
+      "You can see her tower from here, a thin dark finger on the far horizon. A line of lanterns burns along its top.",
+      "You could lead your army through the dark reeds and destroy hers. You could share the marsh with her, a court on each shore. Or you could send the crown back with a message that no one saw coming."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 212,
@@ -19054,13 +19486,19 @@ window.FGW_LORE = {
      "title": "The Raw Recruit",
      "epilogue": false,
      "paragraphs": [
-      "You walk three valleys to the Works with your bag on your back. Captain Greaves looks you up and down, and sighs, and puts a spear in your hands. You are the oldest raw recruit she has ever had, by ten years, and she works you twice as hard because of it."
+      "Captain Greaves puts you through a winter of drills at the Works, and you are the newest recruit by a season.",
+      "The yard is cold and the drills are harder than they look. Spear up, spear down, left foot, right foot, hold. Greaves walks the line with her hands behind her back and a face like a closed door. She stops in front of you every morning and says the same thing.",
+      "*Stamp.*",
+      "\"Again.\"",
+      "By the second month your shoulders are sore. By the third, you can hold a line with your eyes shut. The recruits on either side of you, a girl with red hair and a boy with a squint, have stopped complaining and started counting.",
+      "One morning, instead of \"Again\", Greaves says, \"Better.\" You nearly drop the spear.",
+      "The Heart's wagon leaves in a week, and Greaves has two places left. You could ask for a place on the Heart's wagon, in the main guard. Or you could ask to guard the stores wagon instead, where the cargo is quieter and the sums are longer."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 15,
@@ -19087,13 +19525,19 @@ window.FGW_LORE = {
      "title": "The Book of the Heart",
      "epilogue": false,
      "paragraphs": [
-      "After a year of nights, the book is finished: every rune of the Heart's tick, written out, with what it means and how it is said. There is only one copy, and it is in your hands."
+      "You write the first book of the Heart's runes, and there is only one copy.",
+      "It takes a whole winter. You sit at the long table in the tower with a pot of ink and a stack of Juno's best paper, and you copy out every mark the Heart has ever made, with notes in the margins in your small, careful hand. The sound of the pen is like a mouse in a wall.",
+      "*Scritch.*",
+      "When it is finished, it is thicker than your arm. The cover is plain brown. The first page says, in plain letters, *What the Heart said*.",
+      "You hold it up to the light, and for a moment it hums. Just once, softly, like a cat.",
+      "There is only one of it. The Works would very much like to make copies. Juno, at the door, is looking at it with a mixture of hunger and respect.",
+      "You could give a copy to the Works, and let the knowledge spread. Or you could keep the only copy, and decide for yourself who reads it."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 98,
@@ -19122,13 +19566,18 @@ window.FGW_LORE = {
      "title": "The Quartermaster",
      "epilogue": false,
      "paragraphs": [
-      "The leak leads to the army's quartermaster, a cheerful man everyone likes, who has been with the Works since the long road. He has been selling a few boots and barrels on the side for years, to pay for his mother's house."
+      "The thief is the army's quartermaster, an old friend of the Works.",
+      "You find it in the ledger, at the bottom of the fourth page, in a column of figures that look perfectly innocent until you add them up. A sack here, a barrel there, a small and cheerful leakage of boots. It has been going on for a year.",
+      "The quartermaster is a round man with a laugh like a barrel rolling. He has brought you tea every morning since you arrived. His name is on every receipt, and on every one of them it has been written very neatly.",
+      "*Tap, tap.*",
+      "\"Is there a problem?\" he asks, from the door, with his hat in his hands. He is smiling. He is also very pale.",
+      "You could tell Pim the truth and turn him in. Or you could make him pay it all back, quietly, and keep him on, since nobody counts barrels better."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 118,
@@ -19157,13 +19606,19 @@ window.FGW_LORE = {
      "title": "The Old Squad",
      "epilogue": false,
      "paragraphs": [
-      "Once a year Tobin's old squad meets at Dunya's castle: Hal in his comfortable chair, Osric with a new joke, Ada with her bent notebook. This year they ask you to come too, and the young watch crowd in at the door to hear the story."
+      "Tobin's old squad meets at Dunya's castle, and the young watch want to hear the story.",
+      "There are six of them left, round the long table in the hall: Tobin, Dunya, Hal, Ada, Osric, and Sefa. They are quieter than they were, and every one of them is wearing something odd. Hal has a hat with a feather. Ada has an arrow in her belt that she will not explain.",
+      "*Clink.*",
+      "The young watch sit on the floor at their feet, in rows, like children at a fire. They want to hear about the gate, and the mist, and the night on the hill. They want to hear about the Iron Captain.",
+      "\"Tell it right,\" says Dunya, with a grin. \"You were there.\"",
+      "\"Tell it big,\" says Hal. \"It was better than that.\"",
+      "You have been looking at the young faces for a quarter of an hour. You could tell them the true story, exactly as it was. Or you could tell it bigger and better, the way stories like it."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 212,
@@ -19191,13 +19646,18 @@ window.FGW_LORE = {
      "title": "The Foundry Fire",
      "epilogue": false,
      "paragraphs": [
-      "A spark catches the timber roof of the foundry on the night the first tank is in the moulds. The fire runs along the beams, and there are workers asleep in the loft, and the moulds are a year's work."
+      "A fire starts in the foundry while the first tank is in the moulds.",
+      "It starts in the far corner, by the coal heap, with a small orange flicker that nobody notices until it is the size of a barn door. Then the smoke, black and thick, and the crack of something splitting. And every smith in the foundry shouting at once.",
+      "*Roar.*",
+      "The tank is in its moulds at the centre, glowing red-hot, half poured. If the moulds crack, it is ruined, a year's work, all the brass in the valley. But the workers are still in the shed, five of them, and the roof is beginning to sag.",
+      "Sela is at the door with a bucket in each hand, shouting something you cannot hear.",
+      "You have a breath to decide. You could save the moulds, and the work of a year. Or you could save the workers first, and let the brass take care of itself."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 131,
@@ -19225,13 +19685,19 @@ window.FGW_LORE = {
      "title": "The Herb Thief",
      "epilogue": false,
      "paragraphs": [
-      "Every night, some of your herbs go missing from the road healer's bag. On the fourth night you catch the thief: a Horde girl of about nine, from the wagons behind, with a fistful of feverfew for her mother."
+      "Someone steals your herbs every night.",
+      "It is a small, tidy sort of theft. A handful of feverfew from the left of the shelf, three leaves of mint, a twist of willow bark, always a little, never the whole jar. You set a trap on the fourth night with a bell, and at midnight you hear it: one soft jingle, and then running feet.",
+      "*Ting.*",
+      "You catch her at the edge of the field, a thin girl in a patched cloak with her hands full of leaves. She is a Horde girl, perhaps ten. She does not try to run again. She stands there with her chin up and her eyes enormous.",
+      "\"It's for my mother,\" she says. \"She has the cough. We have no healer. I did not know how to ask.\"",
+      "She is shaking, but she is holding the herbs very carefully, as if they were eggs.",
+      "You could teach her to gather her own and show her what each one does. Or you could report her to the wagon guard, as a thief."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 102,
@@ -19261,13 +19727,19 @@ window.FGW_LORE = {
      "title": "The Night in the Loft",
      "epilogue": false,
      "paragraphs": [
-      "You sit up in the mill loft among the sacks. Near midnight someone comes for them: Bartle's nephew Corin, with a handcart, and he does not look like a thief."
+      "You sit up in the mill loft among the sacks, with a blanket and a cold cup of tea.",
+      "The millstones have stopped. Below you the whole building creaks as the night settles into it, and a moth keeps bumping the lantern. You have counted the sacks twice. Two are going to go.",
+      "*Creak.*",
+      "Near midnight, a latch lifts. A figure comes in on soft boots, with a handcart that makes no noise at all, because someone has wrapped the wheels in rags. He goes to the stack by the door and lifts a sack, then another, with the care of someone loading eggs.",
+      "The lantern light falls across his face. It is Corin, Bartle's nephew, the quiet one who sweeps the floor. He does not look like a thief. He looks like someone who has been crying.",
+      "He has not seen you. You are above him, in the dark, and he is taking a third sack.",
+      "You could follow the cart in the dark and see where it goes. Or you could wait for morning, and tell Bartle what you saw."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 198,
@@ -19292,13 +19764,19 @@ window.FGW_LORE = {
      "title": "Corin's Cart",
      "epilogue": false,
      "paragraphs": [
-      "Corin sells the flour at cost to a Horde village over the hill that has no grain this winter; the headman's wife thanks you in her own tongue."
+      "The cart goes over the hill, across the stream, and down a lane with no name.",
+      "Corin does not look back. He pulls steadily, bent over the handle, with the sacks under a tarpaulin and a lantern swinging from a hook. At the bottom of the lane there is a village you have never seen: long low houses, a smell of woodsmoke, a dog that barks once and thinks better of it.",
+      "*Woof.*",
+      "They are Horde houses. A woman in a sheepskin comes out of the nearest, and takes Corin's hands in both of hers, and says something fast and warm in the slow speech. She sees you in the shadow behind him and does not look frightened. She looks as if she had been expecting someone.",
+      "\"The harvest failed here,\" says Corin, very quietly. \"No grain. The Works would not sell to them. So I sell it at cost. Just enough.\"",
+      "He looks at you at last, and he is terrified.",
+      "You could help him do it openly, with Bartle's blessing. Or you could take the cart back and report it to the captain."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 200,
@@ -19323,13 +19801,19 @@ window.FGW_LORE = {
      "title": "Bartle's Answer",
      "epilogue": false,
      "paragraphs": [
-      "Bartle knew his eyes were going; he asks you to keep the book honestly from now on, and to go and look at the Horde village yourself."
+      "You tell Bartle in the morning, over the second cup of tea.",
+      "He listens without saying anything, turning his mug round and round on the table. When you finish he sits quite still for a long time, and the mill is quiet except for the water.",
+      "*Drip.*",
+      "\"I knew,\" says Bartle, at last. \"Not who. Not why. I knew the numbers were wrong. My eyes are not good, but I can still add.\" He rubs his face with one big hand. \"I let it go because I did not want to know. That is a cowardly reason.\"",
+      "He pushes the ledger across the table to you.",
+      "\"Keep it properly,\" he says. \"From now on. And then go and look at that village. I would like to know what my nephew has been doing with my flour. I think I know. I would like to be sure.\"",
+      "You could go with Corin to the village yourself. Or you could ask Bartle to send Corin away, and keep the books honest the hard way."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 198,
@@ -19354,13 +19838,19 @@ window.FGW_LORE = {
      "title": "The Mill's New Book",
      "epilogue": false,
      "paragraphs": [
-      "The mill keeps two columns now: what the mill sells and what it gives. Whoever you chose, Corin or the captain remembers it, and so does the village."
+      "The mill keeps two columns now: what the mill sells, and what it gives.",
+      "You write it in a clean new line at the top of the ledger: *Given to the Horde village over the hill, at cost, with the knowledge of the miller.* It is a very small line. It is the most honest thing in the book.",
+      "*Scratch.*",
+      "Whatever you chose, somebody remembers it. If you helped Corin, he sweeps the floor with a whistle now, and the woman in the sheepskin sends you a jar of honey every month. If you took the cart back, the captain has looked at you in a new way, and a few people in the village have gone hungry for it.",
+      "Bartle comes up the stairs with two mugs of tea, and for the first time in a year, the sums balance.",
+      "\"Well,\" says Bartle. \"That is that.\"",
+      "Outside, the meadow is quiet. You could close the ledger and go out into the sun. Or you could give Corin the first loaf of the new bread, still warm from the oven."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 209,
@@ -19385,13 +19875,19 @@ window.FGW_LORE = {
      "title": "The Wage",
      "epilogue": false,
      "paragraphs": [
-      "Bartle pays you well, and the sacks keep going missing, and now they are your sacks: the book is yours."
+      "Bartle pays you well, and the sacks keep going missing, and now they are your sacks.",
+      "You find out on the second Monday. The ledger is in your hands, because you asked for wages and Bartle, with a rueful look, agreed. It is yours to keep. It is also yours to balance. And on the second Monday, there are two sacks missing at the end of the week, and the figure at the bottom of the page is in your own handwriting.",
+      "*Scratch.*",
+      "You count again, slowly, with your finger on each line. It does not change.",
+      "Bartle comes up the stairs with two mugs of tea and puts one down by your elbow without a word. He does not ask. He is looking at the window, with the look of a man who is afraid of the answer.",
+      "\"Well?\" he says. \"Is it all right?\"",
+      "You could count the sacks again, alone, and be sure. Or you could sit up in the loft tonight, among the sacks, and see who comes."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 202,
@@ -19416,13 +19912,18 @@ window.FGW_LORE = {
      "title": "A Second Hand in the Book",
      "epilogue": false,
      "paragraphs": [
-      "Someone has been correcting the numbers in a smaller, younger hand; the miller's flour is leaving by night."
+      "Someone has been correcting the numbers in a smaller, younger hand.",
+      "You see it on the third page, then the fifth. A seven turned into a one. A three turned into an eight. Always the same neat fix, always in a thin brown ink that does not quite match Bartle's black. Whoever it is, they have been doing it for a year, quietly, so the book looks right.",
+      "*Scratch.*",
+      "The flour is leaving by night. You are almost sure of it now. And whoever is taking it has also been tidying the book, as a thief might who was embarrassed by the mess.",
+      "It is a strange sort of crime. It does not look greedy. It looks careful, and rather sad.",
+      "You could sit up in the loft tonight and find out who it is. Or you could pay the missing sacks yourself, out of your own wage, and say nothing."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 197,
@@ -19447,13 +19948,19 @@ window.FGW_LORE = {
      "title": "Mab's First Gear",
      "epilogue": false,
      "paragraphs": [
-      "Mab pours her first gear and it cracks across the middle; she looks at you as if she has broken the world."
+      "Mab pours her first gear, and it cracks across the middle.",
+      "It comes out of the mould glowing orange, and then grey, and then, with a sound like a small bone breaking, it splits clean in two. The halves fall on the anvil and lie there. Mab stares at them with her mouth open, burnt fingers held in front of her as if they belonged to someone else.",
+      "*Crack.*",
+      "She looks up at you. Her eyes are enormous. She looks like someone who has just broken the world.",
+      "\"I did it wrong,\" she whispers. \"I did it all wrong. I'm sorry. I'll pay for the iron.\"",
+      "Behind her, the forge hums quietly, and the bellows breathe in and out. Outside, a bird is singing.",
+      "It is not a disaster. It is iron. But she does not know that yet. You could show her where the iron went wrong, as Sela once showed you. Or you could tell her to pour another, and watch."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 204,
@@ -19478,13 +19985,19 @@ window.FGW_LORE = {
      "title": "The Gear on the Pegboard",
      "epilogue": false,
      "paragraphs": [
-      "Mab's small odd gear solves a problem the Keep's smiths have not; the smiths come to look, and she hides behind you."
+      "Mab's gear is small and odd, and it solves a problem the Keep's smiths have not.",
+      "It is a tiny wheel with eleven teeth instead of twelve, set on a spindle at a strange angle. It looks wrong. It turns perfectly. When Mab drops it into the stuck mechanism of the great gate crank, the whole thing sighs, and rotates, and begins to move.",
+      "*Click.*",
+      "The smiths come to look. There are five of them, in leather aprons, arms folded. They pass the gear from hand to hand with the sour interest of people who wish they had thought of it.",
+      "\"Who made this?\" says the headsmith.",
+      "Mab hides behind you. She presses her whole body into your back and holds on to your sleeve.",
+      "You could say it was hers, out loud, in front of everyone. Or you could let the smiths think it was yours, and spare her the staring."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 210,
@@ -19509,13 +20022,18 @@ window.FGW_LORE = {
      "title": "The Quiet Forge",
      "epilogue": false,
      "paragraphs": [
-      "The orders get filled, fast, in a quiet forge; Mab still stands in the doorway every morning, and the bellows have gone slack."
+      "The orders get filled, fast, in a quiet forge.",
+      "You are quicker alone. You know it, and so does the line of customers at the door. Ploughs, hinges, nails, a hundred small useful things, hammered out and handed over before the sun is high. The coin goes into the jar. The jar is fuller than it has ever been.",
+      "*Clang.*",
+      "But every morning, at the same hour, Mab is standing in the doorway. She does not come in. She does not say anything. She watches the way you hold the hammer, and then she goes away. The bellows, which she used to pump, have gone slack on their hook.",
+      "It is very quiet in the forge. You notice it more each day.",
+      "You could call her in, and let her learn at your elbow. Or you could keep working alone, and let the quiet be what it is."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 203,
@@ -19540,13 +20058,18 @@ window.FGW_LORE = {
      "title": "Under the Arrows",
      "epilogue": false,
      "paragraphs": [
-      "The crew digs in the reeds while the Horde archers laugh, then stop laughing, because nobody on the tank is stopping."
+      "The crew digs in the reeds while the Horde archers laugh, then stop laughing.",
+      "They do not stop because they have been shamed. They stop because nobody on the tank is stopping. Spades, buckets, boards, hands, whatever comes to hand goes into the mud. A boy with a bucket works beside a woman with a plank, and an old cook with a ladle bales as if his life depended on it.",
+      "*Splosh.*",
+      "An arrow thuds into the side of the tank. Then another. A cheerful voice from the bank calls something in the slow speech, and somebody shouts back.",
+      "The tank has moved a hand's width. It has not moved again. The whole crew is panting.",
+      "You can see a tall young tree at the edge of the reeds, sturdy and strong. You can see a runner on the road behind you. You could rig a rope round the nearest tree and heave. Or you could send the runner to find Osric, who has built bridges across worse."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 207,
@@ -19571,13 +20094,19 @@ window.FGW_LORE = {
      "title": "Osric's Tackle",
      "epilogue": false,
      "paragraphs": [
-      "Osric's pulley, a mule and thirty people drag the tank out with a noise like a goose; the Horde archers applaud."
+      "Osric's pulley, a mule and thirty people drag the tank out with a noise like a goose.",
+      "It comes up out of the mud with a long wet *honk*, and a great brown wave slides off its sides. The mule screams. Thirty people fall over backwards. The tank sits on the road, steaming, as if nothing had happened.",
+      "*Honk!*",
+      "The Horde archers on the bank have lowered their bows. One of them starts to clap, slowly. Then another. Then the whole bank is cheering, and a few are waving, and the very small one at the back has lifted his hat.",
+      "Osric stands in the middle of the road, covered in mud to the eyebrows, wearing a smile that you have never seen on him before.",
+      "\"It worked,\" he says. \"I did not think it would.\"",
+      "The tank needs a name, and the track needs mending. You could name it The Goose, and let the whole valley sing about it. Or you could keep quiet and fix the tracks."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 211,
@@ -19602,13 +20131,19 @@ window.FGW_LORE = {
      "title": "The Crew's Walk",
      "epilogue": false,
      "paragraphs": [
-      "You lead the crew out through the reeds in the dark; the tank sinks, and the crew, who now owe you a favour, remember."
+      "You lead the crew out through the reeds in the dark.",
+      "It is a long wet walk, with a rope from hand to hand and the lantern held low. Nobody speaks. The mud pulls at your boots at every step. Behind you, the tank sinks with a slow soft sound like a cow lying down. The Horde archers on the bank have stopped shooting, and one of them, very faintly, calls out a cheerful good-night.",
+      "*Squelch.*",
+      "You get them all to the road. Every one. The driver is shaking so hard his teeth rattle, and the cook is crying into her ladle, and the boy with the bucket is asleep on his feet.",
+      "\"We owe you,\" says the driver, hoarsely. \"All of us. For ever.\"",
+      "It is not a small thing, being owed by twelve people. You know they will remember it.",
+      "You could leave the tank to the marsh, and count it a fair price. Or you could come back for it in the morning with Osric, and see what can be done."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 211,
@@ -19633,13 +20168,17 @@ window.FGW_LORE = {
      "title": "Supper at the Bell",
      "epilogue": false,
      "paragraphs": [
-      "The wave is over and the meadow eats together at the bridge: Thorne, Oda, Ivo, Linnet, Rook, Bartle, Tomas and the girl with the rope each tell you what you were to them."
+      "The wave is over, and the meadow eats together at the bridge.",
+      "Someone has pulled out every table in the village and set them end to end along the river. There is soup in a great pot, bread from the bakery, a barrel of something sharp and cold. People are laughing the loud, helpless laugh of people who have been very frightened and aren't any more.",
+      "*Clink.*",
+      "They tell you who you were. Sergeant Thorne, with her scar, says you were the one who stayed on the wall. Oda says you were the one who carried the oil can. Ivo says you were the one who sat with the wounded. Linnet, with flour on her nose, says you were the one who ate her bread. Captain Rook says you were the best scout he never had. Bartle says you were a good pair of hands. Tomas says nothing, and puts a bowl in front of you. The girl with the rope grins.",
+      "Everyone has a place for you at their end of the table. You could sit with Oda and Ivo. Or with Thorne and the wall. Or with Linnet and the market folk."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 11,
@@ -19672,13 +20211,17 @@ window.FGW_LORE = {
      "title": "The Road Fires",
      "epilogue": false,
      "paragraphs": [
-      "A night camp on the long road and the last night before the gate: Mara, Sela, Juno, Pim, Lew and Mab at the same fire, each with a story about you."
+      "A night camp on the long road, and the last night before the gate.",
+      "The fire is low, and the stars are very bright. Around it, in a ring, sit six people who have each known you for a different part of the road: Mara, with her spectacles on their string. Sela, with her sleeves rolled up. Juno, with chalk on her hands. Pim, with a pencil behind one ear. Lew, who has grown a little taller. And Mab, who is sitting at the edge of the firelight with her knees up.",
+      "*Crackle.*",
+      "Each of them has a story about you. They are all slightly wrong. Mara says you counted the whole camp in one night. Sela says you broke her best tongs. Juno says you read a rune upside down and saved a wagon. Pim says nothing, but writes something down. Lew says you taught him to stand. Mab says you were the first person who didn't tell her she was too small.",
+      "You could sit with Mara and Pim. Or with Sela and Lew. Or with Juno and the wizards. Or you could take a season at the Keep first, to learn what the gate needs."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 22,
@@ -19717,13 +20260,18 @@ window.FGW_LORE = {
      "title": "The Long Table at the Keep",
      "epilogue": false,
      "paragraphs": [
-      "The truce is a month old and the Keep sets one long table for both peoples: Tobin, Dunya, Teodor, Hobb, Mott, Bea and a Horde grandmother who says she has been waiting to meet you."
+      "The truce is a month old, and the Keep sets one long table for both peoples.",
+      "It runs the whole length of the hall, with benches on both sides and a great pot of stew at each end. At the head sits Tobin Ashgrove, in a clean coat. Dunya Sable sits beside him, with her sleeves rolled up. Teodor is at the far end, looking pleased with himself. Sir Hobb has brought a barrel. Mott is asleep with his head on the table. Bea is passing round the bread.",
+      "*Clink.*",
+      "And on the Horde side, in the middle, there is a grandmother in a sheepskin with a ladle. She catches your eye across the whole room and beckons, with the plain commanding gesture of someone who has waited a long time.",
+      "\"You,\" she says. \"Come. Sit. I have been waiting to meet you.\"",
+      "You could sit with the captains. Or with the Horde folk. Or with the builders. Or you could take a season to learn what the valley needs first."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 31,
@@ -19834,13 +20382,18 @@ window.FGW_LORE = {
      "title": "The Lantern Evening",
      "epilogue": false,
      "paragraphs": [
-      "Before the second tick the valley lights its lanterns, and everyone you met comes to one hill: who comes to stand beside you?"
+      "Before the second tick, the valley lights its lanterns.",
+      "They come up one by one, all across the hills: a string of small gold lights, climbing the slope to the hill behind the Keep. People are walking up in twos and threes, with lanterns on poles and lanterns in their hands. Children carry paper ones. A very small boy has a candle in a jar.",
+      "*Tick.*",
+      "It is cold, and clear, and the whole sky is full of stars. At the top of the hill, by the Keeping Wheel, Pim is waiting with a lantern of their own.",
+      "Everyone you have met is here. Thorne and Linnet and Oda and Ivo. Mara and Sela and Juno and Mab. Tobin and Dunya and Grub and Hobb. They are not talking. They are looking at you.",
+      "You have a place to stand. You could stand with Pim. You could stand with the friend you made on the road. Or you could stand with whoever needs it most."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 38,
@@ -19945,13 +20498,18 @@ window.FGW_LORE = {
      "title": "A Season at the Keep",
      "epilogue": false,
      "paragraphs": [
-      "You have not got what the gate needs yet, so you spend a season at the Keep learning it: Greaves drills you, Pim lends you his books, and someone brings tea."
+      "You have not got what the gate needs yet, so you spend a season at the Keep learning it.",
+      "Captain Greaves drills you in the yard at dawn, with the patient cruelty of someone who is on your side. Pim lends you their books, three at a time, with notes in the margins that say *this is the important part* and *do not skip this*. Juno shows you a rune a day, and then another to forget it with.",
+      "*Tap, tap.*",
+      "Somebody leaves tea on your windowsill every morning. You never see who. By the end of the first month you stop wondering and start leaving a biscuit in return.",
+      "The season goes quickly. By the end of it, you can march in step, count a squad's rations in your head, and read a rune upside down. You are not the same as you were.",
+      "The courtyard is waiting. You could go back and join the squads, readier. Or you could go back and ask Tobin for a place in his own squad."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 22,
@@ -19976,13 +20534,18 @@ window.FGW_LORE = {
      "title": "A Season at the Wall",
      "epilogue": false,
      "paragraphs": [
-      "The truce asks more than you have; you spend a season on the Stone Gate's wall and at the brass works, learning what the valley needs."
+      "The truce asks more than you have, so you spend a season on the Stone Gate's wall and at the brass works.",
+      "On the wall you learn the long watch: how to stand still, how to look, how to know a tired horse from a dangerous one. Dunya shows you the whole gate with a stick, tapping each stone, and tells you how it was built.",
+      "*Tap.*",
+      "At the brass works you learn the other thing. You learn what a wage is, and what a share is, and why a hundred families can live or not on the same ladle of molten metal. The headsmith teaches you the sums. They are not hard. The people are.",
+      "By the end of the season, you have blisters on both hands and a head full of numbers.",
+      "The council is waiting. You could go back to it, readier. Or you could go back and ask the brass works for a share of its own."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 31,
@@ -20007,13 +20570,19 @@ window.FGW_LORE = {
      "title": "A Season on the Hill",
      "epilogue": false,
      "paragraphs": [
-      "The second tick wants more than you have; you spend a season on the hill with Pim and the Keeping Wheel, learning to listen."
+      "The second tick wants more than you have, so you spend a season on the hill with Pim and the Keeping Wheel.",
+      "It is quiet there, and the wind is cold. Pim shows you how to sit. It is harder than it sounds. You are to sit on the stone by the wheel, for an hour, and listen, and do nothing at all.",
+      "*Tick.*",
+      "The first week you hear nothing but your own heartbeat. The second week you hear the wind. By the end of the month you can hear the Heart, steady and slow, under all the other sounds, like a clock in a house you have never been inside.",
+      "In the third month, very faintly, you hear something answering.",
+      "You do not tell anyone. You do not need to. Pim looks at you across the wheel and nods, once.",
+      "You could go back to the Heart, readier. Or you could go back and ask Lisk what the tick says."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 38,
@@ -20038,13 +20607,19 @@ window.FGW_LORE = {
      "title": "Hero of the Lands",
      "epilogue": false,
      "paragraphs": [
-      "The valley sings about you; the Stone Gate is renamed in your honour. Not just a keeper: a hero."
+      "The valley sings about you.",
+      "It starts at the Stone Gate, with a tune the watch makes up while marching. By the autumn it has reached the market, and by the winter every child in three valleys knows all eleven verses. Nobody is sure who wrote it. Everybody is sure whom it is about.",
+      "*La, la, la.*",
+      "On the first morning of spring, Dunya Sable climbs onto the wall with a ladder and a pot of paint. She paints a name above the gate. It is yours. It is rather crooked, and the *e* is too big, and she steps back to look at it with her hands on her hips.",
+      "\"It was meant to be a surprise,\" says Dunya. \"I am bad at surprises.\"",
+      "Down in the road, the whole valley is looking up, cheering. You are not a keeper. You are not a captain. You are the person the song is about.",
+      "The gate has your name, and the road is wide open. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:special",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20052,13 +20627,20 @@ window.FGW_LORE = {
      "title": "The Visitor from Tomorrow",
      "epilogue": false,
      "paragraphs": [
-      "You step through the mist and come out the morning before you first arrived; you are the one who rings the bell."
+      "You step through the mist, and come out the morning before you first arrived.",
+      "It is exactly the same. The dust on the road. The tick under the ground. The meadow, green and wide, with a river and a little bridge and a wall with a tower at each end. Down in the village a bell is ringing, and a girl with a rope in her hands is pulling it as hard as she can.",
+      "*Tick.*",
+      "Except that you are not the one walking in from the road. You are standing on the bridge, in the sun, with the rope in your own hands.",
+      "Far off, a thin figure in a grey coat is just coming over the rise. Dust on its boots. Nothing in its bag. It stops, and stares at the meadow, and puts a hand over its eyes.",
+      "You ring the bell. You wave.",
+      "You know exactly what to say. You say it, very gently: \"Welcome. Nobody asks who you are. Nobody has time. Come and have some bread.\"",
+      "The loop is closed, and a new one has begun. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:special",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20066,13 +20648,20 @@ window.FGW_LORE = {
      "title": "The Remembered",
      "epilogue": false,
      "paragraphs": [
-      "You learn who you were: the family you forgot is looking for you, and finds you at the bridge."
+      "You learn who you were, and the family you forgot is looking for you.",
+      "It comes in pieces, over the weeks, a word at a time. A tune you know the shape of. A smell of woodsmoke that makes you stop in the road. A name, one afternoon, that comes into your head and will not go: a sister, and a brother, and a mother with a laugh like bells.",
+      "*Tick.*",
+      "You tell nobody. You are afraid it will break. But on a Saturday morning, on the little bridge in the meadow, a stranger stops with a bundle on her back and stares at you, and puts her hand over her mouth.",
+      "\"It's you,\" she says. \"It's really you.\"",
+      "Behind her, coming down the road, are two more figures. One of them is running.",
+      "You had forgotten them, and they had never forgotten you. They have walked a very long way.",
+      "The bell on the bridge is ringing, and the whole meadow is turning to look. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:special",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20080,13 +20669,20 @@ window.FGW_LORE = {
      "title": "The King's Own Chair",
      "epilogue": false,
      "paragraphs": [
-      "The sleeping Rust King was a newcomer once, and hands you the chair beside the Heart."
+      "The sleeping Rust King was a newcomer once.",
+      "He tells you so himself, in the long grey hour before dawn, in a chair by the Heart, with a blanket over his knees. He is very old and very mild, and he speaks as if every word cost him a penny.",
+      "*Tick.*",
+      "\"I walked in from the road,\" he says. \"Dust on my boots. Nothing in my bag. I asked a great many questions. No one told me to stop. And in the end, I was the one who kept the Heart, and then the one who kept the gate, and then, I am afraid, the one who kept everything.\"",
+      "He pats the arm of the great chair.",
+      "\"I am tired. I would like to sleep. There should be someone in this chair who remembers what it was like to be asked who they were, and to be answered with bread.\"",
+      "He gets up, slowly, and holds out a hand.",
+      "The chair is warm, and the Heart ticks beside it. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:special",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20094,13 +20690,20 @@ window.FGW_LORE = {
      "title": "Founder of the Second Meadow",
      "epilogue": false,
      "paragraphs": [
-      "You begin a new Heart on the far side, and the first page of Book 5 is already written there."
+      "You begin a new Heart on the far side.",
+      "It takes a year of patience. You carry the first gear through the ring in your coat, wrapped in a scarf, like something that might wake. On the far side, in a green and gold meadow under two suns, a handful of people have gathered round an empty hill with a wooden roof on top.",
+      "*Tick.*",
+      "You set the first gear in the wheel. It turns, a little stiffly. Then, with a little shudder, a second one catches, and a third, and the whole wheel begins to move.",
+      "Under the floor, very faintly, something answers.",
+      "On the table beside the wheel, somebody has left a book. It is bound in plain brown and has a title on the cover in careful hand: *Book Five*. The first page is already written.",
+      "You turn it over. It begins: *You hear it before you see anything.*",
+      "A new Heart, a new meadow, a new road. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:special",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20108,13 +20711,19 @@ window.FGW_LORE = {
      "title": "The Mender of the Rings",
      "epilogue": false,
      "paragraphs": [
-      "You rebuild a broken ring, and it carries more than four squads; the far rings are now yours to tune."
+      "You rebuild a broken ring, and it carries more than four squads.",
+      "It was cracked in the cellar for as long as anyone remembered: a thin dark seam across the third rune, patched with tar. Everyone said it was beyond mending. You put a lamp inside it, and lay down on your back, and looked up at it for a week.",
+      "*Clink, clink.*",
+      "Then you took out the tar, and set in a new gear of your own making, small and odd, with eleven teeth instead of twelve.",
+      "The silver comes up like a sunrise. It fills the ring from rim to rim. When Tobin's squad goes through, it does not stop at four. It carries forty, and then a hundred, and then a whole wagon, and the wagon's horses, and the cook's cat.",
+      "Lisk watches from the stairs, with his hat in his hands.",
+      "The far rings are yours to tune now, and every one of them hums to your touch. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:special",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20122,13 +20731,19 @@ window.FGW_LORE = {
      "title": "Both Sides of the Bridge",
      "epilogue": false,
      "paragraphs": [
-      "Everyone you ever helped stands on the bridge; the two peoples name a day after you."
+      "Everyone you ever helped stands on the bridge.",
+      "There is Linnet, with flour on her nose. Grub, in his sheepskin, with a child on each arm. Bartle and Corin side by side, not talking, both grinning. Mab, with burnt fingers. Ivo, with their lantern. Juno, Pim, Lew, Mara, a Horde grandmother with a ladle.",
+      "*Clink.*",
+      "They have come from three valleys and the Horde's wide grass, and they fill the stone span from one end to the other, in the cold bright morning with the river singing underneath. When you walk out onto it, the whole crowd goes quiet.",
+      "Then someone laughs, and someone starts to clap. Then all of them are cheering.",
+      "The two peoples have chosen a day to be named after you. It is the first day of spring. Everybody agrees on that, which is the most surprising part.",
+      "The bridge is full, and the day has a name. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:special",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20136,13 +20751,19 @@ window.FGW_LORE = {
      "title": "The Keeper of Second Chances",
      "epilogue": false,
      "paragraphs": [
-      "You heal the Rust King, and the Horde goes home with a song; the war was ended by a cup of tea."
+      "You heal the Rust King, and the Horde goes home with a song.",
+      "He is brought to you on a litter, grey and very still, with the fever of someone who has not slept in a hundred years. The healers say it is hopeless. Teodor says it is a trick. Tobin stands in the door with his hand on his sword and says nothing.",
+      "You make tea. It is only willow bark and honey, the way Oda used to, with a pinch of the grey-green mint that grows on the hill.",
+      "*Pour.*",
+      "He drinks it slowly, with both hands round the cup. At the bottom he says, in a voice like paper, \"That is the best thing anybody has done for me in a very long time.\"",
+      "By morning the fever has broken. By noon he is sitting up. By evening the whole Horde army has heard, and a wagon of Horde women has driven down the road singing.",
+      "The war was ended by a cup of tea, and the gates are open. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:special",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20150,13 +20771,18 @@ window.FGW_LORE = {
      "title": "The Wall That Walked",
      "epilogue": false,
      "paragraphs": [
-      "The old wall lets you lead it across the valley to guard the new market; the Horde walks beside it."
+      "The old wall lets you lead it across the valley.",
+      "It is only a feeling at first, a faint tick in the stones when you walk beside them. Then one cold morning, as you stand on the top with your hand flat on the parapet, the whole wall shifts under you, like a very large animal waking up.",
+      "*Grind.*",
+      "It walks. Slowly and patiently, tower by tower, stone by stone, it unfolds itself from the old line and follows you down the road. It is a mile long and it takes all day. When it reaches the new market, it settles into a long curve with a gate at each end, and lets out a sound like a sigh.",
+      "The Horde walks beside it, as quiet as sheep. Nobody is afraid. A little boy on his father's shoulders pats the nearest stone, and the stone, very faintly, warms under his hand.",
+      "The market is guarded, and the wall has learned your name. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:special",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20164,13 +20790,19 @@ window.FGW_LORE = {
      "title": "The Gatekeeper Who Charges",
      "epilogue": false,
      "paragraphs": [
-      "You charge a toll at the Stone Gate and everyone pays happily; the gate's cook saves you a bowl."
+      "You charge a toll at the Stone Gate, and everyone pays happily.",
+      "It is a small toll, a penny for a cart and a copper for a person, written on a chalk board in your own hand. You sit by the gate with a stool and a tin and a good view of the road, and you wave each traveller through with a stately nod.",
+      "*Clink.*",
+      "They pay with a grin. Nobody has ever been so pleasantly taxed. The gate's cook, a round woman called Dilly with a ladle like a sceptre, sends out a bowl at noon and another at dusk, and stands in the doorway to make sure you finish.",
+      "\"Eat,\" says Dilly. \"You are far too thin for a person with so much authority.\"",
+      "By the autumn you have a little house by the gate, and a lamp in the window, and someone who sits by it when you are late. The toll tin is a third full of buttons.",
+      "The road is busy, and the soup is hot. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20178,13 +20810,19 @@ window.FGW_LORE = {
      "title": "Warlord of the Pines",
      "epilogue": false,
      "paragraphs": [
-      "The old forest answers to you; the singing stops, and a hermit across the glade starts a fire for two."
+      "The old forest answers to you.",
+      "It happens quietly, in the night. You wake one morning in your root-bed and the pines are all leaning a little towards you, as people do when you are about to say something. The singing has stopped. In its place there is a long, listening quiet.",
+      "*Hush.*",
+      "The raiders go round, now. The wolves keep their distance. A hundred small things, a fox, a thrush, a bear with a limp, seem to know exactly where you are.",
+      "Across the glade, a thin spiral of smoke goes up from a hermit's hut. The hermit, a small brown person in a hat made of bark, has seen the trees bow, and is not frightened. They come out, a little stiff, with a pot in one hand.",
+      "\"You will want a fire,\" they say. \"I have started one. It is big enough for two.\"",
+      "The forest is yours, and the fire is warm. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20192,13 +20830,19 @@ window.FGW_LORE = {
      "title": "Lew's Own Squad",
      "epilogue": false,
      "paragraphs": [
-      "The farm boys grew up; Lew asks you to lead the squad that guards the harvest, and stays to help bring it in."
+      "The farm boys grow up.",
+      "It takes a season. By the autumn they are broader and browner and their spears have stopped looking like hoes. Lew finds you in the yard one morning with his cap in his hand and a very serious face.",
+      "*Shuffle.*",
+      "\"The harvest needs guarding,\" he says. \"The wagons, and the barns, and the roads. There are raiders about. We would like you to lead us, if you would. We would be very proud.\"",
+      "The five boys line up behind him, straight as posts. One of them is crying a little. One is grinning like a gate.",
+      "You lead them out at dawn the next day, along the ridge road, with the wagons rumbling below. Lew walks beside you. At the first barn, he stops and stays to help bring in the sheaves, and so do all of you, until the sun goes down.",
+      "The squad is yours, and the harvest is in. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20206,13 +20850,19 @@ window.FGW_LORE = {
      "title": "The Wall in Bloom",
      "epilogue": false,
      "paragraphs": [
-      "You let the old wall become a garden, and plant the first bean with someone who holds the other end of the string."
+      "You let the old wall become a garden.",
+      "It takes the whole of the spring. First the beans, climbing up the stones on strings. Then the marrows in the angle of the bastion, and sunflowers along the parapet, taller each week. Soldiers off duty come up with rakes and watering cans. A small girl brings a wheelbarrow of earth and tips it with great ceremony into a crack.",
+      "*Scrape.*",
+      "You plant the first bean yourself, in a pot at the foot of the east tower. Someone is holding the other end of the string, a quiet figure from the watch with their sleeves rolled to the elbow, who has been there every day and never asked why.",
+      "\"Higher,\" says your friend. \"A little to the left.\"",
+      "It is the best wall in the valley. In the summer it is covered with flowers, and in the autumn the whole garrison eats soup.",
+      "The wall is in bloom, and the bean is climbing. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20220,13 +20870,19 @@ window.FGW_LORE = {
      "title": "Rider of the Horde's Left",
      "epilogue": false,
      "paragraphs": [
-      "You ride at the head of the Horde's left wing in the last parade; someone waves from the crowd, and it is for you."
+      "You ride at the head of the Horde's left wing in the last parade.",
+      "It is a cold, bright morning, with a wind off the grass and banners snapping. A thousand riders in red coats fall in behind you, with their lances tilted back and their horses stamping. Horns blow. The long road through the valley is lined on both sides with people.",
+      "*Tantara!*",
+      "You ride slowly. The people watch you go by, in silence at first, then with a growing murmur. At the third corner somebody waves a handkerchief. At the fifth, a whole row of children is waving. At the market, a woman in a green shawl lifts a baby into the air.",
+      "And there, at the edge of the crowd, standing a little apart with their hat in their hands, is someone you know. They wave. It is quite clearly for you.",
+      "You wave back with your whole arm.",
+      "The parade turns, and the road goes on. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20234,13 +20890,18 @@ window.FGW_LORE = {
      "title": "The Ford's Friend",
      "epilogue": false,
      "paragraphs": [
-      "You hold the ford, and the girl with the rope holds the other bank, and between you nobody crosses who is not welcome."
+      "You hold the ford, and the girl with the rope holds the other bank.",
+      "It is a very good arrangement. She rings the bell when there is trouble on her side, and you ring yours when there is trouble on yours, and between you the river is a great deal quieter than it used to be. Nobody crosses who is not welcome.",
+      "*Ding, dong.*",
+      "On fine days you sit on the stones with your feet in the water and she sits on her side with hers. You shout the news across, and she shouts it back. In the evening you meet in the middle, on the stepping stones, and eat the soup that Linnet sends over in a can.",
+      "She has a way of laughing that makes the whole river sound like it is joining in.",
+      "The ford is held, and the bell is ringing. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20248,13 +20909,20 @@ window.FGW_LORE = {
      "title": "A Wall Without a War",
      "epilogue": false,
      "paragraphs": [
-      "The wall holds and nobody needs it; you walk it alone, and do not mind, mostly."
+      "The wall holds, and nobody needs it.",
+      "You walk it every evening, alone, with a lantern. The towers are quiet. The road is empty. Down in the meadow the lamps come on, one by one, and you can hear faint music from the bakery. Nobody comes to ask what you are doing.",
+      "*Tap, tap.*",
+      "You do not mind, mostly. It is a good wall. It is well kept. You have swept the walk and mended the steps and put a stone in every gap, and nothing has ever attacked it. That is surely a sort of triumph.",
+      "Some evenings you stop at the top of the east tower and look at the road, and wish, just a little, that somebody would come up it.",
+      "Nobody does. You go home, and put out the lantern.",
+      "What you left behind: a clean wall, a very good view, and an unlit window beside your own.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20262,13 +20930,20 @@ window.FGW_LORE = {
      "title": "Medals in a Drawer",
      "epilogue": false,
      "paragraphs": [
-      "You are thanked, and promoted, and never asked what you want; you keep the stripes in a drawer."
+      "You are thanked, and promoted, and never asked what you want.",
+      "The Keep holds a ceremony in the courtyard, with banners and a drum. Tobin pins a new badge to your coat, a bright one, with three stripes. The crowd cheers. Somebody gives a speech about courage and duty and the long watch. Nobody mentions that you looked tired.",
+      "*Drum.*",
+      "In the evening, in your room, you take off the coat. The stripes catch the candle. You put them in the drawer of the table, on top of the first ones, and close it.",
+      "Everyone has been very kind. Nobody has asked whether you liked it.",
+      "You sit on the bed with your boots on and listen to the Keep going quiet around you, a door at a time. The drawer is full of ribbons. The window is dark.",
+      "What you left behind: a drawer of stripes, a polite smile, and a question nobody put to you.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20276,13 +20951,20 @@ window.FGW_LORE = {
      "title": "The Quiet Watch",
      "epilogue": false,
      "paragraphs": [
-      "You guard a gate nobody uses; you are good at it, and wish someone would knock."
+      "You guard a gate nobody uses.",
+      "It is a very good gate. It stands at the end of a long avenue of lime trees, with two stone posts and a gatehouse and a bench. Nobody has come through it in a year. The road beyond has grown over with grass.",
+      "*Creak.*",
+      "You are good at it. You have the best-kept lamp in the valley and the neatest stack of firewood. You know every bird in the lime trees by its song, and every hour of the day by the angle of the light on the posts.",
+      "Some evenings you sit on the bench and wish that somebody would knock.",
+      "On a windy night in autumn, a shutter bangs against the wall, and for a moment your heart leaps. It is only the wind. You get up and mend the shutter.",
+      "What you left behind: a tidy gatehouse, a long avenue of trees, and a gate that never needed to open.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20290,13 +20972,20 @@ window.FGW_LORE = {
      "title": "The Teacher of Heroes",
      "epilogue": false,
      "paragraphs": [
-      "Three of your green squads grow into captains; the Keep names a hall for the first teacher."
+      "Three of your green squads grow into captains.",
+      "It is a slow, quiet thing, and you only see it when it is done. First Bea, who froze at the first drill and now walks the ranks with her chin up. Then the quiet boy from the grey batch, who has the best eye on the field. Then a girl with red hair and a loud voice, who is going to be impossible.",
+      "*Stamp.*",
+      "The Keep names a hall for you. It is a long low room by the yard, with a rack of wooden spears and a bench by the stove. On the lintel, in blue paint, someone has written: *The first teacher.*",
+      "Bea is standing in the doorway when you arrive, with a pot of tea and a nervous look.",
+      "\"We did it wrong,\" she says. \"The sign. We should have put your name.\"",
+      "\"Leave it,\" you say. It is perfect.",
+      "The hall is full, and the rooms are busy. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:special",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20304,13 +20993,19 @@ window.FGW_LORE = {
      "title": "The Day the Horde Learned",
      "epilogue": false,
      "paragraphs": [
-      "You teach a Horde company the meadow's songs, and the song comes back to you from both sides of the war."
+      "You teach a Horde company the meadow's songs, and the song comes back to you from both sides of the war.",
+      "It begins at a campfire. A sergeant with one boot asks what you are humming, and you teach him the verse, and by morning half the company is singing it, very badly, in the slow speech.",
+      "*La, la, la.*",
+      "A month later, a Works patrol on the Pine Road hears it coming through the trees and, after a moment, joins in. Then a wagon driver. Then a laundry-woman on a river bank, and a boy on a hill.",
+      "By midwinter both armies are singing it, in two languages, at the same time, across the same stretch of grass, and nobody is quite sure who started.",
+      "At the first thaw, a delegation from both sides arrives at the Keep with a very ragged banner. On it, stitched in red and blue, are the first six notes.",
+      "The song is everywhere, and the war has gone quiet. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:special",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20318,13 +21013,20 @@ window.FGW_LORE = {
      "title": "Bea's Best Friend",
      "epilogue": false,
      "paragraphs": [
-      "Bea's batch finishes first, and Bea saves you the seat by the window at the Keep."
+      "Bea's batch finishes first.",
+      "It is not a race. Everybody insists on that. But when the last drill of the season is over, and the trainees line up in the yard with their spears at rest, Bea's squad is the straightest, and she knows it, and she is trying very hard not to grin.",
+      "*Stamp.*",
+      "You have helped her. You sat with her every evening of the winter, going through the steps, until she stopped freezing. Now she runs the left flank without a quiver in her voice.",
+      "At the feast that night, Bea saves you the seat by the window at the Keep. It is the best one. It has a cushion, and a candle, and a view of the whole yard in the last light.",
+      "\"You sit here,\" says Bea. \"Always. It is yours.\"",
+      "She sits next to you, and neither of you says much, and it is entirely enough.",
+      "The seat is warm, and the window is wide. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20332,13 +21034,19 @@ window.FGW_LORE = {
      "title": "Captain of the Greens",
      "epilogue": false,
      "paragraphs": [
-      "You turn the clumsy trainees into a squad nobody can fool, and have supper with the quietest of them."
+      "You turn the clumsy trainees into a squad nobody can fool.",
+      "It takes the whole season. They arrive with two left feet each, and spears like fishing rods, and an unshakable belief that they know best. By the first thaw they march like water over a weir. By midsummer they can hold a line against a charging barn door.",
+      "*Thud.*",
+      "The quietest of them never says a word in the yard. At supper, though, she turns out to be funny: dry and sideways, with a way of saying things that makes everyone lean in. She sits next to you every night.",
+      "\"I like it here,\" she says one evening, buttering a roll. \"It is the first place I have ever been good at anything.\"",
+      "You tell her it is the first place she has been looked at properly.",
+      "The squad is the Keep's best, and the table is full. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20346,13 +21054,19 @@ window.FGW_LORE = {
      "title": "The Gentle Drill",
      "epilogue": false,
      "paragraphs": [
-      "You teach drill as a dance; people come from three valleys to learn it, and one stays."
+      "You teach drill as a dance.",
+      "It starts as a joke. A bored trainee says the left-right-left looks like a reel, and you hum the tune, and in a moment the whole yard is stepping in time to a fiddle. They do it again, faster. It is surprisingly hard. It is also, unmistakably, the best drill the Keep has ever seen.",
+      "*Fiddle, fiddle.*",
+      "People come from three valleys to learn it. Farmers, cooks, a travelling tinker with a monkey. They learn the Gentle Drill in a day and take it home, and it spreads along the roads like a rumour.",
+      "One of the learners does not leave. She is a tall, quiet woman with a plait and a way of counting under her breath, and she turns up every morning at dawn with a flask of tea.",
+      "\"It is in three-four time,\" she says. \"Not four-four. Someone has been getting it wrong for years.\"",
+      "The drill is a dance, and the dance is a drill. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20360,13 +21074,20 @@ window.FGW_LORE = {
      "title": "Greaves Retires, You Don't",
      "epilogue": false,
      "paragraphs": [
-      "Captain Greaves hands you the whistle, and the winter drills are now yours."
+      "Captain Greaves hands you the whistle.",
+      "It is a plain brass one, on a leather thong, worn smooth at the mouthpiece. Greaves has had it round her neck for as long as anyone remembers. She takes it off, in the yard at dawn, with the winter drills just beginning, and puts it into your hand.",
+      "*Peep.*",
+      "\"I am retiring,\" she says. \"From the whistle. Not from the yard. I will be here every morning, in the corner, with a cup of tea, finding fault. Someone must do the shouting.\"",
+      "She gives you a small, grim smile. It is the first you have ever seen.",
+      "The first morning, your voice cracks on the first command. By the third, it holds. By the end of the week, the line is stepping out as if it had been waiting for you.",
+      "\"Better,\" says Greaves, from the corner, over her tea.",
+      "The whistle is yours, and the yard is waking. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20374,13 +21095,20 @@ window.FGW_LORE = {
      "title": "The Ash Road Home",
      "epilogue": false,
      "paragraphs": [
-      "You walk the green squads home along the Ash Road, and the road feels shorter with company."
+      "You walk the green squads home along the Ash Road.",
+      "It is a long, pale, dusty road, with grey trees on either side and a sky like a lid. At the start of it the trainees are tired and sore. By the middle they are singing. By the end, in the evening light, they are marching in step without being told.",
+      "*Tramp, tramp.*",
+      "Somebody keeps pace beside you the whole way. You are not sure when it began. A quiet shape at your left shoulder, with a pack and a stick and an easy walk. They do not say much. When you stumble, a hand steadies you. When you stop to look at the view, they stop, too.",
+      "At the last hill the road tips down into the Keep, and the lamps are lit in the yard.",
+      "\"It was shorter than I thought,\" your companion says.",
+      "\"It always is,\" you say, \"with company.\"",
+      "The road is behind you, and the lamps are ahead. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20388,13 +21116,20 @@ window.FGW_LORE = {
      "title": "Always the Teacher",
      "epilogue": false,
      "paragraphs": [
-      "Everyone you taught is somewhere else; the Keep is quiet; you write them letters."
+      "Everyone you taught is somewhere else.",
+      "They went in ones and twos, in the spring: a captain to the Stone Gate, a trainer to the Keep, a healer to the river villages, a scout to the Horde. Every one of them left you a small gift, a pressed flower, a button, a carved bird. They are lined up on the windowsill.",
+      "*Tick.*",
+      "The Keep is very quiet. Your yard is empty and swept. In the mornings you stand at the gate with your whistle, and nobody comes, and then you go in and make tea for one.",
+      "You write them letters. Long ones, in your neat hand, about the weather and the new batch and whether the goat has eaten the gatepost. They write back, now and then, in a hurry, from the road.",
+      "It is a good thing to have taught people so well that they go. It is also a very quiet one.",
+      "What you left behind: a windowsill of small gifts, an empty yard, and a stack of unanswered letters.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20402,13 +21137,21 @@ window.FGW_LORE = {
      "title": "The Trainee Who Quit",
      "epilogue": false,
      "paragraphs": [
-      "The trainee you pushed hardest packs up and goes; you spend the winter wondering what you could have said."
+      "The trainee you pushed hardest packs up and goes.",
+      "It happens at dawn, in a grey drizzle, with nobody watching. You come to the yard and find a bunk made up, neat as a pin, and a note on the pillow in a small round hand. It says only: *Thank you for everything. I am not good at this.*",
+      "*Drip.*",
+      "You were hard on her. You thought it was what she needed. She had the best eye in the batch and the worst nerve, and you pushed her at the line every day until she folded.",
+      "Her spear is leaning in the corner. Her cloak is gone.",
+      "You spend the winter wondering what you could have said. In the evenings you sit by the stove and rehearse it, one version after another, aloud, to the empty room.",
+      "None of them is quite right. The letter you write in the spring comes back unopened.",
+      "What you left behind: a neat bunk, a leaning spear, and a sentence you never quite found.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20416,13 +21159,19 @@ window.FGW_LORE = {
      "title": "Raiders' Friend",
      "epilogue": false,
      "paragraphs": [
-      "You lead the raiders who stopped raiding, and teach them to fish, and keep the best seat by the fire."
+      "You lead the raiders who stopped raiding.",
+      "It took a bad winter, and a worse harvest, and an offer you made over a cooking pot. A hundred of them, thin and angry, in patched cloaks, who came into the valley to take what they needed and went home each time with less. You gave them a field instead.",
+      "*Splash.*",
+      "Now they teach each other to fish. They stand in the river up to their knees in a long row, with nets and sticks and a great deal of shouting. Their leader, the thin man with the big knife, has put it away, and uses it only for cutting bread.",
+      "You keep the best seat by the fire, a flat stone with a blanket, and every night a pot of fish stew comes round, and a place is kept beside you.",
+      "\"For the captain,\" says the thin man, with a very small bow.",
+      "The raiders have a river, and you have a stone by the fire. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20430,13 +21179,18 @@ window.FGW_LORE = {
      "title": "The Auditor Who Found a Kingdom",
      "epilogue": false,
      "paragraphs": [
-      "Your ledger shows a missing line that points to a forgotten treasury; the valley is rich again, and you are asked to keep it."
+      "Your ledger shows a missing line, and the missing line points to a forgotten treasury.",
+      "You find it on a wet Wednesday, adding up the Keep's old accounts. A figure that does not belong, an entry in a faded hand, a date from before the Heart ever reached the meadow. You follow it back through eleven ledgers, one after another, and at the bottom of the last you find a small iron key taped to the inside cover.",
+      "*Click.*",
+      "The treasury is under the Keep, behind a door nobody remembered. It is a long dry room full of gold, coffers of it, with a little desk at the end and a note on the desk: *For the valley, when it is needed.*",
+      "The valley is rich again by the spring. The roads are mended. The schools are open. And the council, very politely, asks you to keep the key.",
+      "The treasury is found, and the book is balanced. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:special",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20444,13 +21198,19 @@ window.FGW_LORE = {
      "title": "The Shadow Treasury",
      "epilogue": false,
      "paragraphs": [
-      "You buy the valley's debts in secret and forgive them all in one night; nobody ever learns who. A hero in disguise."
+      "You buy the valley's debts in secret, and forgive them all in one night.",
+      "It takes two years of patient, quiet work. A debt here, a note there, a bundle of promises from a baker or a miller or a council clerk. You buy them through three different names and a very discreet lawyer, and lock them in a chest under your bed.",
+      "*Scratch.*",
+      "Then, on a winter night, with the snow falling, you sit at the table with a lantern and a stack of paper and a thin brown pen. One by one, you write *Paid* across every page. You burn the notes in the stove, and watch the paper curl.",
+      "In the morning the whole valley wakes up free. Nobody knows why. Every bank, every shop, every household is clear.",
+      "You never say a word. At the market, Pim looks at you across the stalls, with a long suspicious look, and then, very slowly, smiles.",
+      "The debts are gone, and nobody knows who did it. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:special",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20458,13 +21218,18 @@ window.FGW_LORE = {
      "title": "Pim's Partner",
      "epilogue": false,
      "paragraphs": [
-      "You and Pim run the Works' ledger side by side, and the sums have never been so easy."
+      "You and Pim run the Works' ledger side by side.",
+      "It is a big book, with a green cover, and two chairs to read it from. You sit on the left. Pim sits on the right, with the pencil behind one ear and a mug of something strong. You add the columns from the top down. Pim adds them from the bottom up, and you meet in the middle.",
+      "*Scratch.*",
+      "The sums have never been so easy. They come out right the first time. They come out right the second time, which is more suspicious. Pim says it is because you are both bad at mistakes.",
+      "At the end of every week you check the whole thing together, line by line, reading each figure aloud, in turn, in a sing-song. It is oddly soothing. When you finish, Pim closes the book, and says \"Counted twice,\" and you say \"Counted true,\" and it is just a little bit of a ritual.",
+      "The sums are easy, and the supper is warm. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20472,13 +21237,18 @@ window.FGW_LORE = {
      "title": "The Silent Partner",
      "epilogue": false,
      "paragraphs": [
-      "You own a third of every shop in three valleys and nobody knows; the people who like you, like you for you."
+      "You own a third of every shop in three valleys, and nobody knows.",
+      "It is a quiet sort of power. You never go to the shops. You never meet the owners. A little money goes in at one end, and a little comes out at the other, and the whole thing hums along like a mill-wheel in a good stream.",
+      "*Clink.*",
+      "The odd thing is that the people you do know, the ones who see you in the street, have no idea about any of it. They like you because you are kind, and because you remember their names, and because you leave a good tip.",
+      "A cobbler's daughter brings you a pair of mended boots and refuses payment. A baker gives you the end of a loaf. A boy asks you to look at his drawing.",
+      "They like you for you, and the money is a secret. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20486,13 +21256,19 @@ window.FGW_LORE = {
      "title": "Baron Brassback's Heir",
      "epilogue": false,
      "paragraphs": [
-      "The Baron adopts your counting; you run the brass trade with a smile and a very good dinner."
+      "The Baron adopts your counting.",
+      "He does it at dinner, with a flourish, in front of a table of twenty guests. He raises his glass and announces that you are the best clerk he has ever met, and that he wishes to make you his heir in all matters of brass. There is a pause. Somebody drops a spoon.",
+      "*Clink.*",
+      "You run the trade with a smile. It turns out to be quite easy. The Baron has taught you everything he knows, which is a great deal, and the rest is a matter of keeping the soup hot and the ledger clean.",
+      "His dinners are the best in the valley. He insists on your sitting at his right hand. He says he has never been so happy.",
+      "\"I had no children,\" he tells you, over the second course, patting his napkin. \"I always meant to adopt somebody useful. I am glad it was you.\"",
+      "The brass is flowing, and the dinner is long. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20500,13 +21276,19 @@ window.FGW_LORE = {
      "title": "The Toll Road",
      "epilogue": false,
      "paragraphs": [
-      "You build the road and keep the tolls; the toll-keeper's cottage has a lit window and someone in it."
+      "You build the road and keep the tolls.",
+      "It is a long smooth road, with stone kerbs and a ditch, running from the Keep to the Brass Hills in a clean sweep. The council is delighted. The wagons are delighted. Even the horses, you suspect, are quietly pleased.",
+      "*Clip-clop.*",
+      "At the near end, by the first tollgate, is a small cottage with a green door. A lamp burns in the window every night. It is the toll-keeper's cottage, and it has a keeper in it, a quiet, smiling person with a ledger and a kettle.",
+      "\"You have been very busy,\" says the keeper, one evening, pouring tea. \"Sit down. You may stay as long as you like.\"",
+      "You stay for the whole winter. The tolls pile up. The tea never seems to run out. You find, to your considerable surprise, that you have stopped counting the coins.",
+      "The road is smooth, and the cottage is warm. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20514,13 +21296,19 @@ window.FGW_LORE = {
      "title": "The House That Always Wins",
      "epilogue": false,
      "paragraphs": [
-      "A dice hall by the bridge; the dice lean, never lie, and the regulars stay for the soup."
+      "A dice hall by the bridge, where the dice lean and never lie.",
+      "It is the busiest room in the valley. Soldiers, carters, tinkers, even a pair of councillors, all of them crowding round the barrel lids with a coin and a hope. The soup comes in bowls, hot and thick. The beer is cheap.",
+      "*Clatter.*",
+      "The dice are weighted, very slightly. Nobody has ever caught it. Everybody wins sometimes, and everybody loses, and it all comes out, over a season, in your favour.",
+      "The regulars stay for the soup. They stay for the company, and the warmth, and the long evening talk. A one-eyed carter has taken the stool by the fire. A girl with a fiddle plays on Saturdays.",
+      "By midwinter it is more a club than a hall, and you are as much a host as a keeper. Somebody has hung a sign over the door. It says *The House Always Wins*, and underneath, in smaller letters, *Come in anyway.*",
+      "The dice are rolling, and the soup is hot. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20528,13 +21316,21 @@ window.FGW_LORE = {
      "title": "Every Number Right",
      "epilogue": false,
      "paragraphs": [
-      "You never make a mistake, and nobody visits; you eat your supper over the books."
+      "You never make a mistake, and nobody visits.",
+      "It is a perfect set of books. Every column adds. Every total balances. You have checked each one three times, with a ruler and a sharp pencil, and in twelve months the auditors have not found a single error.",
+      "*Scratch.*",
+      "Your room is neat. Your desk is tidy. In the evenings you eat your supper over the ledger, one bite at a time, with a lamp at your elbow and the silence of the Keep all round you.",
+      "Once, in the spring, somebody knocks. You open the door a crack. It is a young clerk with a question about a bill, and you answer it in five words, correctly, and close the door.",
+      "The footsteps go away down the passage.",
+      "You turn back to the book. Not one number out of place.",
+      "What you left behind: a perfect ledger, a cold supper, and a chair that nobody ever sits in.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20542,13 +21338,20 @@ window.FGW_LORE = {
      "title": "The Quartermaster's Debt",
      "epilogue": false,
      "paragraphs": [
-      "You pay back what was taken, and keep nothing; it is clean, and it is quiet."
+      "You pay back what was taken, and keep nothing.",
+      "It takes the whole year. You go through every false line in the book, one at a time, from the bottom up. For each of them you find the person who was owed, and sit with them in their kitchen, and count out the coins on the table.",
+      "*Clink.*",
+      "They are kind about it. They offer you a cup of tea, and a seat by the fire. They say it was a long time ago, and they had forgotten. A few of them cry.",
+      "By the end, your purse is empty. Your coat is thin. You have nothing at all in the world but a clean ledger and an honest name.",
+      "It is very quiet at the Keep, in the evenings. Everything is paid. Nothing is owed. You sit in the lamplight and listen to the clock, and it is quite a peaceful feeling, though somewhat lonely.",
+      "What you left behind: a clean book, a thin coat, and an empty purse that is nobody's debt.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20556,13 +21359,20 @@ window.FGW_LORE = {
      "title": "The Purse That Pays Both Sides",
      "epilogue": false,
      "paragraphs": [
-      "You finance both armies and are thanked by both; a courier from each side sits at your table."
+      "You finance both armies, and are thanked by both.",
+      "It began as a favour, a small loan to a quartermaster on the Works' side, and a similar one to a paymaster in the Horde's. Neither knew about the other. Both repaid on time, with a little thank-you present.",
+      "*Clink.*",
+      "Now there is a courier from each side at your table every Friday. They come in by different doors. They sit at opposite ends. They eat the same soup, and glance at each other over the bread, and every week the glances get a little shorter.",
+      "By midwinter they are chatting. By spring they are arguing about the best way to cook a hare.",
+      "\"We don't need a war,\" says one of them, over the last of the cheese. \"We could simply let the other lot pay.\"",
+      "\"Wise,\" says the other, and refills both cups.",
+      "The purse pays both sides, and the table has two chairs. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20570,13 +21380,19 @@ window.FGW_LORE = {
      "title": "The Road That Pays Everyone",
      "epilogue": false,
      "paragraphs": [
-      "Your trade route joins four valleys; every village on it prospers, and the roads are named for you."
+      "Your trade route joins four valleys.",
+      "It takes three years of patient wagon-driving, with a map on your knee and a sack of samples at your side. The first season is nothing but mud. The second is mostly arguments. By the third, there is a rhythm to it: a wagon in the morning, a wagon at night, and a long clean road between.",
+      "*Clip-clop.*",
+      "Every village on it prospers. The weavers sell their cloth, the beekeepers their honey, the potters their jars. A boy in the hills makes his first coin. A woman in the plains buys her first book.",
+      "The roads get names. A signpost goes up at the first crossing: *Pay Road.* It is meant as a joke. It sticks.",
+      "On a bright morning in spring the council of four valleys meets at the middle crossroads, and tells you the whole route is to be called by your name. It is a rather long name. They fit it on the sign.",
+      "The road runs everywhere, and it pays everyone. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:special",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20584,13 +21400,20 @@ window.FGW_LORE = {
      "title": "The Smuggler's Secret Treasure",
      "epilogue": false,
      "paragraphs": [
-      "The last hidden crate holds the Heart's first gear, which you return to the Keep with a bow."
+      "The last hidden crate holds the Heart's first gear.",
+      "You find it at the bottom of a smuggler's cellar, under a pile of damp sacks, in a crate marked *Crockery*. It is a little gear, no bigger than your hand, made of bronze gone dark with age. It has eleven teeth. It hums very quietly when you pick it up.",
+      "*Tick.*",
+      "You know what it is at once. Every story about the meadow begins with it: the first gear, the very first, turned by the first hand on the first morning, and lost the same year in the confusion.",
+      "You carry it to the Keep wrapped in a clean cloth. You walk the whole way. You put it on the table in front of Oda, who looks at it for a long time without speaking.",
+      "\"Well,\" she says at last. \"Well. Where did you find it?\"",
+      "You bow, very low, and tell her. It is the best day of your life.",
+      "The gear is home, and the secret is out. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:special",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20598,13 +21421,19 @@ window.FGW_LORE = {
      "title": "Friends in High Places",
      "epilogue": false,
      "paragraphs": [
-      "The councillor you bribed turns out to like you; the bribe becomes a standing lunch."
+      "The councillor you bribed turns out to like you.",
+      "It is deeply inconvenient. You gave him a purse, a fair-sized one, with a little note, in the hope that he would vote the right way. Instead he comes to your door the next morning with a loaf and a jar of plum jam, and sits down at your table as though he had been invited.",
+      "*Clink.*",
+      "\"I voted the way you wanted,\" he says. \"And then I thought: I would like to know the person who made me feel so important.\"",
+      "He is a round, anxious man with ink-stained fingers and a laugh that comes in short bursts. He talks for three hours. He leaves a tin of biscuits.",
+      "The bribe turns into a standing lunch. Every Thursday, at noon, he arrives with something in a napkin. You never mention the purse again.",
+      "You have made a friend in high places. It was not the plan. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20612,13 +21441,18 @@ window.FGW_LORE = {
      "title": "Prince of the Market",
      "epilogue": false,
      "paragraphs": [
-      "The traders elect you to a chair no one can quite explain; you keep it, and keep the peace."
+      "The traders elect you to a chair no one can quite explain.",
+      "It happens at the winter fair. There is a long speech, and a vote by shouts, and a very large cheer. A carter on the end of a bench stands on his seat and says you have never cheated a soul, which is nearly true. A woman at the front says you give good measure. A tinker says you give good advice.",
+      "*Thump.*",
+      "They put you in a tall wooden chair on a platform in the middle of the market, with a cushion and a little bell. Nobody knows what the chair is for. It is a chair. You sit in it.",
+      "It turns out to be quite a lot. People bring you quarrels, and you settle them. They bring you bargains, and you witness them. Prices, by some mysterious process, go gently down.",
+      "You keep the peace, and the chair keeps you. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20626,13 +21460,19 @@ window.FGW_LORE = {
      "title": "Fair Trade Linnet",
      "epilogue": false,
      "paragraphs": [
-      "Linnet's bakery and your wagon become one business, and one table."
+      "Linnet's bakery and your wagon become one business.",
+      "It starts with a loaf. You carry it, warm, to the village over the hill, and the baker there wants twenty more. The next week you take forty. By midsummer there is a wagon at the door of the bakery every dawn, and a line of customers behind it.",
+      "*Pop.*",
+      "Linnet makes the dough. You make the deliveries. You keep the books on a flat stone by the oven, where it is warm, and Linnet reads over your shoulder with flour on her nose.",
+      "\"That's a very neat column,\" she says.",
+      "By the autumn you eat every supper together at the long table in the back, with the day's last loaf in the middle and the lamp turned low. It is a good business. It is a better table.",
+      "The oven is hot, and the wagon is full. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20640,13 +21480,19 @@ window.FGW_LORE = {
      "title": "Captain of the Free Spears",
      "epilogue": false,
      "paragraphs": [
-      "A company that hires itself out, loyal to its pay and to you; a quartermaster keeps your boots mended."
+      "A company that hires itself out, loyal to its pay and to you.",
+      "They are the Free Spears. They have forty coats of every colour, a cooking-pot the size of a bath, and a flag with a single black spear on it. You lead them across the valley that summer, and nobody dares touch the company, and no job is ever left unfinished.",
+      "*Clank.*",
+      "The quartermaster is a thin woman with a limp and a sharp tongue. She keeps your boots mended. She keeps your supper warm. She keeps the accounts, which are always perfectly honest, and does not seem to see any reason to mention it.",
+      "\"You would lose your head, if it wasn't tied on,\" she says, putting a bowl in front of you. \"Eat.\"",
+      "By autumn the company is yours, and the quartermaster's chair is always next to your own.",
+      "The pay is fair, and the road is long. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20654,13 +21500,19 @@ window.FGW_LORE = {
      "title": "The Iron Captain's Lieutenant",
      "epilogue": false,
      "paragraphs": [
-      "The Iron Captain's old second in command becomes your friend, and the marsh road is yours."
+      "The Iron Captain's old second in command becomes your friend.",
+      "His name is Marlow, and he is a tall, grey, gloomy person with a big nose and a dry way of saying nothing at all. He does not take to people. He took to you on the first morning, when you passed him the salt without being asked.",
+      "*Clink.*",
+      "Together you hold the marsh road. It is a quiet, damp, important job, with a great deal of rain. In the evenings you sit under a tarpaulin with a pot of tea and a game of dice, and he tells you the long, funny, sad history of the war.",
+      "\"I didn't like her plans,\" he says. \"I liked her. There's a difference.\"",
+      "When the Iron Captain finally comes down the road, one grey dawn, she looks at the two of you under the tarpaulin and does not say anything for a minute. Then she laughs, once, and sits down.",
+      "The road is yours, and the tea is hot. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20668,13 +21520,20 @@ window.FGW_LORE = {
      "title": "The Shadow You Kept",
      "epilogue": false,
      "paragraphs": [
-      "The secrets paid well, and you cannot tell them to anyone; you eat alone and sleep with one eye open."
+      "The secrets paid well, and you cannot tell them to anyone.",
+      "You have a very good house now, with a fine fire and a thick rug. There is a bottle of something rich on the sideboard. There is a desk with a drawer that locks, and in the drawer, a hundred small folded papers.",
+      "*Scratch.*",
+      "Every one of them is a secret. Every one of them is worth a good deal. You know the Baron's mistress, the councillor's debts, the bishop's collection of clocks. You know who has been lying to whom.",
+      "You eat alone. You do not sleep well. At night, you wake to the creak of the stair, and lie with one eye open, listening, until the dawn.",
+      "It is a very comfortable cage.",
+      "What you left behind: a locked drawer, a quiet street, and a great many people who would be surprised how much you know.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20682,13 +21541,20 @@ window.FGW_LORE = {
      "title": "Rich and Watched",
      "epilogue": false,
      "paragraphs": [
-      "You are wealthy, and everyone knows it; nobody is quite comfortable beside you."
+      "You are wealthy, and everyone knows it.",
+      "You have a big house on the hill, with a gate and a gatekeeper. You have a carriage. You have a hat. In the market, people stand aside when you come, with little bows, and a boy follows you down the street to carry your bag.",
+      "*Clink.*",
+      "Nobody is quite comfortable beside you. Conversations stop. Jokes fall flat. A friend you made in the early days crosses the road to avoid you, with an embarrassed wave.",
+      "You are invited to every feast. You are never asked to stay.",
+      "In the evenings you sit in your very large chair, by your very large fire, with your very large cup of tea, and listen to the quiet. It is a good chair. It could seat two.",
+      "What you left behind: a hat, a house, and a table that only ever has one plate.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20696,13 +21562,18 @@ window.FGW_LORE = {
      "title": "The Duelist of the Ford",
      "epilogue": false,
      "paragraphs": [
-      "You win every challenge at the ford, and someone brings a towel and a stool."
+      "You win every challenge at the ford.",
+      "They come one after another, a tall rider on a grey horse, a squire with a bright sword, a travelling champion with a plume. Each of them dismounts in the shallows, with a flourish, and each is sent back up the bank dripping and delighted. You never hurt anyone. You are just very good.",
+      "*Clash.*",
+      "By midsummer your name is known along the whole river. Visitors arrive from other valleys, in twos and threes, to watch.",
+      "Someone always brings a towel and a stool. It is a small, quiet, practical person with a plait, who sits on the bank with a flask of tea and a look of calm competence. After each bout they hand you the towel, and say, \"Good. Again?\" They never miss.",
+      "The ford is yours, and the towel is dry. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20710,13 +21581,19 @@ window.FGW_LORE = {
      "title": "The Gear That Hears",
      "epilogue": false,
      "paragraphs": [
-      "You build a gear that ticks in time with the Heart; the valley's machines wake up and say thank you."
+      "You build a gear that ticks in time with the Heart.",
+      "It takes a winter. It is the smallest gear you have ever made, no larger than a button, cast in a bronze that has a faint gold in it. When you set it in the wheel, it turns with a sound like a very quiet bell.",
+      "*Tick.*",
+      "Everything in the valley wakes up. The mill-wheels hum. The pumps sigh. The clocks, one by one, chime the same note. The big machines in the foundry creak and shift on their wheels, like people stretching after a long sleep.",
+      "And then, faintly, from every gear in the valley, a small bright voice says: *Thank you.*",
+      "Sela stands at the door of the forge with her hand over her mouth. Mab is crying. Osric, behind them, has turned his hat round and round in his hands.",
+      "The machines are awake, and they have good manners. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:special",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20724,13 +21601,20 @@ window.FGW_LORE = {
      "title": "Mab's Hammer",
      "epilogue": false,
      "paragraphs": [
-      "Mab takes the hammer, you take a rest, and the forge rings with two sounds at once."
+      "Mab takes the hammer, and you take a rest.",
+      "It has been coming for a season. She stood in the doorway until she did not need to stand there. She pumped the bellows until she did not need to be told. And one morning, in the cool before the heat of the day, she picks up the big hammer and says, quite firmly, \"I will do it.\"",
+      "*Clang.*",
+      "It is a good stroke. It is a very good stroke. The iron rings like a bell.",
+      "You sit on the bench by the door with a mug of tea and watch. The forge rings with two sounds at once, hers and your own memory of yours, and it is one of the best noises you have ever heard.",
+      "\"You have to stay,\" Mab says, over her shoulder. \"To tell me when I am wrong.\"",
+      "You say you will. You are never once needed for it.",
+      "The hammer is Mab's, and the bench is yours. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20738,13 +21622,19 @@ window.FGW_LORE = {
      "title": "Sela's Sparks",
      "epilogue": false,
      "paragraphs": [
-      "Sela hands you the keys to the forge on the hill; the sparks have never been prettier."
+      "Sela hands you the keys to the forge on the hill.",
+      "She does it on the first warm morning of the year, with the doors open and the first swallows in the eaves. There are four keys on a ring: one for the shed, one for the coal, one for the door, and one that nobody knows the use of.",
+      "*Jingle.*",
+      "\"It's yours,\" she says. \"I am going to go and make something small and strange, down by the river. I will be back for supper.\"",
+      "The sparks have never been prettier. They rise from the anvil in long gold ropes and hang in the air, and the whole forge is lit with them. A wandering tinker stops at the gate to look, and then stays to carry coal, and then for supper.",
+      "Sela comes back at dusk with an odd little gear in her pocket, and a smile, and a bowl for two.",
+      "The forge is warm, and the sparks are bright. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20752,13 +21642,19 @@ window.FGW_LORE = {
      "title": "The Toy Maker",
      "epilogue": false,
      "paragraphs": [
-      "You make gears for children, and the kids of three valleys come to watch; one stays to hold the tongs."
+      "You make gears for children.",
+      "It starts with one, a little brass wheel with a hole in the middle, for a girl who has a doll that does not walk. Then a clockwork bird. Then a spinning top that plays a tune. By the autumn there is a whole row of small bright toys on the windowsill of the forge, and a line of children at the door.",
+      "*Tink, tink.*",
+      "The kids of three valleys come to watch. They stand on boxes to see the anvil. They ask a thousand questions, and you answer every one.",
+      "One of them stays. He is small and serious, and he has a trick of holding the tongs exactly the right way. He turns up every morning at seven, before anyone has opened the door.",
+      "\"I'll hold this,\" he says, and does.",
+      "The toys are shining, and the forge is full. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20766,13 +21662,19 @@ window.FGW_LORE = {
      "title": "Osric's Partner",
      "epilogue": false,
      "paragraphs": [
-      "You and Osric build the valley's bridges, and argue about every rivet."
+      "You and Osric build the valley's bridges.",
+      "It is the best sort of argument. You say a rivet should go here. Osric says it should go there. You draw a diagram on a barrel lid. Osric draws a better one on the other side. By the time the first span is up, you have disagreed about every single part of it, and it stands like a rock.",
+      "*Clang.*",
+      "The river is wide, and the bridges go up one by one. A plank bridge at the ford. An iron arch at the mill. A stone one, with a little roof, where the two peoples meet.",
+      "In the evenings you sit on the bank with a mug of tea, and Osric tells you that the arch is too high, and you tell him it is perfect, and he laughs.",
+      "\"I will say this,\" says Osric. \"You are the only person I have ever been able to argue with for a whole year.\"",
+      "The bridges are standing, and the argument is going on. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20780,13 +21682,20 @@ window.FGW_LORE = {
      "title": "The Pegboard Returns",
      "epilogue": false,
      "paragraphs": [
-      "You rebuild the pegboard in the Works, and the first gear on it is Oda's oil can."
+      "You rebuild the pegboard in the Works.",
+      "It is a big board, of golden oak, with a hundred small brass pegs set in rows. You make it exactly as it was in the meadow, hole by hole, from memory. When you have finished, you set it up in the great hall, under the window, where the morning light will find it.",
+      "*Tap.*",
+      "The first gear on it is Oda's oil can. You hang it by the handle, on the topmost peg, the old brass one, still half full.",
+      "Oda herself comes to see it. She stands in the middle of the hall, with her stick and her shawl, for a long, long moment.",
+      "\"It is the same,\" she says at last, in a voice like a very small bell. \"It is exactly the same. Even the crooked peg.\"",
+      "She takes your arm, and the two of you stand there together while the light moves across the board.",
+      "The pegboard is home, and the oil can is hung. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20794,13 +21703,20 @@ window.FGW_LORE = {
      "title": "The Broken Anvil",
      "epilogue": false,
      "paragraphs": [
-      "The anvil cracks, and the forge never quite recovers; you make do, and make small things."
+      "The anvil cracks.",
+      "It happens on a cold morning, with a sound like a rifle shot. A thin line of daylight runs down the face of it, from the horn to the heel, and the whole thing shifts a little on its stump. It was an old anvil, and a good one, and you have no money for another.",
+      "*Crack.*",
+      "You make do. The forge goes on, but a little smaller, and a little quieter. You make nails. You make hinges. You make the small, bright, useful things that need no great force.",
+      "The big orders go elsewhere. The queue at the door gets shorter. You do not mind. You tell yourself it is a different sort of craft.",
+      "In the evenings you sit by the cooling forge and look at the crack, with its thin line of light, and tell yourself, again, that you do not mind.",
+      "What you left behind: a broken anvil, a small bright pile of nails, and the sound of a big hammer, very far off.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20808,13 +21724,20 @@ window.FGW_LORE = {
      "title": "The Contract Wins",
      "epilogue": false,
      "paragraphs": [
-      "You are bound to the smiths' contract for years of work; the work is good, and not yours."
+      "You are bound to the smiths' contract for years of work.",
+      "The ink is dry, and the pen is back in its stand. The headsmith gives you a long handshake and a bag of the best coal in the valley. The forge is big and bright and has your name on the door.",
+      "*Clang.*",
+      "The work is good. It is better than good: it is the best you have ever done. But every gear, every bolt, every hinge goes straight to the smiths' stores, stamped with their mark, and never with yours.",
+      "You watch a plough go out of the yard one morning, on a cart, and it is yours in every line. It will plough a thousand fields. Nobody will ever know who made it.",
+      "It is a long contract. You still have a great deal of work to do.",
+      "What you left behind: a signature on a long paper, a stack of good work, and a mark that nobody will ever see.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20822,13 +21745,19 @@ window.FGW_LORE = {
      "title": "A Forge for Two",
      "epilogue": false,
      "paragraphs": [
-      "Two anvils, two aprons, and a rule that nobody is ever too busy for lunch."
+      "Two anvils, two aprons, and a rule that nobody is ever too busy for lunch.",
+      "It is a small forge, on the edge of the village, with a thatched roof and a green door. One anvil is yours. The other belongs to somebody who turned up one morning with a bag of tools and a polite request to borrow the bellows, and never left.",
+      "*Clang, clang.*",
+      "You work side by side all morning. Their hammer rings a little higher than yours. They hum when they work. At noon, whatever you are doing, you stop, and wipe your hands, and sit down on the step with a bowl of soup and a heel of bread.",
+      "\"The rule,\" says your partner, solemnly, \"is that nothing is ever more urgent than lunch.\"",
+      "It has never been broken. The forge rings with two sounds, and the lunch is always hot.",
+      "The anvils are warm, and the bench is for two. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20836,13 +21765,19 @@ window.FGW_LORE = {
      "title": "The Tyrant Who Was Forgiven",
      "epilogue": false,
      "paragraphs": [
-      "You ruled by fear, and then did one kind thing; the valley forgave you, and you are not sure what to do with that."
+      "You ruled by fear, and then did one kind thing.",
+      "It was very small. A child had fallen in the moat, on a cold morning, and the guards stood in a ring and did not know what to do. You took off your crown, and put it on the grass, and went in after her.",
+      "*Splash.*",
+      "Nobody could believe it. You carried her out in your arms, shivering and furious, and put her in a blanket in front of the fire, and sat beside her until she slept. The whole tower was silent.",
+      "The valley forgave you. It did not happen all at once. A woman put a loaf on your step. A man tipped his hat. A boy waved from a wall. By the end of the winter you were not afraid of the lamps any more.",
+      "You are not sure what to do with that, and nobody is going to tell you.",
+      "The crown is on the grass, and the door is open. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:special",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20850,13 +21785,20 @@ window.FGW_LORE = {
      "title": "The Door That Opens Inward",
      "epilogue": false,
      "paragraphs": [
-      "The far rings open from the other side; the strangers who come through are your own descendants, who tell you how it ends well."
+      "The far rings open from the other side.",
+      "It happens on a still night in autumn, with the Heart ticking slowly in the cellar. A hum begins in the ring, deep and low. The silver rises in the gap, and a figure steps out of it, and then another, and then a whole line of them, tall and quiet, in clothes of a style you do not know.",
+      "*Hum.*",
+      "They look like you. Not exactly. They have your chin, or your walk, or the way you tilt your head. They stand in the Keep's cellar in the lamplight and smile at you, a little shyly, as people do who have come a very long way to be polite.",
+      "\"We are your descendants,\" says the first. \"Please do not be alarmed. We came to say thank you. And to tell you how it ends.\"",
+      "You sit down on a barrel. Your knees are not entirely steady.",
+      "\"It ends well,\" says the young one, gently. \"Very well indeed.\"",
+      "The ring is open, and the news is good. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:special",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20864,13 +21806,20 @@ window.FGW_LORE = {
      "title": "Lisk's Apprentice",
      "epilogue": false,
      "paragraphs": [
-      "Lisk hands you the ring maps and follows you to the next ring with an umbrella."
+      "Lisk hands you the ring maps, and follows you to the next ring with an umbrella.",
+      "It is a thick roll, tied with a ribbon, covered in brown ink and gold thread. He puts it into your hands in the long room of the Keep, with a grave little bow, and stands there for a moment with his hat held against his chest.",
+      "*Rustle.*",
+      "\"I have been carrying these for years,\" he says. \"I would rather they were carried by someone who knew what they were for.\"",
+      "The next ring is a long way off, across a grey plain, in a place with no name. Lisk follows you the whole way, in his tall hat, with his umbrella over his head. It does not rain. He keeps it up anyway.",
+      "\"One never knows,\" he says, when you look.",
+      "At the ring, you unroll the maps on a flat stone. Between you, you add a small gold circle. It is the first one that is yours.",
+      "The maps are in your hands, and the umbrella is up. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20878,13 +21827,20 @@ window.FGW_LORE = {
      "title": "Juno's Lantern",
      "epilogue": false,
      "paragraphs": [
-      "You and Juno keep the lantern lit in the crooked tower, and the marsh lights come for tea."
+      "You and Juno keep the lantern lit in the crooked tower.",
+      "It is a bright little blue lantern that never goes out, on a hook by the window, and it throws a pool of light across the floor. In the evenings you sit under it with a book each, and the marsh lights come in a stream along the reeds and gather at the glass.",
+      "*Hum.*",
+      "They come for tea. Or for the company, or the warmth, or the pleasure of being near a lantern that never goes out. Juno puts a saucer of milk on the sill for them, and they hover over it, quivering.",
+      "\"They like you,\" says Juno, without looking up. \"They never used to like anyone.\"",
+      "\"It's the lantern.\"",
+      "\"It is not,\" says Juno, and turns a page, and smiles at it.",
+      "The lantern is lit, and the tea is hot. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20892,13 +21848,19 @@ window.FGW_LORE = {
      "title": "The Rune School's Teacher",
      "epilogue": false,
      "paragraphs": [
-      "You teach runes to anyone who asks; the first graduate stays to teach the second."
+      "You teach runes to anyone who asks.",
+      "The tower fills up. A boy with chalk on his nose. A farmer's wife with a notebook. Three trainees from the Keep, a cook, a very old man in a very new hat. They sit on the floor in a ring, and you draw the first mark on the slate, and they copy it, wrongly and eagerly, in a dozen different hands.",
+      "*Scratch.*",
+      "By midsummer they can read a simple rune. By autumn they can write one. The first graduate is a thin quiet girl with her hair in a knot, who sits at the back and never says a word. She stays for the winter. She stays for the spring.",
+      "One morning, you come in to find her standing at the front of the room, with the chalk, drawing the first mark for a new class.",
+      "She looks at you over her shoulder, a little nervously. You nod.",
+      "The school has a teacher, and then another. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20906,13 +21868,19 @@ window.FGW_LORE = {
      "title": "Cogsworth's Notes",
      "epilogue": false,
      "paragraphs": [
-      "You publish Cogsworth's tiny brown notes; the author, very old and very pleased, comes to the launch."
+      "You publish Cogsworth's tiny brown notes.",
+      "It takes a year of reading by candlelight with a glass. The handwriting is the size of a gnat. The ink has faded to the colour of weak tea. But the notes are astonishing, on every page, in every margin, and you put them into a book with a green cover and a plain title: *What Captain Cogsworth Saw.*",
+      "*Scritch.*",
+      "The launch is in the Keep's long room, with a barrel of cider and a plate of biscuits. It is a very small crowd, and a very proud one. And in the middle of it, in a wheelchair with a rug over his knees, is Captain Cogsworth himself, very old and very pleased.",
+      "\"I did not think anyone could read it,\" he says. \"I did not think anyone would.\"",
+      "He gets through three biscuits and a long speech about gears. At the end, he asks you to sign his copy.",
+      "The book is out, and the author is happy. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20920,13 +21888,19 @@ window.FGW_LORE = {
      "title": "The Map Makers",
      "epilogue": false,
      "paragraphs": [
-      "You map the rings with a friend; every ring you add has a flag with two names on it."
+      "You map the rings with a friend.",
+      "It is a long, patient business. You walk to each ring with a notebook and a compass, and your friend carries the pole and the flag. Together you measure the arch, and the runes, and the angle of the sun. Back in the tower, with the maps spread out under a lamp, you add each one in ink.",
+      "*Scratch.*",
+      "Every ring you add has a small flag on it, drawn in red, with two names. Yours is on the left. Your friend's is on the right. They are very small, and nobody else will ever notice. But you know.",
+      "By the first frost, the map covers the whole table. It is a thing of beauty. There is still a corner where it says *Not yet*.",
+      "\"We'll do that one in the spring,\" says your friend, rolling up the compass.",
+      "The map is full, and the corner is waiting. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20934,13 +21908,19 @@ window.FGW_LORE = {
      "title": "The Ring That Stayed Shut",
      "epilogue": false,
      "paragraphs": [
-      "You work for a year on a ring that never opens; you are not sorry, but you are tired."
+      "You work for a year on a ring that never opens.",
+      "It is a fine ring, tall and pale, in a small round valley under a bare hill. You clean the runes. You mend the gears. You say the words, every morning, at dawn, with a little bow, and wait. Nothing happens. The silver does not come.",
+      "*Hum.*",
+      "You are not sorry. You tell yourself that it is good work, whether it opens or not. You sit on the step in the evening and watch the light go down on the hill.",
+      "But you are tired. The year has been a long one. There was nobody to talk to, and no one came to see how you were getting on, and now, in the quiet, you realise you have not spoken aloud for a month.",
+      "What you left behind: a tidy ring, a shut door, and a whole year gone quietly by.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20948,13 +21928,20 @@ window.FGW_LORE = {
      "title": "Lost Notes",
      "epilogue": false,
      "paragraphs": [
-      "A flood takes your ring maps; you rebuild them from memory, and they are slightly wrong."
+      "A flood takes your ring maps.",
+      "It comes in the night, with a long low roar, and by dawn the cellar is a pond. The maps float. The ink runs. By the time you wade in with a lantern, every sheet is a grey pulp, and the great brown table is a lake.",
+      "*Drip.*",
+      "You sit on the stairs and look at it for some time.",
+      "Then you get up, and fetch a pen, and a stack of clean paper, and begin again. It takes the whole winter. You rebuild every ring from memory, one at a time, with your finger on the page.",
+      "They are slightly wrong. A river a little too far east. A hill a little too high. But they are yours, and they are good enough, and you tell yourself that nobody will ever notice.",
+      "What you left behind: a pile of grey pulp, a long winter, and a map with a few small mistakes in it.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20962,13 +21949,20 @@ window.FGW_LORE = {
      "title": "The Iron Captain's Last Orders",
      "epilogue": false,
      "paragraphs": [
-      "The Iron Captain was a newcomer too, and orders you to open the gate for the next one. Plot twist: you do."
+      "The Iron Captain was a newcomer too.",
+      "She tells you on the last night of the war, in the dark, with her helm on her knee and a mug of tea in her gloved hands. The camp is quiet. The marsh is silent. The only sound is the faint tick of the Heart a long way off.",
+      "*Tick.*",
+      "\"I came in off the road,\" she says. \"Dust on my boots. Nothing in my bag. Nobody asked me who I was. They asked me what I could do, and I told them. It was the wrong answer.\"",
+      "She puts down the mug.",
+      "\"I want you to do something for me. Open the gate. Not for the army. For the next one. The next newcomer who comes in off the road, with dust on their boots. Let them in.\"",
+      "You do. The gate swings wide, for the first time, and a thin figure in a grey coat walks through, and stops, and stares.",
+      "The gate is open, and the kettle is on. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:special",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20976,13 +21970,20 @@ window.FGW_LORE = {
      "title": "Ivo's Garden",
      "epilogue": false,
      "paragraphs": [
-      "Ivo plants the first herb with you; the garden is now the valley's best pharmacy and best bench."
+      "Ivo plants the first herb with you.",
+      "It is a fine afternoon on the hill. The earth is dark and soft. Ivo kneels in the row with a trowel, and you kneel opposite with a seed packet, and between you, in the quiet, the first sage goes in.",
+      "*Pat, pat.*",
+      "\"Oda used to say,\" says Ivo, \"that you can tell everything about a person from how they plant a seed.\"",
+      "\"What does it say about me?\"",
+      "\"That you are too careful.\" Ivo smiles. \"That is a good thing, in a healer.\"",
+      "By midsummer the garden is full. It becomes the valley's best pharmacy, and the best bench to sit on, and the place where people come to be told it will be all right. Ivo comes most evenings, with a lantern, and sits down next to you, and neither of you needs to say anything.",
+      "The garden is green, and the bench is warm. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -20990,13 +21991,20 @@ window.FGW_LORE = {
      "title": "The Road Healer's Cart",
      "epilogue": false,
      "paragraphs": [
-      "You keep a healing cart on the road, and a friend drives it."
+      "You keep a healing cart on the road, and a friend drives it.",
+      "It is a little green cart, with a canvas hood and a crate of herbs. Two patient ponies pull it. It rolls from village to village, a day's journey at a time, with a bell on the harness that tinkles in the lanes.",
+      "*Jingle.*",
+      "Your friend drives, humming. You sit beside them on the bench, with a lap full of bandages. At each village there is a queue: a child with a splinter, a woman with a cough, a boy who has fallen off a roof and has the sense to look pleased about it.",
+      "It is a good life. In the evenings you camp under the cart, with the ponies cropping the grass, and share a pot of stew.",
+      "\"Where next?\" says your friend, one morning, with the reins loose.",
+      "\"Wherever the road goes,\" you say.",
+      "The cart is rolling, and the bell is ringing. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21004,13 +22012,18 @@ window.FGW_LORE = {
      "title": "The Fever Camp Closes",
      "epilogue": false,
      "paragraphs": [
-      "The last patient goes home; the camp turns into a school, and you teach in the morning."
+      "The last patient goes home, and the camp turns into a school.",
+      "It takes a season. The fever is over, and the tents are empty, and somebody, you are not sure who, puts up a blackboard. The first pupils are the children who stayed behind, with nowhere else to be. They sit in a row on the floor with slates on their knees.",
+      "*Tap, tap.*",
+      "You teach in the morning. Letters and numbers, to begin with, and then herbs and bandages, and how to boil water. In the afternoon the children teach you things: games, songs, the names of all the goats.",
+      "At midday a pot of soup is brought round by one of the older girls, and everyone sits in the sun with a bowl. A boy tells a story about a dragon. The girl with the soup sits next to you, and listens, and says nothing at all.",
+      "The camp is a school, and the school is full. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21018,13 +22031,19 @@ window.FGW_LORE = {
      "title": "Oda's Oil Can",
      "epilogue": false,
      "paragraphs": [
-      "Oda leaves you the oil can, which you refill every morning, and which still has enough."
+      "Oda leaves you the oil can.",
+      "She does it quietly, without a ceremony, one grey morning on the hill. She hands it over with both hands, the old brass one with the dented spout, and says: \"It needs filling. Every morning. Do not forget.\"",
+      "*Clink.*",
+      "You fill it every morning. You climb the hill with it in your hand, in rain and in frost, and tip a few drops into the gears of the Keeping Wheel, and listen to it turn.",
+      "It still has enough. That is the odd part. Oda used it for a lifetime, and now you use it, and the can never seems to run dry.",
+      "Someone is always there when you arrive: a girl with a bucket, a boy with a rag. They have started to come for no reason. They sit on the wall and watch you pour.",
+      "The oil can is yours, and the wheel is turning. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21032,13 +22051,20 @@ window.FGW_LORE = {
      "title": "The Herb Girl's Teacher",
      "epilogue": false,
      "paragraphs": [
-      "The girl who stole the herbs is now your best student, and you share a bench."
+      "The girl who stole the herbs is now your best student.",
+      "She comes to you at dawn every day, with her cloak patched and her hands clean. She learns the names of the plants in a week, and what they do in a month. By the first frost she can tell a fever from a chill by the sound of a cough.",
+      "*Rustle.*",
+      "Her mother is well. The cough went in the spring, with a poultice and a good deal of sage. She sends a basket of eggs on market days, and an invitation to supper that you accept.",
+      "You share a bench, in the garden, in the evenings, when the work is done. She talks. You listen. She is full of questions about the Works, and the Heart, and the way a herb knows where to grow.",
+      "\"I am going to be a healer,\" she tells you, one evening. \"Like you.\"",
+      "You say you are sure she will be much better.",
+      "The bench is warm, and the garden is full. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21046,13 +22072,19 @@ window.FGW_LORE = {
      "title": "Always on Call",
      "epilogue": false,
      "paragraphs": [
-      "You are needed, always, and cannot rest; you are very good at it, and very tired."
+      "You are needed, always, and cannot rest.",
+      "There is a knock at the door at midnight. A cough in the lane at dawn. A child, a farmer, a soldier with a splinter, a baker with a burn. They come in a long patient line, every day, with their troubles in their hands.",
+      "*Knock, knock.*",
+      "You are very good at it. You are known in three valleys. You are quick, and kind, and you never turn anyone away. The shelf of herbs is always full, and the kettle is always on.",
+      "But you are very tired. The tiredness has crept in like damp. You stop noticing your own sneezes. You forget to eat. You fall asleep in the chair with a bandage in your lap, and wake with someone's hand on your shoulder, and a faint, familiar voice saying: \"I'm sorry. It's an emergency.\"",
+      "What you left behind: a full shelf, a long line, and a night's sleep that never quite came.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21060,13 +22092,20 @@ window.FGW_LORE = {
      "title": "The Horde Ward Closed",
      "epilogue": false,
      "paragraphs": [
-      "The council closes the ward you ran; you go home and keep the herbs."
+      "The council closes the ward you ran.",
+      "It happens in the spring, with a short letter and a polite stamp. The Horde ward has been a drain on the hospital, says the council. It has been very much appreciated. It will be closed at the end of the month.",
+      "*Thud.*",
+      "You read it twice. You fold it small. You walk down the corridor, past the beds, one at a time, and tell each patient the same thing: that you are very sorry, and that they will be looked after.",
+      "At the end of the month the doors are locked. You pack your bag, and the box of herbs, and go home.",
+      "It is a small house, with a garden at the back. You plant the herbs in a row. In the evenings, people from the Horde villages come by, in ones and twos, with a cough, or a splinter, or a quiet question, and you let them in.",
+      "What you left behind: a locked ward, a short letter, and a garden that never closed.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21074,13 +22113,20 @@ window.FGW_LORE = {
      "title": "The Cure That Came Late",
      "epilogue": false,
      "paragraphs": [
-      "You find the cure a season after you needed it; it saves others, and you carry the lateness."
+      "You find the cure a season after you needed it.",
+      "It is a small plant, grey-green, growing between two stones on the north side of the hill. You have walked past it a hundred times. You pick a leaf on a whim, and crush it in your fingers, and know at once.",
+      "*Snap.*",
+      "It would have saved them. It would have saved the whole row of beds in the fever camp last autumn, and the boy who coughed all winter, and the grandmother who never got up. It was there the whole time.",
+      "You make the cure that night. By morning it is working. Within a week, three villages are better. The council sends a letter of thanks.",
+      "You carry the lateness anyway. You will carry it for a long time. It is a small, grey, quiet weight, and you set it down at the end of every day, and pick it up in the morning.",
+      "What you left behind: a grey-green plant, a lot of lives saved, and a name you cannot forget.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21088,13 +22134,19 @@ window.FGW_LORE = {
      "title": "The Lantern of the Dead",
      "epilogue": false,
      "paragraphs": [
-      "You lay every restless soldier to rest in a single night; their last words are a thank-you, and the valley lights lanterns for you."
+      "You lay every restless soldier to rest in a single night.",
+      "It is a long night. You stand in the middle of the old battlefield with a lantern in one hand and the book of grave runes in the other, and you speak the words, one by one, in the cold dark. And one by one, the dead rise, and bow, and lie down.",
+      "*Hush.*",
+      "Every one of them thanks you. They do it in their own way: a salute, a nod, a quiet murmur like wind in grass. A boy with a drum. A woman with an arrow through her hat. A whole company of grey old men, who all lift their helmets together.",
+      "By dawn the field is quiet. Nothing moves. The first frost lies silver on the grass.",
+      "All across the valley, one by one, windows are lit. People set lanterns on their sills. A long line of little gold lights, stretching from the Keep to the sea, for you.",
+      "The dead are at peace, and the valley is lit. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:special",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21102,13 +22154,20 @@ window.FGW_LORE = {
      "title": "The Rust King's Old Friend",
      "epilogue": false,
      "paragraphs": [
-      "The sleepy King wakes long enough to say the dead owe you a favour; you ask for the valley's safety."
+      "The sleepy King wakes long enough to say the dead owe you a favour.",
+      "It is a clear night, and the Heart is ticking in the cellar. He sits up in his chair, with his blanket round his knees, and opens one pale eye. He looks at you for a long time. Then, very slowly, he smiles.",
+      "*Tick.*",
+      "\"You are the one who laid them down,\" he says. \"All of them. I felt it, even in my sleep. They have never been so quiet.\"",
+      "He takes your hand in both of his. They are very light, and very cold.",
+      "\"The dead owe you a favour. They have asked me to say so. They will do anything you ask.\"",
+      "You think about it for a long time, in the lamplight, with the old King watching. Then you ask for the valley's safety, quietly, and he nods, and closes his eyes.",
+      "The favour is given, and the valley is safe. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:special",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21116,13 +22175,19 @@ window.FGW_LORE = {
      "title": "Crow's Gardener",
      "epilogue": false,
      "paragraphs": [
-      "You turn the grave field into a garden; the bean rows are beautiful, and the digger who helps becomes your friend."
+      "You turn the grave field into a garden.",
+      "It takes the whole spring. You dig every row by hand, in the cold light of early morning, with a spade that was Crow's. You plant beans, and marrows, and long red lines of radish. Between the graves, you set sweet peas and marigolds and a single pale rose.",
+      "*Scrape.*",
+      "The bean rows are beautiful. They climb up the headstones, green and tender, and by midsummer the whole field is a hum of bees.",
+      "A digger from the next village comes to help, a broad grinning man with a barrow and a whistle. He comes every day. By the autumn, he has stopped pretending it is about the beans.",
+      "\"Best field in the valley,\" he says, leaning on his spade. \"You know that? It is the only one with such good company.\"",
+      "The field is green, and the friend is here. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21130,13 +22195,19 @@ window.FGW_LORE = {
      "title": "The Quiet Caretaker",
      "epilogue": false,
      "paragraphs": [
-      "You keep the old battlefield, and the visitors who come to remember often stay to chat."
+      "You keep the old battlefield.",
+      "It is a peaceful job, and a quiet one. You mow the grass. You straighten the stones. You put a jar of wildflowers on every grave on a Sunday. In the evenings, you sit on a low wall at the edge of the field, in the long gold light, and watch the swifts.",
+      "*Chirp.*",
+      "Visitors come. People who remember. A woman with a basket and a limp. A man with a medal. A pair of old soldiers who sit side by side for an hour without speaking. They stand a long time in front of a stone, and then they turn to you, and say thank you.",
+      "Often they stay to chat. You make tea. You find a second cup. They talk about the war, and the people in it, and what happened to the cook, and the dog.",
+      "It is a good place. It is a very good one. It is full of friends.",
+      "The field is kept, and the kettle is on. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21144,13 +22215,19 @@ window.FGW_LORE = {
      "title": "Lantern Walk Friends",
      "epilogue": false,
      "paragraphs": [
-      "You walk the valley with the lantern, and a friend keeps a lamp lit at every stop."
+      "You walk the valley with the lantern, and a friend keeps a lamp lit at every stop.",
+      "It is a long walk, from the Keep to the Reed Sea and back. At every village, there is a window with a light in it, and a bowl of soup on the step. At every crossroads, there is a small lamp on a post.",
+      "*Flicker.*",
+      "You did not ask for this. It began with one friend, in one village, who said: \"If you are going to walk all that way, you should have somewhere to stop.\" The next village heard, and the next.",
+      "Now there is a chain of lights across the whole valley. When you come over the hill at dusk, you can see them all, small and warm and gold, stretching away towards the horizon.",
+      "You stop at each. You sit by every fire. And at the end of each night, you leave the lantern in the window, and your friend leaves the lamp.",
+      "The lanterns are lit, and the road is warm. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21158,13 +22235,19 @@ window.FGW_LORE = {
      "title": "The Memory Keeper",
      "epilogue": false,
      "paragraphs": [
-      "You write every name on a long scroll, and the families come to hear theirs read."
+      "You write every name on a long scroll.",
+      "It takes a year. You go through every grave in the old battlefield, every stone and every cairn, and ask the families, and the neighbours, and the old soldiers at the inn. You write each name in plain black ink, in your best hand, one under another, on a scroll of cream paper that grows and grows.",
+      "*Scratch.*",
+      "When it is done, it is as long as the village green. You unroll it in the hall, with the whole valley watching.",
+      "They come, on the first spring Sunday, in their best coats. You read the names aloud, one after another, slowly, in the warm quiet of the afternoon. Whenever a family hears theirs, someone stands, and someone else takes their hand.",
+      "By the end, there is hardly a dry eye in the hall. A girl in the second row has fallen asleep against her mother's arm, and nobody wakes her.",
+      "The names are read, and the families are here. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21172,13 +22255,19 @@ window.FGW_LORE = {
      "title": "The Reed Sea Garden",
      "epilogue": false,
      "paragraphs": [
-      "You plant the Reed Sea with willows, and a boat arrives every Saturday."
+      "You plant the Reed Sea with willows.",
+      "It is a long, wet, muddy business. The cuttings go in by the thousand, a hand's breadth apart, in rows along the black causeway. You stand in the water up to your knees in a borrowed pair of boots, with a bucket and a spade and a flask of tea.",
+      "*Squelch.*",
+      "By the second spring they are as high as your head. By the third they are a green haze, rustling, with silver on the undersides of the leaves. Birds come. Frogs come. The marsh, which was a place of rust and silence, becomes a place of whispering.",
+      "A boat arrives every Saturday. It is a little flat boat, with a lantern on the prow and a hamper in the stern. Someone sits in it, patient, and waves.",
+      "You climb in. You eat lunch on the water under the trees. It is the best day of the week.",
+      "The willows are green, and the boat is coming. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21186,13 +22275,20 @@ window.FGW_LORE = {
      "title": "The Crown in the Cellar",
      "epilogue": false,
      "paragraphs": [
-      "You keep the iron crown locked away; the valley never knows how close it came."
+      "You keep the iron crown locked away.",
+      "It is a plain thing, a little bent, with a ring of old rust round the rim. You put it in a chest in the cellar, under a loose board, and turn the key twice. Nobody knows it is there.",
+      "*Clunk.*",
+      "The valley goes on. People plant and trade and sing and quarrel, and they never know how close it came. A thing like that is only dangerous if somebody wants it, and nobody does, because nobody knows.",
+      "Sometimes, in the evenings, you go down to the cellar with a candle and look at the board. You do not open it. You just stand there for a while and listen to the quiet.",
+      "It is a small secret. It is a heavy one. It is a long way from anything you would call peace.",
+      "What you left behind: a locked chest, a small bent crown, and a great many people who will never know.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21200,13 +22296,20 @@ window.FGW_LORE = {
      "title": "A Quiet Distance",
      "epilogue": false,
      "paragraphs": [
-      "People respect you and keep their distance; you tend the graves and wave from the wall."
+      "People respect you, and keep their distance.",
+      "It is a very polite sort of distance. A nod across the street. A wave from the far side of the market. When you walk into a room, people go quiet, and look at their boots, and find reasons to be elsewhere.",
+      "*Tap, tap.*",
+      "You tend the graves. You mow the grass, and straighten the stones, and put flowers on a Sunday. In the evenings you walk the wall. Occasionally a child waves from a window, and then is pulled back by a hand.",
+      "You wave from the wall. It is as close as anyone gets.",
+      "It is not that anyone dislikes you. It is that you carry the dead around you, like a smell of earth and candle, and the living do not know where to put it.",
+      "What you left behind: a tidy field, a wave from a wall, and a long clear distance that no one crosses.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21214,13 +22317,20 @@ window.FGW_LORE = {
      "title": "The Field Remembered Wrong",
      "epilogue": false,
      "paragraphs": [
-      "The valley tells the story of the grave field wrongly, and you do not correct it."
+      "The valley tells the story of the grave field wrongly.",
+      "You hear it first at the market, over a stall of eggs. A woman says that the field was a battlefield, and the soldiers were never at peace until a hero came. She says the hero was a tall man with a red beard.",
+      "*Murmur.*",
+      "You hear it again at the inn, and again at the well. The story gets taller. The red beard gets redder. By midwinter, there is a song, and in the song the field is full of ghosts that were driven off with a great shout.",
+      "You do not correct it. You sit at the back of the hall with a cup of tea and listen to the whole thing, nodding.",
+      "It is a good story. It is a much better one than the truth. Perhaps that is all right.",
+      "What you left behind: a true story, a better song, and a tall red-bearded man who never existed.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21228,13 +22338,20 @@ window.FGW_LORE = {
      "title": "Conqueror of the Mist",
      "epilogue": false,
      "paragraphs": [
-      "You lead the Horde back through the mist and find the place it comes from: a meadow, and a Heart. To be continued in Book 5."
+      "You lead the Horde back through the mist, and find the place it comes from.",
+      "It is a long walk, with a long line of soldiers behind you, tramping in step. The mist closes in. The air goes cold. Then, quite suddenly, you are standing at the top of a green hill with a wooden roof on top, and under the roof, a wheel, turning.",
+      "*Tick.*",
+      "It is a meadow. It is not yours. The grass is a different green and the sky a different blue, and there are two suns. But there is a Heart, and a hill, and a bell on a bridge, and a long stone wall with a tower at each end.",
+      "The Horde stops. Every one of them takes off their helmet.",
+      "\"We have been looking for this,\" says the nearest. \"For a very long time.\"",
+      "A girl with a rope in her hands is already running down the road, towards the bell.",
+      "You have found where the Horde comes from, and it is a home. To be continued in Book 5."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:special",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21242,13 +22359,19 @@ window.FGW_LORE = {
      "title": "Grub's Village Feast",
      "epilogue": false,
      "paragraphs": [
-      "The Horde village keeps a seat for you, and Grub tells everyone you came first."
+      "The Horde village keeps a seat for you.",
+      "It is a plain wooden one, at the head of the long table in the biggest house, with a sheepskin on the back. Nobody else is ever allowed to sit in it. When you come in from the road, a child will run ahead to warm it.",
+      "*Clunk.*",
+      "Grub is at your right hand, in his sheepskin, with a bowl in each hand and a face like a loaf of bread. He tells everyone, loudly, that you came first. Before Hobb. Before the truce. Before anything. You were the one he fell over in the reeds.",
+      "\"I was the worst scout in the Horde,\" he says to a table of grandmothers. \"And they sent the best newcomer in the world to find me.\"",
+      "The stew has too much barley and not enough salt. It is the finest meal you have ever eaten.",
+      "The seat is warm, and the table is full. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21256,13 +22379,19 @@ window.FGW_LORE = {
      "title": "Hobb's Hill",
      "epilogue": false,
      "paragraphs": [
-      "Sir Hobb gives you the hill with the view, and someone to share it with."
+      "Sir Hobb gives you the hill with the view.",
+      "It is a broad green hill, with a flat top, and from the top you can see the whole of both countries: the Works' valley on one side, the Horde's wide grass on the other, and in the middle the river like a bright thread. Hobb waves a hand at it, grandly, from his wheelbarrow chair.",
+      "*Pop.*",
+      "\"Yours,\" he says. \"I have been looking at it for years. I decided I would rather share it.\"",
+      "You build a little house at the top. It has two rooms, and a stove, and a bench outside the door. Someone comes up every evening with a basket of something warm, and sits on the bench next to you.",
+      "They do not say much. They do not need to. They watch the light go over both countries, and the lamps come on, one at a time, in the valleys on either side.",
+      "The hill is yours, and the view is shared. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21270,13 +22399,19 @@ window.FGW_LORE = {
      "title": "Mott's Friend",
      "epilogue": false,
      "paragraphs": [
-      "Mott, always asleep, wakes up once a week just to talk to you."
+      "Mott, always asleep, wakes up once a week just to talk to you.",
+      "It happens on Thursdays, in the evening. He opens one eye, and then the other, and then sits up with a stretch and a long, slow yawn. He looks round the tent. He finds you, in the corner, with a mug of something hot.",
+      "*Yawn.*",
+      "\"There you are,\" says Mott, in a voice like a very large cat. \"I thought I might have dreamed you.\"",
+      "He talks for an hour. It is the cleverest hour you have ever spent. He speaks about the Horde, and the Works, and what comes next, in a long lazy drawl, with a joke every third sentence. At the end of it he lies back, and shuts his eyes, and says, quite clearly, \"Same time next week.\"",
+      "By morning he is asleep again, with a small smile on his face.",
+      "It is a very good friendship. It happens only on Thursdays. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21284,13 +22419,18 @@ window.FGW_LORE = {
      "title": "The Envoy's Garden",
      "epilogue": false,
      "paragraphs": [
-      "You keep a garden between the two peoples, and both sides leave flowers."
+      "You keep a garden between the two peoples.",
+      "It is a long strip of earth along the river, where the Works' fields end and the Horde's begin. You dig it by hand, in the cool mornings, with a spade and a barrow. You plant what both sides like: leeks and barley, bean and beet, thyme and mint.",
+      "*Scrape.*",
+      "Both sides leave flowers. It begins with a single marigold, left on the stile on the first Monday of spring. Then a bunch of cornflowers. Then a jar of poppies, with a note in the slow speech. Soon the stile is a bank of colour.",
+      "Someone is always there when you arrive, kneeling in the next row. Sometimes it is a Works child. Sometimes it is a Horde one. Once or twice it is Grub, who is not much use with a trowel, and says so.",
+      "The garden grows, and the border has no wall. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21298,13 +22438,20 @@ window.FGW_LORE = {
      "title": "Teodor's Book",
      "epilogue": false,
      "paragraphs": [
-      "Teodor writes your story, and the last page is blank on purpose."
+      "Teodor writes your story.",
+      "It takes him three winters. He sits at a table in the corner of the Keep's long room, with a stack of paper and a very thin pen, and every evening he comes to ask you a question. What did you eat? What did you think? What did you say to Hobb?",
+      "*Scratch.*",
+      "You answer them all. He writes everything down, in his dry exact hand, and reads it back aloud, and you correct it. It is rather like watching someone knit a stranger.",
+      "When it is finished, it is a book of a hundred and eleven pages, with a plain blue cover. He puts it in front of you on the table, and opens it to the last page.",
+      "It is blank. You look at him.",
+      "\"On purpose,\" says Teodor, with his small dry smile. \"I wouldn't dream of finishing it.\"",
+      "The book is written, and the last page is empty. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21312,13 +22459,21 @@ window.FGW_LORE = {
      "title": "The Hired Sword",
      "epilogue": false,
      "paragraphs": [
-      "You are paid well, and nobody asks you to stay for supper; the sword is good company, and not much else."
+      "You are paid well, and nobody asks you to stay for supper.",
+      "It is a good wage. It comes on the first of the month, in a leather bag, without a word. You spend it on a better sword, a warmer coat, and a very good pair of boots.",
+      "*Clink.*",
+      "The sword is good company. It is quiet, and loyal, and never argues. You polish it in the evenings by the fire, in a small rented room, and listen to the voices of the other soldiers in the next one, laughing over their cards.",
+      "Nobody invites you in. Nobody asks you to stay. You are, after all, the one who came to do a job.",
+      "On a cold night in midwinter, one of them knocks on the door. You open it. He has a mug of mulled wine in one hand and a very awkward expression.",
+      "\"Wrong room,\" he says, and goes.",
+      "What you left behind: a good sword, a warm coat, and an unopened door at the end of the passage.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21326,13 +22481,20 @@ window.FGW_LORE = {
      "title": "The Deserter's Coat",
      "epilogue": false,
      "paragraphs": [
-      "You keep the coat of the company you left; you are not sorry, and not proud."
+      "You keep the coat of the company you left.",
+      "It is a good coat, blue and grey, with brass buttons. It hangs on the back of your door. You never wear it. You never throw it away.",
+      "*Creak.*",
+      "You left in the night, without a word, with a pack on your back and a grudge in your heart. You were angry. You were sure. You are not sure now, but it is too late, and the company has moved on.",
+      "Sometimes you take the coat down and hold it up to the lamp. The buttons shine. The cloth smells of woodsmoke and wet dog. There is a tear in the left sleeve where somebody caught it on a nail.",
+      "You are not sorry. You are not proud. You put the coat back on its peg, and blow out the lamp.",
+      "What you left behind: a blue coat, a bright button, and a company that never knew why.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21340,13 +22502,20 @@ window.FGW_LORE = {
      "title": "Feared at the Ford",
      "epilogue": false,
      "paragraphs": [
-      "People step off the road when you come; you wanted respect, and this is respect."
+      "People step off the road when you come.",
+      "It starts with a look. You have a good look, hard and steady, and you use it. A carter pulls his horse over. A woman with a basket crosses to the other side. A pair of boys, throwing stones at the ford, drop them and run.",
+      "*Splash.*",
+      "You wanted respect. This is respect. It is exactly what you asked for, and it has arrived in full, and it is rather like carrying a very large stone.",
+      "You ride the length of the valley, and every inn door is shut. At the market, the whole square goes quiet, and the stalls are suddenly very interested in their own wares.",
+      "At the last crossroads, a small child on a gate waves. Her mother snatches her down, and the gate swings, and creaks.",
+      "What you left behind: a quiet road, a lot of shut doors, and one small wave nobody saw.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21354,13 +22523,20 @@ window.FGW_LORE = {
      "title": "The Meadow's Second Heart",
      "epilogue": false,
      "paragraphs": [
-      "The empty meadow wakes a Heart of its own, and you are its first keeper."
+      "The empty meadow wakes a Heart of its own.",
+      "It happens on a Tuesday in early spring. You are sitting under the wooden roof on the hill, by the still pegboard, with a cup of tea, when you hear it. A small, soft, steady sound, under the floor. Very faint. Very slow.",
+      "*Tick.*",
+      "You put down the cup. You kneel and lay your ear to the boards. It is there, quite clear, like someone knocking politely.",
+      "The meadow has its own Heart now. It is small, and round, and about the size of a loaf, and it lies in a nest of old straw in a hollow below the hill, where the first one was.",
+      "You are its first keeper. Nobody has asked you. You just happened to be there when it woke.",
+      "The bell on the bridge begins to ring, though nobody pulled it. People come running.",
+      "The meadow has a Heart, and the Heart has a keeper. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:special",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21368,13 +22544,21 @@ window.FGW_LORE = {
      "title": "The Market by the Bridge",
      "epilogue": false,
      "paragraphs": [
-      "You keep the market stall in the meadow; Linnet brings the bread, and stays to count."
+      "You keep the market stall in the meadow.",
+      "It is a small stall by the bridge, with a striped awning and a plank counter. You sell what the meadow needs: nails, ribbon, candles, string. In the mornings you hang a little brass bell from the awning, and it chimes at every customer.",
+      "*Ding.*",
+      "Linnet brings the bread. She does it every dawn, a basket on her arm, with flour on her nose and a good deal to say. She leaves two loaves on the counter and takes one back for herself.",
+      "At noon she comes back, and stays to count. She does it very neatly, with her tongue between her teeth, one coin at a time, arguing with the totals.",
+      "\"You are a dreadful book-keeper,\" she says, fondly.",
+      "\"I am.\"",
+      "\"I will do it,\" says Linnet. \"Every day. For ever.\"",
+      "The stall is busy, and the bread is warm. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21382,13 +22566,20 @@ window.FGW_LORE = {
      "title": "Tomas's Orchard",
      "epilogue": false,
      "paragraphs": [
-      "Tomas plants apple trees on the slope; you tend them, and the neighbours come for the first harvest."
+      "Tomas plants apple trees on the slope.",
+      "He does it in the quiet of the early spring, with a barrow of saplings and a spade the size of a door. He digs them in, a long straight row, each one with a stake and a bucket of water. Then he stands back, with his thumbs in his belt, and surveys the lot with deep suspicion.",
+      "*Thud.*",
+      "You tend them. You water them in the dry weeks, and tie them to their stakes, and pick off the caterpillars. Tomas comes to look every evening, and tells you what you are doing wrong, and goes away looking gratified.",
+      "By the second spring the whole slope is white with blossom. By the autumn there are apples. The neighbours come for the first harvest, with baskets and ladders and small noisy children.",
+      "Tomas hands you the first apple, with a straight face.",
+      "\"Good tree,\" he says. \"Good gardener.\" It is the biggest speech he has ever made.",
+      "The orchard is planted, and the apples are red. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21396,13 +22587,20 @@ window.FGW_LORE = {
      "title": "The Girl with the Rope",
      "epilogue": false,
      "paragraphs": [
-      "The bell on the bridge is yours now, and so is the girl who rings it with you."
+      "The bell on the bridge is yours now.",
+      "It is a big, old, bronze one, hung in a small wooden frame, with a rope worn smooth by years of hands. You ring it every morning, as the first light comes over the meadow, and again at dusk.",
+      "*Ding, dong.*",
+      "The girl with the rope rings it with you. She is not so much a girl now, but she is still the girl with the rope. She stands at the other end of the frame with a grin and a firm grip, and on the count of three you both pull.",
+      "\"Ready?\" she says. \"One. Two.\"",
+      "The sound goes out across the whole valley, over the wall and the river and the hill. Somewhere, far off, a dog begins to bark, and a cock answers.",
+      "She stays for breakfast, afterwards, most days. Nobody is quite sure when it began.",
+      "The bell is ringing, and the bridge is bright. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21410,13 +22608,19 @@ window.FGW_LORE = {
      "title": "Oda's Hill",
      "epilogue": false,
      "paragraphs": [
-      "You keep Oda's oil can and the pegboard; the hill is warm, and busy again."
+      "You keep Oda's oil can and the pegboard.",
+      "It is a warm hill, now, under the old wooden roof. The wind has stopped. The stones are mossy. In the middle of the floor, the pegboard stands where it always stood, oiled and polished and ready, with a row of brass gears hanging from their pegs.",
+      "*Tap.*",
+      "The hill is busy again. Children come up after school, and the old gears turn under their hands. A girl with burnt fingers sits on a stool and learns the first lesson. A boy from the village shows his own invention, a gear with thirteen teeth, which does not work, and which everyone admires.",
+      "You sit on the bench by the door with the oil can on your knee, and fill it every morning.",
+      "A friend sits beside you, most days, with a flask of tea and a long story.",
+      "The hill is warm, and the board is busy. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21424,13 +22628,19 @@ window.FGW_LORE = {
      "title": "The Meadow Farm",
      "epilogue": false,
      "paragraphs": [
-      "You farm the slope; a neighbour lends a plough and then a hand."
+      "You farm the slope.",
+      "It is a good green piece of ground, facing south, with a stream at the bottom and a stand of elms at the top. You plough it in the spring, with a borrowed horse, and plant barley and beans in long straight rows.",
+      "*Creak.*",
+      "A neighbour lends you a plough. It is a heavy old thing with a worn handle, and it takes two to turn. The neighbour comes to help the first day, and the second, and by the end of the week is a regular at your supper table.",
+      "You do not say much. They do not either. You work side by side, in the long gold evenings, and the furrows go down the field like a ruled line.",
+      "By the harvest, there is a stook for each of you, and a cart, and a jug of cider under the hedge.",
+      "The slope is green, and the neighbour is here. To be continued."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:life",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21438,13 +22648,20 @@ window.FGW_LORE = {
      "title": "The Meadow Alone",
      "epilogue": false,
      "paragraphs": [
-      "The meadow is quiet, and you keep it; the quiet is fine, mostly."
+      "The meadow is quiet, and you keep it.",
+      "It is very quiet. The bell on the bridge rings less often. The market is a few stalls. The wall has gone soft with ivy, and the pegboard under the wooden roof is silent. In the evenings you sit on the bridge and watch the river.",
+      "*Splash.*",
+      "The quiet is fine, mostly. You do not mind it. You know every stone, every tree, every blade of grass. You feed the birds. You light the lamp. You answer, when a traveller asks the way.",
+      "Sometimes you wish for a voice in the next room, or a pair of boots on the stairs. Sometimes, when the wind is right, you can hear the Heart, a long way off, ticking.",
+      "You do not mind. You tell yourself that, over and over, until it is nearly true.",
+      "What you left behind: a quiet bridge, a lamp in a window, and a meadow that remembers more than it says.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21452,13 +22669,20 @@ window.FGW_LORE = {
      "title": "The Letters You Don't Answer",
      "epilogue": false,
      "paragraphs": [
-      "Your friends write from the Works; you keep the meadow and mean to reply."
+      "Your friends write from the Works.",
+      "The letters come in a bundle every month, tied with a ribbon. They are long, and funny, and full of news: who has married, who has built, what the goat ate. Each one ends the same way: *Come and see us. We have saved you a chair.*",
+      "*Rustle.*",
+      "You read them all, twice, by the fire. You keep them in a box. You mean to reply. You take down the pen, and the ink, and a fresh sheet of paper, and sit looking at the first line for a long time.",
+      "The meadow needs you. The wall needs mending. The bell needs ringing, and the market needs minding, and a very small child needs to be shown where the beans go.",
+      "The letters pile up. The chair, somewhere far away, stays empty.",
+      "What you left behind: a box of letters, a half-written reply, and a chair that still has your name on it.",
+      "You can go back to the last knot, and choose again."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "end:small",
-     "status": "sketch",
+     "status": "draft",
      "choices": []
     },
     {
@@ -21466,13 +22690,18 @@ window.FGW_LORE = {
      "title": "The Second Set of Books",
      "epilogue": false,
      "paragraphs": [
-      "Pim's false line was yours; now you keep two books, one for the Works and one for yourself."
+      "Pim's false line was yours, and now you keep two books.",
+      "One is the Works' book, clean and honest, in a plain black cover. The other is yours, in green, with the corners worn soft. It lives under a loose board in your room and has the numbers the Works would rather not see: what was really in the wagon, what was really paid, what the difference is.",
+      "*Scratch.*",
+      "It is not a big difference. It is a very comfortable one.",
+      "The Works' book balances beautifully. Pim, who checks it on Fridays, says it is the neatest they have ever seen, and gives you a look you cannot read.",
+      "There is a surplus of brass in the stores that nobody has counted. And there is a letter on your table, in a flowing hand, inviting you to dinner. You could sell the Works' surplus quietly, and put the coin in the green book. Or you could accept the Baron's dinner invitation, and see what he has to offer."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 319,
@@ -21497,13 +22726,18 @@ window.FGW_LORE = {
      "title": "The Back-Road Fence",
      "epilogue": false,
      "paragraphs": [
-      "A quiet shop behind the mill buys what nobody asks about; the owner's daughter notices everything."
+      "A quiet shop behind the mill buys what nobody asks about.",
+      "It is a low, dusty room with a counter and no sign. Behind the counter sits a thin woman with a green eyeshade, polishing a candlestick that is almost certainly not hers. She buys it, and a pair of spurs, and the Baron's second-best salt cellar, and she asks nothing.",
+      "*Clink.*",
+      "Her daughter sits on a stool in the corner with a slate, and watches. She is about twelve. She does not smile. She notices everything: the way you stand, the way you glance at the door, the little tell in your left hand.",
+      "\"You'll want to be careful,\" she says, in a small clear voice. \"People do notice.\"",
+      "The coin is good. The risk is real. You could pay her to say nothing, and hope she accepts. Or you could make her your lookout, and see how far she is willing to go."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 321,
@@ -21528,13 +22762,20 @@ window.FGW_LORE = {
      "title": "Brassback's Dinner",
      "epilogue": false,
      "paragraphs": [
-      "The Baron's table is long and the soup is excellent; he offers you a share of the quiet trade."
+      "The Baron's table is long, and the soup is excellent.",
+      "He is at the head of it, a large cheerful man with a napkin tucked under his chin and a ring on every finger. Everyone in the room is eating with the careful, hungry politeness of people who owe somebody something. The candles are scented. A boy is playing a lute in the corner, badly.",
+      "*Clink.*",
+      "\"Eat,\" says Baron Brassback. \"Eat first. Business afterwards. I never discuss business on an empty stomach, and I will not let you discuss it on one either.\"",
+      "The soup is leek and something smoky. It is the best you have ever tasted.",
+      "When the bowls are cleared, he leans back and wipes his hands on the napkin, and smiles very kindly.",
+      "\"A third of the quiet trade,\" he says. \"Yours. For a small favour, now and then.\"",
+      "You could take the share. Or you could take the soup, and say no thank you."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 321,
@@ -21559,13 +22800,19 @@ window.FGW_LORE = {
      "title": "The Dice Hall",
      "epilogue": false,
      "paragraphs": [
-      "You open a hall by the bridge where the dice lean and never lie; the first customer is a child with a coin."
+      "You open a hall by the bridge where the dice lean and never lie.",
+      "It is a long low room with a barrel lid for every table, and a window that lets in the evening. The dice are weighted very slightly, so slightly that nobody could prove it. They do not cheat. They merely encourage.",
+      "*Clatter.*",
+      "The soldiers come first, and the carters, and a few of the council who think nobody sees. The soup is good. The beer is better. By the end of the first week you have a regular crowd and a ledger full of numbers with a little shine on them.",
+      "On the first Saturday a child comes in alone, no taller than the table, with a single copper coin held in a fist. She puts it on the barrel and looks up at you with enormous eyes.",
+      "\"Please,\" she says, \"I want to play.\"",
+      "You could send her home with her coin. Or you could take it, and wave."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 210,
@@ -21590,13 +22837,18 @@ window.FGW_LORE = {
      "title": "The Toll Keeper",
      "epilogue": false,
      "paragraphs": [
-      "Beyond the Keep you buy the road from a tired council and put up a toll; the keeper's cottage needs a keeper."
+      "Beyond the Keep, you buy the road from a tired council and put up a toll.",
+      "It is a good road, wide and level, and it runs the whole way to the Brass Hills. The council sold it gladly, with a look of enormous relief. You build a post at each end, with a little painted bar, and a hut beside it where the keeper can stay.",
+      "*Creak.*",
+      "The cottage by the bar is cold and small, and it needs a keeper. A stove, a bed, a lamp. A man could do worse.",
+      "By the end of the first month the road pays for itself. By the end of the second, it pays for you. Wagons stop, and the drivers fumble for their purses, and you wave them through with a plain, businesslike nod.",
+      "You could keep the toll low and the lamp lit, and let it be a fair price. Or you could raise it every week, and see how much the road will bear."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 211,
@@ -21621,13 +22873,18 @@ window.FGW_LORE = {
      "title": "The Silent Partnership",
      "epilogue": false,
      "paragraphs": [
-      "A third of every shop in three valleys is yours, and nobody knows; Pim finds a pattern in the ledgers."
+      "A third of every shop in three valleys is yours, and nobody knows.",
+      "It has taken a year to build, very quietly, one small share at a time. A butcher here. A baker there. A tavern, a mill, a cobbler, a candlemaker. Every one of them thinks they are only borrowing from an anonymous friend. Every one of them pays you a little each month, and no one has ever put the pieces together.",
+      "*Scratch.*",
+      "Then, on a Tuesday, Pim comes to see you with a ledger under their arm and a very careful look on their face.",
+      "\"There is a pattern,\" says Pim. \"In the books. It took me a long time to see it. Every shop in the valley sends a coin to the same place, a little at a time. I would like to know whose purse it is.\"",
+      "You could let Pim find out, and talk to you. Or you could move the money before Pim looks any further."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 212,
@@ -21652,13 +22909,19 @@ window.FGW_LORE = {
      "title": "The Free Spears",
      "epilogue": false,
      "paragraphs": [
-      "A mercenary company camps by the ford and needs a captain who can read a map; the pay is good and nobody asks why you left."
+      "A mercenary company camps by the ford, and needs a captain who can read a map.",
+      "They are twenty strong, in a ring of tents with a cookpot in the middle. Their coats are of every colour, and their spears are all the same make. A tall woman with a scar down one cheek is poring over a chart upside down, with a very worried expression.",
+      "*Rustle.*",
+      "\"Can you read this?\" she says, holding it out. \"The last captain could. He left. We are not sure why.\"",
+      "You can read it, easily. It is a very bad map.",
+      "\"We pay well,\" she says. \"We do not ask where you came from. We do not ask why you left. It is the whole point of us.\"",
+      "The Free Spears have a place by the fire, and an empty chair. You could take the captaincy. Or you could take the pay and no stripes, and see how it feels."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 325,
@@ -21683,13 +22946,19 @@ window.FGW_LORE = {
      "title": "The First Job",
      "epilogue": false,
      "paragraphs": [
-      "The company's first job is guarding a wagon of grain; a thin boy asks to ride along."
+      "The company's first job is guarding a wagon of grain, and a thin boy asks to ride along.",
+      "He turns up at the edge of the camp at dawn, in a coat three sizes too large, with a bundle on his back. He says he can cook. He says he can sing. He says he can walk all day and not complain, and he looks at you as if he has been practising the speech.",
+      "*Creak.*",
+      "The wagon is heavy with sacks. The road is long and not very safe. A boy would be extra mouth and extra risk, and there is not much room.",
+      "But his eyes are very bright, and his hands are shaking.",
+      "\"I won't be any trouble,\" he says.",
+      "You could take him on and teach him what he needs. Or you could send him away, and keep the grain safe."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 211,
@@ -21714,13 +22983,18 @@ window.FGW_LORE = {
      "title": "The Quiet Coin",
      "epilogue": false,
      "paragraphs": [
-      "The pay is paid in silver and silence; the quartermaster knows more than she says."
+      "The pay is paid in silver and silence.",
+      "It comes in a leather bag on the first of the month, handed over by the quartermaster without a word. The silver is bright, and it is a good deal more than the work deserves. Nobody mentions it. Nobody says where it comes from.",
+      "*Clink.*",
+      "The quartermaster is a thin woman with ink on her cuffs, who knows more than she says. She counts the coins into your hand, one by one, and does not meet your eye. Behind her, in the tent, a ledger lies open to a page you have never been shown.",
+      "\"You'll want to keep that,\" she says, quietly. \"It is a lot.\"",
+      "It is a lot. You could ask the quartermaster what it is for. Or you could keep the silver, say nothing, and see how long it lasts."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 325,
@@ -21745,13 +23019,19 @@ window.FGW_LORE = {
      "title": "The Iron Captain's Offer",
      "epilogue": false,
      "paragraphs": [
-      "At the Iron Wall the enemy captain, tired and in armour, offers you her lieutenant's place instead of a fight."
+      "At the Iron Wall, the enemy captain offers you her lieutenant's place instead of a fight.",
+      "You meet under a white flag, halfway across the open ground, with your hands in plain view. The Iron Captain is tall, and tired, in armour dented in a hundred places. She takes off her helm and puts it under her arm, and her face is not what you expected. It is sharp, and clever, and a little amused.",
+      "*Clank.*",
+      "\"You hold a line well,\" she says. \"I have been watching. I have lost a great many soldiers to people who held a line well. I would rather have one.\"",
+      "She offers her hand. It is a good hand, steady and warm.",
+      "\"My second in command is leaving. The post is open. You would be very good at it.\"",
+      "You could take it. Or you could refuse, and go on."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 328,
@@ -21776,13 +23056,19 @@ window.FGW_LORE = {
      "title": "The Marsh Road",
      "epilogue": false,
      "paragraphs": [
-      "The marsh road is the Iron Captain's shortcut; whoever holds it holds the valley's back door."
+      "The marsh road is the Iron Captain's shortcut.",
+      "It runs from the Rust Gate straight through the reeds, a causeway of black stones that nobody else has ever found. It is half a day shorter than the Works' road. Whoever holds it holds the valley's back door.",
+      "*Squelch.*",
+      "The Iron Captain walks it with you in the grey light of dawn, pointing out each turn with a short gloved finger. She has a map in her head, and a dry sense of humour, and no illusions whatever.",
+      "\"I would like someone I trust to hold it,\" she says. \"It would be a great weight off my mind.\"",
+      "The causeway is narrow. The reeds on either side are high, and the water under them is deep. From the far end, in the mist, you can see the little lights of the Works' watch.",
+      "You could hold the road for her. Or you could sell it to the Works, and see what they pay."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 329,
@@ -21807,13 +23093,18 @@ window.FGW_LORE = {
      "title": "The Warlord's Table",
      "epilogue": false,
      "paragraphs": [
-      "The company eats at your table now, and the table is long; one chair is empty and everyone is looking at it."
+      "The company eats at your table now, and the table is long.",
+      "It has taken a season to build. Planks on trestles, set end to end, with a bench down each side. The cook has found a cauldron the size of a barrel. The quartermaster has brought out her good bowls. The company sits in rows, forty strong, with their coats off and their boots under the bench.",
+      "*Clink.*",
+      "There is one chair at the head of the table, and nobody sits in it. There is one chair at your left hand, and nobody sits in that either. Everybody keeps glancing at it, and then at you.",
+      "At the far end of the room, a thin boy in a coat three sizes too large is standing in the doorway with a bowl, not sure whether he is allowed in.",
+      "You could fill the chair with the thin boy. Or you could keep it empty, as a warning to anyone who might want it."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 212,
@@ -21838,13 +23129,18 @@ window.FGW_LORE = {
      "title": "Cold Water",
      "epilogue": false,
      "paragraphs": [
-      "The river takes your boots, then your knees; Lew's hand is two arms away."
+      "The river takes your boots, then your knees.",
+      "It is faster than it looks, and much colder. The ford, which was knee-deep in the morning, is waist-deep now, and the line has broken in three places. Spears float by. Somebody is shouting. Somewhere ahead, in the grey churning water, a hand is waving: it is Lew, and he is two arms away.",
+      "*Splash.*",
+      "You can feel the current pulling at your legs. The bank is behind you, a few strokes off, and nobody would blame you for going.",
+      "Lew's mouth is open. He is not shouting any more.",
+      "You could grab Lew's arm and take the blow together, whatever it costs. Or you could wade back and hold the line, with the others who are still standing. Or you could let go, and swim for the far bank alone."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 70,
@@ -21875,13 +23171,17 @@ window.FGW_LORE = {
      "title": "The Gate Is Closing",
      "epilogue": false,
      "paragraphs": [
-      "The paymaster's men are shouting; the town gate is swinging shut ahead of you."
+      "The paymaster's men are shouting, and the town gate is swinging shut ahead of you.",
+      "You can hear their boots, heavy and quick. You can hear the paymaster, red-faced and roaring, a street behind. The purse is a warm weight in your hand. The gate is half closed, and the gap is narrowing.",
+      "*Slam.*",
+      "Ahead of you, a small alley opens between two houses, dark and narrow, smelling of cabbage. Behind you, the gate keeper is leaning on the gate with his eyes shut, humming.",
+      "You could stop at the gate and hand the purse back, shaking. Or you could duck into the alley and think about the chest. Or you could keep running, and see how far the road goes."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 59,
@@ -21913,13 +23213,18 @@ window.FGW_LORE = {
      "title": "The Strongbox Is Heavy",
      "epilogue": false,
      "paragraphs": [
-      "The strongbox bangs against your hip; the road to the ford is quiet and very long."
+      "The strongbox bangs against your hip with every step.",
+      "The road to the ford is quiet and very long. Poplars on either side, a white sky, a smell of cut hay. Behind you the Keep is a small brown shape. Ahead there is nothing but road.",
+      "*Clunk.*",
+      "The box is heavier than it was this morning. Your arm aches. Every step you take, the lid knocks once, as if somebody inside were asking to be let out.",
+      "A cart passes you going the other way. The carter touches his hat. He has not the faintest idea what you are carrying, and it makes you feel oddly more guilty.",
+      "You could put the strongbox back where you found it. You could hide it and walk back slowly, as if you had been out for a stroll. Or you could keep running."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 82,
@@ -21950,13 +23255,18 @@ window.FGW_LORE = {
      "title": "The Map Is Not Yours",
      "epilogue": false,
      "paragraphs": [
-      "The map is in your hand and the fire is behind you; a Horde scout has just noticed."
+      "The map is in your hand and the fire is behind you.",
+      "You can still hear Grub laughing at something, a cheerful honk over the crackle of the logs. The camp is warm and full of the smell of roast onion. And the map, folded in four, is a surprising weight in your fist.",
+      "*Crackle.*",
+      "Behind you, a Horde scout has just looked up. He is a lean, quiet man with a dark beard, and he has seen the corner of the paper. He does not shout. He puts down his bowl.",
+      "Ahead of you the dark is very large and very quiet. There is a road, if you can find it, and the wall is not far.",
+      "You could put the map back by the fire. You could say you are only borrowing it. Or you could grab it and run for the dark."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 209,
@@ -21987,13 +23297,18 @@ window.FGW_LORE = {
      "title": "The Runner Bolts",
      "epilogue": false,
      "paragraphs": [
-      "The runner drops the sealed letter and sprints for the trees."
+      "The runner drops the sealed letter, and sprints for the trees.",
+      "It lands at your feet with a small flat sound. The wax seal is still warm. Ahead of you, the boy is a thin shape against the pale sky, arms pumping, jar of candle still swinging from his wrist.",
+      "*Thud, thud, thud.*",
+      "Behind you, the horn on the wall blows again. Captain Rook's lamp is coming down the hill, bobbing. In a moment he will be here.",
+      "The trees are close. The boy is not fast, but he is frightened, and frightened is fast enough.",
+      "You could let him go, and read the letter. You could shout for Captain Rook, and tell him everything. Or you could chase the runner into the dark."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 209,
@@ -22024,13 +23339,18 @@ window.FGW_LORE = {
      "title": "The Captain's Plume",
      "epilogue": false,
      "paragraphs": [
-      "The plumed captain waits alone on the slope, and the line behind you is calling."
+      "The plumed captain waits alone on the slope.",
+      "He stands very still in the middle of the open ground, his hat feather stirring, his spear grounded at his side. He does not call out. He does not move. He is looking at you with calm, curious, almost friendly eyes, as if he were waiting for a coach.",
+      "*Whoosh.*",
+      "Behind you, the line is calling. Thorne's voice, tight and fierce: *Hold! Hold!* Beyond her, the first of the wounded are being carried up the hill on a door.",
+      "The slope is open and bright. There is nothing between you and him but forty paces of grass.",
+      "You could stop on the slope and shout for the line. You could turn and help the wounded. Or you could run on, alone."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 51,
@@ -22061,13 +23381,18 @@ window.FGW_LORE = {
      "title": "The Shield Ring Closes",
      "epilogue": false,
      "paragraphs": [
-      "Teodor's shield ring is a dark wall in front of you, and it is closing."
+      "Teodor's shield ring is a dark wall in front of you, and it is closing.",
+      "You cannot see faces. There are only shields, big round ones, edge to edge, painted a dull red, with a thin line of spear points over the top. Behind it, in the dark, someone is whistling.",
+      "*Clank.*",
+      "You have run a long way, and you are a long way ahead of the others. The ring is closing behind you as well as in front. In a moment there will be no gap at all.",
+      "On the left, very faintly, a seam shows between two shields, no wider than a hand. On the right, a small white cloth flutters on a pole.",
+      "You could stop and look for the thin end. You could raise a white flag. Or you could charge on, alone."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 115,
@@ -22098,13 +23423,19 @@ window.FGW_LORE = {
      "title": "Clatter Counts Twice",
      "epilogue": false,
      "paragraphs": [
-      "Clatter is counting the riders' pay aloud, and her eyes are on your purse."
+      "Clatter is counting the riders' pay aloud, and her eyes are on your purse.",
+      "She does it slowly, with her thumb on each coin, and a long pause between figures. Behind her, forty riders sit on their horses in a patient line, listening. The sun is high, and the road is dusty, and the only sound is the clink of silver.",
+      "*Clink.*",
+      "\"Four hundred and twelve,\" says Clatter. \"Four hundred and thirteen. And one short.\" She looks up. \"Strange. I counted twice.\"",
+      "You can feel the weight of your own purse against your hip. It is a good deal heavier than it should be.",
+      "She does not accuse you. She simply waits, with the courteous patience of someone who has all day.",
+      "You could pay it back before she finishes counting. You could admit it and ask for time. Or you could keep it, and hope."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 117,
@@ -22135,13 +23466,18 @@ window.FGW_LORE = {
      "title": "A Lantern at the Fence",
      "epilogue": false,
      "paragraphs": [
-      "The buttons are in your sack when a lantern swings round the corner; it is Thorne, and he has not seen your face yet."
+      "The buttons are in your sack when a lantern swings round the corner.",
+      "It is Thorne. You know the walk, long and steady, and the shape of the scar across her chin in the swing of the light. She has not seen your face yet. She is counting the fence posts, one by one, as she comes.",
+      "*Swish.*",
+      "The sack is heavy in your hand. It clinks. In the dark of the grave field, with the moon behind a cloud, every sound seems enormous.",
+      "Thorne stops at the third post, and lifts the lantern. She says nothing. She is breathing very evenly, the way people do when they are very good at waiting.",
+      "You could put the buttons back and say sorry. You could say you were looking for the digger's shovel. Or you could pocket the sack, and hope she does not look closely."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 209,
@@ -22172,13 +23508,18 @@ window.FGW_LORE = {
      "title": "The Light Goes Out",
      "epilogue": false,
      "paragraphs": [
-      "Your lantern gutters in the dark under the hill; something below is breathing in time with the Heart."
+      "Your lantern gutters in the dark under the hill.",
+      "It is a long way down. The tunnel is narrow and the air is cold, and every step you take echoes a little too long. The walls are covered in tiny runes, so old they have worn smooth. Somewhere below, something is breathing.",
+      "*Tick.*",
+      "It breathes in time with the Heart. You are certain of it now. In, out, in, out, steady and slow, as if the hill itself were asleep and dreaming.",
+      "The lantern flame shrinks to the size of a bean. In its last light, you can see the passage opening out ahead into a great dark hollow.",
+      "You could climb back up and tell Oda. You could light the lantern again and look only at the wall. Or you could go deeper into the dark."
      ],
      "audio": null,
      "timing": null,
      "prompts": [],
      "kind": "page",
-     "status": "sketch",
+     "status": "draft",
      "choices": [
       {
        "to": 209,

@@ -1,6 +1,18 @@
 # Page 102: The Fever Camp
 
-Fever runs through the wagons. Juno says she has a rune cure that might work. She has never tried it on a person.
+Fever runs through the wagons like rats through a barn.
+
+It starts with the little ones, the ones who sleep on top of the sacks. Then the cook, then the cook's mate, then three of the guards. By the third morning the whole road has a smell of vinegar and wet wool, and the quiet is the loudest thing you have ever heard.
+
+Juno comes to find you at dusk with a rune scratched on her sleeve in cold blue chalk.
+
+"I have a cure," says Juno. "Probably. It is untested. It worked once, on a mouse. It was a very large mouse."
+
+*Splash.*
+
+Behind her, someone is boiling water in every pot the wagons own. The healers have already begun burning the bedding, bale by bale, and the smoke goes up grey into the evening.
+
+You have a choice to make before the night is out. You could follow the old rules: boiled water, burned cloth, clean hands. Slow, sure, and unlikely to save everyone. Or you could try Juno's rune, and see what a mouse has taught you.
 
 ## Choices
 

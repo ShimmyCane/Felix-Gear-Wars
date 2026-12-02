@@ -1,6 +1,18 @@
 # Page 172: The Lost Company
 
-The Horde company by the old wall is twelve soldiers, ragged and thin, with no captain and one spear between three. They are more frightened of the meadow than the meadow is of them. Tomas is watching them over the wall with a pitchfork.
+A small Horde company camps by the old wall, ragged and lost and frightened of everyone.
+
+There are perhaps thirty of them: a sergeant with one boot, a boy with a cooking pot, a woman with a baby wrapped in a spear-cloth. They have lit a fire in the middle of the road and are sitting round it in a ring, speaking in low voices. When they see you coming, they all stand up at once.
+
+*Rustle.*
+
+Tomas is beside you with his cart of stones and a face like a cheerful thundercloud. Behind you, in the meadow, the houses are half empty and the fields are going to seed.
+
+The sergeant steps forward with his hands open.
+
+"We are not here to fight," he says. "We got lost. The mist took the road. We were told there was land."
+
+You could talk them into settling as farmers in the empty houses, and see what comes of it. Or you could hold the old wall against them with Tomas, and send them on their way.
 
 ## Choices
 

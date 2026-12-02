@@ -1,6 +1,18 @@
 # Page 200: The Mill's New Book
 
-The mill keeps two columns now: what the mill sells and what it gives. Whoever you chose, Corin or the captain remembers it, and so does the village.
+The mill keeps two columns now: what the mill sells, and what it gives.
+
+You write it in a clean new line at the top of the ledger: *Given to the Horde village over the hill, at cost, with the knowledge of the miller.* It is a very small line. It is the most honest thing in the book.
+
+*Scratch.*
+
+Whatever you chose, somebody remembers it. If you helped Corin, he sweeps the floor with a whistle now, and the woman in the sheepskin sends you a jar of honey every month. If you took the cart back, the captain has looked at you in a new way, and a few people in the village have gone hungry for it.
+
+Bartle comes up the stairs with two mugs of tea, and for the first time in a year, the sums balance.
+
+"Well," says Bartle. "That is that."
+
+Outside, the meadow is quiet. You could close the ledger and go out into the sun. Or you could give Corin the first loaf of the new bread, still warm from the oven.
 
 ## Choices
 

@@ -1,6 +1,16 @@
 # Page 110: The Baron's Brass
 
-The Baron's brass slips past the Works' tolls on your wagons, and the Baron's purse gets heavier, and so does yours, a little.
+The Baron's brass slips past the Works' tolls on a Tuesday, in a wagon full of turnips.
+
+You see it because you were counting. Nobody else was. The tollkeeper waves the cart through with a yawn, and under the turnips, under a layer of straw, you can see the dull gold of a hundred bars stacked like firewood.
+
+*Rumble.*
+
+The Baron's paymaster is sitting on the front bench, humming. He sees you looking, and smiles, and puts one finger to his lips. It is not a threat. It is something worse. It is an invitation.
+
+You have the Baron's books on your lap. The numbers do not add up, and the difference between what the Baron says he has and what he has is exactly the size of a wagon.
+
+You could keep the books straight, as an honest clerk should, and say what you saw. Or you could skim a little of the brass for yourself, and see how long the Baron stays quiet. Or you could make a far bigger bargain.
 
 ## Choices
 
