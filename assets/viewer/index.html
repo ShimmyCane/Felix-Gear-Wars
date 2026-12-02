@@ -82,6 +82,7 @@ const DATA = {"names":{"farm4x":"Farm","windmill4x-t1":"Windmill, tier 1","windm
 // Each asset is its own file (data/<id>.js), loaded when it is called, so the page stays small however many assets there are.
 const SPECS = {};
 window.FGW_ASSET = function (spec) { SPECS[spec.id] = spec; };
+(DATA.inline || []).forEach(window.FGW_ASSET);       // a bundled page carries its assets inside it
 const asked = {};
 function need(ids, cb) {
   const todo = ids.filter(function (id) { return id && !SPECS[id] && !asked[id]; });

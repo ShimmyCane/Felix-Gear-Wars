@@ -73,7 +73,7 @@ animations) and **skins** (the same rig in other colours or with parts switched 
 1. `python3 tools/make_c4_hires.py <names>` (builds specs in `assets/hires/`, the prompts file, and `assets/viewer/index.html`).
 2. Look at it in headless Chromium (the `headless-page-check` skill): open `assets/viewer/index.html#b=<id>&tier=<n>&anim=<name>&play=0`,
    screenshot every tier and several frames of every animation, and read the pictures. No page errors. Fix what looks wrong.
-3. Publish `assets/viewer/index.html` and its `assets/viewer/data/*.js` (one file per asset, loaded when the asset is called, so the page stays small) as an artifact (call the artifacts `guide` first; publish from the file; republish the same slug when
+3. For a review that you send on its own, make a self-contained page with only this round's assets: `python3 tools/make_c4_hires.py --bundle assets/viewer/review-<name>.html --groups <tab keys> --title "..."`, and publish that single file (it needs nothing else). The full viewer, `assets/viewer/index.html` with its `assets/viewer/data/*.js` (one file per asset, loaded when the asset is called, so the page stays small) as an artifact (call the artifacts `guide` first; publish from the file; republish the same slug when
    you change it) and give the user the link. **Wait for approval.** Do not write anything back to the game before it.
 
 ## 5. After approval: write it back

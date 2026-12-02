@@ -1275,6 +1275,9 @@ def main():
     ap.add_argument('assets', nargs='*', help='game building ids or names (farm, mill or windmill, bakery); default all')
     ap.add_argument('--lowres', action='store_true', help='write the 10-voxel version made from the hi-res drawing (replaces the existing low-res)')
     ap.add_argument('--game', action='store_true', help='write js/c4-hires-data.js for the game')
+    ap.add_argument('--bundle', metavar='FILE', help='also write one self-contained review page for the groups named in --groups (the viewer\'s tab keys), for sending on its own')
+    ap.add_argument('--groups', default='', help='comma list of viewer tab keys for --bundle, e.g. house,shack,cottage,manor')
+    ap.add_argument('--title', default='Asset review', help='title of the bundled page')
     args = ap.parse_args()
     ids = resolve(args.assets) if args.assets else list(REGISTRY)
     os.makedirs(OUT, exist_ok=True)
@@ -1306,6 +1309,9 @@ def main():
             groups[gk] = {'name': gname, 'ids': ids, 'old': ('old-' + gk) if ('old-' + gk) in olds else '', 'tiers': len(ids) > 1,
                           'tierNames': TIER_NAMES.get(gk, names), 'zoom': 7 if gk in ('farm', 'mill', 'bakery') else 14, 'variants': gk not in TIER_NAMES}
         c4_hires_page.build(specs, olds, VIEWER, groups)
+        if args.bundle:
+            c4_hires_page.build_bundle(specs, olds, groups, [g for g in args.groups.split(',') if g], args.bundle, args.title,
+                                       'These assets are drawn at <b>40 voxels to the cell</b>, four times the first pass, with tiers and animations. Pick one, a tier and an animation; turn it, zoom it, and compare it with its 10-voxel low-res version. Everything is inside this page.')
 
 
 if __name__ == '__main__':
