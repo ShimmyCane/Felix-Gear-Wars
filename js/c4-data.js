@@ -259,6 +259,11 @@
 
   // The version log, newest first. Shown in the Settings drawer of Campaign 4.
   var VERSIONS = [
+    { v: '0.3.12', when: '2026-12-02', notes: [
+      'Atmosphere: clouds drift over the valley with shadows on the ground, and flocks of birds cross it (Settings: Atmosphere)',
+      'With High-resolution buildings on, buildings, trees, rocks and people cast shadows away from the sun: long in the morning and evening, short at noon',
+      'The market caravan is now a unit that walks in on the road: a covered wagon, an ox, a driver and a merchant, who stop in front of the market to trade'
+    ] },
     { v: '0.3.11', when: '2026-12-02', notes: [
       'The oil press, brass works and rune tower are redrawn at four times the detail, with three stages each; rubble and the stockpile crate too',
       'Turning press arms and dripping oil, a glowing furnace and turning gear, runes that pulse on the tower, dust over the rubble'

@@ -299,7 +299,7 @@
       S.stock[low] += 1; S.stock.coins -= 3; bought++;
     }
     S.caravans = S.caravans || [];
-    S.caravans.push({ t: S.t, sold: sold, bought: bought });
+    S.caravans.push({ t: S.t, sold: sold, bought: bought, cx: b.cx, cy: b.cy, h: fh(b) });   // where it stops, for the screen
     S.log.push({ t: S.t, text: 'a caravan sold ' + sold + ' and bought ' + bought });
   }
   // Efficiency: 1 for a new hand, rising with time on a job to 1 + expertBonus for an expert.

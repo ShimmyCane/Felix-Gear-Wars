@@ -223,6 +223,16 @@
       for (let k = 0; k < 3; k++) v.box(k, 1 + k, 4 + k, 10 - k, 9 - k, 5 + k, C.darkRoof);
       v.box(4, 8, 0, 6, 9, 3, C.dark);
       v.box(7, 1, 0, 9, 3, 2, C.hay);
+    } else if (key === 'caravan') {                        // the market caravan, one cell long (drawn two long): wagon, ox, driver and a merchant, heading +x
+      v.box(0, 2, 2, 6, 8, 3, C.planks);
+      v.box(0, 2, 3, 6, 3, 4, C.wood); v.box(0, 7, 3, 6, 8, 4, C.wood);
+      v.box(0, 3, 4, 6, 7, 6, 0xe8dcc0); v.box(1, 4, 6, 5, 6, 7, 0xd4c6a4);
+      for (const [wx, wy] of [[1, 1], [4, 1], [1, 8], [4, 8]]) v.box(wx, wy, 0, wx + 2, wy + 1, 2, C.handle);
+      v.box(6, 4, 2, 7, 6, 3, C.handle);
+      v.box(7, 3, 2, 10, 7, 5, 0x8a5a3c); v.box(9, 4, 4, 10, 6, 6, 0x6b4a30);
+      v.box(7, 3, 0, 8, 4, 2, 0x6b4a30); v.box(7, 6, 0, 8, 7, 2, 0x6b4a30); v.box(9, 3, 0, 10, 4, 2, 0x6b4a30); v.box(9, 6, 0, 10, 7, 2, 0x6b4a30);
+      v.box(5, 4, 4, 6, 6, 7, 0x4f78b8); v.box(5, 4, 7, 6, 6, 8, 0xe0c060);
+      v.box(7, 8, 0, 8, 9, 3, 0x35405a); v.box(7, 8, 3, 8, 9, 6, 0xc8523a); v.box(7, 8, 6, 8, 9, 7, C.skin);
     } else if (key === 'crate') {
       v.box(2, 2, 0, 8, 8, 4, C.crate);
       v.box(2, 2, 4, 8, 8, 5, C.planks);

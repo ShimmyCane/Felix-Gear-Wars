@@ -483,7 +483,6 @@
     followFocus();
     if (S) draw();
     if (msgT > 0) { msgT -= dt; if (msgT <= 0) $('playMsg').textContent = ''; }
-    if (S) drawCaravans();
     if (S && !S.done) updateHud();
     raf = requestAnimationFrame(frame);
   }
@@ -603,6 +602,7 @@
         ctx.fillStyle = PLOT[p.ph]; ctx.globalAlpha = 0.85; ctx.fill(); ctx.globalAlpha = 1;
       });
     });
+    if (atmosOn()) { ATM.cloudShadows(ctx, S, Z); if (hiOn()) ATM.shadows(ctx, S, root.C4HI, ART.geom(40).vs, onScreenW); }
     var items = [];
     function depth(cx, cy) { var v = toView(cx, cy); return v.x + v.y; }
     S.trees.forEach(function (tr) { if (tr.phase > 0) items.push({ d: depth(tr.cx, tr.cy), draw: function () { var p = toScreen(tr.cx + 0.5, tr.cy + 0.5); var tk = 'tree-' + (tr.variant || 'round');
@@ -654,6 +654,7 @@
         drawAnch(ART.sprite(s.type, spriteRot(), Math.max(1, Math.ceil(frac * top)), sf.w, sf.h), p[0], p[1]);
       } });
     });
+    caravanItems(items, depth, t);
     S.builders.forEach(function (w) {
       var pos = SIM.taskPosition(S, w) || { x: SIM.STOCK.x + 0.5, y: SIM.STOCK.y + 1.5, phase: 'idle', carry: false };
       items.push({ d: depth(pos.x, pos.y), draw: function () {
@@ -677,6 +678,7 @@
       items.push({ d: depth(spot.cx, spot.cy) + 0.01, draw: function () {
         if (seatedGuest) return;
         var hiBelly = hiOn() && root.C4HI.has('villager') && !!root.C4HI.person(key, bellyStage(v));
+        if (hiOn() && atmosOn()) ATM.personShadow(ctx, S, spot.cx, spot.cy, ART.geom(40).vs);
         drawAnch(personSprite(key, bellyStage(v)), p[0], p[1]);
         if (v.pregnant && S && !hiBelly) {             // a pregnant mother: the belly grows over the pregnancy (the high-res woman has her own)
           var span = D.WORK.pregnancy * D.WORK.year, grown = Math.max(0, Math.min(1, 1 - (v.dueAt - S.t) / span));
@@ -714,6 +716,7 @@
     items.sort(function (a, b) { return a.d - b.d; });
     if (zoom < Z0 * LOD_FRACTION) lodPass(); else items.forEach(function (it) { it.draw(); });
     if (focusB && zoom >= Z0 * LOD_FRACTION) drawFocusRing();
+    if (atmosOn()) { ATM.clouds(ctx, S, Z); ATM.birds(ctx, S, Z); }
     // the sun crosses the sky from east to west in the day; the night is dark and the sun is down
     var phase = (S.t % D.WORK.year) / D.WORK.year, night = phase >= (D.WORK.year - D.WORK.nightLength) / D.WORK.year;
     var sw = cv.width, sh = cv.height;
@@ -758,15 +761,23 @@
     S.trees.forEach(function (tr) { if (tr.phase > 0) dot(toScreen(tr.cx + 0.5, tr.cy + 0.5), '#2f6b45', 2); });
     S.villagers.forEach(function (v, i) { var sp = villagerSpot(v, i); dot(toScreen(sp.cx, sp.cy), '#2b2118', 2.5); });
   }
-  // A caravan crosses the top of the screen, from left to right, for a few seconds after it comes in.
-  function drawCaravans() {
-    if (!S || !S.caravans || !S.caravans.length) return;
-    S.caravans = S.caravans.filter(function (c) { return S.t - c.t < 8; });
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    ctx.font = '28px sans-serif'; ctx.textBaseline = 'middle';
+  // The atmosphere (js/c4-atmos.js): clouds, birds, and with High-resolution buildings the shadows. Drawn only.
+  var ATM = root.C4ATMOS ? root.C4ATMOS.create({ toScreen: toScreen, FOOT: FOOT, D: D, gridN: function () { return S ? SIM.gridN(S) : 12; } }) : null;
+  function atmosOn() { return !!ATM && root.C4ATMOS.on(); }
+  function onScreenW(cx, cy, m) { var p = toScreen(cx, cy), x = p[0] * Z + TX, y = p[1] * Z + TY, r = m * ART.TW * Z; return x > -r && y > -2 * r && x < cv.clientWidth + r && y < cv.clientHeight + 2 * r; }
+  // The market caravan: a wagon, an ox, a driver and a merchant, walking in from the road, stopping in front of the market to trade, and on.
+  function caravanItems(items, depth, t) {
+    if (!S || !S.caravans || !S.caravans.length || !ATM) return;
+    S.caravans = S.caravans.filter(function (c) { return S.t - c.t < ATM.CARAVAN_SECS; });
     S.caravans.forEach(function (c) {
-      var f = (S.t - c.t) / 8, x = -40 + f * (cv.clientWidth + 80);
-      ctx.fillText(icon('caravan'), x, 110);
+      var pos = ATM.caravanAt(c, S.t);
+      if (!pos) return;
+      items.push({ d: depth(pos.x + 1, pos.y + 0.5), draw: function () {
+        var p = toScreen(pos.x + 1, pos.y + 0.5);
+        var hi = hiSprite('caravan', 1, 2, 1, pos.moving, t, null, spriteRot());
+        if (hiOn() && atmosOn()) ATM.shadows(ctx, { t: S.t, buildings: [{ type: 'caravan', cx: pos.x, cy: pos.y, stage: 1, w: 2, h: 1 }], trees: [], rocks: [] }, root.C4HI, ART.geom(40).vs, onScreenW);
+        drawAnch(hi || ART.sprite('caravan', spriteRot(), ART.model('caravan', 2, 1).top, 2, 1), p[0], p[1]);
+      } });
     });
   }
   // A cell's random number from its valley's seed (0 to 1), the same every time it is drawn.
@@ -1045,6 +1056,8 @@
     setCarrySetting(carrySetting());
     $('carrySlider').addEventListener('input', function () { setCarrySetting(parseFloat(this.value)); });
     $('costSlider').value = String(costSetting());
+    $('atmosToggle').checked = atmosOn();
+    $('atmosToggle').addEventListener('change', function () { root.C4ATMOS.set(this.checked); if (S) draw(); });
     $('hiresToggle').checked = hiresOn();
     $('hiresToggle').addEventListener('change', function () { setHires(this.checked); applyHires(); if (S) draw(); });
     applyHires();
