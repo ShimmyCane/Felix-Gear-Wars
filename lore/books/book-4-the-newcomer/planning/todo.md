@@ -26,6 +26,8 @@ Published is v007. Version 8 is a pass over the same tree: **page ids, branches,
 - [ ] **46** (4-46, 5/5): rewrite the old-age endings as above; this is why v8 exists.
 
 ## Work list
+Progress (2 Dec 2026): the diagram review and the v8 map are in `v8-map.md`; stubs 197 to 215 are in `tree.md` (Bartle, Mab, the tank, four small knots, three catch-up seasons); plot lines of the endings and knot 11 are reworded. The full checker walk (`python3 -I tools/lore_cyoa.py tree`) was not finished: it ran over 10 minutes with the new pages, so `book.json`, `report.md` and `tree.html` are not regenerated yet.
+
 1. [ ] Scan the 50 polished pages and the plan for age and life-end words (years, grown, grandchildren, retired, old age, died, wife, husband, married): about 82 hits across `published/current`, and the endings 39 to 46 in the plan. Add the scan to `tools/lore_check.py` as a warning.
 2. [ ] Re-label the era letters in `cyoa_config.json` and `roads.md` (they read as years of a life) as seasons or months.
 3. [ ] Rewrite the endings (life, small and early) in `tree.md` and the pages 39 to 46 for the new mood. Keep the ids.
