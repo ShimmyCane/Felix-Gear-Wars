@@ -6,4 +6,4 @@ Alone among the trees, you move quietly, the way you learned. The pines are olde
 
 - [72] Find their camp and bring back the count {stealth+1, works+1, dexterity+1}
 - [78] Follow the singing deeper in
-- [226] Settle into your calling: Warlord of the Pines (needs evil 2 and strength 2)
+- [226] Settle into your calling: Warlord of the Pines (needs evil 1 and strength 1)

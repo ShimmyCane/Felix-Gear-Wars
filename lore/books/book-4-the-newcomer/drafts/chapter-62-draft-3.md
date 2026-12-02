@@ -6,4 +6,4 @@ You creep down the slope. The light is a lantern, and the lantern belongs to a H
 
 - [209] Bring him in to Captain Rook {law+1, works+1, runes+1, intelligence+1}
 - [209] Let him go, and read his sealed letter {horde+1, item:letter, intelligence+1}
-- [63] Chase him into the dark when he bolts
+- [334] Chase him into the dark when he bolts

@@ -7891,7 +7891,7 @@ window.FGW_LORE = {
   {
    "no": 4,
    "title": "The Newcomer",
-   "version": 9,
+   "version": 10,
    "chapters": [
     {
      "n": 1,
@@ -8399,7 +8399,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 47,
+       "to": 335,
        "text": "Charge down the slope alone",
        "needs": "",
        "effects": [
@@ -8766,7 +8766,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 49,
+       "to": 331,
        "text": "Run for it with the purse",
        "needs": "",
        "effects": []
@@ -9249,13 +9249,13 @@ window.FGW_LORE = {
       {
        "to": 218,
        "text": "Reach for something rarer: The Remembered",
-       "needs": "intelligence 4",
+       "needs": "intelligence 3",
        "effects": []
       },
       {
        "to": 311,
        "text": "Settle into your calling: The Market by the Bridge",
-       "needs": "charisma 2",
+       "needs": "charisma 1",
        "effects": []
       },
       {
@@ -9267,7 +9267,7 @@ window.FGW_LORE = {
       {
        "to": 315,
        "text": "Settle into your calling: The Meadow Farm",
-       "needs": "strength 2",
+       "needs": "strength 1",
        "effects": []
       }
      ]
@@ -9362,7 +9362,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 71,
+       "to": 330,
        "text": "Let the line break and save yourself",
        "needs": "",
        "effects": []
@@ -9370,13 +9370,13 @@ window.FGW_LORE = {
       {
        "to": 263,
        "text": "Settle into your calling: The Duelist of the Ford",
-       "needs": "evil 1 and dexterity 2",
+       "needs": "evil 1 and dexterity 1",
        "effects": []
       },
       {
        "to": 309,
        "text": "Take the quiet way: Feared at the Ford",
-       "needs": "evil 2 and strength 3",
+       "needs": "evil 1 and strength 2",
        "effects": []
       }
      ]
@@ -10087,7 +10087,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 47,
+       "to": 336,
        "text": "Charge Teodor's shield ring alone in the dark",
        "needs": "",
        "effects": []
@@ -10095,13 +10095,13 @@ window.FGW_LORE = {
       {
        "to": 260,
        "text": "Settle into your calling: The Iron Captain's Lieutenant",
-       "needs": "evil 2 and defence 2",
+       "needs": "evil 1 and defence 1",
        "effects": []
       },
       {
        "to": 282,
        "text": "Reach for something rarer: The Iron Captain's Last Orders",
-       "needs": "evil 2 and defence 3",
+       "needs": "evil 1 and defence 2",
        "effects": []
       },
       {
@@ -10215,7 +10215,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 162,
+       "to": 337,
        "text": "Keep the pay for yourself",
        "needs": "",
        "effects": []
@@ -10382,7 +10382,7 @@ window.FGW_LORE = {
       {
        "to": 234,
        "text": "Reach for something rarer: The Teacher of Heroes",
-       "needs": "speech 3 and good 2",
+       "needs": "speech 2 and good 1",
        "effects": []
       },
       {
@@ -10394,13 +10394,13 @@ window.FGW_LORE = {
       {
        "to": 238,
        "text": "Settle into your calling: The Gentle Drill",
-       "needs": "speech 2 and dexterity 2",
+       "needs": "speech 1 and dexterity 1",
        "effects": []
       },
       {
        "to": 240,
        "text": "Settle into your calling: The Ash Road Home",
-       "needs": "defence 2",
+       "needs": "defence 1",
        "effects": []
       },
       {
@@ -11093,19 +11093,19 @@ window.FGW_LORE = {
       {
        "to": 291,
        "text": "Reach for something rarer: The Lantern of the Dead",
-       "needs": "grave 3 and good 2",
+       "needs": "grave 2 and good 1",
        "effects": []
       },
       {
        "to": 294,
        "text": "Settle into your calling: The Quiet Caretaker",
-       "needs": "grave 2",
+       "needs": "grave 1",
        "effects": []
       },
       {
        "to": 297,
        "text": "Settle into your calling: The Reed Sea Garden",
-       "needs": "grave 2 and healing 1",
+       "needs": "grave 1 and healing 1",
        "effects": []
       },
       {
@@ -11287,19 +11287,19 @@ window.FGW_LORE = {
       {
        "to": 217,
        "text": "Reach for something rarer: The Visitor from Tomorrow",
-       "needs": "runes 3 and item:mistmap",
+       "needs": "runes 2 and item:mistmap",
        "effects": []
       },
       {
        "to": 275,
        "text": "Settle into your calling: Lisk's Apprentice",
-       "needs": "runes 2",
+       "needs": "runes 1",
        "effects": []
       },
       {
        "to": 278,
        "text": "Settle into your calling: Cogsworth's Notes",
-       "needs": "runes 2 and intelligence 2",
+       "needs": "runes 1 and intelligence 1",
        "effects": []
       },
       {
@@ -12286,7 +12286,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 63,
+       "to": 333,
        "text": "Grab the map and run for it",
        "needs": "",
        "effects": []
@@ -12608,7 +12608,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 66,
+       "to": 338,
        "text": "Dig up the brass buttons to sell",
        "needs": "",
        "effects": [
@@ -12971,7 +12971,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 63,
+       "to": 334,
        "text": "Chase him into the dark when he bolts",
        "needs": "",
        "effects": []
@@ -13124,7 +13124,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 65,
+       "to": 339,
        "text": "Go deeper into the dark",
        "needs": "",
        "effects": []
@@ -13759,7 +13759,7 @@ window.FGW_LORE = {
       {
        "to": 226,
        "text": "Settle into your calling: Warlord of the Pines",
-       "needs": "evil 2 and strength 2",
+       "needs": "evil 1 and strength 1",
        "effects": []
       }
      ]
@@ -13888,19 +13888,19 @@ window.FGW_LORE = {
       {
        "to": 216,
        "text": "Reach for something rarer: Hero of the Lands",
-       "needs": "spear 3 and good 3 or item:scar and defence 3",
+       "needs": "spear 2 and good 2 or item:scar and defence 2",
        "effects": []
       },
       {
        "to": 228,
        "text": "Settle into your calling: The Wall in Bloom",
-       "needs": "good 2",
+       "needs": "good 1",
        "effects": []
       },
       {
        "to": 232,
        "text": "Take the quiet way: Medals in a Drawer",
-       "needs": "law 2",
+       "needs": "law 1",
        "effects": []
       }
      ]
@@ -14326,13 +14326,13 @@ window.FGW_LORE = {
       {
        "to": 244,
        "text": "Reach for something rarer: The Auditor Who Found a Kingdom",
-       "needs": "ledger 3 and intelligence 3",
+       "needs": "ledger 2 and intelligence 2",
        "effects": []
       },
       {
        "to": 252,
        "text": "Take the quiet way: The Quartermaster's Debt",
-       "needs": "ledger 2 and good 2",
+       "needs": "ledger 1 and good 1",
        "effects": []
       }
      ]
@@ -14427,7 +14427,7 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 49,
+       "to": 332,
        "text": "Run with the strongbox",
        "needs": "",
        "effects": []
@@ -14572,7 +14572,7 @@ window.FGW_LORE = {
       {
        "to": 250,
        "text": "Settle into your calling: The House That Always Wins",
-       "needs": "evil 2 and stealth 2",
+       "needs": "evil 1 and stealth 1",
        "effects": []
       },
       {
@@ -14672,19 +14672,19 @@ window.FGW_LORE = {
       {
        "to": 243,
        "text": "Settle into your calling: Raiders' Friend",
-       "needs": "evil 1 and speech 2",
+       "needs": "evil 1 and speech 1",
        "effects": []
       },
       {
        "to": 259,
        "text": "Settle into your calling: Captain of the Free Spears",
-       "needs": "evil 2 and spear 2",
+       "needs": "evil 1 and spear 1",
        "effects": []
       },
       {
        "to": 307,
        "text": "Take the quiet way: The Hired Sword",
-       "needs": "evil 2 and spear 2",
+       "needs": "evil 1 and spear 1",
        "effects": []
       },
       {
@@ -15232,19 +15232,19 @@ window.FGW_LORE = {
       {
        "to": 265,
        "text": "Settle into your calling: Mab's Hammer",
-       "needs": "forge 2 and item:tools",
+       "needs": "forge 1 and item:tools",
        "effects": []
       },
       {
        "to": 268,
        "text": "Settle into your calling: Osric's Partner",
-       "needs": "forge 3",
+       "needs": "forge 2",
        "effects": []
       },
       {
        "to": 271,
        "text": "Take the quiet way: The Contract Wins",
-       "needs": "forge 1 and coins 2",
+       "needs": "forge 1 and coins 1",
        "effects": []
       }
      ]
@@ -15355,19 +15355,19 @@ window.FGW_LORE = {
       {
        "to": 274,
        "text": "Reach for something rarer: The Door That Opens Inward",
-       "needs": "runes 4",
+       "needs": "runes 3",
        "effects": []
       },
       {
        "to": 277,
        "text": "Settle into your calling: The Rune School's Teacher",
-       "needs": "runes 2 and speech 1",
+       "needs": "runes 1 and speech 1",
        "effects": []
       },
       {
        "to": 280,
        "text": "Take the quiet way: The Ring That Stayed Shut",
-       "needs": "runes 2",
+       "needs": "runes 1",
        "effects": []
       }
      ]
@@ -15422,19 +15422,19 @@ window.FGW_LORE = {
       {
        "to": 223,
        "text": "Reach for something rarer: The Keeper of Second Chances",
-       "needs": "good 3 and healing 3",
+       "needs": "good 2 and healing 2",
        "effects": []
       },
       {
        "to": 285,
        "text": "Settle into your calling: The Fever Camp Closes",
-       "needs": "healing 2 and good 2",
+       "needs": "healing 1 and good 1",
        "effects": []
       },
       {
        "to": 288,
        "text": "Take the quiet way: Always on Call",
-       "needs": "healing 3",
+       "needs": "healing 2",
        "effects": []
       }
      ]
@@ -15533,7 +15533,7 @@ window.FGW_LORE = {
       {
        "to": 283,
        "text": "Settle into your calling: Ivo's Garden",
-       "needs": "healing 2",
+       "needs": "healing 1",
        "effects": []
       },
       {
@@ -15545,7 +15545,7 @@ window.FGW_LORE = {
       {
        "to": 289,
        "text": "Take the quiet way: The Horde Ward Closed",
-       "needs": "healing 2",
+       "needs": "healing 1",
        "effects": []
       }
      ]
@@ -15692,7 +15692,7 @@ window.FGW_LORE = {
       {
        "to": 296,
        "text": "Settle into your calling: The Memory Keeper",
-       "needs": "grave 2 and speech 1",
+       "needs": "grave 1 and speech 1",
        "effects": []
       },
       {
@@ -15814,7 +15814,7 @@ window.FGW_LORE = {
       {
        "to": 248,
        "text": "Settle into your calling: Baron Brassback's Heir",
-       "needs": "evil 2 and ledger 2",
+       "needs": "evil 1 and ledger 1",
        "effects": []
       }
      ]
@@ -15856,13 +15856,13 @@ window.FGW_LORE = {
       {
        "to": 302,
        "text": "Settle into your calling: Grub's Village Feast",
-       "needs": "horde 2",
+       "needs": "horde 1",
        "effects": []
       },
       {
        "to": 305,
        "text": "Settle into your calling: The Envoy's Garden",
-       "needs": "horde 2 and good 1",
+       "needs": "horde 1 and good 1",
        "effects": []
       }
      ]
@@ -15916,7 +15916,7 @@ window.FGW_LORE = {
       {
        "to": 229,
        "text": "Settle into your calling: Rider of the Horde's Left",
-       "needs": "evil 2 and horde 2",
+       "needs": "evil 1 and horde 1",
        "effects": []
       }
      ]
@@ -16045,19 +16045,19 @@ window.FGW_LORE = {
       {
        "to": 224,
        "text": "Reach for something rarer: The Wall That Walked",
-       "needs": "spear 3 and works 2",
+       "needs": "spear 2 and works 1",
        "effects": []
       },
       {
        "to": 230,
        "text": "Settle into your calling: The Ford's Friend",
-       "needs": "defence 2 and law 1",
+       "needs": "defence 1 and law 1",
        "effects": []
       },
       {
        "to": 233,
        "text": "Take the quiet way: The Quiet Watch",
-       "needs": "defence 2",
+       "needs": "defence 1",
        "effects": []
       }
      ]
@@ -16221,7 +16221,7 @@ window.FGW_LORE = {
       {
        "to": 246,
        "text": "Settle into your calling: Pim's Partner",
-       "needs": "ledger 2",
+       "needs": "ledger 1",
        "effects": []
       }
      ]
@@ -16386,13 +16386,13 @@ window.FGW_LORE = {
       {
        "to": 235,
        "text": "Reach for something rarer: The Day the Horde Learned",
-       "needs": "speech 3 and horde 1",
+       "needs": "speech 2 and horde 1",
        "effects": []
       },
       {
        "to": 237,
        "text": "Settle into your calling: Captain of the Greens",
-       "needs": "speech 2",
+       "needs": "speech 1",
        "effects": []
       },
       {
@@ -16404,7 +16404,7 @@ window.FGW_LORE = {
       {
        "to": 241,
        "text": "Take the quiet way: Always the Teacher",
-       "needs": "speech 2",
+       "needs": "speech 1",
        "effects": []
       }
      ]
@@ -16500,7 +16500,7 @@ window.FGW_LORE = {
       {
        "to": 292,
        "text": "Reach for something rarer: The Rust King's Old Friend",
-       "needs": "grave 3 and horde 1",
+       "needs": "grave 2 and horde 1",
        "effects": []
       },
       {
@@ -16512,7 +16512,7 @@ window.FGW_LORE = {
       {
        "to": 298,
        "text": "Take the quiet way: The Crown in the Cellar",
-       "needs": "grave 2 and item:crown",
+       "needs": "grave 1 and item:crown",
        "effects": []
       }
      ]
@@ -16634,19 +16634,19 @@ window.FGW_LORE = {
       {
        "to": 221,
        "text": "Reach for something rarer: The Mender of the Rings",
-       "needs": "forge 4 and runes 2",
+       "needs": "forge 3 and runes 1",
        "effects": []
       },
       {
        "to": 266,
        "text": "Settle into your calling: Sela's Sparks",
-       "needs": "forge 2",
+       "needs": "forge 1",
        "effects": []
       },
       {
        "to": 269,
        "text": "Settle into your calling: The Pegboard Returns",
-       "needs": "forge 2 and item:gear",
+       "needs": "forge 1 and item:gear",
        "effects": []
       },
       {
@@ -16692,13 +16692,13 @@ window.FGW_LORE = {
       {
        "to": 222,
        "text": "Reach for something rarer: Both Sides of the Bridge",
-       "needs": "works 3 and horde 3",
+       "needs": "works 2 and horde 2",
        "effects": []
       },
       {
        "to": 304,
        "text": "Settle into your calling: Mott's Friend",
-       "needs": "horde 1 and speech 2",
+       "needs": "horde 1 and speech 1",
        "effects": []
       }
      ]
@@ -16774,37 +16774,37 @@ window.FGW_LORE = {
       {
        "to": 245,
        "text": "Reach for something rarer: The Shadow Treasury",
-       "needs": "evil 2 and ledger 3 and good 2",
+       "needs": "evil 1 and ledger 2 and good 1",
        "effects": []
       },
       {
        "to": 251,
        "text": "Take the quiet way: Every Number Right",
-       "needs": "ledger 2",
+       "needs": "ledger 1",
        "effects": []
       },
       {
        "to": 255,
        "text": "Reach for something rarer: The Smuggler's Secret Treasure",
-       "needs": "trade 3 and stealth 2",
+       "needs": "trade 2 and stealth 1",
        "effects": []
       },
       {
        "to": 256,
        "text": "Settle into your calling: Friends in High Places",
-       "needs": "evil 1 and charisma 2",
+       "needs": "evil 1 and charisma 1",
        "effects": []
       },
       {
        "to": 257,
        "text": "Settle into your calling: Prince of the Market",
-       "needs": "evil 2 and trade 3",
+       "needs": "evil 1 and trade 2",
        "effects": []
       },
       {
        "to": 261,
        "text": "Take the quiet way: The Shadow You Kept",
-       "needs": "stealth 2",
+       "needs": "stealth 1",
        "effects": []
       },
       {
@@ -16860,7 +16860,7 @@ window.FGW_LORE = {
       {
        "to": 225,
        "text": "Settle into your calling: The Gatekeeper Who Charges",
-       "needs": "evil 1 and spear 2",
+       "needs": "evil 1 and spear 1",
        "effects": []
       },
       {
@@ -16872,7 +16872,7 @@ window.FGW_LORE = {
       {
        "to": 231,
        "text": "Take the quiet way: A Wall Without a War",
-       "needs": "spear 2",
+       "needs": "spear 1",
        "effects": []
       }
      ]
@@ -17030,19 +17030,19 @@ window.FGW_LORE = {
       {
        "to": 264,
        "text": "Reach for something rarer: The Gear That Hears",
-       "needs": "forge 4 and intelligence 3",
+       "needs": "forge 3 and intelligence 2",
        "effects": []
       },
       {
        "to": 267,
        "text": "Settle into your calling: The Toy Maker",
-       "needs": "forge 2 and good 1",
+       "needs": "forge 1 and good 1",
        "effects": []
       },
       {
        "to": 270,
        "text": "Take the quiet way: The Broken Anvil",
-       "needs": "forge 2",
+       "needs": "forge 1",
        "effects": []
       }
      ]
@@ -17131,7 +17131,7 @@ window.FGW_LORE = {
       {
        "to": 247,
        "text": "Settle into your calling: The Silent Partner",
-       "needs": "evil 2 and coins 6",
+       "needs": "evil 1 and coins 5",
        "effects": []
       }
      ]
@@ -17251,19 +17251,19 @@ window.FGW_LORE = {
       {
        "to": 284,
        "text": "Settle into your calling: The Road Healer's Cart",
-       "needs": "healing 2 and item:tools",
+       "needs": "healing 1 and item:tools",
        "effects": []
       },
       {
        "to": 287,
        "text": "Settle into your calling: The Herb Girl's Teacher",
-       "needs": "healing 2 and horde 1",
+       "needs": "healing 1 and horde 1",
        "effects": []
       },
       {
        "to": 290,
        "text": "Take the quiet way: The Cure That Came Late",
-       "needs": "healing 2",
+       "needs": "healing 1",
        "effects": []
       }
      ]
@@ -17360,7 +17360,7 @@ window.FGW_LORE = {
       {
        "to": 220,
        "text": "Reach for something rarer: Founder of the Second Meadow",
-       "needs": "runes 3 and item:heartbook",
+       "needs": "runes 2 and item:heartbook",
        "effects": []
       },
       {
@@ -17372,7 +17372,7 @@ window.FGW_LORE = {
       {
        "to": 279,
        "text": "Settle into your calling: The Map Makers",
-       "needs": "runes 2",
+       "needs": "runes 1",
        "effects": []
       }
      ]
@@ -17500,19 +17500,19 @@ window.FGW_LORE = {
       {
        "to": 219,
        "text": "Reach for something rarer: The King's Own Chair",
-       "needs": "horde 3 and speech 2",
+       "needs": "horde 2 and speech 1",
        "effects": []
       },
       {
        "to": 303,
        "text": "Settle into your calling: Hobb's Hill",
-       "needs": "horde 2 and speech 1",
+       "needs": "horde 1 and speech 1",
        "effects": []
       },
       {
        "to": 306,
        "text": "Settle into your calling: Teodor's Book",
-       "needs": "horde 1 and intelligence 2",
+       "needs": "horde 1 and intelligence 1",
        "effects": []
       }
      ]
@@ -17624,13 +17624,13 @@ window.FGW_LORE = {
       {
        "to": 254,
        "text": "Reach for something rarer: The Road That Pays Everyone",
-       "needs": "trade 3 and good 2",
+       "needs": "trade 2 and good 1",
        "effects": []
       },
       {
        "to": 262,
        "text": "Take the quiet way: Rich and Watched",
-       "needs": "coins 6",
+       "needs": "coins 5",
        "effects": []
       }
      ]
@@ -17947,19 +17947,19 @@ window.FGW_LORE = {
       {
        "to": 249,
        "text": "Settle into your calling: The Toll Road",
-       "needs": "evil 1 and trade 2",
+       "needs": "evil 1 and trade 1",
        "effects": []
       },
       {
        "to": 253,
        "text": "Settle into your calling: The Purse That Pays Both Sides",
-       "needs": "evil 2 and horde 1",
+       "needs": "evil 1 and horde 1",
        "effects": []
       },
       {
        "to": 258,
        "text": "Settle into your calling: Fair Trade Linnet",
-       "needs": "trade 2 and good 1",
+       "needs": "trade 1 and good 1",
        "effects": []
       },
       {
@@ -18052,7 +18052,7 @@ window.FGW_LORE = {
       {
        "to": 310,
        "text": "Reach for something rarer: The Meadow's Second Heart",
-       "needs": "forge 2 and runes 2",
+       "needs": "forge 1 and runes 1",
        "effects": []
       },
       {
@@ -18496,7 +18496,7 @@ window.FGW_LORE = {
       {
        "to": 301,
        "text": "Reach for something rarer: Conqueror of the Mist",
-       "needs": "evil 2 and runes 2",
+       "needs": "evil 1 and runes 1",
        "effects": []
       }
      ]
@@ -18517,7 +18517,7 @@ window.FGW_LORE = {
       {
        "to": 217,
        "text": "Step back through the mist, ahead of yourself",
-       "needs": "runes 3 and item:mistmap",
+       "needs": "runes 2 and item:mistmap",
        "effects": []
       },
       {
@@ -18934,7 +18934,7 @@ window.FGW_LORE = {
       {
        "to": 285,
        "text": "Stay on and run the camp",
-       "needs": "healing 2 and good 2",
+       "needs": "healing 1 and good 1",
        "effects": []
       }
      ]
@@ -19044,7 +19044,7 @@ window.FGW_LORE = {
       {
        "to": 273,
        "text": "Reach for something rarer: The Tyrant Who Was Forgiven",
-       "needs": "evil 3 and good 1",
+       "needs": "evil 2 and good 1",
        "effects": []
       }
      ]
@@ -19754,6 +19754,78 @@ window.FGW_LORE = {
        "text": "Take a season to learn what the valley needs",
        "needs": "",
        "effects": []
+      },
+      {
+       "to": 216,
+       "text": "Reach for something rarer: Hero of the Lands",
+       "needs": "spear 2 and good 2 or item:scar and defence 2",
+       "effects": []
+      },
+      {
+       "to": 218,
+       "text": "Reach for something rarer: The Remembered",
+       "needs": "intelligence 3",
+       "effects": []
+      },
+      {
+       "to": 220,
+       "text": "Reach for something rarer: Founder of the Second Meadow",
+       "needs": "runes 2 and item:heartbook",
+       "effects": []
+      },
+      {
+       "to": 222,
+       "text": "Reach for something rarer: Both Sides of the Bridge",
+       "needs": "works 2 and horde 2",
+       "effects": []
+      },
+      {
+       "to": 224,
+       "text": "Reach for something rarer: The Wall That Walked",
+       "needs": "spear 2 and works 1",
+       "effects": []
+      },
+      {
+       "to": 235,
+       "text": "Reach for something rarer: The Day the Horde Learned",
+       "needs": "speech 2 and horde 1",
+       "effects": []
+      },
+      {
+       "to": 245,
+       "text": "Reach for something rarer: The Shadow Treasury",
+       "needs": "evil 1 and ledger 2 and good 1",
+       "effects": []
+      },
+      {
+       "to": 255,
+       "text": "Reach for something rarer: The Smuggler's Secret Treasure",
+       "needs": "trade 2 and stealth 1",
+       "effects": []
+      },
+      {
+       "to": 273,
+       "text": "Reach for something rarer: The Tyrant Who Was Forgiven",
+       "needs": "evil 2 and good 1",
+       "effects": []
+      },
+      {
+       "to": 282,
+       "text": "Reach for something rarer: The Iron Captain's Last Orders",
+       "needs": "evil 1 and defence 2",
+       "effects": []
+      },
+      {
+       "to": 292,
+       "text": "Reach for something rarer: The Rust King's Old Friend",
+       "needs": "grave 2 and horde 1",
+       "effects": []
+      },
+      {
+       "to": 310,
+       "text": "Reach for something rarer: The Meadow's Second Heart",
+       "needs": "forge 1 and runes 1",
+       "effects": []
       }
      ]
     },
@@ -19798,6 +19870,72 @@ window.FGW_LORE = {
        "to": 215,
        "text": "Take a season on the hill to learn to listen",
        "needs": "",
+       "effects": []
+      },
+      {
+       "to": 217,
+       "text": "Reach for something rarer: The Visitor from Tomorrow",
+       "needs": "runes 2 and item:mistmap",
+       "effects": []
+      },
+      {
+       "to": 219,
+       "text": "Reach for something rarer: The King's Own Chair",
+       "needs": "horde 2 and speech 1",
+       "effects": []
+      },
+      {
+       "to": 221,
+       "text": "Reach for something rarer: The Mender of the Rings",
+       "needs": "forge 3 and runes 1",
+       "effects": []
+      },
+      {
+       "to": 223,
+       "text": "Reach for something rarer: The Keeper of Second Chances",
+       "needs": "good 2 and healing 2",
+       "effects": []
+      },
+      {
+       "to": 234,
+       "text": "Reach for something rarer: The Teacher of Heroes",
+       "needs": "speech 2 and good 1",
+       "effects": []
+      },
+      {
+       "to": 244,
+       "text": "Reach for something rarer: The Auditor Who Found a Kingdom",
+       "needs": "ledger 2 and intelligence 2",
+       "effects": []
+      },
+      {
+       "to": 254,
+       "text": "Reach for something rarer: The Road That Pays Everyone",
+       "needs": "trade 2 and good 1",
+       "effects": []
+      },
+      {
+       "to": 264,
+       "text": "Reach for something rarer: The Gear That Hears",
+       "needs": "forge 3 and intelligence 2",
+       "effects": []
+      },
+      {
+       "to": 274,
+       "text": "Reach for something rarer: The Door That Opens Inward",
+       "needs": "runes 3",
+       "effects": []
+      },
+      {
+       "to": 291,
+       "text": "Reach for something rarer: The Lantern of the Dead",
+       "needs": "grave 2 and good 1",
+       "effects": []
+      },
+      {
+       "to": 301,
+       "text": "Reach for something rarer: Conqueror of the Mist",
+       "needs": "evil 1 and runes 1",
        "effects": []
       }
      ]
@@ -21692,6 +21830,377 @@ window.FGW_LORE = {
        "effects": [
         "strength+1"
        ]
+      }
+     ]
+    },
+    {
+     "n": 330,
+     "title": "Cold Water",
+     "epilogue": false,
+     "paragraphs": [
+      "The river takes your boots, then your knees; Lew's hand is two arms away."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 70,
+       "text": "Grab Lew's arm and take the blow together",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 69,
+       "text": "Wade back and hold the line",
+       "needs": "",
+       "effects": [
+        "defence+1"
+       ]
+      },
+      {
+       "to": 71,
+       "text": "Let go and swim for the far bank alone",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 331,
+     "title": "The Gate Is Closing",
+     "epilogue": false,
+     "paragraphs": [
+      "The paymaster's men are shouting; the town gate is swinging shut ahead of you."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 59,
+       "text": "Stop at the gate and hand the purse back",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "lose:purse"
+       ]
+      },
+      {
+       "to": 58,
+       "text": "Duck into an alley and think about the chest",
+       "needs": "",
+       "effects": [
+        "stealth+1"
+       ]
+      },
+      {
+       "to": 49,
+       "text": "Keep running",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 332,
+     "title": "The Strongbox Is Heavy",
+     "epilogue": false,
+     "paragraphs": [
+      "The strongbox bangs against your hip; the road to the ford is quiet and very long."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 82,
+       "text": "Put the strongbox back where you found it",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 82,
+       "text": "Hide it and walk back slowly",
+       "needs": "",
+       "effects": [
+        "stealth+1"
+       ]
+      },
+      {
+       "to": 49,
+       "text": "Keep running",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 333,
+     "title": "The Map Is Not Yours",
+     "epilogue": false,
+     "paragraphs": [
+      "The map is in your hand and the fire is behind you; a Horde scout has just noticed."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 209,
+       "text": "Put the map back by the fire",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 209,
+       "text": "Say you are only borrowing it",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 63,
+       "text": "Grab it and run for the dark",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 334,
+     "title": "The Runner Bolts",
+     "epilogue": false,
+     "paragraphs": [
+      "The runner drops the sealed letter and sprints for the trees."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 209,
+       "text": "Let him go and read the letter",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 209,
+       "text": "Shout for Captain Rook",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 63,
+       "text": "Chase him into the dark",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 335,
+     "title": "The Captain's Plume",
+     "epilogue": false,
+     "paragraphs": [
+      "The plumed captain waits alone on the slope, and the line behind you is calling."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 51,
+       "text": "Stop on the slope and shout for the line",
+       "needs": "",
+       "effects": [
+        "defence+1"
+       ]
+      },
+      {
+       "to": 56,
+       "text": "Turn and help the wounded",
+       "needs": "",
+       "effects": [
+        "healing+1"
+       ]
+      },
+      {
+       "to": 47,
+       "text": "Run on, alone",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 336,
+     "title": "The Shield Ring Closes",
+     "epilogue": false,
+     "paragraphs": [
+      "Teodor's shield ring is a dark wall in front of you, and it is closing."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 115,
+       "text": "Stop and look for the thin end",
+       "needs": "",
+       "effects": [
+        "defence+1"
+       ]
+      },
+      {
+       "to": 327,
+       "text": "Raise a white flag",
+       "needs": "",
+       "effects": [
+        "speech+1"
+       ]
+      },
+      {
+       "to": 47,
+       "text": "Charge on, alone",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 337,
+     "title": "Clatter Counts Twice",
+     "epilogue": false,
+     "paragraphs": [
+      "Clatter is counting the riders' pay aloud, and her eyes are on your purse."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 117,
+       "text": "Pay it back before she counts",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 117,
+       "text": "Admit it and ask for time",
+       "needs": "",
+       "effects": [
+        "speech+1"
+       ]
+      },
+      {
+       "to": 162,
+       "text": "Keep it and hope",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 338,
+     "title": "A Lantern at the Fence",
+     "epilogue": false,
+     "paragraphs": [
+      "The buttons are in your sack when a lantern swings round the corner; it is Thorne, and he has not seen your face yet."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 209,
+       "text": "Put the buttons back and say sorry",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 209,
+       "text": "Say you were looking for the digger's shovel",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 66,
+       "text": "Pocket the sack and hope",
+       "needs": "",
+       "effects": []
+      }
+     ]
+    },
+    {
+     "n": 339,
+     "title": "The Light Goes Out",
+     "epilogue": false,
+     "paragraphs": [
+      "Your lantern gutters in the dark under the hill; something below is breathing in time with the Heart."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 209,
+       "text": "Climb back up and tell Oda",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 209,
+       "text": "Light the lantern again and look only at the wall",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 65,
+       "text": "Go deeper into the dark",
+       "needs": "",
+       "effects": []
       }
      ]
     }

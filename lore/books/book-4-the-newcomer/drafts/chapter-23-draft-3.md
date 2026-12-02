@@ -23,8 +23,8 @@ But Teodor is right there. If somebody broke his ring in the dark, before dawn, 
 ## Choices
 
 - [115] Find the wall's thin end and strike it with everyone {defence+1, law+1, works+1}
-- [47] Charge Teodor's shield ring alone in the dark
-- [260] Settle into your calling: The Iron Captain's Lieutenant (needs evil 2 and defence 2)
-- [282] Reach for something rarer: The Iron Captain's Last Orders (needs evil 2 and defence 3)
+- [336] Charge Teodor's shield ring alone in the dark
+- [260] Settle into your calling: The Iron Captain's Lieutenant (needs evil 1 and defence 1)
+- [282] Reach for something rarer: The Iron Captain's Last Orders (needs evil 1 and defence 2)
 - [308] Take the quiet way: The Deserter's Coat (needs evil 1 and spear 1)
 - [327] Meet the Iron Captain under a white flag (needs speech 1 or evil 1) {speech+1}

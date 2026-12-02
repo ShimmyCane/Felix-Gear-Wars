@@ -20,7 +20,7 @@ Tobin's soldiers would not like it. The Horde is the enemy. But the gold is real
 
 - [211] Sell to the squads at fair prices {good+1, trade+1, works+1}
 - [211] Sell to the Horde too, at night {coins+3, horde+1, chaos+1, trade+1, charisma+1}
-- [249] Settle into your calling: The Toll Road (needs evil 1 and trade 2)
-- [253] Settle into your calling: The Purse That Pays Both Sides (needs evil 2 and horde 1)
-- [258] Settle into your calling: Fair Trade Linnet (needs trade 2 and good 1)
+- [249] Settle into your calling: The Toll Road (needs evil 1 and trade 1)
+- [253] Settle into your calling: The Purse That Pays Both Sides (needs evil 1 and horde 1)
+- [258] Settle into your calling: Fair Trade Linnet (needs trade 1 and good 1)
 - [322] Buy the road and put up a toll (needs coins 3) {evil+1, trade+1}

@@ -5,4 +5,4 @@ You stay in the sick houses day and night, until the fever breaks in the village
 ## Choices
 
 - [211] Get up, thinner and wiser {healing+1}
-- [285] Stay on and run the camp (needs healing 2 and good 2)
+- [285] Stay on and run the camp (needs healing 1 and good 1)

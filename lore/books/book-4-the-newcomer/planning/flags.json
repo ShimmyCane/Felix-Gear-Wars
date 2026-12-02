@@ -1314,5 +1314,96 @@
   "note": "new page \"The Warlord's Table\": its text is only the plot so far",
   "at": "2026-12-02",
   "done": false
+ },
+ {
+  "page": 5,
+  "kind": "text",
+  "note": "choices changed in the tree: check the page leads into them (Hold the line and learn how the gear-fighters fight; Help carry the wounded up the hill to Ivo; Charge down the slope alone)",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 9,
+  "kind": "text",
+  "note": "choices changed in the tree: check the page leads into them (Empty the paymaster's chest; Hand the purse back and ask what the little key opens; Run for it with the purse)",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 24,
+  "kind": "text",
+  "note": "choices changed in the tree: check the page leads into them (Pay the riders from your own purse; Make them wait, and keep the books straight; Keep the pay for yourself)",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 330,
+  "kind": "write",
+  "note": "new page \"Cold Water\": its text is only the plot so far",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 331,
+  "kind": "write",
+  "note": "new page \"The Gate Is Closing\": its text is only the plot so far",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 332,
+  "kind": "write",
+  "note": "new page \"The Strongbox Is Heavy\": its text is only the plot so far",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 333,
+  "kind": "write",
+  "note": "new page \"The Map Is Not Yours\": its text is only the plot so far",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 334,
+  "kind": "write",
+  "note": "new page \"The Runner Bolts\": its text is only the plot so far",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 335,
+  "kind": "write",
+  "note": "new page \"The Captain's Plume\": its text is only the plot so far",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 336,
+  "kind": "write",
+  "note": "new page \"The Shield Ring Closes\": its text is only the plot so far",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 337,
+  "kind": "write",
+  "note": "new page \"Clatter Counts Twice\": its text is only the plot so far",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 338,
+  "kind": "write",
+  "note": "new page \"A Lantern at the Fence\": its text is only the plot so far",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 339,
+  "kind": "write",
+  "note": "new page \"The Light Goes Out\": its text is only the plot so far",
+  "at": "2026-12-02",
+  "done": false
  }
 ]

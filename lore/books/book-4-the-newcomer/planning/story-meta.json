@@ -296,7 +296,7 @@
   },
   "101": {
    "road": "sage",
-   "bucket": "B"
+   "bucket": "A"
   },
   "102": {
    "road": "sage"
@@ -984,6 +984,32 @@
   },
   "329": {
    "road": "captain"
+  },
+  "330": {
+   "road": "warden"
+  },
+  "331": {},
+  "332": {
+   "road": "broker"
+  },
+  "333": {
+   "road": "goBetween"
+  },
+  "334": {},
+  "335": {
+   "road": "warden"
+  },
+  "336": {
+   "road": "warden"
+  },
+  "337": {
+   "road": "counting"
+  },
+  "338": {
+   "road": "grave"
+  },
+  "339": {
+   "road": "rune"
   }
  }
 }

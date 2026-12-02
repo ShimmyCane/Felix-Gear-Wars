@@ -4,5 +4,5 @@ You step where they stepped. The air goes cold and tight, like going under water
 
 ## Choices
 
-- [217] Step back through the mist, ahead of yourself (needs runes 3 and item:mistmap)
+- [217] Step back through the mist, ahead of yourself (needs runes 2 and item:mistmap)
 - [211] Follow the smoke back to the Keep {runes+1}
