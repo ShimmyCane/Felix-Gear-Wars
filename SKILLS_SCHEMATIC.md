@@ -90,6 +90,6 @@ flowchart LR
 Status ladder for every page: **blank** (other pages lead here; not written) → **sketch** (a few sentences) → **outline** (beginning,
 middle, resolution and hook) → **draft** (written in full) → **polished** (every spoken line has a speaker; ready for audio).
 
-Lessons behind all of this: `research/lessons_opus.md` (stories and narration) and `tools/cyoa/LESSONS.md` (choose-your-own-adventure).
+Lessons behind all of this: `research/lessons_reimagine.md` (the 4x art, staffing and atmosphere), `research/lessons_opus.md` (stories and narration) and `tools/cyoa/LESSONS.md` (choose-your-own-adventure).
 
 | Campaign 4 atmosphere | `js/c4-atmos.js` (drawn only, follows the game clock) | clouds with ground shadows, bird flocks, sun-following shadows in High-resolution mode, the walking market caravan (`tools/c4_hires_caravan.py`); Settings: Atmosphere |
