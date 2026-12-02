@@ -106,7 +106,7 @@
   },
   "42": {
    "road": "grave",
-   "bucket": "A",
+   "bucket": "B",
    "arc": "redemption"
   },
   "43": {
@@ -658,7 +658,7 @@
   },
   "243": {
    "road": "captain",
-   "bucket": "A",
+   "bucket": "B",
    "arc": "redemption"
   },
   "244": {
@@ -713,7 +713,7 @@
   },
   "256": {
    "road": "broker",
-   "bucket": "A",
+   "bucket": "B",
    "arc": "redemption"
   },
   "257": {
@@ -866,27 +866,27 @@
   },
   "293": {
    "road": "grave",
-   "bucket": "A",
+   "bucket": "B",
    "arc": "redemption"
   },
   "294": {
    "road": "grave",
-   "bucket": "A",
+   "bucket": "B",
    "arc": "redemption"
   },
   "295": {
    "road": "grave",
-   "bucket": "A",
+   "bucket": "B",
    "arc": "redemption"
   },
   "296": {
    "road": "grave",
-   "bucket": "A",
+   "bucket": "B",
    "arc": "redemption"
   },
   "297": {
    "road": "grave",
-   "bucket": "A",
+   "bucket": "B",
    "arc": "redemption"
   },
   "298": {
@@ -1039,12 +1039,12 @@
   },
   "341": {
    "road": "broker",
-   "bucket": "A",
+   "bucket": "B",
    "arc": "redemption"
   },
   "342": {
    "road": "grave",
-   "bucket": "A",
+   "bucket": "B",
    "arc": "redemption"
   },
   "343": {
@@ -1053,32 +1053,32 @@
   },
   "344": {
    "road": "captain",
-   "bucket": "A",
+   "bucket": "B",
    "arc": "redemption"
   },
   "345": {
    "road": "broker",
-   "bucket": "A",
+   "bucket": "B",
    "arc": "redemption"
   },
   "346": {
    "road": "broker",
-   "bucket": "A",
+   "bucket": "B",
    "arc": "redemption"
   },
   "347": {
    "road": "captain",
-   "bucket": "A",
+   "bucket": "B",
    "arc": "redemption"
   },
   "348": {
    "road": "grave",
-   "bucket": "A",
+   "bucket": "B",
    "arc": "redemption"
   },
   "349": {
    "road": "grave",
-   "bucket": "A",
+   "bucket": "B",
    "arc": "redemption"
   },
   "350": {

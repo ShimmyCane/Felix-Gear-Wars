@@ -12,4 +12,6 @@ They come, on the first spring Sunday, in their best coats. You read the names a
 
 By the end, there is hardly a dry eye in the hall. A girl in the second row has fallen asleep against her mother's arm, and nobody wakes her.
 
+There are names you wrote with a shaking hand, and you check each one twice.
+
 The names are read, and the families are here. To be continued.

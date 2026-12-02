@@ -14,4 +14,6 @@ You sit. The stew is hot. The inn is warm. Nobody in the room asks what you used
 
 By the end of the winter you are washing up, and by the spring you are cooking. The company writes, and you write back, and every time somebody passes through, there is always a bowl.
 
+The company never quite forgives the leaving, and sends a stiff letter at midwinter.
+
 The spear is on the wall, and the soup is hot. To be continued.

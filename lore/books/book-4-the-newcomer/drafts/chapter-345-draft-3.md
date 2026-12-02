@@ -12,4 +12,6 @@ By evening, the whole valley is singing, and nobody is quite sure who paid for i
 
 It turns out to have been very good business. Everyone who was fed remembers. Everyone who remembers sends a customer.
 
+The silver is gone, and so is the winter you had planned with it; you manage.
+
 The money is gone, and the friends are many. To be continued.

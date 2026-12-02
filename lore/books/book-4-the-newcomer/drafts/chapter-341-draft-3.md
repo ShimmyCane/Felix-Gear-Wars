@@ -14,4 +14,6 @@ He teaches you the scales. He teaches you how to feel the weight of a sack throu
 
 You made a mistake, and mended it, and the meadow remembers both.
 
+Bartle still counts the sacks twice. He says it is habit. You both know better.
+
 The mill is warm, and the scales are true. To be continued.

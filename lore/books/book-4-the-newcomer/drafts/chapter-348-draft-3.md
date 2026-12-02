@@ -16,4 +16,6 @@ He looks at the crown for a very long time. Then he looks at you. His face is as
 
 He sets the crown on a shelf, where it gathers dust. That night you sleep in the Keep's warm kitchen, with a bowl of soup and a heap of blankets, and nobody locks the door.
 
+The King forgives you at once. The Keep takes longer, and for a year you sit at the end of the table.
+
 The crown is home, and the quiet is kind. To be continued.

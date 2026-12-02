@@ -12,4 +12,6 @@ He is a round, anxious man with ink-stained fingers and a laugh that comes in sh
 
 The bribe turns into a standing lunch. Every Thursday, at noon, he arrives with something in a napkin. You never mention the purse again.
 
+You never quite shake the feeling that the lunch was bought, and you pay for it every week.
+
 You have made a friend in high places. It was not the plan. To be continued.

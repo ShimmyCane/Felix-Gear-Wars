@@ -60,7 +60,7 @@ next published, so the page leads into its new roads.
 39 | Keeper of the Wall | end:life | polished | The watch makes you its keeper; the wall is your calling, and someone waits for you at the east tower. To be continued. |
 40 | Master of the Brass Works | end:life | polished | The brass works is yours to run, and you keep its books twice. Counted twice. To be continued. |
 41 | Dark Lord of the Reed Sea | end:life | polished | A crown on the Reed Sea: everything you wanted, and nobody to share it. To be continued. |
-42 | The Lantern Penitent | end:life | polished | Walking the valley with a lantern to put back what you took, and a friend who walks with you. |
+42 | The Lantern Penitent | end:small | polished | Walking the valley with a lantern to put back what you took, and a friend who walks with you. |
 43 | The Valley's Healer | end:life | polished | Clean water first, always; the hospital is your calling. To be continued. |
 44 | Through the Far Ring | end:life | polished | Another meadow, another Heart; you go through the ring with the friend who answered the second voice. |
 45 | Voice of the Valley | end:life | polished | One empty chair kept for whoever comes next, and someone who sits beside it. |
@@ -250,7 +250,7 @@ next published, so the page leads into its new roads.
 240 | The Ash Road Home | end:life | draft | You walk the green squads home along the Ash Road, and the road feels shorter with company. |
 241 | Always the Teacher | end:small | draft | Everyone you taught is somewhere else; the Keep is quiet; you write them letters. |
 242 | The Trainee Who Quit | end:small | draft | The trainee you pushed hardest packs up and goes; you spend the winter wondering what you could have said. |
-243 | Raiders' Friend | end:life | draft | You lead the raiders who stopped raiding, and teach them to fish, and keep the best seat by the fire. |
+243 | Raiders' Friend | end:small | draft | You lead the raiders who stopped raiding, and teach them to fish, and keep the best seat by the fire. |
 244 | The Auditor Who Found a Kingdom | end:special | draft | Your ledger shows a missing line that points to a forgotten treasury; the valley is rich again, and you are asked to keep it. |
 245 | The Shadow Treasury | end:special | draft | You buy the valley's debts in secret and forgive them all in one night; nobody ever learns who. A hero in disguise. |
 246 | Pim's Partner | end:life | draft | You and Pim run the Works' ledger side by side, and the sums have never been so easy. |
@@ -263,7 +263,7 @@ next published, so the page leads into its new roads.
 253 | The Purse That Pays Both Sides | end:life | draft | You finance both armies and are thanked by both; a courier from each side sits at your table. |
 254 | The Road That Pays Everyone | end:special | draft | Your trade route joins four valleys; every village on it prospers, and the roads are named for you. |
 255 | The Smuggler's Secret Treasure | end:special | draft | The last hidden crate holds the Heart's first gear, which you return to the Keep with a bow. |
-256 | Friends in High Places | end:life | draft | The councillor you bribed turns out to like you; the bribe becomes a standing lunch. |
+256 | Friends in High Places | end:small | draft | The councillor you bribed turns out to like you; the bribe becomes a standing lunch. |
 257 | Prince of the Market | end:life | draft | The traders elect you to a chair no one can quite explain; you keep it, and keep the peace. |
 258 | Fair Trade Linnet | end:life | draft | Linnet's bakery and your wagon become one business, and one table. |
 259 | Captain of the Free Spears | end:life | draft | A company that hires itself out, loyal to its pay and to you; a quartermaster keeps your boots mended. |
@@ -300,11 +300,11 @@ next published, so the page leads into its new roads.
 290 | The Cure That Came Late | end:small | draft | You find the cure a season after you needed it; it saves others, and you carry the lateness. |
 291 | The Lantern of the Dead | end:special | draft | You lay every restless soldier to rest in a single night; their last words are a thank-you, and the valley lights lanterns for you. |
 292 | The Rust King's Old Friend | end:special | draft | The sleepy King wakes long enough to say the dead owe you a favour; you ask for the valley's safety. |
-293 | Crow's Gardener | end:life | draft | You turn the grave field into a garden; the bean rows are beautiful, and the digger who helps becomes your friend. |
-294 | The Quiet Caretaker | end:life | draft | You keep the old battlefield, and the visitors who come to remember often stay to chat. |
-295 | Lantern Walk Friends | end:life | draft | You walk the valley with the lantern, and a friend keeps a lamp lit at every stop. |
-296 | The Memory Keeper | end:life | draft | You write every name on a long scroll, and the families come to hear theirs read. |
-297 | The Reed Sea Garden | end:life | draft | You plant the Reed Sea with willows, and a boat arrives every Saturday. |
+293 | Crow's Gardener | end:small | draft | You turn the grave field into a garden; the bean rows are beautiful, and the digger who helps becomes your friend. |
+294 | The Quiet Caretaker | end:small | draft | You keep the old battlefield, and the visitors who come to remember often stay to chat. |
+295 | Lantern Walk Friends | end:small | draft | You walk the valley with the lantern, and a friend keeps a lamp lit at every stop. |
+296 | The Memory Keeper | end:small | draft | You write every name on a long scroll, and the families come to hear theirs read. |
+297 | The Reed Sea Garden | end:small | draft | You plant the Reed Sea with willows, and a boat arrives every Saturday. |
 298 | The Crown in the Cellar | end:small | draft | You keep the iron crown locked away; the valley never knows how close it came. |
 299 | A Quiet Distance | end:small | draft | People respect you and keep their distance; you tend the graves and wave from the wall. |
 300 | The Field Remembered Wrong | end:small | draft | The valley tells the story of the grave field wrongly, and you do not correct it. |
@@ -348,15 +348,15 @@ next published, so the page leads into its new roads.
 338 | A Lantern at the Fence | page | draft | The buttons are in your sack when a lantern swings round the corner; it is Thorne, and he has not seen your face yet. | 209 Put the buttons back and say sorry {good+1}; 209 Say you were looking for the digger's shovel {charisma+1}; 66 Pocket the sack and hope
 339 | The Light Goes Out | page | draft | Your lantern gutters in the dark under the hill; something below is breathing in time with the Heart. | 209 Climb back up and tell Oda {good+1}; 209 Light the lantern again and look only at the wall {intelligence+1}; 65 Go deeper into the dark
 340 | A Bag of Flour and No Name | end:small | draft | Bartle counts the half-sacks; you leave the meadow with a bag of flour and no name. |
-341 | Bartle's New Apprentice | end:life | draft | You pay back every half-sack and ask Bartle for honest work; he teaches you the scales. |
-342 | The Gravedigger's Apology | end:life | draft | You give back every button and dig graves for a season; Crow lets you keep the spade. |
+341 | Bartle's New Apprentice | end:small | draft | You pay back every half-sack and ask Bartle for honest work; he teaches you the scales. |
+342 | The Gravedigger's Apology | end:small | draft | You give back every button and dig graves for a season; Crow lets you keep the spade. |
 343 | Caught With the Buttons | end:small | draft | Thorne finds you with a sack of dead soldiers' buttons; you leave before breakfast. |
-344 | The Captain Who Laid Down the Spear | end:life | draft | You lay the spear on the table and ask the thin boy to teach you to cook. |
-345 | The Fair That Paid for Itself | end:life | draft | You give the whole silver to the fair; every stall is free for a day. |
-346 | The Toll Paid Forward | end:life | draft | You pay the toll for every traveller who cannot; the lamp is lit for anyone. |
-347 | The Mercenary Who Stayed for Supper | end:life | draft | The company goes on to the next job; you stay, and the quartermaster saves you a seat. |
-348 | The Crown Given Back | end:life | draft | You carry the iron crown to the King and ask to be forgiven. |
-349 | The Tower With the Open Door | end:life | draft | You open the tower door and light a lantern; the marsh comes to supper. |
+344 | The Captain Who Laid Down the Spear | end:small | draft | You lay the spear on the table and ask the thin boy to teach you to cook. |
+345 | The Fair That Paid for Itself | end:small | draft | You give the whole silver to the fair; every stall is free for a day. |
+346 | The Toll Paid Forward | end:small | draft | You pay the toll for every traveller who cannot; the lamp is lit for anyone. |
+347 | The Mercenary Who Stayed for Supper | end:small | draft | The company goes on to the next job; you stay, and the quartermaster saves you a seat. |
+348 | The Crown Given Back | end:small | draft | You carry the iron crown to the King and ask to be forgiven. |
+349 | The Tower With the Open Door | end:small | draft | You open the tower door and light a lantern; the marsh comes to supper. |
 350 | The Spear Becomes a Spade | end:life | draft | You plant beans where the line stood; the old watch comes with watering cans. |
 351 | The Gentle Sergeant | end:life | draft | You teach the quiet recruits to read, and the barracks fills with stories. |
 352 | Lullaby on the Wall | end:life | draft | You sing the night watch a lullaby; the Horde sentries sing it back. |

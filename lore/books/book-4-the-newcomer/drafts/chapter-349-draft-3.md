@@ -12,4 +12,6 @@ Nobody says anything about the rusted army, standing in the water. It is simply 
 
 By the end of the evening there are forty people in the tower, and a fire in the grate, and somebody has found a fiddle. A boy is asleep on the stairs.
 
+The rusted army still stands in the water, and some nights you cannot look at it.
+
 The door is open, and the lamp is lit. To be continued.
