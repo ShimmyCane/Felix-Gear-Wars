@@ -623,7 +623,7 @@
       ctx.beginPath(); rq.forEach(function (c, n) { if (n) ctx.lineTo(c[0], c[1]); else ctx.moveTo(c[0], c[1]); }); ctx.closePath();
       ctx.fillStyle = '#4f8fb8'; ctx.fill();
     });
-    items.push({ d: depth(SIM.STOCK.x, SIM.STOCK.y), draw: function () { var p = toScreen(SIM.STOCK.x + 0.5, SIM.STOCK.y + 0.5); drawAnch(ART.sprite('crate', 0, ART.model('crate').top), p[0], p[1]); } });
+    items.push({ d: depth(SIM.STOCK.x, SIM.STOCK.y), draw: function () { var p = toScreen(SIM.STOCK.x + 0.5, SIM.STOCK.y + 0.5); drawAnch(hiSprite('crate', 1, 1, 1, false, t) || ART.sprite('crate', 0, ART.model('crate').top), p[0], p[1]); } });
     S.buildings.forEach(function (b) {
       var bf = FOOT(b);
       items.push({ d: depth(b.cx, b.cy), draw: function () {
@@ -648,6 +648,7 @@
         var p = toScreen(s.cx + sf.w / 2, s.cy + sf.h / 2), got = 0, total = 0;
         for (var k in s.cost) { total += s.cost[k]; got += s.got[k] || 0; }
         var frac = total ? got / total : 0;
+        if (s.rubble && sf.w === 2 && sf.h === 2) { var hr = hiSprite('rubble', 1, 2, 2, !!s.crew, t, null, spriteRot()); if (hr) { drawAnch(hr, p[0], p[1]); return; } }
         if (frac <= 0) { drawPlot(s.cx, s.cy, sf.w, sf.h); return; }
         var top = ART.model(s.type, sf.w, sf.h).top;
         drawAnch(ART.sprite(s.type, spriteRot(), Math.max(1, Math.ceil(frac * top)), sf.w, sf.h), p[0], p[1]);

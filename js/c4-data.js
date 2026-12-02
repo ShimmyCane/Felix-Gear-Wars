@@ -259,6 +259,10 @@
 
   // The version log, newest first. Shown in the Settings drawer of Campaign 4.
   var VERSIONS = [
+    { v: '0.3.11', when: '2026-12-02', notes: [
+      'The oil press, brass works and rune tower are redrawn at four times the detail, with three stages each; rubble and the stockpile crate too',
+      'Turning press arms and dripping oil, a glowing furnace and turning gear, runes that pulse on the tower, dust over the rubble'
+    ] },
     { v: '0.3.10', when: '2026-12-02', notes: [
       'The market, cart house, trading post, hospital and keep are redrawn at four times the detail (the cart house and hospital have three stages)',
       'A swinging scale and bunting at the market, a turning wheel at the cart house, a watchman on the keep wall'

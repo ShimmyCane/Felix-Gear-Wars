@@ -11,6 +11,6 @@ Done so far: townhall, store, sawmill, pasture, cheesemaker, farm, mill, bakery,
 | 3 | smithy, forge, charcoal, herbs, apiary | done, in the game (0.3.8) |
 | 4 | butcher, chandlery, school, counting, bridge | done, in the game (0.3.9) |
 | 5 | market, cart, trading, hospital, keep | done, in the game (0.3.10) |
-| 6 | oilpress, brassworks, runetower, rubble, the stockpile crate | queued |
+| 6 | oilpress, brassworks, runetower, rubble, the stockpile crate | done, in the game (0.3.11) |
 
 Animals as their own rigs (not skins): cow (batch 1), sheep (batch 2, with the sheepfold), chicken (batch 2, with the coop), then dog, boar.

@@ -182,7 +182,7 @@
 
   // ---- The sprite for a building now. Returns a canvas, or null while it is still being drawn (the caller draws the low-res one). ----
   var sprites = new Map(), pending = [], busy = false, lastFor = {};
-  var SMALL = { 'tree-round': 1, 'tree-pine': 1, 'tree-birch': 1, 'tree-bush': 1, 'rock': 1 };
+  var SMALL = { 'tree-round': 1, 'tree-pine': 1, 'tree-birch': 1, 'tree-bush': 1, 'rock': 1, 'crate': 1 };
   function bakeNow(key, slot, g, offs, w, h, rot) {
     sprites.set(key, bake(posed(g, offs), w, h, rot)); lastFor[slot] = key;
     if (sprites.size > CACHE_MAX) sprites.delete(sprites.keys().next().value);
