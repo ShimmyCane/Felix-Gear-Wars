@@ -985,8 +985,9 @@
       say('Put down the work. The villager is free now.'); updateHud();
     });
     $('deselectBtn').addEventListener('click', function () { selVillager = null; say('Nobody selected.'); updateHud(); });
-    $('zoomIn').addEventListener('click', function () { zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, zoom * 1.25); });
-    $('zoomOut').addEventListener('click', function () { zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, zoom / 1.25); });
+    // the rotate buttons turn the valley a quarter turn each way (the same as the two-finger twist)
+    $('rotLeft').addEventListener('click', function () { rotK = (rotK + 3) % 4; say('Turned.'); });
+    $('rotRight').addEventListener('click', function () { rotK = (rotK + 1) % 4; say('Turned.'); });
     $('quitBtn').addEventListener('click', function () { cancelAnimationFrame(raf); S = null; buildMap(); });
     $('resRetry').addEventListener('click', function () { startLevel(current.id); });
     // keep building: the goals are done, the valley goes on until the player moves to the next level
