@@ -25,7 +25,9 @@
   .playHud { position: absolute; left: 0; right: 0; top: 0; z-index: 2; padding: 8px 12px; pointer-events: none; font-weight: 700; }
   .playHud > * { pointer-events: auto; }
   .playPanel { display: inline-block; max-width: min(360px, 92vw); background: var(--panel, #fff8e8); border: 2px solid var(--ink, #3a2a1a); border-radius: 12px; padding: 6px 10px; font-size: 14px; }
-  .playBottom { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 8px 80px calc(10px + env(safe-area-inset-bottom)); background: var(--panel, #fff8e8); border-top: 2px solid var(--ink, #3a2a1a); }
+  .playBottom { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--panel, #fff8e8); border-top: 2px solid var(--ink, #3a2a1a); }
+  /* the settings gear sits in the bottom-right corner: keep the last line of text clear of it */
+  .playBottom #playMsg { padding-right: 84px; }
 
   .ico { font-size: 26px; line-height: 1; display: block; }
   .infoPanel { position: fixed; right: 8px; left: auto; top: 8px; z-index: 30; width: 240px; max-width: 240px; box-sizing: border-box; background: var(--card, #fffaf0); border: 2px solid var(--ink, #3a2a1a); border-radius: 12px; padding: 8px 10px; font-size: 14px; pointer-events: auto; }
