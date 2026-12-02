@@ -22,7 +22,7 @@ No single ending is over 5% of readers (the specials are rarer still, about 1 to
 
 **The 15 deaths and serious problems we keep (C):** 47 Fallen, 48 Lost, 49 Exiled, 63 Taken by the Horde, 71 Drowned at the Ford, 78 Lost in the Pines, 90 Hunted, 108 Buried by Your Own, 123 Lost in the Ring, 124 Struck by the Ash, 130 Sold Out, 162 Clapped in Irons, 178 Caught Between, 179 The Arrow You Didn't Hear, 182 The Last Ridge.
 
-**The 2 we soften into setbacks that go on (they stop being endings):** 169 The Wrong Side of the Mist (it now leads on to 217 The Visitor from Tomorrow, if the reader has the mist map, or back to the Keep if not) and 184 The Fever Year (you recover, and go on to a happy or suboptimal ending). *Change these two if you prefer others.* The tree still lists them as endings; the change needs their kind set to  and one or two pages after each.
+**The 2 we soften into setbacks that go on (they stop being endings):** 169 The Wrong Side of the Mist (it now leads on to 217 The Visitor from Tomorrow, if the reader has the mist map, or back to the Keep if not) and 184 The Fever Year (you recover, and go on to a happy or suboptimal ending). *Change these two if you prefer others.* The tree still lists them as endings; the change needs their kind set to `page` and one or two pages after each.
 
 ## 2. How to get there
 1. **New endings** (ids 216 to 317, below): 102 stubs, about ten per road: five or six happy, two or three suboptimal, two to four special. They are in `endings-v8.json`, which the story editor loads (unlinked, flagged "not reachable" until wired). Open the editor, pick a stub, and use **Link** to attach it to a page on its road.
