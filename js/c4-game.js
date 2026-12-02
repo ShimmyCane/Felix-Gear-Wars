@@ -129,6 +129,15 @@
   }
 
   // Difficulty: the building-cost multiplier from the settings slider (1 to 10, starting at 3). Saved in the browser.
+  var CARRY_KEY = 'fgw.c4carry';
+  function carrySetting() {
+    try { var v = parseFloat(localStorage.getItem(CARRY_KEY)); if (v >= 0.5 && v <= 10) return v; } catch (e) { /* ignore */ }
+    return 1;
+  }
+  function setCarrySetting(v) {
+    try { localStorage.setItem(CARRY_KEY, String(v)); } catch (e) { /* ignore */ }
+    $('carryLabel').textContent = v + '×';
+  }
   var COST_KEY = 'fgw.c4cost';
   function costSetting() {
     try { var v = parseFloat(localStorage.getItem(COST_KEY)); if (v >= 1 && v <= 10) return v; } catch (e) { /* ignore */ }
@@ -178,6 +187,7 @@
     var carry = !!(S && S.done && !loaded && nextIdx >= 0 && D.LEVELS[nextIdx] && D.LEVELS[nextIdx].id === id);
     current = D.levelById(id);
     D.WORK.costMult = costSetting();
+    D.WORK.carryMult = carrySetting();
     if (loaded) S = loaded;
     else if (carry) SIM.nextLevel(S, id);
     else S = SIM.create(id);
@@ -737,6 +747,9 @@
     $('gear').addEventListener('click', function () { $('drawer').hidden = !$('drawer').hidden; renderSlots(); });
     $('closeDrawer').addEventListener('click', function () { $('drawer').hidden = true; });
     $('btnMap').addEventListener('click', function () { $('drawer').hidden = true; buildMap(); });
+    $('carrySlider').value = String(carrySetting());
+    setCarrySetting(carrySetting());
+    $('carrySlider').addEventListener('input', function () { setCarrySetting(parseFloat(this.value)); });
     $('costSlider').value = String(costSetting());
     $('testToggle').checked = testOn();
     $('testToggle').addEventListener('change', function () { setTest(this.checked); buildMap(); });
