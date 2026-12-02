@@ -251,6 +251,11 @@
 
   // The version log, newest first. Shown in the Settings drawer of Campaign 4.
   var VERSIONS = [
+    { v: '0.3.2', when: '2026-12-02', notes: [
+      'The farm, mill and bakery, the trees, rocks and villagers are redrawn at four times the detail, with animations; the low-resolution versions are made from them',
+      'Villagers, trees and rocks are half the size they were, so the valley is less crowded',
+      'Settings: High-resolution buildings (off by default) shows them in fine detail when you zoom right in, and lets you zoom in further'
+    ] },
     { v: '0.3.1', when: '2026-12-02', notes: [
       'A workplace with nothing to work from asks for its input first (the sawmill gets its wood sooner)',
       'The building panel shows how many of that kind are in use, out of how many there are, and what is stored on site'

@@ -51,7 +51,7 @@ animations are the same kind the viewer plays. The window shows the new drawing 
 
 <div class="stage cmp" id="stage">
   <div class="view"><span class="badge new">NEW &middot; 40 per cell</span><canvas id="cNew"></canvas></div>
-  <div class="view" id="oldBox"><span class="badge old">FIRST PASS &middot; 10 per cell</span><canvas id="cOld"></canvas></div>
+  <div class="view" id="oldBox"><span class="badge old">LOW-RES &middot; 10 per cell</span><canvas id="cOld"></canvas></div>
 </div>
 <div id="status"></div>
 
@@ -64,8 +64,8 @@ animations are the same kind the viewer plays. The window shows the new drawing 
     <button id="right">Turn &#8631;</button>
     <button id="spin">Auto-turn</button>
     <label>Speed <input type="range" id="speed" min="25" max="200" value="100"></label>
-    <label>Size <input type="range" id="zoom" min="4" max="12" value="7"></label>
-    <label><input type="checkbox" id="cmp" checked> compare with first pass</label>
+    <label>Size <input type="range" id="zoom" min="4" max="18" value="7"></label>
+    <label><input type="checkbox" id="cmp" checked> compare with the low-res version</label>
   </div>
 </div>
 
@@ -83,15 +83,12 @@ const DATA = __DATA__;
 const SPECS = DATA.assets;
 /*__ENGINE__*/
 
-const BUILDINGS = {
-  farm:     { name: 'Farm',     ids: ['farm4x'], old: 'old-farm', tiers: false },
-  windmill: { name: 'Windmill', ids: ['windmill4x-t1', 'windmill4x-t2', 'windmill4x-t3'], old: 'old-mill', tiers: true },
-  bakery:   { name: 'Bakery',   ids: ['bakery4x-t1', 'bakery4x-t2', 'bakery4x-t3'], old: 'old-bakery', tiers: true }
-};
-const TIER_NAMES = { windmill: ['The Old Mill', 'The Grinding House', 'The Great Mill'], bakery: ['The Village Oven', 'The Busy Bakehouse', 'The Bakery Shop'] };
+const BUILDINGS = DATA.groups;
+const TIER_NAMES = {};
+Object.keys(BUILDINGS).forEach(function (k) { TIER_NAMES[k] = BUILDINGS[k].tierNames; });
 const $ = function (id) { return document.getElementById(id); };
 
-const S = { b: 'farm', tier: 0, anim: 'idle', phi: 0, play: true, speed: 1, zoom: 7, spin: false, cmp: true, t0: 0, tn: 0, lastKey: '' };
+const S = { b: Object.keys(BUILDINGS)[0], tier: 0, anim: 'idle', phi: 0, play: true, speed: 1, zoom: 7, spin: false, cmp: true, t0: 0, tn: 0, lastKey: '' };
 
 function curId() { const B = BUILDINGS[S.b]; return B.ids[Math.min(S.tier, B.ids.length - 1)]; }
 function animFor(id, name) { return SPECS[id].anims[name] ? name : 'idle'; }
@@ -120,7 +117,7 @@ function render(force) {
   if (!force && key === S.lastKey) { stripsTick(anim, t); return; }
   S.lastKey = key;
   draw($('cNew'), id, anim, fr, phi, S.zoom);
-  if (S.cmp) { draw($('cOld'), B.old, 'idle', 0, phi, S.zoom); }
+  if (S.cmp && B.old) { draw($('cOld'), B.old, 'idle', 0, phi, S.zoom); }
   stripsTick(anim, t);
 }
 
@@ -134,7 +131,7 @@ function stripsTick(anim, t) {
       const k = 't' + i + '|' + id + '|' + a + '|' + fr + '|' + phi;
       if (stripKey['t' + i] === k) return;
       stripKey['t' + i] = k;
-      draw($('tc' + i), id, a, fr, phi, 2.4);
+      draw($('tc' + i), id, a, fr, phi, 2.4 * (B.zoom || 7) / 7);
     });
   }
   const id = curId(), a = animFor(id, anim), fr = frameAt(id, a, t);
@@ -142,7 +139,7 @@ function stripsTick(anim, t) {
     const k = 's' + i + '|' + id + '|' + a + '|' + fr;
     if (stripKey['s' + i] === k) continue;
     stripKey['s' + i] = k;
-    draw($('sc' + i), id, a, fr, i * 90, 2.4);
+    draw($('sc' + i), id, a, fr, i * 90, 2.4 * (B.zoom || 7) / 7);
   }
 }
 
@@ -152,7 +149,7 @@ function buildUi() {
   Object.keys(BUILDINGS).forEach(function (k) {
     const b = document.createElement('button');
     b.textContent = BUILDINGS[k].name; b.className = k === S.b ? 'on' : '';
-    b.onclick = function () { S.b = k; S.tier = 0; S.anim = 'idle'; S.tn = 0; stripKey = {}; buildUi(); render(true); };
+    b.onclick = function () { S.b = k; S.tier = 0; S.anim = 'idle'; S.tn = 0; S.zoom = BUILDINGS[k].zoom || 7; $('zoom').value = S.zoom; stripKey = {}; buildUi(); preload(); render(true); };
     $('tabs').appendChild(b);
   });
   $('tierRow').innerHTML = '';
@@ -160,7 +157,7 @@ function buildUi() {
   if (B.tiers) {
     B.ids.forEach(function (id, i) {
       const b = document.createElement('button');
-      b.textContent = 'Tier ' + (i + 1) + ': ' + TIER_NAMES[S.b][i]; b.className = i === S.tier ? 'on' : '';
+      b.textContent = B.variants ? TIER_NAMES[S.b][i] : 'Tier ' + (i + 1) + ': ' + TIER_NAMES[S.b][i]; b.className = i === S.tier ? 'on' : '';
       b.onclick = function () { S.tier = i; stripKey = {}; buildUi(); render(true); };
       $('tierRow').appendChild(b);
     });
@@ -178,18 +175,19 @@ function buildUi() {
   $('animText').textContent = (spec.anims[S.anim] || spec.anims.idle).text;
   // info
   const g = geo(curId());
-  const og = geo(B.old);
+  const og = B.old ? geo(B.old) : null;
   const adds = (spec.adds || []).map(function (x) { return '<li>' + x + '</li>'; }).join('');
   $('infoCard').innerHTML =
     '<b>' + spec.name + '</b><p>' + spec.description + '</p>' +
     '<p class="stats">New: ' + g.F + ' &times; ' + g.F + ' voxels across, ' + frameVox(curId(), 'idle', 0).length.toLocaleString() + ' voxels showing, ' + spec.parts.length.toLocaleString() + ' parts, ' +
-    Object.keys(spec.anims).length + ' animations. First pass: ' + og.F + ' &times; ' + og.F + ', ' + og.base.length.toLocaleString() + ' voxels. That is 4&times; the resolution across and ' +
-    Math.round(frameVox(curId(), 'idle', 0).length / Math.max(1, og.base.length)) + '&times; the voxels.</p>' +
+    Object.keys(spec.anims).length + ' animations.' + (og ? ' Low-res version: ' + og.F + ' &times; ' + og.F + ', ' + og.base.length.toLocaleString() + ' voxels. That is 4&times; the resolution across.' : '') + '</p>' +
     (adds ? '<details open><summary>' + (B.tiers ? 'What the tiers add' : 'What it is') + '</summary><ul>' + adds + '</ul></details>' : '') +
     '<details><summary>Original prompt (first pass)</summary><p>' + (spec.prompt_original || '') + '</p></details>' +
     '<details><summary>Expanded prompt (this drawing)</summary><p>' + (spec.prompt || '') + '</p></details>';
   // strips
   $('tierH').style.display = B.tiers ? '' : 'none';
+  $('tierH').textContent = B.variants ? 'All variants' : 'All three tiers';
+  $('oldBox').style.display = (S.cmp && B.old) ? '' : 'none';
   $('tierStrip').style.display = B.tiers ? '' : 'none';
   $('tierStrip').innerHTML = '';
   if (B.tiers) B.ids.forEach(function (id, i) {
@@ -203,8 +201,7 @@ function buildUi() {
     d.innerHTML = '<canvas id="sc' + i + '"></canvas><div class="cap">' + n + '</div>';
     $('sideStrip').appendChild(d);
   });
-  $('oldBox').style.display = S.cmp ? '' : 'none';
-  $('stage').className = 'stage' + (S.cmp ? ' cmp' : '');
+  $('stage').className = 'stage' + (S.cmp && B.old ? ' cmp' : '');
   $('play').textContent = S.play ? 'Pause' : 'Play';
   $('spin').className = S.spin ? 'on' : '';
 }
@@ -251,6 +248,7 @@ if (q.get('tier')) S.tier = +q.get('tier') - 1;
 if (q.get('anim')) S.anim = q.get('anim');
 if (q.get('phi')) S.phi = +q.get('phi');
 if (q.get('play') === '0') S.play = false;
+S.zoom = BUILDINGS[S.b].zoom || 7; $('zoom').value = S.zoom;
 buildUi();
 preload();
 render(true);

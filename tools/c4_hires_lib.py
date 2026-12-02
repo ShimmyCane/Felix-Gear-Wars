@@ -16,6 +16,8 @@ import math
 HIDE = (0, 0, -999)
 
 PAL = {
+    # leaves and bark
+    'leaf': '#4f9a4a', 'leaf2': '#7cb34b', 'pine': '#2f6b45', 'trunk': '#7a4b2a', 'bark': '#6b4a30', 'birch': '#efe9da', 'berry': '#c8323a', 'handle': '#8a5a2e',
     # stone and masonry
     'stone': '#d6c9ad', 'stone2': '#c9bb9c', 'stone3': '#e2d7bd', 'mortar': '#a99a7c', 'plinth': '#b3a584', 'slate': '#8f8a82',
     # roofs
@@ -40,7 +42,11 @@ PAL = {
 
 
 def col(name):
-    return PAL.get(name, name)
+    if name in PAL:
+        return PAL[name]
+    if isinstance(name, str) and (name[:1] in '#@'):
+        return name
+    raise KeyError('unknown colour name: %r' % (name,))
 
 
 def hf(*a):

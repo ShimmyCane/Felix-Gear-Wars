@@ -30,6 +30,11 @@
   var TEST_KEY = 'fgw.c4test';
   function testOn() { try { return localStorage.getItem(TEST_KEY) === '1'; } catch (e) { return false; } }
   function setTest(on) { try { localStorage.setItem(TEST_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ } }
+  // High-resolution buildings (settings toggle, off by default): the farm, mill and bakery are drawn at 40 voxels to the cell when the
+  // player is zoomed right in, and the zoom can go in further. The drawings load only when this is on (js/c4-hires-art.js).
+  var HIRES_KEY = 'fgw.c4.hires', HI_ZOOM = 0.9, HI_MAX_ZOOM = 3;
+  function hiresOn() { try { return localStorage.getItem(HIRES_KEY) === '1'; } catch (e) { return false; } }
+  function setHires(on) { try { localStorage.setItem(HIRES_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ } }
   function campaignOpen() { return testOn() || previewOn() || campaign3Done(); }
   function levelOpen(i) {
     if (testOn()) return true;
@@ -121,9 +126,20 @@
     });
     $('verInfo') && ($('verInfo').textContent = 'Campaign 4, version ' + D.VERSIONS[0].v);
   }
-  var MIN_ZOOM = 0.01, MAX_ZOOM = 1;          // zoom in to the artwork at 1:1; zoom out as far as you like
+  var root = window;
+  var MIN_ZOOM = 0.01, MAX_ZOOM = 1;          // zoom in to the artwork at 1:1 (3:1 with high-resolution buildings); zoom out as far as you like
+  function applyHires() {
+    var on = hiresOn() && !!root.C4HI;
+    MAX_ZOOM = on ? HI_MAX_ZOOM : 1;
+    if (on) root.C4HI.load();
+    if (zoom > MAX_ZOOM) { zoom = MAX_ZOOM; applyCamera(); }
+  }
   var LOD_FRACTION = 0.6;                     // zoomed out below this share of the fit to the screen: houses as hatched blocks, people as dots
 
+  // The high-resolution sprite for something, or null (then the normal one is drawn): only when the setting is on, the data has loaded and the player is zoomed right in.
+  function hiOn() { return hiresOn() && zoom >= HI_ZOOM && !!root.C4HI && root.C4HI.ready(); }
+  function hiSprite(type, stage, size, working, t, plots) { return hiOn() ? root.C4HI.sprite(type, stage, size, working, t, plots) : null; }
+  function personSprite(key) { return (hiOn() && root.C4HI.person(key)) || ART.sprite(key, 0, ART.model(key).top); }
   function applyCamera() { Z = zoom; TX = TX0 + panX; TY = TY0 + panY; }
   function layout() {
     var w = window.innerWidth, h = window.innerHeight;
@@ -277,7 +293,7 @@
     var hit = null, hitD = 1e9;
     S.villagers.forEach(function (v, i) {
       var sp = villagerSpot(v, i), q = toScreen(sp.cx, sp.cy);
-      var d = Math.hypot(px - (q[0] * Z + TX), py - (q[1] * Z + TY - 14 * Z));
+      var d = Math.hypot(px - (q[0] * Z + TX), py - (q[1] * Z + TY - 7 * Z));
       if (d < 20 && d < hitD) { hit = v; hitD = d; }
     });
     if (hit) {
@@ -486,8 +502,8 @@
     var items = [];
     function depth(cx, cy) { var v = toView(cx, cy); return v.x + v.y; }
     S.trees.forEach(function (tr) { if (tr.phase > 0) items.push({ d: depth(tr.cx, tr.cy), draw: function () { var p = toScreen(tr.cx + 0.5, tr.cy + 0.5); var tk = 'tree-' + (tr.variant || 'round');
-      drawAnch(ART.sprite(tk, 0, ART.model(tk).top), p[0], p[1]); } }); });
-    S.rocks.forEach(function (r) { if (r.phase > 0) items.push({ d: depth(r.cx, r.cy), draw: function () { var p = toScreen(r.cx + 0.5, r.cy + 0.5); drawAnch(ART.sprite('rock', 0, ART.model('rock').top), p[0], p[1]); } }); });
+      drawAnch(hiSprite(tk, 1, 1, !!tr.worker, t) || ART.sprite(tk, 0, ART.model(tk).top), p[0], p[1]); } }); });
+    S.rocks.forEach(function (r) { if (r.phase > 0) items.push({ d: depth(r.cx, r.cy), draw: function () { var p = toScreen(r.cx + 0.5, r.cy + 0.5); drawAnch(hiSprite('rock', 1, 1, false, t) || ART.sprite('rock', 0, ART.model('rock').top), p[0], p[1]); } }); });
     // ponds: a blue two by two of water (fishing spots)
     (S.ponds || []).forEach(function (pd) {
       var wq = [[pd.cx, pd.cy], [pd.cx + 2, pd.cy], [pd.cx + 2, pd.cy + 2], [pd.cx, pd.cy + 2]].map(function (c) { return toScreen(c[0], c[1]); });
@@ -505,9 +521,10 @@
       items.push({ d: depth(b.cx, b.cy), draw: function () {
         var h = (D.BUILD[b.type].size || 1) / 2, p = toScreen(b.cx + h, b.cy + h);
         var breathe = 1 + 0.012 * Math.sin(t * 2.1 + b.cx * 3 + b.cy);
-        drawAnch(ART.sprite(b.type, 0, ART.model(b.type, b.size).top, b.size), p[0], p[1], breathe);
-        // the bakery's oven glows while someone is baking
-        if (b.type === 'bakery' && b.worker) {
+        var hi = hiSprite(b.type, b.stage || 1, b.size, !!b.worker, t, b.plots ? b.plots.map(function (q) { return q.ph; }) : null);
+        drawAnch(hi || ART.sprite(b.type, 0, ART.model(b.type, b.size).top, b.size), p[0], p[1], hi ? 1 : breathe);
+        // the bakery's oven glows while someone is baking (the high-res bakery has its own glow)
+        if (b.type === 'bakery' && b.worker && !hi) {
           var gx = toScreen(b.cx + b.size * 0.5, b.cy + b.size + 0.1), a = 0.35 + 0.2 * Math.sin(t * 6);
           var rg = ctx.createRadialGradient(gx[0], gx[1] - 10, 2, gx[0], gx[1] - 10, 18);
           rg.addColorStop(0, 'rgba(255,170,60,' + a + ')'); rg.addColorStop(1, 'rgba(255,170,60,0)');
@@ -532,7 +549,7 @@
         if (pos.phase === 'work') key = 'person-s-0-hammer-' + (Math.floor(t * 4) % 2);
         else if (pos.phase === 'idle') key = 'person-s-0-none-0';
         else key = 'person-' + (Math.floor(t * 5) % 2) + '-' + (pos.carry ? 1 : 0) + '-none-0';
-        drawAnch(ART.sprite(key, 0, ART.model(key).top), p[0], p[1]);
+        drawAnch(personSprite(key), p[0], p[1]);
       } });
     });
     // villagers: at their workplace, or idle at home (or the stockpile)
@@ -545,7 +562,7 @@
       }
       var p = toScreen(spot.cx, spot.cy), key = ART.personKey(lookOf(v, mv, t));
       items.push({ d: depth(spot.cx, spot.cy) + 0.01, draw: function () {
-        drawAnch(ART.sprite(key, 0, ART.model(key).top), p[0], p[1]);
+        drawAnch(personSprite(key), p[0], p[1]);
         if (playing) {
           var bounce = Math.abs(Math.sin((performance.now() / 1000 + idx) * 4));
           ctx.beginPath(); ctx.arc(p[0] + 9 / Z, p[1] - (2 + bounce * 12) / Z, 2.6 / Z, 0, Math.PI * 2);
@@ -823,6 +840,9 @@
     setCarrySetting(carrySetting());
     $('carrySlider').addEventListener('input', function () { setCarrySetting(parseFloat(this.value)); });
     $('costSlider').value = String(costSetting());
+    $('hiresToggle').checked = hiresOn();
+    $('hiresToggle').addEventListener('change', function () { setHires(this.checked); applyHires(); if (S) draw(); });
+    applyHires();
     $('testToggle').checked = testOn();
     $('testToggle').addEventListener('change', function () { setTest(this.checked); buildMap(); });
     setCostSetting(costSetting());
@@ -846,8 +866,10 @@
       var idx = S.villagers.map(function (v) { return v.id; }).indexOf(vid);
       if (idx < 0) return false;
       var sp = villagerSpot(S.villagers[idx], idx), q = toScreen(sp.cx, sp.cy);
-      handleTap(q[0] * Z + TX, q[1] * Z + TY - 14 * Z); return true;
+      handleTap(q[0] * Z + TX, q[1] * Z + TY - 7 * Z); return true;
     },
+    focus: function (cx, cy) { var q = toScreen(cx + 1, cy + 1); applyCamera(); panX += cv.clientWidth / 2 - (q[0] * Z + TX); panY += (cv.clientHeight - 150) / 2 - (q[1] * Z + TY); applyCamera(); draw(); },
+    setZoom: function (z) { zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, z); draw(); },
     camera: function () { return { zoom: zoom, panX: panX, panY: panY, Z: Z, rot: rotK }; },
     turnQuarter: function () { rotK = (rotK + 1) % 4; },
     roundTrip: function (cx, cy) { var p = toScreen(cx + 0.5, cy + 0.5); return screenToCell(p[0] * Z + TX, p[1] * Z + TY); },

@@ -21,6 +21,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from c4_hires_lib import (Raster, Spec, PAL, col, hf, lerp, solid_round, masonry_color, brick_wall, gable_roof, cone, sail_pose)  # noqa: E402
+import c4_hires_creatures as cr  # noqa: E402
 
 ROOT = os.path.join(HERE, '..')
 OUT = os.path.join(ROOT, 'assets', 'hires')
@@ -1020,24 +1021,308 @@ def write_prompts_md(specs):
         fh.write('\n'.join(L) + '\n')
 
 
+# ---------------------------------------------------------------- the registry (the skill adds a line here for each new asset)
+
+# game building id -> the viewer assets drawn for it (one per tier, a farm has one). `aliases` are other names people use.
+SHOWCASE_ROLES = [('farmer', 'm', False, 'hoe'), ('baker', 'm', False, 'peel'), ('miller', 'm', False, 'none'), ('builder', 'm', False, 'hammer'),
+                  ('miner', 'm', False, 'pick'), ('woodcutter', 'm', False, 'axe'), ('farmer', 'f', False, 'sickle'), ('none', 'm', True, 'none')]
+
+
+def showcase_person(role, sex, kid, tool):
+    roles = cr.read_roles()
+    w = roles.get(role, roles['none'])
+    res = {'shirt': w['shirt'], 'hat': w['hat'], 'pants': w['pants'], 'apron': w.get('apron', w['shirt']), 'skirt': '#8a3a6a', 'hair': '#2a1a10', 'kidshirt': '#f0b850'}
+    if kid:
+        res['hat'] = '#e0583a'
+    sp = cr.build_person(None if role == 'none' else role, sex, kid, resolve=res, tool=tool)
+    sp.id = 'villager-' + role.replace(' ', '-') + ('-kid' if kid else '-f' if sex == 'f' else '')
+    return sp
+
+
+# game building id -> the viewer assets drawn for it (one per tier, a farm has one). `aliases` are other names people use.
+REGISTRY = {
+    'farm': [build_farm],
+    'mill': [lambda: build_windmill(1), lambda: build_windmill(2), lambda: build_windmill(3)],
+    'bakery': [lambda: build_bakery(1), lambda: build_bakery(2), lambda: build_bakery(3)],
+    'tree-round': [lambda: cr.build_tree('round')], 'tree-pine': [lambda: cr.build_tree('pine')],
+    'tree-birch': [lambda: cr.build_tree('birch')], 'tree-bush': [lambda: cr.build_tree('bush')],
+    'rock': [cr.build_rock],
+    'deer': [cr.build_deer], 'rabbit': [cr.build_rabbit],
+    'villager': [(lambda r=r, sx=sx, k=k, t=t: showcase_person(r, sx, k, t)) for (r, sx, k, t) in SHOWCASE_ROLES],
+}
+ALIASES = {'windmill': 'mill', 'wind mill': 'mill', 'bakehouse': 'bakery', 'villagers': 'villager', 'people': 'villager', 'person': 'villager',
+           'ore': 'rock', 'ores': 'rock', 'rocks': 'rock', 'animals': ['deer', 'rabbit'], 'trees': ['tree-round', 'tree-pine', 'tree-birch', 'tree-bush'],
+           'tree': ['tree-round', 'tree-pine', 'tree-birch', 'tree-bush']}
+# how the review page groups them: (tab key, tab name, registry keys)
+PAGE_GROUPS = [('farm', 'Farm', ['farm']), ('mill', 'Windmill', ['mill']), ('bakery', 'Bakery', ['bakery']),
+               ('trees', 'Trees', ['tree-round', 'tree-pine', 'tree-birch', 'tree-bush']), ('rock', 'Rock and ore', ['rock']),
+               ('animals', 'Animals', ['deer', 'rabbit']), ('villager', 'Villagers', ['villager'])]
+DISPLAY = {'farm': 'Farm', 'mill': 'Windmill', 'bakery': 'Bakery'}
+TIER_NAMES = {'mill': ['The Old Mill', 'The Grinding House', 'The Great Mill'], 'bakery': ['The Village Oven', 'The Busy Bakehouse', 'The Bakery Shop']}
+# what the game shows, and the animation it plays when idle / at work
+GAME_ANIMS = {'farm': {'idle': 'idle'}, 'mill': {'idle': 'idle', 'work': 'work'}, 'bakery': {'idle': 'idle', 'work': 'bake'},
+              'tree-round': {'idle': 'idle', 'work': 'shake'}, 'tree-pine': {'idle': 'idle', 'work': 'shake'}, 'tree-birch': {'idle': 'idle', 'work': 'shake'},
+              'tree-bush': {'idle': 'idle', 'work': 'shake'}, 'rock': {'idle': 'idle'}}
+# items drawn into assets/specs/campaign4-items.json rather than the buildings file
+ITEM_KEYS = ('deer', 'rabbit')
+
+
+def resolve(names):
+    out = []
+    for n in names:
+        k = ALIASES.get(n.lower().strip(), n.lower().strip())
+        for kk in (k if isinstance(k, list) else [k]):
+            if kk not in REGISTRY:
+                raise SystemExit('no hi-res design for "%s" yet (known: %s). Add a builder to REGISTRY.' % (n, ', '.join(sorted(REGISTRY))))
+            if kk not in out:
+                out.append(kk)
+    return out
+
+
+# ---------------------------------------------------------------- the low-resolution version (10 voxels to the cell)
+
+def voxels_of(spec_json, anim='idle', frame=0):
+    """The voxels showing in one frame: {(x, y, z): (colour, tag)}. Same rules as the viewer: a voxel per tag, the later part wins."""
+    cells = {}
+    n = 0
+    for p in spec_json['parts']:
+        q = p['p']
+        c = int(p['c'][1:], 16)
+        if p['s'] == 'box':
+            for z in range(q[2], q[5]):
+                for y in range(q[1], q[4]):
+                    for x in range(q[0], q[3]):
+                        cells[(x, y, z, p['t'])] = (n, c)
+                        n += 1
+        else:
+            cx, cy, cz, rx, ry, rz = q
+            for z in range(max(0, int(math.floor(cz - rz))), int(cz + rz) + 1):
+                for y in range(max(0, int(math.floor(cy - ry))), int(cy + ry) + 1):
+                    for x in range(max(0, int(math.floor(cx - rx))), int(cx + rx) + 1):
+                        if ((x + .5 - cx) / rx) ** 2 + ((y + .5 - cy) / ry) ** 2 + ((z + .5 - cz) / rz) ** 2 <= 1:
+                            cells[(x, y, z, p['t'])] = (n, c)
+                            n += 1
+    offs = spec_json['anims'][anim]['o']
+    out = {}
+    for (x, y, z, t), (order, c) in cells.items():
+        o = offs.get(t)
+        if o:
+            d = o[min(frame, len(o) - 1)]
+            x, y, z = x + d[0], y + d[1], z + d[2]
+        if x < 0 or y < 0 or z < 0 or x >= 80 or y >= 80:
+            continue
+        cur = out.get((x, y, z))
+        if cur is None or order >= cur[0]:
+            out[(x, y, z)] = (order, c, t)
+    return {k: (v[1], v[2]) for k, v in out.items()}
+
+
+def nearest_name(c, names):
+    r, g, b = (c >> 16) & 255, (c >> 8) & 255, c & 255
+    best, bd = None, 1e9
+    for nm, hx in names.items():
+        v = int(hx.lstrip('#'), 16)
+        d = (r - ((v >> 16) & 255)) ** 2 + (g - ((v >> 8) & 255)) ** 2 + (b - (v & 255)) ** 2
+        if d < bd:
+            best, bd = nm, d
+    return best
+
+
+def lowres_from_hires(spec_json, palette, names_only=False):
+    """Four-by-four-by-four blocks of the hi-res voxels become one voxel (80 across becomes 20). A block is filled when enough of it is
+    (thin things such as sails and fences count for more), and takes its most common colour, named from the palette.
+    Returns (boxes, new palette entries)."""
+    vox = voxels_of(spec_json)
+    blocks = {}
+    for (x, y, z), (c, t) in vox.items():
+        w = 1.4 if t in ('flag', 'scarms', 'schead', 'schat', 'scbody', 'scpost') else 1.0
+        b = blocks.setdefault((x // 4, y // 4, z // 4), {'w': 0.0, 'c': {}})
+        b['w'] += w
+        b['c'][c] = b['c'].get(c, 0.0) + w
+    names = dict(palette)
+    if not names_only:
+        for k, v in PAL.items():
+            names.setdefault(k, v)
+    cells = {}
+    for k, b in blocks.items():
+        if b['w'] < 12:
+            continue
+        top = max(b['c'].items(), key=lambda kv: kv[1])[0]
+        cells[k] = nearest_name(top, names)
+    # greedy boxes: a run along x, grown along y, then stacked along z
+    layers = {}
+    for (x, y, z), nm in cells.items():
+        layers.setdefault(z, {})[(x, y)] = nm
+    rects = []
+    for z, grid in sorted(layers.items()):
+        used = set()
+        for (x, y) in sorted(grid, key=lambda k: (k[1], k[0])):
+            if (x, y) in used:
+                continue
+            nm = grid[(x, y)]
+            x1 = x
+            while grid.get((x1 + 1, y)) == nm and (x1 + 1, y) not in used:
+                x1 += 1
+            y1 = y
+            while all(grid.get((xx, y1 + 1)) == nm and (xx, y1 + 1) not in used for xx in range(x, x1 + 1)):
+                y1 += 1
+            for yy in range(y, y1 + 1):
+                for xx in range(x, x1 + 1):
+                    used.add((xx, yy))
+            rects.append([x, y, z, x1 + 1, y1 + 1, z + 1, nm])
+    merged = []
+    byrect = {}
+    for r in rects:
+        byrect.setdefault((r[0], r[1], r[3], r[4], r[6]), []).append(r)
+    for _, lst in byrect.items():
+        lst.sort(key=lambda r: r[2])
+        cur = None
+        for r in lst:
+            if cur and r[2] == cur[5]:
+                cur[5] = r[5]
+            else:
+                if cur:
+                    merged.append(cur)
+                cur = list(r)
+        if cur:
+            merged.append(cur)
+    merged.sort(key=lambda r: (r[2], r[1], r[0]))
+    used_names = {r[6] for r in merged}
+    add = {k: PAL[k].lstrip('#') for k in used_names if k not in palette and k in PAL}
+    return merged, add
+
+
+def write_lowres(ids, specs):
+    """Writes assets/specs/campaign4-lowres.json: the 10-voxel boxes that replace the existing ones (make_building_art.py reads it).
+    Animals go into assets/specs/campaign4-items.json. Villagers are not downsampled: at half size they are about five voxels tall, so
+    the game keeps their own 10-voxel model and draws it at half scale (js/c4-art.js, CREATURE_SCALE)."""
+    path = os.path.join(ROOT, 'assets', 'specs', 'campaign4-lowres.json')
+    try:
+        data = json.load(open(path))
+    except (IOError, ValueError):
+        data = {'note': 'Low-resolution (10 voxels to the cell) boxes made from the hi-res drawings by tools/make_c4_hires.py --lowres. '
+                        'tools/make_building_art.py uses them in place of its own drawing. Boxes are [x0, y0, z0, x1, y1, z1, colour name].',
+                'buildings': {}, 'palette_add': {}}
+    base = json.load(open(os.path.join(ROOT, 'assets', 'specs', 'campaign4-buildings.json')))['palette']
+    base.update(data.get('palette_add', {}))
+    for k in ids:
+        if k == 'villager':
+            print('low-res villager: kept (drawn at half scale by js/c4-art.js)')
+            continue
+        first = REGISTRY[k][0]().id
+        if k in ITEM_KEYS:
+            ipath = os.path.join(ROOT, 'assets', 'specs', 'campaign4-items.json')
+            items = json.load(open(ipath))
+            for it in items['items']:
+                if it['id'] == k:
+                    names = {nm: hx for nm, hx in it['colours'].items()}
+                    boxes, _ = lowres_from_hires(specs[first], names, names_only=True)
+                    if len(boxes) < 6:
+                        print('low-res %-8s only %d boxes at half size: the old low-res boxes are kept' % (k, len(boxes)))
+                        continue
+                    it['boxes'] = boxes
+                    print('low-res %-8s from %-16s %3d boxes (items file)' % (k, first, len(boxes)))
+            with open(ipath, 'w') as fh:
+                json.dump(items, fh, indent=2)
+                fh.write('\n')
+            continue
+        boxes, add = lowres_from_hires(specs[first], base)
+        data['buildings'][k] = {'from': first, 'boxes': boxes}
+        data['palette_add'].update(add)
+        print('low-res %-8s from %-16s %3d boxes' % (k, first, len(boxes)))
+    with open(path, 'w') as fh:
+        json.dump(data, fh, indent=1)
+        fh.write('\n')
+
+
+# ---------------------------------------------------------------- the game data (lazy-loaded when high-res buildings are on)
+
+def pack_parts(sp, tags, colour):
+    ti = {t: i for i, t in enumerate(tags)}
+    return [[0 if p['s'] == 'box' else 1] + p['p'] + [colour(p['c']), ti[p['t']]] for p in sp['parts']]
+
+
+def write_game_data(ids, specs):
+    """js/c4-hires-data.js: the parts of each tier, packed small, and the animations the game plays. Loaded only when the setting is on."""
+    out = {}
+    for k in ids:
+        if k == 'villager':
+            adult = cr.build_person('farmer', 'm', False).to_json()
+            woman = cr.build_person('farmer', 'f', False).to_json()
+            kid = cr.build_person('farmer', 'm', True).to_json()
+            data = {}
+            for nm, sp in (('adult', adult), ('woman', woman), ('kid', kid)):
+                tags = sorted({p['t'] for p in sp['parts']})
+                data[nm] = {'tags': tags, 'parts': pack_parts(sp, tags, lambda c: c if c.startswith('@') else int(c[1:], 16))}
+            out[k] = data
+            continue
+        if k not in GAME_ANIMS:
+            continue
+        tiers = []
+        for fn in REGISTRY[k]:
+            sid = fn().id
+            sp = specs[sid]
+            tags = sorted({p['t'] for p in sp['parts']})
+            parts = pack_parts(sp, tags, lambda c: int(c[1:], 16))
+            keep = set(GAME_ANIMS[k].values())
+            state = sorted(t for t in tags if any(t in a['o'] and [0, 0, -999] in a['o'][t] for a in sp['anims'].values()))
+            tiers.append({'id': sid, 'tags': tags, 'state': state, 'parts': parts,
+                          'anims': {n: {'frames': a['frames'], 'fps': a['fps'], 'o': a['o']} for n, a in sp['anims'].items() if n in keep}})
+        out[k] = {'tiers': tiers, 'anims': GAME_ANIMS[k]}
+    path = os.path.join(ROOT, 'js', 'c4-hires-data.js')
+    existing = {}
+    if os.path.exists(path):
+        txt = open(path).read()
+        i = txt.find('= ')
+        if i > 0:
+            try:
+                existing = json.loads(txt[i + 2:txt.rindex(';')])
+            except ValueError:
+                existing = {}
+    existing.update(out)
+    with open(path, 'w') as fh:
+        fh.write('// Generated by tools/make_c4_hires.py --game. Do not edit by hand. Loaded only when High-resolution buildings is on.\n'
+                 'window.C4HIRES_DATA = ' + json.dumps(existing, separators=(',', ':')) + ';\n')
+    print('wrote js/c4-hires-data.js (%.1f MB) for %s' % (os.path.getsize(path) / 1e6, ', '.join(sorted(existing))))
+
+
 def main():
+    import argparse
+    ap = argparse.ArgumentParser(description='Campaign 4 hi-res buildings')
+    ap.add_argument('assets', nargs='*', help='game building ids or names (farm, mill or windmill, bakery); default all')
+    ap.add_argument('--lowres', action='store_true', help='write the 10-voxel version made from the hi-res drawing (replaces the existing low-res)')
+    ap.add_argument('--game', action='store_true', help='write js/c4-hires-data.js for the game')
+    args = ap.parse_args()
+    ids = resolve(args.assets) if args.assets else list(REGISTRY)
     os.makedirs(OUT, exist_ok=True)
     specs = {}
-    for sp in [build_farm(), build_windmill(1), build_windmill(2), build_windmill(3), build_bakery(1), build_bakery(2), build_bakery(3)]:
-        d = sp.to_json()
-        specs[sp.id] = d
-        with open(os.path.join(OUT, sp.id + '.json'), 'w') as fh:
-            json.dump(d, fh, separators=(',', ':'))
-        print('%-18s %6d parts  %2d tags  anims: %s' % (sp.id, len(sp.parts), len(sp.tags()), ', '.join(d['anims'])))
+    for k in REGISTRY:
+        for fn in REGISTRY[k]:
+            sp = fn()
+            d = sp.to_json()
+            specs[sp.id] = d
+            if k in ids:
+                with open(os.path.join(OUT, sp.id + '.json'), 'w') as fh:
+                    json.dump(d, fh, separators=(',', ':'))
+                print('%-18s %6d parts  %2d tags  anims: %s' % (sp.id, len(sp.parts), len(sp.tags()), ', '.join(d['anims'])))
     write_prompts_md(specs)
     olds = old_specs()
     with open(os.path.join(OUT, 'old.json'), 'w') as fh:
         json.dump(olds, fh, separators=(',', ':'))
-    # the page
+    if args.lowres:
+        write_lowres(ids, specs)
+    if args.game:
+        write_game_data(ids, specs)
     page_path = os.path.join(HERE, 'c4_hires_page.html')
     if os.path.exists(page_path):
         import c4_hires_page
-        c4_hires_page.build(specs, olds, VIEWER)
+        groups = {}
+        for gk, gname, members in PAGE_GROUPS:
+            ids = [fn().id for m in members for fn in REGISTRY[m]]
+            names = [specs[i]['name'] for i in ids]
+            groups[gk] = {'name': gname, 'ids': ids, 'old': ('old-' + gk) if ('old-' + gk) in olds else '', 'tiers': len(ids) > 1,
+                          'tierNames': TIER_NAMES.get(gk, names), 'zoom': 7 if gk in ('farm', 'mill', 'bakery') else 14, 'variants': gk not in TIER_NAMES}
+        c4_hires_page.build(specs, olds, VIEWER, groups)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,68 @@
+---
+name: reimagine-asset
+description: Reimagine one or more Felix Gear Wars assets at four times the resolution (40 voxels to the cell). Reads the asset's prompt, expands it, draws it in detail with tiers and animations, shows it for review, and once approved writes back a 10-voxel version that replaces the old low-res one, plus the hi-res data the game shows when zoomed right in. Use when asked to reimagine, redraw, upgrade, make hi-res or rescale an asset by name (farm, mill, bakery, a tree, a villager, an animal, a rock ...), or to scale the visual density of assets.
+argument-hint: <asset names, e.g. "farm mill bakery" or "trees rock villagers deer rabbit">
+---
+
+# Reimagine asset
+
+`/reimagine-asset farm mill bakery` (any asset names). Do the assets one group at a time; report at the end.
+
+The machinery is in `tools/make_c4_hires.py` (builders, the registry, `--lowres`, `--game`), `tools/c4_hires_lib.py` (Spec, Raster, shapes), `tools/c4_hires_creatures.py` (trees, rock, deer, rabbit, villagers: the small things),
+`tools/c4_hires_page.py` + `.html` (the review page), `js/c4-hires-art.js` (the game's hi-res renderer) and `js/c4-hires-data.js` (generated).
+Read `tools/make_c4_hires.py` first: `build_farm`, `build_windmill` and `build_bakery` are the worked examples, `REGISTRY` is where an asset is listed.
+
+## 1. Find the asset and its prompt
+
+- Resolve each name to a game id (`REGISTRY`, `ALIASES`; buildings are in `assets/specs/campaign4-buildings.json`, animals in
+  `assets/specs/campaign4-items.json`, people and trees in `js/c4-art.js`). Unknown name: stop and ask what it is. Do not invent a game rule.
+- Read its `prompt`, `design` (layout, outdoors, moving parts) and animation plan. Read how the game uses it (`b.stage` 1 to 3 for production
+  buildings, the plots of a farm, the pose of a villager) so the tiers and animations match something the game can show.
+
+## 2. Expand the prompt
+
+Write the expanded prompt next to the original in `PROMPTS` in `tools/make_c4_hires.py`: materials and colours, proportions, what is on each
+face, the yard and props, what is added at each tier (each tier keeps the footprint and adds to the one before), what moves. Original
+art only: our own names, drawn in code, no living artist's style, no image files.
+
+## 3. Draw it at 40 voxels to the cell
+
+Write a builder (`build_<asset>(tier)` returning a `Spec`) and add it to `REGISTRY`, `DISPLAY`, `TIER_NAMES`, `GAME_ANIMS`.
+
+- Size: 80 across for a two-by-two building, 40 for one cell. Things that are small in the world are small here: a villager is about 22
+  voxels tall, a tree about 24 to 30 (this is the "half size" rule: the old figures were as tall as a cell). Height up to about 100.
+- The +y face is the lit one. Put doors, sails, glow and signs on +y.
+- Use `Raster` for round, patterned or textured things (stone courses, shingles, bricks, lattice) and `sp.box/ell/disc` for big flats. Give the
+  masonry three tones and mortar lines; ground with grass tufts and pebbles. Keep colours apart: cream on cream and bread on wood vanish.
+- Animations slide a tag by whole voxels per frame. The viewer cannot turn a tag, so turning things are poses (`sail0` .. `sail5`) and
+  growing or glowing things are **state tags** (hidden below the ground unless a frame shows them). `Spec.anim(name, frames, fps, text, fn)`.
+  Give every asset `idle` and its working animation, and name the animation the game plays in `GAME_ANIMS`.
+- Lessons already paid for: parts of one tag overwrite each other but different tags may share a voxel (the page and the game keep one voxel
+  per tag; the later part wins); a top board hides what is under it when seen from above (put loaves on top); keep hoists and carts out of
+  the sail plane; a bed of wheat taller than it is wide looks wrong, keep crops low; do not stand a tall pole on the corner nearest the camera.
+
+## 4. Check it, then show it and STOP
+
+1. `python3 tools/make_c4_hires.py <names>` (builds specs in `assets/hires/`, the prompts file, and `assets/viewer/c4-hires.html`).
+2. Look at it in headless Chromium (the `headless-page-check` skill): open `assets/viewer/c4-hires.html#b=<id>&tier=<n>&anim=<name>&play=0`,
+   screenshot every tier and several frames of every animation, and read the pictures. No page errors. Fix what looks wrong.
+3. Publish `assets/viewer/c4-hires.html` as an artifact (call the artifacts `guide` first; publish from the file; republish the same slug when
+   you change it) and give the user the link. **Wait for approval.** Do not write anything back to the game before it.
+
+## 5. After approval: write it back
+
+1. `python3 tools/make_c4_hires.py <names> --lowres --game`
+   - `--lowres` makes the 10-voxel version by 4x4x4 downsampling (thin parts count more, colours are named from the palette) into
+     `assets/specs/campaign4-lowres.json`; then `python3 tools/make_building_art.py` swaps those boxes in for the old low-res ones.
+     Things that are already tiny at 10 voxels (villagers) keep their own 10-voxel model and are drawn at the new scale instead.
+   - `--game` writes `js/c4-hires-data.js`, loaded only when the setting **High-resolution buildings** is on. It is shown when the player is
+     zoomed to 0.9 or more, and the zoom limit rises from 1 to 3 while the setting is on (`js/c4-game.js`, `HI_ZOOM`, `HI_MAX_ZOOM`).
+2. Look at the game with `GW`-style headless driving (`C4GAME.startLevel`, `focus`, `setZoom`): the low-res at normal zoom, the hi-res zoomed in,
+   with the setting on and off, no page errors. `node tools/c4_check.js` still has to give the same table (art never changes rules).
+3. Add a line to `VERSIONS` in `js/c4-data.js` and the version in `campaign4.html`; mention new files in `SKILLS_SCHEMATIC.md`.
+4. Rules are not art: if the new drawing implies a rule (a farm with sixteen plots, a building tier), say so and ask. Do not change `js/c4-sim.js`.
+5. Commit on the working branch, push, open or update the draft PR.
+
+## 6. Report
+
+Name each asset, its tiers and animations, the files changed, the review link, and anything left for a decision.

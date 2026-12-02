@@ -43,12 +43,12 @@ def engine():
     return e
 
 
-def build(specs, olds, viewer_dir):
+def build(specs, olds, viewer_dir, groups):
     with open(os.path.join(HERE, 'c4_hires_page.html')) as fh:
         page = fh.read()
     assets = dict(specs)
     assets.update(olds)
-    data = {'assets': assets, 'names': {k: v['name'] for k, v in assets.items()}}
+    data = {'assets': assets, 'names': {k: v['name'] for k, v in assets.items()}, 'groups': groups}
     page = page.replace('/*__ENGINE__*/', engine())
     page = page.replace('__DATA__', json.dumps(data, separators=(',', ':')))
     out = os.path.join(viewer_dir, 'c4-hires.html')
