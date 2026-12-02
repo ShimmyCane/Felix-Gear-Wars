@@ -294,7 +294,15 @@
     return null;
   }
   // A felled tree stays as a stump (phase 0) until a forester plants it again. Ground with a stump can be built on.
-  function isStump(o) { return o.kind === 'tree' && o.ref.phase <= 0; }
+  // A rock or ore that is quarried out (or a tree felled to a stump) is open ground too.
+  function isStump(o) { return (o.kind === 'tree' || o.kind === 'rock') && o.ref.phase <= 0; }
+  // Takes a stump or a quarried-out rock away altogether: its cell is free again.
+  function clearStump(S, o) {
+    if (o.kind === 'tree') { removeTree(S, o); return; }
+    var i = S.rocks.indexOf(o);
+    if (i >= 0) S.rocks.splice(i, 1);
+    if (S.occ[key(o.cx, o.cy)] && S.occ[key(o.cx, o.cy)].ref === o) delete S.occ[key(o.cx, o.cy)];
+  }
   // The amenities a home needs before it can be built: goods made so far, and buildings standing.
   function missingNeeds(S, type) {
     var n = def(type).needs;
@@ -407,7 +415,7 @@
       for (var j = 0; j < nw; j++) if (set[key(o.cx + j, o.cy - 1)] || set[key(o.cx + j, o.cy + nh)]) return true;
       return false;
     };
-    var things = S.buildings.concat(S.sites, S.trees.filter(function (t) { return t.phase > 0; }), S.rocks, [{ cx: STOCK.x, cy: STOCK.y }]);
+    var things = S.buildings.concat(S.sites, S.trees.filter(function (t) { return t.phase > 0; }), S.rocks.filter(function (r) { return r.phase > 0; }), [{ cx: STOCK.x, cy: STOCK.y }]);
     for (var i = 0; i < things.length; i++) {
       var st = things[i], n = st.type ? footOf(st.type) : { w: 1, h: 1 };   // the stock has no type: one cell
       if (st.cx < cx + fwd && cx < st.cx + n.w && st.cy < cy + fhd && cy < st.cy + n.h) continue;   // the footprint itself
@@ -424,7 +432,7 @@
       labour: 0, need: W.labourBase + 2 * w * h, crew: 0 };
     for (x = cx; x < cx + w; x++) for (y = cy; y < cy + h; y++) {   // a stump under the footprint is cleared away
       var st = S.occ[key(x, y)];
-      if (st && isStump(st)) removeTree(S, st.ref);
+      if (st && isStump(st)) clearStump(S, st.ref);
     }
     S.sites.push(site);
     for (var x = cx; x < cx + w; x++) for (var y = cy; y < cy + h; y++) S.occ[key(x, y)] = { kind: 'site', ref: site };
