@@ -2172,7 +2172,7 @@
     // stall check: the balancer tries harder when the valley has stopped making progress on its goals
     var sum = goalSum(S);
     if (st.progressSum !== sum || st.progressAt == null) { st.progressSum = sum; st.progressAt = S.t; st.stalled = false; }
-    else if (!S.done && S.t - st.progressAt > STALL_SECONDS && !st.stalled) {
+    else if (!S.done && S.t - st.progressAt > STALL_SECONDS && !st.stalled && S.level.goals.some(function (g, i) { return !S.goalsDone[i]; })) {
       st.stalled = true;
       st.log.push({ t: Math.round(S.t * 10) / 10, text: 'the valley has stalled: trying harder' });
     }
