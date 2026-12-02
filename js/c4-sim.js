@@ -961,7 +961,7 @@
   function dispatch(S) {
     requests(S).forEach(function (r) {
       // a building that fetches its own inputs (the bakery, the sawmill): its worker goes for them first, when free, whatever the labour count
-      if (r.kind === 'run' && def(r.ref.type).ownInputs && r.ref.worker) {
+      if (r.kind === 'run' && r.prio === 1 && def(r.ref.type).ownInputs && r.ref.worker) {   // only for what the next cycle needs: a worker away topping up makes nothing
         var mine0 = villagerOf(S, r.ref.worker);
         if (mine0 && !mine0.task && assignRequest(S, mine0, r)) return;
       }
