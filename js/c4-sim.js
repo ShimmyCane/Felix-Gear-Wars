@@ -2062,7 +2062,7 @@
     var homing = S.sites.concat(st.queue.map(function (t) { return { type: t }; })).some(function (x) { return x.type === 'house' || x.type === 'shack'; });
     // a goal's building is needed whatever the stock: the goal cannot be met without it
     (S.level.goals || []).forEach(function (g) {
-      if (g.t !== 'built' || !allowed(g.b)) return;
+      if (g.t !== 'built' || S.allowed.indexOf(g.b) < 0) return;   // a goal's building is not tiered
       var have = countOf(S, g.b) + st.queue.filter(function (t) { return t === g.b; }).length;
       if (have >= g.n) return;
       // a building paid in planks needs a sawmill first: the prerequisite comes from its cost, not from the objective
