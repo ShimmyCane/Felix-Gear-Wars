@@ -39,6 +39,7 @@
   .trayBtn { flex: 0 0 auto; min-width: 104px; min-height: 52px; border: 2px solid var(--ink, #3a2a1a); border-radius: 12px; background: var(--btn, #fffaf0); font: inherit; padding: 6px 10px; }
   .trayBtn[aria-pressed="true"] { background: #f3d98a; }
   .trayBtn small { display: block; font-weight: 600; opacity: .75; }
+  .trayDiv { flex: 0 0 2px; align-self: stretch; margin: 6px 2px; background: var(--ink, #3a2a1a); opacity: .35; border-radius: 2px; }
   .playRow { display: flex; gap: 6px; justify-content: center; margin-top: 4px; flex-wrap: wrap; }
   .playRow button { min-height: 44px; min-width: 64px; border: 2px solid var(--ink, #3a2a1a); border-radius: 12px; background: var(--btn, #fffaf0); font: inherit; font-weight: 700; padding: 6px 12px; }
   #playMsg { text-align: center; font-weight: 700; min-height: 1.2em; margin-top: 4px; }
@@ -83,7 +84,7 @@
   </div>
   <div class="playBottom">
     <div id="tray" class="tray"></div>
-    <div class="playRow"><button id="zoomOut" type="button" aria-label="Zoom out">−</button><button id="zoomIn" type="button" aria-label="Zoom in">+</button><button id="pauseBtn" type="button">Pause</button><button id="speedBtn" type="button" aria-label="Game speed">1×</button><button id="quitBtn" type="button">Back to the map</button></div>
+    <div class="playRow"><button id="zoomOut" type="button" aria-label="Zoom out">−</button><button id="zoomIn" type="button" aria-label="Zoom in">+</button><button id="pauseBtn" type="button">Pause</button><button id="nextBtn" type="button" hidden>Next level</button><button id="speedBtn" type="button" aria-label="Game speed">1×</button><button id="quitBtn" type="button">Back to the map</button></div>
     <div id="playMsg" aria-live="polite"></div>
   </div>
 </section>
@@ -92,7 +93,7 @@
 <section id="screenResult" class="screen" hidden>
   <div class="card resCard">
     <h2 id="resTitle"></h2><div id="resStars" class="resStars"></div><p id="resText"></p>
-    <div class="row"><button id="resNext" type="button" class="big go">Next level</button><button id="resRetry" type="button" class="big">Try again</button><button id="resMap" type="button" class="big">Map</button></div>
+    <div class="row"><button id="resNext" type="button" class="big go">Next level</button><button id="resKeep" type="button" class="big">Keep building</button><button id="resRetry" type="button" class="big">Try again</button><button id="resMap" type="button" class="big">Map</button></div>
   </div>
 </section>
 

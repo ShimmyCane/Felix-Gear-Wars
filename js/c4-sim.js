@@ -284,10 +284,13 @@
   function freeArea(S, x0, y0, size) {
     for (var x = x0; x < x0 + size; x++) for (var y = y0; y < y0 + size; y++) {
       if (x < 0 || y < 0 || x >= S.N || y >= S.N) return 'off the grid';
-      if (S.occ[key(x, y)]) return 'taken';
+      var o = S.occ[key(x, y)];
+      if (o && !isStump(o)) return 'taken';     // a felled tree's stump is open ground
     }
     return null;
   }
+  // A felled tree stays as a stump (phase 0) until a forester plants it again. Ground with a stump can be built on.
+  function isStump(o) { return o.kind === 'tree' && o.ref.phase <= 0; }
   // The amenities a home needs before it can be built: goods made so far, and buildings standing.
   function missingNeeds(S, type) {
     var n = def(type).needs;
@@ -401,7 +404,7 @@
       }
       return false;
     };
-    var things = S.buildings.concat(S.sites, S.trees, S.rocks, [{ cx: STOCK.x, cy: STOCK.y }]);
+    var things = S.buildings.concat(S.sites, S.trees.filter(function (t) { return t.phase > 0; }), S.rocks, [{ cx: STOCK.x, cy: STOCK.y }]);
     for (var i = 0; i < things.length; i++) {
       var st = things[i], n = st.type ? sizeOf(st.type) : 1;   // the stock has no type: one cell
       if (st.cx < cx + size && cx < st.cx + n && st.cy < cy + size && cy < st.cy + n) continue;   // the footprint itself
@@ -416,6 +419,10 @@
     var size = sizeOf(type);
     var site = { type: type, cx: cx, cy: cy, size: size, cost: costOf(type), got: zero(), claimed: zero(),
       labour: 0, need: W.labourBase + 2 * size * size, crew: 0 };
+    for (x = cx; x < cx + size; x++) for (y = cy; y < cy + size; y++) {   // a stump under the footprint is cleared away
+      var st = S.occ[key(x, y)];
+      if (st && isStump(st)) removeTree(S, st.ref);
+    }
     S.sites.push(site);
     for (var x = cx; x < cx + size; x++) for (var y = cy; y < cy + size; y++) S.occ[key(x, y)] = { kind: 'site', ref: site };
     // a walk still to come that goes through the new site is dropped (no one walks through a building)
@@ -748,6 +755,8 @@
     return best;
   }
   // A carrier takes a full building's output to the nearest building that uses it (if it has room), else to the nearest store.
+  // A workplace: a building with a worker's trade (not a home, store or camp).
+  function isWorkplace(b) { var d = def(b.type); return !!(d && (d.role || d.ownInputs)) && !d.home && !d.store; }
   function assignHaul(S, v, b) {
     if (b.buffer <= 0) return false;
     var item = outputOf(b), bp = pointOf(b);
@@ -897,7 +906,7 @@
     return true;
   }
   function assignLabour(S, v, site) {
-    if (site.crew >= 2) return false;
+    if (site.crew >= W.crewMax) return false;
     site.crew++;
     var tp = pointOf(site);
     v.task = { kind: 'labour', ref: site, i: 0, t: 0, end: tp, legs: [walkLeg(S, vpos(v), tp)] };
@@ -942,7 +951,7 @@
   // Labourers: the people carrying, building or fetching (not working a trade). No more than a quarter of the adults.
   var LABOUR = { supply: 1, labour: 1, haul: 1, run: 1, meal: 1 };
   function laborCap(S) { return Math.max(1, Math.floor(W.laborShare * S.villagers.filter(isAdult).length)); }
-  function laborers(S) { return S.villagers.filter(function (v) { return v.task && isAdult(v) && LABOUR[v.task.kind]; }).length; }
+  function laborers(S) { return S.villagers.filter(function (v) { return v.task && isAdult(v) && LABOUR[v.task.kind] && v.task.kind !== 'labour'; }).length; }
   // The day: the last nightLength seconds of each year are night.
   function isNight(S) { return (S.t % W.year) >= W.year - W.nightLength; }
 
@@ -959,7 +968,7 @@
       miss.forEach(function (it) {
         if (sent < 2 && available(S, supplySource(S, it)) > 0) { R.push({ kind: 'supply', ref: site, item: it, prio: 0, urgency: 1, at: pointOf(site) }); sent++; }
       });
-      if (!miss.length && complete(site) && site.labour < site.need && site.crew < 2)
+      if (!miss.length && complete(site) && site.labour < site.need && site.crew < W.crewMax)
         R.push({ kind: 'labour', ref: site, prio: 0, urgency: 1, at: pointOf(site) });
     });
     S.buildings.forEach(function (b) {
@@ -1113,20 +1122,23 @@
     });
     // the hungry who are free go and get their own food
     S.villagers.forEach(function (v) { if (!v.task && S.t - v.lastMeal > hungerOf(v)) assignSelfMeal(S, v); });
-    requests(S).forEach(function (r) {
+    // building comes last: only the people left idle after the carrying, the inputs and the meals go to the sites
+    var reqs = requests(S);
+    reqs = reqs.filter(function (r) { return r.kind !== 'labour'; }).concat(reqs.filter(function (r) { return r.kind === 'labour'; }));
+    reqs.forEach(function (r) {
       // a building that fetches its own inputs (the bakery, the sawmill): its worker goes for them first, when free, whatever the labour count
-      if (r.kind === 'run' && r.prio === 1 && def(r.ref.type).ownInputs && r.ref.worker) {   // only for what the next cycle needs: a worker away topping up makes nothing
+      // the owner of a workplace (its shopkeeper, baker, tailor...) fetches its own goods and takes its own output away first, when free
+      // (only for what the next cycle needs: a worker away topping up stops making)
+      if (r.kind === 'run' && r.prio === 1 && r.ref.worker && isWorkplace(r.ref)) {
         var mine0 = villagerOf(S, r.ref.worker);
         if (mine0 && !mine0.task && assignRequest(S, mine0, r)) return;
       }
-      if (LABOUR[r.kind] && r.kind !== 'meal' && laborers(S) >= laborCap(S)) return;   // a quarter of the adults at most on carrying and building (families carry their own meals)
+      // carrying is capped (a small share of the adults); building takes whoever is idle; families carry their own meals
+      if (LABOUR[r.kind] && r.kind !== 'meal' && r.kind !== 'labour' && laborers(S) >= laborCap(S)) return;
       var idle = S.villagers.filter(function (v) { return !v.job && !v.task && (isAdult(v) || (LABOUR[r.kind] && v.age >= W.childWork)); });
       var v = nearestTo(idle, r.at), pulledNow = false;
       // a building that fetches its own inputs (the bakery): its worker goes, if free
-      if (r.kind === 'run' && def(r.ref.type).ownInputs && r.ref.worker) {
-        var mine = villagerOf(S, r.ref.worker);
-        if (mine && !mine.task) v = mine;
-      }
+
       // the worker of a building fetches its own inputs or takes away its own output when nobody else does
       if (!v && r.ref && r.ref.worker && ((r.kind === 'run' && !r.ref.runners) || (r.kind === 'haul' && !r.ref.haulers))) {
         var own = villagerOf(S, r.ref.worker);
@@ -1631,7 +1643,7 @@
     S.ponds.forEach(function (p) { for (var x = p.cx; x < p.cx + 2; x++) for (var y = p.cy; y < p.cy + 2; y++) S.occ[key(x, y)] = { kind: 'water' }; });
     S.builders = [];
     S.jobBoard = (d.jobBoard || []).map(function (i) { return S.buildings[i]; }).filter(Boolean);
-    S.goalsDone = lv.goals.map(function () { return false; });
+    S.goalsDone = lv.goals.map(function (g) { return goalValue(S, g) >= g.n; });   // the goals as they stand in the save
     return S;
   }
   // The valley carries on: the next level begins in the same world (the same map, buildings, people and stock).
@@ -1667,7 +1679,7 @@
   }
 
   function step(S, dt) {
-    if (S.done) return;
+    if (S.done && !S.continuing) return;      // a finished level stops, unless the player keeps building it
     var night = isNight(S);
     if (night) dt = dt * W.nightSpeed;     // night: people sleep at home and the world runs fast
     if (night) S.villagers.forEach(function (v) { v.lastMeal += dt; });   // asleep, nobody gets hungry

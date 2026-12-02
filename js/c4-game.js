@@ -225,10 +225,13 @@
     else S = SIM.create(id);
     selType = null; selVillager = null; selFarm = null; selSite = null; selBuilding = null;   // starts in look mode: nothing is placed by accident
     paused = false; setSpeed(1); endT = 0; panX = 0; panY = 0; rotK = 0;
+    // a saved valley that is already finished offers its choice again at once: it is not played through again
+    if (loaded && S.done) { endT = 1; setTimeout(showResult, 300); }
     layout(); zoom = Z0; applyCamera();
     if (window.AppNotes) AppNotes.setContext({ page: 'campaign4.html', label: current.ch + '-' + current.lv + ' ' + current.title });
     $('playTitle').textContent = current.ch + '-' + current.lv + ' · ' + current.title;
     buildTray();
+    syncNext();
     show('screenPlay');
     layout();
     say('Look mode: drag to pan. Pick a building in the tray to build it. Tap a building to see inside.');
@@ -248,7 +251,21 @@
     look.innerHTML = '<span class="ico">' + icon('look') + '</span><small>look</small>';
     look.addEventListener('click', function () { selType = null; Array.prototype.forEach.call(tray.children, function (c) { c.setAttribute('aria-pressed', c === look ? 'true' : 'false'); }); say('Look: drag to pan, tap a building to see inside it.'); });
     tray.appendChild(look);
-    allow.forEach(function (t) {
+    // the bar reads left to right: housing first, then the tier 1, tier 2 and tier 3 buildings, each group apart
+    var rankOf = function (t) {
+      if (D.BUILD[t].home && !D.BUILD[t].role) return 0;   // pure housing; a workshop with a flat upstairs is tier 1
+      if (D.TIER1.indexOf(t) >= 0) return 1;
+      if (D.TIER2.indexOf(t) >= 0) return 2;
+      if (D.TIER3.indexOf(t) >= 0) return 3;
+      return 1;
+    };
+    var ordered = allow.map(function (t, i) { return { t: t, i: i, r: rankOf(t) }; })
+      .sort(function (x, y) { return x.r - y.r || x.i - y.i; });
+    var lastRank = -1;
+    ordered.forEach(function (o) {
+      var t = o.t;
+      if (lastRank >= 0 && o.r !== lastRank) { var gap = document.createElement('span'); gap.className = 'trayDiv'; gap.setAttribute('aria-hidden', 'true'); tray.appendChild(gap); }
+      lastRank = o.r;
       var def = D.BUILD[t], b = document.createElement('button');
       b.type = 'button'; b.className = 'trayBtn'; b.title = def.name; b.setAttribute('aria-label', def.name);
       b.setAttribute('aria-pressed', t === selType ? 'true' : 'false');
@@ -332,23 +349,28 @@
   }
 
   // Pointers: one finger drags (or taps); two fingers pinch and move; wheel zooms.
+  // Fingers are followed over the whole play screen, so a twist or pinch still counts when one finger rests on the tray or the panels.
+  // Buttons keep their own taps; only a touch that starts on the valley itself can be a tap on the map.
   var pointers = new Map(), gesture = null;
-  cv.addEventListener('pointerdown', function (e) {
-    try { cv.setPointerCapture(e.pointerId); } catch (err) { /* no capture for this pointer */ }
+  var screen = document.getElementById('screenPlay');
+  var CONTROLS = 'button, input, select, textarea, a, label';
+  screen.addEventListener('pointerdown', function (e) {
+    if (e.target.closest && e.target.closest(CONTROLS)) return;
+    var onMap = e.target === cv;
+    if (onMap) { try { cv.setPointerCapture(e.pointerId); } catch (err) { /* no capture for this pointer */ } }
     var r = cv.getBoundingClientRect();
-    pointers.set(e.pointerId, { x: e.clientX - r.left, y: e.clientY - r.top });
-    if (pointers.size === 1) gesture = { kind: 'tap', x: e.clientX - r.left, y: e.clientY - r.top, moved: false };
+    pointers.set(e.pointerId, { x: e.clientX - r.left, y: e.clientY - r.top, map: onMap });
+    if (pointers.size === 1) gesture = { kind: onMap ? 'tap' : 'none', x: e.clientX - r.left, y: e.clientY - r.top, moved: !onMap };
     else if (pointers.size === 2) {
       var pts = Array.from(pointers.values());
-      gesture = { kind: 'pinch', d: dist(pts[0], pts[1]), zoom0: zoom, ang: Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x), acc: 0 };
-      gesture.moved = true;
+      gesture = { kind: 'pinch', d: dist(pts[0], pts[1]), zoom0: zoom, ang: Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x), acc: 0, moved: true };
     }
   });
-  cv.addEventListener('pointermove', function (e) {
+  window.addEventListener('pointermove', function (e) {
     var r = cv.getBoundingClientRect();
     var prev = pointers.get(e.pointerId);
     if (!prev) return;
-    var now = { x: e.clientX - r.left, y: e.clientY - r.top };
+    var now = { x: e.clientX - r.left, y: e.clientY - r.top, map: prev.map };
     pointers.set(e.pointerId, now);
     if (pointers.size === 1 && gesture && gesture.kind === 'tap') {
       var dx = now.x - gesture.x, dy = now.y - gesture.y;
@@ -371,12 +393,12 @@
   function endPointer(e) {
     var was = pointers.get(e.pointerId);
     pointers.delete(e.pointerId);
-    if (pointers.size === 0 && gesture && gesture.kind === 'tap' && !gesture.moved && was) handleTap(was.x, was.y);
+    if (pointers.size === 0 && gesture && gesture.kind === 'tap' && !gesture.moved && was && was.map) handleTap(was.x, was.y);
     if (pointers.size === 0) gesture = null;
     else if (pointers.size === 1) { var only = Array.from(pointers.values())[0]; gesture = { kind: 'tap', x: only.x, y: only.y, moved: true }; }
   }
-  cv.addEventListener('pointerup', endPointer);
-  cv.addEventListener('pointercancel', endPointer);
+  window.addEventListener('pointerup', endPointer);
+  window.addEventListener('pointercancel', endPointer);
   cv.addEventListener('wheel', function (e) {
     e.preventDefault();
     var r = cv.getBoundingClientRect();
@@ -387,9 +409,9 @@
   // ---- loop ----
   function frame(now) {
     var dt = Math.min(0.1, Math.max(0.001, (now - last) / 1000)); last = now;
-    if (S && !paused && !S.done) {
+    if (S && !paused && (!S.done || S.continuing)) {
       var acc = dt * speed;
-      while (acc > 0 && !S.done) { SIM.step(S, Math.min(0.05, acc)); acc -= 0.05; }
+      while (acc > 0 && (!S.done || S.continuing)) { SIM.step(S, Math.min(0.05, acc)); acc -= 0.05; }
       if (S.done && !endT) { endT = now; onDone(); }
     }
     if (S) draw();
@@ -753,9 +775,15 @@
     $('resTitle').textContent = 'Level ' + current.ch + '-' + current.lv + ' complete';
     $('resStars').textContent = starsText(S.stars);
     $('resText').textContent = current.done + ' ' + (S.stars === 3 ? 'Well done, under par.' : S.stars === 2 ? 'Done in good time.' : 'Done. Try for a faster valley next time.');
-    $('resNext').hidden = D.LEVELS.indexOf(current) + 1 >= D.LEVELS.length;
+    $('resNext').hidden = !hasNext();
+    $('resKeep').hidden = false;
     show('screenResult');
   }
+  // The level after this one, if there is one.
+  function nextLevelId() { var i = D.LEVELS.indexOf(current) + 1; return i < D.LEVELS.length ? D.LEVELS[i].id : null; }
+  function hasNext() { return !!nextLevelId(); }
+  // The play screen's Next level button shows once the goals are met, whether or not the player is still building.
+  function syncNext() { var b = $('nextBtn'); if (b) b.hidden = !(S && S.done && hasNext()); }
 
   // ---- wiring ----
   function wire() {
@@ -818,6 +846,9 @@
     $('zoomOut').addEventListener('click', function () { zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, zoom / 1.25); });
     $('quitBtn').addEventListener('click', function () { cancelAnimationFrame(raf); S = null; buildMap(); });
     $('resRetry').addEventListener('click', function () { startLevel(current.id); });
+    // keep building: the goals are done, the valley goes on until the player moves to the next level
+    $('resKeep').addEventListener('click', function () { S.continuing = true; show('screenPlay'); syncNext(); say('Keep building. Next level when you are ready.'); });
+    $('nextBtn').addEventListener('click', function () { var id = nextLevelId(); if (id) startLevel(id); });
     $('resMap').addEventListener('click', buildMap);
     $('resNext').addEventListener('click', function () { var i = D.LEVELS.indexOf(current) + 1; if (i < D.LEVELS.length) startLevel(D.LEVELS[i].id); });
     renderSlots();
