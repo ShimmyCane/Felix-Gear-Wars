@@ -2,6 +2,11 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.19.6
+
+- **Book 4 endings: a celebration and a trophy room.** Reaching an ending shows a celebration at the bottom of the page, and a trophy room lists every ending: reached endings first (with the number of choices it took), the rest faded with "? ? ?". Kept on this device.
+- **Narrative notes:** story and narration notes from readers are in `research/lessons_narrative.md`.
+
 ## 0.19.5
 
 - **Sync button:** the family sign-in has a **Sync** button (it replaces Check database). Sync sends the notes not yet in the family database and brings in the others.

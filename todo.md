@@ -16,12 +16,12 @@ The table is not changed by the build. Mark a note `done` in the table once it i
 - [x] **Fireball from mages as a counter to the catapult** (free-for-all wave 177): a mage's fireball rains on an enemy catapult within 600, at a cost of 35% of its health.
 
 ## Notes from the Books page (1 Dec 2026)
-Story and narration (to do, not yet changed):
+Story and narration (to do, written in `research/lessons_narrative.md`):
 - [ ] Book 4, page 1 (5/5): tweak the narration voices a little more; add a little dust in the air, a child's view of not knowing who you are or what matters, and a sad beginning (lost, parents and siblings forgotten).
 - [ ] Book 4, page 4: too many "said" lines. Show a change of voice by who is talking (a turn, a movement), and keep the author's voice around the words without tags like "she yelled, she cried".
 
 - [ ] Book 4, page 60 (22:49, 2/5): the book jumps off after "pay me wage"; add three or four more steps for a satisfying resolution; who is leaking the money.
-- [ ] Book 4, page 46 (23:07, 5/5): an endings showcase with a celebration at the bottom of the page, a trophy room of endings reached (seen ones first, unseen faded with question marks), and a short description per trophy. Add a publishing hook to check the endings when the story changes.
+- [x] Book 4, page 46 (23:07, 5/5): an endings showcase with a celebration at the bottom of the page, a trophy room (seen ones first, unseen faded with question marks), and a short line per trophy. Built in 0.19.6. Publishing hook is in `research/lessons_narrative.md`.
 - [ ] Book 4, page 46 (23:17, 5/5): most endings end in old age and death; make many end healthy, romantic and happy, into adulthood. The book can end without a final ending. Large timeline change: archive book 4 as the next version and start a new one.
 - [ ] Book 4, page 11 (22:52, no rating): too many characters at once; introduce the world's characters in small steps over several phases.
 - [ ] Book 4, page 1 and 4: narration and voice notes (above).
