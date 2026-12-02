@@ -81,6 +81,12 @@
   .makeRow { display: grid; grid-template-columns: 1fr 48px 36px 48px; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; }
   .makeRow b { text-align: center; font-size: 20px; }
   .loreChoices .makeRow button { min-height: 44px; padding: 0; text-align: center; font-size: 22px; }
+  .trophies { margin: 18px 0 0; padding: 12px 14px; border: 2px dashed var(--ink); border-radius: 16px; background: var(--paper); }
+  .trophies h2 { margin: 10px 0 6px; font-size: 18px; }
+  .celebrate { margin: 0; font-weight: 800; font-size: 17px; }
+  .trophyList { list-style: none; padding: 0; margin: 0; }
+  .trophyList li { padding: 6px 0; border-top: 1px dashed rgba(43,26,18,.35); font-size: 15px; }
+  .trophyList li.locked { opacity: .45; }
   .loreSheet { margin: 14px 0 0; background: var(--panel); border: 2px solid var(--ink); border-radius: 14px; padding: 8px 14px; }
   .loreSheet[hidden] { display: none; }
   .loreSheet summary { min-height: 40px; display: flex; align-items: center; font-weight: 800; cursor: pointer; }
@@ -535,7 +541,34 @@
         var k = cyLoad(book), kn = k.knot; k.sheet = kn.sheet; k.path = kn.path.slice(); k.page = kn.page; cySave(k); show(bi, kn.page, true);
       }, 'again');
       cyBtn('Start a new life', '', function () { cySave(cyFresh(book)); show(bi, 1, 'new'); }, 'again');
+      renderTrophies(book, st, c);      // the celebration and the trophy room, at the bottom of the ending
     }
+  }
+  // ---- book 4 endings: a celebration at the bottom of an ending, and a trophy room of the endings reached on this device ----
+  var END_KEY = 'fgw.lore.endings', endMem = null;
+  function readEnd() { try { return JSON.parse(localStorage.getItem(END_KEY) || 'null') || endMem || {}; } catch (e) { return endMem || {}; } }
+  function writeEnd(o) { endMem = o; try { localStorage.setItem(END_KEY, JSON.stringify(o)); } catch (e) { /* storage blocked: this visit only */ } }
+  function renderTrophies(book, st, c) {
+    var seen = readEnd(), isNew = false, key = String(c.n);
+    if (!seen[key]) { seen[key] = { title: c.title, choices: Math.max(0, (st.path || []).length - 1) }; isNew = true; writeEnd(seen); }
+    var ends = book.chapters.filter(function (x) { return /^end/.test(x.kind || '') && !x.epilogue; });
+    var got = ends.filter(function (x) { return seen[String(x.n)]; }).length;
+    var box = document.createElement('div'); box.className = 'trophies';
+    var cel = document.createElement('p'); cel.className = 'celebrate';
+    cel.textContent = (isNew ? '\uD83C\uDF89 New ending: ' : 'Ending: ') + c.title + ' \u00b7 ' + got + ' of ' + ends.length + ' endings reached';
+    box.appendChild(cel);
+    var h = document.createElement('h2'); h.textContent = 'Trophy room'; box.appendChild(h);
+    var ul = document.createElement('ul'); ul.className = 'trophyList';
+    // reached endings first, then the ones not reached yet (faded, with question marks)
+    ends.slice().sort(function (a, b) { return (seen[String(b.n)] ? 1 : 0) - (seen[String(a.n)] ? 1 : 0) || a.n - b.n; }).forEach(function (x) {
+      var li = document.createElement('li'), t = seen[String(x.n)];
+      if (t) {
+        li.textContent = '\uD83C\uDFC6 ' + x.title + ' \u00b7 reached after ' + t.choices + (t.choices === 1 ? ' choice' : ' choices');
+      } else { li.className = 'locked'; li.textContent = '\u2753 ? ? ?'; }
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    choicesBox.appendChild(box);
   }
   // character creation: spend start_points on the stats (0 to start_max each), evenly, at random or by hand, then begin
   function makeCharacter(book, c, st) {
