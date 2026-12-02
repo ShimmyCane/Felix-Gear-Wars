@@ -278,7 +278,7 @@
     FOOD.forEach(function (f) { if (available(S, f) > n) { n = available(S, f); best = f; } });
     return best;
   }
-  // A building's storage: eight of its output and eight of each input, plus storeGain for each stage it has grown.
+  // A building's storage: 32 of its output and 32 of each input, plus storeGain for each stage it has grown.
   function storeOf(b) { return D.WORK.buffer + D.UPGRADE.storeGain * ((b.stage || 1) - 1); }
   function nearestStore(S, p) {
     var best = S.stores[0], bd = 1e9;
