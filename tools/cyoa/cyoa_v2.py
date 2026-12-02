@@ -84,16 +84,21 @@ def report(book, meta, readers=20000, seed=3):
                 warn.append('ending %d (%s) is on a Good road but a way in needs evil %d' % (n, pages[n]['title'], lv['evil']))
             if al == 'Evil' and lv.get('good', 0) >= 2:
                 warn.append('ending %d (%s) is on an Evil road but a way in needs good %d' % (n, pages[n]['title'], lv['good']))
-    return dict(readers=readers, ends=len(ends_all), by_bucket=by_bucket, by_road=by_road, reach_bucket=reach_bucket,
+    return dict(readers=readers, ending_target=cfg.get('ending_target'), ends=len(ends_all), by_bucket=by_bucket, by_road=by_road, reach_bucket=reach_bucket,
                 reach_road=reach_road, warn=warn, roads=roads, buckets=buckets)
 
 
 def to_markdown(r):
+    tgt = r.get('ending_target') or r['ends']
     lines = ['# Version 2 report (sampled: %d readers)' % r['readers'], '',
              '%d endings in all.' % r['ends'], '', '## Readers by bucket', '',
-             '| Bucket | Target | Readers | Endings |', '|---|---|---|---|']
+             '| Bucket | Target readers | Readers now | Readers now (count of %d) | Endings now | Endings if the split held (of %d) | Gap in endings |' % (r['readers'], tgt),
+             '|---|---|---|---|---|---|---|']
     for b, spec in r['buckets'].items():
-        lines.append('| %s. %s | %.0f%% | %.1f%% | %d |' % (b, spec['name'], 100 * spec['share'], 100.0 * r['reach_bucket'][b] / r['readers'], r['by_bucket'][b]))
+        want = int(round(spec['share'] * tgt))
+        lines.append('| %s. %s | %.0f%% | %.1f%% | %d | %d | %d | %+d |' % (b, spec['name'], 100 * spec['share'], 100.0 * r['reach_bucket'][b] / r['readers'],
+                                                                      r['reach_bucket'][b], r['by_bucket'][b], want, r['by_bucket'][b] - want))
+    lines.append('| **All** | 100%% | 100%% | %d | %d | %d | %+d |' % (sum(r['reach_bucket'].values()), r['ends'], tgt, r['ends'] - tgt))
     lines += ['', '## By road', '', '| Road | Dimension | Alignment | A | B | C | D | Endings | Readers |', '|---|---|---|---|---|---|---|---|---|']
     for k, road in r['roads'].items():
         c = r['by_road'].get(k, Counter())

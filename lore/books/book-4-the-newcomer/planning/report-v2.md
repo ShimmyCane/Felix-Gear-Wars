@@ -4,12 +4,13 @@
 
 ## Readers by bucket
 
-| Bucket | Target | Readers | Endings |
-|---|---|---|---|
-| A. Happily ever after, young | 50% | 41.1% | 75 |
-| B. Suboptimal | 25% | 28.9% | 37 |
-| C. Death or serious problem | 10% | 26.0% | 15 |
-| D. Special | 15% | 4.0% | 23 |
+| Bucket | Target readers | Readers now | Readers now (count of 20000) | Endings now | Endings if the split held (of 150) | Gap in endings |
+|---|---|---|---|---|---|---|
+| A. Happily ever after, young | 50% | 41.1% | 8218 | 75 | 75 | +0 |
+| B. Suboptimal | 25% | 28.9% | 5773 | 37 | 38 | -1 |
+| C. Death or serious problem | 10% | 26.0% | 5203 | 15 | 15 | +0 |
+| D. Special | 15% | 4.0% | 806 | 23 | 22 | +1 |
+| **All** | 100% | 100% | 20000 | 150 | 150 | +0 |
 
 ## By road
 
