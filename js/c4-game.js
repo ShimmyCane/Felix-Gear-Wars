@@ -105,6 +105,7 @@
 
   // The camera: a base fit (Z0, centre TX0/TY0) and the player's zoom and pan on top of it.
   var Z0 = 1, TX0 = 0, TY0 = 0, zoom = 1, panX = 0, panY = 0, Z = 1, TX = 0, TY = 0;
+  // zoom is an absolute scale (the artwork's own size is 1), so the in-limit never moves as the valley grows
   var SPEEDS = [1, 2, 3, 4, 8];
   function setSpeed(n) {
     speed = n;
@@ -120,10 +121,10 @@
     });
     $('verInfo') && ($('verInfo').textContent = 'Campaign 4, version ' + D.VERSIONS[0].v);
   }
-  var MIN_ZOOM = 0.02, MAX_ZOOM = 6;          // zoom out as far as you like; zoom in close to see the people
-  var LOD_ZOOM = 0.6;                         // zoomed out below this (the player's zoom, not the screen fit): houses as hatched blocks, people as dots
+  var MIN_ZOOM = 0.01, MAX_ZOOM = 1;          // zoom in to the artwork at 1:1; zoom out as far as you like
+  var LOD_FRACTION = 0.6;                     // zoomed out below this share of the fit to the screen: houses as hatched blocks, people as dots
 
-  function applyCamera() { Z = Z0 * zoom; TX = TX0 + panX; TY = TY0 + panY; }
+  function applyCamera() { Z = zoom; TX = TX0 + panX; TY = TY0 + panY; }
   function layout() {
     var w = window.innerWidth, h = window.innerHeight;
     DPR = window.devicePixelRatio || 1;
@@ -218,7 +219,8 @@
     else if (carry) SIM.nextLevel(S, id);
     else S = SIM.create(id);
     selType = null; selVillager = null; selFarm = null; selSite = null; selBuilding = null;   // starts in look mode: nothing is placed by accident
-    paused = false; setSpeed(1); endT = 0; zoom = 1; panX = 0; panY = 0;
+    paused = false; setSpeed(1); endT = 0; panX = 0; panY = 0;
+    layout(); zoom = Z0; applyCamera();
     if (window.AppNotes) AppNotes.setContext({ page: 'campaign4.html', label: current.ch + '-' + current.lv + ' ' + current.title });
     $('playTitle').textContent = current.ch + '-' + current.lv + ' · ' + current.title;
     buildTray();
@@ -549,7 +551,7 @@
       } });
     });
     items.sort(function (a, b) { return a.d - b.d; });
-    if (zoom < LOD_ZOOM) lodPass(); else items.forEach(function (it) { it.draw(); });
+    if (zoom < Z0 * LOD_FRACTION) lodPass(); else items.forEach(function (it) { it.draw(); });
     // the sun crosses the sky from east to west in the day; the night is dark and the sun is down
     var phase = (S.t % D.WORK.year) / D.WORK.year, night = phase >= (D.WORK.year - D.WORK.nightLength) / D.WORK.year;
     var sw = cv.width, sh = cv.height;
