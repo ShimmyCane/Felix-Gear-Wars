@@ -37,7 +37,8 @@
   function fh(o) { return o.h || o.size || 1; }
   // The advanced buildings (tiers 2 and 3) are built of planks; the beginners' wood can be planks too, two wood to a plank.
   function costOf(type) {
-    var c = {}, m = W.costMult || 1, advanced = D.TIER2.indexOf(type) >= 0 || D.TIER3.indexOf(type) >= 0;
+    // Tier 2 and 3 buildings take planks for their wood. A building marked woodBuilt (the stone mason, a chapter-1 goal) keeps its wood.
+    var c = {}, m = W.costMult || 1, advanced = (D.TIER2.indexOf(type) >= 0 || D.TIER3.indexOf(type) >= 0) && !def(type).woodBuilt;
     for (var k in def(type).cost) {
       var key = advanced && k === 'wood' ? 'planks' : k;
       c[key] = (c[key] || 0) + Math.ceil(def(type).cost[k] * m);
@@ -52,6 +53,9 @@
   function create(levelId) {
     var lv = D.levelById(levelId);
     if (!lv) throw new Error('no level ' + levelId);
+    // a sub-level with a saved layout (js/c4-worlds.js: the map, buildings and people it starts with) begins in it
+    var saved = typeof C4WORLDS !== 'undefined' && C4WORLDS.layouts && C4WORLDS.layouts[levelId];
+    if (saved) return deserialize(JSON.parse(JSON.stringify(saved)));
     // the stockpile and the Town hall sit in the middle of the valley; each ring grows out around it
     STOCK.x = STOCK.y = Math.floor(sizeFor(levelIndex(levelId)) / 2);
     var S = {
