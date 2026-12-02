@@ -836,18 +836,18 @@
   // The bar: from the afternoon to the evening, a free adult who has eaten some time ago walks to a bar and has one more meal there
   // (a unit of food and a beer, if there is one), which counts toward the variety that keeps them full.
   function assignBarMeal(S, v, h) {
-    // the tavern serves a sausage first: made from two meat if none is in the stock
-    var item = available(S, 'sausages') >= 1 ? 'sausages' : available(S, 'meat') >= 2 ? 'meat' : bestFood(S);
-    if (!item || available(S, item) < 1) return false;
+    // the tavern serves from its own store first (sausage, then bread); a sausage can be made from two meat in the stock
+    var inStore = ['sausages', 'bread'].filter(function (f) { return (h.inbox[f] || 0) >= 1; })[0];
+    var item = inStore || (available(S, 'meat') >= 2 ? 'meat' : null);
+    if (!item) return false;
     var needUnits = item === 'meat' ? 2 : 1, drink = available(S, 'beer') >= 1 ? 'beer' : null;
     var hp = pointOf(h), k = { kind: 'barmeal', ref: h, item: item, amt: 1, reserve: true, picked: false, i: 0, t: 0, end: hp };
-    S.reserved[item] += needUnits;
+    if (item === 'meat') S.reserved[item] += needUnits;
     k.legs = [
       walkLeg(S, vpos(v), hp),
       actLeg(hp, 1, function () {
-        S.reserved[item] -= needUnits;
-        if (S.stock[item] < needUnits) { k.amt = 0; return false; }
-        S.stock[item] -= needUnits;
+        if (item === 'meat') { S.reserved[item] -= needUnits; if (S.stock[item] < needUnits) { k.amt = 0; return false; } S.stock[item] -= needUnits; }
+        else { if ((h.inbox[item] || 0) < 1) { k.amt = 0; return false; } h.inbox[item] -= 1; }
         eat(S, v, item === 'meat' ? 'sausages' : item);
         if (drink && S.stock.beer >= 1) { S.stock.beer -= 1; eat(S, v, 'beer'); }
         k.amt = 0; return true;
@@ -963,6 +963,11 @@
         // inputs first: a run for what the next cycle needs goes ahead of outputs; topping up to the store goes after them
         if (have < cap2 && available(S, item) > 0) R.push({ kind: 'run', ref: b, item: item, prio: have < (d.uses && d.uses[item] || 1) ? 1 : 2, urgency: 1 - have / cap2, at: pointOf(b) });
       }
+      // the tavern keeps a store of bread and sausages for its meals, carried in like any store
+      if (d.tavern) ['bread', 'sausages'].forEach(function (item) {
+        var have = b.inbox[item] || 0, cap3 = storeOf(b);
+        if (have < cap3 && available(S, item) > 0) R.push({ kind: 'run', ref: b, item: item, prio: have === 0 ? 1 : 2, urgency: 1 - have / cap3, at: pointOf(b) });
+      });
     });
     S.buildings.concat([S.camp]).forEach(function (h) {
       if (!h.camp && !def(h.type).home) return;
