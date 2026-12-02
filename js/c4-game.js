@@ -78,7 +78,7 @@
     wood: '🪵', stone: '🪨', grain: '🌾', flour: '⚪', bread: '🍞', planks: '🪚', meat: '🥩', milk: '🥛', cheese: '🧀',
     beer: '🍺', tools: '🔧', cloth: '🧶', remedy: '💊', eggs: '🥚', ore: '⛏️', iron: '🔩', honey: '🍯',
     coins: '🪙', feed: '🥣', carts: '🛒', care: '💗', oil: '🫒', brass: '🎺', runes: '᛭', corn: '🌽', look: '👁️',
-    caravan: '🐪', bar: '🍻', sausages: '🌭', butcher: '🔪', chandlery: '🕯️', lard: '🫙', candles: '🕯️', soap: '🧼', villager: '🙂', child: '🧒', adult: '🧑'
+    caravan: '🐪', bar: '🍻', sausages: '🌭', fancybread: '🥐', butcher: '🔪', chandlery: '🕯️', lard: '🫙', candles: '🕯️', soap: '🧼', villager: '🙂', child: '🧒', adult: '🧑'
   };
   function icon(k) { return ICON[k] || '▫️'; }
   // A fixed colour for each building type, for the simple drawing used when zoomed far out.
@@ -536,6 +536,15 @@
     var sw = cv.width, sh = cv.height;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     if (night) { ctx.fillStyle = 'rgba(18,24,60,0.35)'; ctx.fillRect(0, 0, sw, sh); }
+    // candlelight: each home with a lit candle glows at night
+    if (night && S.buildings) S.buildings.forEach(function (h) {
+      if (!(h.candleUntil > S.t) || !D.BUILD[h.type].home) return;
+      var q = toScreen(h.cx + 0.5 * (h.size || 1), h.cy + 0.5 * (h.size || 1)), gx = q[0] * Z + TX, gy = q[1] * Z + TY;
+      var rad = Math.max(18, 34 * Z) * DPR, g = ctx.createRadialGradient(gx * DPR, gy * DPR, 0, gx * DPR, gy * DPR, rad);
+      g.addColorStop(0, 'rgba(255,214,120,0.85)'); g.addColorStop(1, 'rgba(255,214,120,0)');
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g;
+      ctx.fillRect((gx - rad / DPR) * DPR, (gy - rad / DPR) * DPR, rad * 2, rad * 2); ctx.restore();
+    });
     else {
       var dayP = phase / ((D.WORK.year - D.WORK.nightLength) / D.WORK.year);
       var sx = sw * (0.08 + 0.84 * dayP), sy = sh * (0.12 + 0.1 * Math.sin(Math.PI * dayP));

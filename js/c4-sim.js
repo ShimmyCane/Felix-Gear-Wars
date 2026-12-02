@@ -19,9 +19,9 @@
   function levelIndex(id) { for (var i = 0; i < D.LEVELS.length; i++) if (D.LEVELS[i].id === id) return i; return 0; }
   function gridN(S) { return S.N || N; }
   var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy', 'eggs',
-    'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts', 'care', 'oil', 'brass', 'runes', 'corn', 'sausages', 'lard', 'candles', 'soap'];
+    'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts', 'care', 'oil', 'brass', 'runes', 'corn', 'sausages', 'lard', 'candles', 'soap', 'fancybread'];
   var PAIRS = D.TRADE_PAIRS || {};
-  var FOOD = ['bread', 'meat', 'cheese', 'eggs', 'sausages'];
+  var FOOD = ['bread', 'meat', 'cheese', 'eggs', 'sausages', 'fancybread'];
   var W = D.WORK, ADULT = W.adultAge;
 
   function zero() { var o = {}; RES.forEach(function (k) { o[k] = 0; }); return o; }
@@ -786,7 +786,7 @@
     v.foods = (v.foods || []).filter(function (f) { return now - f.t < W.hungryMax; });
     v.foods.push({ f: item, t: now });
     var kinds = {};
-    v.foods.forEach(function (f) { kinds[f.f] = true; });
+    v.foods.forEach(function (f) { kinds[f.f] = true; if (f.f === 'fancybread') kinds.fancy = true; });   // fancy bread counts as two kinds
     v.fullFor = Math.min(W.hungryMax, W.hungry + W.varietyBonus * (Object.keys(kinds).length - 1));
     v.lastMeal = now;
   }
@@ -1218,6 +1218,7 @@
   function inputSource(b, d) {
     var covered = function (rec) { return !!rec && Object.keys(rec).every(function (i) { return (b.inbox[i] || 0) >= rec[i]; }); };
     if (!d.uses && !d.alt) return 'uses';
+    if (d.altFirst && covered(d.alt)) return 'alt';
     if (covered(d.uses)) return 'uses';
     if (covered(d.alt)) return 'alt';
     return null;
@@ -1250,7 +1251,7 @@
     b.t = 0;
     var used = d[src] || d.uses;
     for (var u in used) b.inbox[u] -= used[u];
-    yieldOut(S, b, d.makes, effOf(S, b.worker, b.type) * (d.multiplier || 1));   // a barn's multiplier: more feed from the same grain
+    yieldOut(S, b, src === 'alt' && d.altMakes ? d.altMakes : d.makes, effOf(S, b.worker, b.type) * (d.multiplier || 1));   // a barn's multiplier: more feed from the same grain
   }
 
   // A fisher walks to the nearest pond with fish in it, fishes, and walks the catch back to the fishery.
