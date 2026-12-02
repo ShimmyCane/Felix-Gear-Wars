@@ -1,0 +1,613 @@
+{
+ "note": "Road and ending bucket of every ending (version 2). A happy and young, B suboptimal, C death or serious, D special. Made 2 December 2026.",
+ "pages": {
+  "39": {
+   "road": "warden",
+   "bucket": "A"
+  },
+  "40": {
+   "road": "counting",
+   "bucket": "A"
+  },
+  "41": {
+   "road": "grave",
+   "bucket": "B"
+  },
+  "42": {
+   "road": "grave",
+   "bucket": "A"
+  },
+  "43": {
+   "road": "sage",
+   "bucket": "A"
+  },
+  "44": {
+   "road": "rune",
+   "bucket": "A"
+  },
+  "45": {
+   "road": "voice",
+   "bucket": "A"
+  },
+  "46": {
+   "road": "goBetween",
+   "bucket": "A"
+  },
+  "47": {
+   "road": "warden",
+   "bucket": "C"
+  },
+  "48": {
+   "road": "rune",
+   "bucket": "C"
+  },
+  "49": {
+   "road": "counting",
+   "bucket": "C"
+  },
+  "50": {
+   "road": "counting",
+   "bucket": "A"
+  },
+  "63": {
+   "road": "warden",
+   "bucket": "C"
+  },
+  "65": {
+   "road": "rune",
+   "bucket": "B"
+  },
+  "66": {
+   "road": "grave",
+   "bucket": "B"
+  },
+  "67": {
+   "road": "broker",
+   "bucket": "B"
+  },
+  "71": {
+   "road": "warden",
+   "bucket": "C"
+  },
+  "77": {
+   "road": "warden",
+   "bucket": "A"
+  },
+  "78": {
+   "road": "warden",
+   "bucket": "C"
+  },
+  "84": {
+   "road": "counting",
+   "bucket": "A"
+  },
+  "90": {
+   "road": "broker",
+   "bucket": "C"
+  },
+  "94": {
+   "road": "maker",
+   "bucket": "B"
+  },
+  "99": {
+   "road": "rune",
+   "bucket": "B"
+  },
+  "101": {
+   "road": "sage",
+   "bucket": "B"
+  },
+  "108": {
+   "road": "grave",
+   "bucket": "C"
+  },
+  "112": {
+   "road": "goBetween",
+   "bucket": "B"
+  },
+  "114": {
+   "road": "voice",
+   "bucket": "A"
+  },
+  "123": {
+   "road": "rune",
+   "bucket": "C"
+  },
+  "124": {
+   "road": "rune",
+   "bucket": "C"
+  },
+  "127": {
+   "road": "grave",
+   "bucket": "B"
+  },
+  "129": {
+   "road": "goBetween",
+   "bucket": "B"
+  },
+  "130": {
+   "road": "goBetween",
+   "bucket": "C"
+  },
+  "136": {
+   "road": "warden",
+   "bucket": "A"
+  },
+  "139": {
+   "road": "maker",
+   "bucket": "B"
+  },
+  "141": {
+   "road": "maker",
+   "bucket": "A"
+  },
+  "146": {
+   "road": "sage",
+   "bucket": "A"
+  },
+  "148": {
+   "road": "rune",
+   "bucket": "A"
+  },
+  "150": {
+   "road": "goBetween",
+   "bucket": "B"
+  },
+  "153": {
+   "road": "counting",
+   "bucket": "A"
+  },
+  "154": {
+   "road": "counting",
+   "bucket": "A"
+  },
+  "155": {
+   "road": "broker",
+   "bucket": "B"
+  },
+  "156": {
+   "road": "goBetween",
+   "bucket": "A"
+  },
+  "157": {
+   "road": "rune",
+   "bucket": "A"
+  },
+  "161": {
+   "road": "sage",
+   "bucket": "A"
+  },
+  "162": {
+   "road": "counting",
+   "bucket": "C"
+  },
+  "169": {
+   "road": "goBetween",
+   "bucket": "B"
+  },
+  "178": {
+   "road": "captain",
+   "bucket": "C"
+  },
+  "179": {
+   "road": "sage",
+   "bucket": "C"
+  },
+  "182": {
+   "road": "captain",
+   "bucket": "C"
+  },
+  "184": {
+   "road": "sage",
+   "bucket": "C"
+  },
+  "216": {
+   "road": "warden",
+   "bucket": "D"
+  },
+  "217": {
+   "road": "rune",
+   "bucket": "D"
+  },
+  "218": {
+   "road": "sage",
+   "bucket": "D"
+  },
+  "219": {
+   "road": "goBetween",
+   "bucket": "D"
+  },
+  "220": {
+   "road": "rune",
+   "bucket": "D"
+  },
+  "221": {
+   "road": "maker",
+   "bucket": "D"
+  },
+  "222": {
+   "road": "goBetween",
+   "bucket": "D"
+  },
+  "223": {
+   "road": "sage",
+   "bucket": "D"
+  },
+  "224": {
+   "road": "warden",
+   "bucket": "D"
+  },
+  "225": {
+   "road": "captain",
+   "bucket": "A"
+  },
+  "226": {
+   "road": "captain",
+   "bucket": "A"
+  },
+  "227": {
+   "road": "warden",
+   "bucket": "A"
+  },
+  "228": {
+   "road": "warden",
+   "bucket": "A"
+  },
+  "229": {
+   "road": "captain",
+   "bucket": "A"
+  },
+  "230": {
+   "road": "warden",
+   "bucket": "A"
+  },
+  "231": {
+   "road": "warden",
+   "bucket": "B"
+  },
+  "232": {
+   "road": "warden",
+   "bucket": "B"
+  },
+  "233": {
+   "road": "warden",
+   "bucket": "B"
+  },
+  "234": {
+   "road": "voice",
+   "bucket": "D"
+  },
+  "235": {
+   "road": "voice",
+   "bucket": "D"
+  },
+  "236": {
+   "road": "voice",
+   "bucket": "A"
+  },
+  "237": {
+   "road": "voice",
+   "bucket": "A"
+  },
+  "238": {
+   "road": "voice",
+   "bucket": "A"
+  },
+  "239": {
+   "road": "voice",
+   "bucket": "A"
+  },
+  "240": {
+   "road": "voice",
+   "bucket": "A"
+  },
+  "241": {
+   "road": "voice",
+   "bucket": "B"
+  },
+  "242": {
+   "road": "voice",
+   "bucket": "B"
+  },
+  "243": {
+   "road": "captain",
+   "bucket": "A"
+  },
+  "244": {
+   "road": "counting",
+   "bucket": "D"
+  },
+  "245": {
+   "road": "broker",
+   "bucket": "D"
+  },
+  "246": {
+   "road": "counting",
+   "bucket": "A"
+  },
+  "247": {
+   "road": "broker",
+   "bucket": "A"
+  },
+  "248": {
+   "road": "broker",
+   "bucket": "A"
+  },
+  "249": {
+   "road": "broker",
+   "bucket": "A"
+  },
+  "250": {
+   "road": "broker",
+   "bucket": "A"
+  },
+  "251": {
+   "road": "counting",
+   "bucket": "B"
+  },
+  "252": {
+   "road": "counting",
+   "bucket": "B"
+  },
+  "253": {
+   "road": "broker",
+   "bucket": "A"
+  },
+  "254": {
+   "road": "counting",
+   "bucket": "D"
+  },
+  "255": {
+   "road": "broker",
+   "bucket": "D"
+  },
+  "256": {
+   "road": "broker",
+   "bucket": "A"
+  },
+  "257": {
+   "road": "broker",
+   "bucket": "A"
+  },
+  "258": {
+   "road": "counting",
+   "bucket": "A"
+  },
+  "259": {
+   "road": "captain",
+   "bucket": "A"
+  },
+  "260": {
+   "road": "captain",
+   "bucket": "A"
+  },
+  "261": {
+   "road": "broker",
+   "bucket": "B"
+  },
+  "262": {
+   "road": "broker",
+   "bucket": "B"
+  },
+  "263": {
+   "road": "captain",
+   "bucket": "A"
+  },
+  "264": {
+   "road": "maker",
+   "bucket": "D"
+  },
+  "265": {
+   "road": "maker",
+   "bucket": "A"
+  },
+  "266": {
+   "road": "maker",
+   "bucket": "A"
+  },
+  "267": {
+   "road": "maker",
+   "bucket": "A"
+  },
+  "268": {
+   "road": "maker",
+   "bucket": "A"
+  },
+  "269": {
+   "road": "maker",
+   "bucket": "A"
+  },
+  "270": {
+   "road": "maker",
+   "bucket": "B"
+  },
+  "271": {
+   "road": "maker",
+   "bucket": "B"
+  },
+  "272": {
+   "road": "maker",
+   "bucket": "A"
+  },
+  "273": {
+   "road": "captain",
+   "bucket": "D"
+  },
+  "274": {
+   "road": "rune",
+   "bucket": "D"
+  },
+  "275": {
+   "road": "rune",
+   "bucket": "A"
+  },
+  "276": {
+   "road": "rune",
+   "bucket": "A"
+  },
+  "277": {
+   "road": "rune",
+   "bucket": "A"
+  },
+  "278": {
+   "road": "rune",
+   "bucket": "A"
+  },
+  "279": {
+   "road": "rune",
+   "bucket": "A"
+  },
+  "280": {
+   "road": "rune",
+   "bucket": "B"
+  },
+  "281": {
+   "road": "rune",
+   "bucket": "B"
+  },
+  "282": {
+   "road": "captain",
+   "bucket": "D"
+  },
+  "283": {
+   "road": "sage",
+   "bucket": "A"
+  },
+  "284": {
+   "road": "sage",
+   "bucket": "A"
+  },
+  "285": {
+   "road": "sage",
+   "bucket": "A"
+  },
+  "286": {
+   "road": "sage",
+   "bucket": "A"
+  },
+  "287": {
+   "road": "sage",
+   "bucket": "A"
+  },
+  "288": {
+   "road": "sage",
+   "bucket": "B"
+  },
+  "289": {
+   "road": "sage",
+   "bucket": "B"
+  },
+  "290": {
+   "road": "sage",
+   "bucket": "B"
+  },
+  "291": {
+   "road": "grave",
+   "bucket": "D"
+  },
+  "292": {
+   "road": "grave",
+   "bucket": "D"
+  },
+  "293": {
+   "road": "grave",
+   "bucket": "A"
+  },
+  "294": {
+   "road": "grave",
+   "bucket": "A"
+  },
+  "295": {
+   "road": "grave",
+   "bucket": "A"
+  },
+  "296": {
+   "road": "grave",
+   "bucket": "A"
+  },
+  "297": {
+   "road": "grave",
+   "bucket": "A"
+  },
+  "298": {
+   "road": "grave",
+   "bucket": "B"
+  },
+  "299": {
+   "road": "grave",
+   "bucket": "B"
+  },
+  "300": {
+   "road": "grave",
+   "bucket": "B"
+  },
+  "301": {
+   "road": "captain",
+   "bucket": "D"
+  },
+  "302": {
+   "road": "goBetween",
+   "bucket": "A"
+  },
+  "303": {
+   "road": "goBetween",
+   "bucket": "A"
+  },
+  "304": {
+   "road": "goBetween",
+   "bucket": "A"
+  },
+  "305": {
+   "road": "goBetween",
+   "bucket": "A"
+  },
+  "306": {
+   "road": "goBetween",
+   "bucket": "A"
+  },
+  "307": {
+   "road": "captain",
+   "bucket": "B"
+  },
+  "308": {
+   "road": "captain",
+   "bucket": "B"
+  },
+  "309": {
+   "road": "captain",
+   "bucket": "B"
+  },
+  "310": {
+   "road": "maker",
+   "bucket": "D"
+  },
+  "311": {
+   "road": "counting",
+   "bucket": "A"
+  },
+  "312": {
+   "road": "voice",
+   "bucket": "A"
+  },
+  "313": {
+   "road": "warden",
+   "bucket": "A"
+  },
+  "314": {
+   "road": "maker",
+   "bucket": "A"
+  },
+  "315": {
+   "road": "warden",
+   "bucket": "A"
+  },
+  "316": {
+   "road": "sage",
+   "bucket": "B"
+  },
+  "317": {
+   "road": "voice",
+   "bucket": "B"
+  }
+ }
+}

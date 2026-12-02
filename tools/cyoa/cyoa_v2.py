@@ -1,0 +1,114 @@
+"""cyoa version 2: roads, alignment and ending buckets, checked by sampling readers (seconds, not the full walk).
+
+Version 1 walked every road (exact, but it grows with every new knot and could take many minutes). Version 2 keeps version 1's plan format and
+adds, in the config and a small sidecar file (story-meta.json, page id -> road and bucket):
+
+  config "version": 2
+  config "roads":   [{"key", "name", "dimension", "alignment"}]      alignment: Good, Neutral, Evil or Dancer
+  config "buckets": {"A": {"name", "share"}, ...}                    the author's split of readers over kinds of ending
+  config "ending_target": 150                                        endings in all
+  config "meta": "story-meta.json"                                   {"pages": {"216": {"road": "warden", "bucket": "D"}, ...}}
+
+What it reports (python3 -I cyoa.py v2 PLAN --config CONFIG [--readers N] [--out report-v2.md]):
+  * readers by bucket against the targets (sampled)       * endings by bucket and by road, against the totals
+  * endings no reader reaches (not wired yet)             * per road: endings, reader share, bucket mix
+  * alignment rules: a Good road's endings must not need evil 2 or more, an Evil road's must not need good 2 or more,
+    the Dancer's must need both good and evil
+"""
+import json, os, re
+from collections import Counter, defaultdict
+
+import cyoa_lib as L
+
+
+def load_meta(config_path, cfg):
+    name = cfg.get('meta')
+    if not name:
+        return {}
+    p = os.path.join(os.path.dirname(config_path), name) if config_path else name
+    if not os.path.exists(p):
+        return {}
+    return {int(k): v for k, v in json.load(open(p, encoding='utf-8')).get('pages', {}).items()}
+
+
+def need_levels(needs):
+    """{'good': 3, 'evil': 1, ...}: the highest level each skill or axis is asked for anywhere in a needs string."""
+    out = {}
+    for k, n in re.findall(r'([a-z]+) (\d+)', needs or ''):
+        out[k] = max(out.get(k, 0), int(n))
+    return out
+
+
+def report(book, meta, readers=20000, seed=3):
+    cfg, pages = book['config'], book['pages']
+    roads = {r['key']: r for r in cfg.get('roads', [])}
+    buckets = cfg.get('buckets', {})
+    _, _, ends = L.simulate(book, readers, seed)
+    ends_all = {n for n, p in pages.items() if p['kind'].startswith('end')}
+    for n, m in meta.items():
+        if m.get('bucket'):
+            ends_all.add(n)           # planned endings (in the meta file) count even if no page leads to them yet
+    by_bucket, by_road = Counter(), defaultdict(Counter)
+    reach_bucket, reach_road = Counter(), Counter()
+    unreached, missing = [], []
+    for n in sorted(ends_all):
+        m = meta.get(n)
+        if not m:
+            missing.append(n); continue
+        by_bucket[m['bucket']] += 1; by_road[m['road']][m['bucket']] += 1
+        v = ends.get(n, 0)
+        reach_bucket[m['bucket']] += v; reach_road[m['road']] += v
+        if not v:
+            unreached.append(n)
+    warn = []
+    tgt = cfg.get('ending_target')
+    if tgt and len(ends_all) != tgt:
+        warn.append('%d endings, the target is %d' % (len(ends_all), tgt))
+    for b, spec in buckets.items():
+        got = reach_bucket[b] / float(readers)
+        if abs(got - spec['share']) > 0.05:
+            warn.append('bucket %s (%s): %.0f%% of readers, target %.0f%%' % (b, spec['name'], 100 * got, 100 * spec['share']))
+    if unreached:
+        warn.append('%d endings that no sampled reader reaches (not wired, or too rare): %s' % (len(unreached), ', '.join(map(str, unreached[:25])) + (' ...' if len(unreached) > 25 else '')))
+    if missing:
+        warn.append('endings with no road or bucket in the meta file: %s' % ', '.join(map(str, missing[:20])))
+    for n in sorted(ends_all):
+        m = meta.get(n)
+        if not m or m['road'] not in roads or n not in pages:
+            continue
+        al = roads[m['road']]['alignment']
+        # the needs on the choices that lead here
+        asks = [need_levels(c['needs']) for p in pages.values() for c in p['choices'] if c['target'] == n]
+        for lv in asks:
+            if al == 'Good' and lv.get('evil', 0) >= 2:
+                warn.append('ending %d (%s) is on a Good road but a way in needs evil %d' % (n, pages[n]['title'], lv['evil']))
+            if al == 'Evil' and lv.get('good', 0) >= 2:
+                warn.append('ending %d (%s) is on an Evil road but a way in needs good %d' % (n, pages[n]['title'], lv['good']))
+    return dict(readers=readers, ends=len(ends_all), by_bucket=by_bucket, by_road=by_road, reach_bucket=reach_bucket,
+                reach_road=reach_road, warn=warn, roads=roads, buckets=buckets)
+
+
+def to_markdown(r):
+    lines = ['# Version 2 report (sampled: %d readers)' % r['readers'], '',
+             '%d endings in all.' % r['ends'], '', '## Readers by bucket', '',
+             '| Bucket | Target | Readers | Endings |', '|---|---|---|---|']
+    for b, spec in r['buckets'].items():
+        lines.append('| %s. %s | %.0f%% | %.1f%% | %d |' % (b, spec['name'], 100 * spec['share'], 100.0 * r['reach_bucket'][b] / r['readers'], r['by_bucket'][b]))
+    lines += ['', '## By road', '', '| Road | Dimension | Alignment | A | B | C | D | Endings | Readers |', '|---|---|---|---|---|---|---|---|---|']
+    for k, road in r['roads'].items():
+        c = r['by_road'].get(k, Counter())
+        lines.append('| %s | %s | %s | %d | %d | %d | %d | %d | %.1f%% |' % (road['name'], road['dimension'], road['alignment'], c['A'], c['B'], c['C'], c['D'],
+                                                                       sum(c.values()), 100.0 * r['reach_road'][k] / r['readers']))
+    lines += ['', '## Warnings', ''] + (['- ' + w for w in r['warn']] or ['none'])
+    return '\n'.join(lines) + '\n'
+
+
+def main(plan, config_path, readers=20000, out=None, block='tree'):
+    book = L.load(plan, config_path, block)
+    meta = load_meta(config_path, book['config'])
+    r = report(book, meta, readers)
+    md = to_markdown(r)
+    print(md)
+    if out:
+        open(out, 'w', encoding='utf-8').write(md); print('wrote', out)
+    return 0

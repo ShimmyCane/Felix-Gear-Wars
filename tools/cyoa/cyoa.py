@@ -8,6 +8,7 @@
   python3 -I cyoa.py html  BOOK.json ANALYSIS.json OUT.html          # the map page from the two JSON files
   python3 -I cyoa.py sim   PLAN.md|BOOK.json [--readers N]           # quick: where simulated readers end up (for tuning)
   python3 -I cyoa.py new   OUT.md                                    # a starter plan and config to copy from
+  python3 -I cyoa.py v2    PLAN.md --config CONFIG.json [--readers N] [--out F]   # version 2: roads, buckets and alignment, sampled (seconds)
   python3 -I cyoa.py road  PLAN.md|BOOK.json CODE                    # read a road code (A0102B01CD03...) page by page
   python3 -I cyoa.py roads PLAN.md|BOOK.json [--ending N] [--n 5]   # typical road codes, from simulated readers
   python3 -I cyoa.py eras  PLAN.md|BOOK.json                         # which era (letter) every page is in
@@ -101,6 +102,9 @@ def main():
         for e, v in ends.most_common():
             print('%5.1f%%  %d %s (%s)' % (100 * v / n, e, book['pages'][e]['title'], book['pages'][e]['kind']))
         return 0
+    if cmd == 'v2':          # version 2: roads, alignment, ending buckets, by sampling (fast)
+        import cyoa_v2
+        return cyoa_v2.main(args[0], config, int(opt(args, '--readers', 20000)), opt(args, '--out'), block)
     if cmd == 'road':
         book = L.load(args[0], config, block)
         try:

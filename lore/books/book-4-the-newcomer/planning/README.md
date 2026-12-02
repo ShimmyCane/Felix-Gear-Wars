@@ -21,6 +21,7 @@ The whole book as a framework: every page written or planned, checked and drawn 
 | `endings-v8.json` | Those 102 stubs as data (the story editor loads them, unlinked) |
 | `major-roads.md` | The ten major roads: three good, three neutral, three evil, one dancer, each with a dimension |
 | `story-editor.html` | The map you can edit in the browser (move, add, delete, link, colour by road); `python3 -I tools/make_story_editor.py` rebuilds it from `tree.md`. Export JSON, then `python3 -I tools/cyoa/cyoa.py md story-map.json` gives a ```tree block for `tree.md` |
+| `story-meta.json`, `report-v2.md` | **CYOA version 2** (the engine in `tools/cyoa/`): the road and ending bucket of every ending, and the sampled report of readers by bucket and road, with alignment checks. `python3 -I tools/lore_cyoa.py v2` runs it in seconds (version 1's full walk is `lore_cyoa.py tree`) |
 | `screenshots/` | Headless screenshots of the editor |
 
 Diagrams: `planning/schematics/book-4-tree.svg` and `book-4-charts.svg` (`python3 tools/make_planning_schematics.py`, from the JSON).
