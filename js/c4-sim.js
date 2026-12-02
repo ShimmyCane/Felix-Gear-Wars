@@ -958,7 +958,28 @@
       if (best && assign(S, best.id, 'building', b) === 'ok') S.log.push({ t: S.t, text: 'a worker took the job at the ' + def(b.type).name.toLowerCase() });
     });
   }
+  // Auto-stock (a setting): the stockpile is the store, and goods move there and back with no carriers. Finished output goes
+  // to the stockpile, every workplace's inputs are topped up from it, and sites get what they need. Builders still build.
+  function autoStock(S) {
+    S.buildings.forEach(function (b) {
+      var d = def(b.type);
+      if (d.store) return;
+      var out = outputOf(b);
+      if (out && b.buffer > 0) { S.stock[out] += b.buffer; b.buffer = 0; }
+      if (d.uses) Object.keys(d.uses).forEach(function (item) {
+        var have = b.inbox[item] || 0, add = Math.min(storeOf(b) - have, available(S, item));
+        if (add > 0) { S.stock[item] -= add; b.inbox[item] = have + add; }
+      });
+    });
+    S.sites.forEach(function (s) {
+      for (var item in s.cost) {
+        var need = s.cost[item] - (s.got[item] || 0) - (s.claimed[item] || 0), add = Math.min(need, available(S, item));
+        if (add > 0) { S.stock[item] -= add; s.got[item] = (s.got[item] || 0) + add; }
+      }
+    });
+  }
   function dispatch(S) {
+    if (W.autoStock) autoStock(S);
     requests(S).forEach(function (r) {
       // a building that fetches its own inputs (the bakery, the sawmill): its worker goes for them first, when free, whatever the labour count
       if (r.kind === 'run' && r.prio === 1 && def(r.ref.type).ownInputs && r.ref.worker) {   // only for what the next cycle needs: a worker away topping up makes nothing

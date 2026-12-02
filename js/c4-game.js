@@ -129,7 +129,9 @@
   }
 
   // Difficulty: the building-cost multiplier from the settings slider (1 to 10, starting at 3). Saved in the browser.
-  var TELE_KEY = 'fgw.c4teleport';
+  var TELE_KEY = 'fgw.c4teleport', AUTO_STOCK_KEY = 'fgw.c4autostock';
+  function autoStockSetting() { try { return localStorage.getItem(AUTO_STOCK_KEY) === '1'; } catch (e) { return false; } }
+  function setAutoStockSetting(on) { try { localStorage.setItem(AUTO_STOCK_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ } }
   function teleportSetting() { try { return localStorage.getItem(TELE_KEY) === '1'; } catch (e) { return false; } }
   function setTeleportSetting(on) { try { localStorage.setItem(TELE_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ } }
   var CARRY_KEY = 'fgw.c4carry';
@@ -192,6 +194,7 @@
     D.WORK.costMult = costSetting();
     D.WORK.carryMult = carrySetting();
     D.WORK.teleport = teleportSetting();
+    D.WORK.autoStock = autoStockSetting();
     if (loaded) S = loaded;
     else if (carry) SIM.nextLevel(S, id);
     else S = SIM.create(id);
@@ -752,6 +755,8 @@
     $('closeDrawer').addEventListener('click', function () { $('drawer').hidden = true; });
     $('btnMap').addEventListener('click', function () { $('drawer').hidden = true; buildMap(); });
     $('teleportToggle').checked = teleportSetting();
+    $('autoStockToggle').checked = autoStockSetting();
+    $('autoStockToggle').addEventListener('change', function () { setAutoStockSetting(this.checked); });
     $('teleportToggle').addEventListener('change', function () { setTeleportSetting(this.checked); });
     $('carrySlider').value = String(carrySetting());
     setCarrySetting(carrySetting());
