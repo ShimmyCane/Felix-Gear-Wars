@@ -282,7 +282,7 @@
     else S = SIM.create(id);
     selType = null; selVillager = null; selFarm = null; selSite = null; selBuilding = null; focusB = null;   // starts in look mode: nothing is placed by accident
     setHud(true);
-    paused = false; setSpeed(1); endT = 0; panX = 0; panY = 0; rotK = 0;
+    paused = false; setSpeed(1); endT = 0; panX = 0; panY = 0; rotK = 0; rotTurns = 0; rotAng = 0; rotTween = null;
     // a saved valley that is already finished offers its choice again at once: it is not played through again
     if (loaded && S.done) { endT = 1; setTimeout(showResult, 300); }
     layout(); zoom = Z0; applyCamera();
@@ -444,8 +444,8 @@
       while (da > Math.PI) da -= 2 * Math.PI;
       while (da < -Math.PI) da += 2 * Math.PI;
       gesture.ang = ang; gesture.acc += da;
-      if (gesture.acc >= Math.PI / 2) { rotK = (rotK + 1) % 4; gesture.acc -= Math.PI / 2; say('Turned.'); }
-      else if (gesture.acc <= -Math.PI / 2) { rotK = (rotK + 3) % 4; gesture.acc += Math.PI / 2; say('Turned.'); }
+      if (gesture.acc >= Math.PI / 2) { turnBy(1); gesture.acc -= Math.PI / 2; say('Turned.'); }
+      else if (gesture.acc <= -Math.PI / 2) { turnBy(-1); gesture.acc += Math.PI / 2; say('Turned.'); }
     }
   });
   function endPointer(e) {
@@ -472,6 +472,7 @@
       while (acc > 0 && (!S.done || S.continuing)) { SIM.step(S, Math.min(0.05, acc)); acc -= 0.05; }
       if (S.done && !endT) { endT = now; onDone(); }
     }
+    stepTurn();
     followFocus();
     if (S) draw();
     if (msgT > 0) { msgT -= dt; if (msgT <= 0) $('playMsg').textContent = ''; }
@@ -525,13 +526,28 @@
   // The valley turns in quarter steps (two fingers twisting on the screen). Rotation is about the centre of the valley.
   var rotK = 0;
   function gridNow() { return S ? SIM.gridN(S) : ART.N; }
-  function turn(x, y, times) {
-    var N = gridNow();
-    for (var k = 0; k < times; k++) { var t = x; x = N - y; y = t; }
-    return { x: x, y: y };
+  // The valley turns about the centre cell (the stockpile), so that cell stays put on the screen. The angle is continuous:
+  // a quarter turn is eased over a short time (rotAng), and rotK is the quarter turn the player has reached.
+  function pivot() { return { x: SIM.STOCK.x + 0.5, y: SIM.STOCK.y + 0.5 }; }
+  function turnAt(x, y, ang) {
+    var p = pivot(), dx = x - p.x, dy = y - p.y, c = Math.cos(ang), s = Math.sin(ang);
+    return { x: p.x + dx * c - dy * s, y: p.y + dx * s + dy * c };
   }
-  function toView(cx, cy) { return turn(cx, cy, rotK); }
-  function toWorld(vx, vy) { return turn(vx, vy, (4 - rotK) % 4); }
+  function toView(cx, cy) { return turnAt(cx, cy, rotAng); }
+  function toWorld(vx, vy) { return turnAt(vx, vy, -rotAng); }
+  var rotTurns = 0, rotAng = 0, rotTween = null, TURN_MS = 280;
+  function turnBy(d) {
+    rotTurns += d; rotK = ((rotTurns % 4) + 4) % 4;
+    rotTween = { from: rotAng, to: rotTurns * Math.PI / 2, t0: performance.now() };
+  }
+  function stepTurn() {
+    if (!rotTween) return;
+    var t = Math.min(1, (performance.now() - rotTween.t0) / TURN_MS), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    rotAng = rotTween.from + (rotTween.to - rotTween.from) * e;
+    if (t >= 1) { rotAng = rotTween.to; rotTween = null; }
+  }
+  // the sprite pose: the nearest quarter turn (sprites are drawn in four poses and snap, while their places turn smoothly)
+  function spriteRot() { return ((Math.round(rotAng / (Math.PI / 2)) % 4) + 4) % 4; }
   function toScreen(cx, cy) { var v = toView(cx, cy); return ART.iso(v.x, v.y); }
   // A building's or site's footprint in cells (w wide, h deep). Older saves have only a size: a square.
   function FOOT(o) {
@@ -606,8 +622,8 @@
         var breathe = 1 + 0.012 * Math.sin(t * 2.1 + b.cx * 3 + b.cy);
         var extra = b.plots ? b.plots.map(function (q) { return q.ph; }) : null;
         if (b.type === 'bar') extra = barDrawInfo(b);
-        var hi = hiSprite(b.type, b.stage || 1, bf.w, !!b.worker, t, extra, rotK);
-        drawAnch(hi || ART.sprite(b.type, rotK, ART.model(b.type, bf.w, bf.h).top, bf.w, bf.h), p[0], p[1], hi ? 1 : breathe);
+        var hi = hiSprite(b.type, b.stage || 1, bf.w, !!b.worker, t, extra, spriteRot());
+        drawAnch(hi || ART.sprite(b.type, spriteRot(), ART.model(b.type, bf.w, bf.h).top, bf.w, bf.h), p[0], p[1], hi ? 1 : breathe);
         // the bakery's oven glows while someone is baking (the high-res bakery has its own glow)
         if (b.type === 'bakery' && b.worker && !hi) {
           var gx = toScreen(b.cx + bf.w * 0.5, b.cy + bf.h + 0.1), a = 0.35 + 0.2 * Math.sin(t * 6);
@@ -625,7 +641,7 @@
         var frac = total ? got / total : 0;
         if (frac <= 0) { drawPlot(s.cx, s.cy, sf.w, sf.h); return; }
         var top = ART.model(s.type, sf.w, sf.h).top;
-        drawAnch(ART.sprite(s.type, rotK, Math.max(1, Math.ceil(frac * top)), sf.w, sf.h), p[0], p[1]);
+        drawAnch(ART.sprite(s.type, spriteRot(), Math.max(1, Math.ceil(frac * top)), sf.w, sf.h), p[0], p[1]);
       } });
     });
     S.builders.forEach(function (w) {
@@ -992,8 +1008,8 @@
     });
     $('deselectBtn').addEventListener('click', function () { selVillager = null; say('Nobody selected.'); updateHud(); });
     // the rotate buttons turn the valley a quarter turn each way (the same as the two-finger twist)
-    $('rotLeft').addEventListener('click', function () { rotK = (rotK + 3) % 4; say('Turned.'); });
-    $('rotRight').addEventListener('click', function () { rotK = (rotK + 1) % 4; say('Turned.'); });
+    $('rotLeft').addEventListener('click', function () { turnBy(-1); say('Turned.'); });
+    $('rotRight').addEventListener('click', function () { turnBy(1); say('Turned.'); });
     $('hudHide').addEventListener('click', function () { setHud(false); });
     $('hudMini').addEventListener('click', function () { setHud(true); });
     $('quitBtn').addEventListener('click', function () { cancelAnimationFrame(raf); S = null; buildMap(); });
@@ -1053,7 +1069,9 @@
     focus: function (cx, cy) { var q = toScreen(cx + 1, cy + 1); applyCamera(); panX += cv.clientWidth / 2 - (q[0] * Z + TX); panY += (cv.clientHeight - 150) / 2 - (q[1] * Z + TY); applyCamera(); draw(); },
     setZoom: function (z) { zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, z); draw(); },
     camera: function () { return { zoom: zoom, panX: panX, panY: panY, Z: Z, rot: rotK }; },
-    turnQuarter: function () { rotK = (rotK + 1) % 4; },
+    turnQuarter: function () { turnBy(1); },
+    cellScreen: function (cx, cy) { var p = toScreen(cx + 0.5, cy + 0.5); return [p[0] * Z + TX, p[1] * Z + TY]; },
+    turnAngle: function () { return rotAng; },
     roundTrip: function (cx, cy) { var p = toScreen(cx + 0.5, cy + 0.5); return screenToCell(p[0] * Z + TX, p[1] * Z + TY); },
     pinch: function (f, mx, my) { zoomAt(mx, my, zoom * f); },
     advance: function (sec) { for (var i = 0; i < Math.round(sec / 0.05); i++) SIM.step(S, 0.05); if (S && S.done && !endT) { endT = 1; onDone(); } updateHud(); draw(); }
