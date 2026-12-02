@@ -33,6 +33,7 @@ import c4_hires_batch4 as b4  # noqa: E402
 import c4_hires_batch5 as b5  # noqa: E402
 import c4_hires_batch6 as b6  # noqa: E402
 import c4_hires_caravan as cvn  # noqa: E402
+import c4_hires_staffing as stf  # noqa: E402
 
 ROOT = os.path.join(HERE, '..')
 OUT = os.path.join(ROOT, 'assets', 'hires')
@@ -1044,6 +1045,9 @@ REGISTRY = {
     'manor': [lambda: hm.build_manor(1), lambda: hm.build_manor(2), lambda: hm.build_manor(3)],
     'villager': [(lambda r=r, sx=sx, k=k, t=t, bl=bl: showcase_person(r, sx, k, t, bl)) for (r, sx, k, t, bl) in SHOWCASE_ROLES],
 }
+# the staff are added to the drawings as the queue reaches them (tools/c4_hires_staffing.py)
+for _bid in stf.STAFF:
+    REGISTRY[_bid] = [(lambda f=f, b=_bid, i=i: stf.apply(b, i + 1, f())) for i, f in enumerate(REGISTRY[_bid])]
 ALIASES = {'windmill': 'mill', 'wind mill': 'mill', 'bakehouse': 'bakery', 'villagers': 'villager', 'people': 'villager', 'person': 'villager',
            'ore': 'rock', 'ores': 'rock', 'huts': ['forester', 'mine', 'mason', 'hunting', 'fishery'], 'resource huts': ['forester', 'mine', 'mason', 'hunting', 'fishery'], 'miner': 'mine', 'miner hut': 'mine', 'lodge': 'hunting', 'cows': 'cow', 'town hall': 'townhall', 'cheese maker': 'cheesemaker', 'cheese': 'cheesemaker', 'hunting lodge': 'hunting', 'forester hut': 'forester', 'mason hut': 'mason', 'hut': 'house', 'huts': 'house', 'shacks': 'shack', 'cottages': 'cottage', 'manors': 'manor', 'homes': ['house', 'shack', 'cottage', 'manor'], 'home': ['house', 'shack', 'cottage', 'manor'], 'tavern': 'bar', 'pigsty': 'sty', 'pig sty': 'sty', 'pigs': 'pig', 'tavern chain': ['barn', 'brewery', 'sty', 'bar', 'pig'], 'tavern-chain': ['barn', 'brewery', 'sty', 'bar', 'pig'], 'rocks': 'rock', 'animals': ['deer', 'rabbit'], 'trees': ['tree-round', 'tree-pine', 'tree-birch', 'tree-bush'],
            'tree': ['tree-round', 'tree-pine', 'tree-birch', 'tree-bush']}

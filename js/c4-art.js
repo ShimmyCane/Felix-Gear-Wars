@@ -111,6 +111,10 @@
     'pig keeper': { shirt: 0x9a7a52, hat: 0x6b5a3a, pants: 0x5a4a32, apron: 0x7a6040 },
     herbalist:   { shirt: 0x5f8f5f, hat: 0x8a6a3a, pants: 0x4a5a3a, apron: 0x6e8e4e },
     beekeeper:   { shirt: 0xf2f2e8, hat: 0xf2f2e8, pants: 0x4a4a4a },                  // a white veil
+    butcher:     { shirt: 0xf2eee6, hat: 0xf2eee6, pants: 0x4a3a32, apron: 0xc8523a },
+    chandler:    { shirt: 0xd9c7a0, hat: 0x8a6a3a, pants: 0x4a3a2a, apron: 0xf0e8cc },
+    shepherd:    { shirt: 0x7a8a5a, hat: 0xd9b45a, pants: 0x5a4a32, apron: 0x6a5a3a },
+    weaver:      { shirt: 0x4f6aa0, hat: 0x2f4a80, pants: 0x35405a, apron: 0xe8e0cc },
     barkeep:     { shirt: 0xb8603a, hat: 0xb8603a, pants: 0x3a2a1a, apron: 0xf0e8d8 },
     teacher:     { shirt: 0x3a5a8a, hat: 0x2a3a5a, pants: 0x2a2f3f },
     clerk:       { shirt: 0x4a4a52, hat: 0x2a2a30, pants: 0x3a3a42 },
@@ -149,7 +153,7 @@
     herbs: 'herbalist', apiary: 'beekeeper', counting: 'clerk', school: 'teacher', cart: 'wheelwright', market: 'trader', bar: 'barkeep' };
   const TOOL_OF = { farmer: 'hoe', miller: 'none', baker: 'peel', sawyer: 'saw', fisher: 'rod', hunter: 'bow', cowherd: 'stick',
     cheesemaker: 'pail', tailor: 'shears', apothecary: 'bottle', carrier: 'none', builder: 'hammer', woodcutter: 'axe', quarrier: 'pick', none: 'none',
-    courier: 'none', mason: 'hammer', wheelwright: 'saw', trader: 'none', barkeep: 'none', healer: 'none', guard: 'stick', pressman: 'stick', brassmaker: 'hammer', 'rune scholar': 'none', 'poultry keeper': 'stick', forester: 'sickle', brewer: 'stick', ironsmith: 'hammer', 'charcoal burner': 'stick', miner: 'pick', 'pig keeper': 'stick', herbalist: 'sickle', beekeeper: 'none', teacher: 'none', clerk: 'none' };
+    courier: 'none', mason: 'hammer', wheelwright: 'saw', trader: 'none', barkeep: 'none', butcher: 'none', chandler: 'none', shepherd: 'stick', weaver: 'none', healer: 'none', guard: 'stick', pressman: 'stick', brassmaker: 'hammer', 'rune scholar': 'none', 'poultry keeper': 'stick', forester: 'sickle', brewer: 'stick', ironsmith: 'hammer', 'charcoal burner': 'stick', miner: 'pick', 'pig keeper': 'stick', herbalist: 'sickle', beekeeper: 'none', teacher: 'none', clerk: 'none' };
 
   // A builder or worker. leg: 's' stands, 0 or 1 is a stride. tool: a TOOL name or 'none'. arm: 1 raises the tool.
   // carry: a load on the back. role: the wardrobe. star: a specialist's star above the head.
