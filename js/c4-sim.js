@@ -465,7 +465,6 @@
     if (!isAdult(v)) {
       // a school takes the children until sixteen; a child with no school takes only the simple jobs
       if (S.buildings.some(function (b) { return b.type === 'school'; })) return 'in school until sixteen';
-      if (kind === 'building' && (D.TIER1.indexOf(ref.type) < 0)) return 'a child takes a simple job';
     }
     var why = workable(S, kind, ref);
     if (why) return why;
@@ -850,7 +849,7 @@
     var item = inStore || (available(S, 'meat') >= 2 ? 'meat' : null);
     if (!item) return false;
     var needUnits = item === 'meat' ? 2 : 1, drink = available(S, 'beer') >= 1 ? 'beer' : null;
-    var hp = pointOf(h), k = { kind: 'barmeal', ref: h, item: item, amt: 1, reserve: true, picked: false, i: 0, t: 0, end: hp };
+    var hp = pointOf(h), k = { kind: 'barmeal', ref: h, item: item, amt: item === 'meat' ? needUnits : 0, reserve: item === 'meat', picked: false, i: 0, t: 0, end: hp };   // only meat is held in the stock before the tavern
     if (item === 'meat') S.reserved[item] += needUnits;
     k.legs = [
       walkLeg(S, vpos(v), hp),
@@ -1048,7 +1047,7 @@
       if (b.worker) return;
       var best = null, score = -1;
       S.villagers.forEach(function (v) {
-        if (v.job || v.task || !isAdult(v)) return;
+        if (v.job || v.task || (!isAdult(v) && v.age < W.childWork)) return;   // from six, children take the jobs too
         if (workable(S, 'building', b)) return;
         var sc = suitability(S, v, b);
         if (sc > score) { score = sc; best = v; }

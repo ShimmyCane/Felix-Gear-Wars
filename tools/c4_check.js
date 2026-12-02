@@ -122,6 +122,7 @@ function run(levelId) {
   while (!S.done && S.t - start < 1500) {
     if (since <= 0) { staffAll(S); since = 1; }
     SIM.step(S, dt);
+    if (process.env.C4_GOALS && S.goalsDone) { const k = S.goalsDone.join(','); if (k !== (S._gk || '')) { S._gk = k; console.error(levelId, 't', Math.round(S.t - start), 'goals', k); } }
     since -= dt;
   }
   const census = SIM.census(S);
