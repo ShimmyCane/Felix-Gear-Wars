@@ -259,6 +259,10 @@
 
   // The version log, newest first. Shown in the Settings drawer of Campaign 4.
   var VERSIONS = [
+    { v: '0.3.5', when: '2026-12-02', notes: [
+      'The barn, the brewery and the pig sty are redrawn at four times the detail, with three stages each (doors and hay, kettles and a rolling barrel, pigs rooting)',
+      'Zoomed right in with High-resolution buildings on, they show their work animation while a worker is on the job'
+    ] },
     { v: '0.3.4', when: '2026-12-02', notes: [
       'The homes and the resource huts are redrawn at four times the detail: hut, shack, cottage, manor, forester, miner, stone mason, hunting lodge and fishery',
       'The five resource huts are one cell by two at every stage (the yard grows, not the hut) and can be upgraded',
