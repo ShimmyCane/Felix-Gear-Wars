@@ -83,6 +83,17 @@
     return o;
   }
 
+  // The valley can be turned in quarter steps: a voxel in a footprint of `span` voxels across, turned to facing f (as js/c4-art.js does).
+  function rotated(vox, f, span) {
+    f &= 3; if (!f) return vox;
+    var m = span - 1;
+    return vox.map(function (v) {
+      var x = v.x, y = v.y;
+      if (f === 1) { x = v.y; y = m - v.x; } else if (f === 2) { x = m - v.x; y = m - v.y; } else { x = m - v.y; y = v.x; }
+      return { x: x, y: y, z: v.z, c: v.c, n: v.n };
+    });
+  }
+
   // ---- Baking: only the faces that show, neighbours of one colour in one path ----
   function shadeCss(c, f) {
     return 'rgb(' + Math.min(255, ((c >> 16) & 255) * f | 0) + ',' + Math.min(255, ((c >> 8) & 255) * f | 0) + ',' + Math.min(255, (c & 255) * f | 0) + ')';
@@ -127,8 +138,8 @@
   // ---- The sprite for a building now. Returns a canvas, or null while it is still being drawn (the caller draws the low-res one). ----
   var sprites = new Map(), pending = [], busy = false, lastFor = {};
   var SMALL = { 'tree-round': 1, 'tree-pine': 1, 'tree-birch': 1, 'tree-bush': 1, 'rock': 1 };
-  function bakeNow(key, slot, g, offs, size) {
-    sprites.set(key, bake(posed(g, offs), size)); lastFor[slot] = key;
+  function bakeNow(key, slot, g, offs, size, rot) {
+    sprites.set(key, bake(rotated(posed(g, offs), rot, 40 * size), size)); lastFor[slot] = key;
     if (sprites.size > CACHE_MAX) sprites.delete(sprites.keys().next().value);
     return sprites.get(key);
   }
@@ -137,30 +148,31 @@
     busy = true;
     setTimeout(function () {
       var job = pending.shift();
-      try { sprites.set(job.key, bake(posed(job.g, job.offs), job.size)); lastFor[job.slot] = job.key; } catch (e) { /* skip */ }
+      try { sprites.set(job.key, bake(rotated(posed(job.g, job.offs), job.rot, 40 * job.size), job.size)); lastFor[job.slot] = job.key; } catch (e) { /* skip */ }
       if (sprites.size > CACHE_MAX) sprites.delete(sprites.keys().next().value);
       busy = false; pump();
     }, 0);
   }
   // type: the building type; stage 1 to 3; working: whether it is at work; t: the game clock; phases: a farm's plots.
-  function sprite(type, stage, size, working, t, phases) {
+  function sprite(type, stage, size, working, t, phases, rot) {
+    rot = (rot || 0) & 3;
     if (!has(type)) return null;
     var g = geo(type, stage), tier = g.tier, A = DATA[type].anims, name = working && A.work ? A.work : A.idle, frame = 0, key;
     if (type === 'farm') {
       frame = Math.floor(t * 4) % 6;
-      key = type + '|' + stage + '|' + (phases || []).join(',') + '|' + frame;
+      key = type + '|' + stage + '|' + (phases || []).join(',') + '|' + frame + '|' + rot;
     } else {
       var an = tier.anims[name] || tier.anims.idle;
       frame = an ? Math.floor(t * an.fps) % an.frames : 0;
       if (SMALL[type] && !working) frame = 0;
-      key = type + '|' + stage + '|' + name + '|' + frame;
+      key = type + '|' + stage + '|' + name + '|' + frame + '|' + rot;
     }
     var slot = type + '|' + stage;
     var c = sprites.get(key);
     if (c) { lastFor[slot] = key; return c; }
-    if (SMALL[type]) return bakeNow(key, slot, g, animOffs(tier, name, frame), size);      // trees and rocks are small: draw at once
+    if (SMALL[type]) return bakeNow(key, slot, g, animOffs(tier, name, frame), size, rot);      // trees and rocks are small: draw at once
     if (!pending.some(function (j) { return j.key === key; })) {
-      pending.push({ key: key, slot: slot, g: g, size: size, offs: type === 'farm' ? farmOffs(tier, phases || [], frame) : animOffs(tier, name, frame) });
+      pending.push({ key: key, slot: slot, g: g, size: size, rot: rot, offs: type === 'farm' ? farmOffs(tier, phases || [], frame) : animOffs(tier, name, frame) });
       pump();
     }
     return lastFor[slot] ? sprites.get(lastFor[slot]) || null : null;

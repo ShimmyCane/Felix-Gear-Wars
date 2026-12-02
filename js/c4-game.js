@@ -112,9 +112,10 @@
   var Z0 = 1, TX0 = 0, TY0 = 0, zoom = 1, panX = 0, panY = 0, Z = 1, TX = 0, TY = 0;
   // zoom is an absolute scale (the artwork's own size is 1), so the in-limit never moves as the valley grows
   var SPEEDS = [1, 2, 3, 4, 8];
+  // one button: it shows the speed, and each tap moves to the next
   function setSpeed(n) {
     speed = n;
-    Array.prototype.forEach.call(document.querySelectorAll('[data-speed]'), function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-speed') === n)); });
+    if ($('speedBtn')) $('speedBtn').textContent = n + '×';
   }
   function renderVersions() {
     var list = $('versionList'); if (!list) return;
@@ -138,7 +139,7 @@
 
   // The high-resolution sprite for something, or null (then the normal one is drawn): only when the setting is on, the data has loaded and the player is zoomed right in.
   function hiOn() { return hiresOn() && zoom >= HI_ZOOM && !!root.C4HI && root.C4HI.ready(); }
-  function hiSprite(type, stage, size, working, t, plots) { return hiOn() ? root.C4HI.sprite(type, stage, size, working, t, plots) : null; }
+  function hiSprite(type, stage, size, working, t, plots, rot) { return hiOn() ? root.C4HI.sprite(type, stage, size, working, t, plots, rot) : null; }
   function personSprite(key) { return (hiOn() && root.C4HI.person(key)) || ART.sprite(key, 0, ART.model(key).top); }
   function applyCamera() { Z = zoom; TX = TX0 + panX; TY = TY0 + panY; }
   function layout() {
@@ -240,10 +241,13 @@
     else S = SIM.create(id);
     selType = null; selVillager = null; selFarm = null; selSite = null; selBuilding = null;   // starts in look mode: nothing is placed by accident
     paused = false; setSpeed(1); endT = 0; panX = 0; panY = 0; rotK = 0;
+    // a saved valley that is already finished offers its choice again at once: it is not played through again
+    if (loaded && S.done) { endT = 1; setTimeout(showResult, 300); }
     layout(); zoom = Z0; applyCamera();
     if (window.AppNotes) AppNotes.setContext({ page: 'campaign4.html', label: current.ch + '-' + current.lv + ' ' + current.title });
     $('playTitle').textContent = current.ch + '-' + current.lv + ' · ' + current.title;
     buildTray();
+    syncNext();
     show('screenPlay');
     layout();
     say('Look mode: drag to pan. Pick a building in the tray to build it. Tap a building to see inside.');
@@ -263,7 +267,21 @@
     look.innerHTML = '<span class="ico">' + icon('look') + '</span><small>look</small>';
     look.addEventListener('click', function () { selType = null; Array.prototype.forEach.call(tray.children, function (c) { c.setAttribute('aria-pressed', c === look ? 'true' : 'false'); }); say('Look: drag to pan, tap a building to see inside it.'); });
     tray.appendChild(look);
-    allow.forEach(function (t) {
+    // the bar reads left to right: housing first, then the tier 1, tier 2 and tier 3 buildings, each group apart
+    var rankOf = function (t) {
+      if (D.BUILD[t].home && !D.BUILD[t].role) return 0;   // pure housing; a workshop with a flat upstairs is tier 1
+      if (D.TIER1.indexOf(t) >= 0) return 1;
+      if (D.TIER2.indexOf(t) >= 0) return 2;
+      if (D.TIER3.indexOf(t) >= 0) return 3;
+      return 1;
+    };
+    var ordered = allow.map(function (t, i) { return { t: t, i: i, r: rankOf(t) }; })
+      .sort(function (x, y) { return x.r - y.r || x.i - y.i; });
+    var lastRank = -1;
+    ordered.forEach(function (o) {
+      var t = o.t;
+      if (lastRank >= 0 && o.r !== lastRank) { var gap = document.createElement('span'); gap.className = 'trayDiv'; gap.setAttribute('aria-hidden', 'true'); tray.appendChild(gap); }
+      lastRank = o.r;
       var def = D.BUILD[t], b = document.createElement('button');
       b.type = 'button'; b.className = 'trayBtn'; b.title = def.name; b.setAttribute('aria-label', def.name);
       b.setAttribute('aria-pressed', t === selType ? 'true' : 'false');
@@ -291,10 +309,13 @@
     if (!S || S.done) return;
     // a tap on a villager is the nearest villager within reach (where they stand now)
     var hit = null, hitD = 1e9;
+    var under = screenToCell(px, py), occUnder = S.occ[under.cx + ',' + under.cy];
     S.villagers.forEach(function (v, i) {
       var sp = villagerSpot(v, i), q = toScreen(sp.cx, sp.cy);
       var d = Math.hypot(px - (q[0] * Z + TX), py - (q[1] * Z + TY - 7 * Z));
-      if (d < 20 && d < hitD) { hit = v; hitD = d; }
+      // a worker standing on a building does not hide the building, unless a worker is already chosen
+      var onBuilding = occUnder && occUnder.kind === 'building' && v.job && v.job.ref === occUnder.ref;
+      if (d < 20 && d < hitD && !(onBuilding && !selVillager)) { hit = v; hitD = d; }
     });
     if (hit) {
       selVillager = (selVillager === hit.id) ? null : hit.id;
@@ -344,23 +365,28 @@
   }
 
   // Pointers: one finger drags (or taps); two fingers pinch and move; wheel zooms.
+  // Fingers are followed over the whole play screen, so a twist or pinch still counts when one finger rests on the tray or the panels.
+  // Buttons keep their own taps; only a touch that starts on the valley itself can be a tap on the map.
   var pointers = new Map(), gesture = null;
-  cv.addEventListener('pointerdown', function (e) {
-    try { cv.setPointerCapture(e.pointerId); } catch (err) { /* no capture for this pointer */ }
+  var screen = document.getElementById('screenPlay');
+  var CONTROLS = 'button, input, select, textarea, a, label';
+  screen.addEventListener('pointerdown', function (e) {
+    if (e.target.closest && e.target.closest(CONTROLS)) return;
+    var onMap = e.target === cv;
+    if (onMap) { try { cv.setPointerCapture(e.pointerId); } catch (err) { /* no capture for this pointer */ } }
     var r = cv.getBoundingClientRect();
-    pointers.set(e.pointerId, { x: e.clientX - r.left, y: e.clientY - r.top });
-    if (pointers.size === 1) gesture = { kind: 'tap', x: e.clientX - r.left, y: e.clientY - r.top, moved: false };
+    pointers.set(e.pointerId, { x: e.clientX - r.left, y: e.clientY - r.top, map: onMap });
+    if (pointers.size === 1) gesture = { kind: onMap ? 'tap' : 'none', x: e.clientX - r.left, y: e.clientY - r.top, moved: !onMap };
     else if (pointers.size === 2) {
       var pts = Array.from(pointers.values());
-      gesture = { kind: 'pinch', d: dist(pts[0], pts[1]), zoom0: zoom, ang: Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x), acc: 0 };
-      gesture.moved = true;
+      gesture = { kind: 'pinch', d: dist(pts[0], pts[1]), zoom0: zoom, ang: Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x), acc: 0, moved: true };
     }
   });
-  cv.addEventListener('pointermove', function (e) {
+  window.addEventListener('pointermove', function (e) {
     var r = cv.getBoundingClientRect();
     var prev = pointers.get(e.pointerId);
     if (!prev) return;
-    var now = { x: e.clientX - r.left, y: e.clientY - r.top };
+    var now = { x: e.clientX - r.left, y: e.clientY - r.top, map: prev.map };
     pointers.set(e.pointerId, now);
     if (pointers.size === 1 && gesture && gesture.kind === 'tap') {
       var dx = now.x - gesture.x, dy = now.y - gesture.y;
@@ -383,12 +409,12 @@
   function endPointer(e) {
     var was = pointers.get(e.pointerId);
     pointers.delete(e.pointerId);
-    if (pointers.size === 0 && gesture && gesture.kind === 'tap' && !gesture.moved && was) handleTap(was.x, was.y);
+    if (pointers.size === 0 && gesture && gesture.kind === 'tap' && !gesture.moved && was && was.map) handleTap(was.x, was.y);
     if (pointers.size === 0) gesture = null;
     else if (pointers.size === 1) { var only = Array.from(pointers.values())[0]; gesture = { kind: 'tap', x: only.x, y: only.y, moved: true }; }
   }
-  cv.addEventListener('pointerup', endPointer);
-  cv.addEventListener('pointercancel', endPointer);
+  window.addEventListener('pointerup', endPointer);
+  window.addEventListener('pointercancel', endPointer);
   cv.addEventListener('wheel', function (e) {
     e.preventDefault();
     var r = cv.getBoundingClientRect();
@@ -399,9 +425,9 @@
   // ---- loop ----
   function frame(now) {
     var dt = Math.min(0.1, Math.max(0.001, (now - last) / 1000)); last = now;
-    if (S && !paused && !S.done) {
+    if (S && !paused && (!S.done || S.continuing)) {
       var acc = dt * speed;
-      while (acc > 0 && !S.done) { SIM.step(S, Math.min(0.05, acc)); acc -= 0.05; }
+      while (acc > 0 && (!S.done || S.continuing)) { SIM.step(S, Math.min(0.05, acc)); acc -= 0.05; }
       if (S.done && !endT) { endT = now; onDone(); }
     }
     if (S) draw();
@@ -438,7 +464,7 @@
     var sx = (idx % 4) * 0.4 - 0.6, sy = Math.floor(idx / 4) * 0.4, cx, cy;
     var moving = S && SIM.taskPosition(S, v);
     if (moving) { cx = moving.x + sx * 0.3; cy = moving.y + sy * 0.3; }
-    else if (v.job) { var sz = v.job.kind === 'building' ? (v.job.ref.size || 1) : 1; cx = v.job.ref.cx + sz / 2 + sx * 0.5; cy = v.job.ref.cy + sz / 2 + sy * 0.5; }
+    else if (v.job) { var jf = v.job.kind === 'building' ? FOOT(v.job.ref) : { w: 1, h: 1 }; cx = v.job.ref.cx + jf.w / 2 + sx * 0.5; cy = v.job.ref.cy + jf.h / 2 + sy * 0.5; }
     else if (v.home) { cx = v.home.cx + 0.5 + sx; cy = v.home.cy + 1.2 + sy; }
     else { cx = SIM.STOCK.x + 0.5 + sx; cy = SIM.STOCK.y + 1.5 + sy; }
     return { cx: cx, cy: cy };
@@ -461,9 +487,14 @@
   function toView(cx, cy) { return turn(cx, cy, rotK); }
   function toWorld(vx, vy) { return turn(vx, vy, (4 - rotK) % 4); }
   function toScreen(cx, cy) { var v = toView(cx, cy); return ART.iso(v.x, v.y); }
-  function outline(cx, cy, color, sz) {
-    sz = sz || 1;
-    var pts = [[cx, cy], [cx + sz, cy], [cx + sz, cy + sz], [cx, cy + sz]].map(function (p) { return toScreen(p[0], p[1]); });
+  // A building's or site's footprint in cells (w wide, h deep). Older saves have only a size: a square.
+  function FOOT(o) {
+    var d = D.BUILD[o.type] || {};
+    return { w: o.w || d.w || o.size || d.size || 1, h: o.h || d.h || o.size || d.size || 1 };
+  }
+  function outline(cx, cy, color, w, h) {
+    w = w || 1; h = h || w;
+    var pts = [[cx, cy], [cx + w, cy], [cx + w, cy + h], [cx, cy + h]].map(function (p) { return toScreen(p[0], p[1]); });
     ctx.beginPath(); pts.forEach(function (p, n) { if (n) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath();
     ctx.setLineDash([4, 3]); ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]);
   }
@@ -486,7 +517,7 @@
     if (sel) {
       S.trees.forEach(function (tr) { if (tr.phase > 0 && !tr.worker) outline(tr.cx, tr.cy, '#e0a020'); });
       S.rocks.forEach(function (r) { if (r.phase > 0 && !r.worker) outline(r.cx, r.cy, '#e0a020'); });
-      S.buildings.forEach(function (b) { var d = D.BUILD[b.type]; if ((d.every || d.farm) && !b.worker) outline(b.cx, b.cy, '#e0a020', d.size); });
+      S.buildings.forEach(function (b) { var d = D.BUILD[b.type], f = FOOT(b); if ((d.every || d.farm) && !b.worker) outline(b.cx, b.cy, '#e0a020', f.w, f.h); });
     }
     // farm plots: each plot is coloured by its stage (bare, sprouting, growing, ripe, resting)
     var PLOT = { bare: '#b98a50', sprout: '#a6d872', grow: '#5fb84a', ripe: '#e8c040', rest: '#8a7044' };
@@ -518,14 +549,15 @@
     });
     items.push({ d: depth(SIM.STOCK.x, SIM.STOCK.y), draw: function () { var p = toScreen(SIM.STOCK.x + 0.5, SIM.STOCK.y + 0.5); drawAnch(ART.sprite('crate', 0, ART.model('crate').top), p[0], p[1]); } });
     S.buildings.forEach(function (b) {
+      var bf = FOOT(b);
       items.push({ d: depth(b.cx, b.cy), draw: function () {
-        var h = (D.BUILD[b.type].size || 1) / 2, p = toScreen(b.cx + h, b.cy + h);
+        var p = toScreen(b.cx + bf.w / 2, b.cy + bf.h / 2);
         var breathe = 1 + 0.012 * Math.sin(t * 2.1 + b.cx * 3 + b.cy);
-        var hi = hiSprite(b.type, b.stage || 1, b.size, !!b.worker, t, b.plots ? b.plots.map(function (q) { return q.ph; }) : null);
-        drawAnch(hi || ART.sprite(b.type, 0, ART.model(b.type, b.size).top, b.size), p[0], p[1], hi ? 1 : breathe);
+        var hi = hiSprite(b.type, b.stage || 1, bf.w, !!b.worker, t, b.plots ? b.plots.map(function (q) { return q.ph; }) : null, rotK);
+        drawAnch(hi || ART.sprite(b.type, rotK, ART.model(b.type, bf.w, bf.h).top, bf.w, bf.h), p[0], p[1], hi ? 1 : breathe);
         // the bakery's oven glows while someone is baking (the high-res bakery has its own glow)
         if (b.type === 'bakery' && b.worker && !hi) {
-          var gx = toScreen(b.cx + b.size * 0.5, b.cy + b.size + 0.1), a = 0.35 + 0.2 * Math.sin(t * 6);
+          var gx = toScreen(b.cx + bf.w * 0.5, b.cy + bf.h + 0.1), a = 0.35 + 0.2 * Math.sin(t * 6);
           var rg = ctx.createRadialGradient(gx[0], gx[1] - 10, 2, gx[0], gx[1] - 10, 18);
           rg.addColorStop(0, 'rgba(255,170,60,' + a + ')'); rg.addColorStop(1, 'rgba(255,170,60,0)');
           ctx.fillStyle = rg; ctx.fillRect(gx[0] - 18, gx[1] - 28, 36, 36);
@@ -533,13 +565,14 @@
       } });
     });
     S.sites.forEach(function (s) {
+      var sf = FOOT(s);
       items.push({ d: depth(s.cx, s.cy), draw: function () {
-        var sz = D.BUILD[s.type].size || 1, p = toScreen(s.cx + sz / 2, s.cy + sz / 2), got = 0, total = 0;
+        var p = toScreen(s.cx + sf.w / 2, s.cy + sf.h / 2), got = 0, total = 0;
         for (var k in s.cost) { total += s.cost[k]; got += s.got[k] || 0; }
         var frac = total ? got / total : 0;
-        if (frac <= 0) { drawPlot(s.cx, s.cy, sz); return; }
-        var top = ART.model(s.type, s.size).top;
-        drawAnch(ART.sprite(s.type, 0, Math.max(1, Math.ceil(frac * top)), s.size), p[0], p[1]);
+        if (frac <= 0) { drawPlot(s.cx, s.cy, sf.w, sf.h); return; }
+        var top = ART.model(s.type, sf.w, sf.h).top;
+        drawAnch(ART.sprite(s.type, rotK, Math.max(1, Math.ceil(frac * top)), sf.w, sf.h), p[0], p[1]);
       } });
     });
     S.builders.forEach(function (w) {
@@ -577,8 +610,9 @@
     S.buildings.forEach(function (b) {
       var bd = D.BUILD[b.type];
       if (!(bd.every || bd.farm)) return;
-      items.push({ d: depth(b.cx + b.size, b.cy + b.size) + 0.5, draw: function () {
-        var q = toScreen(b.cx + b.size - 0.5, b.cy + b.size - 0.5), slots = (b.stage || 1) >= 3 ? 2 : 1;
+      var cf = FOOT(b);
+      items.push({ d: depth(b.cx + cf.w, b.cy + cf.h) + 0.5, draw: function () {
+        var q = toScreen(b.cx + cf.w - 0.5, b.cy + cf.h - 0.5), slots = (b.stage || 1) >= 3 ? 2 : 1;
         var short = !!bd.uses && !Object.keys(bd.uses).every(function (i) { return (b.inbox[i] || 0) >= bd.uses[i]; });
         var colours = [];
         for (var s = 0; s < slots; s++) colours.push((s === 0 ? b.worker : b.worker2) ? '#2e9e4f' : '#2b6cb0');
@@ -599,7 +633,7 @@
     // candlelight: each home with a lit candle glows at night
     if (night && S.buildings) S.buildings.forEach(function (h) {
       if (!(h.candleUntil > S.t) || !D.BUILD[h.type].home) return;
-      var q = toScreen(h.cx + 0.5 * (h.size || 1), h.cy + 0.5 * (h.size || 1)), gx = q[0] * Z + TX, gy = q[1] * Z + TY;
+      var hf = FOOT(h), q = toScreen(h.cx + 0.5 * hf.w, h.cy + 0.5 * hf.h), gx = q[0] * Z + TX, gy = q[1] * Z + TY;
       var rad = Math.max(18, 34 * Z) * DPR, g = ctx.createRadialGradient(gx * DPR, gy * DPR, 0, gx * DPR, gy * DPR, rad);
       g.addColorStop(0, 'rgba(255,214,120,0.85)'); g.addColorStop(1, 'rgba(255,214,120,0)');
       ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g;
@@ -625,8 +659,8 @@
   function lodPass() {
     ctx.lineWidth = 1 / Z;
     S.buildings.forEach(function (b) {
-      var n = D.BUILD[b.type].size || 1;
-      var pts = [[b.cx, b.cy], [b.cx + n, b.cy], [b.cx + n, b.cy + n], [b.cx, b.cy + n]].map(function (p) { return toScreen(p[0], p[1]); });
+      var lf = FOOT(b);
+      var pts = [[b.cx, b.cy], [b.cx + lf.w, b.cy], [b.cx + lf.w, b.cy + lf.h], [b.cx, b.cy + lf.h]].map(function (p) { return toScreen(p[0], p[1]); });
       ctx.beginPath(); pts.forEach(function (p, k) { if (k) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath();
       ctx.fillStyle = typeColour(b.type); ctx.fill();
       ctx.fillStyle = hatchFill(); ctx.fill();
@@ -646,9 +680,9 @@
       ctx.fillText(icon('caravan'), x, 110);
     });
   }
-  function drawPlot(cx, cy, sz) {
-    sz = sz || 1;
-    var pts = [[cx, cy], [cx + sz, cy], [cx + sz, cy + sz], [cx, cy + sz]].map(function (p) { return toScreen(p[0], p[1]); });
+  function drawPlot(cx, cy, w, h) {
+    w = w || 1; h = h || w;
+    var pts = [[cx, cy], [cx + w, cy], [cx + w, cy + h], [cx, cy + h]].map(function (p) { return toScreen(p[0], p[1]); });
     ctx.beginPath(); pts.forEach(function (p, n) { if (n) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath();
     ctx.fillStyle = 'rgba(255,240,200,0.55)'; ctx.fill();
     ctx.setLineDash([3, 3]); ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]);
@@ -689,6 +723,13 @@
     $('timeText').textContent = Math.floor(S.t / 60) + ':' + String(Math.floor(S.t % 60)).padStart(2, '0') + ' · par ' + current.par + ' s';
     $('pauseBtn').textContent = paused ? 'Play' : 'Pause';
   }
+  // The building panel's buttons (one handler for the whole panel, so a rebuilt panel still works).
+  function panelClick(e) {
+    var id = e.target && e.target.id, b = selBuilding;
+    if (id === 'infoClose') { selBuilding = null; renderInfo(); }
+    else if (id === 'infoPause' && b) { b.paused = !b.paused; say(b.paused ? D.BUILD[b.type].name + ' paused.' : D.BUILD[b.type].name + ' started again.'); renderInfo(); }
+    else if (id === 'infoPull') { $('demolishBtn').click(); }
+  }
   // The building panel: who works it, what it takes in and makes, and how many of each building the valley has.
   function renderInfo() {
     var box = $('infoPanel'); if (!box) return;
@@ -707,11 +748,13 @@
     var sameType = S.buildings.filter(function (x) { return x.type === b.type; });
     var busy = sameType.filter(function (x) { return x.worker; }).length;
     lines.unshift('<b>' + d.name + 's in use: ' + busy + ' of ' + sameType.length + '</b>');
-    box.innerHTML = '<div class="infoHead">' + icon(b.type) + ' <strong>' + d.name + '</strong> <button id="infoClose" type="button" aria-label="Close">✖</button></div>' +
+    if (b.paused) lines.unshift('<b>Paused</b>: it makes nothing until it is started again');
+    var html = '<div class="infoHead">' + icon(b.type) + ' <strong>' + d.name + '</strong> <button id="infoClose" type="button" aria-label="Close">✖</button></div>' +
+      '<div class="infoButtons"><button id="infoPause" type="button">' + (b.paused ? 'Start again' : 'Pause') + '</button> <button id="infoPull" type="button">Pull down</button></div>' +
       lines.map(function (l) { return '<div>' + l + '</div>'; }).join('') +
       '<div class="infoChains">In the valley: ' + chains.join('  ') + '</div>';
+    if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }   // rebuild only when it changes, so the buttons stay put
     box.hidden = false;
-    var c = $('infoClose'); if (c) c.onclick = function () { selBuilding = null; renderInfo(); };
   }
   // Show the last completed save as text, to copy out (for example to send it along to be looked at).
   showAuto();
@@ -757,18 +800,23 @@
     $('resTitle').textContent = 'Level ' + current.ch + '-' + current.lv + ' complete';
     $('resStars').textContent = starsText(S.stars);
     $('resText').textContent = current.done + ' ' + (S.stars === 3 ? 'Well done, under par.' : S.stars === 2 ? 'Done in good time.' : 'Done. Try for a faster valley next time.');
-    $('resNext').hidden = D.LEVELS.indexOf(current) + 1 >= D.LEVELS.length;
+    $('resNext').hidden = !hasNext();
+    $('resKeep').hidden = false;
     show('screenResult');
   }
+  // The level after this one, if there is one.
+  function nextLevelId() { var i = D.LEVELS.indexOf(current) + 1; return i < D.LEVELS.length ? D.LEVELS[i].id : null; }
+  function hasNext() { return !!nextLevelId(); }
+  // The play screen's Next level button shows once the goals are met, whether or not the player is still building.
+  function syncNext() { var b = $('nextBtn'); if (b) b.hidden = !(S && S.done && hasNext()); }
 
   // ---- wiring ----
   function wire() {
+    $('infoPanel').addEventListener('click', panelClick);
     $('storyPlay').addEventListener('click', function () { startLevel(current.id); });
     $('storyBack').addEventListener('click', buildMap);
     $('pauseBtn').addEventListener('click', function () { paused = !paused; updateHud(); });
-    Array.prototype.forEach.call(document.querySelectorAll('[data-speed]'), function (b) {
-      b.addEventListener('click', function () { setSpeed(+b.getAttribute('data-speed')); });
-    });
+    $('speedBtn').addEventListener('click', function () { var k = SPEEDS.indexOf(speed); setSpeed(SPEEDS[(k + 1) % SPEEDS.length]); });
     // the drawer: each panel opens and closes from its header
     Array.prototype.forEach.call(document.querySelectorAll('#drawer .pHead'), function (h) {
       h.addEventListener('click', function () {
@@ -823,6 +871,9 @@
     $('zoomOut').addEventListener('click', function () { zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, zoom / 1.25); });
     $('quitBtn').addEventListener('click', function () { cancelAnimationFrame(raf); S = null; buildMap(); });
     $('resRetry').addEventListener('click', function () { startLevel(current.id); });
+    // keep building: the goals are done, the valley goes on until the player moves to the next level
+    $('resKeep').addEventListener('click', function () { S.continuing = true; show('screenPlay'); syncNext(); say('Keep building. Next level when you are ready.'); });
+    $('nextBtn').addEventListener('click', function () { var id = nextLevelId(); if (id) startLevel(id); });
     $('resMap').addEventListener('click', buildMap);
     $('resNext').addEventListener('click', function () { var i = D.LEVELS.indexOf(current) + 1; if (i < D.LEVELS.length) startLevel(D.LEVELS[i].id); });
     renderSlots();

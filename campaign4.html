@@ -25,17 +25,21 @@
   .playHud { position: absolute; left: 0; right: 0; top: 0; z-index: 2; padding: 8px 12px; pointer-events: none; font-weight: 700; }
   .playHud > * { pointer-events: auto; }
   .playPanel { display: inline-block; max-width: min(360px, 92vw); background: var(--panel, #fff8e8); border: 2px solid var(--ink, #3a2a1a); border-radius: 12px; padding: 6px 10px; font-size: 14px; }
-  .playBottom { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 8px 80px calc(10px + env(safe-area-inset-bottom)); background: var(--panel, #fff8e8); border-top: 2px solid var(--ink, #3a2a1a);
+  .playBottom { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--panel, #fff8e8); border-top: 2px solid var(--ink, #3a2a1a); }
+  /* the settings gear sits in the bottom-right corner: keep the last line of text clear of it */
+  .playBottom #playMsg { padding-right: 84px; }
 
-  .speedRow button[aria-pressed="true"] { background: #f2c94c; font-weight: 700; }
   .ico { font-size: 26px; line-height: 1; display: block; }
-  .infoPanel { position: fixed; right: 8px; top: 8px; z-index: 5; max-width: 240px; background: var(--card, #fffaf0); border: 2px solid var(--ink, #3a2a1a); border-radius: 12px; padding: 8px 10px; font-size: 14px; pointer-events: auto; }
+  .infoPanel { position: fixed; right: 8px; left: auto; top: 8px; z-index: 30; width: 240px; max-width: 240px; box-sizing: border-box; background: var(--card, #fffaf0); border: 2px solid var(--ink, #3a2a1a); border-radius: 12px; padding: 8px 10px; font-size: 14px; pointer-events: auto; }
   .infoPanel .infoHead { font-size: 16px; margin-bottom: 4px; }
+  .infoPanel .infoButtons { margin: 4px 0; display: flex; gap: 6px; }
+  .infoPanel .infoButtons button { font: inherit; padding: 4px 8px; border-radius: 8px; border: 2px solid var(--ink, #3a2a1a); background: var(--btn, #fffaf0); }
   .infoPanel .infoChains { margin-top: 6px; border-top: 1px solid #b8a88e; padding-top: 4px; line-height: 1.6; }
   .tray { display: flex; gap: 8px; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding: 2px 2px 6px; }
   .trayBtn { flex: 0 0 auto; min-width: 104px; min-height: 52px; border: 2px solid var(--ink, #3a2a1a); border-radius: 12px; background: var(--btn, #fffaf0); font: inherit; padding: 6px 10px; }
   .trayBtn[aria-pressed="true"] { background: #f3d98a; }
   .trayBtn small { display: block; font-weight: 600; opacity: .75; }
+  .trayDiv { flex: 0 0 2px; align-self: stretch; margin: 6px 2px; background: var(--ink, #3a2a1a); opacity: .35; border-radius: 2px; }
   .playRow { display: flex; gap: 6px; justify-content: center; margin-top: 4px; flex-wrap: wrap; }
   .playRow button { min-height: 44px; min-width: 64px; border: 2px solid var(--ink, #3a2a1a); border-radius: 12px; background: var(--btn, #fffaf0); font: inherit; font-weight: 700; padding: 6px 12px; }
   #playMsg { text-align: center; font-weight: 700; min-height: 1.2em; margin-top: 4px; }
@@ -80,7 +84,7 @@
   </div>
   <div class="playBottom">
     <div id="tray" class="tray"></div>
-    <div class="playRow"><button id="zoomOut" type="button" aria-label="Zoom out">−</button><button id="zoomIn" type="button" aria-label="Zoom in">+</button><button id="pauseBtn" type="button">Pause</button><span class="speedRow" role="group" aria-label="Game speed"><button type="button" data-speed="1" aria-pressed="true">1×</button><button type="button" data-speed="2" aria-pressed="false">2×</button><button type="button" data-speed="3" aria-pressed="false">3×</button><button type="button" data-speed="4" aria-pressed="false">4×</button><button type="button" data-speed="8" aria-pressed="false">8×</button></span><button id="quitBtn" type="button">Back to the map</button></div>
+    <div class="playRow"><button id="zoomOut" type="button" aria-label="Zoom out">−</button><button id="zoomIn" type="button" aria-label="Zoom in">+</button><button id="pauseBtn" type="button">Pause</button><button id="nextBtn" type="button" hidden>Next level</button><button id="speedBtn" type="button" aria-label="Game speed">1×</button><button id="quitBtn" type="button">Back to the map</button></div>
     <div id="playMsg" aria-live="polite"></div>
   </div>
 </section>
@@ -89,7 +93,7 @@
 <section id="screenResult" class="screen" hidden>
   <div class="card resCard">
     <h2 id="resTitle"></h2><div id="resStars" class="resStars"></div><p id="resText"></p>
-    <div class="row"><button id="resNext" type="button" class="big go">Next level</button><button id="resRetry" type="button" class="big">Try again</button><button id="resMap" type="button" class="big">Map</button></div>
+    <div class="row"><button id="resNext" type="button" class="big go">Next level</button><button id="resKeep" type="button" class="big">Keep building</button><button id="resRetry" type="button" class="big">Try again</button><button id="resMap" type="button" class="big">Map</button></div>
   </div>
 </section>
 
