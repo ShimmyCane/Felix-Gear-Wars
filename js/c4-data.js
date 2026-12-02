@@ -95,9 +95,10 @@
     carryMult: 1,                  // labourers carry this many times the usual load (set in the Settings drawer)
     caravanUnits: 100,             // a market's caravan takes up to this many surplus units, and brings up to this many of what is short
     caravanMult: 1,                // the Settings slider: how many more units each caravan carries
-    childWork: 6,                  // children can work from this age, at 25% speed, growing to 100% by 12 (they go to school until then)
-    childStart: 0.25, childFull: 12,
-    adultAge: 16,                  // children grow up at this age and may move out
+    childWork: 3,                  // a child (under three) does not work; from three an adolescent works at 25% speed (carrying, supplies)
+    childStart: 0.25, childFull: 9, // ...growing in a straight line to 100% by nine, which is when they are an adult
+    adultAge: 9,                   // adolescents grow up at this age and may move out (six years as an adolescent, in school if there is one)
+    pregnancy: 1,                  // a pregnancy lasts this many days (one day cycle is a year): the mother works at half pace until the birth
     hungry: 180,                   // seconds without a meal before a person is hungry (people eat every three minutes)
     hungryMax: 360,                // the most a person can stay full for: variety stretches it up to here
     varietyBonus: 60,              // each different kind of food eaten in the last hungryMax seconds adds this much (after the first)
@@ -107,9 +108,9 @@
     schoolBonus: 1.5,              // training speed where a school stands
     courierBonus: 1.25, masonBonus: 1.5,   // couriers walk 25% faster on carries; masons build 50% faster
     walk: 0.6, walkWoods: 2, walkTurn: 0.5,      // a step is walk seconds; a tree cell costs two steps; each turn costs half a step, so straight lines are quickest
-    buffer: 32, carry: 4,                        // seconds a cell; a workplace keeps 32 of its output (and 32 of each input); items a carrier takes in one trip for supplies, meals and runs
+    buffer: 32, carry: 16,                       // seconds a cell; a workplace keeps 32 of its output (and 32 of each input); items a carrier takes in one trip for supplies, meals and runs
     minorRadius: 6, minorKeep: 3, prospectEvery: 5, orePhases: 6,   // a minor keeps three ore outcrops within six cells; ore takes four digs
-    carryOut: 2, carryIn: 4,                     // output moves carry 2 (specialists +1, experts +2, a cart doubles); input runs carry 4
+    carryOut: 8, carryIn: 16,                    // output moves carry 8 (specialists +4, experts +8, a cart doubles); input runs carry 16
     farmAct: 2, sprout: 8, grow: 16, rest: 10, plotYield: 3,   // a ripe plot is a harvest of three grain   // farm: one action (plant or harvest) and the plant's stages
     birthEvery: 60, birthChance: 0.35,           // a couple may have a child this often
     immigrantEvery: 90, immigrantChance: 0.3,    // a family from the road may move into a home with room
