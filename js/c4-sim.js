@@ -19,9 +19,9 @@
   function levelIndex(id) { for (var i = 0; i < D.LEVELS.length; i++) if (D.LEVELS[i].id === id) return i; return 0; }
   function gridN(S) { return S.N || N; }
   var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy', 'eggs',
-    'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts', 'care', 'oil', 'brass', 'runes', 'corn'];
+    'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts', 'care', 'oil', 'brass', 'runes', 'corn', 'sausages'];
   var PAIRS = D.TRADE_PAIRS || {};
-  var FOOD = ['bread', 'meat', 'cheese', 'eggs'];
+  var FOOD = ['bread', 'meat', 'cheese', 'eggs', 'sausages'];
   var W = D.WORK, ADULT = W.adultAge;
 
   function zero() { var o = {}; RES.forEach(function (k) { o[k] = 0; }); return o; }
@@ -836,18 +836,19 @@
   // The bar: from the afternoon to the evening, a free adult who has eaten some time ago walks to a bar and has one more meal there
   // (a unit of food and a beer, if there is one), which counts toward the variety that keeps them full.
   function assignBarMeal(S, v, h) {
-    var item = bestFood(S);
+    // the tavern serves a sausage first: made from two meat if none is in the stock
+    var item = available(S, 'sausages') >= 1 ? 'sausages' : available(S, 'meat') >= 2 ? 'meat' : bestFood(S);
     if (!item || available(S, item) < 1) return false;
-    var drink = available(S, 'beer') >= 1 ? 'beer' : null;
+    var needUnits = item === 'meat' ? 2 : 1, drink = available(S, 'beer') >= 1 ? 'beer' : null;
     var hp = pointOf(h), k = { kind: 'barmeal', ref: h, item: item, amt: 1, reserve: true, picked: false, i: 0, t: 0, end: hp };
-    S.reserved[item] += 1;
+    S.reserved[item] += needUnits;
     k.legs = [
       walkLeg(S, vpos(v), hp),
       actLeg(hp, 1, function () {
-        S.reserved[item] -= 1;
-        if (available(S, item) < 1 && S.stock[item] < 1) { k.amt = 0; return false; }
-        S.stock[item] -= 1;
-        eat(S, v, item);
+        S.reserved[item] -= needUnits;
+        if (S.stock[item] < needUnits) { k.amt = 0; return false; }
+        S.stock[item] -= needUnits;
+        eat(S, v, item === 'meat' ? 'sausages' : item);
         if (drink && S.stock.beer >= 1) { S.stock.beer -= 1; eat(S, v, 'beer'); }
         k.amt = 0; return true;
       })

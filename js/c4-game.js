@@ -78,7 +78,7 @@
     wood: '🪵', stone: '🪨', grain: '🌾', flour: '⚪', bread: '🍞', planks: '🪚', meat: '🥩', milk: '🥛', cheese: '🧀',
     beer: '🍺', tools: '🔧', cloth: '🧶', remedy: '💊', eggs: '🥚', ore: '⛏️', iron: '🔩', honey: '🍯',
     coins: '🪙', feed: '🥣', carts: '🛒', care: '💗', oil: '🫒', brass: '🎺', runes: '᛭', corn: '🌽', look: '👁️',
-    caravan: '🐪', villager: '🙂', child: '🧒', adult: '🧑'
+    caravan: '🐪', bar: '🍻', sausages: '🌭', villager: '🙂', child: '🧒', adult: '🧑'
   };
   function icon(k) { return ICON[k] || '▫️'; }
   // A fixed colour for each building type, for the simple drawing used when zoomed far out.
