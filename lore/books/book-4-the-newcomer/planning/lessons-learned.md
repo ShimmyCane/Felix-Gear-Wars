@@ -34,6 +34,9 @@ at the end of two branches, a story editor, a reading copy, and the sampled vers
     two readings lead to different work.
 11. **A long command chained after a publish was interrupted.** Publishing, then regenerating four artifacts, then a headless run was one command; the
     publish ran and the rest did not. *Fix:* run a publish alone, check it, then regenerate.
+12. **An artifact that fetched its own data file got a 403 for the reader.** The "taste" page loaded `pages.json` beside it; it worked from a local server
+    and failed in the published viewer. *Fix:* make a shared page self-contained (data inline in the HTML) unless the viewer is known to serve sibling files, and
+    test the published link, not only a local server. `tools/make_archive.py` builds the self-contained copy.
 
 ## What worked well
 

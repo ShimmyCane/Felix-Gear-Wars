@@ -29,6 +29,7 @@ The whole book as a framework: every page written or planned, checked and drawn 
 | `lessons-learned.md` | What went wrong and what worked in versions 8 to 15, with the fixes and the process to keep |
 | `diagrams/` | Copies of the Book 4 schematics (roads and branches as SVG and PNG, plus the older ones) with a README |
 | `review-v17.md` | The review before polishing: what passes, the issues in order, and the suggested order of work |
+| `../archive/` | Saved copies of the generated HTML pages (taste of the story, reading copy, story editor, roads, branches), shown in the Lore page's settings under Archive. `python3 -I tools/make_archive.py` |
 | `screenshots/` | Headless screenshots of the editor |
 
 Diagrams: `planning/schematics/book-4-tree.svg` and `book-4-charts.svg` (`python3 tools/make_planning_schematics.py`, from the JSON).
