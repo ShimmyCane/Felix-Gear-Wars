@@ -1956,7 +1956,67 @@
     checkGoals(S);
   }
 
-  var api = { barInfo: barInfo, barCapacity: barCapacity, barTables: barTables, N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
+  // ---- autoplay: the plan a player can follow, one step each game second. The balance tools and the
+  // page's Watch mode both call autoplayAct, so a recorded plan replays the same way in both.
+  // plan: { order: [types to place, in turn], gate: sites open at once, prio: workplace staffing order,
+  //         treesFirst: people on trees before workplaces, autoHouse: add a home when workplaces wait, spare: adults kept free to carry }
+  function autoplayStart(plan) { return { queue: plan.order.slice(), lastJob: {}, bad: null, log: [] }; }
+  function staffPlan(S, plan) {
+    var short = S.sites.some(function (site) {
+      return Object.keys(site.cost).some(function (item) { return S.stock[item] < site.cost[item] - site.got[item] - site.claimed[item]; });
+    });
+    if (S.sites.length && !short) return;
+    var free = S.villagers.filter(function (v) { return !v.job && v.age >= W.adultAge; });
+    var targets = [];
+    var addBuildings = function () {
+      S.buildings.slice().sort(function (x, y) {
+        var rx = plan.prio.indexOf(x.type) < 0 ? 99 : plan.prio.indexOf(x.type), ry = plan.prio.indexOf(y.type) < 0 ? 99 : plan.prio.indexOf(y.type);
+        return rx - ry;
+      }).forEach(function (b) {
+        var d = def(b.type);
+        if ((d.every || d.farm) && !b.worker) targets.push({ kind: 'building', ref: b });
+      });
+    };
+    var addWork = function () {
+      S.trees.forEach(function (t) { if (t.phase > 0 && !t.worker) targets.push({ kind: 'tree', ref: t }); });
+      S.rocks.forEach(function (r) { if (r.phase > 0 && !r.worker) targets.push({ kind: 'rock', ref: r }); });
+    };
+    if (short || plan.treesFirst) { addWork(); addBuildings(); } else { addBuildings(); addWork(); }
+    free.slice(plan.spare || 0).forEach(function (v) {
+      var t = targets.shift();
+      if (t) assign(S, v.id, t.kind, t.ref);
+    });
+  }
+  // One step of the plan. Returns nothing; st.bad is set (and the plan stops) if the game refuses a place.
+  function autoplayAct(S, plan, st) {
+    if (st.bad) return;
+    if (st.queue.length && S.sites.length < plan.gate) {
+      var type = st.queue[0];
+      var c = nearestFree(S, type);
+      if (!c) { st.bad = 'no room for ' + type; return; }
+      var why = place(S, type, c.cx, c.cy);
+      if (why !== 'ok') { st.bad = 'refused ' + type + ': ' + why; return; }
+      st.queue.shift();
+      st.log.push({ t: Math.round(S.t * 10) / 10, text: 'place ' + type + ' at ' + c.cx + ',' + c.cy });
+    }
+    if (plan.autoHouse && !st.queue.length) {
+      var empty = S.buildings.filter(function (b) { var x = def(b.type); return (x.every || x.farm) && !b.worker; }).length;
+      var free = S.villagers.filter(function (v) { return !v.job && !v.task && v.age >= W.adultAge; }).length;
+      var homing = S.sites.some(function (x) { return x.type === 'house'; });
+      if (empty > free && !homing && S.buildings.some(function (b) { return b.type === 'townhall'; }) && S.stock.wood >= 10 && S.stock.stone >= 6) {
+        var h = nearestFree(S, 'house');
+        if (h) { place(S, 'house', h.cx, h.cy); st.log.push({ t: Math.round(S.t * 10) / 10, text: 'place house (auto) at ' + h.cx + ',' + h.cy }); }
+      }
+    }
+    staffPlan(S, plan);
+    S.villagers.forEach(function (v) {
+      var key = v.job ? (v.job.kind === 'building' ? v.job.ref.type : v.job.kind) : null;
+      if (key && key !== st.lastJob[v.id]) st.log.push({ t: Math.round(S.t * 10) / 10, text: 'villager ' + v.id + ' (age ' + Math.floor(v.age) + ') to ' + key });
+      st.lastJob[v.id] = key;
+    });
+  }
+
+  var api = { autoplayStart: autoplayStart, autoplayAct: autoplayAct, barInfo: barInfo, barCapacity: barCapacity, barTables: barTables, N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
     goalProgress: goalProgress, buildable: buildable, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
     setMode: setMode, freeArea: freeArea, occupied: function (S, x, y) { return !!S.occ[key(x, y)]; }, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,

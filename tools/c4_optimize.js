@@ -35,38 +35,10 @@ const WORKPLACES = ['farm', 'barn', 'mill', 'bakery', 'sawmill', 'pasture', 'che
 // buildings the search may add beyond a level's goals (the ones a valley of chapter 1 can use)
 const POOL = ['house', 'shack', 'farm', 'hunting', 'fishery', 'forester', 'mason', 'barn', 'mill', 'bakery', 'sawmill', 'store'];
 
-// --- the same staffing the balance bot uses, with the workplace order as a parameter --------------
-function staff(S, g) {
-  const short = S.sites.some(function (site) {
-    return Object.keys(site.cost).some(function (item) { return S.stock[item] < site.cost[item] - site.got[item] - site.claimed[item]; });
-  });
-  if (S.sites.length && !short) return;
-  const free = S.villagers.filter(function (v) { return !v.job && v.age >= D.WORK.adultAge; });
-  const targets = [];
-  const keep = g.spare;   // this many free adults stay free to carry, whatever is waiting for a worker
-  const addBuildings = function () {
-    S.buildings.slice().sort(function (x, y) {
-      const rx = g.prio.indexOf(x.type) < 0 ? 99 : g.prio.indexOf(x.type), ry = g.prio.indexOf(y.type) < 0 ? 99 : g.prio.indexOf(y.type);
-      return rx - ry;
-    }).forEach(function (b) {
-      const d = D.BUILD[b.type];
-      if ((d.every || d.farm) && !b.worker) targets.push({ kind: 'building', ref: b });
-    });
-  };
-  const addWork = function () {
-    S.trees.forEach(function (t) { if (t.phase > 0 && !t.worker) targets.push({ kind: 'tree', ref: t }); });
-    S.rocks.forEach(function (r) { if (r.phase > 0 && !r.worker) targets.push({ kind: 'rock', ref: r }); });
-  };
-  if (short || g.treesFirst) { addWork(); addBuildings(); } else { addBuildings(); addWork(); }
-  free.slice(keep).forEach(function (v) {
-    const t = targets.shift();
-    if (t) SIM.assign(S, v.id, t.kind, t.ref);
-  });
-}
-
-// --- one run: a genome played on a starting valley -----------------------------------------------
+// --- one run: a genome played on a starting valley (the same steps the page's Watch mode takes) -----
 // genome: order (building types, placed in turn), gate (sites open at once), prio (workplace staffing
-// order), treesFirst (people on trees before workplaces), autoHouse (add a home when workplaces wait).
+// order), treesFirst (people on trees before workplaces), autoHouse (add a home when workplaces wait),
+// spare (free adults kept to carry).
 function play(startDoc, levelId, g, maxT, log) {
   const lv = D.levelById(levelId);
   const d = JSON.parse(JSON.stringify(startDoc));
@@ -74,48 +46,19 @@ function play(startDoc, levelId, g, maxT, log) {
   d.allowed = (d.allowed || []).concat(lv.allow).filter(function (t, i, a) { return a.indexOf(t) === i; });
   const S = SIM.deserialize(d);
   const start = S.t;
-  const queue = g.order.slice();
-  const lastJob = {};
-  let since = 0, bad = false;
-  const note = function (text) { if (log) log.push({ t: Math.round((S.t - start) * 10) / 10, text: text }); };
-  while (!S.done && S.t - start < maxT && !bad) {
-    if (since <= 0) {
-      since = 1;
-      if (queue.length && S.sites.length < g.gate) {
-        const type = queue[0];
-        const c = SIM.nearestFree(S, type);
-        if (!c) { if (process.env.C4_OPT_DEBUG) console.error('no room for', type, 'at t', S.t); bad = true; break; }   // no room for a building the plan needs: the plan fails
-        const why = SIM.place(S, type, c.cx, c.cy);
-        if (why !== 'ok') { if (process.env.C4_OPT_DEBUG) console.error('refused', type, why, 'at t', S.t); bad = true; break; }   // the game refused the place: the plan fails
-        queue.shift(); note('place ' + type + ' at ' + c.cx + ',' + c.cy);
-      }
-      if (g.autoHouse && !queue.length) {
-        const empty = S.buildings.filter(function (b) { const x = D.BUILD[b.type]; return (x.every || x.farm) && !b.worker; }).length;
-        const free = S.villagers.filter(function (v) { return !v.job && !v.task && v.age >= D.WORK.adultAge; }).length;
-        const homing = S.sites.some(function (x) { return x.type === 'house'; });
-        if (empty > free && !homing && S.buildings.some(function (b) { return b.type === 'townhall'; }) && S.stock.wood >= 10 && S.stock.stone >= 6) {
-          const c = SIM.nearestFree(S, 'house');
-          if (c) { SIM.place(S, 'house', c.cx, c.cy); note('place house (auto) at ' + c.cx + ',' + c.cy); }
-        }
-      }
-      staff(S, g);
-      if (log) S.villagers.forEach(function (v) {
-        // a note only when a person takes a new kind of job (not every second for the same tree)
-        const key = v.job ? (v.job.kind === 'building' ? v.job.ref.type : v.job.kind) : null;
-        if (key && key !== lastJob[v.id]) note('villager ' + v.id + ' (age ' + Math.floor(v.age) + ') to ' + key);
-        lastJob[v.id] = key;
-      });
-    }
+  const st = SIM.autoplayStart(g);
+  let since = 0;
+  while (!S.done && S.t - start < maxT && !st.bad) {
+    if (since <= 0) { since = 1; SIM.autoplayAct(S, g, st); }
     SIM.step(S, 0.1);
     since -= 0.1;
   }
-  if (process.env.C4_OPT_DEBUG && !S.done && !bad) console.error('timeout', levelId, 'goals', JSON.stringify(S.goalsDone), 'wood', S.stock.wood, 'stone', S.stock.stone, 'grain', S.stock.grain, 'flour', S.stock.flour, 'bread', S.stock.bread, 'sites', JSON.stringify(S.sites.map(function (x) { return [x.type, x.got.wood, x.got.stone, x.labour, x.need]; })), 'buildings', JSON.stringify(S.buildings.map(function (b) { return [b.type, !!b.worker, b.buffer]; })));
-  if (process.env.C4_OPT_MAP && !S.done && !bad) { for (let y = 0; y < S.N; y++) { let row = ''; for (let x = 0; x < S.N; x++) { const o = S.occ[x + ',' + y]; const st = (x === SIM.STOCK.x && y === SIM.STOCK.y); row += st ? 'S' : !o ? '.' : o.kind === 'building' ? o.ref.type[0].toUpperCase() : o.kind === 'site' ? 's' : o.kind === 'tree' ? 't' : o.kind === 'rock' ? 'r' : o.kind === 'water' ? '~' : o.kind === 'river' ? '=' : '?'; } console.error('ROW' + String(y).padStart(3) + ' ' + row); } }
-  if (bad) return { ok: false, S: S, time: Infinity, score: 1e6 };
+  if (log) st.log.forEach(function (e) { log.push({ t: Math.round((e.t - start) * 10) / 10, text: e.text }); });
+  if (st.bad) return { ok: false, S: S, time: Infinity, score: 1e6, bad: st.bad };
   const time = S.done ? Math.round((S.t - start) * 10) / 10 : Infinity;
   // a plan that does not finish scores by how much of its goals it met: the search can still tell better from worse
   let short = 0;
-  if (!S.done) S.level.goals.forEach(function (g) { const p = SIM.goalProgress(S, g); short += (p.need - p.have) / p.need; });
+  if (!S.done) S.level.goals.forEach(function (g2) { const p = SIM.goalProgress(S, g2); short += (p.need - p.have) / p.need; });
   const score = S.done ? time : 2 * maxT + 100 * short;
   return { ok: S.done, S: S, time: time, score: score, stars: S.stars };
 }
@@ -133,6 +76,8 @@ function startGenome(lv) {
   // a goal that makes grain, flour or bread needs a farm (the same rule the balance bot uses)
   const grainGoal = lv.goals.some(function (g) { return (g.t === 'made' || g.t === 'stock') && (g.item === 'grain' || g.item === 'flour' || g.item === 'bread'); });
   if (grainGoal && lv.allow.includes('farm')) order.unshift('farm');
+  // chapter 2 and later: a few more homes (shacks) for the people the new work needs
+  if (lv.ch >= 2 && lv.allow.includes('shack')) order.push('shack', 'shack');
   if (lv.goals.some(function (g) { return g.t === 'res'; }) && !order.includes('house')) order.push('house');
   return { order: order, gate: 2, prio: WORKPLACES.slice(), treesFirst: false, autoHouse: true, spare: 1 };
 }
@@ -173,7 +118,7 @@ function worldDoc(levelId) {
   if (layouts[levelId]) return layouts[levelId];
   return SIM.serialize(SIM.create(levelId));
 }
-const CHAIN = ['1-1', '1-2', '1-3'];
+const CHAIN = (arg('--chain', '1-1,1-2,1-3') || '').split(',');
 const results = [];
 let startDoc = worldDoc('1-1');
 const layoutsOut = {};
@@ -210,10 +155,12 @@ for (const r of results) {
 if (WRITE) {
   // Writes the layouts into js/c4-worlds.js as C4WORLDS.layouts (overwriting that key only).
   const file = path.join(ROOT, 'js', 'c4-worlds.js');
-  const src = fs.readFileSync(file, 'utf8').replace(/  root\.C4WORLDS\.layouts = [\s\S]*?;\n/, '');
-  const body = JSON.stringify(layoutsOut);
-  const block = '  root.C4WORLDS.layouts = ' + body + ';\n';
+  let src = fs.readFileSync(file, 'utf8');
+  ['layouts', 'plans'].forEach(function (k) { src = src.replace(new RegExp('  root\\.C4WORLDS\\.' + k + ' = [\\s\\S]*?;\\n'), ''); });
+  const plans = {};
+  results.forEach(function (r) { plans[r.id] = r.genome; });
   const cut = src.lastIndexOf('})(typeof globalThis');
-  fs.writeFileSync(file, src.slice(0, cut) + block + src.slice(cut));
-  console.log('wrote layouts for ' + Object.keys(layoutsOut).join(', ') + ' to js/c4-worlds.js');
+  src = src.slice(0, cut) + '  root.C4WORLDS.layouts = ' + JSON.stringify(layoutsOut) + ';\n  root.C4WORLDS.plans = ' + JSON.stringify(plans) + ';\n' + src.slice(cut);
+  fs.writeFileSync(file, src);
+  console.log('wrote layouts for ' + Object.keys(layoutsOut).join(', ') + ' and plans for ' + results.map(function (r) { return r.id; }).join(', ') + ' to js/c4-worlds.js');
 }
