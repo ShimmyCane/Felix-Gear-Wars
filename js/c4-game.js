@@ -107,9 +107,10 @@
   var Z0 = 1, TX0 = 0, TY0 = 0, zoom = 1, panX = 0, panY = 0, Z = 1, TX = 0, TY = 0;
   // zoom is an absolute scale (the artwork's own size is 1), so the in-limit never moves as the valley grows
   var SPEEDS = [1, 2, 3, 4, 8];
+  // one button: it shows the speed, and each tap moves to the next
   function setSpeed(n) {
     speed = n;
-    Array.prototype.forEach.call(document.querySelectorAll('[data-speed]'), function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-speed') === n)); });
+    if ($('speedBtn')) $('speedBtn').textContent = n + '×';
   }
   function renderVersions() {
     var list = $('versionList'); if (!list) return;
@@ -275,10 +276,13 @@
     if (!S || S.done) return;
     // a tap on a villager is the nearest villager within reach (where they stand now)
     var hit = null, hitD = 1e9;
+    var under = screenToCell(px, py), occUnder = S.occ[under.cx + ',' + under.cy];
     S.villagers.forEach(function (v, i) {
       var sp = villagerSpot(v, i), q = toScreen(sp.cx, sp.cy);
       var d = Math.hypot(px - (q[0] * Z + TX), py - (q[1] * Z + TY - 14 * Z));
-      if (d < 20 && d < hitD) { hit = v; hitD = d; }
+      // a worker standing on a building does not hide the building, unless a worker is already chosen
+      var onBuilding = occUnder && occUnder.kind === 'building' && v.job && v.job.ref === occUnder.ref;
+      if (d < 20 && d < hitD && !(onBuilding && !selVillager)) { hit = v; hitD = d; }
     });
     if (hit) {
       selVillager = (selVillager === hit.id) ? null : hit.id;
@@ -672,6 +676,13 @@
     $('timeText').textContent = Math.floor(S.t / 60) + ':' + String(Math.floor(S.t % 60)).padStart(2, '0') + ' · par ' + current.par + ' s';
     $('pauseBtn').textContent = paused ? 'Play' : 'Pause';
   }
+  // The building panel's buttons (one handler for the whole panel, so a rebuilt panel still works).
+  function panelClick(e) {
+    var id = e.target && e.target.id, b = selBuilding;
+    if (id === 'infoClose') { selBuilding = null; renderInfo(); }
+    else if (id === 'infoPause' && b) { b.paused = !b.paused; say(b.paused ? D.BUILD[b.type].name + ' paused.' : D.BUILD[b.type].name + ' started again.'); renderInfo(); }
+    else if (id === 'infoPull') { $('demolishBtn').click(); }
+  }
   // The building panel: who works it, what it takes in and makes, and how many of each building the valley has.
   function renderInfo() {
     var box = $('infoPanel'); if (!box) return;
@@ -690,11 +701,13 @@
     var sameType = S.buildings.filter(function (x) { return x.type === b.type; });
     var busy = sameType.filter(function (x) { return x.worker; }).length;
     lines.unshift('<b>' + d.name + 's in use: ' + busy + ' of ' + sameType.length + '</b>');
-    box.innerHTML = '<div class="infoHead">' + icon(b.type) + ' <strong>' + d.name + '</strong> <button id="infoClose" type="button" aria-label="Close">✖</button></div>' +
+    if (b.paused) lines.unshift('<b>Paused</b>: it makes nothing until it is started again');
+    var html = '<div class="infoHead">' + icon(b.type) + ' <strong>' + d.name + '</strong> <button id="infoClose" type="button" aria-label="Close">✖</button></div>' +
+      '<div class="infoButtons"><button id="infoPause" type="button">' + (b.paused ? 'Start again' : 'Pause') + '</button> <button id="infoPull" type="button">Pull down</button></div>' +
       lines.map(function (l) { return '<div>' + l + '</div>'; }).join('') +
       '<div class="infoChains">In the valley: ' + chains.join('  ') + '</div>';
+    if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }   // rebuild only when it changes, so the buttons stay put
     box.hidden = false;
-    var c = $('infoClose'); if (c) c.onclick = function () { selBuilding = null; renderInfo(); };
   }
   // Show the last completed save as text, to copy out (for example to send it along to be looked at).
   showAuto();
@@ -746,12 +759,11 @@
 
   // ---- wiring ----
   function wire() {
+    $('infoPanel').addEventListener('click', panelClick);
     $('storyPlay').addEventListener('click', function () { startLevel(current.id); });
     $('storyBack').addEventListener('click', buildMap);
     $('pauseBtn').addEventListener('click', function () { paused = !paused; updateHud(); });
-    Array.prototype.forEach.call(document.querySelectorAll('[data-speed]'), function (b) {
-      b.addEventListener('click', function () { setSpeed(+b.getAttribute('data-speed')); });
-    });
+    $('speedBtn').addEventListener('click', function () { var k = SPEEDS.indexOf(speed); setSpeed(SPEEDS[(k + 1) % SPEEDS.length]); });
     // the drawer: each panel opens and closes from its header
     Array.prototype.forEach.call(document.querySelectorAll('#drawer .pHead'), function (h) {
       h.addEventListener('click', function () {
