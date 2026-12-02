@@ -1335,21 +1335,36 @@
     return true;
   }
   // A forester walks out from the hut: plants a seedling in a stump, or fells a mature tree (one that has grown all its phases).
+  // A tree within reach of the town (the stockpile or a building): the forester clears it, so the ground can be built on.
+  function nearTown(S, c) {
+    if (dist(c, STOCK) <= 4) return true;
+    return S.buildings.concat(S.sites).some(function (b) { return dist(c, pointOf(b)) <= 4; });
+  }
+  // Take a tree out altogether: its cell is free again.
+  function removeTree(S, tr) {
+    var i = S.trees.indexOf(tr);
+    if (i >= 0) S.trees.splice(i, 1);
+    var o = S.occ[key(tr.cx, tr.cy)];
+    if (o && o.ref === tr) delete S.occ[key(tr.cx, tr.cy)];
+  }
   function forestTrip(S, v, b) {
-    var hp = pointOf(b), stump = null, sd = 1e9, mature = null, md = 1e9;
+    var hp = pointOf(b), stump = null, sd = 1e9, mature = null, md = 1e9, clear = null, cd = 1e9;
     S.trees.forEach(function (tr) {
       var q = dist({ x: tr.cx, y: tr.cy }, hp);
-      if (tr.phase <= 0 && q < sd) { sd = q; stump = tr; }
+      var town = nearTown(S, { x: tr.cx, y: tr.cy });
+      if (town && tr.phase > 0 && !tr.worker && q < cd) { cd = q; clear = tr; }     // clearing the town comes first
+      if (tr.phase <= 0 && !town && q < sd) { sd = q; stump = tr; }                   // seedlings only away from the town
       if (tr.phase >= W.treePhases && !tr.worker && q < md) { md = q; mature = tr; }
     });
-    var target = stump || mature;
+    var target = clear || stump || mature;
     if (!target) return false;
-    var tp = { x: target.cx + 0.5, y: target.cy + 0.5 }, planting = !!stump;
+    var tp = { x: target.cx + 0.5, y: target.cy + 0.5 }, planting = !clear && !!stump;
     var k = { kind: 'forest', ref: b, i: 0, t: 0, end: hp };
     k.legs = [
       walkLeg(S, hp, tp),
       actLeg(tp, 1, function () {
-        if (planting) { if (target.phase <= 0) { target.phase = W.treePhases; target.t = 0; S.log.push({ t: S.t, text: 'a seedling was planted' }); } }
+        if (clear) { if (S.trees.indexOf(target) >= 0) { removeTree(S, target); S.stock.wood += W.treeWood; S.made.wood += W.treeWood; S.log.push({ t: S.t, text: 'a tree was cleared near the town' }); } }
+        else if (planting) { if (target.phase <= 0) { target.phase = W.treePhases; target.t = 0; S.log.push({ t: S.t, text: 'a seedling was planted' }); } }
         else if (target.phase >= W.treePhases && !target.worker) { target.phase -= 1; S.stock.wood += W.treeWood; S.made.wood += W.treeWood; }
         return true;
       }),
