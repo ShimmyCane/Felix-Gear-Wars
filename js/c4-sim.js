@@ -1643,7 +1643,7 @@
     S.ponds.forEach(function (p) { for (var x = p.cx; x < p.cx + 2; x++) for (var y = p.cy; y < p.cy + 2; y++) S.occ[key(x, y)] = { kind: 'water' }; });
     S.builders = [];
     S.jobBoard = (d.jobBoard || []).map(function (i) { return S.buildings[i]; }).filter(Boolean);
-    S.goalsDone = lv.goals.map(function () { return false; });
+    S.goalsDone = lv.goals.map(function (g) { return goalValue(S, g) >= g.n; });   // the goals as they stand in the save
     return S;
   }
   // The valley carries on: the next level begins in the same world (the same map, buildings, people and stock).
@@ -1679,7 +1679,7 @@
   }
 
   function step(S, dt) {
-    if (S.done) return;
+    if (S.done && !S.continuing) return;      // a finished level stops, unless the player keeps building it
     var night = isNight(S);
     if (night) dt = dt * W.nightSpeed;     // night: people sleep at home and the world runs fast
     if (night) S.villagers.forEach(function (v) { v.lastMeal += dt; });   // asleep, nobody gets hungry

@@ -225,10 +225,13 @@
     else S = SIM.create(id);
     selType = null; selVillager = null; selFarm = null; selSite = null; selBuilding = null;   // starts in look mode: nothing is placed by accident
     paused = false; setSpeed(1); endT = 0; panX = 0; panY = 0; rotK = 0;
+    // a saved valley that is already finished offers its choice again at once: it is not played through again
+    if (loaded && S.done) { endT = 1; setTimeout(showResult, 300); }
     layout(); zoom = Z0; applyCamera();
     if (window.AppNotes) AppNotes.setContext({ page: 'campaign4.html', label: current.ch + '-' + current.lv + ' ' + current.title });
     $('playTitle').textContent = current.ch + '-' + current.lv + ' · ' + current.title;
     buildTray();
+    syncNext();
     show('screenPlay');
     layout();
     say('Look mode: drag to pan. Pick a building in the tray to build it. Tap a building to see inside.');
@@ -406,9 +409,9 @@
   // ---- loop ----
   function frame(now) {
     var dt = Math.min(0.1, Math.max(0.001, (now - last) / 1000)); last = now;
-    if (S && !paused && !S.done) {
+    if (S && !paused && (!S.done || S.continuing)) {
       var acc = dt * speed;
-      while (acc > 0 && !S.done) { SIM.step(S, Math.min(0.05, acc)); acc -= 0.05; }
+      while (acc > 0 && (!S.done || S.continuing)) { SIM.step(S, Math.min(0.05, acc)); acc -= 0.05; }
       if (S.done && !endT) { endT = now; onDone(); }
     }
     if (S) draw();
@@ -772,9 +775,15 @@
     $('resTitle').textContent = 'Level ' + current.ch + '-' + current.lv + ' complete';
     $('resStars').textContent = starsText(S.stars);
     $('resText').textContent = current.done + ' ' + (S.stars === 3 ? 'Well done, under par.' : S.stars === 2 ? 'Done in good time.' : 'Done. Try for a faster valley next time.');
-    $('resNext').hidden = D.LEVELS.indexOf(current) + 1 >= D.LEVELS.length;
+    $('resNext').hidden = !hasNext();
+    $('resKeep').hidden = false;
     show('screenResult');
   }
+  // The level after this one, if there is one.
+  function nextLevelId() { var i = D.LEVELS.indexOf(current) + 1; return i < D.LEVELS.length ? D.LEVELS[i].id : null; }
+  function hasNext() { return !!nextLevelId(); }
+  // The play screen's Next level button shows once the goals are met, whether or not the player is still building.
+  function syncNext() { var b = $('nextBtn'); if (b) b.hidden = !(S && S.done && hasNext()); }
 
   // ---- wiring ----
   function wire() {
@@ -837,6 +846,9 @@
     $('zoomOut').addEventListener('click', function () { zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, zoom / 1.25); });
     $('quitBtn').addEventListener('click', function () { cancelAnimationFrame(raf); S = null; buildMap(); });
     $('resRetry').addEventListener('click', function () { startLevel(current.id); });
+    // keep building: the goals are done, the valley goes on until the player moves to the next level
+    $('resKeep').addEventListener('click', function () { S.continuing = true; show('screenPlay'); syncNext(); say('Keep building. Next level when you are ready.'); });
+    $('nextBtn').addEventListener('click', function () { var id = nextLevelId(); if (id) startLevel(id); });
     $('resMap').addEventListener('click', buildMap);
     $('resNext').addEventListener('click', function () { var i = D.LEVELS.indexOf(current) + 1; if (i < D.LEVELS.length) startLevel(D.LEVELS[i].id); });
     renderSlots();
