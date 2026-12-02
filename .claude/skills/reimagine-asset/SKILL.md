@@ -41,6 +41,28 @@ Write a builder (`build_<asset>(tier)` returning a `Spec`) and add it to `REGIST
   per tag; the later part wins); a top board hides what is under it when seen from above (put loaves on top); keep hoists and carts out of
   the sail plane; a bed of wheat taller than it is wide looks wrong, keep crops low; do not stand a tall pole on the corner nearest the camera.
 
+## Families: skins and rigs
+
+There will be many trees, animals and villagers. Before drawing, sort the names you were given into **rigs** (one drawing and one set of
+animations) and **skins** (the same rig in other colours or with parts switched on and off). Say how you sorted them in the review.
+
+| Kind | Treat as | Example |
+|---|---|---|
+| Same body, same moves, other clothes or colours | **skins of one rig** | villagers by role, sex and child (one man, one woman, one child model; the role picks the colours, apron, hat and tool); sheep and goats; brown, white and spotted cows |
+| Same plan, different outline | **one rig family, a builder for each shape** with a shared animation set | trees: round, pine, birch, bush all have `idle`, `sway`, `shake` |
+| A different body or gait | **its own rig**, its own animations | deer (graze, bound), boar (charge, root), cow (graze, chew), sheep (graze, huddle), dog (trot, sit, wag), chicken (peck, flap, scratch), rabbit (hop) |
+
+- A rig is one builder in `tools/c4_hires_creatures.py` (`build_deer`, `build_rabbit`). Two animals may share a helper (a four-legged body)
+  but not a drawing: do not stretch a deer into a cow. A skin is a parameter of the builder (`build_person(role, sex, kid)`, `build_tree(kind)`),
+  and in the game the skin is a colour table resolved when the sprite is drawn (see `slotColours` in `js/c4-hires-art.js`), so a new skin costs
+  no new data.
+- Name assets `<rig>` or `<rig>-<skin>` (`deer`, `cow`, `cow-spotted`, `tree-pine`, `villager-baker`). Register each rig in `REGISTRY` and the
+  review page group it belongs to in `PAGE_GROUPS`; list a rig's skins as the variants of its group.
+- Every rig gets `idle` and the animations its game behaviour needs; name them the way the game will ask for them (`work`, `walk`, `flee`).
+- Low-res: a skin is generated from its rig. A rig that comes out under about six boxes at half size keeps its old low-res model (see rabbit).
+- Do the whole family in one pass so the sizes agree: a villager about 25 voxels tall, a deer about 20 at the shoulder, a cow bigger than a deer,
+  a dog smaller, a chicken about 8. Check them side by side on the review page.
+
 ## 4. Check it, then show it and STOP
 
 1. `python3 tools/make_c4_hires.py <names>` (builds specs in `assets/hires/`, the prompts file, and `assets/viewer/c4-hires.html`).
