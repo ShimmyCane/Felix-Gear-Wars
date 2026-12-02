@@ -18,3 +18,4 @@ You could count the sacks again, alone, and be sure. Or you could sit up in the 
 
 - [202] Count the sacks again, alone {health+1}
 - [197] Sit up in the loft instead of counting {strength+1}
+- [400] Follow the hidden thread that you noticed on the way here

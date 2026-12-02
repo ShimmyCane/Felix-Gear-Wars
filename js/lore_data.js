@@ -7891,7 +7891,7 @@ window.FGW_LORE = {
   {
    "no": 4,
    "title": "The Newcomer",
-   "version": 14,
+   "version": 15,
    "chapters": [
     {
      "n": 1,
@@ -8963,6 +8963,70 @@ window.FGW_LORE = {
        "text": "Stay behind in the emptying meadow",
        "needs": "",
        "effects": []
+      },
+      {
+       "to": 544,
+       "text": "Follow the hidden thread you have been wondering about",
+       "needs": "spear 1",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 380,
+       "text": "Follow the hidden thread you have been wondering about",
+       "needs": "healing 1",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 420,
+       "text": "Follow the hidden thread you have been wondering about",
+       "needs": "forge 1",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 440,
+       "text": "Follow the hidden thread you have been wondering about",
+       "needs": "runes 1",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 460,
+       "text": "Follow the hidden thread you have been wondering about",
+       "needs": "stealth 1",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 480,
+       "text": "Follow the hidden thread you have been wondering about",
+       "needs": "grave 1",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 500,
+       "text": "Follow the hidden thread you have been wondering about",
+       "needs": "evil 1",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 520,
+       "text": "Follow the hidden thread you have been wondering about",
+       "needs": "horde 1",
+       "effects": [
+        "intelligence+1"
+       ]
       }
      ]
     },
@@ -9049,6 +9113,18 @@ window.FGW_LORE = {
         "good+1",
         "health+1"
        ]
+      },
+      {
+       "to": 544,
+       "text": "Follow the hidden thread that you noticed on the way here",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 504,
+       "text": "Follow the hidden thread that you noticed on the way here",
+       "needs": "",
+       "effects": []
       }
      ]
     },
@@ -9256,12 +9332,6 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 218,
-       "text": "Reach for something rarer: The Remembered",
-       "needs": "intelligence 2",
-       "effects": []
-      },
-      {
        "to": 311,
        "text": "Settle into your calling: The Market by the Bridge",
        "needs": "charisma 1",
@@ -9277,6 +9347,24 @@ window.FGW_LORE = {
        "to": 315,
        "text": "Settle into your calling: The Meadow Farm",
        "needs": "strength 1",
+       "effects": []
+      },
+      {
+       "to": 544,
+       "text": "Follow the hidden thread that you noticed on the way here",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 480,
+       "text": "Follow the hidden thread that you noticed on the way here",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 504,
+       "text": "Follow the hidden thread that you noticed on the way here",
+       "needs": "",
        "effects": []
       }
      ]
@@ -9399,13 +9487,25 @@ window.FGW_LORE = {
       },
       {
        "to": 544,
-       "text": "Help a girl haul the ferry rope across the river",
+       "text": "Follow the hidden thread: help a girl haul the ferry rope across the river",
        "needs": "",
        "effects": []
       },
       {
        "to": 504,
-       "text": "Accept the champion's challenge on the bank",
+       "text": "Follow the hidden thread: accept the champion's challenge on the bank",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 544,
+       "text": "Look into the strange old secret behind it all, and find out what is really there",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 504,
+       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -9678,6 +9778,12 @@ window.FGW_LORE = {
         "health-1",
         "charisma+2"
        ]
+      },
+      {
+       "to": 420,
+       "text": "Follow the hidden thread that you noticed on the way here",
+       "needs": "",
+       "effects": []
       }
      ]
     },
@@ -9760,6 +9866,12 @@ window.FGW_LORE = {
       {
        "to": 48,
        "text": "Steal a lantern from the marsh to study it",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 440,
+       "text": "Follow the hidden thread that you noticed on the way here",
        "needs": "",
        "effects": []
       }
@@ -9909,7 +10021,19 @@ window.FGW_LORE = {
       },
       {
        "to": 480,
-       "text": "Ask Crow about the black book under his bed",
+       "text": "Follow the hidden thread: ask Crow about the black book under his bed",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 480,
+       "text": "Look into the strange old secret behind it all, and find out what is really there",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 484,
+       "text": "Follow the hidden thread that you noticed on the way here",
        "needs": "",
        "effects": []
       }
@@ -10042,6 +10166,14 @@ window.FGW_LORE = {
        "text": "Keep a small farm and let the young ones go",
        "needs": "",
        "effects": []
+      },
+      {
+       "to": 360,
+       "text": "Follow the hidden thread you have been wondering about",
+       "needs": "speech 1",
+       "effects": [
+        "intelligence+1"
+       ]
       }
      ]
     },
@@ -10131,12 +10263,6 @@ window.FGW_LORE = {
       {
        "to": 260,
        "text": "Settle into your calling: The Iron Captain's Lieutenant",
-       "needs": "evil 1 and defence 1",
-       "effects": []
-      },
-      {
-       "to": 282,
-       "text": "Reach for something rarer: The Iron Captain's Last Orders",
        "needs": "evil 1 and defence 1",
        "effects": []
       },
@@ -10261,6 +10387,12 @@ window.FGW_LORE = {
       {
        "to": 337,
        "text": "Keep the pay for yourself",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 404,
+       "text": "Follow the hidden thread that you noticed on the way here",
        "needs": "",
        "effects": []
       }
@@ -10424,12 +10556,6 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 234,
-       "text": "Reach for something rarer: The Teacher of Heroes",
-       "needs": "speech 1 and good 1",
-       "effects": []
-      },
-      {
        "to": 236,
        "text": "Settle into your calling: Bea's Best Friend",
        "needs": "speech 1",
@@ -10455,7 +10581,13 @@ window.FGW_LORE = {
       },
       {
        "to": 360,
-       "text": "Sit with the trainee who will not move",
+       "text": "Follow the hidden thread: sit with the trainee who will not move",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 360,
+       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -10786,6 +10918,12 @@ window.FGW_LORE = {
         "forge+1",
         "good+1"
        ]
+      },
+      {
+       "to": 424,
+       "text": "Follow the hidden thread that you noticed on the way here",
+       "needs": "",
+       "effects": []
       }
      ]
     },
@@ -11149,12 +11287,6 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 291,
-       "text": "Reach for something rarer: The Lantern of the Dead",
-       "needs": "grave 1 and good 1",
-       "effects": []
-      },
-      {
        "to": 294,
        "text": "Settle into your calling: The Quiet Caretaker",
        "needs": "grave 1",
@@ -11260,7 +11392,13 @@ window.FGW_LORE = {
       },
       {
        "to": 384,
-       "text": "Visit the ward nobody visits",
+       "text": "Follow the hidden thread: visit the ward nobody visits",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 384,
+       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -11357,12 +11495,6 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 217,
-       "text": "Reach for something rarer: The Visitor from Tomorrow",
-       "needs": "runes 1 and item:mistmap",
-       "effects": []
-      },
-      {
        "to": 275,
        "text": "Settle into your calling: Lisk's Apprentice",
        "needs": "runes 1",
@@ -11382,7 +11514,13 @@ window.FGW_LORE = {
       },
       {
        "to": 444,
-       "text": "Go and look for the twelfth ring where the map says only a question mark",
+       "text": "Follow the hidden thread: go and look for the twelfth ring where the map says only a question mark",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 444,
+       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -13018,6 +13156,12 @@ window.FGW_LORE = {
         "evil+1",
         "stealth+1"
        ]
+      },
+      {
+       "to": 460,
+       "text": "Follow the hidden thread that you noticed on the way here",
+       "needs": "",
+       "effects": []
       }
      ]
     },
@@ -13539,6 +13683,12 @@ window.FGW_LORE = {
         "stealth+1",
         "dexterity+1"
        ]
+      },
+      {
+       "to": 540,
+       "text": "Follow the hidden thread that you noticed on the way here",
+       "needs": "",
+       "effects": []
       }
      ]
     },
@@ -13821,7 +13971,13 @@ window.FGW_LORE = {
       },
       {
        "to": 540,
-       "text": "Follow the smoke beyond the pines to a hermit's fire",
+       "text": "Follow the hidden thread: follow the smoke beyond the pines to a hermit's fire",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 540,
+       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -13952,12 +14108,6 @@ window.FGW_LORE = {
        "effects": [
         "coins+2"
        ]
-      },
-      {
-       "to": 216,
-       "text": "Reach for something rarer: Hero of the Lands",
-       "needs": "spear 1 and good 1 or item:scar and defence 1",
-       "effects": []
       },
       {
        "to": 228,
@@ -14406,12 +14556,6 @@ window.FGW_LORE = {
         "works+1",
         "item:ledger"
        ]
-      },
-      {
-       "to": 244,
-       "text": "Reach for something rarer: The Auditor Who Found a Kingdom",
-       "needs": "ledger 1 and intelligence 1",
-       "effects": []
       },
       {
        "to": 252,
@@ -15167,7 +15311,13 @@ window.FGW_LORE = {
       },
       {
        "to": 420,
-       "text": "Check the bolt with the hair crack before it ships",
+       "text": "Follow the hidden thread: check the bolt with the hair crack before it ships",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 420,
+       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -15443,7 +15593,13 @@ window.FGW_LORE = {
       },
       {
        "to": 440,
-       "text": "Follow the blue light that is trailing you home",
+       "text": "Follow the hidden thread: follow the blue light that is trailing you home",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 440,
+       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -15490,12 +15646,6 @@ window.FGW_LORE = {
        "to": 157,
        "text": "Go back to the old marsh tower with your books",
        "needs": "",
-       "effects": []
-      },
-      {
-       "to": 274,
-       "text": "Reach for something rarer: The Door That Opens Inward",
-       "needs": "runes 2",
        "effects": []
       },
       {
@@ -15572,12 +15722,6 @@ window.FGW_LORE = {
         "works+1",
         "charisma+1"
        ]
-      },
-      {
-       "to": 223,
-       "text": "Reach for something rarer: The Keeper of Second Chances",
-       "needs": "good 1 and healing 1",
-       "effects": []
       },
       {
        "to": 285,
@@ -15707,6 +15851,12 @@ window.FGW_LORE = {
        "text": "Take the quiet way: The Horde Ward Closed",
        "needs": "healing 1",
        "effects": []
+      },
+      {
+       "to": 380,
+       "text": "Follow the hidden thread that you noticed on the way here",
+       "needs": "",
+       "effects": []
       }
      ]
     },
@@ -15750,7 +15900,13 @@ window.FGW_LORE = {
       },
       {
        "to": 380,
-       "text": "Open the tin at the back of the shelf",
+       "text": "Follow the hidden thread: open the tin at the back of the shelf",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 380,
+       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -15804,7 +15960,13 @@ window.FGW_LORE = {
       },
       {
        "to": 484,
-       "text": "Take the first riser's letter to the next valley",
+       "text": "Follow the hidden thread: take the first riser's letter to the next valley",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 484,
+       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -16007,6 +16169,12 @@ window.FGW_LORE = {
         "stealth+1",
         "dexterity+1"
        ]
+      },
+      {
+       "to": 520,
+       "text": "Follow the hidden thread that you noticed on the way here",
+       "needs": "",
+       "effects": []
       }
      ]
     },
@@ -16181,7 +16349,13 @@ window.FGW_LORE = {
       },
       {
        "to": 524,
-       "text": "Answer the sleeper's question",
+       "text": "Follow the hidden thread: answer the sleeper's question",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 524,
+       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -16319,12 +16493,6 @@ window.FGW_LORE = {
         "spear+1",
         "strength+1"
        ]
-      },
-      {
-       "to": 224,
-       "text": "Reach for something rarer: The Wall That Walked",
-       "needs": "spear 1 and works 1",
-       "effects": []
       },
       {
        "to": 230,
@@ -16593,6 +16761,12 @@ window.FGW_LORE = {
        "effects": [
         "speech+1"
        ]
+      },
+      {
+       "to": 364,
+       "text": "Follow the hidden thread that you noticed on the way here",
+       "needs": "",
+       "effects": []
       }
      ]
     },
@@ -16680,12 +16854,6 @@ window.FGW_LORE = {
         "law+1",
         "defence+1"
        ]
-      },
-      {
-       "to": 235,
-       "text": "Reach for something rarer: The Day the Horde Learned",
-       "needs": "speech 1 and horde 1",
-       "effects": []
       },
       {
        "to": 237,
@@ -16820,12 +16988,6 @@ window.FGW_LORE = {
        "effects": []
       },
       {
-       "to": 292,
-       "text": "Reach for something rarer: The Rust King's Old Friend",
-       "needs": "grave 1 and horde 1",
-       "effects": []
-      },
-      {
        "to": 295,
        "text": "Settle into your calling: Lantern Walk Friends",
        "needs": "item:lantern",
@@ -16840,7 +17002,7 @@ window.FGW_LORE = {
       {
        "to": 348,
        "text": "Carry the crown to the King yourself, and ask to be forgiven",
-       "needs": "good 2",
+       "needs": "good 3",
        "effects": [
         "good+1"
        ]
@@ -16993,12 +17155,6 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 221,
-       "text": "Reach for something rarer: The Mender of the Rings",
-       "needs": "forge 2 and runes 1",
-       "effects": []
-      },
-      {
        "to": 266,
        "text": "Settle into your calling: Sela's Sparks",
        "needs": "forge 1",
@@ -17056,12 +17212,6 @@ window.FGW_LORE = {
         "chaos+1",
         "speech+1"
        ]
-      },
-      {
-       "to": 222,
-       "text": "Reach for something rarer: Both Sides of the Bridge",
-       "needs": "works 1 and horde 1",
-       "effects": []
       },
       {
        "to": 304,
@@ -17140,21 +17290,9 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 245,
-       "text": "Reach for something rarer: The Shadow Treasury",
-       "needs": "evil 1 and ledger 1 and good 1",
-       "effects": []
-      },
-      {
        "to": 251,
        "text": "Take the quiet way: Every Number Right",
        "needs": "ledger 1",
-       "effects": []
-      },
-      {
-       "to": 255,
-       "text": "Reach for something rarer: The Smuggler's Secret Treasure",
-       "needs": "trade 1 and stealth 1",
        "effects": []
       },
       {
@@ -17369,12 +17507,6 @@ window.FGW_LORE = {
        "to": 139,
        "text": "Pour one more batch first",
        "needs": "",
-       "effects": []
-      },
-      {
-       "to": 264,
-       "text": "Reach for something rarer: The Gear That Hears",
-       "needs": "forge 2 and intelligence 1",
        "effects": []
       },
       {
@@ -17721,12 +17853,6 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 220,
-       "text": "Reach for something rarer: Founder of the Second Meadow",
-       "needs": "runes 1 and item:heartbook",
-       "effects": []
-      },
-      {
        "to": 276,
        "text": "Settle into your calling: Juno's Lantern",
        "needs": "runes 1 and item:lantern",
@@ -17867,12 +17993,6 @@ window.FGW_LORE = {
        ]
       },
       {
-       "to": 219,
-       "text": "Reach for something rarer: The King's Own Chair",
-       "needs": "horde 1 and speech 1",
-       "effects": []
-      },
-      {
        "to": 303,
        "text": "Settle into your calling: Hobb's Hill",
        "needs": "horde 1 and speech 1",
@@ -17996,12 +18116,6 @@ window.FGW_LORE = {
         "ledger+1",
         "intelligence+1"
        ]
-      },
-      {
-       "to": 254,
-       "text": "Reach for something rarer: The Road That Pays Everyone",
-       "needs": "trade 1 and good 1",
-       "effects": []
       },
       {
        "to": 262,
@@ -18363,6 +18477,12 @@ window.FGW_LORE = {
         "evil+1",
         "trade+1"
        ]
+      },
+      {
+       "to": 464,
+       "text": "Follow the hidden thread that you noticed on the way here",
+       "needs": "",
+       "effects": []
       }
      ]
     },
@@ -18441,12 +18561,6 @@ window.FGW_LORE = {
        "effects": [
         "spear+1"
        ]
-      },
-      {
-       "to": 310,
-       "text": "Reach for something rarer: The Meadow's Second Heart",
-       "needs": "forge 1 and runes 1",
-       "effects": []
       },
       {
        "to": 316,
@@ -18836,7 +18950,13 @@ window.FGW_LORE = {
       },
       {
        "to": 520,
-       "text": "Ride out to Grub's hungry village with a cart",
+       "text": "Follow the hidden thread: ride out to Grub's hungry village with a cart",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 520,
+       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -18925,12 +19045,6 @@ window.FGW_LORE = {
        "text": "Step where they stepped",
        "needs": "",
        "effects": []
-      },
-      {
-       "to": 301,
-       "text": "Reach for something rarer: Conqueror of the Mist",
-       "needs": "evil 1 and runes 1",
-       "effects": []
       }
      ]
     },
@@ -18952,12 +19066,6 @@ window.FGW_LORE = {
      "kind": "page",
      "status": "draft",
      "choices": [
-      {
-       "to": 217,
-       "text": "Step back through the mist, ahead of yourself",
-       "needs": "runes 1 and item:mistmap",
-       "effects": []
-      },
       {
        "to": 211,
        "text": "Follow the smoke back to the Keep",
@@ -19171,7 +19279,13 @@ window.FGW_LORE = {
       },
       {
        "to": 364,
-       "text": "Hum the meadow's tune beside the Horde captain's bed",
+       "text": "Follow the hidden thread: hum the meadow's tune beside the Horde captain's bed",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 364,
+       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -19450,7 +19564,7 @@ window.FGW_LORE = {
      "status": "draft",
      "choices": [
       {
-       "to": 211,
+       "to": 212,
        "text": "Get up, thinner and wiser",
        "needs": "",
        "effects": [
@@ -19581,12 +19695,6 @@ window.FGW_LORE = {
         "horde+1",
         "charisma+1"
        ]
-      },
-      {
-       "to": 273,
-       "text": "Reach for something rarer: The Tyrant Who Was Forgiven",
-       "needs": "evil 1 and good 1",
-       "effects": []
       },
       {
        "to": 348,
@@ -19797,7 +19905,13 @@ window.FGW_LORE = {
       },
       {
        "to": 424,
-       "text": "Mend the burnt foundry's first small thing: a child's brass bird",
+       "text": "Follow the hidden thread: mend the burnt foundry's first small thing: a child's brass bird",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 424,
+       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -20027,6 +20141,12 @@ window.FGW_LORE = {
        "effects": [
         "strength+1"
        ]
+      },
+      {
+       "to": 400,
+       "text": "Follow the hidden thread that you noticed on the way here",
+       "needs": "",
+       "effects": []
       }
      ]
     },
@@ -20066,7 +20186,13 @@ window.FGW_LORE = {
       },
       {
        "to": 400,
-       "text": "Look for whoever has been fixing the numbers",
+       "text": "Follow the hidden thread: look for whoever has been fixing the numbers",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 400,
+       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -20431,78 +20557,6 @@ window.FGW_LORE = {
        "text": "Take a season to learn what the valley needs",
        "needs": "",
        "effects": []
-      },
-      {
-       "to": 216,
-       "text": "Reach for something rarer: Hero of the Lands",
-       "needs": "spear 1 and good 1 or item:scar and defence 1",
-       "effects": []
-      },
-      {
-       "to": 218,
-       "text": "Reach for something rarer: The Remembered",
-       "needs": "intelligence 2",
-       "effects": []
-      },
-      {
-       "to": 220,
-       "text": "Reach for something rarer: Founder of the Second Meadow",
-       "needs": "runes 1 and item:heartbook",
-       "effects": []
-      },
-      {
-       "to": 222,
-       "text": "Reach for something rarer: Both Sides of the Bridge",
-       "needs": "works 1 and horde 1",
-       "effects": []
-      },
-      {
-       "to": 224,
-       "text": "Reach for something rarer: The Wall That Walked",
-       "needs": "spear 1 and works 1",
-       "effects": []
-      },
-      {
-       "to": 235,
-       "text": "Reach for something rarer: The Day the Horde Learned",
-       "needs": "speech 1 and horde 1",
-       "effects": []
-      },
-      {
-       "to": 245,
-       "text": "Reach for something rarer: The Shadow Treasury",
-       "needs": "evil 1 and ledger 1 and good 1",
-       "effects": []
-      },
-      {
-       "to": 255,
-       "text": "Reach for something rarer: The Smuggler's Secret Treasure",
-       "needs": "trade 1 and stealth 1",
-       "effects": []
-      },
-      {
-       "to": 273,
-       "text": "Reach for something rarer: The Tyrant Who Was Forgiven",
-       "needs": "evil 1 and good 1",
-       "effects": []
-      },
-      {
-       "to": 282,
-       "text": "Reach for something rarer: The Iron Captain's Last Orders",
-       "needs": "evil 1 and defence 1",
-       "effects": []
-      },
-      {
-       "to": 292,
-       "text": "Reach for something rarer: The Rust King's Old Friend",
-       "needs": "grave 1 and horde 1",
-       "effects": []
-      },
-      {
-       "to": 310,
-       "text": "Reach for something rarer: The Meadow's Second Heart",
-       "needs": "forge 1 and runes 1",
-       "effects": []
       }
      ]
     },
@@ -20552,72 +20606,6 @@ window.FGW_LORE = {
        "to": 215,
        "text": "Take a season on the hill to learn to listen",
        "needs": "",
-       "effects": []
-      },
-      {
-       "to": 217,
-       "text": "Reach for something rarer: The Visitor from Tomorrow",
-       "needs": "runes 1 and item:mistmap",
-       "effects": []
-      },
-      {
-       "to": 219,
-       "text": "Reach for something rarer: The King's Own Chair",
-       "needs": "horde 1 and speech 1",
-       "effects": []
-      },
-      {
-       "to": 221,
-       "text": "Reach for something rarer: The Mender of the Rings",
-       "needs": "forge 2 and runes 1",
-       "effects": []
-      },
-      {
-       "to": 223,
-       "text": "Reach for something rarer: The Keeper of Second Chances",
-       "needs": "good 1 and healing 1",
-       "effects": []
-      },
-      {
-       "to": 234,
-       "text": "Reach for something rarer: The Teacher of Heroes",
-       "needs": "speech 1 and good 1",
-       "effects": []
-      },
-      {
-       "to": 244,
-       "text": "Reach for something rarer: The Auditor Who Found a Kingdom",
-       "needs": "ledger 1 and intelligence 1",
-       "effects": []
-      },
-      {
-       "to": 254,
-       "text": "Reach for something rarer: The Road That Pays Everyone",
-       "needs": "trade 1 and good 1",
-       "effects": []
-      },
-      {
-       "to": 264,
-       "text": "Reach for something rarer: The Gear That Hears",
-       "needs": "forge 2 and intelligence 1",
-       "effects": []
-      },
-      {
-       "to": 274,
-       "text": "Reach for something rarer: The Door That Opens Inward",
-       "needs": "runes 2",
-       "effects": []
-      },
-      {
-       "to": 291,
-       "text": "Reach for something rarer: The Lantern of the Dead",
-       "needs": "grave 1 and good 1",
-       "effects": []
-      },
-      {
-       "to": 301,
-       "text": "Reach for something rarer: Conqueror of the Mist",
-       "needs": "evil 1 and runes 1",
        "effects": []
       }
      ]
@@ -22862,6 +22850,12 @@ window.FGW_LORE = {
        "effects": [
         "good+1"
        ]
+      },
+      {
+       "to": 460,
+       "text": "Follow the hidden thread that you noticed on the way here",
+       "needs": "",
+       "effects": []
       }
      ]
     },
@@ -22901,7 +22895,13 @@ window.FGW_LORE = {
       },
       {
        "to": 460,
-       "text": "Talk to the fence's daughter with the slate",
+       "text": "Follow the hidden thread: talk to the fence's daughter with the slate",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 460,
+       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -22983,7 +22983,7 @@ window.FGW_LORE = {
       {
        "to": 345,
        "text": "Close the hall for a day and give the fair a whole barrel",
-       "needs": "good 2",
+       "needs": "good 3",
        "effects": [
         "good+1"
        ]
@@ -23027,14 +23027,20 @@ window.FGW_LORE = {
       {
        "to": 346,
        "text": "Pay the toll for every traveller who cannot",
-       "needs": "good 2",
+       "needs": "good 3",
        "effects": [
         "good+1"
        ]
       },
       {
        "to": 464,
-       "text": "Let a family with no coin through the bar",
+       "text": "Follow the hidden thread: let a family with no coin through the bar",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 464,
+       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -23077,7 +23083,7 @@ window.FGW_LORE = {
       {
        "to": 346,
        "text": "Tell Pim everything, and open the ledgers",
-       "needs": "good 2",
+       "needs": "good 3",
        "effects": [
         "good+1",
         "law+1"
@@ -23123,10 +23129,16 @@ window.FGW_LORE = {
       {
        "to": 347,
        "text": "Say thank you, and stay at the inn instead",
-       "needs": "good 2",
+       "needs": "good 3",
        "effects": [
         "good+1"
        ]
+      },
+      {
+       "to": 500,
+       "text": "Follow the hidden thread that you noticed on the way here",
+       "needs": "",
+       "effects": []
       }
      ]
     },
@@ -23175,7 +23187,13 @@ window.FGW_LORE = {
       },
       {
        "to": 500,
-       "text": "Let the thin boy stay for supper",
+       "text": "Follow the hidden thread: let the thin boy stay for supper",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 500,
+       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -23222,6 +23240,12 @@ window.FGW_LORE = {
        "effects": [
         "good+1"
        ]
+      },
+      {
+       "to": 500,
+       "text": "Follow the hidden thread that you noticed on the way here",
+       "needs": "",
+       "effects": []
       }
      ]
     },
@@ -23344,7 +23368,7 @@ window.FGW_LORE = {
       {
        "to": 347,
        "text": "Pass the first bowl to the thin boy, and sit down beside him",
-       "needs": "good 2",
+       "needs": "good 3",
        "effects": [
         "good+1"
        ]
@@ -23688,7 +23712,13 @@ window.FGW_LORE = {
       },
       {
        "to": 404,
-       "text": "Count the riders' wages again, alone",
+       "text": "Follow the hidden thread: count the riders' wages again, alone",
+       "needs": "",
+       "effects": []
+      },
+      {
+       "to": 404,
+       "text": "Look into the strange old secret behind it all, and find out what is really there",
        "needs": "",
        "effects": []
       }
@@ -24097,7 +24127,8 @@ window.FGW_LORE = {
        "text": "Say the kind thing",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:drillwhistle"
        ]
       },
       {
@@ -24105,7 +24136,8 @@ window.FGW_LORE = {
        "text": "Push her harder",
        "needs": "",
        "effects": [
-        "chaos+1"
+        "chaos+1",
+        "item:drillwhistle"
        ]
       }
      ]
@@ -24159,7 +24191,8 @@ window.FGW_LORE = {
        "text": "Say the kind thing",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:drillwhistle"
        ]
       },
       {
@@ -24187,18 +24220,34 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 121,
-       "text": "Go back to what you were doing, a little wiser",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "intelligence+1"
        ]
       },
       {
+       "to": 606,
+       "text": "Study what you have found, and write it all down carefully",
+       "needs": "item:drillwhistle",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
        "to": 121,
-       "text": "Go back, a little changed",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "charisma+1"
+       ]
+      },
+      {
+       "to": 606,
+       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "needs": "item:drillwhistle",
+       "effects": [
+        "intelligence+1"
        ]
       }
      ]
@@ -24221,7 +24270,8 @@ window.FGW_LORE = {
        "text": "Sing the next verse",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:sharedtune"
        ]
       },
       {
@@ -24229,7 +24279,8 @@ window.FGW_LORE = {
        "text": "Keep the song to yourself",
        "needs": "",
        "effects": [
-        "chaos+1"
+        "chaos+1",
+        "item:sharedtune"
        ]
       }
      ]
@@ -24283,7 +24334,8 @@ window.FGW_LORE = {
        "text": "Sing the next verse",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:sharedtune"
        ]
       },
       {
@@ -24311,18 +24363,34 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 211,
-       "text": "Go back to what you were doing, a little wiser",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "intelligence+1"
        ]
       },
       {
+       "to": 609,
+       "text": "Study what you have found, and write it all down carefully",
+       "needs": "item:sharedtune",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
        "to": 211,
-       "text": "Go back, a little changed",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "charisma+1"
+       ]
+      },
+      {
+       "to": 609,
+       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "needs": "item:sharedtune",
+       "effects": [
+        "intelligence+1"
        ]
       }
      ]
@@ -24345,7 +24413,8 @@ window.FGW_LORE = {
        "text": "Follow the rule",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:odasnote"
        ]
       },
       {
@@ -24353,7 +24422,8 @@ window.FGW_LORE = {
        "text": "Try the herb anyway",
        "needs": "",
        "effects": [
-        "chaos+1"
+        "chaos+1",
+        "item:odasnote"
        ]
       }
      ]
@@ -24407,7 +24477,8 @@ window.FGW_LORE = {
        "text": "Follow the rule",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:odasnote"
        ]
       },
       {
@@ -24435,18 +24506,34 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 210,
-       "text": "Go back to what you were doing, a little wiser",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "intelligence+1"
        ]
       },
       {
+       "to": 612,
+       "text": "Study what you have found, and write it all down carefully",
+       "needs": "item:odasnote",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
        "to": 210,
-       "text": "Go back, a little changed",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "charisma+1"
+       ]
+      },
+      {
+       "to": 612,
+       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "needs": "item:odasnote",
+       "effects": [
+        "intelligence+1"
        ]
       }
      ]
@@ -24469,7 +24556,8 @@ window.FGW_LORE = {
        "text": "Keep reading",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:wardkey"
        ]
       },
       {
@@ -24477,7 +24565,8 @@ window.FGW_LORE = {
        "text": "Hurry through the visits",
        "needs": "",
        "effects": [
-        "chaos+1"
+        "chaos+1",
+        "item:wardkey"
        ]
       }
      ]
@@ -24531,7 +24620,8 @@ window.FGW_LORE = {
        "text": "Keep reading",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:wardkey"
        ]
       },
       {
@@ -24559,18 +24649,34 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 212,
-       "text": "Go back to what you were doing, a little wiser",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "intelligence+1"
        ]
       },
       {
+       "to": 615,
+       "text": "Study what you have found, and write it all down carefully",
+       "needs": "item:wardkey",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
        "to": 212,
-       "text": "Go back, a little changed",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "charisma+1"
+       ]
+      },
+      {
+       "to": 615,
+       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "needs": "item:wardkey",
+       "effects": [
+        "intelligence+1"
        ]
       }
      ]
@@ -24593,7 +24699,8 @@ window.FGW_LORE = {
        "text": "Make it official",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:secondbook"
        ]
       },
       {
@@ -24601,7 +24708,8 @@ window.FGW_LORE = {
        "text": "Keep it quiet",
        "needs": "",
        "effects": [
-        "chaos+1"
+        "chaos+1",
+        "item:secondbook"
        ]
       }
      ]
@@ -24655,7 +24763,8 @@ window.FGW_LORE = {
        "text": "Make it official",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:secondbook"
        ]
       },
       {
@@ -24683,18 +24792,34 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 200,
-       "text": "Go back to what you were doing, a little wiser",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "intelligence+1"
        ]
       },
       {
+       "to": 618,
+       "text": "Study what you have found, and write it all down carefully",
+       "needs": "item:secondbook",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
        "to": 200,
-       "text": "Go back, a little changed",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "charisma+1"
+       ]
+      },
+      {
+       "to": 618,
+       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "needs": "item:secondbook",
+       "effects": [
+        "intelligence+1"
        ]
       }
      ]
@@ -24717,7 +24842,8 @@ window.FGW_LORE = {
        "text": "Cover it quietly",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:wagepouch"
        ]
       },
       {
@@ -24725,7 +24851,8 @@ window.FGW_LORE = {
        "text": "Tell the whole camp",
        "needs": "",
        "effects": [
-        "chaos+1"
+        "chaos+1",
+        "item:wagepouch"
        ]
       }
      ]
@@ -24779,7 +24906,8 @@ window.FGW_LORE = {
        "text": "Cover it quietly",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:wagepouch"
        ]
       },
       {
@@ -24807,18 +24935,34 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 118,
-       "text": "Go back to what you were doing, a little wiser",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "intelligence+1"
        ]
       },
       {
+       "to": 621,
+       "text": "Study what you have found, and write it all down carefully",
+       "needs": "item:wagepouch",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
        "to": 118,
-       "text": "Go back, a little changed",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "charisma+1"
+       ]
+      },
+      {
+       "to": 621,
+       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "needs": "item:wagepouch",
+       "effects": [
+        "intelligence+1"
        ]
       }
      ]
@@ -24841,7 +24985,8 @@ window.FGW_LORE = {
        "text": "Check every bolt",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:checkedbolt"
        ]
       },
       {
@@ -24849,7 +24994,8 @@ window.FGW_LORE = {
        "text": "Ship it and hope",
        "needs": "",
        "effects": [
-        "chaos+1"
+        "chaos+1",
+        "item:checkedbolt"
        ]
       }
      ]
@@ -24903,7 +25049,8 @@ window.FGW_LORE = {
        "text": "Check every bolt",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:checkedbolt"
        ]
       },
       {
@@ -24931,18 +25078,34 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 93,
-       "text": "Go back to what you were doing, a little wiser",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "intelligence+1"
        ]
       },
       {
+       "to": 624,
+       "text": "Study what you have found, and write it all down carefully",
+       "needs": "item:checkedbolt",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
        "to": 93,
-       "text": "Go back, a little changed",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "charisma+1"
+       ]
+      },
+      {
+       "to": 624,
+       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "needs": "item:checkedbolt",
+       "effects": [
+        "intelligence+1"
        ]
       }
      ]
@@ -24965,7 +25128,8 @@ window.FGW_LORE = {
        "text": "Mend them all",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:toybird"
        ]
       },
       {
@@ -24973,7 +25137,8 @@ window.FGW_LORE = {
        "text": "Send them away",
        "needs": "",
        "effects": [
-        "chaos+1"
+        "chaos+1",
+        "item:toybird"
        ]
       }
      ]
@@ -25027,7 +25192,8 @@ window.FGW_LORE = {
        "text": "Mend them all",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:toybird"
        ]
       },
       {
@@ -25055,18 +25221,34 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 131,
-       "text": "Go back to what you were doing, a little wiser",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "intelligence+1"
        ]
       },
       {
+       "to": 627,
+       "text": "Study what you have found, and write it all down carefully",
+       "needs": "item:toybird",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
        "to": 131,
-       "text": "Go back, a little changed",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "charisma+1"
+       ]
+      },
+      {
+       "to": 627,
+       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "needs": "item:toybird",
+       "effects": [
+        "intelligence+1"
        ]
       }
      ]
@@ -25089,7 +25271,8 @@ window.FGW_LORE = {
        "text": "Answer honestly",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:bluelight"
        ]
       },
       {
@@ -25097,7 +25280,8 @@ window.FGW_LORE = {
        "text": "Answer cleverly",
        "needs": "",
        "effects": [
-        "chaos+1"
+        "chaos+1",
+        "item:bluelight"
        ]
       }
      ]
@@ -25151,7 +25335,8 @@ window.FGW_LORE = {
        "text": "Answer honestly",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:bluelight"
        ]
       },
       {
@@ -25179,18 +25364,34 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 98,
-       "text": "Go back to what you were doing, a little wiser",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "intelligence+1"
        ]
       },
       {
+       "to": 630,
+       "text": "Study what you have found, and write it all down carefully",
+       "needs": "item:bluelight",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
        "to": 98,
-       "text": "Go back, a little changed",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "charisma+1"
+       ]
+      },
+      {
+       "to": 630,
+       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "needs": "item:bluelight",
+       "effects": [
+        "intelligence+1"
        ]
       }
      ]
@@ -25213,7 +25414,8 @@ window.FGW_LORE = {
        "text": "Walk on",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:twelfthmap"
        ]
       },
       {
@@ -25221,7 +25423,8 @@ window.FGW_LORE = {
        "text": "Turn back",
        "needs": "",
        "effects": [
-        "chaos+1"
+        "chaos+1",
+        "item:twelfthmap"
        ]
       }
      ]
@@ -25275,7 +25478,8 @@ window.FGW_LORE = {
        "text": "Walk on",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:twelfthmap"
        ]
       },
       {
@@ -25303,18 +25507,34 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 38,
-       "text": "Go back to what you were doing, a little wiser",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "intelligence+1"
        ]
       },
       {
+       "to": 633,
+       "text": "Study what you have found, and write it all down carefully",
+       "needs": "item:twelfthmap",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
        "to": 38,
-       "text": "Go back, a little changed",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "charisma+1"
+       ]
+      },
+      {
+       "to": 633,
+       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "needs": "item:twelfthmap",
+       "effects": [
+        "intelligence+1"
        ]
       }
      ]
@@ -25337,7 +25557,8 @@ window.FGW_LORE = {
        "text": "Share the take",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:fenceslate"
        ]
       },
       {
@@ -25345,7 +25566,8 @@ window.FGW_LORE = {
        "text": "Keep it all",
        "needs": "",
        "effects": [
-        "evil+1"
+        "evil+1",
+        "item:fenceslate"
        ]
       }
      ]
@@ -25399,7 +25621,8 @@ window.FGW_LORE = {
        "text": "Share the take",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:fenceslate"
        ]
       },
       {
@@ -25427,18 +25650,34 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 321,
-       "text": "Go back to what you were doing, a little wiser",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "intelligence+1"
        ]
       },
       {
+       "to": 636,
+       "text": "Study what you have found, and write it all down carefully",
+       "needs": "item:fenceslate",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
        "to": 321,
-       "text": "Go back, a little changed",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "charisma+1"
+       ]
+      },
+      {
+       "to": 636,
+       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "needs": "item:fenceslate",
+       "effects": [
+        "intelligence+1"
        ]
       }
      ]
@@ -25461,7 +25700,8 @@ window.FGW_LORE = {
        "text": "Let them through",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:tollkey"
        ]
       },
       {
@@ -25469,7 +25709,8 @@ window.FGW_LORE = {
        "text": "Stop them at the bar",
        "needs": "",
        "effects": [
-        "evil+1"
+        "evil+1",
+        "item:tollkey"
        ]
       }
      ]
@@ -25523,7 +25764,8 @@ window.FGW_LORE = {
        "text": "Let them through",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:tollkey"
        ]
       },
       {
@@ -25551,18 +25793,34 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 211,
-       "text": "Go back to what you were doing, a little wiser",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "intelligence+1"
        ]
       },
       {
+       "to": 639,
+       "text": "Study what you have found, and write it all down carefully",
+       "needs": "item:tollkey",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
        "to": 211,
-       "text": "Go back, a little changed",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "charisma+1"
+       ]
+      },
+      {
+       "to": 639,
+       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "needs": "item:tollkey",
+       "effects": [
+        "intelligence+1"
        ]
       }
      ]
@@ -25585,7 +25843,8 @@ window.FGW_LORE = {
        "text": "Burn the page",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:tornpage"
        ]
       },
       {
@@ -25593,7 +25852,8 @@ window.FGW_LORE = {
        "text": "Keep the page",
        "needs": "",
        "effects": [
-        "evil+1"
+        "evil+1",
+        "item:tornpage"
        ]
       }
      ]
@@ -25647,7 +25907,8 @@ window.FGW_LORE = {
        "text": "Burn the page",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:tornpage"
        ]
       },
       {
@@ -25675,18 +25936,34 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 105,
-       "text": "Go back to what you were doing, a little wiser",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "intelligence+1"
        ]
       },
       {
+       "to": 642,
+       "text": "Study what you have found, and write it all down carefully",
+       "needs": "item:tornpage",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
        "to": 105,
-       "text": "Go back, a little changed",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "charisma+1"
+       ]
+      },
+      {
+       "to": 642,
+       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "needs": "item:tornpage",
+       "effects": [
+        "intelligence+1"
        ]
       }
      ]
@@ -25709,7 +25986,8 @@ window.FGW_LORE = {
        "text": "Deliver it",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:redribbon"
        ]
       },
       {
@@ -25717,7 +25995,8 @@ window.FGW_LORE = {
        "text": "Keep it",
        "needs": "",
        "effects": [
-        "evil+1"
+        "evil+1",
+        "item:redribbon"
        ]
       }
      ]
@@ -25771,7 +26050,8 @@ window.FGW_LORE = {
        "text": "Deliver it",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:redribbon"
        ]
       },
       {
@@ -25799,18 +26079,34 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 106,
-       "text": "Go back to what you were doing, a little wiser",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "intelligence+1"
        ]
       },
       {
+       "to": 645,
+       "text": "Study what you have found, and write it all down carefully",
+       "needs": "item:redribbon",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
        "to": 106,
-       "text": "Go back, a little changed",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "charisma+1"
+       ]
+      },
+      {
+       "to": 645,
+       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "needs": "item:redribbon",
+       "effects": [
+        "intelligence+1"
        ]
       }
      ]
@@ -25833,7 +26129,8 @@ window.FGW_LORE = {
        "text": "Trust him",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:boysname"
        ]
       },
       {
@@ -25841,7 +26138,8 @@ window.FGW_LORE = {
        "text": "Send him off",
        "needs": "",
        "effects": [
-        "evil+1"
+        "evil+1",
+        "item:boysname"
        ]
       }
      ]
@@ -25895,7 +26193,8 @@ window.FGW_LORE = {
        "text": "Trust him",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:boysname"
        ]
       },
       {
@@ -25923,18 +26222,34 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 211,
-       "text": "Go back to what you were doing, a little wiser",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "intelligence+1"
        ]
       },
       {
+       "to": 648,
+       "text": "Study what you have found, and write it all down carefully",
+       "needs": "item:boysname",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
        "to": 211,
-       "text": "Go back, a little changed",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "charisma+1"
+       ]
+      },
+      {
+       "to": 648,
+       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "needs": "item:boysname",
+       "effects": [
+        "intelligence+1"
        ]
       }
      ]
@@ -25957,7 +26272,8 @@ window.FGW_LORE = {
        "text": "Play fair",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:ford_towel"
        ]
       },
       {
@@ -25965,7 +26281,8 @@ window.FGW_LORE = {
        "text": "Win at any cost",
        "needs": "",
        "effects": [
-        "evil+1"
+        "evil+1",
+        "item:ford_towel"
        ]
       }
      ]
@@ -26019,7 +26336,8 @@ window.FGW_LORE = {
        "text": "Play fair",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:ford_towel"
        ]
       },
       {
@@ -26047,18 +26365,34 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 69,
-       "text": "Go back to what you were doing, a little wiser",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "intelligence+1"
        ]
       },
       {
+       "to": 651,
+       "text": "Study what you have found, and write it all down carefully",
+       "needs": "item:ford_towel",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
        "to": 69,
-       "text": "Go back, a little changed",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "charisma+1"
+       ]
+      },
+      {
+       "to": 651,
+       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "needs": "item:ford_towel",
+       "effects": [
+        "intelligence+1"
        ]
       }
      ]
@@ -26081,7 +26415,8 @@ window.FGW_LORE = {
        "text": "Give the grain",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:grubsong"
        ]
       },
       {
@@ -26089,7 +26424,8 @@ window.FGW_LORE = {
        "text": "Bargain hard",
        "needs": "",
        "effects": [
-        "chaos+1"
+        "chaos+1",
+        "item:grubsong"
        ]
       }
      ]
@@ -26143,7 +26479,8 @@ window.FGW_LORE = {
        "text": "Give the grain",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:grubsong"
        ]
       },
       {
@@ -26171,18 +26508,34 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 111,
-       "text": "Go back to what you were doing, a little wiser",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "intelligence+1"
        ]
       },
       {
+       "to": 654,
+       "text": "Study what you have found, and write it all down carefully",
+       "needs": "item:grubsong",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
        "to": 111,
-       "text": "Go back, a little changed",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "charisma+1"
+       ]
+      },
+      {
+       "to": 654,
+       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "needs": "item:grubsong",
+       "effects": [
+        "intelligence+1"
        ]
       }
      ]
@@ -26205,7 +26558,8 @@ window.FGW_LORE = {
        "text": "Answer plainly",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:mottriddle"
        ]
       },
       {
@@ -26213,7 +26567,8 @@ window.FGW_LORE = {
        "text": "Answer slyly",
        "needs": "",
        "effects": [
-        "chaos+1"
+        "chaos+1",
+        "item:mottriddle"
        ]
       }
      ]
@@ -26267,7 +26622,8 @@ window.FGW_LORE = {
        "text": "Answer plainly",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:mottriddle"
        ]
       },
       {
@@ -26295,18 +26651,34 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 132,
-       "text": "Go back to what you were doing, a little wiser",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "intelligence+1"
        ]
       },
       {
+       "to": 657,
+       "text": "Study what you have found, and write it all down carefully",
+       "needs": "item:mottriddle",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
        "to": 132,
-       "text": "Go back, a little changed",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "charisma+1"
+       ]
+      },
+      {
+       "to": 657,
+       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "needs": "item:mottriddle",
+       "effects": [
+        "intelligence+1"
        ]
       }
      ]
@@ -26329,7 +26701,8 @@ window.FGW_LORE = {
        "text": "Keep every rule",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:hermitwhistle"
        ]
       },
       {
@@ -26337,7 +26710,8 @@ window.FGW_LORE = {
        "text": "Cut the branch",
        "needs": "",
        "effects": [
-        "chaos+1"
+        "chaos+1",
+        "item:hermitwhistle"
        ]
       }
      ]
@@ -26391,7 +26765,8 @@ window.FGW_LORE = {
        "text": "Keep every rule",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:hermitwhistle"
        ]
       },
       {
@@ -26419,18 +26794,34 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 72,
-       "text": "Go back to what you were doing, a little wiser",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "intelligence+1"
        ]
       },
       {
+       "to": 600,
+       "text": "Study what you have found, and write it all down carefully",
+       "needs": "item:hermitwhistle",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
        "to": 72,
-       "text": "Go back, a little changed",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "charisma+1"
+       ]
+      },
+      {
+       "to": 600,
+       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "needs": "item:hermitwhistle",
+       "effects": [
+        "intelligence+1"
        ]
       }
      ]
@@ -26453,7 +26844,8 @@ window.FGW_LORE = {
        "text": "Share the soup",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:ferrybell"
        ]
       },
       {
@@ -26461,7 +26853,8 @@ window.FGW_LORE = {
        "text": "Keep your spear close",
        "needs": "",
        "effects": [
-        "chaos+1"
+        "chaos+1",
+        "item:ferrybell"
        ]
       }
      ]
@@ -26515,7 +26908,8 @@ window.FGW_LORE = {
        "text": "Share the soup",
        "needs": "",
        "effects": [
-        "good+1"
+        "good+1",
+        "item:ferrybell"
        ]
       },
       {
@@ -26543,18 +26937,2652 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 69,
-       "text": "Go back to what you were doing, a little wiser",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "intelligence+1"
        ]
       },
       {
+       "to": 603,
+       "text": "Study what you have found, and write it all down carefully",
+       "needs": "item:ferrybell",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
        "to": 69,
-       "text": "Go back, a little changed",
+       "text": "Go back to the road",
        "needs": "",
        "effects": [
         "charisma+1"
+       ]
+      },
+      {
+       "to": 603,
+       "text": "Follow the secret thread deeper, and help whoever is waiting at the end",
+       "needs": "item:ferrybell",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 600,
+     "title": "Further: Out by the Old Road",
+     "epilogue": false,
+     "paragraphs": [
+      "Past the end of the branch there is a longer, patient road: out by the old road, taken slowly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 601,
+       "text": "Take the careful step",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 601,
+       "text": "Take the clever step",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 601,
+     "title": "The Quiet Hour: Out by the Old Road",
+     "epilogue": false,
+     "paragraphs": [
+      "A long still hour where nothing happens, and what you do with it is the point."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 602,
+       "text": "Wait, and listen",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 602,
+       "text": "Make something of it",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 602,
+     "title": "The Last Step: Out by the Old Road",
+     "epilogue": false,
+     "paragraphs": [
+      "The end of the long road: the one who waited gets to choose something rare."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 224,
+       "text": "Find the rarest ending of all: The Wall That Walked",
+       "needs": "item:ferrybell and item:hermitwhistle",
+       "effects": []
+      },
+      {
+       "to": 216,
+       "text": "Find the rarest ending of all: Hero of the Lands",
+       "needs": "item:ferrybell and item:hermitwhistle",
+       "effects": []
+      },
+      {
+       "to": 72,
+       "text": "Go back to the road",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 603,
+     "title": "Further: Rope and Bell",
+     "epilogue": false,
+     "paragraphs": [
+      "Past the end of the branch there is a longer, patient road: rope and bell, taken slowly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 604,
+       "text": "Take the careful step",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 604,
+       "text": "Take the clever step",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 604,
+     "title": "The Quiet Hour: Rope and Bell",
+     "epilogue": false,
+     "paragraphs": [
+      "A long still hour where nothing happens, and what you do with it is the point."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 605,
+       "text": "Wait, and listen",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 605,
+       "text": "Make something of it",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 605,
+     "title": "The Last Step: Rope and Bell",
+     "epilogue": false,
+     "paragraphs": [
+      "The end of the long road: the one who waited gets to choose something rare."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 660,
+       "text": "Carry what you have found to the next secret thread, and learn more",
+       "needs": "item:ferrybell",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 660,
+       "text": "Find out where the old, hidden thread leads, step by step",
+       "needs": "item:ferrybell",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 69,
+       "text": "Go back to the road",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 606,
+     "title": "Further: Second Row, First Voice",
+     "epilogue": false,
+     "paragraphs": [
+      "Past the end of the branch there is a longer, patient road: second row, first voice, taken slowly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 607,
+       "text": "Take the careful step",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 607,
+       "text": "Take the clever step",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 607,
+     "title": "The Quiet Hour: Second Row, First Voice",
+     "epilogue": false,
+     "paragraphs": [
+      "A long still hour where nothing happens, and what you do with it is the point."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 608,
+       "text": "Wait, and listen",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 608,
+       "text": "Make something of it",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 608,
+     "title": "The Last Step: Second Row, First Voice",
+     "epilogue": false,
+     "paragraphs": [
+      "The end of the long road: the one who waited gets to choose something rare."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 662,
+       "text": "Carry what you have found to the next secret thread, and learn more",
+       "needs": "item:drillwhistle",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 662,
+       "text": "Find out where the old, hidden thread leads, step by step",
+       "needs": "item:drillwhistle",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 121,
+       "text": "Go back to the road",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 609,
+     "title": "Further: A Song for the Truce",
+     "epilogue": false,
+     "paragraphs": [
+      "Past the end of the branch there is a longer, patient road: a song for the truce, taken slowly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 610,
+       "text": "Take the careful step",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 610,
+       "text": "Take the clever step",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 610,
+     "title": "The Quiet Hour: A Song for the Truce",
+     "epilogue": false,
+     "paragraphs": [
+      "A long still hour where nothing happens, and what you do with it is the point."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 611,
+       "text": "Wait, and listen",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 611,
+       "text": "Make something of it",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 611,
+     "title": "The Last Step: A Song for the Truce",
+     "epilogue": false,
+     "paragraphs": [
+      "The end of the long road: the one who waited gets to choose something rare."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 235,
+       "text": "Find the rarest ending of all: The Day the Horde Learned",
+       "needs": "item:drillwhistle and item:sharedtune",
+       "effects": []
+      },
+      {
+       "to": 234,
+       "text": "Find the rarest ending of all: The Teacher of Heroes",
+       "needs": "item:drillwhistle and item:sharedtune",
+       "effects": []
+      },
+      {
+       "to": 211,
+       "text": "Go back to the road",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 612,
+     "title": "Further: The Note's Last Line",
+     "epilogue": false,
+     "paragraphs": [
+      "Past the end of the branch there is a longer, patient road: the note's last line, taken slowly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 613,
+       "text": "Take the careful step",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 613,
+       "text": "Take the clever step",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 613,
+     "title": "The Quiet Hour: The Note's Last Line",
+     "epilogue": false,
+     "paragraphs": [
+      "A long still hour where nothing happens, and what you do with it is the point."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 614,
+       "text": "Wait, and listen",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 614,
+       "text": "Make something of it",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 614,
+     "title": "The Last Step: The Note's Last Line",
+     "epilogue": false,
+     "paragraphs": [
+      "The end of the long road: the one who waited gets to choose something rare."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 664,
+       "text": "Carry what you have found to the next secret thread, and learn more",
+       "needs": "item:odasnote",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 664,
+       "text": "Find out where the old, hidden thread leads, step by step",
+       "needs": "item:odasnote",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 210,
+       "text": "Go back to the road",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 615,
+     "title": "Further: A Seat at the Door",
+     "epilogue": false,
+     "paragraphs": [
+      "Past the end of the branch there is a longer, patient road: a seat at the door, taken slowly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 616,
+       "text": "Take the careful step",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 616,
+       "text": "Take the clever step",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 616,
+     "title": "The Quiet Hour: A Seat at the Door",
+     "epilogue": false,
+     "paragraphs": [
+      "A long still hour where nothing happens, and what you do with it is the point."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 617,
+       "text": "Wait, and listen",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 617,
+       "text": "Make something of it",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 617,
+     "title": "The Last Step: A Seat at the Door",
+     "epilogue": false,
+     "paragraphs": [
+      "The end of the long road: the one who waited gets to choose something rare."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 223,
+       "text": "Find the rarest ending of all: The Keeper of Second Chances",
+       "needs": "item:odasnote and item:wardkey",
+       "effects": []
+      },
+      {
+       "to": 218,
+       "text": "Find the rarest ending of all: The Remembered",
+       "needs": "item:odasnote and item:wardkey",
+       "effects": []
+      },
+      {
+       "to": 212,
+       "text": "Go back to the road",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 618,
+     "title": "Further: The First Loaf Out",
+     "epilogue": false,
+     "paragraphs": [
+      "Past the end of the branch there is a longer, patient road: the first loaf out, taken slowly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 619,
+       "text": "Take the careful step",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 619,
+       "text": "Take the clever step",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 619,
+     "title": "The Quiet Hour: The First Loaf Out",
+     "epilogue": false,
+     "paragraphs": [
+      "A long still hour where nothing happens, and what you do with it is the point."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 620,
+       "text": "Wait, and listen",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 620,
+       "text": "Make something of it",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 620,
+     "title": "The Last Step: The First Loaf Out",
+     "epilogue": false,
+     "paragraphs": [
+      "The end of the long road: the one who waited gets to choose something rare."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 666,
+       "text": "Carry what you have found to the next secret thread, and learn more",
+       "needs": "item:secondbook",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 666,
+       "text": "Find out where the old, hidden thread leads, step by step",
+       "needs": "item:secondbook",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 200,
+       "text": "Go back to the road",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 621,
+     "title": "Further: A Rider's Thanks",
+     "epilogue": false,
+     "paragraphs": [
+      "Past the end of the branch there is a longer, patient road: a rider's thanks, taken slowly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 622,
+       "text": "Take the careful step",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 622,
+       "text": "Take the clever step",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 622,
+     "title": "The Quiet Hour: A Rider's Thanks",
+     "epilogue": false,
+     "paragraphs": [
+      "A long still hour where nothing happens, and what you do with it is the point."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 623,
+       "text": "Wait, and listen",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 623,
+       "text": "Make something of it",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 623,
+     "title": "The Last Step: A Rider's Thanks",
+     "epilogue": false,
+     "paragraphs": [
+      "The end of the long road: the one who waited gets to choose something rare."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 254,
+       "text": "Find the rarest ending of all: The Road That Pays Everyone",
+       "needs": "item:secondbook and item:wagepouch",
+       "effects": []
+      },
+      {
+       "to": 244,
+       "text": "Find the rarest ending of all: The Auditor Who Found a Kingdom",
+       "needs": "item:secondbook and item:wagepouch",
+       "effects": []
+      },
+      {
+       "to": 118,
+       "text": "Go back to the road",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 624,
+     "title": "Further: The Crack You Found",
+     "epilogue": false,
+     "paragraphs": [
+      "Past the end of the branch there is a longer, patient road: the crack you found, taken slowly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 625,
+       "text": "Take the careful step",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 625,
+       "text": "Take the clever step",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 625,
+     "title": "The Quiet Hour: The Crack You Found",
+     "epilogue": false,
+     "paragraphs": [
+      "A long still hour where nothing happens, and what you do with it is the point."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 626,
+       "text": "Wait, and listen",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 626,
+       "text": "Make something of it",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 626,
+     "title": "The Last Step: The Crack You Found",
+     "epilogue": false,
+     "paragraphs": [
+      "The end of the long road: the one who waited gets to choose something rare."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 668,
+       "text": "Carry what you have found to the next secret thread, and learn more",
+       "needs": "item:checkedbolt",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 668,
+       "text": "Find out where the old, hidden thread leads, step by step",
+       "needs": "item:checkedbolt",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 93,
+       "text": "Go back to the road",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 627,
+     "title": "Further: The Boy at the Tongs",
+     "epilogue": false,
+     "paragraphs": [
+      "Past the end of the branch there is a longer, patient road: the boy at the tongs, taken slowly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 628,
+       "text": "Take the careful step",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 628,
+       "text": "Take the clever step",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 628,
+     "title": "The Quiet Hour: The Boy at the Tongs",
+     "epilogue": false,
+     "paragraphs": [
+      "A long still hour where nothing happens, and what you do with it is the point."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 629,
+       "text": "Wait, and listen",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 629,
+       "text": "Make something of it",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 629,
+     "title": "The Last Step: The Boy at the Tongs",
+     "epilogue": false,
+     "paragraphs": [
+      "The end of the long road: the one who waited gets to choose something rare."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 310,
+       "text": "Find the rarest ending of all: The Meadow's Second Heart",
+       "needs": "item:checkedbolt and item:toybird",
+       "effects": []
+      },
+      {
+       "to": 264,
+       "text": "Find the rarest ending of all: The Gear That Hears",
+       "needs": "item:checkedbolt and item:toybird",
+       "effects": []
+      },
+      {
+       "to": 221,
+       "text": "Find the rarest ending of all: The Mender of the Rings",
+       "needs": "item:checkedbolt and item:toybird",
+       "effects": []
+      },
+      {
+       "to": 131,
+       "text": "Go back to the road",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 630,
+     "title": "Further: A Lantern for the Road",
+     "epilogue": false,
+     "paragraphs": [
+      "Past the end of the branch there is a longer, patient road: a lantern for the road, taken slowly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 631,
+       "text": "Take the careful step",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 631,
+       "text": "Take the clever step",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 631,
+     "title": "The Quiet Hour: A Lantern for the Road",
+     "epilogue": false,
+     "paragraphs": [
+      "A long still hour where nothing happens, and what you do with it is the point."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 632,
+       "text": "Wait, and listen",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 632,
+       "text": "Make something of it",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 632,
+     "title": "The Last Step: A Lantern for the Road",
+     "epilogue": false,
+     "paragraphs": [
+      "The end of the long road: the one who waited gets to choose something rare."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 670,
+       "text": "Carry what you have found to the next secret thread, and learn more",
+       "needs": "item:bluelight",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 670,
+       "text": "Find out where the old, hidden thread leads, step by step",
+       "needs": "item:bluelight",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 98,
+       "text": "Go back to the road",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 633,
+     "title": "Further: What Was Waiting",
+     "epilogue": false,
+     "paragraphs": [
+      "Past the end of the branch there is a longer, patient road: what was waiting, taken slowly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 634,
+       "text": "Take the careful step",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 634,
+       "text": "Take the clever step",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 634,
+     "title": "The Quiet Hour: What Was Waiting",
+     "epilogue": false,
+     "paragraphs": [
+      "A long still hour where nothing happens, and what you do with it is the point."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 635,
+       "text": "Wait, and listen",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 635,
+       "text": "Make something of it",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 635,
+     "title": "The Last Step: What Was Waiting",
+     "epilogue": false,
+     "paragraphs": [
+      "The end of the long road: the one who waited gets to choose something rare."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 274,
+       "text": "Find the rarest ending of all: The Door That Opens Inward",
+       "needs": "item:bluelight and item:twelfthmap",
+       "effects": []
+      },
+      {
+       "to": 220,
+       "text": "Find the rarest ending of all: Founder of the Second Meadow",
+       "needs": "item:bluelight and item:twelfthmap",
+       "effects": []
+      },
+      {
+       "to": 217,
+       "text": "Find the rarest ending of all: The Visitor from Tomorrow",
+       "needs": "item:bluelight and item:twelfthmap",
+       "effects": []
+      },
+      {
+       "to": 38,
+       "text": "Go back to the road",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 636,
+     "title": "Further: Partners or Rivals",
+     "epilogue": false,
+     "paragraphs": [
+      "Past the end of the branch there is a longer, patient road: partners or rivals, taken slowly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 637,
+       "text": "Take the careful step",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 637,
+       "text": "Take the clever step",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 637,
+     "title": "The Quiet Hour: Partners or Rivals",
+     "epilogue": false,
+     "paragraphs": [
+      "A long still hour where nothing happens, and what you do with it is the point."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 638,
+       "text": "Wait, and listen",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 638,
+       "text": "Make something of it",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 638,
+     "title": "The Last Step: Partners or Rivals",
+     "epilogue": false,
+     "paragraphs": [
+      "The end of the long road: the one who waited gets to choose something rare."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 672,
+       "text": "Carry what you have found to the next secret thread, and learn more",
+       "needs": "item:fenceslate",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 672,
+       "text": "Find out where the old, hidden thread leads, step by step",
+       "needs": "item:fenceslate",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 321,
+       "text": "Go back to the road",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 639,
+     "title": "Further: The Keeper's Cottage",
+     "epilogue": false,
+     "paragraphs": [
+      "Past the end of the branch there is a longer, patient road: the keeper's cottage, taken slowly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 640,
+       "text": "Take the careful step",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 640,
+       "text": "Take the clever step",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 640,
+     "title": "The Quiet Hour: The Keeper's Cottage",
+     "epilogue": false,
+     "paragraphs": [
+      "A long still hour where nothing happens, and what you do with it is the point."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 641,
+       "text": "Wait, and listen",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 641,
+       "text": "Make something of it",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 641,
+     "title": "The Last Step: The Keeper's Cottage",
+     "epilogue": false,
+     "paragraphs": [
+      "The end of the long road: the one who waited gets to choose something rare."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 255,
+       "text": "Find the rarest ending of all: The Smuggler's Secret Treasure",
+       "needs": "item:fenceslate and item:tollkey",
+       "effects": []
+      },
+      {
+       "to": 245,
+       "text": "Find the rarest ending of all: The Shadow Treasury",
+       "needs": "item:fenceslate and item:tollkey",
+       "effects": []
+      },
+      {
+       "to": 211,
+       "text": "Go back to the road",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 642,
+     "title": "Further: Burn It or Keep It",
+     "epilogue": false,
+     "paragraphs": [
+      "Past the end of the branch there is a longer, patient road: burn it or keep it, taken slowly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 643,
+       "text": "Take the careful step",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 643,
+       "text": "Take the clever step",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 643,
+     "title": "The Quiet Hour: Burn It or Keep It",
+     "epilogue": false,
+     "paragraphs": [
+      "A long still hour where nothing happens, and what you do with it is the point."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 644,
+       "text": "Wait, and listen",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 644,
+       "text": "Make something of it",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 644,
+     "title": "The Last Step: Burn It or Keep It",
+     "epilogue": false,
+     "paragraphs": [
+      "The end of the long road: the one who waited gets to choose something rare."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 674,
+       "text": "Carry what you have found to the next secret thread, and learn more",
+       "needs": "item:tornpage",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 674,
+       "text": "Find out where the old, hidden thread leads, step by step",
+       "needs": "item:tornpage",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 105,
+       "text": "Go back to the road",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 645,
+     "title": "Further: What She Gave You",
+     "epilogue": false,
+     "paragraphs": [
+      "Past the end of the branch there is a longer, patient road: what she gave you, taken slowly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 646,
+       "text": "Take the careful step",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 646,
+       "text": "Take the clever step",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 646,
+     "title": "The Quiet Hour: What She Gave You",
+     "epilogue": false,
+     "paragraphs": [
+      "A long still hour where nothing happens, and what you do with it is the point."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 647,
+       "text": "Wait, and listen",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 647,
+       "text": "Make something of it",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 647,
+     "title": "The Last Step: What She Gave You",
+     "epilogue": false,
+     "paragraphs": [
+      "The end of the long road: the one who waited gets to choose something rare."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 292,
+       "text": "Find the rarest ending of all: The Rust King's Old Friend",
+       "needs": "item:tornpage and item:redribbon",
+       "effects": []
+      },
+      {
+       "to": 291,
+       "text": "Find the rarest ending of all: The Lantern of the Dead",
+       "needs": "item:tornpage and item:redribbon",
+       "effects": []
+      },
+      {
+       "to": 106,
+       "text": "Go back to the road",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 648,
+     "title": "Further: A Name for the Company",
+     "epilogue": false,
+     "paragraphs": [
+      "Past the end of the branch there is a longer, patient road: a name for the company, taken slowly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 649,
+       "text": "Take the careful step",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 649,
+       "text": "Take the clever step",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 649,
+     "title": "The Quiet Hour: A Name for the Company",
+     "epilogue": false,
+     "paragraphs": [
+      "A long still hour where nothing happens, and what you do with it is the point."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 650,
+       "text": "Wait, and listen",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 650,
+       "text": "Make something of it",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 650,
+     "title": "The Last Step: A Name for the Company",
+     "epilogue": false,
+     "paragraphs": [
+      "The end of the long road: the one who waited gets to choose something rare."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 676,
+       "text": "Carry what you have found to the next secret thread, and learn more",
+       "needs": "item:boysname",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 676,
+       "text": "Find out where the old, hidden thread leads, step by step",
+       "needs": "item:boysname",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 211,
+       "text": "Go back to the road",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 651,
+     "title": "Further: Who Won",
+     "epilogue": false,
+     "paragraphs": [
+      "Past the end of the branch there is a longer, patient road: who won, taken slowly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 652,
+       "text": "Take the careful step",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 652,
+       "text": "Take the clever step",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 652,
+     "title": "The Quiet Hour: Who Won",
+     "epilogue": false,
+     "paragraphs": [
+      "A long still hour where nothing happens, and what you do with it is the point."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 653,
+       "text": "Wait, and listen",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 653,
+       "text": "Make something of it",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 653,
+     "title": "The Last Step: Who Won",
+     "epilogue": false,
+     "paragraphs": [
+      "The end of the long road: the one who waited gets to choose something rare."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 301,
+       "text": "Find the rarest ending of all: Conqueror of the Mist",
+       "needs": "item:boysname and item:ford_towel",
+       "effects": []
+      },
+      {
+       "to": 282,
+       "text": "Find the rarest ending of all: The Iron Captain's Last Orders",
+       "needs": "item:boysname and item:ford_towel",
+       "effects": []
+      },
+      {
+       "to": 273,
+       "text": "Find the rarest ending of all: The Tyrant Who Was Forgiven",
+       "needs": "item:boysname and item:ford_towel",
+       "effects": []
+      },
+      {
+       "to": 69,
+       "text": "Go back to the road",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 654,
+     "title": "Further: Spring in Two Languages",
+     "epilogue": false,
+     "paragraphs": [
+      "Past the end of the branch there is a longer, patient road: spring in two languages, taken slowly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 655,
+       "text": "Take the careful step",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 655,
+       "text": "Take the clever step",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 655,
+     "title": "The Quiet Hour: Spring in Two Languages",
+     "epilogue": false,
+     "paragraphs": [
+      "A long still hour where nothing happens, and what you do with it is the point."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 656,
+       "text": "Wait, and listen",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 656,
+       "text": "Make something of it",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 656,
+     "title": "The Last Step: Spring in Two Languages",
+     "epilogue": false,
+     "paragraphs": [
+      "The end of the long road: the one who waited gets to choose something rare."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 678,
+       "text": "Carry what you have found to the next secret thread, and learn more",
+       "needs": "item:grubsong",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 678,
+       "text": "Find out where the old, hidden thread leads, step by step",
+       "needs": "item:grubsong",
+       "effects": [
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 111,
+       "text": "Go back to the road",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 657,
+     "title": "Further: A Nap and an Answer",
+     "epilogue": false,
+     "paragraphs": [
+      "Past the end of the branch there is a longer, patient road: a nap and an answer, taken slowly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 658,
+       "text": "Take the careful step",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 658,
+       "text": "Take the clever step",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 658,
+     "title": "The Quiet Hour: A Nap and an Answer",
+     "epilogue": false,
+     "paragraphs": [
+      "A long still hour where nothing happens, and what you do with it is the point."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 659,
+       "text": "Wait, and listen",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 659,
+       "text": "Make something of it",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 659,
+     "title": "The Last Step: A Nap and an Answer",
+     "epilogue": false,
+     "paragraphs": [
+      "The end of the long road: the one who waited gets to choose something rare."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 222,
+       "text": "Find the rarest ending of all: Both Sides of the Bridge",
+       "needs": "item:grubsong and item:mottriddle",
+       "effects": []
+      },
+      {
+       "to": 219,
+       "text": "Find the rarest ending of all: The King's Own Chair",
+       "needs": "item:grubsong and item:mottriddle",
+       "effects": []
+      },
+      {
+       "to": 132,
+       "text": "Go back to the road",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 660,
+     "title": "The Long Walk Between Threads",
+     "epilogue": false,
+     "paragraphs": [
+      "A day of walking between the two threads of this road, with time to think about what the first one was for."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 661,
+       "text": "Walk on, and think it over",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 661,
+       "text": "Walk on, and make notes",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 661,
+     "title": "The Second Thread Begins",
+     "epilogue": false,
+     "paragraphs": [
+      "The path bends, and the second thread is waiting at the bend."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 540,
+       "text": "Take the second thread, carefully",
+       "needs": "item:ferrybell",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 540,
+       "text": "Take the second thread, curiously",
+       "needs": "item:ferrybell",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 662,
+     "title": "The Long Walk Between Threads",
+     "epilogue": false,
+     "paragraphs": [
+      "A day of walking between the two threads of this road, with time to think about what the first one was for."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 663,
+       "text": "Walk on, and think it over",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 663,
+       "text": "Walk on, and make notes",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 663,
+     "title": "The Second Thread Begins",
+     "epilogue": false,
+     "paragraphs": [
+      "The path bends, and the second thread is waiting at the bend."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 364,
+       "text": "Take the second thread, carefully",
+       "needs": "item:drillwhistle",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 364,
+       "text": "Take the second thread, curiously",
+       "needs": "item:drillwhistle",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 664,
+     "title": "The Long Walk Between Threads",
+     "epilogue": false,
+     "paragraphs": [
+      "A day of walking between the two threads of this road, with time to think about what the first one was for."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 665,
+       "text": "Walk on, and think it over",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 665,
+       "text": "Walk on, and make notes",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 665,
+     "title": "The Second Thread Begins",
+     "epilogue": false,
+     "paragraphs": [
+      "The path bends, and the second thread is waiting at the bend."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 384,
+       "text": "Take the second thread, carefully",
+       "needs": "item:odasnote",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 384,
+       "text": "Take the second thread, curiously",
+       "needs": "item:odasnote",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 666,
+     "title": "The Long Walk Between Threads",
+     "epilogue": false,
+     "paragraphs": [
+      "A day of walking between the two threads of this road, with time to think about what the first one was for."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 667,
+       "text": "Walk on, and think it over",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 667,
+       "text": "Walk on, and make notes",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 667,
+     "title": "The Second Thread Begins",
+     "epilogue": false,
+     "paragraphs": [
+      "The path bends, and the second thread is waiting at the bend."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 404,
+       "text": "Take the second thread, carefully",
+       "needs": "item:secondbook",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 404,
+       "text": "Take the second thread, curiously",
+       "needs": "item:secondbook",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 668,
+     "title": "The Long Walk Between Threads",
+     "epilogue": false,
+     "paragraphs": [
+      "A day of walking between the two threads of this road, with time to think about what the first one was for."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 669,
+       "text": "Walk on, and think it over",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 669,
+       "text": "Walk on, and make notes",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 669,
+     "title": "The Second Thread Begins",
+     "epilogue": false,
+     "paragraphs": [
+      "The path bends, and the second thread is waiting at the bend."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 424,
+       "text": "Take the second thread, carefully",
+       "needs": "item:checkedbolt",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 424,
+       "text": "Take the second thread, curiously",
+       "needs": "item:checkedbolt",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 670,
+     "title": "The Long Walk Between Threads",
+     "epilogue": false,
+     "paragraphs": [
+      "A day of walking between the two threads of this road, with time to think about what the first one was for."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 671,
+       "text": "Walk on, and think it over",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 671,
+       "text": "Walk on, and make notes",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 671,
+     "title": "The Second Thread Begins",
+     "epilogue": false,
+     "paragraphs": [
+      "The path bends, and the second thread is waiting at the bend."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 444,
+       "text": "Take the second thread, carefully",
+       "needs": "item:bluelight",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 444,
+       "text": "Take the second thread, curiously",
+       "needs": "item:bluelight",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 672,
+     "title": "The Long Walk Between Threads",
+     "epilogue": false,
+     "paragraphs": [
+      "A day of walking between the two threads of this road, with time to think about what the first one was for."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 673,
+       "text": "Walk on, and think it over",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 673,
+       "text": "Walk on, and make notes",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 673,
+     "title": "The Second Thread Begins",
+     "epilogue": false,
+     "paragraphs": [
+      "The path bends, and the second thread is waiting at the bend."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 464,
+       "text": "Take the second thread, carefully",
+       "needs": "item:fenceslate",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 464,
+       "text": "Take the second thread, curiously",
+       "needs": "item:fenceslate",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 674,
+     "title": "The Long Walk Between Threads",
+     "epilogue": false,
+     "paragraphs": [
+      "A day of walking between the two threads of this road, with time to think about what the first one was for."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 675,
+       "text": "Walk on, and think it over",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 675,
+       "text": "Walk on, and make notes",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 675,
+     "title": "The Second Thread Begins",
+     "epilogue": false,
+     "paragraphs": [
+      "The path bends, and the second thread is waiting at the bend."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 484,
+       "text": "Take the second thread, carefully",
+       "needs": "item:tornpage",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 484,
+       "text": "Take the second thread, curiously",
+       "needs": "item:tornpage",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 676,
+     "title": "The Long Walk Between Threads",
+     "epilogue": false,
+     "paragraphs": [
+      "A day of walking between the two threads of this road, with time to think about what the first one was for."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 677,
+       "text": "Walk on, and think it over",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 677,
+       "text": "Walk on, and make notes",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 677,
+     "title": "The Second Thread Begins",
+     "epilogue": false,
+     "paragraphs": [
+      "The path bends, and the second thread is waiting at the bend."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 504,
+       "text": "Take the second thread, carefully",
+       "needs": "item:boysname",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 504,
+       "text": "Take the second thread, curiously",
+       "needs": "item:boysname",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 678,
+     "title": "The Long Walk Between Threads",
+     "epilogue": false,
+     "paragraphs": [
+      "A day of walking between the two threads of this road, with time to think about what the first one was for."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 679,
+       "text": "Walk on, and think it over",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 679,
+       "text": "Walk on, and make notes",
+       "needs": "",
+       "effects": [
+        "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 679,
+     "title": "The Second Thread Begins",
+     "epilogue": false,
+     "paragraphs": [
+      "The path bends, and the second thread is waiting at the bend."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 524,
+       "text": "Take the second thread, carefully",
+       "needs": "item:grubsong",
+       "effects": [
+        "good+1"
+       ]
+      },
+      {
+       "to": 524,
+       "text": "Take the second thread, curiously",
+       "needs": "item:grubsong",
+       "effects": [
+        "intelligence+1"
        ]
       }
      ]

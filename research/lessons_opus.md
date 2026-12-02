@@ -154,3 +154,13 @@ narration setup (a voice per character, sound cues, music on the Lore page). Sho
 - **Read every note against these categories:** story, progression history (how the reader got to this page and what they had chosen), time (when in the play or reading it happened), hearts (the heart and the lives or stakes at that point), and any other comment. Give each one its own line in the review so none is dropped.
 - **Check the table, not the device, before saying "nothing new".** A device can hold notes the table does not have yet. Ask the reader to sign in on that device, then read the table again.
 - **Book 4 comments carry the page id** (`item` like `4-1`) and the version (`lore book 4 v7`). Filter on those, and also on the label, so a page with an old id still shows.
+
+## Book 4, versions 8 to 15: a road-based choose-your-own-adventure (2 Dec 2026)
+Full list: `lore/books/book-4-the-newcomer/planning/lessons-learned.md`. The ones that apply to any branching book:
+- **Check for loops directly.** An exact road walk becomes too slow as knots multiply; a back-link to a page the reader has passed shipped for four versions. `cyoa_v2.find_cycle` and the `LOOP:` warning now catch it.
+- **Sample, don't enumerate, once the book is big.** Version 2 of the cyoa tool samples readers (seconds) and keeps the exact walk for small books.
+- **Design rare endings with a funnel.** Every step with an exit multiplies the chance of leaving; chain pages should have no exits, and the share and the length have to be planned together.
+- **Reserve ids in one place** and check new ids against it.
+- **Write documents with the Write tool**, not an unquoted heredoc (backticks run as commands).
+- **Check new character names** against RETIRED, the cast and the voices file.
+- **Search `speakers.json` for a page's number** after rewriting the page.

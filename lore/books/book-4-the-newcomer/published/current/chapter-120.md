@@ -18,3 +18,4 @@ You could go to him and heal him, whoever he is, and see what comes of it. Or yo
 
 - [174] Heal the Horde captain the monks carried in {horde+1, healing+1, health+1}
 - [211] Teach the monks to stitch {speech+1}
+- [364] Follow the hidden thread that you noticed on the way here

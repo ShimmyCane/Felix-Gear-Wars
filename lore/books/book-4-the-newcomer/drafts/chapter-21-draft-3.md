@@ -18,4 +18,6 @@ Out on the old battlefield, under the grass, a great many rusted helmets are wai
 
 - [104] Speak the grave runes aloud (needs grave 1) {grave+1, evil+1, item:gravebook, intelligence+1}
 - [105] Burn the rune book {good+1, healing+1, lose:gravebook}
-- [480] Ask Crow about the black book under his bed
+- [480] Follow the hidden thread: ask Crow about the black book under his bed
+- [480] Look into the strange old secret behind it all, and find out what is really there
+- [484] Follow the hidden thread that you noticed on the way here

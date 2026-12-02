@@ -4,5 +4,5 @@ You bargain with the Works.
 
 ## Choices
 
-- [523] Give the grain {good+1}
+- [523] Give the grain {good+1, item:grubsong}
 - [523] Bargain hard {chaos+1}

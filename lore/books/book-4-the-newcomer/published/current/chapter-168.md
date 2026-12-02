@@ -18,4 +18,3 @@ You could mark the place and bring back word to the Keep. You could step where t
 
 - [210] Mark the place and bring back word {intelligence+1, works+1, item:mistmap}
 - [169] Step where they stepped
-- [301] Reach for something rarer: Conqueror of the Mist (needs evil 1 and runes 1)

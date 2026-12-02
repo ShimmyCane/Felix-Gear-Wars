@@ -19,4 +19,5 @@ You could climb the ridge, find the camp and count its tents and its fires for t
 - [72] Find their camp and bring back the count {stealth+1, works+1, dexterity+1}
 - [78] Follow the singing deeper in
 - [226] Settle into your calling: Warlord of the Pines (needs evil 1 and strength 1)
-- [540] Follow the smoke beyond the pines to a hermit's fire
+- [540] Follow the hidden thread: follow the smoke beyond the pines to a hermit's fire
+- [540] Look into the strange old secret behind it all, and find out what is really there

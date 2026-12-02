@@ -25,6 +25,9 @@ The whole book as a framework: every page written or planned, checked and drawn 
 | `story-meta.json`, `report-v2.md` | **CYOA version 2** (the engine in `tools/cyoa/`): the road and ending bucket of every ending, and the sampled report of readers by bucket and road, with alignment checks. `python3 -I tools/lore_cyoa.py v2` runs it in seconds (version 1's full walk is `lore_cyoa.py tree`) |
 | `schematics/book-4-roads.svg` (in `planning/schematics/`) | The ten roads by act, with side branches and endings by bucket. `python3 -I tools/make_roads_schematic.py` (no walk; reads tree.md and story-meta.json) |
 | `../reading-copy/book-4-reading-copy.html` | Every page in one file, choices as links. `python3 -I tools/make_reading_copy.py` (run after publishing) |
+| `branch-chart.md` and `schematics/book-4-branches.svg` | How branches work, the crossing counts between roads, and 13 proposed minor knots (shared stretches where roads meet). `python3 -I tools/make_branch_chart.py` |
+| `lessons-learned.md` | What went wrong and what worked in versions 8 to 15, with the fixes and the process to keep |
+| `diagrams/` | Copies of the Book 4 schematics (roads and branches as SVG and PNG, plus the older ones) with a README |
 | `screenshots/` | Headless screenshots of the editor |
 
 Diagrams: `planning/schematics/book-4-tree.svg` and `book-4-charts.svg` (`python3 tools/make_planning_schematics.py`, from the JSON).

@@ -4,5 +4,5 @@ You re-count the riders' wages.
 
 ## Choices
 
-- [405] Cover it quietly {good+1}
-- [406] Tell the whole camp {chaos+1}
+- [405] Cover it quietly {good+1, item:wagepouch}
+- [406] Tell the whole camp {chaos+1, item:wagepouch}
