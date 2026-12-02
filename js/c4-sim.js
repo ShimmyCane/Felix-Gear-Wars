@@ -1054,7 +1054,8 @@
 
   // Labourers: the people carrying, building or fetching (not working a trade). No more than a quarter of the adults.
   var LABOUR = { supply: 1, labour: 1, haul: 1, run: 1, meal: 1 };
-  function laborCap(S) { return Math.max(1, Math.floor(W.laborShare * S.villagers.filter(isAdult).length)); }
+  // With the assist on, a larger share of the adults may build at once (the valley is then built faster).
+  function laborCap(S) { return Math.max(1, Math.floor((S.carryReserve ? ASSIST_LABOUR : W.laborShare) * S.villagers.filter(isAdult).length)); }
   function laborers(S) { return S.villagers.filter(function (v) { return v.task && isAdult(v) && LABOUR[v.task.kind] && v.task.kind !== 'labour'; }).length; }
   // The day: the last nightLength seconds of each year are night.
   function isNight(S) { return (S.t % W.year) >= W.year - W.nightLength; }
@@ -2030,6 +2031,7 @@
   // a step at a time with stock to spare. A workplace is paused (its worker is pulled off) when the
   // building work has no one free, and is started again when someone is free.
   var FOOD_KINDS = ['bread', 'meat', 'cheese', 'eggs', 'sausages', 'fancybread', 'corn'];
+  var ASSIST_LABOUR = 0.15;  // the builder share with the assist on (the player's own share is WORK.laborShare)
   var CARRY_SHARE = 0.1;     // the assist keeps this share of the people free to carry (at least one)
   var AMPLE = 12;            // stock of an item that counts as ample: a workplace making it may be paused
   var FOOD_PER_PERSON = 1;   // the stock of food the balancer keeps, in meals per person
@@ -2059,7 +2061,7 @@
     // food grows with the people: farms about one for every fifteen, a mill and a bakery for every two farms,
     // a hunting lodge for every twenty-five, and a fishery
     var farmsWant = Math.ceil(people / 15);
-    if (food < FOOD_PER_PERSON * people) {
+    if (food < FOOD_PER_PERSON * people || (S.level.free && food < 2 * people)) {   // free play keeps the grain chain running a little ahead
       [['farm', farmsWant], ['mill', Math.ceil(farmsWant / 2)], ['bakery', Math.ceil(farmsWant / 2)], ['hunting', Math.ceil(people / 25)], ['fishery', 1]]
         .forEach(function (c) { if (countOf(S, c[0]) < c[1] && allowed(c[0])) add(c[0]); });
     }
@@ -2069,15 +2071,27 @@
     if (surplus) ['forester', 'mason', 'store'].forEach(function (t) { if (countOf(S, t) < 2 && allowed(t)) add(t); });
     // unemployed: adults with no workplace (beyond the carriers) get one
     if (S.level.free && freeAdults - carriers >= 3) {
-      ['forester', 'mason', 'hunting', 'sawmill'].sort(function (x, y) { return countOf(S, x) - countOf(S, y); })
+      ['forester', 'mason', 'hunting', 'fishery'].sort(function (x, y) { return countOf(S, x) - countOf(S, y); })
         .forEach(function (t) { if (allowed(t)) add(t); });
     }
-    if (S.stock.wood < 12 && countOf(S, 'forester') === 0 && allowed('forester')) add('forester');
+    // wood comes from the foresters' trees: one forester for every ten people, more when the wood runs low
+    var foresters = countOf(S, 'forester');
+    if (foresters === 0 && S.stock.wood < 12 && allowed('forester')) add('forester');
+    if (S.level.free && S.stock.wood < 60 && foresters < Math.ceil(people / 10) && allowed('forester')) add('forester');
     if (S.stock.stone < 6 && countOf(S, 'mason') === 0 && allowed('mason')) add('mason');
     return out;
   }
   // Pause one workplace when building work waits for someone and no one is free; start paused ones again when free.
   function balanceWorkers(S, st) {
+    // the sawmill stops while planks pile up and wood is short (the wood goes to the food and the homes), and starts again when planks run low
+    var saw = S.buildings.filter(function (b) { return b.type === 'sawmill'; })[0];
+    if (saw && !saw.paused && (S.stock.planks || 0) >= 60 && (S.stock.wood || 0) < 60) {
+      saw.paused = true; saw.pausedByAssist = 'planks';
+      st.log.push({ t: Math.round(S.t * 10) / 10, text: 'pause the sawmill: planks are plentiful and the wood is wanted' });
+    } else if (saw && saw.paused && saw.pausedByAssist === 'planks' && (S.stock.planks || 0) < 20) {
+      saw.paused = false; saw.pausedByAssist = null;
+      st.log.push({ t: Math.round(S.t * 10) / 10, text: 'start the sawmill again: the planks are running low' });
+    }
     var free = S.villagers.filter(function (v) { return !v.job && !v.task && isAdult(v); }).length;
     var waiting = S.sites.some(function (x) { return complete(x) && x.labour < x.need && x.crew < W.crewMax; });
     st.paused = st.paused || [];
