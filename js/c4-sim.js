@@ -627,7 +627,7 @@
     } else {
       pts.push(to);                                            // no way round: the straight line (the goal cannot be reached on foot)
     }
-    return { type: 'walk', from: from, to: to, pts: pts, dur: cost * W.walk, carry: !!carry, blocked: !r };
+    return { type: 'walk', from: from, to: to, pts: pts, dur: W.teleport ? 0 : cost * W.walk, carry: !!carry, blocked: !r };   // teleport (a setting): walks take no time
   }
   // The point a fraction p (0 to 1) of the way along a walk's path.
   function walkAt(leg, p) {
