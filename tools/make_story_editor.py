@@ -27,6 +27,12 @@ def main():
                               choices=[dict(to=c['target'], text=c['text'], needs=c['needs'], effects=c['effects']) for c in p['choices']]))
         retired = [126, 135, 140, 142, 143, 145, 180, 186, 188, 190]
         data = dict(title='Book 4: The Newcomer', retired=retired, layout={}, pages=pages)
+    ev = os.path.join(PLAN, 'endings-v8.json')          # unwired ending stubs (v8): they show up unlinked, ready to be linked in the editor
+    if os.path.exists(ev) and not os.path.exists(mp):
+        have = {p['id'] for p in data['pages']}
+        for p in json.load(open(ev, encoding='utf-8'))['pages']:
+            if p['id'] not in have:
+                data['pages'].append({k: p[k] for k in ('id', 'title', 'kind', 'status', 'plot', 'choices')})
     tpl = open(os.path.join(HERE, 'story_editor_template.html'), encoding='utf-8').read()
     out = tpl.replace('/*DATA*/null/*END*/', json.dumps(data).replace('</', '<\\/'))
     path = os.path.join(PLAN, 'story-editor.html')

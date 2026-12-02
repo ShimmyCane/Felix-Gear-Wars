@@ -1,45 +1,140 @@
 # Book 4: how it should end (agreed 2 December 2026)
 
-The author's target for where readers finish. "Old endings are fine" (they can stay), but the **majority end young and happy**.
+The author's target for where readers finish: **150 endings in all**, and the majority end young and happy. Old endings may stay.
 
-| Bucket | Readers (target) | What it is |
-|---|---|---|
-| **A. Happily ever after, young** | **50%** | A calling or a person found, in good health, "to be continued". Friend, partner or true love. No children, no pregnancy. |
-| **B. Suboptimal** | **25%** | Not bad, not what you hoped: a setback you live through, a calling you settle for, a good thing with a cost, or a dark crown. |
-| **C. Death or a serious problem** | **10%** | A real ending: lost, taken, hurt, exiled, or locked out of the valley. Rare and clear, never gory, written for a fifth grader. |
-| **D. Special cases** | **15%** | Super-optimal: more than happy. Hero of the lands, an extended storyline (a hook into the next book), a time traveller, or a great plot twist. |
-
-Each special case is reachable by a distinct, rarer road (high sheet, a carried item, or a knot choice), so no single ending is over 5% of readers (as before).
-
-## 1. Where the 50 endings stand now (by count; reader shares need the checker walk)
-| Bucket | Endings now | Count | Target by share |
+| Bucket | Readers (target) | Endings (of 150) | What it is |
 |---|---|---|---|
-| A. Happy and young | 39, 40, 42, 43, 44, 45, 46, 50, 77, 84, 114, 136, 141, 146, 148, 153, 154, 156, 157, 161 | 20 | 50% |
-| B. Suboptimal | 41, 101, 155, and the traps that do not kill: 65, 66, 67, 94, 99, 112, 127, 129, 139, 150 | 13 | 25% |
-| C. Death or serious | 47, 48, 49, 63, 71, 78, 90, 108, 123, 124, 130, 162, 169, 178, 179, 182, 184 | 17 | 10% |
-| D. Special | none | 0 | 15% |
+| **A. Happily ever after, young** | **50%** | 75 | A calling or a person found, in good health, "to be continued". Friend, partner or true love. No children, no pregnancy. |
+| **B. Suboptimal** | **25%** | 37 | A setback you live through, a calling you settle for, a good thing with a cost, or a dark crown. |
+| **C. Death or a serious problem** | **10%** | 15 | Lost, taken, hurt, exiled, locked out. Rare and clear, never gory, written for a fifth grader. |
+| **D. Special** | **15%** | 23 | Super-optimal: hero of the lands, an extended storyline (a hook into Book 5), a time traveller, a great plot twist. |
 
-**Gaps:** too many early ends (17, and v7 predicted 27% of readers reaching them, against 10% wanted). No special endings at all.
+No single ending is over 5% of readers (the specials are rarer still, about 1 to 2% each).
+
+## 1. Where the endings stand
+| Bucket | Now | New stubs | After |
+|---|---|---|---|
+| A. Happy and young | 20 (39, 40, 42, 43, 44, 45, 46, 50, 77, 84, 114, 136, 141, 146, 148, 153, 154, 156, 157, 161) | +55 | 75 |
+| B. Suboptimal | 13 (41, 101, 155, 65, 66, 67, 94, 99, 112, 127, 129, 139, 150) | +24 | 37 |
+| C. Death or serious | 17 | 0 | 15 |
+| D. Special | 0 | +23 | 23 |
+| **All** | **50** | **+102** | **150** (48 old + 102 new) |
+
+**The 15 deaths and serious problems we keep (C):** 47 Fallen, 48 Lost, 49 Exiled, 63 Taken by the Horde, 71 Drowned at the Ford, 78 Lost in the Pines, 90 Hunted, 108 Buried by Your Own, 123 Lost in the Ring, 124 Struck by the Ash, 130 Sold Out, 162 Clapped in Irons, 178 Caught Between, 179 The Arrow You Didn't Hear, 182 The Last Ridge.
+
+**The 2 we soften into setbacks that go on (they stop being endings):** 169 The Wrong Side of the Mist (it now leads on to 217 The Visitor from Tomorrow, if the reader has the mist map, or back to the Keep if not) and 184 The Fever Year (you recover, and go on to a happy or suboptimal ending). *Change these two if you prefer others.* The tree still lists them as endings; the change needs their kind set to  and one or two pages after each.
 
 ## 2. How to get there
-1. **Soften the early ends.** Keep about 6 of the 17 as real endings (47 Fallen, 63 Taken by the Horde, 71 Drowned at the Ford, 108 Buried by Your Own, 123 Lost in the Ring, 162 Clapped in Irons). The other 11 become setbacks that go on to a suboptimal or happy ending: 48 Lost, 49 Exiled, 78 Lost in the Pines, 90 Hunted, 124 Struck by the Ash, 130 Sold Out, 169 The Wrong Side of the Mist, 178 Caught Between, 179 The Arrow You Didn't Hear, 182 The Last Ridge, 184 The Fever Year. (These ids stay; their kind changes to `page`, with one or two new pages after each.)
-2. **Grow the happy and young bucket.** Add one more happy ending for each trade that has only one (maker, merchant, rune-reader, grave-keeper), and make the "stay" roads at each small knot lead to a person found. The knots already offer 7 of these.
-3. **Add the special endings** (seeds below) at about 2% of readers each, 8 of them. They hang off the small knots and the late pages, and need a rarer sheet or an item.
-4. **Tune the rubric.** Give the roads that reach A a bit more pull, and warn when A is under 45% or C is over 12%. This is a number change in `cyoa_config.json` and `targets.md`; it needs the walk to check.
+1. **New endings** (ids 216 to 317, below): 102 stubs, about ten per road: five or six happy, two or three suboptimal, two to four special. They are in `endings-v8.json`, which the story editor loads (unlinked, flagged "not reachable" until wired). Open the editor, pick a stub, and use **Link** to attach it to a page on its road.
+2. **Roads:** soldier, trainer, clerk, merchant, maker, rune-reader, healer, grave-keeper, Horde envoy, and the home road (meadow, farm, empty valley). Every stub has a "from" suggestion and what the sheet needs.
+3. **Wiring order:** wire the specials first (each needs a rare sheet or item), then the happy endings from the small knots and the late pages, then the suboptimal ones. Check each with the editor's "not reachable" line.
+4. **Tune the rubric** after wiring: give the roads that reach A a bit more pull, and warn when A is under 45% or C is over 12%. This needs the checker walk, which is currently too slow with the small knots (see `v8-map.md`).
+5. **Trophy room (note 4-46):** specials show as gold trophies; 220 Founder of the Second Meadow carries the Book 5 hook.
 
-## 3. Special endings (seeds, ids 216 to 223; not wired into the tree yet)
-| Id | Title | Kind | Needs | The special thing |
-|---|---|---|---|---|
-| 216 | Hero of the Lands | special | spear 3 and good 3, or item:scar and defence 3 | The valley sings about you; the gate is named after you. Hero, not just a keeper. |
-| 217 | The Visitor from Tomorrow | special | runes 3 and item:mistmap | Time traveller: you step through the mist, and come out the morning before you first arrived, and you are the one who rings the bell. |
-| 218 | The Remembered | special | intelligence 4 | You learn who you were: the family you forgot is looking for you, and finds you. Answers the lost-child opening. |
-| 219 | The King's Own Chair | special | horde 3 and speech 2 | Great plot twist: the sleeping Rust King was a newcomer once, and hands you his chair. |
-| 220 | Founder of the Second Meadow | special | runes 3 and item:heartbook | Extended storyline: you begin a new Heart on the far side, with "Book 5" as the hook. |
-| 221 | The Mender of the Rings | special | forge 4 and runes 2 | You rebuild a ring that was broken, and it carries more than four squads. |
-| 222 | Both Sides of the Bridge | special | works 3 and horde 3 | Everyone you ever helped is at the bridge. The two peoples name a day after you. |
-| 223 | The Keeper of Second Chances | special | good 3 and healing 3 | You heal the Rust King, and the Horde goes home with a song. Great reversal. |
+## 3. The 102 new ending stubs
+| Id | Title | Bucket | Road | Needs | Attach to |
+|---|---|---|---|---|---|
+| 216 | Hero of the Lands | D. Special | soldier | spear 3 and good 3, or item:scar and defence 3 | 76 The Keep's Gate, 116 The Last Hill, 134 Train the town watch |
+| 217 | The Visitor from Tomorrow | D. Special | rune | runes 3 and item:mistmap | 36 The Far Ring, 147 The Ring Maps, 98 The Rune School |
+| 218 | The Remembered | D. Special | home | intelligence 4 | 14 The Empty Meadow, 159 The Quiet Meadow, 160 The Farm Below the Keep |
+| 219 | The King's Own Chair | D. Special | horde | horde 3 and speech 2 | 149 The Vote, 132 The Truce Talks, 111 The Two Peoples |
+| 220 | Founder of the Second Meadow | D. Special | rune | runes 3 and item:heartbook | 36 The Far Ring, 147 The Ring Maps, 98 The Rune School |
+| 221 | The Mender of the Rings | D. Special | maker | forge 4 and runes 2 | 131 The Great Clank, 137 The Ladle, 95 The Apprentice |
+| 222 | Both Sides of the Bridge | D. Special | horde | works 3 and horde 3 | 149 The Vote, 132 The Truce Talks, 111 The Two Peoples |
+| 223 | The Keeper of Second Chances | D. Special | healer | good 3 and healing 3 | 144 The Healers' School, 100 The Road Healer, 102 The Fever Camp |
+| 224 | The Wall That Walked | D. Special | soldier | spear 3 and works 2 | 76 The Keep's Gate, 116 The Last Hill, 134 Train the town watch |
+| 225 | Sergeant of the Gate | A. Happy, young | soldier | spear 2 | 76 The Keep's Gate, 116 The Last Hill, 134 Train the town watch |
+| 226 | The Blue Coats' Captain | A. Happy, young | soldier | spear 2 and speech 1 | 76 The Keep's Gate, 116 The Last Hill, 134 Train the town watch |
+| 227 | Lew's Own Squad | A. Happy, young | soldier | item:scar | 76 The Keep's Gate, 116 The Last Hill, 134 Train the town watch |
+| 228 | The Wall in Bloom | A. Happy, young | soldier | good 2 | 76 The Keep's Gate, 116 The Last Hill, 134 Train the town watch |
+| 229 | Ringer of the Bell | A. Happy, young | soldier | defence 2 | 76 The Keep's Gate, 116 The Last Hill, 134 Train the town watch |
+| 230 | The Ford's Friend | A. Happy, young | soldier | defence 2 and law 1 | 76 The Keep's Gate, 116 The Last Hill, 134 Train the town watch |
+| 231 | A Wall Without a War | B. Suboptimal | soldier | spear 2 | 76 The Keep's Gate, 116 The Last Hill, 134 Train the town watch |
+| 232 | Medals in a Drawer | B. Suboptimal | soldier | law 2 | 76 The Keep's Gate, 116 The Last Hill, 134 Train the town watch |
+| 233 | The Quiet Watch | B. Suboptimal | soldier | defence 2 | 76 The Keep's Gate, 116 The Last Hill, 134 Train the town watch |
+| 234 | The Teacher of Heroes | D. Special | trainer | speech 3 and good 2 | 26 Bea's Batch, 121 The Ash Road |
+| 235 | The Day the Horde Learned | D. Special | trainer | speech 3 and horde 1 | 26 Bea's Batch, 121 The Ash Road |
+| 236 | Bea's Best Friend | A. Happy, young | trainer | speech 1 | 26 Bea's Batch, 121 The Ash Road |
+| 237 | Captain of the Greens | A. Happy, young | trainer | speech 2 | 26 Bea's Batch, 121 The Ash Road |
+| 238 | The Gentle Drill | A. Happy, young | trainer | speech 2 and dexterity 2 | 26 Bea's Batch, 121 The Ash Road |
+| 239 | Greaves Retires, You Don't | A. Happy, young | trainer | speech 1 and item:scar | 26 Bea's Batch, 121 The Ash Road |
+| 240 | The Ash Road Home | A. Happy, young | trainer | defence 2 | 26 Bea's Batch, 121 The Ash Road |
+| 241 | Always the Teacher | B. Suboptimal | trainer | speech 2 | 26 Bea's Batch, 121 The Ash Road |
+| 242 | The Trainee Who Quit | B. Suboptimal | trainer | speech 1 | 26 Bea's Batch, 121 The Ash Road |
+| 243 | The Whistle and the Kettle | A. Happy, young | trainer | speech 1 | 26 Bea's Batch, 121 The Ash Road |
+| 244 | The Auditor Who Found a Kingdom | D. Special | clerk | ledger 3 and intelligence 3 | 82 Mara's Last Count, 118 The Cost of the War, 133 trading house |
+| 245 | Counted Twice, Counted True | D. Special | clerk | ledger 3 and law 2 | 82 Mara's Last Count, 118 The Cost of the War, 133 trading house |
+| 246 | Pim's Partner | A. Happy, young | clerk | ledger 2 | 82 Mara's Last Count, 118 The Cost of the War, 133 trading house |
+| 247 | The Reeve's Table | A. Happy, young | clerk | ledger 2 and good 1 | 82 Mara's Last Count, 118 The Cost of the War, 133 trading house |
+| 248 | Mara's Spectacles | A. Happy, young | clerk | ledger 1 and item:ledger | 82 Mara's Last Count, 118 The Cost of the War, 133 trading house |
+| 249 | A Penny Saved | A. Happy, young | clerk | ledger 2 and coins 3 | 82 Mara's Last Count, 118 The Cost of the War, 133 trading house |
+| 250 | The Fair Scales | A. Happy, young | clerk | ledger 2 and law 1 | 82 Mara's Last Count, 118 The Cost of the War, 133 trading house |
+| 251 | Every Number Right | B. Suboptimal | clerk | ledger 2 | 82 Mara's Last Count, 118 The Cost of the War, 133 trading house |
+| 252 | The Quartermaster's Debt | B. Suboptimal | clerk | ledger 2 and good 2 | 82 Mara's Last Count, 118 The Cost of the War, 133 trading house |
+| 253 | The Ledger Garden | A. Happy, young | clerk | ledger 1 | 82 Mara's Last Count, 118 The Cost of the War, 133 trading house |
+| 254 | The Road That Pays Everyone | D. Special | merchant | trade 3 and good 2 | 133 trading house, 151 honest books, 158 The Sutler's Wagon |
+| 255 | The Smuggler's Secret Treasure | D. Special | merchant | trade 3 and stealth 2 | 133 trading house, 151 honest books, 158 The Sutler's Wagon |
+| 256 | Wagon and Friend | A. Happy, young | merchant | trade 2 | 133 trading house, 151 honest books, 158 The Sutler's Wagon |
+| 257 | The Market Stall by the Bridge | A. Happy, young | merchant | trade 1 and charisma 2 | 133 trading house, 151 honest books, 158 The Sutler's Wagon |
+| 258 | Fair Trade Linnet | A. Happy, young | merchant | trade 2 and good 1 | 133 trading house, 151 honest books, 158 The Sutler's Wagon |
+| 259 | The Honest Wagon | A. Happy, young | merchant | trade 2 and law 1 | 133 trading house, 151 honest books, 158 The Sutler's Wagon |
+| 260 | A Stall of Songs | A. Happy, young | merchant | item:songbook | 133 trading house, 151 honest books, 158 The Sutler's Wagon |
+| 261 | The Shadow You Kept | B. Suboptimal | merchant | stealth 2 | 133 trading house, 151 honest books, 158 The Sutler's Wagon |
+| 262 | Rich and Watched | B. Suboptimal | merchant | coins 6 | 133 trading house, 151 honest books, 158 The Sutler's Wagon |
+| 263 | The Last Wagon Home | A. Happy, young | merchant | trade 1 | 133 trading house, 151 honest books, 158 The Sutler's Wagon |
+| 264 | The Gear That Hears | D. Special | maker | forge 4 and intelligence 3 | 131 The Great Clank, 137 The Ladle, 95 The Apprentice |
+| 265 | Mab's Hammer | A. Happy, young | maker | forge 2 and item:tools | 131 The Great Clank, 137 The Ladle, 95 The Apprentice |
+| 266 | Sela's Sparks | A. Happy, young | maker | forge 2 | 131 The Great Clank, 137 The Ladle, 95 The Apprentice |
+| 267 | The Toy Maker | A. Happy, young | maker | forge 2 and good 1 | 131 The Great Clank, 137 The Ladle, 95 The Apprentice |
+| 268 | Osric's Partner | A. Happy, young | maker | forge 3 | 131 The Great Clank, 137 The Ladle, 95 The Apprentice |
+| 269 | The Pegboard Returns | A. Happy, young | maker | forge 2 and item:gear | 131 The Great Clank, 137 The Ladle, 95 The Apprentice |
+| 270 | The Broken Anvil | B. Suboptimal | maker | forge 2 | 131 The Great Clank, 137 The Ladle, 95 The Apprentice |
+| 271 | The Contract Wins | B. Suboptimal | maker | forge 1 and coins 2 | 131 The Great Clank, 137 The Ladle, 95 The Apprentice |
+| 272 | A Forge for Two | A. Happy, young | maker | forge 1 | 131 The Great Clank, 137 The Ladle, 95 The Apprentice |
+| 273 | The Answer from the Stars | D. Special | rune | runes 3 | 36 The Far Ring, 147 The Ring Maps, 98 The Rune School |
+| 274 | The Door That Opens Inward | D. Special | rune | runes 4 | 36 The Far Ring, 147 The Ring Maps, 98 The Rune School |
+| 275 | Lisk's Apprentice | A. Happy, young | rune | runes 2 | 36 The Far Ring, 147 The Ring Maps, 98 The Rune School |
+| 276 | Juno's Lantern | A. Happy, young | rune | runes 1 and item:lantern | 36 The Far Ring, 147 The Ring Maps, 98 The Rune School |
+| 277 | The Rune School's Teacher | A. Happy, young | rune | runes 2 and speech 1 | 36 The Far Ring, 147 The Ring Maps, 98 The Rune School |
+| 278 | Cogsworth's Notes | A. Happy, young | rune | runes 2 and intelligence 2 | 36 The Far Ring, 147 The Ring Maps, 98 The Rune School |
+| 279 | The Map Makers | A. Happy, young | rune | runes 2 | 36 The Far Ring, 147 The Ring Maps, 98 The Rune School |
+| 280 | The Ring That Stayed Shut | B. Suboptimal | rune | runes 2 | 36 The Far Ring, 147 The Ring Maps, 98 The Rune School |
+| 281 | Lost Notes | B. Suboptimal | rune | runes 1 | 36 The Far Ring, 147 The Ring Maps, 98 The Rune School |
+| 282 | The Herb That Fixes Anything | D. Special | healer | healing 4 | 144 The Healers' School, 100 The Road Healer, 102 The Fever Camp |
+| 283 | Ivo's Garden | A. Happy, young | healer | healing 2 | 144 The Healers' School, 100 The Road Healer, 102 The Fever Camp |
+| 284 | The Road Healer's Cart | A. Happy, young | healer | healing 2 and item:tools | 144 The Healers' School, 100 The Road Healer, 102 The Fever Camp |
+| 285 | The Fever Camp Closes | A. Happy, young | healer | healing 2 and good 2 | 144 The Healers' School, 100 The Road Healer, 102 The Fever Camp |
+| 286 | Oda's Oil Can | A. Happy, young | healer | healing 1 and item:herbs | 144 The Healers' School, 100 The Road Healer, 102 The Fever Camp |
+| 287 | The Herb Girl's Teacher | A. Happy, young | healer | healing 2 and horde 1 | 144 The Healers' School, 100 The Road Healer, 102 The Fever Camp |
+| 288 | Always on Call | B. Suboptimal | healer | healing 3 | 144 The Healers' School, 100 The Road Healer, 102 The Fever Camp |
+| 289 | The Horde Ward Closed | B. Suboptimal | healer | healing 2 | 144 The Healers' School, 100 The Road Healer, 102 The Fever Camp |
+| 290 | The Cure That Came Late | B. Suboptimal | healer | healing 2 | 144 The Healers' School, 100 The Road Healer, 102 The Fever Camp |
+| 291 | The Lantern of the Dead | D. Special | grave | grave 3 and good 2 | 34 The Dark Court, 125 The Iron Crown, 106 The Silent Workers |
+| 292 | The Rust King's Old Friend | D. Special | grave | grave 3 and horde 1 | 34 The Dark Court, 125 The Iron Crown, 106 The Silent Workers |
+| 293 | Crow's Gardener | A. Happy, young | grave | grave 1 and good 1 | 34 The Dark Court, 125 The Iron Crown, 106 The Silent Workers |
+| 294 | The Quiet Caretaker | A. Happy, young | grave | grave 2 | 34 The Dark Court, 125 The Iron Crown, 106 The Silent Workers |
+| 295 | Lantern Walk Friends | A. Happy, young | grave | item:lantern | 34 The Dark Court, 125 The Iron Crown, 106 The Silent Workers |
+| 296 | The Memory Keeper | A. Happy, young | grave | grave 2 and speech 1 | 34 The Dark Court, 125 The Iron Crown, 106 The Silent Workers |
+| 297 | The Reed Sea Garden | A. Happy, young | grave | grave 2 and healing 1 | 34 The Dark Court, 125 The Iron Crown, 106 The Silent Workers |
+| 298 | The Crown in the Cellar | B. Suboptimal | grave | grave 2 and item:crown | 34 The Dark Court, 125 The Iron Crown, 106 The Silent Workers |
+| 299 | A Quiet Distance | B. Suboptimal | grave | grave 1 | 34 The Dark Court, 125 The Iron Crown, 106 The Silent Workers |
+| 300 | The Field Remembered Wrong | B. Suboptimal | grave | grave 1 | 34 The Dark Court, 125 The Iron Crown, 106 The Silent Workers |
+| 301 | The Song That Ended the War | D. Special | horde | horde 2 and speech 3 | 149 The Vote, 132 The Truce Talks, 111 The Two Peoples |
+| 302 | Grub's Village Feast | A. Happy, young | horde | horde 2 | 149 The Vote, 132 The Truce Talks, 111 The Two Peoples |
+| 303 | Hobb's Hill | A. Happy, young | horde | horde 2 and speech 1 | 149 The Vote, 132 The Truce Talks, 111 The Two Peoples |
+| 304 | Mott's Friend | A. Happy, young | horde | horde 1 and speech 2 | 149 The Vote, 132 The Truce Talks, 111 The Two Peoples |
+| 305 | The Envoy's Garden | A. Happy, young | horde | horde 2 and good 1 | 149 The Vote, 132 The Truce Talks, 111 The Two Peoples |
+| 306 | Teodor's Book | A. Happy, young | horde | horde 1 and intelligence 2 | 149 The Vote, 132 The Truce Talks, 111 The Two Peoples |
+| 307 | A Chair That Stays Empty | B. Suboptimal | horde | horde 2 | 149 The Vote, 132 The Truce Talks, 111 The Two Peoples |
+| 308 | Between Two Fires | B. Suboptimal | horde | horde 2 and stealth 1 | 149 The Vote, 132 The Truce Talks, 111 The Two Peoples |
+| 309 | The Letter Never Sent | B. Suboptimal | horde | horde 1 | 149 The Vote, 132 The Truce Talks, 111 The Two Peoples |
+| 310 | The Meadow's Second Heart | D. Special | home | forge 2 and runes 2 | 14 The Empty Meadow, 159 The Quiet Meadow, 160 The Farm Below the Keep |
+| 311 | The Market by the Bridge | A. Happy, young | home | charisma 2 | 14 The Empty Meadow, 159 The Quiet Meadow, 160 The Farm Below the Keep |
+| 312 | Tomas's Orchard | A. Happy, young | home | good 1 | 14 The Empty Meadow, 159 The Quiet Meadow, 160 The Farm Below the Keep |
+| 313 | The Girl with the Rope | A. Happy, young | home | dexterity 1 | 14 The Empty Meadow, 159 The Quiet Meadow, 160 The Farm Below the Keep |
+| 314 | Oda's Hill | A. Happy, young | home | forge 1 | 14 The Empty Meadow, 159 The Quiet Meadow, 160 The Farm Below the Keep |
+| 315 | The Meadow Farm | A. Happy, young | home | strength 2 | 14 The Empty Meadow, 159 The Quiet Meadow, 160 The Farm Below the Keep |
+| 316 | The Meadow Alone | B. Suboptimal | home | charisma 1 | 14 The Empty Meadow, 159 The Quiet Meadow, 160 The Farm Below the Keep |
+| 317 | The Letters You Don't Answer | B. Suboptimal | home | charisma 1 | 14 The Empty Meadow, 159 The Quiet Meadow, 160 The Farm Below the Keep |
 
-## 4. What this needs next
-- Decide the exact reader shares with the walk once it can run (see `v8-map.md`: the walk is too slow with the small knots).
-- Write the seeds as tree stubs when you pick which to keep; each special also needs a road to it from a small knot.
-- Update the trophy room (note 4-46): specials show as gold trophies with a hook ("to be continued in Book 5" for 220).
+(Kinds in the editor: A is `end:life`, B is `end:small`, D is `end:special`. Specials 216 to 223 are the seeds agreed earlier: Hero of the Lands, The Visitor from Tomorrow, The Remembered, The King's Own Chair, Founder of the Second Meadow, The Mender of the Rings, Both Sides of the Bridge, The Keeper of Second Chances.)

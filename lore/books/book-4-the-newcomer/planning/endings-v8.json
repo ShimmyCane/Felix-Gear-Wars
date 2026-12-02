@@ -1,0 +1,1025 @@
+{
+ "note": "Unwired ending stubs for v8 (ids 216 to 317). Link them from the story editor.",
+ "pages": [
+  {
+   "id": 216,
+   "title": "Hero of the Lands",
+   "kind": "end:special",
+   "status": "sketch",
+   "plot": "The valley sings about you; the Stone Gate is renamed in your honour. Not just a keeper: a hero. [needs spear 3 and good 3, or item:scar and defence 3; from 76 The Keep's Gate, 116 The Last Hill, 134 Train the town watch]",
+   "choices": [],
+   "bucket": "D",
+   "road": "soldier"
+  },
+  {
+   "id": 217,
+   "title": "The Visitor from Tomorrow",
+   "kind": "end:special",
+   "status": "sketch",
+   "plot": "You step through the mist and come out the morning before you first arrived; you are the one who rings the bell. [needs runes 3 and item:mistmap; from 36 The Far Ring, 147 The Ring Maps, 98 The Rune School]",
+   "choices": [],
+   "bucket": "D",
+   "road": "rune"
+  },
+  {
+   "id": 218,
+   "title": "The Remembered",
+   "kind": "end:special",
+   "status": "sketch",
+   "plot": "You learn who you were: the family you forgot is looking for you, and finds you at the bridge. [needs intelligence 4; from 14 The Empty Meadow, 159 The Quiet Meadow, 160 The Farm Below the Keep]",
+   "choices": [],
+   "bucket": "D",
+   "road": "home"
+  },
+  {
+   "id": 219,
+   "title": "The King's Own Chair",
+   "kind": "end:special",
+   "status": "sketch",
+   "plot": "The sleeping Rust King was a newcomer once, and hands you the chair beside the Heart. [needs horde 3 and speech 2; from 149 The Vote, 132 The Truce Talks, 111 The Two Peoples]",
+   "choices": [],
+   "bucket": "D",
+   "road": "horde"
+  },
+  {
+   "id": 220,
+   "title": "Founder of the Second Meadow",
+   "kind": "end:special",
+   "status": "sketch",
+   "plot": "You begin a new Heart on the far side, and the first page of Book 5 is already written there. [needs runes 3 and item:heartbook; from 36 The Far Ring, 147 The Ring Maps, 98 The Rune School]",
+   "choices": [],
+   "bucket": "D",
+   "road": "rune"
+  },
+  {
+   "id": 221,
+   "title": "The Mender of the Rings",
+   "kind": "end:special",
+   "status": "sketch",
+   "plot": "You rebuild a broken ring, and it carries more than four squads; the far rings are now yours to tune. [needs forge 4 and runes 2; from 131 The Great Clank, 137 The Ladle, 95 The Apprentice]",
+   "choices": [],
+   "bucket": "D",
+   "road": "maker"
+  },
+  {
+   "id": 222,
+   "title": "Both Sides of the Bridge",
+   "kind": "end:special",
+   "status": "sketch",
+   "plot": "Everyone you ever helped stands on the bridge; the two peoples name a day after you. [needs works 3 and horde 3; from 149 The Vote, 132 The Truce Talks, 111 The Two Peoples]",
+   "choices": [],
+   "bucket": "D",
+   "road": "horde"
+  },
+  {
+   "id": 223,
+   "title": "The Keeper of Second Chances",
+   "kind": "end:special",
+   "status": "sketch",
+   "plot": "You heal the Rust King, and the Horde goes home with a song; the war was ended by a cup of tea. [needs good 3 and healing 3; from 144 The Healers' School, 100 The Road Healer, 102 The Fever Camp]",
+   "choices": [],
+   "bucket": "D",
+   "road": "healer"
+  },
+  {
+   "id": 224,
+   "title": "The Wall That Walked",
+   "kind": "end:special",
+   "status": "sketch",
+   "plot": "The old wall lets you lead it across the valley to guard the new market; the Horde walks beside it. [needs spear 3 and works 2; from 76 The Keep's Gate, 116 The Last Hill, 134 Train the town watch]",
+   "choices": [],
+   "bucket": "D",
+   "road": "soldier"
+  },
+  {
+   "id": 225,
+   "title": "Sergeant of the Gate",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "Thorne hands you the stripes; Rook makes the tea; the gate is yours and the road is open. [needs spear 2; from 76 The Keep's Gate, 116 The Last Hill, 134 Train the town watch]",
+   "choices": [],
+   "bucket": "A",
+   "road": "soldier"
+  },
+  {
+   "id": 226,
+   "title": "The Blue Coats' Captain",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You teach the watch to laugh on duty; one of them waits for you at the end of every shift. [needs spear 2 and speech 1; from 76 The Keep's Gate, 116 The Last Hill, 134 Train the town watch]",
+   "choices": [],
+   "bucket": "A",
+   "road": "soldier"
+  },
+  {
+   "id": 227,
+   "title": "Lew's Own Squad",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "The farm boys grew up; Lew asks you to lead the squad that guards the harvest, and stays to help bring it in. [needs item:scar; from 76 The Keep's Gate, 116 The Last Hill, 134 Train the town watch]",
+   "choices": [],
+   "bucket": "A",
+   "road": "soldier"
+  },
+  {
+   "id": 228,
+   "title": "The Wall in Bloom",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You let the old wall become a garden, and plant the first bean with someone who holds the other end of the string. [needs good 2; from 76 The Keep's Gate, 116 The Last Hill, 134 Train the town watch]",
+   "choices": [],
+   "bucket": "A",
+   "road": "soldier"
+  },
+  {
+   "id": 229,
+   "title": "Ringer of the Bell",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You ring the bell on the bridge every morning, and someone has started ringing it back. [needs defence 2; from 76 The Keep's Gate, 116 The Last Hill, 134 Train the town watch]",
+   "choices": [],
+   "bucket": "A",
+   "road": "soldier"
+  },
+  {
+   "id": 230,
+   "title": "The Ford's Friend",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You hold the ford, and the girl with the rope holds the other bank, and between you nobody crosses who is not welcome. [needs defence 2 and law 1; from 76 The Keep's Gate, 116 The Last Hill, 134 Train the town watch]",
+   "choices": [],
+   "bucket": "A",
+   "road": "soldier"
+  },
+  {
+   "id": 231,
+   "title": "A Wall Without a War",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "The wall holds and nobody needs it; you walk it alone, and do not mind, mostly. [needs spear 2; from 76 The Keep's Gate, 116 The Last Hill, 134 Train the town watch]",
+   "choices": [],
+   "bucket": "B",
+   "road": "soldier"
+  },
+  {
+   "id": 232,
+   "title": "Medals in a Drawer",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "You are thanked, and promoted, and never asked what you want; you keep the stripes in a drawer. [needs law 2; from 76 The Keep's Gate, 116 The Last Hill, 134 Train the town watch]",
+   "choices": [],
+   "bucket": "B",
+   "road": "soldier"
+  },
+  {
+   "id": 233,
+   "title": "The Quiet Watch",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "You guard a gate nobody uses; you are good at it, and wish someone would knock. [needs defence 2; from 76 The Keep's Gate, 116 The Last Hill, 134 Train the town watch]",
+   "choices": [],
+   "bucket": "B",
+   "road": "soldier"
+  },
+  {
+   "id": 234,
+   "title": "The Teacher of Heroes",
+   "kind": "end:special",
+   "status": "sketch",
+   "plot": "Three of your green squads grow into captains; the Keep names a hall for the first teacher. [needs speech 3 and good 2; from 26 Bea's Batch, 121 The Ash Road]",
+   "choices": [],
+   "bucket": "D",
+   "road": "trainer"
+  },
+  {
+   "id": 235,
+   "title": "The Day the Horde Learned",
+   "kind": "end:special",
+   "status": "sketch",
+   "plot": "You teach a Horde company the meadow's songs, and the song comes back to you from both sides of the war. [needs speech 3 and horde 1; from 26 Bea's Batch, 121 The Ash Road]",
+   "choices": [],
+   "bucket": "D",
+   "road": "trainer"
+  },
+  {
+   "id": 236,
+   "title": "Bea's Best Friend",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "Bea's batch finishes first, and Bea saves you the seat by the window at the Keep. [needs speech 1; from 26 Bea's Batch, 121 The Ash Road]",
+   "choices": [],
+   "bucket": "A",
+   "road": "trainer"
+  },
+  {
+   "id": 237,
+   "title": "Captain of the Greens",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You turn the clumsy trainees into a squad nobody can fool, and have supper with the quietest of them. [needs speech 2; from 26 Bea's Batch, 121 The Ash Road]",
+   "choices": [],
+   "bucket": "A",
+   "road": "trainer"
+  },
+  {
+   "id": 238,
+   "title": "The Gentle Drill",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You teach drill as a dance; people come from three valleys to learn it, and one stays. [needs speech 2 and dexterity 2; from 26 Bea's Batch, 121 The Ash Road]",
+   "choices": [],
+   "bucket": "A",
+   "road": "trainer"
+  },
+  {
+   "id": 239,
+   "title": "Greaves Retires, You Don't",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "Captain Greaves hands you the whistle, and the winter drills are now yours. [needs speech 1 and item:scar; from 26 Bea's Batch, 121 The Ash Road]",
+   "choices": [],
+   "bucket": "A",
+   "road": "trainer"
+  },
+  {
+   "id": 240,
+   "title": "The Ash Road Home",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You walk the green squads home along the Ash Road, and the road feels shorter with company. [needs defence 2; from 26 Bea's Batch, 121 The Ash Road]",
+   "choices": [],
+   "bucket": "A",
+   "road": "trainer"
+  },
+  {
+   "id": 241,
+   "title": "Always the Teacher",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "Everyone you taught is somewhere else; the Keep is quiet; you write them letters. [needs speech 2; from 26 Bea's Batch, 121 The Ash Road]",
+   "choices": [],
+   "bucket": "B",
+   "road": "trainer"
+  },
+  {
+   "id": 242,
+   "title": "The Trainee Who Quit",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "The trainee you pushed hardest packs up and goes; you spend the winter wondering what you could have said. [needs speech 1; from 26 Bea's Batch, 121 The Ash Road]",
+   "choices": [],
+   "bucket": "B",
+   "road": "trainer"
+  },
+  {
+   "id": 243,
+   "title": "The Whistle and the Kettle",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You blow the whistle at dawn and boil the kettle at dusk; the same person is waiting both times. [needs speech 1; from 26 Bea's Batch, 121 The Ash Road]",
+   "choices": [],
+   "bucket": "A",
+   "road": "trainer"
+  },
+  {
+   "id": 244,
+   "title": "The Auditor Who Found a Kingdom",
+   "kind": "end:special",
+   "status": "sketch",
+   "plot": "Your ledger shows a missing line that points to a forgotten treasury; the valley is rich again, and you are asked to keep it. [needs ledger 3 and intelligence 3; from 82 Mara's Last Count, 118 The Cost of the War, 133 trading house]",
+   "choices": [],
+   "bucket": "D",
+   "road": "clerk"
+  },
+  {
+   "id": 245,
+   "title": "Counted Twice, Counted True",
+   "kind": "end:special",
+   "status": "sketch",
+   "plot": "The two sets of books agree for the first time in a hundred years, and a great fair is held in your name. [needs ledger 3 and law 2; from 82 Mara's Last Count, 118 The Cost of the War, 133 trading house]",
+   "choices": [],
+   "bucket": "D",
+   "road": "clerk"
+  },
+  {
+   "id": 246,
+   "title": "Pim's Partner",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You and Pim run the Works' ledger side by side, and the sums have never been so easy. [needs ledger 2; from 82 Mara's Last Count, 118 The Cost of the War, 133 trading house]",
+   "choices": [],
+   "bucket": "A",
+   "road": "clerk"
+  },
+  {
+   "id": 247,
+   "title": "The Reeve's Table",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You keep the town's books; the miller's family sets a place for you every Sunday. [needs ledger 2 and good 1; from 82 Mara's Last Count, 118 The Cost of the War, 133 trading house]",
+   "choices": [],
+   "bucket": "A",
+   "road": "clerk"
+  },
+  {
+   "id": 248,
+   "title": "Mara's Spectacles",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "Mara leaves you her spectacles on a string and a note: \"for the next one who counts\". [needs ledger 1 and item:ledger; from 82 Mara's Last Count, 118 The Cost of the War, 133 trading house]",
+   "choices": [],
+   "bucket": "A",
+   "road": "clerk"
+  },
+  {
+   "id": 249,
+   "title": "A Penny Saved",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You open the valley's first savings box; the first deposit is a child's, and the child never stops visiting. [needs ledger 2 and coins 3; from 82 Mara's Last Count, 118 The Cost of the War, 133 trading house]",
+   "choices": [],
+   "bucket": "A",
+   "road": "clerk"
+  },
+  {
+   "id": 250,
+   "title": "The Fair Scales",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You hang scales at the market that nobody can cheat, and a friend brings you tea every time you check them. [needs ledger 2 and law 1; from 82 Mara's Last Count, 118 The Cost of the War, 133 trading house]",
+   "choices": [],
+   "bucket": "A",
+   "road": "clerk"
+  },
+  {
+   "id": 251,
+   "title": "Every Number Right",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "You never make a mistake, and nobody visits; you eat your supper over the books. [needs ledger 2; from 82 Mara's Last Count, 118 The Cost of the War, 133 trading house]",
+   "choices": [],
+   "bucket": "B",
+   "road": "clerk"
+  },
+  {
+   "id": 252,
+   "title": "The Quartermaster's Debt",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "You pay back what was taken, and keep nothing; it is clean, and it is quiet. [needs ledger 2 and good 2; from 82 Mara's Last Count, 118 The Cost of the War, 133 trading house]",
+   "choices": [],
+   "bucket": "B",
+   "road": "clerk"
+  },
+  {
+   "id": 253,
+   "title": "The Ledger Garden",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You keep the books under an apple tree; the neighbours bring the fruit, and someone brings the tea. [needs ledger 1; from 82 Mara's Last Count, 118 The Cost of the War, 133 trading house]",
+   "choices": [],
+   "bucket": "A",
+   "road": "clerk"
+  },
+  {
+   "id": 254,
+   "title": "The Road That Pays Everyone",
+   "kind": "end:special",
+   "status": "sketch",
+   "plot": "Your trade route joins four valleys; every village on it prospers, and the roads are named for you. [needs trade 3 and good 2; from 133 trading house, 151 honest books, 158 The Sutler's Wagon]",
+   "choices": [],
+   "bucket": "D",
+   "road": "merchant"
+  },
+  {
+   "id": 255,
+   "title": "The Smuggler's Secret Treasure",
+   "kind": "end:special",
+   "status": "sketch",
+   "plot": "The last hidden crate holds the Heart's first gear, which you return to the Keep with a bow. [needs trade 3 and stealth 2; from 133 trading house, 151 honest books, 158 The Sutler's Wagon]",
+   "choices": [],
+   "bucket": "D",
+   "road": "merchant"
+  },
+  {
+   "id": 256,
+   "title": "Wagon and Friend",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "Your wagon, your road, and someone to share the front seat. [needs trade 2; from 133 trading house, 151 honest books, 158 The Sutler's Wagon]",
+   "choices": [],
+   "bucket": "A",
+   "road": "merchant"
+  },
+  {
+   "id": 257,
+   "title": "The Market Stall by the Bridge",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You open a stall where everyone buys something; the baker next door becomes your best customer and more. [needs trade 1 and charisma 2; from 133 trading house, 151 honest books, 158 The Sutler's Wagon]",
+   "choices": [],
+   "bucket": "A",
+   "road": "merchant"
+  },
+  {
+   "id": 258,
+   "title": "Fair Trade Linnet",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "Linnet's bakery and your wagon become one business, and one table. [needs trade 2 and good 1; from 133 trading house, 151 honest books, 158 The Sutler's Wagon]",
+   "choices": [],
+   "bucket": "A",
+   "road": "merchant"
+  },
+  {
+   "id": 259,
+   "title": "The Honest Wagon",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "The honest books win you the Keep's contract, and the first supper out of it is shared. [needs trade 2 and law 1; from 133 trading house, 151 honest books, 158 The Sutler's Wagon]",
+   "choices": [],
+   "bucket": "A",
+   "road": "merchant"
+  },
+  {
+   "id": 260,
+   "title": "A Stall of Songs",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You sell the meadow's songbooks along the road; they come back to you as letters. [needs item:songbook; from 133 trading house, 151 honest books, 158 The Sutler's Wagon]",
+   "choices": [],
+   "bucket": "A",
+   "road": "merchant"
+  },
+  {
+   "id": 261,
+   "title": "The Shadow You Kept",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "The secrets paid well, and you cannot tell them to anyone; you eat alone and sleep with one eye open. [needs stealth 2; from 133 trading house, 151 honest books, 158 The Sutler's Wagon]",
+   "choices": [],
+   "bucket": "B",
+   "road": "merchant"
+  },
+  {
+   "id": 262,
+   "title": "Rich and Watched",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "You are wealthy, and everyone knows it; nobody is quite comfortable beside you. [needs coins 6; from 133 trading house, 151 honest books, 158 The Sutler's Wagon]",
+   "choices": [],
+   "bucket": "B",
+   "road": "merchant"
+  },
+  {
+   "id": 263,
+   "title": "The Last Wagon Home",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "Your wagon always ends the route at the same door, and the lamp is always lit. [needs trade 1; from 133 trading house, 151 honest books, 158 The Sutler's Wagon]",
+   "choices": [],
+   "bucket": "A",
+   "road": "merchant"
+  },
+  {
+   "id": 264,
+   "title": "The Gear That Hears",
+   "kind": "end:special",
+   "status": "sketch",
+   "plot": "You build a gear that ticks in time with the Heart; the valley's machines wake up and say thank you. [needs forge 4 and intelligence 3; from 131 The Great Clank, 137 The Ladle, 95 The Apprentice]",
+   "choices": [],
+   "bucket": "D",
+   "road": "maker"
+  },
+  {
+   "id": 265,
+   "title": "Mab's Hammer",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "Mab takes the hammer, you take a rest, and the forge rings with two sounds at once. [needs forge 2 and item:tools; from 131 The Great Clank, 137 The Ladle, 95 The Apprentice]",
+   "choices": [],
+   "bucket": "A",
+   "road": "maker"
+  },
+  {
+   "id": 266,
+   "title": "Sela's Sparks",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "Sela hands you the keys to the forge on the hill; the sparks have never been prettier. [needs forge 2; from 131 The Great Clank, 137 The Ladle, 95 The Apprentice]",
+   "choices": [],
+   "bucket": "A",
+   "road": "maker"
+  },
+  {
+   "id": 267,
+   "title": "The Toy Maker",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You make gears for children, and the kids of three valleys come to watch; one stays to hold the tongs. [needs forge 2 and good 1; from 131 The Great Clank, 137 The Ladle, 95 The Apprentice]",
+   "choices": [],
+   "bucket": "A",
+   "road": "maker"
+  },
+  {
+   "id": 268,
+   "title": "Osric's Partner",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You and Osric build the valley's bridges, and argue about every rivet. [needs forge 3; from 131 The Great Clank, 137 The Ladle, 95 The Apprentice]",
+   "choices": [],
+   "bucket": "A",
+   "road": "maker"
+  },
+  {
+   "id": 269,
+   "title": "The Pegboard Returns",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You rebuild the pegboard in the Works, and the first gear on it is Oda's oil can. [needs forge 2 and item:gear; from 131 The Great Clank, 137 The Ladle, 95 The Apprentice]",
+   "choices": [],
+   "bucket": "A",
+   "road": "maker"
+  },
+  {
+   "id": 270,
+   "title": "The Broken Anvil",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "The anvil cracks, and the forge never quite recovers; you make do, and make small things. [needs forge 2; from 131 The Great Clank, 137 The Ladle, 95 The Apprentice]",
+   "choices": [],
+   "bucket": "B",
+   "road": "maker"
+  },
+  {
+   "id": 271,
+   "title": "The Contract Wins",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "You are bound to the smiths' contract for years of work; the work is good, and not yours. [needs forge 1 and coins 2; from 131 The Great Clank, 137 The Ladle, 95 The Apprentice]",
+   "choices": [],
+   "bucket": "B",
+   "road": "maker"
+  },
+  {
+   "id": 272,
+   "title": "A Forge for Two",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "Two anvils, two aprons, and a rule that nobody is ever too busy for lunch. [needs forge 1; from 131 The Great Clank, 137 The Ladle, 95 The Apprentice]",
+   "choices": [],
+   "bucket": "A",
+   "road": "maker"
+  },
+  {
+   "id": 273,
+   "title": "The Answer from the Stars",
+   "kind": "end:special",
+   "status": "sketch",
+   "plot": "The second tick answers back in words; you are the first person the sky ever wrote to. [needs runes 3; from 36 The Far Ring, 147 The Ring Maps, 98 The Rune School]",
+   "choices": [],
+   "bucket": "D",
+   "road": "rune"
+  },
+  {
+   "id": 274,
+   "title": "The Door That Opens Inward",
+   "kind": "end:special",
+   "status": "sketch",
+   "plot": "The far rings open from the other side; the strangers who come through are your own descendants, who tell you how it ends well. [needs runes 4; from 36 The Far Ring, 147 The Ring Maps, 98 The Rune School]",
+   "choices": [],
+   "bucket": "D",
+   "road": "rune"
+  },
+  {
+   "id": 275,
+   "title": "Lisk's Apprentice",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "Lisk hands you the ring maps and follows you to the next ring with an umbrella. [needs runes 2; from 36 The Far Ring, 147 The Ring Maps, 98 The Rune School]",
+   "choices": [],
+   "bucket": "A",
+   "road": "rune"
+  },
+  {
+   "id": 276,
+   "title": "Juno's Lantern",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You and Juno keep the lantern lit in the crooked tower, and the marsh lights come for tea. [needs runes 1 and item:lantern; from 36 The Far Ring, 147 The Ring Maps, 98 The Rune School]",
+   "choices": [],
+   "bucket": "A",
+   "road": "rune"
+  },
+  {
+   "id": 277,
+   "title": "The Rune School's Teacher",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You teach runes to anyone who asks; the first graduate stays to teach the second. [needs runes 2 and speech 1; from 36 The Far Ring, 147 The Ring Maps, 98 The Rune School]",
+   "choices": [],
+   "bucket": "A",
+   "road": "rune"
+  },
+  {
+   "id": 278,
+   "title": "Cogsworth's Notes",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You publish Cogsworth's tiny brown notes; the author, very old and very pleased, comes to the launch. [needs runes 2 and intelligence 2; from 36 The Far Ring, 147 The Ring Maps, 98 The Rune School]",
+   "choices": [],
+   "bucket": "A",
+   "road": "rune"
+  },
+  {
+   "id": 279,
+   "title": "The Map Makers",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You map the rings with a friend; every ring you add has a flag with two names on it. [needs runes 2; from 36 The Far Ring, 147 The Ring Maps, 98 The Rune School]",
+   "choices": [],
+   "bucket": "A",
+   "road": "rune"
+  },
+  {
+   "id": 280,
+   "title": "The Ring That Stayed Shut",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "You work for a year on a ring that never opens; you are not sorry, but you are tired. [needs runes 2; from 36 The Far Ring, 147 The Ring Maps, 98 The Rune School]",
+   "choices": [],
+   "bucket": "B",
+   "road": "rune"
+  },
+  {
+   "id": 281,
+   "title": "Lost Notes",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "A flood takes your ring maps; you rebuild them from memory, and they are slightly wrong. [needs runes 1; from 36 The Far Ring, 147 The Ring Maps, 98 The Rune School]",
+   "choices": [],
+   "bucket": "B",
+   "road": "rune"
+  },
+  {
+   "id": 282,
+   "title": "The Herb That Fixes Anything",
+   "kind": "end:special",
+   "status": "sketch",
+   "plot": "You find the herb Oda's notes only hinted at; it grows on the hill, and everyone is better by morning. [needs healing 4; from 144 The Healers' School, 100 The Road Healer, 102 The Fever Camp]",
+   "choices": [],
+   "bucket": "D",
+   "road": "healer"
+  },
+  {
+   "id": 283,
+   "title": "Ivo's Garden",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "Ivo plants the first herb with you; the garden is now the valley's best pharmacy and best bench. [needs healing 2; from 144 The Healers' School, 100 The Road Healer, 102 The Fever Camp]",
+   "choices": [],
+   "bucket": "A",
+   "road": "healer"
+  },
+  {
+   "id": 284,
+   "title": "The Road Healer's Cart",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You keep a healing cart on the road, and a friend drives it. [needs healing 2 and item:tools; from 144 The Healers' School, 100 The Road Healer, 102 The Fever Camp]",
+   "choices": [],
+   "bucket": "A",
+   "road": "healer"
+  },
+  {
+   "id": 285,
+   "title": "The Fever Camp Closes",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "The last patient goes home; the camp turns into a school, and you teach in the morning. [needs healing 2 and good 2; from 144 The Healers' School, 100 The Road Healer, 102 The Fever Camp]",
+   "choices": [],
+   "bucket": "A",
+   "road": "healer"
+  },
+  {
+   "id": 286,
+   "title": "Oda's Oil Can",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "Oda leaves you the oil can, which you refill every morning, and which still has enough. [needs healing 1 and item:herbs; from 144 The Healers' School, 100 The Road Healer, 102 The Fever Camp]",
+   "choices": [],
+   "bucket": "A",
+   "road": "healer"
+  },
+  {
+   "id": 287,
+   "title": "The Herb Girl's Teacher",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "The girl who stole the herbs is now your best student, and you share a bench. [needs healing 2 and horde 1; from 144 The Healers' School, 100 The Road Healer, 102 The Fever Camp]",
+   "choices": [],
+   "bucket": "A",
+   "road": "healer"
+  },
+  {
+   "id": 288,
+   "title": "Always on Call",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "You are needed, always, and cannot rest; you are very good at it, and very tired. [needs healing 3; from 144 The Healers' School, 100 The Road Healer, 102 The Fever Camp]",
+   "choices": [],
+   "bucket": "B",
+   "road": "healer"
+  },
+  {
+   "id": 289,
+   "title": "The Horde Ward Closed",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "The council closes the ward you ran; you go home and keep the herbs. [needs healing 2; from 144 The Healers' School, 100 The Road Healer, 102 The Fever Camp]",
+   "choices": [],
+   "bucket": "B",
+   "road": "healer"
+  },
+  {
+   "id": 290,
+   "title": "The Cure That Came Late",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "You find the cure a season after you needed it; it saves others, and you carry the lateness. [needs healing 2; from 144 The Healers' School, 100 The Road Healer, 102 The Fever Camp]",
+   "choices": [],
+   "bucket": "B",
+   "road": "healer"
+  },
+  {
+   "id": 291,
+   "title": "The Lantern of the Dead",
+   "kind": "end:special",
+   "status": "sketch",
+   "plot": "You lay every restless soldier to rest in a single night; their last words are a thank-you, and the valley lights lanterns for you. [needs grave 3 and good 2; from 34 The Dark Court, 125 The Iron Crown, 106 The Silent Workers]",
+   "choices": [],
+   "bucket": "D",
+   "road": "grave"
+  },
+  {
+   "id": 292,
+   "title": "The Rust King's Old Friend",
+   "kind": "end:special",
+   "status": "sketch",
+   "plot": "The sleepy King wakes long enough to say the dead owe you a favour; you ask for the valley's safety. [needs grave 3 and horde 1; from 34 The Dark Court, 125 The Iron Crown, 106 The Silent Workers]",
+   "choices": [],
+   "bucket": "D",
+   "road": "grave"
+  },
+  {
+   "id": 293,
+   "title": "Crow's Gardener",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You turn the grave field into a garden; the bean rows are beautiful, and the digger who helps becomes your friend. [needs grave 1 and good 1; from 34 The Dark Court, 125 The Iron Crown, 106 The Silent Workers]",
+   "choices": [],
+   "bucket": "A",
+   "road": "grave"
+  },
+  {
+   "id": 294,
+   "title": "The Quiet Caretaker",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You keep the old battlefield, and the visitors who come to remember often stay to chat. [needs grave 2; from 34 The Dark Court, 125 The Iron Crown, 106 The Silent Workers]",
+   "choices": [],
+   "bucket": "A",
+   "road": "grave"
+  },
+  {
+   "id": 295,
+   "title": "Lantern Walk Friends",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You walk the valley with the lantern, and a friend keeps a lamp lit at every stop. [needs item:lantern; from 34 The Dark Court, 125 The Iron Crown, 106 The Silent Workers]",
+   "choices": [],
+   "bucket": "A",
+   "road": "grave"
+  },
+  {
+   "id": 296,
+   "title": "The Memory Keeper",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You write every name on a long scroll, and the families come to hear theirs read. [needs grave 2 and speech 1; from 34 The Dark Court, 125 The Iron Crown, 106 The Silent Workers]",
+   "choices": [],
+   "bucket": "A",
+   "road": "grave"
+  },
+  {
+   "id": 297,
+   "title": "The Reed Sea Garden",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You plant the Reed Sea with willows, and a boat arrives every Saturday. [needs grave 2 and healing 1; from 34 The Dark Court, 125 The Iron Crown, 106 The Silent Workers]",
+   "choices": [],
+   "bucket": "A",
+   "road": "grave"
+  },
+  {
+   "id": 298,
+   "title": "The Crown in the Cellar",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "You keep the iron crown locked away; the valley never knows how close it came. [needs grave 2 and item:crown; from 34 The Dark Court, 125 The Iron Crown, 106 The Silent Workers]",
+   "choices": [],
+   "bucket": "B",
+   "road": "grave"
+  },
+  {
+   "id": 299,
+   "title": "A Quiet Distance",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "People respect you and keep their distance; you tend the graves and wave from the wall. [needs grave 1; from 34 The Dark Court, 125 The Iron Crown, 106 The Silent Workers]",
+   "choices": [],
+   "bucket": "B",
+   "road": "grave"
+  },
+  {
+   "id": 300,
+   "title": "The Field Remembered Wrong",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "The valley tells the story of the grave field wrongly, and you do not correct it. [needs grave 1; from 34 The Dark Court, 125 The Iron Crown, 106 The Silent Workers]",
+   "choices": [],
+   "bucket": "B",
+   "road": "grave"
+  },
+  {
+   "id": 301,
+   "title": "The Song That Ended the War",
+   "kind": "end:special",
+   "status": "sketch",
+   "plot": "You teach both armies the meadow's songs; the truce is sung, not signed. [needs horde 2 and speech 3; from 149 The Vote, 132 The Truce Talks, 111 The Two Peoples]",
+   "choices": [],
+   "bucket": "D",
+   "road": "horde"
+  },
+  {
+   "id": 302,
+   "title": "Grub's Village Feast",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "The Horde village keeps a seat for you, and Grub tells everyone you came first. [needs horde 2; from 149 The Vote, 132 The Truce Talks, 111 The Two Peoples]",
+   "choices": [],
+   "bucket": "A",
+   "road": "horde"
+  },
+  {
+   "id": 303,
+   "title": "Hobb's Hill",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "Sir Hobb gives you the hill with the view, and someone to share it with. [needs horde 2 and speech 1; from 149 The Vote, 132 The Truce Talks, 111 The Two Peoples]",
+   "choices": [],
+   "bucket": "A",
+   "road": "horde"
+  },
+  {
+   "id": 304,
+   "title": "Mott's Friend",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "Mott, always asleep, wakes up once a week just to talk to you. [needs horde 1 and speech 2; from 149 The Vote, 132 The Truce Talks, 111 The Two Peoples]",
+   "choices": [],
+   "bucket": "A",
+   "road": "horde"
+  },
+  {
+   "id": 305,
+   "title": "The Envoy's Garden",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You keep a garden between the two peoples, and both sides leave flowers. [needs horde 2 and good 1; from 149 The Vote, 132 The Truce Talks, 111 The Two Peoples]",
+   "choices": [],
+   "bucket": "A",
+   "road": "horde"
+  },
+  {
+   "id": 306,
+   "title": "Teodor's Book",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "Teodor writes your story, and the last page is blank on purpose. [needs horde 1 and intelligence 2; from 149 The Vote, 132 The Truce Talks, 111 The Two Peoples]",
+   "choices": [],
+   "bucket": "A",
+   "road": "horde"
+  },
+  {
+   "id": 307,
+   "title": "A Chair That Stays Empty",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "The council keeps the chair for you and you never sit; you keep the peace from outside. [needs horde 2; from 149 The Vote, 132 The Truce Talks, 111 The Two Peoples]",
+   "choices": [],
+   "bucket": "B",
+   "road": "horde"
+  },
+  {
+   "id": 308,
+   "title": "Between Two Fires",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "Both sides thank you and neither quite trusts you; you live in the middle, and it is lonely. [needs horde 2 and stealth 1; from 149 The Vote, 132 The Truce Talks, 111 The Two Peoples]",
+   "choices": [],
+   "bucket": "B",
+   "road": "horde"
+  },
+  {
+   "id": 309,
+   "title": "The Letter Never Sent",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "You write the letter that would have ended it years sooner; you keep it in a drawer. [needs horde 1; from 149 The Vote, 132 The Truce Talks, 111 The Two Peoples]",
+   "choices": [],
+   "bucket": "B",
+   "road": "horde"
+  },
+  {
+   "id": 310,
+   "title": "The Meadow's Second Heart",
+   "kind": "end:special",
+   "status": "sketch",
+   "plot": "The empty meadow wakes a Heart of its own, and you are its first keeper. [needs forge 2 and runes 2; from 14 The Empty Meadow, 159 The Quiet Meadow, 160 The Farm Below the Keep]",
+   "choices": [],
+   "bucket": "D",
+   "road": "home"
+  },
+  {
+   "id": 311,
+   "title": "The Market by the Bridge",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You keep the market stall in the meadow; Linnet brings the bread, and stays to count. [needs charisma 2; from 14 The Empty Meadow, 159 The Quiet Meadow, 160 The Farm Below the Keep]",
+   "choices": [],
+   "bucket": "A",
+   "road": "home"
+  },
+  {
+   "id": 312,
+   "title": "Tomas's Orchard",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "Tomas plants apple trees on the slope; you tend them, and the neighbours come for the first harvest. [needs good 1; from 14 The Empty Meadow, 159 The Quiet Meadow, 160 The Farm Below the Keep]",
+   "choices": [],
+   "bucket": "A",
+   "road": "home"
+  },
+  {
+   "id": 313,
+   "title": "The Girl with the Rope",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "The bell on the bridge is yours now, and so is the girl who rings it with you. [needs dexterity 1; from 14 The Empty Meadow, 159 The Quiet Meadow, 160 The Farm Below the Keep]",
+   "choices": [],
+   "bucket": "A",
+   "road": "home"
+  },
+  {
+   "id": 314,
+   "title": "Oda's Hill",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You keep Oda's oil can and the pegboard; the hill is warm, and busy again. [needs forge 1; from 14 The Empty Meadow, 159 The Quiet Meadow, 160 The Farm Below the Keep]",
+   "choices": [],
+   "bucket": "A",
+   "road": "home"
+  },
+  {
+   "id": 315,
+   "title": "The Meadow Farm",
+   "kind": "end:life",
+   "status": "sketch",
+   "plot": "You farm the slope; a neighbour lends a plough and then a hand. [needs strength 2; from 14 The Empty Meadow, 159 The Quiet Meadow, 160 The Farm Below the Keep]",
+   "choices": [],
+   "bucket": "A",
+   "road": "home"
+  },
+  {
+   "id": 316,
+   "title": "The Meadow Alone",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "The meadow is quiet, and you keep it; the quiet is fine, mostly. [needs charisma 1; from 14 The Empty Meadow, 159 The Quiet Meadow, 160 The Farm Below the Keep]",
+   "choices": [],
+   "bucket": "B",
+   "road": "home"
+  },
+  {
+   "id": 317,
+   "title": "The Letters You Don't Answer",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "Your friends write from the Works; you keep the meadow and mean to reply. [needs charisma 1; from 14 The Empty Meadow, 159 The Quiet Meadow, 160 The Farm Below the Keep]",
+   "choices": [],
+   "bucket": "B",
+   "road": "home"
+  }
+ ]
+}

@@ -45,8 +45,8 @@
 var DATA = /*DATA*/null/*END*/;
 (function () {
   var KEY = 'fgw.storyeditor.v8';
-  var COLORS = { start:'#c6d9a5', page:'#faedcf', knot:'#f0c85a', smallknot:'#f6dc94', 'end:life':'#cdb89f', 'end:early':'#e8b3a3', 'end:trap':'#d4bde3', 'end:small':'#cfe3cc' };
-  var KINDS = ['start','page','knot','smallknot','end:life','end:early','end:trap','end:small'];
+  var COLORS = { start:'#c6d9a5', page:'#faedcf', knot:'#f0c85a', smallknot:'#f6dc94', 'end:life':'#cdb89f', 'end:early':'#e8b3a3', 'end:trap':'#d4bde3', 'end:small':'#cfe3cc', 'end:special':'#f7d774' };
+  var KINDS = ['start','page','knot','smallknot','end:life','end:early','end:trap','end:small','end:special'];
   var STATUS = ['blank','sketch','outline','draft','polished'];
   var W = 150, H = 38, S = null, sel = null, selEdge = null, linkFrom = null, linkMode = false, view = { x: 20, y: 60, k: .6 };
   var svg = document.getElementById('svg'), vp = document.getElementById('vp'), gE = document.getElementById('edges'), gN = document.getElementById('nodes'), side = document.getElementById('side');

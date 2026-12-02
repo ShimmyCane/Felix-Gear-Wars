@@ -20,17 +20,17 @@ never cross. "Now" is the framework in `tree.md` as checked by `python3 -I tools
 | Roads a reader can walk | about 2,000 to 5,000 | 865,019 (many small differences of order; the count is not a goal) |
 
 ## 2. Endings, and how many readers reach each (changed 2 December 2026: see `endings.md`)
-Readers: 50% a happy, young ending (a calling or a person found); 25% suboptimal; 10% a death or serious problem; 15% special
-(hero of the lands, an extended storyline, a time traveller, a great twist). No single ending above 5% of readers.
+**150 endings in all.** Readers: 50% a happy, young ending (a calling or a person found); 25% suboptimal; 10% a death or serious
+problem; 15% special (hero of the lands, an extended storyline, a time traveller, a great twist). No single ending above 5% of readers.
 
-| Bucket | Readers (target) | Count now (by ending) |
-|---|---|---|
-| A. Happily ever after, young | 50% | 20 |
-| B. Suboptimal | 25% | 13 |
-| C. Death or serious problem | 10% | 17 |
-| D. Special | 15% | 0 |
+| Bucket | Readers (target) | Endings (target) | Endings now |
+|---|---|---|---|
+| A. Happily ever after, young | 50% | 75 | 20 |
+| B. Suboptimal | 25% | 37 | 13 |
+| C. Death or serious problem | 10% | 15 | 17 (2 to soften) |
+| D. Special | 15% | 23 | 0 |
 
-**The biggest gaps:** too many early ends (17 against about 6 wanted) and no special endings. The plan is in `endings.md`.
+**To write:** 102 new ending stubs (`endings-v8.json`, ids 216 to 317), wired from pages on their road. The plan is in `endings.md`.
 
 ## Characters and growth (agreed 1 December 2026)
 | | Target | Now |
