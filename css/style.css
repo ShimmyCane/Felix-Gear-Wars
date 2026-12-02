@@ -1,5 +1,5 @@
 /* Felix Gear Wars. Colours come from CSS variables that js/art.js sets for the chosen art style. */
-:root { --paper:#f4e7c4; --paper2:#e6d09a; --panel:#f8edd0; --panel2:#e8d29c; --ink:#2b1a12; --gold:#d6a21e; --gold2:#f6dc78; --btn:#f0c85a; --line:3px; }
+:root { --paper:#f4e7c4; --paper2:#e6d09a; --panel:#f8edd0; --panel2:#e8d29c; --ink:#2b1a12; --gold:#d6a21e; --gold2:#f6dc78; --btn:#f0c85a; --line:3px; --bookBtn:#fbf1c8; --bookBtnOn:#f5e39a; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper); color: var(--ink); font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; overscroll-behavior: none; }
 [hidden] { display: none !important; }
@@ -105,3 +105,6 @@ code { background: rgba(0,0,0,.12); padding: 1px 5px; border-radius: 5px; }
 .moreBtn { display: block; margin: 10px auto 0; }
 .campTop { max-width: 1180px; margin: 0 auto 6px; }
 .campTop .big { min-height: 52px; font-size: 18px; }
+
+/* books: a paler yellow than the campaigns' gold, so the two sections read apart */
+.homeCard.book:not(:disabled) { background: var(--bookBtn); }
