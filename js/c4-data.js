@@ -259,6 +259,10 @@
 
   // The version log, newest first. Shown in the Settings drawer of Campaign 4.
   var VERSIONS = [
+    { v: '0.3.6', when: '2026-12-02', notes: [
+      'The town hall, store, sawmill, pasture and cheese maker are redrawn at four times the detail (the sawmill, pasture and cheese maker have three stages)',
+      'The Great Heart gear turns on the town hall; the sawmill has a water wheel; the pasture has cows'
+    ] },
     { v: '0.3.5', when: '2026-12-02', notes: [
       'The barn, the brewery and the pig sty are redrawn at four times the detail, with three stages each (doors and hay, kettles and a rolling barrel, pigs rooting)',
       'Zoomed right in with High-resolution buildings on, they show their work animation while a worker is on the job'
