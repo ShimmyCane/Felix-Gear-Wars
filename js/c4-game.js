@@ -7,9 +7,22 @@
   'use strict';
   var D = window.C4DATA, SIM = window.C4SIM, ART = window.C4ART;
   var KEY = 'fgw.c4';
-  var P = { stars: {} };
-  try { var raw = JSON.parse(localStorage.getItem(KEY) || '{}'); P.stars = raw.stars || {}; } catch (e) { /* storage blocked */ }
-  function saveP() { try { localStorage.setItem(KEY, JSON.stringify({ stars: P.stars })); } catch (e) { /* ignore */ } }
+  var P = { stars: {}, end: {} };
+  try { var raw = JSON.parse(localStorage.getItem(KEY) || '{}'); P.stars = raw.stars || {}; P.end = raw.end || {}; } catch (e) { /* storage blocked */ }
+  function saveP() { try { localStorage.setItem(KEY, JSON.stringify({ stars: P.stars, end: P.end })); } catch (e) { /* ignore */ } }
+  // What a finished valley had: its people, its buildings and what it made. The next chapters check this (the unlock).
+  function endOf(S) {
+    var built = {};
+    S.buildings.forEach(function (b) { built[b.type] = (built[b.type] || 0) + 1; });
+    return { people: S.villagers.length, built: built, made: Object.assign({}, S.made) };
+  }
+  function meetsUnlock(end, u) {
+    if (!u) return true;
+    if (!end) return false;
+    if ((end.people || 0) < (u.people || 0)) return false;
+    return Object.keys(u.built || {}).every(function (t) { return (end.built[t] || 0) >= u.built[t]; }) &&
+      Object.keys(u.made || {}).every(function (k) { return (end.made[k] || 0) >= u.made[k]; });
+  }
   function $(id) { return document.getElementById(id); }
   function previewOn() { try { return !!(+JSON.parse(localStorage.getItem('fgw.settings') || '{}').preview); } catch (e) { return false; } }
   function campaign3Done() { try { var pr = JSON.parse(localStorage.getItem('fgw.progress') || '{}'); return !!(pr.stars && pr.stars['b3c10l5'] > 0); } catch (e) { return false; } }
@@ -18,7 +31,13 @@
   function testOn() { try { return localStorage.getItem(TEST_KEY) === '1'; } catch (e) { return false; } }
   function setTest(on) { try { localStorage.setItem(TEST_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ } }
   function campaignOpen() { return testOn() || previewOn() || campaign3Done(); }
-  function levelOpen(i) { if (testOn()) return true; if (!campaignOpen()) return false; if (i === 0) return true; return (P.stars[D.LEVELS[i - 1].id] || 0) > 0; }
+  function levelOpen(i) {
+    if (testOn()) return true;
+    if (!campaignOpen()) return false;
+    if (i === 0) return true;
+    var prev = D.LEVELS[i - 1];
+    return (P.stars[prev.id] || 0) > 0 && meetsUnlock(P.end[prev.id], D.LEVELS[i].unlock);
+  }
   function starsText(n) { return (n >= 1 ? '★' : '☆') + (n >= 2 ? '★' : '☆') + (n >= 3 ? '★' : '☆'); }
 
   function show(name) {
@@ -688,6 +707,7 @@
   function onDone() {
     var id = current.id, prev = P.stars[id] || 0;
     if (S.stars > prev) P.stars[id] = S.stars;
+    if (!S.level.free) P.end[id] = endOf(S);
     saveP();
     autoSave();
     setTimeout(function () { showResult(); }, 900);
