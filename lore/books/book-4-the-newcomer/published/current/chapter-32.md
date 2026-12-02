@@ -22,3 +22,4 @@ Below the east tower, there is a strip of earth between the wall and the moat, a
 
 - [134] Train the town watch {law+1, speech+1, spear+1}
 - [212] Let the wall become a garden {good+1, charisma+2, works+1}
+- [350] Let the old wall become a garden {good+1}

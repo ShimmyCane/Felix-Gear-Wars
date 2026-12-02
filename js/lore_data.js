@@ -7891,7 +7891,7 @@ window.FGW_LORE = {
   {
    "no": 4,
    "title": "The Newcomer",
-   "version": 11,
+   "version": 12,
    "chapters": [
     {
      "n": 1,
@@ -9040,6 +9040,15 @@ window.FGW_LORE = {
         "ledger+1",
         "law+1"
        ]
+      },
+      {
+       "to": 353,
+       "text": "Make soup for the whole gate on the first night",
+       "needs": "good 2",
+       "effects": [
+        "good+1",
+        "health+1"
+       ]
       }
      ]
     },
@@ -9249,7 +9258,7 @@ window.FGW_LORE = {
       {
        "to": 218,
        "text": "Reach for something rarer: The Remembered",
-       "needs": "intelligence 3",
+       "needs": "intelligence 2",
        "effects": []
       },
       {
@@ -9378,6 +9387,15 @@ window.FGW_LORE = {
        "text": "Take the quiet way: Feared at the Ford",
        "needs": "evil 1 and strength 2",
        "effects": []
+      },
+      {
+       "to": 350,
+       "text": "Plant beans where the line stood, once it is over",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "healing+1"
+       ]
       }
      ]
     },
@@ -10101,7 +10119,7 @@ window.FGW_LORE = {
       {
        "to": 282,
        "text": "Reach for something rarer: The Iron Captain's Last Orders",
-       "needs": "evil 1 and defence 2",
+       "needs": "evil 1 and defence 1",
        "effects": []
       },
       {
@@ -10116,6 +10134,14 @@ window.FGW_LORE = {
        "needs": "speech 1 or evil 1",
        "effects": [
         "speech+1"
+       ]
+      },
+      {
+       "to": 352,
+       "text": "Sing the long night through, on the wall",
+       "needs": "charisma 1",
+       "effects": [
+        "charisma+1"
        ]
       }
      ]
@@ -10382,7 +10408,7 @@ window.FGW_LORE = {
       {
        "to": 234,
        "text": "Reach for something rarer: The Teacher of Heroes",
-       "needs": "speech 2 and good 1",
+       "needs": "speech 1 and good 1",
        "effects": []
       },
       {
@@ -10922,6 +10948,14 @@ window.FGW_LORE = {
         "charisma+2",
         "works+1"
        ]
+      },
+      {
+       "to": 350,
+       "text": "Let the old wall become a garden",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
       }
      ]
     },
@@ -11093,7 +11127,7 @@ window.FGW_LORE = {
       {
        "to": 291,
        "text": "Reach for something rarer: The Lantern of the Dead",
-       "needs": "grave 2 and good 1",
+       "needs": "grave 1 and good 1",
        "effects": []
       },
       {
@@ -11113,6 +11147,14 @@ window.FGW_LORE = {
        "text": "Take the quiet way: The Field Remembered Wrong",
        "needs": "grave 1",
        "effects": []
+      },
+      {
+       "to": 349,
+       "text": "Open the tower door, and light a lantern in the window",
+       "needs": "good 2",
+       "effects": [
+        "good+1"
+       ]
       }
      ]
     },
@@ -11287,7 +11329,7 @@ window.FGW_LORE = {
       {
        "to": 217,
        "text": "Reach for something rarer: The Visitor from Tomorrow",
-       "needs": "runes 2 and item:mistmap",
+       "needs": "runes 1 and item:mistmap",
        "effects": []
       },
       {
@@ -13217,72 +13259,45 @@ window.FGW_LORE = {
      "epilogue": false,
      "paragraphs": [
       "You fill your pockets. Then a sack. Then you come back the next night with a bigger sack.",
-      "It is easy. The buttons come up out of the old earth in handfuls, green and crusty, and they clean up bright with a little vinegar. Hask the trader buys them without asking where they came from. Soon you have a purse that clinks when you walk.",
+      "It is easy. The buttons come up out of the old earth in handfuls, green and crusty, and they clean up bright with a little vinegar. Hask the trader buys them without asking where they came from.",
       "On the fifth night, you are digging in the dark with your sack half full when a lantern comes up behind you.",
       "It is Sergeant Thorne.",
       "She does not shout. That is the worst part. She stands there with the lantern held high, looking at the hole you have dug, and the bones at the bottom of it, which you have been careful not to look at, and the sack of dead soldiers' buttons in your hands.",
-      "\"They were the enemy,\" you say. \"They don't need them.\"",
       "\"They were people,\" says Thorne. \"Same as the ones up the hill. Same as you.\"",
-      "She takes the sack. She does not take your arm. She just walks beside you, all the way back up to the meadow, and by the time the sun comes up, everybody knows.",
-      "Nobody says anything to you. Nobody needs to. Linnet crosses the square so she does not have to pass you. Ivo looks at the ground. Crow, when you go to say sorry, just turns his back and goes on digging, filling in your hole.",
-      "You leave before breakfast, with your bag and the silver, which suddenly is not worth very much.",
-      "You can go back to the last knot, and choose again."
+      "She takes the sack. She does not take your arm. She waits.",
+      "You could give back every button and offer to dig for a season. You could tell her the whole truth, and ask Crow for the spade. Or you could run for the road with the sack."
      ],
      "audio": "audio/lore/book4-ch66.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.77,
-        9.95
-       ],
-       [
-        10.45,
-        23.15
-       ],
-       [
-        23.65,
-        29.62
-       ],
-       [
-        30.12,
-        32.36
-       ],
-       [
-        32.86,
-        45.92
-       ],
-       [
-        46.42,
-        51.56
-       ],
-       [
-        51.88,
-        58.92
-       ],
-       [
-        59.42,
-        68.44
-       ],
-       [
-        68.94,
-        81.19
-       ],
-       [
-        81.69,
-        87.42
-       ],
-       [
-        88.52,
-        91.98
-       ]
-      ],
-      "cues": [],
-      "duration": 92.58
-     },
+     "timing": null,
      "prompts": [],
-     "kind": "end:trap",
+     "kind": "page",
      "status": "draft",
-     "choices": []
+     "choices": [
+      {
+       "to": 342,
+       "text": "Give back every button and offer to dig for a season",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "grave+1"
+       ]
+      },
+      {
+       "to": 342,
+       "text": "Tell Thorne the whole truth, and ask Crow for the spade",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "speech+1"
+       ]
+      },
+      {
+       "to": 343,
+       "text": "Run for the road with the sack",
+       "needs": "",
+       "effects": []
+      }
+     ]
     },
     {
      "n": 67,
@@ -13291,66 +13306,44 @@ window.FGW_LORE = {
      "paragraphs": [
       "Bartle counts the half-sacks one evening.",
       "All of them. Every half-sack in the mill, twice, with his nose almost touching the scales because his eyes are so bad. You watch him from the top of the stairs. It takes him until it is dark.",
-      "Then he sits down on a sack of flour, very slowly, and puts his face in his floury hands, and does not say anything at all.",
+      "Then he sits down on a sack of flour, very slowly, and puts his face in his floury hands.",
       "He knows. Of course he knows. Bartle has been a miller for forty years.",
-      "In the morning he does not shout. He gives you your wages, the last ones, counted out onto the table one coin at a time, every one of them there. Then he gives you a bag of flour. A full one, not a half.",
+      "In the morning he does not shout. He counts your wages out onto the table, one coin at a time, every one of them there. Then he puts a bag of flour beside them: a full one, not a half.",
       "\"So you don't go hungry on the road,\" says Bartle. He does not look at you.",
-      "Linnet is at the bakery door when you walk past. She does not look at you either. Corby, at the inn, pretends he has never seen you before in his life.",
-      "You walk out of the meadow with a bag of flour on your back, which is all you have, and a name that nobody in the meadow will say kindly again.",
-      "On the road, a long way off, you think you hear the Heart ticking. It sounds the same as it always did. It does not care what you did. Somehow that makes it worse.",
-      "You can go back to the last knot, and choose again."
+      "Linnet is at the bakery door. Corby is polishing a mug at the inn with great attention. The whole meadow is very quiet.",
+      "It is not too late. It is the kind of morning when it is not quite too late. You could pay every sack back and ask for honest work, or tell Linnet everything first. Or you could take the flour, and go."
      ],
      "audio": "audio/lore/book4-ch67.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.54,
-        7.69
-       ],
-       [
-        8.19,
-        19.09
-       ],
-       [
-        19.59,
-        26.98
-       ],
-       [
-        27.48,
-        32.28
-       ],
-       [
-        32.78,
-        44.19
-       ],
-       [
-        44.69,
-        50.29
-       ],
-       [
-        50.79,
-        59.13
-       ],
-       [
-        59.63,
-        67.51
-       ],
-       [
-        68.01,
-        77.29
-       ],
-       [
-        78.39,
-        81.84
-       ]
-      ],
-      "cues": [],
-      "duration": 82.44
-     },
+     "timing": null,
      "prompts": [],
-     "kind": "end:trap",
+     "kind": "page",
      "status": "draft",
-     "choices": []
+     "choices": [
+      {
+       "to": 341,
+       "text": "Pay every sack back, a coin at a time, and ask Bartle for honest work",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "ledger+1"
+       ]
+      },
+      {
+       "to": 341,
+       "text": "Tell Linnet everything before anyone else does",
+       "needs": "",
+       "effects": [
+        "good+1",
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 340,
+       "text": "Take the bag of flour and leave before dawn",
+       "needs": "",
+       "effects": []
+      }
+     ]
     },
     {
      "n": 68,
@@ -13736,6 +13729,15 @@ window.FGW_LORE = {
         "charisma+1",
         "good+1"
        ]
+      },
+      {
+       "to": 351,
+       "text": "Take the stripes, and teach the quiet recruits to read",
+       "needs": "speech 1",
+       "effects": [
+        "speech+1",
+        "good+1"
+       ]
       }
      ]
     },
@@ -13911,7 +13913,7 @@ window.FGW_LORE = {
       {
        "to": 216,
        "text": "Reach for something rarer: Hero of the Lands",
-       "needs": "spear 2 and good 2 or item:scar and defence 2",
+       "needs": "spear 1 and good 1 or item:scar and defence 1",
        "effects": []
       },
       {
@@ -13925,6 +13927,15 @@ window.FGW_LORE = {
        "text": "Take the quiet way: Medals in a Drawer",
        "needs": "law 1",
        "effects": []
+      },
+      {
+       "to": 353,
+       "text": "Make soup for the whole gate on the first night",
+       "needs": "good 1",
+       "effects": [
+        "good+1",
+        "health+1"
+       ]
       }
      ]
     },
@@ -14356,7 +14367,7 @@ window.FGW_LORE = {
       {
        "to": 244,
        "text": "Reach for something rarer: The Auditor Who Found a Kingdom",
-       "needs": "ledger 2 and intelligence 2",
+       "needs": "ledger 1 and intelligence 1",
        "effects": []
       },
       {
@@ -15429,7 +15440,7 @@ window.FGW_LORE = {
       {
        "to": 274,
        "text": "Reach for something rarer: The Door That Opens Inward",
-       "needs": "runes 3",
+       "needs": "runes 2",
        "effects": []
       },
       {
@@ -15510,7 +15521,7 @@ window.FGW_LORE = {
       {
        "to": 223,
        "text": "Reach for something rarer: The Keeper of Second Chances",
-       "needs": "good 2 and healing 2",
+       "needs": "good 1 and healing 1",
        "effects": []
       },
       {
@@ -15721,6 +15732,14 @@ window.FGW_LORE = {
         "healing+1",
         "health+1"
        ]
+      },
+      {
+       "to": 349,
+       "text": "Open the tower door and light a lantern",
+       "needs": "good 2",
+       "effects": [
+        "good+1"
+       ]
       }
      ]
     },
@@ -15816,6 +15835,14 @@ window.FGW_LORE = {
        "text": "Take the quiet way: A Quiet Distance",
        "needs": "grave 1",
        "effects": []
+      },
+      {
+       "to": 349,
+       "text": "Stop, and sit with the dead until they sleep",
+       "needs": "good 2",
+       "effects": [
+        "good+1"
+       ]
       }
      ]
     },
@@ -15955,6 +15982,15 @@ window.FGW_LORE = {
        "text": "Settle into your calling: Baron Brassback's Heir",
        "needs": "evil 1 and ledger 1",
        "effects": []
+      },
+      {
+       "to": 345,
+       "text": "Give the Baron's brass back, in front of the whole market",
+       "needs": "good 2",
+       "effects": [
+        "good+1",
+        "law+1"
+       ]
       }
      ]
     },
@@ -16214,7 +16250,7 @@ window.FGW_LORE = {
       {
        "to": 224,
        "text": "Reach for something rarer: The Wall That Walked",
-       "needs": "spear 2 and works 1",
+       "needs": "spear 1 and works 1",
        "effects": []
       },
       {
@@ -16228,6 +16264,15 @@ window.FGW_LORE = {
        "text": "Take the quiet way: The Quiet Watch",
        "needs": "defence 1",
        "effects": []
+      },
+      {
+       "to": 352,
+       "text": "Sing the night watch a lullaby",
+       "needs": "charisma 1",
+       "effects": [
+        "charisma+1",
+        "good+1"
+       ]
       }
      ]
     },
@@ -16566,7 +16611,7 @@ window.FGW_LORE = {
       {
        "to": 235,
        "text": "Reach for something rarer: The Day the Horde Learned",
-       "needs": "speech 2 and horde 1",
+       "needs": "speech 1 and horde 1",
        "effects": []
       },
       {
@@ -16704,7 +16749,7 @@ window.FGW_LORE = {
       {
        "to": 292,
        "text": "Reach for something rarer: The Rust King's Old Friend",
-       "needs": "grave 2 and horde 1",
+       "needs": "grave 1 and horde 1",
        "effects": []
       },
       {
@@ -16718,6 +16763,14 @@ window.FGW_LORE = {
        "text": "Take the quiet way: The Crown in the Cellar",
        "needs": "grave 1 and item:crown",
        "effects": []
+      },
+      {
+       "to": 348,
+       "text": "Carry the crown to the King yourself, and ask to be forgiven",
+       "needs": "good 2",
+       "effects": [
+        "good+1"
+       ]
       }
      ]
     },
@@ -16869,7 +16922,7 @@ window.FGW_LORE = {
       {
        "to": 221,
        "text": "Reach for something rarer: The Mender of the Rings",
-       "needs": "forge 3 and runes 1",
+       "needs": "forge 2 and runes 1",
        "effects": []
       },
       {
@@ -16934,7 +16987,7 @@ window.FGW_LORE = {
       {
        "to": 222,
        "text": "Reach for something rarer: Both Sides of the Bridge",
-       "needs": "works 2 and horde 2",
+       "needs": "works 1 and horde 1",
        "effects": []
       },
       {
@@ -17016,7 +17069,7 @@ window.FGW_LORE = {
       {
        "to": 245,
        "text": "Reach for something rarer: The Shadow Treasury",
-       "needs": "evil 1 and ledger 2 and good 1",
+       "needs": "evil 1 and ledger 1 and good 1",
        "effects": []
       },
       {
@@ -17028,7 +17081,7 @@ window.FGW_LORE = {
       {
        "to": 255,
        "text": "Reach for something rarer: The Smuggler's Secret Treasure",
-       "needs": "trade 2 and stealth 1",
+       "needs": "trade 1 and stealth 1",
        "effects": []
       },
       {
@@ -17121,6 +17174,15 @@ window.FGW_LORE = {
        "text": "Take the quiet way: A Wall Without a War",
        "needs": "spear 1",
        "effects": []
+      },
+      {
+       "to": 351,
+       "text": "Turn the watch house into a school for both peoples' children",
+       "needs": "speech 1",
+       "effects": [
+        "speech+1",
+        "good+1"
+       ]
       }
      ]
     },
@@ -17277,7 +17339,7 @@ window.FGW_LORE = {
       {
        "to": 264,
        "text": "Reach for something rarer: The Gear That Hears",
-       "needs": "forge 3 and intelligence 2",
+       "needs": "forge 2 and intelligence 1",
        "effects": []
       },
       {
@@ -17626,7 +17688,7 @@ window.FGW_LORE = {
       {
        "to": 220,
        "text": "Reach for something rarer: Founder of the Second Meadow",
-       "needs": "runes 2 and item:heartbook",
+       "needs": "runes 1 and item:heartbook",
        "effects": []
       },
       {
@@ -17772,7 +17834,7 @@ window.FGW_LORE = {
       {
        "to": 219,
        "text": "Reach for something rarer: The King's Own Chair",
-       "needs": "horde 2 and speech 1",
+       "needs": "horde 1 and speech 1",
        "effects": []
       },
       {
@@ -17903,7 +17965,7 @@ window.FGW_LORE = {
       {
        "to": 254,
        "text": "Reach for something rarer: The Road That Pays Everyone",
-       "needs": "trade 2 and good 1",
+       "needs": "trade 1 and good 1",
        "effects": []
       },
       {
@@ -18852,7 +18914,7 @@ window.FGW_LORE = {
       {
        "to": 217,
        "text": "Step back through the mist, ahead of yourself",
-       "needs": "runes 2 and item:mistmap",
+       "needs": "runes 1 and item:mistmap",
        "effects": []
       },
       {
@@ -19476,8 +19538,16 @@ window.FGW_LORE = {
       {
        "to": 273,
        "text": "Reach for something rarer: The Tyrant Who Was Forgiven",
-       "needs": "evil 2 and good 1",
+       "needs": "evil 1 and good 1",
        "effects": []
+      },
+      {
+       "to": 348,
+       "text": "Send the crown back with a note: you are sorry, and you are done",
+       "needs": "good 2",
+       "effects": [
+        "good+1"
+       ]
       }
      ]
     },
@@ -20306,67 +20376,67 @@ window.FGW_LORE = {
       {
        "to": 216,
        "text": "Reach for something rarer: Hero of the Lands",
-       "needs": "spear 2 and good 2 or item:scar and defence 2",
+       "needs": "spear 1 and good 1 or item:scar and defence 1",
        "effects": []
       },
       {
        "to": 218,
        "text": "Reach for something rarer: The Remembered",
-       "needs": "intelligence 3",
+       "needs": "intelligence 2",
        "effects": []
       },
       {
        "to": 220,
        "text": "Reach for something rarer: Founder of the Second Meadow",
-       "needs": "runes 2 and item:heartbook",
+       "needs": "runes 1 and item:heartbook",
        "effects": []
       },
       {
        "to": 222,
        "text": "Reach for something rarer: Both Sides of the Bridge",
-       "needs": "works 2 and horde 2",
+       "needs": "works 1 and horde 1",
        "effects": []
       },
       {
        "to": 224,
        "text": "Reach for something rarer: The Wall That Walked",
-       "needs": "spear 2 and works 1",
+       "needs": "spear 1 and works 1",
        "effects": []
       },
       {
        "to": 235,
        "text": "Reach for something rarer: The Day the Horde Learned",
-       "needs": "speech 2 and horde 1",
+       "needs": "speech 1 and horde 1",
        "effects": []
       },
       {
        "to": 245,
        "text": "Reach for something rarer: The Shadow Treasury",
-       "needs": "evil 1 and ledger 2 and good 1",
+       "needs": "evil 1 and ledger 1 and good 1",
        "effects": []
       },
       {
        "to": 255,
        "text": "Reach for something rarer: The Smuggler's Secret Treasure",
-       "needs": "trade 2 and stealth 1",
+       "needs": "trade 1 and stealth 1",
        "effects": []
       },
       {
        "to": 273,
        "text": "Reach for something rarer: The Tyrant Who Was Forgiven",
-       "needs": "evil 2 and good 1",
+       "needs": "evil 1 and good 1",
        "effects": []
       },
       {
        "to": 282,
        "text": "Reach for something rarer: The Iron Captain's Last Orders",
-       "needs": "evil 1 and defence 2",
+       "needs": "evil 1 and defence 1",
        "effects": []
       },
       {
        "to": 292,
        "text": "Reach for something rarer: The Rust King's Old Friend",
-       "needs": "grave 2 and horde 1",
+       "needs": "grave 1 and horde 1",
        "effects": []
       },
       {
@@ -20428,61 +20498,61 @@ window.FGW_LORE = {
       {
        "to": 217,
        "text": "Reach for something rarer: The Visitor from Tomorrow",
-       "needs": "runes 2 and item:mistmap",
+       "needs": "runes 1 and item:mistmap",
        "effects": []
       },
       {
        "to": 219,
        "text": "Reach for something rarer: The King's Own Chair",
-       "needs": "horde 2 and speech 1",
+       "needs": "horde 1 and speech 1",
        "effects": []
       },
       {
        "to": 221,
        "text": "Reach for something rarer: The Mender of the Rings",
-       "needs": "forge 3 and runes 1",
+       "needs": "forge 2 and runes 1",
        "effects": []
       },
       {
        "to": 223,
        "text": "Reach for something rarer: The Keeper of Second Chances",
-       "needs": "good 2 and healing 2",
+       "needs": "good 1 and healing 1",
        "effects": []
       },
       {
        "to": 234,
        "text": "Reach for something rarer: The Teacher of Heroes",
-       "needs": "speech 2 and good 1",
+       "needs": "speech 1 and good 1",
        "effects": []
       },
       {
        "to": 244,
        "text": "Reach for something rarer: The Auditor Who Found a Kingdom",
-       "needs": "ledger 2 and intelligence 2",
+       "needs": "ledger 1 and intelligence 1",
        "effects": []
       },
       {
        "to": 254,
        "text": "Reach for something rarer: The Road That Pays Everyone",
-       "needs": "trade 2 and good 1",
+       "needs": "trade 1 and good 1",
        "effects": []
       },
       {
        "to": 264,
        "text": "Reach for something rarer: The Gear That Hears",
-       "needs": "forge 3 and intelligence 2",
+       "needs": "forge 2 and intelligence 1",
        "effects": []
       },
       {
        "to": 274,
        "text": "Reach for something rarer: The Door That Opens Inward",
-       "needs": "runes 3",
+       "needs": "runes 2",
        "effects": []
       },
       {
        "to": 291,
        "text": "Reach for something rarer: The Lantern of the Dead",
-       "needs": "grave 2 and good 1",
+       "needs": "grave 1 and good 1",
        "effects": []
       },
       {
@@ -22718,6 +22788,14 @@ window.FGW_LORE = {
        "effects": [
         "health+1"
        ]
+      },
+      {
+       "to": 345,
+       "text": "Give the whole silver to the fair",
+       "needs": "good 3",
+       "effects": [
+        "good+1"
+       ]
       }
      ]
     },
@@ -22829,6 +22907,14 @@ window.FGW_LORE = {
        "effects": [
         "strength+1"
        ]
+      },
+      {
+       "to": 345,
+       "text": "Close the hall for a day and give the fair a whole barrel",
+       "needs": "good 2",
+       "effects": [
+        "good+1"
+       ]
       }
      ]
     },
@@ -22865,6 +22951,14 @@ window.FGW_LORE = {
        "effects": [
         "strength+1"
        ]
+      },
+      {
+       "to": 346,
+       "text": "Pay the toll for every traveller who cannot",
+       "needs": "good 2",
+       "effects": [
+        "good+1"
+       ]
       }
      ]
     },
@@ -22900,6 +22994,15 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "strength+1"
+       ]
+      },
+      {
+       "to": 346,
+       "text": "Tell Pim everything, and open the ledgers",
+       "needs": "good 2",
+       "effects": [
+        "good+1",
+        "law+1"
        ]
       }
      ]
@@ -22938,6 +23041,14 @@ window.FGW_LORE = {
        "effects": [
         "health+1"
        ]
+      },
+      {
+       "to": 347,
+       "text": "Say thank you, and stay at the inn instead",
+       "needs": "good 2",
+       "effects": [
+        "good+1"
+       ]
       }
      ]
     },
@@ -22975,6 +23086,14 @@ window.FGW_LORE = {
        "effects": [
         "strength+1"
        ]
+      },
+      {
+       "to": 344,
+       "text": "Lay down the spear and ask the boy to teach you to cook",
+       "needs": "good 2",
+       "effects": [
+        "good+1"
+       ]
       }
      ]
     },
@@ -23010,6 +23129,14 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "strength+1"
+       ]
+      },
+      {
+       "to": 347,
+       "text": "Give the silver to the quartermaster and ask what she would do",
+       "needs": "good 2",
+       "effects": [
+        "good+1"
        ]
       }
      ]
@@ -23085,6 +23212,14 @@ window.FGW_LORE = {
        "effects": [
         "health+1"
        ]
+      },
+      {
+       "to": 344,
+       "text": "Lay the spear down on the causeway and ask the Iron Captain to do the same",
+       "needs": "good 2",
+       "effects": [
+        "good+1"
+       ]
       }
      ]
     },
@@ -23120,6 +23255,14 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "strength+1"
+       ]
+      },
+      {
+       "to": 347,
+       "text": "Pass the first bowl to the thin boy, and sit down beside him",
+       "needs": "good 2",
+       "effects": [
+        "good+1"
        ]
       }
      ]
@@ -23544,6 +23687,299 @@ window.FGW_LORE = {
        "effects": []
       }
      ]
+    },
+    {
+     "n": 340,
+     "title": "A Bag of Flour and No Name",
+     "epilogue": false,
+     "paragraphs": [
+      "Bartle counts the half-sacks one evening.",
+      "All of them. Every half-sack in the mill, twice, with his nose almost touching the scales because his eyes are so bad. You watch him from the top of the stairs. It takes him until it is dark.",
+      "Then he sits down on a sack of flour, very slowly, and puts his face in his floury hands, and does not say anything at all.",
+      "He knows. Of course he knows. Bartle has been a miller for forty years.",
+      "In the morning he does not shout. He gives you your wages, the last ones, counted out onto the table one coin at a time, every one of them there. Then he gives you a bag of flour. A full one, not a half.",
+      "\"So you don't go hungry on the road,\" says Bartle. He does not look at you.",
+      "Linnet is at the bakery door when you walk past. She does not look at you either. Corby, at the inn, pretends he has never seen you before in his life.",
+      "You walk out of the meadow with a bag of flour on your back, which is all you have, and a name that nobody in the meadow will say kindly again.",
+      "On the road, a long way off, you think you hear the Heart ticking. It sounds the same as it always did. It does not care what you did. Somehow that makes it worse.",
+      "You can go back to the last knot, and choose again."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "draft",
+     "choices": []
+    },
+    {
+     "n": 341,
+     "title": "Bartle's New Apprentice",
+     "epilogue": false,
+     "paragraphs": [
+      "You pay back every half-sack.",
+      "It takes the whole month. You sweep the floor before dawn. You carry the sacks without being asked. Each Friday you put a few coins on Bartle's table, counted out one at a time, and each Friday he looks at them, and at you, and says nothing.",
+      "*Clink.*",
+      "On the fifth Friday, he pushes the coins back across the table.",
+      "\"Enough,\" says Bartle. \"A person who pays like that is a person who is sorry. I would rather have an apprentice than a thief.\"",
+      "He teaches you the scales. He teaches you how to feel the weight of a sack through the sacking, and how to tell good flour by the way it clings to a thumb. Linnet, at the bakery door, nods to you now, and on Saturdays she saves you the end of the loaf.",
+      "You made a mistake, and mended it, and the meadow remembers both.",
+      "The mill is warm, and the scales are true. To be continued."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "draft",
+     "choices": []
+    },
+    {
+     "n": 342,
+     "title": "The Gravedigger's Apology",
+     "epilogue": false,
+     "paragraphs": [
+      "You give back every button.",
+      "You carry them up from the vinegar and the sack in a basket, one by one, and set each in its hole in the old earth. It takes three nights. Sergeant Thorne holds the lantern. She does not say anything, and she does not leave.",
+      "*Scrape.*",
+      "Then you dig. All that season you dig graves for the people the meadow has lost, and when the digging is done you tend the field. Crow, with his back turned, hands you a rag without comment. Later, with his back still turned, he hands you the spade.",
+      "\"Keep it,\" says Crow. \"It knows you now.\"",
+      "On the first frost, somebody leaves a bowl of soup at the gate of the field. It is Linnet. She does not stay to see you eat it, which is how you know you are forgiven.",
+      "You did a wrong thing, and put it right, and the field is quieter for it.",
+      "The spade is yours, and the field is green. To be continued."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "draft",
+     "choices": []
+    },
+    {
+     "n": 343,
+     "title": "Caught With the Buttons",
+     "epilogue": false,
+     "paragraphs": [
+      "You fill your pockets. Then a sack. Then you come back the next night with a bigger sack.",
+      "It is easy. The buttons come up out of the old earth in handfuls, green and crusty, and they clean up bright with a little vinegar. Hask the trader buys them without asking where they came from. Soon you have a purse that clinks when you walk.",
+      "On the fifth night, you are digging in the dark with your sack half full when a lantern comes up behind you.",
+      "It is Sergeant Thorne.",
+      "She does not shout. That is the worst part. She stands there with the lantern held high, looking at the hole you have dug, and the bones at the bottom of it, which you have been careful not to look at, and the sack of dead soldiers' buttons in your hands.",
+      "\"They were the enemy,\" you say. \"They don't need them.\"",
+      "\"They were people,\" says Thorne. \"Same as the ones up the hill. Same as you.\"",
+      "She takes the sack. She does not take your arm. She just walks beside you, all the way back up to the meadow, and by the time the sun comes up, everybody knows.",
+      "Nobody says anything to you. Nobody needs to. Linnet crosses the square so she does not have to pass you. Ivo looks at the ground. Crow, when you go to say sorry, just turns his back and goes on digging, filling in your hole.",
+      "You leave before breakfast, with your bag and the silver, which suddenly is not worth very much.",
+      "You can go back to the last knot, and choose again."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "draft",
+     "choices": []
+    },
+    {
+     "n": 344,
+     "title": "The Captain Who Laid Down the Spear",
+     "epilogue": false,
+     "paragraphs": [
+      "You lay the spear on the table.",
+      "It makes a soft sound on the planks, a long steel *clunk*, and the whole company looks up from its supper. You stand there with your hands empty, feeling as if you had put down something heavy that you had been carrying for a very long time.",
+      "*Clunk.*",
+      "\"I would like to learn to cook,\" you say.",
+      "The thin boy, who has been ladling stew with enormous seriousness, looks at you for a long moment. Then he hands you the spoon.",
+      "He is a hard teacher. Too much salt, he says. Too little. The onions go in before the meat, not after. By the end of the month the Free Spears are the best-fed company in the valley, and the quartermaster has started to say please.",
+      "You still hold a line when one is needed. But the line is mostly queues, now, and the enemy mostly hunger.",
+      "The pot is on, and the spoon is yours. To be continued."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "draft",
+     "choices": []
+    },
+    {
+     "n": 345,
+     "title": "The Fair That Paid for Itself",
+     "epilogue": false,
+     "paragraphs": [
+      "You give the whole silver to the fair.",
+      "It is a grand idea, and a slightly silly one. You walk through the market at dawn with a bag in each hand and pay every stall-holder their day's takings in advance. Then you hang a sign on the bridge: *Everything is free today. Come as you are.*",
+      "*Cheer!*",
+      "By noon the bridge is packed. Children run between the stalls with their cheeks full of honey. Bartle gives a speech. A boy wins a goat. Linnet hands out bread by the armful. The baron's paymaster, red-faced and bewildered, tries to pay for a pie and is told he cannot.",
+      "By evening, the whole valley is singing, and nobody is quite sure who paid for it.",
+      "It turns out to have been very good business. Everyone who was fed remembers. Everyone who remembers sends a customer.",
+      "The money is gone, and the friends are many. To be continued."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "draft",
+     "choices": []
+    },
+    {
+     "n": 346,
+     "title": "The Toll Paid Forward",
+     "epilogue": false,
+     "paragraphs": [
+      "You pay the toll for every traveller who cannot.",
+      "It starts with a family with an empty cart, one wet evening, and a child who is trying very hard not to cry. You wave them through, and put the coin in the tin yourself.",
+      "*Clink.*",
+      "The next day, two more. The day after, five. You put a lamp in the window of the toll-keeper's cottage and a bowl of soup on the sill, and a small hand-painted sign on the post: *If you cannot pay, you can still pass.*",
+      "The tin runs low. Then, strangely, it fills. People who passed with nothing return with something: a loaf, a ribbon, three copper coins, a story. A woman brings a cheese the size of a wheel.",
+      "The road has never been so busy. The keeper, who turns out to be a good listener, keeps a kettle going day and night.",
+      "The toll is paid, and the road is open. To be continued."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "draft",
+     "choices": []
+    },
+    {
+     "n": 347,
+     "title": "The Mercenary Who Stayed for Supper",
+     "epilogue": false,
+     "paragraphs": [
+      "The company goes on to the next job, and you stay.",
+      "It is a quiet morning, with mist on the river. The spears go by in a long line, bright and busy, and at the end of it the thin boy turns and waves. You wave back. Then you turn, and walk the other way.",
+      "*Tramp.*",
+      "The quartermaster is waiting at the inn with her arms folded. She has not gone with them. She has a limp, she explains, and a sharp tongue, and a very good stew.",
+      "\"I saved you a seat,\" she says. \"Sit down. You have been in the wrong job for years.\"",
+      "You sit. The stew is hot. The inn is warm. Nobody in the room asks what you used to be.",
+      "By the end of the winter you are washing up, and by the spring you are cooking. The company writes, and you write back, and every time somebody passes through, there is always a bowl.",
+      "The spear is on the wall, and the soup is hot. To be continued."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "draft",
+     "choices": []
+    },
+    {
+     "n": 348,
+     "title": "The Crown Given Back",
+     "epilogue": false,
+     "paragraphs": [
+      "You carry the crown to the King yourself.",
+      "It is a long walk, with the iron cold against your chest, wrapped in a blanket as if it might wake. The Keep is quiet. The cellar is dim. The old Rust King sits in his chair beside the Heart, wrapped in his own blanket, and opens one pale eye.",
+      "*Tick.*",
+      "You kneel, and put the crown in his lap.",
+      "\"I took something that was not mine,\" you say. \"I would like to give it back. And I would like to be forgiven, if that is something that can be asked.\"",
+      "He looks at the crown for a very long time. Then he looks at you. His face is as kind as it is tired.",
+      "\"It can be asked,\" says the King. \"And it can be given. Stand up.\"",
+      "He sets the crown on a shelf, where it gathers dust. That night you sleep in the Keep's warm kitchen, with a bowl of soup and a heap of blankets, and nobody locks the door.",
+      "The crown is home, and the quiet is kind. To be continued."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "draft",
+     "choices": []
+    },
+    {
+     "n": 349,
+     "title": "The Tower With the Open Door",
+     "epilogue": false,
+     "paragraphs": [
+      "You open the tower door.",
+      "It has been shut for a season. The hinges shriek. A cold wind comes in, smelling of reeds and rain. You stand on the threshold with a lantern in your hand, the light swaying across the wet black stones, and you light it, slowly, with a spark.",
+      "*Flicker.*",
+      "The marsh comes. Frogs first, then a heron, then a line of small blue lights drifting up from the reeds. Then people, very carefully, in ones and twos: a ferryman, a girl with a net, a woman with a kettle.",
+      "Nobody says anything about the rusted army, standing in the water. It is simply not what they came for. They came because the lantern was lit.",
+      "By the end of the evening there are forty people in the tower, and a fire in the grate, and somebody has found a fiddle. A boy is asleep on the stairs.",
+      "The door is open, and the lamp is lit. To be continued."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "draft",
+     "choices": []
+    },
+    {
+     "n": 350,
+     "title": "The Spear Becomes a Spade",
+     "epilogue": false,
+     "paragraphs": [
+      "You plant beans where the line stood.",
+      "It was Thorne's idea, though she would never say so. She leans on her spear at the edge of the field one spring morning, looking at the trampled ground, and says: \"That would be good for beans.\"",
+      "*Scrape.*",
+      "So you plant them. Row on row, along the line where the shield wall held, with a spade in place of a spear, and the old watch standing round with watering cans looking faintly embarrassed. A very small child, who is not supposed to be there, brings a bucket.",
+      "By midsummer the field is green. By autumn it is a thicket of vines, heavy with pods, and the watch eat beans for a month and complain, cheerfully, about it.",
+      "Thorne never does admit that she was right.",
+      "The line is a garden, and the spade is yours. To be continued."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "draft",
+     "choices": []
+    },
+    {
+     "n": 351,
+     "title": "The Gentle Sergeant",
+     "epilogue": false,
+     "paragraphs": [
+      "You teach the quiet recruits to read.",
+      "It starts with one, a boy at the back of the line who looks at the orders on the notice-board and says nothing. You write the first letters on a slate at the end of a drill and hand it to him. He holds it as if it might break.",
+      "*Scratch.*",
+      "By the end of the month there are twelve of them, sitting in a ring on the barracks floor with their spears propped against the wall. You teach them the way you were taught: one word at a time, with a little patience and a good deal of soup.",
+      "The sergeants stop calling you hard. They start calling you *the Gentle Sergeant*, which is not a compliment, and which you decide to take as one.",
+      "By midwinter the barracks has a library of nine books, and a boy who reads aloud at supper.",
+      "The slate is chalked, and the stories are told. To be continued."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "draft",
+     "choices": []
+    },
+    {
+     "n": 352,
+     "title": "Lullaby on the Wall",
+     "epilogue": false,
+     "paragraphs": [
+      "You sing the night watch a lullaby.",
+      "It is the middle of a very long, very cold night. The stars are small and hard. The watch is stiff and sleepy and nobody has said a word for an hour. You hum, to keep awake, a tune you half remember, and then, quite softly, the words.",
+      "*La, la, la.*",
+      "The sentry beside you leans on his spear and listens. The one beyond him begins to hum too. Within a verse the whole wall is singing, very quietly, in low voices, to the dark.",
+      "Out on the road, in the Horde's camp, something stirs. A sentry on the other side lifts his head. And then, very faintly, across the cold and the quiet, the tune comes back to you, in a language you do not know.",
+      "Nobody attacks. Nobody wants to. You sing three verses, and so do they, and the dawn comes up grey and gentle.",
+      "The wall is singing, and the road is quiet. To be continued."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "draft",
+     "choices": []
+    },
+    {
+     "n": 353,
+     "title": "The Warrior Who Learned to Cook",
+     "epilogue": false,
+     "paragraphs": [
+      "You make soup for the whole gate on the first night.",
+      "It is not a plan. You find a pot, a sack of barley and half a cabbage, and a very large spoon, and by dusk there is a great steaming cauldron in the middle of the yard. The watch come over, one at a time, sniffing.",
+      "*Slurp.*",
+      "It is not very good soup. It is, however, hot. Sergeant Holm has three bowls and says it is the best thing he has had since the Works. The cook, a round woman with arms like hams, tastes it, narrows her eyes, and adds a handful of salt.",
+      "\"Again tomorrow,\" she says. \"But properly.\"",
+      "You spend the winter learning. How to chop an onion without crying. How to make bread that rises. How to feed forty people on four turnips and an argument. By spring, the kitchen is yours, and the watch is the best-fed in the valley.",
+      "The pot is hot, and the table is full. To be continued."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "draft",
+     "choices": []
     }
    ],
    "cyoa": {
@@ -23620,8 +24056,6 @@ window.FGW_LORE = {
      49,
      63,
      65,
-     66,
-     67,
      71,
      78,
      90,

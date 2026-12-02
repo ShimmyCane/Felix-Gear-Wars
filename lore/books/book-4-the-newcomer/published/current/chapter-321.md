@@ -18,3 +18,4 @@ You could send her home with her coin. Or you could take it, and wave.
 
 - [210] Send the child home with the coin {health+1}
 - [210] Take the coin and wave {strength+1}
+- [345] Close the hall for a day and give the fair a whole barrel (needs good 2) {good+1}

@@ -23,6 +23,7 @@ She means it. You can see that she means it.
 - [167] Hold the new gate through the first winter {defence+1, works+1}
 - [210] Ride out after the Horde at the ford {spear+1, strength+1}
 - [77] Take your pay and buy a farm below the Keep {coins+2}
-- [216] Reach for something rarer: Hero of the Lands (needs spear 2 and good 2 or item:scar and defence 2)
+- [216] Reach for something rarer: Hero of the Lands (needs spear 1 and good 1 or item:scar and defence 1)
 - [228] Settle into your calling: The Wall in Bloom (needs good 1)
 - [232] Take the quiet way: Medals in a Drawer (needs law 1)
+- [353] Make soup for the whole gate on the first night (needs good 1) {good+1, health+1}

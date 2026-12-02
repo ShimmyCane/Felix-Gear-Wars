@@ -25,6 +25,6 @@ The ladle is waiting by the furnace.
 - [212] Stop the works and mend the ladle yourself {good+1, coins-2, ledger+1, forge+1}
 - [141] Leave the works and make tools in a shop of your own (needs forge 2) {forge+1}
 - [139] Pour one more batch first
-- [264] Reach for something rarer: The Gear That Hears (needs forge 3 and intelligence 2)
+- [264] Reach for something rarer: The Gear That Hears (needs forge 2 and intelligence 1)
 - [267] Settle into your calling: The Toy Maker (needs forge 1 and good 1)
 - [270] Take the quiet way: The Broken Anvil (needs forge 1)

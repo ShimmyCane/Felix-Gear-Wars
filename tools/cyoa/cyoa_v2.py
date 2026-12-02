@@ -84,7 +84,15 @@ def report(book, meta, readers=20000, seed=3):
                 warn.append('ending %d (%s) is on a Good road but a way in needs evil %d' % (n, pages[n]['title'], lv['evil']))
             if al == 'Evil' and lv.get('good', 0) >= 2:
                 warn.append('ending %d (%s) is on an Evil road but a way in needs good %d' % (n, pages[n]['title'], lv['good']))
-    return dict(readers=readers, ending_target=cfg.get('ending_target'), ends=len(ends_all), by_bucket=by_bucket, by_road=by_road, reach_bucket=reach_bucket,
+    # arcs: of the readers who end on the roads an arc is about, how many end on an ending tagged with that arc
+    arcs = {}
+    for key, spec in cfg.get('arcs', {}).items():
+        on = sum(v for n, v in ends.items() if meta.get(n, {}).get('road') in spec['roads'])
+        hit = sum(v for n, v in ends.items() if meta.get(n, {}).get('road') in spec['roads'] and meta.get(n, {}).get('arc') == key)
+        arcs[key] = dict(spec, on=on, hit=hit)
+        if on and abs(hit / float(on) - spec['share']) > 0.05:
+            warn.append('arc %s: %.0f%% %s, target %.0f%%' % (key, 100.0 * hit / on, spec['label'], 100 * spec['share']))
+    return dict(arcs=arcs, readers=readers, ending_target=cfg.get('ending_target'), ends=len(ends_all), by_bucket=by_bucket, by_road=by_road, reach_bucket=reach_bucket,
                 reach_road=reach_road, warn=warn, roads=roads, buckets=buckets)
 
 
@@ -104,6 +112,9 @@ def to_markdown(r):
         c = r['by_road'].get(k, Counter())
         lines.append('| %s | %s | %s | %d | %d | %d | %d | %d | %.1f%% |' % (road['name'], road['dimension'], road['alignment'], c['A'], c['B'], c['C'], c['D'],
                                                                        sum(c.values()), 100.0 * r['reach_road'][k] / r['readers']))
+    lines += ['', '## Arcs', '', '| Arc | Target | Readers on those roads | Readers who reach the arc | Share |', '|---|---|---|---|---|']
+    for key, a in r.get('arcs', {}).items():
+        lines.append('| %s | %.0f%% %s | %d | %d | %.0f%% |' % (a['name'], 100 * a['share'], a['label'], a['on'], a['hit'], 100.0 * a['hit'] / a['on'] if a['on'] else 0))
     lines += ['', '## Warnings', ''] + (['- ' + w for w in r['warn']] or ['none'])
     return '\n'.join(lines) + '\n'
 
