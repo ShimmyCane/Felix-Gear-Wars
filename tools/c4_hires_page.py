@@ -1,12 +1,13 @@
 """Builds the review page for the Campaign 4 hi-res buildings from tools/c4_hires_page.html.
 
 The page draws with the asset viewer's own code: the geometry and sprite-baking section of tools/inspector_template.html is copied in
-as it stands, with four changes so a 40-voxel-per-cell building keeps its detail (the viewer caps a drawing at 24 voxels to the cell):
+as it stands, with six changes so a 40-voxel-per-cell building keeps its detail (the viewer caps a drawing at 24 voxels to the cell):
   1. LOD 24 -> 96 (no grouping of voxels into blocks),
   2. the drawing may be taller than it is wide (the viewer clips at the grid width),
   3. the thin outline that hides seams is finer at large sizes,
   4. a smaller sprite cache (each sprite is bigger),
-  5. a drawing may hold several tags on one voxel (poses, crop stages and glow overlap); one voxel per tag is kept, the later part wins.
+  5. room above the far corner of the ground for low drawings (they were clipped),
+  6. a drawing may hold several tags on one voxel (poses, crop stages and glow overlap); one voxel per tag is kept, the later part wins.
 """
 import json
 import os
@@ -27,6 +28,7 @@ def engine():
         ('const outline = G <= 16;', 'const outline = true;'),
         ('k.lineWidth = 0.35;', 'k.lineWidth = G <= 16 ? 0.35 : 0.1;'),
         ('const CACHE_MAX = 240;', 'const CACHE_MAX = 90;'),
+        ('const OY = maxZ * VS + 6,', 'const OY = maxZ * VS + G * HH + 6,'),
         # 5. state tags (poses, crop stages, glow) overlap in space: keep a voxel per tag, and let the later part win when drawn
         ('function voxelizeParts(spec, F) {\n    const map = new Map();', 'function voxelizeParts(spec, F) {\n    const map = new Map();\n    let ord = 0;'),
         ('out.push({ x: x, y: y, z: z, c: v.c });', 'out.push({ x: x, y: y, z: z, c: v.c, n: v.n || 0 });'),
