@@ -32,7 +32,8 @@
   function setTest(on) { try { localStorage.setItem(TEST_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ } }
   // High-resolution buildings (settings toggle, off by default): the farm, mill and bakery are drawn at 40 voxels to the cell when the
   // player is zoomed right in, and the zoom can go in further. The drawings load only when this is on (js/c4-hires-art.js).
-  var HIRES_KEY = 'fgw.c4.hires', HI_ZOOM = 0.9, HI_MAX_ZOOM = 3;
+  // high-resolution drawings stay on until the valley is zoomed out four times further than before (it was 0.9)
+  var HIRES_KEY = 'fgw.c4.hires', HI_ZOOM = 0.9 / 4, HI_MAX_ZOOM = 3;
   function hiresOn() { try { return localStorage.getItem(HIRES_KEY) === '1'; } catch (e) { return false; } }
   function setHires(on) { try { localStorage.setItem(HIRES_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ } }
   function campaignOpen() { return testOn() || previewOn() || campaign3Done(); }
@@ -280,6 +281,7 @@
     else if (carry) SIM.nextLevel(S, id);
     else S = SIM.create(id);
     selType = null; selVillager = null; selFarm = null; selSite = null; selBuilding = null; focusB = null;   // starts in look mode: nothing is placed by accident
+    setHud(true);
     paused = false; setSpeed(1); endT = 0; panX = 0; panY = 0; rotK = 0;
     // a saved valley that is already finished offers its choice again at once: it is not played through again
     if (loaded && S.done) { endT = 1; setTimeout(showResult, 300); }
@@ -782,6 +784,8 @@
     if (!S) return;
     var nb = SIM.buildable(S).length;
     if (nb !== trayCount) { var had = trayCount; buildTray(); if (had >= 0) say('New buildings unlocked by the people in the valley.'); }
+    var doneN = S.goalsDone.filter(Boolean).length, totalN = current.goals.length;
+    $('hudMiniGoals').textContent = doneN === totalN ? 'All ' + totalN + ' goals ✔' : doneN + ' of ' + totalN + ' goals';
     var list = $('goalsList'); list.innerHTML = '';
     current.goals.forEach(function (g, i) {
       var pr = SIM.goalProgress(S, g), li = document.createElement('li');
@@ -813,6 +817,8 @@
     $('pauseBtn').textContent = paused ? 'Play' : 'Pause';
   }
   // The building panel's buttons (one handler for the whole panel, so a rebuilt panel still works).
+  // the level panel can be minimised to a small square that still shows the goals
+  function setHud(open) { $('hudPanel').hidden = !open; $('hudMini').hidden = open; }
   var DOING = { plant: 'walking out to plant a sapling', find: 'walking out to find a new outcrop', fell: 'walking out to fell a tree', clear: 'clearing a tree near the town' };
   function panelClick(e) {
     var id = e.target && e.target.id, b = selBuilding;
@@ -988,6 +994,8 @@
     // the rotate buttons turn the valley a quarter turn each way (the same as the two-finger twist)
     $('rotLeft').addEventListener('click', function () { rotK = (rotK + 3) % 4; say('Turned.'); });
     $('rotRight').addEventListener('click', function () { rotK = (rotK + 1) % 4; say('Turned.'); });
+    $('hudHide').addEventListener('click', function () { setHud(false); });
+    $('hudMini').addEventListener('click', function () { setHud(true); });
     $('quitBtn').addEventListener('click', function () { cancelAnimationFrame(raf); S = null; buildMap(); });
     $('resRetry').addEventListener('click', function () { startLevel(current.id); });
     // keep building: the goals are done, the valley goes on until the player moves to the next level
