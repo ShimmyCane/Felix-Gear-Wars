@@ -40,7 +40,7 @@
     butcher:    { name: 'Butcher',        size: 2, role: 'butcher', cost: { wood: 3, stone: 1 }, every: 6, uses: { meat: 2 }, makes: 'lard', note: 'Two meat make lard. Fat for candles and soap.' },
     chandlery:  { name: 'Chandlery',       size: 2, role: 'chandler', cost: { wood: 3, stone: 2 }, every: 6, uses: { lard: 1 }, makes: 'candles', chandler: true, note: 'Lard makes candles for the homes at night, and soap (two lard) once there are candles to spare: soap is a luxury.' },
     cheesemaker: { name: 'Cheese maker', size: 2, role: 'cheesemaker', cost: { wood: 3, stone: 2 }, every: 6, uses: { milk: 2 }, makes: 'cheese', note: 'Two milk make a cheese.' },
-    hunting:    { name: 'Hunting lodge', size: 1, role: 'hunter', cost: { wood: 3, stone: 1 }, every: 9, hunt: true, buffer: 32, home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'A hunter brings in game from the woods. A family lives upstairs.' },
+    hunting:    { name: 'Hunting lodge', size: 1, role: 'hunter', cost: { wood: 3, stone: 1 }, every: 6, hunt: true, buffer: 32, home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'A hunter brings in game from the woods. A family lives upstairs.' },
     store:      { name: 'Store',          size: 2, cost: { wood: 3 }, store: true, note: 'A second stockpile. Carriers bring the stock here.' },
     barn:       { name: 'Barn',           size: 2, role: 'farmer', cost: { wood: 4 }, every: 4, uses: { grain: 1 }, alt: { corn: 1 }, makes: 'feed', multiplier: 1.5, ownInputs: true, note: 'One grain makes one and a half feed for the animals: the barn is the efficient way to feed them.' },
     mill:       { name: 'Mill',           size: 2, role: 'miller', cost: { wood: 2, stone: 3 }, every: 3, uses: { grain: 2 }, makes: 'flour', ownInputs: true, note: 'Two grain make one flour. The miller fetches the grain.' },
@@ -48,7 +48,7 @@
     brewery:    { name: 'Brewery',        size: 2, role: 'brewer', cost: { wood: 3, stone: 2 }, every: 5, uses: { grain: 2 }, makes: 'beer', note: 'Two grain make a jug of beer.' },
     sawmill:    { name: 'Sawmill',        size: 2, role: 'sawyer', cost: { wood: 3, stone: 2 }, every: 4, uses: { wood: 2 }, makes: 'planks', ownInputs: true, note: 'Two logs make a plank. The sawyer fetches the logs.' },
     smithy:     { name: 'Smithy',         size: 2, role: 'ironsmith', cost: { wood: 3, stone: 3 }, every: 6, uses: { iron: 1, wood: 1 }, makes: 'tools', note: 'Iron and wood make a tool. Workers need tools.' },
-    fishery:    { name: 'Fishery',        size: 2, role: 'fisher', cost: { wood: 3, stone: 1 }, every: 6, fish: true, home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'Fish and game for the table. A family lives in the loft.' },
+    fishery:    { name: 'Fishery',        size: 2, role: 'fisher', cost: { wood: 3, stone: 1 }, every: 4, fish: true, home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'Fish and game for the table. A family lives in the loft.' },
     sheepfold:  { name: 'Sheepfold',       size: 2, role: 'shepherd', cost: { wood: 3, stone: 1 }, every: 8, uses: { feed: 1 }, makes: 'wool', note: 'Sheep eat feed and give wool, one for one. A shepherd tends them.' },
     weaver:     { name: 'Cotton weaver',   size: 2, role: 'weaver', cost: { wood: 3, stone: 2 }, every: 6, uses: { wool: 2 }, makes: 'cloth', note: 'Two wool make a cloth.' },
     tailor:     { name: 'Tailor',         size: 2, role: 'tailor', cost: { wood: 4, stone: 2 }, every: 8, uses: { cloth: 1 }, makes: 'clothing', note: 'Cloth becomes clothing. Two trades make a specialist.' },
@@ -259,6 +259,10 @@
 
   // The version log, newest first. Shown in the Settings drawer of Campaign 4.
   var VERSIONS = [
+    { v: '0.3.4', when: '2026-12-02', notes: [
+      'Hunting lodges and fisheries make 50 percent more meat: a hunter takes game every six seconds (was nine), a fisher lands a fish every four (was six)',
+      'The AI assist builds huts and homes for the people, and markets when the stock can pay; it suggests the other chains instead of building them'
+    ] },
     { v: '0.3.3', when: '2026-12-02', notes: [
       'The tavern has tables: four seats to a table, two tables to start and one more at each stage, so it holds 8, then 12, then 16 guests',
       'Guests walk in, take a seat, eat and drink, stay a while and go; a room that is 70% full is merry and those who leave it stay full longer',

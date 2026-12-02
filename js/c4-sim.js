@@ -2081,6 +2081,18 @@
     if (S.stock.stone < 6 && countOf(S, 'mason') === 0 && allowed('mason')) add('mason');
     return out;
   }
+  // Suggestions for the player, one at a time and not more than every four minutes: a chain the valley could use.
+  // The assist does not build these; the player can.
+  function assistSuggest(S, st) {
+    if (st.lastSuggest != null && S.t - st.lastSuggest < 240) return;
+    var idle = S.villagers.filter(function (v) { return !v.job && isAdult(v); }).length;
+    var said = null, has = function (t) { return countOf(S, t) === 0 && S.allowed.indexOf(t) >= 0; };
+    if (idle >= 4 && S.allowed.indexOf('forester') >= 0 && countOf(S, 'forester') < 3) said = 'Some people have no work. A forester or a mason would give them a job.';
+    else if ((S.stock.grain || 0) >= 150 && has('brewery')) said = 'Grain is piling up. A brewery would turn it into beer.';
+    else if ((S.stock.meat || 0) >= 150 && has('bar')) said = 'Meat is piling up. A tavern would serve it as a sausage.';
+    else if ((S.stock.stone || 0) >= 200 && has('school')) said = 'Stone is building up. A school would train the workers.';
+    if (said) { st.lastSuggest = S.t; st.log.push({ t: Math.round(S.t * 10) / 10, text: 'suggest: ' + said }); }
+  }
   // Pause one workplace when building work waits for someone and no one is free; start paused ones again when free.
   function balanceWorkers(S, st) {
     // the sawmill stops while planks pile up and wood is short (the wood goes to the food and the homes), and starts again when planks run low
@@ -2212,6 +2224,7 @@
     }
     balanceWorkers(S, st);
     balanceQueue(S, st);
+    assistSuggest(S, st);
     autoplayAct(S, st.assist.plan, st);
     return st.log.slice(n).map(function (e) {
       var m = /^place (\w+) at/.exec(e.text);
