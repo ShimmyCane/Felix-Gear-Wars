@@ -729,6 +729,12 @@
     if (id === 'infoClose') { selBuilding = null; renderInfo(); }
     else if (id === 'infoPause' && b) { b.paused = !b.paused; say(b.paused ? D.BUILD[b.type].name + ' paused.' : D.BUILD[b.type].name + ' started again.'); renderInfo(); }
     else if (id === 'infoPull') { $('demolishBtn').click(); }
+    else if ((id === 'infoHarvest' || id === 'infoProspect' || id === 'infoAuto') && b) {
+      var mode = id === 'infoHarvest' ? 'harvest' : id === 'infoProspect' ? 'prospect' : 'auto';
+      SIM.setMode(S, b, mode);
+      say(D.BUILD[b.type].name + ': ' + (mode === 'auto' ? 'auto, it prospects when the supply nearby runs low.' : mode === 'prospect' ? 'prospecting: it restocks rather than harvests.' : 'harvesting only.'));
+      renderInfo();
+    }
   }
   // The building panel: who works it, what it takes in and makes, and how many of each building the valley has.
   function renderInfo() {
@@ -749,7 +755,16 @@
     var busy = sameType.filter(function (x) { return x.worker; }).length;
     lines.unshift('<b>' + d.name + 's in use: ' + busy + ' of ' + sameType.length + '</b>');
     if (b.paused) lines.unshift('<b>Paused</b>: it makes nothing until it is started again');
+    // a harvesting building can also prospect (restock): harvest only, prospect only, or auto (prospects when the supply nearby runs low)
+    var modeRow = '';
+    if (d.forester || d.miner || d.mason || d.hunt || d.fish) {
+      var mode = b.mode || 'auto', on = function (m) { return mode === m ? 'background:#f3d98a;' : ''; };
+      modeRow = '<div class="infoButtons"><button id="infoHarvest" type="button" style="' + on('harvest') + '" aria-pressed="' + (mode === 'harvest') + '">Harvest</button>' +
+        ' <button id="infoProspect" type="button" style="' + on('prospect') + '" aria-pressed="' + (mode === 'prospect') + '">Prospect</button>' +
+        ' <button id="infoAuto" type="button" style="' + on('auto') + '" aria-pressed="' + (mode === 'auto') + '">Auto</button></div>';
+    }
     var html = '<div class="infoHead">' + icon(b.type) + ' <strong>' + d.name + '</strong> <button id="infoClose" type="button" aria-label="Close">✖</button></div>' +
+      modeRow +
       '<div class="infoButtons"><button id="infoPause" type="button">' + (b.paused ? 'Start again' : 'Pause') + '</button> <button id="infoPull" type="button">Pull down</button></div>' +
       lines.map(function (l) { return '<div>' + l + '</div>'; }).join('') +
       '<div class="infoChains">In the valley: ' + chains.join('  ') + '</div>';
@@ -912,6 +927,7 @@
   window.C4GAME = {
     buildMap: buildMap, openStory: openStory, startLevel: startLevel, state: function () { return S; }, stars: P.stars,
     place: function (type, cx, cy) { selType = type; return SIM.place(S, type, cx, cy); },
+    selectBuilding: function (type) { var b = S.buildings.filter(function (x) { return x.type === type; })[0]; if (!b) return false; selBuilding = b; renderInfo(); return true; },
     tapCell: function (cx, cy) { var p = toScreen(cx + 0.5, cy + 0.5); handleTap(p[0] * Z + TX, p[1] * Z + TY); },
     tapVillager: function (vid) {
       var idx = S.villagers.map(function (v) { return v.id; }).indexOf(vid);

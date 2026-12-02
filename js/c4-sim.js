@@ -1240,6 +1240,20 @@
     else if (bare) { bare.ph = 'sprout'; bare.t = 0; b.act = 0; }
     else b.act = W.farmAct;                                   // nothing to do yet
   }
+  // Harvest, prospect or auto. Harvest only takes what is there; prospect restocks (a forester plants, a miner or mason
+  // looks for new outcrops, a hunter releases game, a fisher stocks a pond); auto prospects only when the supply nearby runs low.
+  var MODES = { harvest: 1, prospect: 1, auto: 1 };
+  function setMode(S, b, mode) {
+    if (!MODES[mode] || S.buildings.indexOf(b) < 0) return 'not a mode';
+    b.mode = mode;
+    return 'ok';
+  }
+  function prospecting(b, low) {
+    var m = b.mode || 'auto';
+    if (m === 'prospect') return true;
+    if (m === 'harvest') return false;
+    return !!low;
+  }
   function harvest(S, b, dt, d) {
     if (!b.worker) return;
     b.pending = b.pending || [];
@@ -1247,10 +1261,24 @@
     if (b.t < d.every) return;
     if (b.buffer + b.pending.reduce(function (a, p) { return a + p.meat; }, 0) >= b.cap) { b.t = d.every; return; }
     b.t = 0;
+    if (d.hunt || d.fish) {
+      // restocking: game is released into the nearest wood, or fish into the nearest pond, instead of taking one
+      var stock = d.hunt ? S.woods.reduce(function (a, w) { return a + gameIn(w); }, 0) : S.ponds.reduce(function (a, p) { return a + p.fish; }, 0);
+      if (prospecting(b, stock < W.minorKeep) && release(S, b, d)) return;
+    }
     var got = d.hunt ? takeGame(S, b) : takeFish(S, b);
     if (!got) return;                                     // nothing left to catch: the hunter waits
     var walk = dist(got.at, pointOf(b)) * W.walk * 2;      // there and back, carrying the catch
     b.pending.push({ at: S.t + walk, meat: got.meat });
+  }
+  // A hunter releases a rabbit into the nearest wood with room; a fisher puts a fish into the nearest pond with room.
+  function release(S, b, d) {
+    var hp = pointOf(b), best = null, bd = 1e9;
+    if (d.hunt) S.woods.forEach(function (w) { if (gameIn(w) < D.WILD.cap) { var q = dist({ x: w.cx, y: w.cy }, hp); if (q < bd) { bd = q; best = w; } } });
+    else S.ponds.forEach(function (p) { if (p.fish < p.cap) { var q = dist({ x: p.cx + 1, y: p.cy + 1 }, hp); if (q < bd) { bd = q; best = p; } } });
+    if (!best) return false;
+    if (d.hunt) best.game.rabbit = (best.game.rabbit || 0) + 1; else best.fish += 1;
+    return true;
   }
   // A building takes its inputs from one recipe: its usual inputs (uses), or its alternative (alt, such as corn for a barn).
   function inputSource(b, d) {
@@ -1325,7 +1353,7 @@
   // The miner or the stone mason walks out to the nearest outcrop of its kind, digs one unit, and walks it back to the hut.
   function digStep(S, b, dt, d) {
     var ore = !!d.miner;
-    if (!b.worker) return;
+    if (!b.worker || b.mode === 'prospect') return;   // prospecting: no digging
     b.t += dt * speedOfId(S, b.worker) * stageSpeed(b);
     if (b.t < d.every) return;
     var v = villagerOf(S, b.worker);
@@ -1393,6 +1421,8 @@
       if (tr.phase <= 0 && !town && q < sd) { sd = q; stump = tr; }                   // seedlings only away from the town
       if (tr.phase >= W.treePhases && !tr.worker && q < md) { md = q; mature = tr; }
     });
+    if (b.mode === 'prospect') mature = null;          // prospecting: plant, do not fell
+    if (b.mode === 'harvest') stump = null;            // harvesting: fell, do not plant
     var target = clear || stump || mature;
     if (!target) return false;
     var tp = { x: target.cx + 0.5, y: target.cy + 0.5 }, planting = !clear && !!stump;
@@ -1710,7 +1740,7 @@
       // the miner keeps three ore outcrops (the mason three stone ones) near the hut: when there are fewer, it goes out to prospect
       var ore = !!bd.miner;
       b.prospectT = (b.prospectT || 0) + dt;
-      if (b.prospectT >= W.prospectEvery && outcropNear(S, b, ore).length < W.minorKeep) { if (prospect(S, v, b, ore)) b.prospectT = 0; }
+      if (b.prospectT >= W.prospectEvery && prospecting(b, outcropNear(S, b, ore).length < W.minorKeep)) { if (prospect(S, v, b, ore)) b.prospectT = 0; }
     });
     if (!night) S.buildings.forEach(function (b) { produce(S, b, dt); });
     // catches arrive at the lodge after the walk
@@ -1776,7 +1806,7 @@
   var api = { N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
     goalProgress: goalProgress, buildable: buildable, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
-    freeArea: freeArea, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
+    setMode: setMode, freeArea: freeArea, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
     hairOf: hairOf, clothOf: clothOf, heightOf: heightOf, nextLevel: nextLevel, serialize: serialize, deserialize: deserialize, workRate: workRate, upgrade: upgrade, damage: damage, ruin: ruin, effOf: effOf, crossBonus: crossBonus, deathChance: deathChance, setCrop: setCrop, yieldOut: yieldOut, tierOf: tierOf, brings: brings };
   root.C4SIM = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
