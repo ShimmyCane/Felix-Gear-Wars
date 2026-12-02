@@ -1,0 +1,18 @@
+# Page 214: A Season at the Wall
+
+The truce asks more than you have, so you spend a season on the Stone Gate's wall and at the brass works.
+
+On the wall you learn the long watch: how to stand still, how to look, how to know a tired horse from a dangerous one. Dunya shows you the whole gate with a stick, tapping each stone, and tells you how it was built.
+
+*Tap.*
+
+At the brass works you learn the other thing. You learn what a wage is, and what a share is, and why a hundred families can live or not on the same ladle of molten metal. The headsmith teaches you the sums. They are not hard. The people are.
+
+By the end of the season, you have blisters on both hands and a head full of numbers.
+
+The council is waiting. You could go back to it, readier. Or you could go back and ask the brass works for a share of its own.
+
+## Choices
+
+- [31] Go back to the council, readier {health+1}
+- [31] Go back and ask the brass works for a share {strength+1}

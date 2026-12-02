@@ -16,3 +16,4 @@ You have a breath to decide. You could save the moulds, and the work of a year. 
 
 - [131] Save the moulds {forge+2, health-1, trap}
 - [131] Save the workers first {good+1, charisma+1}
+- [424] Mend the burnt foundry's first small thing: a child's brass bird
