@@ -527,7 +527,7 @@
   var rotK = 0;
   function gridNow() { return S ? SIM.gridN(S) : ART.N; }
   // The valley turns about the centre cell (the stockpile), so that cell stays put on the screen. The angle is continuous:
-  // a quarter turn is eased over a short time (rotAng), and rotK is the quarter turn the player has reached.
+  // a quarter turn is eased over one second (rotAng), and rotK is the quarter turn the player has reached.
   function pivot() { return { x: SIM.STOCK.x + 0.5, y: SIM.STOCK.y + 0.5 }; }
   function turnAt(x, y, ang) {
     var p = pivot(), dx = x - p.x, dy = y - p.y, c = Math.cos(ang), s = Math.sin(ang);
@@ -535,14 +535,14 @@
   }
   function toView(cx, cy) { return turnAt(cx, cy, rotAng); }
   function toWorld(vx, vy) { return turnAt(vx, vy, -rotAng); }
-  var rotTurns = 0, rotAng = 0, rotTween = null, TURN_MS = 280;
+  var rotTurns = 0, rotAng = 0, rotTween = null, TURN_MS = 1000;   // the same turn as the asset viewer: one second, eased in and out with a cosine
   function turnBy(d) {
     rotTurns += d; rotK = ((rotTurns % 4) + 4) % 4;
     rotTween = { from: rotAng, to: rotTurns * Math.PI / 2, t0: performance.now() };
   }
   function stepTurn() {
     if (!rotTween) return;
-    var t = Math.min(1, (performance.now() - rotTween.t0) / TURN_MS), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    var t = Math.min(1, (performance.now() - rotTween.t0) / TURN_MS), e = 0.5 - 0.5 * Math.cos(Math.PI * t);
     rotAng = rotTween.from + (rotTween.to - rotTween.from) * e;
     if (t >= 1) { rotAng = rotTween.to; rotTween = null; }
   }
