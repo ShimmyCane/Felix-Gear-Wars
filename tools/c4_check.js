@@ -120,7 +120,17 @@ function run(levelId) {
   const start = S.t;                                // this level's clock (a carried valley has been running)
   let since = 0;
   while (!S.done && S.t - start < 1500) {
-    if (since <= 0) { staffAll(S); since = 1; }
+    if (since <= 0) {
+      staffAll(S); since = 1;
+      // the valley needs more people when its workplaces are empty and nobody is free: the bot builds a home for them
+      const empty = S.buildings.filter(function (b) { const d = D.BUILD[b.type]; return (d.every || d.farm) && !b.worker; }).length;
+      const free = S.villagers.filter(function (v) { return !v.job && !v.task && v.age >= D.WORK.adultAge; }).length;
+      const homing = S.sites.some(function (x) { return x.type === 'house'; });
+      if (empty > free && !homing && S.buildings.some(function (b) { return b.type === 'townhall'; })) {
+        const c = SIM.nearestFree(S, 'house');
+        if (c && S.stock.wood >= 10 && S.stock.stone >= 6) SIM.place(S, 'house', c.cx, c.cy);
+      }
+    }
     SIM.step(S, dt);
     if (process.env.C4_GOALS && S.goalsDone) { const k = S.goalsDone.join(','); if (k !== (S._gk || '')) { S._gk = k; console.error(levelId, 't', Math.round(S.t - start), 'goals', k); } }
     since -= dt;
