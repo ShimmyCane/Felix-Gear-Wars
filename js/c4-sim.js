@@ -143,8 +143,25 @@
   // The valley's mix: enough standing wood, stone rocks (not ore) and a pond with fish, whatever the level. Where
   // the generated or saved valley is short of one, the missing ones are added near the stockpile (three to ten cells).
   var MIX = { trees: 14, rocks: 6, ponds: 1 };
+  // The open ground the stockpile can reach (the way people walk: water, rivers, buildings and sites block it).
+  function openReach(S) {
+    var blocked = { building: 1, site: 1, water: 1, river: 1 };   // as the game walks: trees and rocks are passable
+    var seen = {}, q = [[STOCK.x, STOCK.y]], n = 0;
+    seen[key(STOCK.x, STOCK.y)] = true;
+    while (q.length) {
+      var c = q.shift(); n++;
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
+        var x = c[0] + d[0], y = c[1] + d[1], k = key(x, y);
+        if (x < 0 || y < 0 || x >= S.N || y >= S.N || seen[k]) return;
+        if (S.occ[k] && blocked[S.occ[k].kind]) return;
+        seen[k] = true; q.push([x, y]);
+      });
+    }
+    return n;
+  }
   function ensureMix(S) {
     var VAR = ['round', 'pine', 'birch', 'bush'];
+    var reach0 = openReach(S), slack = Math.max(12, Math.round(reach0 * 0.05));   // a tree or rock may not cut the valley off
     var trees = S.trees.filter(function (t) { return t.phase > 0; }).length;
     var rocks = S.rocks.filter(function (r) { return r.phase > 0 && !r.ore; }).length;
     var cells = [];
@@ -155,10 +172,16 @@
     cells.sort(function (a, b) { return a.score - b.score; });
     cells.forEach(function (q) {
       if (S.occ[key(q.x, q.y)]) return;
-      if (trees < MIX.trees && (rocks >= MIX.rocks || S.rng() < 0.7)) {
+      var wantTree = trees < MIX.trees && (rocks >= MIX.rocks || S.rng() < 0.7);
+      if (!wantTree && rocks >= MIX.rocks) return;
+      S.occ[key(q.x, q.y)] = { kind: 'tree' };                                    // try it, look, and undo if it walls the valley off
+      var cut = openReach(S) < reach0 - slack;
+      delete S.occ[key(q.x, q.y)];
+      if (cut) return;
+      if (wantTree) {
         var tr = { kind: 'tree', cx: q.x, cy: q.y, phase: W.treePhases, worker: null, t: 0, variant: VAR[Math.floor(S.rng() * VAR.length)] };
         S.trees.push(tr); S.occ[key(q.x, q.y)] = { kind: 'tree', ref: tr }; S.woods.push(newWood(S, [tr])); trees++;
-      } else if (rocks < MIX.rocks) {
+      } else {
         var rk = { kind: 'rock', cx: q.x, cy: q.y, phase: W.rockPhases, worker: null, t: 0 };
         S.rocks.push(rk); S.occ[key(q.x, q.y)] = { kind: 'rock', ref: rk }; rocks++;
       }
@@ -1552,11 +1575,17 @@
   }
   // A free cell near the hut, away from the town, for a prospecting forester to plant a sapling in.
   function freshPlot(S, hp) {
+    var reach0 = openReach(S), slack = Math.max(12, Math.round(reach0 * 0.05));
     for (var tries = 0; tries < 30; tries++) {
       var x = Math.floor(hp.x + (S.rng() * 2 - 1) * W.minorRadius), y = Math.floor(hp.y + (S.rng() * 2 - 1) * W.minorRadius);
       if (x < 0 || y < 0 || x >= S.N || y >= S.N || S.occ[key(x, y)]) continue;
       if (dist({ x: x, y: y }, hp) < 2 || dist({ x: x, y: y }, hp) > W.minorRadius) continue;
       if (nearTown(S, { x: x, y: y })) continue;
+      // a sapling is a tree: it may not cut the valley off (the same test as the valley mix)
+      S.occ[key(x, y)] = { kind: 'tree' };
+      var cut = openReach(S) < reach0 - slack;
+      delete S.occ[key(x, y)];
+      if (cut) continue;
       return { cx: x, cy: y };
     }
     return null;
@@ -2031,8 +2060,9 @@
   // st.choose (optional) picks the next place: { type, cx, cy }, or nothing to take the plan's own next one.
   function autoplayAct(S, plan, st) {
     if (st.bad) return;
-    if (st.queue.length && S.sites.length < plan.gate) {
+    if (st.queue.length && S.sites.length < plan.gate + (st.stalled ? 2 : 0)) {
       var pick = st.choose ? st.choose(S, st) : null;
+      if (st.choose && !pick) return;     // the assist found no square outside the ring: it waits rather than pack the stockpile
       if (!pick) {
         var c = nearestFree(S, st.queue[0]);
         if (!c) { st.bad = 'no room for ' + st.queue[0]; return; }
@@ -2171,6 +2201,14 @@
       saw.paused = false; saw.pausedByAssist = null;
       st.log.push({ t: Math.round(S.t * 10) / 10, text: 'start the sawmill again: the planks are running low' });
     }
+    // no wood at all: the sawmill gives up its logs, so a forester (nine wood) can be built
+    if (saw && !saw.paused && (S.stock.wood || 0) < 12 && countOf(S, 'forester') === 0) {
+      saw.paused = true; saw.pausedByAssist = 'wood';
+      st.log.push({ t: Math.round(S.t * 10) / 10, text: 'pause the sawmill: the valley needs the wood for a forester' });
+    } else if (saw && saw.paused && saw.pausedByAssist === 'wood' && ((S.stock.wood || 0) >= 30 || countOf(S, 'forester') > 0)) {
+      saw.paused = false; saw.pausedByAssist = null;
+      st.log.push({ t: Math.round(S.t * 10) / 10, text: 'start the sawmill again: there is wood to spare' });
+    }
     var free = S.villagers.filter(function (v) { return !v.job && !v.task && isAdult(v); }).length;
     var waiting = S.sites.some(function (x) { return complete(x) && x.labour < x.need && x.crew < W.crewMax; });
     st.paused = st.paused || [];
@@ -2250,6 +2288,25 @@
     var waiting = S.sites.some(function (x) { return !complete(x); });
     return food >= FOOD_PER_PERSON * people && freeAdults >= carriers && !waiting && S.sites.length <= 1;
   }
+  // While the valley is stalled, a site that is short of an input gets the building that makes that input
+  // (planks: a sawmill; wood: a forester; stone: a mason; anything else: its maker from the objectives).
+  function unblockStep(S, st) {
+    if (!st.stalled || st.urgent) return;
+    var sites = S.sites.filter(function (x) { return !complete(x) && !x.upgrade; });
+    for (var i = 0; i < sites.length; i++) {
+      var site = sites[i];
+      for (var item in site.cost) {
+        var missing = site.cost[item] - site.got[item] - site.claimed[item];
+        if (missing <= 0) continue;
+        var maker = item === 'planks' ? 'sawmill' : item === 'wood' ? 'forester' : makerOf(item);
+        if (!maker || S.allowed.indexOf(maker) < 0 || countOf(S, maker) > 0) continue;   // built already: its output is on the way
+        if (st.queue.indexOf(maker) >= 0) return;
+        st.queue.unshift(maker); st.urgent = maker;
+        st.log.push({ t: Math.round(S.t * 10) / 10, text: 'the ' + def(site.type).name.toLowerCase() + ' waits for ' + item + ': build a ' + def(maker).name.toLowerCase() + ' for it' });
+        return;
+      }
+    }
+  }
   // Once stable, the next strategy building is queued (if the goals still need it and nothing else is queued).
   function strategyStep(S, st) {
     if (!st.strategy || !st.strategy.length || st.urgent || S.sites.length || !economyStable(S)) return;
@@ -2270,6 +2327,7 @@
   // and takes the one that gets the most goals met soonest. The player can take over at any time.
   function cloneValley(S) { return deserialize(JSON.parse(JSON.stringify(serialize(S)))); }
   // the free squares for a building, nearest the stockpile first (up to n of them)
+  var ASSIST_RING = 3;   // cells (walking) kept open round the stockpile for the assist's buildings
   function freeSquares(S, type, n) {
     var cells = [];
     for (var x = 0; x < S.N; x++) for (var y = 0; y < S.N; y++) cells.push({ cx: x, cy: y, d: Math.abs(x - STOCK.x) + Math.abs(y - STOCK.y) });
@@ -2277,6 +2335,8 @@
     var out = [];
     for (var i = 0; i < cells.length && out.length < n; i++) {
       var c = cells[i];
+      // the assist keeps a ring of open ground round the stockpile: a building packed against it locks the valley
+      if (c.d < ASSIST_RING) continue;
       if (!canPlace(S, type, c.cx, c.cy) && !wallsOff(S, type, c.cx, c.cy, false)) out.push({ cx: c.cx, cy: c.cy });
     }
     return out;
@@ -2351,6 +2411,7 @@
     balanceQueue(S, st);
     balanceUpgrades(S, st);
     strategyStep(S, st);
+    unblockStep(S, st);
     assistSuggest(S, st);
     autoplayAct(S, st.assist.plan, st);
     return st.log.slice(n).map(function (e) {
