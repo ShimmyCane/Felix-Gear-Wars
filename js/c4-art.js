@@ -302,6 +302,9 @@
   // A model for a footprint of size x size cells: each voxel of the one-cell model becomes size x size voxels,
   // so a 2 x 2 building has a 20 x 20 voxel footprint (ten voxels per cell, as the rest of the art).
   // The page's voxels per cell for buildings: 10 (low) or 30 (high). People and props stay at 10.
+  // People are drawn at half the size they were (their 10-voxel model on a 20-voxel grid, in the middle of the cell): the valley was crowded.
+  const CREATURE_SCALE = 2;
+  function isPerson(key) { return key.indexOf('person') === 0; }
   let RES = 10;
   function setRes(r) { RES = r === 30 ? 30 : 10; }
   function geom(res) { const hw = TW / (2 * res), hh = TH / (2 * res); return { hw: hw, hh: hh, vs: hw }; }
@@ -348,7 +351,7 @@
   function model(key, w, h, res) {
     w = w || 1; h = h || w;
     const designed = !!(root.C4BUILDINGS && root.C4BUILDINGS[key]);
-    res = designed ? (res || RES) : 10;
+    res = isPerson(key) ? 10 * CREATURE_SCALE : designed ? (res || RES) : 10;
     const id = key + '@' + w + 'x' + h + '@' + res;
     let m = modelCache[id];
     if (m) return m;
@@ -366,7 +369,8 @@
       }
     } else {
       vox = buildVox(key);
-      if (w > 1 || h > 1) {
+      if (isPerson(key)) { const sh = 5 * (CREATURE_SCALE - 1); vox = vox.map(function (v) { return { x: v.x + sh, y: v.y + sh, z: v.z, c: v.c }; }); }
+      else if (w > 1 || h > 1) {
         const out = [];
         for (const v of vox) for (let dx = 0; dx < w; dx++) for (let dy = 0; dy < h; dy++)
           out.push({ x: v.x * w + dx, y: v.y * h + dy, z: v.z, c: v.c });
@@ -400,7 +404,7 @@
   function sprite(key, f, k, w, h, res) {
     w = w || 1; h = h || w;
     const designed = !!(root.C4BUILDINGS && root.C4BUILDINGS[key]);
-    res = designed ? (res || RES) : 10;
+    res = isPerson(key) ? 10 * CREATURE_SCALE : designed ? (res || RES) : 10;
     const id = key + '|' + (f & 3) + '|' + k + '|' + w + 'x' + h + '|' + res;
     let cv = sprites.get(id);
     if (cv) return cv;

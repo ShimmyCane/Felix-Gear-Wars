@@ -124,6 +124,9 @@
       <label class="wideBtn" for="autoStockToggle">Auto-stock <small>No carriers needed: finished goods go straight to the stockpile, and inputs and building materials come straight from it. Builders still build. Takes effect at the next level.</small>
         <input id="autoStockToggle" type="checkbox" style="width:auto">
       </label>
+      <label class="wideBtn" for="hiresToggle">High-resolution buildings <small>The farm, mill and bakery are drawn in fine detail (four times as sharp) when you zoom right in, and you can zoom in further. Loads a large file, so it is off by default.</small>
+        <input id="hiresToggle" type="checkbox" style="width:auto">
+      </label>
       <label class="wideBtn" for="testToggle">Testing mode <small>Open every level, in any order, to try them. Off by default.</small>
         <input id="testToggle" type="checkbox" style="width:auto">
       </label>
@@ -185,11 +188,12 @@
   </section>
 </aside>
 
-<script>window.GW = { version: "0.3.1", err: function (m, e) { console.warn(m, e); } };</script>
+<script>window.GW = { version: "0.3.2", err: function (m, e) { console.warn(m, e); } };</script>
 <script src="js/c4-data.js"></script>
 <script src="js/c4-sim.js"></script>
 <script src="js/c4-building-art.js"></script>
 <script src="js/c4-art.js"></script>
+<script src="js/c4-hires-art.js"></script>
 <script src="js/notes.js"></script>
 <script src="js/family.js"></script>
 <script src="js/c4-game.js"></script>
