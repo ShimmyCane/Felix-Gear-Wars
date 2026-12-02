@@ -72,6 +72,7 @@ flowchart LR
 | **Diagrams** | `make_planning_schematics.py`, `schematic_lib.py`, `make_schematics.py` | `planning/schematics/*.svg` |
 | **Game balance** | `balance_sim.js`, `balance_tune.js`, `bot.js`, `bot2.js`, `balance_report.py`, `balance_book2.py`, `balance_book3.py`, `balance_lib.py`, `c4_check.js`, `check_all.sh` | `research/balance.md`, tuned numbers in `js/data.js` |
 | **Assets and the world** | `make_assets.py`, `make_inspector.py`, `make_viewer.py`, `asset_starter.py`, `asset_scale.py`, `version_assets.py`, `workwear.py`, `world_health.py` | asset manifests, viewer and inspector pages, world health snapshots |
+| **Hi-res buildings** (Campaign 4, 40 voxels to the cell) | `make_c4_hires.py` (farm, windmill and bakery with tiers and animations), `c4_hires_lib.py`, `c4_hires_page.py` and `c4_hires_page.html` (the review page, drawn with the viewer's own code) | `assets/hires/*.json`, `assets/hires/PROMPTS.md`, `assets/viewer/c4-hires.html` |
 
 ## Book 4's workflow (the newest)
 ```mermaid

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Campaign 4: farm, windmill and bakery at 4x</title>
+<style>
+  :root { --paper: #f4ead6; --ink: #3f3224; --edge: #b99a6b; --card: #fffaf0; --pick: #f3d98a; --muted: #7a6a54; --new: #3f7a5a; --old: #a8553a; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --paper: #26221c; --ink: #f1e6d0; --edge: #7a6a4c; --card: #342f26; --pick: #6b5a2c; --muted: #b9a98a; --new: #7cc59a; --old: #e0866a; }
+    .view { background: linear-gradient(#34495a, #342f26 70%) !important; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
+  body { padding: 14px 14px 60px; max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 18px 0 6px; border-bottom: 2px solid var(--edge); padding-bottom: 3px; }
+  p { line-height: 1.45; margin: 4px 0 8px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  a { color: inherit; }
+  .tabs, .row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  button { font: inherit; font-size: 15px; padding: 8px 12px; border: 2px solid var(--edge); border-radius: 10px; background: var(--card); color: var(--ink); cursor: pointer; min-height: 40px; }
+  button.on { background: var(--pick); font-weight: 600; }
+  button:disabled { opacity: .5; }
+  .stage { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 800px) { .stage.cmp { grid-template-columns: 2fr 1fr; } }
+  .view { background: linear-gradient(#d3e6ee, #f1ead6 70%); border: 2px solid var(--edge); border-radius: 12px; padding: 6px; text-align: center; position: relative; overflow: hidden; }
+  .view canvas { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  .badge { position: absolute; left: 8px; top: 8px; font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--card); border: 2px solid; font-weight: 600; }
+  .badge.new { color: var(--new); border-color: var(--new); }
+  .badge.old { color: var(--old); border-color: var(--old); }
+  .card { background: var(--card); border: 2px solid var(--edge); border-radius: 12px; padding: 8px 12px; margin: 8px 0; }
+  .strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+  .strip .view { padding: 4px; }
+  .strip .cap { font-size: 12px; color: var(--muted); }
+  label { font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+  input[type=range] { width: 130px; }
+  details summary { cursor: pointer; font-weight: 600; margin: 4px 0; }
+  ul { margin: 4px 0 4px 18px; padding: 0; }
+  li { margin: 2px 0; line-height: 1.4; }
+  .stats { font-size: 13px; color: var(--muted); }
+  #status { font-size: 13px; color: var(--muted); min-height: 18px; }
+  #animRow button small { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+</style></head><body>
+<canvas id="view" hidden></canvas>
+<h1>Farm, windmill and bakery at 4&times; the resolution</h1>
+<p class="muted">Campaign 4. Each building was first drawn at 10 voxels to the cell. Here each is read from its prompt, expanded, and drawn again at
+<b>40 voxels to the cell</b> (80 across a two-by-two building). It is drawn with the <a href="index.html">asset viewer</a>'s own code, so the parts, tags and
+animations are the same kind the viewer plays. The window shows the new drawing beside the first pass at the same size on screen.</p>
+
+<div class="tabs" id="tabs"></div>
+<div class="row" id="tierRow"></div>
+
+<div class="stage cmp" id="stage">
+  <div class="view"><span class="badge new">NEW &middot; 40 per cell</span><canvas id="cNew"></canvas></div>
+  <div class="view" id="oldBox"><span class="badge old">FIRST PASS &middot; 10 per cell</span><canvas id="cOld"></canvas></div>
+</div>
+<div id="status"></div>
+
+<div class="card">
+  <div class="row" id="animRow"></div>
+  <p class="muted" id="animText"></p>
+  <div class="row">
+    <button id="play">Pause</button>
+    <button id="left">&#8630; Turn</button>
+    <button id="right">Turn &#8631;</button>
+    <button id="spin">Auto-turn</button>
+    <label>Speed <input type="range" id="speed" min="25" max="200" value="100"></label>
+    <label>Size <input type="range" id="zoom" min="4" max="12" value="7"></label>
+    <label><input type="checkbox" id="cmp" checked> compare with first pass</label>
+  </div>
+</div>
+
+<div class="card" id="infoCard"></div>
+
+<h2 id="tierH">All three tiers</h2>
+<div class="strip" id="tierStrip"></div>
+<h2>Four sides</h2>
+<div class="strip" id="sideStrip"></div>
+<p class="muted">Built by <code>tools/make_c4_hires.py</code>. The specs are in <code>assets/hires/</code> and the prompts in <code>assets/hires/PROMPTS.md</code>.</p>
+
+<script>
+'use strict';
+const DATA = __DATA__;
+const SPECS = DATA.assets;
+/*__ENGINE__*/
+
+const BUILDINGS = {
+  farm:     { name: 'Farm',     ids: ['farm4x'], old: 'old-farm', tiers: false },
+  windmill: { name: 'Windmill', ids: ['windmill4x-t1', 'windmill4x-t2', 'windmill4x-t3'], old: 'old-mill', tiers: true },
+  bakery:   { name: 'Bakery',   ids: ['bakery4x-t1', 'bakery4x-t2', 'bakery4x-t3'], old: 'old-bakery', tiers: true }
+};
+const TIER_NAMES = { windmill: ['The Old Mill', 'The Grinding House', 'The Great Mill'], bakery: ['The Village Oven', 'The Busy Bakehouse', 'The Bakery Shop'] };
+const $ = function (id) { return document.getElementById(id); };
+
+const S = { b: 'farm', tier: 0, anim: 'idle', phi: 0, play: true, speed: 1, zoom: 7, spin: false, cmp: true, t0: 0, tn: 0, lastKey: '' };
+
+function curId() { const B = BUILDINGS[S.b]; return B.ids[Math.min(S.tier, B.ids.length - 1)]; }
+function animFor(id, name) { return SPECS[id].anims[name] ? name : 'idle'; }
+
+function draw(canvas, id, anim, frame, phi, sq) {
+  SQ = sq;
+  const sp = spriteFor(id, anim, frame, phi, false);
+  if (canvas.width !== sp.width || canvas.height !== sp.height) { canvas.width = sp.width; canvas.height = sp.height; }
+  const k = canvas.getContext('2d');
+  k.clearRect(0, 0, canvas.width, canvas.height);
+  k.drawImage(sp, 0, 0);
+}
+
+function frameAt(id, name, t) {
+  const A = SPECS[id].anims[name];
+  const i = Math.floor(t * A.fps);
+  return A.loop ? i % A.frames : Math.min(A.frames - 1, i);
+}
+
+function render(force) {
+  const id = curId(), B = BUILDINGS[S.b], anim = animFor(id, S.anim);
+  const t = S.tn;
+  const fr = frameAt(id, anim, t);
+  const phi = ((S.phi % 360) + 360) % 360;
+  const key = [id, anim, fr, phi, S.zoom, S.cmp].join('|');
+  if (!force && key === S.lastKey) { stripsTick(anim, t); return; }
+  S.lastKey = key;
+  draw($('cNew'), id, anim, fr, phi, S.zoom);
+  if (S.cmp) { draw($('cOld'), B.old, 'idle', 0, phi, S.zoom); }
+  stripsTick(anim, t);
+}
+
+let stripKey = {};
+function stripsTick(anim, t) {
+  const B = BUILDINGS[S.b];
+  const phi = ((S.phi % 360) + 360) % 360;
+  if (B.tiers) {
+    B.ids.forEach(function (id, i) {
+      const a = animFor(id, anim), fr = frameAt(id, a, t);
+      const k = 't' + i + '|' + id + '|' + a + '|' + fr + '|' + phi;
+      if (stripKey['t' + i] === k) return;
+      stripKey['t' + i] = k;
+      draw($('tc' + i), id, a, fr, phi, 2.4);
+    });
+  }
+  const id = curId(), a = animFor(id, anim), fr = frameAt(id, a, t);
+  for (let i = 0; i < 4; i++) {
+    const k = 's' + i + '|' + id + '|' + a + '|' + fr;
+    if (stripKey['s' + i] === k) continue;
+    stripKey['s' + i] = k;
+    draw($('sc' + i), id, a, fr, i * 90, 2.4);
+  }
+}
+
+function buildUi() {
+  const B = BUILDINGS[S.b];
+  $('tabs').innerHTML = '';
+  Object.keys(BUILDINGS).forEach(function (k) {
+    const b = document.createElement('button');
+    b.textContent = BUILDINGS[k].name; b.className = k === S.b ? 'on' : '';
+    b.onclick = function () { S.b = k; S.tier = 0; S.anim = 'idle'; S.tn = 0; stripKey = {}; buildUi(); render(true); };
+    $('tabs').appendChild(b);
+  });
+  $('tierRow').innerHTML = '';
+  $('tierRow').style.display = B.tiers ? 'flex' : 'none';
+  if (B.tiers) {
+    B.ids.forEach(function (id, i) {
+      const b = document.createElement('button');
+      b.textContent = 'Tier ' + (i + 1) + ': ' + TIER_NAMES[S.b][i]; b.className = i === S.tier ? 'on' : '';
+      b.onclick = function () { S.tier = i; stripKey = {}; buildUi(); render(true); };
+      $('tierRow').appendChild(b);
+    });
+  }
+  const spec = SPECS[curId()];
+  $('animRow').innerHTML = '';
+  Object.keys(spec.anims).forEach(function (n) {
+    const A = spec.anims[n];
+    const b = document.createElement('button');
+    b.innerHTML = n + '<small>' + A.frames + ' frames &middot; ' + A.fps + ' fps</small>';
+    b.className = n === S.anim ? 'on' : '';
+    b.onclick = function () { S.anim = n; S.tn = 0; stripKey = {}; buildUi(); preload(); render(true); };
+    $('animRow').appendChild(b);
+  });
+  $('animText').textContent = (spec.anims[S.anim] || spec.anims.idle).text;
+  // info
+  const g = geo(curId());
+  const og = geo(B.old);
+  const adds = (spec.adds || []).map(function (x) { return '<li>' + x + '</li>'; }).join('');
+  $('infoCard').innerHTML =
+    '<b>' + spec.name + '</b><p>' + spec.description + '</p>' +
+    '<p class="stats">New: ' + g.F + ' &times; ' + g.F + ' voxels across, ' + frameVox(curId(), 'idle', 0).length.toLocaleString() + ' voxels showing, ' + spec.parts.length.toLocaleString() + ' parts, ' +
+    Object.keys(spec.anims).length + ' animations. First pass: ' + og.F + ' &times; ' + og.F + ', ' + og.base.length.toLocaleString() + ' voxels. That is 4&times; the resolution across and ' +
+    Math.round(frameVox(curId(), 'idle', 0).length / Math.max(1, og.base.length)) + '&times; the voxels.</p>' +
+    (adds ? '<details open><summary>' + (B.tiers ? 'What the tiers add' : 'What it is') + '</summary><ul>' + adds + '</ul></details>' : '') +
+    '<details><summary>Original prompt (first pass)</summary><p>' + (spec.prompt_original || '') + '</p></details>' +
+    '<details><summary>Expanded prompt (this drawing)</summary><p>' + (spec.prompt || '') + '</p></details>';
+  // strips
+  $('tierH').style.display = B.tiers ? '' : 'none';
+  $('tierStrip').style.display = B.tiers ? '' : 'none';
+  $('tierStrip').innerHTML = '';
+  if (B.tiers) B.ids.forEach(function (id, i) {
+    const d = document.createElement('div'); d.className = 'view';
+    d.innerHTML = '<canvas id="tc' + i + '"></canvas><div class="cap">Tier ' + (i + 1) + ': ' + TIER_NAMES[S.b][i] + '</div>';
+    $('tierStrip').appendChild(d);
+  });
+  $('sideStrip').innerHTML = '';
+  ['front', 'right', 'back', 'left'].forEach(function (n, i) {
+    const d = document.createElement('div'); d.className = 'view';
+    d.innerHTML = '<canvas id="sc' + i + '"></canvas><div class="cap">' + n + '</div>';
+    $('sideStrip').appendChild(d);
+  });
+  $('oldBox').style.display = S.cmp ? '' : 'none';
+  $('stage').className = 'stage' + (S.cmp ? ' cmp' : '');
+  $('play').textContent = S.play ? 'Pause' : 'Play';
+  $('spin').className = S.spin ? 'on' : '';
+}
+
+// Bake the frames of the chosen animation a few at a time, so playing it is smooth.
+let preloadToken = 0;
+function preload() {
+  const token = ++preloadToken;
+  const id = curId(), anim = animFor(id, S.anim), A = SPECS[id].anims[anim];
+  const phi = ((S.phi % 360) + 360) % 360;
+  let f = 0;
+  $('status').textContent = 'Preparing frames…';
+  (function step() {
+    if (token !== preloadToken) return;
+    if (f >= A.frames) { $('status').textContent = ''; return; }
+    SQ = S.zoom; spriteFor(id, anim, f, phi, false);
+    f++;
+    setTimeout(step, 0);
+  })();
+}
+
+let last = 0;
+function loop(ts) {
+  const dt = last ? Math.min(0.1, (ts - last) / 1000) : 0;
+  last = ts;
+  if (S.play) S.tn += dt * S.speed;
+  if (S.spin) S.phi += dt * 30;
+  render(false);
+  requestAnimationFrame(loop);
+}
+
+$('play').onclick = function () { S.play = !S.play; $('play').textContent = S.play ? 'Pause' : 'Play'; };
+$('left').onclick = function () { S.phi -= 45; S.spin = false; $('spin').className = ''; preload(); };
+$('right').onclick = function () { S.phi += 45; S.spin = false; $('spin').className = ''; preload(); };
+$('spin').onclick = function () { S.spin = !S.spin; $('spin').className = S.spin ? 'on' : ''; };
+$('speed').oninput = function () { S.speed = this.value / 100; };
+$('zoom').oninput = function () { S.zoom = +this.value; S.lastKey = ''; preload(); };
+$('cmp').onchange = function () { S.cmp = this.checked; buildUi(); render(true); };
+
+window.C4 = { S: S, render: render, buildUi: buildUi, set: function (o) { Object.assign(S, o); stripKey = {}; buildUi(); render(true); }, geo: geo };
+const q = new URLSearchParams(location.hash.slice(1));
+if (q.get('b') && BUILDINGS[q.get('b')]) S.b = q.get('b');
+if (q.get('tier')) S.tier = +q.get('tier') - 1;
+if (q.get('anim')) S.anim = q.get('anim');
+if (q.get('phi')) S.phi = +q.get('phi');
+if (q.get('play') === '0') S.play = false;
+buildUi();
+preload();
+render(true);
+requestAnimationFrame(loop);
+</script></body></html>
