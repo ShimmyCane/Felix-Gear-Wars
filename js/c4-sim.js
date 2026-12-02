@@ -577,7 +577,7 @@
   }
   function upgrade(S, b) {
     var d = def(b.type);
-    if (!(d.every || d.farm || d.bar || d.tiers)) return 'that does not upgrade';
+    if (!(d.every || d.farm || d.bar || d.tiers || d.cartHouse)) return 'that does not upgrade';
     var stage = b.stage || 1, need = stage === 1 ? D.UNLOCK.tier2 : D.UNLOCK.tier3;
     if (D.LEVELS.indexOf(S.level) < D.UPGRADE.fromLevel && S.villagers.length < need) return 'upgrades open later in the campaign, or with ' + need + ' people';
     if (stage >= 3) return 'already at the top stage';
@@ -757,16 +757,32 @@
   function actLeg(at, dur, fn, carry) { return { type: 'act', at: at, dur: dur, fn: fn, carry: !!carry }; }
 
   // Give back what a task holds when it stops early.
-  // A cart: if one is in stock and free, a trip carries twice the load. The cart is reserved while the trip runs.
-  function takeCart(S) {
-    if (S.stock.carts - (S.cartsOut || 0) > 0) { S.cartsOut = (S.cartsOut || 0) + 1; return true; }
-    return false;
+  // The cart house's stage is the carrying rule for everyone: one kind of goods and the normal load with no cart house;
+  // two kinds at the first stage; double the load at the second; three kinds and double the load again at the third.
+  function cartBonus(S) {
+    var st = 0;
+    S.buildings.forEach(function (b) { if (b.type === 'cart') st = Math.max(st, b.stage || 1); });
+    if (!st) return { types: 1, mult: 1 };
+    return st >= 3 ? { types: 3, mult: 4 } : st === 2 ? { types: 2, mult: 2 } : { types: 2, mult: 1 };
+  }
+  // Gold is not carried: an upgrade's coins come out of the stock as soon as there are enough.
+  function payCoins(S) {
+    S.sites.forEach(function (s) {
+      if (!s.cost || !s.cost.coins) return;
+      var give = Math.min(s.cost.coins - s.got.coins, available(S, 'coins'));
+      if (give > 0) { S.stock.coins -= give; s.got.coins += give; }
+    });
   }
   function closeTask(S, v, cancelled) {
     var k = v.task;
     if (!k) return;
-    if (k.cart) { S.cartsOut--; k.cart = false; }
-    if (cancelled && k.amt) {
+    if (cancelled && k.lines) {
+      k.lines.forEach(function (l) {
+        if (k.picked) S.stock[l.src] += l.amt;          // carried goods return to the stock
+        else S.reserved[l.src] -= l.amt;                // not yet picked up: drop the reservation
+        if (k.kind === 'supply' && !k.dropped) k.site.claimed[l.item] -= l.amt * l.unit;
+      });
+    } else if (cancelled && k.amt) {
       if (k.picked) S.stock[k.src || k.item] += k.amt;          // carried goods return to the stock
       else if (k.reserve) S.reserved[k.src || k.item] -= k.amt; // not yet picked up: drop the reservation
       if (k.kind === 'supply' && !k.dropped) k.site.claimed[k.item] -= k.amt * (k.unit || 1);
@@ -785,21 +801,27 @@
     return item === 'wood' && available(S, 'wood') <= 0 && available(S, 'planks') > 0 ? 'planks' : item;
   }
   function assignSupply(S, v, site, item) {
-    var need = site.cost[item] - site.got[item] - site.claimed[item];
-    // wood that runs out is replaced by planks: one plank covers two wood
-    var swap = item === 'wood' && available(S, 'wood') < 1 && available(S, 'planks') >= 1;
-    var src = swap ? 'planks' : supplySource(S, item), unit = swap ? 2 : 1;
-    var cart = takeCart(S);
-    var amt = Math.min(Math.max(1, Math.round(W.carry * W.carryMult)) * (cart ? 2 : 1), Math.ceil(need / unit), available(S, src));
-    if (amt <= 0) { if (cart) S.cartsOut--; return false; }
-    S.reserved[src] += amt; site.claimed[item] += amt * unit;
+    var cb = cartBonus(S), lines = [], total = 0;
+    var order = [item].concat(Object.keys(site.cost).filter(function (i) { return i !== item && i !== 'coins'; }));
+    for (var j = 0; j < order.length && lines.length < cb.types; j++) {
+      var it = order[j], need = site.cost[it] - site.got[it] - site.claimed[it];
+      if (it === 'coins' || need <= 0) continue;
+      // wood that runs out is replaced by planks: one plank covers two wood
+      var swap = it === 'wood' && available(S, 'wood') < 1 && available(S, 'planks') >= 1;
+      var src = swap ? 'planks' : supplySource(S, it), unit = swap ? 2 : 1;
+      var amt = Math.min(Math.max(1, Math.round(W.carry * W.carryMult)) * cb.mult, Math.ceil(need / unit), available(S, src));
+      if (amt <= 0) continue;
+      S.reserved[src] += amt; site.claimed[it] += amt * unit;
+      lines.push({ item: it, src: src, unit: unit, amt: amt }); total += amt;
+    }
+    if (!lines.length) return false;
     var sp = storePt(nearestStore(S, pointOf(site))), tp = pointOf(site);
-    var k = { kind: 'supply', ref: site, site: site, item: item, src: src, amt: amt, unit: unit, reserve: true, picked: false, dropped: false, i: 0, t: 0, end: tp, cart: cart };
+    var k = { kind: 'supply', ref: site, site: site, item: item, lines: lines, amt: total, reserve: true, picked: false, dropped: false, i: 0, t: 0, end: tp };
     k.legs = [
       walkLeg(S, vpos(v), sp),
-      actLeg(sp, 0.5, function () { S.stock[src] -= amt; S.reserved[src] -= amt; k.picked = true; return true; }),
+      actLeg(sp, 0.5, function () { k.lines.forEach(function (l) { S.stock[l.src] -= l.amt; S.reserved[l.src] -= l.amt; }); k.picked = true; return true; }),
       walkLeg(S, sp, tp, true),
-      actLeg(tp, 0.5, function () { site.got[item] += amt * unit; site.claimed[item] -= amt * unit; k.dropped = true; k.amt = 0; return true; })
+      actLeg(tp, 0.5, function () { k.lines.forEach(function (l) { site.got[l.item] += l.amt * l.unit; site.claimed[l.item] -= l.amt * l.unit; }); k.dropped = true; k.amt = 0; return true; })
     ];
     v.task = k;
     return true;
@@ -831,9 +853,8 @@
     var item = outputOf(b), bp = pointOf(b);
     var c = consumerFor(S, b, item);
     var dest = c ? pointOf(c) : storePt(nearestStore(S, bp));
-    var cart = takeCart(S);
-    var carry = carryOf(S, v, b) * (cart ? 2 : 1);
-    var k = { kind: 'haul', ref: b, item: item, amt: 0, reserve: false, picked: false, i: 0, t: 0, end: dest, cart: cart };
+    var carry = carryOf(S, v, b) * cartBonus(S).mult;
+    var k = { kind: 'haul', ref: b, item: item, amt: 0, reserve: false, picked: false, i: 0, t: 0, end: dest };
     k.legs = [
       walkLeg(S, vpos(v), bp),
       actLeg(bp, 0.5, function () {
@@ -854,18 +875,23 @@
     return true;
   }
   function assignRun(S, v, b, item) {
-    var have = b.inbox[item] || 0;
-    var cart = takeCart(S);
-    var amt = Math.min(Math.max(1, Math.round(W.carryIn * W.carryMult)) * (cart ? 2 : 1), storeOf(b) - have, available(S, item));
-    if (amt <= 0) { if (cart) S.cartsOut--; return false; }
-    S.reserved[item] += amt;
+    var cb = cartBonus(S), lines = [], total = 0;
+    var order = [item].concat(Object.keys(def(b.type).uses || {}).filter(function (i) { return i !== item; }));
+    for (var j = 0; j < order.length && lines.length < cb.types; j++) {
+      var it = order[j], room = storeOf(b) - (b.inbox[it] || 0);
+      var amt = Math.min(Math.max(1, Math.round(W.carryIn * W.carryMult)) * cb.mult, room, available(S, it));
+      if (amt <= 0) continue;
+      S.reserved[it] += amt;
+      lines.push({ item: it, src: it, unit: 1, amt: amt }); total += amt;
+    }
+    if (!lines.length) return false;
     var bp = pointOf(b), sp = storePt(nearestStore(S, bp));
-    var k = { kind: 'run', ref: b, item: item, amt: amt, reserve: true, picked: false, i: 0, t: 0, end: bp, cart: cart };
+    var k = { kind: 'run', ref: b, item: item, amt: total, lines: lines, reserve: true, picked: false, i: 0, t: 0, end: bp };
     k.legs = [
       walkLeg(S, vpos(v), sp),
-      actLeg(sp, 0.5, function () { S.stock[item] -= k.amt; S.reserved[item] -= k.amt; k.picked = true; return true; }),
+      actLeg(sp, 0.5, function () { k.lines.forEach(function (l) { S.stock[l.src] -= l.amt; S.reserved[l.src] -= l.amt; }); k.picked = true; return true; }),
       walkLeg(S, sp, bp, true),
-      actLeg(bp, 0.5, function () { b.inbox[item] = (b.inbox[item] || 0) + k.amt; k.amt = 0; return true; })
+      actLeg(bp, 0.5, function () { k.lines.forEach(function (l) { b.inbox[l.item] = (b.inbox[l.item] || 0) + l.amt; }); k.lines = []; k.amt = 0; return true; })
     ];
     v.task = k;
     return true;
@@ -987,12 +1013,11 @@
     if (!hungry.length) return false;
     var item = bestFood(S);
     if (!item) return false;
-    var cart = takeCart(S);
-    var amt = Math.min(Math.max(1, Math.round(W.carry * W.carryMult)) * (cart ? 2 : 1), hungry.length, available(S, item));
-    if (amt <= 0) { if (cart) S.cartsOut--; return false; }
+    var amt = Math.min(Math.max(1, Math.round(W.carry * W.carryMult)) * cartBonus(S).mult, hungry.length, available(S, item));
+    if (amt <= 0) return false;
     S.reserved[item] += amt;
     var hp = pointOf(h), sp = storePt(nearestStore(S, hp));
-    var k = { kind: 'meal', ref: h, item: item, amt: amt, reserve: true, picked: false, i: 0, t: 0, end: hp, cart: cart };
+    var k = { kind: 'meal', ref: h, item: item, amt: amt, reserve: true, picked: false, i: 0, t: 0, end: hp };
     k.legs = [
       walkLeg(S, vpos(v), sp),
       actLeg(sp, 0.5, function () { S.stock[item] -= k.amt; S.reserved[item] -= k.amt; k.picked = true; return true; }),
@@ -1065,7 +1090,7 @@
       var miss = [], item, need;
       for (item in site.cost) {
         need = site.cost[item] - site.got[item] - site.claimed[item];
-        if (need > 0) miss.push(item);
+        if (need > 0 && item !== 'coins') miss.push(item);
       }
       var sent = 0;
       miss.forEach(function (it) {
@@ -1200,6 +1225,7 @@
   }
   function dispatch(S) {
     if (W.autoStock) autoStock(S);
+    payCoins(S);
     // a candle for each home without one, as the evening starts: it burns for three or four nights
     if (evening) S.buildings.forEach(function (h) {
       if (!def(h.type).home || (h.candleUntil || 0) > S.t || S.stock.candles < 1 || h.candleDay === Math.floor(S.t / W.year)) return;
@@ -1955,7 +1981,7 @@
     checkGoals(S);
   }
 
-  var api = { homeAdults: homeAdults, homeKids: homeKids, barInfo: barInfo, barCapacity: barCapacity, barTables: barTables, N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
+  var api = { cartBonus: cartBonus, homeAdults: homeAdults, homeKids: homeKids, barInfo: barInfo, barCapacity: barCapacity, barTables: barTables, N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
     goalProgress: goalProgress, buildable: buildable, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
     setMode: setMode, freeArea: freeArea, occupied: function (S, x, y) { return !!S.occ[key(x, y)]; }, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
