@@ -39,11 +39,32 @@ def need_levels(needs):
     return out
 
 
-def report(book, meta, readers=20000, seed=3):
+def simulate_lengths(book, readers=20000, seed=3):
+    """Like cyoa_lib.simulate, but also records how many pages each reader reads (the ending page counts). Returns {ending: [pages read, ...]}."""
+    import random
+    cfg, pages = book['config'], book['pages']
+    rnd = random.Random(seed)
+    first = min(n for n, p in pages.items() if p['kind'] == 'start')
+    lens = defaultdict(list)
+    for _ in range(readers):
+        n, s, seen = first, L.jittered_start(cfg, rnd), 0
+        while pages[n]['choices'] and seen < 500:
+            seen += 1
+            op = [(i, c) for i, c in enumerate(pages[n]['choices']) if L.needs_ok(s, c['needs'], cfg)]
+            if not op:
+                break
+            i, c = rnd.choices(op, [L.score(book, n, c) for _, c in op])[0]
+            s = L.apply(s, c['effects'], cfg); n = c['target']
+        lens[n].append(seen + 1)
+    return lens
+
+
+def report(book, meta, readers=20000, seed=3, words=None):
     cfg, pages = book['config'], book['pages']
     roads = {r['key']: r for r in cfg.get('roads', [])}
     buckets = cfg.get('buckets', {})
     _, _, ends = L.simulate(book, readers, seed)
+    lens = simulate_lengths(book, readers, seed)
     ends_all = {n for n, p in pages.items() if p['kind'].startswith('end')}
     for n, m in meta.items():
         if m.get('bucket'):
@@ -92,7 +113,20 @@ def report(book, meta, readers=20000, seed=3):
         arcs[key] = dict(spec, on=on, hit=hit)
         if on and abs(hit / float(on) - spec['share']) > 0.05:
             warn.append('arc %s: %.0f%% %s, target %.0f%%' % (key, 100.0 * hit / on, spec['label'], 100 * spec['share']))
-    return dict(arcs=arcs, readers=readers, ending_target=cfg.get('ending_target'), ends=len(ends_all), by_bucket=by_bucket, by_road=by_road, reach_bucket=reach_bucket,
+    # page counter and pages read
+    count = dict(total=len(pages), kinds=Counter(p['kind'].split(':')[0] for p in pages.values()), status=Counter(p['status'] for p in pages.values()),
+                 roads=Counter(m.get('road', 'shared') for n, m in meta.items() if n in pages and not pages[n]['kind'].startswith('end')),
+                 shared=len(pages) - sum(1 for n in pages if meta.get(n, {}).get('road') and not pages[n]['kind'].startswith('end') and n in meta) - sum(1 for p in pages.values() if p['kind'].startswith('end')))
+    def stats(ns):
+        v = sorted(x for n in ns for x in lens.get(n, []))
+        return (sum(v) / float(len(v)), v[len(v) // 2], v[0], v[-1], len(v)) if v else (0, 0, 0, 0, 0)
+    allv = sorted(x for v in lens.values() for x in v)
+    by_len_bucket = {b: stats([n for n, m in meta.items() if m.get('bucket') == b]) for b in buckets}
+    by_len_road = {k: stats([n for n, m in meta.items() if m.get('road') == k and m.get('bucket')]) for k in roads}
+    by_len_kind = {k: stats([n for n, p in pages.items() if p['kind'] == k]) for k in sorted({p['kind'] for p in pages.values() if p['kind'].startswith('end')})}
+    overall = (sum(allv) / float(len(allv)), allv[len(allv) // 2], allv[0], allv[-1], len(allv))
+    count['words'] = sum((words or {}).values()); count['words_n'] = len(words or {})
+    return dict(count=count, len_bucket=by_len_bucket, len_road=by_len_road, len_kind=by_len_kind, len_all=overall, arcs=arcs, readers=readers, ending_target=cfg.get('ending_target'), ends=len(ends_all), by_bucket=by_bucket, by_road=by_road, reach_bucket=reach_bucket,
                 reach_road=reach_road, warn=warn, roads=roads, buckets=buckets)
 
 
@@ -100,18 +134,26 @@ def to_markdown(r):
     tgt = r.get('ending_target') or r['ends']
     lines = ['# Version 2 report (sampled: %d readers)' % r['readers'], '',
              '%d endings in all.' % r['ends'], '', '## Readers by bucket', '',
-             '| Bucket | Target readers | Readers now | Readers now (count of %d) | Endings now | Endings if the split held (of %d) | Gap in endings |' % (r['readers'], tgt),
-             '|---|---|---|---|---|---|---|']
+             '| Bucket | Target readers | Readers now | Readers now (count of %d) | Endings now | Endings if the split held (of %d) | Gap in endings | Pages read, average | Median | Shortest to longest |' % (r['readers'], tgt),
+             '|---|---|---|---|---|---|---|---|---|---|']
     for b, spec in r['buckets'].items():
         want = int(round(spec['share'] * tgt))
-        lines.append('| %s. %s | %.0f%% | %.1f%% | %d | %d | %d | %+d |' % (b, spec['name'], 100 * spec['share'], 100.0 * r['reach_bucket'][b] / r['readers'],
-                                                                      r['reach_bucket'][b], r['by_bucket'][b], want, r['by_bucket'][b] - want))
-    lines.append('| **All** | 100%% | 100%% | %d | %d | %d | %+d |' % (sum(r['reach_bucket'].values()), r['ends'], tgt, r['ends'] - tgt))
-    lines += ['', '## By road', '', '| Road | Dimension | Alignment | A | B | C | D | Endings | Readers |', '|---|---|---|---|---|---|---|---|---|']
+        av, md, lo, hi, _ = r['len_bucket'][b]
+        lines.append('| %s. %s | %.0f%% | %.1f%% | %d | %d | %d | %+d | %.1f | %d | %d to %d |' % (b, spec['name'], 100 * spec['share'], 100.0 * r['reach_bucket'][b] / r['readers'],
+                                                                      r['reach_bucket'][b], r['by_bucket'][b], want, r['by_bucket'][b] - want, av, md, lo, hi))
+    av, md, lo, hi, _ = r['len_all']
+    lines.append('| **All** | 100%% | 100%% | %d | %d | %d | %+d | %.1f | %d | %d to %d |' % (sum(r['reach_bucket'].values()), r['ends'], tgt, r['ends'] - tgt, av, md, lo, hi))
+    c = r['count']
+    wpp = (c['words'] / float(c['words_n'])) if c['words_n'] else 0
+    lines += ['', '## Page counter', '', '**%d pages in the book**%s. By kind: %s. By status: %s.' % (c['total'], (', about %d words in all (%d per page), a reader sees about %d words on an average road, roughly %d minutes' % (c['words'], wpp, wpp * r['len_all'][0], round(wpp * r['len_all'][0] / 200.0))) if wpp else '', ', '.join('%s %d' % (k, v) for k, v in sorted(c['kinds'].items())), ', '.join('%s %d' % (k, v) for k, v in sorted(c['status'].items()))), '',
+              '| Kind of ending | Pages read, average | Median | Shortest to longest | Readers sampled |', '|---|---|---|---|---|']
+    for k, (av, md, lo, hi, nn) in r['len_kind'].items():
+        lines.append('| %s | %.1f | %d | %d to %d | %d |' % (k, av, md, lo, hi, nn))
+    lines += ['', '## By road', '', '| Road | Dimension | Alignment | A | B | C | D | Endings | Readers | Pages read, average |', '|---|---|---|---|---|---|---|---|---|---|']
     for k, road in r['roads'].items():
         c = r['by_road'].get(k, Counter())
-        lines.append('| %s | %s | %s | %d | %d | %d | %d | %d | %.1f%% |' % (road['name'], road['dimension'], road['alignment'], c['A'], c['B'], c['C'], c['D'],
-                                                                       sum(c.values()), 100.0 * r['reach_road'][k] / r['readers']))
+        lines.append('| %s | %s | %s | %d | %d | %d | %d | %d | %.1f%% | %.1f |' % (road['name'], road['dimension'], road['alignment'], c['A'], c['B'], c['C'], c['D'],
+                                                                       sum(c.values()), 100.0 * r['reach_road'][k] / r['readers'], r['len_road'][k][0]))
     lines += ['', '## Arcs', '', '| Arc | Target | Readers on those roads | Readers who reach the arc | Share |', '|---|---|---|---|---|']
     for key, a in r.get('arcs', {}).items():
         lines.append('| %s | %.0f%% %s | %d | %d | %.0f%% |' % (a['name'], 100 * a['share'], a['label'], a['on'], a['hit'], 100.0 * a['hit'] / a['on'] if a['on'] else 0))
@@ -122,7 +164,13 @@ def to_markdown(r):
 def main(plan, config_path, readers=20000, out=None, block='tree'):
     book = L.load(plan, config_path, block)
     meta = load_meta(config_path, book['config'])
-    r = report(book, meta, readers)
+    words = {}
+    pub = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(config_path))), 'published', 'current') if config_path else ''
+    if pub and os.path.isdir(pub):
+        for f in os.listdir(pub):
+            m = re.match(r'chapter-(\d+)\.md$', f)
+            if m: words[int(m.group(1))] = len(open(os.path.join(pub, f), encoding='utf-8').read().split('\n## Choices')[0].split())
+    r = report(book, meta, readers, words=words)
     md = to_markdown(r)
     print(md)
     if out:
