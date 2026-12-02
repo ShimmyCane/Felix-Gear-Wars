@@ -1,8 +1,21 @@
 # Page 168: The Mist Sortie
 
-You lead six spears into the mist after them. In a field by the river, you see it: the Horde soldiers are not marching out of the mist. They are stepping out of nothing, one at a time, as if through a door nobody can see.
+In the mist you find where the Horde comes from.
+
+You walk a long way, with a rope tied round your waist and one hand on the rope. The air is cold and silent, and sounds go strange: your own footsteps come from behind you, and a long way off, someone is whistling.
+
+*Tap, tap.*
+
+Then the mist thins, and you are standing at the edge of a field. There is nothing in it. No barn, no fence, no road. Just grass, flat and green. And as you watch, a soldier steps out of the air at the far side of the field, blinks, looks around, and starts to walk.
+
+Then another. Then another. They come out of nothing, one at a time, from a place a little to the left of the sun.
+
+It is the strangest thing you have ever seen, and you are fairly sure it is the most important.
+
+You could mark the place and bring back word to the Keep. You could step where they stepped and find out what is on the other side. Or you could do something much larger.
 
 ## Choices
 
-- [22] Mark the place and bring back word {intelligence+1, works+1, item:mistmap}
+- [210] Mark the place and bring back word {intelligence+1, works+1, item:mistmap}
 - [169] Step where they stepped
+- [301] Reach for something rarer: Conqueror of the Mist (needs evil 1 and runes 1)

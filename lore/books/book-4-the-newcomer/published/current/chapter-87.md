@@ -22,6 +22,6 @@ You could open the store to everyone, and give them what they need, and take wha
 
 ## Choices
 
-- [22] Open your stores to the village {good+2, charisma+1, coins-2, works+1}
-- [22] Sell dear and get rich {coins+4, evil+1, trade+1}
-- [22] Lend to the farmers against their harvest {coins+1, ledger+1, intelligence+1}
+- [210] Open your stores to the village {good+2, charisma+1, coins-2, works+1}
+- [210] Sell dear and get rich {coins+4, evil+1, trade+1}
+- [210] Lend to the farmers against their harvest {coins+1, ledger+1, intelligence+1}

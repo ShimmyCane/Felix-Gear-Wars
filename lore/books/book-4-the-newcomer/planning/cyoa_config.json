@@ -265,5 +265,88 @@
   "crossbow": {
    "defence": 1
   }
- }
+ },
+ "version": 2,
+ "roads": [
+  {
+   "key": "warden",
+   "name": "The Warden",
+   "dimension": "Attacker",
+   "alignment": "Good"
+  },
+  {
+   "key": "voice",
+   "name": "The Voice",
+   "dimension": "Charisma",
+   "alignment": "Good"
+  },
+  {
+   "key": "sage",
+   "name": "The Sage-Healer",
+   "dimension": "Wisdom",
+   "alignment": "Good"
+  },
+  {
+   "key": "counting",
+   "name": "The Counting House",
+   "dimension": "Financier",
+   "alignment": "Neutral"
+  },
+  {
+   "key": "maker",
+   "name": "The Master Maker",
+   "dimension": "Expert craftsman",
+   "alignment": "Neutral"
+  },
+  {
+   "key": "rune",
+   "name": "The Rune-Reader",
+   "dimension": "Spellcaster",
+   "alignment": "Neutral"
+  },
+  {
+   "key": "broker",
+   "name": "The Shadow Broker",
+   "dimension": "Financier",
+   "alignment": "Evil"
+  },
+  {
+   "key": "grave",
+   "name": "The Grave Lord",
+   "dimension": "Spellcaster",
+   "alignment": "Evil"
+  },
+  {
+   "key": "captain",
+   "name": "The Iron Captain",
+   "dimension": "Attacker",
+   "alignment": "Evil"
+  },
+  {
+   "key": "goBetween",
+   "name": "The Go-Between",
+   "dimension": "Charisma",
+   "alignment": "Dancer (maxes good and evil)"
+  }
+ ],
+ "buckets": {
+  "A": {
+   "name": "Happily ever after, young",
+   "share": 0.5
+  },
+  "B": {
+   "name": "Suboptimal",
+   "share": 0.25
+  },
+  "C": {
+   "name": "Death or serious problem",
+   "share": 0.1
+  },
+  "D": {
+   "name": "Special",
+   "share": 0.15
+  }
+ },
+ "ending_target": 150,
+ "meta": "story-meta.json"
 }

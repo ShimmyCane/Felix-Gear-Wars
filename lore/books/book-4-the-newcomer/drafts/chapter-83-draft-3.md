@@ -24,4 +24,5 @@ You could pay it all back, quietly, into the Works' chest, and ask Pim to keep i
 
 - [82] Pay it back in secret {good+1, coins-2, ledger+1, item:purse, intelligence+1}
 - [82] Blame the cartwright {evil+2, coins+1, trade+1}
-- [49] Run with the strongbox
+- [332] Run with the strongbox
+- [318] Keep two sets of books (needs ledger 1) {evil+1, ledger+1}

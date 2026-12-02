@@ -1,6 +1,16 @@
 # Page 75: Lew's Squad
 
-Lew has found five other farm boys who want to learn, and they turn up at your fire every evening, waiting for you to tell them what to do.
+Lew finds you on the fourth morning of the winter drills, with five boys behind him who still have straw in their hair.
+
+"We heard you can teach," says Lew. "We're a squad now. Sort of. Sergeant Holm says we need someone to lead us who isn't me."
+
+The boys line up. They are farm boys, every one, with big hands and big boots and spears they hold like hoes. One of them is crying a little, very quietly, and trying to hide it behind his sleeve. One is grinning like a gate. The other three are looking at you with the pure hope of people who have never been told no.
+
+"I'm not very good," says Lew, "at telling them what to do."
+
+"We're fine," says the grinning one. "We're not fine."
+
+The wagon is leaving in a week, and the squad needs a leader before then. You could take them on and teach them in your own way, however long it takes. Or you could hand them to Captain Greaves and go back to the wagon, and trust that someone better will do it.
 
 ## Choices
 

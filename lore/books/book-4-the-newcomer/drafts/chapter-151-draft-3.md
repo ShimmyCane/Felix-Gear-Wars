@@ -23,3 +23,5 @@ Or you could stay out of it. Keep trading, keep your books honest, keep your cou
 - [153] Audit the council's books (needs ledger 3) {ledger+1, law+1}
 - [154] Keep trading honestly to the end {trade+1, good+1}
 - [187] Lend the council money at interest {coins+2, ledger+1, intelligence+1}
+- [254] Reach for something rarer: The Road That Pays Everyone (needs trade 2 and good 1)
+- [262] Take the quiet way: Rich and Watched (needs coins 5)

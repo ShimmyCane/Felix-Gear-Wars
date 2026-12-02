@@ -77,6 +77,10 @@
   .loreChoices button.again { background: var(--panel); }
   .loreStub { display: inline-block; margin: 0 0 10px; padding: 2px 10px; border: 2px dashed var(--ink); border-radius: 999px; font-size: 13px; font-weight: 800; }
   .loreStub[hidden] { display: none; }
+  .heroRow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+  .heroRow label { font-weight: 800; min-width: 52px; }
+  .heroRow input[type=text], .heroRow select { min-height: 44px; font: inherit; border: 2px solid var(--ink); border-radius: 10px; padding: 0 10px; background: #fff; color: var(--ink); }
+  .heroChips button { min-height: 40px; padding: 0 12px; border-radius: 20px; }
   .makeGrid { display: grid; gap: 6px; margin: 6px 0 10px; }
   .makeRow { display: grid; grid-template-columns: 1fr 48px 36px 48px; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; }
   .makeRow b { text-align: center; font-size: 20px; }
@@ -369,6 +373,15 @@
       d.appendChild(h); d.appendChild(t); d.appendChild(btn); box.appendChild(d);
     });
   }
+  // the reader's name and pronouns fill {name}, {they}, {them}, {their}, {theirs} (and capitals) in a book 4 page
+  var SEX = { girl: { they: 'she', them: 'her', their: 'her', theirs: 'hers' }, boy: { they: 'he', them: 'him', their: 'his', theirs: 'his' }, they: { they: 'they', them: 'them', their: 'their', theirs: 'theirs' } };
+  function fillHero(t, hero) {
+    var h = hero || { name: 'you', sex: 'they' }, w = SEX[h.sex] || SEX.they;
+    return t.replace(/\{(name|they|them|their|theirs|They|Them|Their|Theirs)\}/g, function (m, k) {
+      if (k === 'name') return h.name || 'friend';
+      var v = w[k.toLowerCase()]; return k.charAt(0) === k.charAt(0).toUpperCase() ? v.charAt(0).toUpperCase() + v.slice(1) : v;
+    });
+  }
   function show(bi, k, push) {
     if (!bookOpen(bi)) { var fu = firstUnread(); bi = fu[0]; k = fu[1]; }
     if (bi !== navBook) buildNav(bi);
@@ -381,7 +394,9 @@
     document.getElementById('loreTitle').textContent = head + ': ' + c.title;
     document.title = 'Lore: Book ' + book.no + ', ' + head + ' \u00b7 ' + c.title;
     card.textContent = '';
+    var hero = book.cyoa ? (cyLoad(book).hero || null) : null;
     c.paragraphs.forEach(function (t) {
+      t = fillHero(t, hero);
       var p = document.createElement('p');
       t.split(/\*([^*]+)\*/).forEach(function (s, i) {            // *words* in the text are shown in italics
         if (!s) return;
@@ -441,7 +456,7 @@
     var s = JSON.parse(JSON.stringify(book.cyoa.start)); s.items = [];
     var make = !!book.cyoa.start_points;                         // character creation: the stats start at 0 and the reader spends the points
     if (make) book.cyoa.stats.forEach(function (k) { s[k] = 0; });
-    return { page: 1, sheet: s, knot: null, path: [1], created: !make };
+    return { page: 1, sheet: s, knot: null, path: [1], created: !make, hero: null };
   }
   var BONUS = {};
   function bonus(s, name) { var b = 0; s.items.forEach(function (i) { b += ((BONUS[i] || {})[name] || 0); }); return b; }
@@ -489,6 +504,7 @@
   function cap1(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
   function drawSheet(book, s) {
     var cy = book.cyoa, rows = [];
+    var hh = cyLoad(book).hero; if (hh) rows.push(['You', hh.name + ' (' + (SEX[hh.sex] || SEX.they).they + ')']);
     rows.push(['Body', ['health', 'strength', 'dexterity', 'defence'].map(function (k) { return cap1(k) + ' ' + s[k]; }).join(', ')]);
     rows.push(['Mind', ['intelligence', 'charisma'].map(function (k) { return cap1(k) + ' ' + s[k]; }).join(', ')]);
     var sk = cy.skills.filter(function (k) { return s[k] > 0; }).map(function (k) { return (k === 'grave' ? 'Grave runes' : cap1(k)) + ' ' + s[k]; });
@@ -576,6 +592,26 @@
     cy.stats.forEach(function (k) { a[k] = 0; });
     choicesBox.textContent = ''; sheetBox.hidden = true;
     var h = document.createElement('h2'); h.textContent = 'Who are you?'; choicesBox.appendChild(h);
+    var NAMES = ['Robin', 'Sam', 'Alex', 'Morgan'], SEXES = [['girl', 'Girl'], ['boy', 'Boy'], ['they', 'They / them']];
+    var lastHero = null; try { lastHero = JSON.parse(localStorage.getItem('fgw.lore.hero') || 'null'); } catch (e) { /* ignore */ }
+    var hero = lastHero || { name: NAMES[Math.floor(Math.random() * NAMES.length)], sex: SEXES[Math.floor(Math.random() * SEXES.length)][0] };
+    var row1 = document.createElement('div'); row1.className = 'heroRow';
+    var nl = document.createElement('label'); nl.textContent = 'Name'; nl.setAttribute('for', 'heroName');
+    var nameIn = document.createElement('input'); nameIn.type = 'text'; nameIn.id = 'heroName'; nameIn.maxLength = 20; nameIn.value = hero.name; nameIn.setAttribute('autocomplete', 'off');
+    nameIn.oninput = function () { hero.name = nameIn.value.trim(); checkGo(); };
+    row1.appendChild(nl); row1.appendChild(nameIn); choicesBox.appendChild(row1);
+    var chips = document.createElement('div'); chips.className = 'heroRow heroChips';
+    var rec = document.createElement('span'); rec.className = 'loreNote'; rec.textContent = 'Suggested:'; chips.appendChild(rec);
+    NAMES.forEach(function (nm) { var b = document.createElement('button'); b.type = 'button'; b.className = 'again'; b.textContent = nm; b.onclick = function () { hero.name = nm; nameIn.value = nm; checkGo(); }; chips.appendChild(b); });
+    choicesBox.appendChild(chips);
+    var row2 = document.createElement('div'); row2.className = 'heroRow';
+    var sl = document.createElement('label'); sl.textContent = 'You are'; sl.setAttribute('for', 'heroSex');
+    var sexSel = document.createElement('select'); sexSel.id = 'heroSex';
+    SEXES.forEach(function (x) { var o = document.createElement('option'); o.value = x[0]; o.textContent = x[1]; sexSel.appendChild(o); });
+    sexSel.value = hero.sex; sexSel.onchange = function () { hero.sex = sexSel.value; };
+    var sn = document.createElement('span'); sn.className = 'loreNote'; sn.textContent = 'Only the words change (she, he or they). The story is the same.';
+    row2.appendChild(sl); row2.appendChild(sexSel); row2.appendChild(sn); choicesBox.appendChild(row2);
+    function checkGo() { go.disabled = used() !== pts || !hero.name; }
     var p = document.createElement('p'); p.className = 'loreNote'; p.textContent = 'You have ' + pts + ' points to spend on what you are good at. Spread them out, or put them where you like (up to ' + mx + ' in one).'; choicesBox.appendChild(p);
     var left = document.createElement('p'); left.className = 'loreNote'; choicesBox.appendChild(left);
     var grid = document.createElement('div'); grid.className = 'makeGrid'; choicesBox.appendChild(grid);
@@ -594,13 +630,13 @@
         row.appendChild(name); row.appendChild(minus); row.appendChild(val); row.appendChild(plus); grid.appendChild(row);
       });
       left.textContent = (pts - used()) + ' of ' + pts + ' points left';
-      go.disabled = used() !== pts;
+      checkGo();
     }
     var even = document.createElement('button'); even.type = 'button'; even.textContent = 'Spread them evenly'; even.className = 'again';
     even.onclick = function () { cy.stats.forEach(function (k) { a[k] = 0; }); for (var i = 0; i < pts; i++) a[cy.stats[i % cy.stats.length]]++; draw(); };
-    var rnd = document.createElement('button'); rnd.type = 'button'; rnd.textContent = 'Surprise me'; rnd.className = 'again';
-    rnd.onclick = function () { cy.stats.forEach(function (k) { a[k] = 0; }); var n = 0; while (n < pts) { var k = cy.stats[Math.floor(Math.random() * cy.stats.length)]; if (a[k] < mx) { a[k]++; n++; } } draw(); };
-    go.onclick = function () { var s = cyLoad(book); cy.stats.forEach(function (k) { s.sheet[k] = a[k]; }); s.created = true; cySave(s); show(books.indexOf(book), 1, false); };
+    var rnd = document.createElement('button'); rnd.type = 'button'; rnd.textContent = 'Randomize everything'; rnd.className = 'again';
+    rnd.onclick = function () { hero.name = NAMES[Math.floor(Math.random() * NAMES.length)]; hero.sex = SEXES[Math.floor(Math.random() * SEXES.length)][0]; nameIn.value = hero.name; sexSel.value = hero.sex; cy.stats.forEach(function (k) { a[k] = 0; }); var n = 0; while (n < pts) { var k = cy.stats[Math.floor(Math.random() * cy.stats.length)]; if (a[k] < mx) { a[k]++; n++; } } draw(); };
+    go.onclick = function () { var s = cyLoad(book); cy.stats.forEach(function (k) { s.sheet[k] = a[k]; }); s.hero = { name: hero.name, sex: hero.sex }; try { localStorage.setItem('fgw.lore.hero', JSON.stringify(s.hero)); } catch (e) { /* ignore */ } s.created = true; cySave(s); show(books.indexOf(book), 1, false); };
     choicesBox.appendChild(even); choicesBox.appendChild(rnd); choicesBox.appendChild(go);
     draw();
   }

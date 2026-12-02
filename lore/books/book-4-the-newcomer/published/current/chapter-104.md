@@ -1,6 +1,18 @@
 # Page 104: The First Riser
 
-You say the grave runes over one grave, very quietly. The earth moves. An old soldier climbs out, rusted helmet and yellow bones, and stands there, waiting for orders.
+An old soldier climbs out of his grave and waits for orders.
+
+He does it slowly, the way a man gets out of a chair. First a hand, rust-red and bare to the bone, then the dented helmet, then the shoulders, shedding earth. He stands in the grave field behind the hill with the moon behind him and his spear held perfectly straight, and he looks at you as if he has been waiting a very long time.
+
+You spoke the grave runes aloud. You did not think it would work.
+
+*Creak.*
+
+"Sir," says the soldier, in a voice like gravel in a bucket. "Or madam. I am not sure which. It has been some time. What would you have me do?"
+
+He does not seem angry. He does not seem anything. Behind him, the grave field is quiet, and a long way off Crow is standing in the doorway of his hut with his mouth open.
+
+You could make the soldier dig for you, and see what a dead man can do that a living one cannot. Or you could lay him to rest again, quickly, before the others hear.
 
 ## Choices
 

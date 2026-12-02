@@ -1,6 +1,18 @@
 # Page 96: The Heart's Words
 
-After a year of listening, you understand it: the Heart's tick is a rune, said over and over, like a word you repeat to remember it. And if you know the word, you might be able to change how it is said.
+You put your ear to the Heart one night, when everyone else is asleep, and you hear what the tick is.
+
+It is not a sound. It is a word, said over and over so softly and so steadily that it has worn smooth as a river pebble. You have been hearing it for months without knowing it was a word. *Keep, keep, keep.* Or perhaps it is *Come, come, come.* The longer you listen, the less sure you are.
+
+The runes on its bronze skin are cold under your fingers, and when you trace them, the tick answers, just a little, as if it were pleased.
+
+*Tick.*
+
+Juno finds you there at dawn, with chalk on your hands and the Heart warm under your cheek.
+
+"Careful," says Juno, very quietly. "It remembers everyone who ever touched it. It will remember you."
+
+There are two things you could do with what you have heard. You could write it all down, slowly, in a book that could outlast you. Or you could try to hurry it, to wake the Heart faster, and see what a quicker tick would give the Works.
 
 ## Choices
 

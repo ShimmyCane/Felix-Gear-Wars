@@ -20,5 +20,5 @@ The goat boy is very hot. You could learn the herbs properly, one by one, and wa
 
 ## Choices
 
-- [11] Learn the herbs one by one {healing+1, intelligence+1, item:herbs}
-- [11] Brew a strong marsh-weed cure on your own {health-1, healing+2, trap, item:herbs}
+- [209] Learn the herbs one by one {healing+1, intelligence+1, item:herbs}
+- [209] Brew a strong marsh-weed cure on your own {health-1, healing+2, trap, item:herbs}

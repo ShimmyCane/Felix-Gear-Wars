@@ -9,6 +9,12 @@ Read `LESSONS.md` before you start a book.
 | `cyoa_html.py` | Writes one HTML page from `book.json` and `analysis.json`: the tree (click, search, heat map, zoom), charts, endings, audit |
 | `cyoa.py` | The command line (below) |
 
+## Version 2 (2 December 2026)
+Version 1 walks every road, which is exact but too slow once a book has many knots. **Version 2** adds roads, alignment and ending
+buckets, and checks them by **sampling readers** (a few seconds): `python3 -I cyoa.py v2 PLAN.md --config CONFIG.json`. The config gets
+`"version": 2`, `roads`, `buckets`, `ending_target` and `meta` (a sidecar of page id to road and bucket); see `cyoa_v2.py`. Version 1's
+commands and plan format are unchanged. Book 4: `python3 -I tools/lore_cyoa.py v2` writes `planning/report-v2.md`.
+
 ## Commands
 ```
 python3 -I cyoa.py new mybook.md                                       # a starter plan and config
