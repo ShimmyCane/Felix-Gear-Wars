@@ -148,7 +148,7 @@
       start: { wood: 30, stone: 12, grain: 40, bread: 10, meat: 10 }, startBuildings: ['farm'], allow: ['house', 'shack', 'farm', 'barn', 'mill', 'bakery', 'hunting', 'fishery', 'forester', 'mason'],
       story: 'Grain becomes flour at the mill, and flour becomes bread at the bakery. Build the chain, and bake.',
       done: 'The chain from field to loaf is working.',
-      goals: [{ t: 'built', b: 'house', n: 1, text: 'Build a house' }, { t: 'built', b: 'mill', n: 1, text: 'Build a mill' }, { t: 'built', b: 'bakery', n: 1, text: 'Build a bakery' }, { t: 'made', item: 'bread', n: 6, text: 'Bake 6 bread' }] },
+      goals: [{ t: 'built', b: 'farm', n: 1, text: 'Build a farm for the grain' }, { t: 'built', b: 'house', n: 1, text: 'Build a house' }, { t: 'built', b: 'mill', n: 1, text: 'Build a mill' }, { t: 'built', b: 'bakery', n: 1, text: 'Build a bakery' }, { t: 'made', item: 'bread', n: 6, text: 'Bake 6 bread' }] },
 
     { id: '2-1', ch: 2, lv: 1, title: 'Sawmill, barn and storage', par: 110, trees: 12, rocks: 4,
       start: { wood: 24, stone: 12 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'store', 'sawmill', 'fishery', 'pasture', 'cheesemaker', 'hunting'],
@@ -160,7 +160,7 @@
       start: { wood: 24, stone: 16, grain: 30 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'store', 'sawmill', 'fishery', 'pasture', 'cheesemaker', 'hunting'],
       story: 'Cows eat feed from the barn and give milk. The cheese maker turns two milk into a cheese.',
       done: 'Cheese on the shelf.',
-      goals: [{ t: 'built', b: 'barn', n: 1, text: 'A barn' }, { t: 'built', b: 'pasture', n: 1, text: 'Build a pasture' }, { t: 'built', b: 'cheesemaker', n: 1, text: 'Build a cheese maker' }, { t: 'made', item: 'cheese', n: 4, text: 'Make 4 cheese' }] },
+      goals: [{ t: 'built', b: 'farm', n: 1, text: 'Build a farm for the grain' }, { t: 'built', b: 'barn', n: 1, text: 'A barn' }, { t: 'built', b: 'pasture', n: 1, text: 'Build a pasture' }, { t: 'built', b: 'cheesemaker', n: 1, text: 'Build a cheese maker' }, { t: 'made', item: 'cheese', n: 4, text: 'Make 4 cheese' }] },
     { id: '2-3', ch: 2, lv: 3, title: 'The chain to the tavern', par: 1140, trees: 12, rocks: 4,
       start: { wood: 28, stone: 30, grain: 40, bread: 10, meat: 10 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'store', 'sawmill', 'fishery', 'pasture', 'cheesemaker', 'hunting'],
       story: 'The brewery makes beer from grain, and the pig sty makes meat. The tavern serves both, with a sausage.',
