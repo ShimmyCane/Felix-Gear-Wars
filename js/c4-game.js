@@ -613,6 +613,9 @@
     var counts = {};
     S.buildings.forEach(function (x) { counts[x.type] = (counts[x.type] || 0) + 1; });
     var chains = Object.keys(counts).filter(function (k) { return counts[k] > 0; }).map(function (k) { return icon(k) + '×' + counts[k]; });
+    var sameType = S.buildings.filter(function (x) { return x.type === b.type; });
+    var busy = sameType.filter(function (x) { return x.worker; }).length;
+    lines.unshift('<b>' + d.name + 's in use: ' + busy + ' of ' + sameType.length + '</b>');
     box.innerHTML = '<div class="infoHead">' + icon(b.type) + ' <strong>' + d.name + '</strong> <button id="infoClose" type="button" aria-label="Close">✖</button></div>' +
       lines.map(function (l) { return '<div>' + l + '</div>'; }).join('') +
       '<div class="infoChains">In the valley: ' + chains.join('  ') + '</div>';
