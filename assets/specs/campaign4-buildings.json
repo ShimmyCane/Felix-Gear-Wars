@@ -3698,6 +3698,484 @@
    ]
   },
   {
+   "id": "butcher",
+   "name": "Butcher",
+   "size": 2,
+   "description": "Two meat make lard, for candles and soap.",
+   "prompt": "A stone butcher shop with a steel block and hooks in the yard, storybook folk style.",
+   "design": {
+    "layout": "A stone shop on a yard, with a steel block and hooks.",
+    "outdoors": "Meat carried in, carcasses hung on the hooks.",
+    "moving_parts": [
+     "the carcass on the hook"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     20,
+     20,
+     1,
+     "planks"
+    ],
+    [
+     2,
+     2,
+     1,
+     18,
+     16,
+     6,
+     "stone"
+    ],
+    [
+     2,
+     2,
+     6,
+     18,
+     16,
+     7,
+     "darkRoof"
+    ],
+    [
+     3,
+     3,
+     7,
+     17,
+     15,
+     8,
+     "darkRoof"
+    ],
+    [
+     8,
+     0,
+     1,
+     12,
+     2,
+     4,
+     "dark"
+    ],
+    [
+     4,
+     12,
+     1,
+     16,
+     14,
+     3,
+     "steel"
+    ],
+    [
+     10,
+     14,
+     3,
+     11,
+     19,
+     6,
+     "handle"
+    ]
+   ],
+   "animations": [
+    {
+     "id": "hook",
+     "frames": 2,
+     "fps": 2,
+     "what": "A carcass swings gently on its hook, two frames."
+    }
+   ]
+  },
+  {
+   "id": "chandlery",
+   "name": "Chandlery",
+   "size": 2,
+   "description": "Lard makes candles for the homes at night, and soap, a luxury.",
+   "prompt": "A plaster chandlery with a vat, a soap tub and a shelf of candles, storybook folk style.",
+   "design": {
+    "layout": "A plaster house with a tallow vat, a soap tub and a shelf of candles.",
+    "outdoors": "Tallow poured, candles dipped, soap set out to cool.",
+    "moving_parts": [
+     "the candle flame"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     20,
+     20,
+     1,
+     "planks"
+    ],
+    [
+     2,
+     2,
+     1,
+     18,
+     16,
+     6,
+     "cream"
+    ],
+    [
+     2,
+     2,
+     6,
+     18,
+     16,
+     7,
+     "roof"
+    ],
+    [
+     3,
+     3,
+     7,
+     17,
+     15,
+     8,
+     "roof"
+    ],
+    [
+     8,
+     0,
+     1,
+     12,
+     2,
+     4,
+     "dark"
+    ],
+    [
+     3,
+     12,
+     1,
+     6,
+     14,
+     5,
+     "cheese"
+    ],
+    [
+     14,
+     12,
+     1,
+     16,
+     14,
+     4,
+     "milk"
+    ],
+    [
+     9,
+     14,
+     3,
+     11,
+     18,
+     7,
+     "gold"
+    ]
+   ],
+   "animations": [
+    {
+     "id": "flame",
+     "frames": 2,
+     "fps": 2,
+     "what": "The candle flame flickers in the window, two frames."
+    }
+   ]
+  },
+  {
+   "id": "bar",
+   "name": "Tavern",
+   "size": 2,
+   "description": "Open from the afternoon to the evening: people come for a sausage and a beer.",
+   "prompt": "A two-storey timber tavern on a yard with a door on the street and a tankard sign, storybook folk style.",
+   "design": {
+    "layout": "A timber tavern on a yard, two storeys, with a door on the street and a tankard sign.",
+    "outdoors": "Benches in the yard, the sign swinging, people going in and out.",
+    "moving_parts": [
+     "the sign",
+     "the door"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     20,
+     20,
+     1,
+     "planks"
+    ],
+    [
+     1,
+     2,
+     1,
+     18,
+     17,
+     7,
+     "wood"
+    ],
+    [
+     1,
+     2,
+     7,
+     18,
+     17,
+     8,
+     "darkRoof"
+    ],
+    [
+     2,
+     3,
+     8,
+     17,
+     16,
+     9,
+     "darkRoof"
+    ],
+    [
+     3,
+     4,
+     9,
+     16,
+     15,
+     10,
+     "darkRoof"
+    ],
+    [
+     8,
+     0,
+     1,
+     12,
+     2,
+     4,
+     "dark"
+    ],
+    [
+     3,
+     4,
+     3,
+     6,
+     6,
+     5,
+     "glass"
+    ],
+    [
+     13,
+     4,
+     3,
+     16,
+     6,
+     5,
+     "glass"
+    ],
+    [
+     17,
+     12,
+     7,
+     18,
+     17,
+     10,
+     "handle"
+    ],
+    [
+     14,
+     12,
+     9,
+     17,
+     14,
+     10,
+     "gold"
+    ]
+   ],
+   "animations": [
+    {
+     "id": "sign",
+     "frames": 2,
+     "fps": 2,
+     "what": "The tankard sign swings gently, two frames."
+    }
+   ]
+  },
+  {
+   "id": "cart",
+   "name": "Cart",
+   "size": 2,
+   "description": "A two-wheeled cart: carries twice what a carrier carries on one trip.",
+   "prompt": "A two-wheeled wooden cart with a bed of timber, side rails and a load of hay, storybook folk style.",
+   "design": {
+    "layout": "A two-wheeled cart with a bed of timber and a load of hay.",
+    "outdoors": "The cart loaded and unloaded, the wheels turning.",
+    "moving_parts": [
+     "the wheels"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
+   "boxes": [
+    [
+     0,
+     2,
+     2,
+     20,
+     18,
+     4,
+     "wood"
+    ],
+    [
+     0,
+     0,
+     4,
+     20,
+     2,
+     6,
+     "barnWood"
+    ],
+    [
+     0,
+     18,
+     4,
+     20,
+     20,
+     6,
+     "barnWood"
+    ],
+    [
+     2,
+     4,
+     0,
+     5,
+     6,
+     2,
+     "trunk"
+    ],
+    [
+     15,
+     4,
+     0,
+     18,
+     6,
+     2,
+     "trunk"
+    ],
+    [
+     0,
+     14,
+     2,
+     4,
+     16,
+     4,
+     "wood"
+    ],
+    [
+     6,
+     6,
+     4,
+     14,
+     14,
+     6,
+     "hay"
+    ]
+   ],
+   "animations": [
+    {
+     "id": "wheels",
+     "frames": 2,
+     "fps": 2,
+     "what": "the wheels turn when the cart moves"
+    }
+   ]
+  },
+  {
+   "id": "market",
+   "name": "Market",
+   "size": 2,
+   "description": "The bank: a caravan comes in each year and takes surplus for coins.",
+   "prompt": "A counting house with a striped awning, crates of goods and a weighing scale on an open square, storybook folk style.",
+   "design": {
+    "layout": "A counting house with crates, a weighing scale and a striped awning, on an open square.",
+    "outdoors": "Coins counted on the scale, goods carried in, a caravan coming and going.",
+    "moving_parts": [
+     "the scale",
+     "the awning"
+    ],
+    "status": "first pass: the drawing is to be redone; the layout and yard are not yet drawn"
+   },
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     20,
+     20,
+     1,
+     "planks"
+    ],
+    [
+     2,
+     2,
+     1,
+     18,
+     7,
+     6,
+     "wood"
+    ],
+    [
+     2,
+     2,
+     6,
+     18,
+     7,
+     7,
+     "darkRoof"
+    ],
+    [
+     3,
+     3,
+     7,
+     17,
+     6,
+     8,
+     "darkRoof"
+    ],
+    [
+     3,
+     10,
+     1,
+     8,
+     16,
+     3,
+     "crate"
+    ],
+    [
+     11,
+     10,
+     1,
+     16,
+     16,
+     3,
+     "steel"
+    ],
+    [
+     9,
+     17,
+     1,
+     11,
+     19,
+     6,
+     "cloth"
+    ]
+   ],
+   "animations": [
+    {
+     "id": "scale",
+     "frames": 2,
+     "fps": 2,
+     "what": "The scale swings as coins are counted, two frames."
+    }
+   ]
+  },
+  {
    "id": "trading",
    "name": "Trading post",
    "size": 2,

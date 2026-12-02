@@ -19,9 +19,9 @@
   function levelIndex(id) { for (var i = 0; i < D.LEVELS.length; i++) if (D.LEVELS[i].id === id) return i; return 0; }
   function gridN(S) { return S.N || N; }
   var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy', 'eggs',
-    'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts', 'care', 'oil', 'brass', 'runes', 'corn'];
+    'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts', 'care', 'oil', 'brass', 'runes', 'corn', 'sausages', 'lard', 'candles', 'soap', 'fancybread', 'wool', 'clothing'];
   var PAIRS = D.TRADE_PAIRS || {};
-  var FOOD = ['bread', 'meat', 'cheese', 'eggs'];
+  var FOOD = ['bread', 'meat', 'cheese', 'eggs', 'sausages', 'fancybread'];
   var W = D.WORK, ADULT = W.adultAge;
 
   function zero() { var o = {}; RES.forEach(function (k) { o[k] = 0; }); return o; }
@@ -190,10 +190,11 @@
   function homeQ(v) { return v.home ? (def(v.home.type).quality || 0) : 0; }
   function happiness(S, v) {
     var h = 50 + 10 * homeQ(v);
+    if (v.home && v.home.candleUntil > S.t) h += 3;                                    // a candle lit in the home
     if (S.buildings.some(function (b) { return b.type === 'townhall'; })) h += 5;   // the Town hall: everyone is a little happier
     if (S.buildings.some(function (b) { return b.type === 'keep'; })) h += 3;        // the keep: the valley feels safer
     if ((S.stock.care || 0) > 0) h += 3;                                              // the hospital's care
-    if (S.t - v.lastMeal > W.hungry) h -= 20; else if (S.t - v.lastMeal < 20) h += 5;
+    if (S.t - v.lastMeal > hungerOf(v)) h -= 20; else if (S.t - v.lastMeal < 20) h += 5;
     return h;
   }
   // A child starts working at 25% of an adult's speed at twelve, and grows to 100% by eighteen.
@@ -206,14 +207,22 @@
     return clamp(1 + (happiness(S, v) - 50) / 200, 0.8, 1.2) * workRate(v);
   }
   function speedOfId(S, id) { var v = villagerOf(S, id); return v ? speedOf(S, v) : 1; }
-  // The market is the bank. Each market sends a caravan every caravanEvery seconds. The caravan takes up to caravanUnits of
+  // The market is the bank. Each market sends a caravan once a day. The caravan takes up to caravanUnits of
   // surplus above the floor (the base stockpile, or a tenth of the gold: whichever is more) for 2 coins each, and brings up
   // to caravanUnits of what is short (below the base stockpile) for 3 coins each. So the gold always keeps the valley even.
-  var BUY_IN = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'iron', 'ore', 'herbs', 'honey'];
+  // every input any building takes in: the caravan buys whichever of them runs short
+  var BUY_IN = (function () {
+    var list = [];
+    Object.keys(D.BUILD).forEach(function (t) {
+      var d = D.BUILD[t];
+      Object.keys(Object.assign({}, d.uses, d.alt)).forEach(function (i) { if (list.indexOf(i) < 0 && i !== 'coins') list.push(i); });
+    });
+    return list;
+  })();
   var BASE_STOCK = 25, GOLD_RESERVE = 30;
   function marketFloor(S) { return Math.max(BASE_STOCK, Math.floor(S.stock.coins / 10)); }
   function caravan(S, b) {
-    var stage = (b.upgrade && b.upgrade.stage) || b.stage || 1, units = Math.round(W.caravanUnits * (1 + 0.5 * (stage - 1))), sold = 0, bought = 0, floor = marketFloor(S);
+    var stage = (b.upgrade && b.upgrade.stage) || b.stage || 1, units = Math.round(W.caravanUnits * W.caravanMult * (1 + 0.5 * (stage - 1))), sold = 0, bought = 0, floor = marketFloor(S);
     while (sold < units) {
       var big = null;
       RES.forEach(function (i) { if (i !== 'coins' && S.stock[i] > floor && (!big || S.stock[i] > S.stock[big])) big = i; });
@@ -382,10 +391,9 @@
     // strict (the level's own start): no walkable cell may be cut off from the stock at all
     if (strict) for (var k in before) { var p = k.split(','); if (!inFoot(+p[0], +p[1]) && !after[k]) return true; }
     // a building, a site, a tree or a rock that could be reached must still be reachable from one side
-    var touches = function (set, o, n) {
-      for (var x = o.cx - 1; x <= o.cx + n; x++) for (var y = o.cy - 1; y <= o.cy + n; y++) {
-        if (x >= o.cx && x < o.cx + n && y >= o.cy && y < o.cy + n) continue;
-        if (set[key(x, y)]) return true;
+    var touches = function (set, o, n) {      // a cell beside the thing (not a corner: a corner is no way in)
+      for (var i = 0; i < n; i++) {
+        if (set[key(o.cx - 1, o.cy + i)] || set[key(o.cx + n, o.cy + i)] || set[key(o.cx + i, o.cy - 1)] || set[key(o.cx + i, o.cy + n)]) return true;
       }
       return false;
     };
@@ -393,7 +401,8 @@
     for (var i = 0; i < things.length; i++) {
       var st = things[i], n = st.type ? sizeOf(st.type) : 1;   // the stock has no type: one cell
       if (st.cx < cx + size && cx < st.cx + n && st.cy < cy + size && cy < st.cy + n) continue;   // the footprint itself
-      if (touches(before, st, n) && !touches(after, st, n)) return true;
+      var building = S.sites.indexOf(st) >= 0;   // a site must always be reachable from one side, to be built
+      if ((building || touches(before, st, n)) && !touches(after, st, n)) return true;
     }
     return false;
   }
@@ -456,7 +465,6 @@
     if (!isAdult(v)) {
       // a school takes the children until sixteen; a child with no school takes only the simple jobs
       if (S.buildings.some(function (b) { return b.type === 'school'; })) return 'in school until sixteen';
-      if (kind === 'building' && (D.TIER1.indexOf(ref.type) < 0)) return 'a child takes a simple job';
     }
     var why = workable(S, kind, ref);
     if (why) return why;
@@ -546,7 +554,7 @@
   function census(S) {
     var adults = S.villagers.filter(isAdult).length;
     return { people: S.villagers.length, adults: adults, kids: S.villagers.length - adults,
-      free: unassignedCount(S), hungry: S.villagers.filter(function (v) { return S.t - v.lastMeal > W.hungry; }).length };
+      free: unassignedCount(S), hungry: S.villagers.filter(function (v) { return S.t - v.lastMeal > hungerOf(v); }).length };
   }
 
   // Does a task still to walk go through this square?
@@ -778,8 +786,86 @@
     v.task = k;
     return true;
   }
+  // How long a person stays full: a food eaten adds to it for each different kind eaten in the last hungryMax seconds.
+  function hungerOf(v) { return v.fullFor || W.hungry; }
+  function eat(S, v, item) {
+    var now = S.t;
+    v.foods = (v.foods || []).filter(function (f) { return now - f.t < W.hungryMax; });
+    v.foods.push({ f: item, t: now });
+    var kinds = {};
+    v.foods.forEach(function (f) { kinds[f.f] = true; if (f.f === 'fancybread') kinds.fancy = true; });   // fancy bread counts as two kinds
+    v.fullFor = Math.min(W.hungryMax, W.hungry + W.varietyBonus * (Object.keys(kinds).length - 1));
+    v.lastMeal = now;
+  }
+  // A hungry person with nothing else to do walks to the stockpile, takes one food, and eats it (up to three at a time).
+  function assignSelfMeal(S, v) {
+    var item = bestFood(S);
+    if (!item || available(S, item) < 1) return false;
+    if (S.villagers.filter(function (x) { return x.task && x.task.kind === 'selfmeal'; }).length >= 3) return false;
+    S.reserved[item] += 1;
+    var sp = storePt(nearestStore(S, vpos(v))), hp = v.home ? pointOf(v.home) : sp;
+    var k = { kind: 'selfmeal', item: item, amt: 1, reserve: true, picked: false, i: 0, t: 0, end: hp };
+    k.legs = [
+      walkLeg(S, vpos(v), sp),
+      actLeg(sp, 0.5, function () { S.stock[item] -= 1; S.reserved[item] -= 1; k.picked = true; return true; }),
+      walkLeg(S, sp, hp, true),
+      actLeg(hp, 1, function () { eat(S, v, item); k.picked = false; k.amt = 0; return true; })
+    ];
+    v.task = k;
+    return true;
+  }
+  // Supper: as the evening starts, a household sends one free member to the stockpile for up to three times a usual
+  // carry of food, then the hungry members eat at home.
+  function assignSupper(S, v, h) {
+    var mem = members(S, h), need = mem.filter(function (m) { return S.t - m.lastMeal > hungerOf(m); }).length;
+    if (!need) return false;
+    var item = bestFood(S);
+    if (!item) return false;
+    var amt = Math.min(Math.max(1, Math.round(3 * W.carry * W.carryMult)), need, available(S, item));
+    if (amt <= 0) return false;
+    S.reserved[item] += amt;
+    var hp = pointOf(h), sp = storePt(nearestStore(S, hp));
+    var k = { kind: 'supper', ref: h, item: item, amt: amt, reserve: true, picked: false, i: 0, t: 0, end: hp };
+    k.legs = [
+      walkLeg(S, vpos(v), sp),
+      actLeg(sp, 0.5, function () { S.stock[item] -= k.amt; S.reserved[item] -= k.amt; k.picked = true; return true; }),
+      walkLeg(S, sp, hp, true),
+      actLeg(hp, 1, function () {
+        var list = members(S, h).filter(function (m) { return S.t - m.lastMeal > hungerOf(m); }).sort(function (a, b) { return a.lastMeal - b.lastMeal; });
+        for (var q = 0; q < k.amt && q < list.length; q++) eat(S, list[q], item);
+        k.amt = 0;
+        return true;
+      })
+    ];
+    v.task = k;
+    h.suppersDay = Math.floor(S.t / W.year);
+    return true;
+  }
+  // The bar: from the afternoon to the evening, a free adult who has eaten some time ago walks to a bar and has one more meal there
+  // (a unit of food and a beer, if there is one), which counts toward the variety that keeps them full.
+  function assignBarMeal(S, v, h) {
+    // the tavern serves from its own store first (sausage, then bread); a sausage can be made from two meat in the stock
+    var inStore = ['sausages', 'bread'].filter(function (f) { return (h.inbox[f] || 0) >= 1; })[0];
+    var item = inStore || (available(S, 'meat') >= 2 ? 'meat' : null);
+    if (!item) return false;
+    var needUnits = item === 'meat' ? 2 : 1, drink = available(S, 'beer') >= 1 ? 'beer' : null;
+    var hp = pointOf(h), k = { kind: 'barmeal', ref: h, item: item, amt: item === 'meat' ? needUnits : 0, reserve: item === 'meat', picked: false, i: 0, t: 0, end: hp };   // only meat is held in the stock before the tavern
+    if (item === 'meat') S.reserved[item] += needUnits;
+    k.legs = [
+      walkLeg(S, vpos(v), hp),
+      actLeg(hp, 1, function () {
+        if (item === 'meat') { S.reserved[item] -= needUnits; if (S.stock[item] < needUnits) { k.amt = 0; return false; } S.stock[item] -= needUnits; }
+        else { if ((h.inbox[item] || 0) < 1) { k.amt = 0; return false; } h.inbox[item] -= 1; }
+        eat(S, v, item === 'meat' ? 'sausages' : item);
+        if (drink && S.stock.beer >= 1) { S.stock.beer -= 1; eat(S, v, 'beer'); }
+        k.amt = 0; return true;
+      })
+    ];
+    v.task = k;
+    return true;
+  }
   function assignMeal(S, v, h) {
-    var hungry = members(S, h).filter(function (m) { return S.t - m.lastMeal > W.hungry; });
+    var hungry = members(S, h).filter(function (m) { return S.t - m.lastMeal > hungerOf(m); });
     if (!hungry.length) return false;
     var item = bestFood(S);
     if (!item) return false;
@@ -794,9 +880,9 @@
       actLeg(sp, 0.5, function () { S.stock[item] -= k.amt; S.reserved[item] -= k.amt; k.picked = true; return true; }),
       walkLeg(S, sp, hp, true),
       actLeg(hp, 2, function () {
-        var list = members(S, h).filter(function (m) { return S.t - m.lastMeal > W.hungry; })
+        var list = members(S, h).filter(function (m) { return S.t - m.lastMeal > hungerOf(m); })
           .sort(function (a, b) { return a.lastMeal - b.lastMeal; });
-        for (var q = 0; q < k.amt && q < list.length; q++) list[q].lastMeal = S.t;
+        for (var q = 0; q < k.amt && q < list.length; q++) eat(S, list[q], item);
         k.amt = 0;
         return true;
       })
@@ -885,10 +971,15 @@
         // inputs first: a run for what the next cycle needs goes ahead of outputs; topping up to the store goes after them
         if (have < cap2 && available(S, item) > 0) R.push({ kind: 'run', ref: b, item: item, prio: have < (d.uses && d.uses[item] || 1) ? 1 : 2, urgency: 1 - have / cap2, at: pointOf(b) });
       }
+      // the tavern keeps a store of bread and sausages for its meals, carried in like any store
+      if (d.tavern) ['bread', 'sausages'].forEach(function (item) {
+        var have = b.inbox[item] || 0, cap3 = storeOf(b);
+        if (have < cap3 && available(S, item) > 0) R.push({ kind: 'run', ref: b, item: item, prio: have === 0 ? 1 : 2, urgency: 1 - have / cap3, at: pointOf(b) });
+      });
     });
     S.buildings.concat([S.camp]).forEach(function (h) {
       if (!h.camp && !def(h.type).home) return;
-      var hungry = members(S, h).filter(function (m) { return S.t - m.lastMeal > W.hungry; }).length;
+      var hungry = members(S, h).filter(function (m) { return S.t - m.lastMeal > hungerOf(m); }).length;
       if (hungry && bestFood(S))
         R.push({ kind: 'meal', ref: h, prio: 1, urgency: Math.min(1, hungry / 2), at: pointOf(h) });
     });
@@ -956,7 +1047,7 @@
       if (b.worker) return;
       var best = null, score = -1;
       S.villagers.forEach(function (v) {
-        if (v.job || v.task || !isAdult(v)) return;
+        if (v.job || v.task || (!isAdult(v) && v.age < W.childWork)) return;   // from six, children take the jobs too
         if (workable(S, 'building', b)) return;
         var sc = suitability(S, v, b);
         if (sc > score) { score = sc; best = v; }
@@ -991,6 +1082,31 @@
   }
   function dispatch(S) {
     if (W.autoStock) autoStock(S);
+    // a candle for each home without one, as the evening starts: it burns for three or four nights
+    if (evening) S.buildings.forEach(function (h) {
+      if (!def(h.type).home || (h.candleUntil || 0) > S.t || S.stock.candles < 1 || h.candleDay === Math.floor(S.t / W.year)) return;
+      S.stock.candles -= 1; h.candleDay = Math.floor(S.t / W.year);
+      h.candleUntil = S.t + (3 + Math.floor(S.rng() * 2)) * W.year;
+    });
+    // as the evening starts, each household sends one free member for supper (once a day)
+    var phase = S.t % W.year, evening = phase >= W.year - W.nightLength - 30 && phase < W.year - W.nightLength;
+    if (evening) S.buildings.forEach(function (h) {
+      if (!def(h.type).home || h.suppersDay === Math.floor(S.t / W.year)) return;
+      var v = S.villagers.filter(function (x) { return !x.task && x.home === h && isAdult(x); })[0];
+      if (v) assignSupper(S, v, h);
+    });
+    // the bars: from the afternoon to the evening, people who have eaten some time ago go for one more meal
+    var barHour = phase >= 90 && phase < W.year - W.nightLength - 30;
+    if (barHour) S.buildings.forEach(function (h) {
+      if (!def(h.type).bar) return;
+      S.villagers.forEach(function (v) {
+        if (v.task || !isAdult(v) || S.t - v.lastMeal < hungerOf(v) / 2) return;
+        if (S.villagers.filter(function (x) { return x.task && x.task.kind === 'barmeal' && x.task.ref === h; }).length >= 2) return;
+        assignBarMeal(S, v, h);
+      });
+    });
+    // the hungry who are free go and get their own food
+    S.villagers.forEach(function (v) { if (!v.task && S.t - v.lastMeal > hungerOf(v)) assignSelfMeal(S, v); });
     requests(S).forEach(function (r) {
       // a building that fetches its own inputs (the bakery, the sawmill): its worker goes for them first, when free, whatever the labour count
       if (r.kind === 'run' && r.prio === 1 && def(r.ref.type).ownInputs && r.ref.worker) {   // only for what the next cycle needs: a worker away topping up makes nothing
@@ -1019,7 +1135,9 @@
   // ---- buildings, farms and production ----
   function UPGRADE_HP(size) { return D.UPGRADE.hp * size * size; }
   function finish(S, s) {
-    S.sites.splice(S.sites.indexOf(s), 1);
+    var at = S.sites.indexOf(s);
+    if (at < 0) return;                  // already finished: never remove another site by mistake
+    S.sites.splice(at, 1);
     S.villagers.forEach(function (v) { if (v.task && v.task.ref === s) cancelTask(S, v); });
     if (s.upgrade) {                     // the new stage is built
       s.upgrade.stage = (s.upgrade.stage || 1) + 1;
@@ -1109,6 +1227,7 @@
   function inputSource(b, d) {
     var covered = function (rec) { return !!rec && Object.keys(rec).every(function (i) { return (b.inbox[i] || 0) >= rec[i]; }); };
     if (!d.uses && !d.alt) return 'uses';
+    if (d.altFirst && covered(d.alt)) return 'alt';
     if (covered(d.uses)) return 'uses';
     if (covered(d.alt)) return 'alt';
     return null;
@@ -1120,6 +1239,18 @@
     if (d.hunt) return harvest(S, b, dt, d);
     if (d.miner || d.mason) return digStep(S, b, dt, d);
     if (d.farm) return farmStep(S, b, dt, (b.worker ? speedOfId(S, b.worker) : 1) * stageSpeed(b), b.worker ? effOf(S, b.worker, b.type) : 1);
+    if (d.chandler) {
+      // the chandler makes soap (two lard, a luxury) once there are candles to spare, otherwise candles (one lard)
+      if (!b.worker) return;
+      if (b.buffer >= b.cap) { b.t = d.every; return; }
+      b.t += dt * speedOfId(S, b.worker) * stageSpeed(b);
+      if (b.t < d.every) return;
+      var soap = S.stock.candles >= 10 && (b.inbox.lard || 0) >= 2, need = soap ? 2 : 1;
+      if ((b.inbox.lard || 0) < need) return;
+      b.t = 0; b.inbox.lard -= need;
+      yieldOut(S, b, soap ? 'soap' : 'candles', effOf(S, b.worker, b.type));
+      return;
+    }
     if (!d.every || !b.worker) return;
     var src = inputSource(b, d);
     if (!src) return;                                          // waiting for input
@@ -1129,7 +1260,7 @@
     b.t = 0;
     var used = d[src] || d.uses;
     for (var u in used) b.inbox[u] -= used[u];
-    yieldOut(S, b, d.makes, effOf(S, b.worker, b.type) * (d.multiplier || 1));   // a barn's multiplier: more feed from the same grain
+    yieldOut(S, b, src === 'alt' && d.altMakes ? d.altMakes : d.makes, effOf(S, b.worker, b.type) * (d.multiplier || 1));   // a barn's multiplier: more feed from the same grain
   }
 
   // A fisher walks to the nearest pond with fish in it, fishes, and walks the catch back to the fishery.
@@ -1211,21 +1342,36 @@
     return true;
   }
   // A forester walks out from the hut: plants a seedling in a stump, or fells a mature tree (one that has grown all its phases).
+  // A tree within reach of the town (the stockpile or a building): the forester clears it, so the ground can be built on.
+  function nearTown(S, c) {
+    if (dist(c, STOCK) <= 4) return true;
+    return S.buildings.concat(S.sites).some(function (b) { return dist(c, pointOf(b)) <= 4; });
+  }
+  // Take a tree out altogether: its cell is free again.
+  function removeTree(S, tr) {
+    var i = S.trees.indexOf(tr);
+    if (i >= 0) S.trees.splice(i, 1);
+    var o = S.occ[key(tr.cx, tr.cy)];
+    if (o && o.ref === tr) delete S.occ[key(tr.cx, tr.cy)];
+  }
   function forestTrip(S, v, b) {
-    var hp = pointOf(b), stump = null, sd = 1e9, mature = null, md = 1e9;
+    var hp = pointOf(b), stump = null, sd = 1e9, mature = null, md = 1e9, clear = null, cd = 1e9;
     S.trees.forEach(function (tr) {
       var q = dist({ x: tr.cx, y: tr.cy }, hp);
-      if (tr.phase <= 0 && q < sd) { sd = q; stump = tr; }
+      var town = nearTown(S, { x: tr.cx, y: tr.cy });
+      if (town && tr.phase > 0 && !tr.worker && q < cd) { cd = q; clear = tr; }     // clearing the town comes first
+      if (tr.phase <= 0 && !town && q < sd) { sd = q; stump = tr; }                   // seedlings only away from the town
       if (tr.phase >= W.treePhases && !tr.worker && q < md) { md = q; mature = tr; }
     });
-    var target = stump || mature;
+    var target = clear || stump || mature;
     if (!target) return false;
-    var tp = { x: target.cx + 0.5, y: target.cy + 0.5 }, planting = !!stump;
+    var tp = { x: target.cx + 0.5, y: target.cy + 0.5 }, planting = !clear && !!stump;
     var k = { kind: 'forest', ref: b, i: 0, t: 0, end: hp };
     k.legs = [
       walkLeg(S, hp, tp),
       actLeg(tp, 1, function () {
-        if (planting) { if (target.phase <= 0) { target.phase = W.treePhases; target.t = 0; S.log.push({ t: S.t, text: 'a seedling was planted' }); } }
+        if (clear) { if (S.trees.indexOf(target) >= 0) { removeTree(S, target); S.stock.wood += W.treeWood; S.made.wood += W.treeWood; S.log.push({ t: S.t, text: 'a tree was cleared near the town' }); } }
+        else if (planting) { if (target.phase <= 0) { target.phase = W.treePhases; target.t = 0; S.log.push({ t: S.t, text: 'a seedling was planted' }); } }
         else if (target.phase >= W.treePhases && !target.worker) { target.phase -= 1; S.stock.wood += W.treeWood; S.made.wood += W.treeWood; }
         return true;
       }),
@@ -1351,7 +1497,7 @@
       // a home holds its adults and kids together: grown children who wait for a house still take a place
       var ms = members(S, h), adults = ms.filter(isAdult).length, kids = ms.length - adults;
       // a family has a child only when everyone in it has eaten lately (a hungry family does not grow)
-      var fed = ms.every(function (m) { return S.t - m.lastMeal <= W.hungry; });
+      var fed = ms.every(function (m) { return S.t - m.lastMeal <= hungerOf(m); });
       if (fed && adults >= 2 && kids < d.kids && ms.length < d.adults + d.kids && S.rng() < W.birthChance) {
         var parents = ms.filter(isAdult).slice(0, 2);
         var kid = addPerson(S, { age: 0, home: h, genes: inheritGenes(S, parents[0], parents[1]) });
@@ -1389,7 +1535,7 @@
   function goalProgress(S, g) { return { have: Math.min(goalValue(S, g), g.n), need: g.n }; }
   function checkGoals(S) {
     S.goalsDone = S.level.goals.map(function (g) { return goalValue(S, g) >= g.n; });
-    if (S.goalsDone.every(Boolean) && !S.done) {
+    if (S.goalsDone.every(Boolean) && !S.done && !S.level.free) {
       S.done = true;
       var took = S.t - (S.levelStart || 0);                  // par counts from when this level began
       S.stars = took <= S.level.par * 0.7 ? 3 : took <= S.level.par ? 2 : 1;
@@ -1548,19 +1694,19 @@
       });
     });
     S.regrowT = (S.regrowT || 0) + dt;
-    if (S.regrowT >= D.WILD.refill) {
+    if (S.regrowT >= W.year / D.WILD.refillsPerDay) {
       S.regrowT = 0;
       S.woods.forEach(function (w) { if (gameIn(w) < D.WILD.cap) { if (S.rng() < 0.6) w.game.rabbit = (w.game.rabbit || 0) + 1; else w.game.deer = (w.game.deer || 0) + 1; } });
     }
     S.fishT = (S.fishT || 0) + dt;
-    if (S.fishT >= D.WILD.fishRefill) {
+    if (S.fishT >= W.year / D.WILD.fishRefillsPerDay) {
       S.fishT = 0;
       S.ponds.forEach(function (p) { if (p.fish < p.cap) p.fish += 1; });
     }
-    // The tax collector: while the counting house has a worker, every cottage and manor with people in it pays a coin each minute.
+    // The tax collector: while the counting house has a worker, every cottage and manor with people in it pays once a day.
     if (S.buildings.some(function (b) { return b.type === 'counting' && b.worker; })) {
       S.taxT = (S.taxT || 0) + dt;
-      if (S.taxT >= 60) {
+      if (S.taxT >= W.year) {
         S.taxT = 0;
         S.buildings.forEach(function (h) {
           var rate = D.TAX[h.type];
@@ -1571,7 +1717,7 @@
     S.buildings.forEach(function (b) {
       if (!def(b.type).bank) return;
       b.caravanT = (b.caravanT || 0) + dt * stageSpeed(b);   // an upgraded market's caravans come sooner and carry more
-      if (b.caravanT >= W.caravanEvery) { b.caravanT = 0; caravan(S, b); }
+      if (b.caravanT >= W.year) { b.caravanT = 0; caravan(S, b); }   // a caravan a day
     });
     var school = S.buildings.some(function (b) { return b.type === 'school'; });
     if (!night) S.villagers.forEach(function (v) {
@@ -1592,7 +1738,7 @@
     if (!night && S.t >= S.nextBirth) { S.nextBirth += W.birthEvery; births(S); }
     if (!night && S.t >= S.nextImmigrant) { S.nextImmigrant += W.immigrantEvery; immigrate(S); }
     S.fedRun += dt;
-    if (S.villagers.some(function (v) { return S.t - v.lastMeal > W.hungry; })) S.fedRun = 0;
+    if (S.villagers.some(function (v) { return S.t - v.lastMeal > hungerOf(v); })) S.fedRun = 0;
     check(S);
     checkGoals(S);
   }

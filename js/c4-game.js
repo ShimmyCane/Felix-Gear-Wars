@@ -7,9 +7,22 @@
   'use strict';
   var D = window.C4DATA, SIM = window.C4SIM, ART = window.C4ART;
   var KEY = 'fgw.c4';
-  var P = { stars: {} };
-  try { var raw = JSON.parse(localStorage.getItem(KEY) || '{}'); P.stars = raw.stars || {}; } catch (e) { /* storage blocked */ }
-  function saveP() { try { localStorage.setItem(KEY, JSON.stringify({ stars: P.stars })); } catch (e) { /* ignore */ } }
+  var P = { stars: {}, end: {} };
+  try { var raw = JSON.parse(localStorage.getItem(KEY) || '{}'); P.stars = raw.stars || {}; P.end = raw.end || {}; } catch (e) { /* storage blocked */ }
+  function saveP() { try { localStorage.setItem(KEY, JSON.stringify({ stars: P.stars, end: P.end })); } catch (e) { /* ignore */ } }
+  // What a finished valley had: its people, its buildings and what it made. The next chapters check this (the unlock).
+  function endOf(S) {
+    var built = {};
+    S.buildings.forEach(function (b) { built[b.type] = (built[b.type] || 0) + 1; });
+    return { people: S.villagers.length, built: built, made: Object.assign({}, S.made) };
+  }
+  function meetsUnlock(end, u) {
+    if (!u) return true;
+    if (!end) return false;
+    if ((end.people || 0) < (u.people || 0)) return false;
+    return Object.keys(u.built || {}).every(function (t) { return (end.built[t] || 0) >= u.built[t]; }) &&
+      Object.keys(u.made || {}).every(function (k) { return (end.made[k] || 0) >= u.made[k]; });
+  }
   function $(id) { return document.getElementById(id); }
   function previewOn() { try { return !!(+JSON.parse(localStorage.getItem('fgw.settings') || '{}').preview); } catch (e) { return false; } }
   function campaign3Done() { try { var pr = JSON.parse(localStorage.getItem('fgw.progress') || '{}'); return !!(pr.stars && pr.stars['b3c10l5'] > 0); } catch (e) { return false; } }
@@ -18,7 +31,13 @@
   function testOn() { try { return localStorage.getItem(TEST_KEY) === '1'; } catch (e) { return false; } }
   function setTest(on) { try { localStorage.setItem(TEST_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ } }
   function campaignOpen() { return testOn() || previewOn() || campaign3Done(); }
-  function levelOpen(i) { if (testOn()) return true; if (!campaignOpen()) return false; if (i === 0) return true; return (P.stars[D.LEVELS[i - 1].id] || 0) > 0; }
+  function levelOpen(i) {
+    if (testOn()) return true;
+    if (!campaignOpen()) return false;
+    if (i === 0) return true;
+    var prev = D.LEVELS[i - 1];
+    return (P.stars[prev.id] || 0) > 0 && meetsUnlock(P.end[prev.id], D.LEVELS[i].unlock);
+  }
   function starsText(n) { return (n >= 1 ? '★' : '☆') + (n >= 2 ? '★' : '☆') + (n >= 3 ? '★' : '☆'); }
 
   function show(name) {
@@ -78,7 +97,7 @@
     wood: '🪵', stone: '🪨', grain: '🌾', flour: '⚪', bread: '🍞', planks: '🪚', meat: '🥩', milk: '🥛', cheese: '🧀',
     beer: '🍺', tools: '🔧', cloth: '🧶', remedy: '💊', eggs: '🥚', ore: '⛏️', iron: '🔩', honey: '🍯',
     coins: '🪙', feed: '🥣', carts: '🛒', care: '💗', oil: '🫒', brass: '🎺', runes: '᛭', corn: '🌽', look: '👁️',
-    caravan: '🐪', villager: '🙂', child: '🧒', adult: '🧑'
+    caravan: '🐪', bar: '🍻', sausages: '🌭', fancybread: '🥐', wool: '🐑', clothing: '👕', sheepfold: '🐑', weaver: '🧵', tailor: '🧵', butcher: '🔪', chandlery: '🕯️', lard: '🫙', candles: '🕯️', soap: '🧼', villager: '🙂', child: '🧒', adult: '🧑'
   };
   function icon(k) { return ICON[k] || '▫️'; }
   // A fixed colour for each building type, for the simple drawing used when zoomed far out.
@@ -86,6 +105,7 @@
 
   // The camera: a base fit (Z0, centre TX0/TY0) and the player's zoom and pan on top of it.
   var Z0 = 1, TX0 = 0, TY0 = 0, zoom = 1, panX = 0, panY = 0, Z = 1, TX = 0, TY = 0;
+  // zoom is an absolute scale (the artwork's own size is 1), so the in-limit never moves as the valley grows
   var SPEEDS = [1, 2, 3, 4, 8];
   function setSpeed(n) {
     speed = n;
@@ -101,10 +121,10 @@
     });
     $('verInfo') && ($('verInfo').textContent = 'Campaign 4, version ' + D.VERSIONS[0].v);
   }
-  var MIN_ZOOM = 0.02, MAX_ZOOM = 6;          // zoom out as far as you like; zoom in close to see the people
-  var LOD_ZOOM = 0.6;                         // zoomed out below this (the player's zoom, not the screen fit): houses as hatched blocks, people as dots
+  var MIN_ZOOM = 0.01, MAX_ZOOM = 1;          // zoom in to the artwork at 1:1; zoom out as far as you like
+  var LOD_FRACTION = 0.6;                     // zoomed out below this share of the fit to the screen: houses as hatched blocks, people as dots
 
-  function applyCamera() { Z = Z0 * zoom; TX = TX0 + panX; TY = TY0 + panY; }
+  function applyCamera() { Z = zoom; TX = TX0 + panX; TY = TY0 + panY; }
   function layout() {
     var w = window.innerWidth, h = window.innerHeight;
     DPR = window.devicePixelRatio || 1;
@@ -134,6 +154,9 @@
   function setAutoStockSetting(on) { try { localStorage.setItem(AUTO_STOCK_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ } }
   function teleportSetting() { try { return localStorage.getItem(TELE_KEY) === '1'; } catch (e) { return false; } }
   function setTeleportSetting(on) { try { localStorage.setItem(TELE_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ } }
+  var CARAVAN_KEY = 'fgw.c4caravan';
+  function caravanSetting() { try { var v = parseFloat(localStorage.getItem(CARAVAN_KEY)); if (v >= 0.5 && v <= 5) return v; } catch (e) { /* ignore */ } return 1; }
+  function setCaravanSetting(v) { try { localStorage.setItem(CARAVAN_KEY, String(v)); } catch (e) { /* ignore */ } $('caravanLabel').textContent = v + '×'; }
   var CARRY_KEY = 'fgw.c4carry';
   function carrySetting() {
     try { var v = parseFloat(localStorage.getItem(CARRY_KEY)); if (v >= 0.5 && v <= 10) return v; } catch (e) { /* ignore */ }
@@ -193,13 +216,15 @@
     current = D.levelById(id);
     D.WORK.costMult = costSetting();
     D.WORK.carryMult = carrySetting();
+    D.WORK.caravanMult = caravanSetting();
     D.WORK.teleport = teleportSetting();
     D.WORK.autoStock = autoStockSetting();
     if (loaded) S = loaded;
     else if (carry) SIM.nextLevel(S, id);
     else S = SIM.create(id);
     selType = null; selVillager = null; selFarm = null; selSite = null; selBuilding = null;   // starts in look mode: nothing is placed by accident
-    paused = false; setSpeed(1); endT = 0; zoom = 1; panX = 0; panY = 0;
+    paused = false; setSpeed(1); endT = 0; panX = 0; panY = 0;
+    layout(); zoom = Z0; applyCamera();
     if (window.AppNotes) AppNotes.setContext({ page: 'campaign4.html', label: current.ch + '-' + current.lv + ' ' + current.title });
     $('playTitle').textContent = current.ch + '-' + current.lv + ' · ' + current.title;
     buildTray();
@@ -530,12 +555,21 @@
       } });
     });
     items.sort(function (a, b) { return a.d - b.d; });
-    if (zoom < LOD_ZOOM) lodPass(); else items.forEach(function (it) { it.draw(); });
+    if (zoom < Z0 * LOD_FRACTION) lodPass(); else items.forEach(function (it) { it.draw(); });
     // the sun crosses the sky from east to west in the day; the night is dark and the sun is down
     var phase = (S.t % D.WORK.year) / D.WORK.year, night = phase >= (D.WORK.year - D.WORK.nightLength) / D.WORK.year;
     var sw = cv.width, sh = cv.height;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     if (night) { ctx.fillStyle = 'rgba(18,24,60,0.35)'; ctx.fillRect(0, 0, sw, sh); }
+    // candlelight: each home with a lit candle glows at night
+    if (night && S.buildings) S.buildings.forEach(function (h) {
+      if (!(h.candleUntil > S.t) || !D.BUILD[h.type].home) return;
+      var q = toScreen(h.cx + 0.5 * (h.size || 1), h.cy + 0.5 * (h.size || 1)), gx = q[0] * Z + TX, gy = q[1] * Z + TY;
+      var rad = Math.max(18, 34 * Z) * DPR, g = ctx.createRadialGradient(gx * DPR, gy * DPR, 0, gx * DPR, gy * DPR, rad);
+      g.addColorStop(0, 'rgba(255,214,120,0.85)'); g.addColorStop(1, 'rgba(255,214,120,0)');
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g;
+      ctx.fillRect((gx - rad / DPR) * DPR, (gy - rad / DPR) * DPR, rad * 2, rad * 2); ctx.restore();
+    });
     else {
       var dayP = phase / ((D.WORK.year - D.WORK.nightLength) / D.WORK.year);
       var sx = sw * (0.08 + 0.84 * dayP), sy = sh * (0.12 + 0.1 * Math.sin(Math.PI * dayP));
@@ -679,6 +713,7 @@
   function onDone() {
     var id = current.id, prev = P.stars[id] || 0;
     if (S.stars > prev) P.stars[id] = S.stars;
+    if (!S.level.free) P.end[id] = endOf(S);
     saveP();
     autoSave();
     setTimeout(function () { showResult(); }, 900);
@@ -763,6 +798,9 @@
     $('autoStockToggle').checked = autoStockSetting();
     $('autoStockToggle').addEventListener('change', function () { setAutoStockSetting(this.checked); });
     $('teleportToggle').addEventListener('change', function () { setTeleportSetting(this.checked); });
+    $('caravanSlider').value = String(caravanSetting());
+    setCaravanSetting(caravanSetting());
+    $('caravanSlider').addEventListener('input', function () { setCaravanSetting(parseFloat(this.value)); });
     $('carrySlider').value = String(carrySetting());
     setCarrySetting(carrySetting());
     $('carrySlider').addEventListener('input', function () { setCarrySetting(parseFloat(this.value)); });

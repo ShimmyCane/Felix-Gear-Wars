@@ -23,10 +23,14 @@ function planFor(level) {
   });
   const wantsPeople = level.goals.some(function (g) { return g.t === 'res' || g.t === 'fed'; });
   if (wantsPeople && !plan.includes('house')) plan.push('house', 'house');
+  // a level that feeds everyone needs more people, so more homes (each brings its own people)
+  if (level.goals.some(function (g) { return g.t === 'fed'; })) plan.push('house', 'house', 'house');
   // grain comes from a farm (barns turn grain into feed), so a level that makes grain or flour gets a farm
   const needsGrain = level.goals.some(function (g) { return (g.t === 'made' || g.t === 'stock') && (g.item === 'grain' || g.item === 'flour'); }) ||
     plan.some(function (t) { return ['barn', 'mill', 'brewery', 'sty', 'tailor'].includes(t); });
   if (needsGrain && level.allow.includes('farm')) plan.unshift('farm');
+  // where the level allows a market, it has one: the bank buys what runs short and sells the surplus
+  if (level.allow.includes('market') && level.goals.some(function (g) { return g.t === 'made'; })) plan.push('market');
   // A level that asks for everyone fed gets a fishery (meat is the second food), a second bakery and a store.
   if (level.goals.some(function (g) { return g.t === 'fed'; })) {
     if (level.allow.includes('fishery')) plan.push('fishery');
@@ -86,25 +90,49 @@ function spot(S, type) {
   if (!mill) return SIM.nearestFree(S, type);
   let best = null, bd = 1e9;
   for (let x = 0; x < SIM.N; x++) for (let y = 0; y < SIM.N; y++) {
-    if (SIM.freeArea(S, x, y, SIM.sizeOf(type))) continue;
+    if (SIM.canPlace(S, type, x, y)) continue;                 // only a place the game would allow
     const d = Math.abs(x - mill.cx) + Math.abs(y - mill.cy);
     if (d < bd) { bd = d; best = { cx: x, cy: y }; }
   }
-  return best;
+  return best || SIM.nearestFree(S, type);
 }
 
+// The valley carries on from the level before, as in the game: a level that follows a finished one starts in its world.
+let carried = null;
 function run(levelId) {
   const lv = D.levelById(levelId);
-  const S = SIM.create(levelId);
-  planFor(lv).forEach(function (type) {
+  let S;
+  if (carried && carried.done && carried.level.id !== levelId) {
+    const prevId = carried.level.id;
+    const idx = D.LEVELS.map(function (l) { return l.id; }).indexOf(prevId);
+    if (D.LEVELS[idx + 1] && D.LEVELS[idx + 1].id === levelId) { S = carried; SIM.nextLevel(S, levelId); }
+  }
+  if (!S) S = SIM.create(levelId);
+  // place only what this valley does not have yet: the buildings the level asks for, less those already standing
+  const have = {};
+  S.buildings.forEach(function (b) { have[b.type] = (have[b.type] || 0) + 1; });
+  const plan = planFor(lv).filter(function (type) { if (have[type]) { have[type]--; return false; } return true; });
+  plan.forEach(function (type) {
     const cell = spot(S, type);
     if (cell) SIM.place(S, type, cell.cx, cell.cy);
   });
   const dt = 0.1;
+  const start = S.t;                                // this level's clock (a carried valley has been running)
   let since = 0;
-  while (!S.done && S.t < 1500) {
-    if (since <= 0) { staffAll(S); since = 1; }
+  while (!S.done && S.t - start < 1500) {
+    if (since <= 0) {
+      staffAll(S); since = 1;
+      // the valley needs more people when its workplaces are empty and nobody is free: the bot builds a home for them
+      const empty = S.buildings.filter(function (b) { const d = D.BUILD[b.type]; return (d.every || d.farm) && !b.worker; }).length;
+      const free = S.villagers.filter(function (v) { return !v.job && !v.task && v.age >= D.WORK.adultAge; }).length;
+      const homing = S.sites.some(function (x) { return x.type === 'house'; });
+      if (empty > free && !homing && S.buildings.some(function (b) { return b.type === 'townhall'; })) {
+        const c = SIM.nearestFree(S, 'house');
+        if (c && S.stock.wood >= 10 && S.stock.stone >= 6) SIM.place(S, 'house', c.cx, c.cy);
+      }
+    }
     SIM.step(S, dt);
+    if (process.env.C4_GOALS && S.goalsDone) { const k = S.goalsDone.join(','); if (k !== (S._gk || '')) { S._gk = k; console.error(levelId, 't', Math.round(S.t - start), 'goals', k); } }
     since -= dt;
   }
   const census = SIM.census(S);
@@ -115,14 +143,15 @@ function run(levelId) {
     console.error('  buildings', JSON.stringify(S.buildings.map(function (b) { return [b.type, b.worker, b.buffer, b.haulers, b.runners]; })));
     console.error('  census', JSON.stringify(census), 'log tail', JSON.stringify(S.log.slice(-4)));
   }
-  return { id: levelId, title: lv.title, done: S.done, t: Math.round(S.t), par: lv.par, stars: S.stars,
+  carried = S;
+  return { id: levelId, title: lv.title, done: S.done, t: Math.round(S.t - start), par: lv.par, stars: S.stars,
     stock: Object.assign({}, S.stock), made: Object.assign({}, S.made), people: census.people,
     adults: census.adults, kids: census.kids, violations: S.violations, lastViolation: S.lastViolation };
 }
 
 // Levels the designers have not yet balanced: reported, but they do not fail the check (see the research notes).
 const KNOWN_OPEN = [];
-const results = D.LEVELS.map(function (lv) { return run(lv.id); });
+const results = D.LEVELS.filter(function (lv) { return !lv.free; }).map(function (lv) { return run(lv.id); });   // free play has no end
 if (argv.includes('--json')) {
   console.log(JSON.stringify(results));
   process.exitCode = results.every(function (r) { return (r.done || KNOWN_OPEN.includes(r.id)) && r.violations === 0; }) ? 0 : 1;
