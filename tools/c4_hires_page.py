@@ -46,15 +46,27 @@ def engine():
 
 
 def build(specs, olds, viewer_dir, groups):
+    """index.html (small: the groups and names) and one data/<id>.js for every asset, loaded when it is called."""
     with open(os.path.join(HERE, 'c4_hires_page.html')) as fh:
         page = fh.read()
     assets = dict(specs)
     assets.update(olds)
-    data = {'assets': assets, 'names': {k: v['name'] for k, v in assets.items()}, 'groups': groups}
+    data = {'names': {k: v['name'] for k, v in assets.items()}, 'groups': groups}
     page = page.replace('/*__ENGINE__*/', engine())
     page = page.replace('__DATA__', json.dumps(data, separators=(',', ':')))
     os.makedirs(viewer_dir, exist_ok=True)
+    ddir = os.path.join(viewer_dir, 'data')
+    os.makedirs(ddir, exist_ok=True)
+    for f in os.listdir(ddir):
+        if f.endswith('.js'):
+            os.remove(os.path.join(ddir, f))
+    total = 0
+    for aid, spec in assets.items():
+        body = 'FGW_ASSET(' + json.dumps(spec, separators=(',', ':')) + ');\n'
+        with open(os.path.join(ddir, aid + '.js'), 'w') as fh:
+            fh.write(body)
+        total += len(body)
     out = os.path.join(viewer_dir, 'index.html')
     with open(out, 'w') as fh:
         fh.write(page)
-    print('wrote %s (%.1f MB)' % (os.path.relpath(out), len(page) / 1e6))
+    print('wrote %s (%.0f KB) and %d data files (%.1f MB)' % (os.path.relpath(out), len(page) / 1e3, len(assets), total / 1e6))

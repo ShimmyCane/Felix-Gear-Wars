@@ -79,7 +79,27 @@
 <script>
 'use strict';
 const DATA = __DATA__;
-const SPECS = DATA.assets;
+// Each asset is its own file (data/<id>.js), loaded when it is called, so the page stays small however many assets there are.
+const SPECS = {};
+window.FGW_ASSET = function (spec) { SPECS[spec.id] = spec; };
+const asked = {};
+function need(ids, cb) {
+  const todo = ids.filter(function (id) { return id && !SPECS[id] && !asked[id]; });
+  const waiting = ids.filter(function (id) { return id && !SPECS[id]; });
+  if (!waiting.length) { cb(); return; }
+  const st = document.getElementById('status'); if (st) st.textContent = 'Loading\u2026';
+  let left = waiting.length;
+  const done = function () { if (--left === 0) { if (st) st.textContent = ''; cb(); } };
+  waiting.forEach(function (id) {
+    if (asked[id]) { asked[id].push(done); return; }
+    asked[id] = [done];
+    const s = document.createElement('script');
+    s.src = 'data/' + id + '.js';
+    s.onload = s.onerror = function () { asked[id].splice(0).forEach(function (f) { f(); }); delete asked[id]; };
+    document.head.appendChild(s);
+  });
+}
+function groupIds(k) { const B = BUILDINGS[k]; return B.ids.concat(B.old ? [B.old] : []); }
 /*__ENGINE__*/
 
 const BUILDINGS = DATA.groups;
@@ -142,13 +162,22 @@ function stripsTick(anim, t) {
   }
 }
 
+// before the first group has loaded: only the tabs
+function buildUi0() {
+  $('tabs').innerHTML = '';
+  Object.keys(BUILDINGS).forEach(function (k) {
+    const b = document.createElement('button');
+    b.textContent = BUILDINGS[k].name; b.className = k === S.b ? 'on' : '';
+    $('tabs').appendChild(b);
+  });
+}
 function buildUi() {
   const B = BUILDINGS[S.b];
   $('tabs').innerHTML = '';
   Object.keys(BUILDINGS).forEach(function (k) {
     const b = document.createElement('button');
     b.textContent = BUILDINGS[k].name; b.className = k === S.b ? 'on' : '';
-    b.onclick = function () { S.b = k; S.tier = 0; S.anim = 'idle'; S.tn = 0; S.zoom = BUILDINGS[k].zoom || 7; $('zoom').value = S.zoom; stripKey = {}; buildUi(); preload(); render(true); };
+    b.onclick = function () { S.b = k; S.tier = 0; S.anim = 'idle'; S.tn = 0; S.zoom = BUILDINGS[k].zoom || 7; $('zoom').value = S.zoom; stripKey = {}; S.ready = false; need(groupIds(k), function () { S.ready = true; buildUi(); preload(); render(true); }); };
     $('tabs').appendChild(b);
   });
   $('tierRow').innerHTML = '';
@@ -226,6 +255,7 @@ let last = 0;
 function loop(ts) {
   const dt = last ? Math.min(0.1, (ts - last) / 1000) : 0;
   last = ts;
+  if (!S.ready) { requestAnimationFrame(loop); return; }
   if (S.play) S.tn += dt * S.speed * (S.calm ? 0.4 : 1);
   if (S.spin) S.phi += dt * 30;
   render(false);
@@ -249,8 +279,8 @@ if (q.get('anim')) S.anim = q.get('anim');
 if (q.get('phi')) S.phi = +q.get('phi');
 if (q.get('play') === '0') S.play = false;
 S.zoom = BUILDINGS[S.b].zoom || 7; $('zoom').value = S.zoom;
-buildUi();
-preload();
-render(true);
+S.ready = false;
+buildUi0();
+need(groupIds(S.b), function () { S.ready = true; buildUi(); preload(); render(true); });
 requestAnimationFrame(loop);
 </script></body></html>

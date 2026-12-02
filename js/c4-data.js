@@ -32,15 +32,15 @@
   var BUILD = {
     house:      { name: 'Hut',            size: 1, cost: { wood: 3, stone: 1 }, home: true, quality: 0, adults: 2, kids: 3, note: 'A small home for a couple and their children.' },
     shack:      { name: 'Shack',          size: 2, w: 1, h: 2, cost: { wood: 4, stone: 1 }, home: true, quality: 1, adults: 2, kids: 2, note: 'A little bigger than a hut, with a stove and a loft for the children.' },
-    cottage:    { name: 'Cottage',        size: 2, cost: { wood: 8, stone: 5 }, home: true, quality: 2, needs: { made: ['cheese', 'cloth'] }, adults: 3, kids: 4, note: 'Two rooms round a yard. Tailors work here, and families are happier.' },
-    manor:      { name: 'Manor',          size: 2, cost: { wood: 12, stone: 8 }, home: true, quality: 3, needs: { made: ['remedy'], built: ['school'] }, adults: 4, kids: 6, note: 'The top home: several apartments under one roof. Apothecaries live here.' },
+    cottage:    { name: 'Cottage',        size: 2, cost: { wood: 8, stone: 5 }, home: true, quality: 2, needs: { made: ['cheese', 'cloth'] }, adults: 3, kids: 4, tiers: { adults: 1, kids: 1 }, note: 'Two rooms round a yard. Tailors work here, and families are happier. Each stage adds a room: one more adult and one more child.' },
+    manor:      { name: 'Manor',          size: 2, cost: { wood: 12, stone: 8 }, home: true, quality: 3, needs: { made: ['remedy'], built: ['school'] }, adults: 4, kids: 6, tiers: { adults: 2, kids: 2 }, note: 'The top home: several apartments under one roof. Apothecaries live here. Each stage adds apartments: two more adults and two more children.' },
     townhall:   { name: 'Town hall',      size: 2, cost: { wood: 6, stone: 6 }, townhall: true, note: 'The Works gathers here. The Great Heart gear turns in its face and keeps the year. Everyone is a little happier for it.' },
     farm:       { name: 'Farm',           size: 2, role: 'farmer', cost: { wood: 6, stone: 2 }, farm: true, makes: 'grain', plots: 4, note: 'Four plots of wheat. A farmer plants them, one plant for every two plots, and brings the harvest in.' },
     pasture:    { name: 'Pasture',        size: 2, role: 'cowherd', cost: { wood: 4, stone: 1 }, every: 8, uses: { feed: 1 }, makes: 'milk', note: 'Cows eat feed and give milk, one for one. A cowherd tends them.' },
     butcher:    { name: 'Butcher',        size: 2, role: 'butcher', cost: { wood: 3, stone: 1 }, every: 6, uses: { meat: 2 }, makes: 'lard', note: 'Two meat make lard. Fat for candles and soap.' },
     chandlery:  { name: 'Chandlery',       size: 2, role: 'chandler', cost: { wood: 3, stone: 2 }, every: 6, uses: { lard: 1 }, makes: 'candles', chandler: true, note: 'Lard makes candles for the homes at night, and soap (two lard) once there are candles to spare: soap is a luxury.' },
     cheesemaker: { name: 'Cheese maker', size: 2, role: 'cheesemaker', cost: { wood: 3, stone: 2 }, every: 6, uses: { milk: 2 }, makes: 'cheese', note: 'Two milk make a cheese.' },
-    hunting:    { name: 'Hunting lodge', size: 1, role: 'hunter', cost: { wood: 3, stone: 1 }, every: 9, hunt: true, buffer: 32, home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'A hunter brings in game from the woods. A family lives upstairs.' },
+    hunting:    { name: 'Hunting lodge', size: 2, w: 1, h: 2, role: 'hunter', cost: { wood: 3, stone: 1 }, every: 9, hunt: true, buffer: 32, home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'A hunter brings in game from the woods. A family lives upstairs.' },
     store:      { name: 'Store',          size: 2, cost: { wood: 3 }, store: true, note: 'A second stockpile. Carriers bring the stock here.' },
     barn:       { name: 'Barn',           size: 2, role: 'farmer', cost: { wood: 4 }, every: 4, uses: { grain: 1 }, alt: { corn: 1 }, makes: 'feed', multiplier: 1.5, ownInputs: true, note: 'One grain makes one and a half feed for the animals: the barn is the efficient way to feed them.' },
     mill:       { name: 'Mill',           size: 2, role: 'miller', cost: { wood: 2, stone: 3 }, every: 3, uses: { grain: 2 }, makes: 'flour', ownInputs: true, note: 'Two grain make one flour. The miller fetches the grain.' },
@@ -48,16 +48,16 @@
     brewery:    { name: 'Brewery',        size: 2, role: 'brewer', cost: { wood: 3, stone: 2 }, every: 5, uses: { grain: 2 }, makes: 'beer', note: 'Two grain make a jug of beer.' },
     sawmill:    { name: 'Sawmill',        size: 2, role: 'sawyer', cost: { wood: 3, stone: 2 }, every: 4, uses: { wood: 2 }, makes: 'planks', ownInputs: true, note: 'Two logs make a plank. The sawyer fetches the logs.' },
     smithy:     { name: 'Smithy',         size: 2, role: 'ironsmith', cost: { wood: 3, stone: 3 }, every: 6, uses: { iron: 1, wood: 1 }, makes: 'tools', note: 'Iron and wood make a tool. Workers need tools.' },
-    fishery:    { name: 'Fishery',        size: 2, role: 'fisher', cost: { wood: 3, stone: 1 }, every: 6, fish: true, home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'Fish and game for the table. A family lives in the loft.' },
+    fishery:    { name: 'Fishery',        size: 2, w: 1, h: 2, role: 'fisher', cost: { wood: 3, stone: 1 }, every: 6, fish: true, home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'Fish and game for the table. A family lives in the loft.' },
     sheepfold:  { name: 'Sheepfold',       size: 2, role: 'shepherd', cost: { wood: 3, stone: 1 }, every: 8, uses: { feed: 1 }, makes: 'wool', note: 'Sheep eat feed and give wool, one for one. A shepherd tends them.' },
     weaver:     { name: 'Cotton weaver',   size: 2, role: 'weaver', cost: { wood: 3, stone: 2 }, every: 6, uses: { wool: 2 }, makes: 'cloth', note: 'Two wool make a cloth.' },
     tailor:     { name: 'Tailor',         size: 2, role: 'tailor', cost: { wood: 4, stone: 2 }, every: 8, uses: { cloth: 1 }, makes: 'clothing', note: 'Cloth becomes clothing. Two trades make a specialist.' },
     apothecary: { name: 'Apothecary',     size: 2, role: 'apothecary', cost: { wood: 4, stone: 3 }, every: 12, uses: { herbs: 1 }, makes: 'remedy', note: 'Herbs make a remedy. Two trades make a specialist.' },
     // Resources and trades: the book's specialisms (smithing, healing, banking, teaching) and the food they need.
-    forester:   { name: 'Forester hut',  size: 1, role: 'forester', cost: { wood: 3, stone: 1 }, forester: true, every: 20, note: 'A forester leaves the hut to plant seedlings in the stumps, and to fell the mature trees.' },
+    forester:   { name: 'Forester hut',  size: 2, w: 1, h: 2, role: 'forester', cost: { wood: 3, stone: 1 }, forester: true, every: 20, note: 'A forester leaves the hut to plant seedlings in the stumps, and to fell the mature trees.' },
     charcoal:   { name: 'Charcoal kiln', size: 2, role: 'charcoal burner', cost: { wood: 3, stone: 1 }, every: 12, uses: { wood: 4 }, makes: 'charcoal', note: 'Four logs slow-burned make one charcoal for the forge.' },
-    mine:       { name: 'Miner hut',      size: 1, role: 'miner', cost: { wood: 3, stone: 3 }, miner: true, every: 8, makes: 'ore', note: 'A miner works the ore outcrops nearby, and goes out to prospect for new ones.' },
-    mason:      { name: 'Stone mason hut', size: 1, role: 'mason', cost: { wood: 3, stone: 3 }, mason: true, every: 8, makes: 'stone', note: 'A stone mason works the stone outcrops nearby, and goes out to prospect for new ones.' },
+    mine:       { name: 'Miner hut',      size: 2, w: 1, h: 2, role: 'miner', cost: { wood: 3, stone: 3 }, miner: true, every: 8, makes: 'ore', note: 'A miner works the ore outcrops nearby, and goes out to prospect for new ones.' },
+    mason:      { name: 'Stone mason hut', size: 2, w: 1, h: 2, role: 'mason', cost: { wood: 3, stone: 3 }, mason: true, every: 8, makes: 'stone', note: 'A stone mason works the stone outcrops nearby, and goes out to prospect for new ones.' },
     forge:      { name: 'Forge',          size: 2, role: 'ironsmith', cost: { wood: 2, stone: 4 }, every: 8, uses: { ore: 2, charcoal: 1 }, makes: 'iron', note: 'Two ore and a charcoal make one bar of iron.' },
     coop:       { name: 'Chicken coop',  size: 2, role: 'poultry keeper', cost: { wood: 2, stone: 1 }, every: 6, uses: { feed: 1 }, makes: 'eggs', note: 'Chickens eat feed and lay eggs. Eggs are food.' },
     sty:        { name: 'Pig sty',        size: 2, role: 'pig keeper', cost: { wood: 3, stone: 1 }, every: 12, uses: { feed: 2 }, makes: 'meat', note: 'Pigs fatten on feed: two feed make one meat. Slow, but a good store of meat.' },
@@ -259,6 +259,12 @@
 
   // The version log, newest first. Shown in the Settings drawer of Campaign 4.
   var VERSIONS = [
+    { v: '0.3.4', when: '2026-12-02', notes: [
+      'The homes and the resource huts are redrawn at four times the detail: hut, shack, cottage, manor, forester, miner, stone mason, hunting lodge and fishery',
+      'The five resource huts are one cell by two at every stage (the yard grows, not the hut) and can be upgraded',
+      'Cottages and manors have three stages: each adds room (a cottage one more adult and one more child, a manor two of each) and an Upgrade button',
+      'Villagers wear a hat for their trade, women wear a dress, and a mother to be has a small bump; animation follows the game clock at a calmer pace'
+    ] },
     { v: '0.3.3', when: '2026-12-02', notes: [
       'The tavern has tables: four seats to a table, two tables to start and one more at each stage, so it holds 8, then 12, then 16 guests',
       'Guests walk in, take a seat, eat and drink, stay a while and go; a room that is 70% full is merry and those who leave it stay full longer',

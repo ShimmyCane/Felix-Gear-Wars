@@ -73,7 +73,7 @@ animations) and **skins** (the same rig in other colours or with parts switched 
 1. `python3 tools/make_c4_hires.py <names>` (builds specs in `assets/hires/`, the prompts file, and `assets/viewer/index.html`).
 2. Look at it in headless Chromium (the `headless-page-check` skill): open `assets/viewer/index.html#b=<id>&tier=<n>&anim=<name>&play=0`,
    screenshot every tier and several frames of every animation, and read the pictures. No page errors. Fix what looks wrong.
-3. Publish `assets/viewer/index.html` as an artifact (call the artifacts `guide` first; publish from the file; republish the same slug when
+3. Publish `assets/viewer/index.html` and its `assets/viewer/data/*.js` (one file per asset, loaded when the asset is called, so the page stays small) as an artifact (call the artifacts `guide` first; publish from the file; republish the same slug when
    you change it) and give the user the link. **Wait for approval.** Do not write anything back to the game before it.
 
 ## 5. After approval: write it back
@@ -89,6 +89,8 @@ animations) and **skins** (the same rig in other colours or with parts switched 
 3. Add a line to `VERSIONS` in `js/c4-data.js` and the version in `campaign4.html`; mention new files in `SKILLS_SCHEMATIC.md`.
 4. Rules are not art: if the new drawing implies a rule (a farm with sixteen plots, a building tier), say so and ask. Do not change `js/c4-sim.js`.
 5. Commit on the working branch, push, open or update the draft PR.
+
+- **Footprints and tiers are rules.** A building's footprint (`size`, `w`, `h`) and what a tier adds (room in a home, a table in the tavern) are in `js/c4-data.js` and `js/c4-sim.js`. Draw first and ask; change them only when the user agrees, then check `node tools/c4_check.js` against `main`'s table.
 
 ## 6. Report
 

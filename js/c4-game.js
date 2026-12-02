@@ -554,6 +554,8 @@
     if (t >= 1) { rotAng = rotTween.to; rotTween = null; }
   }
   // the sprite pose: the nearest quarter turn (sprites are drawn in four poses and snap, while their places turn smoothly)
+  // The evening and the night: the hearths are lit in the homes (the hi-res homes show their fires, smoke and washing then).
+  function isEvening() { var ph = S.t % D.WORK.year; return ph >= D.WORK.year - D.WORK.nightLength - 30; }
   function spriteRot() { return ((Math.round(rotAng / (Math.PI / 2)) % 4) + 4) % 4; }
   function toScreen(cx, cy) { var v = toView(cx, cy); return ART.iso(v.x, v.y); }
   // A building's or site's footprint in cells (w wide, h deep). Older saves have only a size: a square.
@@ -629,7 +631,7 @@
         var breathe = 1 + 0.012 * Math.sin(t * 2.1 + b.cx * 3 + b.cy);
         var extra = b.plots ? b.plots.map(function (q) { return { ph: q.ph, t: q.t, f: q.ph === 'grow' ? Math.min(1, q.t / D.WORK.grow) : 0 }; }) : null;
         if (b.type === 'bar') extra = barDrawInfo(b);
-        var hi = hiSprite(b.type, b.stage || 1, bf.w, bf.h, !!b.worker, t, extra, spriteRot());
+        var hi = hiSprite(b.type, b.stage || 1, bf.w, bf.h, D.BUILD[b.type].home ? isEvening() : !!b.worker, t, extra, spriteRot());
         drawAnch(hi || ART.sprite(b.type, spriteRot(), ART.model(b.type, bf.w, bf.h).top, bf.w, bf.h), p[0], p[1], hi ? 1 : breathe);
         // the bakery's oven glows while someone is baking (the high-res bakery has its own glow)
         if (b.type === 'bakery' && b.worker && !hi) {
@@ -892,9 +894,9 @@
     }
     if (focusB === b) lines.push('<b>Following</b> the worker. Drag the valley to stop.');
     var upRow = '';
-    if (d.every || d.farm || d.bar) {
+    if (d.every || d.farm || d.bar || d.tiers) {
       var stg = b.stage || 1;
-      upRow = '<div class="infoButtons"><button id="infoUpgrade" type="button"' + (stg >= 3 || b.upgrading ? ' disabled' : '') + '>' + (stg >= 3 ? 'Top stage (3 of 3)' : b.upgrading ? 'Upgrading…' : 'Upgrade to stage ' + (stg + 1) + (d.bar ? ' (one more table)' : '')) + '</button> <small>Stage ' + stg + ' of 3</small></div>';
+      upRow = '<div class="infoButtons"><button id="infoUpgrade" type="button"' + (stg >= 3 || b.upgrading ? ' disabled' : '') + '>' + (stg >= 3 ? 'Top stage (3 of 3)' : b.upgrading ? 'Upgrading…' : 'Upgrade to stage ' + (stg + 1) + (d.bar ? ' (one more table)' : d.tiers ? ' (room for ' + d.tiers.adults + ' more adult' + (d.tiers.adults > 1 ? 's' : '') + ' and ' + d.tiers.kids + ' more child' + (d.tiers.kids > 1 ? 'ren' : '') + ')' : '')) + '</button> <small>Stage ' + stg + ' of 3</small></div>';
     }
     var html = '<div class="infoHead">' + icon(b.type) + ' <strong>' + d.name + '</strong> <button id="infoClose" type="button" aria-label="Close">✖</button></div>' +
       modeRow + upRow +
