@@ -230,11 +230,18 @@
   // ---- Villagers: three models (man, woman, child) whose colours come from the wardrobe, and a pose from the key ----
   var HAIR = { dark: 0x2a1a10, fair: 0xe8c878, red: 0xa8462a }, CLOTH = { green: 0x4f8a3a, blue: 0x3e6aa0, brown: 0x8a6a3a };
   var personGeo = {};
+  function mixRgb(a, b, t) { var o = 0; [16, 8, 0].forEach(function (sh) { o |= Math.floor(((a >> sh) & 255) * (1 - t) + ((b >> sh) & 255) * t) << sh; }); return o; }
+  // The hat of a trade (man's or woman's), from the table the tool wrote; none for a plain villager.
+  function hatOf(role, sex, kid) {
+    if (kid) return 'cap';
+    var h = DATA.villager.hats && DATA.villager.hats[role];
+    return h ? h[sex === 'f' ? 1 : 0] : null;
+  }
   function slotColours(role, sex, kid, hair, cloth) {
     var w = (ART.ROLE[role] || ART.ROLE.none), plain = role === 'none' || !role;
     var shirt = kid ? 0xf0b850 : (plain && cloth ? CLOTH[cloth] : w.shirt);
     var hat = kid ? 0xe0583a : (plain && hair ? HAIR[hair] : w.hat);
-    return { shirt: shirt, hat: hat, pants: w.pants, apron: w.apron || shirt, skirt: shirt === w.shirt ? 0x8a3a6a : w.pants, hair: HAIR[hair] || 0x2a1a10, kidshirt: 0xf0b850 };
+    return { shirt: shirt, hat: hat, pants: w.pants, apron: w.apron || shirt, skirt: mixRgb(shirt, w.pants, 0.45), hair: HAIR[hair] || 0x4a2e1e, kidshirt: 0xf0b850 };
   }
   function personModel(model, pal, tagsKey) {
     var id = tagsKey;
@@ -249,23 +256,33 @@
     return (personGeo[id] = { base: Array.from(map.values()) });
   }
   var STRIDE = 3, ARM_UP = 6;
-  function person(key) {
+  // The stroke of each tool, for the two poses of a work cycle (arm 1 then arm 0): [dy, dz] of the right arm and tool, and how the body leans.
+  var STROKE = {
+    axe: [[-2, 7], [3, 0]], pick: [[-2, 7], [3, 0]], hammer: [[-1, 6], [3, 0]], hoe: [[-2, 5], [4, -1]], sickle: [[-1, 3], [4, 0]],
+    saw: [[-3, 2], [3, 2]], peel: [[-2, 2], [4, 2]], rod: [[-4, 5], [2, 1]], bow: [[-3, 3], [2, 3]], shears: [[0, 3], [0, 0]], bottle: [[0, 5], [0, 2]], pail: [[0, 3], [0, 0]], stick: [[0, 5], [0, 0]]
+  };
+  function person(key, belly) {
+    belly = belly || 0;
+    var rawKey = key; key = key + '|b' + belly;
     var c = sprites.get(key);
     if (c) return c;
     if (!DATA || !DATA.villager) return null;
-    var f = key.split('-');                 // person-leg-carry-tool-arm-role-star-sex-kid-hair-cloth
+    var f = rawKey.split('-');              // person-leg-carry-tool-arm-role-star-sex-kid-hair-cloth
     var leg = f[1] || 's', carry = f[2] === '1', tool = f[3] || 'none', arm = +f[4] || 0, role = f[5] || 'none', star = f[6] === '1', sex = f[7] || 'm', kid = f[8] === '1', hair = f[9] || '', cloth = f[10] || '';
     var model = DATA.villager[kid ? 'kid' : sex === 'f' ? 'woman' : 'adult'];
     var pal = slotColours(role, sex, kid, hair, cloth);
     var g = personModel(model, pal, (kid ? 'k' : sex) + '|' + role + '|' + hair + '|' + cloth);
     var o = {};
     if (leg === '0' || leg === '1') { var s = leg === '0' ? STRIDE : -STRIDE; o.legA = [0, s, 0]; o.legB = [0, -s, 0]; o.armL = [0, -(s >> 1), 0]; }
+    var st = STROKE[tool], pose = st ? st[arm === 1 ? 0 : 1] : [0, 0];
     var up = arm === 1 ? ARM_UP : 0;
-    o.armR = [0, 0, up];
+    o.armR = st ? [0, pose[0], pose[1]] : [0, 0, up];
     var hasTool = !!DATA.villager.adult.tags.filter(function (t) { return t === 'tool_' + tool; }).length;
     var all = model.tags, hide = {};
-    all.forEach(function (t) { if (t.indexOf('tool_') === 0 || t === 'star' || t === 'pack' || t === 'sack' || t === 'apron') hide[t] = [0, 0, -999]; });
-    if (hasTool) hide['tool_' + tool] = [0, 0, up];
+    all.forEach(function (t) { if (t.indexOf('tool_') === 0 || t === 'star' || t === 'pack' || t === 'sack' || t === 'apron' || t.indexOf('belly') === 0 || t.indexOf('hat_') === 0) hide[t] = [0, 0, -999]; });
+    var hs = hatOf(role, sex, kid); if (hs) hide['hat_' + hs] = [0, 0, 0];
+    if (belly > 0 && sex === 'f' && !kid) hide['belly' + Math.min(3, belly)] = [0, 0, 0];
+    if (hasTool) hide['tool_' + tool] = st ? [0, pose[0], pose[1]] : [0, 0, up];
     if (star) hide.star = [0, 0, 0];
     if (ART.ROLE[role] && ART.ROLE[role].apron && !kid) hide.apron = [0, 0, 0];
     if (carry) { hide[(ART.ROLE[role] && ART.ROLE[role].sack) ? 'sack' : 'pack'] = [0, 0, 0]; o.armL = [0, 3, 1]; o.armR = [0, 3, 1]; if (hasTool) hide['tool_' + tool] = [0, 3, 1]; }

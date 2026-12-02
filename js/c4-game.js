@@ -149,7 +149,13 @@
     var near = S.villagers.some(function (v) { var k = v.task; if (!k || k.kind !== 'barmeal' || k.ref !== b || k.seat >= 0) return false; var mv = SIM.taskPosition(S, v); return mv && Math.hypot(mv.x - (b.cx + 1), mv.y - (b.cy + 2)) < 3.5; });
     return { seats: seats, merry: bi.mood === 'merry', door: near };
   }
-  function personSprite(key) { return (hiOn() && root.C4HI.person(key)) || ART.sprite(key, 0, ART.model(key).top); }
+  function personSprite(key, belly) { return (hiOn() && root.C4HI.person(key, belly)) || ART.sprite(key, 0, ART.model(key).top); }
+  // How far along a mother to be is: 0 (not), then 1, 2, 3 for the thirds of the pregnancy.
+  function bellyStage(v) {
+    if (!v.pregnant || !S) return 0;
+    var span = D.WORK.pregnancy * D.WORK.year, grown = Math.max(0, Math.min(1, 1 - (v.dueAt - S.t) / span));
+    return grown < 0.34 ? 1 : grown < 0.67 ? 2 : 3;
+  }
   function applyCamera() { Z = zoom; TX = TX0 + panX; TY = TY0 + panY; }
   function layout() {
     var w = window.innerWidth, h = window.innerHeight;
@@ -487,7 +493,7 @@
   function lookOf(v, mv, t) {
     var o = { leg: 's', carry: false, tool: 'none', arm: 0, role: 'none', star: false, sex: v.sex, kid: v.age < 16,
       hair: v.genes ? SIM.hairOf(v.genes) : '', cloth: v.genes ? SIM.clothOf(v.genes) : '' };
-    if (mv) { o.leg = Math.floor(t * 5) % 2 ? '1' : '0'; o.carry = !!mv.carry; }
+    if (mv) { o.leg = Math.floor(t * 3) % 2 ? '1' : '0'; o.carry = !!mv.carry; }
     if (o.kid && !v.task && !v.job) { o.leg = Math.floor(t * 6) % 2 ? '1' : '0'; o.arm = Math.floor(t * 4) % 2; }   // a child at play swings their arms
     if (v.task) {
       o.role = v.task.kind === 'labour' ? 'mason' : 'courier';          // masons build; couriers carry
@@ -496,7 +502,7 @@
       if (v.job.kind === 'building') { var type = v.job.ref.type; o.role = ART.ROLE_OF[type] || 'none'; o.tool = ART.TOOL_OF[o.role] || 'none'; }
       else if (v.job.kind === 'tree') { o.role = 'woodcutter'; o.tool = 'axe'; }
       else if (v.job.kind === 'rock') { o.role = 'quarrier'; o.tool = 'pick'; }
-      if (o.tool !== 'none') o.arm = Math.floor(t * 2) % 2;     // the work stroke
+      if (o.tool !== 'none') o.arm = Math.floor(t * 1.2) % 2;   // the work stroke: one swing about every seven-tenths of a game second at normal speed, a calm rhythm
     }
     // a specialist: expert in two trades that pair up (see TRADE_PAIRS)
     o.star = !!(S && v.job && v.job.kind === 'building' && SIM.crossBonus(v, v.job.ref.type) > 1);
@@ -651,10 +657,11 @@
       var seatedGuest = v.task && v.task.kind === 'barmeal' && v.task.seat >= 0 && hiOn() && root.C4HI.has('bar');   // drawn at their seat in the tavern
       items.push({ d: depth(spot.cx, spot.cy) + 0.01, draw: function () {
         if (seatedGuest) return;
-        drawAnch(personSprite(key), p[0], p[1]);
-        if (v.pregnant && S) {                         // a pregnant mother: the belly grows over the pregnancy
+        var hiBelly = hiOn() && root.C4HI.has('villager') && !!root.C4HI.person(key, bellyStage(v));
+        drawAnch(personSprite(key, bellyStage(v)), p[0], p[1]);
+        if (v.pregnant && S && !hiBelly) {             // a pregnant mother: the belly grows over the pregnancy (the high-res woman has her own)
           var span = D.WORK.pregnancy * D.WORK.year, grown = Math.max(0, Math.min(1, 1 - (v.dueAt - S.t) / span));
-          var rx = (2.2 + 2.6 * grown) / Z, ry = (2.6 + 2.2 * grown) / Z;
+          var rx = (1.6 + 1.3 * grown) / Z, ry = (2.0 + 1.2 * grown) / Z;
           ctx.beginPath(); ctx.ellipse(p[0] + 1 / Z, p[1] - 8 / Z, rx, ry, 0, 0, Math.PI * 2);
           ctx.fillStyle = '#f2d6b0'; ctx.fill(); ctx.strokeStyle = '#a57a4c'; ctx.lineWidth = 0.8 / Z; ctx.stroke();
         }

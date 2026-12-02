@@ -968,21 +968,27 @@ def write_prompts_md(specs):
 # ---------------------------------------------------------------- the registry (the skill adds a line here for each new asset)
 
 # game building id -> the viewer assets drawn for it (one per tier, a farm has one). `aliases` are other names people use.
-SHOWCASE_ROLES = [('farmer', 'm', False, 'hoe'), ('baker', 'm', False, 'peel'), ('miller', 'm', False, 'none'), ('builder', 'm', False, 'hammer'),
-                  ('miner', 'm', False, 'pick'), ('woodcutter', 'm', False, 'axe'), ('farmer', 'f', False, 'sickle'), ('none', 'm', True, 'none')]
+SHOWCASE_ROLES = [('farmer', 'm', False, 'hoe', 0), ('baker', 'm', False, 'peel', 0), ('miller', 'm', False, 'none', 0), ('builder', 'm', False, 'hammer', 0),
+                  ('miner', 'm', False, 'pick', 0), ('woodcutter', 'm', False, 'axe', 0),
+                  # women work every trade; a mother to be keeps working (belly 1 to 3, how far along)
+                  ('farmer', 'f', False, 'sickle', 0), ('baker', 'f', False, 'peel', 0), ('miller', 'f', False, 'none', 0), ('forester', 'f', False, 'axe', 0),
+                  ('fisher', 'f', False, 'rod', 0), ('tailor', 'f', False, 'shears', 0), ('apothecary', 'f', False, 'bottle', 0), ('healer', 'f', False, 'none', 0),
+                  ('mason', 'f', False, 'hammer', 0), ('farmer', 'f', False, 'hoe', 2), ('baker', 'f', False, 'peel', 3), ('none', 'f', False, 'none', 1),
+                  ('none', 'm', True, 'none', 0)]
 
 
-def showcase_person(role, sex, kid, tool):
+def showcase_person(role, sex, kid, tool, belly=0):
     roles = cr.read_roles()
     w = roles.get(role, roles['none'])
-    res = {'shirt': w['shirt'], 'hat': w['hat'], 'pants': w['pants'], 'apron': w.get('apron', w['shirt']), 'skirt': '#8a3a6a', 'hair': '#2a1a10', 'kidshirt': '#f0b850'}
+    res = {'shirt': w['shirt'], 'hat': w['hat'], 'pants': w['pants'], 'apron': w.get('apron', w['shirt']), 'skirt': cr.mix_hex(w['shirt'], w['pants'], 0.45), 'hair': '#4a2e1e', 'kidshirt': '#f0b850'}
     if kid:
         res['hat'] = '#e0583a'
-    sp = cr.build_person(None if role == 'none' else role, sex, kid, resolve=res, tool=tool)
-    sp.id = 'villager-' + role.replace(' ', '-') + ('-kid' if kid else '-f' if sex == 'f' else '')
+    sp = cr.build_person(None if role == 'none' else role, sex, kid, resolve=res, tool=tool, belly=belly)
+    sp.id = 'villager-' + role.replace(' ', '-') + ('-kid' if kid else '-f' if sex == 'f' else '') + ('-pregnant%d' % belly if belly else '')
     return sp
 
 
+# game building id -> the viewer assets drawn for it (one per tier, a farm has one). `aliases` are other names people use.
 # game building id -> the viewer assets drawn for it (one per tier, a farm has one). `aliases` are other names people use.
 REGISTRY = {
     'farm': [build_farm],
@@ -1000,7 +1006,7 @@ REGISTRY = {
     'house': [hm.build_hut], 'shack': [hm.build_shack],
     'cottage': [lambda: hm.build_cottage(1), lambda: hm.build_cottage(2), lambda: hm.build_cottage(3)],
     'manor': [lambda: hm.build_manor(1), lambda: hm.build_manor(2), lambda: hm.build_manor(3)],
-    'villager': [(lambda r=r, sx=sx, k=k, t=t: showcase_person(r, sx, k, t)) for (r, sx, k, t) in SHOWCASE_ROLES],
+    'villager': [(lambda r=r, sx=sx, k=k, t=t, bl=bl: showcase_person(r, sx, k, t, bl)) for (r, sx, k, t, bl) in SHOWCASE_ROLES],
 }
 ALIASES = {'windmill': 'mill', 'wind mill': 'mill', 'bakehouse': 'bakery', 'villagers': 'villager', 'people': 'villager', 'person': 'villager',
            'ore': 'rock', 'ores': 'rock', 'hut': 'house', 'huts': 'house', 'shacks': 'shack', 'cottages': 'cottage', 'manors': 'manor', 'homes': ['house', 'shack', 'cottage', 'manor'], 'home': ['house', 'shack', 'cottage', 'manor'], 'tavern': 'bar', 'pigsty': 'sty', 'pig sty': 'sty', 'pigs': 'pig', 'tavern chain': ['barn', 'brewery', 'sty', 'bar', 'pig'], 'tavern-chain': ['barn', 'brewery', 'sty', 'bar', 'pig'], 'rocks': 'rock', 'animals': ['deer', 'rabbit'], 'trees': ['tree-round', 'tree-pine', 'tree-birch', 'tree-bush'],
@@ -1217,6 +1223,7 @@ def write_game_data(ids, specs):
             for nm, sp in (('adult', adult), ('woman', woman), ('kid', kid)):
                 tags = sorted({p['t'] for p in sp['parts']})
                 data[nm] = {'tags': tags, 'parts': pack_parts(sp, tags, lambda c: c if c.startswith('@') else int(c[1:], 16))}
+            data['hats'] = cr.HAT_OF
             out[k] = data
             continue
         if k not in GAME_ANIMS:
