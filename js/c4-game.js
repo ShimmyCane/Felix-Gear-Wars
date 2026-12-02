@@ -588,7 +588,7 @@
     // villagers: at their workplace, or idle at home (or the stockpile)
     S.villagers.forEach(function (v, idx) {
       var spot = villagerSpot(v, idx), mv = S && SIM.taskPosition(S, v);
-      var playing = v.age < 16 && !v.task && !v.job;
+      var playing = v.age < D.WORK.adultAge && !v.task && !v.job;
       if (playing) {                                   // a child plays round their home, with a ball
         var pt = performance.now() / 1000 + idx;
         spot = { cx: spot.cx + Math.sin(pt * 1.7) * 0.35, cy: spot.cy + Math.cos(pt * 2.3) * 0.25 };
@@ -596,6 +596,12 @@
       var p = toScreen(spot.cx, spot.cy), key = ART.personKey(lookOf(v, mv, t));
       items.push({ d: depth(spot.cx, spot.cy) + 0.01, draw: function () {
         drawAnch(personSprite(key), p[0], p[1]);
+        if (v.pregnant && S) {                         // a pregnant mother: the belly grows over the pregnancy
+          var span = D.WORK.pregnancy * D.WORK.year, grown = Math.max(0, Math.min(1, 1 - (v.dueAt - S.t) / span));
+          var rx = (2.2 + 2.6 * grown) / Z, ry = (2.6 + 2.2 * grown) / Z;
+          ctx.beginPath(); ctx.ellipse(p[0] + 1 / Z, p[1] - 8 / Z, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#f2d6b0'; ctx.fill(); ctx.strokeStyle = '#a57a4c'; ctx.lineWidth = 0.8 / Z; ctx.stroke();
+        }
         if (playing) {
           var bounce = Math.abs(Math.sin((performance.now() / 1000 + idx) * 4));
           ctx.beginPath(); ctx.arc(p[0] + 9 / Z, p[1] - (2 + bounce * 12) / Z, 2.6 / Z, 0, Math.PI * 2);

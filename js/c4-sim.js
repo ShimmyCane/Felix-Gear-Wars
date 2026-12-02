@@ -205,11 +205,21 @@
     if (S.t - v.lastMeal > hungerOf(v)) h -= 20; else if (S.t - v.lastMeal < 20) h += 5;
     return h;
   }
-  // A child starts working at 25% of an adult's speed at twelve, and grows to 100% by eighteen.
+  // The school's first year: when there are no children in the valley, idle adults are enrolled (they study, not work).
+  // Enrolment ends after the year, or as soon as a child is in the valley.
+  function schoolEnrolment(S, school, dt) {
+    if (school && S.schoolSince === undefined) S.schoolSince = S.t;
+    var firstYear = school && S.t - S.schoolSince < W.year;
+    var children = S.villagers.some(function (v) { return !isAdult(v); });
+    var on = firstYear && !children;
+    S.villagers.forEach(function (v) { v.enrolled = !!(on && isAdult(v) && !v.job && !v.task); });
+  }
+  // An adolescent works at 25% of an adult's speed from three, growing in a straight line to 100% at nine (adulthood).
+  // A pregnant mother works at half pace (the parenting penalty, until the birth).
   function workRate(v) {
-    if (v.age >= W.childFull) return 1;
-    if (v.age < W.childWork) return W.childStart;
-    return W.childStart + (1 - W.childStart) * (v.age - W.childWork) / (W.childFull - W.childWork);
+    var r = 1;
+    if (v.age < W.childFull) r = v.age < W.childWork ? 0 : W.childStart + (1 - W.childStart) * (v.age - W.childWork) / (W.childFull - W.childWork);
+    return v.pregnant ? r * 0.5 : r;
   }
   function speedOf(S, v) {
     return clamp(1 + (happiness(S, v) - 50) / 200, 0.8, 1.2) * workRate(v);
@@ -476,9 +486,10 @@
     if (!v) return 'no such villager';
     if (!kind) { releaseJob(v); return 'ok'; }
     if (v.age < W.childWork) return 'too young to work';
+    if (v.enrolled) return 'at school';
     if (!isAdult(v)) {
-      // a school takes the children until sixteen; a child with no school takes only the simple jobs
-      if (S.buildings.some(function (b) { return b.type === 'school'; })) return 'in school until sixteen';
+      // a school takes the children until they are grown; a child with no school takes only the simple jobs
+      if (S.buildings.some(function (b) { return b.type === 'school'; })) return 'in school until ' + W.adultAge;
     }
     var why = workable(S, kind, ref);
     if (why) return why;
@@ -743,7 +754,7 @@
   // Output moves carry 2; a specialist carrier carries 3 and an expert 4.
   function carryOf(S, v, b) {
     var tier = tierOf(effOf(S, v.id, b.type));
-    var c = Math.max(1, Math.round((W.carryOut + (tier === 'expert' ? 2 : tier === 'specialist' ? 1 : 0)) * W.carryMult));
+    var c = Math.max(1, Math.round((W.carryOut + (tier === 'expert' ? 8 : tier === 'specialist' ? 4 : 0)) * W.carryMult));
     return isAdult(v) ? c : Math.max(1, Math.round(c * workRate(v)));   // a child carries at their pace, and at least one unit
   }
   // The nearest building that takes this item in and has room for it, or null.
@@ -1065,7 +1076,7 @@
       if (b.worker) return;
       var best = null, score = -1;
       S.villagers.forEach(function (v) {
-        if (v.job || v.task || (!isAdult(v) && v.age < W.childWork)) return;   // from six, children take the jobs too
+        if (v.job || v.task || v.enrolled || (!isAdult(v) && v.age < W.childWork)) return;   // from three, adolescents take the jobs too
         if (workable(S, 'building', b)) return;
         var sc = suitability(S, v, b);
         if (sc > score) { score = sc; best = v; }
@@ -1138,7 +1149,7 @@
       }
       // carrying is capped (a small share of the adults); building takes whoever is idle; families carry their own meals
       if (LABOUR[r.kind] && r.kind !== 'meal' && r.kind !== 'labour' && laborers(S) >= laborCap(S)) return;
-      var idle = S.villagers.filter(function (v) { return !v.job && !v.task && (isAdult(v) || (LABOUR[r.kind] && v.age >= W.childWork)); });
+      var idle = S.villagers.filter(function (v) { return !v.job && !v.task && !v.enrolled && (isAdult(v) || (LABOUR[r.kind] && v.age >= W.childWork)); });
       var v = nearestTo(idle, r.at), pulledNow = false;
       // a building that fetches its own inputs (the bakery): its worker goes, if free
 
@@ -1520,17 +1531,35 @@
       var ms = members(S, h), adults = ms.filter(isAdult).length, kids = ms.length - adults;
       // a family has a child only when everyone in it has eaten lately (a hungry family does not grow)
       var fed = ms.every(function (m) { return S.t - m.lastMeal <= hungerOf(m); });
-      if (fed && adults >= 2 && kids < d.kids && ms.length < d.adults + d.kids && S.rng() < W.birthChance) {
+      // a pregnancy: the mother (an adult woman) carries the child for a while, then it is born (see birthsDue)
+      var expecting = ms.some(function (m) { return m.pregnant; });
+      if (!expecting && fed && adults >= 2 && kids < d.kids && ms.length < d.adults + d.kids && S.rng() < W.birthChance) {
         var parents = ms.filter(isAdult).slice(0, 2);
-        var kid = addPerson(S, { age: 0, home: h, genes: inheritGenes(S, parents[0], parents[1]) });
-        // a natural expertise: the child starts with a quarter of the best of its parents' expertise and trades
-        var best = Math.max(parents[0].trained, parents[1].trained);
-        kid.trained = 0.25 * best;
-        parents.forEach(function (p) { for (var tt in p.trades) kid.trades[tt] = Math.max(kid.trades[tt] || 0, 0.25 * p.trades[tt]); });
-        S.log.push({ t: S.t, text: 'a child was born' });
+        var mother = parents.filter(function (p) { return p.sex === 'f'; })[0];
+        if (mother) {
+          mother.pregnant = true;
+          mother.dueAt = S.t + W.pregnancy * W.year;
+          mother.partner = parents.filter(function (p) { return p !== mother; })[0].id;
+          S.log.push({ t: S.t, text: 'a baby is on the way' });
+        }
       }
     });
     S.villagers.forEach(function (v) { if (v.waiting && isAdult(v)) moveOut(S, v); });
+    birthsDue(S);
+  }
+  // A pregnancy comes to term: the child is born at the mother's home, with the genes and expertise of both parents.
+  function birthsDue(S) {
+    S.villagers.slice().forEach(function (mother) {
+      if (!mother.pregnant || S.t < mother.dueAt) return;
+      mother.pregnant = false;
+      var father = villagerOf(S, mother.partner), h = mother.home;
+      if (!h || !father) return;   // the father is gone: the pregnancy ends
+      var kid = addPerson(S, { age: 0, home: h, genes: inheritGenes(S, mother, father) });
+      // a natural expertise: the child starts with a quarter of the best of its parents' expertise and trades
+      kid.trained = 0.25 * Math.max(mother.trained, father.trained);
+      [mother, father].forEach(function (p) { for (var tt in p.trades) kid.trades[tt] = Math.max(kid.trades[tt] || 0, 0.25 * p.trades[tt]); });
+      S.log.push({ t: S.t, text: 'a child was born' });
+    });
   }
   function immigrate(S) {
     // families come to a valley that has bread or meat to spare
@@ -1580,10 +1609,10 @@
     }
     return {
       v: 1, level: S.level.id, allowed: S.allowed, t: S.t, levelStart: S.levelStart, done: S.done, stars: S.stars,
-      stock: S.stock, made: S.made, fedRun: S.fedRun, nextId: S.nextId, nextBirth: S.nextBirth, nextImmigrant: S.nextImmigrant,
+      stock: S.stock, made: S.made, fedRun: S.fedRun, schoolSince: S.schoolSince, nextId: S.nextId, nextBirth: S.nextBirth, nextImmigrant: S.nextImmigrant,
       jobBoard: S.jobBoard.map(function (b) { return bIdx.get(b); }), dispatchT: S.dispatchT, regrowT: S.regrowT || 0, fishT: S.fishT || 0, tradeT: S.tradeT || 0, taxT: S.taxT || 0,
       villagers: S.villagers.map(function (v) {
-        return { id: v.id, age: v.age, sex: v.sex, genes: v.genes, home: v.home ? bIdx.get(v.home) : null, waiting: !!v.waiting, trained: v.trained,
+        return { id: v.id, age: v.age, sex: v.sex, genes: v.genes, home: v.home ? bIdx.get(v.home) : null, waiting: !!v.waiting, trained: v.trained, pregnant: !!v.pregnant, dueAt: v.dueAt, partner: v.partner,
           trades: v.trades, lastMeal: v.lastMeal, yearMark: v.yearMark, x: v.x, y: v.y, job: v.job ? { kind: v.job.kind, ref: refOf(v.job.ref) } : null };
       }),
       buildings: S.buildings.map(function (b) {
@@ -1612,7 +1641,7 @@
       level: lv, t: d.t, rng: rng(hashId(d.level) + Math.floor(d.t)), stock: d.stock, reserved: zero(), made: d.made,
       sites: [], buildings: [], stores: [], trees: [], rocks: [], woods: [], ponds: [], occ: {}, villagers: [], builders: [],
       camp: { camp: true, cx: STOCK.x, cy: STOCK.y, size: 1, meals: 0 }, done: d.done, stars: d.stars, goalsDone: [],
-      fedRun: d.fedRun, log: [], nextId: d.nextId, nextBirth: d.nextBirth, nextImmigrant: d.nextImmigrant, dispatchT: d.dispatchT,
+      fedRun: d.fedRun, schoolSince: d.schoolSince, log: [], nextId: d.nextId, nextBirth: d.nextBirth, nextImmigrant: d.nextImmigrant, dispatchT: d.dispatchT,
       violations: 0, lastViolation: null, allowed: d.allowed, levelStart: d.levelStart, regrowT: d.regrowT, fishT: d.fishT,
       tradeT: d.tradeT, taxT: d.taxT, jobBoard: []
     };
@@ -1627,7 +1656,7 @@
     S.sites = d.sites.map(function (s) { return Object.assign({}, s, { upgrade: s.upgrade != null ? S.buildings[s.upgrade] : undefined }); });
     S.sites.forEach(function (s) { if (s.upgrade) s.upgrade.upgrading = s; });
     S.villagers = d.villagers.map(function (v) {
-      return { id: v.id, age: v.age, sex: v.sex, genes: v.genes, home: v.home != null ? S.buildings[v.home] : null, waiting: v.waiting, trained: v.trained,
+      return { id: v.id, age: v.age, sex: v.sex, genes: v.genes, home: v.home != null ? S.buildings[v.home] : null, waiting: v.waiting, trained: v.trained, pregnant: !!v.pregnant, dueAt: v.dueAt, partner: v.partner,
         trades: v.trades || {}, lastMeal: v.lastMeal, yearMark: v.yearMark, x: v.x, y: v.y, job: null, task: null };
     });
     d.villagers.forEach(function (v, i) {
@@ -1742,7 +1771,9 @@
       if (b.caravanT >= W.year) { b.caravanT = 0; caravan(S, b); }   // a caravan a day
     });
     var school = S.buildings.some(function (b) { return b.type === 'school'; });
+    schoolEnrolment(S, school, dt);
     if (!night) S.villagers.forEach(function (v) {
+      if (v.enrolled) { v.trained += dt * W.schoolBonus; return; }   // enrolled adults study; they do not work
       if (!v.job) return;
       v.trained += dt * (school ? W.schoolBonus : 1);   // time on a job makes an expert; a school speeds it
       var bt = v.job.kind === 'building' ? v.job.ref.type : v.job.kind;
