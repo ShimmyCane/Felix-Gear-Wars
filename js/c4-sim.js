@@ -21,7 +21,7 @@
   var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy', 'eggs',
     'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts', 'care', 'oil', 'brass', 'runes', 'corn', 'sausages', 'lard', 'candles', 'soap', 'fancybread', 'wool', 'clothing'];
   var PAIRS = D.TRADE_PAIRS || {};
-  var FOOD = ['bread', 'meat', 'cheese', 'eggs', 'sausages', 'fancybread'];
+  var FOOD = ['bread', 'meat', 'cheese', 'eggs', 'sausages', 'fancybread', 'corn'];   // corn is eaten straight off the cob
   var W = D.WORK, ADULT = W.adultAge;
 
   function zero() { var o = {}; RES.forEach(function (k) { o[k] = 0; }); return o; }
@@ -1232,7 +1232,7 @@
     });
     var tier = tierOf(eff);
     if (ripe && brings(tier, ripe)) {
-      if (b.buffer < b.cap) { ripe.ph = 'rest'; ripe.t = 0; yieldOut(S, b, b.crop, eff * W.plotYield); b.act = 0; }
+      if (b.buffer < b.cap) { ripe.ph = 'rest'; ripe.t = 0; yieldOut(S, b, b.crop, eff * W.plotYield * (D.CROPS[b.crop].yield || 1)); b.act = 0; }
       else if (bare) { bare.ph = 'sprout'; bare.t = 0; b.act = 0; }
       else b.act = W.farmAct;
     }

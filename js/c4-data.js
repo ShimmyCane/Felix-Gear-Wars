@@ -26,7 +26,7 @@
     grain:  { name: 'Wheat',  ready: true,  makes: 'grain', use: 'bread' },
     barley: { name: 'Barley', ready: false, makes: 'barley', use: 'beer' },
     grapes: { name: 'Grapes', ready: false, makes: 'grapes', use: 'wine' },
-    corn:   { name: 'Corn',   ready: true,  makes: 'corn', use: 'feed' }
+    corn:   { name: 'Corn',   ready: true,  makes: 'corn', use: 'food', yield: 0.5 }   // half a wheat's yield per plot; the people eat it directly
   };
 
   var BUILD = {
