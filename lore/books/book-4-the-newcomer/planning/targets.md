@@ -19,19 +19,18 @@ never cross. "Now" is the framework in `tree.md` as checked by `python3 -I tools
 | Where roads meet again | 4 knots; most other roads never cross | 4 knots (the knots may have more than three choices) |
 | Roads a reader can walk | about 2,000 to 5,000 | 865,019 (many small differences of order; the count is not a goal) |
 
-## 2. Endings, and how many readers reach each
-No single ending above 5% of readers; none below 0.5% unless it is meant to be rare (the dark lord, the far ring).
+## 2. Endings, and how many readers reach each (changed 2 December 2026: see `endings.md`)
+Readers: 50% a happy, young ending (a calling or a person found); 25% suboptimal; 10% a death or serious problem; 15% special
+(hero of the lands, an extended storyline, a time traveller, a great twist). No single ending above 5% of readers.
 
-| Kind | Count (target) | Readers (target) | Count now | Readers now (predicted) |
-|---|---|---|---|---|
-| Life endings, two for each of eight trades | 16 | about 55% | 16 | 16% |
-| Early ends | 12 | about 20% | 12 | 27% |
-| Trap endings | 6 | about 10% | 10 | 21% |
-| Small lives | 6 | about 15% | 7 | 36% |
+| Bucket | Readers (target) | Count now (by ending) |
+|---|---|---|
+| A. Happily ever after, young | 50% | 20 |
+| B. Suboptimal | 25% | 13 |
+| C. Death or serious problem | 10% | 17 |
+| D. Special | 15% | 0 |
 
-**The biggest gap:** too few readers reach a life ending. The framework has the endings; what it lacks is pull. When the stubs are
-written: make the roads that go on more tempting than the small endings beside them, move two or three trap endings into non-ending
-setbacks, and keep early ends rare per page.
+**The biggest gaps:** too many early ends (17 against about 6 wanted) and no special endings. The plan is in `endings.md`.
 
 ## Characters and growth (agreed 1 December 2026)
 | | Target | Now |
