@@ -340,7 +340,7 @@
   }
   function canPlace(S, type, cx, cy, setup) {
     if (!def(type)) return 'no such building';
-    if ((S.allowed || S.level.allow).indexOf(type) < 0) return 'not in this level';
+    if ((S.allowed || S.level.allow).indexOf(type) < 0 && !unlockedNow(S, type)) return 'not in this level';
     var need = missingNeeds(S, type);
     if (need) return need;
     var size = sizeOf(type), x, y, o;
@@ -476,11 +476,22 @@
   }
   // Upgrade a production building one stage. Stage 2 costs the base build plus coins and gives a second worker slot;
   // stage 3 costs 1.5 times the base build plus coins and adds an output bonus. Returns 'ok' or the reason it cannot.
+  // Buildings that open with the people in the valley (see UNLOCK in the data).
+  function unlockedNow(S, type) {
+    var pop = S.villagers.length;
+    return (D.TIER2.indexOf(type) >= 0 && pop >= D.UNLOCK.tier2) || (D.TIER3.indexOf(type) >= 0 && pop >= D.UNLOCK.tier3);
+  }
+  // Everything this valley can build right now: the level's own, then the ones the people have unlocked.
+  function buildable(S) {
+    var list = (S.allowed || S.level.allow).slice();
+    [D.TIER2, D.TIER3].forEach(function (tier) { tier.forEach(function (t) { if (list.indexOf(t) < 0 && unlockedNow(S, t)) list.push(t); }); });
+    return list;
+  }
   function upgrade(S, b) {
     var d = def(b.type);
     if (!(d.every || d.farm)) return 'that does not upgrade';
-    if (D.LEVELS.indexOf(S.level) < D.UPGRADE.fromLevel) return 'upgrades open later in the campaign';
-    var stage = b.stage || 1;
+    var stage = b.stage || 1, need = stage === 1 ? D.UNLOCK.tier2 : D.UNLOCK.tier3;
+    if (D.LEVELS.indexOf(S.level) < D.UPGRADE.fromLevel && S.villagers.length < need) return 'upgrades open later in the campaign, or with ' + need + ' people';
     if (stage >= 3) return 'already at the top stage';
     if (b.upgrading) return 'already being upgraded';
     var mult = stage === 1 ? D.UPGRADE.mult2 : D.UPGRADE.mult3;
@@ -1587,7 +1598,7 @@
   }
 
   var api = { N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
-    goalProgress: goalProgress, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
+    goalProgress: goalProgress, buildable: buildable, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
     freeArea: freeArea, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
     hairOf: hairOf, clothOf: clothOf, heightOf: heightOf, nextLevel: nextLevel, serialize: serialize, deserialize: deserialize, workRate: workRate, upgrade: upgrade, damage: damage, ruin: ruin, effOf: effOf, crossBonus: crossBonus, deathChance: deathChance, setCrop: setCrop, yieldOut: yieldOut, tierOf: tierOf, brings: brings };

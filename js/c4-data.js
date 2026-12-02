@@ -110,6 +110,10 @@
     farmTiers: { novice: 8, specialist: 12, expert: 16 }
   };
 
+  // Tier 2 and tier 3 buildings. Chapters 2 and 3 open them by level; a valley of enough people opens them too (UNLOCK).
+  var TIER2 = ['brewery', 'smithy', 'charcoal', 'mine', 'mason', 'forge', 'sty', 'coop', 'herbs', 'apiary', 'school', 'counting'];
+  var TIER3 = ['cart', 'market', 'hospital', 'keep', 'oilpress', 'brassworks', 'runetower', 'trading'];
+  var UNLOCK = { tier2: 100, tier3: 200 };   // people in the valley: tier 2 buildings and upgrade stage 2 at 100; tier 3 buildings and stage 3 at 200
   var LEVELS = [
     { id: '1-1', ch: 1, lv: 1, title: 'A roof', par: 180, trees: 12, rocks: 4,
       start: { wood: 60, stone: 30, grain: 80, bread: 20, meat: 30 }, startBuildings: [], allow: ['house', 'forester', 'mason', 'hunting', 'shack', 'farm', 'fishery'],
@@ -177,8 +181,8 @@
   // The Town hall is part of every world (the sim places it at the start). Later trades open from chapter 2.
   LEVELS.forEach(function (l) {
     if (l.allow.indexOf('townhall') < 0) l.allow.push('townhall');
-    if (l.ch >= 2) ['brewery', 'smithy', 'charcoal', 'mine', 'mason', 'forge', 'sty', 'coop', 'herbs', 'apiary', 'school', 'counting'].forEach(function (t) { if (l.allow.indexOf(t) < 0) l.allow.push(t); });
-    if (l.ch >= 3) ['cart', 'market', 'hospital', 'keep', 'oilpress', 'brassworks', 'runetower', 'trading'].forEach(function (t) { if (l.allow.indexOf(t) < 0) l.allow.push(t); });
+    if (l.ch >= 2) TIER2.forEach(function (t) { if (l.allow.indexOf(t) < 0) l.allow.push(t); });
+    if (l.ch >= 3) TIER3.forEach(function (t) { if (l.allow.indexOf(t) < 0) l.allow.push(t); });
   });
 
   // Every level after the first has a bridge in its list (the rings add rivers to cross).
@@ -209,7 +213,7 @@
       'Level 1-1 starts empty, with more stock to build with'
     ] }
   ];
-  var api = { VERSIONS: VERSIONS, TIER1: TIER1, GAME: GAME, WILD: WILD, UPGRADE: UPGRADE, TAX: TAX, CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById, TRADE_PAIRS: TRADE_PAIRS };
+  var api = { VERSIONS: VERSIONS, TIER1: TIER1, TIER2: TIER2, TIER3: TIER3, UNLOCK: UNLOCK, GAME: GAME, WILD: WILD, UPGRADE: UPGRADE, TAX: TAX, CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById, TRADE_PAIRS: TRADE_PAIRS };
   root.C4DATA = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

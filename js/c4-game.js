@@ -211,15 +211,18 @@
     last = performance.now();
     raf = requestAnimationFrame(frame);
   }
+  var trayCount = -1;
   function buildTray() {
     var tray = $('tray'); tray.innerHTML = '';
+    var allow = S ? SIM.buildable(S) : current.allow;
+    trayCount = allow.length;
     var look = document.createElement('button');
     look.type = 'button'; look.className = 'trayBtn'; look.title = 'Look: pan and inspect, place nothing';
     look.setAttribute('aria-pressed', selType ? 'false' : 'true');
     look.innerHTML = '<span class="ico">' + icon('look') + '</span><small>look</small>';
     look.addEventListener('click', function () { selType = null; Array.prototype.forEach.call(tray.children, function (c) { c.setAttribute('aria-pressed', c === look ? 'true' : 'false'); }); say('Look: drag to pan, tap a building to see inside it.'); });
     tray.appendChild(look);
-    current.allow.forEach(function (t) {
+    allow.forEach(function (t) {
       var def = D.BUILD[t], b = document.createElement('button');
       b.type = 'button'; b.className = 'trayBtn'; b.title = def.name; b.setAttribute('aria-label', def.name);
       b.setAttribute('aria-pressed', t === selType ? 'true' : 'false');
@@ -585,6 +588,8 @@
   // ---- HUD, goals and the result ----
   function updateHud() {
     if (!S) return;
+    var nb = SIM.buildable(S).length;
+    if (nb !== trayCount) { var had = trayCount; buildTray(); if (had >= 0) say('New buildings unlocked by the people in the valley.'); }
     var list = $('goalsList'); list.innerHTML = '';
     current.goals.forEach(function (g, i) {
       var pr = SIM.goalProgress(S, g), li = document.createElement('li');
