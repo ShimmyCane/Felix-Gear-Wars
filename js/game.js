@@ -881,6 +881,7 @@
     b.appendChild(t); b.appendChild(s);
     if (open) b.addEventListener('click', function () { Au.init(); Au.play('tap'); go(); });
     parent.appendChild(b);
+    return b;
   }
   function buildHome() {
     var list = $('campList'), more = $('campMore'), books = $('bookList');
@@ -894,6 +895,7 @@
       homeCard(books, 'Book ' + n + ': ' + BOOK_NAMES[n - 1],
         n === 4 ? 'Choose your own adventure: make your character, then choose each page' : 'Read the chapters one at a time',
         'Locked: finish book ' + (n - 1) + ' (or turn on Draft mode)', loreBookOpen(n), function () { location.href = 'lore.html#' + n + '-1'; });
+      books.lastChild.classList.add('book');
     })(n);
   }
   function showStory(c) {
