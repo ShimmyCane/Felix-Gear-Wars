@@ -83,47 +83,29 @@
     return o;
   }
 
-  // The valley can be turned in quarter steps: a voxel in a footprint of `span` voxels across, turned to facing f (as js/c4-art.js does).
-  function rotated(vox, f, span) {
+  // The valley can be turned in quarter steps: a voxel in a footprint of W by H voxels, turned to facing f (the same rule as rotVox in js/c4-art.js).
+  function rotated(vox, f, W, H) {
     f &= 3; if (!f) return vox;
-    var m = span - 1;
     return vox.map(function (v) {
-      var x = v.x, y = v.y;
-      if (f === 1) { x = v.y; y = m - v.x; } else if (f === 2) { x = m - v.x; y = m - v.y; } else { x = m - v.y; y = v.x; }
+      var x, y;
+      if (f === 1) { x = (H - 1) - v.y; y = v.x; } else if (f === 2) { x = (W - 1) - v.x; y = (H - 1) - v.y; } else { x = v.y; y = (W - 1) - v.x; }
       return { x: x, y: y, z: v.z, c: v.c, n: v.n };
     });
-  }
-
-  // The tavern: guests sit at the seats the sim says are taken. Each seat has its own beat; a merry room cheers together.
-  // Mirrors tools/c4_hires_chain.py (seat_pose, quiet_state).
-  var QUIET = ['eat', 'drink', 'sit', 'drink', 'eat', 'sit'];
-  function seatTags(o, n, face, state, k) {
-    var q = 'q' + n, up = [0, 0, 0], l = up, r = up, body = up;
-    if (state === 'eat') l = [0, -face, [0, 3, 0, 3][k % 4]];
-    else if (state === 'drink') r = [0, -face * [0, 2, 3, 3, 2, 0][k % 6], [0, 3, 6, 6, 3, 0][k % 6]];
-    else if (state === 'cheer') { l = [0, 0, [6, 8, 6, 8][k % 4]]; r = [0, 0, [8, 6, 8, 6][k % 4]]; body = [0, 0, [0, 1, 0, 1][k % 4]]; }
-    o[q] = body; o[q + 'l'] = l; o[q + 'r'] = r;
-  }
-  function barOffs(tier, ex, beat) {
-    var o = animOffs(tier, 'smoke', beat % 8);                 // the windows glow and the chimneys smoke; no guests
-    (ex.seats || []).forEach(function (n) {
-      var face = tier.seats && tier.seats[n] ? tier.seats[n].face : 1;
-      seatTags(o, n, face, ex.merry ? ((beat + n) % 2 === 0 ? 'cheer' : 'drink') : QUIET[(beat + n * 2) % 6], ex.merry ? beat + n : beat);
-    });
-    if (ex.door) { o.door = [-6, 0, 0]; o.doorGlow = [0, 0, 0]; }
-    return o;
   }
 
   // ---- Baking: only the faces that show, neighbours of one colour in one path ----
   function shadeCss(c, f) {
     return 'rgb(' + Math.min(255, ((c >> 16) & 255) * f | 0) + ',' + Math.min(255, ((c >> 8) & 255) * f | 0) + ',' + Math.min(255, (c & 255) * f | 0) + ')';
   }
-  function bake(vox, size) {
-    var res = 40, G = ART.geom(res), span = res * size, hw = G.hw, hh = G.hh, vs = G.vs;
+  function bake(vox, w, h, f) {
+    var res = 40, G = ART.geom(res), hw = G.hw, hh = G.hh, vs = G.vs;
+    f = f || 0;
+    vox = rotated(vox, f, res * w, res * h);
+    var quarter = (f & 1) === 1, vw = quarter ? h : w, vh = quarter ? w : h, SX = res * vw, SY = res * vh;
     var top = 0; vox.forEach(function (v) { if (v.z + 1 > top) top = v.z + 1; });
-    var w = size * ART.TW + 8, oy = Math.ceil(top * vs) + 4, ay = oy + span * hh, h = Math.ceil(oy + 2 * span * hh + 4), ox = w / 2;
+    var width = (vw + vh) * ART.TW / 2 + 8, oy = Math.ceil(top * vs) + 4, ay = oy + (SX + SY) / 2 * hh, hgt = Math.ceil(oy + (SX + SY) * hh + 4), ox = SY * hw + 4;
     var cv = document.createElement('canvas');
-    cv.width = Math.ceil(w * Q); cv.height = Math.ceil(h * Q);
+    cv.width = Math.ceil(width * Q); cv.height = Math.ceil(hgt * Q);
     var g = cv.getContext('2d');
     g.setTransform(Q, 0, 0, Q, 0, 0);
     var has = new Set(vox.map(function (v) { return v.x + 80 * (v.y + 80 * v.z); }));
@@ -151,15 +133,15 @@
       run.path.closePath();
     });
     flush();
-    cv.dw = w; cv.dh = h; cv.ax = ox; cv.ay = ay;
+    cv.dw = width; cv.dh = hgt; cv.ax = ox; cv.ay = ay;
     return cv;
   }
 
   // ---- The sprite for a building now. Returns a canvas, or null while it is still being drawn (the caller draws the low-res one). ----
   var sprites = new Map(), pending = [], busy = false, lastFor = {};
   var SMALL = { 'tree-round': 1, 'tree-pine': 1, 'tree-birch': 1, 'tree-bush': 1, 'rock': 1 };
-  function bakeNow(key, slot, g, offs, size, rot) {
-    sprites.set(key, bake(rotated(posed(g, offs), rot, 40 * size), size)); lastFor[slot] = key;
+  function bakeNow(key, slot, g, offs, w, h, rot) {
+    sprites.set(key, bake(posed(g, offs), w, h, rot)); lastFor[slot] = key;
     if (sprites.size > CACHE_MAX) sprites.delete(sprites.keys().next().value);
     return sprites.get(key);
   }
@@ -168,34 +150,34 @@
     busy = true;
     setTimeout(function () {
       var job = pending.shift();
-      try { sprites.set(job.key, bake(rotated(posed(job.g, job.offs), job.rot, 40 * job.size), job.size)); lastFor[job.slot] = job.key; } catch (e) { /* skip */ }
+      try { sprites.set(job.key, bake(posed(job.g, job.offs), job.w, job.h, job.rot)); lastFor[job.slot] = job.key; } catch (e) { /* skip */ }
       if (sprites.size > CACHE_MAX) sprites.delete(sprites.keys().next().value);
       busy = false; pump();
     }, 0);
   }
   // type: the building type; stage 1 to 3; working: whether it is at work; t: the game clock; phases: a farm's plots.
-  function sprite(type, stage, size, working, t, phases, rot) {
+  function sprite(type, stage, w, h, working, t, phases, rot) {
     rot = (rot || 0) & 3;
     if (!has(type)) return null;
     var g = geo(type, stage), tier = g.tier, A = DATA[type].anims, name = working && A.work ? A.work : A.idle, frame = 0, key;
     if (type === 'bar') {
       var ex = phases || {}, beat = Math.floor(t * 3) % 6;
-      key = type + '|' + stage + '|' + (ex.seats || []).join(',') + '|' + beat + '|' + (ex.merry ? 1 : 0) + '|' + (ex.door ? 1 : 0) + '|' + rot;
+      key = type + '|' + stage + '|' + w + 'x' + h + '|' + (ex.seats || []).join(',') + '|' + beat + '|' + (ex.merry ? 1 : 0) + '|' + (ex.door ? 1 : 0) + '|' + rot;
     } else if (type === 'farm') {
       frame = Math.floor(t * 4) % 6;
-      key = type + '|' + stage + '|' + (phases || []).join(',') + '|' + frame + '|' + rot;
+      key = type + '|' + stage + '|' + w + 'x' + h + '|' + (phases || []).join(',') + '|' + frame + '|' + rot;
     } else {
       var an = tier.anims[name] || tier.anims.idle;
       frame = an ? Math.floor(t * an.fps) % an.frames : 0;
       if (SMALL[type] && !working) frame = 0;
-      key = type + '|' + stage + '|' + name + '|' + frame + '|' + rot;
+      key = type + '|' + stage + '|' + w + 'x' + h + '|' + name + '|' + frame + '|' + rot;
     }
-    var slot = type + '|' + stage;
+    var slot = type + '|' + stage + '|' + w + 'x' + h;
     var c = sprites.get(key);
     if (c) { lastFor[slot] = key; return c; }
-    if (SMALL[type]) return bakeNow(key, slot, g, animOffs(tier, name, frame), size, rot);      // trees and rocks are small: draw at once
+    if (SMALL[type]) return bakeNow(key, slot, g, animOffs(tier, name, frame), w, h, rot);      // trees and rocks are small: draw at once
     if (!pending.some(function (j) { return j.key === key; })) {
-      pending.push({ key: key, slot: slot, g: g, size: size, rot: rot, offs: type === 'farm' ? farmOffs(tier, phases || [], frame) : type === 'bar' ? barOffs(tier, phases || {}, Math.floor(t * 3) % 6) : animOffs(tier, name, frame) });
+      pending.push({ key: key, slot: slot, g: g, w: w, h: h, rot: rot, offs: type === 'farm' ? farmOffs(tier, phases || [], frame) : type === 'bar' ? barOffs(tier, phases || {}, Math.floor(t * 3) % 6) : animOffs(tier, name, frame) });
       pump();
     }
     return lastFor[slot] ? sprites.get(lastFor[slot]) || null : null;
@@ -244,7 +226,7 @@
     if (ART.ROLE[role] && ART.ROLE[role].apron && !kid) hide.apron = [0, 0, 0];
     if (carry) { hide[(ART.ROLE[role] && ART.ROLE[role].sack) ? 'sack' : 'pack'] = [0, 0, 0]; o.armL = [0, 3, 1]; o.armR = [0, 3, 1]; if (hasTool) hide['tool_' + tool] = [0, 3, 1]; }
     var offs = {}; Object.keys(hide).forEach(function (k) { offs[k] = hide[k]; }); Object.keys(o).forEach(function (k) { offs[k] = o[k]; });
-    var sp = bake(posed(g, offs), 1);
+    var sp = bake(posed(g, offs), 1, 1, 0);
     sprites.set(key, sp);
     if (sprites.size > CACHE_MAX) sprites.delete(sprites.keys().next().value);
     return sp;

@@ -141,7 +141,7 @@
 
   // The high-resolution sprite for something, or null (then the normal one is drawn): only when the setting is on, the data has loaded and the player is zoomed right in.
   function hiOn() { return hiresOn() && zoom >= HI_ZOOM && !!root.C4HI && root.C4HI.ready(); }
-  function hiSprite(type, stage, size, working, t, plots, rot) { return hiOn() ? root.C4HI.sprite(type, stage, size, working, t, plots, rot) : null; }
+  function hiSprite(type, stage, w, h, working, t, plots, rot) { return hiOn() ? root.C4HI.sprite(type, stage, w, h, working, t, plots, rot) : null; }
   // What the high-res tavern shows: which seats have a guest, whether the room is merry, and whether someone is at the door.
   function barDrawInfo(b) {
     var bi = SIM.barInfo(S, b), seats = bi.guests.map(function (g) { return g.seat; }).sort(function (x, y) { return x - y; });
@@ -583,9 +583,9 @@
     S.trees.forEach(function (tr) { if (tr.phase > 0) items.push({ d: depth(tr.cx, tr.cy), draw: function () { var p = toScreen(tr.cx + 0.5, tr.cy + 0.5); var tk = 'tree-' + (tr.variant || 'round');
       var s = tr.sapling ? 0.35 + 0.3 * (tr.phase - 1) : 1;   // a sapling is a small tree, bigger with each phase it grows
       if (s !== 1) { ctx.save(); ctx.translate(p[0], p[1]); ctx.scale(s, s); ctx.translate(-p[0], -p[1]); }
-      drawAnch(hiSprite(tk, 1, 1, !!tr.worker, t) || ART.sprite(tk, 0, ART.model(tk).top), p[0], p[1]);
+      drawAnch(hiSprite(tk, 1, 1, 1, !!tr.worker, t) || ART.sprite(tk, 0, ART.model(tk).top), p[0], p[1]);
       if (s !== 1) ctx.restore(); } }); });
-    S.rocks.forEach(function (r) { if (r.phase > 0) items.push({ d: depth(r.cx, r.cy), draw: function () { var p = toScreen(r.cx + 0.5, r.cy + 0.5); drawAnch(hiSprite('rock', 1, 1, false, t) || ART.sprite('rock', 0, ART.model('rock').top), p[0], p[1]); } }); });
+    S.rocks.forEach(function (r) { if (r.phase > 0) items.push({ d: depth(r.cx, r.cy), draw: function () { var p = toScreen(r.cx + 0.5, r.cy + 0.5); drawAnch(hiSprite('rock', 1, 1, 1, false, t) || ART.sprite('rock', 0, ART.model('rock').top), p[0], p[1]); } }); });
     // ponds: a blue two by two of water (fishing spots)
     (S.ponds || []).forEach(function (pd) {
       var wq = [[pd.cx, pd.cy], [pd.cx + 2, pd.cy], [pd.cx + 2, pd.cy + 2], [pd.cx, pd.cy + 2]].map(function (c) { return toScreen(c[0], c[1]); });
@@ -606,7 +606,7 @@
         var breathe = 1 + 0.012 * Math.sin(t * 2.1 + b.cx * 3 + b.cy);
         var extra = b.plots ? b.plots.map(function (q) { return q.ph; }) : null;
         if (b.type === 'bar') extra = barDrawInfo(b);
-        var hi = hiSprite(b.type, b.stage || 1, bf.w, !!b.worker, t, extra, rotK);
+        var hi = hiSprite(b.type, b.stage || 1, bf.w, bf.h, !!b.worker, t, extra, rotK);
         drawAnch(hi || ART.sprite(b.type, rotK, ART.model(b.type, bf.w, bf.h).top, bf.w, bf.h), p[0], p[1], hi ? 1 : breathe);
         // the bakery's oven glows while someone is baking (the high-res bakery has its own glow)
         if (b.type === 'bakery' && b.worker && !hi) {
