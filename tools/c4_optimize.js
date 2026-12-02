@@ -19,6 +19,7 @@ const argv = process.argv.slice(2);
 const arg = (name, dflt) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : dflt; };
 const WRITE = argv.includes('--write');
 const BUDGET = Number(arg('--budget', 250));
+const SHACKS = Number(arg('--shacks', 2));   // chapter 2 and later: homes added to every starting plan
 let seed = Number(arg('--seed', 1)) >>> 0;
 
 // The page loads the valleys (js/c4-worlds.js) before the sim; node does the same so 1-1 is the same valley.
@@ -79,7 +80,7 @@ function startGenome(lv) {
     order.some(function (t) { return ['barn', 'mill', 'bakery', 'brewery', 'sty', 'tailor', 'pasture', 'sheepfold', 'coop', 'cheesemaker'].includes(t); });
   if (grainGoal && lv.allow.includes('farm')) order.unshift('farm');
   // chapter 2 and later: a few more homes (shacks) for the people the new work needs
-  if (lv.ch >= 2 && lv.allow.includes('shack')) order.push('shack', 'shack');
+  if (lv.ch >= 2 && lv.allow.includes('shack')) for (let i = 0; i < SHACKS; i++) order.push('shack');
   if (lv.goals.some(function (g) { return g.t === 'res'; }) && !order.includes('house')) order.push('house');
   return { order: order, gate: 2, prio: WORKPLACES.slice(), treesFirst: false, autoHouse: true, spare: 1 };
 }
