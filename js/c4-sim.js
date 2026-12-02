@@ -519,6 +519,7 @@
 
   // ---- jobs (the player's choice) ----
   function workable(S, kind, ref) {
+    if (kind === 'tree' && ref.sapling) return 'that sapling is too young to cut';
     if (kind === 'tree') return ref.phase > 0 ? null : 'that tree is down';
     if (kind === 'rock' && ref.ore) return 'that is ore: the miner works it';
     if (kind === 'rock') return ref.phase > 0 ? null : 'that rock is quarried out';
@@ -1447,7 +1448,7 @@
     }
     if (!cell) return false;
     var ore = wantOre === undefined ? S.rng() < 0.85 : wantOre, cp = { x: cell.x + 0.5, y: cell.y + 0.5 };
-    var k = { kind: 'prospect', ref: b, i: 0, t: 0, end: hp };
+    var k = { kind: 'prospect', ref: b, i: 0, t: 0, end: hp, doing: 'find' };
     k.legs = [
       walkLeg(S, hp, cp),
       actLeg(cp, 2, function () {
@@ -1476,6 +1477,17 @@
     var o = S.occ[key(tr.cx, tr.cy)];
     if (o && o.ref === tr) delete S.occ[key(tr.cx, tr.cy)];
   }
+  // A free cell near the hut, away from the town, for a prospecting forester to plant a sapling in.
+  function freshPlot(S, hp) {
+    for (var tries = 0; tries < 30; tries++) {
+      var x = Math.floor(hp.x + (S.rng() * 2 - 1) * W.minorRadius), y = Math.floor(hp.y + (S.rng() * 2 - 1) * W.minorRadius);
+      if (x < 0 || y < 0 || x >= S.N || y >= S.N || S.occ[key(x, y)]) continue;
+      if (dist({ x: x, y: y }, hp) < 2 || dist({ x: x, y: y }, hp) > W.minorRadius) continue;
+      if (nearTown(S, { x: x, y: y })) continue;
+      return { cx: x, cy: y };
+    }
+    return null;
+  }
   function forestTrip(S, v, b) {
     var hp = pointOf(b), stump = null, sd = 1e9, mature = null, md = 1e9, clear = null, cd = 1e9;
     S.trees.forEach(function (tr) {
@@ -1487,14 +1499,22 @@
     });
     if (b.mode === 'prospect') mature = null;          // prospecting: plant, do not fell
     if (b.mode === 'harvest') stump = null;            // harvesting: fell, do not plant
-    var target = clear || stump || mature;
+    var target = clear || stump || mature, fresh = null;
+    if (!target && b.mode === 'prospect') { fresh = freshPlot(S, hp); if (!fresh) return false; target = fresh; }   // nothing to plant: a new sapling
     if (!target) return false;
     var tp = { x: target.cx + 0.5, y: target.cy + 0.5 }, planting = !clear && !!stump;
-    var k = { kind: 'forest', ref: b, i: 0, t: 0, end: hp };
+    var k = { kind: 'forest', ref: b, i: 0, t: 0, end: hp, doing: clear ? 'clear' : (planting || fresh) ? 'plant' : 'fell' };
     k.legs = [
       walkLeg(S, hp, tp),
       actLeg(tp, 1, function () {
         if (clear) { if (S.trees.indexOf(target) >= 0) { removeTree(S, target); S.stock.wood += W.treeWood; S.made.wood += W.treeWood; S.log.push({ t: S.t, text: 'a tree was cleared near the town' }); } }
+        else if (fresh) {
+          if (!S.occ[key(fresh.cx, fresh.cy)]) {
+            var sap = { kind: 'tree', cx: fresh.cx, cy: fresh.cy, phase: 1, worker: null, t: 0, sapling: true, variant: ['round', 'pine', 'birch', 'bush'][Math.floor(S.rng() * 4)] };
+            S.trees.push(sap); S.occ[key(fresh.cx, fresh.cy)] = { kind: 'tree', ref: sap };
+            S.log.push({ t: S.t, text: 'a sapling was planted' });
+          }
+        }
         else if (planting) { if (target.phase <= 0) { target.phase = W.treePhases; target.t = 0; S.log.push({ t: S.t, text: 'a seedling was planted' }); } }
         else if (target.phase >= W.treePhases && !target.worker) { target.phase -= 1; S.stock.wood += W.treeWood; S.made.wood += W.treeWood; }
         return true;
@@ -1541,7 +1561,7 @@
   function nextNear(S, v, kind, from) {
     var list = kind === 'tree' ? S.trees : S.rocks, best = null, bd = 5;
     list.forEach(function (r) {
-      if (r.phase <= 0 || r.worker || r.ore) return;
+      if (r.phase <= 0 || r.worker || r.ore || r.sapling) return;
       var d = Math.max(Math.abs(r.cx - from.cx), Math.abs(r.cy - from.cy));
       if (d < bd) { bd = d; best = r; }
     });
@@ -1549,6 +1569,15 @@
   }
   function cycleFor(S, r, every) {
     return every + 2 * dist({ x: r.cx, y: r.cy }, storePt(nearestStore(S, { x: r.cx, y: r.cy }))) * W.walk;
+  }
+  function growSaplings(S, dt) {
+    S.trees.forEach(function (tr) {
+      if (!tr.sapling) return;
+      tr.t += dt;
+      if (tr.t < W.saplingGrow) return;
+      tr.t = 0; tr.phase += 1;
+      if (tr.phase >= W.treePhases) { tr.sapling = false; S.log.push({ t: S.t, text: 'a sapling has grown into a tree' }); }
+    });
   }
   function gather(S, dt) {
     S.trees.forEach(function (tr) {
@@ -1810,6 +1839,7 @@
     S.t += dt;
     if (!night) growPeople(S, dt);
     if (!night) gather(S, dt);
+    if (!night) growSaplings(S, dt);
     if (!night) S.buildings.forEach(function (b) {
       var bd = def(b.type);
       if (!b.worker || b.paused || !(bd.forester || bd.miner || bd.mason)) return;
