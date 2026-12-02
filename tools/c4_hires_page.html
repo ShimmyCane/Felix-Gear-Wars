@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Campaign 4: farm, windmill and bakery at 4x</title>
+<title>Asset viewer v2</title>
 <style>
   :root { --paper: #f4ead6; --ink: #3f3224; --edge: #b99a6b; --card: #fffaf0; --pick: #f3d98a; --muted: #7a6a54; --new: #3f7a5a; --old: #a8553a; }
   @media (prefers-color-scheme: dark) {
@@ -41,10 +41,8 @@
   #animRow button small { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
 </style></head><body>
 <canvas id="view" hidden></canvas>
-<h1>Farm, windmill and bakery at 4&times; the resolution</h1>
-<p class="muted">Campaign 4. Each building was first drawn at 10 voxels to the cell. Here each is read from its prompt, expanded, and drawn again at
-<b>40 voxels to the cell</b> (80 across a two-by-two building). It is drawn with the <a href="index.html">asset viewer</a>'s own code, so the parts, tags and
-animations are the same kind the viewer plays. The window shows the new drawing beside the first pass at the same size on screen.</p>
+<h1>Asset viewer v2</h1>
+<p class="muted">Only the assets that have been reimagined: drawn at <b>40 voxels to the cell</b> (80 across a two-by-two building), four times the first pass, with tiers and animations. Pick an asset, a tier and an animation; turn it, zoom it, and compare it with its 10-voxel low-res version. It runs from a file, with no server.</p>
 
 <div class="tabs" id="tabs"></div>
 <div class="row" id="tierRow"></div>
@@ -75,7 +73,7 @@ animations are the same kind the viewer plays. The window shows the new drawing 
 <div class="strip" id="tierStrip"></div>
 <h2>Four sides</h2>
 <div class="strip" id="sideStrip"></div>
-<p class="muted">Built by <code>tools/make_c4_hires.py</code>. The specs are in <code>assets/hires/</code> and the prompts in <code>assets/hires/PROMPTS.md</code>.</p>
+<p class="muted">Viewer v2, built by <code>tools/make_c4_hires.py</code> (the <code>reimagine-asset</code> skill). The specs are in <code>assets/hires/</code> and the prompts in <code>assets/hires/PROMPTS.md</code>. Back to <a href="../../campaign4.html">Campaign 4</a>.</p>
 
 <script>
 'use strict';

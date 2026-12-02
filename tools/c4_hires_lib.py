@@ -16,7 +16,7 @@ import math
 HIDE = (0, 0, -999)
 
 PAL = {
-    'barnWood': '#b9643a', 'wort': '#5a3410',
+    'barnWood': '#b9643a', 'wort': '#5a3410', 'pants': '#35405a', 'boot': '#3a2a1c', 'belt': '#5a3a24', 'skin': '#f0c49a', 'nose': '#241c18',
     # copper, hops, mud and pigs
     'copper': '#b8703a', 'copper2': '#d98a4a', 'copper3': '#8f5226', 'hop': '#8fb04a', 'mud': '#6b4a30', 'mud2': '#5a3d26', 'pig': '#eaa3a0', 'pig2': '#d98a88', 'pigD': '#b86c6c',
     'water': '#4f8fb8', 'rope': '#cdb98a', 'petal': '#e85d8a', 'petal2': '#f4c542', 'bunt1': '#c8323a', 'bunt2': '#f4c542', 'bunt3': '#4f78b8', 'lantern': '#ffd27a', 'foam': '#f6f1e0', 'beer': '#d9902a', 'beer2': '#f0b04a',

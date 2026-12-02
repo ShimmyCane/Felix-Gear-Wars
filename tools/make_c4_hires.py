@@ -8,7 +8,7 @@ design notes there, expands them (PROMPTS below), and draws the building again a
 Writes:
   assets/hires/<id>.json     one spec per asset (farm4x, windmill4x-t1..t3, bakery4x-t1..t3)
   assets/hires/PROMPTS.md    the original prompts next to the expanded ones, and what each tier adds
-  assets/viewer/c4-hires.html the review page (built on the viewer's own drawing code, see tools/c4_hires_page.html)
+  assets/viewer/index.html the review page (built on the viewer's own drawing code, see tools/c4_hires_page.html)
 
 Run: python3 tools/make_c4_hires.py
 Standard library only.

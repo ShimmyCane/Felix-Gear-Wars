@@ -53,7 +53,8 @@ def build(specs, olds, viewer_dir, groups):
     data = {'assets': assets, 'names': {k: v['name'] for k, v in assets.items()}, 'groups': groups}
     page = page.replace('/*__ENGINE__*/', engine())
     page = page.replace('__DATA__', json.dumps(data, separators=(',', ':')))
-    out = os.path.join(viewer_dir, 'c4-hires.html')
+    os.makedirs(viewer_dir, exist_ok=True)
+    out = os.path.join(viewer_dir, 'index.html')
     with open(out, 'w') as fh:
         fh.write(page)
     print('wrote %s (%.1f MB)' % (os.path.relpath(out), len(page) / 1e6))

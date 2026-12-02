@@ -583,6 +583,117 @@ def build_sty(t):
 
 # ------------------------------------------------------------------ the tavern
 
+SHIRTS = ['#c8323a', '#4f78b8', '#6d9a3a', '#d9a03a', '#8a5a9a', '#e0e0d0', '#3f7a5a', '#b0503a']
+HAIRS = ['#2a1a10', '#a8462a', '#e8c878', '#5a3d26', '#2a1a10', '#8a8a8a']
+
+
+def seat_list(tabs):
+    """The seats at the tables: two benches a table, two seats a bench, so four seats a table. Back-bench patrons face +y, front-bench -y."""
+    seats = []
+    for (tx, ty) in tabs:
+        for sx in (tx + 3, tx + 10):
+            seats.append({'x': sx, 'y': ty - 2, 'face': 1})
+        for sx in (tx + 3, tx + 10):
+            seats.append({'x': sx, 'y': ty + 10, 'face': -1})
+    for i, st in enumerate(seats):
+        st['n'] = i
+    return seats
+
+
+def seated_patron(sp, n, st):
+    """One patron on a bench, as three state tags: q<n> (body and head), q<n>l (left arm) and q<n>r (right arm and the tankard)."""
+    sx, sy, f = st['x'], st['y'], st['face']
+    shirt, hair = SHIRTS[n % len(SHIRTS)], HAIRS[(n * 5 + 1) % len(HAIRS)]
+    b, l, r = 'q%d' % n, 'q%dl' % n, 'q%dr' % n
+
+    def yy(a, c):
+        return (min(a, c), max(a, c))
+    y0, y1 = yy(sy - 1, sy + f * 4)
+    sp.box(sx - 2, y0, Z0 + 4, sx + 3, y1, Z0 + 6, 'pants', b)
+    y0, y1 = yy(sy + f * 3, sy + f * 5)
+    sp.box(sx - 2, y0, Z0, sx + 3, y1, Z0 + 4, 'pants', b)
+    sp.box(sx - 2, y0, Z0, sx + 3, y1, Z0 + 2, 'boot', b)
+    sp.box(sx - 3, sy - 2, Z0 + 6, sx + 4, sy + 3, Z0 + 13, shirt, b)
+    sp.box(sx - 3, sy - 2, Z0 + 12, sx + 4, sy + 3, Z0 + 13, shirt, b)
+    sp.box(sx - 2, sy - 2, Z0 + 13, sx + 3, sy + 3, Z0 + 18, 'skin', b)
+    sp.box(sx - 3, sy - 2, Z0 + 17, sx + 4, sy + 3, Z0 + 19, hair, b)
+    fy = sy + (2 if f > 0 else -2)
+    for ex in (sx - 1, sx + 1):
+        sp.box(ex, fy if f > 0 else fy - 0, Z0 + 15, ex + 1, fy + 1, Z0 + 16, 'nose', b)
+    # arms reach forward to the table; the right hand holds a tankard
+    for tag, ax in ((l, sx - 5), (r, sx + 4)):
+        y0, y1 = yy(sy - 1, sy + f * 4)
+        sp.box(ax, y0, Z0 + 8, ax + 2, y1, Z0 + 10, shirt, tag)
+        y0, y1 = yy(sy + f * 4, sy + f * 6)
+        sp.box(ax, y0, Z0 + 8, ax + 2, y1, Z0 + 10, 'skin', tag)
+    ty_ = sy + f * 6
+    y0, y1 = yy(ty_, ty_ + f * 3)
+    sp.box(sx + 3, y0, Z0 + 7, sx + 7, y1, Z0 + 11, 'beer', r)
+    sp.box(sx + 3, y0, Z0 + 11, sx + 7, y1, Z0 + 12, 'foam', r)
+    sp.box(sx + 7, y0 + (1 if f > 0 else 0), Z0 + 8, sx + 8, y0 + (1 if f > 0 else 0) + 2, Z0 + 10, 'steel', r)
+    sp.mark_state(b, l, r)
+
+
+def walker(sp, tag, cx, cy, shirt):
+    """A patron on foot (about 20 tall), a state tag that is moved along a path."""
+    sp.box(cx - 2, cy - 1, Z0, cx + 3, cy + 2, Z0 + 3, 'boot', tag)
+    sp.box(cx - 2, cy - 1, Z0 + 3, cx, cy + 2, Z0 + 8, 'pants', tag)
+    sp.box(cx + 1, cy - 1, Z0 + 3, cx + 3, cy + 2, Z0 + 8, 'pants', tag)
+    sp.box(cx - 3, cy - 2, Z0 + 8, cx + 4, cy + 3, Z0 + 15, shirt, tag)
+    sp.box(cx - 5, cy - 1, Z0 + 9, cx - 3, cy + 2, Z0 + 14, shirt, tag)
+    sp.box(cx + 4, cy - 1, Z0 + 9, cx + 6, cy + 2, Z0 + 14, shirt, tag)
+    sp.box(cx - 2, cy - 2, Z0 + 15, cx + 3, cy + 3, Z0 + 20, 'skin', tag)
+    sp.box(cx - 3, cy - 2, Z0 + 19, cx + 4, cy + 3, Z0 + 21, '#2a1a10', tag)
+    sp.box(cx - 1, cy + 2, Z0 + 17, cx, cy + 3, Z0 + 18, 'nose', tag)
+    sp.box(cx + 1, cy + 2, Z0 + 17, cx + 2, cy + 3, Z0 + 18, 'nose', tag)
+    sp.mark_state(tag)
+
+
+def path_point(pts, u):
+    """The point a fraction u (0 to 1) of the way along a polyline."""
+    segs = [math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]) for i in range(len(pts) - 1)]
+    total = sum(segs) or 1.0
+    d = u * total
+    for i, L in enumerate(segs):
+        if d <= L or i == len(segs) - 1:
+            q = 0 if L == 0 else min(1.0, d / L)
+            return (pts[i][0] + (pts[i + 1][0] - pts[i][0]) * q, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * q)
+        d -= L
+    return pts[-1]
+
+
+def route(seat, door, tabs):
+    """From the door to a seat: down the yard, round the end of the table for a front-bench seat."""
+    dx, dy = door
+    sx, sy, f = seat['x'], seat['y'], seat['face']
+    if f > 0:
+        return [(dx, dy + 3), (dx, sy - 4), (sx, sy - 4), (sx, sy)]
+    tx = min(t[0] for t in tabs if t[0] <= sx <= t[0] + 14)
+    return [(dx, dy + 3), (dx, 48), (tx - 4, 48), (tx - 4, sy), (sx, sy)]
+
+
+def patrons(sp, tabs, door_x, door_y):
+    """The seats, the seated patrons, two walkers and the door. Returns the seat list (also kept in the spec's meta)."""
+    seats = seat_list(tabs)
+    for st in seats:
+        seated_patron(sp, st['n'], st)
+    walker(sp, 'wA', door_x, door_y + 3, '#4f78b8')
+    walker(sp, 'wB', door_x, door_y + 3, '#c8323a')
+    # the door: a leaf that slides aside, and the warm room behind it
+    Lf, Gl = Raster(), Raster()
+    for z in range(Z0, Z0 + 12):
+        for x in range(door_x - 4, door_x + 4):
+            top = z - Z0
+            lim = 4 if top < 8 else 4 - ((top - 7) ** 2) * .3
+            if abs(x + .5 - door_x) < lim:
+                Lf.set(x, door_y - 1, z, col('door') if (x - door_x) % 3 else col('wood2'))
+                Gl.set(x, door_y - 1, z, col('glow2') if hf(x, z, 3) > .4 else col('glow'))
+    sp.raster(Gl, 'doorGlow')
+    sp.raster(Lf, 'door')
+    sp.mark_state('doorGlow')
+    sp.meta_seats = seats
+    return seats
+
 def build_tavern(t):
     sp = Spec('bar4x-t%d' % t, 'Tavern, tier %d' % t)
     grass_ground(sp)
@@ -602,7 +713,7 @@ def build_tavern(t):
             top = z - Z0
             lim = 4 if top < 8 else 4 - ((top - 7) ** 2) * .3
             if abs(x + .5 - (dx0 + 4)) < lim:
-                W.set(x, hy1 - 1, z, col('door') if (x - dx0) % 3 else col('wood2'))
+                W.set(x, hy1 - 1, z, col('soot'))
     for z in range(Z0, Z0 + 13):
         for x in (dx0 - 1, dx0 + 8):
             W.set(x, hy1 - 1, z, col('wood2'))
@@ -704,7 +815,7 @@ def build_tavern(t):
     sp.box(hx0 + 13, hy1 + 3, zu + 1, hx0 + 15, hy1 + 4, zu + 4, 'beer2', 'sign')
     # the door lantern, and a door leaf that opens
     # tables and benches in the yard
-    tabs = [(12, 56), (36, 60)] if t == 1 else [(10, 54), (32, 58), (54, 56)]
+    tabs = {1: [(12, 56), (36, 60)], 2: [(10, 54), (32, 58), (54, 56)], 3: [(8, 52), (28, 54), (48, 52), (30, 66)]}[t]
     for (tx, ty) in tabs:
         for (a, b) in ((tx + 1, ty + 1), (tx + 12, ty + 1), (tx + 1, ty + 5), (tx + 12, ty + 5)):
             sp.box(a, b, Z0, a + 1, b + 1, Z0 + 6, 'wood2')
@@ -727,7 +838,7 @@ def build_tavern(t):
         for px_ in (4, 74):
             sp.box(px_, 52, Z0, px_ + 2, 54, Z0 + 22, 'wood2')
     if t >= 3:
-        cxl, cyl = 56, 62
+        cxl, cyl = 60, 66
         sp.box(cxl, cyl, Z0 + 3, cxl + 14, cyl + 9, Z0 + 4, 'planks')
         for (a, b, c_, d) in ((0, 0, 14, 1), (0, 8, 14, 9), (0, 0, 1, 9), (13, 0, 14, 9)):
             sp.box(cxl + a, cyl + b, Z0 + 4, cxl + c_, cyl + d, Z0 + 7, 'wood2')
@@ -738,18 +849,98 @@ def build_tavern(t):
         for bx_ in (cxl + 4, cxl + 10):
             barrel(sp, bx_, cyl + 4, Z0 + 4, 'body', 3.2, 7)
 
+    sp_door_x, sp_door_y = [dx0 + 4], [hy1]
+    seats = patrons(sp, tabs, dx0 + 4, hy1)
+
     def glow(f, seq):
         return {'glow' + seq[f % len(seq)]: (0, 0, 0)}
 
     def lamps(f):
         return {'lamps': (0, 0, [0, 1, 0, 1, 0, 0][f % 6])} if t >= 3 else {}
     swing = [0, 1, 2, 1, 0, -1, -2, -1]
-    sp.anim('idle', 1, 1, 'Stands still: the windows glow.', lambda f: {'glowA': (0, 0, 0)}, True)
+    K = len(seats)
+
+    def seat_pose(n, state, k):
+        f_ = seats[n]['face']
+        d = {'q%d' % n: (0, 0, 0), 'q%dl' % n: (0, 0, 0), 'q%dr' % n: (0, 0, 0)}
+        if state == 'eat':
+            d['q%dl' % n] = (0, -f_, [0, 3, 0, 3][k % 4])
+        elif state == 'drink':
+            d['q%dr' % n] = (0, -f_ * [0, 2, 3, 3, 2, 0][k % 6], [0, 3, 6, 6, 3, 0][k % 6])
+        elif state == 'cheer':
+            d['q%dl' % n] = (0, 0, [6, 8, 6, 8][k % 4])
+            d['q%dr' % n] = (0, 0, [8, 6, 8, 6][k % 4])
+            d['q%d' % n] = (0, 0, [0, 1, 0, 1][k % 4])
+        elif state == 'laugh':
+            d['q%d' % n] = (0, 0, [0, 1, 0, 1][k % 4])
+        return d
+
+    def quiet_state(n, f):
+        return ('eat', 'drink', 'sit', 'drink', 'eat', 'sit')[(f + n * 2) % 6]
+
+    def occupied_quiet(n):
+        return n % 3 != 2
+
+    def seated(f):
+        d = {}
+        for n in range(K):
+            if occupied_quiet(n):
+                d.update(seat_pose(n, quiet_state(n, f), f))
+        return d
+
+    def merry(f):
+        d = {}
+        for n in range(K):
+            d.update(seat_pose(n, 'cheer' if (f + n) % 2 == 0 else 'drink', f + n))
+        return d
+
+    # the comings and goings: seats fill and empty one at a time, a walker crosses the yard for each, and the door opens for them
+    OCC = {0: [(0, 4), (24, 32)], 1: [(0, 32)], 2: [(8, 20)], 3: [(0, 32)], 4: [(0, 12)], 5: [(0, 32)], 6: [(16, 27)], 7: []}
+    ARR = [(2, 8, 2), (10, 16, 6), (18, 24, 0), (26, 32, 4)]     # (from, to, seat)
+    DEP = [(4, 10, 0), (12, 18, 4), (20, 26, 2), (27, 32, 6)]
+    door = (seats and (sp_door_x[0], sp_door_y[0]))
+
+    def occupied_at(n, f):
+        if n < 8:
+            return any(a <= f < b for a, b in OCC[n])
+        return n % 2 == 0
+
+    def service(f, with_walkers=True):
+        d = {}
+        for n in range(K):
+            if occupied_at(n, f):
+                d.update(seat_pose(n, quiet_state(n, f), f))
+        moving = False
+        for tag, evs, rev in (('wA', ARR, False), ('wB', DEP, True)):
+            for (a, b, n) in evs:
+                if n >= K:
+                    continue
+                if a <= f < b:
+                    u = (f - a + 0.5) / float(b - a)
+                    pts = route(seats[n], door, tabs)
+                    if rev:
+                        pts = pts[::-1]
+                    px, py = path_point(pts, u)
+                    d[tag] = (int(round(px - door[0])), int(round(py - (door[1] + 3))), [0, 1, 0, 1][f % 4])
+                    moving = True
+        if moving or any(a - 1 <= f < a + 1 or b - 1 <= f < b for (a, b, _) in ARR + DEP):
+            d['door'] = (-6, 0, 0)
+            d['doorGlow'] = (0, 0, 0)
+        return d
+    sp.anim('idle', 1, 1, 'Stands still: the windows glow and a couple of patrons sit over their beer.', lambda f: dict({'glowA': (0, 0, 0)}, **{k: v for n in range(K) if n in (1, 4, 6) and n < K for k, v in seat_pose(n, 'sit', 0).items()}), True)
+    sp.anim('seated', 6, 3, 'A quiet evening: patrons sit at the tables, eating and drinking (each seat on its own beat).', lambda f: dict({'glowA': (0, 0, 0)}, **seated(f)), True)
+    sp.anim('merry', 6, 5, 'A full house: every seat taken, tankards up, everyone cheering and laughing together.', lambda f: dict(glow(f, 'ABAC'), **merry(f), **smoke_frame(f)), True)
+    sp.anim('service', 32, 4, 'Comings and goings: patrons walk in through the door one at a time and sit, and others stand and leave, each on their own path.',
+            lambda f: dict({'glowA': (0, 0, 0)}, **service(f)), True)
     sp.anim('sign', 8, 6, 'The tankard sign swings on its bracket.', lambda f: {'glowA': (0, 0, 0), 'sign': (swing[f], 0, 0)}, True)
     sp.anim('glow', 8, 6, 'The windows and lanterns flicker between three warm looks.', lambda f: dict(glow(f, 'ABACBCAB'), sign=(0, 0, 0)), True)
     sp.anim('smoke', 8, 5, 'Chimney smoke rises in puffs and drifts over the yard.', lambda f: dict({'glowA': (0, 0, 0)}, **smoke_frame(f)), True)
-    sp.anim('work', 8, 6, 'The tavern in the evening: the sign swings, the windows flicker and the chimneys smoke.',
-            lambda f: dict(glow(f, 'ABACBCAB'), sign=(swing[f], 0, 0), **smoke_frame(f), **lamps(f)), True)
-    return finish(sp, 'bar', t, ['The Roadside Inn: a two-storey timber tavern with a lantern door, a sign and two tables.',
+    sp.anim('work', 32, 5, 'The tavern in the evening: patrons come and go, eat and drink, the sign swings, the windows flicker and the chimneys smoke.',
+            lambda f: dict(glow(f, 'ABACBCAB'), sign=(swing[f % 8], 0, 0), **service(f), **smoke_frame(f), **lamps(f)), True)
+    out = finish(sp, 'bar', t, ['The Roadside Inn: a two-storey timber tavern with a lantern door, a sign and two tables.',
                                  'The Busy Tavern: a side wing, a beer garden with string lights and three tables.',
                                  'The Grand Inn: an attic with dormers, a balcony with hanging lanterns and a beer cart.'])
+    out.meta['capacity'] = len(seats)
+    out.meta['seats'] = [{k: v for k, v in st.items()} for st in seats]
+    out.meta['door'] = {'x': dx0 + 4, 'y': hy1}
+    return out
