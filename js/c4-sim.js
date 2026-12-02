@@ -2042,7 +2042,10 @@
     (S.level.goals || []).forEach(function (g) {
       if (g.t !== 'built' || !allowed(g.b)) return;
       var have = countOf(S, g.b) + st.queue.filter(function (t) { return t === g.b; }).length;
-      if (have < g.n) add(g.b);
+      if (have >= g.n) return;
+      // a building paid in planks needs a sawmill first: the prerequisite comes from its cost, not from the objective
+      if (costOf(g.b).planks && countOf(S, 'sawmill') === 0 && allowed('sawmill')) add('sawmill');
+      add(g.b);
     });
     // carriers: about a tenth of the people are free adults, to carry the stock while the rest work
     var freeAdults = S.villagers.filter(function (v) { return !v.job && isAdult(v); }).length;
@@ -2068,7 +2071,7 @@
       // only a workplace whose output is ample in stock is paused: its worker is spared without the valley going short
       var cand = S.buildings.filter(function (b) {
         var d = def(b.type), out = outputOf(b);
-        return (d.every || d.farm) && b.worker && !b.paused && out && (S.stock[out] || 0) >= AMPLE;
+        return (d.every || d.farm) && b.worker && !b.paused && out && ((S.stock[out] || 0) >= AMPLE || st.stalled);
       })[0];
       if (cand) {
         var v = villagerOf(S, cand.worker);
@@ -2085,7 +2088,7 @@
   function balanceQueue(S, st) {
     if (st.urgent && st.queue.indexOf(st.urgent) >= 0) return;   // the last fix is still waiting to be placed
     st.urgent = null;
-    if (S.sites.length) return;                                  // one building under way at a time
+    if (S.sites.length && !st.stalled) return;                   // one building under way at a time (unless stalled)
     var pick = balanceNeeds(S, st).filter(function (t) {        // the first fix the stock can pay for
       var cost = costOf(t);
       // a plank pays for two wood (the sim swaps them when wood runs out)
@@ -2155,14 +2158,24 @@
   // (a saved layout already has its earlier buildings), so nothing is taken off the list here.
   function assistStart(S, plan) {
     var st = autoplayStart(plan);
+    st.progressAt = null;
     st.assist = { plan: plan, horizon: D.ASSIST.horizon };
     st.choose = assistPick;
     return st;
   }
   // One step of the assist: its next place (with the reason) and the staffing. Returns the new log lines,
   // each with a plain reason for a beginner.
+  var STALL_SECONDS = 300;   // no goal progress this long, with a goal unmet, is a stall
+  function goalSum(S) { var t = 0; S.level.goals.forEach(function (g) { t += Math.min(goalValue(S, g), g.n); }); return t; }
   function assistAct(S, st) {
     var n = st.log.length;
+    // stall check: the balancer tries harder when the valley has stopped making progress on its goals
+    var sum = goalSum(S);
+    if (st.progressSum !== sum || st.progressAt == null) { st.progressSum = sum; st.progressAt = S.t; st.stalled = false; }
+    else if (!S.done && S.t - st.progressAt > STALL_SECONDS && !st.stalled) {
+      st.stalled = true;
+      st.log.push({ t: Math.round(S.t * 10) / 10, text: 'the valley has stalled: trying harder' });
+    }
     balanceWorkers(S, st);
     balanceQueue(S, st);
     autoplayAct(S, st.assist.plan, st);
