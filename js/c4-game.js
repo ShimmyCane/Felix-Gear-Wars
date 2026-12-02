@@ -362,9 +362,9 @@
     S.villagers.forEach(function (v, i) {
       var sp = villagerSpot(v, i), q = toScreen(sp.cx, sp.cy);
       var d = Math.hypot(px - (q[0] * Z + TX), py - (q[1] * Z + TY - 7 * Z));
-      // a worker standing on a building does not hide the building, unless a worker is already chosen
-      var onBuilding = occUnder && occUnder.kind === 'building' && v.job && v.job.ref === occUnder.ref;
-      if (d < 20 && d < hitD && !(onBuilding && !selVillager)) { hit = v; hitD = d; }
+      // a tap on a building picks the building, not a worker standing near it (unless a worker is already chosen to be moved)
+      var overBuilding = occUnder && occUnder.kind === 'building' && !selVillager;
+      if (d < 20 && d < hitD && !overBuilding) { hit = v; hitD = d; }
     });
     if (hit) {
       selVillager = (selVillager === hit.id) ? null : hit.id;
@@ -390,7 +390,7 @@
     }
     selSite = null;
     if (occAt && occAt.kind === 'building' && occAt.ref.plots) {
-      selFarm = occAt.ref;
+      selFarm = occAt.ref; selBuilding = occAt.ref;   // the farm's details show too, with its crop button
       say('Farm selected. Tap the crop button to choose what it grows.');
       updateHud(); return;
     }
@@ -902,9 +902,45 @@
       modeRow + upRow +
       '<div class="infoButtons"><button id="infoFocus" type="button">Focus</button> <button id="infoPause" type="button">' + (b.paused ? 'Start again' : 'Pause') + '</button> <button id="infoPull" type="button">Pull down</button></div>' +
       lines.map(function (l) { return '<div>' + l + '</div>'; }).join('') +
-      '<div class="infoChains">In the valley: ' + chains.join('  ') + '</div>';
+      '<div class="infoChains">In the valley: ' + chains.join('  ') + '</div>' +
+      (function () { var seen = {}; seen[b.type] = true; var rows = chainTree(b.type, 0, seen); return rows.length ? '<div class="infoChains"><b>Chain</b>' + chainHtml(rows) + '</div>' : ''; })();
     if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }   // rebuild only when it changes, so the buttons stay put
     box.hidden = false;
+  }
+  // The chain behind a building: what it needs (its uses, alternatives and what it serves), the buildings that make each,
+  // and what those need in turn. Counts are the buildings standing in the valley; zero means none yet.
+  function makersOf(item) {
+    return Object.keys(D.BUILD).filter(function (t) {
+      var d = D.BUILD[t], made = d.hunt || d.fish ? 'meat' : d.forester ? 'wood' : (d.makes || null);
+      return made === item || d.altMakes === item;
+    });
+  }
+  function needsOf(t) {
+    var d = D.BUILD[t], seen = {};
+    ['uses', 'alt', 'serves'].forEach(function (k) { if (d[k]) Object.keys(d[k]).forEach(function (i) { seen[i] = true; }); });
+    return Object.keys(seen);
+  }
+  function countBuilt(t) { return S.buildings.filter(function (x) { return x.type === t; }).length; }
+  function chainTree(t, depth, seen) {
+    if (depth >= 4) return [];
+    var rows = [];
+    needsOf(t).forEach(function (item) {
+      var makers = makersOf(item).filter(function (m) { return !seen[m]; });
+      if (!makers.length) return;
+      rows.push({ item: item, makers: makers.map(function (m) {
+        var s2 = Object.assign({}, seen); s2[m] = true;
+        return { type: m, count: countBuilt(m), inputs: chainTree(m, depth + 1, s2) };
+      }) });
+    });
+    return rows;
+  }
+  function chainHtml(rows) {
+    if (!rows.length) return '';
+    return '<ul class="chainList">' + rows.map(function (r) {
+      return '<li>' + icon(r.item) + ' ' + r.item + ' from<ul class="chainList">' + r.makers.map(function (m) {
+        return '<li>' + D.BUILD[m.type].name + ' ×' + m.count + chainHtml(m.inputs) + '</li>';
+      }).join('') + '</ul></li>';
+    }).join('') + '</ul>';
   }
   // Show the last completed save as text, to copy out (for example to send it along to be looked at).
   showAuto();
@@ -1065,6 +1101,7 @@
   window.C4GAME = {
     buildMap: buildMap, openStory: openStory, startLevel: startLevel, state: function () { return S; }, stars: P.stars,
     place: function (type, cx, cy) { selType = type; return SIM.place(S, type, cx, cy); },
+    lookMode: function () { selType = null; selVillager = null; selFarm = null; selSite = null; selBuilding = null; },
     focusBuilding: function (type) { var b = S.buildings.filter(function (x) { return x.type === type; })[0]; if (!b) return false; selBuilding = b; focusOn(b); return true; },
     centreOn: function (x, y, z) { if (z) { zoom = z; applyCamera(); } centreOn(x, y); },
     focusState: function () { return { focus: focusB ? focusB.type : null, zoom: zoom, maxZoom: MAX_ZOOM }; },
