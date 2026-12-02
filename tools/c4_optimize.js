@@ -74,7 +74,9 @@ function startGenome(lv) {
   const need = goalTypes(lv);
   const order = need.slice();
   // a goal that makes grain, flour or bread needs a farm (the same rule the balance bot uses)
-  const grainGoal = lv.goals.some(function (g) { return (g.t === 'made' || g.t === 'stock') && (g.item === 'grain' || g.item === 'flour' || g.item === 'bread'); });
+  // (feed for the animals comes from the barn, which needs grain, so the animal and bread buildings need a farm too)
+  const grainGoal = lv.goals.some(function (g) { return (g.t === 'made' || g.t === 'stock') && (g.item === 'grain' || g.item === 'flour' || g.item === 'bread'); }) ||
+    order.some(function (t) { return ['barn', 'mill', 'bakery', 'brewery', 'sty', 'tailor', 'pasture', 'sheepfold', 'coop', 'cheesemaker'].includes(t); });
   if (grainGoal && lv.allow.includes('farm')) order.unshift('farm');
   // chapter 2 and later: a few more homes (shacks) for the people the new work needs
   if (lv.ch >= 2 && lv.allow.includes('shack')) order.push('shack', 'shack');
