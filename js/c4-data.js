@@ -115,6 +115,8 @@
     immigrantEvery: 90, immigrantChance: 0.3,    // a family from the road may move into a home with room
     // Old age: the chance a person dies in a year, at each age (log-linear between points). Nobody dies before 50.
     deathCurve: [[50, 0.002], [60, 0.01], [70, 0.05], [80, 0.15], [90, 0.35], [100, 1]],
+    surgeSites: 4,                               // this many ready sites (materials in, waiting for builders) call every carrier to build
+    surgeHold: 120,                              // seconds the carriers stay on building once called
     crewMax: 4,                                  // idle villagers build a site together, up to this many at once
     labourBase: 4,                               // a site needs labourBase + 2 x size x size seconds of building
     costMult: 3,                                 // scales every building cost. The game starts at 3 (the settings slider)
