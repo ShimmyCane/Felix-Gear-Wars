@@ -31,9 +31,13 @@
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function def(type) { return D.BUILD[type]; }
   function sizeOf(type) { return def(type).size || 1; }
+  // The advanced buildings (tiers 2 and 3) are built of planks; the beginners' wood can be planks too, two wood to a plank.
   function costOf(type) {
-    var c = {}, m = W.costMult || 1;
-    for (var k in def(type).cost) c[k] = Math.ceil(def(type).cost[k] * m);
+    var c = {}, m = W.costMult || 1, advanced = D.TIER2.indexOf(type) >= 0 || D.TIER3.indexOf(type) >= 0;
+    for (var k in def(type).cost) {
+      var key = advanced && k === 'wood' ? 'planks' : k;
+      c[key] = (c[key] || 0) + Math.ceil(def(type).cost[k] * m);
+    }
     return c;
   }
   function dist(a, b) { return Math.abs(a.x - b.x) + Math.abs(a.y - b.y); }
@@ -689,7 +693,7 @@
     if (cancelled && k.amt) {
       if (k.picked) S.stock[k.src || k.item] += k.amt;          // carried goods return to the stock
       else if (k.reserve) S.reserved[k.src || k.item] -= k.amt; // not yet picked up: drop the reservation
-      if (k.kind === 'supply' && !k.dropped) k.site.claimed[k.item] -= k.amt;
+      if (k.kind === 'supply' && !k.dropped) k.site.claimed[k.item] -= k.amt * (k.unit || 1);
     }
     if (!cancelled && k.end) { v.x = k.end.x; v.y = k.end.y; }
     if (k.kind === 'haul') { k.ref.haulers--; k.ref.haulDoneT = S.t; }
@@ -706,18 +710,20 @@
   }
   function assignSupply(S, v, site, item) {
     var need = site.cost[item] - site.got[item] - site.claimed[item];
-    var src = supplySource(S, item);
+    // wood that runs out is replaced by planks: one plank covers two wood
+    var swap = item === 'wood' && available(S, 'wood') < 1 && available(S, 'planks') >= 1;
+    var src = swap ? 'planks' : supplySource(S, item), unit = swap ? 2 : 1;
     var cart = takeCart(S);
-    var amt = Math.min(Math.max(1, Math.round(W.carry * W.carryMult)) * (cart ? 2 : 1), need, available(S, src));
+    var amt = Math.min(Math.max(1, Math.round(W.carry * W.carryMult)) * (cart ? 2 : 1), Math.ceil(need / unit), available(S, src));
     if (amt <= 0) { if (cart) S.cartsOut--; return false; }
-    S.reserved[src] += amt; site.claimed[item] += amt;
+    S.reserved[src] += amt; site.claimed[item] += amt * unit;
     var sp = storePt(nearestStore(S, pointOf(site))), tp = pointOf(site);
-    var k = { kind: 'supply', ref: site, site: site, item: item, src: src, amt: amt, reserve: true, picked: false, dropped: false, i: 0, t: 0, end: tp, cart: cart };
+    var k = { kind: 'supply', ref: site, site: site, item: item, src: src, amt: amt, unit: unit, reserve: true, picked: false, dropped: false, i: 0, t: 0, end: tp, cart: cart };
     k.legs = [
       walkLeg(S, vpos(v), sp),
       actLeg(sp, 0.5, function () { S.stock[src] -= amt; S.reserved[src] -= amt; k.picked = true; return true; }),
       walkLeg(S, sp, tp, true),
-      actLeg(tp, 0.5, function () { site.got[item] += amt; site.claimed[item] -= amt; k.dropped = true; k.amt = 0; return true; })
+      actLeg(tp, 0.5, function () { site.got[item] += amt * unit; site.claimed[item] -= amt * unit; k.dropped = true; k.amt = 0; return true; })
     ];
     v.task = k;
     return true;
@@ -966,13 +972,13 @@
         // among full buildings, the one that has waited longest for a haul goes first (so none is left out)
         R.push({ kind: 'haul', ref: b, prio: fed ? 1 : 2, urgency: Math.min(1, (S.t - (b.haulDoneT || -999)) / 180), at: pointOf(b) });
       }
-      if ((d.uses || d.alt) && b.worker) for (var item in Object.assign({}, d.uses, d.alt)) {
+      if ((d.uses || d.alt) && b.worker && !b.paused) for (var item in Object.assign({}, d.uses, d.alt)) {
         var have = b.inbox[item] || 0, cap2 = storeOf(b);
         // inputs first: a run for what the next cycle needs goes ahead of outputs; topping up to the store goes after them
         if (have < cap2 && available(S, item) > 0) R.push({ kind: 'run', ref: b, item: item, prio: have < (d.uses && d.uses[item] || 1) ? 1 : 2, urgency: 1 - have / cap2, at: pointOf(b) });
       }
       // the tavern keeps a store of bread and sausages for its meals, carried in like any store
-      if (d.tavern) ['bread', 'sausages'].forEach(function (item) {
+      if (d.tavern && !b.paused) ['bread', 'sausages'].forEach(function (item) {
         var have = b.inbox[item] || 0, cap3 = storeOf(b);
         if (have < cap3 && available(S, item) > 0) R.push({ kind: 'run', ref: b, item: item, prio: have === 0 ? 1 : 2, urgency: 1 - have / cap3, at: pointOf(b) });
       });
@@ -1234,6 +1240,7 @@
   }
   function produce(S, b, dt) {
     var d = def(b.type);
+    if (b.paused) return;                                  // paused: makes nothing
     if (b.worker) { var pv = villagerOf(S, b.worker); if (pv && pv.task) return; }   // the output is made in the shop: on a trip, none
     if (d.fish) return fishStep(S, b, dt, d);
     if (d.hunt) return harvest(S, b, dt, d);
@@ -1669,7 +1676,7 @@
     if (!night) gather(S, dt);
     if (!night) S.buildings.forEach(function (b) {
       var bd = def(b.type);
-      if (!b.worker || !(bd.forester || bd.miner || bd.mason)) return;
+      if (!b.worker || b.paused || !(bd.forester || bd.miner || bd.mason)) return;
       var v = villagerOf(S, b.worker);
       if (!v || v.task) return;
       if (bd.forester) {
