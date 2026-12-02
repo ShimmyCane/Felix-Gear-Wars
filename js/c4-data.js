@@ -155,7 +155,7 @@
       story: 'Planks from the sawmill, feed from the barn, and a store where the carriers can bring things in.',
       done: 'A sawmill, a barn and a store.',
       unlock: { people: 6, built: { mill: 1, bakery: 1 } },
-      goals: [{ t: 'built', b: 'sawmill', n: 1, text: 'Build a sawmill' }, { t: 'built', b: 'barn', n: 1, text: 'Build a barn' }, { t: 'built', b: 'store', n: 1, text: 'Build a store' }] },
+      goals: [{ t: 'built', b: 'sawmill', n: 1, text: 'Build a sawmill' }, { t: 'built', b: 'barn', n: 1, text: 'Build a barn' }, { t: 'built', b: 'store', n: 1, text: 'Build a store' }, { t: 'built', b: 'shack', n: 2, text: 'Build 2 shacks for the families' }] },
     { id: '2-2', ch: 2, lv: 2, title: 'The chain to cheese', par: 420, trees: 12, rocks: 4,
       start: { wood: 24, stone: 16, grain: 30 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'store', 'sawmill', 'fishery', 'pasture', 'cheesemaker', 'hunting'],
       story: 'Cows eat feed from the barn and give milk. The cheese maker turns two milk into a cheese.',

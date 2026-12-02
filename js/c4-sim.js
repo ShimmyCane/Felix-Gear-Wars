@@ -2025,6 +2025,7 @@
   // a step at a time with stock to spare. A workplace is paused (its worker is pulled off) when the
   // building work has no one free, and is started again when someone is free.
   var FOOD_KINDS = ['bread', 'meat', 'cheese', 'eggs', 'sausages', 'fancybread', 'corn'];
+  var CARRY_SHARE = 0.1;     // the assist keeps this share of the people free to carry (at least one)
   var AMPLE = 12;            // stock of an item that counts as ample: a workplace making it may be paused
   var FOOD_PER_PERSON = 1;   // the stock of food the balancer keeps, in meals per person
   function countOf(S, t) { return S.buildings.concat(S.sites).filter(function (b) { return b.type === t; }).length; }
@@ -2032,21 +2033,31 @@
     return S.buildings.reduce(function (n, b) { var d = def(b.type); return n + (d.home ? (d.adults || 0) + (d.kids || 0) : 0); }, 0);
   }
   // The first thing the valley lacks, in order: the food chain, then a home, then the wood and stone to keep building.
-  function balanceNeed(S, st) {
+  function balanceNeeds(S, st) {
     var people = S.villagers.length, food = FOOD_KINDS.reduce(function (n, f) { return n + (S.stock[f] || 0); }, 0);
     var allowed = function (t) { return S.allowed.indexOf(t) >= 0; };
+    var out = [], add = function (t) { if (t && out.indexOf(t) < 0) out.push(t); };
     var homing = S.sites.concat(st.queue.map(function (t) { return { type: t }; })).some(function (x) { return x.type === 'house' || x.type === 'shack'; });
-    if (people + 1 > homeCapacity(S) && !homing && allowed('shack')) return 'shack';
+    // a goal's building is needed whatever the stock: the goal cannot be met without it
+    (S.level.goals || []).forEach(function (g) {
+      if (g.t !== 'built' || !allowed(g.b)) return;
+      var have = countOf(S, g.b) + st.queue.filter(function (t) { return t === g.b; }).length;
+      if (have < g.n) add(g.b);
+    });
+    // carriers: about a tenth of the people are free adults, to carry the stock while the rest work
+    var freeAdults = S.villagers.filter(function (v) { return !v.job && isAdult(v); }).length;
+    var carriers = Math.max(1, Math.ceil(CARRY_SHARE * people));
+    if ((people + 1 > homeCapacity(S) || freeAdults < carriers) && !homing && allowed('shack')) add('shack');
     if (food < FOOD_PER_PERSON * people) {
-      if (countOf(S, 'farm') === 0 && allowed('farm')) return 'farm';
-      if (countOf(S, 'mill') === 0 && allowed('mill')) return 'mill';
-      if (countOf(S, 'bakery') === 0 && allowed('bakery')) return 'bakery';
-      if (countOf(S, 'hunting') < 2 && allowed('hunting')) return 'hunting';
-      if (countOf(S, 'fishery') < 1 && allowed('fishery')) return 'fishery';
+      if (countOf(S, 'farm') === 0 && allowed('farm')) add('farm');
+      if (countOf(S, 'mill') === 0 && allowed('mill')) add('mill');
+      if (countOf(S, 'bakery') === 0 && allowed('bakery')) add('bakery');
+      if (countOf(S, 'hunting') < 2 && allowed('hunting')) add('hunting');
+      if (countOf(S, 'fishery') < 1 && allowed('fishery')) add('fishery');
     }
-    if (S.stock.wood < 12 && countOf(S, 'forester') === 0 && allowed('forester')) return 'forester';
-    if (S.stock.stone < 6 && countOf(S, 'mason') === 0 && allowed('mason')) return 'mason';
-    return null;
+    if (S.stock.wood < 12 && countOf(S, 'forester') === 0 && allowed('forester')) add('forester');
+    if (S.stock.stone < 6 && countOf(S, 'mason') === 0 && allowed('mason')) add('mason');
+    return out;
   }
   // Pause one workplace when building work waits for someone and no one is free; start paused ones again when free.
   function balanceWorkers(S, st) {
@@ -2075,13 +2086,15 @@
     if (st.urgent && st.queue.indexOf(st.urgent) >= 0) return;   // the last fix is still waiting to be placed
     st.urgent = null;
     if (S.sites.length) return;                                  // one building under way at a time
-    var need = balanceNeed(S, st);
-    if (!need) return;
-    var cost = costOf(need);
-    var affordable = Object.keys(cost).every(function (k) { return (S.stock[k] || 0) >= cost[k]; });
-    if (!affordable) return;                                     // wait for the stock: no overbuilding
-    st.queue.unshift(need); st.urgent = need;
-    st.log.push({ t: Math.round(S.t * 10) / 10, text: 'queue a ' + def(need).name.toLowerCase() + ': the valley needs it' });
+    var pick = balanceNeeds(S, st).filter(function (t) {        // the first fix the stock can pay for
+      var cost = costOf(t);
+      // a plank pays for two wood (the sim swaps them when wood runs out)
+      var wood = (S.stock.wood || 0) + 2 * (S.stock.planks || 0);
+      return Object.keys(cost).every(function (k) { return k === 'wood' ? wood >= cost[k] : k === 'planks' ? (S.stock.planks || 0) >= cost[k] : (S.stock[k] || 0) >= cost[k]; });
+    })[0];
+    if (!pick) return;                                           // wait for the stock: no overbuilding
+    st.queue.unshift(pick); st.urgent = pick;
+    st.log.push({ t: Math.round(S.t * 10) / 10, text: 'queue a ' + def(pick).name.toLowerCase() + ': the valley needs it' });
   }
 
   // ---- AI assist: a helper that plays alongside the player. Before each building it looks a little
