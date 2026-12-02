@@ -1511,7 +1511,7 @@
   function goalProgress(S, g) { return { have: Math.min(goalValue(S, g), g.n), need: g.n }; }
   function checkGoals(S) {
     S.goalsDone = S.level.goals.map(function (g) { return goalValue(S, g) >= g.n; });
-    if (S.goalsDone.every(Boolean) && !S.done) {
+    if (S.goalsDone.every(Boolean) && !S.done && !S.level.free) {
       S.done = true;
       var took = S.t - (S.levelStart || 0);                  // par counts from when this level began
       S.stars = took <= S.level.par * 0.7 ? 3 : took <= S.level.par ? 2 : 1;

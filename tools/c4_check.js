@@ -122,7 +122,7 @@ function run(levelId) {
 
 // Levels the designers have not yet balanced: reported, but they do not fail the check (see the research notes).
 const KNOWN_OPEN = [];
-const results = D.LEVELS.map(function (lv) { return run(lv.id); });
+const results = D.LEVELS.filter(function (lv) { return !lv.free; }).map(function (lv) { return run(lv.id); });   // free play has no end
 if (argv.includes('--json')) {
   console.log(JSON.stringify(results));
   process.exitCode = results.every(function (r) { return (r.done || KNOWN_OPEN.includes(r.id)) && r.violations === 0; }) ? 0 : 1;
