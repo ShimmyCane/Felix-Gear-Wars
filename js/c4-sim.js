@@ -1162,8 +1162,11 @@
   // Every vacancy is filled at once by the idle adult best suited to it, specialised or not.
   function fillBoard(S) {
     S.jobBoard = S.jobBoard.filter(function (b) { return S.buildings.indexOf(b) >= 0 && !b.worker; });
+    // with the assist on, a share of the people stays free to carry: the job board does not take them
+    var reserve = carryReserveOf(S);
     S.buildings.forEach(function (b) {
       if (b.worker || b.paused) return;
+      if (reserve && S.villagers.filter(function (v) { return !v.job && isAdult(v); }).length <= reserve) return;
       var best = null, score = -1;
       S.villagers.forEach(function (v) {
         if (v.job || v.task || v.enrolled || (!isAdult(v) && v.age < W.childWork)) return;   // from three, adolescents take the jobs too
@@ -1982,7 +1985,9 @@
       S.rocks.forEach(function (r) { if (r.phase > 0 && !r.worker) targets.push({ kind: 'rock', ref: r }); });
     };
     if (short || plan.treesFirst) { addWork(); addBuildings(); } else { addBuildings(); addWork(); }
-    free.slice(plan.spare || 0).forEach(function (v) {
+    // the carriers the assist keeps free (with the assist on) and the plan's own spare, whichever is more
+    var keep = Math.max(plan.spare || 0, carryReserveOf(S));
+    free.slice(keep).forEach(function (v) {
       var t = targets.shift();
       if (t) assign(S, v.id, t.kind, t.ref);
     });
@@ -2051,12 +2056,21 @@
     var freeAdults = S.villagers.filter(function (v) { return !v.job && isAdult(v); }).length;
     var carriers = Math.max(1, Math.ceil(CARRY_SHARE * people));
     if ((people + 1 > homeCapacity(S) || freeAdults < carriers) && !homing && allowed('shack')) add('shack');
+    // food grows with the people: farms about one for every fifteen, a mill and a bakery for every two farms,
+    // a hunting lodge for every twenty-five, and a fishery
+    var farmsWant = Math.ceil(people / 15);
     if (food < FOOD_PER_PERSON * people) {
-      if (countOf(S, 'farm') === 0 && allowed('farm')) add('farm');
-      if (countOf(S, 'mill') === 0 && allowed('mill')) add('mill');
-      if (countOf(S, 'bakery') === 0 && allowed('bakery')) add('bakery');
-      if (countOf(S, 'hunting') < 2 && allowed('hunting')) add('hunting');
-      if (countOf(S, 'fishery') < 1 && allowed('fishery')) add('fishery');
+      [['farm', farmsWant], ['mill', Math.ceil(farmsWant / 2)], ['bakery', Math.ceil(farmsWant / 2)], ['hunting', Math.ceil(people / 25)], ['fishery', 1]]
+        .forEach(function (c) { if (countOf(S, c[0]) < c[1] && allowed(c[0])) add(c[0]); });
+    }
+    // surplus: wood and stone in stock go into homes and useful workplaces, not left to pile up
+    var surplus = S.level.free && (S.stock.wood || 0) >= 300 && (S.stock.stone || 0) >= 150;   // free play only: the goals decide the levels
+    if (surplus && !homing && allowed('shack') && homeCapacity(S) < people + 6) add('shack');
+    if (surplus) ['forester', 'mason', 'store'].forEach(function (t) { if (countOf(S, t) < 2 && allowed(t)) add(t); });
+    // unemployed: adults with no workplace (beyond the carriers) get one
+    if (S.level.free && freeAdults - carriers >= 3) {
+      ['forester', 'mason', 'hunting', 'sawmill'].sort(function (x, y) { return countOf(S, x) - countOf(S, y); })
+        .forEach(function (t) { if (allowed(t)) add(t); });
     }
     if (S.stock.wood < 12 && countOf(S, 'forester') === 0 && allowed('forester')) add('forester');
     if (S.stock.stone < 6 && countOf(S, 'mason') === 0 && allowed('mason')) add('mason');
@@ -2156,8 +2170,14 @@
   }
   // Starts the assist for a level's plan. The plan lists the places still to make from the level's start
   // (a saved layout already has its earlier buildings), so nothing is taken off the list here.
+  // The carriers the assist keeps free: a tenth of the people, once the valley has twenty or more (small valleys need every hand).
+  function carryReserveOf(S) {
+    if (!S.carryReserve || S.villagers.length < 20) return 0;
+    return Math.max(1, Math.ceil(S.carryReserve * S.villagers.length));
+  }
   function assistStart(S, plan) {
     var st = autoplayStart(plan);
+    S.carryReserve = CARRY_SHARE;
     st.progressAt = null;
     st.assist = { plan: plan, horizon: D.ASSIST.horizon };
     st.choose = assistPick;
