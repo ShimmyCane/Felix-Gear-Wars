@@ -639,7 +639,8 @@
         var p = toScreen(s.cx + sf.w / 2, s.cy + sf.h / 2), got = 0, total = 0;
         for (var k in s.cost) { total += s.cost[k]; got += s.got[k] || 0; }
         var frac = total ? got / total : 0;
-        if (frac <= 0) { drawPlot(s.cx, s.cy, sf.w, sf.h); return; }
+        // an upgrade is drawn on the building that is already standing: the outline shows where the work is, and the building stays as it is
+        if (s.upgrade || frac <= 0) { drawPlot(s.cx, s.cy, sf.w, sf.h); return; }
         var top = ART.model(s.type, sf.w, sf.h).top;
         drawAnch(ART.sprite(s.type, spriteRot(), Math.max(1, Math.ceil(frac * top)), sf.w, sf.h), p[0], p[1]);
       } });
