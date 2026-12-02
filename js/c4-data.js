@@ -36,11 +36,11 @@
     cheesemaker: { name: 'Cheese maker', size: 2, role: 'cheesemaker', cost: { wood: 3, stone: 2 }, every: 6, uses: { milk: 2 }, makes: 'cheese', note: 'Two milk make a cheese.' },
     hunting:    { name: 'Hunting lodge', size: 2, role: 'hunter', cost: { wood: 3, stone: 1 }, every: 9, hunt: true, buffer: 8, home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'A hunter brings in game from the woods. A family lives upstairs.' },
     store:      { name: 'Store',          size: 2, cost: { wood: 3 }, store: true, note: 'A second stockpile. Carriers bring the stock here.' },
-    barn:       { name: 'Barn',           size: 2, role: 'farmer', cost: { wood: 4 }, every: 4, uses: { grain: 1 }, alt: { corn: 1 }, makes: 'feed', multiplier: 1.5, note: 'One grain makes one and a half feed for the animals: the barn is the efficient way to feed them.' },
-    mill:       { name: 'Mill',           size: 2, role: 'miller', cost: { wood: 2, stone: 3 }, every: 3, uses: { grain: 2 }, makes: 'flour', note: 'Two grain make one flour.' },
+    barn:       { name: 'Barn',           size: 2, role: 'farmer', cost: { wood: 4 }, every: 4, uses: { grain: 1 }, alt: { corn: 1 }, makes: 'feed', multiplier: 1.5, ownInputs: true, note: 'One grain makes one and a half feed for the animals: the barn is the efficient way to feed them.' },
+    mill:       { name: 'Mill',           size: 2, role: 'miller', cost: { wood: 2, stone: 3 }, every: 3, uses: { grain: 2 }, makes: 'flour', ownInputs: true, note: 'Two grain make one flour. The miller fetches the grain.' },
     bakery:     { name: 'Bakery',         size: 2, role: 'baker', cost: { wood: 3, stone: 2 }, every: 3, uses: { flour: 1 }, makes: 'bread', ownInputs: true, note: 'Flour makes bread. The baker fetches the flour.' },
     brewery:    { name: 'Brewery',        size: 2, role: 'brewer', cost: { wood: 3, stone: 2 }, every: 5, uses: { grain: 2 }, makes: 'beer', note: 'Two grain make a jug of beer.' },
-    sawmill:    { name: 'Sawmill',        size: 2, role: 'sawyer', cost: { wood: 3, stone: 2 }, every: 4, uses: { wood: 2 }, makes: 'planks', note: 'Two logs make a plank.' },
+    sawmill:    { name: 'Sawmill',        size: 2, role: 'sawyer', cost: { wood: 3, stone: 2 }, every: 4, uses: { wood: 2 }, makes: 'planks', ownInputs: true, note: 'Two logs make a plank. The sawyer fetches the logs.' },
     smithy:     { name: 'Smithy',         size: 2, role: 'ironsmith', cost: { wood: 3, stone: 3 }, every: 6, uses: { iron: 1, wood: 1 }, makes: 'tools', note: 'Iron and wood make a tool. Workers need tools.' },
     fishery:    { name: 'Fishery',        size: 2, role: 'fisher', cost: { wood: 3, stone: 1 }, every: 6, fish: true, home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'Fish and game for the table. A family lives in the loft.' },
     tailor:     { name: 'Tailor',         size: 2, role: 'tailor', cost: { wood: 4, stone: 2 }, every: 8, uses: { grain: 1 }, makes: 'cloth', note: 'Cloth for the valley. Two trades make a specialist.' },
@@ -81,8 +81,9 @@
   var WORK = {
     year: 180,                     // a year is one day: 165 seconds of sun, then the night (below)
     nightLength: 15, nightSpeed: 4, // the last 15 seconds of each day: people sleep at home and the world runs four times faster
-    laborShare: 0.25,              // no more than a quarter of the adults carry and build at once (the rest work their trades)
+    laborShare: 0.05,              // no more than a quarter of the adults carry and build at once (the rest work their trades)
     postAfter: 120,               // a vacancy open this long goes on the job board (seconds)
+    carryMult: 1,                  // labourers carry this many times the usual load (set in the Settings drawer)
     caravanUnits: 100,             // a market's caravan takes up to this many surplus units, and brings up to this many of what is short
     caravanEvery: 180,             // and it comes once a year (one 180-second day)
     childWork: 6,                  // children can work from this age, at 25% speed, growing to 100% by 12 (they go to school until then)
@@ -109,6 +110,10 @@
     farmTiers: { novice: 8, specialist: 12, expert: 16 }
   };
 
+  // Tier 2 and tier 3 buildings. Chapters 2 and 3 open them by level; a valley of enough people opens them too (UNLOCK).
+  var TIER2 = ['brewery', 'smithy', 'charcoal', 'mine', 'mason', 'forge', 'sty', 'coop', 'herbs', 'apiary', 'school', 'counting'];
+  var TIER3 = ['cart', 'market', 'hospital', 'keep', 'oilpress', 'brassworks', 'runetower', 'trading'];
+  var UNLOCK = { tier2: 100, tier3: 200 };   // people in the valley: tier 2 buildings and upgrade stage 2 at 100; tier 3 buildings and stage 3 at 200
   var LEVELS = [
     { id: '1-1', ch: 1, lv: 1, title: 'A roof', par: 180, trees: 12, rocks: 4,
       start: { wood: 60, stone: 30, grain: 80, bread: 20, meat: 30 }, startBuildings: [], allow: ['house', 'forester', 'mason', 'hunting', 'shack', 'farm', 'fishery'],
@@ -176,8 +181,8 @@
   // The Town hall is part of every world (the sim places it at the start). Later trades open from chapter 2.
   LEVELS.forEach(function (l) {
     if (l.allow.indexOf('townhall') < 0) l.allow.push('townhall');
-    if (l.ch >= 2) ['brewery', 'smithy', 'charcoal', 'mine', 'mason', 'forge', 'sty', 'coop', 'herbs', 'apiary', 'school', 'counting'].forEach(function (t) { if (l.allow.indexOf(t) < 0) l.allow.push(t); });
-    if (l.ch >= 3) ['cart', 'market', 'hospital', 'keep', 'oilpress', 'brassworks', 'runetower', 'trading'].forEach(function (t) { if (l.allow.indexOf(t) < 0) l.allow.push(t); });
+    if (l.ch >= 2) TIER2.forEach(function (t) { if (l.allow.indexOf(t) < 0) l.allow.push(t); });
+    if (l.ch >= 3) TIER3.forEach(function (t) { if (l.allow.indexOf(t) < 0) l.allow.push(t); });
   });
 
   // Every level after the first has a bridge in its list (the rings add rivers to cross).
@@ -191,6 +196,10 @@
 
   // The version log, newest first. Shown in the Settings drawer of Campaign 4.
   var VERSIONS = [
+    { v: '0.3.1', when: '2026-12-02', notes: [
+      'A workplace with nothing to work from asks for its input first (the sawmill gets its wood sooner)',
+      'The building panel shows how many of that kind are in use, out of how many there are, and what is stored on site'
+    ] },
     { v: '0.3.0', when: '2026-12-01', notes: [
       'Look is the default tool: panning never places a building; tap a building to see inside it',
       'Building panel: empty or occupied, inputs, what it makes, and how many of each building the valley has',
@@ -204,7 +213,7 @@
       'Level 1-1 starts empty, with more stock to build with'
     ] }
   ];
-  var api = { VERSIONS: VERSIONS, TIER1: TIER1, GAME: GAME, WILD: WILD, UPGRADE: UPGRADE, TAX: TAX, CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById, TRADE_PAIRS: TRADE_PAIRS };
+  var api = { VERSIONS: VERSIONS, TIER1: TIER1, TIER2: TIER2, TIER3: TIER3, UNLOCK: UNLOCK, GAME: GAME, WILD: WILD, UPGRADE: UPGRADE, TAX: TAX, CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById, TRADE_PAIRS: TRADE_PAIRS };
   root.C4DATA = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

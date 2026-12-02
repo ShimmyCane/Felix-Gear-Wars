@@ -340,7 +340,7 @@
   }
   function canPlace(S, type, cx, cy, setup) {
     if (!def(type)) return 'no such building';
-    if ((S.allowed || S.level.allow).indexOf(type) < 0) return 'not in this level';
+    if ((S.allowed || S.level.allow).indexOf(type) < 0 && !unlockedNow(S, type)) return 'not in this level';
     var need = missingNeeds(S, type);
     if (need) return need;
     var size = sizeOf(type), x, y, o;
@@ -476,11 +476,22 @@
   }
   // Upgrade a production building one stage. Stage 2 costs the base build plus coins and gives a second worker slot;
   // stage 3 costs 1.5 times the base build plus coins and adds an output bonus. Returns 'ok' or the reason it cannot.
+  // Buildings that open with the people in the valley (see UNLOCK in the data).
+  function unlockedNow(S, type) {
+    var pop = S.villagers.length;
+    return (D.TIER2.indexOf(type) >= 0 && pop >= D.UNLOCK.tier2) || (D.TIER3.indexOf(type) >= 0 && pop >= D.UNLOCK.tier3);
+  }
+  // Everything this valley can build right now: the level's own, then the ones the people have unlocked.
+  function buildable(S) {
+    var list = (S.allowed || S.level.allow).slice();
+    [D.TIER2, D.TIER3].forEach(function (tier) { tier.forEach(function (t) { if (list.indexOf(t) < 0 && unlockedNow(S, t)) list.push(t); }); });
+    return list;
+  }
   function upgrade(S, b) {
     var d = def(b.type);
     if (!(d.every || d.farm)) return 'that does not upgrade';
-    if (D.LEVELS.indexOf(S.level) < D.UPGRADE.fromLevel) return 'upgrades open later in the campaign';
-    var stage = b.stage || 1;
+    var stage = b.stage || 1, need = stage === 1 ? D.UNLOCK.tier2 : D.UNLOCK.tier3;
+    if (D.LEVELS.indexOf(S.level) < D.UPGRADE.fromLevel && S.villagers.length < need) return 'upgrades open later in the campaign, or with ' + need + ' people';
     if (stage >= 3) return 'already at the top stage';
     if (b.upgrading) return 'already being upgraded';
     var mult = stage === 1 ? D.UPGRADE.mult2 : D.UPGRADE.mult3;
@@ -627,7 +638,7 @@
     } else {
       pts.push(to);                                            // no way round: the straight line (the goal cannot be reached on foot)
     }
-    return { type: 'walk', from: from, to: to, pts: pts, dur: cost * W.walk, carry: !!carry, blocked: !r };
+    return { type: 'walk', from: from, to: to, pts: pts, dur: W.teleport ? 0 : cost * W.walk, carry: !!carry, blocked: !r };   // teleport (a setting): walks take no time
   }
   // The point a fraction p (0 to 1) of the way along a walk's path.
   function walkAt(leg, p) {
@@ -673,7 +684,7 @@
       if (k.kind === 'supply' && !k.dropped) k.site.claimed[k.item] -= k.amt;
     }
     if (!cancelled && k.end) { v.x = k.end.x; v.y = k.end.y; }
-    if (k.kind === 'haul') k.ref.haulers--;
+    if (k.kind === 'haul') { k.ref.haulers--; k.ref.haulDoneT = S.t; }
     if (k.kind === 'run') k.ref.runners--;
     if (k.kind === 'meal') k.ref.meals--;
     if (k.kind === 'labour') k.ref.crew--;
@@ -689,7 +700,7 @@
     var need = site.cost[item] - site.got[item] - site.claimed[item];
     var src = supplySource(S, item);
     var cart = takeCart(S);
-    var amt = Math.min(W.carry * (cart ? 2 : 1), need, available(S, src));
+    var amt = Math.min(Math.max(1, Math.round(W.carry * W.carryMult)) * (cart ? 2 : 1), need, available(S, src));
     if (amt <= 0) { if (cart) S.cartsOut--; return false; }
     S.reserved[src] += amt; site.claimed[item] += amt;
     var sp = storePt(nearestStore(S, pointOf(site))), tp = pointOf(site);
@@ -708,7 +719,7 @@
   // Output moves carry 2; a specialist carrier carries 3 and an expert 4.
   function carryOf(S, v, b) {
     var tier = tierOf(effOf(S, v.id, b.type));
-    var c = W.carryOut + (tier === 'expert' ? 2 : tier === 'specialist' ? 1 : 0);
+    var c = Math.max(1, Math.round((W.carryOut + (tier === 'expert' ? 2 : tier === 'specialist' ? 1 : 0)) * W.carryMult));
     return isAdult(v) ? c : Math.max(1, Math.round(c * workRate(v)));   // a child carries at their pace, and at least one unit
   }
   // The nearest building that takes this item in and has room for it, or null.
@@ -753,7 +764,7 @@
   function assignRun(S, v, b, item) {
     var have = b.inbox[item] || 0;
     var cart = takeCart(S);
-    var amt = Math.min(W.carryIn * (cart ? 2 : 1), storeOf(b) - have, available(S, item));
+    var amt = Math.min(Math.max(1, Math.round(W.carryIn * W.carryMult)) * (cart ? 2 : 1), storeOf(b) - have, available(S, item));
     if (amt <= 0) { if (cart) S.cartsOut--; return false; }
     S.reserved[item] += amt;
     var bp = pointOf(b), sp = storePt(nearestStore(S, bp));
@@ -773,7 +784,7 @@
     var item = bestFood(S);
     if (!item) return false;
     var cart = takeCart(S);
-    var amt = Math.min(W.carry * (cart ? 2 : 1), hungry.length, available(S, item));
+    var amt = Math.min(Math.max(1, Math.round(W.carry * W.carryMult)) * (cart ? 2 : 1), hungry.length, available(S, item));
     if (amt <= 0) { if (cart) S.cartsOut--; return false; }
     S.reserved[item] += amt;
     var hp = pointOf(h), sp = storePt(nearestStore(S, hp));
@@ -864,11 +875,15 @@
       if (d.store) return;
       // hauled only when its own storage is full; a load that a building needs goes before a load for the store
       if (b.buffer >= b.cap) {
-          R.push({ kind: 'haul', ref: b, prio: 1, urgency: 1, at: pointOf(b) });   // a full building stops making: its load goes first
+          // inputs come first: a full building's load goes ahead only once its inputs cover the next cycle
+        var fed = !d.uses || Object.keys(d.uses).every(function (i) { return (b.inbox[i] || 0) >= d.uses[i]; });
+        // among full buildings, the one that has waited longest for a haul goes first (so none is left out)
+        R.push({ kind: 'haul', ref: b, prio: fed ? 1 : 2, urgency: Math.min(1, (S.t - (b.haulDoneT || -999)) / 180), at: pointOf(b) });
       }
       if ((d.uses || d.alt) && b.worker) for (var item in Object.assign({}, d.uses, d.alt)) {
         var have = b.inbox[item] || 0, cap2 = storeOf(b);
-        if (have < cap2 && available(S, item) > 0) R.push({ kind: 'run', ref: b, item: item, prio: 2, urgency: 1 - have / cap2, at: pointOf(b) });
+        // inputs first: a run for what the next cycle needs goes ahead of outputs; topping up to the store goes after them
+        if (have < cap2 && available(S, item) > 0) R.push({ kind: 'run', ref: b, item: item, prio: have < (d.uses && d.uses[item] || 1) ? 1 : 2, urgency: 1 - have / cap2, at: pointOf(b) });
       }
     });
     S.buildings.concat([S.camp]).forEach(function (h) {
@@ -946,11 +961,42 @@
         var sc = suitability(S, v, b);
         if (sc > score) { score = sc; best = v; }
       });
+      // no one idle: a carrier or builder beyond the dedicated labourers (5%) drops their load at the stock and takes the job
+      if (!best && laborers(S) > laborCap(S)) {
+        best = S.villagers.filter(function (v) { return isAdult(v) && !v.job && v.task && LABOUR[v.task.kind] && v.task.kind !== 'meal'; })[0] || null;
+        if (best) cancelTask(S, best);
+      }
       if (best && assign(S, best.id, 'building', b) === 'ok') S.log.push({ t: S.t, text: 'a worker took the job at the ' + def(b.type).name.toLowerCase() });
     });
   }
+  // Auto-stock (a setting): the stockpile is the store, and goods move there and back with no carriers. Finished output goes
+  // to the stockpile, every workplace's inputs are topped up from it, and sites get what they need. Builders still build.
+  function autoStock(S) {
+    S.buildings.forEach(function (b) {
+      var d = def(b.type);
+      if (d.store) return;
+      var out = outputOf(b);
+      if (out && b.buffer > 0) { S.stock[out] += b.buffer; b.buffer = 0; }
+      if (d.uses) Object.keys(d.uses).forEach(function (item) {
+        var have = b.inbox[item] || 0, add = Math.min(storeOf(b) - have, available(S, item));
+        if (add > 0) { S.stock[item] -= add; b.inbox[item] = have + add; }
+      });
+    });
+    S.sites.forEach(function (s) {
+      for (var item in s.cost) {
+        var need = s.cost[item] - (s.got[item] || 0) - (s.claimed[item] || 0), add = Math.min(need, available(S, item));
+        if (add > 0) { S.stock[item] -= add; s.got[item] = (s.got[item] || 0) + add; }
+      }
+    });
+  }
   function dispatch(S) {
+    if (W.autoStock) autoStock(S);
     requests(S).forEach(function (r) {
+      // a building that fetches its own inputs (the bakery, the sawmill): its worker goes for them first, when free, whatever the labour count
+      if (r.kind === 'run' && r.prio === 1 && def(r.ref.type).ownInputs && r.ref.worker) {   // only for what the next cycle needs: a worker away topping up makes nothing
+        var mine0 = villagerOf(S, r.ref.worker);
+        if (mine0 && !mine0.task && assignRequest(S, mine0, r)) return;
+      }
       if (LABOUR[r.kind] && r.kind !== 'meal' && laborers(S) >= laborCap(S)) return;   // a quarter of the adults at most on carrying and building (families carry their own meals)
       var idle = S.villagers.filter(function (v) { return !v.job && !v.task && (isAdult(v) || (LABOUR[r.kind] && v.age >= W.childWork)); });
       var v = nearestTo(idle, r.at), pulledNow = false;
@@ -1196,8 +1242,8 @@
     var d = def(b.type);
     if (b.type === 'townhall') return 'the Town hall stays';
     if (b.upgrading) return 'it is being upgraded';
-    if (d.home && members(S, b).length) return 'people live here: move them out first';
     S.villagers.forEach(function (v) { if (v.task && v.task.ref === b) cancelTask(S, v); });
+    S.villagers.forEach(function (v) { if (v.home === b) v.home = null; });       // people who lived here are homeless now
     S.villagers.forEach(function (v) { if (v.job && v.job.ref === b) v.job = null; });
     var out = outputOf(b);
     if (out && b.buffer) S.stock[out] += b.buffer;
@@ -1206,6 +1252,18 @@
     S.stores = S.stores.filter(function (s) { return s.ref !== b; });
     for (var x = b.cx; x < b.cx + b.size; x++) for (var y = b.cy; y < b.cy + b.size; y++) delete S.occ[key(x, y)];
     S.log.push({ t: S.t, text: 'pulled down the ' + d.name.toLowerCase() });
+    return 'ok';
+  }
+
+  // Pull down a site that is still being built: what was delivered goes back to the stock, and the builders are free.
+  function pullDownSite(S, s) {
+    if (S.sites.indexOf(s) < 0) return 'no such site';
+    if (s.upgrade) return 'it is being upgraded';
+    S.villagers.forEach(function (v) { if (v.task && v.task.ref === s) cancelTask(S, v); });
+    for (var it in s.got) if (s.got[it]) S.stock[it] += s.got[it];
+    for (var x = s.cx; x < s.cx + s.size; x++) for (var y = s.cy; y < s.cy + s.size; y++) if (S.occ[key(x, y)] && S.occ[key(x, y)].ref === s) delete S.occ[key(x, y)];
+    S.sites.splice(S.sites.indexOf(s), 1);
+    S.log.push({ t: S.t, text: 'pulled down a site' });
     return 'ok';
   }
 
@@ -1539,8 +1597,8 @@
     checkGoals(S);
   }
 
-  var api = { N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
-    goalProgress: goalProgress, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
+  var api = { N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
+    goalProgress: goalProgress, buildable: buildable, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
     freeArea: freeArea, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
     hairOf: hairOf, clothOf: clothOf, heightOf: heightOf, nextLevel: nextLevel, serialize: serialize, deserialize: deserialize, workRate: workRate, upgrade: upgrade, damage: damage, ruin: ruin, effOf: effOf, crossBonus: crossBonus, deathChance: deathChance, setCrop: setCrop, yieldOut: yieldOut, tierOf: tierOf, brings: brings };

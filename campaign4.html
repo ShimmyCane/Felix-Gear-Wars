@@ -106,6 +106,16 @@
         <small>Higher costs make the levels harder. Starts at 3×; takes effect at the next level.</small>
         <input id="costSlider" type="range" min="1" max="10" step="0.5" value="3" style="width:100%">
       </label>
+      <label class="wideBtn" for="carrySlider">Carrying: labourers carry <span id="carryLabel">1×</span>
+        <small>More than one times the usual load per trip, for carriers and runs. Takes effect at the next level.</small>
+        <input id="carrySlider" type="range" min="0.5" max="10" step="0.5" value="1" style="width:100%">
+      </label>
+      <label class="wideBtn" for="teleportToggle">Teleport stock <small>Carriers and builders get there at once. Takes effect at the next level.</small>
+        <input id="teleportToggle" type="checkbox" style="width:auto">
+      </label>
+      <label class="wideBtn" for="autoStockToggle">Auto-stock <small>No carriers needed: finished goods go straight to the stockpile, and inputs and building materials come straight from it. Builders still build. Takes effect at the next level.</small>
+        <input id="autoStockToggle" type="checkbox" style="width:auto">
+      </label>
       <label class="wideBtn" for="testToggle">Testing mode <small>Open every level, in any order, to try them. Off by default.</small>
         <input id="testToggle" type="checkbox" style="width:auto">
       </label>
@@ -167,7 +177,7 @@
   </section>
 </aside>
 
-<script>window.GW = { version: "0.3.0", err: function (m, e) { console.warn(m, e); } };</script>
+<script>window.GW = { version: "0.3.1", err: function (m, e) { console.warn(m, e); } };</script>
 <script src="js/c4-data.js"></script>
 <script src="js/c4-sim.js"></script>
 <script src="js/c4-building-art.js"></script>

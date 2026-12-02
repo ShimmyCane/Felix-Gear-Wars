@@ -65,6 +65,7 @@
   }
 
   // ---- play state ----
+  var pendingPull = null;
   var S = null, paused = false, speed = 1, last = 0, endT = 0, raf = 0, selType = null, msgT = 0, selVillager = null, selFarm = null, selSite = null, selBuilding = null;
   var cv = $('cv'), ctx = cv.getContext('2d'), DPR = 1;
   // Icons, not words: every building, resource and person has one (a glyph, not an image file).
@@ -128,6 +129,20 @@
   }
 
   // Difficulty: the building-cost multiplier from the settings slider (1 to 10, starting at 3). Saved in the browser.
+  var TELE_KEY = 'fgw.c4teleport', AUTO_STOCK_KEY = 'fgw.c4autostock';
+  function autoStockSetting() { try { return localStorage.getItem(AUTO_STOCK_KEY) === '1'; } catch (e) { return false; } }
+  function setAutoStockSetting(on) { try { localStorage.setItem(AUTO_STOCK_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ } }
+  function teleportSetting() { try { return localStorage.getItem(TELE_KEY) === '1'; } catch (e) { return false; } }
+  function setTeleportSetting(on) { try { localStorage.setItem(TELE_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ } }
+  var CARRY_KEY = 'fgw.c4carry';
+  function carrySetting() {
+    try { var v = parseFloat(localStorage.getItem(CARRY_KEY)); if (v >= 0.5 && v <= 10) return v; } catch (e) { /* ignore */ }
+    return 1;
+  }
+  function setCarrySetting(v) {
+    try { localStorage.setItem(CARRY_KEY, String(v)); } catch (e) { /* ignore */ }
+    $('carryLabel').textContent = v + '×';
+  }
   var COST_KEY = 'fgw.c4cost';
   function costSetting() {
     try { var v = parseFloat(localStorage.getItem(COST_KEY)); if (v >= 1 && v <= 10) return v; } catch (e) { /* ignore */ }
@@ -177,6 +192,9 @@
     var carry = !!(S && S.done && !loaded && nextIdx >= 0 && D.LEVELS[nextIdx] && D.LEVELS[nextIdx].id === id);
     current = D.levelById(id);
     D.WORK.costMult = costSetting();
+    D.WORK.carryMult = carrySetting();
+    D.WORK.teleport = teleportSetting();
+    D.WORK.autoStock = autoStockSetting();
     if (loaded) S = loaded;
     else if (carry) SIM.nextLevel(S, id);
     else S = SIM.create(id);
@@ -193,15 +211,18 @@
     last = performance.now();
     raf = requestAnimationFrame(frame);
   }
+  var trayCount = -1;
   function buildTray() {
     var tray = $('tray'); tray.innerHTML = '';
+    var allow = S ? SIM.buildable(S) : current.allow;
+    trayCount = allow.length;
     var look = document.createElement('button');
     look.type = 'button'; look.className = 'trayBtn'; look.title = 'Look: pan and inspect, place nothing';
     look.setAttribute('aria-pressed', selType ? 'false' : 'true');
     look.innerHTML = '<span class="ico">' + icon('look') + '</span><small>look</small>';
     look.addEventListener('click', function () { selType = null; Array.prototype.forEach.call(tray.children, function (c) { c.setAttribute('aria-pressed', c === look ? 'true' : 'false'); }); say('Look: drag to pan, tap a building to see inside it.'); });
     tray.appendChild(look);
-    current.allow.forEach(function (t) {
+    allow.forEach(function (t) {
       var def = D.BUILD[t], b = document.createElement('button');
       b.type = 'button'; b.className = 'trayBtn'; b.title = def.name; b.setAttribute('aria-label', def.name);
       b.setAttribute('aria-pressed', t === selType ? 'true' : 'false');
@@ -251,7 +272,7 @@
     // tapping a farm chooses it: the crop button then changes what it grows
     var occAt = S.occ[c.cx + ',' + c.cy];
     if (occAt && occAt.kind === 'site' && !occAt.ref.rubble) {
-      selSite = occAt.ref; selFarm = null;
+      selSite = occAt.ref; selFarm = null; selBuilding = null;
       say('Building site selected. Expedite it to pull more workers off their jobs to build it.');
       updateHud(); return;
     }
@@ -567,6 +588,8 @@
   // ---- HUD, goals and the result ----
   function updateHud() {
     if (!S) return;
+    var nb = SIM.buildable(S).length;
+    if (nb !== trayCount) { var had = trayCount; buildTray(); if (had >= 0) say('New buildings unlocked by the people in the valley.'); }
     var list = $('goalsList'); list.innerHTML = '';
     current.goals.forEach(function (g, i) {
       var pr = SIM.goalProgress(S, g), li = document.createElement('li');
@@ -585,8 +608,11 @@
       (sel ? ' · selected ' + (sel.job ? 'working on ' + sel.job.kind : 'idle') : '');
     $('stopBtn').hidden = !(sel && sel.job);
     if (selBuilding && S.buildings.indexOf(selBuilding) < 0) selBuilding = null;
+    if (selSite && S.sites.indexOf(selSite) < 0) selSite = null;
     $('cropBtn').hidden = !selFarm;
-    $('demolishBtn').hidden = !selBuilding;
+    var pullTarget = selBuilding || selSite;
+    $('demolishBtn').hidden = !pullTarget;
+    $('demolishBtn').textContent = pullTarget && pendingPull === pullTarget ? 'Tap again to pull down' : 'Pull down';
     $('expediteBtn').hidden = !selSite;
     if (selSite) $('expediteBtn').textContent = selSite.expedite ? 'Expedited' : 'Expedite';
     if (selFarm) $('cropBtn').textContent = 'Grows: ' + D.CROPS[selFarm.crop].name;
@@ -609,6 +635,9 @@
     var counts = {};
     S.buildings.forEach(function (x) { counts[x.type] = (counts[x.type] || 0) + 1; });
     var chains = Object.keys(counts).filter(function (k) { return counts[k] > 0; }).map(function (k) { return icon(k) + '×' + counts[k]; });
+    var sameType = S.buildings.filter(function (x) { return x.type === b.type; });
+    var busy = sameType.filter(function (x) { return x.worker; }).length;
+    lines.unshift('<b>' + d.name + 's in use: ' + busy + ' of ' + sameType.length + '</b>');
     box.innerHTML = '<div class="infoHead">' + icon(b.type) + ' <strong>' + d.name + '</strong> <button id="infoClose" type="button" aria-label="Close">✖</button></div>' +
       lines.map(function (l) { return '<div>' + l + '</div>'; }).join('') +
       '<div class="infoChains">In the valley: ' + chains.join('  ') + '</div>';
@@ -680,12 +709,17 @@
       });
     });
     renderVersions();
+    // Pull down: the first tap asks, the second tap does it (no pop-up box, which some browsers block).
     $('demolishBtn').addEventListener('click', function () {
-      if (!selBuilding || !S) return;
-      var name = D.BUILD[selBuilding.type].name.toLowerCase();
-      if (!window.confirm('Pull down the ' + name + '? What it holds goes back to the stock.')) return;
-      var res = SIM.demolish(S, selBuilding);
-      if (res === 'ok') { say('Pulled down the ' + name + '.'); selBuilding = null; }
+      if (!S) return;
+      var target = selBuilding || selSite;
+      if (!target) return;
+      var isSite = !selBuilding;
+      var name = isSite ? 'site' : D.BUILD[target.type].name.toLowerCase();
+      if (pendingPull !== target) { pendingPull = target; say('Tap pull down again to take the ' + name + ' down. What it holds goes back to the stock.'); updateHud(); return; }
+      pendingPull = null;
+      var res = isSite ? SIM.pullDownSite(S, target) : SIM.demolish(S, target);
+      if (res === 'ok') { say('Pulled down the ' + name + '.'); selBuilding = null; selSite = null; }
       else say(res.charAt(0).toUpperCase() + res.slice(1) + '.');
       updateHud();
     });
@@ -725,6 +759,13 @@
     $('gear').addEventListener('click', function () { $('drawer').hidden = !$('drawer').hidden; renderSlots(); });
     $('closeDrawer').addEventListener('click', function () { $('drawer').hidden = true; });
     $('btnMap').addEventListener('click', function () { $('drawer').hidden = true; buildMap(); });
+    $('teleportToggle').checked = teleportSetting();
+    $('autoStockToggle').checked = autoStockSetting();
+    $('autoStockToggle').addEventListener('change', function () { setAutoStockSetting(this.checked); });
+    $('teleportToggle').addEventListener('change', function () { setTeleportSetting(this.checked); });
+    $('carrySlider').value = String(carrySetting());
+    setCarrySetting(carrySetting());
+    $('carrySlider').addEventListener('input', function () { setCarrySetting(parseFloat(this.value)); });
     $('costSlider').value = String(costSetting());
     $('testToggle').checked = testOn();
     $('testToggle').addEventListener('change', function () { setTest(this.checked); buildMap(); });
