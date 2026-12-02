@@ -673,7 +673,7 @@
       if (k.kind === 'supply' && !k.dropped) k.site.claimed[k.item] -= k.amt;
     }
     if (!cancelled && k.end) { v.x = k.end.x; v.y = k.end.y; }
-    if (k.kind === 'haul') k.ref.haulers--;
+    if (k.kind === 'haul') { k.ref.haulers--; k.ref.haulDoneT = S.t; }
     if (k.kind === 'run') k.ref.runners--;
     if (k.kind === 'meal') k.ref.meals--;
     if (k.kind === 'labour') k.ref.crew--;
@@ -864,12 +864,15 @@
       if (d.store) return;
       // hauled only when its own storage is full; a load that a building needs goes before a load for the store
       if (b.buffer >= b.cap) {
-          R.push({ kind: 'haul', ref: b, prio: 1, urgency: 1, at: pointOf(b) });   // a full building stops making: its load goes first
+          // inputs come first: a full building's load goes ahead only once its inputs cover the next cycle
+        var fed = !d.uses || Object.keys(d.uses).every(function (i) { return (b.inbox[i] || 0) >= d.uses[i]; });
+        // among full buildings, the one that has waited longest for a haul goes first (so none is left out)
+        R.push({ kind: 'haul', ref: b, prio: fed ? 1 : 2, urgency: Math.min(1, (S.t - (b.haulDoneT || -999)) / 180), at: pointOf(b) });
       }
       if ((d.uses || d.alt) && b.worker) for (var item in Object.assign({}, d.uses, d.alt)) {
         var have = b.inbox[item] || 0, cap2 = storeOf(b);
-        // a worker with nothing in the inbox to work from: its input run goes first
-        if (have < cap2 && available(S, item) > 0) R.push({ kind: 'run', ref: b, item: item, prio: have === 0 ? 1 : 2, urgency: 1 - have / cap2, at: pointOf(b) });
+        // inputs first: a run for what the next cycle needs goes ahead of outputs; topping up to the store goes after them
+        if (have < cap2 && available(S, item) > 0) R.push({ kind: 'run', ref: b, item: item, prio: have < (d.uses && d.uses[item] || 1) ? 1 : 2, urgency: 1 - have / cap2, at: pointOf(b) });
       }
     });
     S.buildings.concat([S.camp]).forEach(function (h) {
