@@ -32,7 +32,7 @@ def main():
         have = {p['id'] for p in data['pages']}
         for p in json.load(open(ev, encoding='utf-8'))['pages']:
             if p['id'] not in have:
-                data['pages'].append({k: p[k] for k in ('id', 'title', 'kind', 'status', 'plot', 'choices')})
+                data['pages'].append({k: p[k] for k in ('id', 'title', 'kind', 'status', 'plot', 'choices', 'road', 'align') if k in p})
     tpl = open(os.path.join(HERE, 'story_editor_template.html'), encoding='utf-8').read()
     out = tpl.replace('/*DATA*/null/*END*/', json.dumps(data).replace('</', '<\\/'))
     path = os.path.join(PLAN, 'story-editor.html')

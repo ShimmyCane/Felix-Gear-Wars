@@ -31,6 +31,7 @@
     <button id="bKnot" title="Add a small knot">+ Small knot</button>
     <button id="bLink" title="Click one page, then another, to add a choice between them">Link</button>
     <button id="bDel">Delete</button>
+    <button id="bRoad" title="Colour pages by their road's alignment">Colour by road</button>
     <button id="bAuto" title="Lay out the whole map again">Auto layout</button>
     <button id="bFit">Fit</button>
     <input id="q" type="text" placeholder="Find a page (id or words)" style="border:2px solid var(--ink);border-radius:8px;padding:4px 8px">
@@ -48,6 +49,7 @@ var DATA = /*DATA*/null/*END*/;
   var COLORS = { start:'#c6d9a5', page:'#faedcf', knot:'#f0c85a', smallknot:'#f6dc94', 'end:life':'#cdb89f', 'end:early':'#e8b3a3', 'end:trap':'#d4bde3', 'end:small':'#cfe3cc', 'end:special':'#f7d774' };
   var KINDS = ['start','page','knot','smallknot','end:life','end:early','end:trap','end:small','end:special'];
   var STATUS = ['blank','sketch','outline','draft','polished'];
+  var ROADS = ['','warden','voice','sage','counting','maker','rune','broker','grave','captain','goBetween'], AL = { Good:'#9fd19a', Neutral:'#b9c7dd', Evil:'#e39a95', Dancer:'#c9a6e0' }, byRoad = false;
   var W = 150, H = 38, S = null, sel = null, selEdge = null, linkFrom = null, linkMode = false, view = { x: 20, y: 60, k: .6 };
   var svg = document.getElementById('svg'), vp = document.getElementById('vp'), gE = document.getElementById('edges'), gN = document.getElementById('nodes'), side = document.getElementById('side');
 
@@ -97,10 +99,10 @@ var DATA = /*DATA*/null/*END*/;
       var ps = pos(p.id), big = p.kind === 'knot', small = p.kind === 'smallknot';
       var g = el('g', { 'class': 'node' + (sel === p.id ? ' sel' : '') + (q && ((p.id + ' ' + p.title + ' ' + p.plot).toLowerCase().indexOf(q) >= 0) ? ' hit' : ''), transform: 'translate(' + ps[0] + ',' + ps[1] + ')' });
       var h = big ? 180 : small ? 46 : H;
-      var r = el('rect', { width: W, height: h, fill: COLORS[p.kind] || '#fff', 'stroke-dasharray': p.status === 'blank' ? '2 3' : p.status === 'sketch' ? '6 3' : '', 'stroke-width': p.status === 'polished' ? 3 : 1.5 });
+      var r = el('rect', { width: W, height: h, fill: byRoad && p.align ? (AL[p.align] || '#fff') : (COLORS[p.kind] || '#fff'), 'stroke-dasharray': p.status === 'blank' ? '2 3' : p.status === 'sketch' ? '6 3' : '', 'stroke-width': p.status === 'polished' ? 3 : 1.5 });
       g.appendChild(r);
       g.appendChild(el('text', { x: 6, y: 14, 'font-weight': 700 }, p.id + ' ' + (p.title.length > 22 ? p.title.slice(0, 21) + '…' : p.title)));
-      if (h > 30) g.appendChild(el('text', { x: 6, y: 30, opacity: .7 }, p.kind + (p.status ? ' · ' + p.status : '')));
+      if (h > 30) g.appendChild(el('text', { x: 6, y: 30, opacity: .7 }, (byRoad && p.road ? p.road + ' · ' + p.align : p.kind + (p.status ? ' · ' + p.status : ''))));
       g.addEventListener('pointerdown', function (e) { nodeDown(e, p); });
       gN.appendChild(g);
     });
@@ -169,6 +171,7 @@ var DATA = /*DATA*/null/*END*/;
     var p = S.byId[sel], h = '<h2>Page ' + p.id + '</h2>';
     h += '<label>Title</label><input type="text" id="fT" value="' + esc(p.title) + '">';
     h += '<label>Kind</label><select id="fK">' + opt(KINDS, p.kind) + '</select>';
+    h += '<label>Road</label><select id="fR">' + opt(ROADS, p.road || '') + '</select>';
     h += '<label>Status</label><select id="fS">' + opt(STATUS, p.status) + '</select>';
     h += '<label>What happens (intent)</label><textarea id="fP">' + esc(p.plot) + '</textarea>';
     h += '<label>Choices</label>';
@@ -185,6 +188,7 @@ var DATA = /*DATA*/null/*END*/;
     function bind(id, f) { var e = document.getElementById(id); e.addEventListener('input', function () { p[f] = e.value; if (f === 'kind') { } save(); draw(); }); }
     bind('fT', 'title'); bind('fP', 'plot');
     document.getElementById('fK').addEventListener('change', function (e) { p.kind = e.target.value; save(); draw(); });
+    document.getElementById('fR').addEventListener('change', function (e) { p.road = e.target.value; var a = { warden:'Good', voice:'Good', sage:'Good', counting:'Neutral', maker:'Neutral', rune:'Neutral', broker:'Evil', grave:'Evil', captain:'Evil', goBetween:'Dancer' }; p.align = a[p.road] || ''; save(); draw(); });
     document.getElementById('fS').addEventListener('change', function (e) { p.status = e.target.value; save(); draw(); });
     Array.prototype.forEach.call(side.querySelectorAll('input[data-i]'), function (e) {
       e.addEventListener('input', function () {
@@ -217,6 +221,7 @@ var DATA = /*DATA*/null/*END*/;
   document.getElementById('bKnot').onclick = function () { addPage('smallknot'); };
   document.getElementById('bLink').onclick = function () { linkMode = !linkMode; linkFrom = null; this.classList.toggle('on', linkMode); };
   document.getElementById('bDel').onclick = function () { del(sel); };
+  document.getElementById('bRoad').onclick = function () { byRoad = !byRoad; this.classList.toggle('on', byRoad); draw(); };
   document.getElementById('bAuto').onclick = function () { if (confirm('Lay out every page again?')) { autoLayout(); save(); fit(); draw(); } };
   document.getElementById('bFit').onclick = function () { fit(); draw(); };
   document.getElementById('q').addEventListener('input', draw);
