@@ -1985,7 +1985,9 @@
       S.trees.forEach(function (t) { if (t.phase > 0 && !t.worker) targets.push({ kind: 'tree', ref: t }); });
       S.rocks.forEach(function (r) { if (r.phase > 0 && !r.worker) targets.push({ kind: 'rock', ref: r }); });
     };
-    if (short || plan.treesFirst) { addWork(); addBuildings(); } else { addBuildings(); addWork(); }
+    // wood or stone running low: people go to the trees and rocks first (a mason needs stone to be built)
+    var low = (S.stock.wood || 0) < 3 || (S.stock.stone || 0) < 3;
+    if (short || plan.treesFirst || low) { addWork(); addBuildings(); } else { addBuildings(); addWork(); }
     // the carriers the assist keeps free (with the assist on) and the plan's own spare, whichever is more
     var keep = Math.max(plan.spare || 0, carryReserveOf(S));
     free.slice(keep).forEach(function (v) {
@@ -2099,6 +2101,7 @@
     // wood comes from the foresters' trees: one forester for every ten people, more when the wood runs low
     var foresters = countOf(S, 'forester');
     if (foresters === 0 && S.stock.wood < 12 && allowed('forester')) add('forester');
+    if (S.stock.wood < 12 && foresters < 3 && allowed('forester')) add('forester');   // wood is the first thing short in most valleys
     if (S.level.free && S.stock.wood < 60 && foresters < Math.ceil(people / 10) && allowed('forester')) add('forester');
     if (S.stock.stone < 6 && countOf(S, 'mason') === 0 && allowed('mason')) add('mason');
     return out;
