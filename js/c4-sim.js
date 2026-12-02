@@ -947,6 +947,11 @@
         var sc = suitability(S, v, b);
         if (sc > score) { score = sc; best = v; }
       });
+      // no one idle: a carrier or builder beyond the dedicated labourers (5%) drops their load at the stock and takes the job
+      if (!best && laborers(S) > laborCap(S)) {
+        best = S.villagers.filter(function (v) { return isAdult(v) && !v.job && v.task && LABOUR[v.task.kind] && v.task.kind !== 'meal'; })[0] || null;
+        if (best) cancelTask(S, best);
+      }
       if (best && assign(S, best.id, 'building', b) === 'ok') S.log.push({ t: S.t, text: 'a worker took the job at the ' + def(b.type).name.toLowerCase() });
     });
   }

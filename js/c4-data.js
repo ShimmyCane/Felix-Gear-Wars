@@ -81,7 +81,7 @@
   var WORK = {
     year: 180,                     // a year is one day: 165 seconds of sun, then the night (below)
     nightLength: 15, nightSpeed: 4, // the last 15 seconds of each day: people sleep at home and the world runs four times faster
-    laborShare: 0.25,              // no more than a quarter of the adults carry and build at once (the rest work their trades)
+    laborShare: 0.05,              // no more than a quarter of the adults carry and build at once (the rest work their trades)
     postAfter: 120,               // a vacancy open this long goes on the job board (seconds)
     caravanUnits: 100,             // a market's caravan takes up to this many surplus units, and brings up to this many of what is short
     caravanEvery: 180,             // and it comes once a year (one 180-second day)
