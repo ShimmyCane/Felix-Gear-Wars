@@ -1,6 +1,18 @@
-# Page 659: The Last Step: A Nap and an Answer
+# Page 659: The Last Step Across the Bridge
 
-The end of the long road: the one who waited gets to choose something rare.
+Mott wakes, and takes your arm, and walks you out to where the bridge will be.
+
+It is a bright cold morning on the river. A line of stakes marks where the stone will go. Hobb is already there, with a trowel and a very large hat, supervising two men with a barrow.
+
+*Tap, tap.*
+
+Mott, who has not been seen on his feet for years, walks slowly down the bank with a stick in one hand and your elbow in the other. He stops at the first stake. He looks down at it for some time.
+
+"I dreamed it," he says. "The whole thing. And then I woke, and it was true."
+
+On the far side, a small crowd has gathered. They are all looking at you.
+
+You could reach for something rarer. Or you could go back to the road, with the riddle.
 
 ## Choices
 

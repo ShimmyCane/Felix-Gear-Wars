@@ -1,6 +1,16 @@
-# Page 678: The Long Walk Between Threads
+# Page 678: The Long Walk to the Hill
 
-A day of walking between the two threads of this road, with time to think about what the first one was for.
+A long road runs between the village and the hill, and you walk it with Grub's song in your head.
+
+It is a bright, wet spring day. The grass is long and green. A lark goes up, and up. Grub has stayed behind to mend his boat, and you walk on alone, humming, with a loaf in your pocket and the whole of the valley spread out in the sun.
+
+*La, la.*
+
+You think about the stool, and the song. You think about the way two languages fit when nobody is looking. By noon you have worked out a new verse, in your head, and by the afternoon you have forgotten it.
+
+On the top of the hill there is a tent, very large, and in front of it a stool, and on the stool a very still figure with its chin on its chest.
+
+You could walk on, and think it over. Or you could walk on, and make notes.
 
 ## Choices
 

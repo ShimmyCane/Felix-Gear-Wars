@@ -496,7 +496,7 @@
   }
   var ITEM = { scar: 'an old scar', notes: "Captain Cogsworth's notes", letter: "the Horde runner's letter", map: 'a map', lantern: 'a lantern that never goes out',
     heartbook: 'the Book of the Heart', gravebook: "Crow's black book", mistmap: 'a map of the mist', herbs: 'a pouch of herbs', purse: 'a purse',
-    songbook: 'a book of songs', crossbow: 'a crossbow', tools: 'tools', gear: 'a gear', spear: 'a spear', shield: 'a shield', ledger: 'a ledger', badge: 'a badge' };
+    songbook: 'a book of songs', hermitwhistle: "the hermit's whistle", ferrybell: "the ferry girl's bell", drillwhistle: "Bea's brass whistle", sharedtune: 'a tune from the ward', odasnote: "Oda's note", wardkey: 'the ward key', secondbook: "Corin's green notebook", wagepouch: "Clatter's coin", checkedbolt: 'a checked bolt', toybird: 'a brass bird', bluelight: 'a blue light in a jar', twelfthmap: "Lisk's map of the twelfth ring", fenceslate: "the fence girl's slate", tollkey: 'the toll key', tornpage: "Crow's torn page", redribbon: 'a faded red ribbon', boysname: "the thin boy's name", ford_towel: "the stranger's towel", grubsong: "Grub's song", mottriddle: "Mott's riddle", crossbow: 'a crossbow', tools: 'tools', gear: 'a gear', spear: 'a spear', shield: 'a shield', ledger: 'a ledger', badge: 'a badge' };
   function needsText(needs) {
     return needs.replace(/item:(\w+)/g, function (_, x) { return ITEM[x] || x; }).replace(/\bgrave\b/g, 'grave runes').replace(/\bhorde\b/g, "the Horde folk's trust")
       .replace(/\bworks\b/g, "the Works' trust").replace(/ or /g, ', or ');

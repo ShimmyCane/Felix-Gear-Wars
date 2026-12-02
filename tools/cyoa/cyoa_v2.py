@@ -120,6 +120,8 @@ def report(book, meta, readers=20000, seed=3, words=None):
         m = meta.get(n)
         if not m or m['road'] not in roads or n not in pages:
             continue
+        if m.get('arc') == 'redemption':
+            continue                      # a redemption ending on an evil road is meant to need some good
         al = roads[m['road']]['alignment']
         # the needs on the choices that lead here
         asks = [need_levels(c['needs']) for p in pages.values() for c in p['choices'] if c['target'] == n]

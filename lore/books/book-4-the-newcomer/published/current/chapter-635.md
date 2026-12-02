@@ -1,6 +1,18 @@
-# Page 635: The Last Step: What Was Waiting
+# Page 635: The Last Step Through the Silver
 
-The end of the long road: the one who waited gets to choose something rare.
+The silver ends in a meadow, with two suns.
+
+It is quite plainly not yours. The grass is a different green, and the sky a different blue. There is a hill with a roof on top, and under the roof a wheel, turning. And somewhere below, a very small, very patient Heart is ticking in time with the one at home.
+
+*Tick.*
+
+People are coming up the hill to meet you. A great many of them. They are carrying lanterns, though it is full day. They look as if they have been waiting for a very long time.
+
+Lisk, at your side, has taken off his hat. He is crying, openly, and smiling.
+
+"I told them," he whispers. "I told them it was there."
+
+You could reach for something rarer. Or you could go back to the ring, and the road, with the map.
 
 ## Choices
 

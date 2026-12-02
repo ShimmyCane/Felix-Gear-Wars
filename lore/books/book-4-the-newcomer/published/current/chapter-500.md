@@ -1,6 +1,16 @@
 # Page 500: Coat Three Sizes Too Large
 
-He cooks badly, then well.
+He cooks badly, and then, to everyone's surprise, well.
+
+The thin boy stays the night, and the next, and the next. He wears a coat three sizes too large, with the sleeves rolled four times and the hem trailing in the dust. He has no spear, and no pack but a bundle. When asked his name, he says only: "Call me what you like."
+
+*Clatter.*
+
+The first stew he makes is a disaster. Grey, lumpy, with an onion in it that has not been peeled. The company eat it in a silence you could cut. By the fifth day it is an acceptable stew. By the tenth it is the best the Free Spears have ever tasted, and the quartermaster has put her ladle down.
+
+He hands you a bowl, and says nothing, and watches you eat.
+
+You could trust him, and give him a place by the fire. Or you could send him off, with a loaf, down the road.
 
 ## Choices
 

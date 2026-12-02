@@ -1,6 +1,16 @@
-# Page 629: The Last Step: The Boy at the Tongs
+# Page 629: The Last Step of the Song
 
-The end of the long road: the one who waited gets to choose something rare.
+You carry the bird to the big machines, and wind it.
+
+They stand in the long hall, tank after tank, cold and dark. The sunlight crawls across them. You hold the bird up in both hands, and turn the key, and it begins to sing. The tune is low and sweet and climbs, and pauses at the top.
+
+*Trill.*
+
+Something shivers in the dark. A wheel turns, a quarter inch. A gear clicks. Somewhere deep in the tank at the end of the row, a very small, very polite voice says: *Oh.*
+
+The boy gasps. Sela takes off her hat.
+
+You could reach for something rarer. Or you could go back to the road, and let the bird sing on its own.
 
 ## Choices
 

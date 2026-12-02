@@ -1,6 +1,18 @@
-# Page 638: The Last Step: Partners or Rivals
+# Page 638: The Last Step Out of the Shop
 
-The end of the long road: the one who waited gets to choose something rare.
+She walks you to the door, and puts the slate in your hand.
+
+It is the small one, the one on a string. She has written on it, very neatly, a single line: *You can tell me anything. I will not tell.*
+
+*Tap.*
+
+It is raining harder. The street is a river of lamplight. At the corner, under the arch, two men in long coats are watching the door, and she sees them, and gives a tiny shake of her head.
+
+"They are not for you," she says. "They are for the shop. It will be all right."
+
+You are not sure it will. But you believe her.
+
+There is a second thread you could follow, a toll road, if you kept the slate. Or you could go back to the road.
 
 ## Choices
 

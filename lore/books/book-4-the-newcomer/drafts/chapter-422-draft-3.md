@@ -1,6 +1,14 @@
 # Page 422: A Week of Checking Bolts
 
-Boredom, then a pattern.
+You spend a week checking bolts, and it is the most boring week of your life.
+
+*Ting. Ting. Ting.* A thousand bolts, a thousand taps. The sound goes round your head even in your sleep. You keep two piles, the good and the bad, and the bad is a very small one. Sela brings you tea on the hour. A carter looks in, sighs, and goes away again.
+
+By the fourth day you have found a pattern. The bad ones all come from the same mould, and the same afternoon. By the fifth, you can tell by the way the light falls on the shank. By the sixth, you can hear them from across the room.
+
+It is not a clever thing. It is simply attention, held steady, for as long as it takes.
+
+You could check every bolt, to the end. Or you could ship the rest, and hope.
 
 ## Choices
 
