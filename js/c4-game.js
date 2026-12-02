@@ -129,9 +129,10 @@
   }
   var root = window;
   var MIN_ZOOM = 0.01, MAX_ZOOM = 1;          // zoom in to the artwork at 1:1 (3:1 with high-resolution buildings); zoom out as far as you like
+  var DETAIL_ZOOM = 8;                        // a further eight times in, for looking at one tree or villager close up
   function applyHires() {
     var on = hiresOn() && !!root.C4HI;
-    MAX_ZOOM = on ? HI_MAX_ZOOM : 1;
+    MAX_ZOOM = (on ? HI_MAX_ZOOM : 1) * DETAIL_ZOOM;
     if (on) root.C4HI.load();
     if (zoom > MAX_ZOOM) { zoom = MAX_ZOOM; applyCamera(); }
   }
@@ -163,6 +164,39 @@
     zoom = newZoom; applyCamera();
     panX += mx - (TX + wx * Z); panY += my - (TY + wy * Z);
     applyCamera();
+  }
+
+  // Focus: the camera goes to the building's worker (or to the building when nobody works there) and follows them,
+  // until the player moves the view by hand.
+  var focusB = null, FOCUS_ZOOM = 2.5;
+  function focusPoint(b) {
+    var v = b.worker && SIM.villagerAt(S, b.worker), p = v && SIM.taskPosition(S, v);
+    if (p) return { x: p.x, y: p.y };
+    var f = FOOT(b);
+    return { x: b.cx + f.w / 2, y: b.cy + f.h / 2 };
+  }
+  function centreOn(x, y) {
+    var p = toScreen(x, y), w = cv.clientWidth, h = cv.clientHeight;
+    panX = w / 2 - TX0 - Z * p[0]; panY = h / 2 - TY0 - Z * p[1]; applyCamera();
+  }
+  function followFocus() {
+    if (!focusB) return;
+    if (!S || S.buildings.indexOf(focusB) < 0) { focusB = null; return; }
+    var p = focusPoint(focusB); centreOn(p.x, p.y);
+  }
+  function focusOn(b) {
+    focusB = b;
+    if (zoom < FOCUS_ZOOM) { zoom = FOCUS_ZOOM; applyCamera(); }
+    followFocus();
+    var p = b.worker && SIM.villagerAt(S, b.worker);
+    say(p ? D.BUILD[b.type].name + ': following the worker. Drag the valley to stop following.' : D.BUILD[b.type].name + ' has nobody working it yet.');
+    renderInfo();
+  }
+  // a ring round the worker, drawn at a fixed size on the screen
+  function drawFocusRing() {
+    var p = focusPoint(focusB), q = toScreen(p.x, p.y), pulse = 1 + 0.15 * Math.sin(performance.now() / 180);
+    ctx.beginPath(); ctx.arc(q[0], q[1] - 4, 16 * pulse / Z, 0, Math.PI * 2);
+    ctx.lineWidth = 3 / Z; ctx.strokeStyle = '#f3d98a'; ctx.stroke();
   }
 
   // Difficulty: the building-cost multiplier from the settings slider (1 to 10, starting at 3). Saved in the browser.
@@ -239,7 +273,7 @@
     if (loaded) S = loaded;
     else if (carry) SIM.nextLevel(S, id);
     else S = SIM.create(id);
-    selType = null; selVillager = null; selFarm = null; selSite = null; selBuilding = null;   // starts in look mode: nothing is placed by accident
+    selType = null; selVillager = null; selFarm = null; selSite = null; selBuilding = null; focusB = null;   // starts in look mode: nothing is placed by accident
     paused = false; setSpeed(1); endT = 0; panX = 0; panY = 0; rotK = 0;
     // a saved valley that is already finished offers its choice again at once: it is not played through again
     if (loaded && S.done) { endT = 1; setTimeout(showResult, 300); }
@@ -391,12 +425,12 @@
     if (pointers.size === 1 && gesture && gesture.kind === 'tap') {
       var dx = now.x - gesture.x, dy = now.y - gesture.y;
       if (!gesture.moved && Math.hypot(dx, dy) > 8) gesture.moved = true;
-      if (gesture.moved) { panX += now.x - prev.x; panY += now.y - prev.y; applyCamera(); }
+      if (gesture.moved) { focusB = null; panX += now.x - prev.x; panY += now.y - prev.y; applyCamera(); }
     } else if (pointers.size >= 2 && gesture && gesture.kind === 'pinch') {
       var pts = Array.from(pointers.values());
       var d = dist(pts[0], pts[1]);
       var mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
-      zoomAt(mid.x, mid.y, gesture.zoom0 * d / gesture.d);
+      focusB = null; zoomAt(mid.x, mid.y, gesture.zoom0 * d / gesture.d);
       // twisting the two fingers turns the valley a quarter turn for each quarter turn of the fingers
       var ang = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x), da = ang - gesture.ang;
       while (da > Math.PI) da -= 2 * Math.PI;
@@ -418,7 +452,7 @@
   cv.addEventListener('wheel', function (e) {
     e.preventDefault();
     var r = cv.getBoundingClientRect();
-    zoomAt(e.clientX - r.left, e.clientY - r.top, zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1));
+    focusB = null; zoomAt(e.clientX - r.left, e.clientY - r.top, zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1));
   }, { passive: false });
   function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y) || 1; }
 
@@ -430,6 +464,7 @@
       while (acc > 0 && (!S.done || S.continuing)) { SIM.step(S, Math.min(0.05, acc)); acc -= 0.05; }
       if (S.done && !endT) { endT = now; onDone(); }
     }
+    followFocus();
     if (S) draw();
     if (msgT > 0) { msgT -= dt; if (msgT <= 0) $('playMsg').textContent = ''; }
     if (S) drawCaravans();
@@ -470,6 +505,9 @@
     return { cx: cx, cy: cy };
   }
   function drawAnch(c, sx, sy, scale) {
+    var ax0 = c.ax != null ? c.ax : ART.CANVAS_AX, ay0 = c.ay != null ? c.ay : ART.CANVAS_AY, cw = c.dw || ART.CANVAS_W, ch = c.dh || ART.CANVAS_H;
+    var L = Z * (sx - ax0) + TX, T = Z * (sy - ay0) + TY;
+    if (L + Z * cw < 0 || T + Z * ch < 0 || L > cv.clientWidth || T > cv.clientHeight) return;   // off the screen
     ctx.save();
     if (scale && scale !== 1) { ctx.translate(sx, sy); ctx.scale(1, scale); ctx.translate(-sx, -sy); }
     var ax = c.ax != null ? c.ax : ART.CANVAS_AX, ay = c.ay != null ? c.ay : ART.CANVAS_AY;
@@ -517,7 +555,7 @@
     // when a villager is chosen, the places they can work are outlined in gold
     var sel = selVillager ? SIM.villagerAt(S, selVillager) : null;
     if (sel) {
-      S.trees.forEach(function (tr) { if (tr.phase > 0 && !tr.worker) outline(tr.cx, tr.cy, '#e0a020'); });
+      S.trees.forEach(function (tr) { if (tr.phase > 0 && !tr.worker && !tr.sapling) outline(tr.cx, tr.cy, '#e0a020'); });
       S.rocks.forEach(function (r) { if (r.phase > 0 && !r.worker) outline(r.cx, r.cy, '#e0a020'); });
       S.buildings.forEach(function (b) { var d = D.BUILD[b.type], f = FOOT(b); if ((d.every || d.farm) && !b.worker) outline(b.cx, b.cy, '#e0a020', f.w, f.h); });
     }
@@ -535,7 +573,10 @@
     var items = [];
     function depth(cx, cy) { var v = toView(cx, cy); return v.x + v.y; }
     S.trees.forEach(function (tr) { if (tr.phase > 0) items.push({ d: depth(tr.cx, tr.cy), draw: function () { var p = toScreen(tr.cx + 0.5, tr.cy + 0.5); var tk = 'tree-' + (tr.variant || 'round');
-      drawAnch(hiSprite(tk, 1, 1, !!tr.worker, t) || ART.sprite(tk, 0, ART.model(tk).top), p[0], p[1]); } }); });
+      var s = tr.sapling ? 0.35 + 0.3 * (tr.phase - 1) : 1;   // a sapling is a small tree, bigger with each phase it grows
+      if (s !== 1) { ctx.save(); ctx.translate(p[0], p[1]); ctx.scale(s, s); ctx.translate(-p[0], -p[1]); }
+      drawAnch(hiSprite(tk, 1, 1, !!tr.worker, t) || ART.sprite(tk, 0, ART.model(tk).top), p[0], p[1]);
+      if (s !== 1) ctx.restore(); } }); });
     S.rocks.forEach(function (r) { if (r.phase > 0) items.push({ d: depth(r.cx, r.cy), draw: function () { var p = toScreen(r.cx + 0.5, r.cy + 0.5); drawAnch(hiSprite('rock', 1, 1, false, t) || ART.sprite('rock', 0, ART.model('rock').top), p[0], p[1]); } }); });
     // ponds: a blue two by two of water (fishing spots)
     (S.ponds || []).forEach(function (pd) {
@@ -633,6 +674,7 @@
     });
     items.sort(function (a, b) { return a.d - b.d; });
     if (zoom < Z0 * LOD_FRACTION) lodPass(); else items.forEach(function (it) { it.draw(); });
+    if (focusB && zoom >= Z0 * LOD_FRACTION) drawFocusRing();
     // the sun crosses the sky from east to west in the day; the night is dark and the sun is down
     var phase = (S.t % D.WORK.year) / D.WORK.year, night = phase >= (D.WORK.year - D.WORK.nightLength) / D.WORK.year;
     var sw = cv.width, sh = cv.height;
@@ -761,8 +803,10 @@
     $('pauseBtn').textContent = paused ? 'Play' : 'Pause';
   }
   // The building panel's buttons (one handler for the whole panel, so a rebuilt panel still works).
+  var DOING = { plant: 'walking out to plant a sapling', find: 'walking out to find a new outcrop', fell: 'walking out to fell a tree', clear: 'clearing a tree near the town' };
   function panelClick(e) {
     var id = e.target && e.target.id, b = selBuilding;
+    if (id === 'infoFocus' && b) { focusOn(b); return; }
     if (id === 'infoClose') { selBuilding = null; renderInfo(); }
     else if (id === 'infoPause' && b) { b.paused = !b.paused; say(b.paused ? D.BUILD[b.type].name + ' paused.' : D.BUILD[b.type].name + ' started again.'); renderInfo(); }
     else if (id === 'infoPull') { $('demolishBtn').click(); }
@@ -800,9 +844,14 @@
         ' <button id="infoProspect" type="button" style="' + on('prospect') + '" aria-pressed="' + (mode === 'prospect') + '">Prospect</button>' +
         ' <button id="infoAuto" type="button" style="' + on('auto') + '" aria-pressed="' + (mode === 'auto') + '">Auto</button></div>';
     }
+    if (b.worker) {
+      var wv = SIM.villagerAt(S, b.worker), wk = wv && wv.task, doing = wk && wk.doing;
+      lines.push('Worker: ' + (doing ? DOING[doing] || 'at work' : 'at the building') + (doing === 'plant' || doing === 'find' ? ' · <b>prospecting</b>' : ''));
+    }
+    if (focusB === b) lines.push('<b>Following</b> the worker. Drag the valley to stop.');
     var html = '<div class="infoHead">' + icon(b.type) + ' <strong>' + d.name + '</strong> <button id="infoClose" type="button" aria-label="Close">✖</button></div>' +
       modeRow +
-      '<div class="infoButtons"><button id="infoPause" type="button">' + (b.paused ? 'Start again' : 'Pause') + '</button> <button id="infoPull" type="button">Pull down</button></div>' +
+      '<div class="infoButtons"><button id="infoFocus" type="button">Focus</button> <button id="infoPause" type="button">' + (b.paused ? 'Start again' : 'Pause') + '</button> <button id="infoPull" type="button">Pull down</button></div>' +
       lines.map(function (l) { return '<div>' + l + '</div>'; }).join('') +
       '<div class="infoChains">In the valley: ' + chains.join('  ') + '</div>';
     if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }   // rebuild only when it changes, so the buttons stay put
@@ -964,6 +1013,9 @@
   window.C4GAME = {
     buildMap: buildMap, openStory: openStory, startLevel: startLevel, state: function () { return S; }, stars: P.stars,
     place: function (type, cx, cy) { selType = type; return SIM.place(S, type, cx, cy); },
+    focusBuilding: function (type) { var b = S.buildings.filter(function (x) { return x.type === type; })[0]; if (!b) return false; selBuilding = b; focusOn(b); return true; },
+    centreOn: function (x, y, z) { if (z) { zoom = z; applyCamera(); } centreOn(x, y); },
+    focusState: function () { return { focus: focusB ? focusB.type : null, zoom: zoom, maxZoom: MAX_ZOOM }; },
     selectBuilding: function (type) { var b = S.buildings.filter(function (x) { return x.type === type; })[0]; if (!b) return false; selBuilding = b; renderInfo(); return true; },
     tapCell: function (cx, cy) { var p = toScreen(cx + 0.5, cy + 0.5); handleTap(p[0] * Z + TX, p[1] * Z + TY); },
     tapVillager: function (vid) {
