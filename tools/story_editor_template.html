@@ -70,7 +70,16 @@ var DATA = /*DATA*/null/*END*/;
     while (changed && guard++ < 60) { changed = false; S.pages.forEach(function (p) { (p.choices || []).forEach(function (c) { if (S.byId[c.to] && rank[c.to] < rank[p.id] + 1 && rank[p.id] < 40) { rank[c.to] = rank[p.id] + 1; changed = true; } }); }); }
     var cols = {}; ids.forEach(function (i) { (cols[rank[i]] = cols[rank[i]] || []).push(i); });
     S.layout = {};
+    var inc = {}; S.pages.forEach(function (p) { (p.choices || []).forEach(function (c) { inc[c.to] = 1; }); });
+    var shelf = {}, maxR = 0;
+    Object.keys(cols).forEach(function (r) {
+      var keep = [];
+      cols[r].forEach(function (i) { var p = S.byId[i]; if (!inc[i] && p.kind !== 'start') (shelf[p.road || 'other'] = shelf[p.road || 'other'] || []).push(i); else keep.push(i); });
+      cols[r] = keep; if (keep.length) maxR = Math.max(maxR, +r);
+    });
     Object.keys(cols).forEach(function (r) { cols[r].sort(function (a, b) { return a - b; }).forEach(function (i, j) { S.layout[i] = [r * 200, j * 52]; }); });
+    // pages nothing leads to yet (new ending stubs) wait on a shelf to the right, one column per road
+    Object.keys(shelf).forEach(function (road, k) { shelf[road].sort(function (a, b) { return a - b; }).forEach(function (i, j) { S.layout[i] = [(maxR + 2) * 200 + k * 170, j * 52]; }); });
   }
   function pos(id) { return S.layout[id] || (S.layout[id] = [0, 0]); }
 
@@ -234,7 +243,7 @@ var DATA = /*DATA*/null/*END*/;
     r.readAsText(f);
   });
   window.addEventListener('keydown', function (e) { if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return; if (e.key === 'Delete') del(sel); });
-  window.STORY = { state: function () { return S; }, mdLines: mdLines };
+  window.STORY = { state: function () { return S; }, mdLines: mdLines, look: function (x, y, k, road) { view = { x: -x * k + 20, y: -y * k + 70, k: k }; if (road != null) { byRoad = !!road; document.getElementById('bRoad').classList.toggle('on', byRoad); } draw(); } };
   load(); view = { x: 20, y: 60, k: .7 }; panel(); draw();
 })();
 </script></body></html>
