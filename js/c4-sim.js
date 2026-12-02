@@ -755,6 +755,8 @@
     return best;
   }
   // A carrier takes a full building's output to the nearest building that uses it (if it has room), else to the nearest store.
+  // A workplace: a building with a worker's trade (not a home, store or camp).
+  function isWorkplace(b) { var d = def(b.type); return !!(d && (d.role || d.ownInputs)) && !d.home && !d.store; }
   function assignHaul(S, v, b) {
     if (b.buffer <= 0) return false;
     var item = outputOf(b), bp = pointOf(b);
@@ -1125,7 +1127,9 @@
     reqs = reqs.filter(function (r) { return r.kind !== 'labour'; }).concat(reqs.filter(function (r) { return r.kind === 'labour'; }));
     reqs.forEach(function (r) {
       // a building that fetches its own inputs (the bakery, the sawmill): its worker goes for them first, when free, whatever the labour count
-      if (r.kind === 'run' && r.prio === 1 && def(r.ref.type).ownInputs && r.ref.worker) {   // only for what the next cycle needs: a worker away topping up makes nothing
+      // the owner of a workplace (its shopkeeper, baker, tailor...) fetches its own goods and takes its own output away first, when free
+      // (only for what the next cycle needs: a worker away topping up stops making)
+      if (r.kind === 'run' && r.prio === 1 && r.ref.worker && isWorkplace(r.ref)) {
         var mine0 = villagerOf(S, r.ref.worker);
         if (mine0 && !mine0.task && assignRequest(S, mine0, r)) return;
       }
@@ -1134,10 +1138,7 @@
       var idle = S.villagers.filter(function (v) { return !v.job && !v.task && (isAdult(v) || (LABOUR[r.kind] && v.age >= W.childWork)); });
       var v = nearestTo(idle, r.at), pulledNow = false;
       // a building that fetches its own inputs (the bakery): its worker goes, if free
-      if (r.kind === 'run' && def(r.ref.type).ownInputs && r.ref.worker) {
-        var mine = villagerOf(S, r.ref.worker);
-        if (mine && !mine.task) v = mine;
-      }
+
       // the worker of a building fetches its own inputs or takes away its own output when nobody else does
       if (!v && r.ref && r.ref.worker && ((r.kind === 'run' && !r.ref.runners) || (r.kind === 'haul' && !r.ref.haulers))) {
         var own = villagerOf(S, r.ref.worker);
