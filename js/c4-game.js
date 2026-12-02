@@ -512,6 +512,8 @@
       ctx.fillStyle = ART.shade(base, 1); ctx.fill();
       ctx.strokeStyle = ART.shade(base, 0.97); ctx.lineWidth = 0.6; ctx.stroke();
     }
+    // the ground's decoration: tufts, flowers and pebbles on open ground (drawn only; it changes nothing in the rules)
+    if (S.decor && Z >= 0.2) drawDecor(GN);
     // when a villager is chosen, the places they can work are outlined in gold
     var sel = selVillager ? SIM.villagerAt(S, selVillager) : null;
     if (sel) {
@@ -588,7 +590,7 @@
     // villagers: at their workplace, or idle at home (or the stockpile)
     S.villagers.forEach(function (v, idx) {
       var spot = villagerSpot(v, idx), mv = S && SIM.taskPosition(S, v);
-      var playing = v.age < 16 && !v.task && !v.job;
+      var playing = v.age < D.WORK.adultAge && !v.task && !v.job;
       if (playing) {                                   // a child plays round their home, with a ball
         var pt = performance.now() / 1000 + idx;
         spot = { cx: spot.cx + Math.sin(pt * 1.7) * 0.35, cy: spot.cy + Math.cos(pt * 2.3) * 0.25 };
@@ -596,6 +598,12 @@
       var p = toScreen(spot.cx, spot.cy), key = ART.personKey(lookOf(v, mv, t));
       items.push({ d: depth(spot.cx, spot.cy) + 0.01, draw: function () {
         drawAnch(personSprite(key), p[0], p[1]);
+        if (v.pregnant && S) {                         // a pregnant mother: the belly grows over the pregnancy
+          var span = D.WORK.pregnancy * D.WORK.year, grown = Math.max(0, Math.min(1, 1 - (v.dueAt - S.t) / span));
+          var rx = (2.2 + 2.6 * grown) / Z, ry = (2.6 + 2.2 * grown) / Z;
+          ctx.beginPath(); ctx.ellipse(p[0] + 1 / Z, p[1] - 8 / Z, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#f2d6b0'; ctx.fill(); ctx.strokeStyle = '#a57a4c'; ctx.lineWidth = 0.8 / Z; ctx.stroke();
+        }
         if (playing) {
           var bounce = Math.abs(Math.sin((performance.now() / 1000 + idx) * 4));
           ctx.beginPath(); ctx.arc(p[0] + 9 / Z, p[1] - (2 + bounce * 12) / Z, 2.6 / Z, 0, Math.PI * 2);
@@ -680,6 +688,35 @@
       ctx.fillText(icon('caravan'), x, 110);
     });
   }
+  // A cell's random number from its valley's seed (0 to 1), the same every time it is drawn.
+  function cellRand(seed, i, j, k) {
+    var h = (seed ^ Math.imul(i + 1, 374761393) ^ Math.imul(j + 1, 668265263) ^ Math.imul(k + 1, 2147483629)) >>> 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
+    h = Math.imul(h ^ (h >>> 16), 2246822519) >>> 0;
+    return (h >>> 0) / 4294967296;
+  }
+  function drawDecor(GN) {
+    var d = S.decor, pal = d.palette || ['#f4d03f', '#ffffff'];
+    for (var j = 0; j < GN; j++) for (var i = 0; i < GN; i++) {
+      if (SIM.occupied(S, i, j)) continue;                       // what stands on a cell is drawn over the ground
+      if (Math.abs(i - SIM.STOCK.x) <= 2 && Math.abs(j - SIM.STOCK.y) <= 2) continue;   // the town centre stays clear
+      var r = cellRand(d.seed, i, j, 0), u = cellRand(d.seed, i, j, 1), v = cellRand(d.seed, i, j, 2);
+      var p = toScreen(i + 0.2 + 0.6 * u, j + 0.2 + 0.6 * v);
+      if (r < d.tufts) {                                          // a tuft of grass: three short blades
+        ctx.strokeStyle = '#4f8a3a'; ctx.lineWidth = 1.1; ctx.beginPath();
+        ctx.moveTo(p[0] - 3, p[1]); ctx.lineTo(p[0] - 4, p[1] - 5);
+        ctx.moveTo(p[0], p[1]); ctx.lineTo(p[0], p[1] - 6);
+        ctx.moveTo(p[0] + 3, p[1]); ctx.lineTo(p[0] + 4, p[1] - 5);
+        ctx.stroke();
+      } else if (r < d.tufts + d.flowers) {                       // a small flower
+        ctx.fillStyle = pal[Math.floor(cellRand(d.seed, i, j, 3) * pal.length)];
+        ctx.beginPath(); ctx.arc(p[0], p[1] - 2, 2.4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#e6b800'; ctx.beginPath(); ctx.arc(p[0], p[1] - 2, 0.9, 0, Math.PI * 2); ctx.fill();
+      } else if (r < d.tufts + d.flowers + d.pebbles) {           // a pebble
+        ctx.fillStyle = '#9a9488'; ctx.beginPath(); ctx.ellipse(p[0], p[1], 3, 1.8, 0, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  }
   function drawPlot(cx, cy, w, h) {
     w = w || 1; h = h || w;
     var pts = [[cx, cy], [cx + w, cy], [cx + w, cy + h], [cx, cy + h]].map(function (p) { return toScreen(p[0], p[1]); });
@@ -729,6 +766,12 @@
     if (id === 'infoClose') { selBuilding = null; renderInfo(); }
     else if (id === 'infoPause' && b) { b.paused = !b.paused; say(b.paused ? D.BUILD[b.type].name + ' paused.' : D.BUILD[b.type].name + ' started again.'); renderInfo(); }
     else if (id === 'infoPull') { $('demolishBtn').click(); }
+    else if ((id === 'infoHarvest' || id === 'infoProspect' || id === 'infoAuto') && b) {
+      var mode = id === 'infoHarvest' ? 'harvest' : id === 'infoProspect' ? 'prospect' : 'auto';
+      SIM.setMode(S, b, mode);
+      say(D.BUILD[b.type].name + ': ' + (mode === 'auto' ? 'auto, it prospects when the supply nearby runs low.' : mode === 'prospect' ? 'prospecting: it restocks rather than harvests.' : 'harvesting only.'));
+      renderInfo();
+    }
   }
   // The building panel: who works it, what it takes in and makes, and how many of each building the valley has.
   function renderInfo() {
@@ -749,7 +792,16 @@
     var busy = sameType.filter(function (x) { return x.worker; }).length;
     lines.unshift('<b>' + d.name + 's in use: ' + busy + ' of ' + sameType.length + '</b>');
     if (b.paused) lines.unshift('<b>Paused</b>: it makes nothing until it is started again');
+    // a harvesting building can also prospect (restock): harvest only, prospect only, or auto (prospects when the supply nearby runs low)
+    var modeRow = '';
+    if (d.forester || d.miner || d.mason || d.hunt || d.fish) {
+      var mode = b.mode || 'auto', on = function (m) { return mode === m ? 'background:#f3d98a;' : ''; };
+      modeRow = '<div class="infoButtons"><button id="infoHarvest" type="button" style="' + on('harvest') + '" aria-pressed="' + (mode === 'harvest') + '">Harvest</button>' +
+        ' <button id="infoProspect" type="button" style="' + on('prospect') + '" aria-pressed="' + (mode === 'prospect') + '">Prospect</button>' +
+        ' <button id="infoAuto" type="button" style="' + on('auto') + '" aria-pressed="' + (mode === 'auto') + '">Auto</button></div>';
+    }
     var html = '<div class="infoHead">' + icon(b.type) + ' <strong>' + d.name + '</strong> <button id="infoClose" type="button" aria-label="Close">✖</button></div>' +
+      modeRow +
       '<div class="infoButtons"><button id="infoPause" type="button">' + (b.paused ? 'Start again' : 'Pause') + '</button> <button id="infoPull" type="button">Pull down</button></div>' +
       lines.map(function (l) { return '<div>' + l + '</div>'; }).join('') +
       '<div class="infoChains">In the valley: ' + chains.join('  ') + '</div>';
@@ -912,6 +964,7 @@
   window.C4GAME = {
     buildMap: buildMap, openStory: openStory, startLevel: startLevel, state: function () { return S; }, stars: P.stars,
     place: function (type, cx, cy) { selType = type; return SIM.place(S, type, cx, cy); },
+    selectBuilding: function (type) { var b = S.buildings.filter(function (x) { return x.type === type; })[0]; if (!b) return false; selBuilding = b; renderInfo(); return true; },
     tapCell: function (cx, cy) { var p = toScreen(cx + 0.5, cy + 0.5); handleTap(p[0] * Z + TX, p[1] * Z + TY); },
     tapVillager: function (vid) {
       var idx = S.villagers.map(function (v) { return v.id; }).indexOf(vid);

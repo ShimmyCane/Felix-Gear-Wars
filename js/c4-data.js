@@ -26,7 +26,7 @@
     grain:  { name: 'Wheat',  ready: true,  makes: 'grain', use: 'bread' },
     barley: { name: 'Barley', ready: false, makes: 'barley', use: 'beer' },
     grapes: { name: 'Grapes', ready: false, makes: 'grapes', use: 'wine' },
-    corn:   { name: 'Corn',   ready: true,  makes: 'corn', use: 'feed' }
+    corn:   { name: 'Corn',   ready: true,  makes: 'corn', use: 'food', yield: 0.5 }   // half a wheat's yield per plot; the people eat it directly
   };
 
   var BUILD = {
@@ -40,7 +40,7 @@
     butcher:    { name: 'Butcher',        size: 2, role: 'butcher', cost: { wood: 3, stone: 1 }, every: 6, uses: { meat: 2 }, makes: 'lard', note: 'Two meat make lard. Fat for candles and soap.' },
     chandlery:  { name: 'Chandlery',       size: 2, role: 'chandler', cost: { wood: 3, stone: 2 }, every: 6, uses: { lard: 1 }, makes: 'candles', chandler: true, note: 'Lard makes candles for the homes at night, and soap (two lard) once there are candles to spare: soap is a luxury.' },
     cheesemaker: { name: 'Cheese maker', size: 2, role: 'cheesemaker', cost: { wood: 3, stone: 2 }, every: 6, uses: { milk: 2 }, makes: 'cheese', note: 'Two milk make a cheese.' },
-    hunting:    { name: 'Hunting lodge', size: 1, role: 'hunter', cost: { wood: 3, stone: 1 }, every: 9, hunt: true, buffer: 8, home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'A hunter brings in game from the woods. A family lives upstairs.' },
+    hunting:    { name: 'Hunting lodge', size: 1, role: 'hunter', cost: { wood: 3, stone: 1 }, every: 9, hunt: true, buffer: 32, home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'A hunter brings in game from the woods. A family lives upstairs.' },
     store:      { name: 'Store',          size: 2, cost: { wood: 3 }, store: true, note: 'A second stockpile. Carriers bring the stock here.' },
     barn:       { name: 'Barn',           size: 2, role: 'farmer', cost: { wood: 4 }, every: 4, uses: { grain: 1 }, alt: { corn: 1 }, makes: 'feed', multiplier: 1.5, ownInputs: true, note: 'One grain makes one and a half feed for the animals: the barn is the efficient way to feed them.' },
     mill:       { name: 'Mill',           size: 2, role: 'miller', cost: { wood: 2, stone: 3 }, every: 3, uses: { grain: 2 }, makes: 'flour', ownInputs: true, note: 'Two grain make one flour. The miller fetches the grain.' },
@@ -80,7 +80,7 @@
   // The valley's own work, which needs no building. Walking takes time (walk seconds a cell).
   // Upgrades: a production building has three stages. Stage 2 (a second worker) costs the base build and
   // coins; stage 3 (an output bonus) costs 1.5 times the base build.
-  var UPGRADE = { coins2: 10, coins3: 20, mult2: 1, mult3: 1.5, speed2: 1.5, speed3: 2, fromLevel: 9, hp: 60, storeGain: 8 };   // stage 2: 50% faster; stage 3: a second worker, 100% more (300% in all); upgrades open from the fourth level (index 3); hit points per cell
+  var UPGRADE = { coins2: 10, coins3: 20, mult2: 1, mult3: 1.5, speed2: 1.5, speed3: 2, fromLevel: 9, hp: 60, storeGain: 32 };   // stage 2: 50% faster; stage 3: a second worker, 100% more (300% in all); upgrades open from the fourth level (index 3); hit points per cell
 
   // Game in the woods: each kind, its meat per animal, and how long a hunter takes to catch one.
   // Fish: each fish gives fishMeat, and a fishing spot (a pond) refills slowly.
@@ -95,9 +95,10 @@
     carryMult: 1,                  // labourers carry this many times the usual load (set in the Settings drawer)
     caravanUnits: 100,             // a market's caravan takes up to this many surplus units, and brings up to this many of what is short
     caravanMult: 1,                // the Settings slider: how many more units each caravan carries
-    childWork: 6,                  // children can work from this age, at 25% speed, growing to 100% by 12 (they go to school until then)
-    childStart: 0.25, childFull: 12,
-    adultAge: 16,                  // children grow up at this age and may move out
+    childWork: 3,                  // a child (under three) does not work; from three an adolescent works at 25% speed (carrying, supplies)
+    childStart: 0.25, childFull: 9, // ...growing in a straight line to 100% by nine, which is when they are an adult
+    adultAge: 9,                   // adolescents grow up at this age and may move out (six years as an adolescent, in school if there is one)
+    pregnancy: 1,                  // a pregnancy lasts this many days (one day cycle is a year): the mother works at half pace until the birth
     hungry: 180,                   // seconds without a meal before a person is hungry (people eat every three minutes)
     hungryMax: 360,                // the most a person can stay full for: variety stretches it up to here
     varietyBonus: 60,              // each different kind of food eaten in the last hungryMax seconds adds this much (after the first)
@@ -107,14 +108,16 @@
     schoolBonus: 1.5,              // training speed where a school stands
     courierBonus: 1.25, masonBonus: 1.5,   // couriers walk 25% faster on carries; masons build 50% faster
     walk: 0.6, walkWoods: 2, walkTurn: 0.5,      // a step is walk seconds; a tree cell costs two steps; each turn costs half a step, so straight lines are quickest
-    buffer: 8, carry: 4,                         // seconds a cell; a workplace keeps eight of its output (and eight of each input); items a carrier takes in one trip for supplies, meals and runs
+    buffer: 32, carry: 16,                       // seconds a cell; a workplace keeps 32 of its output (and 32 of each input); items a carrier takes in one trip for supplies, meals and runs
     minorRadius: 6, minorKeep: 3, prospectEvery: 5, orePhases: 6,   // a minor keeps three ore outcrops within six cells; ore takes four digs
-    carryOut: 2, carryIn: 4,                     // output moves carry 2 (specialists +1, experts +2, a cart doubles); input runs carry 4
+    carryOut: 8, carryIn: 16,                    // output moves carry 8 (specialists +4, experts +8, a cart doubles); input runs carry 16
     farmAct: 2, sprout: 8, grow: 16, rest: 10, plotYield: 3,   // a ripe plot is a harvest of three grain   // farm: one action (plant or harvest) and the plant's stages
     birthEvery: 60, birthChance: 0.35,           // a couple may have a child this often
     immigrantEvery: 90, immigrantChance: 0.3,    // a family from the road may move into a home with room
     // Old age: the chance a person dies in a year, at each age (log-linear between points). Nobody dies before 50.
     deathCurve: [[50, 0.002], [60, 0.01], [70, 0.05], [80, 0.15], [90, 0.35], [100, 1]],
+    surgeSites: 3,                               // this many ready sites (materials in, waiting for builders) call every carrier to build
+    surgeHold: 120,                              // seconds the carriers stay on building once called
     crewMax: 4,                                  // idle villagers build a site together, up to this many at once
     labourBase: 4,                               // a site needs labourBase + 2 x size x size seconds of building
     costMult: 3,                                 // scales every building cost. The game starts at 3 (the settings slider)

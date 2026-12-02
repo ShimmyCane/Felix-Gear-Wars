@@ -21,7 +21,7 @@
   var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy', 'eggs',
     'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts', 'care', 'oil', 'brass', 'runes', 'corn', 'sausages', 'lard', 'candles', 'soap', 'fancybread', 'wool', 'clothing'];
   var PAIRS = D.TRADE_PAIRS || {};
-  var FOOD = ['bread', 'meat', 'cheese', 'eggs', 'sausages', 'fancybread'];
+  var FOOD = ['bread', 'meat', 'cheese', 'eggs', 'sausages', 'fancybread', 'corn'];   // corn is eaten straight off the cob
   var W = D.WORK, ADULT = W.adultAge;
 
   function zero() { var o = {}; RES.forEach(function (k) { o[k] = 0; }); return o; }
@@ -76,6 +76,9 @@
       site.got = costOf(type); site.labour = site.need;
       finish(S, site);
     });
+    var world = pickWorld(levelId, S.N);
+    S.decor = world ? world.decor : defaultDecor(levelId);
+    if (world) applyWorld(S, world); else {
     // natural resources: shuffled with the level's own seed, away from the stockpile; the ones near the starting buildings first
     var cells = [], x, y, i, j, n, c = 0;
     var walkable = reach(S, null);                          // trees and rocks only where people can walk to them
@@ -128,8 +131,47 @@
       for (var wx = pond.x; wx < pond.x + 2; wx++) for (var wy = pond.y; wy < pond.y + 2; wy++) S.occ[key(wx, wy)] = { kind: 'water' };
       S.ponds.push({ cx: pond.x, cy: pond.y, size: 2, fish: D.WILD.pondStart, cap: D.WILD.fishCap, worker: null });
     }
+    }
     for (n = 0; n < (lv.villagers || 2); n++) addPerson(S, { age: 18 + Math.floor(S.rng() * 17), home: null, hungry: true });
     return S;
+  }
+  // The valleys from js/c4-worlds.js: level 1-1 has its own; free play picks one at random (it must match the grid size).
+  function pickWorld(levelId, n) {
+    var all = typeof C4WORLDS !== 'undefined' ? C4WORLDS : null;
+    if (!all) return null;
+    if (levelId === '1-1' && all['1-1'] && all['1-1'].n === n) return all['1-1'];
+    if (levelId === 'free' && all.free) {
+      var ok = all.free.filter(function (w) { return w.n === n; });
+      if (ok.length) return ok[Math.floor(Math.random() * ok.length)];
+    }
+    return null;
+  }
+  // The decoration of a valley that has no world of its own: a seed from the level's name.
+  function defaultDecor(levelId) {
+    return { seed: hashId(levelId), tufts: 0.14, flowers: 0.06, pebbles: 0.02, palette: ['#e8553b', '#f4d03f', '#ffffff'] };
+  }
+  // Puts a valley's woods, rocks and ponds on the grid. Anything already standing there is skipped.
+  function applyWorld(S, w) {
+    var groups = {};
+    w.trees.forEach(function (t) {
+      var q = { x: t[0], y: t[1] };
+      if (S.occ[key(q.x, q.y)] || dist(q, STOCK) <= 2) return;
+      var tr = { kind: 'tree', cx: q.x, cy: q.y, phase: W.treePhases, worker: null, t: 0, variant: t[2] };
+      S.trees.push(tr); S.occ[key(q.x, q.y)] = { kind: 'tree', ref: tr };
+      if (t[3] >= 0) (groups[t[3]] = groups[t[3]] || []).push(tr); else S.woods.push(newWood(S, [tr]));
+    });
+    Object.keys(groups).forEach(function (g) { S.woods.push(newWood(S, groups[g])); });
+    w.rocks.forEach(function (r) {
+      var q = { x: r[0], y: r[1] };
+      if (S.occ[key(q.x, q.y)] || dist(q, STOCK) <= 2) return;
+      var rk = { kind: 'rock', cx: q.x, cy: q.y, phase: W.rockPhases, worker: null, t: 0 };
+      S.rocks.push(rk); S.occ[key(q.x, q.y)] = { kind: 'rock', ref: rk };
+    });
+    w.ponds.forEach(function (p) {
+      if (freeArea(S, p[0], p[1], 2, 2) !== null) return;
+      for (var wx = p[0]; wx < p[0] + 2; wx++) for (var wy = p[1]; wy < p[1] + 2; wy++) S.occ[key(wx, wy)] = { kind: 'water' };
+      S.ponds.push({ cx: p[0], cy: p[1], size: 2, fish: D.WILD.pondStart, cap: D.WILD.fishCap, worker: null });
+    });
   }
 
   // A wood (a group of trees) with the game that lives in it: rabbits, and sometimes a deer.
@@ -205,11 +247,21 @@
     if (S.t - v.lastMeal > hungerOf(v)) h -= 20; else if (S.t - v.lastMeal < 20) h += 5;
     return h;
   }
-  // A child starts working at 25% of an adult's speed at twelve, and grows to 100% by eighteen.
+  // The school's first year: when there are no children in the valley, idle adults are enrolled (they study, not work).
+  // Enrolment ends after the year, or as soon as a child is in the valley.
+  function schoolEnrolment(S, school, dt) {
+    if (school && S.schoolSince === undefined) S.schoolSince = S.t;
+    var firstYear = school && S.t - S.schoolSince < W.year;
+    var children = S.villagers.some(function (v) { return !isAdult(v); });
+    var on = firstYear && !children;
+    S.villagers.forEach(function (v) { v.enrolled = !!(on && isAdult(v) && !v.job && !v.task); });
+  }
+  // An adolescent works at 25% of an adult's speed from three, growing in a straight line to 100% at nine (adulthood).
+  // A pregnant mother works at half pace (the parenting penalty, until the birth).
   function workRate(v) {
-    if (v.age >= W.childFull) return 1;
-    if (v.age < W.childWork) return W.childStart;
-    return W.childStart + (1 - W.childStart) * (v.age - W.childWork) / (W.childFull - W.childWork);
+    var r = 1;
+    if (v.age < W.childFull) r = v.age < W.childWork ? 0 : W.childStart + (1 - W.childStart) * (v.age - W.childWork) / (W.childFull - W.childWork);
+    return v.pregnant ? r * 0.5 : r;
   }
   function speedOf(S, v) {
     return clamp(1 + (happiness(S, v) - 50) / 200, 0.8, 1.2) * workRate(v);
@@ -278,7 +330,7 @@
     FOOD.forEach(function (f) { if (available(S, f) > n) { n = available(S, f); best = f; } });
     return best;
   }
-  // A building's storage: eight of its output and eight of each input, plus storeGain for each stage it has grown.
+  // A building's storage: 32 of its output and 32 of each input, plus storeGain for each stage it has grown.
   function storeOf(b) { return D.WORK.buffer + D.UPGRADE.storeGain * ((b.stage || 1) - 1); }
   function nearestStore(S, p) {
     var best = S.stores[0], bd = 1e9;
@@ -286,6 +338,7 @@
     return best;
   }
   function freeArea(S, x0, y0, w, h) {
+    h = h || w;
     for (var x = x0; x < x0 + w; x++) for (var y = y0; y < y0 + h; y++) {
       if (x < 0 || y < 0 || x >= S.N || y >= S.N) return 'off the grid';
       var o = S.occ[key(x, y)];
@@ -294,7 +347,15 @@
     return null;
   }
   // A felled tree stays as a stump (phase 0) until a forester plants it again. Ground with a stump can be built on.
-  function isStump(o) { return o.kind === 'tree' && o.ref.phase <= 0; }
+  // A rock or ore that is quarried out (or a tree felled to a stump) is open ground too.
+  function isStump(o) { return (o.kind === 'tree' || o.kind === 'rock') && o.ref.phase <= 0; }
+  // Takes a stump or a quarried-out rock away altogether: its cell is free again.
+  function clearStump(S, o) {
+    if (o.kind === 'tree') { removeTree(S, o); return; }
+    var i = S.rocks.indexOf(o);
+    if (i >= 0) S.rocks.splice(i, 1);
+    if (S.occ[key(o.cx, o.cy)] && S.occ[key(o.cx, o.cy)].ref === o) delete S.occ[key(o.cx, o.cy)];
+  }
   // The amenities a home needs before it can be built: goods made so far, and buildings standing.
   function missingNeeds(S, type) {
     var n = def(type).needs;
@@ -407,7 +468,7 @@
       for (var j = 0; j < nw; j++) if (set[key(o.cx + j, o.cy - 1)] || set[key(o.cx + j, o.cy + nh)]) return true;
       return false;
     };
-    var things = S.buildings.concat(S.sites, S.trees.filter(function (t) { return t.phase > 0; }), S.rocks, [{ cx: STOCK.x, cy: STOCK.y }]);
+    var things = S.buildings.concat(S.sites, S.trees.filter(function (t) { return t.phase > 0; }), S.rocks.filter(function (r) { return r.phase > 0; }), [{ cx: STOCK.x, cy: STOCK.y }]);
     for (var i = 0; i < things.length; i++) {
       var st = things[i], n = st.type ? footOf(st.type) : { w: 1, h: 1 };   // the stock has no type: one cell
       if (st.cx < cx + fwd && cx < st.cx + n.w && st.cy < cy + fhd && cy < st.cy + n.h) continue;   // the footprint itself
@@ -424,7 +485,7 @@
       labour: 0, need: W.labourBase + 2 * w * h, crew: 0 };
     for (x = cx; x < cx + w; x++) for (y = cy; y < cy + h; y++) {   // a stump under the footprint is cleared away
       var st = S.occ[key(x, y)];
-      if (st && isStump(st)) removeTree(S, st.ref);
+      if (st && isStump(st)) clearStump(S, st.ref);
     }
     S.sites.push(site);
     for (var x = cx; x < cx + w; x++) for (var y = cy; y < cy + h; y++) S.occ[key(x, y)] = { kind: 'site', ref: site };
@@ -476,9 +537,10 @@
     if (!v) return 'no such villager';
     if (!kind) { releaseJob(v); return 'ok'; }
     if (v.age < W.childWork) return 'too young to work';
+    if (v.enrolled) return 'at school';
     if (!isAdult(v)) {
-      // a school takes the children until sixteen; a child with no school takes only the simple jobs
-      if (S.buildings.some(function (b) { return b.type === 'school'; })) return 'in school until sixteen';
+      // a school takes the children until they are grown; a child with no school takes only the simple jobs
+      if (S.buildings.some(function (b) { return b.type === 'school'; })) return 'in school until ' + W.adultAge;
     }
     var why = workable(S, kind, ref);
     if (why) return why;
@@ -743,7 +805,7 @@
   // Output moves carry 2; a specialist carrier carries 3 and an expert 4.
   function carryOf(S, v, b) {
     var tier = tierOf(effOf(S, v.id, b.type));
-    var c = Math.max(1, Math.round((W.carryOut + (tier === 'expert' ? 2 : tier === 'specialist' ? 1 : 0)) * W.carryMult));
+    var c = Math.max(1, Math.round((W.carryOut + (tier === 'expert' ? 8 : tier === 'specialist' ? 4 : 0)) * W.carryMult));
     return isAdult(v) ? c : Math.max(1, Math.round(c * workRate(v)));   // a child carries at their pace, and at least one unit
   }
   // The nearest building that takes this item in and has room for it, or null.
@@ -1065,7 +1127,7 @@
       if (b.worker) return;
       var best = null, score = -1;
       S.villagers.forEach(function (v) {
-        if (v.job || v.task || (!isAdult(v) && v.age < W.childWork)) return;   // from six, children take the jobs too
+        if (v.job || v.task || v.enrolled || (!isAdult(v) && v.age < W.childWork)) return;   // from three, adolescents take the jobs too
         if (workable(S, 'building', b)) return;
         var sc = suitability(S, v, b);
         if (sc > score) { score = sc; best = v; }
@@ -1125,9 +1187,18 @@
     });
     // the hungry who are free go and get their own food
     S.villagers.forEach(function (v) { if (!v.task && S.t - v.lastMeal > hungerOf(v)) assignSelfMeal(S, v); });
-    // building comes last: only the people left idle after the carrying, the inputs and the meals go to the sites
+    // a surge: many sites are ready and waiting for builders, so every carrier leaves its load and builds for a while
+    var ready = S.sites.filter(function (s) { return !s.rubble && complete(s) && s.labour < s.need; }).length;
+    if (ready >= W.surgeSites) S.surgeUntil = S.t + W.surgeHold;
+    var surge = (S.surgeUntil || 0) > S.t;
+    if (surge && ready > 0) S.villagers.forEach(function (v) {
+      if (v.task && !v.job && isAdult(v) && LABOUR[v.task.kind] && v.task.kind !== 'labour' && v.task.kind !== 'meal') cancelTask(S, v);
+    });
+    // building comes first in a surge; otherwise it takes only the people left idle after the carrying, the inputs and the meals
     var reqs = requests(S);
-    reqs = reqs.filter(function (r) { return r.kind !== 'labour'; }).concat(reqs.filter(function (r) { return r.kind === 'labour'; }));
+    reqs = surge
+      ? reqs.filter(function (r) { return r.kind === 'labour'; }).concat(reqs.filter(function (r) { return r.kind !== 'labour'; }))
+      : reqs.filter(function (r) { return r.kind !== 'labour'; }).concat(reqs.filter(function (r) { return r.kind === 'labour'; }));
     reqs.forEach(function (r) {
       // a building that fetches its own inputs (the bakery, the sawmill): its worker goes for them first, when free, whatever the labour count
       // the owner of a workplace (its shopkeeper, baker, tailor...) fetches its own goods and takes its own output away first, when free
@@ -1137,8 +1208,9 @@
         if (mine0 && !mine0.task && assignRequest(S, mine0, r)) return;
       }
       // carrying is capped (a small share of the adults); building takes whoever is idle; families carry their own meals
+      if (surge && LABOUR[r.kind] && r.kind !== 'meal' && r.kind !== 'labour') return;   // in a surge the carrying waits: the people build
       if (LABOUR[r.kind] && r.kind !== 'meal' && r.kind !== 'labour' && laborers(S) >= laborCap(S)) return;
-      var idle = S.villagers.filter(function (v) { return !v.job && !v.task && (isAdult(v) || (LABOUR[r.kind] && v.age >= W.childWork)); });
+      var idle = S.villagers.filter(function (v) { return !v.job && !v.task && !v.enrolled && (isAdult(v) || (LABOUR[r.kind] && v.age >= W.childWork)); });
       var v = nearestTo(idle, r.at), pulledNow = false;
       // a building that fetches its own inputs (the bakery): its worker goes, if free
 
@@ -1224,13 +1296,27 @@
     });
     var tier = tierOf(eff);
     if (ripe && brings(tier, ripe)) {
-      if (b.buffer < b.cap) { ripe.ph = 'rest'; ripe.t = 0; yieldOut(S, b, b.crop, eff * W.plotYield); b.act = 0; }
+      if (b.buffer < b.cap) { ripe.ph = 'rest'; ripe.t = 0; yieldOut(S, b, b.crop, eff * W.plotYield * (D.CROPS[b.crop].yield || 1)); b.act = 0; }
       else if (bare) { bare.ph = 'sprout'; bare.t = 0; b.act = 0; }
       else b.act = W.farmAct;
     }
     else if (ripe) { ripe.ph = 'rest'; ripe.t = 0; b.act = 0; }   // the farmer leaves this one: lost for the season
     else if (bare) { bare.ph = 'sprout'; bare.t = 0; b.act = 0; }
     else b.act = W.farmAct;                                   // nothing to do yet
+  }
+  // Harvest, prospect or auto. Harvest only takes what is there; prospect restocks (a forester plants, a miner or mason
+  // looks for new outcrops, a hunter releases game, a fisher stocks a pond); auto prospects only when the supply nearby runs low.
+  var MODES = { harvest: 1, prospect: 1, auto: 1 };
+  function setMode(S, b, mode) {
+    if (!MODES[mode] || S.buildings.indexOf(b) < 0) return 'not a mode';
+    b.mode = mode;
+    return 'ok';
+  }
+  function prospecting(b, low) {
+    var m = b.mode || 'auto';
+    if (m === 'prospect') return true;
+    if (m === 'harvest') return false;
+    return !!low;
   }
   function harvest(S, b, dt, d) {
     if (!b.worker) return;
@@ -1239,10 +1325,24 @@
     if (b.t < d.every) return;
     if (b.buffer + b.pending.reduce(function (a, p) { return a + p.meat; }, 0) >= b.cap) { b.t = d.every; return; }
     b.t = 0;
+    if (d.hunt || d.fish) {
+      // restocking: game is released into the nearest wood, or fish into the nearest pond, instead of taking one
+      var stock = d.hunt ? S.woods.reduce(function (a, w) { return a + gameIn(w); }, 0) : S.ponds.reduce(function (a, p) { return a + p.fish; }, 0);
+      if (prospecting(b, stock < W.minorKeep) && release(S, b, d)) return;
+    }
     var got = d.hunt ? takeGame(S, b) : takeFish(S, b);
     if (!got) return;                                     // nothing left to catch: the hunter waits
     var walk = dist(got.at, pointOf(b)) * W.walk * 2;      // there and back, carrying the catch
     b.pending.push({ at: S.t + walk, meat: got.meat });
+  }
+  // A hunter releases a rabbit into the nearest wood with room; a fisher puts a fish into the nearest pond with room.
+  function release(S, b, d) {
+    var hp = pointOf(b), best = null, bd = 1e9;
+    if (d.hunt) S.woods.forEach(function (w) { if (gameIn(w) < D.WILD.cap) { var q = dist({ x: w.cx, y: w.cy }, hp); if (q < bd) { bd = q; best = w; } } });
+    else S.ponds.forEach(function (p) { if (p.fish < p.cap) { var q = dist({ x: p.cx + 1, y: p.cy + 1 }, hp); if (q < bd) { bd = q; best = p; } } });
+    if (!best) return false;
+    if (d.hunt) best.game.rabbit = (best.game.rabbit || 0) + 1; else best.fish += 1;
+    return true;
   }
   // A building takes its inputs from one recipe: its usual inputs (uses), or its alternative (alt, such as corn for a barn).
   function inputSource(b, d) {
@@ -1317,7 +1417,7 @@
   // The miner or the stone mason walks out to the nearest outcrop of its kind, digs one unit, and walks it back to the hut.
   function digStep(S, b, dt, d) {
     var ore = !!d.miner;
-    if (!b.worker) return;
+    if (!b.worker || b.mode === 'prospect') return;   // prospecting: no digging
     b.t += dt * speedOfId(S, b.worker) * stageSpeed(b);
     if (b.t < d.every) return;
     var v = villagerOf(S, b.worker);
@@ -1385,6 +1485,8 @@
       if (tr.phase <= 0 && !town && q < sd) { sd = q; stump = tr; }                   // seedlings only away from the town
       if (tr.phase >= W.treePhases && !tr.worker && q < md) { md = q; mature = tr; }
     });
+    if (b.mode === 'prospect') mature = null;          // prospecting: plant, do not fell
+    if (b.mode === 'harvest') stump = null;            // harvesting: fell, do not plant
     var target = clear || stump || mature;
     if (!target) return false;
     var tp = { x: target.cx + 0.5, y: target.cy + 0.5 }, planting = !clear && !!stump;
@@ -1520,17 +1622,35 @@
       var ms = members(S, h), adults = ms.filter(isAdult).length, kids = ms.length - adults;
       // a family has a child only when everyone in it has eaten lately (a hungry family does not grow)
       var fed = ms.every(function (m) { return S.t - m.lastMeal <= hungerOf(m); });
-      if (fed && adults >= 2 && kids < d.kids && ms.length < d.adults + d.kids && S.rng() < W.birthChance) {
+      // a pregnancy: the mother (an adult woman) carries the child for a while, then it is born (see birthsDue)
+      var expecting = ms.some(function (m) { return m.pregnant; });
+      if (!expecting && fed && adults >= 2 && kids < d.kids && ms.length < d.adults + d.kids && S.rng() < W.birthChance) {
         var parents = ms.filter(isAdult).slice(0, 2);
-        var kid = addPerson(S, { age: 0, home: h, genes: inheritGenes(S, parents[0], parents[1]) });
-        // a natural expertise: the child starts with a quarter of the best of its parents' expertise and trades
-        var best = Math.max(parents[0].trained, parents[1].trained);
-        kid.trained = 0.25 * best;
-        parents.forEach(function (p) { for (var tt in p.trades) kid.trades[tt] = Math.max(kid.trades[tt] || 0, 0.25 * p.trades[tt]); });
-        S.log.push({ t: S.t, text: 'a child was born' });
+        var mother = parents.filter(function (p) { return p.sex === 'f'; })[0];
+        if (mother) {
+          mother.pregnant = true;
+          mother.dueAt = S.t + W.pregnancy * W.year;
+          mother.partner = parents.filter(function (p) { return p !== mother; })[0].id;
+          S.log.push({ t: S.t, text: 'a baby is on the way' });
+        }
       }
     });
     S.villagers.forEach(function (v) { if (v.waiting && isAdult(v)) moveOut(S, v); });
+    birthsDue(S);
+  }
+  // A pregnancy comes to term: the child is born at the mother's home, with the genes and expertise of both parents.
+  function birthsDue(S) {
+    S.villagers.slice().forEach(function (mother) {
+      if (!mother.pregnant || S.t < mother.dueAt) return;
+      mother.pregnant = false;
+      var father = villagerOf(S, mother.partner), h = mother.home;
+      if (!h || !father) return;   // the father is gone: the pregnancy ends
+      var kid = addPerson(S, { age: 0, home: h, genes: inheritGenes(S, mother, father) });
+      // a natural expertise: the child starts with a quarter of the best of its parents' expertise and trades
+      kid.trained = 0.25 * Math.max(mother.trained, father.trained);
+      [mother, father].forEach(function (p) { for (var tt in p.trades) kid.trades[tt] = Math.max(kid.trades[tt] || 0, 0.25 * p.trades[tt]); });
+      S.log.push({ t: S.t, text: 'a child was born' });
+    });
   }
   function immigrate(S) {
     // families come to a valley that has bread or meat to spare
@@ -1579,11 +1699,11 @@
       return null;
     }
     return {
-      v: 1, level: S.level.id, allowed: S.allowed, t: S.t, levelStart: S.levelStart, done: S.done, stars: S.stars,
-      stock: S.stock, made: S.made, fedRun: S.fedRun, nextId: S.nextId, nextBirth: S.nextBirth, nextImmigrant: S.nextImmigrant,
+      v: 1, level: S.level.id, allowed: S.allowed, decor: S.decor, t: S.t, levelStart: S.levelStart, done: S.done, stars: S.stars,
+      stock: S.stock, made: S.made, fedRun: S.fedRun, schoolSince: S.schoolSince, nextId: S.nextId, nextBirth: S.nextBirth, nextImmigrant: S.nextImmigrant,
       jobBoard: S.jobBoard.map(function (b) { return bIdx.get(b); }), dispatchT: S.dispatchT, regrowT: S.regrowT || 0, fishT: S.fishT || 0, tradeT: S.tradeT || 0, taxT: S.taxT || 0,
       villagers: S.villagers.map(function (v) {
-        return { id: v.id, age: v.age, sex: v.sex, genes: v.genes, home: v.home ? bIdx.get(v.home) : null, waiting: !!v.waiting, trained: v.trained,
+        return { id: v.id, age: v.age, sex: v.sex, genes: v.genes, home: v.home ? bIdx.get(v.home) : null, waiting: !!v.waiting, trained: v.trained, pregnant: !!v.pregnant, dueAt: v.dueAt, partner: v.partner,
           trades: v.trades, lastMeal: v.lastMeal, yearMark: v.yearMark, x: v.x, y: v.y, job: v.job ? { kind: v.job.kind, ref: refOf(v.job.ref) } : null };
       }),
       buildings: S.buildings.map(function (b) {
@@ -1608,12 +1728,13 @@
     var lv = D.levelById(d.level);
     if (!lv || d.v !== 1) throw new Error('not a valley save');
     if (d.stockAt) { STOCK.x = d.stockAt[0]; STOCK.y = d.stockAt[1]; }
+    var decor = d.decor || defaultDecor(d.level);
     var S = {
       level: lv, t: d.t, rng: rng(hashId(d.level) + Math.floor(d.t)), stock: d.stock, reserved: zero(), made: d.made,
       sites: [], buildings: [], stores: [], trees: [], rocks: [], woods: [], ponds: [], occ: {}, villagers: [], builders: [],
       camp: { camp: true, cx: STOCK.x, cy: STOCK.y, size: 1, meals: 0 }, done: d.done, stars: d.stars, goalsDone: [],
-      fedRun: d.fedRun, log: [], nextId: d.nextId, nextBirth: d.nextBirth, nextImmigrant: d.nextImmigrant, dispatchT: d.dispatchT,
-      violations: 0, lastViolation: null, allowed: d.allowed, levelStart: d.levelStart, regrowT: d.regrowT, fishT: d.fishT,
+      fedRun: d.fedRun, schoolSince: d.schoolSince, log: [], nextId: d.nextId, nextBirth: d.nextBirth, nextImmigrant: d.nextImmigrant, dispatchT: d.dispatchT,
+      violations: 0, lastViolation: null, allowed: d.allowed, decor: decor, levelStart: d.levelStart, regrowT: d.regrowT, fishT: d.fishT,
       tradeT: d.tradeT, taxT: d.taxT, jobBoard: []
     };
     RES.forEach(function (k) { if (S.stock[k] === undefined) S.stock[k] = 0; if (S.made[k] === undefined) S.made[k] = 0; });
@@ -1627,7 +1748,7 @@
     S.sites = d.sites.map(function (s) { return Object.assign({}, s, { upgrade: s.upgrade != null ? S.buildings[s.upgrade] : undefined }); });
     S.sites.forEach(function (s) { if (s.upgrade) s.upgrade.upgrading = s; });
     S.villagers = d.villagers.map(function (v) {
-      return { id: v.id, age: v.age, sex: v.sex, genes: v.genes, home: v.home != null ? S.buildings[v.home] : null, waiting: v.waiting, trained: v.trained,
+      return { id: v.id, age: v.age, sex: v.sex, genes: v.genes, home: v.home != null ? S.buildings[v.home] : null, waiting: v.waiting, trained: v.trained, pregnant: !!v.pregnant, dueAt: v.dueAt, partner: v.partner,
         trades: v.trades || {}, lastMeal: v.lastMeal, yearMark: v.yearMark, x: v.x, y: v.y, job: null, task: null };
     });
     d.villagers.forEach(function (v, i) {
@@ -1702,7 +1823,7 @@
       // the miner keeps three ore outcrops (the mason three stone ones) near the hut: when there are fewer, it goes out to prospect
       var ore = !!bd.miner;
       b.prospectT = (b.prospectT || 0) + dt;
-      if (b.prospectT >= W.prospectEvery && outcropNear(S, b, ore).length < W.minorKeep) { if (prospect(S, v, b, ore)) b.prospectT = 0; }
+      if (b.prospectT >= W.prospectEvery && prospecting(b, outcropNear(S, b, ore).length < W.minorKeep)) { if (prospect(S, v, b, ore)) b.prospectT = 0; }
     });
     if (!night) S.buildings.forEach(function (b) { produce(S, b, dt); });
     // catches arrive at the lodge after the walk
@@ -1742,7 +1863,9 @@
       if (b.caravanT >= W.year) { b.caravanT = 0; caravan(S, b); }   // a caravan a day
     });
     var school = S.buildings.some(function (b) { return b.type === 'school'; });
+    schoolEnrolment(S, school, dt);
     if (!night) S.villagers.forEach(function (v) {
+      if (v.enrolled) { v.trained += dt * W.schoolBonus; return; }   // enrolled adults study; they do not work
       if (!v.job) return;
       v.trained += dt * (school ? W.schoolBonus : 1);   // time on a job makes an expert; a school speeds it
       var bt = v.job.kind === 'building' ? v.job.ref.type : v.job.kind;
@@ -1768,7 +1891,7 @@
   var api = { N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
     goalProgress: goalProgress, buildable: buildable, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
-    freeArea: freeArea, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
+    setMode: setMode, freeArea: freeArea, occupied: function (S, x, y) { return !!S.occ[key(x, y)]; }, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
     hairOf: hairOf, clothOf: clothOf, heightOf: heightOf, nextLevel: nextLevel, serialize: serialize, deserialize: deserialize, workRate: workRate, upgrade: upgrade, damage: damage, ruin: ruin, effOf: effOf, crossBonus: crossBonus, deathChance: deathChance, setCrop: setCrop, yieldOut: yieldOut, tierOf: tierOf, brings: brings };
   root.C4SIM = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
