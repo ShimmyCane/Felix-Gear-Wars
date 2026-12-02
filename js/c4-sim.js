@@ -2172,6 +2172,63 @@
     st.log.push({ t: Math.round(S.t * 10) / 10, text: 'queue a ' + def(pick).name.toLowerCase() + ': the valley needs it' });
   }
 
+  // ---- objectives, dissected: each goal becomes the buildings it needs, prerequisites first. The assist keeps
+  // this list as its strategy and builds from it once the economy is stable (see strategyStep).
+  // The building that makes an item: the first in this preference order, else any building whose output it is.
+  var MAKER_PREF = { grain: 'farm', flour: 'mill', bread: 'bakery', planks: 'sawmill', wood: 'forester', stone: 'mason', meat: 'hunting',
+    milk: 'pasture', cheese: 'cheesemaker', feed: 'barn', eggs: 'coop', honey: 'apiary', wool: 'sheepfold', cloth: 'weaver', clothing: 'tailor',
+    beer: 'brewery', ore: 'mine', charcoal: 'charcoal', iron: 'forge', tools: 'smithy', remedy: 'apothecary', herbs: 'herbs', lard: 'butcher',
+    candles: 'chandlery', oil: 'oilpress', brass: 'brassworks', runes: 'runetower', care: 'hospital', sausages: 'bar', fancybread: 'bakery' };
+  function makerOf(item) {
+    if (MAKER_PREF[item]) return MAKER_PREF[item];
+    var t = Object.keys(D.BUILD).filter(function (k) { return D.BUILD[k].makes === item && k !== 'store'; })[0];
+    return t || null;
+  }
+  function dissect(S, lv) {
+    var order = [], seen = {};
+    var visit = function (t, depth) {
+      if (!t || seen[t] || depth > 12) return;
+      seen[t] = true;
+      var d = D.BUILD[t];
+      if (!d) return;
+      if (costOf(t).planks) visit('sawmill', depth + 1);                       // planks first
+      Object.keys(d.uses || {}).forEach(function (item) { visit(makerOf(item), depth + 1); });   // inputs first
+      if (d.farm) { /* a farm needs nothing */ }
+      order.push(t);
+    };
+    (lv.goals || []).forEach(function (g) {
+      if (g.t === 'built') { visit(g.b, 0); }
+      else if (g.t === 'made' || g.t === 'stock') { visit(makerOf(g.item), 0); }
+      else if (g.t === 'res') { visit('house', 0); }
+    });
+    // the list asks for each building once; the strategy counts how many the goals need
+    var need = {};
+    (lv.goals || []).forEach(function (g) { if (g.t === 'built') need[g.b] = Math.max(need[g.b] || 0, g.n); });
+    return order.map(function (t) { return { type: t, n: need[t] || 1 }; });
+  }
+  // The economy is stable when the food covers the people, a carrier is free, and no building is waiting on materials.
+  function economyStable(S) {
+    var people = S.villagers.length;
+    var food = FOOD_KINDS.reduce(function (n, f) { return n + (S.stock[f] || 0); }, 0);
+    var freeAdults = S.villagers.filter(function (v) { return !v.job && isAdult(v); }).length;
+    var carriers = Math.max(1, Math.ceil(CARRY_SHARE * people));
+    var waiting = S.sites.some(function (x) { return !complete(x); });
+    return food >= FOOD_PER_PERSON * people && freeAdults >= carriers && !waiting && S.sites.length <= 1;
+  }
+  // Once stable, the next strategy building is queued (if the goals still need it and nothing else is queued).
+  function strategyStep(S, st) {
+    if (!st.strategy || !st.strategy.length || st.urgent || S.sites.length || !economyStable(S)) return;
+    var next = null;
+    st.strategy.forEach(function (x) { if (!next && countOf(S, x.type) + st.queue.filter(function (t) { return t === x.type; }).length < x.n) next = x.type; });
+    if (!next || S.allowed.indexOf(next) < 0) return;
+    var cost = costOf(next);
+    var wood = (S.stock.wood || 0) + 2 * (S.stock.planks || 0);
+    var pay = Object.keys(cost).every(function (k) { return k === 'wood' ? wood >= cost[k] : (S.stock[k] || 0) >= cost[k]; });
+    if (!pay) return;
+    st.queue.unshift(next); st.urgent = next;
+    st.log.push({ t: Math.round(S.t * 10) / 10, text: 'strategy: the economy is steady, so build the ' + def(next).name.toLowerCase() + ' for the goals' });
+  }
+
   // ---- AI assist: a helper that plays alongside the player. Before each building it looks a little
   // way ahead: it tries each kind of building the plan still asks for, on the nearest free squares,
   // plays each choice forward on a copy of the valley for a while (the rest of the plan, staffing included),
@@ -2238,6 +2295,7 @@
     S.carryReserve = CARRY_SHARE;
     st.progressAt = null;
     st.assist = { plan: plan, horizon: D.ASSIST.horizon };
+    st.strategy = dissect(S, S.level);
     st.choose = assistPick;
     return st;
   }
@@ -2257,6 +2315,7 @@
     balanceWorkers(S, st);
     balanceQueue(S, st);
     balanceUpgrades(S, st);
+    strategyStep(S, st);
     assistSuggest(S, st);
     autoplayAct(S, st.assist.plan, st);
     return st.log.slice(n).map(function (e) {

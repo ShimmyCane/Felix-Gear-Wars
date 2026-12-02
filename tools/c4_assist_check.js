@@ -13,7 +13,9 @@ const SIM = require(path.join(ROOT, 'js', 'c4-sim.js'));
 const plans = (globalThis.C4WORLDS && globalThis.C4WORLDS.plans) || {};
 const layouts = (globalThis.C4WORLDS && globalThis.C4WORLDS.layouts) || {};
 const EMPTY = { order: [], gate: 2, prio: [], treesFirst: false, autoHouse: false, spare: 1 };
-const ids = process.argv.slice(2).length ? process.argv.slice(2)
+const NO_PLAN = process.argv.includes('--no-plan');   // ignore the saved plans: the assist works from the objectives alone
+const args = process.argv.slice(2).filter(function (a) { return a !== '--no-plan'; });
+const ids = args.length ? args
   : D.LEVELS.filter(function (l) { return l.ch <= 3 && !l.free; }).map(function (l) { return l.id; });
 
 function check(id) {
@@ -22,7 +24,7 @@ function check(id) {
   d.level = id; d.done = false; d.stars = 0; d.levelStart = d.t;
   d.allowed = (d.allowed || []).concat(lv.allow).filter(function (t, i, a) { return a.indexOf(t) === i; });
   const S = SIM.deserialize(d);
-  const plan = plans[id] || EMPTY;
+  const plan = (!NO_PLAN && plans[id]) || EMPTY;
   const st = SIM.assistStart(S, plan);
   const start = S.t, maxT = Math.min(2400, Math.max(900, 3 * lv.par));
   let since = 0, stallAt = null;
@@ -36,7 +38,7 @@ function check(id) {
   return {
     id: id, title: lv.title, par: lv.par, done: S.done, time: S.done ? Math.round((S.t - start) * 10) / 10 : null,
     stars: S.stars, people: S.villagers.length, bad: st.bad, stalledAt: stallAt, unmet: unmet, stuckSites: stuck,
-    hasPlan: !!plans[id]
+    hasPlan: !!plans[id] && !NO_PLAN
   };
 }
 
