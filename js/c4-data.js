@@ -259,6 +259,10 @@
 
   // The version log, newest first. Shown in the Settings drawer of Campaign 4.
   var VERSIONS = [
+    { v: '0.3.8', when: '2026-12-02', notes: [
+      'The smithy, forge, charcoal kiln, garden hall and apiary are redrawn at four times the detail, with three stages each',
+      'Glowing hearths and furnaces, a hammer and sparks, a smoking kiln mound, swaying herbs and circling bees'
+    ] },
     { v: '0.3.7', when: '2026-12-02', notes: [
       'The tailor, apothecary, sheepfold, cotton weaver and chicken coop are redrawn at four times the detail, with three stages each',
       'Sheep and hens have their own drawings: sheep graze, hens peck and eggs appear in the basket'
