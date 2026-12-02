@@ -1133,9 +1133,18 @@
     });
     // the hungry who are free go and get their own food
     S.villagers.forEach(function (v) { if (!v.task && S.t - v.lastMeal > hungerOf(v)) assignSelfMeal(S, v); });
-    // building comes last: only the people left idle after the carrying, the inputs and the meals go to the sites
+    // a surge: many sites are ready and waiting for builders, so every carrier leaves its load and builds for a while
+    var ready = S.sites.filter(function (s) { return !s.rubble && complete(s) && s.labour < s.need; }).length;
+    if (ready >= W.surgeSites) S.surgeUntil = S.t + W.surgeHold;
+    var surge = (S.surgeUntil || 0) > S.t;
+    if (surge && ready > 0) S.villagers.forEach(function (v) {
+      if (v.task && !v.job && isAdult(v) && LABOUR[v.task.kind] && v.task.kind !== 'labour' && v.task.kind !== 'meal') cancelTask(S, v);
+    });
+    // building comes first in a surge; otherwise it takes only the people left idle after the carrying, the inputs and the meals
     var reqs = requests(S);
-    reqs = reqs.filter(function (r) { return r.kind !== 'labour'; }).concat(reqs.filter(function (r) { return r.kind === 'labour'; }));
+    reqs = surge
+      ? reqs.filter(function (r) { return r.kind === 'labour'; }).concat(reqs.filter(function (r) { return r.kind !== 'labour'; }))
+      : reqs.filter(function (r) { return r.kind !== 'labour'; }).concat(reqs.filter(function (r) { return r.kind === 'labour'; }));
     reqs.forEach(function (r) {
       // a building that fetches its own inputs (the bakery, the sawmill): its worker goes for them first, when free, whatever the labour count
       // the owner of a workplace (its shopkeeper, baker, tailor...) fetches its own goods and takes its own output away first, when free
@@ -1145,6 +1154,7 @@
         if (mine0 && !mine0.task && assignRequest(S, mine0, r)) return;
       }
       // carrying is capped (a small share of the adults); building takes whoever is idle; families carry their own meals
+      if (surge && LABOUR[r.kind] && r.kind !== 'meal' && r.kind !== 'labour') return;   // in a surge the carrying waits: the people build
       if (LABOUR[r.kind] && r.kind !== 'meal' && r.kind !== 'labour' && laborers(S) >= laborCap(S)) return;
       var idle = S.villagers.filter(function (v) { return !v.job && !v.task && (isAdult(v) || (LABOUR[r.kind] && v.age >= W.childWork)); });
       var v = nearestTo(idle, r.at), pulledNow = false;
