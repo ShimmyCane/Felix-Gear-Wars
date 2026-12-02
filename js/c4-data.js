@@ -4,7 +4,7 @@
   'use strict';
 
   // Tax a home pays each minute while the counting house is staffed (bigger homes pay more).
-  var TAX = { cottage: 1, manor: 2 };
+  var TAX = { cottage: 3, manor: 6 };   // coins each day (the counting house collects them once a day)
 
   var CHAPTERS = [
     { n: 1, title: 'First Houses', blurb: 'A roof, a farm, and the wood and stone for the walls.' },
@@ -85,7 +85,7 @@
   // Game in the woods: each kind, its meat per animal, and how long a hunter takes to catch one.
   // Fish: each fish gives fishMeat, and a fishing spot (a pond) refills slowly.
   var GAME = { rabbit: { meat: 2, weight: 3 }, deer: { meat: 6, weight: 1 } };
-  var WILD = { cap: 6, refill: 30, fishCap: 10, fishRefill: 20, fishMeat: 2, pondStart: 6 };
+  var WILD = { cap: 6, refillsPerDay: 6, fishCap: 10, fishRefillsPerDay: 9, fishMeat: 2, pondStart: 6 };   // game and fish come back a number of times a day
 
   var WORK = {
     year: 180,                     // a year is one day: 165 seconds of sun, then the night (below)
@@ -94,7 +94,7 @@
     postAfter: 120,               // a vacancy open this long goes on the job board (seconds)
     carryMult: 1,                  // labourers carry this many times the usual load (set in the Settings drawer)
     caravanUnits: 100,             // a market's caravan takes up to this many surplus units, and brings up to this many of what is short
-    caravanEvery: 180,             // and it comes once a year (one 180-second day)
+    caravanMult: 1,                // the Settings slider: how many more units each caravan carries
     childWork: 6,                  // children can work from this age, at 25% speed, growing to 100% by 12 (they go to school until then)
     childStart: 0.25, childFull: 12,
     adultAge: 16,                  // children grow up at this age and may move out

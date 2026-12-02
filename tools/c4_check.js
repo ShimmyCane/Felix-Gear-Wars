@@ -29,6 +29,8 @@ function planFor(level) {
   const needsGrain = level.goals.some(function (g) { return (g.t === 'made' || g.t === 'stock') && (g.item === 'grain' || g.item === 'flour'); }) ||
     plan.some(function (t) { return ['barn', 'mill', 'brewery', 'sty', 'tailor'].includes(t); });
   if (needsGrain && level.allow.includes('farm')) plan.unshift('farm');
+  // where the level allows a market, it has one: the bank buys what runs short and sells the surplus
+  if (level.allow.includes('market') && level.goals.some(function (g) { return g.t === 'made'; })) plan.push('market');
   // A level that asks for everyone fed gets a fishery (meat is the second food), a second bakery and a store.
   if (level.goals.some(function (g) { return g.t === 'fed'; })) {
     if (level.allow.includes('fishery')) plan.push('fishery');

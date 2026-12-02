@@ -207,14 +207,22 @@
     return clamp(1 + (happiness(S, v) - 50) / 200, 0.8, 1.2) * workRate(v);
   }
   function speedOfId(S, id) { var v = villagerOf(S, id); return v ? speedOf(S, v) : 1; }
-  // The market is the bank. Each market sends a caravan every caravanEvery seconds. The caravan takes up to caravanUnits of
+  // The market is the bank. Each market sends a caravan once a day. The caravan takes up to caravanUnits of
   // surplus above the floor (the base stockpile, or a tenth of the gold: whichever is more) for 2 coins each, and brings up
   // to caravanUnits of what is short (below the base stockpile) for 3 coins each. So the gold always keeps the valley even.
-  var BUY_IN = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'iron', 'ore', 'herbs', 'honey'];
+  // every input any building takes in: the caravan buys whichever of them runs short
+  var BUY_IN = (function () {
+    var list = [];
+    Object.keys(D.BUILD).forEach(function (t) {
+      var d = D.BUILD[t];
+      Object.keys(Object.assign({}, d.uses, d.alt)).forEach(function (i) { if (list.indexOf(i) < 0 && i !== 'coins') list.push(i); });
+    });
+    return list;
+  })();
   var BASE_STOCK = 25, GOLD_RESERVE = 30;
   function marketFloor(S) { return Math.max(BASE_STOCK, Math.floor(S.stock.coins / 10)); }
   function caravan(S, b) {
-    var stage = (b.upgrade && b.upgrade.stage) || b.stage || 1, units = Math.round(W.caravanUnits * (1 + 0.5 * (stage - 1))), sold = 0, bought = 0, floor = marketFloor(S);
+    var stage = (b.upgrade && b.upgrade.stage) || b.stage || 1, units = Math.round(W.caravanUnits * W.caravanMult * (1 + 0.5 * (stage - 1))), sold = 0, bought = 0, floor = marketFloor(S);
     while (sold < units) {
       var big = null;
       RES.forEach(function (i) { if (i !== 'coins' && S.stock[i] > floor && (!big || S.stock[i] > S.stock[big])) big = i; });
@@ -1687,19 +1695,19 @@
       });
     });
     S.regrowT = (S.regrowT || 0) + dt;
-    if (S.regrowT >= D.WILD.refill) {
+    if (S.regrowT >= W.year / D.WILD.refillsPerDay) {
       S.regrowT = 0;
       S.woods.forEach(function (w) { if (gameIn(w) < D.WILD.cap) { if (S.rng() < 0.6) w.game.rabbit = (w.game.rabbit || 0) + 1; else w.game.deer = (w.game.deer || 0) + 1; } });
     }
     S.fishT = (S.fishT || 0) + dt;
-    if (S.fishT >= D.WILD.fishRefill) {
+    if (S.fishT >= W.year / D.WILD.fishRefillsPerDay) {
       S.fishT = 0;
       S.ponds.forEach(function (p) { if (p.fish < p.cap) p.fish += 1; });
     }
-    // The tax collector: while the counting house has a worker, every cottage and manor with people in it pays a coin each minute.
+    // The tax collector: while the counting house has a worker, every cottage and manor with people in it pays once a day.
     if (S.buildings.some(function (b) { return b.type === 'counting' && b.worker; })) {
       S.taxT = (S.taxT || 0) + dt;
-      if (S.taxT >= 60) {
+      if (S.taxT >= W.year) {
         S.taxT = 0;
         S.buildings.forEach(function (h) {
           var rate = D.TAX[h.type];
@@ -1710,7 +1718,7 @@
     S.buildings.forEach(function (b) {
       if (!def(b.type).bank) return;
       b.caravanT = (b.caravanT || 0) + dt * stageSpeed(b);   // an upgraded market's caravans come sooner and carry more
-      if (b.caravanT >= W.caravanEvery) { b.caravanT = 0; caravan(S, b); }
+      if (b.caravanT >= W.year) { b.caravanT = 0; caravan(S, b); }   // a caravan a day
     });
     var school = S.buildings.some(function (b) { return b.type === 'school'; });
     if (!night) S.villagers.forEach(function (v) {

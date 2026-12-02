@@ -154,6 +154,9 @@
   function setAutoStockSetting(on) { try { localStorage.setItem(AUTO_STOCK_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ } }
   function teleportSetting() { try { return localStorage.getItem(TELE_KEY) === '1'; } catch (e) { return false; } }
   function setTeleportSetting(on) { try { localStorage.setItem(TELE_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ } }
+  var CARAVAN_KEY = 'fgw.c4caravan';
+  function caravanSetting() { try { var v = parseFloat(localStorage.getItem(CARAVAN_KEY)); if (v >= 0.5 && v <= 5) return v; } catch (e) { /* ignore */ } return 1; }
+  function setCaravanSetting(v) { try { localStorage.setItem(CARAVAN_KEY, String(v)); } catch (e) { /* ignore */ } $('caravanLabel').textContent = v + '×'; }
   var CARRY_KEY = 'fgw.c4carry';
   function carrySetting() {
     try { var v = parseFloat(localStorage.getItem(CARRY_KEY)); if (v >= 0.5 && v <= 10) return v; } catch (e) { /* ignore */ }
@@ -213,6 +216,7 @@
     current = D.levelById(id);
     D.WORK.costMult = costSetting();
     D.WORK.carryMult = carrySetting();
+    D.WORK.caravanMult = caravanSetting();
     D.WORK.teleport = teleportSetting();
     D.WORK.autoStock = autoStockSetting();
     if (loaded) S = loaded;
@@ -794,6 +798,9 @@
     $('autoStockToggle').checked = autoStockSetting();
     $('autoStockToggle').addEventListener('change', function () { setAutoStockSetting(this.checked); });
     $('teleportToggle').addEventListener('change', function () { setTeleportSetting(this.checked); });
+    $('caravanSlider').value = String(caravanSetting());
+    setCaravanSetting(caravanSetting());
+    $('caravanSlider').addEventListener('input', function () { setCaravanSetting(parseFloat(this.value)); });
     $('carrySlider').value = String(carrySetting());
     setCarrySetting(carrySetting());
     $('carrySlider').addEventListener('input', function () { setCarrySetting(parseFloat(this.value)); });
