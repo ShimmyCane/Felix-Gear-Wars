@@ -904,7 +904,7 @@
     return true;
   }
   function assignLabour(S, v, site) {
-    if (site.crew >= 2) return false;
+    if (site.crew >= W.crewMax) return false;
     site.crew++;
     var tp = pointOf(site);
     v.task = { kind: 'labour', ref: site, i: 0, t: 0, end: tp, legs: [walkLeg(S, vpos(v), tp)] };
@@ -949,7 +949,7 @@
   // Labourers: the people carrying, building or fetching (not working a trade). No more than a quarter of the adults.
   var LABOUR = { supply: 1, labour: 1, haul: 1, run: 1, meal: 1 };
   function laborCap(S) { return Math.max(1, Math.floor(W.laborShare * S.villagers.filter(isAdult).length)); }
-  function laborers(S) { return S.villagers.filter(function (v) { return v.task && isAdult(v) && LABOUR[v.task.kind]; }).length; }
+  function laborers(S) { return S.villagers.filter(function (v) { return v.task && isAdult(v) && LABOUR[v.task.kind] && v.task.kind !== 'labour'; }).length; }
   // The day: the last nightLength seconds of each year are night.
   function isNight(S) { return (S.t % W.year) >= W.year - W.nightLength; }
 
@@ -966,7 +966,7 @@
       miss.forEach(function (it) {
         if (sent < 2 && available(S, supplySource(S, it)) > 0) { R.push({ kind: 'supply', ref: site, item: it, prio: 0, urgency: 1, at: pointOf(site) }); sent++; }
       });
-      if (!miss.length && complete(site) && site.labour < site.need && site.crew < 2)
+      if (!miss.length && complete(site) && site.labour < site.need && site.crew < W.crewMax)
         R.push({ kind: 'labour', ref: site, prio: 0, urgency: 1, at: pointOf(site) });
     });
     S.buildings.forEach(function (b) {
@@ -1120,13 +1120,17 @@
     });
     // the hungry who are free go and get their own food
     S.villagers.forEach(function (v) { if (!v.task && S.t - v.lastMeal > hungerOf(v)) assignSelfMeal(S, v); });
-    requests(S).forEach(function (r) {
+    // building comes last: only the people left idle after the carrying, the inputs and the meals go to the sites
+    var reqs = requests(S);
+    reqs = reqs.filter(function (r) { return r.kind !== 'labour'; }).concat(reqs.filter(function (r) { return r.kind === 'labour'; }));
+    reqs.forEach(function (r) {
       // a building that fetches its own inputs (the bakery, the sawmill): its worker goes for them first, when free, whatever the labour count
       if (r.kind === 'run' && r.prio === 1 && def(r.ref.type).ownInputs && r.ref.worker) {   // only for what the next cycle needs: a worker away topping up makes nothing
         var mine0 = villagerOf(S, r.ref.worker);
         if (mine0 && !mine0.task && assignRequest(S, mine0, r)) return;
       }
-      if (LABOUR[r.kind] && r.kind !== 'meal' && laborers(S) >= laborCap(S)) return;   // a quarter of the adults at most on carrying and building (families carry their own meals)
+      // carrying is capped (a small share of the adults); building takes whoever is idle; families carry their own meals
+      if (LABOUR[r.kind] && r.kind !== 'meal' && r.kind !== 'labour' && laborers(S) >= laborCap(S)) return;
       var idle = S.villagers.filter(function (v) { return !v.job && !v.task && (isAdult(v) || (LABOUR[r.kind] && v.age >= W.childWork)); });
       var v = nearestTo(idle, r.at), pulledNow = false;
       // a building that fetches its own inputs (the bakery): its worker goes, if free
