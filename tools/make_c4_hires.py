@@ -33,6 +33,7 @@ import c4_hires_batch4 as b4  # noqa: E402
 import c4_hires_batch5 as b5  # noqa: E402
 import c4_hires_batch6 as b6  # noqa: E402
 import c4_hires_caravan as cvn  # noqa: E402
+import c4_hires_beasts as bs  # noqa: E402
 import c4_hires_staffing as stf  # noqa: E402
 
 ROOT = os.path.join(HERE, '..')
@@ -966,6 +967,7 @@ def write_prompts_md(specs):
     allp.update(b5.B5_PROMPTS)
     allp.update(b6.B6_PROMPTS)
     allp['caravan'] = cvn.CARAVAN_PROMPT
+    allp.update(bs.BEAST_PROMPTS)
     for key in ('farm', 'windmill', 'bakery', 'barn', 'brewery', 'sty', 'bar', 'house', 'shack', 'cottage', 'manor', 'forester', 'mine', 'mason', 'hunting', 'fishery', 'townhall', 'store', 'sawmill', 'pasture', 'cheesemaker', 'tailor', 'apothecary', 'sheepfold', 'weaver', 'coop', 'smithy', 'forge', 'charcoal', 'herbs', 'apiary', 'butcher', 'chandlery', 'school', 'counting', 'bridge', 'market', 'cart', 'trading', 'hospital', 'keep', 'oilpress', 'brassworks', 'runetower', 'rubble', 'crate', 'caravan'):
         p = allp[key]
         L += ['## ' + names[key], '', '**Original prompt.** ' + p['original'], '', '**Expanded prompt.** ' + p['expanded'], '']
@@ -1033,7 +1035,7 @@ REGISTRY = {
     'market': [b5.build_market], 'trading': [b5.build_trading], 'keep': [b5.build_keep],
     'oilpress': [lambda: b6.build_oilpress(1), lambda: b6.build_oilpress(2), lambda: b6.build_oilpress(3)], 'brassworks': [lambda: b6.build_brassworks(1), lambda: b6.build_brassworks(2), lambda: b6.build_brassworks(3)], 'runetower': [lambda: b6.build_runetower(1), lambda: b6.build_runetower(2), lambda: b6.build_runetower(3)],
     'rubble': [b6.build_rubble], 'crate': [b6.build_crate],
-    'caravan': [cvn.build_caravan],
+    'caravan': [cvn.build_caravan], 'dog': [bs.build_dog], 'boar': [bs.build_boar],
     'sheep': [ws.build_sheep], 'chicken': [ws.build_chicken],
     'forester': [lambda: hu.build_forester(1), lambda: hu.build_forester(2), lambda: hu.build_forester(3)],
     'mine': [lambda: hu.build_mine(1), lambda: hu.build_mine(2), lambda: hu.build_mine(3)],
@@ -1062,7 +1064,7 @@ PAGE_GROUPS = [('farm', 'Farm', ['farm']), ('mill', 'Windmill', ['mill']), ('bak
                ('butcher', 'Butcher', ['butcher']), ('chandlery', 'Chandlery', ['chandlery']), ('school', 'School', ['school']), ('counting', 'Counting house', ['counting']), ('bridge', 'Bridge', ['bridge']),
                ('market', 'Market', ['market']), ('cart', 'Cart house', ['cart']), ('trading', 'Trading post', ['trading']), ('hospital', 'Hospital', ['hospital']), ('keep', 'Keep', ['keep']),
                ('oilpress', 'Oil press', ['oilpress']), ('brassworks', 'Brass works', ['brassworks']), ('runetower', 'Rune tower', ['runetower']), ('rubble', 'Rubble', ['rubble']), ('crate', 'Stockpile crate', ['crate']), ('caravan', 'Market caravan', ['caravan']),
-               ('animals', 'Animals', ['deer', 'rabbit', 'pig', 'cow', 'sheep', 'chicken']), ('villager', 'Villagers', ['villager'])]
+               ('animals', 'Animals', ['deer', 'rabbit', 'pig', 'cow', 'sheep', 'chicken', 'dog', 'boar']), ('villager', 'Villagers', ['villager'])]
 DISPLAY = {'farm': 'Farm', 'mill': 'Windmill', 'bakery': 'Bakery'}
 TIER_NAMES = {'mill': ['The Old Mill', 'The Grinding House', 'The Great Mill'], 'bakery': ['The Village Oven', 'The Busy Bakehouse', 'The Bakery Shop']}
 TIER_NAMES.update(ch.TIER_NAMES)
@@ -1292,7 +1294,10 @@ def write_game_data(ids, specs):
         tiers = []
         for fn in REGISTRY[k]:
             sid = fn().id
-            sp = specs[sid]
+            sp = dict(specs[sid])
+            gone = lambda t: t.startswith(stf.PREFIXES)      # the viewer's staff are not drawn into the game (the sim's villagers do the work there)
+            sp['parts'] = [p for p in sp['parts'] if not gone(p['t'])]
+            sp['anims'] = {n: dict(a, o={t: q for t, q in a['o'].items() if not gone(t)}) for n, a in sp['anims'].items()}
             tags = sorted({p['t'] for p in sp['parts']})
             parts = pack_parts(sp, tags, lambda c: int(c[1:], 16))
             keep = set(GAME_ANIMS[k].values())

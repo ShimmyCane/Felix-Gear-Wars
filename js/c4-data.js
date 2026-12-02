@@ -259,6 +259,10 @@
 
   // The version log, newest first. Shown in the Settings drawer of Campaign 4.
   var VERSIONS = [
+    { v: '0.3.14', when: '2026-12-02', notes: [
+      'Every redrawn building has its worker drawn into the hi-res picture for review (the game keeps drawing its villagers at work)',
+      'The butcher, chandler, shepherd, weaver and barkeep get their own clothes; the garden hall has a glasshouse at its third stage; the dog and the boar are drawn as their own animals'
+    ] },
     { v: '0.3.13', when: '2026-12-02', notes: [
       'Every building now has a worker: the school needs a teacher (training bonus and enrolment), the keep a guard (the safer valley), the market a merchant (the caravan), and the tavern a barkeep (evening meals)',
       'Each takes one adult off other work, like any workplace; a vacancy goes on the job board and is outlined in gold when you pick a villager'

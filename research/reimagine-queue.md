@@ -21,11 +21,11 @@ The workers are drawn into each redrawn building as a villager doing the job, in
 
 | Batch | Buildings | State |
 |---|---|---|
-| A | tailor, apothecary, sheepfold, weaver, coop | drawn, in review |
-| B | smithy, forge, charcoal, herbs (+ a glasshouse at stage 3), apiary (+ check the four skeps) | queued |
-| C | butcher, chandlery, school, counting house, market | queued |
-| D | cart house, hospital, keep, oil press, brass works | queued |
-| E | rune tower, sawmill, pasture, cheese maker, barn | queued |
-| F | the dog and the boar as their own rigs (the game does not draw animals yet) | queued |
+| A | tailor, apothecary, sheepfold, weaver, coop | done |
+| B | smithy, forge, charcoal, herbs (with a glasshouse at stage 3), apiary | done |
+| C | butcher, chandlery, school, counting house, market | done |
+| D | cart house, hospital, keep, oil press, brass works | done |
+| E | rune tower, sawmill, pasture, cheese maker, barn | done |
+| F | the dog and the boar as their own rigs (the game does not draw animals yet) | done (viewer only) |
 
 New roles with their own look: butcher, chandler, shepherd, weaver, barkeep (`js/c4-art.js`).
