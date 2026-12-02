@@ -396,6 +396,16 @@ def coop(g):
     g.box(8, 19, 0, 12, 20, 3, 'dark')          # the pop door
 
 
+def sheepfold(g):
+    g.box(1, 1, 0, 19, 19, 1, 'grass')
+    g.box(1, 1, 0, 19, 2, 2, 'wood')            # a hurdle fold (replaced by the hi-res drawing)
+
+
+def weaver(g):
+    g.box(1, 1, 0, 19, 19, 5, 'cream')
+    g.roof(1, 1, 19, 19, 5, 'cloth', 2)
+
+
 def coop_yard(g):
     g.box(0, 0, 0, 20, 20, 1, 'grass')
     g.box(0, 0, 1, 20, 1, 2, 'wood')            # a fence round the run
@@ -621,6 +631,14 @@ BUILDINGS = [
      'Chickens eat feed and lay eggs. Eggs are food for the valley.',
      'A two-by-two chicken coop: a low wooden coop with a red-brown roof, cream nest boxes and a dark pop door, storybook folk style.',
      [('hens', 3, 2, 'the hens shuffle and peck in the run')]),
+    ('sheepfold', 'Sheepfold', 2, sheepfold,
+     'Sheep eat feed and give wool, one for one. A shepherd tends them.',
+     'A two-by-two sheepfold: a hurdle fold on grass with woolly sheep, a shelter and a hay rack, storybook folk style.',
+     [('sheep', 6, 2, 'the sheep graze and shake their tails')]),
+    ('weaver', 'Cotton weaver', 2, weaver,
+     'Two wool make a cloth.',
+     'A two-by-two cotton weaver: a plaster workshop with an indigo roof, open on a loom, with a spinning wheel, storybook folk style.',
+     [('loom', 8, 4, 'the shuttle runs across the loom')]),
     ('forester', 'Forester hut', 1, forester_hut,
      'A forester replants the stumps in the woods with seedlings, so the wood renews itself.',
      'A two-by-two forester hut: a timber hut with a dark roof, a tray of seedlings by the door, storybook folk style.',
@@ -722,6 +740,12 @@ DETAIL = {
     'coop': {'layout': 'A low wooden coop with a run fenced in grass and nest boxes along one wall.',
              'outdoors': 'Hens scratching in the run, eggs gathered from the nest boxes, feed carried in.',
              'moving': ['the hens', 'the poultry keeper']},
+    'sheepfold': {'layout': 'A hurdle fold on a grassy slope with a shelter and a hay rack.',
+                  'outdoors': 'Sheep graze, wool bales stand by the gate.',
+                  'moving': ['the sheep']},
+    'weaver': {'layout': 'A plaster workshop open on a loom, a spinning wheel outside.',
+               'outdoors': 'Wool bales by the wall, dyed yarn on a rack.',
+               'moving': ['the shuttle', 'the spinning wheel']},
     'counting': {'layout': 'A stone office with a green roof, a door onto the square and a ledger shelf inside.',
                  'outdoors': 'Carts of planks being weighed, clerks coming and going with tallies.',
                  'moving': ['a page turning in the window', 'the clerk at the door']},
