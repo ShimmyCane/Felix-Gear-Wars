@@ -31,6 +31,10 @@
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function def(type) { return D.BUILD[type]; }
   function sizeOf(type) { return def(type).size || 1; }
+  // A footprint is w cells wide and h cells deep. Most buildings are square; a few are not (the shack is one by two).
+  function footOf(type) { var d = def(type); return { w: d.w || d.size || 1, h: d.h || d.size || 1 }; }
+  function fw(o) { return o.w || o.size || 1; }
+  function fh(o) { return o.h || o.size || 1; }
   // The advanced buildings (tiers 2 and 3) are built of planks; the beginners' wood can be planks too, two wood to a plank.
   function costOf(type) {
     var c = {}, m = W.costMult || 1, advanced = D.TIER2.indexOf(type) >= 0 || D.TIER3.indexOf(type) >= 0;
@@ -41,7 +45,7 @@
     return c;
   }
   function dist(a, b) { return Math.abs(a.x - b.x) + Math.abs(a.y - b.y); }
-  function pointOf(o) { var s = (o.size || 1) / 2; return { x: o.cx + s, y: o.cy + s }; }
+  function pointOf(o) { return { x: o.cx + fw(o) / 2, y: o.cy + fh(o) / 2 }; }
   function storePt(s) { return { x: s.x + 0.5, y: s.y + 0.5 }; }
   function vpos(v) { return { x: v.x, y: v.y }; }
 
@@ -281,8 +285,8 @@
     S.stores.forEach(function (s) { var d = dist(storePt(s), p); if (d < bd) { bd = d; best = s; } });
     return best;
   }
-  function freeArea(S, x0, y0, size) {
-    for (var x = x0; x < x0 + size; x++) for (var y = y0; y < y0 + size; y++) {
+  function freeArea(S, x0, y0, w, h) {
+    for (var x = x0; x < x0 + w; x++) for (var y = y0; y < y0 + h; y++) {
       if (x < 0 || y < 0 || x >= S.N || y >= S.N) return 'off the grid';
       var o = S.occ[key(x, y)];
       if (o && !isStump(o)) return 'taken';     // a felled tree's stump is open ground
@@ -311,8 +315,8 @@
     STOCK.x += w; STOCK.y += w;
     S.occ = {};
     S.occ[key(STOCK.x, STOCK.y)] = { kind: 'stock' };
-    S.buildings.forEach(function (b) { for (var x = b.cx; x < b.cx + b.size; x++) for (var y = b.cy; y < b.cy + b.size; y++) S.occ[key(x, y)] = { kind: 'building', ref: b }; });
-    S.sites.forEach(function (s) { if (s.upgrade) return; for (var x = s.cx; x < s.cx + s.size; x++) for (var y = s.cy; y < s.cy + s.size; y++) S.occ[key(x, y)] = { kind: 'site', ref: s }; });
+    S.buildings.forEach(function (b) { for (var x = b.cx; x < b.cx + fw(b); x++) for (var y = b.cy; y < b.cy + fh(b); y++) S.occ[key(x, y)] = { kind: 'building', ref: b }; });
+    S.sites.forEach(function (s) { if (s.upgrade) return; for (var x = s.cx; x < s.cx + fw(s); x++) for (var y = s.cy; y < s.cy + fh(s); y++) S.occ[key(x, y)] = { kind: 'site', ref: s }; });
     S.trees.forEach(function (t) { S.occ[key(t.cx, t.cy)] = { kind: 'tree', ref: t }; });
     S.rocks.forEach(function (r) { S.occ[key(r.cx, r.cy)] = { kind: 'rock', ref: r }; });
     S.ponds.forEach(function (p) { for (var x = p.cx; x < p.cx + 2; x++) for (var y = p.cy; y < p.cy + 2; y++) S.occ[key(x, y)] = { kind: 'water' }; });
@@ -359,17 +363,17 @@
     if ((S.allowed || S.level.allow).indexOf(type) < 0 && !unlockedNow(S, type)) return 'not in this level';
     var need = missingNeeds(S, type);
     if (need) return need;
-    var size = sizeOf(type), x, y, o;
+    var f = footOf(type), x, y, o;
     if (def(type).bridge) {
       o = S.occ[key(cx, cy)];
       if (!o || o.kind !== 'river') return o ? 'taken' : 'a bridge goes over a river';
       return null;
     }
-    for (x = cx; x < cx + size; x++) for (y = cy; y < cy + size; y++) {
+    for (x = cx; x < cx + f.w; x++) for (y = cy; y < cy + f.h; y++) {
       o = S.occ[key(x, y)];
       if (o && o.kind === 'river') return 'a river is in the way: build a bridge over it';
     }
-    var fa = freeArea(S, cx, cy, size);
+    var fa = freeArea(S, cx, cy, f.w, f.h);
     if (fa) return fa;
     return !setup && wallsOff(S, type, cx, cy) ? 'that would cut part of the valley off: leave a way through' : null;
   }
@@ -387,53 +391,52 @@
   }
   // A new building must have a walkable side to be built from, and may not shut any building, site, tree or rock off from the walkers.
   function wallsOff(S, type, cx, cy, strict) {
-    var size = sizeOf(type);
-    var inFoot = function (x, y) { return x >= cx && x < cx + size && y >= cy && y < cy + size; };
+    var f = footOf(type), fwd = f.w, fhd = f.h;
+    var inFoot = function (x, y) { return x >= cx && x < cx + fwd && y >= cy && y < cy + fhd; };
     var before = reach(S, null), after = reach(S, inFoot), side = false;
-    for (var x = cx - 1; x <= cx + size; x++) for (var y = cy - 1; y <= cy + size; y++) {
-      if (inFoot(x, y) || (x !== cx - 1 && x !== cx + size && y !== cy - 1 && y !== cy + size)) continue;
+    for (var x = cx - 1; x <= cx + fwd; x++) for (var y = cy - 1; y <= cy + fhd; y++) {
+      if (inFoot(x, y) || (x !== cx - 1 && x !== cx + fwd && y !== cy - 1 && y !== cy + fhd)) continue;
       if (after[key(x, y)]) side = true;
     }
     if (!side) return true;
     // strict (the level's own start): no walkable cell may be cut off from the stock at all
     if (strict) for (var k in before) { var p = k.split(','); if (!inFoot(+p[0], +p[1]) && !after[k]) return true; }
     // a building, a site, a tree or a rock that could be reached must still be reachable from one side
-    var touches = function (set, o, n) {      // a cell beside the thing (not a corner: a corner is no way in)
-      for (var i = 0; i < n; i++) {
-        if (set[key(o.cx - 1, o.cy + i)] || set[key(o.cx + n, o.cy + i)] || set[key(o.cx + i, o.cy - 1)] || set[key(o.cx + i, o.cy + n)]) return true;
-      }
+    var touches = function (set, o, nw, nh) {      // a cell beside the thing (not a corner: a corner is no way in)
+      for (var i = 0; i < nh; i++) if (set[key(o.cx - 1, o.cy + i)] || set[key(o.cx + nw, o.cy + i)]) return true;
+      for (var j = 0; j < nw; j++) if (set[key(o.cx + j, o.cy - 1)] || set[key(o.cx + j, o.cy + nh)]) return true;
       return false;
     };
     var things = S.buildings.concat(S.sites, S.trees.filter(function (t) { return t.phase > 0; }), S.rocks, [{ cx: STOCK.x, cy: STOCK.y }]);
     for (var i = 0; i < things.length; i++) {
-      var st = things[i], n = st.type ? sizeOf(st.type) : 1;   // the stock has no type: one cell
-      if (st.cx < cx + size && cx < st.cx + n && st.cy < cy + size && cy < st.cy + n) continue;   // the footprint itself
+      var st = things[i], n = st.type ? footOf(st.type) : { w: 1, h: 1 };   // the stock has no type: one cell
+      if (st.cx < cx + fwd && cx < st.cx + n.w && st.cy < cy + fhd && cy < st.cy + n.h) continue;   // the footprint itself
       var building = S.sites.indexOf(st) >= 0;   // a site must always be reachable from one side, to be built
-      if ((building || touches(before, st, n)) && !touches(after, st, n)) return true;
+      if ((building || touches(before, st, n.w, n.h)) && !touches(after, st, n.w, n.h)) return true;
     }
     return false;
   }
   function place(S, type, cx, cy, setup) {
     var why = canPlace(S, type, cx, cy, setup);
     if (why) return why;
-    var size = sizeOf(type);
-    var site = { type: type, cx: cx, cy: cy, size: size, cost: costOf(type), got: zero(), claimed: zero(),
-      labour: 0, need: W.labourBase + 2 * size * size, crew: 0 };
-    for (x = cx; x < cx + size; x++) for (y = cy; y < cy + size; y++) {   // a stump under the footprint is cleared away
+    var f = footOf(type), w = f.w, h = f.h;
+    var site = { type: type, cx: cx, cy: cy, w: w, h: h, size: Math.max(w, h), cost: costOf(type), got: zero(), claimed: zero(),
+      labour: 0, need: W.labourBase + 2 * w * h, crew: 0 };
+    for (x = cx; x < cx + w; x++) for (y = cy; y < cy + h; y++) {   // a stump under the footprint is cleared away
       var st = S.occ[key(x, y)];
       if (st && isStump(st)) removeTree(S, st.ref);
     }
     S.sites.push(site);
-    for (var x = cx; x < cx + size; x++) for (var y = cy; y < cy + size; y++) S.occ[key(x, y)] = { kind: 'site', ref: site };
+    for (var x = cx; x < cx + w; x++) for (var y = cy; y < cy + h; y++) S.occ[key(x, y)] = { kind: 'site', ref: site };
     // a walk still to come that goes through the new site is dropped (no one walks through a building)
-    S.villagers.forEach(function (v) { if (v.task && crosses(v.task, cx, cy, size)) cancelTask(S, v); });
+    S.villagers.forEach(function (v) { if (v.task && crosses(v.task, cx, cy, w, h)) cancelTask(S, v); });
     // someone standing where the new site goes steps out to the nearest open cell beside it
     S.villagers.forEach(function (v) {
-      if (v.task || Math.floor(v.x) < cx || Math.floor(v.x) >= cx + size || Math.floor(v.y) < cy || Math.floor(v.y) >= cy + size) return;
+      if (v.task || Math.floor(v.x) < cx || Math.floor(v.x) >= cx + w || Math.floor(v.y) < cy || Math.floor(v.y) >= cy + h) return;
       var best = null, bd = 1e9;
-      for (var x = cx - 1; x <= cx + size; x++) for (var y = cy - 1; y <= cy + size; y++) {
-        if (x >= cx && x < cx + size && y >= cy && y < cy + size) continue;      // inside the site
-        if (x !== cx - 1 && x !== cx + size && y !== cy - 1 && y !== cy + size) continue;   // not beside it
+      for (var x = cx - 1; x <= cx + w; x++) for (var y = cy - 1; y <= cy + h; y++) {
+        if (x >= cx && x < cx + w && y >= cy && y < cy + h) continue;      // inside the site
+        if (x !== cx - 1 && x !== cx + w && y !== cy - 1 && y !== cy + h) continue;   // not beside it
         if (!openCell(S, x, y)) continue;
         var d = dist({ x: x + 0.5, y: y + 0.5 }, v);
         if (d < bd) { bd = d; best = { x: x + 0.5, y: y + 0.5 }; }
@@ -443,12 +446,12 @@
     return 'ok';
   }
   function nearestFree(S, type, strict) {
-    var size = sizeOf(type || 'house'), cells = [];
+    var f = footOf(type || 'house'), cells = [];
     for (var x = 0; x < S.N; x++) for (var y = 0; y < S.N; y++) cells.push({ cx: x, cy: y, d: Math.abs(x - STOCK.x) + Math.abs(y - STOCK.y) });
     cells.sort(function (a, b) { return a.d - b.d; });
     for (var i = 0; i < cells.length; i++) {
       var c = cells[i];
-      if (!freeArea(S, c.cx, c.cy, size) && !wallsOff(S, type || 'house', c.cx, c.cy, strict)) return { cx: c.cx, cy: c.cy };
+      if (!freeArea(S, c.cx, c.cy, f.w, f.h) && !wallsOff(S, type || 'house', c.cx, c.cy, strict)) return { cx: c.cx, cy: c.cy };
     }
     return null;
   }
@@ -517,8 +520,8 @@
     var cost = {};
     for (var k in d.cost) cost[k] = Math.ceil(d.cost[k] * mult);
     cost.coins = stage === 1 ? D.UPGRADE.coins2 : D.UPGRADE.coins3;
-    var site = { type: b.type, cx: b.cx, cy: b.cy, size: b.size, cost: cost, got: zero(), claimed: zero(),
-      labour: 0, need: W.labourBase + 2 * b.size * b.size, crew: 0, upgrade: b };
+    var site = { type: b.type, cx: b.cx, cy: b.cy, w: fw(b), h: fh(b), size: b.size, cost: cost, got: zero(), claimed: zero(),
+      labour: 0, need: W.labourBase + 2 * fw(b) * fh(b), crew: 0, upgrade: b };
     b.upgrading = site;
     S.sites.push(site);   // workers haul the materials to the building and build the new stage; no new cells are used
     S.log.push({ t: S.t, text: def(b.type).name + ' is being upgraded' });
@@ -531,7 +534,7 @@
   }
   // Damage: a building loses hit points; at zero it falls to rubble. (Nothing calls this yet: tacos will.)
   function damage(S, b, amount) {
-    b.hp = (b.hp === undefined ? D.UPGRADE.hp * b.size * b.size : b.hp) - amount;
+    b.hp = (b.hp === undefined ? D.UPGRADE.hp * fw(b) * fh(b) : b.hp) - amount;
     if (b.hp <= 0) ruin(S, b);
   }
   // A ruined building becomes rubble. Workers clear it for 25% of the build's resources, then the cells are free again.
@@ -547,9 +550,9 @@
     S.stores = S.stores.filter(function (st) { return st.ref !== b; });
     var cost25 = {};
     for (var k in d.cost) cost25[k] = Math.ceil(d.cost[k] * 0.25);
-    var rubble = { type: 'rubble', cx: b.cx, cy: b.cy, size: b.size, cost: cost25, got: zero(), claimed: zero(),
-      labour: 0, need: W.labourBase + 2 * b.size * b.size, crew: 0, rubble: true };
-    for (var x = b.cx; x < b.cx + b.size; x++) for (var y = b.cy; y < b.cy + b.size; y++) S.occ[key(x, y)] = { kind: 'site', ref: rubble };
+    var rubble = { type: 'rubble', cx: b.cx, cy: b.cy, w: fw(b), h: fh(b), size: b.size, cost: cost25, got: zero(), claimed: zero(),
+      labour: 0, need: W.labourBase + 2 * fw(b) * fh(b), crew: 0, rubble: true };
+    for (var x = b.cx; x < b.cx + fw(b); x++) for (var y = b.cy; y < b.cy + fh(b); y++) S.occ[key(x, y)] = { kind: 'site', ref: rubble };
     S.sites.push(rubble);
     S.log.push({ t: S.t, text: d.name + ' fell to rubble' });
   }
@@ -569,13 +572,13 @@
   }
 
   // Does a task still to walk go through this square?
-  function crosses(k, cx, cy, size) {
+  function crosses(k, cx, cy, w, h) {
     for (var i = k.i || 0; i < k.legs.length; i++) {
       var leg = k.legs[i];
       if (leg.type !== 'walk' || !leg.pts) continue;
       for (var j = 0; j < leg.pts.length; j++) {
         var x = Math.floor(leg.pts[j].x), y = Math.floor(leg.pts[j].y);
-        if (x >= cx && x < cx + size && y >= cy && y < cy + size) return true;
+        if (x >= cx && x < cx + w && y >= cy && y < cy + h) return true;
       }
     }
     return false;
@@ -938,7 +941,7 @@
   function taskPosition(S, v) {
     var k = v.task;
     if (!k) return null;
-    if (k.kind === 'labour' && k.i >= k.legs.length) return { x: k.ref.cx + k.ref.size / 2, y: k.ref.cy + k.ref.size / 2, phase: 'work', carry: false };
+    if (k.kind === 'labour' && k.i >= k.legs.length) { var pc = pointOf(k.ref); return { x: pc.x, y: pc.y, phase: 'work', carry: false }; }
     var leg = k.legs[k.i];
     if (!leg) return null;
     if (leg.type === 'walk') {
@@ -1151,7 +1154,7 @@
   }
 
   // ---- buildings, farms and production ----
-  function UPGRADE_HP(size) { return D.UPGRADE.hp * size * size; }
+  function UPGRADE_HP(o) { return D.UPGRADE.hp * fw(o) * fh(o); }
   function finish(S, s) {
     var at = S.sites.indexOf(s);
     if (at < 0) return;                  // already finished: never remove another site by mistake
@@ -1165,12 +1168,12 @@
       return;
     }
     if (s.rubble) {                      // the rubble is cleared: the cells can be built on again
-      for (var rx = s.cx; rx < s.cx + s.size; rx++) for (var ry = s.cy; ry < s.cy + s.size; ry++) delete S.occ[key(rx, ry)];
+      for (var rx = s.cx; rx < s.cx + fw(s); rx++) for (var ry = s.cy; ry < s.cy + fh(s); ry++) delete S.occ[key(rx, ry)];
       S.log.push({ t: S.t, text: 'the rubble is cleared' });
       return;
     }
     var d = def(s.type);
-    var b = { type: s.type, cx: s.cx, cy: s.cy, size: s.size, t: 0, worker: null, buffer: 0, cap: d.buffer || W.buffer, stage: 1, hp: UPGRADE_HP(s.size),
+    var b = { type: s.type, cx: s.cx, cy: s.cy, w: fw(s), h: fh(s), size: s.size, t: 0, worker: null, buffer: 0, cap: d.buffer || W.buffer, stage: 1, hp: UPGRADE_HP(s),
       inbox: {}, haulers: 0, runners: 0, meals: 0, act: 0, crop: 'grain' };
     if (d.farm) {
       b.plots = [];
@@ -1180,7 +1183,7 @@
       }
     }
     S.buildings.push(b);
-    for (var x = s.cx; x < s.cx + s.size; x++) for (var y = s.cy; y < s.cy + s.size; y++) S.occ[key(x, y)] = { kind: 'building', ref: b };
+    for (var x = s.cx; x < s.cx + fw(s); x++) for (var y = s.cy; y < s.cy + fh(s); y++) S.occ[key(x, y)] = { kind: 'building', ref: b };
     if (d.store) S.stores.push({ x: s.cx, y: s.cy, ref: b });
     if (d.home) {
       addPerson(S, { age: 22 + Math.floor(S.rng() * 12), sex: 'f', home: b });
@@ -1415,7 +1418,7 @@
     for (var it in b.inbox) S.stock[it] += b.inbox[it];
     S.buildings.splice(S.buildings.indexOf(b), 1);
     S.stores = S.stores.filter(function (s) { return s.ref !== b; });
-    for (var x = b.cx; x < b.cx + b.size; x++) for (var y = b.cy; y < b.cy + b.size; y++) delete S.occ[key(x, y)];
+    for (var x = b.cx; x < b.cx + fw(b); x++) for (var y = b.cy; y < b.cy + fh(b); y++) delete S.occ[key(x, y)];
     S.log.push({ t: S.t, text: 'pulled down the ' + d.name.toLowerCase() });
     return 'ok';
   }
@@ -1426,7 +1429,7 @@
     if (s.upgrade) return 'it is being upgraded';
     S.villagers.forEach(function (v) { if (v.task && v.task.ref === s) cancelTask(S, v); });
     for (var it in s.got) if (s.got[it]) S.stock[it] += s.got[it];
-    for (var x = s.cx; x < s.cx + s.size; x++) for (var y = s.cy; y < s.cy + s.size; y++) if (S.occ[key(x, y)] && S.occ[key(x, y)].ref === s) delete S.occ[key(x, y)];
+    for (var x = s.cx; x < s.cx + fw(s); x++) for (var y = s.cy; y < s.cy + fh(s); y++) if (S.occ[key(x, y)] && S.occ[key(x, y)].ref === s) delete S.occ[key(x, y)];
     S.sites.splice(S.sites.indexOf(s), 1);
     S.log.push({ t: S.t, text: 'pulled down a site' });
     return 'ok';
@@ -1636,8 +1639,8 @@
     // the map: every cell that is taken, as it was
     S.rivers.forEach(function (r) { S.occ[key(r.x, r.y)] = { kind: 'river' }; });
     S.occ[key(STOCK.x, STOCK.y)] = { kind: 'stock' };
-    S.buildings.forEach(function (b) { for (var x = b.cx; x < b.cx + b.size; x++) for (var y = b.cy; y < b.cy + b.size; y++) S.occ[key(x, y)] = { kind: 'building', ref: b }; });
-    S.sites.forEach(function (s) { if (s.upgrade) return; for (var x = s.cx; x < s.cx + s.size; x++) for (var y = s.cy; y < s.cy + s.size; y++) S.occ[key(x, y)] = { kind: 'site', ref: s }; });
+    S.buildings.forEach(function (b) { for (var x = b.cx; x < b.cx + fw(b); x++) for (var y = b.cy; y < b.cy + fh(b); y++) S.occ[key(x, y)] = { kind: 'building', ref: b }; });
+    S.sites.forEach(function (s) { if (s.upgrade) return; for (var x = s.cx; x < s.cx + fw(s); x++) for (var y = s.cy; y < s.cy + fh(s); y++) S.occ[key(x, y)] = { kind: 'site', ref: s }; });
     S.trees.forEach(function (t) { S.occ[key(t.cx, t.cy)] = { kind: 'tree', ref: t }; });
     S.rocks.forEach(function (r) { S.occ[key(r.cx, r.cy)] = { kind: 'rock', ref: r }; });
     S.ponds.forEach(function (p) { for (var x = p.cx; x < p.cx + 2; x++) for (var y = p.cy; y < p.cy + 2; y++) S.occ[key(x, y)] = { kind: 'water' }; });

@@ -448,7 +448,7 @@
     var sx = (idx % 4) * 0.4 - 0.6, sy = Math.floor(idx / 4) * 0.4, cx, cy;
     var moving = S && SIM.taskPosition(S, v);
     if (moving) { cx = moving.x + sx * 0.3; cy = moving.y + sy * 0.3; }
-    else if (v.job) { var sz = v.job.kind === 'building' ? (v.job.ref.size || 1) : 1; cx = v.job.ref.cx + sz / 2 + sx * 0.5; cy = v.job.ref.cy + sz / 2 + sy * 0.5; }
+    else if (v.job) { var jf = v.job.kind === 'building' ? FOOT(v.job.ref) : { w: 1, h: 1 }; cx = v.job.ref.cx + jf.w / 2 + sx * 0.5; cy = v.job.ref.cy + jf.h / 2 + sy * 0.5; }
     else if (v.home) { cx = v.home.cx + 0.5 + sx; cy = v.home.cy + 1.2 + sy; }
     else { cx = SIM.STOCK.x + 0.5 + sx; cy = SIM.STOCK.y + 1.5 + sy; }
     return { cx: cx, cy: cy };
@@ -471,9 +471,14 @@
   function toView(cx, cy) { return turn(cx, cy, rotK); }
   function toWorld(vx, vy) { return turn(vx, vy, (4 - rotK) % 4); }
   function toScreen(cx, cy) { var v = toView(cx, cy); return ART.iso(v.x, v.y); }
-  function outline(cx, cy, color, sz) {
-    sz = sz || 1;
-    var pts = [[cx, cy], [cx + sz, cy], [cx + sz, cy + sz], [cx, cy + sz]].map(function (p) { return toScreen(p[0], p[1]); });
+  // A building's or site's footprint in cells (w wide, h deep). Older saves have only a size: a square.
+  function FOOT(o) {
+    var d = D.BUILD[o.type] || {};
+    return { w: o.w || d.w || o.size || d.size || 1, h: o.h || d.h || o.size || d.size || 1 };
+  }
+  function outline(cx, cy, color, w, h) {
+    w = w || 1; h = h || w;
+    var pts = [[cx, cy], [cx + w, cy], [cx + w, cy + h], [cx, cy + h]].map(function (p) { return toScreen(p[0], p[1]); });
     ctx.beginPath(); pts.forEach(function (p, n) { if (n) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath();
     ctx.setLineDash([4, 3]); ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]);
   }
@@ -496,7 +501,7 @@
     if (sel) {
       S.trees.forEach(function (tr) { if (tr.phase > 0 && !tr.worker) outline(tr.cx, tr.cy, '#e0a020'); });
       S.rocks.forEach(function (r) { if (r.phase > 0 && !r.worker) outline(r.cx, r.cy, '#e0a020'); });
-      S.buildings.forEach(function (b) { var d = D.BUILD[b.type]; if ((d.every || d.farm) && !b.worker) outline(b.cx, b.cy, '#e0a020', d.size); });
+      S.buildings.forEach(function (b) { var d = D.BUILD[b.type], f = FOOT(b); if ((d.every || d.farm) && !b.worker) outline(b.cx, b.cy, '#e0a020', f.w, f.h); });
     }
     // farm plots: each plot is coloured by its stage (bare, sprouting, growing, ripe, resting)
     var PLOT = { bare: '#b98a50', sprout: '#a6d872', grow: '#5fb84a', ripe: '#e8c040', rest: '#8a7044' };
@@ -528,13 +533,14 @@
     });
     items.push({ d: depth(SIM.STOCK.x, SIM.STOCK.y), draw: function () { var p = toScreen(SIM.STOCK.x + 0.5, SIM.STOCK.y + 0.5); drawAnch(ART.sprite('crate', 0, ART.model('crate').top), p[0], p[1]); } });
     S.buildings.forEach(function (b) {
+      var bf = FOOT(b);
       items.push({ d: depth(b.cx, b.cy), draw: function () {
-        var h = (D.BUILD[b.type].size || 1) / 2, p = toScreen(b.cx + h, b.cy + h);
+        var p = toScreen(b.cx + bf.w / 2, b.cy + bf.h / 2);
         var breathe = 1 + 0.012 * Math.sin(t * 2.1 + b.cx * 3 + b.cy);
-        drawAnch(ART.sprite(b.type, 0, ART.model(b.type, b.size).top, b.size), p[0], p[1], breathe);
+        drawAnch(ART.sprite(b.type, rotK, ART.model(b.type, bf.w, bf.h).top, bf.w, bf.h), p[0], p[1], breathe);
         // the bakery's oven glows while someone is baking
         if (b.type === 'bakery' && b.worker) {
-          var gx = toScreen(b.cx + b.size * 0.5, b.cy + b.size + 0.1), a = 0.35 + 0.2 * Math.sin(t * 6);
+          var gx = toScreen(b.cx + bf.w * 0.5, b.cy + bf.h + 0.1), a = 0.35 + 0.2 * Math.sin(t * 6);
           var rg = ctx.createRadialGradient(gx[0], gx[1] - 10, 2, gx[0], gx[1] - 10, 18);
           rg.addColorStop(0, 'rgba(255,170,60,' + a + ')'); rg.addColorStop(1, 'rgba(255,170,60,0)');
           ctx.fillStyle = rg; ctx.fillRect(gx[0] - 18, gx[1] - 28, 36, 36);
@@ -542,13 +548,14 @@
       } });
     });
     S.sites.forEach(function (s) {
+      var sf = FOOT(s);
       items.push({ d: depth(s.cx, s.cy), draw: function () {
-        var sz = D.BUILD[s.type].size || 1, p = toScreen(s.cx + sz / 2, s.cy + sz / 2), got = 0, total = 0;
+        var p = toScreen(s.cx + sf.w / 2, s.cy + sf.h / 2), got = 0, total = 0;
         for (var k in s.cost) { total += s.cost[k]; got += s.got[k] || 0; }
         var frac = total ? got / total : 0;
-        if (frac <= 0) { drawPlot(s.cx, s.cy, sz); return; }
-        var top = ART.model(s.type, s.size).top;
-        drawAnch(ART.sprite(s.type, 0, Math.max(1, Math.ceil(frac * top)), s.size), p[0], p[1]);
+        if (frac <= 0) { drawPlot(s.cx, s.cy, sf.w, sf.h); return; }
+        var top = ART.model(s.type, sf.w, sf.h).top;
+        drawAnch(ART.sprite(s.type, rotK, Math.max(1, Math.ceil(frac * top)), sf.w, sf.h), p[0], p[1]);
       } });
     });
     S.builders.forEach(function (w) {
@@ -586,8 +593,9 @@
     S.buildings.forEach(function (b) {
       var bd = D.BUILD[b.type];
       if (!(bd.every || bd.farm)) return;
-      items.push({ d: depth(b.cx + b.size, b.cy + b.size) + 0.5, draw: function () {
-        var q = toScreen(b.cx + b.size - 0.5, b.cy + b.size - 0.5), slots = (b.stage || 1) >= 3 ? 2 : 1;
+      var cf = FOOT(b);
+      items.push({ d: depth(b.cx + cf.w, b.cy + cf.h) + 0.5, draw: function () {
+        var q = toScreen(b.cx + cf.w - 0.5, b.cy + cf.h - 0.5), slots = (b.stage || 1) >= 3 ? 2 : 1;
         var short = !!bd.uses && !Object.keys(bd.uses).every(function (i) { return (b.inbox[i] || 0) >= bd.uses[i]; });
         var colours = [];
         for (var s = 0; s < slots; s++) colours.push((s === 0 ? b.worker : b.worker2) ? '#2e9e4f' : '#2b6cb0');
@@ -608,7 +616,7 @@
     // candlelight: each home with a lit candle glows at night
     if (night && S.buildings) S.buildings.forEach(function (h) {
       if (!(h.candleUntil > S.t) || !D.BUILD[h.type].home) return;
-      var q = toScreen(h.cx + 0.5 * (h.size || 1), h.cy + 0.5 * (h.size || 1)), gx = q[0] * Z + TX, gy = q[1] * Z + TY;
+      var hf = FOOT(h), q = toScreen(h.cx + 0.5 * hf.w, h.cy + 0.5 * hf.h), gx = q[0] * Z + TX, gy = q[1] * Z + TY;
       var rad = Math.max(18, 34 * Z) * DPR, g = ctx.createRadialGradient(gx * DPR, gy * DPR, 0, gx * DPR, gy * DPR, rad);
       g.addColorStop(0, 'rgba(255,214,120,0.85)'); g.addColorStop(1, 'rgba(255,214,120,0)');
       ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g;
@@ -634,8 +642,8 @@
   function lodPass() {
     ctx.lineWidth = 1 / Z;
     S.buildings.forEach(function (b) {
-      var n = D.BUILD[b.type].size || 1;
-      var pts = [[b.cx, b.cy], [b.cx + n, b.cy], [b.cx + n, b.cy + n], [b.cx, b.cy + n]].map(function (p) { return toScreen(p[0], p[1]); });
+      var lf = FOOT(b);
+      var pts = [[b.cx, b.cy], [b.cx + lf.w, b.cy], [b.cx + lf.w, b.cy + lf.h], [b.cx, b.cy + lf.h]].map(function (p) { return toScreen(p[0], p[1]); });
       ctx.beginPath(); pts.forEach(function (p, k) { if (k) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath();
       ctx.fillStyle = typeColour(b.type); ctx.fill();
       ctx.fillStyle = hatchFill(); ctx.fill();
@@ -655,9 +663,9 @@
       ctx.fillText(icon('caravan'), x, 110);
     });
   }
-  function drawPlot(cx, cy, sz) {
-    sz = sz || 1;
-    var pts = [[cx, cy], [cx + sz, cy], [cx + sz, cy + sz], [cx, cy + sz]].map(function (p) { return toScreen(p[0], p[1]); });
+  function drawPlot(cx, cy, w, h) {
+    w = w || 1; h = h || w;
+    var pts = [[cx, cy], [cx + w, cy], [cx + w, cy + h], [cx, cy + h]].map(function (p) { return toScreen(p[0], p[1]); });
     ctx.beginPath(); pts.forEach(function (p, n) { if (n) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath();
     ctx.fillStyle = 'rgba(255,240,200,0.55)'; ctx.fill();
     ctx.setLineDash([3, 3]); ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]);
