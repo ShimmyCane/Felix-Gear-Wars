@@ -463,6 +463,25 @@ def market(g):
     g.box(9, 17, 1, 11, 19, 6, 'cloth')          # a striped awning post
 
 
+def butcher(g):
+    g.box(0, 0, 0, 20, 20, 1, 'planks')          # the yard
+    g.box(2, 2, 1, 18, 16, 6, 'stone')           # a stone shop
+    g.roof(2, 2, 18, 16, 6, 'darkRoof', 2)
+    g.box(8, 0, 1, 12, 2, 4, 'dark')             # the door
+    g.box(4, 12, 1, 16, 14, 3, 'steel')          # the block and the hooks
+    g.box(10, 14, 3, 11, 19, 6, 'handle')        # a hook on a rail
+
+
+def chandlery(g):
+    g.box(0, 0, 0, 20, 20, 1, 'planks')          # the yard
+    g.box(2, 2, 1, 18, 16, 6, 'cream')           # a plaster house
+    g.roof(2, 2, 18, 16, 6, 'roof', 2)
+    g.box(8, 0, 1, 12, 2, 4, 'dark')             # the door
+    g.box(3, 12, 1, 6, 14, 5, 'cheese')          # a vat of tallow
+    g.box(14, 12, 1, 16, 14, 4, 'milk')          # the soap tub
+    g.box(9, 14, 3, 11, 18, 7, 'gold')           # a row of candles on a shelf
+
+
 # id, name, cells across, design, description, prompt, animation plan (id, frames, fps, what)
 BUILDINGS = [
     ('house', 'Hut', 1, hut,
@@ -607,6 +626,12 @@ BUILDINGS = [
     ('bridge', 'Bridge', 1, bridge, 'A bridge of planks over a river, so the far bank can be built on.',
      'A one-cell bridge: a plank deck over blue water with two dark rails, storybook folk style.',
      [('sway', 2, 1, 'the planks give a little under a walker')]),
+    ('butcher', 'Butcher', 2, butcher, 'Two meat make lard, for candles and soap.',
+     'A stone butcher shop with a steel block and hooks in the yard, storybook folk style.',
+     [('hook', 2, 2, 'a carcass swings on its hook')]),
+    ('chandlery', 'Chandlery', 2, chandlery, 'Lard makes candles for the homes at night, and soap, a luxury.',
+     'A plaster chandlery with a vat, a soap tub and a shelf of candles, storybook folk style.',
+     [('flame', 2, 2, 'the candle in the window flickers')]),
     ('bar', 'Tavern', 2, tavern, 'Open from the afternoon to the evening: people come for a sausage and a beer.',
      'A two-storey timber tavern on a yard with a door on the street and a tankard sign, storybook folk style.',
      [('sign', 2, 2, 'the tankard sign swings gently')]),
@@ -650,6 +675,12 @@ DETAIL = {
     'mason': {'layout': 'A stone hut with a yard, and a stack of cut blocks by the wall.',
               'outdoors': 'Blocks cut and stacked, a mason with a chisel and mallet.',
               'moving': ['the mason', 'the chisel']},
+    'butcher': {'layout': 'A stone shop on a yard, with a steel block and hooks.',
+                'outdoors': 'Meat carried in, carcasses hung on the hooks.',
+                'moving': ['the carcass on the hook']},
+    'chandlery': {'layout': 'A plaster house with a tallow vat, a soap tub and a shelf of candles.',
+                  'outdoors': 'Tallow poured, candles dipped, soap set out to cool.',
+                  'moving': ['the candle flame']},
     'bar': {'layout': 'A timber tavern on a yard, two storeys, with a door on the street and a tankard sign.',
             'outdoors': 'Benches in the yard, the sign swinging, people going in and out.',
             'moving': ['the sign', 'the door']},
@@ -798,6 +829,8 @@ ANIM_TEXT = {
     ('mason', 'chisel'): 'The mason taps the stone with a chisel, two frames.',
     ('bridge', 'sway'): 'The planks give a little as a villager crosses.',
     ('bar', 'sign'): 'The tankard sign swings gently, two frames.',
+    ('butcher', 'hook'): 'A carcass swings gently on its hook, two frames.',
+    ('chandlery', 'flame'): 'The candle flame flickers in the window, two frames.',
     ('market', 'scale'): 'The scale swings as coins are counted, two frames.',
     ('mine', 'lamp'): 'The lamp in the adit flickers, two frames, as the miner moves inside.',
     ('forge', 'furnace'): 'The furnace glow brightens and dims in three steps.',

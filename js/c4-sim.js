@@ -19,7 +19,7 @@
   function levelIndex(id) { for (var i = 0; i < D.LEVELS.length; i++) if (D.LEVELS[i].id === id) return i; return 0; }
   function gridN(S) { return S.N || N; }
   var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy', 'eggs',
-    'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts', 'care', 'oil', 'brass', 'runes', 'corn', 'sausages'];
+    'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts', 'care', 'oil', 'brass', 'runes', 'corn', 'sausages', 'lard', 'candles', 'soap'];
   var PAIRS = D.TRADE_PAIRS || {};
   var FOOD = ['bread', 'meat', 'cheese', 'eggs', 'sausages'];
   var W = D.WORK, ADULT = W.adultAge;
@@ -190,6 +190,7 @@
   function homeQ(v) { return v.home ? (def(v.home.type).quality || 0) : 0; }
   function happiness(S, v) {
     var h = 50 + 10 * homeQ(v);
+    if (v.home && v.home.candleUntil > S.t) h += 3;                                    // a candle lit in the home
     if (S.buildings.some(function (b) { return b.type === 'townhall'; })) h += 5;   // the Town hall: everyone is a little happier
     if (S.buildings.some(function (b) { return b.type === 'keep'; })) h += 3;        // the keep: the valley feels safer
     if ((S.stock.care || 0) > 0) h += 3;                                              // the hospital's care
@@ -1074,15 +1075,21 @@
   }
   function dispatch(S) {
     if (W.autoStock) autoStock(S);
+    // a candle for each home without one, as the evening starts: it burns for three or four nights
+    if (evening) S.buildings.forEach(function (h) {
+      if (!def(h.type).home || (h.candleUntil || 0) > S.t || S.stock.candles < 1 || h.candleDay === Math.floor(S.t / W.year)) return;
+      S.stock.candles -= 1; h.candleDay = Math.floor(S.t / W.year);
+      h.candleUntil = S.t + (3 + Math.floor(S.rng() * 2)) * W.year;
+    });
     // as the evening starts, each household sends one free member for supper (once a day)
-    var phase = S.t % W.year, evening = phase >= W.year - W.nightLength - 40 && phase < W.year - W.nightLength;
+    var phase = S.t % W.year, evening = phase >= W.year - W.nightLength - 30 && phase < W.year - W.nightLength;
     if (evening) S.buildings.forEach(function (h) {
       if (!def(h.type).home || h.suppersDay === Math.floor(S.t / W.year)) return;
       var v = S.villagers.filter(function (x) { return !x.task && x.home === h && isAdult(x); })[0];
       if (v) assignSupper(S, v, h);
     });
     // the bars: from the afternoon to the evening, people who have eaten some time ago go for one more meal
-    var barHour = phase >= 90 && phase < W.year - W.nightLength;
+    var barHour = phase >= 90 && phase < W.year - W.nightLength - 30;
     if (barHour) S.buildings.forEach(function (h) {
       if (!def(h.type).bar) return;
       S.villagers.forEach(function (v) {
@@ -1222,6 +1229,18 @@
     if (d.hunt) return harvest(S, b, dt, d);
     if (d.miner || d.mason) return digStep(S, b, dt, d);
     if (d.farm) return farmStep(S, b, dt, (b.worker ? speedOfId(S, b.worker) : 1) * stageSpeed(b), b.worker ? effOf(S, b.worker, b.type) : 1);
+    if (d.chandler) {
+      // the chandler makes soap (two lard, a luxury) once there are candles to spare, otherwise candles (one lard)
+      if (!b.worker) return;
+      if (b.buffer >= b.cap) { b.t = d.every; return; }
+      b.t += dt * speedOfId(S, b.worker) * stageSpeed(b);
+      if (b.t < d.every) return;
+      var soap = S.stock.candles >= 10 && (b.inbox.lard || 0) >= 2, need = soap ? 2 : 1;
+      if ((b.inbox.lard || 0) < need) return;
+      b.t = 0; b.inbox.lard -= need;
+      yieldOut(S, b, soap ? 'soap' : 'candles', effOf(S, b.worker, b.type));
+      return;
+    }
     if (!d.every || !b.worker) return;
     var src = inputSource(b, d);
     if (!src) return;                                          // waiting for input
