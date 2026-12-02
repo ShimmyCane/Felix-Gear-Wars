@@ -24,6 +24,9 @@
   #screenPlay canvas { position: absolute; inset: 0; z-index: 0; touch-action: none; }
   .playHud { position: absolute; left: 0; right: 0; top: 0; z-index: 2; padding: 8px 12px; pointer-events: none; font-weight: 700; }
   .playHud > * { pointer-events: auto; }
+  .hudHide { float: right; font: inherit; padding: 0 7px; border: 2px solid var(--ink, #3a2a1a); border-radius: 6px; background: var(--btn, #fffaf0); }
+  .hudMini { display: inline-block; width: 70px; min-height: 64px; box-sizing: border-box; font: inherit; font-size: 13px; line-height: 1.25; text-align: center; padding: 4px; background: var(--panel, #fff8e8); border: 2px solid var(--ink, #3a2a1a); border-radius: 10px; }
+  .hudMini span { display: block; font-size: 12px; font-weight: 400; }
   .playPanel { display: inline-block; max-width: min(360px, 92vw); background: var(--panel, #fff8e8); border: 2px solid var(--ink, #3a2a1a); border-radius: 12px; padding: 6px 10px; font-size: 14px; }
   .playBottom { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--panel, #fff8e8); border-top: 2px solid var(--ink, #3a2a1a); }
   /* the settings gear sits in the bottom-right corner: keep the last line of text clear of it */
@@ -80,7 +83,8 @@
   <canvas id="cv"></canvas>
   <div id="infoPanel" class="infoPanel" hidden></div>
   <div class="playHud">
-    <div class="playPanel"><strong id="playTitle"></strong><br><span id="timeText"></span><ul id="goalsList" class="goalsList"></ul><div id="stockText"></div><div id="villagerText"></div><button id="stopBtn" type="button" hidden>Put down the work</button><button id="cropBtn" type="button" hidden>Grows: Wheat</button><button id="demolishBtn" type="button" hidden>Pull down</button><button id="expediteBtn" type="button" hidden>Expedite</button><button id="deselectBtn" type="button" hidden>Deselect</button></div>
+    <button id="hudMini" class="hudMini" type="button" hidden aria-label="Show the level panel"><strong>Level</strong><span id="hudMiniGoals"></span></button>
+    <div id="hudPanel" class="playPanel"><button id="hudHide" class="hudHide" type="button" aria-label="Minimise the level panel">−</button><strong id="playTitle"></strong><br><span id="timeText"></span><ul id="goalsList" class="goalsList"></ul><div id="stockText"></div><div id="villagerText"></div><button id="stopBtn" type="button" hidden>Put down the work</button><button id="cropBtn" type="button" hidden>Grows: Wheat</button><button id="demolishBtn" type="button" hidden>Pull down</button><button id="expediteBtn" type="button" hidden>Expedite</button><button id="deselectBtn" type="button" hidden>Deselect</button></div>
   </div>
   <div class="playBottom">
     <div id="tray" class="tray"></div>
