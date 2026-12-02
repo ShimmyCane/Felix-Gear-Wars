@@ -16,3 +16,4 @@ You could stay and talk until dawn, and hear what a woman who keeps lights has l
 
 - [171] Talk with her until dawn {charisma+1, runes+1, horde+1}
 - [98] Snuff out her lanterns for the Works {law+1, works+1, runes+1, item:lantern}
+- [440] Follow the blue light that is trailing you home

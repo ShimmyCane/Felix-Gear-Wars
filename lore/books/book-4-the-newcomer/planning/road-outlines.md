@@ -2,7 +2,7 @@
 
 For review. Each road gets: the pitch, who walks with you, the road act by act (with the page ids that already exist), the forks that
 decide good, evil or dancing, the endings it owns, and **two side branches** that hover around it. Page numbers in plain type exist in the
-tree today. Numbers marked *(new)* are **reserved ids for outlines only** (340 and up, twenty to a road); nothing here is wired or written yet.
+tree today. Numbers marked *(new)* are **reserved ids for outlines only** (now written as stubs; ids 360 to 527 and 540 to 547, because 340 to 353 became endings); nothing here is wired or written yet.
 
 Shape every road shares: **start** (1) → trade pages (Act 1) → small knot 209 → **knot 11** → Act 2 → small knot 210 → **knot 22** → Act 3 →
 small knot 211 → **knot 31** → Act 4 → small knot 212 → **knot 38** → endings. The year runs first weeks to the turn of the year; nobody ages.
@@ -26,10 +26,10 @@ ford, a gate, a promise, and the discovery that holding is a way of caring for p
 **Endings.** Happy: Keeper of the Wall 39, Captain of the Watch 136, Lew's Own Squad 227, The Wall in Bloom 228, The Ford's Friend 230, The Girl with the Rope 313, The Meadow Farm 315, The Guard's Farm 77. Suboptimal: A Wall Without a War 231, Medals in a Drawer 232, The Quiet Watch 233. Serious: Fallen 47, Taken by the Horde 63, Drowned at the Ford 71, Lost in the Pines 78. Special: Hero of the Lands 216, The Wall That Walked 224.
 **Crosses to:** the Voice (Lew's squad to trainer), the Captain (the Pines), the Sage-Healer (carrying the wounded).
 
-**Side branch W1: The Pine Hermit** *(new 340 to 343, hovers over Into the Pines, 73).*
+**Side branch W1: The Pine Hermit** *(ids 540 to 543, hovers over Into the Pines, 73).*
 340 The Smoke Beyond the Pines: the singing leads to a hermit's fire, not a camp. 341 The Hermit's Rules: three small rules for crossing the forest (never cut a living branch; answer the song with the second verse; leave one bean for the crow). 342 The Second Verse: the Warden can break a rule, safely or not. 343 Out by the Old Road: the hermit walks you back to the Pine Road and gives you a whistle (item). Rejoins at 72 or 76. Good door: keep all three rules. Evil door: cut the branch. It tangles with the Captain's Warlord of the Pines (226).
 
-**Side branch W2: The Ferryman's Daughter** *(new 344 to 347, hovers over The Ford, 15).*
+**Side branch W2: The Ferryman's Daughter** *(ids 544 to 547, hovers over The Ford, 15).*
 344 The Rope Across the River: a girl on the far bank asks for help hauling the ferry rope. 345 The Wrong Side of the Ford: you cross to her bank and find the Horde patrol drinking. 346 A Truce of Soup: she offers everyone soup; do you let them? 347 Rope and Bell: she gives you a bell for the ford. Rejoins at 69 or 70. Seeds ending 230 (The Ford's Friend) and the Go-Between's first meeting with the Horde.
 
 ---

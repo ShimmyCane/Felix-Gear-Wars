@@ -37,6 +37,8 @@
   .infoPanel .infoHead { font-size: 16px; margin-bottom: 4px; }
   .infoPanel .infoButtons { margin: 4px 0; display: flex; gap: 6px; }
   .infoPanel .infoButtons button { font: inherit; padding: 4px 8px; border-radius: 8px; border: 2px solid var(--ink, #3a2a1a); background: var(--btn, #fffaf0); }
+  .infoPanel { max-height: calc(100vh - 16px); overflow-y: auto; }
+  .infoPanel .chainList { margin: 2px 0 2px 12px; padding: 0; list-style: none; font-size: 13px; line-height: 1.35; }
   .infoPanel .infoChains { margin-top: 6px; border-top: 1px solid #b8a88e; padding-top: 4px; line-height: 1.6; }
   .tray { display: flex; gap: 8px; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding: 2px 2px 6px; }
   .trayBtn { flex: 0 0 auto; min-width: 104px; min-height: 52px; border: 2px solid var(--ink, #3a2a1a); border-radius: 12px; background: var(--btn, #fffaf0); font: inherit; padding: 6px 10px; }

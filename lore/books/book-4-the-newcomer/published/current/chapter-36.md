@@ -24,7 +24,8 @@ The gold is humming. You could sit beside it, and listen, and learn what the sec
 
 - [212] Listen to the second tick {runes+1}
 - [147] Write down everything before you go {intelligence+1, speech+1}
-- [217] Reach for something rarer: The Visitor from Tomorrow (needs runes 2 and item:mistmap)
+- [217] Reach for something rarer: The Visitor from Tomorrow (needs runes 1 and item:mistmap)
 - [275] Settle into your calling: Lisk's Apprentice (needs runes 1)
 - [278] Settle into your calling: Cogsworth's Notes (needs runes 1 and intelligence 1)
 - [281] Take the quiet way: Lost Notes (needs runes 1)
+- [444] Go and look for the twelfth ring where the map says only a question mark

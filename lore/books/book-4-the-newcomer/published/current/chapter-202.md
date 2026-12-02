@@ -16,3 +16,4 @@ You could sit up in the loft tonight and find out who it is. Or you could pay th
 
 - [197] Sit up in the loft and see who it is {health+1}
 - [200] Pay the missing sacks from your own wage and say nothing {strength+1}
+- [400] Look for whoever has been fixing the numbers

@@ -93,7 +93,8 @@
   },
   "39": {
    "road": "warden",
-   "bucket": "A"
+   "bucket": "A",
+   "arc": "soft"
   },
   "40": {
    "road": "counting",
@@ -105,7 +106,8 @@
   },
   "42": {
    "road": "grave",
-   "bucket": "A"
+   "bucket": "B",
+   "arc": "redemption"
   },
   "43": {
    "road": "sage",
@@ -184,12 +186,10 @@
    "bucket": "B"
   },
   "66": {
-   "road": "grave",
-   "bucket": "B"
+   "road": "grave"
   },
   "67": {
-   "road": "broker",
-   "bucket": "B"
+   "road": "broker"
   },
   "68": {
    "road": "goBetween"
@@ -218,7 +218,8 @@
   },
   "77": {
    "road": "warden",
-   "bucket": "A"
+   "bucket": "A",
+   "arc": "soft"
   },
   "78": {
    "road": "warden",
@@ -404,7 +405,8 @@
   },
   "136": {
    "road": "warden",
-   "bucket": "A"
+   "bucket": "A",
+   "arc": "soft"
   },
   "137": {
    "road": "maker"
@@ -583,23 +585,28 @@
   },
   "226": {
    "road": "captain",
-   "bucket": "A"
+   "bucket": "A",
+   "arc": "soft"
   },
   "227": {
    "road": "warden",
-   "bucket": "A"
+   "bucket": "A",
+   "arc": "soft"
   },
   "228": {
    "road": "warden",
-   "bucket": "A"
+   "bucket": "A",
+   "arc": "soft"
   },
   "229": {
    "road": "captain",
-   "bucket": "A"
+   "bucket": "A",
+   "arc": "soft"
   },
   "230": {
    "road": "warden",
-   "bucket": "A"
+   "bucket": "A",
+   "arc": "soft"
   },
   "231": {
    "road": "warden",
@@ -651,7 +658,8 @@
   },
   "243": {
    "road": "captain",
-   "bucket": "A"
+   "bucket": "B",
+   "arc": "redemption"
   },
   "244": {
    "road": "counting",
@@ -659,7 +667,8 @@
   },
   "245": {
    "road": "broker",
-   "bucket": "D"
+   "bucket": "D",
+   "arc": "redemption"
   },
   "246": {
    "road": "counting",
@@ -699,11 +708,13 @@
   },
   "255": {
    "road": "broker",
-   "bucket": "D"
+   "bucket": "D",
+   "arc": "redemption"
   },
   "256": {
    "road": "broker",
-   "bucket": "A"
+   "bucket": "B",
+   "arc": "redemption"
   },
   "257": {
    "road": "broker",
@@ -771,7 +782,8 @@
   },
   "273": {
    "road": "captain",
-   "bucket": "D"
+   "bucket": "D",
+   "arc": "redemption"
   },
   "274": {
    "road": "rune",
@@ -807,7 +819,8 @@
   },
   "282": {
    "road": "captain",
-   "bucket": "D"
+   "bucket": "D",
+   "arc": "redemption"
   },
   "283": {
    "road": "sage",
@@ -843,31 +856,38 @@
   },
   "291": {
    "road": "grave",
-   "bucket": "D"
+   "bucket": "D",
+   "arc": "redemption"
   },
   "292": {
    "road": "grave",
-   "bucket": "D"
+   "bucket": "D",
+   "arc": "redemption"
   },
   "293": {
    "road": "grave",
-   "bucket": "A"
+   "bucket": "B",
+   "arc": "redemption"
   },
   "294": {
    "road": "grave",
-   "bucket": "A"
+   "bucket": "B",
+   "arc": "redemption"
   },
   "295": {
    "road": "grave",
-   "bucket": "A"
+   "bucket": "B",
+   "arc": "redemption"
   },
   "296": {
    "road": "grave",
-   "bucket": "A"
+   "bucket": "B",
+   "arc": "redemption"
   },
   "297": {
    "road": "grave",
-   "bucket": "A"
+   "bucket": "B",
+   "arc": "redemption"
   },
   "298": {
    "road": "grave",
@@ -931,7 +951,8 @@
   },
   "313": {
    "road": "warden",
-   "bucket": "A"
+   "bucket": "A",
+   "arc": "soft"
   },
   "314": {
    "road": "maker",
@@ -939,7 +960,8 @@
   },
   "315": {
    "road": "warden",
-   "bucket": "A"
+   "bucket": "A",
+   "arc": "soft"
   },
   "316": {
    "road": "sage",
@@ -1010,6 +1032,394 @@
   },
   "339": {
    "road": "rune"
+  },
+  "340": {
+   "road": "broker",
+   "bucket": "B"
+  },
+  "341": {
+   "road": "broker",
+   "bucket": "B",
+   "arc": "redemption"
+  },
+  "342": {
+   "road": "grave",
+   "bucket": "B",
+   "arc": "redemption"
+  },
+  "343": {
+   "road": "grave",
+   "bucket": "B"
+  },
+  "344": {
+   "road": "captain",
+   "bucket": "B",
+   "arc": "redemption"
+  },
+  "345": {
+   "road": "broker",
+   "bucket": "B",
+   "arc": "redemption"
+  },
+  "346": {
+   "road": "broker",
+   "bucket": "B",
+   "arc": "redemption"
+  },
+  "347": {
+   "road": "captain",
+   "bucket": "B",
+   "arc": "redemption"
+  },
+  "348": {
+   "road": "grave",
+   "bucket": "B",
+   "arc": "redemption"
+  },
+  "349": {
+   "road": "grave",
+   "bucket": "B",
+   "arc": "redemption"
+  },
+  "350": {
+   "road": "warden",
+   "bucket": "A",
+   "arc": "soft"
+  },
+  "351": {
+   "road": "warden",
+   "bucket": "A",
+   "arc": "soft"
+  },
+  "352": {
+   "road": "warden",
+   "bucket": "A",
+   "arc": "soft"
+  },
+  "353": {
+   "road": "warden",
+   "bucket": "A",
+   "arc": "soft"
+  },
+  "360": {
+   "road": "voice",
+   "branch": "V1"
+  },
+  "361": {
+   "road": "voice",
+   "branch": "V1"
+  },
+  "362": {
+   "road": "voice",
+   "branch": "V1"
+  },
+  "363": {
+   "road": "voice",
+   "branch": "V1"
+  },
+  "364": {
+   "road": "voice",
+   "branch": "V2"
+  },
+  "365": {
+   "road": "voice",
+   "branch": "V2"
+  },
+  "366": {
+   "road": "voice",
+   "branch": "V2"
+  },
+  "367": {
+   "road": "voice",
+   "branch": "V2"
+  },
+  "380": {
+   "road": "sage",
+   "branch": "S1"
+  },
+  "381": {
+   "road": "sage",
+   "branch": "S1"
+  },
+  "382": {
+   "road": "sage",
+   "branch": "S1"
+  },
+  "383": {
+   "road": "sage",
+   "branch": "S1"
+  },
+  "384": {
+   "road": "sage",
+   "branch": "S2"
+  },
+  "385": {
+   "road": "sage",
+   "branch": "S2"
+  },
+  "386": {
+   "road": "sage",
+   "branch": "S2"
+  },
+  "387": {
+   "road": "sage",
+   "branch": "S2"
+  },
+  "400": {
+   "road": "counting",
+   "branch": "C1"
+  },
+  "401": {
+   "road": "counting",
+   "branch": "C1"
+  },
+  "402": {
+   "road": "counting",
+   "branch": "C1"
+  },
+  "403": {
+   "road": "counting",
+   "branch": "C1"
+  },
+  "404": {
+   "road": "counting",
+   "branch": "C2"
+  },
+  "405": {
+   "road": "counting",
+   "branch": "C2"
+  },
+  "406": {
+   "road": "counting",
+   "branch": "C2"
+  },
+  "407": {
+   "road": "counting",
+   "branch": "C2"
+  },
+  "420": {
+   "road": "maker",
+   "branch": "M1"
+  },
+  "421": {
+   "road": "maker",
+   "branch": "M1"
+  },
+  "422": {
+   "road": "maker",
+   "branch": "M1"
+  },
+  "423": {
+   "road": "maker",
+   "branch": "M1"
+  },
+  "424": {
+   "road": "maker",
+   "branch": "M2"
+  },
+  "425": {
+   "road": "maker",
+   "branch": "M2"
+  },
+  "426": {
+   "road": "maker",
+   "branch": "M2"
+  },
+  "427": {
+   "road": "maker",
+   "branch": "M2"
+  },
+  "440": {
+   "road": "rune",
+   "branch": "R1"
+  },
+  "441": {
+   "road": "rune",
+   "branch": "R1"
+  },
+  "442": {
+   "road": "rune",
+   "branch": "R1"
+  },
+  "443": {
+   "road": "rune",
+   "branch": "R1"
+  },
+  "444": {
+   "road": "rune",
+   "branch": "R2"
+  },
+  "445": {
+   "road": "rune",
+   "branch": "R2"
+  },
+  "446": {
+   "road": "rune",
+   "branch": "R2"
+  },
+  "447": {
+   "road": "rune",
+   "branch": "R2"
+  },
+  "460": {
+   "road": "broker",
+   "branch": "B1"
+  },
+  "461": {
+   "road": "broker",
+   "branch": "B1"
+  },
+  "462": {
+   "road": "broker",
+   "branch": "B1"
+  },
+  "463": {
+   "road": "broker",
+   "branch": "B1"
+  },
+  "464": {
+   "road": "broker",
+   "branch": "B2"
+  },
+  "465": {
+   "road": "broker",
+   "branch": "B2"
+  },
+  "466": {
+   "road": "broker",
+   "branch": "B2"
+  },
+  "467": {
+   "road": "broker",
+   "branch": "B2"
+  },
+  "480": {
+   "road": "grave",
+   "branch": "G1"
+  },
+  "481": {
+   "road": "grave",
+   "branch": "G1"
+  },
+  "482": {
+   "road": "grave",
+   "branch": "G1"
+  },
+  "483": {
+   "road": "grave",
+   "branch": "G1"
+  },
+  "484": {
+   "road": "grave",
+   "branch": "G2"
+  },
+  "485": {
+   "road": "grave",
+   "branch": "G2"
+  },
+  "486": {
+   "road": "grave",
+   "branch": "G2"
+  },
+  "487": {
+   "road": "grave",
+   "branch": "G2"
+  },
+  "500": {
+   "road": "captain",
+   "branch": "I1"
+  },
+  "501": {
+   "road": "captain",
+   "branch": "I1"
+  },
+  "502": {
+   "road": "captain",
+   "branch": "I1"
+  },
+  "503": {
+   "road": "captain",
+   "branch": "I1"
+  },
+  "504": {
+   "road": "captain",
+   "branch": "I2"
+  },
+  "505": {
+   "road": "captain",
+   "branch": "I2"
+  },
+  "506": {
+   "road": "captain",
+   "branch": "I2"
+  },
+  "507": {
+   "road": "captain",
+   "branch": "I2"
+  },
+  "520": {
+   "road": "goBetween",
+   "branch": "D1"
+  },
+  "521": {
+   "road": "goBetween",
+   "branch": "D1"
+  },
+  "522": {
+   "road": "goBetween",
+   "branch": "D1"
+  },
+  "523": {
+   "road": "goBetween",
+   "branch": "D1"
+  },
+  "524": {
+   "road": "goBetween",
+   "branch": "D2"
+  },
+  "525": {
+   "road": "goBetween",
+   "branch": "D2"
+  },
+  "526": {
+   "road": "goBetween",
+   "branch": "D2"
+  },
+  "527": {
+   "road": "goBetween",
+   "branch": "D2"
+  },
+  "540": {
+   "road": "warden",
+   "branch": "W1"
+  },
+  "541": {
+   "road": "warden",
+   "branch": "W1"
+  },
+  "542": {
+   "road": "warden",
+   "branch": "W1"
+  },
+  "543": {
+   "road": "warden",
+   "branch": "W1"
+  },
+  "544": {
+   "road": "warden",
+   "branch": "W2"
+  },
+  "545": {
+   "road": "warden",
+   "branch": "W2"
+  },
+  "546": {
+   "road": "warden",
+   "branch": "W2"
+  },
+  "547": {
+   "road": "warden",
+   "branch": "W2"
   }
  }
 }

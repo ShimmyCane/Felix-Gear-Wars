@@ -12,4 +12,6 @@ You keep the best seat by the fire, a flat stone with a blanket, and every night
 
 "For the captain," says the thin man, with a very small bow.
 
+A few of the old raiders will not meet your eye, and you let them.
+
 The raiders have a river, and you have a stone by the fire. To be continued.

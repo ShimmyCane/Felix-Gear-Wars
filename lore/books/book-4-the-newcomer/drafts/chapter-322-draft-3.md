@@ -16,3 +16,5 @@ You could keep the toll low and the lamp lit, and let it be a fair price. Or you
 
 - [211] Keep the toll low and the lamp lit {health+1}
 - [211] Raise it every week {strength+1}
+- [346] Pay the toll for every traveller who cannot (needs good 2) {good+1}
+- [464] Let a family with no coin through the bar
