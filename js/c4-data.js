@@ -134,12 +134,12 @@
   var TIER3 = ['cart', 'market', 'hospital', 'keep', 'oilpress', 'brassworks', 'runetower', 'trading'];
   var UNLOCK = { tier2: 100, tier3: 200 };   // people in the valley: tier 2 buildings and upgrade stage 2 at 100; tier 3 buildings and stage 3 at 200
   var LEVELS = [
-    { id: '1-1', ch: 1, lv: 1, title: 'A hut', par: 180, trees: 12, rocks: 4,
+    { id: '1-1', ch: 1, lv: 1, title: 'A hut', par: 30, trees: 12, rocks: 4,
       start: { wood: 60, stone: 30, grain: 80, bread: 20, meat: 30 }, startBuildings: [], allow: ['house', 'farm', 'hunting', 'fishery'],
       story: 'The first family asks for a roof. Place a hut on a green square, and the valley will send its builders.',
       done: 'A hut over the first family.',
       goals: [{ t: 'built', b: 'house', n: 1, text: 'Build a hut' }] },
-    { id: '1-2', ch: 1, lv: 2, title: 'Forester, mason, hunter', par: 300, trees: 12, rocks: 4,
+    { id: '1-2', ch: 1, lv: 2, title: 'Forester, mason, hunter', par: 150, trees: 12, rocks: 4,
       start: { wood: 40, stone: 30, grain: 40, bread: 10, meat: 10 }, startBuildings: ['farm', 'hunting', 'fishery'], allow: ['house', 'shack', 'farm', 'hunting', 'fishery', 'forester', 'mason'],
       story: 'The forester plants and fells the trees, the mason quarries the stone, and a second hunter brings in the game.',
       done: 'Wood, stone and game, all in hand.',
@@ -150,7 +150,7 @@
       done: 'The chain from field to loaf is working.',
       goals: [{ t: 'built', b: 'house', n: 1, text: 'Build a house' }, { t: 'built', b: 'mill', n: 1, text: 'Build a mill' }, { t: 'built', b: 'bakery', n: 1, text: 'Build a bakery' }, { t: 'made', item: 'bread', n: 6, text: 'Bake 6 bread' }] },
 
-    { id: '2-1', ch: 2, lv: 1, title: 'Sawmill, barn and storage', par: 300, trees: 12, rocks: 4,
+    { id: '2-1', ch: 2, lv: 1, title: 'Sawmill, barn and storage', par: 110, trees: 12, rocks: 4,
       start: { wood: 24, stone: 12 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'store', 'sawmill', 'fishery', 'pasture', 'cheesemaker', 'hunting'],
       story: 'Planks from the sawmill, feed from the barn, and a store where the carriers can bring things in.',
       done: 'A sawmill, a barn and a store.',
@@ -161,7 +161,7 @@
       story: 'Cows eat feed from the barn and give milk. The cheese maker turns two milk into a cheese.',
       done: 'Cheese on the shelf.',
       goals: [{ t: 'built', b: 'barn', n: 1, text: 'A barn' }, { t: 'built', b: 'pasture', n: 1, text: 'Build a pasture' }, { t: 'built', b: 'cheesemaker', n: 1, text: 'Build a cheese maker' }, { t: 'made', item: 'cheese', n: 4, text: 'Make 4 cheese' }] },
-    { id: '2-3', ch: 2, lv: 3, title: 'The chain to the tavern', par: 600, trees: 12, rocks: 4,
+    { id: '2-3', ch: 2, lv: 3, title: 'The chain to the tavern', par: 1140, trees: 12, rocks: 4,
       start: { wood: 28, stone: 30, grain: 40, bread: 10, meat: 10 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'store', 'sawmill', 'fishery', 'pasture', 'cheesemaker', 'hunting'],
       story: 'The brewery makes beer from grain, and the pig sty makes meat. The tavern serves both, with a sausage.',
       done: 'The tavern is open, with beer and sausages.',
