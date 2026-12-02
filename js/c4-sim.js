@@ -1835,7 +1835,7 @@
       jobBoard: S.jobBoard.map(function (b) { return bIdx.get(b); }), dispatchT: S.dispatchT, regrowT: S.regrowT || 0, fishT: S.fishT || 0, tradeT: S.tradeT || 0, taxT: S.taxT || 0,
       villagers: S.villagers.map(function (v) {
         return { id: v.id, age: v.age, sex: v.sex, genes: v.genes, home: v.home ? bIdx.get(v.home) : null, waiting: !!v.waiting, trained: v.trained, pregnant: !!v.pregnant, dueAt: v.dueAt, partner: v.partner,
-          trades: v.trades, lastMeal: v.lastMeal, yearMark: v.yearMark, x: v.x, y: v.y, job: v.job ? { kind: v.job.kind, ref: refOf(v.job.ref) } : null };
+          trades: v.trades, lastMeal: v.lastMeal, yearMark: v.yearMark, x: v.x, y: v.y, job: v.job && refOf(v.job.ref) ? { kind: v.job.kind, ref: refOf(v.job.ref) } : null };
       }),
       buildings: S.buildings.map(function (b) {
         var o = Object.assign({}, b);
