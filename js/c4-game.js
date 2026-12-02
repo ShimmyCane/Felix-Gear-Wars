@@ -97,7 +97,7 @@
     wood: '🪵', stone: '🪨', grain: '🌾', flour: '⚪', bread: '🍞', planks: '🪚', meat: '🥩', milk: '🥛', cheese: '🧀',
     beer: '🍺', tools: '🔧', cloth: '🧶', remedy: '💊', eggs: '🥚', ore: '⛏️', iron: '🔩', honey: '🍯',
     coins: '🪙', feed: '🥣', carts: '🛒', care: '💗', oil: '🫒', brass: '🎺', runes: '᛭', corn: '🌽', look: '👁️',
-    caravan: '🐪', bar: '🍻', sausages: '🌭', fancybread: '🥐', butcher: '🔪', chandlery: '🕯️', lard: '🫙', candles: '🕯️', soap: '🧼', villager: '🙂', child: '🧒', adult: '🧑'
+    caravan: '🐪', bar: '🍻', sausages: '🌭', fancybread: '🥐', wool: '🐑', clothing: '👕', sheepfold: '🐑', weaver: '🧵', tailor: '🧵', butcher: '🔪', chandlery: '🕯️', lard: '🫙', candles: '🕯️', soap: '🧼', villager: '🙂', child: '🧒', adult: '🧑'
   };
   function icon(k) { return ICON[k] || '▫️'; }
   // A fixed colour for each building type, for the simple drawing used when zoomed far out.

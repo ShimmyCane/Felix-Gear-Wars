@@ -23,6 +23,8 @@ function planFor(level) {
   });
   const wantsPeople = level.goals.some(function (g) { return g.t === 'res' || g.t === 'fed'; });
   if (wantsPeople && !plan.includes('house')) plan.push('house', 'house');
+  // a level that feeds everyone needs more people, so more homes (each brings its own people)
+  if (level.goals.some(function (g) { return g.t === 'fed'; })) plan.push('house', 'house', 'house');
   // grain comes from a farm (barns turn grain into feed), so a level that makes grain or flour gets a farm
   const needsGrain = level.goals.some(function (g) { return (g.t === 'made' || g.t === 'stock') && (g.item === 'grain' || g.item === 'flour'); }) ||
     plan.some(function (t) { return ['barn', 'mill', 'brewery', 'sty', 'tailor'].includes(t); });

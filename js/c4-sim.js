@@ -19,7 +19,7 @@
   function levelIndex(id) { for (var i = 0; i < D.LEVELS.length; i++) if (D.LEVELS[i].id === id) return i; return 0; }
   function gridN(S) { return S.N || N; }
   var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy', 'eggs',
-    'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts', 'care', 'oil', 'brass', 'runes', 'corn', 'sausages', 'lard', 'candles', 'soap', 'fancybread'];
+    'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts', 'care', 'oil', 'brass', 'runes', 'corn', 'sausages', 'lard', 'candles', 'soap', 'fancybread', 'wool', 'clothing'];
   var PAIRS = D.TRADE_PAIRS || {};
   var FOOD = ['bread', 'meat', 'cheese', 'eggs', 'sausages', 'fancybread'];
   var W = D.WORK, ADULT = W.adultAge;
@@ -383,10 +383,9 @@
     // strict (the level's own start): no walkable cell may be cut off from the stock at all
     if (strict) for (var k in before) { var p = k.split(','); if (!inFoot(+p[0], +p[1]) && !after[k]) return true; }
     // a building, a site, a tree or a rock that could be reached must still be reachable from one side
-    var touches = function (set, o, n) {
-      for (var x = o.cx - 1; x <= o.cx + n; x++) for (var y = o.cy - 1; y <= o.cy + n; y++) {
-        if (x >= o.cx && x < o.cx + n && y >= o.cy && y < o.cy + n) continue;
-        if (set[key(x, y)]) return true;
+    var touches = function (set, o, n) {      // a cell beside the thing (not a corner: a corner is no way in)
+      for (var i = 0; i < n; i++) {
+        if (set[key(o.cx - 1, o.cy + i)] || set[key(o.cx + n, o.cy + i)] || set[key(o.cx + i, o.cy - 1)] || set[key(o.cx + i, o.cy + n)]) return true;
       }
       return false;
     };
@@ -394,7 +393,8 @@
     for (var i = 0; i < things.length; i++) {
       var st = things[i], n = st.type ? sizeOf(st.type) : 1;   // the stock has no type: one cell
       if (st.cx < cx + size && cx < st.cx + n && st.cy < cy + size && cy < st.cy + n) continue;   // the footprint itself
-      if (touches(before, st, n) && !touches(after, st, n)) return true;
+      var building = S.sites.indexOf(st) >= 0;   // a site must always be reachable from one side, to be built
+      if ((building || touches(before, st, n)) && !touches(after, st, n)) return true;
     }
     return false;
   }
@@ -1128,7 +1128,9 @@
   // ---- buildings, farms and production ----
   function UPGRADE_HP(size) { return D.UPGRADE.hp * size * size; }
   function finish(S, s) {
-    S.sites.splice(S.sites.indexOf(s), 1);
+    var at = S.sites.indexOf(s);
+    if (at < 0) return;                  // already finished: never remove another site by mistake
+    S.sites.splice(at, 1);
     S.villagers.forEach(function (v) { if (v.task && v.task.ref === s) cancelTask(S, v); });
     if (s.upgrade) {                     // the new stage is built
       s.upgrade.stage = (s.upgrade.stage || 1) + 1;

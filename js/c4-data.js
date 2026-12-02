@@ -49,7 +49,9 @@
     sawmill:    { name: 'Sawmill',        size: 2, role: 'sawyer', cost: { wood: 3, stone: 2 }, every: 4, uses: { wood: 2 }, makes: 'planks', ownInputs: true, note: 'Two logs make a plank. The sawyer fetches the logs.' },
     smithy:     { name: 'Smithy',         size: 2, role: 'ironsmith', cost: { wood: 3, stone: 3 }, every: 6, uses: { iron: 1, wood: 1 }, makes: 'tools', note: 'Iron and wood make a tool. Workers need tools.' },
     fishery:    { name: 'Fishery',        size: 2, role: 'fisher', cost: { wood: 3, stone: 1 }, every: 6, fish: true, home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'Fish and game for the table. A family lives in the loft.' },
-    tailor:     { name: 'Tailor',         size: 2, role: 'tailor', cost: { wood: 4, stone: 2 }, every: 8, uses: { grain: 1 }, makes: 'cloth', note: 'Cloth for the valley. Two trades make a specialist.' },
+    sheepfold:  { name: 'Sheepfold',       size: 2, role: 'shepherd', cost: { wood: 3, stone: 1 }, every: 8, uses: { feed: 1 }, makes: 'wool', note: 'Sheep eat feed and give wool, one for one. A shepherd tends them.' },
+    weaver:     { name: 'Cotton weaver',   size: 2, role: 'weaver', cost: { wood: 3, stone: 2 }, every: 6, uses: { wool: 2 }, makes: 'cloth', note: 'Two wool make a cloth.' },
+    tailor:     { name: 'Tailor',         size: 2, role: 'tailor', cost: { wood: 4, stone: 2 }, every: 8, uses: { cloth: 1 }, makes: 'clothing', note: 'Cloth becomes clothing. Two trades make a specialist.' },
     apothecary: { name: 'Apothecary',     size: 2, role: 'apothecary', cost: { wood: 4, stone: 3 }, every: 12, uses: { herbs: 1 }, makes: 'remedy', note: 'Herbs make a remedy. Two trades make a specialist.' },
     // Resources and trades: the book's specialisms (smithing, healing, banking, teaching) and the food they need.
     forester:   { name: 'Forester hut',  size: 1, role: 'forester', cost: { wood: 3, stone: 1 }, forester: true, every: 20, note: 'A forester leaves the hut to plant seedlings in the stumps, and to fell the mature trees.' },
@@ -120,7 +122,7 @@
   };
 
   // Tier 2 and tier 3 buildings. Chapters 2 and 3 open them by level; a valley of enough people opens them too (UNLOCK).
-  var TIER2 = ['brewery', 'smithy', 'charcoal', 'mine', 'mason', 'forge', 'sty', 'coop', 'herbs', 'apiary', 'school', 'counting', 'bar', 'butcher', 'chandlery'];
+  var TIER2 = ['brewery', 'smithy', 'charcoal', 'mine', 'mason', 'forge', 'sty', 'coop', 'herbs', 'apiary', 'school', 'counting', 'bar', 'butcher', 'chandlery', 'sheepfold', 'weaver'];
   var TIER3 = ['cart', 'market', 'hospital', 'keep', 'oilpress', 'brassworks', 'runetower', 'trading'];
   var UNLOCK = { tier2: 100, tier3: 200 };   // people in the valley: tier 2 buildings and upgrade stage 2 at 100; tier 3 buildings and stage 3 at 200
   var LEVELS = [
@@ -130,7 +132,7 @@
       done: 'A hut over the first family.',
       goals: [{ t: 'built', b: 'house', n: 1, text: 'Build a hut' }] },
     { id: '1-2', ch: 1, lv: 2, title: 'Forester, mason, hunter', par: 300, trees: 12, rocks: 4,
-      start: { wood: 40, stone: 16, grain: 40, bread: 10, meat: 10 }, startBuildings: ['farm', 'hunting', 'fishery'], allow: ['house', 'shack', 'farm', 'hunting', 'fishery', 'forester', 'mason'],
+      start: { wood: 40, stone: 30, grain: 40, bread: 10, meat: 10 }, startBuildings: ['farm', 'hunting', 'fishery'], allow: ['house', 'shack', 'farm', 'hunting', 'fishery', 'forester', 'mason'],
       story: 'The forester plants and fells the trees, the mason quarries the stone, and a second hunter brings in the game.',
       done: 'Wood, stone and game, all in hand.',
       goals: [{ t: 'built', b: 'house', n: 2, text: 'Build 2 houses' }, { t: 'res', n: 4, text: '4 residents' }, { t: 'built', b: 'forester', n: 1, text: 'A forester' }, { t: 'built', b: 'mason', n: 1, text: 'A stone mason' }, { t: 'built', b: 'hunting', n: 2, text: 'A second hunting lodge' }] },
@@ -163,7 +165,7 @@
       done: 'The bank is open.',
       unlock: { people: 8, built: { barn: 1, cheesemaker: 1 }, made: { cheese: 4 } },
       goals: [{ t: 'built', b: 'market', n: 1, text: 'Build a market' }, { t: 'built', b: 'store', n: 1, text: 'Build a store' }] },
-    { id: '3-2', ch: 3, lv: 2, title: 'The chain to tools', par: 480, trees: 15, rocks: 4,
+    { id: '3-2', ch: 3, lv: 2, title: 'The chain to tools', par: 800, trees: 15, rocks: 4,
       start: { wood: 40, stone: 30, grain: 30 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'sawmill', 'store', 'fishery', 'pasture', 'cheesemaker', 'hunting', 'shack', 'cottage', 'manor', 'tailor', 'apothecary', 'market'],
       story: 'Ore from the mine, and charcoal from the kiln, make iron at the forge. The smithy makes tools from iron.',
       done: 'Tools from the smithy.',
@@ -172,38 +174,38 @@
       start: { wood: 40, stone: 20, grain: 60 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'sawmill', 'store', 'fishery', 'pasture', 'cheesemaker', 'hunting', 'shack', 'cottage', 'manor', 'tailor', 'apothecary', 'market'],
       story: 'Grain goes to the tailor, who weaves cloth.',
       done: 'Cloth on the bolt.',
-      goals: [{ t: 'built', b: 'tailor', n: 1, text: 'Build a tailor' }, { t: 'built', b: 'farm', n: 2, text: 'Two farms' }, { t: 'made', item: 'cloth', n: 6, text: 'Weave 6 cloth' }] },
+      goals: [{ t: 'built', b: 'barn', n: 1, text: 'A barn for the sheep feed' }, { t: 'built', b: 'sheepfold', n: 1, text: 'Build a sheepfold' }, { t: 'built', b: 'weaver', n: 1, text: 'Build a cotton weaver' }, { t: 'built', b: 'tailor', n: 1, text: 'Build a tailor' }, { t: 'made', item: 'cloth', n: 6, text: 'Weave 6 cloth' }, { t: 'made', item: 'clothing', n: 4, text: 'Make 4 clothing' }] },
 
     { id: '4-1', ch: 4, lv: 1, title: 'A cottage', par: 420, trees: 15, rocks: 4,
       start: { wood: 60, stone: 40, grain: 60, bread: 20, meat: 20, milk: 10 }, startBuildings: ['farm', 'barn'], allow: ['house', 'shack', 'cottage', 'farm', 'barn', 'mill', 'bakery', 'sawmill', 'store', 'fishery', 'pasture', 'cheesemaker', 'hunting', 'tailor', 'market'],
       story: 'The families are doing well. Build a cottage: two rooms round a yard.',
       done: 'A cottage in the valley.',
       unlock: { people: 10, made: { cheese: 4, cloth: 6 } },
-      goals: [{ t: 'built', b: 'pasture', n: 1, text: 'A pasture for milk' }, { t: 'built', b: 'cheesemaker', n: 1, text: 'A cheese maker' }, { t: 'built', b: 'tailor', n: 1, text: 'A tailor for cloth' }, { t: 'made', item: 'cheese', n: 2, text: 'Make 2 cheese' }, { t: 'made', item: 'cloth', n: 2, text: 'Weave 2 cloth' }, { t: 'built', b: 'cottage', n: 1, text: 'Build a cottage' }] },
+      goals: [{ t: 'built', b: 'pasture', n: 1, text: 'A pasture for milk' }, { t: 'built', b: 'cheesemaker', n: 1, text: 'A cheese maker' }, { t: 'built', b: 'sheepfold', n: 1, text: 'A sheepfold for wool' }, { t: 'built', b: 'weaver', n: 1, text: 'A cotton weaver for cloth' }, { t: 'made', item: 'cheese', n: 2, text: 'Make 2 cheese' }, { t: 'made', item: 'cloth', n: 2, text: 'Weave 2 cloth' }, { t: 'built', b: 'cottage', n: 1, text: 'Build a cottage' }] },
     { id: '4-2', ch: 4, lv: 2, title: 'Three cottages', par: 480, trees: 15, rocks: 4,
       start: { wood: 80, stone: 60, grain: 60, bread: 20, meat: 20, milk: 10 }, startBuildings: ['farm', 'barn'], allow: ['house', 'shack', 'cottage', 'farm', 'barn', 'mill', 'bakery', 'sawmill', 'store', 'fishery', 'pasture', 'cheesemaker', 'hunting', 'tailor', 'market'],
       story: 'More families want cottages. Three of them.',
       done: 'Three cottages, round their yards.',
-      goals: [{ t: 'built', b: 'pasture', n: 1, text: 'A pasture' }, { t: 'built', b: 'cheesemaker', n: 1, text: 'A cheese maker' }, { t: 'built', b: 'tailor', n: 1, text: 'A tailor' }, { t: 'made', item: 'cheese', n: 2, text: 'Make 2 cheese' }, { t: 'made', item: 'cloth', n: 2, text: 'Weave 2 cloth' }, { t: 'built', b: 'cottage', n: 3, text: 'Build 3 cottages' }] },
+      goals: [{ t: 'built', b: 'pasture', n: 1, text: 'A pasture' }, { t: 'built', b: 'cheesemaker', n: 1, text: 'A cheese maker' }, { t: 'built', b: 'sheepfold', n: 1, text: 'A sheepfold' }, { t: 'built', b: 'weaver', n: 1, text: 'A cotton weaver' }, { t: 'made', item: 'cheese', n: 2, text: 'Make 2 cheese' }, { t: 'made', item: 'cloth', n: 2, text: 'Weave 2 cloth' }, { t: 'built', b: 'cottage', n: 3, text: 'Build 3 cottages' }] },
     { id: '4-3', ch: 4, lv: 3, title: 'Five cottages', par: 540, trees: 15, rocks: 4,
       start: { wood: 100, stone: 80, grain: 80, bread: 20, meat: 20, milk: 10 }, startBuildings: ['farm', 'barn'], allow: ['house', 'shack', 'cottage', 'farm', 'barn', 'mill', 'bakery', 'sawmill', 'store', 'fishery', 'pasture', 'cheesemaker', 'hunting', 'tailor', 'market'],
       story: 'The valley is becoming a town of cottages. Five of them.',
       done: 'Five cottages, and a town to match.',
-      goals: [{ t: 'built', b: 'pasture', n: 1, text: 'A pasture' }, { t: 'built', b: 'cheesemaker', n: 1, text: 'A cheese maker' }, { t: 'built', b: 'tailor', n: 1, text: 'A tailor' }, { t: 'made', item: 'cheese', n: 2, text: 'Make 2 cheese' }, { t: 'made', item: 'cloth', n: 2, text: 'Weave 2 cloth' }, { t: 'built', b: 'cottage', n: 5, text: 'Build 5 cottages' }] },
+      goals: [{ t: 'built', b: 'pasture', n: 1, text: 'A pasture' }, { t: 'built', b: 'cheesemaker', n: 1, text: 'A cheese maker' }, { t: 'built', b: 'sheepfold', n: 1, text: 'A sheepfold' }, { t: 'built', b: 'weaver', n: 1, text: 'A cotton weaver' }, { t: 'made', item: 'cheese', n: 2, text: 'Make 2 cheese' }, { t: 'made', item: 'cloth', n: 2, text: 'Weave 2 cloth' }, { t: 'built', b: 'cottage', n: 5, text: 'Build 5 cottages' }] },
 
-    { id: '5-1', ch: 5, lv: 1, title: 'The school', par: 480, trees: 15, rocks: 4,
+    { id: '5-1', ch: 5, lv: 1, title: 'The school', par: 900, trees: 15, rocks: 4,
       start: { wood: 120, stone: 90, grain: 80, bread: 20, meat: 20, milk: 20, cloth: 10, cheese: 10, herbs: 10 }, startBuildings: ['farm', 'barn'], allow: ['house', 'shack', 'cottage', 'manor', 'farm', 'barn', 'mill', 'bakery', 'sawmill', 'store', 'fishery', 'pasture', 'cheesemaker', 'hunting', 'tailor', 'market', 'school', 'apothecary', 'herbs'],
       story: 'One family has grown rich. Build a manor: the top home, with several apartments under one roof.',
       done: 'A manor on the hill.',
       unlock: { people: 12, built: { cottage: 3 } },
       goals: [{ t: 'built', b: 'school', n: 1, text: 'Build a school' }, { t: 'built', b: 'cottage', n: 2, text: 'Build 2 cottages' }] },
-    { id: '5-2', ch: 5, lv: 2, title: 'Remedies', par: 540, trees: 15, rocks: 4,
+    { id: '5-2', ch: 5, lv: 2, title: 'Remedies', par: 1000, trees: 15, rocks: 4,
       start: { wood: 160, stone: 120, grain: 80, bread: 20, meat: 20, milk: 20, cloth: 10, cheese: 10, herbs: 20 }, startBuildings: ['farm', 'barn'], allow: ['house', 'shack', 'cottage', 'manor', 'farm', 'barn', 'mill', 'bakery', 'sawmill', 'store', 'fishery', 'pasture', 'cheesemaker', 'hunting', 'tailor', 'market', 'school', 'apothecary', 'herbs'],
       story: 'Two manors, and the families to fill them.',
       done: 'Two manors, and their households.',
       unlock: { built: { school: 1 } },
       goals: [{ t: 'built', b: 'apothecary', n: 1, text: 'Build an apothecary' }, { t: 'built', b: 'herbs', n: 1, text: 'Build a herb garden' }, { t: 'made', item: 'remedy', n: 4, text: 'Make 4 remedies' }] },
-    { id: '5-3', ch: 5, lv: 3, title: 'Manors', par: 600, trees: 15, rocks: 4,
+    { id: '5-3', ch: 5, lv: 3, title: 'Manors', par: 1100, trees: 15, rocks: 4,
       start: { wood: 200, stone: 160, grain: 100, bread: 20, meat: 20, milk: 20, cloth: 10, cheese: 10, herbs: 30 }, startBuildings: ['farm', 'barn'], allow: ['house', 'shack', 'cottage', 'manor', 'farm', 'barn', 'mill', 'bakery', 'sawmill', 'store', 'fishery', 'pasture', 'cheesemaker', 'hunting', 'tailor', 'market', 'school', 'apothecary', 'herbs'],
       story: 'Three manors on the hill, looking down on the valley.',
       done: 'Three manors above the valley.',
