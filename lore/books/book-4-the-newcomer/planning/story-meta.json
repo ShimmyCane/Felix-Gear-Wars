@@ -93,7 +93,8 @@
   },
   "39": {
    "road": "warden",
-   "bucket": "A"
+   "bucket": "A",
+   "arc": "soft"
   },
   "40": {
    "road": "counting",
@@ -105,7 +106,8 @@
   },
   "42": {
    "road": "grave",
-   "bucket": "A"
+   "bucket": "B",
+   "arc": "redemption"
   },
   "43": {
    "road": "sage",
@@ -184,12 +186,10 @@
    "bucket": "B"
   },
   "66": {
-   "road": "grave",
-   "bucket": "B"
+   "road": "grave"
   },
   "67": {
-   "road": "broker",
-   "bucket": "B"
+   "road": "broker"
   },
   "68": {
    "road": "goBetween"
@@ -218,7 +218,8 @@
   },
   "77": {
    "road": "warden",
-   "bucket": "A"
+   "bucket": "A",
+   "arc": "soft"
   },
   "78": {
    "road": "warden",
@@ -404,7 +405,8 @@
   },
   "136": {
    "road": "warden",
-   "bucket": "A"
+   "bucket": "A",
+   "arc": "soft"
   },
   "137": {
    "road": "maker"
@@ -583,23 +585,28 @@
   },
   "226": {
    "road": "captain",
-   "bucket": "A"
+   "bucket": "A",
+   "arc": "soft"
   },
   "227": {
    "road": "warden",
-   "bucket": "A"
+   "bucket": "A",
+   "arc": "soft"
   },
   "228": {
    "road": "warden",
-   "bucket": "A"
+   "bucket": "A",
+   "arc": "soft"
   },
   "229": {
    "road": "captain",
-   "bucket": "A"
+   "bucket": "A",
+   "arc": "soft"
   },
   "230": {
    "road": "warden",
-   "bucket": "A"
+   "bucket": "A",
+   "arc": "soft"
   },
   "231": {
    "road": "warden",
@@ -651,7 +658,8 @@
   },
   "243": {
    "road": "captain",
-   "bucket": "A"
+   "bucket": "B",
+   "arc": "redemption"
   },
   "244": {
    "road": "counting",
@@ -659,7 +667,8 @@
   },
   "245": {
    "road": "broker",
-   "bucket": "D"
+   "bucket": "D",
+   "arc": "redemption"
   },
   "246": {
    "road": "counting",
@@ -699,11 +708,13 @@
   },
   "255": {
    "road": "broker",
-   "bucket": "D"
+   "bucket": "D",
+   "arc": "redemption"
   },
   "256": {
    "road": "broker",
-   "bucket": "A"
+   "bucket": "B",
+   "arc": "redemption"
   },
   "257": {
    "road": "broker",
@@ -771,7 +782,8 @@
   },
   "273": {
    "road": "captain",
-   "bucket": "D"
+   "bucket": "D",
+   "arc": "redemption"
   },
   "274": {
    "road": "rune",
@@ -807,7 +819,8 @@
   },
   "282": {
    "road": "captain",
-   "bucket": "D"
+   "bucket": "D",
+   "arc": "redemption"
   },
   "283": {
    "road": "sage",
@@ -843,31 +856,38 @@
   },
   "291": {
    "road": "grave",
-   "bucket": "D"
+   "bucket": "D",
+   "arc": "redemption"
   },
   "292": {
    "road": "grave",
-   "bucket": "D"
+   "bucket": "D",
+   "arc": "redemption"
   },
   "293": {
    "road": "grave",
-   "bucket": "A"
+   "bucket": "B",
+   "arc": "redemption"
   },
   "294": {
    "road": "grave",
-   "bucket": "A"
+   "bucket": "B",
+   "arc": "redemption"
   },
   "295": {
    "road": "grave",
-   "bucket": "A"
+   "bucket": "B",
+   "arc": "redemption"
   },
   "296": {
    "road": "grave",
-   "bucket": "A"
+   "bucket": "B",
+   "arc": "redemption"
   },
   "297": {
    "road": "grave",
-   "bucket": "A"
+   "bucket": "B",
+   "arc": "redemption"
   },
   "298": {
    "road": "grave",
@@ -931,7 +951,8 @@
   },
   "313": {
    "road": "warden",
-   "bucket": "A"
+   "bucket": "A",
+   "arc": "soft"
   },
   "314": {
    "road": "maker",
@@ -939,7 +960,8 @@
   },
   "315": {
    "road": "warden",
-   "bucket": "A"
+   "bucket": "A",
+   "arc": "soft"
   },
   "316": {
    "road": "sage",
@@ -1010,6 +1032,74 @@
   },
   "339": {
    "road": "rune"
+  },
+  "340": {
+   "road": "broker",
+   "bucket": "B"
+  },
+  "341": {
+   "road": "broker",
+   "bucket": "B",
+   "arc": "redemption"
+  },
+  "342": {
+   "road": "grave",
+   "bucket": "B",
+   "arc": "redemption"
+  },
+  "343": {
+   "road": "grave",
+   "bucket": "B"
+  },
+  "344": {
+   "road": "captain",
+   "bucket": "B",
+   "arc": "redemption"
+  },
+  "345": {
+   "road": "broker",
+   "bucket": "B",
+   "arc": "redemption"
+  },
+  "346": {
+   "road": "broker",
+   "bucket": "B",
+   "arc": "redemption"
+  },
+  "347": {
+   "road": "captain",
+   "bucket": "B",
+   "arc": "redemption"
+  },
+  "348": {
+   "road": "grave",
+   "bucket": "B",
+   "arc": "redemption"
+  },
+  "349": {
+   "road": "grave",
+   "bucket": "B",
+   "arc": "redemption"
+  },
+  "350": {
+   "road": "warden",
+   "bucket": "A",
+   "arc": "soft"
+  },
+  "351": {
+   "road": "warden",
+   "bucket": "A",
+   "arc": "soft"
+  },
+  "352": {
+   "road": "warden",
+   "bucket": "A",
+   "arc": "soft"
+  },
+  "353": {
+   "road": "warden",
+   "bucket": "A",
+   "arc": "soft"
   }
  }
 }

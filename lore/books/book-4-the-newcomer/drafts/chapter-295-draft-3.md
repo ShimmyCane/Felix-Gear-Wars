@@ -12,4 +12,6 @@ Now there is a chain of lights across the whole valley. When you come over the h
 
 You stop at each. You sit by every fire. And at the end of each night, you leave the lantern in the window, and your friend leaves the lamp.
 
+Not every window lights for you. You walk past those slowly, and you are not angry.
+
 The lanterns are lit, and the road is warm. To be continued.

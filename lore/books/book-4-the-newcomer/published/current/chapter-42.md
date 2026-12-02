@@ -20,4 +20,6 @@ You never ask anyone to forgive you. Some of them do anyway.
 
 At the crossroads where the three roads meet, somebody has hung a lantern on a post. Every night, somebody lights it, and nobody remembers any more whose job that is. Everybody's, now.
 
+Some doors still close when they see the lantern coming, and you have learned to knock twice.
+
 The roads are long, and you are not walking alone. To be continued.

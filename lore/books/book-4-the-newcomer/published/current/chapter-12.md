@@ -20,3 +20,4 @@ The captain of the guard, Greaves, calls you in.
 
 - [15] Ride guard on the Heart's wagon down the long road {spear+1, defence+1}
 - [16] Guard Mara Quill and learn her counting {ledger+1, law+1}
+- [353] Make soup for the whole gate on the first night (needs good 2) {good+1, health+1}

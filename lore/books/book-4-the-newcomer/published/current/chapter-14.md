@@ -25,7 +25,7 @@ You are old enough now to decide what the rest of your life looks like.
 - [15] Walk to the Works and sign on as a wagon guard (needs spear 1) {defence+1}
 - [191] Walk to the Works and learn the spear in the guard, for pay {strength+1, defence+1, item:spear}
 - [159] Settle in the meadow for good {charisma+1}
-- [218] Reach for something rarer: The Remembered (needs intelligence 3)
+- [218] Reach for something rarer: The Remembered (needs intelligence 2)
 - [311] Settle into your calling: The Market by the Bridge (needs charisma 1)
 - [312] Settle into your calling: Tomas's Orchard (needs good 1)
 - [315] Settle into your calling: The Meadow Farm (needs strength 1)

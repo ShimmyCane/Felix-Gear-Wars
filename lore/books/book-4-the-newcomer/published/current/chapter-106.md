@@ -19,3 +19,4 @@ Or you could stop before it is too late, and ask what the villagers need from yo
 - [293] Settle into your calling: Crow's Gardener (needs grave 1 and good 1)
 - [296] Settle into your calling: The Memory Keeper (needs grave 1 and speech 1)
 - [299] Take the quiet way: A Quiet Distance (needs grave 1)
+- [349] Stop, and sit with the dead until they sleep (needs good 2) {good+1}

@@ -1,33 +1,57 @@
 # Version 2 report (sampled: 20000 readers)
 
-150 endings in all.
+162 endings in all.
 
 ## Readers by bucket
 
 | Bucket | Target readers | Readers now | Readers now (count of 20000) | Endings now | Endings if the split held (of 150) | Gap in endings |
 |---|---|---|---|---|---|---|
-| A. Happily ever after, young | 50% | 52.8% | 10569 | 76 | 75 | +1 |
-| B. Suboptimal | 25% | 23.0% | 4601 | 36 | 38 | -2 |
-| C. Death or serious problem | 10% | 12.1% | 2422 | 15 | 15 | +0 |
-| D. Special | 15% | 12.0% | 2408 | 23 | 22 | +1 |
-| **All** | 100% | 100% | 20000 | 150 | 150 | +0 |
+| A. Happily ever after, young | 50% | 52.7% | 10537 | 72 | 75 | -3 |
+| B. Suboptimal | 25% | 22.2% | 4436 | 52 | 38 | +14 |
+| C. Death or serious problem | 10% | 10.8% | 2168 | 15 | 15 | +0 |
+| D. Special | 15% | 14.3% | 2859 | 23 | 22 | +1 |
+| **All** | 100% | 100% | 20000 | 162 | 150 | +12 |
 
 ## By road
 
 | Road | Dimension | Alignment | A | B | C | D | Endings | Readers |
 |---|---|---|---|---|---|---|---|---|
-| The Warden | Attacker | Good | 8 | 3 | 4 | 2 | 17 | 23.7% |
-| The Voice | Charisma | Good | 8 | 3 | 0 | 2 | 13 | 9.7% |
+| The Warden | Attacker | Good | 12 | 3 | 4 | 2 | 21 | 25.5% |
+| The Voice | Charisma | Good | 8 | 3 | 0 | 2 | 13 | 8.6% |
 | The Sage-Healer | Wisdom | Good | 9 | 4 | 1 | 2 | 16 | 15.4% |
-| The Counting House | Financier | Neutral | 8 | 2 | 2 | 2 | 14 | 26.2% |
-| The Master Maker | Expert craftsman | Neutral | 8 | 4 | 0 | 3 | 15 | 4.9% |
-| The Rune-Reader | Spellcaster | Neutral | 8 | 4 | 3 | 3 | 18 | 4.4% |
-| The Shadow Broker | Financier | Evil | 7 | 4 | 1 | 2 | 14 | 5.5% |
-| The Grave Lord | Spellcaster | Evil | 6 | 6 | 1 | 2 | 15 | 1.8% |
-| The Iron Captain | Attacker | Evil | 7 | 3 | 2 | 3 | 15 | 1.6% |
-| The Go-Between | Charisma | Dancer (maxes good and evil) | 7 | 3 | 1 | 2 | 13 | 6.7% |
+| The Counting House | Financier | Neutral | 8 | 2 | 2 | 2 | 14 | 25.2% |
+| The Master Maker | Expert craftsman | Neutral | 8 | 4 | 0 | 3 | 15 | 4.8% |
+| The Rune-Reader | Spellcaster | Neutral | 8 | 4 | 3 | 3 | 18 | 4.6% |
+| The Shadow Broker | Financier | Evil | 6 | 8 | 1 | 2 | 17 | 5.7% |
+| The Grave Lord | Spellcaster | Evil | 0 | 15 | 1 | 2 | 18 | 1.7% |
+| The Iron Captain | Attacker | Evil | 6 | 6 | 2 | 3 | 17 | 1.5% |
+| The Go-Between | Charisma | Dancer (maxes good and evil) | 7 | 3 | 1 | 2 | 13 | 7.0% |
+
+## Arcs
+
+| Arc | Target | Readers on those roads | Readers who reach the arc | Share |
+|---|---|---|---|---|
+| Redemption arcs | 50% of readers who end on an evil road | 1781 | 1030 | 58% |
+| Softened warriors | 67% of readers who end on a warrior road | 5414 | 3500 | 65% |
 
 ## Warnings
 
-- 15 endings that no sampled reader reaches (not wired, or too rare): 41, 217, 220, 245, 248, 273, 276, 277, 284, 287, 293, 294, 295, 296, 298
+- 162 endings, the target is 150
+- 19 endings that no sampled reader reaches (not wired, or too rare): 41, 217, 220, 227, 245, 248, 273, 276, 277, 284, 293, 295, 296, 297, 298, 300, 347, 348, 349
 - ending 42 (The Lantern Penitent) is on an Evil road but a way in needs good 2
+- ending 344 (The Captain Who Laid Down the Spear) is on an Evil road but a way in needs good 2
+- ending 344 (The Captain Who Laid Down the Spear) is on an Evil road but a way in needs good 2
+- ending 345 (The Fair That Paid for Itself) is on an Evil road but a way in needs good 2
+- ending 345 (The Fair That Paid for Itself) is on an Evil road but a way in needs good 3
+- ending 345 (The Fair That Paid for Itself) is on an Evil road but a way in needs good 2
+- ending 346 (The Toll Paid Forward) is on an Evil road but a way in needs good 2
+- ending 346 (The Toll Paid Forward) is on an Evil road but a way in needs good 2
+- ending 347 (The Mercenary Who Stayed for Supper) is on an Evil road but a way in needs good 2
+- ending 347 (The Mercenary Who Stayed for Supper) is on an Evil road but a way in needs good 2
+- ending 347 (The Mercenary Who Stayed for Supper) is on an Evil road but a way in needs good 2
+- ending 348 (The Crown Given Back) is on an Evil road but a way in needs good 2
+- ending 348 (The Crown Given Back) is on an Evil road but a way in needs good 2
+- ending 349 (The Tower With the Open Door) is on an Evil road but a way in needs good 2
+- ending 349 (The Tower With the Open Door) is on an Evil road but a way in needs good 2
+- ending 349 (The Tower With the Open Door) is on an Evil road but a way in needs good 2
+- arc redemption: 58% of readers who end on an evil road, target 50%

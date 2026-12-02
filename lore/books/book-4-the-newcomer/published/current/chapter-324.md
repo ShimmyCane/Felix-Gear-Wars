@@ -18,3 +18,4 @@ The Free Spears have a place by the fire, and an empty chair. You could take the
 
 - [325] Take the captaincy {strength+1}
 - [326] Take the pay and no stripes {health+1}
+- [347] Say thank you, and stay at the inn instead (needs good 2) {good+1}

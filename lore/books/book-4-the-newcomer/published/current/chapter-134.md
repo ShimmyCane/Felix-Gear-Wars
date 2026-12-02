@@ -20,3 +20,4 @@ You could keep the watch strict, and make it the best in the valley. You could t
 - [225] Settle into your calling: The Gatekeeper Who Charges (needs evil 1 and spear 1)
 - [227] Settle into your calling: Lew's Own Squad (needs item:scar)
 - [231] Take the quiet way: A Wall Without a War (needs spear 1)
+- [351] Turn the watch house into a school for both peoples' children (needs speech 1) {speech+1, good+1}

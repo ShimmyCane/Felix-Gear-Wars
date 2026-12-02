@@ -1,0 +1,24 @@
+# Page 116: The Last Hill
+
+The night on the hill before the Rust Gate is clear and cold and full of stars.
+
+A small fire burns at the top, and around it the squads sleep in rows. Tobin sits apart, his lantern on his knee, going over his map by the light of one candle. Dunya is on watch. Hal is asleep in a barrel. Ada, the archer, is making arrows by feel, in the dark, one after another.
+
+*Tick.*
+
+The Heart is far away, but you can still hear it, if you keep very still. It is quieter here, and slower. Down in the valley, the gate glows silver and the Rust King's tower stands against the sky like a candlestick.
+
+"Tomorrow," says Tobin, without looking up. "I want the lantern guarded. Someone has to. Someone steady."
+
+"Or," says Dunya, from the watch, "someone has to lead the last charge. Someone loud."
+
+You have until dawn to decide which of them you are. You could guard Tobin's lantern on the hill. You could lead the charge at first light. Or you could slip away into the dark, and let someone else decide how the war ends.
+
+## Choices
+
+- [211] Guard Tobin's lantern on the hill {defence+1, good+1, works+1, item:lantern}
+- [211] Lead the last charge at dawn {spear+1, strength+1}
+- [224] Reach for something rarer: The Wall That Walked (needs spear 1 and works 1)
+- [230] Settle into your calling: The Ford's Friend (needs defence 1 and law 1)
+- [233] Take the quiet way: The Quiet Watch (needs defence 1)
+- [352] Sing the night watch a lullaby (needs charisma 1) {charisma+1, good+1}

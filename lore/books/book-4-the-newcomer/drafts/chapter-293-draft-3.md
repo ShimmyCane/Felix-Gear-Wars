@@ -12,4 +12,6 @@ A digger from the next village comes to help, a broad grinning man with a barrow
 
 "Best field in the valley," he says, leaning on his spade. "You know that? It is the only one with such good company."
 
+The beans grow over one corner that still makes you stop, now and then, and stand very still.
+
 The field is green, and the friend is here. To be continued.
