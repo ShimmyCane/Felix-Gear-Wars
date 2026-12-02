@@ -36,13 +36,12 @@
   }
   function iso(vx, vy) { return [(vx - vy) * TW / 2, (vx + vy) * TH / 2]; }
 
-  function rotVox(v, f, span) {         // a voxel in a model's own footprint (span voxels across), turned to facing f
-    const m = span - 1;
+  function rotVox(v, f, W, H) {         // a voxel in a model's own footprint (W by H voxels), turned to facing f (as the valley turns)
     switch (f & 3) {
       case 0: return v;
-      case 1: return { x: v.y, y: m - v.x, z: v.z, c: v.c };
-      case 2: return { x: m - v.x, y: m - v.y, z: v.z, c: v.c };
-      default: return { x: m - v.y, y: v.x, z: v.z, c: v.c };
+      case 1: return { x: (H - 1) - v.y, y: v.x, z: v.z, c: v.c };
+      case 2: return { x: (W - 1) - v.x, y: (H - 1) - v.y, z: v.z, c: v.c };
+      default: return { x: v.y, y: (W - 1) - v.x, z: v.z, c: v.c };
     }
   }
 
@@ -339,27 +338,44 @@
   }
 
   const modelCache = {};
-  function model(key, size, res) {
-    size = size || 1;
+  // One design axis (ds cells) laid out over n cells: a stretch repeats each voxel, a squeeze keeps one in every k.
+  function remapAxis(c, n, ds) {
+    if (n === ds) return [c];
+    if (n > ds) { const k = n / ds, o = []; for (let d = 0; d < k; d++) o.push(c * k + d); return o; }
+    return [Math.floor(c * n / ds)];
+  }
+  // A model for a footprint of w by h cells (w and h default to size, a square).
+  function model(key, w, h, res) {
+    w = w || 1; h = h || w;
     const designed = !!(root.C4BUILDINGS && root.C4BUILDINGS[key]);
     res = designed ? (res || RES) : 10;
-    const id = key + '@' + size + '@' + res;
+    const id = key + '@' + w + 'x' + h + '@' + res;
     let m = modelCache[id];
     if (m) return m;
     let vox;
-    if (designed) vox = designVox(key, res);
-    else {
+    if (designed) {
+      const ds = root.C4BUILDINGS[key].size || 1;             // the design's own footprint, in cells
+      vox = designVox(key, res);
+      if (w !== ds || h !== ds) {
+        const seen = new Map(), out = [];
+        for (const v of vox) for (const x of remapAxis(v.x, w * res, ds * res)) for (const y of remapAxis(v.y, h * res, ds * res)) {
+          const k = x + ',' + y + ',' + v.z;
+          if (!seen.has(k)) { seen.set(k, true); out.push({ x: x, y: y, z: v.z, c: v.c }); }
+        }
+        vox = out;
+      }
+    } else {
       vox = buildVox(key);
-      if (size > 1) {
+      if (w > 1 || h > 1) {
         const out = [];
-        for (const v of vox) for (let dx = 0; dx < size; dx++) for (let dy = 0; dy < size; dy++)
-          out.push({ x: v.x * size + dx, y: v.y * size + dy, z: v.z, c: v.c });
+        for (const v of vox) for (let dx = 0; dx < w; dx++) for (let dy = 0; dy < h; dy++)
+          out.push({ x: v.x * w + dx, y: v.y * h + dy, z: v.z, c: v.c });
         vox = out;
       }
     }
     let top = 0;
     for (const v of vox) if (v.z + 1 > top) top = v.z + 1;
-    m = { vox: vox, top: top, size: size, res: res };
+    m = { vox: vox, top: top, w: w, h: h, res: res };
     modelCache[id] = m;
     return m;
   }
@@ -381,29 +397,33 @@
   const sprites = new Map();
   // A sprite for a footprint of size x size cells at a resolution. Its own anchor (ax, ay), size (dw, dh) and the
   // footprint's centre on the ground are stored on the canvas, so the page draws it in the right place.
-  function sprite(key, f, k, size, res) {
-    size = size || 1;
+  function sprite(key, f, k, w, h, res) {
+    w = w || 1; h = h || w;
     const designed = !!(root.C4BUILDINGS && root.C4BUILDINGS[key]);
     res = designed ? (res || RES) : 10;
-    const id = key + '|' + (f & 3) + '|' + k + '|' + size + '|' + res;
+    const id = key + '|' + (f & 3) + '|' + k + '|' + w + 'x' + h + '|' + res;
     let cv = sprites.get(id);
     if (cv) return cv;
-    const m = model(key, size, res);
-    const G = geom(res), span = res * size;            // voxels across the footprint
-    const w = size * TW + 8;                            // on screen, the same width as one cell is wide
-    const oy = Math.ceil(m.top * G.vs) + 4;             // room for the tallest voxel
-    const ay = oy + span * G.hh;
-    const h = Math.ceil(oy + 2 * span * G.hh + 4);
+    const m = model(key, w, h, res);
+    const G = geom(res);
+    const quarter = (f & 1) === 1;                       // a quarter turn swaps the footprint's width and depth on screen
+    const vw = quarter ? h : w, vh = quarter ? w : h;     // the footprint as it shows, in cells
+    const SX = res * vw, SY = res * vh;                  // voxels across it
+    const width = (vw + vh) * TW / 2 + 8;                // on screen, a cell is TW wide along each side
+    const oy = Math.ceil(m.top * G.vs) + 4;              // room for the tallest voxel
+    const ay = oy + (SX + SY) / 2 * G.hh;
+    const hgt = Math.ceil(oy + (SX + SY) * G.hh + 4);
     cv = document.createElement('canvas');
-    cv.width = Math.ceil(w * SPRITE_Q);
-    cv.height = Math.ceil(h * SPRITE_Q);
+    cv.width = Math.ceil(width * SPRITE_Q);
+    cv.height = Math.ceil(hgt * SPRITE_Q);
     const g = cv.getContext('2d');
     g.setTransform(SPRITE_Q, 0, 0, SPRITE_Q, 0, 0);
-    const vs = m.vox.map(function (v) { return rotVox(v, f, span); })
+    const vs = m.vox.map(function (v) { return rotVox(v, f, res * w, res * h); })
       .filter(function (v) { return v.z < k; })
       .sort(function (a, b) { return (a.x + a.y) - (b.x + b.y) || a.z - b.z; });
-    for (const v of vs) drawCube(g, w / 2, oy, v, G);
-    cv.dw = w; cv.dh = h; cv.ax = w / 2; cv.ay = ay;
+    const ox = SY * G.hw + 4;                            // the footprint's far corner sits at the left edge
+    for (const v of vs) drawCube(g, ox, oy, v, G);
+    cv.dw = width; cv.dh = hgt; cv.ax = ox; cv.ay = ay;
     sprites.set(id, cv);
     return cv;
   }
