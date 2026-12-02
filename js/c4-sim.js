@@ -193,7 +193,7 @@
     if (S.buildings.some(function (b) { return b.type === 'townhall'; })) h += 5;   // the Town hall: everyone is a little happier
     if (S.buildings.some(function (b) { return b.type === 'keep'; })) h += 3;        // the keep: the valley feels safer
     if ((S.stock.care || 0) > 0) h += 3;                                              // the hospital's care
-    if (S.t - v.lastMeal > W.hungry) h -= 20; else if (S.t - v.lastMeal < 20) h += 5;
+    if (S.t - v.lastMeal > hungerOf(v)) h -= 20; else if (S.t - v.lastMeal < 20) h += 5;
     return h;
   }
   // A child starts working at 25% of an adult's speed at twelve, and grows to 100% by eighteen.
@@ -546,7 +546,7 @@
   function census(S) {
     var adults = S.villagers.filter(isAdult).length;
     return { people: S.villagers.length, adults: adults, kids: S.villagers.length - adults,
-      free: unassignedCount(S), hungry: S.villagers.filter(function (v) { return S.t - v.lastMeal > W.hungry; }).length };
+      free: unassignedCount(S), hungry: S.villagers.filter(function (v) { return S.t - v.lastMeal > hungerOf(v); }).length };
   }
 
   // Does a task still to walk go through this square?
@@ -778,8 +778,36 @@
     v.task = k;
     return true;
   }
+  // How long a person stays full: a food eaten adds to it for each different kind eaten in the last hungryMax seconds.
+  function hungerOf(v) { return v.fullFor || W.hungry; }
+  function eat(S, v, item) {
+    var now = S.t;
+    v.foods = (v.foods || []).filter(function (f) { return now - f.t < W.hungryMax; });
+    v.foods.push({ f: item, t: now });
+    var kinds = {};
+    v.foods.forEach(function (f) { kinds[f.f] = true; });
+    v.fullFor = Math.min(W.hungryMax, W.hungry + W.varietyBonus * (Object.keys(kinds).length - 1));
+    v.lastMeal = now;
+  }
+  // A hungry person with nothing else to do walks to the stockpile, takes one food, and eats it (up to three at a time).
+  function assignSelfMeal(S, v) {
+    var item = bestFood(S);
+    if (!item || available(S, item) < 1) return false;
+    if (S.villagers.filter(function (x) { return x.task && x.task.kind === 'selfmeal'; }).length >= 3) return false;
+    S.reserved[item] += 1;
+    var sp = storePt(nearestStore(S, vpos(v))), hp = v.home ? pointOf(v.home) : sp;
+    var k = { kind: 'selfmeal', item: item, amt: 1, reserve: true, picked: false, i: 0, t: 0, end: hp };
+    k.legs = [
+      walkLeg(S, vpos(v), sp),
+      actLeg(sp, 0.5, function () { S.stock[item] -= 1; S.reserved[item] -= 1; k.picked = true; return true; }),
+      walkLeg(S, sp, hp, true),
+      actLeg(hp, 1, function () { eat(S, v, item); k.picked = false; k.amt = 0; return true; })
+    ];
+    v.task = k;
+    return true;
+  }
   function assignMeal(S, v, h) {
-    var hungry = members(S, h).filter(function (m) { return S.t - m.lastMeal > W.hungry; });
+    var hungry = members(S, h).filter(function (m) { return S.t - m.lastMeal > hungerOf(m); });
     if (!hungry.length) return false;
     var item = bestFood(S);
     if (!item) return false;
@@ -794,9 +822,9 @@
       actLeg(sp, 0.5, function () { S.stock[item] -= k.amt; S.reserved[item] -= k.amt; k.picked = true; return true; }),
       walkLeg(S, sp, hp, true),
       actLeg(hp, 2, function () {
-        var list = members(S, h).filter(function (m) { return S.t - m.lastMeal > W.hungry; })
+        var list = members(S, h).filter(function (m) { return S.t - m.lastMeal > hungerOf(m); })
           .sort(function (a, b) { return a.lastMeal - b.lastMeal; });
-        for (var q = 0; q < k.amt && q < list.length; q++) list[q].lastMeal = S.t;
+        for (var q = 0; q < k.amt && q < list.length; q++) eat(S, list[q], item);
         k.amt = 0;
         return true;
       })
@@ -888,7 +916,7 @@
     });
     S.buildings.concat([S.camp]).forEach(function (h) {
       if (!h.camp && !def(h.type).home) return;
-      var hungry = members(S, h).filter(function (m) { return S.t - m.lastMeal > W.hungry; }).length;
+      var hungry = members(S, h).filter(function (m) { return S.t - m.lastMeal > hungerOf(m); }).length;
       if (hungry && bestFood(S))
         R.push({ kind: 'meal', ref: h, prio: 1, urgency: Math.min(1, hungry / 2), at: pointOf(h) });
     });
@@ -991,6 +1019,8 @@
   }
   function dispatch(S) {
     if (W.autoStock) autoStock(S);
+    // the hungry who are free go and get their own food
+    S.villagers.forEach(function (v) { if (!v.task && S.t - v.lastMeal > hungerOf(v)) assignSelfMeal(S, v); });
     requests(S).forEach(function (r) {
       // a building that fetches its own inputs (the bakery, the sawmill): its worker goes for them first, when free, whatever the labour count
       if (r.kind === 'run' && r.prio === 1 && def(r.ref.type).ownInputs && r.ref.worker) {   // only for what the next cycle needs: a worker away topping up makes nothing
@@ -1351,7 +1381,7 @@
       // a home holds its adults and kids together: grown children who wait for a house still take a place
       var ms = members(S, h), adults = ms.filter(isAdult).length, kids = ms.length - adults;
       // a family has a child only when everyone in it has eaten lately (a hungry family does not grow)
-      var fed = ms.every(function (m) { return S.t - m.lastMeal <= W.hungry; });
+      var fed = ms.every(function (m) { return S.t - m.lastMeal <= hungerOf(m); });
       if (fed && adults >= 2 && kids < d.kids && ms.length < d.adults + d.kids && S.rng() < W.birthChance) {
         var parents = ms.filter(isAdult).slice(0, 2);
         var kid = addPerson(S, { age: 0, home: h, genes: inheritGenes(S, parents[0], parents[1]) });
@@ -1592,7 +1622,7 @@
     if (!night && S.t >= S.nextBirth) { S.nextBirth += W.birthEvery; births(S); }
     if (!night && S.t >= S.nextImmigrant) { S.nextImmigrant += W.immigrantEvery; immigrate(S); }
     S.fedRun += dt;
-    if (S.villagers.some(function (v) { return S.t - v.lastMeal > W.hungry; })) S.fedRun = 0;
+    if (S.villagers.some(function (v) { return S.t - v.lastMeal > hungerOf(v); })) S.fedRun = 0;
     check(S);
     checkGoals(S);
   }

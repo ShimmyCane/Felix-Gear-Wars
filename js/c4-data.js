@@ -90,6 +90,8 @@
     childStart: 0.25, childFull: 12,
     adultAge: 16,                  // children grow up at this age and may move out
     hungry: 180,                   // seconds without a meal before a person is hungry (people eat every three minutes)
+    hungryMax: 360,                // the most a person can stay full for: variety stretches it up to here
+    varietyBonus: 60,              // each different kind of food eaten in the last hungryMax seconds adds this much (after the first)
     treePhases: 3, treeWood: 4, treeEvery: 6,
     rockPhases: 2, rockStone: 5, rockEvery: 5,
     train: 240, expertBonus: 0.5,  // seconds on a job to become an expert; an expert makes 150% of the output per input
