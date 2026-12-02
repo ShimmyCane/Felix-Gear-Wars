@@ -340,7 +340,7 @@
   }
   function canPlace(S, type, cx, cy, setup) {
     if (!def(type)) return 'no such building';
-    if ((S.allowed || S.level.allow).indexOf(type) < 0) return 'not in this level';
+    if ((S.allowed || S.level.allow).indexOf(type) < 0 && !unlockedNow(S, type)) return 'not in this level';
     var need = missingNeeds(S, type);
     if (need) return need;
     var size = sizeOf(type), x, y, o;
@@ -476,11 +476,22 @@
   }
   // Upgrade a production building one stage. Stage 2 costs the base build plus coins and gives a second worker slot;
   // stage 3 costs 1.5 times the base build plus coins and adds an output bonus. Returns 'ok' or the reason it cannot.
+  // Buildings that open with the people in the valley (see UNLOCK in the data).
+  function unlockedNow(S, type) {
+    var pop = S.villagers.length;
+    return (D.TIER2.indexOf(type) >= 0 && pop >= D.UNLOCK.tier2) || (D.TIER3.indexOf(type) >= 0 && pop >= D.UNLOCK.tier3);
+  }
+  // Everything this valley can build right now: the level's own, then the ones the people have unlocked.
+  function buildable(S) {
+    var list = (S.allowed || S.level.allow).slice();
+    [D.TIER2, D.TIER3].forEach(function (tier) { tier.forEach(function (t) { if (list.indexOf(t) < 0 && unlockedNow(S, t)) list.push(t); }); });
+    return list;
+  }
   function upgrade(S, b) {
     var d = def(b.type);
     if (!(d.every || d.farm)) return 'that does not upgrade';
-    if (D.LEVELS.indexOf(S.level) < D.UPGRADE.fromLevel) return 'upgrades open later in the campaign';
-    var stage = b.stage || 1;
+    var stage = b.stage || 1, need = stage === 1 ? D.UNLOCK.tier2 : D.UNLOCK.tier3;
+    if (D.LEVELS.indexOf(S.level) < D.UPGRADE.fromLevel && S.villagers.length < need) return 'upgrades open later in the campaign, or with ' + need + ' people';
     if (stage >= 3) return 'already at the top stage';
     if (b.upgrading) return 'already being upgraded';
     var mult = stage === 1 ? D.UPGRADE.mult2 : D.UPGRADE.mult3;
@@ -627,7 +638,7 @@
     } else {
       pts.push(to);                                            // no way round: the straight line (the goal cannot be reached on foot)
     }
-    return { type: 'walk', from: from, to: to, pts: pts, dur: cost * W.walk, carry: !!carry, blocked: !r };
+    return { type: 'walk', from: from, to: to, pts: pts, dur: W.teleport ? 0 : cost * W.walk, carry: !!carry, blocked: !r };   // teleport (a setting): walks take no time
   }
   // The point a fraction p (0 to 1) of the way along a walk's path.
   function walkAt(leg, p) {
@@ -958,7 +969,28 @@
       if (best && assign(S, best.id, 'building', b) === 'ok') S.log.push({ t: S.t, text: 'a worker took the job at the ' + def(b.type).name.toLowerCase() });
     });
   }
+  // Auto-stock (a setting): the stockpile is the store, and goods move there and back with no carriers. Finished output goes
+  // to the stockpile, every workplace's inputs are topped up from it, and sites get what they need. Builders still build.
+  function autoStock(S) {
+    S.buildings.forEach(function (b) {
+      var d = def(b.type);
+      if (d.store) return;
+      var out = outputOf(b);
+      if (out && b.buffer > 0) { S.stock[out] += b.buffer; b.buffer = 0; }
+      if (d.uses) Object.keys(d.uses).forEach(function (item) {
+        var have = b.inbox[item] || 0, add = Math.min(storeOf(b) - have, available(S, item));
+        if (add > 0) { S.stock[item] -= add; b.inbox[item] = have + add; }
+      });
+    });
+    S.sites.forEach(function (s) {
+      for (var item in s.cost) {
+        var need = s.cost[item] - (s.got[item] || 0) - (s.claimed[item] || 0), add = Math.min(need, available(S, item));
+        if (add > 0) { S.stock[item] -= add; s.got[item] = (s.got[item] || 0) + add; }
+      }
+    });
+  }
   function dispatch(S) {
+    if (W.autoStock) autoStock(S);
     requests(S).forEach(function (r) {
       // a building that fetches its own inputs (the bakery, the sawmill): its worker goes for them first, when free, whatever the labour count
       if (r.kind === 'run' && r.prio === 1 && def(r.ref.type).ownInputs && r.ref.worker) {   // only for what the next cycle needs: a worker away topping up makes nothing
@@ -1566,7 +1598,7 @@
   }
 
   var api = { N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
-    goalProgress: goalProgress, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
+    goalProgress: goalProgress, buildable: buildable, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
     freeArea: freeArea, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
     hairOf: hairOf, clothOf: clothOf, heightOf: heightOf, nextLevel: nextLevel, serialize: serialize, deserialize: deserialize, workRate: workRate, upgrade: upgrade, damage: damage, ruin: ruin, effOf: effOf, crossBonus: crossBonus, deathChance: deathChance, setCrop: setCrop, yieldOut: yieldOut, tierOf: tierOf, brings: brings };

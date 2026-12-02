@@ -129,6 +129,11 @@
   }
 
   // Difficulty: the building-cost multiplier from the settings slider (1 to 10, starting at 3). Saved in the browser.
+  var TELE_KEY = 'fgw.c4teleport', AUTO_STOCK_KEY = 'fgw.c4autostock';
+  function autoStockSetting() { try { return localStorage.getItem(AUTO_STOCK_KEY) === '1'; } catch (e) { return false; } }
+  function setAutoStockSetting(on) { try { localStorage.setItem(AUTO_STOCK_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ } }
+  function teleportSetting() { try { return localStorage.getItem(TELE_KEY) === '1'; } catch (e) { return false; } }
+  function setTeleportSetting(on) { try { localStorage.setItem(TELE_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ } }
   var CARRY_KEY = 'fgw.c4carry';
   function carrySetting() {
     try { var v = parseFloat(localStorage.getItem(CARRY_KEY)); if (v >= 0.5 && v <= 10) return v; } catch (e) { /* ignore */ }
@@ -188,6 +193,8 @@
     current = D.levelById(id);
     D.WORK.costMult = costSetting();
     D.WORK.carryMult = carrySetting();
+    D.WORK.teleport = teleportSetting();
+    D.WORK.autoStock = autoStockSetting();
     if (loaded) S = loaded;
     else if (carry) SIM.nextLevel(S, id);
     else S = SIM.create(id);
@@ -204,15 +211,18 @@
     last = performance.now();
     raf = requestAnimationFrame(frame);
   }
+  var trayCount = -1;
   function buildTray() {
     var tray = $('tray'); tray.innerHTML = '';
+    var allow = S ? SIM.buildable(S) : current.allow;
+    trayCount = allow.length;
     var look = document.createElement('button');
     look.type = 'button'; look.className = 'trayBtn'; look.title = 'Look: pan and inspect, place nothing';
     look.setAttribute('aria-pressed', selType ? 'false' : 'true');
     look.innerHTML = '<span class="ico">' + icon('look') + '</span><small>look</small>';
     look.addEventListener('click', function () { selType = null; Array.prototype.forEach.call(tray.children, function (c) { c.setAttribute('aria-pressed', c === look ? 'true' : 'false'); }); say('Look: drag to pan, tap a building to see inside it.'); });
     tray.appendChild(look);
-    current.allow.forEach(function (t) {
+    allow.forEach(function (t) {
       var def = D.BUILD[t], b = document.createElement('button');
       b.type = 'button'; b.className = 'trayBtn'; b.title = def.name; b.setAttribute('aria-label', def.name);
       b.setAttribute('aria-pressed', t === selType ? 'true' : 'false');
@@ -578,6 +588,8 @@
   // ---- HUD, goals and the result ----
   function updateHud() {
     if (!S) return;
+    var nb = SIM.buildable(S).length;
+    if (nb !== trayCount) { var had = trayCount; buildTray(); if (had >= 0) say('New buildings unlocked by the people in the valley.'); }
     var list = $('goalsList'); list.innerHTML = '';
     current.goals.forEach(function (g, i) {
       var pr = SIM.goalProgress(S, g), li = document.createElement('li');
@@ -747,6 +759,10 @@
     $('gear').addEventListener('click', function () { $('drawer').hidden = !$('drawer').hidden; renderSlots(); });
     $('closeDrawer').addEventListener('click', function () { $('drawer').hidden = true; });
     $('btnMap').addEventListener('click', function () { $('drawer').hidden = true; buildMap(); });
+    $('teleportToggle').checked = teleportSetting();
+    $('autoStockToggle').checked = autoStockSetting();
+    $('autoStockToggle').addEventListener('change', function () { setAutoStockSetting(this.checked); });
+    $('teleportToggle').addEventListener('change', function () { setTeleportSetting(this.checked); });
     $('carrySlider').value = String(carrySetting());
     setCarrySetting(carrySetting());
     $('carrySlider').addEventListener('input', function () { setCarrySetting(parseFloat(this.value)); });
