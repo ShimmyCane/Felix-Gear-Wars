@@ -833,6 +833,28 @@
     h.suppersDay = Math.floor(S.t / W.year);
     return true;
   }
+  // The bar: from the afternoon to the evening, a free adult who has eaten some time ago walks to a bar and has one more meal there
+  // (a unit of food and a beer, if there is one), which counts toward the variety that keeps them full.
+  function assignBarMeal(S, v, h) {
+    var item = bestFood(S);
+    if (!item || available(S, item) < 1) return false;
+    var drink = available(S, 'beer') >= 1 ? 'beer' : null;
+    var hp = pointOf(h), k = { kind: 'barmeal', ref: h, item: item, amt: 1, reserve: true, picked: false, i: 0, t: 0, end: hp };
+    S.reserved[item] += 1;
+    k.legs = [
+      walkLeg(S, vpos(v), hp),
+      actLeg(hp, 1, function () {
+        S.reserved[item] -= 1;
+        if (available(S, item) < 1 && S.stock[item] < 1) { k.amt = 0; return false; }
+        S.stock[item] -= 1;
+        eat(S, v, item);
+        if (drink && S.stock.beer >= 1) { S.stock.beer -= 1; eat(S, v, 'beer'); }
+        k.amt = 0; return true;
+      })
+    ];
+    v.task = k;
+    return true;
+  }
   function assignMeal(S, v, h) {
     var hungry = members(S, h).filter(function (m) { return S.t - m.lastMeal > hungerOf(m); });
     if (!hungry.length) return false;
@@ -1052,6 +1074,16 @@
       if (!def(h.type).home || h.suppersDay === Math.floor(S.t / W.year)) return;
       var v = S.villagers.filter(function (x) { return !x.task && x.home === h && isAdult(x); })[0];
       if (v) assignSupper(S, v, h);
+    });
+    // the bars: from the afternoon to the evening, people who have eaten some time ago go for one more meal
+    var barHour = phase >= 90 && phase < W.year - W.nightLength;
+    if (barHour) S.buildings.forEach(function (h) {
+      if (!def(h.type).bar) return;
+      S.villagers.forEach(function (v) {
+        if (v.task || !isAdult(v) || S.t - v.lastMeal < hungerOf(v) / 2) return;
+        if (S.villagers.filter(function (x) { return x.task && x.task.kind === 'barmeal' && x.task.ref === h; }).length >= 2) return;
+        assignBarMeal(S, v, h);
+      });
     });
     // the hungry who are free go and get their own food
     S.villagers.forEach(function (v) { if (!v.task && S.t - v.lastMeal > hungerOf(v)) assignSelfMeal(S, v); });
