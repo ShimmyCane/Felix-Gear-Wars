@@ -141,6 +141,12 @@
   // The high-resolution sprite for something, or null (then the normal one is drawn): only when the setting is on, the data has loaded and the player is zoomed right in.
   function hiOn() { return hiresOn() && zoom >= HI_ZOOM && !!root.C4HI && root.C4HI.ready(); }
   function hiSprite(type, stage, size, working, t, plots, rot) { return hiOn() ? root.C4HI.sprite(type, stage, size, working, t, plots, rot) : null; }
+  // What the high-res tavern shows: which seats have a guest, whether the room is merry, and whether someone is at the door.
+  function barDrawInfo(b) {
+    var bi = SIM.barInfo(S, b), seats = bi.guests.map(function (g) { return g.seat; }).sort(function (x, y) { return x - y; });
+    var near = S.villagers.some(function (v) { var k = v.task; if (!k || k.kind !== 'barmeal' || k.ref !== b || k.seat >= 0) return false; var mv = SIM.taskPosition(S, v); return mv && Math.hypot(mv.x - (b.cx + 1), mv.y - (b.cy + 2)) < 3.5; });
+    return { seats: seats, merry: bi.mood === 'merry', door: near };
+  }
   function personSprite(key) { return (hiOn() && root.C4HI.person(key)) || ART.sprite(key, 0, ART.model(key).top); }
   function applyCamera() { Z = zoom; TX = TX0 + panX; TY = TY0 + panY; }
   function layout() {
@@ -596,7 +602,9 @@
       items.push({ d: depth(b.cx, b.cy), draw: function () {
         var p = toScreen(b.cx + bf.w / 2, b.cy + bf.h / 2);
         var breathe = 1 + 0.012 * Math.sin(t * 2.1 + b.cx * 3 + b.cy);
-        var hi = hiSprite(b.type, b.stage || 1, bf.w, !!b.worker, t, b.plots ? b.plots.map(function (q) { return q.ph; }) : null, rotK);
+        var extra = b.plots ? b.plots.map(function (q) { return q.ph; }) : null;
+        if (b.type === 'bar') extra = barDrawInfo(b);
+        var hi = hiSprite(b.type, b.stage || 1, bf.w, !!b.worker, t, extra, rotK);
         drawAnch(hi || ART.sprite(b.type, rotK, ART.model(b.type, bf.w, bf.h).top, bf.w, bf.h), p[0], p[1], hi ? 1 : breathe);
         // the bakery's oven glows while someone is baking (the high-res bakery has its own glow)
         if (b.type === 'bakery' && b.worker && !hi) {
@@ -637,7 +645,9 @@
         spot = { cx: spot.cx + Math.sin(pt * 1.7) * 0.35, cy: spot.cy + Math.cos(pt * 2.3) * 0.25 };
       }
       var p = toScreen(spot.cx, spot.cy), key = ART.personKey(lookOf(v, mv, t));
+      var seatedGuest = v.task && v.task.kind === 'barmeal' && v.task.seat >= 0 && hiOn() && root.C4HI.has('bar');   // drawn at their seat in the tavern
       items.push({ d: depth(spot.cx, spot.cy) + 0.01, draw: function () {
+        if (seatedGuest) return;
         drawAnch(personSprite(key), p[0], p[1]);
         if (v.pregnant && S) {                         // a pregnant mother: the belly grows over the pregnancy
           var span = D.WORK.pregnancy * D.WORK.year, grown = Math.max(0, Math.min(1, 1 - (v.dueAt - S.t) / span));
@@ -810,6 +820,7 @@
     if (id === 'infoClose') { selBuilding = null; renderInfo(); }
     else if (id === 'infoPause' && b) { b.paused = !b.paused; say(b.paused ? D.BUILD[b.type].name + ' paused.' : D.BUILD[b.type].name + ' started again.'); renderInfo(); }
     else if (id === 'infoPull') { $('demolishBtn').click(); }
+    else if (id === 'infoUpgrade' && b) { var up = SIM.upgrade(S, b); say(up === 'ok' ? D.BUILD[b.type].name + ' is being upgraded: workers will bring the materials.' : up); renderInfo(); }
     else if ((id === 'infoHarvest' || id === 'infoProspect' || id === 'infoAuto') && b) {
       var mode = id === 'infoHarvest' ? 'harvest' : id === 'infoProspect' ? 'prospect' : 'auto';
       SIM.setMode(S, b, mode);
@@ -827,6 +838,7 @@
     else if (!b.worker) lines.push('<b>Empty</b>: nobody works here');
     else lines.push(missing ? '<b>Occupied</b>, waiting for inputs' : '<b>Occupied</b>, working');
     if (d.uses) lines.push('Takes in: ' + Object.keys(d.uses).map(function (i) { return icon(i) + ' ' + (b.inbox[i] || 0) + '/' + d.uses[i]; }).join('  '));
+    if (d.bar) { var bi = SIM.barInfo(S, b); lines.push('<b>Tables ' + bi.tables + '</b>, seats ' + bi.seated + ' of ' + bi.capacity + ' taken · the room is ' + bi.mood + (bi.walking ? ' · ' + bi.walking + ' on the way' : '')); }
     var out = SIM.outputOf(b);
     if (out) lines.push('Makes: ' + icon(out) + ' ' + b.buffer + '/' + b.cap + ' held');
     var counts = {};
@@ -849,8 +861,13 @@
       lines.push('Worker: ' + (doing ? DOING[doing] || 'at work' : 'at the building') + (doing === 'plant' || doing === 'find' ? ' · <b>prospecting</b>' : ''));
     }
     if (focusB === b) lines.push('<b>Following</b> the worker. Drag the valley to stop.');
+    var upRow = '';
+    if (d.every || d.farm || d.bar) {
+      var stg = b.stage || 1;
+      upRow = '<div class="infoButtons"><button id="infoUpgrade" type="button"' + (stg >= 3 || b.upgrading ? ' disabled' : '') + '>' + (stg >= 3 ? 'Top stage (3 of 3)' : b.upgrading ? 'Upgrading…' : 'Upgrade to stage ' + (stg + 1) + (d.bar ? ' (one more table)' : '')) + '</button> <small>Stage ' + stg + ' of 3</small></div>';
+    }
     var html = '<div class="infoHead">' + icon(b.type) + ' <strong>' + d.name + '</strong> <button id="infoClose" type="button" aria-label="Close">✖</button></div>' +
-      modeRow +
+      modeRow + upRow +
       '<div class="infoButtons"><button id="infoFocus" type="button">Focus</button> <button id="infoPause" type="button">' + (b.paused ? 'Start again' : 'Pause') + '</button> <button id="infoPull" type="button">Pull down</button></div>' +
       lines.map(function (l) { return '<div>' + l + '</div>'; }).join('') +
       '<div class="infoChains">In the valley: ' + chains.join('  ') + '</div>';

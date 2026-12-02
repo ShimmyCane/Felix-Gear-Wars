@@ -94,6 +94,26 @@
     });
   }
 
+  // The tavern: guests sit at the seats the sim says are taken. Each seat has its own beat; a merry room cheers together.
+  // Mirrors tools/c4_hires_chain.py (seat_pose, quiet_state).
+  var QUIET = ['eat', 'drink', 'sit', 'drink', 'eat', 'sit'];
+  function seatTags(o, n, face, state, k) {
+    var q = 'q' + n, up = [0, 0, 0], l = up, r = up, body = up;
+    if (state === 'eat') l = [0, -face, [0, 3, 0, 3][k % 4]];
+    else if (state === 'drink') r = [0, -face * [0, 2, 3, 3, 2, 0][k % 6], [0, 3, 6, 6, 3, 0][k % 6]];
+    else if (state === 'cheer') { l = [0, 0, [6, 8, 6, 8][k % 4]]; r = [0, 0, [8, 6, 8, 6][k % 4]]; body = [0, 0, [0, 1, 0, 1][k % 4]]; }
+    o[q] = body; o[q + 'l'] = l; o[q + 'r'] = r;
+  }
+  function barOffs(tier, ex, beat) {
+    var o = animOffs(tier, 'smoke', beat % 8);                 // the windows glow and the chimneys smoke; no guests
+    (ex.seats || []).forEach(function (n) {
+      var face = tier.seats && tier.seats[n] ? tier.seats[n].face : 1;
+      seatTags(o, n, face, ex.merry ? ((beat + n) % 2 === 0 ? 'cheer' : 'drink') : QUIET[(beat + n * 2) % 6], ex.merry ? beat + n : beat);
+    });
+    if (ex.door) { o.door = [-6, 0, 0]; o.doorGlow = [0, 0, 0]; }
+    return o;
+  }
+
   // ---- Baking: only the faces that show, neighbours of one colour in one path ----
   function shadeCss(c, f) {
     return 'rgb(' + Math.min(255, ((c >> 16) & 255) * f | 0) + ',' + Math.min(255, ((c >> 8) & 255) * f | 0) + ',' + Math.min(255, (c & 255) * f | 0) + ')';
@@ -158,7 +178,10 @@
     rot = (rot || 0) & 3;
     if (!has(type)) return null;
     var g = geo(type, stage), tier = g.tier, A = DATA[type].anims, name = working && A.work ? A.work : A.idle, frame = 0, key;
-    if (type === 'farm') {
+    if (type === 'bar') {
+      var ex = phases || {}, beat = Math.floor(t * 3) % 6;
+      key = type + '|' + stage + '|' + (ex.seats || []).join(',') + '|' + beat + '|' + (ex.merry ? 1 : 0) + '|' + (ex.door ? 1 : 0) + '|' + rot;
+    } else if (type === 'farm') {
       frame = Math.floor(t * 4) % 6;
       key = type + '|' + stage + '|' + (phases || []).join(',') + '|' + frame + '|' + rot;
     } else {
@@ -172,7 +195,7 @@
     if (c) { lastFor[slot] = key; return c; }
     if (SMALL[type]) return bakeNow(key, slot, g, animOffs(tier, name, frame), size, rot);      // trees and rocks are small: draw at once
     if (!pending.some(function (j) { return j.key === key; })) {
-      pending.push({ key: key, slot: slot, g: g, size: size, rot: rot, offs: type === 'farm' ? farmOffs(tier, phases || [], frame) : animOffs(tier, name, frame) });
+      pending.push({ key: key, slot: slot, g: g, size: size, rot: rot, offs: type === 'farm' ? farmOffs(tier, phases || [], frame) : type === 'bar' ? barOffs(tier, phases || {}, Math.floor(t * 3) % 6) : animOffs(tier, name, frame) });
       pump();
     }
     return lastFor[slot] ? sprites.get(lastFor[slot]) || null : null;

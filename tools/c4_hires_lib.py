@@ -16,6 +16,10 @@ import math
 HIDE = (0, 0, -999)
 
 PAL = {
+    'barnWood': '#b9643a', 'wort': '#5a3410', 'pants': '#35405a', 'boot': '#3a2a1c', 'belt': '#5a3a24', 'skin': '#f0c49a', 'nose': '#241c18',
+    # copper, hops, mud and pigs
+    'copper': '#b8703a', 'copper2': '#d98a4a', 'copper3': '#8f5226', 'hop': '#8fb04a', 'mud': '#6b4a30', 'mud2': '#5a3d26', 'pig': '#eaa3a0', 'pig2': '#d98a88', 'pigD': '#b86c6c',
+    'water': '#4f8fb8', 'rope': '#cdb98a', 'petal': '#e85d8a', 'petal2': '#f4c542', 'bunt1': '#c8323a', 'bunt2': '#f4c542', 'bunt3': '#4f78b8', 'lantern': '#ffd27a', 'foam': '#f6f1e0', 'beer': '#d9902a', 'beer2': '#f0b04a',
     # leaves and bark
     'leaf': '#4f9a4a', 'leaf2': '#7cb34b', 'pine': '#2f6b45', 'trunk': '#7a4b2a', 'bark': '#6b4a30', 'birch': '#efe9da', 'berry': '#c8323a', 'handle': '#8a5a2e',
     # stone and masonry
@@ -336,3 +340,70 @@ def sail_pose(R, hx, hz, yp, angle_deg, length, width, thick=2, lattice=True, bl
             if (x + 0.5 - hx) ** 2 + (z + 0.5 - hz) ** 2 <= hub_r * hub_r:
                 for t in range(thick + 1):
                     R.set(x, yp + t - 0, z, col('gold') if (x + 0.5 - hx) ** 2 + (z + 0.5 - hz) ** 2 <= 2.2 else col('beam2'))
+
+
+# ---------- helpers shared by the buildings ----------
+
+def grass_ground(sp, extra=None):
+    sp.box(0, 0, 0, 80, 80, 2, 'grass')
+    R = Raster()
+    for y in range(80):
+        for x in range(80):
+            r = hf(x, y, 1)
+            if r < 0.10:
+                R.set(x, y, 1, col('grass2'))
+            elif r < 0.17:
+                R.set(x, y, 1, col('grass3'))
+    sp.raster(R)
+
+
+def tufts(sp, keep, n=70, seed=0):
+    """Little tufts of taller grass and a few pebbles, wherever keep(x, y) allows."""
+    R = Raster()
+    for i in range(n * 4):
+        x, y = int(hf(i, seed, 11) * 78) + 1, int(hf(i, seed, 12) * 78) + 1
+        if not keep(x, y):
+            continue
+        r = hf(i, seed, 13)
+        if r < 0.7:
+            R.set(x, y, 2, col('grass2'))
+            if r < 0.35:
+                R.set(x, y, 3, col('grass3'))
+                R.set(x + 1, y, 2, col('grass3'))
+        else:
+            R.set(x, y, 2, col('pebble'))
+        if len(R.v) > n * 2:
+            break
+    sp.raster(R)
+
+
+def smoke_states(sp, sources, ages=8, rise=3.4, drift=(1.3, 0.2), r0=2.0, grow=0.55, prefix='sm', cols=None):
+    """Smoke puffs as `ages` state tags: puff of age a sits higher, wider and paler. A frame shows a few ages."""
+    for a in range(ages):
+        c = (cols or ['smoke', 'smoke', 'smoke2', 'smoke2', 'smoke3', 'smoke3', 'smoke3', 'smoke3'])[min(a, (len(cols) if cols else 8) - 1)]
+        for (x, y, z) in sources:
+            sp.ell(x + drift[0] * a, y + drift[1] * a, z + rise * a + r0, r0 + grow * a, r0 + grow * a, r0 + grow * a * 0.8, c, prefix + str(a))
+    sp.mark_state(*[prefix + str(a) for a in range(ages)])
+
+
+def smoke_frame(f, ages=8, prefix='sm', stagger=3, count=3):
+    return {prefix + str((f + stagger * i) % ages): (0, 0, 0) for i in range(count)}
+
+
+def loaf(sp, x, y, z, tag='body', big=1.0):
+    sp.ell(x, y, z + 1.1 * big, 2.3 * big, 1.5 * big, 1.1 * big, 'bread', tag)
+    sp.ell(x, y, z + 1.6 * big, 1.7 * big, 1.1 * big, 0.8 * big, 'bread2', tag)
+
+
+def chimney(sp, cx0, cy0, w, hgt, z0=3, tag='body'):
+    """A brick chimney w across and hgt tall from z0, with a dark cap and a sooty flue."""
+    Ch = Raster()
+    brick_wall(Ch, cx0, cy0, z0, cx0 + w, cy0 + w, z0 + hgt, stone=('brick', 'brick2', 'brick3'), mortar='soot', course_h=3, block=4, plinth=0)
+    for x in range(cx0 - 1, cx0 + w + 1):
+        for y in range(cy0 - 1, cy0 + w + 1):
+            Ch.set(x, y, z0 + hgt, col('dark'))
+            Ch.set(x, y, z0 + hgt + 1, col('darkRoof'))
+    for x in range(cx0 + 1, cx0 + w - 1):
+        for y in range(cy0 + 1, cy0 + w - 1):
+            Ch.set(x, y, z0 + hgt + 1, col('soot'))
+    sp.raster(Ch, tag)
