@@ -9,7 +9,7 @@ Done so far: townhall, store, sawmill, pasture, cheesemaker, farm, mill, bakery,
 | 1 | townhall, store, sawmill, pasture (+ the cow), cheesemaker | done, in the game (0.3.6) |
 | 2 | tailor, apothecary, sheepfold, weaver, coop | done, in the game (0.3.7) |
 | 3 | smithy, forge, charcoal, herbs, apiary | done, in the game (0.3.8) |
-| 4 | butcher, chandlery, school, counting, bridge | queued |
+| 4 | butcher, chandlery, school, counting, bridge | done, in the game (0.3.9) |
 | 5 | market, cart, trading, hospital, keep | queued |
 | 6 | oilpress, brassworks, runetower, rubble, the stockpile crate | queued |
 
