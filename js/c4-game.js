@@ -332,23 +332,28 @@
   }
 
   // Pointers: one finger drags (or taps); two fingers pinch and move; wheel zooms.
+  // Fingers are followed over the whole play screen, so a twist or pinch still counts when one finger rests on the tray or the panels.
+  // Buttons keep their own taps; only a touch that starts on the valley itself can be a tap on the map.
   var pointers = new Map(), gesture = null;
-  cv.addEventListener('pointerdown', function (e) {
-    try { cv.setPointerCapture(e.pointerId); } catch (err) { /* no capture for this pointer */ }
+  var screen = document.getElementById('screenPlay');
+  var CONTROLS = 'button, input, select, textarea, a, label';
+  screen.addEventListener('pointerdown', function (e) {
+    if (e.target.closest && e.target.closest(CONTROLS)) return;
+    var onMap = e.target === cv;
+    if (onMap) { try { cv.setPointerCapture(e.pointerId); } catch (err) { /* no capture for this pointer */ } }
     var r = cv.getBoundingClientRect();
-    pointers.set(e.pointerId, { x: e.clientX - r.left, y: e.clientY - r.top });
-    if (pointers.size === 1) gesture = { kind: 'tap', x: e.clientX - r.left, y: e.clientY - r.top, moved: false };
+    pointers.set(e.pointerId, { x: e.clientX - r.left, y: e.clientY - r.top, map: onMap });
+    if (pointers.size === 1) gesture = { kind: onMap ? 'tap' : 'none', x: e.clientX - r.left, y: e.clientY - r.top, moved: !onMap };
     else if (pointers.size === 2) {
       var pts = Array.from(pointers.values());
-      gesture = { kind: 'pinch', d: dist(pts[0], pts[1]), zoom0: zoom, ang: Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x), acc: 0 };
-      gesture.moved = true;
+      gesture = { kind: 'pinch', d: dist(pts[0], pts[1]), zoom0: zoom, ang: Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x), acc: 0, moved: true };
     }
   });
-  cv.addEventListener('pointermove', function (e) {
+  window.addEventListener('pointermove', function (e) {
     var r = cv.getBoundingClientRect();
     var prev = pointers.get(e.pointerId);
     if (!prev) return;
-    var now = { x: e.clientX - r.left, y: e.clientY - r.top };
+    var now = { x: e.clientX - r.left, y: e.clientY - r.top, map: prev.map };
     pointers.set(e.pointerId, now);
     if (pointers.size === 1 && gesture && gesture.kind === 'tap') {
       var dx = now.x - gesture.x, dy = now.y - gesture.y;
@@ -371,12 +376,12 @@
   function endPointer(e) {
     var was = pointers.get(e.pointerId);
     pointers.delete(e.pointerId);
-    if (pointers.size === 0 && gesture && gesture.kind === 'tap' && !gesture.moved && was) handleTap(was.x, was.y);
+    if (pointers.size === 0 && gesture && gesture.kind === 'tap' && !gesture.moved && was && was.map) handleTap(was.x, was.y);
     if (pointers.size === 0) gesture = null;
     else if (pointers.size === 1) { var only = Array.from(pointers.values())[0]; gesture = { kind: 'tap', x: only.x, y: only.y, moved: true }; }
   }
-  cv.addEventListener('pointerup', endPointer);
-  cv.addEventListener('pointercancel', endPointer);
+  window.addEventListener('pointerup', endPointer);
+  window.addEventListener('pointercancel', endPointer);
   cv.addEventListener('wheel', function (e) {
     e.preventDefault();
     var r = cv.getBoundingClientRect();

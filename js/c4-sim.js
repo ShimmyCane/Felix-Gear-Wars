@@ -284,10 +284,13 @@
   function freeArea(S, x0, y0, size) {
     for (var x = x0; x < x0 + size; x++) for (var y = y0; y < y0 + size; y++) {
       if (x < 0 || y < 0 || x >= S.N || y >= S.N) return 'off the grid';
-      if (S.occ[key(x, y)]) return 'taken';
+      var o = S.occ[key(x, y)];
+      if (o && !isStump(o)) return 'taken';     // a felled tree's stump is open ground
     }
     return null;
   }
+  // A felled tree stays as a stump (phase 0) until a forester plants it again. Ground with a stump can be built on.
+  function isStump(o) { return o.kind === 'tree' && o.ref.phase <= 0; }
   // The amenities a home needs before it can be built: goods made so far, and buildings standing.
   function missingNeeds(S, type) {
     var n = def(type).needs;
@@ -401,7 +404,7 @@
       }
       return false;
     };
-    var things = S.buildings.concat(S.sites, S.trees, S.rocks, [{ cx: STOCK.x, cy: STOCK.y }]);
+    var things = S.buildings.concat(S.sites, S.trees.filter(function (t) { return t.phase > 0; }), S.rocks, [{ cx: STOCK.x, cy: STOCK.y }]);
     for (var i = 0; i < things.length; i++) {
       var st = things[i], n = st.type ? sizeOf(st.type) : 1;   // the stock has no type: one cell
       if (st.cx < cx + size && cx < st.cx + n && st.cy < cy + size && cy < st.cy + n) continue;   // the footprint itself
@@ -416,6 +419,10 @@
     var size = sizeOf(type);
     var site = { type: type, cx: cx, cy: cy, size: size, cost: costOf(type), got: zero(), claimed: zero(),
       labour: 0, need: W.labourBase + 2 * size * size, crew: 0 };
+    for (x = cx; x < cx + size; x++) for (y = cy; y < cy + size; y++) {   // a stump under the footprint is cleared away
+      var st = S.occ[key(x, y)];
+      if (st && isStump(st)) removeTree(S, st.ref);
+    }
     S.sites.push(site);
     for (var x = cx; x < cx + size; x++) for (var y = cy; y < cy + size; y++) S.occ[key(x, y)] = { kind: 'site', ref: site };
     // a walk still to come that goes through the new site is dropped (no one walks through a building)
