@@ -1,7 +1,7 @@
 # Tavern patrons: seats, the full house, and people coming and going
 
-Status: the drawing and its animations exist (`tools/c4_hires_chain.py`, `build_tavern`, shown in Asset viewer v2). The game does not drive them yet;
-this note says how it will, so the rules and the art meet cleanly. Rules stay in `js/c4-sim.js` and `js/c4-data.js`; the art only reads state.
+Status: built. The drawing and its animations are in `tools/c4_hires_chain.py` (`build_tavern`, shown in Asset viewer v2). The rules are in `js/c4-data.js`
+(`TAVERN`) and `js/c4-sim.js` (`barCapacity`, `barInfo`, `assignBarMeal`); the art only reads state (`js/c4-game.js` `barDrawInfo`, `js/c4-hires-art.js` `barOffs`).
 
 ## Two ways to see the same room
 
@@ -23,22 +23,26 @@ this note says how it will, so the rules and the art meet cleanly. Rules stay in
 - More than two people at once: the game draws the villager sprites it already has for walkers (they are separate actors); the two walker tags
   are only for the asset's own demo of comings and goings.
 
-## The guest, as the sim should hold it (not built yet)
+## The guest, as the sim holds it
+
+Guests are anonymous: they are the villagers who walk in for a meal, and the art draws them in a fixed palette at the seats.
 
 ```
-guest = { who, seat, state, t }
-state: outside -> entering (walks to the door) -> walking_in (door to the seat) -> sitting_down
-       -> eating | drinking | laughing (cycle, a beat each) -> merry (when the room is more than ~70% full: cheer)
-       -> standing_up -> walking_out -> gone
+task barmeal: walk to the tavern -> sit (take the lowest free seat; the room may have filled on the way, then go away)
+              -> stay D.TAVERN.stay seconds (eat and drink happened as they sat) -> stand and go
 ```
 
-- Arrival: a villager who wants a meal takes the nearest free seat or waits at the door (no seat, no entry; that is the capacity).
-- Leaving: when the meal and the beer are finished, or the tavern closes in the evening. Seats free one at a time.
-- The room mood comes from occupancy: under a third quiet, over two thirds merry. Merry lifts happiness a little (a number in `c4-data.js`).
-- Hi-res rendering: the game builds the pose from `guests` (seat tags plus a walker per walking guest). Low-res keeps its simple drawing;
-  the crowd can be shown there as a count over the door.
+- **Capacity follows the tables.** A table seats four. The tavern starts with `baseTables` (2) and each stage adds `tablesPerStage` (1), so stage 1, 2, 3
+  hold 8, 12, 16 guests. Guests on the way count against the room, so it is never over-booked (`barGuests(S, h).length >= barCapacity(h)`).
+- **Stages.** The tavern can be upgraded like a production building (`upgrade`), and there is now an Upgrade button in the building panel for it
+  and for the production buildings.
+- **Mood.** From the seated count: quiet under a third, busy to 70%, merry from 70% (`D.TAVERN.merryAt`). A guest who leaves a merry room stays full
+  `merryFull` seconds longer.
+- **Drawing.** Low-res: a guest is inside while seated (not drawn). High-res (setting on, zoomed in): the seated guests are drawn at their seats
+  by seat number, each on their own beat, cheering together when merry, and the door slides open when a guest is walking in within a few cells.
+- The panel shows tables, seats taken and the mood.
 
-## Not decided yet
+## Still open
 
-- Whether patrons are the same villagers that work elsewhere (their own clothes) or anonymous guests in a fixed palette (the art uses a fixed palette).
-- Whether the tavern's capacity rises with its tier (the art says 8, 12, 16) or stays one number.
+- Guests who are the villagers' own families, in their own clothes, instead of the fixed palette.
+- A leaving walk (guests vanish from the seat and reappear walking home): today they are placed at the tavern when they get up.

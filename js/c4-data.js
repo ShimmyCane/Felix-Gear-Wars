@@ -63,7 +63,7 @@
     sty:        { name: 'Pig sty',        size: 2, role: 'pig keeper', cost: { wood: 3, stone: 1 }, every: 12, uses: { feed: 2 }, makes: 'meat', note: 'Pigs fatten on feed: two feed make one meat. Slow, but a good store of meat.' },
     herbs:      { name: 'Garden hall',     size: 2, role: 'herbalist', cost: { wood: 2, stone: 1 }, every: 8, makes: 'herbs', note: 'Herbs for the apothecary.' },
     apiary:     { name: 'Apiary',         size: 2, role: 'beekeeper', cost: { wood: 2, stone: 1 }, every: 10, makes: 'honey', note: 'Hives of bees. Honey keeps well.' },
-    bar:        { name: 'Tavern',         size: 2, cost: { wood: 4, stone: 2 }, bar: true, tavern: true, note: 'Open from the afternoon to the evening. People come for one more meal: a sausage (made from two meat) and a beer.' },
+    bar:        { name: 'Tavern',         size: 2, cost: { wood: 4, stone: 2 }, bar: true, tavern: true, note: 'Open from the afternoon to the evening. People come for one more meal: a sausage (made from two meat) and a beer. They sit at the tables, four to a table; each stage adds a table, so the room holds more. A full room is merry.' },
     school:     { name: 'School',         size: 2, role: 'teacher', cost: { wood: 5, stone: 4 }, school: true, note: 'Teachers train the workers. Everyone who works in a valley with a school gains expertise faster.' },
     cart:       { name: 'Cart house',    size: 2, role: 'wheelwright', cost: { wood: 4, stone: 2 }, every: 10, uses: { planks: 1, iron: 1 }, makes: 'carts', note: 'A cart carries twice what a carrier carries on one trip.' },
     market:     { name: 'Market',         size: 2, cost: { wood: 4, stone: 1 }, bank: true, note: 'The bank. Every year a caravan comes in and takes up to 100 surplus units for coins, and brings up to 100 of what is short. No worker needed. More markets, more caravans.' },
@@ -80,6 +80,9 @@
   // The valley's own work, which needs no building. Walking takes time (walk seconds a cell).
   // Upgrades: a production building has three stages. Stage 2 (a second worker) costs the base build and
   // coins; stage 3 (an output bonus) costs 1.5 times the base build.
+  // The tavern: guests sit at tables (four seats a table) and stay a while. Each stage adds a table. A room this full is merry, and the guests
+  // who finish in a merry room stay full a little longer. Anonymous guests: they are the villagers who come in for a meal.
+  var TAVERN = { baseTables: 2, tablesPerStage: 1, seatsPerTable: 4, stay: 16, sitting: 0.6, merryAt: 0.7, merryFull: 30 };
   var UPGRADE = { coins2: 10, coins3: 20, mult2: 1, mult3: 1.5, speed2: 1.5, speed3: 2, fromLevel: 9, hp: 60, storeGain: 32 };   // stage 2: 50% faster; stage 3: a second worker, 100% more (300% in all); upgrades open from the fourth level (index 3); hit points per cell
 
   // Game in the woods: each kind, its meat per animal, and how long a hunter takes to catch one.
@@ -255,6 +258,12 @@
 
   // The version log, newest first. Shown in the Settings drawer of Campaign 4.
   var VERSIONS = [
+    { v: '0.3.3', when: '2026-12-02', notes: [
+      'The tavern has tables: four seats to a table, two tables to start and one more at each stage, so it holds 8, then 12, then 16 guests',
+      'Guests walk in, take a seat, eat and drink, stay a while and go; a room that is 70% full is merry and those who leave it stay full longer',
+      'Production buildings and the tavern have an Upgrade button in their panel (stages 1 to 3)',
+      'Zoomed right in with High-resolution buildings on, the tavern shows its guests at the tables'
+    ] },
     { v: '0.3.2', when: '2026-12-02', notes: [
       'The farm, mill and bakery, the trees, rocks and villagers are redrawn at four times the detail, with animations; the low-resolution versions are made from them',
       'Villagers, trees and rocks are half the size they were, so the valley is less crowded',
@@ -277,7 +286,7 @@
       'Level 1-1 starts empty, with more stock to build with'
     ] }
   ];
-  var api = { VERSIONS: VERSIONS, TIER1: TIER1, TIER2: TIER2, TIER3: TIER3, UNLOCK: UNLOCK, GAME: GAME, WILD: WILD, UPGRADE: UPGRADE, TAX: TAX, CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById, TRADE_PAIRS: TRADE_PAIRS };
+  var api = { TAVERN: TAVERN, VERSIONS: VERSIONS, TIER1: TIER1, TIER2: TIER2, TIER3: TIER3, UNLOCK: UNLOCK, GAME: GAME, WILD: WILD, UPGRADE: UPGRADE, TAX: TAX, CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById, TRADE_PAIRS: TRADE_PAIRS };
   root.C4DATA = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

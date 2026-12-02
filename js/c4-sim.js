@@ -573,7 +573,7 @@
   }
   function upgrade(S, b) {
     var d = def(b.type);
-    if (!(d.every || d.farm)) return 'that does not upgrade';
+    if (!(d.every || d.farm || d.bar)) return 'that does not upgrade';
     var stage = b.stage || 1, need = stage === 1 ? D.UNLOCK.tier2 : D.UNLOCK.tier3;
     if (D.LEVELS.indexOf(S.level) < D.UPGRADE.fromLevel && S.villagers.length < need) return 'upgrades open later in the campaign, or with ' + need + ' people';
     if (stage >= 3) return 'already at the top stage';
@@ -923,22 +923,56 @@
   }
   // The bar: from the afternoon to the evening, a free adult who has eaten some time ago walks to a bar and has one more meal there
   // (a unit of food and a beer, if there is one), which counts toward the variety that keeps them full.
+  // The tavern: tables and seats. A table seats four; each stage adds a table (D.TAVERN).
+  function barTables(b) { var T = D.TAVERN; return T.baseTables + T.tablesPerStage * ((b.stage || 1) - 1); }
+  function barCapacity(b) { return barTables(b) * D.TAVERN.seatsPerTable; }
+  // Who is in the room: the guests with a seat (a guest walking in does not hold one yet). The seat is the lowest number that is free.
+  function barGuests(S, h) {
+    return S.villagers.filter(function (x) { return x.task && x.task.kind === 'barmeal' && x.task.ref === h; });
+  }
+  function barSeated(S, h) { return barGuests(S, h).filter(function (x) { return x.task.seat >= 0; }); }
+  function barMood(S, h) {
+    var cap = barCapacity(h), n = barSeated(S, h).length;
+    return n >= cap * D.TAVERN.merryAt && n > 0 ? 'merry' : n >= cap / 3 ? 'busy' : 'quiet';
+  }
+  // For drawing and for the panel: tables, capacity, the seated guests (seat number and who) and the mood.
+  function barInfo(S, h) {
+    var seated = barSeated(S, h);
+    return { tables: barTables(h), capacity: barCapacity(h), seated: seated.length, walking: barGuests(S, h).length - seated.length, mood: barMood(S, h),
+      guests: seated.map(function (x) { return { seat: x.task.seat, id: x.id }; }) };
+  }
+  function freeSeat(S, h) {
+    var used = {};
+    barSeated(S, h).forEach(function (x) { used[x.task.seat] = true; });
+    for (var n = 0; n < barCapacity(h); n++) if (!used[n]) return n;
+    return -1;
+  }
+  // The bar: from the afternoon to the evening, a free adult who has eaten some time ago walks to a bar, sits at a table, has one more meal
+  // there (a unit of food and a beer, if there is one), which counts toward the variety that keeps them full, stays a while, and goes.
   function assignBarMeal(S, v, h) {
     // the tavern serves from its own store first (sausage, then bread); a sausage can be made from two meat in the stock
     var inStore = ['sausages', 'bread'].filter(function (f) { return (h.inbox[f] || 0) >= 1; })[0];
     var item = inStore || (available(S, 'meat') >= 2 ? 'meat' : null);
     if (!item) return false;
     var needUnits = item === 'meat' ? 2 : 1, drink = available(S, 'beer') >= 1 ? 'beer' : null;
-    var hp = pointOf(h), k = { kind: 'barmeal', ref: h, item: item, amt: item === 'meat' ? needUnits : 0, reserve: item === 'meat', picked: false, i: 0, t: 0, end: hp };   // only meat is held in the stock before the tavern
+    var hp = pointOf(h), k = { kind: 'barmeal', ref: h, item: item, amt: item === 'meat' ? needUnits : 0, reserve: item === 'meat', picked: false, i: 0, t: 0, end: hp, seat: -1 };   // only meat is held in the stock before the tavern
     if (item === 'meat') S.reserved[item] += needUnits;
     k.legs = [
       walkLeg(S, vpos(v), hp),
-      actLeg(hp, 1, function () {
+      // sit down: take a free seat (if the room filled up on the way, go away), eat and drink
+      actLeg(hp, D.TAVERN.sitting, function () {
+        var seat = freeSeat(S, h);
+        if (seat < 0) { if (item === 'meat') S.reserved[item] -= needUnits; k.amt = 0; return false; }
         if (item === 'meat') { S.reserved[item] -= needUnits; if (S.stock[item] < needUnits) { k.amt = 0; return false; } S.stock[item] -= needUnits; }
         else { if ((h.inbox[item] || 0) < 1) { k.amt = 0; return false; } h.inbox[item] -= 1; }
         eat(S, v, item === 'meat' ? 'sausages' : item);
         if (drink && S.stock.beer >= 1) { S.stock.beer -= 1; eat(S, v, 'beer'); }
-        k.amt = 0; return true;
+        k.amt = 0; k.seat = seat; return true;
+      }),
+      // stay in the seat; a guest who leaves a merry room stays full a little longer
+      actLeg(hp, D.TAVERN.stay, function () {
+        if (barMood(S, h) === 'merry') v.fullFor = Math.min(W.hungryMax, (v.fullFor || W.hungry) + D.TAVERN.merryFull);
+        k.seat = -1; return true;
       })
     ];
     v.task = k;
@@ -1181,7 +1215,7 @@
       if (!def(h.type).bar) return;
       S.villagers.forEach(function (v) {
         if (v.task || !isAdult(v) || S.t - v.lastMeal < hungerOf(v) / 2) return;
-        if (S.villagers.filter(function (x) { return x.task && x.task.kind === 'barmeal' && x.task.ref === h; }).length >= 2) return;
+        if (barGuests(S, h).length >= barCapacity(h)) return;         // every seat is taken or spoken for
         assignBarMeal(S, v, h);
       });
     });
@@ -1888,7 +1922,7 @@
     checkGoals(S);
   }
 
-  var api = { N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
+  var api = { barInfo: barInfo, barCapacity: barCapacity, barTables: barTables, N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
     goalProgress: goalProgress, buildable: buildable, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
     setMode: setMode, freeArea: freeArea, occupied: function (S, x, y) { return !!S.occ[key(x, y)]; }, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,

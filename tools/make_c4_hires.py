@@ -1013,7 +1013,7 @@ DISPLAY.update(ch.DISPLAY)
 GAME_ANIMS = {'farm': {'idle': 'idle'}, 'mill': {'idle': 'idle', 'work': 'work'}, 'bakery': {'idle': 'idle', 'work': 'bake'},
               'tree-round': {'idle': 'idle', 'work': 'shake'}, 'tree-pine': {'idle': 'idle', 'work': 'shake'}, 'tree-birch': {'idle': 'idle', 'work': 'shake'},
               'tree-bush': {'idle': 'idle', 'work': 'shake'}, 'rock': {'idle': 'idle'},
-              'barn': {'idle': 'idle', 'work': 'work'}, 'brewery': {'idle': 'idle', 'work': 'work'}, 'sty': {'idle': 'idle', 'work': 'work'}, 'bar': {'idle': 'idle', 'work': 'work'}}
+              'barn': {'idle': 'idle', 'work': 'work'}, 'brewery': {'idle': 'idle', 'work': 'work'}, 'sty': {'idle': 'idle', 'work': 'work'}, 'bar': {'idle': 'idle', 'work': 'work', 'smoke': 'smoke'}}
 # items drawn into assets/specs/campaign4-items.json rather than the buildings file
 ITEM_KEYS = ('deer', 'rabbit')
 
@@ -1079,11 +1079,14 @@ def nearest_name(c, names):
     return best
 
 
-def lowres_from_hires(spec_json, palette, names_only=False):
+LOWRES_ANIM = {'bar': 'smoke'}      # the pose to downsample (a tavern without its guests)
+
+
+def lowres_from_hires(spec_json, palette, names_only=False, anim='idle'):
     """Four-by-four-by-four blocks of the hi-res voxels become one voxel (80 across becomes 20). A block is filled when enough of it is
     (thin things such as sails and fences count for more), and takes its most common colour, named from the palette.
     Returns (boxes, new palette entries)."""
-    vox = voxels_of(spec_json)
+    vox = voxels_of(spec_json, anim)
     blocks = {}
     for (x, y, z), (c, t) in vox.items():
         w = 1.4 if t in ('flag', 'scarms', 'schead', 'schat', 'scbody', 'scpost') else 1.0
@@ -1177,7 +1180,7 @@ def write_lowres(ids, specs):
                 json.dump(items, fh, indent=2)
                 fh.write('\n')
             continue
-        boxes, add = lowres_from_hires(specs[first], base)
+        boxes, add = lowres_from_hires(specs[first], base, anim=LOWRES_ANIM.get(k, 'idle'))
         data['buildings'][k] = {'from': first, 'boxes': boxes}
         data['palette_add'].update(add)
         print('low-res %-8s from %-16s %3d boxes' % (k, first, len(boxes)))
@@ -1217,8 +1220,12 @@ def write_game_data(ids, specs):
             parts = pack_parts(sp, tags, lambda c: int(c[1:], 16))
             keep = set(GAME_ANIMS[k].values())
             state = sorted(t for t in tags if any(t in a['o'] and [0, 0, -999] in a['o'][t] for a in sp['anims'].values()))
-            tiers.append({'id': sid, 'tags': tags, 'state': state, 'parts': parts,
-                          'anims': {n: {'frames': a['frames'], 'fps': a['fps'], 'o': a['o']} for n, a in sp['anims'].items() if n in keep}})
+            tier = {'id': sid, 'tags': tags, 'state': state, 'parts': parts,
+                     'anims': {n: {'frames': a['frames'], 'fps': a['fps'], 'o': a['o']} for n, a in sp['anims'].items() if n in keep}}
+            if 'seats' in sp:
+                tier['seats'] = sp['seats']
+                tier['capacity'] = sp['capacity']
+            tiers.append(tier)
         out[k] = {'tiers': tiers, 'anims': GAME_ANIMS[k]}
     path = os.path.join(ROOT, 'js', 'c4-hires-data.js')
     existing = {}
