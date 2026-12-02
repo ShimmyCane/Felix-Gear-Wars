@@ -287,7 +287,27 @@
       'Level 1-1 starts empty, with more stock to build with'
     ] }
   ];
-  var api = { TAVERN: TAVERN, VERSIONS: VERSIONS, TIER1: TIER1, TIER2: TIER2, TIER3: TIER3, UNLOCK: UNLOCK, GAME: GAME, WILD: WILD, UPGRADE: UPGRADE, TAX: TAX, CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById, TRADE_PAIRS: TRADE_PAIRS };
+  // AI assist: how far ahead it looks (seconds), and the reason it gives a beginner for each building it places.
+  var ASSIST = {
+    horizon: 480,
+    why: {
+      house: 'People need a home. A hut holds two grown-ups and three children.',
+      shack: 'A shack holds two grown-ups and two children, and the people need somewhere to sleep.',
+      farm: 'The farm grows the grain. Grain is the start of the bread.',
+      mill: 'The mill grinds two grain into one flour.',
+      bakery: 'The bakery makes bread from flour: the food for the people.',
+      forester: 'The forester plants the trees and fells the mature ones: wood for building.',
+      mason: 'The stone mason digs the stone for the walls.',
+      hunting: 'A hunter brings game from the woods: meat for the table.',
+      fishery: 'Fish from the pond: more food.',
+      barn: 'The barn turns grain into feed for the animals.',
+      pasture: 'Cows eat the feed and give milk.',
+      cheesemaker: 'Two milk make a cheese.',
+      sawmill: 'The sawmill turns two logs into a plank, for the bigger buildings.',
+      store: 'A second stockpile, so the carriers do not walk so far.'
+    }
+  };
+  var api = { ASSIST: ASSIST, TAVERN: TAVERN, VERSIONS: VERSIONS, TIER1: TIER1, TIER2: TIER2, TIER3: TIER3, UNLOCK: UNLOCK, GAME: GAME, WILD: WILD, UPGRADE: UPGRADE, TAX: TAX, CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById, TRADE_PAIRS: TRADE_PAIRS };
   root.C4DATA = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

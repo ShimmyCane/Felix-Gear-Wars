@@ -1988,16 +1988,20 @@
     });
   }
   // One step of the plan. Returns nothing; st.bad is set (and the plan stops) if the game refuses a place.
+  // st.choose (optional) picks the next place: { type, cx, cy }, or nothing to take the plan's own next one.
   function autoplayAct(S, plan, st) {
     if (st.bad) return;
     if (st.queue.length && S.sites.length < plan.gate) {
-      var type = st.queue[0];
-      var c = nearestFree(S, type);
-      if (!c) { st.bad = 'no room for ' + type; return; }
-      var why = place(S, type, c.cx, c.cy);
-      if (why !== 'ok') { st.bad = 'refused ' + type + ': ' + why; return; }
-      st.queue.shift();
-      st.log.push({ t: Math.round(S.t * 10) / 10, text: 'place ' + type + ' at ' + c.cx + ',' + c.cy });
+      var pick = st.choose ? st.choose(S, st) : null;
+      if (!pick) {
+        var c = nearestFree(S, st.queue[0]);
+        if (!c) { st.bad = 'no room for ' + st.queue[0]; return; }
+        pick = { type: st.queue[0], cx: c.cx, cy: c.cy };
+      }
+      var why = place(S, pick.type, pick.cx, pick.cy);
+      if (why !== 'ok') { st.bad = 'refused ' + pick.type + ': ' + why; return; }
+      st.queue.splice(st.queue.indexOf(pick.type), 1);
+      st.log.push({ t: Math.round(S.t * 10) / 10, text: 'place ' + pick.type + ' at ' + pick.cx + ',' + pick.cy });
     }
     if (plan.autoHouse && !st.queue.length) {
       var empty = S.buildings.filter(function (b) { var x = def(b.type); return (x.every || x.farm) && !b.worker; }).length;
@@ -2016,7 +2020,77 @@
     });
   }
 
-  var api = { autoplayStart: autoplayStart, autoplayAct: autoplayAct, barInfo: barInfo, barCapacity: barCapacity, barTables: barTables, N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
+  // ---- AI assist: a helper that plays alongside the player. Before each building it looks a little
+  // way ahead: it tries each kind of building the plan still asks for, on the nearest free squares,
+  // plays each choice forward on a copy of the valley for a while (the rest of the plan, staffing included),
+  // and takes the one that gets the most goals met soonest. The player can take over at any time.
+  function cloneValley(S) { return deserialize(JSON.parse(JSON.stringify(serialize(S)))); }
+  // the free squares for a building, nearest the stockpile first (up to n of them)
+  function freeSquares(S, type, n) {
+    var cells = [];
+    for (var x = 0; x < S.N; x++) for (var y = 0; y < S.N; y++) cells.push({ cx: x, cy: y, d: Math.abs(x - STOCK.x) + Math.abs(y - STOCK.y) });
+    cells.sort(function (a, b) { return a.d - b.d; });
+    var out = [];
+    for (var i = 0; i < cells.length && out.length < n; i++) {
+      var c = cells[i];
+      if (!canPlace(S, type, c.cx, c.cy) && !wallsOff(S, type, c.cx, c.cy, false)) out.push({ cx: c.cx, cy: c.cy });
+    }
+    return out;
+  }
+  // Plays a copy forward: the score is the goals met (0 to 1) by the end of the horizon, or, if they are all met,
+  // more for the sooner they are met.
+  function rollout(S0, plan, queue, horizon) {
+    var S = cloneValley(S0), st = { queue: queue.slice(), lastJob: {}, bad: null, log: [] };
+    var start = S.t, since = 0;
+    while (!S.done && S.t - start < horizon && !st.bad) {
+      if (since <= 0) { since = 1; autoplayAct(S, plan, st); }
+      step(S, 0.1);
+      since -= 0.1;
+    }
+    var frac = 0;
+    S.level.goals.forEach(function (g) { var p = goalProgress(S, g); frac += p.have / p.need; });
+    frac = S.level.goals.length ? frac / S.level.goals.length : 1;
+    var score = S.done ? 2 + (horizon - (S.t - start)) / horizon : frac - (st.bad ? 1 : 0);
+    return { score: score, seconds: Math.round((S.t - start) * 10) / 10, done: S.done };
+  }
+  // The assist's choice of the next place (see the note above). Returns null when there is no choice to make.
+  function assistPick(S, st) {
+    var a = st.assist, types = [];
+    st.queue.forEach(function (t) { if (types.indexOf(t) < 0) types.push(t); });   // every kind still waiting: the plan's order breaks ties
+    var best = null;
+    types.forEach(function (t) {
+      freeSquares(S, t, 3).forEach(function (c) {
+        var S2 = cloneValley(S);
+        if (place(S2, t, c.cx, c.cy) !== 'ok') return;
+        var q = st.queue.slice(); q.splice(q.indexOf(t), 1);
+        var r = rollout(S2, a.plan, q, a.horizon);
+        if (!best || r.score > best.score + 1e-9) best = { type: t, cx: c.cx, cy: c.cy, score: r.score, seconds: r.seconds, done: r.done };
+      });
+    });
+    if (!best) return null;
+    return { type: best.type, cx: best.cx, cy: best.cy, score: best.score, seconds: best.seconds, done: best.done };
+  }
+  // Starts the assist for a level's plan. The plan lists the places still to make from the level's start
+  // (a saved layout already has its earlier buildings), so nothing is taken off the list here.
+  function assistStart(S, plan) {
+    var st = autoplayStart(plan);
+    st.assist = { plan: plan, horizon: D.ASSIST.horizon };
+    st.choose = assistPick;
+    return st;
+  }
+  // One step of the assist: its next place (with the reason) and the staffing. Returns the new log lines,
+  // each with a plain reason for a beginner.
+  function assistAct(S, st) {
+    var n = st.log.length;
+    autoplayAct(S, st.assist.plan, st);
+    return st.log.slice(n).map(function (e) {
+      var m = /^place (\w+) at/.exec(e.text);
+      var why = m && D.ASSIST.why[m[1]];
+      return { t: e.t, text: why ? e.text + '. ' + why : e.text };
+    });
+  }
+
+  var api = { assistStart: assistStart, assistAct: assistAct, assistPick: assistPick, cloneValley: cloneValley, autoplayStart: autoplayStart, autoplayAct: autoplayAct, barInfo: barInfo, barCapacity: barCapacity, barTables: barTables, N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
     goalProgress: goalProgress, buildable: buildable, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
     setMode: setMode, freeArea: freeArea, occupied: function (S, x, y) { return !!S.occ[key(x, y)]; }, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
