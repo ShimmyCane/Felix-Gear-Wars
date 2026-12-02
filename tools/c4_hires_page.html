@@ -63,6 +63,7 @@
     <button id="spin">Auto-turn</button>
     <label>Speed <input type="range" id="speed" min="25" max="200" value="100"></label>
     <label>Size <input type="range" id="zoom" min="4" max="18" value="7"></label>
+    <label title="The game plays animations at 40% of the drawn rate at normal speed"><input type="checkbox" id="calm" checked> calm pace (as in the game)</label>
     <label><input type="checkbox" id="cmp" checked> compare with the low-res version</label>
   </div>
 </div>
@@ -86,7 +87,7 @@ const TIER_NAMES = {};
 Object.keys(BUILDINGS).forEach(function (k) { TIER_NAMES[k] = BUILDINGS[k].tierNames; });
 const $ = function (id) { return document.getElementById(id); };
 
-const S = { b: Object.keys(BUILDINGS)[0], tier: 0, anim: 'idle', phi: 0, play: true, speed: 1, zoom: 7, spin: false, cmp: true, t0: 0, tn: 0, lastKey: '' };
+const S = { b: Object.keys(BUILDINGS)[0], tier: 0, anim: 'idle', phi: 0, play: true, speed: 1, zoom: 7, spin: false, calm: true, cmp: true, t0: 0, tn: 0, lastKey: '' };
 
 function curId() { const B = BUILDINGS[S.b]; return B.ids[Math.min(S.tier, B.ids.length - 1)]; }
 function animFor(id, name) { return SPECS[id].anims[name] ? name : 'idle'; }
@@ -225,7 +226,7 @@ let last = 0;
 function loop(ts) {
   const dt = last ? Math.min(0.1, (ts - last) / 1000) : 0;
   last = ts;
-  if (S.play) S.tn += dt * S.speed;
+  if (S.play) S.tn += dt * S.speed * (S.calm ? 0.4 : 1);
   if (S.spin) S.phi += dt * 30;
   render(false);
   requestAnimationFrame(loop);
@@ -237,6 +238,7 @@ $('right').onclick = function () { S.phi += 45; S.spin = false; $('spin').classN
 $('spin').onclick = function () { S.spin = !S.spin; $('spin').className = S.spin ? 'on' : ''; };
 $('speed').oninput = function () { S.speed = this.value / 100; };
 $('zoom').oninput = function () { S.zoom = +this.value; S.lastKey = ''; preload(); };
+$('calm').onchange = function () { S.calm = this.checked; };
 $('cmp').onchange = function () { S.cmp = this.checked; buildUi(); render(true); };
 
 window.C4 = { S: S, render: render, buildUi: buildUi, set: function (o) { Object.assign(S, o); stripKey = {}; buildUi(); render(true); }, geo: geo };

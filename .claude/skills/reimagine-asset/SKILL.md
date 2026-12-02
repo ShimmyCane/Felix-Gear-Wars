@@ -37,6 +37,11 @@ Write a builder (`build_<asset>(tier)` returning a `Spec`) and add it to `REGIST
 - Animations slide a tag by whole voxels per frame. The viewer cannot turn a tag, so turning things are poses (`sail0` .. `sail5`) and
   growing or glowing things are **state tags** (hidden below the ground unless a frame shows them). `Spec.anim(name, frames, fps, text, fn)`.
   Give every asset `idle` and its working animation, and name the animation the game plays in `GAME_ANIMS`.
+- **Pace.** The game feels pastoral. Draw animations at a rate that looks right in the viewer, and let the game slow them: `js/c4-hires-art.js` plays
+  them at `PACE` (0.4) of the drawn rate at normal speed, from the sim clock (`S.t`, so pause stops them and 8x speeds them up), and at 4x and 8x it skips
+  frames (`stride`) so the art is not redrawn more often than it needs to be. Do not add a faster clock of your own. Things that follow the game's work
+  (a farm's crops, a tavern's guests) are not looped animations at all: they are poses taken from the sim's state, changing only when the state does.
+  The farm: each plot is four beds and every change (sown, low green, tall green, ripe, cut) sweeps across them one bed after another (`FARM_SWEEP`).
 - Lessons already paid for: parts of one tag overwrite each other but different tags may share a voxel (the page and the game keep one voxel
   per tag; the later part wins); a top board hides what is under it when seen from above (put loaves on top); keep hoists and carts out of
   the sail plane; a bed of wheat taller than it is wide looks wrong, keep crops low; do not stand a tall pole on the corner nearest the camera.

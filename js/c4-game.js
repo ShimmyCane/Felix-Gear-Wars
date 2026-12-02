@@ -140,7 +140,8 @@
   var LOD_FRACTION = 0.6;                     // zoomed out below this share of the fit to the screen: houses as hatched blocks, people as dots
 
   // The high-resolution sprite for something, or null (then the normal one is drawn): only when the setting is on, the data has loaded and the player is zoomed right in.
-  function hiOn() { return hiresOn() && zoom >= HI_ZOOM && !!root.C4HI && root.C4HI.ready(); }
+  function hiOn() {
+    if (root.C4HI) root.C4HI.setSpeed(speed); return hiresOn() && zoom >= HI_ZOOM && !!root.C4HI && root.C4HI.ready(); }
   function hiSprite(type, stage, w, h, working, t, plots, rot) { return hiOn() ? root.C4HI.sprite(type, stage, w, h, working, t, plots, rot) : null; }
   // What the high-res tavern shows: which seats have a guest, whether the room is merry, and whether someone is at the door.
   function barDrawInfo(b) {
@@ -604,7 +605,7 @@
       items.push({ d: depth(b.cx, b.cy), draw: function () {
         var p = toScreen(b.cx + bf.w / 2, b.cy + bf.h / 2);
         var breathe = 1 + 0.012 * Math.sin(t * 2.1 + b.cx * 3 + b.cy);
-        var extra = b.plots ? b.plots.map(function (q) { return q.ph; }) : null;
+        var extra = b.plots ? b.plots.map(function (q) { return { ph: q.ph, t: q.t, f: q.ph === 'grow' ? Math.min(1, q.t / D.WORK.grow) : 0 }; }) : null;
         if (b.type === 'bar') extra = barDrawInfo(b);
         var hi = hiSprite(b.type, b.stage || 1, bf.w, bf.h, !!b.worker, t, extra, rotK);
         drawAnch(hi || ART.sprite(b.type, rotK, ART.model(b.type, bf.w, bf.h).top, bf.w, bf.h), p[0], p[1], hi ? 1 : breathe);

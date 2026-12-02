@@ -7,6 +7,15 @@
   'use strict';
   var ART = root.C4ART;
   var DATA = null, loading = false, failed = false, waiting = [];
+  // Animation follows the game's own clock (t is the sim time, so a paused game stands still and a fast game plays fast). At normal speed the
+  // drawn rates are slowed to PACE so the valley feels pastoral; at 4x and 8x, whole frames are skipped (STRIDE) so the art does not have to be redrawn as often.
+  var PACE = 0.4, speed = 1;
+  function stride() { return speed >= 8 ? 3 : speed >= 4 ? 2 : 1; }
+  function frameAt(fps, frames, t) {
+    var i = Math.floor(t * fps * PACE), st = stride();
+    if (st > 1) i = Math.floor(i / st) * st;
+    return i % frames;
+  }
   var Q = 3;                                   // sprite pixels to a unit on screen: sharp even when zoomed in
   var CACHE_MAX = 160;
 
@@ -67,19 +76,53 @@
     return out;
   }
   var HIDE = [0, 0, -999];
-  // The farm's beds show the game's four plots: each plot is a block of four beds (a four-by-four field). phases: bare, sprout, grow, ripe, rest.
-  var STAGE_TAGS = { sprout: ['sp'], grow: ['gb', 'gt'], ripe: ['rb', 'rt'], rest: ['st'] };
-  function farmOffs(tier, phases, frame) {
+  // The farm's beds follow the farm's work. Each game plot is a block of four beds, and every change sweeps across them one bed after another
+  // (FARM_SWEEP sim seconds for the four): sown (bare to sprout), then low green and tall green as it grows, then ripe, then cut to stubble.
+  // After the rest the beds are bare, ploughed furrows again. Nothing moves for its own sake: no wind, only the work and the weather of the crop.
+  var FARM_SWEEP = 4;
+  function bedStage(plot, k) {
+    var d = k * FARM_SWEEP / 4, t = plot.t || 0;
+    switch (plot.ph) {
+      case 'sprout': return t >= d ? 'sprout' : 'bare';
+      case 'grow': return t < d ? 'sprout' : (plot.f < 0.5 ? 'low' : 'tall');
+      case 'ripe': return t >= d ? 'ripe' : 'tall';
+      case 'rest': return t >= d ? 'stub' : 'ripe';
+      default: return 'bare';
+    }
+  }
+  function farmBeds(plots) {
+    var out = [];
+    for (var j = 0; j < 4; j++) for (var i = 0; i < 4; i++) {
+      var plot = plots[(j >> 1) * 2 + (i >> 1)] || { ph: 'bare' };
+      out.push(bedStage(plot, (j & 1) * 2 + (i & 1)));
+    }
+    return out;
+  }
+  var BED_TAGS = { sprout: ['sp'], low: ['gb'], tall: ['gb', 'gt'], ripe: ['rb', 'rt'], stub: ['st'] };
+  function farmOffs(tier, beds) {
     var o = {};
     tier.state.forEach(function (t) { o[t] = HIDE; });
-    for (var j = 0; j < 4; j++) for (var i = 0; i < 4; i++) {
-      var n = j * 4 + i, plot = (j >> 1) * 2 + (i >> 1), ph = phases[plot] || 'bare', tags = STAGE_TAGS[ph];
-      if (!tags) continue;
-      tags.forEach(function (sfx) {
-        var sway = (sfx === 'gt' || sfx === 'rt') ? [[0, 0, 0], [1, 0, 0], [1, 0, 0], [0, 0, 0], [-1, 0, 0], [-1, 0, 0]][(frame + i + j) % 6] : [0, 0, 0];
-        o['p' + n + sfx] = sway;
-      });
-    }
+    beds.forEach(function (stage, n) { (BED_TAGS[stage] || []).forEach(function (sfx) { o['p' + n + sfx] = [0, 0, 0]; }); });
+    return o;
+  }
+
+  // The tavern: guests sit at the seats the sim says are taken. Each seat has its own beat; a merry room cheers together.
+  // Mirrors tools/c4_hires_chain.py (seat_pose, quiet_state).
+  var QUIET = ['eat', 'drink', 'sit', 'drink', 'eat', 'sit'];
+  function seatTags(o, n, face, state, k) {
+    var q = 'q' + n, up = [0, 0, 0], l = up, r = up, body = up;
+    if (state === 'eat') l = [0, -face, [0, 3, 0, 3][k % 4]];
+    else if (state === 'drink') r = [0, -face * [0, 2, 3, 3, 2, 0][k % 6], [0, 3, 6, 6, 3, 0][k % 6]];
+    else if (state === 'cheer') { l = [0, 0, [6, 8, 6, 8][k % 4]]; r = [0, 0, [8, 6, 8, 6][k % 4]]; body = [0, 0, [0, 1, 0, 1][k % 4]]; }
+    o[q] = body; o[q + 'l'] = l; o[q + 'r'] = r;
+  }
+  function barOffs(tier, ex, beat) {
+    var o = animOffs(tier, 'smoke', beat % 8);                 // the windows glow and the chimneys smoke; no guests
+    (ex.seats || []).forEach(function (n) {
+      var face = tier.seats && tier.seats[n] ? tier.seats[n].face : 1;
+      seatTags(o, n, face, ex.merry ? ((beat + n) % 2 === 0 ? 'cheer' : 'drink') : QUIET[(beat + n * 2) % 6], ex.merry ? beat + n : beat);
+    });
+    if (ex.door) { o.door = [-6, 0, 0]; o.doorGlow = [0, 0, 0]; }
     return o;
   }
 
@@ -160,24 +203,25 @@
     rot = (rot || 0) & 3;
     if (!has(type)) return null;
     var g = geo(type, stage), tier = g.tier, A = DATA[type].anims, name = working && A.work ? A.work : A.idle, frame = 0, key;
+    var beds = null;
     if (type === 'bar') {
-      var ex = phases || {}, beat = Math.floor(t * 3) % 6;
+      var ex = phases || {}, beat = frameAt(3, 6, t);
       key = type + '|' + stage + '|' + w + 'x' + h + '|' + (ex.seats || []).join(',') + '|' + beat + '|' + (ex.merry ? 1 : 0) + '|' + (ex.door ? 1 : 0) + '|' + rot;
     } else if (type === 'farm') {
-      frame = Math.floor(t * 4) % 6;
-      key = type + '|' + stage + '|' + w + 'x' + h + '|' + (phases || []).join(',') + '|' + frame + '|' + rot;
+      beds = farmBeds(phases || []);
+      key = type + '|' + stage + '|' + w + 'x' + h + '|' + beds.join(',') + '|' + rot;
     } else {
       var an = tier.anims[name] || tier.anims.idle;
-      frame = an ? Math.floor(t * an.fps) % an.frames : 0;
-      if (SMALL[type] && !working) frame = 0;
+      frame = an ? frameAt(an.fps, an.frames, t) : 0;
       key = type + '|' + stage + '|' + w + 'x' + h + '|' + name + '|' + frame + '|' + rot;
+      if (SMALL[type] && !working) { frame = 0; key = type + '|' + stage + '|' + w + 'x' + h + '|' + name + '|0|' + rot; }
     }
     var slot = type + '|' + stage + '|' + w + 'x' + h;
     var c = sprites.get(key);
     if (c) { lastFor[slot] = key; return c; }
     if (SMALL[type]) return bakeNow(key, slot, g, animOffs(tier, name, frame), w, h, rot);      // trees and rocks are small: draw at once
     if (!pending.some(function (j) { return j.key === key; })) {
-      pending.push({ key: key, slot: slot, g: g, w: w, h: h, rot: rot, offs: type === 'farm' ? farmOffs(tier, phases || [], frame) : type === 'bar' ? barOffs(tier, phases || {}, Math.floor(t * 3) % 6) : animOffs(tier, name, frame) });
+      pending.push({ key: key, slot: slot, g: g, w: w, h: h, rot: rot, offs: type === 'farm' ? farmOffs(tier, beds) : type === 'bar' ? barOffs(tier, phases || {}, frameAt(3, 6, t)) : animOffs(tier, name, frame) });
       pump();
     }
     return lastFor[slot] ? sprites.get(lastFor[slot]) || null : null;
@@ -232,5 +276,5 @@
     return sp;
   }
 
-  root.C4HI = { person: person, load: load, has: has, sprite: sprite, ready: function () { return !!DATA; } };
+  root.C4HI = { farmBeds: farmBeds, frameAt: frameAt, setSpeed: function (n) { speed = n || 1; }, person: person, load: load, has: has, sprite: sprite, ready: function () { return !!DATA; } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
