@@ -23,7 +23,7 @@ B5_PROMPTS = {
     'market': {
         'original': 'A counting house with a striped awning, crates of goods and a weighing scale on an open square, storybook folk style.',
         'expanded': ('A two-by-two market (the bank) at forty voxels to the cell (80 across), one stage. An open cobbled square with three stalls under striped red, blue and gold awnings, '
-                     'crates and sacks of goods, a big weighing scale whose pans swing as coins are counted, a coin table, bunting that flutters between poles and a covered caravan wagon waiting at the edge.'),
+                     'crates and sacks of goods, a big weighing scale whose pans swing as coins are counted, a coin table, bunting that flutters between poles. A caravan of wagon, ox and people comes and goes on the road in front.'),
         'tiers': ['The Market: one stage (the market has no tiers; more markets bring more caravans).'],
         'moving': ['the scale swings (scale)', 'the bunting flutters (scale)', 'coins glint (scale)']},
     'cart': {
@@ -161,22 +161,7 @@ def build_market():
         z = Z0 + 18 - int(4 * math.sin(math.pi * k / 13.0))
         sp.box(x, 66, z, x + 1, 67, z + 1, 'rope', 'bunt')
         sp.box(x, 66, z - 3, x + 3, 67, z, ('awnR', 'awnY', 'awnB', 'awnW')[k % 4], 'bunt')
-    # the caravan wagon at the edge
-    sp.box(50, 50, Z0 + 4, 74, 62, Z0 + 5, 'planks')
-    for k in range(10):
-        rr = 5.5 * math.sqrt(max(0.0, 1 - ((k - 5) / 5.5) ** 2))
-        sp.box(51, int(56 - rr), Z0 + 5 + k, 73, int(56 + rr) + 1, Z0 + 6 + k, 'canvas' if k % 2 else 'canvas2') if False else None
-    for z in range(6):
-        w_ = [6, 5, 4, 3, 2, 1][z]
-        sp.box(50, 56 - w_, Z0 + 5 + z + 3, 74, 56 + w_, Z0 + 6 + z + 3, 'canvas' if z % 2 else 'canvas2')
-    sp.box(50, 50, Z0 + 5, 51, 62, Z0 + 8, 'wood2')
-    sp.box(73, 50, Z0 + 5, 74, 62, Z0 + 8, 'wood2')
-    R = Raster()
-    for wy in (48, 62):
-        for wx in (56, 68):
-            spoked(R, wx, Z0 + 4, wy, 5, 10, 8, 2)
-    sp.raster(R)
-    sp.box(40, 55, Z0 + 5, 50, 57, Z0 + 6, 'wood3')
+    # (the caravan itself arrives and leaves as its own walking unit: tools/c4_hires_caravan.py)
     fence_line(sp, 4, 76, 76, 76, gap=(34, 46), h=6)
     sp.anim('idle', 1, 1, 'Stands still.', lambda f: {}, True)
     pans = [0, 1, 2, 1, 0, -1, -2, -1]

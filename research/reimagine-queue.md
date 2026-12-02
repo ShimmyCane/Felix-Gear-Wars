@@ -11,6 +11,21 @@ Done so far: townhall, store, sawmill, pasture, cheesemaker, farm, mill, bakery,
 | 3 | smithy, forge, charcoal, herbs, apiary | done, in the game (0.3.8) |
 | 4 | butcher, chandlery, school, counting, bridge | done, in the game (0.3.9) |
 | 5 | market, cart, trading, hospital, keep | done, in the game (0.3.10) |
-| 6 | oilpress, brassworks, runetower, rubble, the stockpile crate | queued |
+| 6 | oilpress, brassworks, runetower, rubble, the stockpile crate | done, in the game (0.3.11) |
 
 Animals as their own rigs (not skins): cow (batch 1), sheep (batch 2, with the sheepfold), chicken (batch 2, with the coop), then dog, boar.
+
+## Staff and animals (the remaining art)
+
+The workers are drawn into each redrawn building as a villager doing the job, in a `staff` animation (viewer and review only: in the game the sim's villagers walk to the building and work, so the game's `work` animation has no staff). Done in batches, same flow: draw, review, stop for approval, write.
+
+| Batch | Buildings | State |
+|---|---|---|
+| A | tailor, apothecary, sheepfold, weaver, coop | done |
+| B | smithy, forge, charcoal, herbs (with a glasshouse at stage 3), apiary | done |
+| C | butcher, chandlery, school, counting house, market | done |
+| D | cart house, hospital, keep, oil press, brass works | done |
+| E | rune tower, sawmill, pasture, cheese maker, barn | done |
+| F | the dog and the boar as their own rigs (the game does not draw animals yet) | done (viewer only) |
+
+New roles with their own look: butcher, chandler, shepherd, weaver, barkeep (`js/c4-art.js`).

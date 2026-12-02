@@ -111,6 +111,11 @@
     'pig keeper': { shirt: 0x9a7a52, hat: 0x6b5a3a, pants: 0x5a4a32, apron: 0x7a6040 },
     herbalist:   { shirt: 0x5f8f5f, hat: 0x8a6a3a, pants: 0x4a5a3a, apron: 0x6e8e4e },
     beekeeper:   { shirt: 0xf2f2e8, hat: 0xf2f2e8, pants: 0x4a4a4a },                  // a white veil
+    butcher:     { shirt: 0xf2eee6, hat: 0xf2eee6, pants: 0x4a3a32, apron: 0xc8523a },
+    chandler:    { shirt: 0xd9c7a0, hat: 0x8a6a3a, pants: 0x4a3a2a, apron: 0xf0e8cc },
+    shepherd:    { shirt: 0x7a8a5a, hat: 0xd9b45a, pants: 0x5a4a32, apron: 0x6a5a3a },
+    weaver:      { shirt: 0x4f6aa0, hat: 0x2f4a80, pants: 0x35405a, apron: 0xe8e0cc },
+    barkeep:     { shirt: 0xb8603a, hat: 0xb8603a, pants: 0x3a2a1a, apron: 0xf0e8d8 },
     teacher:     { shirt: 0x3a5a8a, hat: 0x2a3a5a, pants: 0x2a2f3f },
     clerk:       { shirt: 0x4a4a52, hat: 0x2a2a30, pants: 0x3a3a42 },
     brewer:      { shirt: 0x8a5a2a, hat: 0x5a3a1a, pants: 0x3a2a1a, apron: 0xc8a040 },
@@ -145,10 +150,10 @@
     hunting: 'hunter', pasture: 'cowherd', cheesemaker: 'cheesemaker', tailor: 'tailor', apothecary: 'apothecary', store: 'courier',
     hospital: 'healer', keep: 'guard', oilpress: 'pressman', brassworks: 'brassmaker', runetower: 'rune scholar', trading: 'trader', coop: 'poultry keeper', forester: 'forester',
     brewery: 'brewer', smithy: 'ironsmith', forge: 'ironsmith', charcoal: 'charcoal burner', mine: 'miner', mason: 'mason', sty: 'pig keeper',
-    herbs: 'herbalist', apiary: 'beekeeper', counting: 'clerk', school: 'teacher', cart: 'wheelwright', market: 'trader' };
+    herbs: 'herbalist', apiary: 'beekeeper', counting: 'clerk', school: 'teacher', cart: 'wheelwright', market: 'trader', bar: 'barkeep' };
   const TOOL_OF = { farmer: 'hoe', miller: 'none', baker: 'peel', sawyer: 'saw', fisher: 'rod', hunter: 'bow', cowherd: 'stick',
     cheesemaker: 'pail', tailor: 'shears', apothecary: 'bottle', carrier: 'none', builder: 'hammer', woodcutter: 'axe', quarrier: 'pick', none: 'none',
-    courier: 'none', mason: 'hammer', wheelwright: 'saw', trader: 'none', healer: 'none', guard: 'stick', pressman: 'stick', brassmaker: 'hammer', 'rune scholar': 'none', 'poultry keeper': 'stick', forester: 'sickle', brewer: 'stick', ironsmith: 'hammer', 'charcoal burner': 'stick', miner: 'pick', 'pig keeper': 'stick', herbalist: 'sickle', beekeeper: 'none', teacher: 'none', clerk: 'none' };
+    courier: 'none', mason: 'hammer', wheelwright: 'saw', trader: 'none', barkeep: 'none', butcher: 'none', chandler: 'none', shepherd: 'stick', weaver: 'none', healer: 'none', guard: 'stick', pressman: 'stick', brassmaker: 'hammer', 'rune scholar': 'none', 'poultry keeper': 'stick', forester: 'sickle', brewer: 'stick', ironsmith: 'hammer', 'charcoal burner': 'stick', miner: 'pick', 'pig keeper': 'stick', herbalist: 'sickle', beekeeper: 'none', teacher: 'none', clerk: 'none' };
 
   // A builder or worker. leg: 's' stands, 0 or 1 is a stride. tool: a TOOL name or 'none'. arm: 1 raises the tool.
   // carry: a load on the back. role: the wardrobe. star: a specialist's star above the head.
@@ -223,6 +228,16 @@
       for (let k = 0; k < 3; k++) v.box(k, 1 + k, 4 + k, 10 - k, 9 - k, 5 + k, C.darkRoof);
       v.box(4, 8, 0, 6, 9, 3, C.dark);
       v.box(7, 1, 0, 9, 3, 2, C.hay);
+    } else if (key === 'caravan') {                        // the market caravan, one cell long (drawn two long): wagon, ox, driver and a merchant, heading +x
+      v.box(0, 2, 2, 6, 8, 3, C.planks);
+      v.box(0, 2, 3, 6, 3, 4, C.wood); v.box(0, 7, 3, 6, 8, 4, C.wood);
+      v.box(0, 3, 4, 6, 7, 6, 0xe8dcc0); v.box(1, 4, 6, 5, 6, 7, 0xd4c6a4);
+      for (const [wx, wy] of [[1, 1], [4, 1], [1, 8], [4, 8]]) v.box(wx, wy, 0, wx + 2, wy + 1, 2, C.handle);
+      v.box(6, 4, 2, 7, 6, 3, C.handle);
+      v.box(7, 3, 2, 10, 7, 5, 0x8a5a3c); v.box(9, 4, 4, 10, 6, 6, 0x6b4a30);
+      v.box(7, 3, 0, 8, 4, 2, 0x6b4a30); v.box(7, 6, 0, 8, 7, 2, 0x6b4a30); v.box(9, 3, 0, 10, 4, 2, 0x6b4a30); v.box(9, 6, 0, 10, 7, 2, 0x6b4a30);
+      v.box(5, 4, 4, 6, 6, 7, 0x4f78b8); v.box(5, 4, 7, 6, 6, 8, 0xe0c060);
+      v.box(7, 8, 0, 8, 9, 3, 0x35405a); v.box(7, 8, 3, 8, 9, 6, 0xc8523a); v.box(7, 8, 6, 8, 9, 7, C.skin);
     } else if (key === 'crate') {
       v.box(2, 2, 0, 8, 8, 4, C.crate);
       v.box(2, 2, 4, 8, 8, 5, C.planks);

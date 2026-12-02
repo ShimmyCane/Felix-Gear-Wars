@@ -176,13 +176,13 @@
       run.path.closePath();
     });
     flush();
-    cv.dw = width; cv.dh = hgt; cv.ax = ox; cv.ay = ay;
+    cv.dw = width; cv.dh = hgt; cv.ax = ox; cv.ay = ay; cv.top = top;
     return cv;
   }
 
   // ---- The sprite for a building now. Returns a canvas, or null while it is still being drawn (the caller draws the low-res one). ----
   var sprites = new Map(), pending = [], busy = false, lastFor = {};
-  var SMALL = { 'tree-round': 1, 'tree-pine': 1, 'tree-birch': 1, 'tree-bush': 1, 'rock': 1 };
+  var SMALL = { 'tree-round': 1, 'tree-pine': 1, 'tree-birch': 1, 'tree-bush': 1, 'rock': 1, 'crate': 1, 'caravan': 1 };
   function bakeNow(key, slot, g, offs, w, h, rot) {
     sprites.set(key, bake(posed(g, offs), w, h, rot)); lastFor[slot] = key;
     if (sprites.size > CACHE_MAX) sprites.delete(sprites.keys().next().value);
@@ -214,7 +214,7 @@
       var an = tier.anims[name] || tier.anims.idle;
       frame = an ? frameAt(an.fps, an.frames, t) : 0;
       key = type + '|' + stage + '|' + w + 'x' + h + '|' + name + '|' + frame + '|' + rot;
-      if (SMALL[type] && !working) { frame = 0; key = type + '|' + stage + '|' + w + 'x' + h + '|' + name + '|0|' + rot; }
+      if (SMALL[type] && !working && type !== 'caravan') { frame = 0; key = type + '|' + stage + '|' + w + 'x' + h + '|' + name + '|0|' + rot; }
     }
     var slot = type + '|' + stage + '|' + w + 'x' + h;
     var c = sprites.get(key);
@@ -293,5 +293,14 @@
     return sp;
   }
 
-  root.C4HI = { farmBeds: farmBeds, frameAt: frameAt, setSpeed: function (n) { speed = n || 1; }, person: person, load: load, has: has, sprite: sprite, ready: function () { return !!DATA; } };
+  // How tall a drawing is, in voxels (for the shadows it casts).
+  var topCache = {};
+  function topOf(type, stage) {
+    if (!has(type)) return 0;
+    var k = type + '|' + stage;
+    if (topCache[k] != null) return topCache[k];
+    var g = geo(type, stage), m = 0; g.base.forEach(function (v) { if (v.z + 1 > m) m = v.z + 1; });
+    return (topCache[k] = m);
+  }
+  root.C4HI = { top: topOf, farmBeds: farmBeds, frameAt: frameAt, setSpeed: function (n) { speed = n || 1; }, person: person, load: load, has: has, sprite: sprite, ready: function () { return !!DATA; } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

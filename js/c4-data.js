@@ -63,12 +63,12 @@
     sty:        { name: 'Pig sty',        size: 2, role: 'pig keeper', cost: { wood: 3, stone: 1 }, every: 12, uses: { feed: 2 }, makes: 'meat', note: 'Pigs fatten on feed: two feed make one meat. Slow, but a good store of meat.' },
     herbs:      { name: 'Garden hall',     size: 2, role: 'herbalist', cost: { wood: 2, stone: 1 }, every: 8, makes: 'herbs', note: 'Herbs for the apothecary.' },
     apiary:     { name: 'Apiary',         size: 2, role: 'beekeeper', cost: { wood: 2, stone: 1 }, every: 10, makes: 'honey', note: 'Hives of bees. Honey keeps well.' },
-    bar:        { name: 'Tavern',         size: 2, cost: { wood: 4, stone: 2 }, bar: true, tavern: true, serves: { meat: 2, beer: 1 }, note: 'Open from the afternoon to the evening. People come for one more meal: a sausage (made from two meat) and a beer. They sit at the tables, four to a table; each stage adds a table, so the room holds more. A full room is merry.' },
-    school:     { name: 'School',         size: 2, role: 'teacher', cost: { wood: 5, stone: 4 }, school: true, note: 'Teachers train the workers. Everyone who works in a valley with a school gains expertise faster.' },
+    bar:        { name: 'Tavern',         size: 2, cost: { wood: 4, stone: 2 }, bar: true, tavern: true, post: true, role: 'barkeep', serves: { meat: 2, beer: 1 }, note: 'Open from the afternoon to the evening. People come for one more meal: a sausage (made from two meat) and a beer. They sit at the tables, four to a table; each stage adds a table, so the room holds more. A full room is merry.' },
+    school:     { name: 'School',         size: 2, role: 'teacher', cost: { wood: 5, stone: 4 }, school: true, post: true, note: 'Teachers train the workers. Everyone who works in a valley with a school gains expertise faster.' },
     cart:       { name: 'Cart house',    size: 2, role: 'wheelwright', cost: { wood: 4, stone: 2 }, every: 10, uses: { planks: 1, iron: 1 }, makes: 'carts', note: 'A cart carries twice what a carrier carries on one trip.' },
-    market:     { name: 'Market',         size: 2, cost: { wood: 4, stone: 1 }, bank: true, note: 'The bank. Every year a caravan comes in and takes up to 100 surplus units for coins, and brings up to 100 of what is short. No worker needed. More markets, more caravans.' },
+    market:     { name: 'Market',         size: 2, cost: { wood: 4, stone: 1 }, bank: true, post: true, role: 'trader', note: 'The bank. Every year a caravan comes in and takes up to 100 surplus units for coins, and brings up to 100 of what is short. A merchant keeps the books. More markets, more caravans.' },
     hospital:   { name: 'Hospital',       size: 2, role: 'healer', cost: { wood: 4, stone: 4 }, every: 10, uses: { remedy: 1, oil: 1 }, makes: 'care', note: 'Remedies and oil heal the hurt and the sick. The valley is happier for it.' },
-    keep:       { name: 'Keep',           size: 2, role: 'guard', cost: { wood: 4, stone: 4 }, keep: true, note: 'The town watch: guards on the wall and at the gate. The valley feels safer.' },
+    keep:       { name: 'Keep',           size: 2, role: 'guard', cost: { wood: 4, stone: 4 }, keep: true, post: true, note: 'The town watch: guards on the wall and at the gate. The valley feels safer.' },
     oilpress:   { name: 'Oil press',      size: 2, role: 'pressman', cost: { wood: 2, stone: 1 }, every: 8, uses: { honey: 2 }, makes: 'oil', note: 'Two honey press one oil, for lamps and the hospital.' },
     brassworks: { name: 'Brass works',    size: 2, role: 'brassmaker', cost: { wood: 3, stone: 3 }, every: 10, uses: { ore: 1, iron: 1 }, makes: 'brass', note: 'Ore and iron make brass: fittings, gears and the big homes.' },
     runetower:  { name: 'Rune tower',     size: 2, role: 'rune scholar', cost: { wood: 4, stone: 4 }, every: 12, makes: 'runes', note: 'Rune stones are read and cut here. Runes keep the far ring.' },
@@ -259,6 +259,23 @@
 
   // The version log, newest first. Shown in the Settings drawer of Campaign 4.
   var VERSIONS = [
+    { v: '0.3.14', when: '2026-12-02', notes: [
+      'Every redrawn building has its worker drawn into the hi-res picture for review (the game keeps drawing its villagers at work)',
+      'The butcher, chandler, shepherd, weaver and barkeep get their own clothes; the garden hall has a glasshouse at its third stage; the dog and the boar are drawn as their own animals'
+    ] },
+    { v: '0.3.13', when: '2026-12-02', notes: [
+      'Every building now has a worker: the school needs a teacher (training bonus and enrolment), the keep a guard (the safer valley), the market a merchant (the caravan), and the tavern a barkeep (evening meals)',
+      'Each takes one adult off other work, like any workplace; a vacancy goes on the job board and is outlined in gold when you pick a villager'
+    ] },
+    { v: '0.3.12', when: '2026-12-02', notes: [
+      'Atmosphere: clouds drift over the valley with shadows on the ground, and flocks of birds cross it (Settings: Atmosphere)',
+      'With High-resolution buildings on, buildings, trees, rocks and people cast shadows away from the sun: long in the morning and evening, short at noon',
+      'The market caravan is now a unit that walks in on the road: a covered wagon, an ox, a driver and a merchant, who stop in front of the market to trade'
+    ] },
+    { v: '0.3.11', when: '2026-12-02', notes: [
+      'The oil press, brass works and rune tower are redrawn at four times the detail, with three stages each; rubble and the stockpile crate too',
+      'Turning press arms and dripping oil, a glowing furnace and turning gear, runes that pulse on the tower, dust over the rubble'
+    ] },
     { v: '0.3.10', when: '2026-12-02', notes: [
       'The market, cart house, trading post, hospital and keep are redrawn at four times the detail (the cart house and hospital have three stages)',
       'A swinging scale and bunting at the market, a turning wheel at the cart house, a watchman on the keep wall'

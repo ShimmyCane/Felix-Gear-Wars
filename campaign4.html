@@ -133,6 +133,9 @@
       <label class="wideBtn" for="hiresToggle">High-resolution buildings <small>The farm, mill and bakery are drawn in fine detail (four times as sharp) when you zoom right in, and you can zoom in further. Loads a large file, so it is off by default.</small>
         <input id="hiresToggle" type="checkbox" style="width:auto">
       </label>
+      <label class="wideBtn" for="atmosToggle">Atmosphere <small>Clouds drift over the valley, birds cross it, and with High-resolution buildings on everything casts a shadow. On by default.</small>
+        <input id="atmosToggle" type="checkbox" style="width:auto">
+      </label>
       <label class="wideBtn" for="testToggle">Testing mode <small>Open every level, in any order, to try them. Off by default.</small>
         <input id="testToggle" type="checkbox" style="width:auto">
       </label>
@@ -194,13 +197,14 @@
   </section>
 </aside>
 
-<script>window.GW = { version: "0.3.10", err: function (m, e) { console.warn(m, e); } };</script>
+<script>window.GW = { version: "0.3.14", err: function (m, e) { console.warn(m, e); } };</script>
 <script src="js/c4-data.js"></script>
 <script src="js/c4-worlds.js"></script>
 <script src="js/c4-sim.js"></script>
 <script src="js/c4-building-art.js"></script>
 <script src="js/c4-art.js"></script>
 <script src="js/c4-hires-art.js"></script>
+<script src="js/c4-atmos.js"></script>
 <script src="js/notes.js"></script>
 <script src="js/family.js"></script>
 <script src="js/c4-game.js"></script>
