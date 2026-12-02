@@ -2,6 +2,10 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.19.7
+
+- **Books have their own colour:** the home screen book cards and the Lore book tabs are a paler yellow (`--bookBtn` in `css/style.css`); the campaigns keep the gold.
+
 ## 0.19.6
 
 - **Book 4 endings: a celebration and a trophy room.** Reaching an ending shows a celebration at the bottom of the page, and a trophy room lists every ending: reached endings first (with the number of choices it took), the rest faded with "? ? ?". Kept on this device.
