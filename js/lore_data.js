@@ -7891,7 +7891,7 @@ window.FGW_LORE = {
   {
    "no": 4,
    "title": "The Newcomer",
-   "version": 8,
+   "version": 9,
    "chapters": [
     {
      "n": 1,
@@ -9245,6 +9245,30 @@ window.FGW_LORE = {
        "effects": [
         "charisma+1"
        ]
+      },
+      {
+       "to": 218,
+       "text": "Reach for something rarer: The Remembered",
+       "needs": "intelligence 4",
+       "effects": []
+      },
+      {
+       "to": 311,
+       "text": "Settle into your calling: The Market by the Bridge",
+       "needs": "charisma 2",
+       "effects": []
+      },
+      {
+       "to": 312,
+       "text": "Settle into your calling: Tomas's Orchard",
+       "needs": "good 1",
+       "effects": []
+      },
+      {
+       "to": 315,
+       "text": "Settle into your calling: The Meadow Farm",
+       "needs": "strength 2",
+       "effects": []
       }
      ]
     },
@@ -9341,6 +9365,18 @@ window.FGW_LORE = {
        "to": 71,
        "text": "Let the line break and save yourself",
        "needs": "",
+       "effects": []
+      },
+      {
+       "to": 263,
+       "text": "Settle into your calling: The Duelist of the Ford",
+       "needs": "evil 1 and dexterity 2",
+       "effects": []
+      },
+      {
+       "to": 309,
+       "text": "Take the quiet way: Feared at the Ford",
+       "needs": "evil 2 and strength 3",
        "effects": []
       }
      ]
@@ -10055,6 +10091,32 @@ window.FGW_LORE = {
        "text": "Charge Teodor's shield ring alone in the dark",
        "needs": "",
        "effects": []
+      },
+      {
+       "to": 260,
+       "text": "Settle into your calling: The Iron Captain's Lieutenant",
+       "needs": "evil 2 and defence 2",
+       "effects": []
+      },
+      {
+       "to": 282,
+       "text": "Reach for something rarer: The Iron Captain's Last Orders",
+       "needs": "evil 2 and defence 3",
+       "effects": []
+      },
+      {
+       "to": 308,
+       "text": "Take the quiet way: The Deserter's Coat",
+       "needs": "evil 1 and spear 1",
+       "effects": []
+      },
+      {
+       "to": 327,
+       "text": "Meet the Iron Captain under a white flag",
+       "needs": "speech 1 or evil 1",
+       "effects": [
+        "speech+1"
+       ]
       }
      ]
     },
@@ -10316,6 +10378,36 @@ window.FGW_LORE = {
         "law+1",
         "speech+1"
        ]
+      },
+      {
+       "to": 234,
+       "text": "Reach for something rarer: The Teacher of Heroes",
+       "needs": "speech 3 and good 2",
+       "effects": []
+      },
+      {
+       "to": 236,
+       "text": "Settle into your calling: Bea's Best Friend",
+       "needs": "speech 1",
+       "effects": []
+      },
+      {
+       "to": 238,
+       "text": "Settle into your calling: The Gentle Drill",
+       "needs": "speech 2 and dexterity 2",
+       "effects": []
+      },
+      {
+       "to": 240,
+       "text": "Settle into your calling: The Ash Road Home",
+       "needs": "defence 2",
+       "effects": []
+      },
+      {
+       "to": 242,
+       "text": "Take the quiet way: The Trainee Who Quit",
+       "needs": "speech 1",
+       "effects": []
       }
      ]
     },
@@ -10997,6 +11089,30 @@ window.FGW_LORE = {
         "item:lantern",
         "health+1"
        ]
+      },
+      {
+       "to": 291,
+       "text": "Reach for something rarer: The Lantern of the Dead",
+       "needs": "grave 3 and good 2",
+       "effects": []
+      },
+      {
+       "to": 294,
+       "text": "Settle into your calling: The Quiet Caretaker",
+       "needs": "grave 2",
+       "effects": []
+      },
+      {
+       "to": 297,
+       "text": "Settle into your calling: The Reed Sea Garden",
+       "needs": "grave 2 and healing 1",
+       "effects": []
+      },
+      {
+       "to": 300,
+       "text": "Take the quiet way: The Field Remembered Wrong",
+       "needs": "grave 1",
+       "effects": []
       }
      ]
     },
@@ -11167,6 +11283,30 @@ window.FGW_LORE = {
         "intelligence+1",
         "speech+1"
        ]
+      },
+      {
+       "to": 217,
+       "text": "Reach for something rarer: The Visitor from Tomorrow",
+       "needs": "runes 3 and item:mistmap",
+       "effects": []
+      },
+      {
+       "to": 275,
+       "text": "Settle into your calling: Lisk's Apprentice",
+       "needs": "runes 2",
+       "effects": []
+      },
+      {
+       "to": 278,
+       "text": "Settle into your calling: Cogsworth's Notes",
+       "needs": "runes 2 and intelligence 2",
+       "effects": []
+      },
+      {
+       "to": 281,
+       "text": "Take the quiet way: Lost Notes",
+       "needs": "runes 1",
+       "effects": []
       }
      ]
     },
@@ -12783,6 +12923,16 @@ window.FGW_LORE = {
         "ledger+1",
         "item:purse"
        ]
+      },
+      {
+       "to": 319,
+       "text": "Sell more, and hide the money behind the mill",
+       "needs": "",
+       "effects": [
+        "coins+3",
+        "evil+1",
+        "stealth+1"
+       ]
       }
      ]
     },
@@ -13605,6 +13755,12 @@ window.FGW_LORE = {
        "text": "Follow the singing deeper in",
        "needs": "",
        "effects": []
+      },
+      {
+       "to": 226,
+       "text": "Settle into your calling: Warlord of the Pines",
+       "needs": "evil 2 and strength 2",
+       "effects": []
       }
      ]
     },
@@ -13728,6 +13884,24 @@ window.FGW_LORE = {
        "effects": [
         "coins+2"
        ]
+      },
+      {
+       "to": 216,
+       "text": "Reach for something rarer: Hero of the Lands",
+       "needs": "spear 3 and good 3 or item:scar and defence 3",
+       "effects": []
+      },
+      {
+       "to": 228,
+       "text": "Settle into your calling: The Wall in Bloom",
+       "needs": "good 2",
+       "effects": []
+      },
+      {
+       "to": 232,
+       "text": "Take the quiet way: Medals in a Drawer",
+       "needs": "law 2",
+       "effects": []
       }
      ]
     },
@@ -14148,6 +14322,18 @@ window.FGW_LORE = {
         "works+1",
         "item:ledger"
        ]
+      },
+      {
+       "to": 244,
+       "text": "Reach for something rarer: The Auditor Who Found a Kingdom",
+       "needs": "ledger 3 and intelligence 3",
+       "effects": []
+      },
+      {
+       "to": 252,
+       "text": "Take the quiet way: The Quartermaster's Debt",
+       "needs": "ledger 2 and good 2",
+       "effects": []
       }
      ]
     },
@@ -14245,6 +14431,15 @@ window.FGW_LORE = {
        "text": "Run with the strongbox",
        "needs": "",
        "effects": []
+      },
+      {
+       "to": 318,
+       "text": "Keep two sets of books",
+       "needs": "ledger 1",
+       "effects": [
+        "evil+1",
+        "ledger+1"
+       ]
       }
      ]
     },
@@ -14373,6 +14568,21 @@ window.FGW_LORE = {
         "item:salt",
         "charisma+1"
        ]
+      },
+      {
+       "to": 250,
+       "text": "Settle into your calling: The House That Always Wins",
+       "needs": "evil 2 and stealth 2",
+       "effects": []
+      },
+      {
+       "to": 321,
+       "text": "Open a dice hall at the post",
+       "needs": "stealth 1",
+       "effects": [
+        "coins+2",
+        "evil+1"
+       ]
       }
      ]
     },
@@ -14457,6 +14667,32 @@ window.FGW_LORE = {
         "good+1",
         "stealth+1",
         "dexterity+1"
+       ]
+      },
+      {
+       "to": 243,
+       "text": "Settle into your calling: Raiders' Friend",
+       "needs": "evil 1 and speech 2",
+       "effects": []
+      },
+      {
+       "to": 259,
+       "text": "Settle into your calling: Captain of the Free Spears",
+       "needs": "evil 2 and spear 2",
+       "effects": []
+      },
+      {
+       "to": 307,
+       "text": "Take the quiet way: The Hired Sword",
+       "needs": "evil 2 and spear 2",
+       "effects": []
+      },
+      {
+       "to": 324,
+       "text": "Ride with the Free Spears",
+       "needs": "spear 1 or stealth 1",
+       "effects": [
+        "evil+1"
        ]
       }
      ]
@@ -14992,6 +15228,24 @@ window.FGW_LORE = {
         "coins+1",
         "strength+1"
        ]
+      },
+      {
+       "to": 265,
+       "text": "Settle into your calling: Mab's Hammer",
+       "needs": "forge 2 and item:tools",
+       "effects": []
+      },
+      {
+       "to": 268,
+       "text": "Settle into your calling: Osric's Partner",
+       "needs": "forge 3",
+       "effects": []
+      },
+      {
+       "to": 271,
+       "text": "Take the quiet way: The Contract Wins",
+       "needs": "forge 1 and coins 2",
+       "effects": []
       }
      ]
     },
@@ -15097,6 +15351,24 @@ window.FGW_LORE = {
        "text": "Go back to the old marsh tower with your books",
        "needs": "",
        "effects": []
+      },
+      {
+       "to": 274,
+       "text": "Reach for something rarer: The Door That Opens Inward",
+       "needs": "runes 4",
+       "effects": []
+      },
+      {
+       "to": 277,
+       "text": "Settle into your calling: The Rune School's Teacher",
+       "needs": "runes 2 and speech 1",
+       "effects": []
+      },
+      {
+       "to": 280,
+       "text": "Take the quiet way: The Ring That Stayed Shut",
+       "needs": "runes 2",
+       "effects": []
       }
      ]
     },
@@ -15146,6 +15418,24 @@ window.FGW_LORE = {
         "works+1",
         "charisma+1"
        ]
+      },
+      {
+       "to": 223,
+       "text": "Reach for something rarer: The Keeper of Second Chances",
+       "needs": "good 3 and healing 3",
+       "effects": []
+      },
+      {
+       "to": 285,
+       "text": "Settle into your calling: The Fever Camp Closes",
+       "needs": "healing 2 and good 2",
+       "effects": []
+      },
+      {
+       "to": 288,
+       "text": "Take the quiet way: Always on Call",
+       "needs": "healing 3",
+       "effects": []
       }
      ]
     },
@@ -15239,6 +15529,24 @@ window.FGW_LORE = {
         "trap",
         "item:herbs"
        ]
+      },
+      {
+       "to": 283,
+       "text": "Settle into your calling: Ivo's Garden",
+       "needs": "healing 2",
+       "effects": []
+      },
+      {
+       "to": 286,
+       "text": "Settle into your calling: Oda's Oil Can",
+       "needs": "healing 1 and item:herbs",
+       "effects": []
+      },
+      {
+       "to": 289,
+       "text": "Take the quiet way: The Horde Ward Closed",
+       "needs": "healing 2",
+       "effects": []
       }
      ]
     },
@@ -15374,6 +15682,24 @@ window.FGW_LORE = {
         "good+1",
         "charisma+1"
        ]
+      },
+      {
+       "to": 293,
+       "text": "Settle into your calling: Crow's Gardener",
+       "needs": "grave 1 and good 1",
+       "effects": []
+      },
+      {
+       "to": 296,
+       "text": "Settle into your calling: The Memory Keeper",
+       "needs": "grave 2 and speech 1",
+       "effects": []
+      },
+      {
+       "to": 299,
+       "text": "Take the quiet way: A Quiet Distance",
+       "needs": "grave 1",
+       "effects": []
       }
      ]
     },
@@ -15484,6 +15810,12 @@ window.FGW_LORE = {
        "text": "Skim a little of the Baron's brass",
        "needs": "",
        "effects": []
+      },
+      {
+       "to": 248,
+       "text": "Settle into your calling: Baron Brassback's Heir",
+       "needs": "evil 2 and ledger 2",
+       "effects": []
       }
      ]
     },
@@ -15520,6 +15852,18 @@ window.FGW_LORE = {
         "good+1",
         "item:letter"
        ]
+      },
+      {
+       "to": 302,
+       "text": "Settle into your calling: Grub's Village Feast",
+       "needs": "horde 2",
+       "effects": []
+      },
+      {
+       "to": 305,
+       "text": "Settle into your calling: The Envoy's Garden",
+       "needs": "horde 2 and good 1",
+       "effects": []
       }
      ]
     },
@@ -15568,6 +15912,12 @@ window.FGW_LORE = {
         "speech+1",
         "charisma+1"
        ]
+      },
+      {
+       "to": 229,
+       "text": "Settle into your calling: Rider of the Horde's Left",
+       "needs": "evil 2 and horde 2",
+       "effects": []
       }
      ]
     },
@@ -15691,6 +16041,24 @@ window.FGW_LORE = {
         "spear+1",
         "strength+1"
        ]
+      },
+      {
+       "to": 224,
+       "text": "Reach for something rarer: The Wall That Walked",
+       "needs": "spear 3 and works 2",
+       "effects": []
+      },
+      {
+       "to": 230,
+       "text": "Settle into your calling: The Ford's Friend",
+       "needs": "defence 2 and law 1",
+       "effects": []
+      },
+      {
+       "to": 233,
+       "text": "Take the quiet way: The Quiet Watch",
+       "needs": "defence 2",
+       "effects": []
       }
      ]
     },
@@ -15849,6 +16217,12 @@ window.FGW_LORE = {
         "stealth+1",
         "dexterity+1"
        ]
+      },
+      {
+       "to": 246,
+       "text": "Settle into your calling: Pim's Partner",
+       "needs": "ledger 2",
+       "effects": []
       }
      ]
     },
@@ -16008,6 +16382,30 @@ window.FGW_LORE = {
         "law+1",
         "defence+1"
        ]
+      },
+      {
+       "to": 235,
+       "text": "Reach for something rarer: The Day the Horde Learned",
+       "needs": "speech 3 and horde 1",
+       "effects": []
+      },
+      {
+       "to": 237,
+       "text": "Settle into your calling: Captain of the Greens",
+       "needs": "speech 2",
+       "effects": []
+      },
+      {
+       "to": 239,
+       "text": "Settle into your calling: Greaves Retires, You Don't",
+       "needs": "speech 1 and item:scar",
+       "effects": []
+      },
+      {
+       "to": 241,
+       "text": "Take the quiet way: Always the Teacher",
+       "needs": "speech 2",
+       "effects": []
       }
      ]
     },
@@ -16097,6 +16495,24 @@ window.FGW_LORE = {
        "to": 127,
        "text": "Wear the crown into the Rust Throne room",
        "needs": "",
+       "effects": []
+      },
+      {
+       "to": 292,
+       "text": "Reach for something rarer: The Rust King's Old Friend",
+       "needs": "grave 3 and horde 1",
+       "effects": []
+      },
+      {
+       "to": 295,
+       "text": "Settle into your calling: Lantern Walk Friends",
+       "needs": "item:lantern",
+       "effects": []
+      },
+      {
+       "to": 298,
+       "text": "Take the quiet way: The Crown in the Cellar",
+       "needs": "grave 2 and item:crown",
        "effects": []
       }
      ]
@@ -16214,6 +16630,30 @@ window.FGW_LORE = {
         "works+1",
         "strength+1"
        ]
+      },
+      {
+       "to": 221,
+       "text": "Reach for something rarer: The Mender of the Rings",
+       "needs": "forge 4 and runes 2",
+       "effects": []
+      },
+      {
+       "to": 266,
+       "text": "Settle into your calling: Sela's Sparks",
+       "needs": "forge 2",
+       "effects": []
+      },
+      {
+       "to": 269,
+       "text": "Settle into your calling: The Pegboard Returns",
+       "needs": "forge 2 and item:gear",
+       "effects": []
+      },
+      {
+       "to": 272,
+       "text": "Settle into your calling: A Forge for Two",
+       "needs": "forge 1",
+       "effects": []
       }
      ]
     },
@@ -16248,6 +16688,18 @@ window.FGW_LORE = {
         "chaos+1",
         "speech+1"
        ]
+      },
+      {
+       "to": 222,
+       "text": "Reach for something rarer: Both Sides of the Bridge",
+       "needs": "works 3 and horde 3",
+       "effects": []
+      },
+      {
+       "to": 304,
+       "text": "Settle into your calling: Mott's Friend",
+       "needs": "horde 1 and speech 2",
+       "effects": []
       }
      ]
     },
@@ -16318,6 +16770,51 @@ window.FGW_LORE = {
         "coins+2",
         "item:salt"
        ]
+      },
+      {
+       "to": 245,
+       "text": "Reach for something rarer: The Shadow Treasury",
+       "needs": "evil 2 and ledger 3 and good 2",
+       "effects": []
+      },
+      {
+       "to": 251,
+       "text": "Take the quiet way: Every Number Right",
+       "needs": "ledger 2",
+       "effects": []
+      },
+      {
+       "to": 255,
+       "text": "Reach for something rarer: The Smuggler's Secret Treasure",
+       "needs": "trade 3 and stealth 2",
+       "effects": []
+      },
+      {
+       "to": 256,
+       "text": "Settle into your calling: Friends in High Places",
+       "needs": "evil 1 and charisma 2",
+       "effects": []
+      },
+      {
+       "to": 257,
+       "text": "Settle into your calling: Prince of the Market",
+       "needs": "evil 2 and trade 3",
+       "effects": []
+      },
+      {
+       "to": 261,
+       "text": "Take the quiet way: The Shadow You Kept",
+       "needs": "stealth 2",
+       "effects": []
+      },
+      {
+       "to": 323,
+       "text": "Take a quiet share of every shop",
+       "needs": "coins 4",
+       "effects": [
+        "evil+1",
+        "trade+1"
+       ]
       }
      ]
     },
@@ -16359,6 +16856,24 @@ window.FGW_LORE = {
        "effects": [
         "charisma+1"
        ]
+      },
+      {
+       "to": 225,
+       "text": "Settle into your calling: The Gatekeeper Who Charges",
+       "needs": "evil 1 and spear 2",
+       "effects": []
+      },
+      {
+       "to": 227,
+       "text": "Settle into your calling: Lew's Own Squad",
+       "needs": "item:scar",
+       "effects": []
+      },
+      {
+       "to": 231,
+       "text": "Take the quiet way: A Wall Without a War",
+       "needs": "spear 2",
+       "effects": []
       }
      ]
     },
@@ -16511,6 +17026,24 @@ window.FGW_LORE = {
        "text": "Pour one more batch first",
        "needs": "",
        "effects": []
+      },
+      {
+       "to": 264,
+       "text": "Reach for something rarer: The Gear That Hears",
+       "needs": "forge 4 and intelligence 3",
+       "effects": []
+      },
+      {
+       "to": 267,
+       "text": "Settle into your calling: The Toy Maker",
+       "needs": "forge 2 and good 1",
+       "effects": []
+      },
+      {
+       "to": 270,
+       "text": "Take the quiet way: The Broken Anvil",
+       "needs": "forge 2",
+       "effects": []
       }
      ]
     },
@@ -16594,6 +17127,12 @@ window.FGW_LORE = {
         "coins+2",
         "charisma+1"
        ]
+      },
+      {
+       "to": 247,
+       "text": "Settle into your calling: The Silent Partner",
+       "needs": "evil 2 and coins 6",
+       "effects": []
       }
      ]
     },
@@ -16708,6 +17247,24 @@ window.FGW_LORE = {
         "healing+1",
         "health+1"
        ]
+      },
+      {
+       "to": 284,
+       "text": "Settle into your calling: The Road Healer's Cart",
+       "needs": "healing 2 and item:tools",
+       "effects": []
+      },
+      {
+       "to": 287,
+       "text": "Settle into your calling: The Herb Girl's Teacher",
+       "needs": "healing 2 and horde 1",
+       "effects": []
+      },
+      {
+       "to": 290,
+       "text": "Take the quiet way: The Cure That Came Late",
+       "needs": "healing 2",
+       "effects": []
       }
      ]
     },
@@ -16799,6 +17356,24 @@ window.FGW_LORE = {
         "runes+1",
         "item:map"
        ]
+      },
+      {
+       "to": 220,
+       "text": "Reach for something rarer: Founder of the Second Meadow",
+       "needs": "runes 3 and item:heartbook",
+       "effects": []
+      },
+      {
+       "to": 276,
+       "text": "Settle into your calling: Juno's Lantern",
+       "needs": "runes 1 and item:lantern",
+       "effects": []
+      },
+      {
+       "to": 279,
+       "text": "Settle into your calling: The Map Makers",
+       "needs": "runes 2",
+       "effects": []
       }
      ]
     },
@@ -16921,6 +17496,24 @@ window.FGW_LORE = {
         "speech+1",
         "item:purse"
        ]
+      },
+      {
+       "to": 219,
+       "text": "Reach for something rarer: The King's Own Chair",
+       "needs": "horde 3 and speech 2",
+       "effects": []
+      },
+      {
+       "to": 303,
+       "text": "Settle into your calling: Hobb's Hill",
+       "needs": "horde 2 and speech 1",
+       "effects": []
+      },
+      {
+       "to": 306,
+       "text": "Settle into your calling: Teodor's Book",
+       "needs": "horde 1 and intelligence 2",
+       "effects": []
       }
      ]
     },
@@ -17027,6 +17620,18 @@ window.FGW_LORE = {
         "ledger+1",
         "intelligence+1"
        ]
+      },
+      {
+       "to": 254,
+       "text": "Reach for something rarer: The Road That Pays Everyone",
+       "needs": "trade 3 and good 2",
+       "effects": []
+      },
+      {
+       "to": 262,
+       "text": "Take the quiet way: Rich and Watched",
+       "needs": "coins 6",
+       "effects": []
       }
      ]
     },
@@ -17338,6 +17943,33 @@ window.FGW_LORE = {
         "trade+1",
         "charisma+1"
        ]
+      },
+      {
+       "to": 249,
+       "text": "Settle into your calling: The Toll Road",
+       "needs": "evil 1 and trade 2",
+       "effects": []
+      },
+      {
+       "to": 253,
+       "text": "Settle into your calling: The Purse That Pays Both Sides",
+       "needs": "evil 2 and horde 1",
+       "effects": []
+      },
+      {
+       "to": 258,
+       "text": "Settle into your calling: Fair Trade Linnet",
+       "needs": "trade 2 and good 1",
+       "effects": []
+      },
+      {
+       "to": 322,
+       "text": "Buy the road and put up a toll",
+       "needs": "coins 3",
+       "effects": [
+        "evil+1",
+        "trade+1"
+       ]
       }
      ]
     },
@@ -17416,6 +18048,24 @@ window.FGW_LORE = {
        "effects": [
         "spear+1"
        ]
+      },
+      {
+       "to": 310,
+       "text": "Reach for something rarer: The Meadow's Second Heart",
+       "needs": "forge 2 and runes 2",
+       "effects": []
+      },
+      {
+       "to": 316,
+       "text": "Take the quiet way: The Meadow Alone",
+       "needs": "charisma 1",
+       "effects": []
+      },
+      {
+       "to": 317,
+       "text": "Take the quiet way: The Letters You Don't Answer",
+       "needs": "charisma 1",
+       "effects": []
       }
      ]
     },
@@ -17493,6 +18143,18 @@ window.FGW_LORE = {
         "coins+1",
         "charisma+1"
        ]
+      },
+      {
+       "to": 313,
+       "text": "Settle into your calling: The Girl with the Rope",
+       "needs": "dexterity 1",
+       "effects": []
+      },
+      {
+       "to": 314,
+       "text": "Settle into your calling: Oda's Hill",
+       "needs": "forge 1",
+       "effects": []
       }
      ]
     },
@@ -17830,6 +18492,12 @@ window.FGW_LORE = {
        "text": "Step where they stepped",
        "needs": "",
        "effects": []
+      },
+      {
+       "to": 301,
+       "text": "Reach for something rarer: Conqueror of the Mist",
+       "needs": "evil 2 and runes 2",
+       "effects": []
       }
      ]
     },
@@ -17843,9 +18511,24 @@ window.FGW_LORE = {
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end:trap",
+     "kind": "page",
      "status": "sketch",
-     "choices": []
+     "choices": [
+      {
+       "to": 217,
+       "text": "Step back through the mist, ahead of yourself",
+       "needs": "runes 3 and item:mistmap",
+       "effects": []
+      },
+      {
+       "to": 211,
+       "text": "Follow the smoke back to the Keep",
+       "needs": "",
+       "effects": [
+        "runes+1"
+       ]
+      }
+     ]
     },
     {
      "n": 170,
@@ -18237,9 +18920,24 @@ window.FGW_LORE = {
      "audio": null,
      "timing": null,
      "prompts": [],
-     "kind": "end:early",
+     "kind": "page",
      "status": "sketch",
-     "choices": []
+     "choices": [
+      {
+       "to": 211,
+       "text": "Get up, thinner and wiser",
+       "needs": "",
+       "effects": [
+        "healing+1"
+       ]
+      },
+      {
+       "to": 285,
+       "text": "Stay on and run the camp",
+       "needs": "healing 2 and good 2",
+       "effects": []
+      }
+     ]
     },
     {
      "n": 185,
@@ -18342,6 +19040,12 @@ window.FGW_LORE = {
         "horde+1",
         "charisma+1"
        ]
+      },
+      {
+       "to": 273,
+       "text": "Reach for something rarer: The Tyrant Who Was Forgiven",
+       "needs": "evil 3 and good 1",
+       "effects": []
       }
      ]
     },
@@ -19190,6 +19894,1806 @@ window.FGW_LORE = {
        ]
       }
      ]
+    },
+    {
+     "n": 216,
+     "title": "Hero of the Lands",
+     "epilogue": false,
+     "paragraphs": [
+      "The valley sings about you; the Stone Gate is renamed in your honour. Not just a keeper: a hero."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:special",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 217,
+     "title": "The Visitor from Tomorrow",
+     "epilogue": false,
+     "paragraphs": [
+      "You step through the mist and come out the morning before you first arrived; you are the one who rings the bell."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:special",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 218,
+     "title": "The Remembered",
+     "epilogue": false,
+     "paragraphs": [
+      "You learn who you were: the family you forgot is looking for you, and finds you at the bridge."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:special",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 219,
+     "title": "The King's Own Chair",
+     "epilogue": false,
+     "paragraphs": [
+      "The sleeping Rust King was a newcomer once, and hands you the chair beside the Heart."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:special",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 220,
+     "title": "Founder of the Second Meadow",
+     "epilogue": false,
+     "paragraphs": [
+      "You begin a new Heart on the far side, and the first page of Book 5 is already written there."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:special",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 221,
+     "title": "The Mender of the Rings",
+     "epilogue": false,
+     "paragraphs": [
+      "You rebuild a broken ring, and it carries more than four squads; the far rings are now yours to tune."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:special",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 222,
+     "title": "Both Sides of the Bridge",
+     "epilogue": false,
+     "paragraphs": [
+      "Everyone you ever helped stands on the bridge; the two peoples name a day after you."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:special",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 223,
+     "title": "The Keeper of Second Chances",
+     "epilogue": false,
+     "paragraphs": [
+      "You heal the Rust King, and the Horde goes home with a song; the war was ended by a cup of tea."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:special",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 224,
+     "title": "The Wall That Walked",
+     "epilogue": false,
+     "paragraphs": [
+      "The old wall lets you lead it across the valley to guard the new market; the Horde walks beside it."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:special",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 225,
+     "title": "The Gatekeeper Who Charges",
+     "epilogue": false,
+     "paragraphs": [
+      "You charge a toll at the Stone Gate and everyone pays happily; the gate's cook saves you a bowl."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 226,
+     "title": "Warlord of the Pines",
+     "epilogue": false,
+     "paragraphs": [
+      "The old forest answers to you; the singing stops, and a hermit across the glade starts a fire for two."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 227,
+     "title": "Lew's Own Squad",
+     "epilogue": false,
+     "paragraphs": [
+      "The farm boys grew up; Lew asks you to lead the squad that guards the harvest, and stays to help bring it in."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 228,
+     "title": "The Wall in Bloom",
+     "epilogue": false,
+     "paragraphs": [
+      "You let the old wall become a garden, and plant the first bean with someone who holds the other end of the string."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 229,
+     "title": "Rider of the Horde's Left",
+     "epilogue": false,
+     "paragraphs": [
+      "You ride at the head of the Horde's left wing in the last parade; someone waves from the crowd, and it is for you."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 230,
+     "title": "The Ford's Friend",
+     "epilogue": false,
+     "paragraphs": [
+      "You hold the ford, and the girl with the rope holds the other bank, and between you nobody crosses who is not welcome."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 231,
+     "title": "A Wall Without a War",
+     "epilogue": false,
+     "paragraphs": [
+      "The wall holds and nobody needs it; you walk it alone, and do not mind, mostly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 232,
+     "title": "Medals in a Drawer",
+     "epilogue": false,
+     "paragraphs": [
+      "You are thanked, and promoted, and never asked what you want; you keep the stripes in a drawer."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 233,
+     "title": "The Quiet Watch",
+     "epilogue": false,
+     "paragraphs": [
+      "You guard a gate nobody uses; you are good at it, and wish someone would knock."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 234,
+     "title": "The Teacher of Heroes",
+     "epilogue": false,
+     "paragraphs": [
+      "Three of your green squads grow into captains; the Keep names a hall for the first teacher."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:special",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 235,
+     "title": "The Day the Horde Learned",
+     "epilogue": false,
+     "paragraphs": [
+      "You teach a Horde company the meadow's songs, and the song comes back to you from both sides of the war."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:special",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 236,
+     "title": "Bea's Best Friend",
+     "epilogue": false,
+     "paragraphs": [
+      "Bea's batch finishes first, and Bea saves you the seat by the window at the Keep."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 237,
+     "title": "Captain of the Greens",
+     "epilogue": false,
+     "paragraphs": [
+      "You turn the clumsy trainees into a squad nobody can fool, and have supper with the quietest of them."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 238,
+     "title": "The Gentle Drill",
+     "epilogue": false,
+     "paragraphs": [
+      "You teach drill as a dance; people come from three valleys to learn it, and one stays."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 239,
+     "title": "Greaves Retires, You Don't",
+     "epilogue": false,
+     "paragraphs": [
+      "Captain Greaves hands you the whistle, and the winter drills are now yours."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 240,
+     "title": "The Ash Road Home",
+     "epilogue": false,
+     "paragraphs": [
+      "You walk the green squads home along the Ash Road, and the road feels shorter with company."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 241,
+     "title": "Always the Teacher",
+     "epilogue": false,
+     "paragraphs": [
+      "Everyone you taught is somewhere else; the Keep is quiet; you write them letters."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 242,
+     "title": "The Trainee Who Quit",
+     "epilogue": false,
+     "paragraphs": [
+      "The trainee you pushed hardest packs up and goes; you spend the winter wondering what you could have said."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 243,
+     "title": "Raiders' Friend",
+     "epilogue": false,
+     "paragraphs": [
+      "You lead the raiders who stopped raiding, and teach them to fish, and keep the best seat by the fire."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 244,
+     "title": "The Auditor Who Found a Kingdom",
+     "epilogue": false,
+     "paragraphs": [
+      "Your ledger shows a missing line that points to a forgotten treasury; the valley is rich again, and you are asked to keep it."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:special",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 245,
+     "title": "The Shadow Treasury",
+     "epilogue": false,
+     "paragraphs": [
+      "You buy the valley's debts in secret and forgive them all in one night; nobody ever learns who. A hero in disguise."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:special",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 246,
+     "title": "Pim's Partner",
+     "epilogue": false,
+     "paragraphs": [
+      "You and Pim run the Works' ledger side by side, and the sums have never been so easy."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 247,
+     "title": "The Silent Partner",
+     "epilogue": false,
+     "paragraphs": [
+      "You own a third of every shop in three valleys and nobody knows; the people who like you, like you for you."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 248,
+     "title": "Baron Brassback's Heir",
+     "epilogue": false,
+     "paragraphs": [
+      "The Baron adopts your counting; you run the brass trade with a smile and a very good dinner."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 249,
+     "title": "The Toll Road",
+     "epilogue": false,
+     "paragraphs": [
+      "You build the road and keep the tolls; the toll-keeper's cottage has a lit window and someone in it."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 250,
+     "title": "The House That Always Wins",
+     "epilogue": false,
+     "paragraphs": [
+      "A dice hall by the bridge; the dice lean, never lie, and the regulars stay for the soup."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 251,
+     "title": "Every Number Right",
+     "epilogue": false,
+     "paragraphs": [
+      "You never make a mistake, and nobody visits; you eat your supper over the books."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 252,
+     "title": "The Quartermaster's Debt",
+     "epilogue": false,
+     "paragraphs": [
+      "You pay back what was taken, and keep nothing; it is clean, and it is quiet."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 253,
+     "title": "The Purse That Pays Both Sides",
+     "epilogue": false,
+     "paragraphs": [
+      "You finance both armies and are thanked by both; a courier from each side sits at your table."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 254,
+     "title": "The Road That Pays Everyone",
+     "epilogue": false,
+     "paragraphs": [
+      "Your trade route joins four valleys; every village on it prospers, and the roads are named for you."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:special",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 255,
+     "title": "The Smuggler's Secret Treasure",
+     "epilogue": false,
+     "paragraphs": [
+      "The last hidden crate holds the Heart's first gear, which you return to the Keep with a bow."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:special",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 256,
+     "title": "Friends in High Places",
+     "epilogue": false,
+     "paragraphs": [
+      "The councillor you bribed turns out to like you; the bribe becomes a standing lunch."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 257,
+     "title": "Prince of the Market",
+     "epilogue": false,
+     "paragraphs": [
+      "The traders elect you to a chair no one can quite explain; you keep it, and keep the peace."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 258,
+     "title": "Fair Trade Linnet",
+     "epilogue": false,
+     "paragraphs": [
+      "Linnet's bakery and your wagon become one business, and one table."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 259,
+     "title": "Captain of the Free Spears",
+     "epilogue": false,
+     "paragraphs": [
+      "A company that hires itself out, loyal to its pay and to you; a quartermaster keeps your boots mended."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 260,
+     "title": "The Iron Captain's Lieutenant",
+     "epilogue": false,
+     "paragraphs": [
+      "The Iron Captain's old second in command becomes your friend, and the marsh road is yours."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 261,
+     "title": "The Shadow You Kept",
+     "epilogue": false,
+     "paragraphs": [
+      "The secrets paid well, and you cannot tell them to anyone; you eat alone and sleep with one eye open."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 262,
+     "title": "Rich and Watched",
+     "epilogue": false,
+     "paragraphs": [
+      "You are wealthy, and everyone knows it; nobody is quite comfortable beside you."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 263,
+     "title": "The Duelist of the Ford",
+     "epilogue": false,
+     "paragraphs": [
+      "You win every challenge at the ford, and someone brings a towel and a stool."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 264,
+     "title": "The Gear That Hears",
+     "epilogue": false,
+     "paragraphs": [
+      "You build a gear that ticks in time with the Heart; the valley's machines wake up and say thank you."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:special",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 265,
+     "title": "Mab's Hammer",
+     "epilogue": false,
+     "paragraphs": [
+      "Mab takes the hammer, you take a rest, and the forge rings with two sounds at once."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 266,
+     "title": "Sela's Sparks",
+     "epilogue": false,
+     "paragraphs": [
+      "Sela hands you the keys to the forge on the hill; the sparks have never been prettier."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 267,
+     "title": "The Toy Maker",
+     "epilogue": false,
+     "paragraphs": [
+      "You make gears for children, and the kids of three valleys come to watch; one stays to hold the tongs."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 268,
+     "title": "Osric's Partner",
+     "epilogue": false,
+     "paragraphs": [
+      "You and Osric build the valley's bridges, and argue about every rivet."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 269,
+     "title": "The Pegboard Returns",
+     "epilogue": false,
+     "paragraphs": [
+      "You rebuild the pegboard in the Works, and the first gear on it is Oda's oil can."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 270,
+     "title": "The Broken Anvil",
+     "epilogue": false,
+     "paragraphs": [
+      "The anvil cracks, and the forge never quite recovers; you make do, and make small things."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 271,
+     "title": "The Contract Wins",
+     "epilogue": false,
+     "paragraphs": [
+      "You are bound to the smiths' contract for years of work; the work is good, and not yours."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 272,
+     "title": "A Forge for Two",
+     "epilogue": false,
+     "paragraphs": [
+      "Two anvils, two aprons, and a rule that nobody is ever too busy for lunch."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 273,
+     "title": "The Tyrant Who Was Forgiven",
+     "epilogue": false,
+     "paragraphs": [
+      "You ruled by fear, and then did one kind thing; the valley forgave you, and you are not sure what to do with that."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:special",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 274,
+     "title": "The Door That Opens Inward",
+     "epilogue": false,
+     "paragraphs": [
+      "The far rings open from the other side; the strangers who come through are your own descendants, who tell you how it ends well."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:special",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 275,
+     "title": "Lisk's Apprentice",
+     "epilogue": false,
+     "paragraphs": [
+      "Lisk hands you the ring maps and follows you to the next ring with an umbrella."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 276,
+     "title": "Juno's Lantern",
+     "epilogue": false,
+     "paragraphs": [
+      "You and Juno keep the lantern lit in the crooked tower, and the marsh lights come for tea."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 277,
+     "title": "The Rune School's Teacher",
+     "epilogue": false,
+     "paragraphs": [
+      "You teach runes to anyone who asks; the first graduate stays to teach the second."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 278,
+     "title": "Cogsworth's Notes",
+     "epilogue": false,
+     "paragraphs": [
+      "You publish Cogsworth's tiny brown notes; the author, very old and very pleased, comes to the launch."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 279,
+     "title": "The Map Makers",
+     "epilogue": false,
+     "paragraphs": [
+      "You map the rings with a friend; every ring you add has a flag with two names on it."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 280,
+     "title": "The Ring That Stayed Shut",
+     "epilogue": false,
+     "paragraphs": [
+      "You work for a year on a ring that never opens; you are not sorry, but you are tired."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 281,
+     "title": "Lost Notes",
+     "epilogue": false,
+     "paragraphs": [
+      "A flood takes your ring maps; you rebuild them from memory, and they are slightly wrong."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 282,
+     "title": "The Iron Captain's Last Orders",
+     "epilogue": false,
+     "paragraphs": [
+      "The Iron Captain was a newcomer too, and orders you to open the gate for the next one. Plot twist: you do."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:special",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 283,
+     "title": "Ivo's Garden",
+     "epilogue": false,
+     "paragraphs": [
+      "Ivo plants the first herb with you; the garden is now the valley's best pharmacy and best bench."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 284,
+     "title": "The Road Healer's Cart",
+     "epilogue": false,
+     "paragraphs": [
+      "You keep a healing cart on the road, and a friend drives it."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 285,
+     "title": "The Fever Camp Closes",
+     "epilogue": false,
+     "paragraphs": [
+      "The last patient goes home; the camp turns into a school, and you teach in the morning."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 286,
+     "title": "Oda's Oil Can",
+     "epilogue": false,
+     "paragraphs": [
+      "Oda leaves you the oil can, which you refill every morning, and which still has enough."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 287,
+     "title": "The Herb Girl's Teacher",
+     "epilogue": false,
+     "paragraphs": [
+      "The girl who stole the herbs is now your best student, and you share a bench."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 288,
+     "title": "Always on Call",
+     "epilogue": false,
+     "paragraphs": [
+      "You are needed, always, and cannot rest; you are very good at it, and very tired."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 289,
+     "title": "The Horde Ward Closed",
+     "epilogue": false,
+     "paragraphs": [
+      "The council closes the ward you ran; you go home and keep the herbs."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 290,
+     "title": "The Cure That Came Late",
+     "epilogue": false,
+     "paragraphs": [
+      "You find the cure a season after you needed it; it saves others, and you carry the lateness."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 291,
+     "title": "The Lantern of the Dead",
+     "epilogue": false,
+     "paragraphs": [
+      "You lay every restless soldier to rest in a single night; their last words are a thank-you, and the valley lights lanterns for you."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:special",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 292,
+     "title": "The Rust King's Old Friend",
+     "epilogue": false,
+     "paragraphs": [
+      "The sleepy King wakes long enough to say the dead owe you a favour; you ask for the valley's safety."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:special",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 293,
+     "title": "Crow's Gardener",
+     "epilogue": false,
+     "paragraphs": [
+      "You turn the grave field into a garden; the bean rows are beautiful, and the digger who helps becomes your friend."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 294,
+     "title": "The Quiet Caretaker",
+     "epilogue": false,
+     "paragraphs": [
+      "You keep the old battlefield, and the visitors who come to remember often stay to chat."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 295,
+     "title": "Lantern Walk Friends",
+     "epilogue": false,
+     "paragraphs": [
+      "You walk the valley with the lantern, and a friend keeps a lamp lit at every stop."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 296,
+     "title": "The Memory Keeper",
+     "epilogue": false,
+     "paragraphs": [
+      "You write every name on a long scroll, and the families come to hear theirs read."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 297,
+     "title": "The Reed Sea Garden",
+     "epilogue": false,
+     "paragraphs": [
+      "You plant the Reed Sea with willows, and a boat arrives every Saturday."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 298,
+     "title": "The Crown in the Cellar",
+     "epilogue": false,
+     "paragraphs": [
+      "You keep the iron crown locked away; the valley never knows how close it came."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 299,
+     "title": "A Quiet Distance",
+     "epilogue": false,
+     "paragraphs": [
+      "People respect you and keep their distance; you tend the graves and wave from the wall."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 300,
+     "title": "The Field Remembered Wrong",
+     "epilogue": false,
+     "paragraphs": [
+      "The valley tells the story of the grave field wrongly, and you do not correct it."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 301,
+     "title": "Conqueror of the Mist",
+     "epilogue": false,
+     "paragraphs": [
+      "You lead the Horde back through the mist and find the place it comes from: a meadow, and a Heart. To be continued in Book 5."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:special",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 302,
+     "title": "Grub's Village Feast",
+     "epilogue": false,
+     "paragraphs": [
+      "The Horde village keeps a seat for you, and Grub tells everyone you came first."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 303,
+     "title": "Hobb's Hill",
+     "epilogue": false,
+     "paragraphs": [
+      "Sir Hobb gives you the hill with the view, and someone to share it with."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 304,
+     "title": "Mott's Friend",
+     "epilogue": false,
+     "paragraphs": [
+      "Mott, always asleep, wakes up once a week just to talk to you."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 305,
+     "title": "The Envoy's Garden",
+     "epilogue": false,
+     "paragraphs": [
+      "You keep a garden between the two peoples, and both sides leave flowers."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 306,
+     "title": "Teodor's Book",
+     "epilogue": false,
+     "paragraphs": [
+      "Teodor writes your story, and the last page is blank on purpose."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 307,
+     "title": "The Hired Sword",
+     "epilogue": false,
+     "paragraphs": [
+      "You are paid well, and nobody asks you to stay for supper; the sword is good company, and not much else."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 308,
+     "title": "The Deserter's Coat",
+     "epilogue": false,
+     "paragraphs": [
+      "You keep the coat of the company you left; you are not sorry, and not proud."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 309,
+     "title": "Feared at the Ford",
+     "epilogue": false,
+     "paragraphs": [
+      "People step off the road when you come; you wanted respect, and this is respect."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 310,
+     "title": "The Meadow's Second Heart",
+     "epilogue": false,
+     "paragraphs": [
+      "The empty meadow wakes a Heart of its own, and you are its first keeper."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:special",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 311,
+     "title": "The Market by the Bridge",
+     "epilogue": false,
+     "paragraphs": [
+      "You keep the market stall in the meadow; Linnet brings the bread, and stays to count."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 312,
+     "title": "Tomas's Orchard",
+     "epilogue": false,
+     "paragraphs": [
+      "Tomas plants apple trees on the slope; you tend them, and the neighbours come for the first harvest."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 313,
+     "title": "The Girl with the Rope",
+     "epilogue": false,
+     "paragraphs": [
+      "The bell on the bridge is yours now, and so is the girl who rings it with you."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 314,
+     "title": "Oda's Hill",
+     "epilogue": false,
+     "paragraphs": [
+      "You keep Oda's oil can and the pegboard; the hill is warm, and busy again."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 315,
+     "title": "The Meadow Farm",
+     "epilogue": false,
+     "paragraphs": [
+      "You farm the slope; a neighbour lends a plough and then a hand."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 316,
+     "title": "The Meadow Alone",
+     "epilogue": false,
+     "paragraphs": [
+      "The meadow is quiet, and you keep it; the quiet is fine, mostly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 317,
+     "title": "The Letters You Don't Answer",
+     "epilogue": false,
+     "paragraphs": [
+      "Your friends write from the Works; you keep the meadow and mean to reply."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
+    },
+    {
+     "n": 318,
+     "title": "The Second Set of Books",
+     "epilogue": false,
+     "paragraphs": [
+      "Pim's false line was yours; now you keep two books, one for the Works and one for yourself."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 319,
+       "text": "Sell the Works' surplus quietly",
+       "needs": "",
+       "effects": [
+        "strength+1"
+       ]
+      },
+      {
+       "to": 320,
+       "text": "Accept the Baron's dinner invitation",
+       "needs": "",
+       "effects": [
+        "health+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 319,
+     "title": "The Back-Road Fence",
+     "epilogue": false,
+     "paragraphs": [
+      "A quiet shop behind the mill buys what nobody asks about; the owner's daughter notices everything."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 321,
+       "text": "Pay her to say nothing",
+       "needs": "",
+       "effects": [
+        "health+1"
+       ]
+      },
+      {
+       "to": 321,
+       "text": "Make her your lookout",
+       "needs": "",
+       "effects": [
+        "strength+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 320,
+     "title": "Brassback's Dinner",
+     "epilogue": false,
+     "paragraphs": [
+      "The Baron's table is long and the soup is excellent; he offers you a share of the quiet trade."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 321,
+       "text": "Take the share",
+       "needs": "",
+       "effects": [
+        "strength+1"
+       ]
+      },
+      {
+       "to": 321,
+       "text": "Take the soup and say no",
+       "needs": "",
+       "effects": [
+        "health+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 321,
+     "title": "The Dice Hall",
+     "epilogue": false,
+     "paragraphs": [
+      "You open a hall by the bridge where the dice lean and never lie; the first customer is a child with a coin."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 210,
+       "text": "Send the child home with the coin",
+       "needs": "",
+       "effects": [
+        "health+1"
+       ]
+      },
+      {
+       "to": 210,
+       "text": "Take the coin and wave",
+       "needs": "",
+       "effects": [
+        "strength+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 322,
+     "title": "The Toll Keeper",
+     "epilogue": false,
+     "paragraphs": [
+      "Beyond the Keep you buy the road from a tired council and put up a toll; the keeper's cottage needs a keeper."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 211,
+       "text": "Keep the toll low and the lamp lit",
+       "needs": "",
+       "effects": [
+        "health+1"
+       ]
+      },
+      {
+       "to": 211,
+       "text": "Raise it every week",
+       "needs": "",
+       "effects": [
+        "strength+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 323,
+     "title": "The Silent Partnership",
+     "epilogue": false,
+     "paragraphs": [
+      "A third of every shop in three valleys is yours, and nobody knows; Pim finds a pattern in the ledgers."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 212,
+       "text": "Let Pim find out, and talk to you",
+       "needs": "",
+       "effects": [
+        "health+1"
+       ]
+      },
+      {
+       "to": 212,
+       "text": "Move the money before Pim looks",
+       "needs": "",
+       "effects": [
+        "strength+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 324,
+     "title": "The Free Spears",
+     "epilogue": false,
+     "paragraphs": [
+      "A mercenary company camps by the ford and needs a captain who can read a map; the pay is good and nobody asks why you left."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 325,
+       "text": "Take the captaincy",
+       "needs": "",
+       "effects": [
+        "strength+1"
+       ]
+      },
+      {
+       "to": 326,
+       "text": "Take the pay and no stripes",
+       "needs": "",
+       "effects": [
+        "health+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 325,
+     "title": "The First Job",
+     "epilogue": false,
+     "paragraphs": [
+      "The company's first job is guarding a wagon of grain; a thin boy asks to ride along."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 211,
+       "text": "Take him on and teach him",
+       "needs": "",
+       "effects": [
+        "health+1"
+       ]
+      },
+      {
+       "to": 211,
+       "text": "Send him away and keep the grain safe",
+       "needs": "",
+       "effects": [
+        "strength+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 326,
+     "title": "The Quiet Coin",
+     "epilogue": false,
+     "paragraphs": [
+      "The pay is paid in silver and silence; the quartermaster knows more than she says."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 325,
+       "text": "Ask the quartermaster",
+       "needs": "",
+       "effects": [
+        "health+1"
+       ]
+      },
+      {
+       "to": 211,
+       "text": "Keep the silver and say nothing",
+       "needs": "",
+       "effects": [
+        "strength+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 327,
+     "title": "The Iron Captain's Offer",
+     "epilogue": false,
+     "paragraphs": [
+      "At the Iron Wall the enemy captain, tired and in armour, offers you her lieutenant's place instead of a fight."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 328,
+       "text": "Take it",
+       "needs": "",
+       "effects": [
+        "health+1"
+       ]
+      },
+      {
+       "to": 211,
+       "text": "Refuse and go on",
+       "needs": "",
+       "effects": [
+        "strength+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 328,
+     "title": "The Marsh Road",
+     "epilogue": false,
+     "paragraphs": [
+      "The marsh road is the Iron Captain's shortcut; whoever holds it holds the valley's back door."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 329,
+       "text": "Hold it for her",
+       "needs": "",
+       "effects": [
+        "strength+1"
+       ]
+      },
+      {
+       "to": 211,
+       "text": "Sell the road to the Works",
+       "needs": "",
+       "effects": [
+        "health+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 329,
+     "title": "The Warlord's Table",
+     "epilogue": false,
+     "paragraphs": [
+      "The company eats at your table now, and the table is long; one chair is empty and everyone is looking at it."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "sketch",
+     "choices": [
+      {
+       "to": 212,
+       "text": "Fill the chair with the thin boy",
+       "needs": "",
+       "effects": [
+        "health+1"
+       ]
+      },
+      {
+       "to": 212,
+       "text": "Keep it empty as a warning",
+       "needs": "",
+       "effects": [
+        "strength+1"
+       ]
+      }
+     ]
     }
    ],
    "cyoa": {
@@ -19283,11 +21787,9 @@ window.FGW_LORE = {
      139,
      150,
      162,
-     169,
      178,
      179,
-     182,
-     184
+     182
     ]
    }
   }

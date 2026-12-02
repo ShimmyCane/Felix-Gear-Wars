@@ -6,3 +6,4 @@ You lead six spears into the mist after them. In a field by the river, you see i
 
 - [210] Mark the place and bring back word {intelligence+1, works+1, item:mistmap}
 - [169] Step where they stepped
+- [301] Reach for something rarer: Conqueror of the Mist (needs evil 2 and runes 2)

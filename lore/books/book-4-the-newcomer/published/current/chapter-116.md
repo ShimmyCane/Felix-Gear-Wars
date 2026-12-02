@@ -6,3 +6,6 @@ The night before the Rust Gate, the army waits on the last hill. Tobin's little 
 
 - [211] Guard Tobin's lantern on the hill {defence+1, good+1, works+1, item:lantern}
 - [211] Lead the last charge at dawn {spear+1, strength+1}
+- [224] Reach for something rarer: The Wall That Walked (needs spear 3 and works 2)
+- [230] Settle into your calling: The Ford's Friend (needs defence 2 and law 1)
+- [233] Take the quiet way: The Quiet Watch (needs defence 2)

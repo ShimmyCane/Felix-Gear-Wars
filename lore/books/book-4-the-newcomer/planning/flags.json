@@ -1181,5 +1181,138 @@
   "note": "new page \"The Letters You Don't Answer\": its text is only the plot so far",
   "at": "2026-12-02",
   "done": false
+ },
+ {
+  "page": 23,
+  "kind": "text",
+  "note": "choices changed in the tree: check the page leads into them (Find the wall's thin end and strike it with everyone; Charge Teodor's shield ring alone in the dark; Settle into your calling: The Iron Captain's Lieutenant; Reach for something rarer: The Iron Captain's Last Orders; Take the quiet way: The Deserter's Coat; Meet the Iron Captain under a white flag)",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 61,
+  "kind": "text",
+  "note": "choices changed in the tree: check the page leads into them (Sell him more and more; Stop now and pay Bartle back; Sell more, and hide the money behind the mill)",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 83,
+  "kind": "text",
+  "note": "choices changed in the tree: check the page leads into them (Pay it back in secret; Blame the cartwright; Run with the strongbox; Keep two sets of books)",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 85,
+  "kind": "text",
+  "note": "choices changed in the tree: check the page leads into them (Sell bread at fair prices; Buy up all the salt before winter; Settle into your calling: The House That Always Wins; Open a dice hall at the post)",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 86,
+  "kind": "text",
+  "note": "choices changed in the tree: check the page leads into them (Lead them to the wagons; Lead them into the marsh instead; Settle into your calling: Raiders' Friend; Settle into your calling: Captain of the Free Spears; Take the quiet way: The Hired Sword; Ride with the Free Spears)",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 133,
+  "kind": "text",
+  "note": "choices changed in the tree: check the page leads into them (Keep honest books for everyone; Trade in secrets as well as salt; Reach for something rarer: The Shadow Treasury; Take the quiet way: Every Number Right; Reach for something rarer: The Smuggler's Secret Treasure; Settle into your calling: Friends in High Places; Settle into your calling: Prince of the Market; Take the quiet way: The Shadow You Kept; Take a quiet share of every shop)",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 158,
+  "kind": "text",
+  "note": "choices changed in the tree: check the page leads into them (Sell to the squads at fair prices; Sell to the Horde too, at night; Settle into your calling: The Toll Road; Settle into your calling: The Purse That Pays Both Sides; Settle into your calling: Fair Trade Linnet; Buy the road and put up a toll)",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 318,
+  "kind": "write",
+  "note": "new page \"The Second Set of Books\": its text is only the plot so far",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 319,
+  "kind": "write",
+  "note": "new page \"The Back-Road Fence\": its text is only the plot so far",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 320,
+  "kind": "write",
+  "note": "new page \"Brassback's Dinner\": its text is only the plot so far",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 321,
+  "kind": "write",
+  "note": "new page \"The Dice Hall\": its text is only the plot so far",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 322,
+  "kind": "write",
+  "note": "new page \"The Toll Keeper\": its text is only the plot so far",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 323,
+  "kind": "write",
+  "note": "new page \"The Silent Partnership\": its text is only the plot so far",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 324,
+  "kind": "write",
+  "note": "new page \"The Free Spears\": its text is only the plot so far",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 325,
+  "kind": "write",
+  "note": "new page \"The First Job\": its text is only the plot so far",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 326,
+  "kind": "write",
+  "note": "new page \"The Quiet Coin\": its text is only the plot so far",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 327,
+  "kind": "write",
+  "note": "new page \"The Iron Captain's Offer\": its text is only the plot so far",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 328,
+  "kind": "write",
+  "note": "new page \"The Marsh Road\": its text is only the plot so far",
+  "at": "2026-12-02",
+  "done": false
+ },
+ {
+  "page": 329,
+  "kind": "write",
+  "note": "new page \"The Warlord's Table\": its text is only the plot so far",
+  "at": "2026-12-02",
+  "done": false
  }
 ]

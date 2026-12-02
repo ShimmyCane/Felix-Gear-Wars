@@ -22,3 +22,4 @@ Or it can trade in something worth more than wool and honey. Because everybody w
 - [256] Settle into your calling: Friends in High Places (needs evil 1 and charisma 2)
 - [257] Settle into your calling: Prince of the Market (needs evil 2 and trade 3)
 - [261] Take the quiet way: The Shadow You Kept (needs stealth 2)
+- [323] Take a quiet share of every shop (needs coins 4) {evil+1, trade+1}

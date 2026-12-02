@@ -25,3 +25,4 @@ Vask is waiting.
 - [243] Settle into your calling: Raiders' Friend (needs evil 1 and speech 2)
 - [259] Settle into your calling: Captain of the Free Spears (needs evil 2 and spear 2)
 - [307] Take the quiet way: The Hired Sword (needs evil 2 and spear 2)
+- [324] Ride with the Free Spears (needs spear 1 or stealth 1) {evil+1}

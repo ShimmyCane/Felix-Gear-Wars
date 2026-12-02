@@ -19,3 +19,6 @@ The bell on the bridge rings once, out of habit, and then is quiet.
 - [50] Stay, and keep the meadow going
 - [13] Take the old pegboard gears to the Works and learn their craft {forge+1, intelligence+1, item:gear}
 - [172] Go down to the old wall, where a lost Horde company has camped {spear+1}
+- [310] Reach for something rarer: The Meadow's Second Heart (needs forge 2 and runes 2)
+- [316] Take the quiet way: The Meadow Alone (needs charisma 1)
+- [317] Take the quiet way: The Letters You Don't Answer (needs charisma 1)

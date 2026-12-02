@@ -1,6 +1,96 @@
 {
  "note": "Road and ending bucket of every ending (version 2). A happy and young, B suboptimal, C death or serious, D special. Made 2 December 2026.",
  "pages": {
+  "2": {
+   "road": "warden"
+  },
+  "3": {
+   "road": "sage"
+  },
+  "5": {
+   "road": "warden"
+  },
+  "6": {
+   "road": "goBetween"
+  },
+  "7": {
+   "road": "maker"
+  },
+  "8": {
+   "road": "sage"
+  },
+  "10": {
+   "road": "counting"
+  },
+  "12": {
+   "road": "warden"
+  },
+  "13": {
+   "road": "counting"
+  },
+  "15": {
+   "road": "warden"
+  },
+  "16": {
+   "road": "counting"
+  },
+  "17": {
+   "road": "broker"
+  },
+  "18": {
+   "road": "maker"
+  },
+  "19": {
+   "road": "rune"
+  },
+  "20": {
+   "road": "sage"
+  },
+  "21": {
+   "road": "grave"
+  },
+  "23": {
+   "road": "warden"
+  },
+  "24": {
+   "road": "counting"
+  },
+  "25": {
+   "road": "sage"
+  },
+  "26": {
+   "road": "voice"
+  },
+  "27": {
+   "road": "rune"
+  },
+  "28": {
+   "road": "grave"
+  },
+  "29": {
+   "road": "goBetween"
+  },
+  "30": {
+   "road": "maker"
+  },
+  "32": {
+   "road": "warden"
+  },
+  "33": {
+   "road": "counting"
+  },
+  "34": {
+   "road": "grave"
+  },
+  "35": {
+   "road": "sage"
+  },
+  "36": {
+   "road": "rune"
+  },
+  "37": {
+   "road": "goBetween"
+  },
   "39": {
    "road": "warden",
    "bucket": "A"
@@ -49,9 +139,45 @@
    "road": "counting",
    "bucket": "A"
   },
+  "51": {
+   "road": "warden"
+  },
+  "52": {
+   "road": "warden"
+  },
+  "53": {
+   "road": "goBetween"
+  },
+  "54": {
+   "road": "maker"
+  },
+  "55": {
+   "road": "rune"
+  },
+  "56": {
+   "road": "sage"
+  },
+  "57": {
+   "road": "grave"
+  },
+  "58": {
+   "road": "broker"
+  },
+  "59": {
+   "road": "counting"
+  },
+  "60": {
+   "road": "counting"
+  },
+  "61": {
+   "road": "broker"
+  },
   "63": {
    "road": "warden",
    "bucket": "C"
+  },
+  "64": {
+   "road": "rune"
   },
   "65": {
    "road": "rune",
@@ -65,9 +191,30 @@
    "road": "broker",
    "bucket": "B"
   },
+  "68": {
+   "road": "goBetween"
+  },
+  "69": {
+   "road": "warden"
+  },
+  "70": {
+   "road": "warden"
+  },
   "71": {
    "road": "warden",
    "bucket": "C"
+  },
+  "72": {
+   "road": "warden"
+  },
+  "73": {
+   "road": "warden"
+  },
+  "75": {
+   "road": "warden"
+  },
+  "76": {
+   "road": "warden"
   },
   "77": {
    "road": "warden",
@@ -77,37 +224,145 @@
    "road": "warden",
    "bucket": "C"
   },
+  "79": {
+   "road": "counting"
+  },
+  "80": {
+   "road": "counting"
+  },
+  "81": {
+   "road": "counting"
+  },
+  "82": {
+   "road": "counting"
+  },
+  "83": {
+   "road": "broker"
+  },
   "84": {
    "road": "counting",
    "bucket": "A"
+  },
+  "85": {
+   "road": "broker"
+  },
+  "86": {
+   "road": "captain"
+  },
+  "87": {
+   "road": "broker"
+  },
+  "88": {
+   "road": "captain"
+  },
+  "89": {
+   "road": "captain"
   },
   "90": {
    "road": "broker",
    "bucket": "C"
   },
+  "91": {
+   "road": "maker"
+  },
+  "92": {
+   "road": "maker"
+  },
+  "93": {
+   "road": "maker"
+  },
   "94": {
    "road": "maker",
    "bucket": "B"
+  },
+  "95": {
+   "road": "maker"
+  },
+  "96": {
+   "road": "rune"
+  },
+  "97": {
+   "road": "rune"
+  },
+  "98": {
+   "road": "rune"
   },
   "99": {
    "road": "rune",
    "bucket": "B"
   },
+  "100": {
+   "road": "sage"
+  },
   "101": {
    "road": "sage",
    "bucket": "B"
+  },
+  "102": {
+   "road": "sage"
+  },
+  "103": {
+   "road": "sage"
+  },
+  "104": {
+   "road": "grave"
+  },
+  "105": {
+   "road": "grave"
+  },
+  "106": {
+   "road": "grave"
+  },
+  "107": {
+   "road": "grave"
   },
   "108": {
    "road": "grave",
    "bucket": "C"
   },
+  "109": {
+   "road": "goBetween"
+  },
+  "110": {
+   "road": "broker"
+  },
+  "111": {
+   "road": "goBetween"
+  },
   "112": {
    "road": "goBetween",
    "bucket": "B"
   },
+  "113": {
+   "road": "goBetween"
+  },
   "114": {
    "road": "voice",
    "bucket": "A"
+  },
+  "115": {
+   "road": "warden"
+  },
+  "116": {
+   "road": "warden"
+  },
+  "117": {
+   "road": "counting"
+  },
+  "118": {
+   "road": "counting"
+  },
+  "119": {
+   "road": "sage"
+  },
+  "120": {
+   "road": "sage"
+  },
+  "121": {
+   "road": "voice"
+  },
+  "122": {
+   "road": "rune"
   },
   "123": {
    "road": "rune",
@@ -117,9 +372,15 @@
    "road": "rune",
    "bucket": "C"
   },
+  "125": {
+   "road": "grave"
+  },
   "127": {
    "road": "grave",
    "bucket": "B"
+  },
+  "128": {
+   "road": "goBetween"
   },
   "129": {
    "road": "goBetween",
@@ -129,9 +390,27 @@
    "road": "goBetween",
    "bucket": "C"
   },
+  "131": {
+   "road": "maker"
+  },
+  "132": {
+   "road": "goBetween"
+  },
+  "133": {
+   "road": "broker"
+  },
+  "134": {
+   "road": "warden"
+  },
   "136": {
    "road": "warden",
    "bucket": "A"
+  },
+  "137": {
+   "road": "maker"
+  },
+  "138": {
+   "road": "broker"
   },
   "139": {
    "road": "maker",
@@ -141,17 +420,32 @@
    "road": "maker",
    "bucket": "A"
   },
+  "144": {
+   "road": "sage"
+  },
   "146": {
    "road": "sage",
    "bucket": "A"
+  },
+  "147": {
+   "road": "rune"
   },
   "148": {
    "road": "rune",
    "bucket": "A"
   },
+  "149": {
+   "road": "goBetween"
+  },
   "150": {
    "road": "goBetween",
    "bucket": "B"
+  },
+  "151": {
+   "road": "broker"
+  },
+  "152": {
+   "road": "broker"
   },
   "153": {
    "road": "counting",
@@ -173,6 +467,15 @@
    "road": "rune",
    "bucket": "A"
   },
+  "158": {
+   "road": "broker"
+  },
+  "159": {
+   "road": "warden"
+  },
+  "160": {
+   "road": "voice"
+  },
   "161": {
    "road": "sage",
    "bucket": "A"
@@ -181,9 +484,29 @@
    "road": "counting",
    "bucket": "C"
   },
-  "169": {
-   "road": "goBetween",
-   "bucket": "B"
+  "166": {
+   "road": "goBetween"
+  },
+  "167": {
+   "road": "warden"
+  },
+  "170": {
+   "road": "maker"
+  },
+  "171": {
+   "road": "rune"
+  },
+  "172": {
+   "road": "warden"
+  },
+  "174": {
+   "road": "voice"
+  },
+  "175": {
+   "road": "voice"
+  },
+  "177": {
+   "road": "voice"
   },
   "178": {
    "road": "captain",
@@ -197,9 +520,26 @@
    "road": "captain",
    "bucket": "C"
   },
-  "184": {
-   "road": "sage",
-   "bucket": "C"
+  "185": {
+   "road": "goBetween"
+  },
+  "189": {
+   "road": "captain"
+  },
+  "191": {
+   "road": "warden"
+  },
+  "192": {
+   "road": "rune"
+  },
+  "193": {
+   "road": "counting"
+  },
+  "195": {
+   "road": "maker"
+  },
+  "196": {
+   "road": "sage"
   },
   "216": {
    "road": "warden",
@@ -608,6 +948,42 @@
   "317": {
    "road": "voice",
    "bucket": "B"
+  },
+  "318": {
+   "road": "broker"
+  },
+  "319": {
+   "road": "broker"
+  },
+  "320": {
+   "road": "broker"
+  },
+  "321": {
+   "road": "broker"
+  },
+  "322": {
+   "road": "broker"
+  },
+  "323": {
+   "road": "broker"
+  },
+  "324": {
+   "road": "captain"
+  },
+  "325": {
+   "road": "captain"
+  },
+  "326": {
+   "road": "captain"
+  },
+  "327": {
+   "road": "captain"
+  },
+  "328": {
+   "road": "captain"
+  },
+  "329": {
+   "road": "captain"
   }
  }
 }
