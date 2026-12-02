@@ -259,6 +259,10 @@
 
   // The version log, newest first. Shown in the Settings drawer of Campaign 4.
   var VERSIONS = [
+    { v: '0.3.7', when: '2026-12-02', notes: [
+      'The tailor, apothecary, sheepfold, cotton weaver and chicken coop are redrawn at four times the detail, with three stages each',
+      'Sheep and hens have their own drawings: sheep graze, hens peck and eggs appear in the basket'
+    ] },
     { v: '0.3.6', when: '2026-12-02', notes: [
       'The town hall, store, sawmill, pasture and cheese maker are redrawn at four times the detail (the sawmill, pasture and cheese maker have three stages)',
       'The Great Heart gear turns on the town hall; the sawmill has a water wheel; the pasture has cows'

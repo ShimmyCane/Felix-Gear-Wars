@@ -7,7 +7,7 @@ Done so far: townhall, store, sawmill, pasture, cheesemaker, farm, mill, bakery,
 | Batch | Assets | Status |
 |---|---|---|
 | 1 | townhall, store, sawmill, pasture (+ the cow), cheesemaker | done, in the game (0.3.6) |
-| 2 | tailor, apothecary, sheepfold, weaver, coop | queued |
+| 2 | tailor, apothecary, sheepfold, weaver, coop | done, in the game (0.3.7) |
 | 3 | smithy, forge, charcoal, herbs, apiary | queued |
 | 4 | butcher, chandlery, school, counting, bridge | queued |
 | 5 | market, cart, trading, hospital, keep | queued |
