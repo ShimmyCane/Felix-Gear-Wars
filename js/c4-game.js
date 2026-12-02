@@ -248,7 +248,21 @@
     look.innerHTML = '<span class="ico">' + icon('look') + '</span><small>look</small>';
     look.addEventListener('click', function () { selType = null; Array.prototype.forEach.call(tray.children, function (c) { c.setAttribute('aria-pressed', c === look ? 'true' : 'false'); }); say('Look: drag to pan, tap a building to see inside it.'); });
     tray.appendChild(look);
-    allow.forEach(function (t) {
+    // the bar reads left to right: housing first, then the tier 1, tier 2 and tier 3 buildings, each group apart
+    var rankOf = function (t) {
+      if (D.BUILD[t].home && !D.BUILD[t].role) return 0;   // pure housing; a workshop with a flat upstairs is tier 1
+      if (D.TIER1.indexOf(t) >= 0) return 1;
+      if (D.TIER2.indexOf(t) >= 0) return 2;
+      if (D.TIER3.indexOf(t) >= 0) return 3;
+      return 1;
+    };
+    var ordered = allow.map(function (t, i) { return { t: t, i: i, r: rankOf(t) }; })
+      .sort(function (x, y) { return x.r - y.r || x.i - y.i; });
+    var lastRank = -1;
+    ordered.forEach(function (o) {
+      var t = o.t;
+      if (lastRank >= 0 && o.r !== lastRank) { var gap = document.createElement('span'); gap.className = 'trayDiv'; gap.setAttribute('aria-hidden', 'true'); tray.appendChild(gap); }
+      lastRank = o.r;
       var def = D.BUILD[t], b = document.createElement('button');
       b.type = 'button'; b.className = 'trayBtn'; b.title = def.name; b.setAttribute('aria-label', def.name);
       b.setAttribute('aria-pressed', t === selType ? 'true' : 'false');
