@@ -140,15 +140,22 @@
   var LOD_FRACTION = 0.6;                     // zoomed out below this share of the fit to the screen: houses as hatched blocks, people as dots
 
   // The high-resolution sprite for something, or null (then the normal one is drawn): only when the setting is on, the data has loaded and the player is zoomed right in.
-  function hiOn() { return hiresOn() && zoom >= HI_ZOOM && !!root.C4HI && root.C4HI.ready(); }
-  function hiSprite(type, stage, size, working, t, plots, rot) { return hiOn() ? root.C4HI.sprite(type, stage, size, working, t, plots, rot) : null; }
+  function hiOn() {
+    if (root.C4HI) root.C4HI.setSpeed(speed); return hiresOn() && zoom >= HI_ZOOM && !!root.C4HI && root.C4HI.ready(); }
+  function hiSprite(type, stage, w, h, working, t, plots, rot) { return hiOn() ? root.C4HI.sprite(type, stage, w, h, working, t, plots, rot) : null; }
   // What the high-res tavern shows: which seats have a guest, whether the room is merry, and whether someone is at the door.
   function barDrawInfo(b) {
     var bi = SIM.barInfo(S, b), seats = bi.guests.map(function (g) { return g.seat; }).sort(function (x, y) { return x - y; });
     var near = S.villagers.some(function (v) { var k = v.task; if (!k || k.kind !== 'barmeal' || k.ref !== b || k.seat >= 0) return false; var mv = SIM.taskPosition(S, v); return mv && Math.hypot(mv.x - (b.cx + 1), mv.y - (b.cy + 2)) < 3.5; });
     return { seats: seats, merry: bi.mood === 'merry', door: near };
   }
-  function personSprite(key) { return (hiOn() && root.C4HI.person(key)) || ART.sprite(key, 0, ART.model(key).top); }
+  function personSprite(key, belly) { return (hiOn() && root.C4HI.person(key, belly)) || ART.sprite(key, 0, ART.model(key).top); }
+  // How far along a mother to be is: 0 (not), then 1, 2, 3 for the thirds of the pregnancy.
+  function bellyStage(v) {
+    if (!v.pregnant || !S) return 0;
+    var span = D.WORK.pregnancy * D.WORK.year, grown = Math.max(0, Math.min(1, 1 - (v.dueAt - S.t) / span));
+    return grown < 0.34 ? 1 : grown < 0.67 ? 2 : 3;
+  }
   function applyCamera() { Z = zoom; TX = TX0 + panX; TY = TY0 + panY; }
   function layout() {
     var w = window.innerWidth, h = window.innerHeight;
@@ -487,7 +494,7 @@
   function lookOf(v, mv, t) {
     var o = { leg: 's', carry: false, tool: 'none', arm: 0, role: 'none', star: false, sex: v.sex, kid: v.age < 16,
       hair: v.genes ? SIM.hairOf(v.genes) : '', cloth: v.genes ? SIM.clothOf(v.genes) : '' };
-    if (mv) { o.leg = Math.floor(t * 5) % 2 ? '1' : '0'; o.carry = !!mv.carry; }
+    if (mv) { o.leg = Math.floor(t * 3) % 2 ? '1' : '0'; o.carry = !!mv.carry; }
     if (o.kid && !v.task && !v.job) { o.leg = Math.floor(t * 6) % 2 ? '1' : '0'; o.arm = Math.floor(t * 4) % 2; }   // a child at play swings their arms
     if (v.task) {
       o.role = v.task.kind === 'labour' ? 'mason' : 'courier';          // masons build; couriers carry
@@ -496,7 +503,7 @@
       if (v.job.kind === 'building') { var type = v.job.ref.type; o.role = ART.ROLE_OF[type] || 'none'; o.tool = ART.TOOL_OF[o.role] || 'none'; }
       else if (v.job.kind === 'tree') { o.role = 'woodcutter'; o.tool = 'axe'; }
       else if (v.job.kind === 'rock') { o.role = 'quarrier'; o.tool = 'pick'; }
-      if (o.tool !== 'none') o.arm = Math.floor(t * 2) % 2;     // the work stroke
+      if (o.tool !== 'none') o.arm = Math.floor(t * 1.2) % 2;   // the work stroke: one swing about every seven-tenths of a game second at normal speed, a calm rhythm
     }
     // a specialist: expert in two trades that pair up (see TRADE_PAIRS)
     o.star = !!(S && v.job && v.job.kind === 'building' && SIM.crossBonus(v, v.job.ref.type) > 1);
@@ -547,6 +554,8 @@
     if (t >= 1) { rotAng = rotTween.to; rotTween = null; }
   }
   // the sprite pose: the nearest quarter turn (sprites are drawn in four poses and snap, while their places turn smoothly)
+  // The evening and the night: the hearths are lit in the homes (the hi-res homes show their fires, smoke and washing then).
+  function isEvening() { var ph = S.t % D.WORK.year; return ph >= D.WORK.year - D.WORK.nightLength - 30; }
   function spriteRot() { return ((Math.round(rotAng / (Math.PI / 2)) % 4) + 4) % 4; }
   function toScreen(cx, cy) { var v = toView(cx, cy); return ART.iso(v.x, v.y); }
   // A building's or site's footprint in cells (w wide, h deep). Older saves have only a size: a square.
@@ -599,9 +608,9 @@
     S.trees.forEach(function (tr) { if (tr.phase > 0) items.push({ d: depth(tr.cx, tr.cy), draw: function () { var p = toScreen(tr.cx + 0.5, tr.cy + 0.5); var tk = 'tree-' + (tr.variant || 'round');
       var s = tr.sapling ? 0.35 + 0.3 * (tr.phase - 1) : 1;   // a sapling is a small tree, bigger with each phase it grows
       if (s !== 1) { ctx.save(); ctx.translate(p[0], p[1]); ctx.scale(s, s); ctx.translate(-p[0], -p[1]); }
-      drawAnch(hiSprite(tk, 1, 1, !!tr.worker, t) || ART.sprite(tk, 0, ART.model(tk).top), p[0], p[1]);
+      drawAnch(hiSprite(tk, 1, 1, 1, !!tr.worker, t) || ART.sprite(tk, 0, ART.model(tk).top), p[0], p[1]);
       if (s !== 1) ctx.restore(); } }); });
-    S.rocks.forEach(function (r) { if (r.phase > 0) items.push({ d: depth(r.cx, r.cy), draw: function () { var p = toScreen(r.cx + 0.5, r.cy + 0.5); drawAnch(hiSprite('rock', 1, 1, false, t) || ART.sprite('rock', 0, ART.model('rock').top), p[0], p[1]); } }); });
+    S.rocks.forEach(function (r) { if (r.phase > 0) items.push({ d: depth(r.cx, r.cy), draw: function () { var p = toScreen(r.cx + 0.5, r.cy + 0.5); drawAnch(hiSprite('rock', 1, 1, 1, false, t) || ART.sprite('rock', 0, ART.model('rock').top), p[0], p[1]); } }); });
     // ponds: a blue two by two of water (fishing spots)
     (S.ponds || []).forEach(function (pd) {
       var wq = [[pd.cx, pd.cy], [pd.cx + 2, pd.cy], [pd.cx + 2, pd.cy + 2], [pd.cx, pd.cy + 2]].map(function (c) { return toScreen(c[0], c[1]); });
@@ -620,9 +629,9 @@
       items.push({ d: depth(b.cx, b.cy), draw: function () {
         var p = toScreen(b.cx + bf.w / 2, b.cy + bf.h / 2);
         var breathe = 1 + 0.012 * Math.sin(t * 2.1 + b.cx * 3 + b.cy);
-        var extra = b.plots ? b.plots.map(function (q) { return q.ph; }) : null;
+        var extra = b.plots ? b.plots.map(function (q) { return { ph: q.ph, t: q.t, f: q.ph === 'grow' ? Math.min(1, q.t / D.WORK.grow) : 0 }; }) : null;
         if (b.type === 'bar') extra = barDrawInfo(b);
-        var hi = hiSprite(b.type, b.stage || 1, bf.w, !!b.worker, t, extra, spriteRot());
+        var hi = hiSprite(b.type, b.stage || 1, bf.w, bf.h, D.BUILD[b.type].home ? isEvening() : !!b.worker, t, extra, spriteRot());
         drawAnch(hi || ART.sprite(b.type, spriteRot(), ART.model(b.type, bf.w, bf.h).top, bf.w, bf.h), p[0], p[1], hi ? 1 : breathe);
         // the bakery's oven glows while someone is baking (the high-res bakery has its own glow)
         if (b.type === 'bakery' && b.worker && !hi) {
@@ -666,10 +675,11 @@
       var seatedGuest = v.task && v.task.kind === 'barmeal' && v.task.seat >= 0 && hiOn() && root.C4HI.has('bar');   // drawn at their seat in the tavern
       items.push({ d: depth(spot.cx, spot.cy) + 0.01, draw: function () {
         if (seatedGuest) return;
-        drawAnch(personSprite(key), p[0], p[1]);
-        if (v.pregnant && S) {                         // a pregnant mother: the belly grows over the pregnancy
+        var hiBelly = hiOn() && root.C4HI.has('villager') && !!root.C4HI.person(key, bellyStage(v));
+        drawAnch(personSprite(key, bellyStage(v)), p[0], p[1]);
+        if (v.pregnant && S && !hiBelly) {             // a pregnant mother: the belly grows over the pregnancy (the high-res woman has her own)
           var span = D.WORK.pregnancy * D.WORK.year, grown = Math.max(0, Math.min(1, 1 - (v.dueAt - S.t) / span));
-          var rx = (2.2 + 2.6 * grown) / Z, ry = (2.6 + 2.2 * grown) / Z;
+          var rx = (1.6 + 1.3 * grown) / Z, ry = (2.0 + 1.2 * grown) / Z;
           ctx.beginPath(); ctx.ellipse(p[0] + 1 / Z, p[1] - 8 / Z, rx, ry, 0, 0, Math.PI * 2);
           ctx.fillStyle = '#f2d6b0'; ctx.fill(); ctx.strokeStyle = '#a57a4c'; ctx.lineWidth = 0.8 / Z; ctx.stroke();
         }
@@ -884,9 +894,9 @@
     }
     if (focusB === b) lines.push('<b>Following</b> the worker. Drag the valley to stop.');
     var upRow = '';
-    if (d.every || d.farm || d.bar) {
+    if (d.every || d.farm || d.bar || d.tiers) {
       var stg = b.stage || 1;
-      upRow = '<div class="infoButtons"><button id="infoUpgrade" type="button"' + (stg >= 3 || b.upgrading ? ' disabled' : '') + '>' + (stg >= 3 ? 'Top stage (3 of 3)' : b.upgrading ? 'Upgrading…' : 'Upgrade to stage ' + (stg + 1) + (d.bar ? ' (one more table)' : '')) + '</button> <small>Stage ' + stg + ' of 3</small></div>';
+      upRow = '<div class="infoButtons"><button id="infoUpgrade" type="button"' + (stg >= 3 || b.upgrading ? ' disabled' : '') + '>' + (stg >= 3 ? 'Top stage (3 of 3)' : b.upgrading ? 'Upgrading…' : 'Upgrade to stage ' + (stg + 1) + (d.bar ? ' (one more table)' : d.tiers ? ' (room for ' + d.tiers.adults + ' more adult' + (d.tiers.adults > 1 ? 's' : '') + ' and ' + d.tiers.kids + ' more child' + (d.tiers.kids > 1 ? 'ren' : '') + ')' : '')) + '</button> <small>Stage ' + stg + ' of 3</small></div>';
     }
     var html = '<div class="infoHead">' + icon(b.type) + ' <strong>' + d.name + '</strong> <button id="infoClose" type="button" aria-label="Close">✖</button></div>' +
       modeRow + upRow +

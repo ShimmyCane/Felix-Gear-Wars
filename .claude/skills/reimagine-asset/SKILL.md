@@ -37,6 +37,11 @@ Write a builder (`build_<asset>(tier)` returning a `Spec`) and add it to `REGIST
 - Animations slide a tag by whole voxels per frame. The viewer cannot turn a tag, so turning things are poses (`sail0` .. `sail5`) and
   growing or glowing things are **state tags** (hidden below the ground unless a frame shows them). `Spec.anim(name, frames, fps, text, fn)`.
   Give every asset `idle` and its working animation, and name the animation the game plays in `GAME_ANIMS`.
+- **Pace.** The game feels pastoral. Draw animations at a rate that looks right in the viewer, and let the game slow them: `js/c4-hires-art.js` plays
+  them at `PACE` (0.4) of the drawn rate at normal speed, from the sim clock (`S.t`, so pause stops them and 8x speeds them up), and at 4x and 8x it skips
+  frames (`stride`) so the art is not redrawn more often than it needs to be. Do not add a faster clock of your own. Things that follow the game's work
+  (a farm's crops, a tavern's guests) are not looped animations at all: they are poses taken from the sim's state, changing only when the state does.
+  The farm: each plot is four beds and every change (sown, low green, tall green, ripe, cut) sweeps across them one bed after another (`FARM_SWEEP`).
 - Lessons already paid for: parts of one tag overwrite each other but different tags may share a voxel (the page and the game keep one voxel
   per tag; the later part wins); a top board hides what is under it when seen from above (put loaves on top); keep hoists and carts out of
   the sail plane; a bed of wheat taller than it is wide looks wrong, keep crops low; do not stand a tall pole on the corner nearest the camera.
@@ -68,7 +73,7 @@ animations) and **skins** (the same rig in other colours or with parts switched 
 1. `python3 tools/make_c4_hires.py <names>` (builds specs in `assets/hires/`, the prompts file, and `assets/viewer/index.html`).
 2. Look at it in headless Chromium (the `headless-page-check` skill): open `assets/viewer/index.html#b=<id>&tier=<n>&anim=<name>&play=0`,
    screenshot every tier and several frames of every animation, and read the pictures. No page errors. Fix what looks wrong.
-3. Publish `assets/viewer/index.html` as an artifact (call the artifacts `guide` first; publish from the file; republish the same slug when
+3. For a review that you send on its own, make a self-contained page with only this round's assets: `python3 tools/make_c4_hires.py --bundle assets/viewer/review-<name>.html --groups <tab keys> --title "..."`, and publish that single file (it needs nothing else). The full viewer, `assets/viewer/index.html` with its `assets/viewer/data/*.js` (one file per asset, loaded when the asset is called, so the page stays small) as an artifact (call the artifacts `guide` first; publish from the file; republish the same slug when
    you change it) and give the user the link. **Wait for approval.** Do not write anything back to the game before it.
 
 ## 5. After approval: write it back
@@ -84,6 +89,8 @@ animations) and **skins** (the same rig in other colours or with parts switched 
 3. Add a line to `VERSIONS` in `js/c4-data.js` and the version in `campaign4.html`; mention new files in `SKILLS_SCHEMATIC.md`.
 4. Rules are not art: if the new drawing implies a rule (a farm with sixteen plots, a building tier), say so and ask. Do not change `js/c4-sim.js`.
 5. Commit on the working branch, push, open or update the draft PR.
+
+- **Footprints and tiers are rules.** A building's footprint (`size`, `w`, `h`) and what a tier adds (room in a home, a table in the tavern) are in `js/c4-data.js` and `js/c4-sim.js`. Draw first and ask; change them only when the user agrees, then check `node tools/c4_check.js` against `main`'s table.
 
 ## 6. Report
 

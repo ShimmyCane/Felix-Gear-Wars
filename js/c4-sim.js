@@ -235,7 +235,10 @@
   }
   function adultsIn(S, h) { return members(S, h).filter(function (v) { return isAdult(v) && !v.waiting; }).length; }
   // A home has room for another person when its people (adults and kids together) are under its size.
-  function roomIn(S, h) { return def(h.type).home && members(S, h).length < def(h.type).adults + def(h.type).kids && adultsIn(S, h) < def(h.type).adults; }
+  // A home's room: the base, plus what each stage adds (cottage and manor have stages; see tiers in c4-data).
+  function homeAdults(h) { var d = def(h.type); return d.adults + ((h.stage || 1) - 1) * ((d.tiers && d.tiers.adults) || 0); }
+  function homeKids(h) { var d = def(h.type); return d.kids + ((h.stage || 1) - 1) * ((d.tiers && d.tiers.kids) || 0); }
+  function roomIn(S, h) { return def(h.type).home && members(S, h).length < homeAdults(h) + homeKids(h) && adultsIn(S, h) < homeAdults(h); }
   function kidsIn(S, h) { return members(S, h).filter(function (v) { return !isAdult(v); }).length; }
   function homeQ(v) { return v.home ? (def(v.home.type).quality || 0) : 0; }
   function happiness(S, v) {
@@ -574,7 +577,7 @@
   }
   function upgrade(S, b) {
     var d = def(b.type);
-    if (!(d.every || d.farm || d.bar)) return 'that does not upgrade';
+    if (!(d.every || d.farm || d.bar || d.tiers)) return 'that does not upgrade';
     var stage = b.stage || 1, need = stage === 1 ? D.UNLOCK.tier2 : D.UNLOCK.tier3;
     if (D.LEVELS.indexOf(S.level) < D.UPGRADE.fromLevel && S.villagers.length < need) return 'upgrades open later in the campaign, or with ' + need + ' people';
     if (stage >= 3) return 'already at the top stage';
@@ -1687,7 +1690,7 @@
       var fed = ms.every(function (m) { return S.t - m.lastMeal <= hungerOf(m); });
       // a pregnancy: the mother (an adult woman) carries the child for a while, then it is born (see birthsDue)
       var expecting = ms.some(function (m) { return m.pregnant; });
-      if (!expecting && fed && adults >= 2 && kids < d.kids && ms.length < d.adults + d.kids && S.rng() < W.birthChance) {
+      if (!expecting && fed && adults >= 2 && kids < homeKids(h) && ms.length < homeAdults(h) + homeKids(h) && S.rng() < W.birthChance) {
         var parents = ms.filter(isAdult).slice(0, 2);
         var mother = parents.filter(function (p) { return p.sex === 'f'; })[0];
         if (mother) {
@@ -1858,9 +1861,9 @@
     S.buildings.forEach(function (b) {
       if (b.buffer < 0 || b.buffer > b.cap) bad.push('buffer ' + b.type);
       var d = def(b.type);
-      if (d.home && adultsIn(S, b) > d.adults) bad.push('adults in ' + b.type);
-      if (d.home && kidsIn(S, b) > d.kids) bad.push('kids in ' + b.type);
-      if (d.home && members(S, b).length > d.adults + d.kids) bad.push('people in ' + b.type);
+      if (d.home && adultsIn(S, b) > homeAdults(b)) bad.push('adults in ' + b.type);
+      if (d.home && kidsIn(S, b) > homeKids(b)) bad.push('kids in ' + b.type);
+      if (d.home && members(S, b).length > homeAdults(b) + homeKids(b)) bad.push('people in ' + b.type);
     });
     if (bad.length) { S.violations += bad.length; S.lastViolation = bad[0]; }
   }
@@ -1952,7 +1955,7 @@
     checkGoals(S);
   }
 
-  var api = { barInfo: barInfo, barCapacity: barCapacity, barTables: barTables, N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
+  var api = { homeAdults: homeAdults, homeKids: homeKids, barInfo: barInfo, barCapacity: barCapacity, barTables: barTables, N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
     goalProgress: goalProgress, buildable: buildable, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
     setMode: setMode, freeArea: freeArea, occupied: function (S, x, y) { return !!S.occ[key(x, y)]; }, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
