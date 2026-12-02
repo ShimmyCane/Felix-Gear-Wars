@@ -512,6 +512,8 @@
       ctx.fillStyle = ART.shade(base, 1); ctx.fill();
       ctx.strokeStyle = ART.shade(base, 0.97); ctx.lineWidth = 0.6; ctx.stroke();
     }
+    // the ground's decoration: tufts, flowers and pebbles on open ground (drawn only; it changes nothing in the rules)
+    if (S.decor && Z >= 0.2) drawDecor(GN);
     // when a villager is chosen, the places they can work are outlined in gold
     var sel = selVillager ? SIM.villagerAt(S, selVillager) : null;
     if (sel) {
@@ -679,6 +681,35 @@
       var f = (S.t - c.t) / 8, x = -40 + f * (cv.clientWidth + 80);
       ctx.fillText(icon('caravan'), x, 110);
     });
+  }
+  // A cell's random number from its valley's seed (0 to 1), the same every time it is drawn.
+  function cellRand(seed, i, j, k) {
+    var h = (seed ^ Math.imul(i + 1, 374761393) ^ Math.imul(j + 1, 668265263) ^ Math.imul(k + 1, 2147483629)) >>> 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
+    h = Math.imul(h ^ (h >>> 16), 2246822519) >>> 0;
+    return (h >>> 0) / 4294967296;
+  }
+  function drawDecor(GN) {
+    var d = S.decor, pal = d.palette || ['#f4d03f', '#ffffff'];
+    for (var j = 0; j < GN; j++) for (var i = 0; i < GN; i++) {
+      if (SIM.occupied(S, i, j)) continue;                       // what stands on a cell is drawn over the ground
+      if (Math.abs(i - SIM.STOCK.x) <= 2 && Math.abs(j - SIM.STOCK.y) <= 2) continue;   // the town centre stays clear
+      var r = cellRand(d.seed, i, j, 0), u = cellRand(d.seed, i, j, 1), v = cellRand(d.seed, i, j, 2);
+      var p = toScreen(i + 0.2 + 0.6 * u, j + 0.2 + 0.6 * v);
+      if (r < d.tufts) {                                          // a tuft of grass: three short blades
+        ctx.strokeStyle = '#4f8a3a'; ctx.lineWidth = 1.1; ctx.beginPath();
+        ctx.moveTo(p[0] - 3, p[1]); ctx.lineTo(p[0] - 4, p[1] - 5);
+        ctx.moveTo(p[0], p[1]); ctx.lineTo(p[0], p[1] - 6);
+        ctx.moveTo(p[0] + 3, p[1]); ctx.lineTo(p[0] + 4, p[1] - 5);
+        ctx.stroke();
+      } else if (r < d.tufts + d.flowers) {                       // a small flower
+        ctx.fillStyle = pal[Math.floor(cellRand(d.seed, i, j, 3) * pal.length)];
+        ctx.beginPath(); ctx.arc(p[0], p[1] - 2, 2.4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#e6b800'; ctx.beginPath(); ctx.arc(p[0], p[1] - 2, 0.9, 0, Math.PI * 2); ctx.fill();
+      } else if (r < d.tufts + d.flowers + d.pebbles) {           // a pebble
+        ctx.fillStyle = '#9a9488'; ctx.beginPath(); ctx.ellipse(p[0], p[1], 3, 1.8, 0, 0, Math.PI * 2); ctx.fill();
+      }
+    }
   }
   function drawPlot(cx, cy, w, h) {
     w = w || 1; h = h || w;

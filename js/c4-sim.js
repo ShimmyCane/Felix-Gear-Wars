@@ -76,6 +76,9 @@
       site.got = costOf(type); site.labour = site.need;
       finish(S, site);
     });
+    var world = pickWorld(levelId, S.N);
+    S.decor = world ? world.decor : defaultDecor(levelId);
+    if (world) applyWorld(S, world); else {
     // natural resources: shuffled with the level's own seed, away from the stockpile; the ones near the starting buildings first
     var cells = [], x, y, i, j, n, c = 0;
     var walkable = reach(S, null);                          // trees and rocks only where people can walk to them
@@ -128,8 +131,47 @@
       for (var wx = pond.x; wx < pond.x + 2; wx++) for (var wy = pond.y; wy < pond.y + 2; wy++) S.occ[key(wx, wy)] = { kind: 'water' };
       S.ponds.push({ cx: pond.x, cy: pond.y, size: 2, fish: D.WILD.pondStart, cap: D.WILD.fishCap, worker: null });
     }
+    }
     for (n = 0; n < (lv.villagers || 2); n++) addPerson(S, { age: 18 + Math.floor(S.rng() * 17), home: null, hungry: true });
     return S;
+  }
+  // The valleys from js/c4-worlds.js: level 1-1 has its own; free play picks one at random (it must match the grid size).
+  function pickWorld(levelId, n) {
+    var all = typeof C4WORLDS !== 'undefined' ? C4WORLDS : null;
+    if (!all) return null;
+    if (levelId === '1-1' && all['1-1'] && all['1-1'].n === n) return all['1-1'];
+    if (levelId === 'free' && all.free) {
+      var ok = all.free.filter(function (w) { return w.n === n; });
+      if (ok.length) return ok[Math.floor(Math.random() * ok.length)];
+    }
+    return null;
+  }
+  // The decoration of a valley that has no world of its own: a seed from the level's name.
+  function defaultDecor(levelId) {
+    return { seed: hashId(levelId), tufts: 0.14, flowers: 0.06, pebbles: 0.02, palette: ['#e8553b', '#f4d03f', '#ffffff'] };
+  }
+  // Puts a valley's woods, rocks and ponds on the grid. Anything already standing there is skipped.
+  function applyWorld(S, w) {
+    var groups = {};
+    w.trees.forEach(function (t) {
+      var q = { x: t[0], y: t[1] };
+      if (S.occ[key(q.x, q.y)] || dist(q, STOCK) <= 2) return;
+      var tr = { kind: 'tree', cx: q.x, cy: q.y, phase: W.treePhases, worker: null, t: 0, variant: t[2] };
+      S.trees.push(tr); S.occ[key(q.x, q.y)] = { kind: 'tree', ref: tr };
+      if (t[3] >= 0) (groups[t[3]] = groups[t[3]] || []).push(tr); else S.woods.push(newWood(S, [tr]));
+    });
+    Object.keys(groups).forEach(function (g) { S.woods.push(newWood(S, groups[g])); });
+    w.rocks.forEach(function (r) {
+      var q = { x: r[0], y: r[1] };
+      if (S.occ[key(q.x, q.y)] || dist(q, STOCK) <= 2) return;
+      var rk = { kind: 'rock', cx: q.x, cy: q.y, phase: W.rockPhases, worker: null, t: 0 };
+      S.rocks.push(rk); S.occ[key(q.x, q.y)] = { kind: 'rock', ref: rk };
+    });
+    w.ponds.forEach(function (p) {
+      if (freeArea(S, p[0], p[1], 2, 2) !== null) return;
+      for (var wx = p[0]; wx < p[0] + 2; wx++) for (var wy = p[1]; wy < p[1] + 2; wy++) S.occ[key(wx, wy)] = { kind: 'water' };
+      S.ponds.push({ cx: p[0], cy: p[1], size: 2, fish: D.WILD.pondStart, cap: D.WILD.fishCap, worker: null });
+    });
   }
 
   // A wood (a group of trees) with the game that lives in it: rabbits, and sometimes a deer.
@@ -286,6 +328,7 @@
     return best;
   }
   function freeArea(S, x0, y0, w, h) {
+    h = h || w;
     for (var x = x0; x < x0 + w; x++) for (var y = y0; y < y0 + h; y++) {
       if (x < 0 || y < 0 || x >= S.N || y >= S.N) return 'off the grid';
       var o = S.occ[key(x, y)];
@@ -1579,7 +1622,7 @@
       return null;
     }
     return {
-      v: 1, level: S.level.id, allowed: S.allowed, t: S.t, levelStart: S.levelStart, done: S.done, stars: S.stars,
+      v: 1, level: S.level.id, allowed: S.allowed, decor: S.decor, t: S.t, levelStart: S.levelStart, done: S.done, stars: S.stars,
       stock: S.stock, made: S.made, fedRun: S.fedRun, nextId: S.nextId, nextBirth: S.nextBirth, nextImmigrant: S.nextImmigrant,
       jobBoard: S.jobBoard.map(function (b) { return bIdx.get(b); }), dispatchT: S.dispatchT, regrowT: S.regrowT || 0, fishT: S.fishT || 0, tradeT: S.tradeT || 0, taxT: S.taxT || 0,
       villagers: S.villagers.map(function (v) {
@@ -1608,12 +1651,13 @@
     var lv = D.levelById(d.level);
     if (!lv || d.v !== 1) throw new Error('not a valley save');
     if (d.stockAt) { STOCK.x = d.stockAt[0]; STOCK.y = d.stockAt[1]; }
+    var decor = d.decor || defaultDecor(d.level);
     var S = {
       level: lv, t: d.t, rng: rng(hashId(d.level) + Math.floor(d.t)), stock: d.stock, reserved: zero(), made: d.made,
       sites: [], buildings: [], stores: [], trees: [], rocks: [], woods: [], ponds: [], occ: {}, villagers: [], builders: [],
       camp: { camp: true, cx: STOCK.x, cy: STOCK.y, size: 1, meals: 0 }, done: d.done, stars: d.stars, goalsDone: [],
       fedRun: d.fedRun, log: [], nextId: d.nextId, nextBirth: d.nextBirth, nextImmigrant: d.nextImmigrant, dispatchT: d.dispatchT,
-      violations: 0, lastViolation: null, allowed: d.allowed, levelStart: d.levelStart, regrowT: d.regrowT, fishT: d.fishT,
+      violations: 0, lastViolation: null, allowed: d.allowed, decor: decor, levelStart: d.levelStart, regrowT: d.regrowT, fishT: d.fishT,
       tradeT: d.tradeT, taxT: d.taxT, jobBoard: []
     };
     RES.forEach(function (k) { if (S.stock[k] === undefined) S.stock[k] = 0; if (S.made[k] === undefined) S.made[k] = 0; });
@@ -1768,7 +1812,7 @@
   var api = { N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
     goalProgress: goalProgress, buildable: buildable, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
-    freeArea: freeArea, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
+    freeArea: freeArea, occupied: function (S, x, y) { return !!S.occ[key(x, y)]; }, costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
     hairOf: hairOf, clothOf: clothOf, heightOf: heightOf, nextLevel: nextLevel, serialize: serialize, deserialize: deserialize, workRate: workRate, upgrade: upgrade, damage: damage, ruin: ruin, effOf: effOf, crossBonus: crossBonus, deathChance: deathChance, setCrop: setCrop, yieldOut: yieldOut, tierOf: tierOf, brings: brings };
   root.C4SIM = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
