@@ -83,6 +83,7 @@
     nightLength: 15, nightSpeed: 4, // the last 15 seconds of each day: people sleep at home and the world runs four times faster
     laborShare: 0.05,              // no more than a quarter of the adults carry and build at once (the rest work their trades)
     postAfter: 120,               // a vacancy open this long goes on the job board (seconds)
+    carryMult: 1,                  // labourers carry this many times the usual load (set in the Settings drawer)
     caravanUnits: 100,             // a market's caravan takes up to this many surplus units, and brings up to this many of what is short
     caravanEvery: 180,             // and it comes once a year (one 180-second day)
     childWork: 6,                  // children can work from this age, at 25% speed, growing to 100% by 12 (they go to school until then)

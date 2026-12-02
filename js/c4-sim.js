@@ -689,7 +689,7 @@
     var need = site.cost[item] - site.got[item] - site.claimed[item];
     var src = supplySource(S, item);
     var cart = takeCart(S);
-    var amt = Math.min(W.carry * (cart ? 2 : 1), need, available(S, src));
+    var amt = Math.min(Math.max(1, Math.round(W.carry * W.carryMult)) * (cart ? 2 : 1), need, available(S, src));
     if (amt <= 0) { if (cart) S.cartsOut--; return false; }
     S.reserved[src] += amt; site.claimed[item] += amt;
     var sp = storePt(nearestStore(S, pointOf(site))), tp = pointOf(site);
@@ -708,7 +708,7 @@
   // Output moves carry 2; a specialist carrier carries 3 and an expert 4.
   function carryOf(S, v, b) {
     var tier = tierOf(effOf(S, v.id, b.type));
-    var c = W.carryOut + (tier === 'expert' ? 2 : tier === 'specialist' ? 1 : 0);
+    var c = Math.max(1, Math.round((W.carryOut + (tier === 'expert' ? 2 : tier === 'specialist' ? 1 : 0)) * W.carryMult));
     return isAdult(v) ? c : Math.max(1, Math.round(c * workRate(v)));   // a child carries at their pace, and at least one unit
   }
   // The nearest building that takes this item in and has room for it, or null.
@@ -753,7 +753,7 @@
   function assignRun(S, v, b, item) {
     var have = b.inbox[item] || 0;
     var cart = takeCart(S);
-    var amt = Math.min(W.carryIn * (cart ? 2 : 1), storeOf(b) - have, available(S, item));
+    var amt = Math.min(Math.max(1, Math.round(W.carryIn * W.carryMult)) * (cart ? 2 : 1), storeOf(b) - have, available(S, item));
     if (amt <= 0) { if (cart) S.cartsOut--; return false; }
     S.reserved[item] += amt;
     var bp = pointOf(b), sp = storePt(nearestStore(S, bp));
@@ -773,7 +773,7 @@
     var item = bestFood(S);
     if (!item) return false;
     var cart = takeCart(S);
-    var amt = Math.min(W.carry * (cart ? 2 : 1), hungry.length, available(S, item));
+    var amt = Math.min(Math.max(1, Math.round(W.carry * W.carryMult)) * (cart ? 2 : 1), hungry.length, available(S, item));
     if (amt <= 0) { if (cart) S.cartsOut--; return false; }
     S.reserved[item] += amt;
     var hp = pointOf(h), sp = storePt(nearestStore(S, hp));
