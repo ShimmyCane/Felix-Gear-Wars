@@ -806,6 +806,33 @@
     v.task = k;
     return true;
   }
+  // Supper: as the evening starts, a household sends one free member to the stockpile for up to three times a usual
+  // carry of food, then the hungry members eat at home.
+  function assignSupper(S, v, h) {
+    var mem = members(S, h), need = mem.filter(function (m) { return S.t - m.lastMeal > hungerOf(m); }).length;
+    if (!need) return false;
+    var item = bestFood(S);
+    if (!item) return false;
+    var amt = Math.min(Math.max(1, Math.round(3 * W.carry * W.carryMult)), need, available(S, item));
+    if (amt <= 0) return false;
+    S.reserved[item] += amt;
+    var hp = pointOf(h), sp = storePt(nearestStore(S, hp));
+    var k = { kind: 'supper', ref: h, item: item, amt: amt, reserve: true, picked: false, i: 0, t: 0, end: hp };
+    k.legs = [
+      walkLeg(S, vpos(v), sp),
+      actLeg(sp, 0.5, function () { S.stock[item] -= k.amt; S.reserved[item] -= k.amt; k.picked = true; return true; }),
+      walkLeg(S, sp, hp, true),
+      actLeg(hp, 1, function () {
+        var list = members(S, h).filter(function (m) { return S.t - m.lastMeal > hungerOf(m); }).sort(function (a, b) { return a.lastMeal - b.lastMeal; });
+        for (var q = 0; q < k.amt && q < list.length; q++) eat(S, list[q], item);
+        k.amt = 0;
+        return true;
+      })
+    ];
+    v.task = k;
+    h.suppersDay = Math.floor(S.t / W.year);
+    return true;
+  }
   function assignMeal(S, v, h) {
     var hungry = members(S, h).filter(function (m) { return S.t - m.lastMeal > hungerOf(m); });
     if (!hungry.length) return false;
@@ -1019,6 +1046,13 @@
   }
   function dispatch(S) {
     if (W.autoStock) autoStock(S);
+    // as the evening starts, each household sends one free member for supper (once a day)
+    var phase = S.t % W.year, evening = phase >= W.year - W.nightLength - 40 && phase < W.year - W.nightLength;
+    if (evening) S.buildings.forEach(function (h) {
+      if (!def(h.type).home || h.suppersDay === Math.floor(S.t / W.year)) return;
+      var v = S.villagers.filter(function (x) { return !x.task && x.home === h && isAdult(x); })[0];
+      if (v) assignSupper(S, v, h);
+    });
     // the hungry who are free go and get their own food
     S.villagers.forEach(function (v) { if (!v.task && S.t - v.lastMeal > hungerOf(v)) assignSelfMeal(S, v); });
     requests(S).forEach(function (r) {
