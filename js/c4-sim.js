@@ -55,7 +55,7 @@
     if (!lv) throw new Error('no level ' + levelId);
     // a sub-level with a saved layout (js/c4-worlds.js: the map, buildings and people it starts with) begins in it
     var saved = typeof C4WORLDS !== 'undefined' && C4WORLDS.layouts && C4WORLDS.layouts[levelId];
-    if (saved) return deserialize(JSON.parse(JSON.stringify(saved)));
+    if (saved) { var sd = deserialize(JSON.parse(JSON.stringify(saved))); ensureMix(sd); return sd; }
     // the stockpile and the Town hall sit in the middle of the valley; each ring grows out around it
     STOCK.x = STOCK.y = Math.floor(sizeFor(levelIndex(levelId)) / 2);
     var S = {
@@ -136,8 +136,39 @@
       S.ponds.push({ cx: pond.x, cy: pond.y, size: 2, fish: D.WILD.pondStart, cap: D.WILD.fishCap, worker: null });
     }
     }
+    ensureMix(S);
     for (n = 0; n < (lv.villagers || 2); n++) addPerson(S, { age: 18 + Math.floor(S.rng() * 17), home: null, hungry: true });
     return S;
+  }
+  // The valley's mix: enough standing wood, stone rocks (not ore) and a pond with fish, whatever the level. Where
+  // the generated or saved valley is short of one, the missing ones are added near the stockpile (three to ten cells).
+  var MIX = { trees: 14, rocks: 6, ponds: 1 };
+  function ensureMix(S) {
+    var VAR = ['round', 'pine', 'birch', 'bush'];
+    var trees = S.trees.filter(function (t) { return t.phase > 0; }).length;
+    var rocks = S.rocks.filter(function (r) { return r.phase > 0 && !r.ore; }).length;
+    var cells = [];
+    for (var x = 0; x < S.N; x++) for (var y = 0; y < S.N; y++) {
+      var d = Math.abs(x - STOCK.x) + Math.abs(y - STOCK.y);
+      if (d >= 3 && d <= 10 && !S.occ[key(x, y)]) cells.push({ x: x, y: y, score: d + S.rng() * 3 });
+    }
+    cells.sort(function (a, b) { return a.score - b.score; });
+    cells.forEach(function (q) {
+      if (S.occ[key(q.x, q.y)]) return;
+      if (trees < MIX.trees && (rocks >= MIX.rocks || S.rng() < 0.7)) {
+        var tr = { kind: 'tree', cx: q.x, cy: q.y, phase: W.treePhases, worker: null, t: 0, variant: VAR[Math.floor(S.rng() * VAR.length)] };
+        S.trees.push(tr); S.occ[key(q.x, q.y)] = { kind: 'tree', ref: tr }; S.woods.push(newWood(S, [tr])); trees++;
+      } else if (rocks < MIX.rocks) {
+        var rk = { kind: 'rock', cx: q.x, cy: q.y, phase: W.rockPhases, worker: null, t: 0 };
+        S.rocks.push(rk); S.occ[key(q.x, q.y)] = { kind: 'rock', ref: rk }; rocks++;
+      }
+    });
+    for (var p = 0; S.ponds.length < MIX.ponds && p < cells.length; p++) {
+      var c = cells[p];
+      if (freeArea(S, c.x, c.y, 2, 2) !== null) continue;
+      for (var wx = c.x; wx < c.x + 2; wx++) for (var wy = c.y; wy < c.y + 2; wy++) S.occ[key(wx, wy)] = { kind: 'water' };
+      S.ponds.push({ cx: c.x, cy: c.y, size: 2, fish: D.WILD.pondStart, cap: D.WILD.fishCap, worker: null });
+    }
   }
   // The valleys from js/c4-worlds.js: level 1-1 has its own; free play picks one at random (it must match the grid size).
   function pickWorld(levelId, n) {
@@ -1849,6 +1880,7 @@
     S.level = lv;
     var oldN = gridN(S), newN = sizeFor(levelIndex(id));
     if (newN > oldN) { var w = (newN - oldN) / 2; shiftWorld(S, w); S.N = newN; growRing(S, oldN, w); S.log.push({ t: S.t, text: 'the valley grew by a ring' }); }
+    ensureMix(S);
     S.levelStart = S.t;
     S.done = false;
     S.stars = 0;
