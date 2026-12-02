@@ -5,4 +5,4 @@ Your work rolls out through the gate, or stands over the river, and people stop 
 ## Choices
 
 - [176] Go with it as its mechanic {forge+1, defence+1}
-- [31] Stay and keep the foundry running {forge+1, works+1, strength+1}
+- [211] Stay and keep the foundry running {forge+1, works+1, strength+1}

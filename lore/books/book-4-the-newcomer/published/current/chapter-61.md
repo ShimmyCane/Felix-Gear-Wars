@@ -23,4 +23,4 @@ You could keep going. Corby is waiting. Or you could stop, now, today, and take 
 ## Choices
 
 - [67] Sell him more and more {coins+3, chaos+1}
-- [11] Stop now and pay Bartle back {good+1, law+1, coins-1, ledger+1, item:purse}
+- [209] Stop now and pay Bartle back {good+1, law+1, coins-1, ledger+1, item:purse}

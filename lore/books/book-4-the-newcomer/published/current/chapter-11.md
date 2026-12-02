@@ -1,14 +1,14 @@
 # Page 11: Knot 1: The Heart Leaves the Meadow
 
-The years go by in the meadow, the way years do.
+One season goes by in the meadow, and it is the longest season you have ever known.
 
-The Horde comes in waves, and the wall holds, and the bell on the bridge rings every morning. The gear-fighters march down from the hill. Sergeant Thorne goes grey. Ivo grows tall. Oda gets very old, and climbs the hill a little more slowly every year, and never once lets anyone carry her oil can except you.
+The Horde comes in waves, and the wall holds, and the bell on the bridge rings every morning. The gear-fighters march down from the hill. Sergeant Thorne's voice goes hoarse. Ivo stays up so many nights that the lantern on the hill is never lit by anyone else. Oda climbs the hill a little slower with every cold morning, and never once lets anyone carry her oil can except you.
 
-You grow up. Whatever you did in those first weeks, you kept doing, more or less, and got better at it. People in the meadow know your name now, which is more than you had when you came.
+You are not the newcomer any more. Whatever you did in those first weeks, you kept doing, and got better at it. People in the meadow know your name now, which is more than you had when you came.
 
 And then one evening, a letter arrives from three valleys away.
 
-It is from a village called the Gear Works, which has mills and forges and a granary and a great many people. If the Heart ever needs more hands to keep it than one meadow can give, says the letter, it would be welcome there.
+It is from a village called the Gear Works, which has mills and forges and a granary and a great many hands. If the Heart ever needs more people to keep it than one meadow can give, says the letter, it would be welcome there.
 
 Ivo reads it on the hill, beside the Keeping Wheel, with the Heart ticking under the floor. You are there. So is Oda.
 

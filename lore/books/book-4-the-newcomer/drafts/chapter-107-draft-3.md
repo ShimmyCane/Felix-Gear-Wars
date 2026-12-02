@@ -4,5 +4,5 @@ You read the runes over the whole Horde pit. Hundreds of rusted dead climb out o
 
 ## Choices
 
-- [22] Command them to stand still and wait {grave+1, law+1}
+- [210] Command them to stand still and wait {grave+1, law+1}
 - [108] Let them march wherever they like

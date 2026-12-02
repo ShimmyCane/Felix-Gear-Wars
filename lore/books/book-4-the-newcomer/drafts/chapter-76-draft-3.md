@@ -21,5 +21,5 @@ She means it. You can see that she means it.
 ## Choices
 
 - [167] Hold the new gate through the first winter {defence+1, works+1}
-- [22] Ride out after the Horde at the ford {spear+1, strength+1}
+- [210] Ride out after the Horde at the ford {spear+1, strength+1}
 - [77] Take your pay and buy a farm below the Keep {coins+2}

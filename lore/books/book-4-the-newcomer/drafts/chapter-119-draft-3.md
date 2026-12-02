@@ -4,6 +4,6 @@ At Captain Ring's bell the battle is everywhere at once, and Sefa needs both you
 
 ## Choices
 
-- [31] Sit with a dying man until the bell stops {healing+1, good+1}
-- [31] Run the wounded back under the arrows {defence+1, works+1}
+- [211] Sit with a dying man until the bell stops {healing+1, good+1}
+- [211] Run the wounded back under the arrows {defence+1, works+1}
 - [179] Crawl out alone to the wounded between the lines

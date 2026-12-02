@@ -4,5 +4,5 @@ The Horde captain the monks carried in is old, and very ill, and he still has th
 
 ## Choices
 
-- [31] Heal him and let him go home {good+1, horde+1, healing+1}
-- [31] Hand him to Tobin as a prisoner {law+1, works+1, charisma+1}
+- [211] Heal him and let him go home {good+1, horde+1, healing+1}
+- [211] Hand him to Tobin as a prisoner {law+1, works+1, charisma+1}

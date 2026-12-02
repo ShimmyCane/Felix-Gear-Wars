@@ -4,5 +4,5 @@ Twenty runes at once, and the cloud spreads over the whole sky. It holds. Then, 
 
 ## Choices
 
-- [31] Hold your half of the cloud till dawn {runes+1, defence+1}
+- [211] Hold your half of the cloud till dawn {runes+1, defence+1}
 - [124] Pull the whole cloud onto yourself

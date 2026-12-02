@@ -22,5 +22,5 @@ You could trust her. Let her choose: hold here, where she promised, or slip thro
 
 ## Choices
 
-- [31] Trust Bea to choose her moment {speech+1, charisma+1}
-- [31] Give every order yourself {law+1, defence+1}
+- [211] Trust Bea to choose her moment {speech+1, charisma+1}
+- [211] Give every order yourself {law+1, defence+1}

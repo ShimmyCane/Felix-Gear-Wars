@@ -4,5 +4,5 @@ The Horde villages and the Works begin to trade, a cart at a time, and both of t
 
 ## Choices
 
-- [22] Carry the first trade between them {trade+1, horde+1, works+1, charisma+1}
-- [22] Teach Horde children the Works' letters {speech+1, good+1, item:letter}
+- [210] Carry the first trade between them {trade+1, horde+1, works+1, charisma+1}
+- [210] Teach Horde children the Works' letters {speech+1, good+1, item:letter}

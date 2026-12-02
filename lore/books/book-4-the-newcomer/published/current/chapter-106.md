@@ -5,4 +5,4 @@ Your dead dig and carry and never tire, and the field has never looked so tidy. 
 ## Choices
 
 - [107] Raise the whole Horde pit {grave+2, evil+2}
-- [22] Stop before it is too late {good+1, charisma+1}
+- [210] Stop before it is too late {good+1, charisma+1}

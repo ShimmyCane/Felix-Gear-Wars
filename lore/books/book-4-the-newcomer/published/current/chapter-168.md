@@ -4,5 +4,5 @@ You lead six spears into the mist after them. In a field by the river, you see i
 
 ## Choices
 
-- [22] Mark the place and bring back word {intelligence+1, works+1, item:mistmap}
+- [210] Mark the place and bring back word {intelligence+1, works+1, item:mistmap}
 - [169] Step where they stepped

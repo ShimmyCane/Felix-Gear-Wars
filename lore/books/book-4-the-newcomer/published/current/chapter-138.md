@@ -20,5 +20,5 @@ It is still raining. Nobody at the gate has moved.
 
 ## Choices
 
-- [38] Meet them at the gate {charisma+1, good+1}
-- [38] Hire new workers from the Horde villages {horde+1, coins+2, charisma+1}
+- [212] Meet them at the gate {charisma+1, good+1}
+- [212] Hire new workers from the Horde villages {horde+1, coins+2, charisma+1}

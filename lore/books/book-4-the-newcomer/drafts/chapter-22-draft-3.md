@@ -1,22 +1,22 @@
 # Page 22: Knot 2: The Gate Opens
 
-More years go by. There is grey in your hair now, and your knees tell you when it is going to rain.
+Another season goes by. It is high summer, the road is behind you, and your boots have gone soft with use.
 
-The Works reached the Battlemage Keep a long time ago, and built itself again on the hill: a farm first, then a sawmill, a mine, a market, a barracks, a forge. The Horde came back, wave after wave, out of nowhere, and the Works held. Wherever you spent those years, on the roads or in the halls or far away in the old meadow, the news reached you in the end, the way news does.
+The Works reached the Battlemage Keep not long ago, and built itself again on the hill: a farm first, then a sawmill, a mine, a market, a barracks, a forge. The Horde came back, wave after wave, out of nowhere, and the Works held. Wherever you spent these months, on the roads or in the halls or far away in the old meadow, the news reached you in the end, the way news does.
 
-And then one summer, it brings you to the Keep.
+And then one morning, it brings you to the Keep.
 
-Under the Keep, in a cellar nobody knew was there, there is a ring of old gears, taller than a door, standing on its edge. It has been silent for years. Now it is turning. The space inside it has gone silver, like a pond on a still day, and on the other side, if you look, you can see a road. A road in the Horde's own land, a long way off, with the Rust Gate at the end of it, and the old Rust King asleep beyond.
+Under the Keep, in a cellar nobody knew was there, there is a ring of old gears, taller than a door, standing on its edge. It has been silent since before anyone can remember. Now it is turning. The space inside it has gone silver, like a pond on a still day, and on the other side, if you look, you can see a road. A road in the Horde's own land, a long way off, with the Rust Gate at the end of it, and the old Rust King asleep beyond.
 
-"A gate," says Pim, who keeps the Works' ledger now, and who was a child with a pencil behind one ear on the long road, years ago. "It carries four squads a turn. No more. Four squads at a time, to the far side, to end this."
+"A gate," says Pim, who keeps the Works' ledger now, and who was a child with a pencil behind one ear on the long road. "It carries four squads a turn. No more. Four squads at a time, to the far side, to end this."
 
-The courtyard of the Keep is full of people. A young captain called Tobin Ashgrove is choosing his squad. Mara Quill, grey and bent now with her spectacles on a string, is looking for someone who can count money for an army. The healers want field healers. The wizards want battlemages. The Keep wants someone to train the green trainees who keep arriving through other, smaller rings. And the foundry wants smiths, for something big and new.
+The courtyard of the Keep is full of people. A young captain called Tobin Ashgrove is choosing his squad. Mara Quill, with her spectacles on a string, is looking for someone who can count money for an army. The healers want field healers. The wizards want battlemages. The Keep wants someone to train the green trainees who keep arriving through other, smaller rings. And the foundry wants smiths, for something big and new.
 
-There are other people in the courtyard too, people who have spent their lives in darker trades, watching it all from the edges. A Horde captain under a white flag wants someone to talk to her people, and traders are loading wagons to follow the army.
+There are other people in the courtyard too, people who have spent these months in darker trades, watching it all from the edges. A Horde captain under a white flag wants someone to talk to her people, and traders are loading wagons to follow the army.
 
-And there is a little farm going spare, on the slope below the Keep, for anyone who has done enough, and would like to watch the young ones go.
+And there is a little farm going spare, on the slope below the Keep, for anyone who would like to keep a calling close to home, and watch the squads go.
 
-You look at the silver ring. Your knees ache. Your heart is going faster than it has in years.
+You look at the silver ring. Your heart is going faster than it has since the morning you first heard the Heart tick.
 
 ## Choices
 

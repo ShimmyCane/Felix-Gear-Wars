@@ -4,5 +4,5 @@ You lead the raiders into the marsh instead, where they sink to their knees, the
 
 ## Choices
 
-- [22] Go to the Works and confess {law+1, works+1, speech+1}
-- [22] Hide among the Horde villages {horde+1, chaos+1, charisma+1}
+- [210] Go to the Works and confess {law+1, works+1, speech+1}
+- [210] Hide among the Horde villages {horde+1, chaos+1, charisma+1}

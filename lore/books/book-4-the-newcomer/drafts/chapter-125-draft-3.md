@@ -4,5 +4,5 @@ Your rusted army takes the Stone Gate. The Horde kneels in the mud. Somebody bri
 
 ## Choices
 
-- [31] Take the crown and hold the gate {evil+2, grave+1, item:crown, intelligence+1}
+- [211] Take the crown and hold the gate {evil+2, grave+1, item:crown, intelligence+1}
 - [127] Wear the crown into the Rust Throne room

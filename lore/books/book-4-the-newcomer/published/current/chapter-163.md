@@ -4,5 +4,5 @@ Linnet's bakery opens on a cold morning, with your silver in its till and flour 
 
 ## Choices
 
-- [11] Learn to bake and keep the shop with Linnet {trade+1, charisma+1, item:bread}
-- [11] Bake for the Horde companies and learn their ways {horde+1, coins+1, trade+1, item:bread}
+- [209] Learn to bake and keep the shop with Linnet {trade+1, charisma+1, item:bread}
+- [209] Bake for the Horde companies and learn their ways {horde+1, coins+1, trade+1, item:bread}

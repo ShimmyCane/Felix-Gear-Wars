@@ -16,6 +16,6 @@ The bell on the bridge rings once, out of habit, and then is quiet.
 
 ## Choices
 
-- [50] Stay, and grow old with the meadow
+- [50] Stay, and keep the meadow going
 - [13] Take the old pegboard gears to the Works and learn their craft {forge+1, intelligence+1, item:gear}
 - [172] Go down to the old wall, where a lost Horde company has camped {spear+1}

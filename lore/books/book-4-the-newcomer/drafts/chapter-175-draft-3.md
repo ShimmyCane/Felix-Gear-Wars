@@ -4,5 +4,5 @@ You promised the Horde captains anything to end the war fast, and now Gate Capta
 
 ## Choices
 
-- [31] Keep your word, whatever it costs {law+1, coins-2, trap, charisma+1}
-- [31] Break it and run back through the gate {chaos+1, horde-1, trap, stealth+1, dexterity+1}
+- [211] Keep your word, whatever it costs {law+1, coins-2, trap, charisma+1}
+- [211] Break it and run back through the gate {chaos+1, horde-1, trap, stealth+1, dexterity+1}

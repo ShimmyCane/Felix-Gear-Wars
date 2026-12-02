@@ -20,5 +20,5 @@ You could climb back up the stair and wake her and tell her what you found. Or y
 
 ## Choices
 
-- [11] Climb back up and tell Oda what you found {good+1, runes+1}
+- [209] Climb back up and tell Oda what you found {good+1, runes+1}
 - [65] Go deeper into the dark

@@ -22,6 +22,6 @@ The ladle is waiting by the furnace.
 
 ## Choices
 
-- [38] Stop the works and mend the ladle yourself {good+1, coins-2, ledger+1, forge+1}
+- [212] Stop the works and mend the ladle yourself {good+1, coins-2, ledger+1, forge+1}
 - [141] Leave the works and make tools in a shop of your own (needs forge 2) {forge+1}
 - [139] Pour one more batch first

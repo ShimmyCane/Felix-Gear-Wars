@@ -4,5 +4,5 @@ You lose. All of it, and then a little more that you did not have. The guards ar
 
 ## Choices
 
-- [11] Work off the debt on the night watch {spear+1, defence+1, coins-2, trap}
-- [11] Slip away from the debt before dawn {stealth+1, chaos+1, coins-2, trap, dexterity+1}
+- [209] Work off the debt on the night watch {spear+1, defence+1, coins-2, trap}
+- [209] Slip away from the debt before dawn {stealth+1, chaos+1, coins-2, trap, dexterity+1}

@@ -22,5 +22,5 @@ You could tell him there is something wrong, and offer to find out who. It would
 
 ## Choices
 
-- [11] Find out where the sacks are going {ledger+1, law+1, intelligence+1}
-- [11] Ask for wages instead of thanks {coins+2, ledger+1, item:purse, intelligence+1}
+- [197] Find out where the sacks are going {ledger+1, law+1, intelligence+1}
+- [201] Ask for wages instead of thanks {coins+2, ledger+1, item:purse, intelligence+1}

@@ -4,5 +4,5 @@ You have bargained with both sides once too often. Now both of them know your fa
 
 ## Choices
 
-- [31] Vanish into the Horde camps and start again, alone {stealth+1, horde+1}
+- [211] Vanish into the Horde camps and start again, alone {stealth+1, horde+1}
 - [178] Sell one more secret, the biggest yet

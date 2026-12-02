@@ -4,5 +4,5 @@ On the Reed Road your tank goes into the marsh up to its belly and stops. The Ho
 
 ## Choices
 
-- [31] Dig it out under the arrows {forge+1, defence+1, health-1}
-- [31] Leave it and get the crew out {good+1, charisma+1}
+- [206] Dig it out under the arrows {forge+1, defence+1, health-1}
+- [208] Leave it and get the crew out {good+1, charisma+1}

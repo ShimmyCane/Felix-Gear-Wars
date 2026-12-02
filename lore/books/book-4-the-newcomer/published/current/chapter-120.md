@@ -5,4 +5,4 @@ The Silent Bell fills with wounded from both sides. Hal holds the road outside o
 ## Choices
 
 - [174] Heal the Horde captain the monks carried in {horde+1, healing+1, health+1}
-- [31] Teach the monks to stitch {speech+1}
+- [211] Teach the monks to stitch {speech+1}

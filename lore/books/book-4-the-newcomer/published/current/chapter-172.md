@@ -4,5 +4,5 @@ The Horde company by the old wall is twelve soldiers, ragged and thin, with no c
 
 ## Choices
 
-- [22] Talk them into settling as farmers in the empty houses {horde+1, speech+1, good+1, charisma+1}
-- [22] Hold the old wall against them with Tomas {spear+1, defence+1}
+- [210] Talk them into settling as farmers in the empty houses {horde+1, speech+1, good+1, charisma+1}
+- [210] Hold the old wall against them with Tomas {spear+1, defence+1}
