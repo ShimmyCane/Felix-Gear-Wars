@@ -2040,16 +2040,22 @@
     return S.buildings.reduce(function (n, b) { var d = def(b.type); return n + (d.home ? (d.adults || 0) + (d.kids || 0) : 0); }, 0);
   }
   // The first thing the valley lacks, in order: the food chain, then a home, then the wood and stone to keep building.
-  // The tiers the balancer builds from, by population: tier 1 at the start; tier 2 from fifty people; tier 3 from a hundred.
-  // Goal buildings are not tiered (a level cannot be finished without them).
-  var BASE_BUILDINGS = ['house', 'shack', 'bakery', 'townhall', 'forester', 'store'];
+  // Three tiers. Tier 1: the base buildings (huts, shacks, the town hall, foresters, stores) and the tier 1 list in
+  // js/c4-data.js, with the farm, mill and bakery chain. Tier 2 opens at fifty people. From a hundred people the
+  // balancer upgrades producers instead of building tier 3. Goal buildings are not tiered: a level needs them.
+  var BASE_BUILDINGS = ['house', 'shack', 'townhall', 'forester', 'store'];
+  var TIER2_AT = 50, UPGRADE_AT = 100;
+  function tierOf(t) {
+    if (BASE_BUILDINGS.indexOf(t) >= 0 || D.TIER1.indexOf(t) >= 0 || t === 'bakery') return 1;
+    if (D.TIER2.indexOf(t) >= 0) return 2;
+    if (D.TIER3.indexOf(t) >= 0) return 3;
+    return 0;
+  }
   function balanceNeeds(S, st) {
     var people = S.villagers.length, food = FOOD_KINDS.reduce(function (n, f) { return n + (S.stock[f] || 0); }, 0);
     var tierOk = function (t) {
-      if (BASE_BUILDINGS.indexOf(t) >= 0 || D.TIER1.indexOf(t) >= 0) return true;
-      if (D.TIER2.indexOf(t) >= 0) return people >= D.UNLOCK.tier2 / 2;
-      if (D.TIER3.indexOf(t) >= 0) return people >= D.UNLOCK.tier2;
-      return false;
+      var tier = tierOf(t);
+      return tier === 1 || (tier === 2 && people >= TIER2_AT);
     };
     var allowed = function (t) { return S.allowed.indexOf(t) >= 0 && tierOk(t); };
     var out = [], add = function (t) { if (t && out.indexOf(t) < 0) out.push(t); };
@@ -2074,7 +2080,7 @@
       [['farm', farmsWant], ['mill', Math.ceil(farmsWant / 2)], ['bakery', Math.ceil(farmsWant / 2)], ['hunting', Math.ceil(people / 25)], ['fishery', 1]]
         .forEach(function (c) { if (countOf(S, c[0]) < c[1] && allowed(c[0])) add(c[0]); });
       // from fifty people a tavern serves the meat as sausages (a tier 2 food)
-      if (people >= D.UNLOCK.tier2 / 2 && food < FOOD_PER_PERSON * people) { if (allowed('bar')) add('bar'); }
+      if (people >= TIER2_AT && food < FOOD_PER_PERSON * people) { if (allowed('bar')) add('bar'); }
     }
     // a surplus is used, not left to pile up: meat goes to the tavern, grain to the brewery (both tier 2, from fifty people)
     if ((S.stock.meat || 0) >= 200 && countOf(S, 'bar') < 2) { if (allowed('bar')) add('bar'); }
@@ -2111,7 +2117,7 @@
   }
   // From a hundred people, the food and home buildings are upgraded (a second stage makes more, a third more still).
   function balanceUpgrades(S, st) {
-    if (S.villagers.length < D.UNLOCK.tier2 || S.sites.some(function (x) { return x.upgrade; })) return;
+    if (S.villagers.length < UPGRADE_AT || S.sites.some(function (x) { return x.upgrade; })) return;
     if (S.stock.coins < 10) return;
     var order = ['mill', 'bakery', 'farm', 'hunting', 'fishery', 'bar'];
     for (var i = 0; i < order.length; i++) {
