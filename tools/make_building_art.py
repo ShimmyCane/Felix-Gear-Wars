@@ -433,6 +433,36 @@ def bridge(g):
     g.box(0, 9, 4, 10, 10, 5, 'dark')
 
 
+def tavern(g):
+    g.box(0, 0, 0, 20, 20, 1, 'planks')          # the yard
+    g.box(1, 2, 1, 18, 17, 7, 'wood')            # the house, two storeys of timber
+    g.roof(1, 2, 18, 17, 7, 'darkRoof', 3)
+    g.box(8, 0, 1, 12, 2, 4, 'dark')             # the door on the street side
+    g.box(3, 4, 3, 6, 6, 5, 'glass')             # windows
+    g.box(13, 4, 3, 16, 6, 5, 'glass')
+    g.box(17, 12, 7, 18, 17, 10, 'handle')       # the sign pole
+    g.box(14, 12, 9, 17, 14, 10, 'gold')         # the sign: a tankard
+
+
+def cart(g):
+    g.box(0, 2, 2, 20, 18, 4, 'wood')            # the bed of the cart
+    g.box(0, 0, 4, 20, 2, 6, 'barnWood')         # the side rails
+    g.box(0, 18, 4, 20, 20, 6, 'barnWood')
+    g.box(2, 4, 0, 5, 6, 2, 'trunk')             # the wheels, two on this side
+    g.box(15, 4, 0, 18, 6, 2, 'trunk')
+    g.box(0, 14, 2, 4, 16, 4, 'wood')            # the shaft
+    g.box(6, 6, 4, 14, 14, 6, 'hay')             # a load
+
+
+def market(g):
+    g.box(0, 0, 0, 20, 20, 1, 'planks')          # an open square
+    g.box(2, 2, 1, 18, 7, 6, 'wood')             # the counting house
+    g.roof(2, 2, 18, 7, 6, 'darkRoof', 2)
+    g.box(3, 10, 1, 8, 16, 3, 'crate')           # crates of goods
+    g.box(11, 10, 1, 16, 16, 3, 'steel')         # a weighing scale
+    g.box(9, 17, 1, 11, 19, 6, 'cloth')          # a striped awning post
+
+
 # id, name, cells across, design, description, prompt, animation plan (id, frames, fps, what)
 BUILDINGS = [
     ('house', 'Hut', 1, hut,
@@ -577,6 +607,15 @@ BUILDINGS = [
     ('bridge', 'Bridge', 1, bridge, 'A bridge of planks over a river, so the far bank can be built on.',
      'A one-cell bridge: a plank deck over blue water with two dark rails, storybook folk style.',
      [('sway', 2, 1, 'the planks give a little under a walker')]),
+    ('bar', 'Tavern', 2, tavern, 'Open from the afternoon to the evening: people come for a sausage and a beer.',
+     'A two-storey timber tavern on a yard with a door on the street and a tankard sign, storybook folk style.',
+     [('sign', 2, 2, 'the tankard sign swings gently')]),
+    ('cart', 'Cart', 2, cart, 'A two-wheeled cart: carries twice what a carrier carries on one trip.',
+     'A two-wheeled wooden cart with a bed of timber, side rails and a load of hay, storybook folk style.',
+     [('wheels', 2, 2, 'the wheels turn when the cart moves')]),
+    ('market', 'Market', 2, market, 'The bank: a caravan comes in each year and takes surplus for coins.',
+     'A counting house with a striped awning, crates of goods and a weighing scale on an open square, storybook folk style.',
+     [('scale', 2, 2, 'the scale swings as coins are counted')]),
     ('trading', 'Trading post', 2, trading,
      'Buys what the valley is short of and sells what it has too much of. An open square with stalls, crates and a scale.',
      'A two-by-two trading post: a planked square, two stalls with striped awnings, crates and a steel scale, storybook folk style.',
@@ -611,6 +650,15 @@ DETAIL = {
     'mason': {'layout': 'A stone hut with a yard, and a stack of cut blocks by the wall.',
               'outdoors': 'Blocks cut and stacked, a mason with a chisel and mallet.',
               'moving': ['the mason', 'the chisel']},
+    'bar': {'layout': 'A timber tavern on a yard, two storeys, with a door on the street and a tankard sign.',
+            'outdoors': 'Benches in the yard, the sign swinging, people going in and out.',
+            'moving': ['the sign', 'the door']},
+    'cart': {'layout': 'A two-wheeled cart with a bed of timber and a load of hay.',
+             'outdoors': 'The cart loaded and unloaded, the wheels turning.',
+             'moving': ['the wheels']},
+    'market': {'layout': 'A counting house with crates, a weighing scale and a striped awning, on an open square.',
+               'outdoors': 'Coins counted on the scale, goods carried in, a caravan coming and going.',
+               'moving': ['the scale', 'the awning']},
     'bridge': {'layout': 'A plank bridge over the river: a deck across one cell, with a dark rail on each side.',
                'outdoors': 'Water runs under the deck.',
                'moving': ['the planks give a little under a walker']},
@@ -749,6 +797,8 @@ ANIM_TEXT = {
     ('charcoal', 'smoke'): 'Smoke rises from the stack in three steps, thinning as it goes.',
     ('mason', 'chisel'): 'The mason taps the stone with a chisel, two frames.',
     ('bridge', 'sway'): 'The planks give a little as a villager crosses.',
+    ('bar', 'sign'): 'The tankard sign swings gently, two frames.',
+    ('market', 'scale'): 'The scale swings as coins are counted, two frames.',
     ('mine', 'lamp'): 'The lamp in the adit flickers, two frames, as the miner moves inside.',
     ('forge', 'furnace'): 'The furnace glow brightens and dims in three steps.',
     ('forge', 'sparks'): 'Sparks fly from the hammer in two bursts.',
