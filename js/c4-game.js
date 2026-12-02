@@ -223,7 +223,7 @@
     else if (carry) SIM.nextLevel(S, id);
     else S = SIM.create(id);
     selType = null; selVillager = null; selFarm = null; selSite = null; selBuilding = null;   // starts in look mode: nothing is placed by accident
-    paused = false; setSpeed(1); endT = 0; panX = 0; panY = 0;
+    paused = false; setSpeed(1); endT = 0; panX = 0; panY = 0; rotK = 0;
     layout(); zoom = Z0; applyCamera();
     if (window.AppNotes) AppNotes.setContext({ page: 'campaign4.html', label: current.ch + '-' + current.lv + ' ' + current.title });
     $('playTitle').textContent = current.ch + '-' + current.lv + ' · ' + current.title;
@@ -266,7 +266,8 @@
   function screenToCell(px, py) {
     var ux = (px - TX) / Z, uy = (py - TY) / Z;
     var a = ux / (ART.TW / 2), b = uy / (ART.TH / 2);
-    return { cx: Math.floor((a + b) / 2), cy: Math.floor((b - a) / 2) };
+    var w = toWorld((a + b) / 2, (b - a) / 2);
+    return { cx: Math.floor(w.x), cy: Math.floor(w.y) };
   }
 
   // ---- taps: villagers, work, and building ----
@@ -335,7 +336,7 @@
     if (pointers.size === 1) gesture = { kind: 'tap', x: e.clientX - r.left, y: e.clientY - r.top, moved: false };
     else if (pointers.size === 2) {
       var pts = Array.from(pointers.values());
-      gesture = { kind: 'pinch', d: dist(pts[0], pts[1]), zoom0: zoom };
+      gesture = { kind: 'pinch', d: dist(pts[0], pts[1]), zoom0: zoom, ang: Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x), acc: 0 };
       gesture.moved = true;
     }
   });
@@ -354,6 +355,13 @@
       var d = dist(pts[0], pts[1]);
       var mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
       zoomAt(mid.x, mid.y, gesture.zoom0 * d / gesture.d);
+      // twisting the two fingers turns the valley a quarter turn for each quarter turn of the fingers
+      var ang = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x), da = ang - gesture.ang;
+      while (da > Math.PI) da -= 2 * Math.PI;
+      while (da < -Math.PI) da += 2 * Math.PI;
+      gesture.ang = ang; gesture.acc += da;
+      if (gesture.acc >= Math.PI / 2) { rotK = (rotK + 1) % 4; gesture.acc -= Math.PI / 2; say('Turned.'); }
+      else if (gesture.acc <= -Math.PI / 2) { rotK = (rotK + 3) % 4; gesture.acc += Math.PI / 2; say('Turned.'); }
     }
   });
   function endPointer(e) {
@@ -426,7 +434,17 @@
     ctx.drawImage(c, sx - ax, sy - ay, c.dw || ART.CANVAS_W, c.dh || ART.CANVAS_H);
     ctx.restore();
   }
-  function toScreen(cx, cy) { return ART.iso(cx, cy); }
+  // The valley turns in quarter steps (two fingers twisting on the screen). Rotation is about the centre of the valley.
+  var rotK = 0;
+  function gridNow() { return S ? SIM.gridN(S) : ART.N; }
+  function turn(x, y, times) {
+    var N = gridNow();
+    for (var k = 0; k < times; k++) { var t = x; x = N - y; y = t; }
+    return { x: x, y: y };
+  }
+  function toView(cx, cy) { return turn(cx, cy, rotK); }
+  function toWorld(vx, vy) { return turn(vx, vy, (4 - rotK) % 4); }
+  function toScreen(cx, cy) { var v = toView(cx, cy); return ART.iso(v.x, v.y); }
   function outline(cx, cy, color, sz) {
     sz = sz || 1;
     var pts = [[cx, cy], [cx + sz, cy], [cx + sz, cy + sz], [cx, cy + sz]].map(function (p) { return toScreen(p[0], p[1]); });
@@ -466,7 +484,7 @@
       });
     });
     var items = [];
-    function depth(cx, cy) { return cx + cy; }
+    function depth(cx, cy) { var v = toView(cx, cy); return v.x + v.y; }
     S.trees.forEach(function (tr) { if (tr.phase > 0) items.push({ d: depth(tr.cx, tr.cy), draw: function () { var p = toScreen(tr.cx + 0.5, tr.cy + 0.5); var tk = 'tree-' + (tr.variant || 'round');
       drawAnch(ART.sprite(tk, 0, ART.model(tk).top), p[0], p[1]); } }); });
     S.rocks.forEach(function (r) { if (r.phase > 0) items.push({ d: depth(r.cx, r.cy), draw: function () { var p = toScreen(r.cx + 0.5, r.cy + 0.5); drawAnch(ART.sprite('rock', 0, ART.model('rock').top), p[0], p[1]); } }); });
@@ -830,7 +848,9 @@
       var sp = villagerSpot(S.villagers[idx], idx), q = toScreen(sp.cx, sp.cy);
       handleTap(q[0] * Z + TX, q[1] * Z + TY - 14 * Z); return true;
     },
-    camera: function () { return { zoom: zoom, panX: panX, panY: panY, Z: Z }; },
+    camera: function () { return { zoom: zoom, panX: panX, panY: panY, Z: Z, rot: rotK }; },
+    turnQuarter: function () { rotK = (rotK + 1) % 4; },
+    roundTrip: function (cx, cy) { var p = toScreen(cx + 0.5, cy + 0.5); return screenToCell(p[0] * Z + TX, p[1] * Z + TY); },
     pinch: function (f, mx, my) { zoomAt(mx, my, zoom * f); },
     advance: function (sec) { for (var i = 0; i < Math.round(sec / 0.05); i++) SIM.step(S, 0.05); if (S && S.done && !endT) { endT = 1; onDone(); } updateHud(); draw(); }
   };
