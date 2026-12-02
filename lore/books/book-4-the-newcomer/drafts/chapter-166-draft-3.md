@@ -1,6 +1,18 @@
 # Page 166: Grub Again
 
-In the third village you find Grub. He is grown up, with a beard and a wife and two small children, and he is the headman's son, and he is still very bad at scouting. He hugs you so hard your ribs creak.
+In the Horde villages you meet Grub, and Grub has grown.
+
+He is taller now, and thicker round the middle, and the red coat has been traded for a sheepskin. He is the headman's son, and he sits by the door of the biggest house with a bowl of soup and a face like a loaf of bread. When he sees you, he drops the soup.
+
+*Splat.*
+
+"It's you," says Grub. "It's you! I was awful. I was the worst scout the Horde ever had. I fell over you in a reed bed. I thought you would never speak to me again."
+
+He is still bad at scouting. He is still very good at friends. By the second night he has introduced you to every person in the village, and half of them have given you a gift.
+
+The winter is coming, and the village has grain for perhaps half of it. The children are asking for the songs of the meadow, which Grub swears you know.
+
+You could help Grub's village through the winter. Or you could teach the children the meadow's songs, and let the grain look after itself.
 
 ## Choices
 

@@ -22,3 +22,8 @@ You could send them, on their own, to hold the Ash Road. It would be the first t
 
 - [121] Send them to hold the road alone {speech+1, good+1, charisma+1}
 - [173] Keep them close and safe {law+1, speech+1}
+- [234] Reach for something rarer: The Teacher of Heroes (needs speech 2 and good 1)
+- [236] Settle into your calling: Bea's Best Friend (needs speech 1)
+- [238] Settle into your calling: The Gentle Drill (needs speech 1 and dexterity 1)
+- [240] Settle into your calling: The Ash Road Home (needs defence 1)
+- [242] Take the quiet way: The Trainee Who Quit (needs speech 1)

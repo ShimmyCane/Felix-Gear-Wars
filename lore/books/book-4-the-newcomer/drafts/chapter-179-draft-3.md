@@ -1,3 +1,17 @@
 # Page 179: The Arrow You Didn't Hear
 
-You crawl out alone to the wounded lying between the lines, because nobody else will. You reach the first one. You do not hear the arrow. You can go back to the last knot, and choose again.
+You crawl out alone to the wounded between the lines.
+
+It is dark, and the ground is soft. Somewhere ahead, a voice is calling for water. You go on your elbows and knees with a canteen in your teeth, and a roll of bandage down your shirt, and your heart going like a drum.
+
+*Whoosh.*
+
+You find the first soldier, and the second, and give them what you have. You are on the third when the arrow comes. You never hear it. It is not a cruel arrow, and it does not hurt very much.
+
+The wounded are found at dawn, by Sefa and a stretcher party, who follow the trail you made through the grass. All three are alive.
+
+You are found beside them, with the canteen still in your hand and a faint look of surprise.
+
+What you left behind: three people who lived, and a bell that rings a little longer than it used to.
+
+You can go back to the last knot, and choose again.

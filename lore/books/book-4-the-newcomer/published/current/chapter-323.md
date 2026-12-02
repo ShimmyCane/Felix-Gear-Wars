@@ -1,0 +1,18 @@
+# Page 323: The Silent Partnership
+
+A third of every shop in three valleys is yours, and nobody knows.
+
+It has taken a year to build, very quietly, one small share at a time. A butcher here. A baker there. A tavern, a mill, a cobbler, a candlemaker. Every one of them thinks they are only borrowing from an anonymous friend. Every one of them pays you a little each month, and no one has ever put the pieces together.
+
+*Scratch.*
+
+Then, on a Tuesday, Pim comes to see you with a ledger under their arm and a very careful look on their face.
+
+"There is a pattern," says Pim. "In the books. It took me a long time to see it. Every shop in the valley sends a coin to the same place, a little at a time. I would like to know whose purse it is."
+
+You could let Pim find out, and talk to you. Or you could move the money before Pim looks any further.
+
+## Choices
+
+- [212] Let Pim find out, and talk to you {health+1}
+- [212] Move the money before Pim looks {strength+1}

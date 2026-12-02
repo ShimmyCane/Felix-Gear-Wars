@@ -15,18 +15,20 @@ every choice, is the `pages` block of that outline; `tools/lore_cyoa.py` checks 
 - **Endings:** eight that reach the end of a life (39 to 46), four that end it early (47 to 50). Every ending offers "go back to the
   last knot" and "start a new life".
 
-## When, and how old you are
-The newcomer's life runs through all three earlier books, so the reader grows old. Ages are never numbers; the page says how it feels.
-| Pages | When | You are |
+## When, and how old you are (changed in version 8, 2 December 2026)
+The newcomer is the same age from the first page to the last: a kid learning a trade. The whole book runs over about a year, at the same
+time as Campaigns 1 to 3; nobody grows old, and a reader never dies of age. Endings are a calling or a person found, "to be continued".
+| Pages | When | What the page says |
 |---|---|---|
-| 1 to 10 | Book 1's epilogue: the wall and the pegboard in Cogsworth Meadow | young, new |
-| 11 | The Heart leaves the meadow for the Gear Works (book 1's last letter) | grown up |
-| 12 to 21 | The Works, years of it; then the long road to the Battlemage Keep (book 2) | in your prime |
-| 22 | The gate opens under the Keep (book 2's epilogue, book 3) | grey hair, aching knees |
-| 23 to 30 | The Gate War (book 3) | the oldest in the squad |
-| 31 | The truce (book 3's last chapter) | old |
-| 32 to 37 | The settled valley (book 3's epilogue, Campaign 4) | old |
-| 38 to 46 | The second tick (book 3's epilogue: Lisk's eleven rings, Pim hears the answer) | very old |
+| 1 to 10, 51 to 67 | The first weeks, in Cogsworth Meadow | You are new; the wall, the pegboard, the market |
+| 209, 11 | End of the first season | The Heart leaves the meadow for the Gear Works |
+| 12 to 21, 68 to 112 | The second season | The Works; the long road to the Battlemage Keep |
+| 210, 22 | High summer | The gate opens under the Keep |
+| 23 to 30, 113 to 132 | A summer of war | The Gate War |
+| 211, 31 | Autumn | The truce |
+| 32 to 37, 133 to 189 | The next winter | The settled valley, the hospital, the far ring |
+| 212, 38 | The turn of the year | The second tick; the lanterns on the hill |
+| 39 to 46 and all endings | About a year in | A calling, or someone found; to be continued |
 
 Book 3's epilogue says Teodor wrote that the newcomer came "on the morning the Heart first ticked". Page 1 answers it: "That is nearly
 true. It is the first morning you hear it." Book 1's epilogue (the stranger at the gate who asked a great many questions) is page 1 seen

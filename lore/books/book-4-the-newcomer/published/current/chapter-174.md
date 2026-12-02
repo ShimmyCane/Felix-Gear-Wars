@@ -1,8 +1,18 @@
 # Page 174: The Plumed Captain
 
-The Horde captain the monks carried in is old, and very ill, and he still has the great red plume on his helmet. You know him. He stood alone on the slope below the meadow wall, on your very first morning, shouting orders.
+The Horde captain the monks carried in is the plumed captain from your first wave, long ago.
+
+You know him by the hat. It is a ridiculous hat, with a feather as long as your arm, and it sits on the bedpost above him like a sleeping bird. He is awake. His eyes follow you across the room with the weary good manners of a man who has been caught.
+
+*Drip.*
+
+"You," he says, in the slow speech of the Horde. "From the wall. The one who did not charge. I thought of you often. Every wave, I thought: that one is clever."
+
+He has a bad cut along the ribs and a worse fever. He is not at all frightened. He has the calm of someone who has already decided what he thinks of the world.
+
+You could heal him and let him go home. Or you could hand him to Tobin as a prisoner, and let the war decide what he is worth.
 
 ## Choices
 
-- [31] Heal him and let him go home {good+1, horde+1, healing+1}
-- [31] Hand him to Tobin as a prisoner {law+1, works+1, charisma+1}
+- [211] Heal him and let him go home {good+1, horde+1, healing+1}
+- [211] Hand him to Tobin as a prisoner {law+1, works+1, charisma+1}

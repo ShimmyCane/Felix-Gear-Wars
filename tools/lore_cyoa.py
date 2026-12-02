@@ -2,6 +2,7 @@
 """Choose-your-own-adventure books (book 4): one parser for the plan and the pages, and a checker that walks every reader through.
 
     python3 -I tools/lore_cyoa.py plan             # version 1: check the 50-page plan (the ```pages block of outline D)
+    python3 -I tools/lore_cyoa.py v2               # version 2: roads, buckets, alignment by sampling (seconds) -> planning/report-v2.md
     python3 -I tools/lore_cyoa.py pages [--drafts] # the written pages (published, or the draft-3 files) against the tree (version 2)
     python3 -I tools/lore_cyoa.py edit insert --after 51 --choice "text" --title "Title" --plot "..."   # edit the tree, then sync
     python3 -I tools/lore_cyoa.py edit cull 135 --to 38 / edit status 52 draft / edit retarget 5 2 56 / edit flags
@@ -277,6 +278,10 @@ def main():
         if rc == 0 and args[1] in ('insert', 'retarget', 'cull', 'status'):
             sync()
         sys.exit(rc or 0)
+    if args[0] == 'v2':             # version 2: roads, alignment and ending buckets by sampling readers (seconds): planning/report-v2.md
+        sys.path.insert(0, os.path.join(HERE, 'cyoa'))
+        import cyoa_v2
+        sys.exit(cyoa_v2.main(TREE, CONFIG, 20000, os.path.join(OUTDIR, 'report-v2.md')))
     if args[0] == 'tree':
         sys.path.insert(0, os.path.join(HERE, 'cyoa'))
         import cyoa

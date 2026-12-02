@@ -1,6 +1,16 @@
 # Page 193: The Quartermaster
 
-The leak leads to the army's quartermaster, a cheerful man everyone likes, who has been with the Works since the long road. He has been selling a few boots and barrels on the side for years, to pay for his mother's house.
+The thief is the army's quartermaster, an old friend of the Works.
+
+You find it in the ledger, at the bottom of the fourth page, in a column of figures that look perfectly innocent until you add them up. A sack here, a barrel there, a small and cheerful leakage of boots. It has been going on for a year.
+
+The quartermaster is a round man with a laugh like a barrel rolling. He has brought you tea every morning since you arrived. His name is on every receipt, and on every one of them it has been written very neatly.
+
+*Tap, tap.*
+
+"Is there a problem?" he asks, from the door, with his hat in his hands. He is smiling. He is also very pale.
+
+You could tell Pim the truth and turn him in. Or you could make him pay it all back, quietly, and keep him on, since nobody counts barrels better.
 
 ## Choices
 

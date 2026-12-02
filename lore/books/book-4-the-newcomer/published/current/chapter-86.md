@@ -22,3 +22,7 @@ Vask is waiting.
 
 - [88] Lead them to the wagons {coins+3, horde+1, evil+1, trade+1}
 - [89] Lead them into the marsh instead {good+1, stealth+1, dexterity+1}
+- [243] Settle into your calling: Raiders' Friend (needs evil 1 and speech 1)
+- [259] Settle into your calling: Captain of the Free Spears (needs evil 1 and spear 1)
+- [307] Take the quiet way: The Hired Sword (needs evil 1 and spear 1)
+- [324] Ride with the Free Spears (needs spear 1 or stealth 1) {evil+1}

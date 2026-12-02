@@ -1,8 +1,18 @@
 # Page 163: Linnet's Bakery
 
-Linnet's bakery opens on a cold morning, with your silver in its till and flour on everything. She is a terrible cook and a brilliant shopkeeper. She wants a partner, and the friendly Horde companies at the edge of the meadow want bread by the cartload.
+Linnet's bakery opens on a Thursday, with your silver in its till and flour on every surface.
+
+The first loaf comes out lopsided, and Linnet holds it up with both hands as if it were a trophy. The second comes out round. By noon there is a queue to the end of the street, and Tomas, at the back, is already complaining that he cannot see what is happening.
+
+*Pop.*
+
+By the end of the week, a rider in a red coat leans over the counter and says, very politely, that the friendly Horde companies would like bread by the cartload. He puts down a bag of coins to prove it.
+
+"Partners?" says Linnet, with flour on her nose. "You'd do the books. I'd do the dough. Or we could do the Horde's order together and make something new."
+
+You could learn to bake and keep the shop with Linnet. Or you could bake for the Horde companies, and learn their ways with every sack.
 
 ## Choices
 
-- [11] Learn to bake and keep the shop with Linnet {trade+1, charisma+1, item:bread}
-- [11] Bake for the Horde companies and learn their ways {horde+1, coins+1, trade+1, item:bread}
+- [209] Learn to bake and keep the shop with Linnet {trade+1, charisma+1, item:bread}
+- [209] Bake for the Horde companies and learn their ways {horde+1, coins+1, trade+1, item:bread}

@@ -8,12 +8,14 @@ You have everything. You have more than everything. And every day there is a lit
 
 The rusted army does not argue. That was why you liked it. But nobody else argues with you either, any more. Nobody tells you a joke. Nobody gives you a corner of their loaf. People look at the ground when you pass, and you can hear them stop talking.
 
-You grow old in the tower. Your soldiers stand in the water around it, rank on rank, their armour going greener every year. Crows nest in their helmets. Sometimes one falls apart all at once, in the night, with a clatter of bones, and you have to read the runes again to make another.
+Your soldiers stand in the water around the tower, rank on rank, their armour going greener every week. Crows nest in their helmets. Sometimes one falls apart all at once, in the night, with a clatter of bones, and you have to read the runes again to make another.
 
 The valley waits you out. That is all it does. It does not attack. It builds its mills and its bridges and its schools, and it lights its lamps at night, and you can see them from your tower, all the way to the Keep.
 
-When you die, alone, the rusted army falls down where it stands, all at once, a great rattling crash that can be heard across the whole Reed Sea. Then there is silence.
+One night, the lamps are the only thing in the world you want.
 
-The people of the marsh come out of their houses, very slowly, and look at the tower. Nobody goes in for a long time.
+It is not too late, not quite. The tower has a door, and the door is not locked. But a crown is heavy, and a person who has worn it for a season does not find it easy to put down.
 
-In the end, the reeds grow over everything. The crown rusts. Your name is a story the valley tells its children at bedtime: the lord of the Reed Sea, who could have been anything, and chose to be alone.
+The people of the marsh watch the tower from their windows, very quietly, and wait.
+
+Nobody knows what you will do. Even you don't. To be continued.
