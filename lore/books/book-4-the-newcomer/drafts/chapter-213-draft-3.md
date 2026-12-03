@@ -14,5 +14,5 @@ The courtyard is waiting. You could go back and join the squads, readier. Or you
 
 ## Choices
 
-- [22] Go back to the courtyard, readier {health+1}
+- [22] Return to the courtyard, readier {health+1}
 - [22] Go back and ask Tobin for a place in his squad {strength+1}

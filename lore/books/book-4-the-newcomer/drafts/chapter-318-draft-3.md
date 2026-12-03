@@ -16,3 +16,5 @@ There is a surplus of brass in the stores that nobody has counted. And there is 
 
 - [319] Sell the Works' surplus quietly {strength+1}
 - [320] Accept the Baron's dinner invitation {health+1}
+- [345] Give the whole silver to the fair (needs good 3) {good+1}
+- [460] On the way you noticed something: talk to the fence's daughter with the slate

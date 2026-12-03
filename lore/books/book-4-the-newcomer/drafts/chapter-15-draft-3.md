@@ -27,3 +27,6 @@ You could hold your place in the line, where you are needed, and trust Lew to hi
 - [330] Let the line break and save yourself
 - [263] Settle into your calling: The Duelist of the Ford (needs evil 1 and dexterity 1)
 - [309] Take the quiet way: Feared at the Ford (needs evil 1 and strength 2)
+- [350] Plant beans where the line stood, once it is over {good+1, healing+1}
+- [544] Follow the hidden thread: help a girl haul the ferry rope across the river
+- [504] Follow the hidden thread: accept the champion's challenge on the bank

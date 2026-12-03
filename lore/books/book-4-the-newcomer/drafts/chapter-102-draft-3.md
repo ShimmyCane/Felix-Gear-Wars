@@ -21,3 +21,4 @@ You have a choice to make before the night is out. You could follow the old rule
 - [283] Settle into your calling: Ivo's Garden (needs healing 1)
 - [286] Settle into your calling: Oda's Oil Can (needs healing 1 and item:herbs)
 - [289] Take the quiet way: The Horde Ward Closed (needs healing 1)
+- [380] On the way you noticed something: open the tin at the back of the shelf

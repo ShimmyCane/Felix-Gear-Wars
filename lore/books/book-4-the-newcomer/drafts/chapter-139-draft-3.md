@@ -14,4 +14,6 @@ Every door in the valley closes quietly. Nobody hires a smith who broke a ladle.
 
 What you left behind: a furnace, a long list of apologies, and a line in a ledger that nobody will ever rub out.
 
+Why it ended this way: You put off mending a broken tool because the work was busy, and someone was hurt. Safe work is never wasted time. A quick look at the ladle before the pour would have saved everyone.
+
 You can go back to the last knot, and choose again.

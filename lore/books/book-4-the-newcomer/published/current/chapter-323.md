@@ -16,3 +16,4 @@ You could let Pim find out, and talk to you. Or you could move the money before 
 
 - [212] Let Pim find out, and talk to you {health+1}
 - [212] Move the money before Pim looks {strength+1}
+- [346] Tell Pim everything, and open the ledgers (needs good 3) {good+1, law+1}

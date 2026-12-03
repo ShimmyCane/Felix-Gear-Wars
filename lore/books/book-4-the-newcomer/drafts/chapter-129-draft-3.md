@@ -14,4 +14,6 @@ You walk away down the road. It is a long one.
 
 What you left behind: a promise, a purse, and two peoples who will remember.
 
+Why it ended this way: You sold a secret to both sides, and in the end nobody on either side knew where you stood. Being trusted is the most valuable thing you own. Picking one honest side would have kept it.
+
 You can go back to the last knot, and choose again.

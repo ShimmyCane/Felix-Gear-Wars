@@ -14,4 +14,6 @@ You are found beside them, with the canteen still in your hand and a faint look 
 
 What you left behind: three people who lived, and a bell that rings a little longer than it used to.
 
+Why it ended this way: You crawled out alone to help, and it was a brave and kind thing to do. Kindness without a plan can still be dangerous. Asking for a stretcher party first would have let you help, and come home.
+
 You can go back to the last knot, and choose again.

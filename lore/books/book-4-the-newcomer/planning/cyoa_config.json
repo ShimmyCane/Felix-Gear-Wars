@@ -348,5 +348,26 @@
   }
  },
  "ending_target": 150,
- "meta": "story-meta.json"
+ "meta": "story-meta.json",
+ "arcs": {
+  "redemption": {
+   "name": "Redemption arcs",
+   "roads": [
+    "broker",
+    "grave",
+    "captain"
+   ],
+   "share": 0.5,
+   "label": "of readers who end on an evil road"
+  },
+  "soft": {
+   "name": "Softened warriors",
+   "roads": [
+    "warden",
+    "captain"
+   ],
+   "share": 0.667,
+   "label": "of readers who end on a warrior road"
+  }
+ }
 }

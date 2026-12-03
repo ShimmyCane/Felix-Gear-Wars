@@ -293,14 +293,17 @@
   }
   function adultsIn(S, h) { return members(S, h).filter(function (v) { return isAdult(v) && !v.waiting; }).length; }
   // A home has room for another person when its people (adults and kids together) are under its size.
-  function roomIn(S, h) { return def(h.type).home && members(S, h).length < def(h.type).adults + def(h.type).kids && adultsIn(S, h) < def(h.type).adults; }
+  // A home's room: the base, plus what each stage adds (cottage and manor have stages; see tiers in c4-data).
+  function homeAdults(h) { var d = def(h.type); return d.adults + ((h.stage || 1) - 1) * ((d.tiers && d.tiers.adults) || 0); }
+  function homeKids(h) { var d = def(h.type); return d.kids + ((h.stage || 1) - 1) * ((d.tiers && d.tiers.kids) || 0); }
+  function roomIn(S, h) { return def(h.type).home && members(S, h).length < homeAdults(h) + homeKids(h) && adultsIn(S, h) < homeAdults(h); }
   function kidsIn(S, h) { return members(S, h).filter(function (v) { return !isAdult(v); }).length; }
   function homeQ(v) { return v.home ? (def(v.home.type).quality || 0) : 0; }
   function happiness(S, v) {
     var h = 50 + 10 * homeQ(v);
     if (v.home && v.home.candleUntil > S.t) h += 3;                                    // a candle lit in the home
     if (S.buildings.some(function (b) { return b.type === 'townhall'; })) h += 5;   // the Town hall: everyone is a little happier
-    if (S.buildings.some(function (b) { return b.type === 'keep'; })) h += 3;        // the keep: the valley feels safer
+    if (S.buildings.some(function (b) { return b.type === 'keep' && !!b.worker; })) h += 3;        // the keep: the valley feels safer
     if ((S.stock.care || 0) > 0) h += 3;                                              // the hospital's care
     if (S.t - v.lastMeal > hungerOf(v)) h -= 20; else if (S.t - v.lastMeal < 20) h += 5;
     return h;
@@ -354,7 +357,7 @@
       S.stock[low] += 1; S.stock.coins -= 3; bought++;
     }
     S.caravans = S.caravans || [];
-    S.caravans.push({ t: S.t, sold: sold, bought: bought });
+    S.caravans.push({ t: S.t, sold: sold, bought: bought, cx: b.cx, cy: b.cy, h: fh(b) });   // where it stops, for the screen
     S.log.push({ t: S.t, text: 'a caravan sold ' + sold + ' and bought ' + bought });
   }
   // Efficiency: 1 for a new hand, rising with time on a job to 1 + expertBonus for an expert.
@@ -576,12 +579,15 @@
   }
 
   // ---- jobs (the player's choice) ----
+  // A building that takes a worker: one that makes something, a farm, or a post (school, keep, market, tavern) that works only while someone is on it.
+  function needsWorker(d) { return !!(d.every || d.farm || d.post); }
+  function staffed(S, type) { return S.buildings.some(function (b) { return b.type === type && !!b.worker; }); }
   function workable(S, kind, ref) {
     if (kind === 'tree' && ref.sapling) return 'that sapling is too young to cut';
     if (kind === 'tree') return ref.phase > 0 ? null : 'that tree is down';
     if (kind === 'rock' && ref.ore) return 'that is ore: the miner works it';
     if (kind === 'rock') return ref.phase > 0 ? null : 'that rock is quarried out';
-    if (kind === 'building') { var d = def(ref.type); return (d.every || d.farm) ? null : 'that does not need a worker'; }
+    if (kind === 'building') { var d = def(ref.type); return needsWorker(d) ? null : 'that does not need a worker'; }
     return 'unknown';
   }
   function releaseJob(v) {
@@ -632,7 +638,7 @@
   }
   function upgrade(S, b) {
     var d = def(b.type);
-    if (!(d.every || d.farm || d.bar)) return 'that does not upgrade';
+    if (!(d.every || d.farm || d.bar || d.tiers)) return 'that does not upgrade';
     var stage = b.stage || 1, need = stage === 1 ? D.UNLOCK.tier2 : D.UNLOCK.tier3;
     if (D.LEVELS.indexOf(S.level) < D.UPGRADE.fromLevel && S.villagers.length < need) return 'upgrades open later in the campaign, or with ' + need + ' people';
     if (stage >= 3) return 'already at the top stage';
@@ -681,7 +687,7 @@
   function targetAt(S, x, y) {
     var o = S.occ[key(x, y)];
     if (!o) return null;
-    if (o.kind === 'building' && (def(o.ref.type).every || def(o.ref.type).farm)) return { kind: 'building', ref: o.ref };
+    if (o.kind === 'building' && needsWorker(def(o.ref.type))) return { kind: 'building', ref: o.ref };
     if (o.kind === 'tree' && o.ref.phase > 0) return { kind: 'tree', ref: o.ref };
     if (o.kind === 'rock' && o.ref.phase > 0) return { kind: 'rock', ref: o.ref };
     return null;
@@ -1275,7 +1281,7 @@
     // the bars: from the afternoon to the evening, people who have eaten some time ago go for one more meal
     var barHour = phase >= 90 && phase < W.year - W.nightLength - 30;
     if (barHour) S.buildings.forEach(function (h) {
-      if (!def(h.type).bar) return;
+      if (!def(h.type).bar || !h.worker) return;   // the tavern serves while a barkeep is there
       S.villagers.forEach(function (v) {
         if (v.task || !isAdult(v) || S.t - v.lastMeal < hungerOf(v) / 2) return;
         if (barGuests(S, h).length >= barCapacity(h)) return;         // every seat is taken or spoken for
@@ -1758,7 +1764,7 @@
       var fed = ms.every(function (m) { return S.t - m.lastMeal <= hungerOf(m); });
       // a pregnancy: the mother (an adult woman) carries the child for a while, then it is born (see birthsDue)
       var expecting = ms.some(function (m) { return m.pregnant; });
-      if (!expecting && fed && adults >= 2 && kids < d.kids && ms.length < d.adults + d.kids && S.rng() < W.birthChance) {
+      if (!expecting && fed && adults >= 2 && kids < homeKids(h) && ms.length < homeAdults(h) + homeKids(h) && S.rng() < W.birthChance) {
         var parents = ms.filter(isAdult).slice(0, 2);
         var mother = parents.filter(function (p) { return p.sex === 'f'; })[0];
         if (mother) {
@@ -1930,9 +1936,9 @@
     S.buildings.forEach(function (b) {
       if (b.buffer < 0 || b.buffer > b.cap) bad.push('buffer ' + b.type);
       var d = def(b.type);
-      if (d.home && adultsIn(S, b) > d.adults) bad.push('adults in ' + b.type);
-      if (d.home && kidsIn(S, b) > d.kids) bad.push('kids in ' + b.type);
-      if (d.home && members(S, b).length > d.adults + d.kids) bad.push('people in ' + b.type);
+      if (d.home && adultsIn(S, b) > homeAdults(b)) bad.push('adults in ' + b.type);
+      if (d.home && kidsIn(S, b) > homeKids(b)) bad.push('kids in ' + b.type);
+      if (d.home && members(S, b).length > homeAdults(b) + homeKids(b)) bad.push('people in ' + b.type);
     });
     if (bad.length) { S.violations += bad.length; S.lastViolation = bad[0]; }
   }
@@ -1994,11 +2000,11 @@
       }
     }
     S.buildings.forEach(function (b) {
-      if (!def(b.type).bank) return;
+      if (!def(b.type).bank || !b.worker) return;   // the caravan comes while a merchant keeps the market
       b.caravanT = (b.caravanT || 0) + dt * stageSpeed(b);   // an upgraded market's caravans come sooner and carry more
       if (b.caravanT >= W.year) { b.caravanT = 0; caravan(S, b); }   // a caravan a day
     });
-    var school = S.buildings.some(function (b) { return b.type === 'school'; });
+    var school = staffed(S, 'school');       // a school teaches only while a teacher is on the job
     schoolEnrolment(S, school, dt);
     if (!night) S.villagers.forEach(function (v) {
       if (v.enrolled) { v.trained += dt * W.schoolBonus; return; }   // enrolled adults study; they do not work
@@ -2010,7 +2016,7 @@
     S.dispatchT += dt;
     S.buildings.forEach(function (b) {
       var d = def(b.type);
-      if (!(d.every || d.farm) || b.worker) { b.vacantSince = null; return; }
+      if (!needsWorker(d) || b.worker) { b.vacantSince = null; return; }
       if (b.vacantSince == null) b.vacantSince = S.t;
       if (S.t - b.vacantSince >= W.postAfter && S.jobBoard.indexOf(b) < 0) S.jobBoard.push(b);
     });
@@ -2433,7 +2439,7 @@
     });
   }
 
-  var api = { assistStart: assistStart, assistAct: assistAct, assistPick: assistPick, cloneValley: cloneValley, autoplayStart: autoplayStart, autoplayAct: autoplayAct, barInfo: barInfo, barCapacity: barCapacity, barTables: barTables, N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
+  var api = { homeAdults: homeAdults, homeKids: homeKids, assistStart: assistStart, assistAct: assistAct, assistPick: assistPick, cloneValley: cloneValley, autoplayStart: autoplayStart, autoplayAct: autoplayAct, barInfo: barInfo, barCapacity: barCapacity, barTables: barTables, N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
     goalProgress: goalProgress, buildable: buildable, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
     setMode: setMode, freeArea: freeArea, occupied: function (S, x, y) { var o = S.occ[key(x, y)]; return !!o && !isStump(o); },   // a felled tree or a quarried rock is open ground costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,

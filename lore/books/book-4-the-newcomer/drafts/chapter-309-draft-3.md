@@ -14,4 +14,6 @@ At the last crossroads, a small child on a gate waves. Her mother snatches her d
 
 What you left behind: a quiet road, a lot of shut doors, and one small wave nobody saw.
 
+Why it ended this way: You wanted respect, and you got fear instead; they look alike from far away. Respect is given to people who are kind and fair. Offering a hand instead of a glare would have won it.
+
 You can go back to the last knot, and choose again.

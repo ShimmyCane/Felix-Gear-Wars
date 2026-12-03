@@ -14,4 +14,6 @@ It is a small house, with a garden at the back. You plant the herbs in a row. In
 
 What you left behind: a locked ward, a short letter, and a garden that never closed.
 
+Why it ended this way: The council closed your ward, and you went home and kept the herbs. Sometimes people in charge cannot see what you see. Speaking up sooner, with others behind you, might have kept it open.
+
 You can go back to the last knot, and choose again.

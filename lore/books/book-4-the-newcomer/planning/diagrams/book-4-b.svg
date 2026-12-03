@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 962" width="1100" height="962">
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b1a12"/></marker></defs>
+<rect width="1100" height="962" fill="#f4e7c4"/>
+<text x="30" y="42" font-size="22" font-weight="700" fill="#2b1a12">Book 4, outline B: Four Lives</text>
+<text x="30" y="66" font-size="14" fill="#2b1a12" font-style="italic">Teodor's shelf of notebooks has four empty ones. Each is a short life you can play in one sitting, one in each</text>
+<line x1="550" y1="195" x2="149" y2="249" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="550" y1="195" x2="403" y2="249" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="550" y1="195" x2="657" y2="249" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="550" y1="195" x2="911" y2="249" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="149" y1="317" x2="85" y2="371" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="149" y1="317" x2="212" y2="371" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="403" y1="317" x2="339" y2="371" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="403" y1="317" x2="466" y2="371" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="657" y1="317" x2="593" y2="371" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="657" y1="317" x2="720" y2="371" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="911" y1="317" x2="847" y2="371" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="911" y1="317" x2="974" y2="371" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="85" y1="439" x2="85" y2="493" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M 140 385 L 309 320" fill="none" stroke="#b5482f" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<line x1="212" y1="439" x2="212" y2="493" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="339" y1="439" x2="339" y2="493" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M 394 385 L 563 320" fill="none" stroke="#b5482f" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<line x1="466" y1="439" x2="466" y2="493" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="593" y1="439" x2="593" y2="493" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M 648 385 L 817 320" fill="none" stroke="#b5482f" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<line x1="720" y1="439" x2="720" y2="493" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="847" y1="439" x2="847" y2="493" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="974" y1="439" x2="974" y2="493" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M 182 496 L 365 320" fill="none" stroke="#b5482f" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<path d="M 436 496 L 619 320" fill="none" stroke="#b5482f" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<path d="M 690 496 L 873 320" fill="none" stroke="#b5482f" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<line x1="890" y1="561" x2="890" y2="615" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="396" y1="683" x2="396" y2="737" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="664" y1="683" x2="664" y2="737" stroke="#2b1a12" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="190" y="130" width="720" height="64" rx="12" fill="#c9d9a4" stroke="#2b1a12" stroke-width="2"/>
+<text x="550" y="154" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Teodor's shelf: four empty notebooks. Choose a life</text>
+<rect x="31" y="252" width="236" height="64" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
+<text x="149" y="276" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Life 1, the apprentice at the</text>
+<text x="149" y="292" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">wall (Campaign One)</text>
+<rect x="285" y="252" width="236" height="64" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
+<text x="403" y="276" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Life 2, the wagon hand (Campaign</text>
+<text x="403" y="292" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Two)</text>
+<rect x="539" y="252" width="236" height="64" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
+<text x="657" y="276" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Life 3, the trainee at the gate</text>
+<text x="657" y="292" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">(Campaign Three)</text>
+<rect x="793" y="252" width="236" height="64" rx="12" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
+<text x="911" y="276" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Life 4, the town clerk (Campaign</text>
+<text x="911" y="292" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Four)</text>
+<rect x="31" y="374" width="109" height="64" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="85" y="398" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Fix the</text>
+<text x="85" y="414" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">wrong-way gear</text>
+<text x="85" y="430" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">yourself</text>
+<rect x="158" y="374" width="109" height="64" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="212" y="398" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Ask Oda, and</text>
+<text x="212" y="414" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">learn the</text>
+<text x="212" y="430" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">pegboard</text>
+<rect x="285" y="374" width="109" height="64" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="339" y="398" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Save the grain</text>
+<text x="339" y="414" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">for the Works</text>
+<rect x="412" y="374" width="109" height="64" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="466" y="398" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Share it at</text>
+<text x="466" y="414" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Bramley Cross</text>
+<rect x="539" y="374" width="109" height="64" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="593" y="398" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Hold the road</text>
+<text x="593" y="414" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">you were given</text>
+<rect x="666" y="374" width="109" height="64" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="720" y="398" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Slip through</text>
+<text x="720" y="414" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">the gap to</text>
+<text x="720" y="430" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">help</text>
+<rect x="793" y="374" width="109" height="64" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="847" y="398" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Keep the</text>
+<text x="847" y="414" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">promise and go</text>
+<text x="847" y="430" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">short</text>
+<rect x="920" y="374" width="109" height="64" rx="12" fill="#e8d7a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="974" y="398" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Break it and</text>
+<text x="974" y="414" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">tell the truth</text>
+<rect x="31" y="496" width="236" height="64" rx="12" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text x="149" y="520" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Knot: the Heart moves to the</text>
+<text x="149" y="537" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Works</text>
+<rect x="285" y="496" width="236" height="64" rx="12" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text x="403" y="520" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Knot: the gate opens</text>
+<rect x="539" y="496" width="236" height="64" rx="12" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text x="657" y="520" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Knot: the truce, the settling</text>
+<rect x="793" y="496" width="236" height="64" rx="12" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text x="911" y="520" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">Knot: winter in the town</text>
+<rect x="190" y="618" width="720" height="64" rx="12" fill="#f0c85a" stroke="#2b1a12" stroke-width="2"/>
+<text x="550" y="642" font-size="13" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">The market day: the four lives meet, and what each left behind is there</text>
+<rect x="271" y="740" width="250" height="64" rx="12" fill="#cdb8a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="396" y="764" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">A valley that remembers you</text>
+<rect x="539" y="740" width="250" height="64" rx="12" fill="#cdb8a0" stroke="#2b1a12" stroke-width="2"/>
+<text x="664" y="764" font-size="12" font-weight="700" text-anchor="middle" fill="#2b1a12" opacity="1">The far ring (a door for later)</text>
+<text x="30" y="238" font-size="13" font-weight="700" fill="#b5482f" stroke="#f4e7c4" stroke-width="5" paint-order="stroke">Four lives (choose any)</text>
+<text x="30" y="604" font-size="13" font-weight="700" fill="#b5482f" stroke="#f4e7c4" stroke-width="5" paint-order="stroke">Where they meet</text>
+<rect x="30" y="852" width="1040" height="66" rx="10" fill="#f8edd0" stroke="#2b1a12" stroke-width="2"/>
+<text x="46" y="874" font-size="14" font-weight="700" text-anchor="start" fill="#2b1a12" opacity="1">How to read it</text>
+<text x="46" y="893" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">Green: the start. Sand: a choice or a scene. Gold: a knot, where every path still in the story meets again. Stone: an ending.</text>
+<text x="46" y="912" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">Solid arrows: the next station. Dashed red: a later return, something carried into the next life, or a choice to wait.</text>
+<text x="30" y="946" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-12-01. Source: lore/books/book-4-the-newcomer/outline-drafts/outline-b-four-lives.md (the map block)</text>
+</svg>

@@ -32,15 +32,15 @@
   var BUILD = {
     house:      { name: 'Hut',            size: 1, cost: { wood: 3, stone: 1 }, home: true, quality: 0, adults: 2, kids: 3, note: 'A small home for a couple and their children.' },
     shack:      { name: 'Shack',          size: 2, w: 1, h: 2, cost: { wood: 4, stone: 1 }, home: true, quality: 1, adults: 2, kids: 2, note: 'A little bigger than a hut, with a stove and a loft for the children.' },
-    cottage:    { name: 'Cottage',        size: 2, cost: { wood: 8, stone: 5 }, home: true, quality: 2, needs: { made: ['cheese', 'cloth'] }, adults: 3, kids: 4, note: 'Two rooms round a yard. Tailors work here, and families are happier.' },
-    manor:      { name: 'Manor',          size: 2, cost: { wood: 12, stone: 8 }, home: true, quality: 3, needs: { made: ['remedy'], built: ['school'] }, adults: 4, kids: 6, note: 'The top home: several apartments under one roof. Apothecaries live here.' },
+    cottage:    { name: 'Cottage',        size: 2, cost: { wood: 8, stone: 5 }, home: true, quality: 2, needs: { made: ['cheese', 'cloth'] }, adults: 3, kids: 4, tiers: { adults: 1, kids: 1 }, note: 'Two rooms round a yard. Tailors work here, and families are happier. Each stage adds a room: one more adult and one more child.' },
+    manor:      { name: 'Manor',          size: 2, cost: { wood: 12, stone: 8 }, home: true, quality: 3, needs: { made: ['remedy'], built: ['school'] }, adults: 4, kids: 6, tiers: { adults: 2, kids: 2 }, note: 'The top home: several apartments under one roof. Apothecaries live here. Each stage adds apartments: two more adults and two more children.' },
     townhall:   { name: 'Town hall',      size: 2, cost: { wood: 6, stone: 6 }, townhall: true, note: 'The Works gathers here. The Great Heart gear turns in its face and keeps the year. Everyone is a little happier for it.' },
     farm:       { name: 'Farm',           size: 2, role: 'farmer', cost: { wood: 6, stone: 2 }, farm: true, makes: 'grain', plots: 4, note: 'Four plots of wheat. A farmer plants them, one plant for every two plots, and brings the harvest in.' },
     pasture:    { name: 'Pasture',        size: 2, role: 'cowherd', cost: { wood: 4, stone: 1 }, every: 8, uses: { feed: 1 }, makes: 'milk', note: 'Cows eat feed and give milk, one for one. A cowherd tends them.' },
     butcher:    { name: 'Butcher',        size: 2, role: 'butcher', cost: { wood: 3, stone: 1 }, every: 6, uses: { meat: 2 }, makes: 'lard', note: 'Two meat make lard. Fat for candles and soap.' },
     chandlery:  { name: 'Chandlery',       size: 2, role: 'chandler', cost: { wood: 3, stone: 2 }, every: 6, uses: { lard: 1 }, makes: 'candles', chandler: true, note: 'Lard makes candles for the homes at night, and soap (two lard) once there are candles to spare: soap is a luxury.' },
     cheesemaker: { name: 'Cheese maker', size: 2, role: 'cheesemaker', cost: { wood: 3, stone: 2 }, every: 6, uses: { milk: 2 }, makes: 'cheese', note: 'Two milk make a cheese.' },
-    hunting:    { name: 'Hunting lodge', size: 1, role: 'hunter', cost: { wood: 3, stone: 1 }, every: 6, hunt: true, buffer: 32, home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'A hunter brings in game from the woods. A family lives upstairs.' },
+    hunting:    { name: 'Hunting lodge', size: 2, w: 1, h: 2, role: 'hunter', cost: { wood: 3, stone: 1 }, every: 6, hunt: true, buffer: 32, home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'A hunter brings in game from the woods. A family lives upstairs.' },
     store:      { name: 'Store',          size: 2, cost: { wood: 3 }, store: true, note: 'A second stockpile. Carriers bring the stock here.' },
     barn:       { name: 'Barn',           size: 2, role: 'farmer', cost: { wood: 4 }, every: 4, uses: { grain: 1 }, alt: { corn: 1 }, makes: 'feed', multiplier: 1.5, ownInputs: true, note: 'One grain makes one and a half feed for the animals: the barn is the efficient way to feed them.' },
     mill:       { name: 'Mill',           size: 2, role: 'miller', cost: { wood: 2, stone: 3 }, every: 3, uses: { grain: 2 }, makes: 'flour', ownInputs: true, note: 'Two grain make one flour. The miller fetches the grain.' },
@@ -48,27 +48,27 @@
     brewery:    { name: 'Brewery',        size: 2, role: 'brewer', cost: { wood: 3, stone: 2 }, every: 5, uses: { grain: 2 }, makes: 'beer', note: 'Two grain make a jug of beer.' },
     sawmill:    { name: 'Sawmill',        size: 2, role: 'sawyer', cost: { wood: 3, stone: 2 }, every: 4, uses: { wood: 2 }, makes: 'planks', ownInputs: true, note: 'Two logs make a plank. The sawyer fetches the logs.' },
     smithy:     { name: 'Smithy',         size: 2, role: 'ironsmith', cost: { wood: 3, stone: 3 }, every: 6, uses: { iron: 1, wood: 1 }, makes: 'tools', note: 'Iron and wood make a tool. Workers need tools.' },
-    fishery:    { name: 'Fishery',        size: 2, role: 'fisher', cost: { wood: 3, stone: 1 }, every: 4, fish: true, home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'Fish and game for the table. A family lives in the loft.' },
+    fishery:    { name: 'Fishery',        size: 2, w: 1, h: 2, role: 'fisher', cost: { wood: 3, stone: 1 }, every: 4, fish: true, home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'Fish and game for the table. A family lives in the loft.' },
     sheepfold:  { name: 'Sheepfold',       size: 2, role: 'shepherd', cost: { wood: 3, stone: 1 }, every: 8, uses: { feed: 1 }, makes: 'wool', note: 'Sheep eat feed and give wool, one for one. A shepherd tends them.' },
     weaver:     { name: 'Cotton weaver',   size: 2, role: 'weaver', cost: { wood: 3, stone: 2 }, every: 6, uses: { wool: 2 }, makes: 'cloth', note: 'Two wool make a cloth.' },
     tailor:     { name: 'Tailor',         size: 2, role: 'tailor', cost: { wood: 4, stone: 2 }, every: 8, uses: { cloth: 1 }, makes: 'clothing', note: 'Cloth becomes clothing. Two trades make a specialist.' },
     apothecary: { name: 'Apothecary',     size: 2, role: 'apothecary', cost: { wood: 4, stone: 3 }, every: 12, uses: { herbs: 1 }, makes: 'remedy', note: 'Herbs make a remedy. Two trades make a specialist.' },
     // Resources and trades: the book's specialisms (smithing, healing, banking, teaching) and the food they need.
-    forester:   { name: 'Forester hut',  size: 1, role: 'forester', cost: { wood: 3, stone: 1 }, forester: true, every: 20, note: 'A forester leaves the hut to plant seedlings in the stumps, and to fell the mature trees.' },
+    forester:   { name: 'Forester hut',  size: 2, w: 1, h: 2, role: 'forester', cost: { wood: 3, stone: 1 }, forester: true, every: 20, note: 'A forester leaves the hut to plant seedlings in the stumps, and to fell the mature trees.' },
     charcoal:   { name: 'Charcoal kiln', size: 2, role: 'charcoal burner', cost: { wood: 3, stone: 1 }, every: 12, uses: { wood: 4 }, makes: 'charcoal', note: 'Four logs slow-burned make one charcoal for the forge.' },
-    mine:       { name: 'Miner hut',      size: 1, role: 'miner', cost: { wood: 3, stone: 3 }, miner: true, every: 8, makes: 'ore', note: 'A miner works the ore outcrops nearby, and goes out to prospect for new ones.' },
-    mason:      { name: 'Stone mason hut', size: 1, role: 'mason', cost: { wood: 3 }, mason: true, woodBuilt: true, every: 8, makes: 'stone', note: 'A stone mason works the stone outcrops nearby, and goes out to prospect for new ones.' },
+    mine:       { name: 'Miner hut',      size: 2, w: 1, h: 2, role: 'miner', cost: { wood: 3, stone: 3 }, miner: true, every: 8, makes: 'ore', note: 'A miner works the ore outcrops nearby, and goes out to prospect for new ones.' },
+    mason:      { name: 'Stone mason hut', size: 2, w: 1, h: 2, role: 'mason', cost: { wood: 3 }, mason: true, woodBuilt: true, every: 8, makes: 'stone', note: 'A stone mason works the stone outcrops nearby, and goes out to prospect for new ones.' },
     forge:      { name: 'Forge',          size: 2, role: 'ironsmith', cost: { wood: 2, stone: 4 }, every: 8, uses: { ore: 2, charcoal: 1 }, makes: 'iron', note: 'Two ore and a charcoal make one bar of iron.' },
     coop:       { name: 'Chicken coop',  size: 2, role: 'poultry keeper', cost: { wood: 2, stone: 1 }, every: 6, uses: { feed: 1 }, makes: 'eggs', note: 'Chickens eat feed and lay eggs. Eggs are food.' },
     sty:        { name: 'Pig sty',        size: 2, role: 'pig keeper', cost: { wood: 3, stone: 1 }, every: 12, uses: { feed: 2 }, makes: 'meat', note: 'Pigs fatten on feed: two feed make one meat. Slow, but a good store of meat.' },
     herbs:      { name: 'Garden hall',     size: 2, role: 'herbalist', cost: { wood: 2, stone: 1 }, every: 8, makes: 'herbs', note: 'Herbs for the apothecary.' },
     apiary:     { name: 'Apiary',         size: 2, role: 'beekeeper', cost: { wood: 2, stone: 1 }, every: 10, makes: 'honey', note: 'Hives of bees. Honey keeps well.' },
-    bar:        { name: 'Tavern',         size: 2, cost: { wood: 4, stone: 2 }, bar: true, tavern: true, note: 'Open from the afternoon to the evening. People come for one more meal: a sausage (made from two meat) and a beer. They sit at the tables, four to a table; each stage adds a table, so the room holds more. A full room is merry.' },
-    school:     { name: 'School',         size: 2, role: 'teacher', cost: { wood: 5, stone: 4 }, school: true, note: 'Teachers train the workers. Everyone who works in a valley with a school gains expertise faster.' },
+    bar:        { name: 'Tavern',         size: 2, cost: { wood: 4, stone: 2 }, bar: true, tavern: true, post: true, role: 'barkeep', serves: { meat: 2, beer: 1 }, note: 'Open from the afternoon to the evening. People come for one more meal: a sausage (made from two meat) and a beer. They sit at the tables, four to a table; each stage adds a table, so the room holds more. A full room is merry.' },
+    school:     { name: 'School',         size: 2, role: 'teacher', cost: { wood: 5, stone: 4 }, school: true, post: true, note: 'Teachers train the workers. Everyone who works in a valley with a school gains expertise faster.' },
     cart:       { name: 'Cart house',    size: 2, role: 'wheelwright', cost: { wood: 4, stone: 2 }, every: 10, uses: { planks: 1, iron: 1 }, makes: 'carts', note: 'A cart carries twice what a carrier carries on one trip.' },
-    market:     { name: 'Market',         size: 2, cost: { wood: 4, stone: 1 }, bank: true, note: 'The bank. Every year a caravan comes in and takes up to 100 surplus units for coins, and brings up to 100 of what is short. No worker needed. More markets, more caravans.' },
+    market:     { name: 'Market',         size: 2, cost: { wood: 4, stone: 1 }, bank: true, post: true, role: 'trader', note: 'The bank. Every year a caravan comes in and takes up to 100 surplus units for coins, and brings up to 100 of what is short. A merchant keeps the books. More markets, more caravans.' },
     hospital:   { name: 'Hospital',       size: 2, role: 'healer', cost: { wood: 4, stone: 4 }, every: 10, uses: { remedy: 1, oil: 1 }, makes: 'care', note: 'Remedies and oil heal the hurt and the sick. The valley is happier for it.' },
-    keep:       { name: 'Keep',           size: 2, role: 'guard', cost: { wood: 4, stone: 4 }, keep: true, note: 'The town watch: guards on the wall and at the gate. The valley feels safer.' },
+    keep:       { name: 'Keep',           size: 2, role: 'guard', cost: { wood: 4, stone: 4 }, keep: true, post: true, note: 'The town watch: guards on the wall and at the gate. The valley feels safer.' },
     oilpress:   { name: 'Oil press',      size: 2, role: 'pressman', cost: { wood: 2, stone: 1 }, every: 8, uses: { honey: 2 }, makes: 'oil', note: 'Two honey press one oil, for lamps and the hospital.' },
     brassworks: { name: 'Brass works',    size: 2, role: 'brassmaker', cost: { wood: 3, stone: 3 }, every: 10, uses: { ore: 1, iron: 1 }, makes: 'brass', note: 'Ore and iron make brass: fittings, gears and the big homes.' },
     runetower:  { name: 'Rune tower',     size: 2, role: 'rune scholar', cost: { wood: 4, stone: 4 }, every: 12, makes: 'runes', note: 'Rune stones are read and cut here. Runes keep the far ring.' },
@@ -259,9 +259,57 @@
 
   // The version log, newest first. Shown in the Settings drawer of Campaign 4.
   var VERSIONS = [
-    { v: '0.3.4', when: '2026-12-02', notes: [
+    { v: '0.3.15', when: '2026-12-03', notes: [
       'Hunting lodges and fisheries make 50 percent more meat: a hunter takes game every six seconds (was nine), a fisher lands a fish every four (was six)',
-      'The AI assist builds huts and homes for the people, and markets when the stock can pay; it suggests the other chains instead of building them'
+      'The AI assist builds huts and homes for the people, tiers its buildings, upgrades producers from a hundred people, and suggests the other chains instead of building them',
+      'Every valley has a mix of wood, stone and water; a felled tree or a quarried rock leaves open ground; resource huts prospect and harvest in auto mode'
+    ] },
+    { v: '0.3.14', when: '2026-12-02', notes: [
+      'Every redrawn building has its worker drawn into the hi-res picture for review (the game keeps drawing its villagers at work)',
+      'The butcher, chandler, shepherd, weaver and barkeep get their own clothes; the garden hall has a glasshouse at its third stage; the dog and the boar are drawn as their own animals'
+    ] },
+    { v: '0.3.13', when: '2026-12-02', notes: [
+      'Every building now has a worker: the school needs a teacher (training bonus and enrolment), the keep a guard (the safer valley), the market a merchant (the caravan), and the tavern a barkeep (evening meals)',
+      'Each takes one adult off other work, like any workplace; a vacancy goes on the job board and is outlined in gold when you pick a villager'
+    ] },
+    { v: '0.3.12', when: '2026-12-02', notes: [
+      'Atmosphere: clouds drift over the valley with shadows on the ground, and flocks of birds cross it (Settings: Atmosphere)',
+      'With High-resolution buildings on, buildings, trees, rocks and people cast shadows away from the sun: long in the morning and evening, short at noon',
+      'The market caravan is now a unit that walks in on the road: a covered wagon, an ox, a driver and a merchant, who stop in front of the market to trade'
+    ] },
+    { v: '0.3.11', when: '2026-12-02', notes: [
+      'The oil press, brass works and rune tower are redrawn at four times the detail, with three stages each; rubble and the stockpile crate too',
+      'Turning press arms and dripping oil, a glowing furnace and turning gear, runes that pulse on the tower, dust over the rubble'
+    ] },
+    { v: '0.3.10', when: '2026-12-02', notes: [
+      'The market, cart house, trading post, hospital and keep are redrawn at four times the detail (the cart house and hospital have three stages)',
+      'A swinging scale and bunting at the market, a turning wheel at the cart house, a watchman on the keep wall'
+    ] },
+    { v: '0.3.9', when: '2026-12-02', notes: [
+      'The butcher, chandlery, school, counting house and bridge are redrawn at four times the detail (the butcher, chandlery and counting house have three stages)',
+      'A swinging gold bell on the school, candle flames, a turning ledger page, and ripples under the bridge'
+    ] },
+    { v: '0.3.8', when: '2026-12-02', notes: [
+      'The smithy, forge, charcoal kiln, garden hall and apiary are redrawn at four times the detail, with three stages each',
+      'Glowing hearths and furnaces, a hammer and sparks, a smoking kiln mound, swaying herbs and circling bees'
+    ] },
+    { v: '0.3.7', when: '2026-12-02', notes: [
+      'The tailor, apothecary, sheepfold, cotton weaver and chicken coop are redrawn at four times the detail, with three stages each',
+      'Sheep and hens have their own drawings: sheep graze, hens peck and eggs appear in the basket'
+    ] },
+    { v: '0.3.6', when: '2026-12-02', notes: [
+      'The town hall, store, sawmill, pasture and cheese maker are redrawn at four times the detail (the sawmill, pasture and cheese maker have three stages)',
+      'The Great Heart gear turns on the town hall; the sawmill has a water wheel; the pasture has cows'
+    ] },
+    { v: '0.3.5', when: '2026-12-02', notes: [
+      'The barn, the brewery and the pig sty are redrawn at four times the detail, with three stages each (doors and hay, kettles and a rolling barrel, pigs rooting)',
+      'Zoomed right in with High-resolution buildings on, they show their work animation while a worker is on the job'
+    ] },
+    { v: '0.3.4', when: '2026-12-02', notes: [
+      'The homes and the resource huts are redrawn at four times the detail: hut, shack, cottage, manor, forester, miner, stone mason, hunting lodge and fishery',
+      'The five resource huts are one cell by two at every stage (the yard grows, not the hut) and can be upgraded',
+      'Cottages and manors have three stages: each adds room (a cottage one more adult and one more child, a manor two of each) and an Upgrade button',
+      'Villagers wear a hat for their trade, women wear a dress, and a mother to be has a small bump; animation follows the game clock at a calmer pace'
     ] },
     { v: '0.3.3', when: '2026-12-02', notes: [
       'The tavern has tables: four seats to a table, two tables to start and one more at each stage, so it holds 8, then 12, then 16 guests',

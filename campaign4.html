@@ -37,6 +37,8 @@
   .infoPanel .infoHead { font-size: 16px; margin-bottom: 4px; }
   .infoPanel .infoButtons { margin: 4px 0; display: flex; gap: 6px; }
   .infoPanel .infoButtons button { font: inherit; padding: 4px 8px; border-radius: 8px; border: 2px solid var(--ink, #3a2a1a); background: var(--btn, #fffaf0); }
+  .infoPanel { max-height: calc(100vh - 16px); overflow-y: auto; }
+  .infoPanel .chainList { margin: 2px 0 2px 12px; padding: 0; list-style: none; font-size: 13px; line-height: 1.35; }
   .infoPanel .infoChains { margin-top: 6px; border-top: 1px solid #b8a88e; padding-top: 4px; line-height: 1.6; }
   .tray { display: flex; gap: 8px; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding: 2px 2px 6px; }
   .trayBtn { flex: 0 0 auto; min-width: 104px; min-height: 52px; border: 2px solid var(--ink, #3a2a1a); border-radius: 12px; background: var(--btn, #fffaf0); font: inherit; padding: 6px 10px; }
@@ -131,6 +133,9 @@
       <label class="wideBtn" for="hiresToggle">High-resolution buildings <small>The farm, mill and bakery are drawn in fine detail (four times as sharp) when you zoom right in, and you can zoom in further. Loads a large file, so it is off by default.</small>
         <input id="hiresToggle" type="checkbox" style="width:auto">
       </label>
+      <label class="wideBtn" for="atmosToggle">Atmosphere <small>Clouds drift over the valley, birds cross it, and with High-resolution buildings on everything casts a shadow. On by default.</small>
+        <input id="atmosToggle" type="checkbox" style="width:auto">
+      </label>
       <label class="wideBtn" for="testToggle">Testing mode <small>Open every level, in any order, to try them. Off by default.</small>
         <input id="testToggle" type="checkbox" style="width:auto">
       </label>
@@ -192,13 +197,14 @@
   </section>
 </aside>
 
-<script>window.GW = { version: "0.3.3", err: function (m, e) { console.warn(m, e); } };</script>
+<script>window.GW = { version: "0.3.14", err: function (m, e) { console.warn(m, e); } };</script>
 <script src="js/c4-data.js"></script>
 <script src="js/c4-worlds.js"></script>
 <script src="js/c4-sim.js"></script>
 <script src="js/c4-building-art.js"></script>
 <script src="js/c4-art.js"></script>
 <script src="js/c4-hires-art.js"></script>
+<script src="js/c4-atmos.js"></script>
 <script src="js/notes.js"></script>
 <script src="js/family.js"></script>
 <script src="js/c4-game.js"></script>

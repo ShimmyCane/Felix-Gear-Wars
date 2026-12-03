@@ -1,0 +1,416 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2306 1800" width="2306" height="1800" font-family="Georgia, serif">
+<rect width="2306" height="1800" fill="#f4e7c4"/>
+<text x="30" y="40" font-size="26" font-weight="700" fill="#2b1a12">Book 4: the ten major roads (version 12)</text>
+<text x="30" y="66" font-size="14" font-style="italic" fill="#2b1a12">Three good, three neutral, three evil, one dancer. Left to right: Act 1 to Act 4, a small knot and a big knot between acts, then the endings. Dashed boxes are side branches.</text>
+<text x="210" y="96" font-size="15" font-weight="700" fill="#b3261e">Act 1: the meadow (Campaign 1)</text>
+<rect x="546" y="110" width="40" height="1560" rx="8" fill="#f6dc94" stroke="#2b1a12" stroke-width="1.5"/>
+<text transform="translate(570,930) rotate(-90)" font-size="13" fill="#2b1a12">small knot 209</text>
+<rect x="598" y="110" width="40" height="1560" rx="8" fill="#f0c85a" stroke="#2b1a12" stroke-width="2.5"/>
+<text transform="translate(622,920) rotate(-90)" font-size="14" font-weight="700" fill="#2b1a12">knot 11</text>
+<text x="644" y="96" font-size="15" font-weight="700" fill="#b3261e">Act 2: the long road (Campaign 2)</text>
+<rect x="980" y="110" width="40" height="1560" rx="8" fill="#f6dc94" stroke="#2b1a12" stroke-width="1.5"/>
+<text transform="translate(1004,930) rotate(-90)" font-size="13" fill="#2b1a12">small knot 210</text>
+<rect x="1032" y="110" width="40" height="1560" rx="8" fill="#f0c85a" stroke="#2b1a12" stroke-width="2.5"/>
+<text transform="translate(1056,920) rotate(-90)" font-size="14" font-weight="700" fill="#2b1a12">knot 22</text>
+<text x="1078" y="96" font-size="15" font-weight="700" fill="#b3261e">Act 3: the gate war (Campaign 3)</text>
+<rect x="1414" y="110" width="40" height="1560" rx="8" fill="#f6dc94" stroke="#2b1a12" stroke-width="1.5"/>
+<text transform="translate(1438,930) rotate(-90)" font-size="13" fill="#2b1a12">small knot 211</text>
+<rect x="1466" y="110" width="40" height="1560" rx="8" fill="#f0c85a" stroke="#2b1a12" stroke-width="2.5"/>
+<text transform="translate(1490,920) rotate(-90)" font-size="14" font-weight="700" fill="#2b1a12">knot 31</text>
+<text x="1512" y="96" font-size="15" font-weight="700" fill="#b3261e">Act 4: the valley (Campaign 4)</text>
+<rect x="1848" y="110" width="40" height="1560" rx="8" fill="#f6dc94" stroke="#2b1a12" stroke-width="1.5"/>
+<text transform="translate(1872,930) rotate(-90)" font-size="13" fill="#2b1a12">small knot 212</text>
+<rect x="1900" y="110" width="40" height="1560" rx="8" fill="#f0c85a" stroke="#2b1a12" stroke-width="2.5"/>
+<text transform="translate(1924,920) rotate(-90)" font-size="14" font-weight="700" fill="#2b1a12">knot 38</text>
+<text x="1956" y="96" font-size="15" font-weight="700" fill="#b3261e">Endings by bucket</text>
+<rect x="20" y="114" width="2266" height="148" rx="10" fill="#cfe5c4" opacity="0.55" stroke="#2b1a12" stroke-width="1"/>
+<text x="34" y="144" font-size="17" font-weight="700" fill="#2b1a12">The Warden</text>
+<text x="34" y="164" font-size="13" fill="#2b1a12">Attacker · Good</text>
+<rect x="214" y="120" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="220" y="136" font-size="10.5" fill="#2b1a12">2 The Wall</text>
+<text x="220" y="150" font-size="10.5" fill="#2b1a12">5 The First Wave</text>
+<text x="220" y="164" font-size="10.5" fill="#2b1a12">51 The Night Watch</text>
+<text x="220" y="178" font-size="10.5" fill="#2b1a12">52 The Captain's Questions</text>
+<text x="220" y="192" font-size="10.5" fill="#2b1a12">335 The Captain's Plume</text>
+<rect x="648" y="120" width="316" height="102" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="654" y="136" font-size="10.5" fill="#2b1a12">12 The Works' Guard</text>
+<text x="654" y="150" font-size="10.5" fill="#2b1a12">15 The Ford</text>
+<text x="654" y="164" font-size="10.5" fill="#2b1a12">69 The Pine Road</text>
+<text x="654" y="178" font-size="10.5" fill="#2b1a12">70 The Scar</text>
+<text x="654" y="192" font-size="10.5" fill="#2b1a12">72 Sergeant's Stripes</text>
+<text x="654" y="206" font-size="10.5" fill="#2b1a12">73 Into the Pines</text>
+<text x="654" y="220" font-size="10.5" font-style="italic" fill="#2b1a12">+ 7 more pages</text>
+<rect x="648" y="224" width="316" height="38" rx="6" fill="#fff7e0" stroke="#2b1a12" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="654" y="238" font-size="10" font-weight="700" fill="#2b1a12">side branch (16 pages)</text>
+<text x="654" y="251" font-size="10" fill="#2b1a12">540 to 661: The Smoke Beyond the Pines ...</text>
+<rect x="1082" y="120" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="1088" y="136" font-size="10.5" fill="#2b1a12">23 The Iron Wall</text>
+<text x="1088" y="150" font-size="10.5" fill="#2b1a12">115 The Thin End</text>
+<text x="1088" y="164" font-size="10.5" fill="#2b1a12">116 The Last Hill</text>
+<text x="1088" y="178" font-size="10.5" fill="#2b1a12">336 The Shield Ring Closes</text>
+<rect x="1516" y="120" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="1522" y="136" font-size="10.5" fill="#2b1a12">32 The Old Wall</text>
+<text x="1522" y="150" font-size="10.5" fill="#2b1a12">134 The Town Watch</text>
+<rect x="1956" y="128" width="70" height="52" rx="8" fill="#9fd19a" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="1991" y="156" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">12</text>
+<text x="1991" y="172" font-size="11" text-anchor="middle" fill="#2b1a12">A</text>
+<rect x="2034" y="128" width="70" height="52" rx="8" fill="#e8d27a" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2069" y="156" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">3</text>
+<text x="2069" y="172" font-size="11" text-anchor="middle" fill="#2b1a12">B</text>
+<rect x="2112" y="128" width="70" height="52" rx="8" fill="#e39a95" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2147" y="156" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">4</text>
+<text x="2147" y="172" font-size="11" text-anchor="middle" fill="#2b1a12">C</text>
+<rect x="2190" y="128" width="70" height="52" rx="8" fill="#c9a6e0" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2225" y="156" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">2</text>
+<text x="2225" y="172" font-size="11" text-anchor="middle" fill="#2b1a12">D</text>
+<text x="1956" y="204" font-size="12" fill="#2b1a12">21 endings in all</text>
+<text x="1956" y="222" font-size="12" font-style="italic" fill="#7a2a1a">12 softened endings</text>
+<rect x="20" y="270" width="2266" height="148" rx="10" fill="#cfe5c4" opacity="0.55" stroke="#2b1a12" stroke-width="1"/>
+<text x="34" y="300" font-size="17" font-weight="700" fill="#2b1a12">The Voice</text>
+<text x="34" y="320" font-size="13" fill="#2b1a12">Charisma · Good</text>
+<rect x="214" y="276" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="220" y="292" font-size="10.5" fill="#2b1a12">(no pages tagged on this road in this act yet)</text>
+<rect x="648" y="276" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="654" y="292" font-size="10.5" fill="#2b1a12">(no pages tagged on this road in this act yet)</text>
+<rect x="1082" y="276" width="316" height="102" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="1088" y="292" font-size="10.5" fill="#2b1a12">26 Bea's Batch</text>
+<text x="1088" y="306" font-size="10.5" fill="#2b1a12">121 The Ash Road</text>
+<text x="1088" y="320" font-size="10.5" fill="#2b1a12">160 The Farm Below the Keep</text>
+<text x="1088" y="334" font-size="10.5" fill="#2b1a12">174 The Plumed Captain</text>
+<text x="1088" y="348" font-size="10.5" fill="#2b1a12">175 Teodor's Price</text>
+<text x="1088" y="362" font-size="10.5" fill="#2b1a12">177 The Spy's Face</text>
+<rect x="1082" y="380" width="316" height="38" rx="6" fill="#fff7e0" stroke="#2b1a12" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="1088" y="394" font-size="10" font-weight="700" fill="#2b1a12">side branch (16 pages)</text>
+<text x="1088" y="407" font-size="10" fill="#2b1a12">360 to 663: Bea Will Not Move ...</text>
+<rect x="1516" y="276" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="1522" y="292" font-size="10.5" fill="#2b1a12">(no pages tagged on this road in this act yet)</text>
+<rect x="1956" y="284" width="70" height="52" rx="8" fill="#9fd19a" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="1991" y="312" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">8</text>
+<text x="1991" y="328" font-size="11" text-anchor="middle" fill="#2b1a12">A</text>
+<rect x="2034" y="284" width="70" height="52" rx="8" fill="#e8d27a" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2069" y="312" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">3</text>
+<text x="2069" y="328" font-size="11" text-anchor="middle" fill="#2b1a12">B</text>
+<rect x="2112" y="284" width="70" height="52" rx="8" fill="#e39a95" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2147" y="312" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">0</text>
+<text x="2147" y="328" font-size="11" text-anchor="middle" fill="#2b1a12">C</text>
+<rect x="2190" y="284" width="70" height="52" rx="8" fill="#c9a6e0" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2225" y="312" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">2</text>
+<text x="2225" y="328" font-size="11" text-anchor="middle" fill="#2b1a12">D</text>
+<text x="1956" y="360" font-size="12" fill="#2b1a12">13 endings in all</text>
+<rect x="20" y="426" width="2266" height="148" rx="10" fill="#cfe5c4" opacity="0.55" stroke="#2b1a12" stroke-width="1"/>
+<text x="34" y="456" font-size="17" font-weight="700" fill="#2b1a12">The Sage-Healer</text>
+<text x="34" y="476" font-size="13" fill="#2b1a12">Wisdom · Good</text>
+<rect x="214" y="432" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="220" y="448" font-size="10.5" fill="#2b1a12">3 Oda's Workshop</text>
+<text x="220" y="462" font-size="10.5" fill="#2b1a12">8 The Wounded</text>
+<text x="220" y="476" font-size="10.5" fill="#2b1a12">56 Ivo's Herbs</text>
+<rect x="648" y="432" width="316" height="102" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="654" y="448" font-size="10.5" fill="#2b1a12">20 The Healers' Hall</text>
+<text x="654" y="462" font-size="10.5" fill="#2b1a12">100 The Road Healer</text>
+<text x="654" y="476" font-size="10.5" fill="#2b1a12">102 The Fever Camp</text>
+<text x="654" y="490" font-size="10.5" fill="#2b1a12">103 The Hall on the Hill</text>
+<text x="654" y="504" font-size="10.5" fill="#2b1a12">196 The Herb Thief</text>
+<rect x="648" y="536" width="316" height="38" rx="6" fill="#fff7e0" stroke="#2b1a12" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="654" y="550" font-size="10" font-weight="700" fill="#2b1a12">side branch (9 pages)</text>
+<text x="654" y="563" font-size="10" fill="#2b1a12">380 to 665: The Tin at the Back of the ...</text>
+<rect x="1082" y="432" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="1088" y="448" font-size="10.5" fill="#2b1a12">25 The Bell Road</text>
+<text x="1088" y="462" font-size="10.5" fill="#2b1a12">119 Captain Ring's Bell</text>
+<text x="1088" y="476" font-size="10.5" fill="#2b1a12">120 The Silent Bell</text>
+<rect x="1516" y="432" width="316" height="102" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="1522" y="448" font-size="10.5" fill="#2b1a12">35 The Hospital</text>
+<text x="1522" y="462" font-size="10.5" fill="#2b1a12">144 The Healers' School</text>
+<rect x="1516" y="536" width="316" height="38" rx="6" fill="#fff7e0" stroke="#2b1a12" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="1522" y="550" font-size="10" font-weight="700" fill="#2b1a12">side branch (7 pages)</text>
+<text x="1522" y="563" font-size="10" fill="#2b1a12">384 to 617: The Ward Nobody Visits ...</text>
+<rect x="1956" y="440" width="70" height="52" rx="8" fill="#9fd19a" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="1991" y="468" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">9</text>
+<text x="1991" y="484" font-size="11" text-anchor="middle" fill="#2b1a12">A</text>
+<rect x="2034" y="440" width="70" height="52" rx="8" fill="#e8d27a" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2069" y="468" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">4</text>
+<text x="2069" y="484" font-size="11" text-anchor="middle" fill="#2b1a12">B</text>
+<rect x="2112" y="440" width="70" height="52" rx="8" fill="#e39a95" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2147" y="468" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">1</text>
+<text x="2147" y="484" font-size="11" text-anchor="middle" fill="#2b1a12">C</text>
+<rect x="2190" y="440" width="70" height="52" rx="8" fill="#c9a6e0" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2225" y="468" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">2</text>
+<text x="2225" y="484" font-size="11" text-anchor="middle" fill="#2b1a12">D</text>
+<text x="1956" y="516" font-size="12" fill="#2b1a12">16 endings in all</text>
+<rect x="20" y="582" width="2266" height="148" rx="10" fill="#cfdcee" opacity="0.55" stroke="#2b1a12" stroke-width="1"/>
+<text x="34" y="612" font-size="17" font-weight="700" fill="#2b1a12">The Counting House</text>
+<text x="34" y="632" font-size="13" fill="#2b1a12">Financier · Neutral</text>
+<rect x="214" y="588" width="316" height="102" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="220" y="604" font-size="10.5" fill="#2b1a12">10 The Miller's Sacks</text>
+<text x="220" y="618" font-size="10.5" fill="#2b1a12">59 Brassback's Thanks</text>
+<text x="220" y="632" font-size="10.5" fill="#2b1a12">60 Bartle's Book</text>
+<rect x="214" y="692" width="316" height="38" rx="6" fill="#fff7e0" stroke="#2b1a12" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="220" y="706" font-size="10" font-weight="700" fill="#2b1a12">side branch (9 pages)</text>
+<text x="220" y="719" font-size="10" fill="#2b1a12">400 to 667: The Younger Handwriting ...</text>
+<rect x="648" y="588" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="654" y="604" font-size="10.5" fill="#2b1a12">13 The Works' Halls</text>
+<text x="654" y="618" font-size="10.5" fill="#2b1a12">16 The Count</text>
+<text x="654" y="632" font-size="10.5" fill="#2b1a12">79 Bramley Cross</text>
+<text x="654" y="646" font-size="10.5" fill="#2b1a12">80 The Silver Wagon</text>
+<text x="654" y="660" font-size="10.5" fill="#2b1a12">81 The Well at Bramley</text>
+<text x="654" y="674" font-size="10.5" fill="#2b1a12">82 Mara's Last Count</text>
+<rect x="1082" y="588" width="316" height="102" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="1088" y="604" font-size="10.5" fill="#2b1a12">24 Clatter's Pay</text>
+<text x="1088" y="618" font-size="10.5" fill="#2b1a12">117 The Army's Ledger</text>
+<text x="1088" y="632" font-size="10.5" fill="#2b1a12">118 The Cost</text>
+<text x="1088" y="646" font-size="10.5" fill="#2b1a12">193 The Quartermaster</text>
+<text x="1088" y="660" font-size="10.5" fill="#2b1a12">337 Clatter Counts Twice</text>
+<rect x="1082" y="692" width="316" height="38" rx="6" fill="#fff7e0" stroke="#2b1a12" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="1088" y="706" font-size="10" font-weight="700" fill="#2b1a12">side branch (7 pages)</text>
+<text x="1088" y="719" font-size="10" fill="#2b1a12">404 to 623: The Pay That Was Short ...</text>
+<rect x="1516" y="588" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="1522" y="604" font-size="10.5" fill="#2b1a12">33 The Brass Works</text>
+<rect x="1956" y="596" width="70" height="52" rx="8" fill="#9fd19a" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="1991" y="624" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">8</text>
+<text x="1991" y="640" font-size="11" text-anchor="middle" fill="#2b1a12">A</text>
+<rect x="2034" y="596" width="70" height="52" rx="8" fill="#e8d27a" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2069" y="624" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">2</text>
+<text x="2069" y="640" font-size="11" text-anchor="middle" fill="#2b1a12">B</text>
+<rect x="2112" y="596" width="70" height="52" rx="8" fill="#e39a95" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2147" y="624" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">2</text>
+<text x="2147" y="640" font-size="11" text-anchor="middle" fill="#2b1a12">C</text>
+<rect x="2190" y="596" width="70" height="52" rx="8" fill="#c9a6e0" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2225" y="624" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">2</text>
+<text x="2225" y="640" font-size="11" text-anchor="middle" fill="#2b1a12">D</text>
+<text x="1956" y="672" font-size="12" fill="#2b1a12">14 endings in all</text>
+<rect x="20" y="738" width="2266" height="148" rx="10" fill="#cfdcee" opacity="0.55" stroke="#2b1a12" stroke-width="1"/>
+<text x="34" y="768" font-size="17" font-weight="700" fill="#2b1a12">The Master Maker</text>
+<text x="34" y="788" font-size="13" fill="#2b1a12">Craftsman · Neutral</text>
+<rect x="214" y="744" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="220" y="760" font-size="10.5" fill="#2b1a12">7 The Pegboard</text>
+<text x="220" y="774" font-size="10.5" fill="#2b1a12">54 The Crooked Gear</text>
+<rect x="648" y="744" width="316" height="102" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="654" y="760" font-size="10.5" fill="#2b1a12">18 Sela's Forge</text>
+<text x="654" y="774" font-size="10.5" fill="#2b1a12">91 The New Trigger</text>
+<text x="654" y="788" font-size="10.5" fill="#2b1a12">92 The Rushed Order</text>
+<text x="654" y="802" font-size="10.5" fill="#2b1a12">93 The Forge on the Hill</text>
+<text x="654" y="816" font-size="10.5" fill="#2b1a12">95 The Apprentice</text>
+<text x="654" y="830" font-size="10.5" fill="#2b1a12">170 The Brass Hills Contract</text>
+<rect x="648" y="848" width="316" height="38" rx="6" fill="#fff7e0" stroke="#2b1a12" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="654" y="862" font-size="10" font-weight="700" fill="#2b1a12">side branch (9 pages)</text>
+<text x="654" y="875" font-size="10" fill="#2b1a12">420 to 669: The Bolt That Was Almost R ...</text>
+<rect x="1082" y="744" width="316" height="102" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="1088" y="760" font-size="10.5" fill="#2b1a12">30 The Foundry</text>
+<text x="1088" y="774" font-size="10.5" fill="#2b1a12">131 The Great Clank</text>
+<text x="1088" y="788" font-size="10.5" fill="#2b1a12">195 The Foundry Fire</text>
+<rect x="1082" y="848" width="316" height="38" rx="6" fill="#fff7e0" stroke="#2b1a12" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="1088" y="862" font-size="10" font-weight="700" fill="#2b1a12">side branch (7 pages)</text>
+<text x="1088" y="875" font-size="10" fill="#2b1a12">424 to 629: A Child's Brass Bird ...</text>
+<rect x="1516" y="744" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="1522" y="760" font-size="10.5" fill="#2b1a12">137 The Ladle</text>
+<rect x="1956" y="752" width="70" height="52" rx="8" fill="#9fd19a" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="1991" y="780" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">8</text>
+<text x="1991" y="796" font-size="11" text-anchor="middle" fill="#2b1a12">A</text>
+<rect x="2034" y="752" width="70" height="52" rx="8" fill="#e8d27a" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2069" y="780" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">4</text>
+<text x="2069" y="796" font-size="11" text-anchor="middle" fill="#2b1a12">B</text>
+<rect x="2112" y="752" width="70" height="52" rx="8" fill="#e39a95" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2147" y="780" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">0</text>
+<text x="2147" y="796" font-size="11" text-anchor="middle" fill="#2b1a12">C</text>
+<rect x="2190" y="752" width="70" height="52" rx="8" fill="#c9a6e0" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2225" y="780" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">3</text>
+<text x="2225" y="796" font-size="11" text-anchor="middle" fill="#2b1a12">D</text>
+<text x="1956" y="828" font-size="12" fill="#2b1a12">15 endings in all</text>
+<rect x="20" y="894" width="2266" height="148" rx="10" fill="#cfdcee" opacity="0.55" stroke="#2b1a12" stroke-width="1"/>
+<text x="34" y="924" font-size="17" font-weight="700" fill="#2b1a12">The Rune-Reader</text>
+<text x="34" y="944" font-size="13" fill="#2b1a12">Spellcaster · Neutral</text>
+<rect x="214" y="900" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="220" y="916" font-size="10.5" fill="#2b1a12">55 Cogsworth's Notes</text>
+<text x="220" y="930" font-size="10.5" fill="#2b1a12">64 Under the Hill</text>
+<text x="220" y="944" font-size="10.5" fill="#2b1a12">339 The Light Goes Out</text>
+<rect x="648" y="900" width="316" height="102" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="654" y="916" font-size="10.5" fill="#2b1a12">19 The Wizards' Tower</text>
+<text x="654" y="930" font-size="10.5" fill="#2b1a12">96 The Heart's Words</text>
+<text x="654" y="944" font-size="10.5" fill="#2b1a12">97 The Marsh Witch</text>
+<text x="654" y="958" font-size="10.5" fill="#2b1a12">98 The Rune School</text>
+<text x="654" y="972" font-size="10.5" fill="#2b1a12">171 The Witch's Gift</text>
+<text x="654" y="986" font-size="10.5" fill="#2b1a12">192 The Book of the Heart</text>
+<rect x="648" y="1004" width="316" height="38" rx="6" fill="#fff7e0" stroke="#2b1a12" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="654" y="1018" font-size="10" font-weight="700" fill="#2b1a12">side branch (9 pages)</text>
+<text x="654" y="1031" font-size="10" fill="#2b1a12">440 to 671: A Light That Follows You ...</text>
+<rect x="1082" y="900" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="1088" y="916" font-size="10.5" fill="#2b1a12">27 Night on the Hill</text>
+<text x="1088" y="930" font-size="10.5" fill="#2b1a12">122 The Ash Cloud</text>
+<rect x="1516" y="900" width="316" height="102" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="1522" y="916" font-size="10.5" fill="#2b1a12">36 The Far Ring</text>
+<text x="1522" y="930" font-size="10.5" fill="#2b1a12">147 The Ring Maps</text>
+<rect x="1516" y="1004" width="316" height="38" rx="6" fill="#fff7e0" stroke="#2b1a12" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="1522" y="1018" font-size="10" font-weight="700" fill="#2b1a12">side branch (7 pages)</text>
+<text x="1522" y="1031" font-size="10" fill="#2b1a12">444 to 635: Lisk's Pencil Mark ...</text>
+<rect x="1956" y="908" width="70" height="52" rx="8" fill="#9fd19a" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="1991" y="936" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">8</text>
+<text x="1991" y="952" font-size="11" text-anchor="middle" fill="#2b1a12">A</text>
+<rect x="2034" y="908" width="70" height="52" rx="8" fill="#e8d27a" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2069" y="936" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">4</text>
+<text x="2069" y="952" font-size="11" text-anchor="middle" fill="#2b1a12">B</text>
+<rect x="2112" y="908" width="70" height="52" rx="8" fill="#e39a95" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2147" y="936" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">3</text>
+<text x="2147" y="952" font-size="11" text-anchor="middle" fill="#2b1a12">C</text>
+<rect x="2190" y="908" width="70" height="52" rx="8" fill="#c9a6e0" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2225" y="936" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">3</text>
+<text x="2225" y="952" font-size="11" text-anchor="middle" fill="#2b1a12">D</text>
+<text x="1956" y="984" font-size="12" fill="#2b1a12">18 endings in all</text>
+<rect x="20" y="1050" width="2266" height="148" rx="10" fill="#efc3bd" opacity="0.55" stroke="#2b1a12" stroke-width="1"/>
+<text x="34" y="1080" font-size="17" font-weight="700" fill="#2b1a12">The Shadow Broker</text>
+<text x="34" y="1100" font-size="13" fill="#2b1a12">Financier · Evil</text>
+<rect x="214" y="1056" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="220" y="1072" font-size="10.5" fill="#2b1a12">58 The Paymaster's Chest</text>
+<text x="220" y="1086" font-size="10.5" fill="#2b1a12">61 The Inn's Back Door</text>
+<text x="220" y="1100" font-size="10.5" fill="#2b1a12">67 The Miller Finds Out</text>
+<rect x="648" y="1056" width="316" height="102" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="654" y="1072" font-size="10.5" fill="#2b1a12">17 The Back Roads</text>
+<text x="654" y="1086" font-size="10.5" fill="#2b1a12">83 The Missing Line</text>
+<text x="654" y="1100" font-size="10.5" fill="#2b1a12">85 The Crossroads Post</text>
+<text x="654" y="1114" font-size="10.5" fill="#2b1a12">87 The Long Winter</text>
+<text x="654" y="1128" font-size="10.5" fill="#2b1a12">110 The Baron's Brass</text>
+<text x="654" y="1142" font-size="10.5" fill="#2b1a12">318 The Second Set of Books</text>
+<text x="654" y="1156" font-size="10.5" font-style="italic" fill="#2b1a12">+ 4 more pages</text>
+<rect x="648" y="1160" width="316" height="38" rx="6" fill="#fff7e0" stroke="#2b1a12" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="654" y="1174" font-size="10" font-weight="700" fill="#2b1a12">side branch (9 pages)</text>
+<text x="654" y="1187" font-size="10" fill="#2b1a12">460 to 673: The Girl With the Slate ...</text>
+<rect x="1082" y="1056" width="316" height="102" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="1088" y="1072" font-size="10.5" fill="#2b1a12">158 The Sutler's Wagon</text>
+<text x="1088" y="1086" font-size="10.5" fill="#2b1a12">322 The Toll Keeper</text>
+<rect x="1082" y="1160" width="316" height="38" rx="6" fill="#fff7e0" stroke="#2b1a12" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="1088" y="1174" font-size="10" font-weight="700" fill="#2b1a12">side branch (7 pages)</text>
+<text x="1088" y="1187" font-size="10" fill="#2b1a12">464 to 641: A Cart Without Coin ...</text>
+<rect x="1516" y="1056" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="1522" y="1072" font-size="10.5" fill="#2b1a12">133 The Trading House</text>
+<text x="1522" y="1086" font-size="10.5" fill="#2b1a12">138 The Strike</text>
+<text x="1522" y="1100" font-size="10.5" fill="#2b1a12">151 The Valley's Books</text>
+<text x="1522" y="1114" font-size="10.5" fill="#2b1a12">152 The Secret Trade</text>
+<text x="1522" y="1128" font-size="10.5" fill="#2b1a12">323 The Silent Partnership</text>
+<rect x="1956" y="1064" width="70" height="52" rx="8" fill="#9fd19a" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="1991" y="1092" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">6</text>
+<text x="1991" y="1108" font-size="11" text-anchor="middle" fill="#2b1a12">A</text>
+<rect x="2034" y="1064" width="70" height="52" rx="8" fill="#e8d27a" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2069" y="1092" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">8</text>
+<text x="2069" y="1108" font-size="11" text-anchor="middle" fill="#2b1a12">B</text>
+<rect x="2112" y="1064" width="70" height="52" rx="8" fill="#e39a95" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2147" y="1092" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">1</text>
+<text x="2147" y="1108" font-size="11" text-anchor="middle" fill="#2b1a12">C</text>
+<rect x="2190" y="1064" width="70" height="52" rx="8" fill="#c9a6e0" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2225" y="1092" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">2</text>
+<text x="2225" y="1108" font-size="11" text-anchor="middle" fill="#2b1a12">D</text>
+<text x="1956" y="1140" font-size="12" fill="#2b1a12">17 endings in all</text>
+<text x="1956" y="1158" font-size="12" font-style="italic" fill="#7a2a1a">6 redemption endings</text>
+<rect x="20" y="1206" width="2266" height="148" rx="10" fill="#efc3bd" opacity="0.55" stroke="#2b1a12" stroke-width="1"/>
+<text x="34" y="1236" font-size="17" font-weight="700" fill="#2b1a12">The Grave Lord</text>
+<text x="34" y="1256" font-size="13" fill="#2b1a12">Spellcaster · Evil</text>
+<rect x="214" y="1212" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="220" y="1228" font-size="10.5" fill="#2b1a12">57 Crow's Shovel</text>
+<text x="220" y="1242" font-size="10.5" fill="#2b1a12">66 Caught in the Grave Field</text>
+<text x="220" y="1256" font-size="10.5" fill="#2b1a12">338 A Lantern at the Fence</text>
+<rect x="648" y="1212" width="316" height="102" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="654" y="1228" font-size="10.5" fill="#2b1a12">21 The Grave Field</text>
+<text x="654" y="1242" font-size="10.5" fill="#2b1a12">104 The First Riser</text>
+<text x="654" y="1256" font-size="10.5" fill="#2b1a12">105 The Ashes</text>
+<text x="654" y="1270" font-size="10.5" fill="#2b1a12">106 The Silent Workers</text>
+<text x="654" y="1284" font-size="10.5" fill="#2b1a12">107 The Pit Opens</text>
+<rect x="648" y="1316" width="316" height="38" rx="6" fill="#fff7e0" stroke="#2b1a12" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="654" y="1330" font-size="10" font-weight="700" fill="#2b1a12">side branch (16 pages)</text>
+<text x="654" y="1343" font-size="10" fill="#2b1a12">480 to 675: The Book Under the Bed ...</text>
+<rect x="1082" y="1212" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="1088" y="1228" font-size="10.5" fill="#2b1a12">28 The Rusted Army</text>
+<text x="1088" y="1242" font-size="10.5" fill="#2b1a12">125 The Iron Crown</text>
+<rect x="1516" y="1212" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="1522" y="1228" font-size="10.5" fill="#2b1a12">34 The Dark Court</text>
+<rect x="1956" y="1220" width="70" height="52" rx="8" fill="#9fd19a" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="1991" y="1248" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">0</text>
+<text x="1991" y="1264" font-size="11" text-anchor="middle" fill="#2b1a12">A</text>
+<rect x="2034" y="1220" width="70" height="52" rx="8" fill="#e8d27a" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2069" y="1248" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">15</text>
+<text x="2069" y="1264" font-size="11" text-anchor="middle" fill="#2b1a12">B</text>
+<rect x="2112" y="1220" width="70" height="52" rx="8" fill="#e39a95" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2147" y="1248" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">1</text>
+<text x="2147" y="1264" font-size="11" text-anchor="middle" fill="#2b1a12">C</text>
+<rect x="2190" y="1220" width="70" height="52" rx="8" fill="#c9a6e0" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2225" y="1248" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">2</text>
+<text x="2225" y="1264" font-size="11" text-anchor="middle" fill="#2b1a12">D</text>
+<text x="1956" y="1296" font-size="12" fill="#2b1a12">18 endings in all</text>
+<text x="1956" y="1314" font-size="12" font-style="italic" fill="#7a2a1a">11 redemption endings</text>
+<rect x="20" y="1362" width="2266" height="148" rx="10" fill="#efc3bd" opacity="0.55" stroke="#2b1a12" stroke-width="1"/>
+<text x="34" y="1392" font-size="17" font-weight="700" fill="#2b1a12">The Iron Captain</text>
+<text x="34" y="1412" font-size="13" fill="#2b1a12">Attacker · Evil</text>
+<rect x="214" y="1368" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="220" y="1384" font-size="10.5" fill="#2b1a12">(no pages tagged on this road in this act yet)</text>
+<rect x="648" y="1368" width="316" height="102" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="654" y="1384" font-size="10.5" fill="#2b1a12">86 The Raiders' Guide</text>
+<text x="654" y="1398" font-size="10.5" fill="#2b1a12">88 The Pine Road Raid</text>
+<text x="654" y="1412" font-size="10.5" fill="#2b1a12">89 The Marsh Trick</text>
+<text x="654" y="1426" font-size="10.5" fill="#2b1a12">324 The Free Spears</text>
+<text x="654" y="1440" font-size="10.5" fill="#2b1a12">325 The First Job</text>
+<text x="654" y="1454" font-size="10.5" fill="#2b1a12">326 The Quiet Coin</text>
+<rect x="648" y="1472" width="316" height="38" rx="6" fill="#fff7e0" stroke="#2b1a12" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="654" y="1486" font-size="10" font-weight="700" fill="#2b1a12">side branch (16 pages)</text>
+<text x="654" y="1499" font-size="10" fill="#2b1a12">500 to 677: Coat Three Sizes Too Large ...</text>
+<rect x="1082" y="1368" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="1088" y="1384" font-size="10.5" fill="#2b1a12">327 The Iron Captain's Offer</text>
+<text x="1088" y="1398" font-size="10.5" fill="#2b1a12">328 The Marsh Road</text>
+<text x="1088" y="1412" font-size="10.5" fill="#2b1a12">329 The Warlord's Table</text>
+<rect x="1516" y="1368" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="1522" y="1384" font-size="10.5" fill="#2b1a12">189 The Rival Court</text>
+<rect x="1956" y="1376" width="70" height="52" rx="8" fill="#9fd19a" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="1991" y="1404" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">6</text>
+<text x="1991" y="1420" font-size="11" text-anchor="middle" fill="#2b1a12">A</text>
+<rect x="2034" y="1376" width="70" height="52" rx="8" fill="#e8d27a" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2069" y="1404" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">6</text>
+<text x="2069" y="1420" font-size="11" text-anchor="middle" fill="#2b1a12">B</text>
+<rect x="2112" y="1376" width="70" height="52" rx="8" fill="#e39a95" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2147" y="1404" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">2</text>
+<text x="2147" y="1420" font-size="11" text-anchor="middle" fill="#2b1a12">C</text>
+<rect x="2190" y="1376" width="70" height="52" rx="8" fill="#c9a6e0" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2225" y="1404" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">3</text>
+<text x="2225" y="1420" font-size="11" text-anchor="middle" fill="#2b1a12">D</text>
+<text x="1956" y="1452" font-size="12" fill="#2b1a12">17 endings in all</text>
+<text x="1956" y="1470" font-size="12" font-style="italic" fill="#7a2a1a">5 redemption endings</text>
+<text x="1956" y="1486" font-size="12" font-style="italic" fill="#7a2a1a">2 softened endings</text>
+<rect x="20" y="1518" width="2266" height="148" rx="10" fill="#dcc8ec" opacity="0.55" stroke="#2b1a12" stroke-width="1"/>
+<text x="34" y="1548" font-size="17" font-weight="700" fill="#2b1a12">The Go-Between</text>
+<text x="34" y="1568" font-size="13" fill="#2b1a12">Charisma · Dancer: good 3 + evil 3</text>
+<rect x="214" y="1524" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="220" y="1540" font-size="10.5" fill="#2b1a12">6 Among the Scouts</text>
+<text x="220" y="1554" font-size="10.5" fill="#2b1a12">53 Grub's Fire</text>
+<text x="220" y="1568" font-size="10.5" fill="#2b1a12">333 The Map Is Not Yours</text>
+<rect x="648" y="1524" width="316" height="102" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="654" y="1540" font-size="10.5" fill="#2b1a12">68 Brassback's Wagons</text>
+<text x="654" y="1554" font-size="10.5" fill="#2b1a12">109 The Horde Villages</text>
+<text x="654" y="1568" font-size="10.5" fill="#2b1a12">111 The Two Peoples</text>
+<text x="654" y="1582" font-size="10.5" fill="#2b1a12">166 Grub Again</text>
+<rect x="648" y="1628" width="316" height="38" rx="6" fill="#fff7e0" stroke="#2b1a12" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="654" y="1642" font-size="10" font-weight="700" fill="#2b1a12">side branch (9 pages)</text>
+<text x="654" y="1655" font-size="10" fill="#2b1a12">520 to 679: A Village With Half a Harv ...</text>
+<rect x="1082" y="1524" width="316" height="102" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="1088" y="1540" font-size="10.5" fill="#2b1a12">29 Two Masters</text>
+<text x="1088" y="1554" font-size="10.5" fill="#2b1a12">113 The Envoy</text>
+<text x="1088" y="1568" font-size="10.5" fill="#2b1a12">128 The Night Letter</text>
+<text x="1088" y="1582" font-size="10.5" fill="#2b1a12">132 The Truce Talks</text>
+<rect x="1082" y="1628" width="316" height="38" rx="6" fill="#fff7e0" stroke="#2b1a12" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="1088" y="1642" font-size="10" font-weight="700" fill="#2b1a12">side branch (7 pages)</text>
+<text x="1088" y="1655" font-size="10" fill="#2b1a12">524 to 659: The Sleeper Wakes ...</text>
+<rect x="1516" y="1524" width="316" height="136" rx="6" fill="#fbf3dc" stroke="#2b1a12" stroke-width="1"/>
+<text x="1522" y="1540" font-size="10.5" fill="#2b1a12">37 The Town Square</text>
+<text x="1522" y="1554" font-size="10.5" fill="#2b1a12">149 The Vote</text>
+<text x="1522" y="1568" font-size="10.5" fill="#2b1a12">185 The Baron's Gift</text>
+<rect x="1956" y="1532" width="70" height="52" rx="8" fill="#9fd19a" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="1991" y="1560" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">7</text>
+<text x="1991" y="1576" font-size="11" text-anchor="middle" fill="#2b1a12">A</text>
+<rect x="2034" y="1532" width="70" height="52" rx="8" fill="#e8d27a" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2069" y="1560" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">3</text>
+<text x="2069" y="1576" font-size="11" text-anchor="middle" fill="#2b1a12">B</text>
+<rect x="2112" y="1532" width="70" height="52" rx="8" fill="#e39a95" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2147" y="1560" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">1</text>
+<text x="2147" y="1576" font-size="11" text-anchor="middle" fill="#2b1a12">C</text>
+<rect x="2190" y="1532" width="70" height="52" rx="8" fill="#c9a6e0" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="2225" y="1560" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1a12">2</text>
+<text x="2225" y="1576" font-size="11" text-anchor="middle" fill="#2b1a12">D</text>
+<text x="1956" y="1608" font-size="12" fill="#2b1a12">13 endings in all</text>
+<text x="30" y="1694" font-size="13" font-weight="700" fill="#2b1a12">How to read it</text>
+<text x="30" y="1714" font-size="12" fill="#2b1a12">Each lane is a road a reader can walk; the cream box lists its main pages in that act (page number and title). Gold bars are the small knots (a supper, a fire, a table, the lanterns) and the four big knots.</text>
+<text x="30" y="1732" font-size="12" fill="#2b1a12">Endings: A happy and young; B somewhat happy (suboptimal, and the redeemed with a small scar); C a serious problem; D special (hero, a twist, a hook). Redemption and softening are the author's arcs for the evil roads and the warriors.</text>
+<text x="30" y="1764" font-size="11" font-style="italic" fill="#2b1a12">Made by tools/make_roads_schematic.py from lore/books/book-4-the-newcomer/planning/tree.md and story-meta.json. 502 pages in the tree, 162 tagged endings.</text>
+</svg>

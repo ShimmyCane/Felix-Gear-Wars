@@ -20,3 +20,4 @@ Dawn is coming. The guard is waking up, one by one, looking at you to see what k
 
 - [76] Drill the guard hard every morning {law+1, spear+1}
 - [76] Let them sleep after the long march {charisma+1, good+1}
+- [351] Take the stripes, and teach the quiet recruits to read {speech+1, good+1}

@@ -16,4 +16,6 @@ You are very tired, and a long way from home, and nobody is coming.
 
 What you left behind: a town's cows, a watch with a brand-new captain, and a road that bends out of sight.
 
+Why it ended this way: You followed thieves alone over a ridge, and they knew the hills better than you did. Courage is stronger with friends behind it. Bringing the watch would have turned a chase into a rescue.
+
 You can go back to the last knot, and choose again.

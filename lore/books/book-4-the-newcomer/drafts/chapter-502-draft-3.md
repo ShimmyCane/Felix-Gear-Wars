@@ -1,0 +1,20 @@
+# Page 502: What He Knows About the Road
+
+He knows a path nobody else knows.
+
+It comes out one rainy evening, when the company is stuck at a washed-out bridge, with the river up and the wagons bogged. He says, very quietly, that there is another way, a goat track over the ridge, narrow but dry, which comes out above the old mill.
+
+*Squelch.*
+
+Nobody believes him. The quartermaster raises one eyebrow. But the company is cold, and tired, and the bridge is gone, and so they follow, in single file, in the dark, behind a thin boy in an enormous coat.
+
+It is a very good path. It is dry, and quick, and quite safe. At the top of the ridge, the whole valley lies below, silver in the wet.
+
+"My mother used it," says the boy. "For taking the sheep."
+
+You could trust him, and ask him to lead. Or you could send him off, and take the main road.
+
+## Choices
+
+- [503] Trust him, and ask him to lead {good+1}
+- [696] Send him off, and take the main road {evil+1}

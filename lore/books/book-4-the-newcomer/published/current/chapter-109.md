@@ -18,3 +18,4 @@ You could stay here and live among these people as a friend. Or you could carry 
 
 - [166] Live among them as a friend {horde+1, charisma+1, good+1}
 - [111] Carry their news to the Works {works+1, stealth+1, dexterity+1}
+- [520] On the way you noticed something: ride out to Grub's hungry village with a cart

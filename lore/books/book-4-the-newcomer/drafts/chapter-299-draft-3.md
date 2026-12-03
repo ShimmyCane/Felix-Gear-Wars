@@ -14,4 +14,6 @@ It is not that anyone dislikes you. It is that you carry the dead around you, li
 
 What you left behind: a tidy field, a wave from a wall, and a long clear distance that no one crosses.
 
+Why it ended this way: People respected you and kept their distance, because you carried the dead around you. Respect and closeness are different things. Visiting the living once in a while would have closed the gap.
+
 You can go back to the last knot, and choose again.

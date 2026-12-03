@@ -16,3 +16,4 @@ The coin is good. The risk is real. You could pay her to say nothing, and hope s
 
 - [321] Pay her to say nothing {health+1}
 - [321] Make her your lookout {strength+1}
+- [460] Follow the hidden thread: talk to the fence's daughter with the slate

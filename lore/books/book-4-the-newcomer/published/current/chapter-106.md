@@ -17,5 +17,6 @@ Or you could stop before it is too late, and ask what the villagers need from yo
 - [107] Raise the whole Horde pit {grave+2, evil+2}
 - [210] Stop before it is too late {good+1, charisma+1}
 - [293] Settle into your calling: Crow's Gardener (needs grave 1 and good 1)
-- [296] Settle into your calling: The Memory Keeper (needs grave 1 and speech 1)
+- [296] Settle into your calling: The Memory Keeper (needs grave 1)
 - [299] Take the quiet way: A Quiet Distance (needs grave 1)
+- [349] Stop, and sit with the dead until they sleep (needs good 3) {good+1}

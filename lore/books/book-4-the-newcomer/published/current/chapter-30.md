@@ -18,3 +18,4 @@ The foundry cannot build both. Not this year. The tanks would win the war faster
 
 - [195] Build the tanks {forge+1, coins+2, strength+1}
 - [131] Build Osric's bridge {forge+1, good+1}
+- [424] On the way you noticed something: mend the burnt foundry's first small thing: a child's brass bird

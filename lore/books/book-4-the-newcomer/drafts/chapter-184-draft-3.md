@@ -14,5 +14,5 @@ You could get up, thinner and wiser, and go back to the Keep. Or you could stay 
 
 ## Choices
 
-- [211] Get up, thinner and wiser {healing+1}
+- [212] Get up, thinner and wiser {healing+1}
 - [285] Stay on and run the camp (needs healing 1 and good 1)

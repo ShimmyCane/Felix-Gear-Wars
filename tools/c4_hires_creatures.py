@@ -264,56 +264,161 @@ TOOLS = {  # name: (colour of the head, [boxes relative to the top of the shaft:
 SLOTS = ('shirt', 'hat', 'pants', 'apron', 'skirt', 'hair', 'kidshirt')
 
 
-def build_person(role, sex='m', kid=False, resolve=None, tool=None, star=True):
+# The hat of each trade: (man's, woman's). A hat is a state tag (hat_<style>); the hair is always there under it.
+HAT_OF = {
+    'farmer': ('brim', 'bonnet'), 'baker': ('toque', 'toque'), 'miller': ('cap', 'kerchief'), 'builder': ('helmet', 'helmet'),
+    'woodcutter': ('cap', 'kerchief'), 'quarrier': ('helmet', 'kerchief'), 'sawyer': ('cap', 'kerchief'), 'fisher': ('beanie', 'beanie'),
+    'hunter': ('feather', 'feather'), 'cowherd': ('brim', 'bonnet'), 'cheesemaker': ('toque', 'kerchief'), 'courier': ('cap', 'kerchief'),
+    'mason': ('cap', 'kerchief'), 'wheelwright': ('cap', 'kerchief'), 'trader': ('cap', 'bonnet'), 'tailor': ('cap', 'bonnet'),
+    'apothecary': ('hood', 'hood'), 'charcoal burner': ('cap', 'kerchief'), 'miner': ('helmet_lamp', 'helmet_lamp'), 'ironsmith': ('cap', 'kerchief'),
+    'pig keeper': ('brim', 'bonnet'), 'herbalist': ('brim', 'bonnet'), 'beekeeper': ('hood', 'hood'), 'teacher': ('cap', 'bonnet'), 'clerk': ('cap', 'kerchief'),
+    'brewer': ('cap', 'kerchief'), 'healer': ('cap', 'cap'), 'guard': ('helmet', 'helmet'), 'pressman': ('cap', 'kerchief'), 'brassmaker': ('cap', 'kerchief'),
+    'rune scholar': ('hood', 'hood'), 'poultry keeper': ('brim', 'bonnet'), 'forester': ('feather', 'brim'), 'chandler': ('cap', 'kerchief'),
+    'shepherd': ('brim', 'bonnet'), 'butcher': ('cap', 'kerchief'), 'weaver': ('cap', 'kerchief'), 'barkeep': ('cap', 'kerchief'), 'sawyer ': ('cap', 'kerchief')}
+HAT_STYLES = ('brim', 'cap', 'feather', 'toque', 'helmet', 'helmet_lamp', 'hood', 'kerchief', 'bonnet', 'beanie')
+
+
+def hat_style(role, sex, kid):
+    if kid:
+        return 'cap'
+    if not role or role == 'none' or role not in HAT_OF:
+        return None
+    return HAT_OF[role][1 if sex == 'f' else 0]
+
+
+def mix_hex(a, b, t=0.5):
+    """A colour between two '#rrggbb' strings (the dress of a woman comes from her trade's shirt and trousers)."""
+    ai, bi = int(a[1:], 16), int(b[1:], 16)
+    out = 0
+    for sh in (16, 8, 0):
+        out |= int(((ai >> sh) & 255) * (1 - t) + ((bi >> sh) & 255) * t) << sh
+    return '#%06x' % out
+
+
+def add_hats(sp, c, cx, zh, H):
+    """Every hat shape, each as its own state tag, on a head 6 wide and 5 deep whose top is z = zh + H."""
+    top = zh + H
+    hat, trim = c('hat'), 'belt'
+    t = 'hat_brim'
+    sp.disc(cx, 20.5, top - 1, 6.8, 6.4, hat, t)
+    sp.box(cx - 3, 18, top, cx + 3, 23, top + 3, hat, t)
+    sp.box(cx - 3, 18, top, cx + 3, 23, top + 1, trim, t)
+    sp.box(cx - 2, 19, top + 3, cx + 2, 22, top + 4, hat, t)
+    t = 'hat_cap'
+    sp.box(cx - 4, 17, top - 1, cx + 4, 24, top + 1, hat, t)
+    sp.box(cx - 3, 18, top + 1, cx + 3, 23, top + 2, hat, t)
+    sp.box(cx - 3, 24, top - 1, cx + 3, 27, top, trim, t)
+    t = 'hat_feather'
+    sp.box(cx - 4, 17, top - 1, cx + 4, 24, top + 1, hat, t)
+    sp.box(cx - 3, 18, top + 1, cx + 3, 23, top + 2, hat, t)
+    sp.box(cx - 3, 24, top - 1, cx + 3, 27, top, trim, t)
+    sp.box(cx + 4, 19, top, cx + 5, 21, top + 6, 'redC', t)
+    sp.box(cx + 4, 19, top + 4, cx + 6, 21, top + 7, 'redC', t)
+    t = 'hat_toque'
+    sp.box(cx - 3, 18, top - 1, cx + 3, 23, top + 1, hat, t)
+    sp.ell(cx, 20.5, top + 3.8, 4.4, 4.0, 3.2, hat, t)
+    t = 'hat_helmet'
+    sp.ell(cx, 20.5, top + 0.4, 4.5, 4.2, 3.4, hat, t)
+    sp.disc(cx, 20.5, top - 1, 5.6, 5.4, hat, t)
+    t = 'hat_helmet_lamp'
+    sp.ell(cx, 20.5, top + 0.4, 4.5, 4.2, 3.4, hat, t)
+    sp.disc(cx, 20.5, top - 1, 5.6, 5.4, hat, t)
+    sp.box(cx - 1, 24, top, cx + 2, 26, top + 2, 'gold', t)
+    sp.box(cx - 1, 26, top, cx + 2, 27, top + 2, 'lantern', t)
+    t = 'hat_hood'
+    sp.box(cx - 4, 16, top, cx + 4, 24, top + 2, hat, t)
+    sp.box(cx - 4, 16, zh - 2, cx - 3, 23, top, hat, t)
+    sp.box(cx + 3, 16, zh - 2, cx + 4, 23, top, hat, t)
+    sp.box(cx - 4, 16, zh - 3, cx + 4, 19, top, hat, t)
+    t = 'hat_kerchief'
+    sp.box(cx - 4, 17, top - 1, cx + 4, 23, top + 1, hat, t)
+    sp.box(cx - 3, 22, top - 2, cx + 3, 24, top - 1, hat, t)
+    sp.box(cx - 4, 16, zh - 2, cx + 4, 19, top, hat, t)
+    sp.box(cx - 2, 14, top - 3, cx + 2, 17, top - 1, hat, t)
+    sp.box(cx - 3, 13, top - 5, cx - 1, 15, top - 2, hat, t)
+    sp.box(cx + 1, 13, top - 5, cx + 3, 15, top - 2, hat, t)
+    t = 'hat_bonnet'
+    sp.ell(cx, 20.5, top, 4.6, 4.3, 3.0, hat, t)
+    sp.box(cx - 4, 22, top - 2, cx + 4, 27, top, hat, t)
+    sp.box(cx - 4, 17, top - 2, cx + 4, 23, top - 1, 'redC', t)
+    sp.box(cx - 1, 26, top - 1, cx + 2, 27, top + 1, 'redC', t)
+    t = 'hat_beanie'
+    sp.ell(cx, 20.5, top + 0.2, 4.0, 3.7, 3.2, hat, t)
+    sp.disc(cx, 20.5, top - 1, 4.4, 4.1, trim, t)
+    sp.ell(cx, 20.5, top + 3.4, 1.4, 1.4, 1.4, 'redC', t)
+    sp.mark_state(*['hat_' + h for h in HAT_STYLES])
+
+
+def build_person(role, sex='m', kid=False, resolve=None, tool=None, star=True, belly=0):
     """One villager. Colours are slots ('@shirt', '@hat' ...) until `resolve` (a {slot: '#rrggbb'}) fills them in."""
     c = (lambda s: resolve[s]) if resolve else (lambda s: '@' + s)
-    sid = 'villager-' + (role or 'plain').replace(' ', '-') + ('-kid' if kid else '-f' if sex == 'f' else '')
-    sp = Spec(sid, ('Child' if kid else ('Woman' if sex == 'f' else 'Man')) + ' (' + (role or 'plain') + ')', FP)
+    sid = 'villager-' + (role or 'plain').replace(' ', '-') + ('-kid' if kid else '-f' if sex == 'f' else '') + ('-pregnant' if belly else '')
+    sp = Spec(sid, ('Child' if kid else ('Pregnant woman' if belly else 'Woman') if sex == 'f' else 'Man') + ' (' + (role or 'plain') + ')', FP)
     cx = 20
     if kid:
         L, T, H = 6, 5, 5                                   # leg, torso and head heights
     else:
         L, T, H = 9, 7, 6
-    zt = L                                                  # torso base
+    zt = L                                                  # torso base (the waist)
     zh = zt + T                                             # head base
-    legc = c('pants')
-    if not kid and sex == 'f':
+    woman = (not kid) and sex == 'f'
+    tc = c('kidshirt') if kid else c('shirt')
+    if woman:
+        # a dress: boots under a gathered skirt that flares from the waist to a trimmed hem, a bodice with a sash, a collar
         sp.box(cx - 2, 19, 0, cx, 22, 2, 'boot', 'legA')
         sp.box(cx, 19, 0, cx + 2, 22, 2, 'boot', 'legB')
-        sp.box(cx - 5, 17, 2, cx + 5, 24, zt + 1, c('skirt'), 'body')
-        sp.box(cx - 4, 18, zt + 1, cx + 4, 23, zt + 3, c('skirt'), 'body')
+        for z in range(2, zt + 2):
+            k = (zt + 1 - z) / float(zt - 1)
+            rr = 3.9 + 2.1 * k
+            sp.disc(cx, 20.5, z, rr, rr * 0.88, c('apron') if z <= 3 else c('skirt'), 'body', 1)
+        sp.box(cx - 3, 18, zt + 1, cx + 3, 23, zh - 1, tc, 'body')
+        sp.box(cx - 4, 18, zh - 2, cx + 4, 23, zh, tc, 'body')
+        sp.box(cx - 3, 17, zt + 1, cx + 3, 23, zt + 2, 'belt', 'body')
+        sp.box(cx - 1, 15, zt + 1, cx + 2, 17, zt + 3, 'belt', 'body')
+        sp.box(cx - 2, 22, zh - 1, cx + 2, 23, zh, 'cream', 'body')
+        # puffed sleeves
+        sp.box(cx - 6, 18, zh - 3, cx - 3, 22, zh, tc, 'body')
+        sp.box(cx + 3, 18, zh - 3, cx + 6, 22, zh, tc, 'body')
     else:
-        sp.box(cx - 3, 19, 2, cx, 22, zt, legc, 'legA')
-        sp.box(cx, 19, 2, cx + 3, 22, zt, legc, 'legB')
+        sp.box(cx - 3, 19, 2, cx, 22, zt, c('pants'), 'legA')
+        sp.box(cx, 19, 2, cx + 3, 22, zt, c('pants'), 'legB')
         sp.box(cx - 3, 19, 0, cx, 23, 2, 'boot', 'legA')
         sp.box(cx, 19, 0, cx + 3, 23, 2, 'boot', 'legB')
-    tc = c('kidshirt') if kid else c('shirt')
-    sp.box(cx - 4, 17, zt, cx + 4, 23, zh, tc, 'body')
-    sp.box(cx - 4, 17, zt, cx + 4, 23, zt + 1, 'belt', 'body')
-    sp.box(cx - 4, 17, zh - 1, cx + 4, 23, zh, tc, 'body')
+        sp.box(cx - 4, 17, zt, cx + 4, 23, zh, tc, 'body')
+        sp.box(cx - 4, 17, zt, cx + 4, 23, zt + 1, 'belt', 'body')
+        sp.box(cx - 4, 17, zh - 1, cx + 4, 23, zh, tc, 'body')
+        if not kid:
+            sp.box(cx - 2, 22, zh - 1, cx + 2, 23, zh, 'cream', 'body')
     if not kid:
-        sp.box(cx - 3, 23, zt - (0 if sex == 'f' else 2), cx + 3, 24, zh - 1, c('apron'), 'apron')
+        sp.box(cx - 3, 23, zt + (1 if woman else -2), cx + 3, 24, zh - 1, c('apron'), 'apron')
+    # a mother to be: a small bump in three sizes under the bodice (state tags; the game shows one by how far along she is)
+    if woman:
+        for n, p in enumerate((0.8, 1.6, 2.4), 1):
+            sp.ell(cx, 23 + p - 2.6, zt + 3.0, 3.3, 2.6, 2.8, tc, 'belly%d' % n)
     # arms: left hangs; right holds the tool
     sp.box(cx - 6, 19, zh - 7 if not kid else zh - 5, cx - 4, 22, zh - 0, tc, 'armL')
     sp.box(cx - 6, 19, zh - 8 if not kid else zh - 6, cx - 4, 22, zh - 7 if not kid else zh - 5, 'skin', 'armL')
     sp.box(cx + 4, 19, zh - 7 if not kid else zh - 5, cx + 6, 22, zh - 0, tc, 'armR')
     sp.box(cx + 4, 19, zh - 8 if not kid else zh - 6, cx + 6, 22, zh - 7 if not kid else zh - 5, 'skin', 'armR')
-    # head, face, hat or hair
+    # head: face, ears, hair (a hat goes over it)
     sp.box(cx - 3, 18, zh, cx + 3, 23, zh + H, 'skin', 'head')
+    sp.box(cx - 4, 20, zh + 2, cx - 3, 22, zh + 4, 'skin', 'head')
+    sp.box(cx + 3, 20, zh + 2, cx + 4, 22, zh + 4, 'skin', 'head')
     sp.box(cx - 2, 22, zh + 3, cx - 1, 23, zh + 4, 'nose', 'head')
     sp.box(cx + 1, 22, zh + 3, cx + 2, 23, zh + 4, 'nose', 'head')
     sp.box(cx - 1, 22, zh + 1, cx + 1, 23, zh + 2, 'pink', 'head')
-    hatc = c('hat')
-    if kid:
-        sp.box(cx - 4, 17, zh + H - 1, cx + 4, 24, zh + H, hatc, 'head')
-        sp.box(cx - 3, 18, zh + H, cx + 3, 23, zh + H + 2, hatc, 'head')
-    elif sex == 'f':
-        sp.box(cx - 4, 17, zh + H - 2, cx + 4, 24, zh + H + 1, hatc, 'head')
-        sp.box(cx - 4, 16, zh - 1, cx + 4, 18, zh + H, hatc, 'head')
+    hair = c('hair')
+    sp.box(cx - 3, 17, zh + H - 1, cx + 3, 23, zh + H, hair, 'head')
+    sp.box(cx - 3, 17, zh + 1, cx + 3, 19, zh + H, hair, 'head')
+    if woman:
+        sp.box(cx - 4, 16, zh - 4, cx + 4, 19, zh + H, hair, 'head')
+        sp.box(cx - 4, 18, zh + 1, cx - 3, 21, zh + H, hair, 'head')
+        sp.box(cx + 3, 18, zh + 1, cx + 4, 21, zh + H, hair, 'head')
     else:
-        sp.box(cx - 4, 17, zh + H - 1, cx + 4, 24, zh + H, hatc, 'head')
-        sp.box(cx - 3, 18, zh + H, cx + 3, 23, zh + H + 2, hatc, 'head')
-    sp.box(cx - 1, 20, zh + H + 2 + 0, cx + 1, 22, zh + H + 3, 'star', 'star')
+        sp.box(cx - 4, 18, zh + H - 3, cx - 3, 21, zh + H, hair, 'head')
+        sp.box(cx + 3, 18, zh + H - 3, cx + 4, 21, zh + H, hair, 'head')
+    add_hats(sp, c, cx, zh, H)
+    sp.box(cx - 1, 20, zh + H + 5, cx + 1, 22, zh + H + 6, 'star', 'star')
     # packs on the back: a stone, or a sack
     sp.box(cx - 3, 13, zt, cx + 3, 17, zh - 1, 'carry', 'pack')
     sp.box(cx - 3, 13, zt, cx + 3, 17, zh - 1, 'sackc', 'sack')
@@ -325,10 +430,11 @@ def build_person(role, sex='m', kid=False, resolve=None, tool=None, star=True):
         for hd in heads:
             sp.box(hx + hd[0], hy + hd[1], hz + shaft + hd[2], hx + hd[3], hy + hd[4], hz + shaft + hd[5], tcol, tag)
     allt = ['tool_' + n for n in TOOLS]
-    sp.mark_state('star', 'pack', 'sack', 'apron', *allt)
+    sp.mark_state('star', 'pack', 'sack', 'apron', *allt, *[t_ for t_ in sp.tags() if t_.startswith('belly')])
     want = ('tool_' + tool) if tool in TOOLS else None
     stride = [3, 0, -3, 0]
     has_apron = bool(resolve and resolve.get('apron') and resolve['apron'] != resolve['shirt']) if resolve else True
+    hs = hat_style(role, sex, kid)
 
     def pose(f, legs=None, up=0, carry=False, breathe=0):
         d = {}
@@ -339,16 +445,19 @@ def build_person(role, sex='m', kid=False, resolve=None, tool=None, star=True):
         if breathe:
             d['body'] = (0, 0, breathe)
             d['head'] = (0, 0, breathe)
+        if hs:
+            d['hat_' + hs] = (0, 0, breathe)
         if want:
             d[want] = (0, 0, up)
-        if up or True:
-            d['armR'] = (0, 0, up)
+        d['armR'] = (0, 0, up)
         if carry:
             d['sack' if role in ('courier',) else 'pack'] = (0, 0, 0)
             d['armL'] = (0, 3, 1)
             d['armR'] = (0, 3, 1)
             if want:
                 d[want] = (0, 3, 1)
+        if belly and woman:
+            d['belly%d' % belly] = (0, 0, breathe)
         if star:
             d['star'] = (0, 0, breathe)
         if role and not kid and has_apron:
@@ -360,7 +469,8 @@ def build_person(role, sex='m', kid=False, resolve=None, tool=None, star=True):
     sp.anim('carry', 4, 5, 'Walks with a load on the back and the arms forward.', lambda f: pose(f, stride[f], 0, True, [0, 1, 0, 1][f]), True)
     sp.meta = {'description': 'A villager at half the old size, in the clothes of a %s.' % (role or 'plain villager'),
                'prompt_original': 'A builder or worker made of boxes, eleven voxels tall at ten to the cell (as tall as a cell).',
-               'prompt': 'A villager at forty voxels to the cell, about 25 tall with the hat: boots, trousers, a belt, a shirt with sleeves and hands, an apron where the job has one, '
-               'a face with eyes, a hat or hair, and the tool of the job in the right hand. Walks, works, and carries a load on the back.',
+               'prompt': 'A villager at forty voxels to the cell, about 28 tall with the hat: boots, trousers or a flared dress with a sash and hem trim, a shirt or bodice with sleeves and hands, '
+               'an apron where the job has one, a face with ears and eyes, hair, a hat that belongs to the trade (straw brim, flat cap, baker\'s toque, hard hat, hood, kerchief, bonnet, woollen cap) '
+               'and the tool of the job in the right hand. A woman to be a mother has a small bump in three sizes. Walks, works, and carries a load on the back.',
                'tier': 0, 'adds': []}
     return sp

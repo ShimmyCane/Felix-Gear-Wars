@@ -30,3 +30,11 @@ The wagon leaves at dawn.
 - [13] Go with the Heart and take up a craft (needs forge 1 or runes 1 or healing 1 or ledger 1 or trade 1)
 - [68] Go with Baron Brassback's wagons to the Horde villages (needs horde 1 or item:letter)
 - [14] Stay behind in the emptying meadow
+- [544] Follow the hidden thread you have been wondering about (needs spear 1) {intelligence+1}
+- [380] Follow the hidden thread you have been wondering about (needs healing 1) {intelligence+1}
+- [420] Follow the hidden thread you have been wondering about (needs forge 1) {intelligence+1}
+- [440] Follow the hidden thread you have been wondering about (needs runes 1) {intelligence+1}
+- [460] Follow the hidden thread you have been wondering about (needs stealth 1) {intelligence+1}
+- [480] Follow the hidden thread you have been wondering about (needs grave 1) {intelligence+1}
+- [500] Follow the hidden thread you have been wondering about (needs evil 1) {intelligence+1}
+- [520] Follow the hidden thread you have been wondering about (needs horde 1) {intelligence+1}

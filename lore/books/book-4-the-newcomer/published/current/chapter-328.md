@@ -18,3 +18,4 @@ You could hold the road for her. Or you could sell it to the Works, and see what
 
 - [329] Hold it for her {strength+1}
 - [211] Sell the road to the Works {health+1}
+- [344] Lay the spear down on the causeway and ask the Iron Captain to do the same (needs good 3) {good+1}

@@ -14,4 +14,6 @@ On a windy night in autumn, a shutter bangs against the wall, and for a moment y
 
 What you left behind: a tidy gatehouse, a long avenue of trees, and a gate that never needed to open.
 
+Why it ended this way: You guarded a gate that no one used, and waited for a knock that never came. Waiting is not the same as asking. Leaving the gate for an afternoon would have let somebody find you.
+
 You can go back to the last knot, and choose again.

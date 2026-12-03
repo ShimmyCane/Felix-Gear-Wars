@@ -16,4 +16,6 @@ You turn back to the book. Not one number out of place.
 
 What you left behind: a perfect ledger, a cold supper, and a chair that nobody ever sits in.
 
+Why it ended this way: You never made a mistake, and nobody dared to come close. Being perfect is a lonely hobby. A small, shared slip with a friend would have been warmer than a flawless page.
+
 You can go back to the last knot, and choose again.

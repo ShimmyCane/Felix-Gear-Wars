@@ -20,5 +20,4 @@ You could carry the first word of a truce to the King, plainly, as you were aske
 
 - [211] Carry the first word of a truce to the King {charisma+1, horde+1, good+1}
 - [175] Promise them anything to end it fast {chaos+1, speech+1}
-- [222] Reach for something rarer: Both Sides of the Bridge (needs works 2 and horde 2)
 - [304] Settle into your calling: Mott's Friend (needs horde 1 and speech 1)

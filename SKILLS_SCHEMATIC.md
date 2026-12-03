@@ -73,7 +73,7 @@ flowchart LR
 | **Diagrams** | `make_planning_schematics.py`, `schematic_lib.py`, `make_schematics.py` | `planning/schematics/*.svg` |
 | **Game balance** | `balance_sim.js`, `balance_tune.js`, `bot.js`, `bot2.js`, `balance_report.py`, `balance_book2.py`, `balance_book3.py`, `balance_lib.py`, `c4_check.js`, `check_all.sh` | `research/balance.md`, tuned numbers in `js/data.js` |
 | **Assets and the world** | `make_assets.py`, `make_inspector.py`, `asset_starter.py`, `asset_scale.py`, `version_assets.py`, `workwear.py`, `world_health.py` | asset manifests, viewer and inspector pages, world health snapshots |
-| **Hi-res assets** (Campaign 4, 40 voxels to the cell; the `reimagine-asset` skill) | `make_c4_hires.py` (the registry, `--lowres`, `--game`), `c4_hires_lib.py`, `c4_hires_creatures.py` (trees, rock, deer, rabbit, villagers), `c4_hires_chain.py` (barn, brewery, pig sty, tavern, pig), `c4_hires_page.py` and `.html` (the review page, drawn with the viewer's own code) | `assets/hires/*.json`, `assets/hires/PROMPTS.md`, `assets/viewer/index.html`, `assets/specs/campaign4-lowres.json`, `js/c4-hires-data.js` (loaded only when High-resolution buildings is on) |
+| **Hi-res assets** (Campaign 4, 40 voxels to the cell; the `reimagine-asset` skill) | `make_c4_hires.py` (the registry, `--lowres`, `--game`), `c4_hires_lib.py`, `c4_hires_creatures.py` (trees, rock, deer, rabbit, villagers), `c4_hires_chain.py` (barn, brewery, pig sty, tavern, pig), `c4_hires_homes.py` (hut, shack, cottage, manor), `c4_hires_huts.py` (forester, miner, mason, hunting lodge, fishery, with their staff), `c4_hires_page.py` and `.html` (the review page, drawn with the viewer's own code) | `assets/hires/*.json`, `assets/hires/PROMPTS.md`, `assets/viewer/index.html` and `assets/viewer/data/*.js`, `assets/specs/campaign4-lowres.json`, `js/c4-hires-data.js` (loaded only when High-resolution buildings is on) |
 
 ## Book 4's workflow (the newest)
 ```mermaid
@@ -90,4 +90,6 @@ flowchart LR
 Status ladder for every page: **blank** (other pages lead here; not written) → **sketch** (a few sentences) → **outline** (beginning,
 middle, resolution and hook) → **draft** (written in full) → **polished** (every spoken line has a speaker; ready for audio).
 
-Lessons behind all of this: `research/lessons_opus.md` (stories and narration) and `tools/cyoa/LESSONS.md` (choose-your-own-adventure).
+Lessons behind all of this: `research/lessons_reimagine.md` (the 4x art, staffing and atmosphere), `research/lessons_opus.md` (stories and narration) and `tools/cyoa/LESSONS.md` (choose-your-own-adventure).
+
+| Campaign 4 atmosphere | `js/c4-atmos.js` (drawn only, follows the game clock) | clouds with ground shadows, bird flocks, sun-following shadows in High-resolution mode, the walking market caravan (`tools/c4_hires_caravan.py`); Settings: Atmosphere |

@@ -12,4 +12,6 @@ Often they stay to chat. You make tea. You find a second cup. They talk about th
 
 It is a good place. It is a very good one. It is full of friends.
 
+Some visitors pass by on the far side of the road, and you wave to them anyway.
+
 The field is kept, and the kettle is on. To be continued.

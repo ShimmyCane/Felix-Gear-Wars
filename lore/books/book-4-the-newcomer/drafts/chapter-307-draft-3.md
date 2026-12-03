@@ -16,4 +16,6 @@ On a cold night in midwinter, one of them knocks on the door. You open it. He ha
 
 What you left behind: a good sword, a warm coat, and an unopened door at the end of the passage.
 
+Why it ended this way: You were paid well for a job and left alone afterwards. A good wage buys a good coat, not a good friend. Staying for supper once would have changed the story.
+
 You can go back to the last knot, and choose again.

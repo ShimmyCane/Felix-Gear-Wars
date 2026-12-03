@@ -12,4 +12,6 @@ But you are tired. The year has been a long one. There was nobody to talk to, an
 
 What you left behind: a tidy ring, a shut door, and a whole year gone quietly by.
 
+Why it ended this way: You worked a year on something that never opened. Not every effort is rewarded, and that is not your fault. Asking a friend to look at it sooner might have shown a different door.
+
 You can go back to the last knot, and choose again.

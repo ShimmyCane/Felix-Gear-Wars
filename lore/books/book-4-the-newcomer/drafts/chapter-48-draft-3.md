@@ -22,4 +22,6 @@ Sometimes, on very still nights, people say they can see a figure out there, far
 
 What you left behind: an empty chair. A desk covered in notes nobody else can read. A question.
 
+Why it ended this way: You took something that was not yours to take, a light that belonged to the marsh, and the marsh does not give things back. Some wonders are best looked at and left alone.
+
 You can go back to the last knot, and choose again.

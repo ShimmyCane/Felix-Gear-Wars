@@ -14,4 +14,6 @@ You do not mind. You tell yourself that, over and over, until it is nearly true.
 
 What you left behind: a quiet bridge, a lamp in a window, and a meadow that remembers more than it says.
 
+Why it ended this way: You kept the meadow, and the meadow kept you, and it was very quiet. Staying put is lovely when someone shares it. Going to see your friends once would have filled the quiet.
+
 You can go back to the last knot, and choose again.

@@ -14,4 +14,6 @@ The letters pile up. The chair, somewhere far away, stays empty.
 
 What you left behind: a box of letters, a half-written reply, and a chair that still has your name on it.
 
+Why it ended this way: You meant to reply to your friends, and the letters piled up. Good intentions are not the same as a letter in the post. One short reply, even a bad one, would have kept the chair for you.
+
 You can go back to the last knot, and choose again.

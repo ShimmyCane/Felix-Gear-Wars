@@ -12,4 +12,6 @@ But you are very tired. The tiredness has crept in like damp. You stop noticing 
 
 What you left behind: a full shelf, a long line, and a night's sleep that never quite came.
 
+Why it ended this way: You were needed by everyone, and you could not say no. Helping is a gift only while you are rested enough to give it. Asking another healer to share the line would have kept you well.
+
 You can go back to the last knot, and choose again.
