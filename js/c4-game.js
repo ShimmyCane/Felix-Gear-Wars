@@ -351,10 +351,11 @@
   // ---- AI assist ----
   function assistLabel() { var b = $('assistBtn'); if (b) { b.textContent = 'AI assist: ' + (assistOn ? 'on' : 'off'); b.setAttribute('aria-pressed', assistOn ? 'true' : 'false'); } }
   function startAssist() {
+    // a level with a saved plan starts from it; any other level (and free play) works from its goals alone
     var plan = window.C4WORLDS && C4WORLDS.plans && C4WORLDS.plans[current.id];
-    if (!plan) { assist = null; say('AI assist has no plan for this level yet.'); return; }
-    assist = SIM.assistStart(S, plan); assistNext = S.t;
-    say('AI assist is on: it places buildings and says why. Tap the button to stop it.');
+    assist = SIM.assistStart(S, plan || null); assistNext = S.t;
+    say(plan ? 'AI assist is on: it places buildings and says why. Tap the button to stop it.'
+      : 'AI assist is on: it works out what this valley needs from the goals, places buildings and says why. Tap the button to stop it.');
   }
   // One move: the helper's next building (with its reason), shown beside the valley.
   function assistMove() {

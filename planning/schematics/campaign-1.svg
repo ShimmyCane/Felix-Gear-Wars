@@ -89,5 +89,5 @@
 <text x="46" y="522" font-size="14" font-weight="700" text-anchor="start" fill="#2b1a12" opacity="1">Unlock</text>
 <text x="46" y="541" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">Campaign 2 opens when chapter 10, level 3 is beaten.</text>
 <text x="46" y="560" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">The stars on each level (1 to 3) do not change what is unlocked.</text>
-<text x="30" y="594" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-12-01. Source: js/data.js (F.CHAPTERS)</text>
+<text x="30" y="594" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-12-03. Source: js/data.js (F.CHAPTERS)</text>
 </svg>

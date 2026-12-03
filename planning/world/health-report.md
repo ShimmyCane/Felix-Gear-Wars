@@ -2,7 +2,7 @@
 
 Made by `tools/world_health.py` from `world.json` and `world-data.js`. Do not edit by hand.
 
-Generated 2026-12-01. Bible version 2.
+Generated 2026-12-03. Bible version 2.
 
 ## Scores
 
