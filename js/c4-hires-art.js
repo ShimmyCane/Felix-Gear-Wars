@@ -176,7 +176,7 @@
       run.path.closePath();
     });
     flush();
-    cv.dw = width; cv.dh = hgt; cv.ax = ox; cv.ay = ay; cv.top = top;
+    cv.dw = width; cv.dh = hgt; cv.ax = ox + (SX - SY) / 2 * hw; cv.ay = ay; cv.top = top;   // the footprint's centre (see c4-art.js)
     return cv;
   }
 

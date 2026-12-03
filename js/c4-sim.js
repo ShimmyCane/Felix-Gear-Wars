@@ -2275,6 +2275,7 @@
       if (standing < 6) { setMode(S, b, 'prospect'); st.log.push({ t: Math.round(S.t * 10) / 10, text: 'the forester plants new saplings: the valley is short of standing wood' }); }
     });
     gatherWhenShort(S, st);
+    pauseSurplus(S, st);
     var free = S.villagers.filter(function (v) { return !v.job && !v.task && isAdult(v); }).length;
     var waiting = S.sites.some(function (x) { return complete(x) && x.labour < x.need && x.crew < W.crewMax; });
     st.paused = st.paused || [];
@@ -2294,6 +2295,38 @@
       var b = st.paused.shift(); b.paused = false;
       st.log.push({ t: Math.round(S.t * 10) / 10, text: 'start the ' + def(b.type).name.toLowerCase() + ' again: there are people to spare' });
     }
+  }
+  // A workplace whose goods pile up (SURPLUS or more) while another working building waits for one of its inputs is
+  // paused, and the inputs it holds go back to the stock for the one that needs them (three mills turning grain into
+  // flour, with a hundred flour in stock, left a brewery dry). It starts again once its goods run below SURPLUS_LOW.
+  var SURPLUS = 60, SURPLUS_LOW = 20;
+  function pauseSurplus(S, st) {
+    S.buildings.forEach(function (b) {
+      var d = def(b.type), out = outputOf(b);
+      if (!d.uses || !out || b.type === 'sawmill') return;           // the sawmill has its own rule (planks and wood)
+      if (b.paused && b.pausedByAssist === 'surplus') {
+        if ((S.stock[out] || 0) < SURPLUS_LOW) {
+          b.paused = false; b.pausedByAssist = null;
+          st.log.push({ t: Math.round(S.t * 10) / 10, text: 'start the ' + def(b.type).name.toLowerCase() + ' again: the ' + out + ' is running low' });
+        }
+        return;
+      }
+      if (b.paused || (S.stock[out] || 0) < SURPLUS) return;
+      var input = Object.keys(d.uses).filter(function (i) { return wantedBy(S, i, b); })[0];
+      if (!input) return;
+      var v = b.worker && villagerOf(S, b.worker);
+      if (v) releaseJob(v);
+      b.paused = true; b.worker = null; b.pausedByAssist = 'surplus';
+      for (var it in b.inbox) { S.stock[it] += b.inbox[it]; b.inbox[it] = 0; }
+      st.log.push({ t: Math.round(S.t * 10) / 10, text: 'pause the ' + def(b.type).name.toLowerCase() + ': there is ' + out + ' to spare, and its ' + input + ' is wanted elsewhere' });
+    });
+  }
+  // Another working building (not b) is short of this item for its next cycle.
+  function wantedBy(S, item, b) {
+    return S.buildings.some(function (c) {
+      var d = def(c.type);
+      return c !== b && c.worker && !c.paused && d.uses && d.uses[item] && (c.inbox[item] || 0) < d.uses[item] && def(c.type).makes !== def(b.type).makes;
+    });
   }
   // Sites waiting for wood or stone that the stock cannot give: up to two people fell trees (or quarry rocks) until it
   // is in stock again. A free adult goes first; otherwise a workplace whose goods are plentiful is paused and its worker
@@ -2438,16 +2471,107 @@
   // plays each choice forward on a copy of the valley for a while (the rest of the plan, staffing included),
   // and takes the one that gets the most goals met soonest. The player can take over at any time.
   function cloneValley(S) { return deserialize(JSON.parse(JSON.stringify(serialize(S)))); }
-  // the free squares for a building, nearest the stockpile first (up to n of them)
-  var ASSIST_RING = 3;   // cells (walking) kept open round the stockpile for the assist's buildings
-  function freeSquares(S, type, n) {
+  // Where the assist builds. Town buildings fill a district round its centre, a cell apart so the town has paths and
+  // room; when a district has no spaced square left, the assist starts a new one further out (a store goes there
+  // first). Resource huts go to the outskirts, beside their trees, rocks, ore or water, with open ground round them
+  // to plant and prospect in. If nothing fits that way, the nearest free square will do (small valleys).
+  var ASSIST_RING = 3;        // cells (walking) kept open round the stockpile for the assist's buildings
+  var DISTRICT = 6;           // a district reaches this far (cells) from its centre
+  var OUTSKIRTS = { forester: 'tree', hunting: 'tree', mason: 'rock', mine: 'ore', fishery: 'water', charcoal: 'tree' };
+  var TOWN_GAP = 1;           // open cells kept between two town buildings
+  var HUT_GAP = 2;            // and round a resource hut (it plants and prospects round it)
+  function placedRects(S) {
+    return S.buildings.concat(S.sites.filter(function (x) { return !x.upgrade; })).map(function (b) { return { x: b.cx, y: b.cy, w: fw(b), h: fh(b), type: b.type }; });
+  }
+  // the open cells between a footprint and the nearest other building (edge to edge, by rows and columns)
+  function gapTo(rects, cx, cy, w, h) {
+    var g = 99;
+    rects.forEach(function (r) {
+      var dx = Math.max(r.x - (cx + w), cx - (r.x + r.w), 0), dy = Math.max(r.y - (cy + h), cy - (r.y + r.h), 0);
+      g = Math.min(g, Math.max(dx, dy));
+    });
+    return g;
+  }
+  function allowedNow(S, type) { return (S.allowed || S.level.allow).indexOf(type) >= 0 || unlockedNow(S, type); }
+  function hubsOf(S, st) {
+    if (!st) return [{ x: STOCK.x, y: STOCK.y }];
+    // after a load the assist starts afresh: each store it built stands in a district, so the districts come back from them
+    if (!st.hubs) st.hubs = [{ x: STOCK.x, y: STOCK.y }].concat(S.buildings.filter(function (b) {
+      return b.type === 'store' && Math.abs(b.cx - STOCK.x) + Math.abs(b.cy - STOCK.y) > DISTRICT;
+    }).map(function (b) { return { x: b.cx, y: b.cy }; }));
+    return st.hubs;
+  }
+  // how much of a hut's resource lies within reach of a square, and how much open ground (for planting and prospecting)
+  function resourceNear(S, kind, cx, cy, r) {
+    var n = 0;
+    if (kind === 'tree') S.trees.forEach(function (t) { if (t.phase > 0 && Math.abs(t.cx - cx) <= r && Math.abs(t.cy - cy) <= r) n++; });
+    else if (kind === 'rock' || kind === 'ore') S.rocks.forEach(function (k) { if (k.phase > 0 && !!k.ore === (kind === 'ore') && Math.abs(k.cx - cx) <= r && Math.abs(k.cy - cy) <= r) n++; });
+    else if (kind === 'water') S.ponds.forEach(function (p) { if (Math.abs(p.cx - cx) <= r && Math.abs(p.cy - cy) <= r) n += 4; });
+    return n;
+  }
+  function openNear(S, cx, cy, r) {
+    var n = 0;
+    for (var x = cx - r; x <= cx + r; x++) for (var y = cy - r; y <= cy + r; y++) if (x >= 0 && y >= 0 && x < S.N && y < S.N && !S.occ[key(x, y)]) n++;
+    return n;
+  }
+  // The squares to try for a building, best first (up to n of them). st (the assist's state) holds the districts.
+  function freeSquares(S, type, n, st) {
+    var f = footOf(type), rects = placedRects(S), hubs = hubsOf(S, st), hut = OUTSKIRTS[type];
+    var town = rects.filter(function (r) { return !OUTSKIRTS[r.type]; });
+    var edge = 0;   // how far the town reaches from its nearest district centre
+    town.forEach(function (r) { hubs.forEach(function (h) { edge = Math.max(edge, Math.min(99, Math.abs(r.x - h.x) + Math.abs(r.y - h.y))); }); });
+    var scored = [];
+    for (var x = 0; x < S.N; x++) for (var y = 0; y < S.N; y++) {
+      var d0 = Math.abs(x - STOCK.x) + Math.abs(y - STOCK.y);
+      if (d0 < ASSIST_RING) continue;
+      if (freeArea(S, x, y, f.w, f.h)) continue;            // the cheap test first; the full one only for the best
+      var gap = gapTo(rects, x, y, f.w, f.h), hd = 1e9;
+      // the store of a new district goes in that district; everything else in the nearest one
+      (type === 'store' && st && st.newHub ? [st.newHub] : hubs).forEach(function (h) { hd = Math.min(hd, Math.abs(x - h.x) + Math.abs(y - h.y)); });
+      var sc;
+      if (hut) {
+        if (gap < HUT_GAP) continue;
+        var tGap = gapTo(town, x, y, f.w, f.h);
+        // beside its resource, out past the town's edge, with room round it; not so far that carrying takes all day
+        sc = 3 * Math.min(resourceNear(S, hut, x + (f.w >> 1), y + (f.h >> 1), W.minorRadius), 12) + 0.5 * openNear(S, x, y, 2)
+          - (tGap < 2 ? 20 : 0) - 0.6 * Math.max(0, hd - (edge + 6));
+        if (hut === 'water' && resourceNear(S, 'water', x, y, 3) === 0) continue;   // a fishery stands by a pond
+      } else {
+        if (gap < TOWN_GAP || hd > DISTRICT) continue;
+        sc = -hd;                                            // the nearest square in a district, a cell from its neighbours
+      }
+      scored.push({ cx: x, cy: y, sc: sc });
+    }
+    scored.sort(function (a, b) { return b.sc - a.sc; });
+    var out = [];
+    for (var i = 0; i < scored.length && out.length < n; i++) if (!canPlace(S, type, scored[i].cx, scored[i].cy)) out.push({ cx: scored[i].cx, cy: scored[i].cy });
+    // a town building with no spaced square in any district: a new district, further out where the ground is open
+    if (!out.length && !hut && st && hubs.length < 6) {
+      var hub = newDistrict(S, hubs);
+      if (hub) { hubs.push(hub); st.newHub = hub; st.log.push({ t: Math.round(S.t * 10) / 10, text: 'the town is full: a new district starts at ' + hub.x + ',' + hub.y }); return freeSquares(S, type, n, st); }
+    }
+    if (!out.length) out = nearestSquares(S, type, n);       // nothing spaced: the nearest free square, as before
+    return out;
+  }
+  // The centre of a new district: just past the reach of the others (9 to 12 cells), where the most ground is open and walkable.
+  function newDistrict(S, hubs) {
+    var best = null, open = reach(S, null);
+    for (var x = 2; x < S.N - 2; x++) for (var y = 2; y < S.N - 2; y++) {
+      var hd = 1e9;
+      hubs.forEach(function (h) { hd = Math.min(hd, Math.abs(x - h.x) + Math.abs(y - h.y)); });
+      if (hd < DISTRICT + 3 || hd > 2 * DISTRICT || !open[key(x, y)]) continue;
+      var sc = openNear(S, x, y, 3) - 0.3 * hd;
+      if (!best || sc > best.sc) best = { x: x, y: y, sc: sc };
+    }
+    return best && best.sc > 20 ? { x: best.x, y: best.y } : null;
+  }
+  function nearestSquares(S, type, n) {
     var cells = [];
     for (var x = 0; x < S.N; x++) for (var y = 0; y < S.N; y++) cells.push({ cx: x, cy: y, d: Math.abs(x - STOCK.x) + Math.abs(y - STOCK.y) });
     cells.sort(function (a, b) { return a.d - b.d; });
     var out = [];
     for (var i = 0; i < cells.length && out.length < n; i++) {
       var c = cells[i];
-      // the assist keeps a ring of open ground round the stockpile: a building packed against it locks the valley
       if (c.d < ASSIST_RING) continue;
       if (!canPlace(S, type, c.cx, c.cy) && !wallsOff(S, type, c.cx, c.cy, false)) out.push({ cx: c.cx, cy: c.cy });
     }
@@ -2472,14 +2596,22 @@
   // The assist's choice of the next place (see the note above). Returns null when there is no choice to make.
   function assistPick(S, st) {
     if (st.urgent && st.queue.indexOf(st.urgent) >= 0) {        // a fix the balancer queued: placed on the nearest square
-      var u = freeSquares(S, st.urgent, 1)[0];
+      var u = freeSquares(S, st.urgent, 1, st)[0];
       return u ? { type: st.urgent, cx: u.cx, cy: u.cy } : null;
+    }
+    // a new district: its store comes first, so the goods made there are carried a short way
+    if (st.newHub && allowedNow(S, 'store')) {
+      var sq = freeSquares(S, 'store', 1, st)[0];
+      st.newHub = null;
+      if (sq && Object.keys(costOf('store')).every(function (k) { return available(S, k) >= costOf('store')[k]; })) {
+        st.queue.unshift('store'); return { type: 'store', cx: sq.cx, cy: sq.cy };
+      }
     }
     var a = st.assist, types = [];
     st.queue.forEach(function (t) { if (types.indexOf(t) < 0) types.push(t); });   // every kind still waiting: the plan's order breaks ties
     var best = null;
     types.forEach(function (t) {
-      freeSquares(S, t, 3).forEach(function (c) {
+      freeSquares(S, t, 3, st).forEach(function (c) {
         var S2 = cloneValley(S);
         if (place(S2, t, c.cx, c.cy) !== 'ok') return;
         var q = st.queue.slice(); q.splice(q.indexOf(t), 1);
