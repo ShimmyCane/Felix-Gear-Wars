@@ -2126,6 +2126,8 @@
     var allowed = function (t) { return S.allowed.indexOf(t) >= 0 && tierOk(t); };
     var out = [], add = function (t) { if (t && out.indexOf(t) < 0) out.push(t); };
     var homing = S.sites.concat(st.queue.map(function (t) { return { type: t }; })).some(function (x) { return x.type === 'house' || x.type === 'shack'; });
+    // no forester and little standing wood: the first forester comes before everything (nothing else makes wood)
+    if (countOf(S, 'forester') === 0 && allowed('forester') && S.trees.filter(function (t) { return t.phase > 0; }).length < 6) add('forester');
     // a goal's building is needed whatever the stock: the goal cannot be met without it
     (S.level.goals || []).forEach(function (g) {
       if (g.t !== 'built' || S.allowed.indexOf(g.b) < 0) return;   // a goal's building is not tiered
@@ -2211,6 +2213,11 @@
       saw.paused = false; saw.pausedByAssist = null;
       st.log.push({ t: Math.round(S.t * 10) / 10, text: 'start the sawmill again: there is wood to spare' });
     }
+    // standing wood is short: foresters plant fresh saplings (their default plants only stumps away from the town)
+    var standing = S.trees.filter(function (t) { return t.phase > 0; }).length;
+    S.buildings.filter(function (b) { return b.type === 'forester' && b.mode !== 'prospect' && b.mode !== 'harvest'; }).forEach(function (b) {
+      if (standing < 6) { setMode(S, b, 'prospect'); st.log.push({ t: Math.round(S.t * 10) / 10, text: 'the forester plants new saplings: the valley is short of standing wood' }); }
+    });
     var free = S.villagers.filter(function (v) { return !v.job && !v.task && isAdult(v); }).length;
     var waiting = S.sites.some(function (x) { return complete(x) && x.labour < x.need && x.crew < W.crewMax; });
     st.paused = st.paused || [];
@@ -2385,7 +2392,9 @@
   // The carriers the assist keeps free: a tenth of the people, once the valley has twenty or more (small valleys need every hand).
   function carryReserveOf(S) {
     if (!S.carryReserve || S.villagers.length < 20) return 0;
-    return Math.max(1, Math.ceil(S.carryReserve * S.villagers.length));
+    // a tenth of the people, and at least one carrier for every four workplaces (each full buffer needs carrying)
+    var works = S.buildings.filter(function (b) { var d = def(b.type); return (d.every || d.farm) && !b.paused; }).length;
+    return Math.max(1, Math.ceil(S.carryReserve * S.villagers.length), Math.ceil(works / 4));
   }
   function assistStart(S, plan) {
     var st = autoplayStart(plan);
