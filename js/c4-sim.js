@@ -1604,7 +1604,8 @@
     if (b.mode === 'prospect') mature = null;          // prospecting: plant, do not fell
     if (b.mode === 'harvest') stump = null;            // harvesting: fell, do not plant
     var target = clear || stump || mature, fresh = null;
-    if (!target && b.mode === 'prospect') { fresh = freshPlot(S, hp); if (!fresh) return false; target = fresh; }   // nothing to plant: a new sapling
+    // nothing to fell or plant: a new sapling (prospecting, and auto when the wood has run out; harvesters only fell)
+    if (!target && b.mode !== 'harvest') { fresh = freshPlot(S, hp); if (!fresh) return false; target = fresh; }
     if (!target) return false;
     var tp = { x: target.cx + 0.5, y: target.cy + 0.5 }, planting = !clear && !!stump;
     var k = { kind: 'forest', ref: b, i: 0, t: 0, end: hp, doing: clear ? 'clear' : (planting || fresh) ? 'plant' : 'fell' };
