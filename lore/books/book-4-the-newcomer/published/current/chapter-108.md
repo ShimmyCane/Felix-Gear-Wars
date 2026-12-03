@@ -12,4 +12,6 @@ Afterwards, the villagers find you at the edge of the field, and carry you home.
 
 What you left behind: a book of runes you never finished, and a field that nobody tends any more, where the beans have run wild.
 
+Why it ended this way: You let something powerful go wherever it liked, with nobody holding the end of the rope. Great strength needs a steady hand and a clear word. Saying stop, firmly and early, would have kept everyone safe.
+
 You can go back to the last knot, and choose again.

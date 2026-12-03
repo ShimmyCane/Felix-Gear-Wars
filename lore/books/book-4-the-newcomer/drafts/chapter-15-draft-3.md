@@ -30,5 +30,3 @@ You could hold your place in the line, where you are needed, and trust Lew to hi
 - [350] Plant beans where the line stood, once it is over {good+1, healing+1}
 - [544] Follow the hidden thread: help a girl haul the ferry rope across the river
 - [504] Follow the hidden thread: accept the champion's challenge on the bank
-- [544] Look into the strange old secret behind it all, and find out what is really there
-- [504] Look into the strange old secret behind it all, and find out what is really there

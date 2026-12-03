@@ -27,4 +27,3 @@ You could send them, on their own, to hold the Ash Road. It would be the first t
 - [240] Settle into your calling: The Ash Road Home (needs defence 1)
 - [242] Take the quiet way: The Trainee Who Quit (needs speech 1)
 - [360] Follow the hidden thread: sit with the trainee who will not move
-- [360] Look into the strange old secret behind it all, and find out what is really there

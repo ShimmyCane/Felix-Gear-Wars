@@ -14,5 +14,5 @@ The council is waiting. You could go back to it, readier. Or you could go back a
 
 ## Choices
 
-- [31] Go back to the council, readier {health+1}
+- [31] Return to the council, readier {health+1}
 - [31] Go back and ask the brass works for a share {strength+1}

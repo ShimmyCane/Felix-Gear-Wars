@@ -14,4 +14,6 @@ It is the first time in a long while that the two of them agree about anything.
 
 What you left behind: two purses, a very long list, and a candle still burning in the empty wall.
 
+Why it ended this way: You sold secrets to both sides, and both sides learned the other half. It is hard to be trusted by people you are cheating. Telling one side the truth would have kept at least one friend.
+
 You can go back to the last knot, and choose again.

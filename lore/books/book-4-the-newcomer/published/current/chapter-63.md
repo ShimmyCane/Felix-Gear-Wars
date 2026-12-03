@@ -20,4 +20,6 @@ The Horde's land is wide. You see a great deal of it. You learn to cook for fort
 
 In the meadow, Sergeant Thorne writes your name in the wall book, under the ones who did not come back. Under it she writes: *Ran too far.*
 
+Why it ended this way: You chased after something in the dark, far from anyone who knew where you were. Curiosity is a good thing, and a friend at your side makes it a safe one. A shout for help would have brought the others.
+
 You can go back to the last knot, and choose again.

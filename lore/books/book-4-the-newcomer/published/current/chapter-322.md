@@ -18,4 +18,3 @@ You could keep the toll low and the lamp lit, and let it be a fair price. Or you
 - [211] Raise it every week {strength+1}
 - [346] Pay the toll for every traveller who cannot (needs good 3) {good+1}
 - [464] Follow the hidden thread: let a family with no coin through the bar
-- [464] Look into the strange old secret behind it all, and find out what is really there

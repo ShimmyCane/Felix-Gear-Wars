@@ -27,4 +27,3 @@ You could take the whole batch off the wagon tonight, tell Sela everything, and 
 - [93] Own up and remake the batch {law+1, forge+1, coins-1, strength+1}
 - [94] Hide the bad batch in the wagon
 - [420] Follow the hidden thread: check the bolt with the hair crack before it ships
-- [420] Look into the strange old secret behind it all, and find out what is really there

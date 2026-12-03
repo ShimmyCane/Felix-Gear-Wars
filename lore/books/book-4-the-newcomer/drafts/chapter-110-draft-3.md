@@ -17,4 +17,4 @@ You could keep the books straight, as an honest clerk should, and say what you s
 - [111] Keep the Baron's books straight {ledger+1, law+1, item:ledger}
 - [112] Skim a little of the Baron's brass
 - [248] Settle into your calling: Baron Brassback's Heir (needs evil 1 and ledger 1)
-- [345] Give the Baron's brass back, in front of the whole market (needs good 2) {good+1, law+1}
+- [345] Give the Baron's brass back, in front of the whole market (needs good 3) {good+1, law+1}

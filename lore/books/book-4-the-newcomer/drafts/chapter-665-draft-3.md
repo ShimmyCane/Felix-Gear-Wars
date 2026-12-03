@@ -1,6 +1,18 @@
-# Page 665: The Second Thread Begins
+# Page 665: A Long Room, Thirty Beds
 
-The path bends, and the second thread is waiting at the bend.
+The ward nobody visits is the longest room in the hospital, and the quietest.
+
+You open the door and there are thirty beds in two rows, with a lamp between each pair. Nobody is sitting by them. There are no flowers. The windows are high and the floor is very clean.
+
+*Creak.*
+
+At the far end a very old woman looks up from her pillow, sees the tin in your pocket, and smiles as if she knew it.
+
+"Another healer," she says. "Good. The last one read to us."
+
+There is a chair by the first bed. It looks as if it has been waiting a long time.
+
+You could take the second thread carefully, and sit down. Or you could take it curiously, and ask her who the last healer was.
 
 ## Choices
 

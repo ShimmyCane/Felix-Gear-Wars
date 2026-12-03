@@ -14,4 +14,6 @@ You carry the lateness anyway. You will carry it for a long time. It is a small,
 
 What you left behind: a grey-green plant, a lot of lives saved, and a name you cannot forget.
 
+Why it ended this way: You found the cure a season too late, and you carry the lateness. It is hard to be late for people you care about. Their lives were still changed, and so were the lives you saved after.
+
 You can go back to the last knot, and choose again.

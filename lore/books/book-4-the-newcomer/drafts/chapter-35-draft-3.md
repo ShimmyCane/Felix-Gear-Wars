@@ -21,4 +21,3 @@ There are two kinds of keeper you could be now, and both of them are good. You c
 - [144] Teach every newcomer what you know {speech+1, good+1}
 - [212] Heal the Horde folk first {horde+1, healing+1, health+1}
 - [384] Follow the hidden thread: visit the ward nobody visits
-- [384] Look into the strange old secret behind it all, and find out what is really there

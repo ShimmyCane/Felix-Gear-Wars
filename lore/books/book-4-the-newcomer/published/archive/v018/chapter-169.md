@@ -1,0 +1,17 @@
+# Page 169: The Wrong Side of the Mist
+
+You step where they stepped, and the world turns inside out.
+
+It is not painful. It is like going through a curtain. The air gets warmer, and the grass gets greener, and the sky is a shade you do not have a name for. You are standing in another field, with another sun, and a hundred paces off a Horde camp is cooking its supper.
+
+*Sizzle.*
+
+Nobody notices you. You are not a threat. You are a tired traveller in a bad coat, and the cooks wave you towards the fire as if you were somebody's cousin.
+
+You sit. You eat. You watch the field behind you. And you notice, after a while, that the door you came through is still there: a faint ripple in the air, like heat over a road. It does not look like it opens easily in this direction. But it looks as if it might, if you remembered exactly where you were standing.
+
+You could try to step back through the mist, ahead of yourself, if you know how. Or you could follow the smoke from the camp back to the Keep, the long way.
+
+## Choices
+
+- [211] Follow the smoke back to the Keep {runes+1}

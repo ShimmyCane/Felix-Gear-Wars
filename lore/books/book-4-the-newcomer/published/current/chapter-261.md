@@ -14,4 +14,6 @@ It is a very comfortable cage.
 
 What you left behind: a locked drawer, a quiet street, and a great many people who would be surprised how much you know.
 
+Why it ended this way: You made your money from secrets, and secrets are heavy to hold. A life lived with one eye open is tiring. Trusting even one person with the truth would have let you rest.
+
 You can go back to the last knot, and choose again.

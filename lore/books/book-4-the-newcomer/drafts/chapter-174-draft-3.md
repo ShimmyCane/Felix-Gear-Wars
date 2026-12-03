@@ -17,4 +17,3 @@ You could heal him and let him go home. Or you could hand him to Tobin as a pris
 - [211] Heal him and let him go home {good+1, horde+1, healing+1}
 - [211] Hand him to Tobin as a prisoner {law+1, works+1, charisma+1}
 - [364] Follow the hidden thread: hum the meadow's tune beside the Horde captain's bed
-- [364] Look into the strange old secret behind it all, and find out what is really there

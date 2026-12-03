@@ -14,4 +14,6 @@ Nobody punishes you. The King simply looks at you with great sadness, and nods, 
 
 What you left behind: an iron crown, a heap of red dust, and a question nobody has ever answered.
 
+Why it ended this way: You put on a power that was not yours to wear, and the old King only asked why. When you cannot answer why, perhaps that is the answer. Asking first would have been wiser than wearing it.
+
 You can go back to the last knot, and choose again.

@@ -14,4 +14,6 @@ It is not a dungeon, exactly. But the door locks.
 
 What you left behind: a green ribbon, a grudge, and the memory of one very good dinner.
 
+Why it ended this way: You skimmed a little from someone who counts everything twice. A small cheat is still a cheat, and careful people notice small things. Keeping the books straight would have kept you a free person.
+
 You can go back to the last knot, and choose again.

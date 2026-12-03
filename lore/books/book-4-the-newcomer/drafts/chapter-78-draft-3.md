@@ -14,4 +14,6 @@ Far away, in the meadow, someone puts out a bowl on the wall for you. It is stil
 
 What you left behind: a name on a list, a place at a table, and a road that went on without you.
 
+Why it ended this way: You followed the song and stopped asking where it led. It is lovely to follow what pulls you, but a person who never checks the road can lose it. A marked path, or a friend to ask, would have shown the way out.
+
 You can go back to the last knot, and choose again.

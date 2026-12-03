@@ -1,9 +1,18 @@
-# Page 656: The Last Step: Spring in Two Languages
+# Page 656: The Last Step of the Winter
 
-The end of the long road: the one who waited gets to choose something rare.
+The headman gives you the stool, and everyone watches.
+
+It is a plain wooden one, in a big house, at the end of a long table. A sheepskin hangs over the back. Somebody has put a bowl of soup in front of it. The whole village is in the room, quiet, with their hands in their laps.
+
+*Creak.*
+
+"We keep it for the one who came first," says the headman, in the slow speech. "Grub says it is you. We say it is also the others, and the ones who will come after. But you will sit in it."
+
+Grub is at the back of the room, holding his hat to his chest.
+
+There is a second thread you could follow, to a sleeping captain's three questions, if you kept the song. Or you could go back to the road.
 
 ## Choices
 
-- [678] Carry what you have found to the next secret thread, and learn more (needs item:grubsong) {intelligence+1}
-- [678] Find out where the old, hidden thread leads, step by step (needs item:grubsong) {intelligence+1}
-- [111] Go back to the road {charisma+1}
+- [678] Carry what you have found to the next secret thread, help whoever is waiting, and learn more (needs item:grubsong) {intelligence+1}
+- [111] Return to The Two Peoples {charisma+1}

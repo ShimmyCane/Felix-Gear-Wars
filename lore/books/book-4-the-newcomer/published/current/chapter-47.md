@@ -24,4 +24,6 @@ What you left behind: a spear, a pair of boots, a few coins. And a story people 
 
 It is a short story. You could have had a longer one.
 
+Why it ended this way: You ran ahead of the line, and a line only holds when everyone stays in it. One brave person alone is easy to surround. Standing together was the safer kind of brave.
+
 You can go back to the last knot, and choose again.

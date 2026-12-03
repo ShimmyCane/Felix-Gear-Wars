@@ -107,7 +107,8 @@
   "42": {
    "road": "grave",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "A lantern carried through the valley can put right what was taken."
   },
   "43": {
    "road": "sage",
@@ -545,39 +546,48 @@
   },
   "216": {
    "road": "warden",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "There is a gate that remembers people who held it bravely and kindly."
   },
   "217": {
    "road": "rune",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "A map of the mist, in the right hands, might lead back to a morning you know."
   },
   "218": {
    "road": "sage",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "Someone is looking for you, and the road to the bridge is open to the curious."
   },
   "219": {
    "road": "goBetween",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "The sleeping king was a stranger here once, and he remembers it."
   },
   "220": {
    "road": "rune",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "A book of the Heart's own runes can start a new Heart a very long way off."
   },
   "221": {
    "road": "maker",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "A broken ring can be mended by someone who has learned both the forge and the runes."
   },
   "222": {
    "road": "goBetween",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "People who have helped both peoples may be met by both."
   },
   "223": {
    "road": "sage",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "A cup of tea may do what a sword cannot."
   },
   "224": {
    "road": "warden",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "Some walls will follow someone who guards with kindness."
   },
   "225": {
    "road": "captain",
@@ -622,11 +632,13 @@
   },
   "234": {
    "road": "voice",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "Teaching well can lift a whole squad into captains."
   },
   "235": {
    "road": "voice",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "A song can cross a war."
   },
   "236": {
    "road": "voice",
@@ -659,16 +671,19 @@
   "243": {
    "road": "captain",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "Raiders can learn to fish, with the right friend by the fire."
   },
   "244": {
    "road": "counting",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "A missing line in an old ledger points somewhere surprising."
   },
   "245": {
    "road": "broker",
    "bucket": "D",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "Debts can be forgiven in secret, in one night."
   },
   "246": {
    "road": "counting",
@@ -704,17 +719,20 @@
   },
   "254": {
    "road": "counting",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "A fair road can make every village on it richer."
   },
   "255": {
    "road": "broker",
    "bucket": "D",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "The last hidden crate may hold something that was never meant to be sold."
   },
   "256": {
    "road": "broker",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "A bribe can turn into a lunch, and a lunch into a friend."
   },
   "257": {
    "road": "broker",
@@ -746,7 +764,8 @@
   },
   "264": {
    "road": "maker",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "A gear tuned to the Heart can wake the machines in the valley."
   },
   "265": {
    "road": "maker",
@@ -783,11 +802,13 @@
   "273": {
    "road": "captain",
    "bucket": "D",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "One kind act can be remembered longer than a long cruelty."
   },
   "274": {
    "road": "rune",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "The far rings can open from the other side."
   },
   "275": {
    "road": "rune",
@@ -820,7 +841,8 @@
   "282": {
    "road": "captain",
    "bucket": "D",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "Even a captain remembers being new."
   },
   "283": {
    "road": "sage",
@@ -857,37 +879,44 @@
   "291": {
    "road": "grave",
    "bucket": "D",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "The restless dead can all be laid to rest in one night, by someone patient."
   },
   "292": {
    "road": "grave",
    "bucket": "D",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "The sleeping king owes a favour to anyone who gave the dead their rest."
   },
   "293": {
    "road": "grave",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "A grave field can become a garden."
   },
   "294": {
    "road": "grave",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "An old battlefield can be kept kindly."
   },
   "295": {
    "road": "grave",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "A lantern walk is lit by friends along the way."
   },
   "296": {
    "road": "grave",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "Every name can be written down and read aloud."
   },
   "297": {
    "road": "grave",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "The Reed Sea can be planted with willows."
   },
   "298": {
    "road": "grave",
@@ -903,7 +932,8 @@
   },
   "301": {
    "road": "captain",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "The mist has another side, and a meadow on it."
   },
   "302": {
    "road": "goBetween",
@@ -939,7 +969,8 @@
   },
   "310": {
    "road": "maker",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "An empty meadow may wake a Heart of its own."
   },
   "311": {
    "road": "counting",
@@ -1040,12 +1071,14 @@
   "341": {
    "road": "broker",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "Honest work can win back a miller's trust."
   },
   "342": {
    "road": "grave",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "A spade can be a way of saying sorry."
   },
   "343": {
    "road": "grave",
@@ -1054,32 +1087,38 @@
   "344": {
    "road": "captain",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "A spear can be laid down, and a spoon picked up."
   },
   "345": {
    "road": "broker",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "Silver given away at a fair can pay for itself."
   },
   "346": {
    "road": "broker",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "A toll can be paid forward for those who cannot pay."
   },
   "347": {
    "road": "captain",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "A company can go on without you, and someone will save you a seat."
   },
   "348": {
    "road": "grave",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "A crown can be carried back to the one who lost it."
   },
   "349": {
    "road": "grave",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "A tower door can be opened, and a lantern lit."
   },
   "350": {
    "road": "warden",
@@ -1740,6 +1779,86 @@
   "679": {
    "road": "goBetween",
    "branch": "D1+D2"
+  },
+  "680": {
+   "road": "warden",
+   "branch": "W1"
+  },
+  "681": {
+   "road": "warden",
+   "branch": "W2"
+  },
+  "682": {
+   "road": "voice",
+   "branch": "V1"
+  },
+  "683": {
+   "road": "voice",
+   "branch": "V2"
+  },
+  "684": {
+   "road": "sage",
+   "branch": "S1"
+  },
+  "685": {
+   "road": "sage",
+   "branch": "S2"
+  },
+  "686": {
+   "road": "counting",
+   "branch": "C1"
+  },
+  "687": {
+   "road": "counting",
+   "branch": "C2"
+  },
+  "688": {
+   "road": "maker",
+   "branch": "M1"
+  },
+  "689": {
+   "road": "maker",
+   "branch": "M2"
+  },
+  "690": {
+   "road": "rune",
+   "branch": "R1"
+  },
+  "691": {
+   "road": "rune",
+   "branch": "R2"
+  },
+  "692": {
+   "road": "broker",
+   "branch": "B1"
+  },
+  "693": {
+   "road": "broker",
+   "branch": "B2"
+  },
+  "694": {
+   "road": "grave",
+   "branch": "G1"
+  },
+  "695": {
+   "road": "grave",
+   "branch": "G2"
+  },
+  "696": {
+   "road": "captain",
+   "branch": "I1"
+  },
+  "697": {
+   "road": "captain",
+   "branch": "I2"
+  },
+  "698": {
+   "road": "goBetween",
+   "branch": "D1"
+  },
+  "699": {
+   "road": "goBetween",
+   "branch": "D2"
   }
  }
 }

@@ -34,6 +34,14 @@ at the end of two branches, a story editor, a reading copy, and the sampled vers
     two readings lead to different work.
 11. **A long command chained after a publish was interrupted.** Publishing, then regenerating four artifacts, then a headless run was one command; the
     publish ran and the rest did not. *Fix:* run a publish alone, check it, then regenerate.
+12. **An artifact that fetched its own data file got a 403 for the reader.** The "taste" page loaded `pages.json` beside it; it worked from a local server
+    and failed in the published viewer. *Fix:* make a shared page self-contained (data inline in the HTML) unless the viewer is known to serve sibling files, and
+    test the published link, not only a local server. `tools/make_archive.py` builds the self-contained copy.
+13. **Two buttons to one page.** On the third page of each side branch both choices led to the same next page and only changed the character; the labels were
+    generic and, on page 486, did not match the text. *Fix:* a choice should change what happens, or it should not be a choice. The bolder button now leads to its own short
+    consequence page with a way back (version 20). When a choice has only a stat effect, say so in the wording (or merge the buttons).
+14. **A word in a button can quietly move the numbers.** The reader model gives a choice more pull when its words include "back", "give" or "share" (doing right). Changing "Go back to"
+    to "Return to" lifted the special endings from 8% to 16% of readers. *Fix:* when a mix moves for no reason, read the wording of the buttons involved.
 
 ## What worked well
 

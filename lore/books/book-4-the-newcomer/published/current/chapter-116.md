@@ -20,4 +20,4 @@ You have until dawn to decide which of them you are. You could guard Tobin's lan
 - [211] Lead the last charge at dawn {spear+1, strength+1}
 - [230] Settle into your calling: The Ford's Friend (needs defence 1 and law 1)
 - [233] Take the quiet way: The Quiet Watch (needs defence 1)
-- [352] Sing the night watch a lullaby (needs charisma 1) {charisma+1, good+1}
+- [352] Sing the night watch a lullaby {charisma+1, good+1}

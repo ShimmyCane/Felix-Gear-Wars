@@ -1,6 +1,16 @@
-# Page 646: The Quiet Hour: What She Gave You
+# Page 646: The Quiet Hour Among the Stones
 
-A long still hour where nothing happens, and what you do with it is the point.
+You stay among the stones an hour, and the stones stay with you.
+
+The wind has dropped. Somewhere below, a stream is running. The names go round the circle in the long gold light, a thousand of them, weathered to a murmur. You sit with your back to the largest, and the ribbon on your wrist is warm.
+
+*Hush.*
+
+It is not sad. It is quiet in the way a house is quiet when everyone has gone to bed, and left a light on for you.
+
+You think about the soldier at the field, and the woman at the door. You think about how many people it takes to say one thing. After a long while you find you are not thinking at all.
+
+You could wait, and let it be. Or you could make something of the hour, a name, a verse, a line on a stone.
 
 ## Choices
 

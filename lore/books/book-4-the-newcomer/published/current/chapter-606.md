@@ -1,6 +1,16 @@
-# Page 606: Further: Second Row, First Voice
+# Page 606: Bea's Long Evening
 
-Past the end of the branch there is a longer, patient road: second row, first voice, taken slowly.
+Bea asks you to stay, and so you do.
+
+The yard is empty by dusk, and the two of you sit on the barrel with the last light on the wall. She has a list. It is a very long list, in a very small hand, of everything she thinks she is bad at, and she has not shown it to anyone.
+
+*Rustle.*
+
+You read it slowly. It is, to your surprise, mostly true. It is also, on the back, in another colour of ink, a list of everything she has been good at, which is somewhat longer.
+
+"I thought you had to be good at everything," she says. "Or it didn't count."
+
+You could take the careful step, and go through the list line by line. Or you could take the clever one, and tear it in half.
 
 ## Choices
 

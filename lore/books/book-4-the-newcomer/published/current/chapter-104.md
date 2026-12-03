@@ -18,6 +18,5 @@ You could make the soldier dig for you, and see what a dead man can do that a li
 
 - [106] Make him dig for you {grave+1, evil+1}
 - [105] Lay him to rest again {good+1, healing+1, health+1}
-- [349] Open the tower door and light a lantern (needs good 2) {good+1}
+- [349] Open the tower door and light a lantern (needs good 3) {good+1}
 - [484] Follow the hidden thread: take the first riser's letter to the next valley
-- [484] Look into the strange old secret behind it all, and find out what is really there

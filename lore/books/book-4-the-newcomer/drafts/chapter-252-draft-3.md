@@ -14,4 +14,6 @@ It is very quiet at the Keep, in the evenings. Everything is paid. Nothing is ow
 
 What you left behind: a clean book, a thin coat, and an empty purse that is nobody's debt.
 
+Why it ended this way: You paid back every debt and kept nothing for yourself, not even company. Fairness matters, and so does being fair to yourself. Keeping one small thing, and sharing it, would have helped.
+
 You can go back to the last knot, and choose again.

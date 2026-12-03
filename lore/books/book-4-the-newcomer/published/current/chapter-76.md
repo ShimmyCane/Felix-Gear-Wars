@@ -25,4 +25,4 @@ She means it. You can see that she means it.
 - [77] Take your pay and buy a farm below the Keep {coins+2}
 - [228] Settle into your calling: The Wall in Bloom (needs good 1)
 - [232] Take the quiet way: Medals in a Drawer (needs law 1)
-- [353] Make soup for the whole gate on the first night (needs good 1) {good+1, health+1}
+- [353] Make soup for the whole gate on the first night {good+1, health+1}
