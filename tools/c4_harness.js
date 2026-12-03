@@ -1,0 +1,136 @@
+// Campaign 4 harness: the one place the Node tools load the rules and set a sub-level up the way the page does.
+// Used by c4_assist_check.js, c4_assist_diag.js, c4_replay.js and c4_free_check.js, so they cannot drift apart
+// (each used to have its own copy of the level setup).
+//
+//   const H = require('./c4_harness.js');
+//   const run = H.runAssist('2-2', { noPlan: false, trace: 60 });   // run.S, run.st, run.result
+//
+// Rules stay in js/c4-sim.js and js/c4-data.js; this file only starts levels, steps them and reports.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.join(__dirname, '..');
+
+// the page loads the valleys and saved layouts (js/c4-worlds.js) before the sim; Node does the same
+new Function('root', fs.readFileSync(path.join(ROOT, 'js', 'c4-worlds.js'), 'utf8'))(globalThis);
+const D = require(path.join(ROOT, 'js', 'c4-data.js'));
+const SIM = require(path.join(ROOT, 'js', 'c4-sim.js'));
+const W = globalThis.C4WORLDS || {};
+const plans = W.plans || {};
+const layouts = W.layouts || {};
+
+const EMPTY_PLAN = { order: [], gate: 2, prio: [], treesFirst: false, autoHouse: false, spare: 1 };
+const DT = 0.1;          // the sim step, as on the page
+const ACT_EVERY = 1;     // the assist and the autoplay decide once a game second
+
+function level(id) {
+  const lv = D.levelById(id);
+  if (!lv) throw new Error('no level ' + id + ' (levels look like 2-2)');
+  return lv;
+}
+
+// The time a run may take before it counts as not finished: three times par, between 15 and 40 minutes.
+function limitFor(lv) { return Math.min(2400, Math.max(900, 3 * lv.par)); }
+
+// The starting valley of a sub-level: its saved layout (the end of the optimiser's run of the level before),
+// or its own fresh start. The level's buildings are added to what the valley already allowed.
+function startState(id) {
+  const lv = level(id);
+  const d = layouts[id] ? JSON.parse(JSON.stringify(layouts[id])) : SIM.serialize(SIM.create(id));
+  d.level = id; d.done = false; d.stars = 0; d.levelStart = d.t;
+  d.allowed = (d.allowed || []).concat(lv.allow).filter(function (t, i, a) { return a.indexOf(t) === i; });
+  return SIM.deserialize(d);
+}
+
+function unmetGoals(S) { return S.level.goals.filter(function (g, i) { return !S.goalsDone[i]; }).map(function (g) { return g.text; }); }
+function stuckSites(S) { return S.sites.filter(function (x) { return x.labour < x.need && x.crew === 0; }).map(function (x) { return x.type; }); }
+// Watches the sites: how long each one has waited with labour still to do and no crew on it. A site that
+// waits a long time is the "sites waiting for labour" stall in the assist brief.
+function siteWatch() {
+  const since = new Map();
+  let worst = { type: null, seconds: 0 };
+  return {
+    tick: function (S) {
+      const live = new Set(S.sites);
+      since.forEach(function (_, s) { if (!live.has(s)) since.delete(s); });
+      S.sites.forEach(function (s) {
+        if (s.labour < s.need && s.crew === 0) {
+          if (!since.has(s)) since.set(s, S.t);
+          const w = S.t - since.get(s);
+          if (w > worst.seconds) worst = { type: s.type, seconds: Math.round(w) };
+        } else since.delete(s);
+      });
+    },
+    worst: function () { return worst; }
+  };
+}
+
+// Runs the AI assist on one sub-level with no player.
+// opts: noPlan (ignore the saved plan), maxT (seconds), trace (seconds between samples, 0 for none),
+//       until(S, st) (stop early when it returns true)
+function runAssist(id, opts) {
+  opts = opts || {};
+  const lv = level(id);
+  const t0 = Date.now();
+  const S = startState(id);
+  const hasPlan = !!plans[id] && !opts.noPlan;
+  const st = SIM.assistStart(S, hasPlan ? plans[id] : EMPTY_PLAN);
+  const start = S.t, maxT = opts.maxT || limitFor(lv);
+  const stalls = [], trace = [], sites = siteWatch();
+  let since = 0, wasStalled = false, nextSample = 0;
+  while (!S.done && S.t - start < maxT && !st.bad) {
+    if (since <= 0) {
+      since = ACT_EVERY;
+      SIM.assistAct(S, st);
+      sites.tick(S);
+      if (st.stalled && !wasStalled) stalls.push({ at: Math.round(S.t - start), unmet: unmetGoals(S) });
+      wasStalled = !!st.stalled;
+      if (opts.trace && S.t - start >= nextSample) { nextSample += opts.trace; trace.push(sample(S, start)); }
+      if (opts.until && opts.until(S, st)) break;
+    }
+    SIM.step(S, DT);
+    since -= DT;
+  }
+  const result = {
+    id: id, title: lv.title, par: lv.par, done: S.done, time: S.done ? Math.round((S.t - start) * 10) / 10 : null,
+    stars: S.stars, people: S.villagers.length, bad: st.bad || null, hasPlan: hasPlan,
+    stalledAt: stalls.length ? stalls[0].at : null, stalls: stalls, unmet: unmetGoals(S), stuckSites: stuckSites(S),
+    longestSiteWait: sites.worst(), violations: S.violations || 0, ms: Date.now() - t0
+  };
+  if (opts.trace) result.trace = trace;
+  return { S: S, st: st, start: start, result: result };
+}
+
+// Plays a saved plan (the optimiser's genome) with the plain autoplay, as tools/c4_replay.js checks.
+function runPlan(id, plan, maxT) {
+  const lv = level(id);
+  const S = startState(id);
+  const start = S.t;
+  const st = SIM.autoplayStart(plan);
+  let since = 0;
+  while (!S.done && S.t - start < (maxT || 1500) && !st.bad) {
+    if (since <= 0) { since = ACT_EVERY; SIM.autoplayAct(S, plan, st); }
+    SIM.step(S, DT);
+    since -= DT;
+  }
+  return { S: S, st: st, start: start, lv: lv };
+}
+
+// One line of the trace: goals, people, the main stock and the open sites.
+function sample(S, start) {
+  const pick = ['wood', 'planks', 'stone', 'grain', 'flour', 'bread', 'meat', 'milk', 'cheese', 'ore', 'charcoal', 'tools', 'cloth', 'clothing'];
+  const stock = {};
+  pick.forEach(function (k) { if (S.stock[k]) stock[k] = Math.round(S.stock[k]); });
+  return { t: Math.round(S.t - start), goals: S.level.goals.map(function (g, i) { return S.goalsDone[i] ? 1 : 0; }).join(''),
+    people: S.villagers.length, free: S.villagers.filter(function (v) { return !v.job && v.age >= D.WORK.adultAge; }).length,
+    stock: stock, sites: S.sites.map(function (x) { return x.type + (x.crew ? '' : '!'); }) };
+}
+
+// The ids of the campaign levels a check covers by default: chapters 1 to 3, no free play.
+function defaultIds(maxCh) {
+  return D.LEVELS.filter(function (l) { return l.ch <= (maxCh || 3) && !l.free; }).map(function (l) { return l.id; });
+}
+
+module.exports = { ROOT: ROOT, D: D, SIM: SIM, plans: plans, layouts: layouts, EMPTY_PLAN: EMPTY_PLAN, DT: DT,
+  level: level, limitFor: limitFor, startState: startState, runAssist: runAssist, runPlan: runPlan,
+  unmetGoals: unmetGoals, stuckSites: stuckSites, defaultIds: defaultIds, sample: sample };

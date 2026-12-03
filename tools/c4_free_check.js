@@ -3,16 +3,12 @@
 // finish) and prints what the valley looks like at the end: people, buildings, stock, stalls and idle time.
 // Run: node tools/c4_free_check.js [seconds=1800] [valley id=free]
 'use strict';
-const fs = require('fs');
-const path = require('path');
-const ROOT = path.join(__dirname, '..');
-new Function('root', fs.readFileSync(path.join(ROOT, 'js', 'c4-worlds.js'), 'utf8'))(globalThis);
-const D = require(path.join(ROOT, 'js', 'c4-data.js'));
-const SIM = require(path.join(ROOT, 'js', 'c4-sim.js'));
+const H = require('./c4_harness.js');
+const D = H.D, SIM = H.SIM;
 const secs = Number(process.argv[2] || 1800), id = process.argv[3] || 'free';
 const lv = D.levelById(id);
 const S = SIM.create(id);
-const st = SIM.assistStart(S, { order: [], gate: 2, prio: [], treesFirst: false, autoHouse: false, spare: 1 });
+const st = SIM.assistStart(S, H.EMPTY_PLAN);
 const samples = [];
 let since = 0, t0 = S.t, lastSample = 0, idleSince = null, idleFor = 0, pausedNow = 0, stallEvents = 0;
 while (S.t - t0 < secs && !st.bad) {

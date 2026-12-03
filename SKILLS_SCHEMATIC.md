@@ -35,7 +35,7 @@ flowchart LR
   subgraph Game["Game, balance, assets: tools/"]
     BS[balance_sim.js / balance_tune.js / bots]
     BR[balance_report.py, balance_book2/3.py]
-    C4[c4_check.js: Campaign 4]
+    C4[c4_check.js, c4_harness.js + assist check, diag, replay, api check: Campaign 4]
     MA[make_assets.py, make_inspector.py, version_assets.py, workwear.py]
     WH[world_health.py]
     MVO[make_voice.py: story cards]
@@ -71,7 +71,8 @@ flowchart LR
 | **Choose-your-own-adventure** (portable) | `tools/cyoa/`: `cyoa.py`, `cyoa_lib.py`, `cyoa_html.py`, `README.md`, `LESSONS.md` | `book.json`, `analysis.json`, `tree.html`, `report.md`, `flags.json` |
 | **Book 4** | `lore_cyoa.py` (plan, pages, tree, edit, sync), `planning/tree.md`, `planning/cyoa_config.json` | book 4's pages, map, flags |
 | **Diagrams** | `make_planning_schematics.py`, `schematic_lib.py`, `make_schematics.py` | `planning/schematics/*.svg` |
-| **Game balance** | `balance_sim.js`, `balance_tune.js`, `bot.js`, `bot2.js`, `balance_report.py`, `balance_book2.py`, `balance_book3.py`, `balance_lib.py`, `c4_check.js`, `check_all.sh` | `research/balance.md`, tuned numbers in `js/data.js` |
+| **Game balance** | `balance_sim.js`, `balance_tune.js`, `bot.js`, `bot2.js`, `balance_report.py`, `balance_book2.py`, `balance_book3.py`, `balance_lib.py`, `c4_check.js`, `check_all.sh` (`--full` adds the Campaign 4 assist and replay) | `research/balance.md`, tuned numbers in `js/data.js` |
+| **Campaign 4 assist harness** | `c4_harness.js` (the one level setup and run loop), `c4_assist_check.py`/`.js` (every level, side by side; `--save`/`--baseline` diff, `--markdown`), `c4_assist_diag.js` (why one level stalls), `c4_replay.py`/`.js` (saved plans replay the same), `c4_free_check.js`, `c4_api_check.js` (every `SIM.x`/`D.x` used is exported), `c4_optimize.js` | `research/campaign4-assist-brief.md`, `research/lessons_campaign4.md` |
 | **Assets and the world** | `make_assets.py`, `make_inspector.py`, `asset_starter.py`, `asset_scale.py`, `version_assets.py`, `workwear.py`, `world_health.py` | asset manifests, viewer and inspector pages, world health snapshots |
 | **Hi-res assets** (Campaign 4, 40 voxels to the cell; the `reimagine-asset` skill) | `make_c4_hires.py` (the registry, `--lowres`, `--game`), `c4_hires_lib.py`, `c4_hires_creatures.py` (trees, rock, deer, rabbit, villagers), `c4_hires_chain.py` (barn, brewery, pig sty, tavern, pig), `c4_hires_homes.py` (hut, shack, cottage, manor), `c4_hires_huts.py` (forester, miner, mason, hunting lodge, fishery, with their staff), `c4_hires_page.py` and `.html` (the review page, drawn with the viewer's own code) | `assets/hires/*.json`, `assets/hires/PROMPTS.md`, `assets/viewer/index.html` and `assets/viewer/data/*.js`, `assets/specs/campaign4-lowres.json`, `js/c4-hires-data.js` (loaded only when High-resolution buildings is on) |
 
