@@ -40,7 +40,7 @@
     butcher:    { name: 'Butcher',        size: 2, role: 'butcher', cost: { wood: 3, stone: 1 }, every: 6, uses: { meat: 2 }, makes: 'lard', note: 'Two meat make lard. Fat for candles and soap.' },
     chandlery:  { name: 'Chandlery',       size: 2, role: 'chandler', cost: { wood: 3, stone: 2 }, every: 6, uses: { lard: 1 }, makes: 'candles', chandler: true, note: 'Lard makes candles for the homes at night, and soap (two lard) once there are candles to spare: soap is a luxury.' },
     cheesemaker: { name: 'Cheese maker', size: 2, role: 'cheesemaker', cost: { wood: 3, stone: 2 }, every: 6, uses: { milk: 2 }, makes: 'cheese', note: 'Two milk make a cheese.' },
-    hunting:    { name: 'Hunting lodge', size: 2, w: 1, h: 2, role: 'hunter', cost: { wood: 3, stone: 1 }, every: 9, hunt: true, buffer: 32, home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'A hunter brings in game from the woods. A family lives upstairs.' },
+    hunting:    { name: 'Hunting lodge', size: 2, w: 1, h: 2, role: 'hunter', cost: { wood: 3, stone: 1 }, every: 6, hunt: true, buffer: 32, home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'A hunter brings in game from the woods. A family lives upstairs.' },
     store:      { name: 'Store',          size: 2, cost: { wood: 3 }, store: true, note: 'A second stockpile. Carriers bring the stock here.' },
     barn:       { name: 'Barn',           size: 2, role: 'farmer', cost: { wood: 4 }, every: 4, uses: { grain: 1 }, alt: { corn: 1 }, makes: 'feed', multiplier: 1.5, ownInputs: true, note: 'One grain makes one and a half feed for the animals: the barn is the efficient way to feed them.' },
     mill:       { name: 'Mill',           size: 2, role: 'miller', cost: { wood: 2, stone: 3 }, every: 3, uses: { grain: 2 }, makes: 'flour', ownInputs: true, note: 'Two grain make one flour. The miller fetches the grain.' },
@@ -48,7 +48,7 @@
     brewery:    { name: 'Brewery',        size: 2, role: 'brewer', cost: { wood: 3, stone: 2 }, every: 5, uses: { grain: 2 }, makes: 'beer', note: 'Two grain make a jug of beer.' },
     sawmill:    { name: 'Sawmill',        size: 2, role: 'sawyer', cost: { wood: 3, stone: 2 }, every: 4, uses: { wood: 2 }, makes: 'planks', ownInputs: true, note: 'Two logs make a plank. The sawyer fetches the logs.' },
     smithy:     { name: 'Smithy',         size: 2, role: 'ironsmith', cost: { wood: 3, stone: 3 }, every: 6, uses: { iron: 1, wood: 1 }, makes: 'tools', note: 'Iron and wood make a tool. Workers need tools.' },
-    fishery:    { name: 'Fishery',        size: 2, w: 1, h: 2, role: 'fisher', cost: { wood: 3, stone: 1 }, every: 6, fish: true, home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'Fish and game for the table. A family lives in the loft.' },
+    fishery:    { name: 'Fishery',        size: 2, w: 1, h: 2, role: 'fisher', cost: { wood: 3, stone: 1 }, every: 4, fish: true, home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'Fish and game for the table. A family lives in the loft.' },
     sheepfold:  { name: 'Sheepfold',       size: 2, role: 'shepherd', cost: { wood: 3, stone: 1 }, every: 8, uses: { feed: 1 }, makes: 'wool', note: 'Sheep eat feed and give wool, one for one. A shepherd tends them.' },
     weaver:     { name: 'Cotton weaver',   size: 2, role: 'weaver', cost: { wood: 3, stone: 2 }, every: 6, uses: { wool: 2 }, makes: 'cloth', note: 'Two wool make a cloth.' },
     tailor:     { name: 'Tailor',         size: 2, role: 'tailor', cost: { wood: 4, stone: 2 }, every: 8, uses: { cloth: 1 }, makes: 'clothing', note: 'Cloth becomes clothing. Two trades make a specialist.' },
@@ -57,7 +57,7 @@
     forester:   { name: 'Forester hut',  size: 2, w: 1, h: 2, role: 'forester', cost: { wood: 3, stone: 1 }, forester: true, every: 20, note: 'A forester leaves the hut to plant seedlings in the stumps, and to fell the mature trees.' },
     charcoal:   { name: 'Charcoal kiln', size: 2, role: 'charcoal burner', cost: { wood: 3, stone: 1 }, every: 12, uses: { wood: 4 }, makes: 'charcoal', note: 'Four logs slow-burned make one charcoal for the forge.' },
     mine:       { name: 'Miner hut',      size: 2, w: 1, h: 2, role: 'miner', cost: { wood: 3, stone: 3 }, miner: true, every: 8, makes: 'ore', note: 'A miner works the ore outcrops nearby, and goes out to prospect for new ones.' },
-    mason:      { name: 'Stone mason hut', size: 2, w: 1, h: 2, role: 'mason', cost: { wood: 3, stone: 3 }, mason: true, every: 8, makes: 'stone', note: 'A stone mason works the stone outcrops nearby, and goes out to prospect for new ones.' },
+    mason:      { name: 'Stone mason hut', size: 2, w: 1, h: 2, role: 'mason', cost: { wood: 3 }, mason: true, woodBuilt: true, every: 8, makes: 'stone', note: 'A stone mason works the stone outcrops nearby, and goes out to prospect for new ones.' },
     forge:      { name: 'Forge',          size: 2, role: 'ironsmith', cost: { wood: 2, stone: 4 }, every: 8, uses: { ore: 2, charcoal: 1 }, makes: 'iron', note: 'Two ore and a charcoal make one bar of iron.' },
     coop:       { name: 'Chicken coop',  size: 2, role: 'poultry keeper', cost: { wood: 2, stone: 1 }, every: 6, uses: { feed: 1 }, makes: 'eggs', note: 'Chickens eat feed and lay eggs. Eggs are food.' },
     sty:        { name: 'Pig sty',        size: 2, role: 'pig keeper', cost: { wood: 3, stone: 1 }, every: 12, uses: { feed: 2 }, makes: 'meat', note: 'Pigs fatten on feed: two feed make one meat. Slow, but a good store of meat.' },
@@ -134,34 +134,34 @@
   var TIER3 = ['cart', 'market', 'hospital', 'keep', 'oilpress', 'brassworks', 'runetower', 'trading'];
   var UNLOCK = { tier2: 100, tier3: 200 };   // people in the valley: tier 2 buildings and upgrade stage 2 at 100; tier 3 buildings and stage 3 at 200
   var LEVELS = [
-    { id: '1-1', ch: 1, lv: 1, title: 'A hut', par: 180, trees: 12, rocks: 4,
+    { id: '1-1', ch: 1, lv: 1, title: 'A hut', par: 30, trees: 12, rocks: 4,
       start: { wood: 60, stone: 30, grain: 80, bread: 20, meat: 30 }, startBuildings: [], allow: ['house', 'farm', 'hunting', 'fishery'],
       story: 'The first family asks for a roof. Place a hut on a green square, and the valley will send its builders.',
       done: 'A hut over the first family.',
       goals: [{ t: 'built', b: 'house', n: 1, text: 'Build a hut' }] },
-    { id: '1-2', ch: 1, lv: 2, title: 'Forester, mason, hunter', par: 300, trees: 12, rocks: 4,
+    { id: '1-2', ch: 1, lv: 2, title: 'Forester, mason, hunter', par: 150, trees: 12, rocks: 4,
       start: { wood: 40, stone: 30, grain: 40, bread: 10, meat: 10 }, startBuildings: ['farm', 'hunting', 'fishery'], allow: ['house', 'shack', 'farm', 'hunting', 'fishery', 'forester', 'mason'],
       story: 'The forester plants and fells the trees, the mason quarries the stone, and a second hunter brings in the game.',
       done: 'Wood, stone and game, all in hand.',
       goals: [{ t: 'built', b: 'house', n: 2, text: 'Build 2 houses' }, { t: 'res', n: 4, text: '4 residents' }, { t: 'built', b: 'forester', n: 1, text: 'A forester' }, { t: 'built', b: 'mason', n: 1, text: 'A stone mason' }, { t: 'built', b: 'hunting', n: 2, text: 'A second hunting lodge' }] },
-    { id: '1-3', ch: 1, lv: 3, title: 'The chain to bread', par: 420, trees: 15, rocks: 4,
+    { id: '1-3', ch: 1, lv: 3, title: 'The chain to bread', par: 1380, trees: 15, rocks: 4,
       start: { wood: 30, stone: 12, grain: 40, bread: 10, meat: 10 }, startBuildings: ['farm'], allow: ['house', 'shack', 'farm', 'barn', 'mill', 'bakery', 'hunting', 'fishery', 'forester', 'mason'],
       story: 'Grain becomes flour at the mill, and flour becomes bread at the bakery. Build the chain, and bake.',
       done: 'The chain from field to loaf is working.',
-      goals: [{ t: 'built', b: 'house', n: 1, text: 'Build a house' }, { t: 'built', b: 'mill', n: 1, text: 'Build a mill' }, { t: 'built', b: 'bakery', n: 1, text: 'Build a bakery' }, { t: 'made', item: 'bread', n: 6, text: 'Bake 6 bread' }] },
+      goals: [{ t: 'built', b: 'farm', n: 1, text: 'Build a farm for the grain' }, { t: 'built', b: 'house', n: 1, text: 'Build a house' }, { t: 'built', b: 'mill', n: 1, text: 'Build a mill' }, { t: 'built', b: 'bakery', n: 1, text: 'Build a bakery' }, { t: 'made', item: 'bread', n: 6, text: 'Bake 6 bread' }] },
 
-    { id: '2-1', ch: 2, lv: 1, title: 'Sawmill, barn and storage', par: 300, trees: 12, rocks: 4,
+    { id: '2-1', ch: 2, lv: 1, title: 'Sawmill, barn and storage', par: 130, trees: 12, rocks: 4,
       start: { wood: 24, stone: 12 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'store', 'sawmill', 'fishery', 'pasture', 'cheesemaker', 'hunting'],
       story: 'Planks from the sawmill, feed from the barn, and a store where the carriers can bring things in.',
       done: 'A sawmill, a barn and a store.',
       unlock: { people: 6, built: { mill: 1, bakery: 1 } },
-      goals: [{ t: 'built', b: 'sawmill', n: 1, text: 'Build a sawmill' }, { t: 'built', b: 'barn', n: 1, text: 'Build a barn' }, { t: 'built', b: 'store', n: 1, text: 'Build a store' }] },
+      goals: [{ t: 'built', b: 'sawmill', n: 1, text: 'Build a sawmill' }, { t: 'built', b: 'barn', n: 1, text: 'Build a barn' }, { t: 'built', b: 'store', n: 1, text: 'Build a store' }, { t: 'built', b: 'shack', n: 2, text: 'Build 2 shacks for the families' }] },
     { id: '2-2', ch: 2, lv: 2, title: 'The chain to cheese', par: 420, trees: 12, rocks: 4,
       start: { wood: 24, stone: 16, grain: 30 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'store', 'sawmill', 'fishery', 'pasture', 'cheesemaker', 'hunting'],
       story: 'Cows eat feed from the barn and give milk. The cheese maker turns two milk into a cheese.',
       done: 'Cheese on the shelf.',
-      goals: [{ t: 'built', b: 'barn', n: 1, text: 'A barn' }, { t: 'built', b: 'pasture', n: 1, text: 'Build a pasture' }, { t: 'built', b: 'cheesemaker', n: 1, text: 'Build a cheese maker' }, { t: 'made', item: 'cheese', n: 4, text: 'Make 4 cheese' }] },
-    { id: '2-3', ch: 2, lv: 3, title: 'The chain to the tavern', par: 600, trees: 12, rocks: 4,
+      goals: [{ t: 'built', b: 'farm', n: 1, text: 'Build a farm for the grain' }, { t: 'built', b: 'barn', n: 1, text: 'A barn' }, { t: 'built', b: 'pasture', n: 1, text: 'Build a pasture' }, { t: 'built', b: 'cheesemaker', n: 1, text: 'Build a cheese maker' }, { t: 'made', item: 'cheese', n: 4, text: 'Make 4 cheese' }] },
+    { id: '2-3', ch: 2, lv: 3, title: 'The chain to the tavern', par: 1740, trees: 12, rocks: 4,
       start: { wood: 28, stone: 30, grain: 40, bread: 10, meat: 10 }, allow: ['house', 'farm', 'barn', 'mill', 'bakery', 'store', 'sawmill', 'fishery', 'pasture', 'cheesemaker', 'hunting'],
       story: 'The brewery makes beer from grain, and the pig sty makes meat. The tavern serves both, with a sausage.',
       done: 'The tavern is open, with beer and sausages.',
@@ -259,6 +259,11 @@
 
   // The version log, newest first. Shown in the Settings drawer of Campaign 4.
   var VERSIONS = [
+    { v: '0.3.15', when: '2026-12-03', notes: [
+      'Hunting lodges and fisheries make 50 percent more meat: a hunter takes game every six seconds (was nine), a fisher lands a fish every four (was six)',
+      'The AI assist builds huts and homes for the people, tiers its buildings, upgrades producers from a hundred people, and suggests the other chains instead of building them',
+      'Every valley has a mix of wood, stone and water; a felled tree or a quarried rock leaves open ground; resource huts prospect and harvest in auto mode'
+    ] },
     { v: '0.3.14', when: '2026-12-02', notes: [
       'Every redrawn building has its worker drawn into the hi-res picture for review (the game keeps drawing its villagers at work)',
       'The butcher, chandler, shepherd, weaver and barkeep get their own clothes; the garden hall has a glasshouse at its third stage; the dog and the boar are drawn as their own animals'
@@ -334,7 +339,27 @@
       'Level 1-1 starts empty, with more stock to build with'
     ] }
   ];
-  var api = { TAVERN: TAVERN, VERSIONS: VERSIONS, TIER1: TIER1, TIER2: TIER2, TIER3: TIER3, UNLOCK: UNLOCK, GAME: GAME, WILD: WILD, UPGRADE: UPGRADE, TAX: TAX, CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById, TRADE_PAIRS: TRADE_PAIRS };
+  // AI assist: how far ahead it looks (seconds), and the reason it gives a beginner for each building it places.
+  var ASSIST = {
+    horizon: 480,
+    why: {
+      house: 'People need a home. A hut holds two grown-ups and three children.',
+      shack: 'A shack holds two grown-ups and two children, and the people need somewhere to sleep.',
+      farm: 'The farm grows the grain. Grain is the start of the bread.',
+      mill: 'The mill grinds two grain into one flour.',
+      bakery: 'The bakery makes bread from flour: the food for the people.',
+      forester: 'The forester plants the trees and fells the mature ones: wood for building.',
+      mason: 'The stone mason digs the stone for the walls.',
+      hunting: 'A hunter brings game from the woods: meat for the table.',
+      fishery: 'Fish from the pond: more food.',
+      barn: 'The barn turns grain into feed for the animals.',
+      pasture: 'Cows eat the feed and give milk.',
+      cheesemaker: 'Two milk make a cheese.',
+      sawmill: 'The sawmill turns two logs into a plank, for the bigger buildings.',
+      store: 'A second stockpile, so the carriers do not walk so far.'
+    }
+  };
+  var api = { ASSIST: ASSIST, TAVERN: TAVERN, VERSIONS: VERSIONS, TIER1: TIER1, TIER2: TIER2, TIER3: TIER3, UNLOCK: UNLOCK, GAME: GAME, WILD: WILD, UPGRADE: UPGRADE, TAX: TAX, CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById, TRADE_PAIRS: TRADE_PAIRS };
   root.C4DATA = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

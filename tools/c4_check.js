@@ -8,6 +8,8 @@
 //      node tools/c4_check.js --cost-mult 5   (every building costs five times as much)
 'use strict';
 const path = require('path');
+// the page loads the valleys and saved layouts (js/c4-worlds.js) before the sim; node does the same
+new Function('root', require('fs').readFileSync(path.join(__dirname, '..', 'js', 'c4-worlds.js'), 'utf8'))(globalThis);
 const D = require(path.join(__dirname, '..', 'js', 'c4-data.js'));
 const SIM = require(path.join(__dirname, '..', 'js', 'c4-sim.js'));
 

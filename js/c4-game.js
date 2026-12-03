@@ -92,6 +92,8 @@
   // ---- play state ----
   var pendingPull = null;
   var S = null, paused = false, speed = 1, last = 0, endT = 0, raf = 0, selType = null, msgT = 0, selVillager = null, selFarm = null, selSite = null, selBuilding = null;
+  // AI assist: off by default. When on, it plays with you from the level's saved plan (one move a game second).
+  var assistOn = false, assist = null, assistNext = 0;
   var cv = $('cv'), ctx = cv.getContext('2d'), DPR = 1;
   // Icons, not words: every building, resource and person has one (a glyph, not an image file).
   var ICON = {
@@ -292,6 +294,7 @@
     paused = false; setSpeed(1); endT = 0; panX = 0; panY = 0; rotK = 0; rotTurns = 0; rotAng = 0; rotTween = null;
     // a saved valley that is already finished offers its choice again at once: it is not played through again
     if (loaded && S.done) { endT = 1; setTimeout(showResult, 300); }
+    assist = null; if (assistOn && !loaded) startAssist();
     layout(); zoom = Z0; applyCamera();
     if (window.AppNotes) AppNotes.setContext({ page: 'campaign4.html', label: current.ch + '-' + current.lv + ' ' + current.title });
     $('playTitle').textContent = current.ch + '-' + current.lv + ' · ' + current.title;
@@ -345,6 +348,21 @@
     });
   }
   function say(text) { $('playMsg').textContent = text; msgT = 4; }
+  // ---- AI assist ----
+  function assistLabel() { var b = $('assistBtn'); if (b) { b.textContent = 'AI assist: ' + (assistOn ? 'on' : 'off'); b.setAttribute('aria-pressed', assistOn ? 'true' : 'false'); } }
+  function startAssist() {
+    var plan = window.C4WORLDS && C4WORLDS.plans && C4WORLDS.plans[current.id];
+    if (!plan) { assist = null; say('AI assist has no plan for this level yet.'); return; }
+    assist = SIM.assistStart(S, plan); assistNext = S.t;
+    say('AI assist is on: it places buildings and says why. Tap the button to stop it.');
+  }
+  // One move: the helper's next building (with its reason), shown beside the valley.
+  function assistMove() {
+    var lines = SIM.assistAct(S, assist).filter(function (l) { return /^place /.test(l.text); });   // the buildings, with their reasons
+    if (lines.length) say('AI assist: ' + lines[lines.length - 1].text);
+    if (assist.bad) { say('AI assist has stopped: ' + assist.bad + '. You are in charge.'); assist = null; assistOn = false; assistLabel(); }
+    if (S.done) assist = null;
+  }
 
   function screenToCell(px, py) {
     var ux = (px - TX) / Z, uy = (py - TY) / Z;
@@ -476,7 +494,10 @@
     var dt = Math.min(0.1, Math.max(0.001, (now - last) / 1000)); last = now;
     if (S && !paused && (!S.done || S.continuing)) {
       var acc = dt * speed;
-      while (acc > 0 && (!S.done || S.continuing)) { SIM.step(S, Math.min(0.05, acc)); acc -= 0.05; }
+      while (acc > 0 && (!S.done || S.continuing)) {
+        if (assist && !S.done && S.t >= assistNext) { assistNext = S.t + 1; assistMove(); }
+        SIM.step(S, Math.min(0.05, acc)); acc -= 0.05;
+      }
       if (S.done && !endT) { endT = now; onDone(); }
     }
     stepTurn();
@@ -1014,6 +1035,11 @@
     $('storyPlay').addEventListener('click', function () { startLevel(current.id); });
     $('storyBack').addEventListener('click', buildMap);
     $('pauseBtn').addEventListener('click', function () { paused = !paused; updateHud(); });
+    $('assistBtn').addEventListener('click', function () {
+      assistOn = !assistOn; assistLabel();
+      if (assistOn && S && !S.done) startAssist();
+      else { assist = null; say('AI assist is off. You are in charge.'); }
+    });
     $('speedBtn').addEventListener('click', function () { var k = SPEEDS.indexOf(speed); setSpeed(SPEEDS[(k + 1) % SPEEDS.length]); });
     // the drawer: each panel opens and closes from its header
     Array.prototype.forEach.call(document.querySelectorAll('#drawer .pHead'), function (h) {
@@ -1135,6 +1161,7 @@
     turnAngle: function () { return rotAng; },
     roundTrip: function (cx, cy) { var p = toScreen(cx + 0.5, cy + 0.5); return screenToCell(p[0] * Z + TX, p[1] * Z + TY); },
     pinch: function (f, mx, my) { zoomAt(mx, my, zoom * f); },
-    advance: function (sec) { for (var i = 0; i < Math.round(sec / 0.05); i++) SIM.step(S, 0.05); if (S && S.done && !endT) { endT = 1; onDone(); } updateHud(); draw(); }
+    assist: function () { return { on: assistOn, running: !!assist, bad: assist ? assist.bad : null }; },
+    advance: function (sec) { for (var i = 0; i < Math.round(sec / 0.05); i++) { if (assist && !S.done && S.t >= assistNext) { assistNext = S.t + 1; assistMove(); } SIM.step(S, 0.05); } if (S && S.done && !endT) { endT = 1; onDone(); } updateHud(); draw(); }
   };
 })();
