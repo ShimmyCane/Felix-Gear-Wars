@@ -8,7 +8,7 @@
    "latest": {
     "time": 10.5,
     "stars": 3,
-    "run": 9
+    "run": 10
    },
    "best": {
     "time": 10.5,
@@ -24,7 +24,7 @@
    "latest": {
     "time": 86,
     "stars": 3,
-    "run": 9
+    "run": 10
    },
    "best": {
     "time": 62.2,
@@ -38,26 +38,25 @@
    "title": "The chain to bread",
    "par": 340,
    "latest": {
-    "time": 181.7,
+    "time": 120,
     "stars": 3,
-    "run": 9
+    "run": 10
    },
    "best": {
-    "time": 170,
+    "time": 120,
     "stars": 3,
-    "run": 4,
-    "change": "Assist sends up to two people to fell trees or quarry rocks when sites are short of wood or stone (from the printed table)",
-    "rounded": true
+    "run": 10,
+    "change": "unplaceable goal buildings no longer block the queue; dissect adds a building's needs (cheese, cloth, school); a worker fetching for their own building is not a carrier"
    },
-   "bestVsPar": 0.5
+   "bestVsPar": 0.35
   },
   "2-1": {
    "title": "Sawmill, barn and storage",
    "par": 470,
    "latest": {
-    "time": 357.8,
-    "stars": 2,
-    "run": 9
+    "time": 245.9,
+    "stars": 3,
+    "run": 10
    },
    "best": {
     "time": 233,
@@ -72,9 +71,9 @@
    "title": "The chain to cheese",
    "par": 1020,
    "latest": {
-    "time": 612.1,
+    "time": 545.5,
     "stars": 3,
-    "run": 9
+    "run": 10
    },
    "best": {
     "time": 508,
@@ -89,9 +88,9 @@
    "title": "The chain to the tavern",
    "par": 770,
    "latest": {
-    "time": 341.3,
+    "time": 383.9,
     "stars": 3,
-    "run": 9
+    "run": 10
    },
    "best": {
     "time": 341.3,
@@ -105,9 +104,9 @@
    "title": "Market and storage",
    "par": 400,
    "latest": {
-    "time": 186.9,
+    "time": 212.4,
     "stars": 3,
-    "run": 9
+    "run": 10
    },
    "best": {
     "time": 186.9,
@@ -121,9 +120,9 @@
    "title": "The chain to tools",
    "par": 1330,
    "latest": {
-    "time": 588.9,
+    "time": 661.7,
     "stars": 3,
-    "run": 9
+    "run": 10
    },
    "best": {
     "time": 588.9,
@@ -137,9 +136,9 @@
    "title": "The chain to clothing",
    "par": 930,
    "latest": {
-    "time": 466.6,
+    "time": 478.7,
     "stars": 3,
-    "run": 9
+    "run": 10
    },
    "best": {
     "time": 461.3,
@@ -596,6 +595,54 @@
     },
     "3-3": {
      "time": 466.6,
+     "stars": 3
+    }
+   }
+  },
+  {
+   "run": 10,
+   "date": "2026-12-03",
+   "commit": "d60f7da+edits",
+   "plans": "saved",
+   "change": "unplaceable goal buildings no longer block the queue; dissect adds a building's needs (cheese, cloth, school); a worker fetching for their own building is not a carrier",
+   "finished": 9,
+   "levels": 9,
+   "totalSeconds": 2745,
+   "results": {
+    "1-1": {
+     "time": 10.5,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 86,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 120,
+     "stars": 3
+    },
+    "2-1": {
+     "time": 245.9,
+     "stars": 3
+    },
+    "2-2": {
+     "time": 545.5,
+     "stars": 3
+    },
+    "2-3": {
+     "time": 383.9,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 212.4,
+     "stars": 3
+    },
+    "3-2": {
+     "time": 661.7,
+     "stars": 3
+    },
+    "3-3": {
+     "time": 478.7,
      "stars": 3
     }
    }

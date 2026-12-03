@@ -1116,7 +1116,7 @@
   var LABOUR = { supply: 1, labour: 1, haul: 1, run: 1, meal: 1 };
   // With the assist on, a larger share of the adults may build at once (the valley is then built faster).
   function laborCap(S) { return Math.max(1, Math.floor((S.carryReserve ? ASSIST_LABOUR : W.laborShare) * S.villagers.filter(isAdult).length)); }
-  function laborers(S) { return S.villagers.filter(function (v) { return v.task && isAdult(v) && LABOUR[v.task.kind] && v.task.kind !== 'labour' && !v.task.own; }).length; }
+  function laborers(S) { return S.villagers.filter(function (v) { return v.task && isAdult(v) && LABOUR[v.task.kind] && v.task.kind !== 'labour' && !v.task.own && !v.job; }).length; }   // a worker fetching for their own building is not a carrier
   // The day: the last nightLength seconds of each year are night.
   function isNight(S) { return (S.t % W.year) >= W.year - W.nightLength; }
 
@@ -2187,6 +2187,7 @@
     // a goal's building is needed whatever the stock: the goal cannot be met without it
     (S.level.goals || []).forEach(function (g) {
       if (g.t !== 'built' || S.allowed.indexOf(g.b) < 0) return;   // a goal's building is not tiered
+      if (missingNeeds(S, g.b)) return;                             // a cottage cannot be placed before the cloth is made: its makers come first
       var have = countOf(S, g.b) + st.queue.filter(function (t) { return t === g.b; }).length;
       if (have >= g.n) return;
       // a building paid in planks needs a sawmill first: the prerequisite comes from its cost, not from the objective
@@ -2411,6 +2412,8 @@
       if (!d) return;
       if (costOf(t).planks) visit('sawmill', depth + 1);                       // planks first
       Object.keys(d.uses || {}).forEach(function (item) { visit(makerOf(item), depth + 1); });   // inputs first
+      ((d.needs && d.needs.made) || []).forEach(function (item) { visit(makerOf(item), depth + 1); });   // a cottage needs cheese and cloth made first
+      ((d.needs && d.needs.built) || []).forEach(function (b) { visit(b, depth + 1); });                  // a manor needs a school built first
       if (d.farm) { /* a farm needs nothing */ }
       order.push(t);
     };
@@ -2457,7 +2460,7 @@
     if (!st.strategy || !st.strategy.length || st.urgent || S.sites.length || !economyStable(S)) return;
     var next = null;
     st.strategy.forEach(function (x) { if (!next && countOf(S, x.type) + st.queue.filter(function (t) { return t === x.type; }).length < x.n) next = x.type; });
-    if (!next || S.allowed.indexOf(next) < 0) return;
+    if (!next || S.allowed.indexOf(next) < 0 || missingNeeds(S, next)) return;
     var cost = costOf(next);
     var wood = (S.stock.wood || 0) + 2 * (S.stock.planks || 0);
     var pay = Object.keys(cost).every(function (k) { return k === 'wood' ? wood >= cost[k] : (S.stock[k] || 0) >= cost[k]; });
@@ -2516,6 +2519,7 @@
   }
   // The squares to try for a building, best first (up to n of them). st (the assist's state) holds the districts.
   function freeSquares(S, type, n, st) {
+    if (missingNeeds(S, type)) return [];                  // not placeable yet (the cottage waits for cloth): no square, and no new district for it
     var f = footOf(type), rects = placedRects(S), hubs = hubsOf(S, st), hut = OUTSKIRTS[type];
     var town = rects.filter(function (r) { return !OUTSKIRTS[r.type]; });
     var edge = 0;   // how far the town reaches from its nearest district centre
@@ -2597,7 +2601,10 @@
   function assistPick(S, st) {
     if (st.urgent && st.queue.indexOf(st.urgent) >= 0) {        // a fix the balancer queued: placed on the nearest square
       var u = freeSquares(S, st.urgent, 1, st)[0];
-      return u ? { type: st.urgent, cx: u.cx, cy: u.cy } : null;
+      if (u) return { type: st.urgent, cx: u.cx, cy: u.cy };
+      // a fix that cannot be placed (its needs are not met, or no room) must not hold up everything else queued behind it
+      st.queue.splice(st.queue.indexOf(st.urgent), 1); st.urgent = null;
+      return null;
     }
     // a new district: its store comes first, so the goods made there are carried a short way
     if (st.newHub && allowedNow(S, 'store')) {
