@@ -16,5 +16,5 @@ You could sing the next verse, and begin another. Or you could keep the song to 
 
 ## Choices
 
-- [367] Sing the next verse {good+1, item:sharedtune}
-- [367] Keep the song to yourself {chaos+1}
+- [367] Sing the next verse, and share the song {good+1}
+- [683] Keep the song to yourself {chaos+1}

@@ -1,13 +1,13 @@
 # Book 4: review metrics (made by tools/review_pass.py)
 
-Signals for the five review passes, from the published text (502 pages, 95776 words).
+Signals for the five review passes, from the published text (522 pages, 98436 words).
 
 ## Reading level and length
 
 | Group | Pages | Avg words | Avg sentence | Reading grade | Pages over grade 6 | Sentences over 30 words | "very" per 1,000 words |
 |---|---|---|---|---|---|---|---|
-| All pages | 502 | 191 | 10.8 | 3.1 | 0 | 158 | 4.5 |
-| Story pages | 340 | 186 | 10.8 | 3.0 | 0 | 88 | 4.6 |
+| All pages | 522 | 189 | 10.8 | 3.1 | 0 | 159 | 4.5 |
+| Story pages | 360 | 183 | 10.8 | 3.0 | 0 | 89 | 4.7 |
 | Endings | 162 | 201 | 10.8 | 3.3 | 0 | 70 | 4.2 |
 | Ending A (happy) | 72 | 189 | 11.0 | 3.4 | 0 | 37 | 3.0 |
 | Ending B (somewhat happy) | 52 | 215 | 10.7 | 3.3 | 0 | 16 | 4.4 |
@@ -38,7 +38,7 @@ Signals for the five review passes, from the published text (502 pages, 95776 wo
 
 | Signal | Pages that use it | Total uses | Most in one page |
 |---|---|---|---|
-| violence | 76 | 127 | page 21 (4) |
+| violence | 77 | 128 | page 21 (4) |
 | alcohol | 11 | 20 | page 250 (5) |
 | romance | 7 | 7 | page 23 (1) |
 | fear | 31 | 50 | page 104 (5) |
@@ -55,8 +55,8 @@ Highest for fear: 104 The First Riser (5), 21 The Grave Field (4), 105 The Ashes
 
 | Group | Joy words per page | Sound cues per page | Exclamation marks per page | Dialogue lines per page |
 |---|---|---|---|---|
-| All pages | 1.5 | 0.81 | 0.03 | 1.5 |
-| Story pages | 1.4 | 0.79 | 0.04 | 1.8 |
+| All pages | 1.5 | 0.82 | 0.03 | 1.5 |
+| Story pages | 1.4 | 0.80 | 0.04 | 1.7 |
 | Endings | 1.9 | 0.86 | 0.01 | 1.0 |
 
 32 pages have no joy word, no sound cue and no exclamation mark at all. Read these first for pass 5.

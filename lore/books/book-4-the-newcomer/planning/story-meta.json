@@ -1779,6 +1779,86 @@
   "679": {
    "road": "goBetween",
    "branch": "D1+D2"
+  },
+  "680": {
+   "road": "warden",
+   "branch": "W1"
+  },
+  "681": {
+   "road": "warden",
+   "branch": "W2"
+  },
+  "682": {
+   "road": "voice",
+   "branch": "V1"
+  },
+  "683": {
+   "road": "voice",
+   "branch": "V2"
+  },
+  "684": {
+   "road": "sage",
+   "branch": "S1"
+  },
+  "685": {
+   "road": "sage",
+   "branch": "S2"
+  },
+  "686": {
+   "road": "counting",
+   "branch": "C1"
+  },
+  "687": {
+   "road": "counting",
+   "branch": "C2"
+  },
+  "688": {
+   "road": "maker",
+   "branch": "M1"
+  },
+  "689": {
+   "road": "maker",
+   "branch": "M2"
+  },
+  "690": {
+   "road": "rune",
+   "branch": "R1"
+  },
+  "691": {
+   "road": "rune",
+   "branch": "R2"
+  },
+  "692": {
+   "road": "broker",
+   "branch": "B1"
+  },
+  "693": {
+   "road": "broker",
+   "branch": "B2"
+  },
+  "694": {
+   "road": "grave",
+   "branch": "G1"
+  },
+  "695": {
+   "road": "grave",
+   "branch": "G2"
+  },
+  "696": {
+   "road": "captain",
+   "branch": "I1"
+  },
+  "697": {
+   "road": "captain",
+   "branch": "I2"
+  },
+  "698": {
+   "road": "goBetween",
+   "branch": "D1"
+  },
+  "699": {
+   "road": "goBetween",
+   "branch": "D2"
   }
  }
 }

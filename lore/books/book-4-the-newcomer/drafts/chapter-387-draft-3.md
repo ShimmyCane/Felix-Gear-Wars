@@ -16,5 +16,5 @@ You could go on reading, and keep a seat at the door for them. Or you could hurr
 
 ## Choices
 
-- [212] Go back to The Lantern Evening {charisma+1}
+- [212] Return to The Lantern Evening {charisma+1}
 - [615] Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end (needs item:wardkey) {intelligence+1}

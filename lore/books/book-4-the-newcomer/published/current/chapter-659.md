@@ -18,4 +18,4 @@ You could reach for something rarer. Or you could go back to the road, with the 
 
 - [222] Find the rarest ending of all: Both Sides of the Bridge (needs item:grubsong and item:mottriddle)
 - [219] Find the rarest ending of all: The King's Own Chair (needs item:grubsong and item:mottriddle)
-- [132] Go back to The Truce Talks {charisma+1}
+- [132] Return to The Truce Talks {charisma+1}

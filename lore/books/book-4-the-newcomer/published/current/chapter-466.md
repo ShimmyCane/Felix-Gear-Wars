@@ -16,5 +16,5 @@ You could let the next one through, and trust it. Or you could stop the next at 
 
 ## Choices
 
-- [467] Let them through {good+1, item:tollkey}
-- [467] Stop them at the bar {evil+1}
+- [467] Let the next one through, and trust them {good+1}
+- [693] Stop the next at the bar {evil+1}

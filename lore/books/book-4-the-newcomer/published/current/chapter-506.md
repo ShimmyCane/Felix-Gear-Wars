@@ -14,5 +14,5 @@ You could play fair, and thank them. Or you could win at any cost, and ignore th
 
 ## Choices
 
-- [507] Play fair {good+1, item:ford_towel}
-- [507] Win at any cost {evil+1}
+- [507] Play fair, and thank them {good+1}
+- [697] Win at any cost, and ignore the stool {evil+1}

@@ -17,4 +17,4 @@ There is a second thread you could follow, a ward nobody visits, if you kept the
 ## Choices
 
 - [664] Carry what you have found to the next secret thread, help whoever is waiting, and learn more (needs item:odasnote) {intelligence+1}
-- [210] Go back to The Road Fires {charisma+1}
+- [210] Return to The Road Fires {charisma+1}

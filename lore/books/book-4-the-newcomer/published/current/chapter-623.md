@@ -18,4 +18,4 @@ You could reach for something rarer. Or you could go back to the road, with the 
 
 - [254] Find the rarest ending of all: The Road That Pays Everyone (needs item:secondbook and item:wagepouch)
 - [244] Find the rarest ending of all: The Auditor Who Found a Kingdom (needs item:secondbook and item:wagepouch)
-- [118] Go back to The Cost {charisma+1}
+- [118] Return to The Cost {charisma+1}

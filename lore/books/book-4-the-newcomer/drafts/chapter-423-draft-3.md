@@ -16,5 +16,5 @@ You could go back to the road. Or, if you kept the bolt, you could follow a thre
 
 ## Choices
 
-- [93] Go back to The Forge on the Hill {charisma+1}
+- [93] Return to The Forge on the Hill {charisma+1}
 - [624] Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end (needs item:checkedbolt) {intelligence+1}

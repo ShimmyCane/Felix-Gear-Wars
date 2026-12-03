@@ -14,5 +14,5 @@ You could walk on, into the silver. Or you could turn back, and tell nobody.
 
 ## Choices
 
-- [447] Walk on {good+1, item:twelfthmap}
-- [447] Turn back {chaos+1}
+- [447] Walk on into the silver, and trust Lisk {good+1}
+- [691] Turn round, and say nothing {chaos+1}

@@ -16,5 +16,5 @@ You could go back to the road. Or, if you kept the ribbon, you could follow wher
 
 ## Choices
 
-- [106] Go back to The Silent Workers {charisma+1}
+- [106] Return to The Silent Workers {charisma+1}
 - [645] Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end (needs item:redribbon) {intelligence+1}

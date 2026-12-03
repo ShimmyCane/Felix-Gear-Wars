@@ -14,5 +14,5 @@ You could burn it, as he would have wished. Or you could keep it, and decide for
 
 ## Choices
 
-- [483] Burn the page {good+1, item:tornpage}
-- [483] Keep the page {evil+1}
+- [483] Burn it, and tell nobody, as he would have wished {good+1}
+- [694] Keep it, and decide for yourself {evil+1}

@@ -17,4 +17,4 @@ You could go back to the ford. Or you could carry the bell on to the next thread
 ## Choices
 
 - [660] Carry what you have found to the next secret thread, help whoever is waiting, and learn more (needs item:ferrybell) {intelligence+1}
-- [69] Go back to The Pine Road {charisma+1}
+- [69] Return to The Pine Road {charisma+1}

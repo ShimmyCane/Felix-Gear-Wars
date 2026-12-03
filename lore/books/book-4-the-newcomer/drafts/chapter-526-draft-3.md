@@ -18,5 +18,5 @@ You could answer plainly, and let it be true. Or you could answer slyly, and giv
 
 ## Choices
 
-- [527] Answer plainly {good+1, item:mottriddle}
-- [527] Answer slyly {chaos+1}
+- [527] Answer plainly, and tell the truth {good+1}
+- [699] Answer slyly, and give him what the Works would prefer {chaos+1}

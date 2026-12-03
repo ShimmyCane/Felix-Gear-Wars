@@ -14,5 +14,5 @@ You could go back to the road. Or, if you kept the book, you could carry its thr
 
 ## Choices
 
-- [200] Go back to The Mill's New Book {charisma+1}
+- [200] Return to The Mill's New Book {charisma+1}
 - [618] Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end (needs item:secondbook) {intelligence+1}

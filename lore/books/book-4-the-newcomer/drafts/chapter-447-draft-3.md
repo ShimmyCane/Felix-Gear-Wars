@@ -16,5 +16,5 @@ You could walk on, and take the cup. Or you could turn back, and leave the quest
 
 ## Choices
 
-- [38] Go back to Knot 4: The Heart's Second Voice {charisma+1}
+- [38] Return to Knot 4: The Heart's Second Voice {charisma+1}
 - [633] Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end (needs item:twelfthmap) {intelligence+1}

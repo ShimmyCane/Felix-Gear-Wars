@@ -16,5 +16,5 @@ You could sing it as it was taught, and keep to the rules. Or you could cut a br
 
 ## Choices
 
-- [543] Keep every rule {good+1, item:hermitwhistle}
-- [543] Cut the branch {chaos+1}
+- [543] Sing the second verse, as it was taught, and trust the forest {good+1}
+- [680] Cut a branch for the fire {chaos+1}

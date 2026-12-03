@@ -18,4 +18,4 @@ You could reach for something rarer. Or you could go back.
 
 - [224] Find the rarest ending of all: The Wall That Walked (needs item:ferrybell and item:hermitwhistle)
 - [216] Find the rarest ending of all: Hero of the Lands (needs item:ferrybell and item:hermitwhistle)
-- [72] Go back to Sergeant's Stripes {charisma+1}
+- [72] Return to Sergeant's Stripes {charisma+1}

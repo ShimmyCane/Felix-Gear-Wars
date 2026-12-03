@@ -16,5 +16,5 @@ You could follow the rule, and be patient. Or you could try the herb anyway, and
 
 ## Choices
 
-- [383] Follow the rule {good+1, item:odasnote}
-- [383] Try the herb anyway {chaos+1}
+- [383] Follow the rule, and trust Oda {good+1}
+- [684] Try the herb anyway, and be quick {chaos+1}

@@ -19,4 +19,4 @@ You could reach for something rarer. Or you could go back to the ring, and the r
 - [274] Find the rarest ending of all: The Door That Opens Inward (needs item:bluelight and item:twelfthmap)
 - [220] Find the rarest ending of all: Founder of the Second Meadow (needs item:bluelight and item:twelfthmap)
 - [217] Find the rarest ending of all: The Visitor from Tomorrow (needs item:bluelight and item:twelfthmap)
-- [38] Go back to Knot 4: The Heart's Second Voice {charisma+1}
+- [38] Return to Knot 4: The Heart's Second Voice {charisma+1}

@@ -15,4 +15,4 @@ There is a second thread you could follow, a duel at a ford, if you know his nam
 ## Choices
 
 - [676] Carry what you have found to the next secret thread, help whoever is waiting, and learn more (needs item:boysname) {intelligence+1}
-- [211] Go back to The Long Table at the Keep {charisma+1}
+- [211] Return to The Long Table at the Keep {charisma+1}

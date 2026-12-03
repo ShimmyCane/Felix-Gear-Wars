@@ -14,5 +14,5 @@ You could mend them all, to the end of the queue. Or you could send them away, a
 
 ## Choices
 
-- [427] Mend them all {good+1, item:toybird}
-- [427] Send them away {chaos+1}
+- [427] Mend them all, and help every child {good+1}
+- [689] Send them away, and return to the great work {chaos+1}

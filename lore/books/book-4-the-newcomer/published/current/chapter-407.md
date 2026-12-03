@@ -16,5 +16,5 @@ You could go back to the road. Or, if you kept the book and the coin, you could 
 
 ## Choices
 
-- [118] Go back to The Cost {charisma+1}
+- [118] Return to The Cost {charisma+1}
 - [621] Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end (needs item:wagepouch) {intelligence+1}

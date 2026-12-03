@@ -16,5 +16,5 @@ You could trust him, and ask him to lead. Or you could send him off, and take th
 
 ## Choices
 
-- [503] Trust him {good+1, item:boysname}
-- [503] Send him off {evil+1}
+- [503] Trust him, and ask him to lead {good+1}
+- [696] Send him off, and take the main road {evil+1}

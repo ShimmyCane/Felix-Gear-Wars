@@ -15,4 +15,4 @@ There is a second thread you could follow, a Horde captain's song, if you have t
 ## Choices
 
 - [662] Carry what you have found to the next secret thread, help whoever is waiting, and learn more (needs item:drillwhistle) {intelligence+1}
-- [121] Go back to The Ash Road {charisma+1}
+- [121] Return to The Ash Road {charisma+1}

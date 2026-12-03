@@ -19,4 +19,4 @@ You could reach for something rarer. Or you could go back to the road, with the 
 - [301] Find the rarest ending of all: Conqueror of the Mist (needs item:boysname and item:ford_towel)
 - [282] Find the rarest ending of all: The Iron Captain's Last Orders (needs item:boysname and item:ford_towel)
 - [273] Find the rarest ending of all: The Tyrant Who Was Forgiven (needs item:boysname and item:ford_towel)
-- [69] Go back to The Pine Road {charisma+1}
+- [69] Return to The Pine Road {charisma+1}

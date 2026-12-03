@@ -14,5 +14,5 @@ You could make it official, and rule the line neatly. Or you could keep it quiet
 
 ## Choices
 
-- [403] Make it official {good+1, item:secondbook}
-- [403] Keep it quiet {chaos+1}
+- [403] Make it official, and tell Bartle the truth {good+1}
+- [686] Keep it quiet, and leave the sums as they were {chaos+1}

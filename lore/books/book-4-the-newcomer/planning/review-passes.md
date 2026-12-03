@@ -119,9 +119,10 @@ Done when: no page is flat, and a read-aloud has at least a few real laughs.
 
 ---
 
-## Already done in this round (version 18)
+## Already done in this round (versions 18 to 20)
 - Endings that were abrupt now say why: a "Why it ended this way" epilogue on 51 serious and somewhat-happy endings.
 - No two choices on the branch pages point at the same place for the same reason; each way back names where it goes back to.
+- The third page of each side branch is a real fork: the bolder choice now leads to a short consequence page (the boy turns to the wall, the soup goes cold) with a way to put it right, instead of to the same next page.
 - The "go back to the last knot" button shows a hint of a redemption or special ending that is open to the reader at that moment, when there is one.
 
 ## Known open items going in
@@ -130,7 +131,8 @@ Done when: no page is flat, and a read-aloud has at least a few real laughs.
 3. "Very" and the stock endings across the new pages (pass 3).
 4. The 20 side-branch chains share one shape; vary the quiet hours (passes 2 and 5).
 5. Entry choices and bridge walks read as placeholders (pass 3).
-6. Pairs of choices that share a next page on the older pages (about 80) are deliberate "same road, different you" choices; each pair should differ in meaning, not just wording (pass 2).
+6. Pairs of choices that share a next page: 138 pages still have one (60 of them are the chain and bridge pages of the side branches, where both buttons are a way of taking the same step; the rest are older pages). Each pair should differ in meaning, not just wording (pass 2). The third page of every side branch used to have such a pair; it now has a real fork (version 20).
+7. Page 169 (The Wrong Side of the Mist) has a single way on, because its special-ending choice was moved out; give it a second real option or accept it (pass 2).
 
 ## Decisions for the author
 - Is **grade 4 to 6** the right band, or should Book 4 sit at 3 to 5? The current text averages 3.1 and could take a little more texture.

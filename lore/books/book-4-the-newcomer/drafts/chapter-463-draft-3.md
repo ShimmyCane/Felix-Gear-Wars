@@ -16,5 +16,5 @@ You could go back to the road. Or, if you kept the slate, you could follow what 
 
 ## Choices
 
-- [321] Go back to The Dice Hall {charisma+1}
+- [321] Return to The Dice Hall {charisma+1}
 - [636] Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end (needs item:fenceslate) {intelligence+1}

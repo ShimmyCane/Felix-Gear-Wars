@@ -18,5 +18,5 @@ You could deliver it, whole. Or you could keep part of it, a ribbon, a line.
 
 ## Choices
 
-- [487] Deliver it {good+1, item:redribbon}
-- [487] Keep it {evil+1}
+- [487] Give her the whole letter {good+1}
+- [695] Keep part of it, a ribbon, a line {evil+1}

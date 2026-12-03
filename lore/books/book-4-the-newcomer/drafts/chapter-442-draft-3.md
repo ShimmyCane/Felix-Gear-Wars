@@ -16,5 +16,5 @@ You could answer honestly, once more. Or you could answer cleverly, and see how 
 
 ## Choices
 
-- [443] Answer honestly {good+1, item:bluelight}
-- [443] Answer cleverly {chaos+1}
+- [443] Answer honestly, once more {good+1}
+- [690] Answer cleverly, and see how it likes that {chaos+1}

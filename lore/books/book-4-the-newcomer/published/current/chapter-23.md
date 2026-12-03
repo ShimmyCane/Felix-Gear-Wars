@@ -27,4 +27,4 @@ But Teodor is right there. If somebody broke his ring in the dark, before dawn, 
 - [260] Settle into your calling: The Iron Captain's Lieutenant (needs evil 1 and defence 1)
 - [308] Take the quiet way: The Deserter's Coat (needs evil 1 and spear 1)
 - [327] Meet the Iron Captain under a white flag (needs speech 1 or evil 1) {speech+1}
-- [352] Sing the long night through, on the wall (needs charisma 1) {charisma+1}
+- [352] Sing the long night through, on the wall {charisma+1}

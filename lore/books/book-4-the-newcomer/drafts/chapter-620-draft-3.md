@@ -15,4 +15,4 @@ There is a second thread you could follow, a missing wage in the army, if you ke
 ## Choices
 
 - [666] Carry what you have found to the next secret thread, help whoever is waiting, and learn more (needs item:secondbook) {intelligence+1}
-- [200] Go back to The Mill's New Book {charisma+1}
+- [200] Return to The Mill's New Book {charisma+1}

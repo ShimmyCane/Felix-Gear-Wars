@@ -16,5 +16,5 @@ You could go back to the road. Or, if you kept the key, you could follow the thr
 
 ## Choices
 
-- [211] Go back to The Long Table at the Keep {charisma+1}
+- [211] Return to The Long Table at the Keep {charisma+1}
 - [639] Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end (needs item:tollkey) {intelligence+1}

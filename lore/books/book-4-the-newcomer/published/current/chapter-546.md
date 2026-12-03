@@ -14,5 +14,5 @@ On the far bank a Works scout is watching from the trees, spear half raised. You
 
 ## Choices
 
-- [547] Share the soup {good+1, item:ferrybell}
-- [547] Keep your spear close {chaos+1}
+- [547] Wave the scout in, and share the soup {good+1}
+- [681] Keep your spear close, and your own side of the post {chaos+1}

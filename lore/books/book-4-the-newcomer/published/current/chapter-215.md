@@ -16,5 +16,5 @@ You could go back to the Heart, readier. Or you could go back and ask Lisk what 
 
 ## Choices
 
-- [38] Go back to the Heart, readier {health+1}
+- [38] Return to the Heart, readier {health+1}
 - [38] Go back and ask Lisk what the tick says {strength+1}

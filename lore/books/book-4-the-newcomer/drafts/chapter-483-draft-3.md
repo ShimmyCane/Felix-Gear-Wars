@@ -14,5 +14,5 @@ You could go back to the road. Or, if you kept the page, you could follow its th
 
 ## Choices
 
-- [105] Go back to The Ashes {charisma+1}
+- [105] Return to The Ashes {charisma+1}
 - [642] Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end (needs item:tornpage) {intelligence+1}

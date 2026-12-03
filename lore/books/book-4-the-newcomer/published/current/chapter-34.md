@@ -23,4 +23,4 @@ The other is a lantern. A little brass one, old and dented, that you found in th
 - [294] Settle into your calling: The Quiet Caretaker (needs grave 1)
 - [297] Settle into your calling: The Reed Sea Garden (needs grave 1 and healing 1)
 - [300] Take the quiet way: The Field Remembered Wrong (needs grave 1)
-- [349] Open the tower door, and light a lantern in the window (needs good 2) {good+1}
+- [349] Open the tower door, and light a lantern in the window (needs good 3) {good+1}

@@ -17,4 +17,4 @@ There is a second thread you could follow, a toll road, if you kept the slate. O
 ## Choices
 
 - [672] Carry what you have found to the next secret thread, help whoever is waiting, and learn more (needs item:fenceslate) {intelligence+1}
-- [321] Go back to The Dice Hall {charisma+1}
+- [321] Return to The Dice Hall {charisma+1}

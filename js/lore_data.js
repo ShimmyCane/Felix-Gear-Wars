@@ -7891,7 +7891,7 @@ window.FGW_LORE = {
   {
    "no": 4,
    "title": "The Newcomer",
-   "version": 19,
+   "version": 20,
    "chapters": [
     {
      "n": 1,
@@ -9108,7 +9108,7 @@ window.FGW_LORE = {
       {
        "to": 353,
        "text": "Make soup for the whole gate on the first night",
-       "needs": "good 2",
+       "needs": "",
        "effects": [
         "good+1",
         "health+1"
@@ -10265,7 +10265,7 @@ window.FGW_LORE = {
       {
        "to": 352,
        "text": "Sing the long night through, on the wall",
-       "needs": "charisma 1",
+       "needs": "",
        "effects": [
         "charisma+1"
        ]
@@ -11283,7 +11283,7 @@ window.FGW_LORE = {
       {
        "to": 349,
        "text": "Open the tower door, and light a lantern in the window",
-       "needs": "good 2",
+       "needs": "good 3",
        "effects": [
         "good+1"
        ]
@@ -13606,7 +13606,7 @@ window.FGW_LORE = {
       {
        "to": 351,
        "text": "Take the stripes, and teach the quiet recruits to read",
-       "needs": "speech 1",
+       "needs": "",
        "effects": [
         "speech+1",
         "good+1"
@@ -13804,7 +13804,7 @@ window.FGW_LORE = {
       {
        "to": 353,
        "text": "Make soup for the whole gate on the first night",
-       "needs": "good 1",
+       "needs": "",
        "effects": [
         "good+1",
         "health+1"
@@ -15316,7 +15316,7 @@ window.FGW_LORE = {
       },
       {
        "to": 157,
-       "text": "Go back to the old marsh tower with your books",
+       "text": "Return to the old marsh tower with your books",
        "needs": "",
        "effects": []
       },
@@ -15620,7 +15620,7 @@ window.FGW_LORE = {
       {
        "to": 349,
        "text": "Open the tower door and light a lantern",
-       "needs": "good 2",
+       "needs": "good 3",
        "effects": [
         "good+1"
        ]
@@ -15729,7 +15729,7 @@ window.FGW_LORE = {
       {
        "to": 349,
        "text": "Stop, and sit with the dead until they sleep",
-       "needs": "good 2",
+       "needs": "good 3",
        "effects": [
         "good+1"
        ]
@@ -15883,7 +15883,7 @@ window.FGW_LORE = {
       {
        "to": 345,
        "text": "Give the Baron's brass back, in front of the whole market",
-       "needs": "good 2",
+       "needs": "good 3",
        "effects": [
         "good+1",
         "law+1"
@@ -16166,7 +16166,7 @@ window.FGW_LORE = {
       {
        "to": 352,
        "text": "Sing the night watch a lullaby",
-       "needs": "charisma 1",
+       "needs": "",
        "effects": [
         "charisma+1",
         "good+1"
@@ -17051,7 +17051,7 @@ window.FGW_LORE = {
       {
        "to": 351,
        "text": "Turn the watch house into a school for both peoples' children",
-       "needs": "speech 1",
+       "needs": "",
        "effects": [
         "speech+1",
         "good+1"
@@ -17509,7 +17509,7 @@ window.FGW_LORE = {
       },
       {
        "to": 212,
-       "text": "Go back to Lisk with the maps",
+       "text": "Return to Lisk with the maps",
        "needs": "",
        "effects": [
         "runes+1",
@@ -19279,7 +19279,7 @@ window.FGW_LORE = {
       {
        "to": 348,
        "text": "Send the crown back with a note: you are sorry, and you are done",
-       "needs": "good 2",
+       "needs": "good 3",
        "effects": [
         "good+1"
        ]
@@ -20198,7 +20198,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 22,
-       "text": "Go back to the courtyard, readier",
+       "text": "Return to the courtyard, readier",
        "needs": "",
        "effects": [
         "health+1"
@@ -20234,7 +20234,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 31,
-       "text": "Go back to the council, readier",
+       "text": "Return to the council, readier",
        "needs": "",
        "effects": [
         "health+1"
@@ -20271,7 +20271,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 38,
-       "text": "Go back to the Heart, readier",
+       "text": "Return to the Heart, readier",
        "needs": "",
        "effects": [
         "health+1"
@@ -22827,7 +22827,7 @@ window.FGW_LORE = {
       {
        "to": 344,
        "text": "Lay down the spear and ask the boy to teach you to cook",
-       "needs": "good 2",
+       "needs": "good 3",
        "effects": [
         "good+1"
        ]
@@ -22965,7 +22965,7 @@ window.FGW_LORE = {
       {
        "to": 344,
        "text": "Lay the spear down on the causeway and ask the Iron Captain to do the same",
-       "needs": "good 2",
+       "needs": "good 3",
        "effects": [
         "good+1"
        ]
@@ -23863,16 +23863,15 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 363,
-       "text": "Say the kind thing",
+       "text": "Tell her she is doing well, and let her blow it again",
        "needs": "",
        "effects": [
-        "good+1",
-        "item:drillwhistle"
+        "good+1"
        ]
       },
       {
-       "to": 363,
-       "text": "Push her harder",
+       "to": 682,
+       "text": "Push her harder, and put her at the head of the drill",
        "needs": "",
        "effects": [
         "chaos+1"
@@ -23901,7 +23900,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 121,
-       "text": "Go back to The Ash Road",
+       "text": "Return to The Ash Road",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -24015,15 +24014,14 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 367,
-       "text": "Sing the next verse",
+       "text": "Sing the next verse, and share the song",
        "needs": "",
        "effects": [
-        "good+1",
-        "item:sharedtune"
+        "good+1"
        ]
       },
       {
-       "to": 367,
+       "to": 683,
        "text": "Keep the song to yourself",
        "needs": "",
        "effects": [
@@ -24053,7 +24051,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 211,
-       "text": "Go back to The Long Table at the Keep",
+       "text": "Return to The Long Table at the Keep",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -24166,16 +24164,15 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 383,
-       "text": "Follow the rule",
+       "text": "Follow the rule, and trust Oda",
        "needs": "",
        "effects": [
-        "good+1",
-        "item:odasnote"
+        "good+1"
        ]
       },
       {
-       "to": 383,
-       "text": "Try the herb anyway",
+       "to": 684,
+       "text": "Try the herb anyway, and be quick",
        "needs": "",
        "effects": [
         "chaos+1"
@@ -24205,7 +24202,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 210,
-       "text": "Go back to The Road Fires",
+       "text": "Return to The Road Fires",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -24318,16 +24315,15 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 387,
-       "text": "Keep reading",
+       "text": "Keep reading, and help him with the next chapter",
        "needs": "",
        "effects": [
-        "good+1",
-        "item:wardkey"
+        "good+1"
        ]
       },
       {
-       "to": 387,
-       "text": "Hurry through the visits",
+       "to": 685,
+       "text": "Hurry through, and leave him to the nurses",
        "needs": "",
        "effects": [
         "chaos+1"
@@ -24356,7 +24352,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 212,
-       "text": "Go back to The Lantern Evening",
+       "text": "Return to The Lantern Evening",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -24466,16 +24462,15 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 403,
-       "text": "Make it official",
+       "text": "Make it official, and tell Bartle the truth",
        "needs": "",
        "effects": [
-        "good+1",
-        "item:secondbook"
+        "good+1"
        ]
       },
       {
-       "to": 403,
-       "text": "Keep it quiet",
+       "to": 686,
+       "text": "Keep it quiet, and leave the sums as they were",
        "needs": "",
        "effects": [
         "chaos+1"
@@ -24503,7 +24498,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 200,
-       "text": "Go back to The Mill's New Book",
+       "text": "Return to The Mill's New Book",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -24616,16 +24611,15 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 407,
-       "text": "Cover it quietly",
+       "text": "Cover it quietly, and give Clatter time",
        "needs": "",
        "effects": [
-        "good+1",
-        "item:wagepouch"
+        "good+1"
        ]
       },
       {
-       "to": 407,
-       "text": "Tell the whole camp",
+       "to": 687,
+       "text": "Announce it to the whole camp, so they know what kind of captain they have",
        "needs": "",
        "effects": [
         "chaos+1"
@@ -24654,7 +24648,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 118,
-       "text": "Go back to The Cost",
+       "text": "Return to The Cost",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -24764,16 +24758,15 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 423,
-       "text": "Check every bolt",
+       "text": "Check every bolt, and protect the bridge",
        "needs": "",
        "effects": [
-        "good+1",
-        "item:checkedbolt"
+        "good+1"
        ]
       },
       {
-       "to": 423,
-       "text": "Ship it and hope",
+       "to": 688,
+       "text": "Ship the rest, and hope",
        "needs": "",
        "effects": [
         "chaos+1"
@@ -24802,7 +24795,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 93,
-       "text": "Go back to The Forge on the Hill",
+       "text": "Return to The Forge on the Hill",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -24913,16 +24906,15 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 427,
-       "text": "Mend them all",
+       "text": "Mend them all, and help every child",
        "needs": "",
        "effects": [
-        "good+1",
-        "item:toybird"
+        "good+1"
        ]
       },
       {
-       "to": 427,
-       "text": "Send them away",
+       "to": 689,
+       "text": "Send them away, and return to the great work",
        "needs": "",
        "effects": [
         "chaos+1"
@@ -24951,7 +24943,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 131,
-       "text": "Go back to The Great Clank",
+       "text": "Return to The Great Clank",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -25063,16 +25055,15 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 443,
-       "text": "Answer honestly",
+       "text": "Answer honestly, once more",
        "needs": "",
        "effects": [
-        "good+1",
-        "item:bluelight"
+        "good+1"
        ]
       },
       {
-       "to": 443,
-       "text": "Answer cleverly",
+       "to": 690,
+       "text": "Answer cleverly, and see how it likes that",
        "needs": "",
        "effects": [
         "chaos+1"
@@ -25100,7 +25091,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 98,
-       "text": "Go back to The Rune School",
+       "text": "Return to The Rune School",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -25212,16 +25203,15 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 447,
-       "text": "Walk on",
+       "text": "Walk on into the silver, and trust Lisk",
        "needs": "",
        "effects": [
-        "good+1",
-        "item:twelfthmap"
+        "good+1"
        ]
       },
       {
-       "to": 447,
-       "text": "Turn back",
+       "to": 691,
+       "text": "Turn round, and say nothing",
        "needs": "",
        "effects": [
         "chaos+1"
@@ -25250,7 +25240,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 38,
-       "text": "Go back to Knot 4: The Heart's Second Voice",
+       "text": "Return to Knot 4: The Heart's Second Voice",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -25363,16 +25353,15 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 463,
-       "text": "Share the take",
+       "text": "Share what you take, and let her keep the book",
        "needs": "",
        "effects": [
-        "good+1",
-        "item:fenceslate"
+        "good+1"
        ]
       },
       {
-       "to": 463,
-       "text": "Keep it all",
+       "to": 692,
+       "text": "Keep it all, and take the book",
        "needs": "",
        "effects": [
         "evil+1"
@@ -25401,7 +25390,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 321,
-       "text": "Go back to The Dice Hall",
+       "text": "Return to The Dice Hall",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -25512,16 +25501,15 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 467,
-       "text": "Let them through",
+       "text": "Let the next one through, and trust them",
        "needs": "",
        "effects": [
-        "good+1",
-        "item:tollkey"
+        "good+1"
        ]
       },
       {
-       "to": 467,
-       "text": "Stop them at the bar",
+       "to": 693,
+       "text": "Stop the next at the bar",
        "needs": "",
        "effects": [
         "evil+1"
@@ -25550,7 +25538,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 211,
-       "text": "Go back to The Long Table at the Keep",
+       "text": "Return to The Long Table at the Keep",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -25661,16 +25649,15 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 483,
-       "text": "Burn the page",
+       "text": "Burn it, and tell nobody, as he would have wished",
        "needs": "",
        "effects": [
-        "good+1",
-        "item:tornpage"
+        "good+1"
        ]
       },
       {
-       "to": 483,
-       "text": "Keep the page",
+       "to": 694,
+       "text": "Keep it, and decide for yourself",
        "needs": "",
        "effects": [
         "evil+1"
@@ -25698,7 +25685,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 105,
-       "text": "Go back to The Ashes",
+       "text": "Return to The Ashes",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -25811,16 +25798,15 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 487,
-       "text": "Deliver it",
+       "text": "Give her the whole letter",
        "needs": "",
        "effects": [
-        "good+1",
-        "item:redribbon"
+        "good+1"
        ]
       },
       {
-       "to": 487,
-       "text": "Keep it",
+       "to": 695,
+       "text": "Keep part of it, a ribbon, a line",
        "needs": "",
        "effects": [
         "evil+1"
@@ -25849,7 +25835,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 106,
-       "text": "Go back to The Silent Workers",
+       "text": "Return to The Silent Workers",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -25961,16 +25947,15 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 503,
-       "text": "Trust him",
+       "text": "Trust him, and ask him to lead",
        "needs": "",
        "effects": [
-        "good+1",
-        "item:boysname"
+        "good+1"
        ]
       },
       {
-       "to": 503,
-       "text": "Send him off",
+       "to": 696,
+       "text": "Send him off, and take the main road",
        "needs": "",
        "effects": [
         "evil+1"
@@ -25999,7 +25984,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 211,
-       "text": "Go back to The Long Table at the Keep",
+       "text": "Return to The Long Table at the Keep",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -26111,16 +26096,15 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 507,
-       "text": "Play fair",
+       "text": "Play fair, and thank them",
        "needs": "",
        "effects": [
-        "good+1",
-        "item:ford_towel"
+        "good+1"
        ]
       },
       {
-       "to": 507,
-       "text": "Win at any cost",
+       "to": 697,
+       "text": "Win at any cost, and ignore the stool",
        "needs": "",
        "effects": [
         "evil+1"
@@ -26149,7 +26133,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 69,
-       "text": "Go back to The Pine Road",
+       "text": "Return to The Pine Road",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -26261,16 +26245,15 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 523,
-       "text": "Give the grain",
+       "text": "Give the grain, and let the rest follow",
        "needs": "",
        "effects": [
-        "good+1",
-        "item:grubsong"
+        "good+1"
        ]
       },
       {
-       "to": 523,
-       "text": "Bargain hard",
+       "to": 698,
+       "text": "Bargain hard, and press for more",
        "needs": "",
        "effects": [
         "chaos+1"
@@ -26299,7 +26282,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 111,
-       "text": "Go back to The Two Peoples",
+       "text": "Return to The Two Peoples",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -26413,16 +26396,15 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 527,
-       "text": "Answer plainly",
+       "text": "Answer plainly, and tell the truth",
        "needs": "",
        "effects": [
-        "good+1",
-        "item:mottriddle"
+        "good+1"
        ]
       },
       {
-       "to": 527,
-       "text": "Answer slyly",
+       "to": 699,
+       "text": "Answer slyly, and give him what the Works would prefer",
        "needs": "",
        "effects": [
         "chaos+1"
@@ -26450,7 +26432,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 132,
-       "text": "Go back to The Truce Talks",
+       "text": "Return to The Truce Talks",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -26563,16 +26545,15 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 543,
-       "text": "Keep every rule",
+       "text": "Sing the second verse, as it was taught, and trust the forest",
        "needs": "",
        "effects": [
-        "good+1",
-        "item:hermitwhistle"
+        "good+1"
        ]
       },
       {
-       "to": 543,
-       "text": "Cut the branch",
+       "to": 680,
+       "text": "Cut a branch for the fire",
        "needs": "",
        "effects": [
         "chaos+1"
@@ -26601,7 +26582,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 72,
-       "text": "Go back to Sergeant's Stripes",
+       "text": "Return to Sergeant's Stripes",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -26713,16 +26694,15 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 547,
-       "text": "Share the soup",
+       "text": "Wave the scout in, and share the soup",
        "needs": "",
        "effects": [
-        "good+1",
-        "item:ferrybell"
+        "good+1"
        ]
       },
       {
-       "to": 547,
-       "text": "Keep your spear close",
+       "to": 681,
+       "text": "Keep your spear close, and your own side of the post",
        "needs": "",
        "effects": [
         "chaos+1"
@@ -26751,7 +26731,7 @@ window.FGW_LORE = {
      "choices": [
       {
        "to": 69,
-       "text": "Go back to The Pine Road",
+       "text": "Return to The Pine Road",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -26873,7 +26853,7 @@ window.FGW_LORE = {
       },
       {
        "to": 72,
-       "text": "Go back to Sergeant's Stripes",
+       "text": "Return to Sergeant's Stripes",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -26983,7 +26963,7 @@ window.FGW_LORE = {
       },
       {
        "to": 69,
-       "text": "Go back to The Pine Road",
+       "text": "Return to The Pine Road",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -27091,7 +27071,7 @@ window.FGW_LORE = {
       },
       {
        "to": 121,
-       "text": "Go back to The Ash Road",
+       "text": "Return to The Ash Road",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -27203,7 +27183,7 @@ window.FGW_LORE = {
       },
       {
        "to": 211,
-       "text": "Go back to The Long Table at the Keep",
+       "text": "Return to The Long Table at the Keep",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -27312,7 +27292,7 @@ window.FGW_LORE = {
       },
       {
        "to": 210,
-       "text": "Go back to The Road Fires",
+       "text": "Return to The Road Fires",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -27425,7 +27405,7 @@ window.FGW_LORE = {
       },
       {
        "to": 212,
-       "text": "Go back to The Lantern Evening",
+       "text": "Return to The Lantern Evening",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -27533,7 +27513,7 @@ window.FGW_LORE = {
       },
       {
        "to": 200,
-       "text": "Go back to The Mill's New Book",
+       "text": "Return to The Mill's New Book",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -27646,7 +27626,7 @@ window.FGW_LORE = {
       },
       {
        "to": 118,
-       "text": "Go back to The Cost",
+       "text": "Return to The Cost",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -27754,7 +27734,7 @@ window.FGW_LORE = {
       },
       {
        "to": 93,
-       "text": "Go back to The Forge on the Hill",
+       "text": "Return to The Forge on the Hill",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -27872,7 +27852,7 @@ window.FGW_LORE = {
       },
       {
        "to": 131,
-       "text": "Go back to The Great Clank",
+       "text": "Return to The Great Clank",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -27980,7 +27960,7 @@ window.FGW_LORE = {
       },
       {
        "to": 98,
-       "text": "Go back to The Rune School",
+       "text": "Return to The Rune School",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -28099,7 +28079,7 @@ window.FGW_LORE = {
       },
       {
        "to": 38,
-       "text": "Go back to Knot 4: The Heart's Second Voice",
+       "text": "Return to Knot 4: The Heart's Second Voice",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -28208,7 +28188,7 @@ window.FGW_LORE = {
       },
       {
        "to": 321,
-       "text": "Go back to The Dice Hall",
+       "text": "Return to The Dice Hall",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -28321,7 +28301,7 @@ window.FGW_LORE = {
       },
       {
        "to": 211,
-       "text": "Go back to The Long Table at the Keep",
+       "text": "Return to The Long Table at the Keep",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -28429,7 +28409,7 @@ window.FGW_LORE = {
       },
       {
        "to": 105,
-       "text": "Go back to The Ashes",
+       "text": "Return to The Ashes",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -28541,7 +28521,7 @@ window.FGW_LORE = {
       },
       {
        "to": 106,
-       "text": "Go back to The Silent Workers",
+       "text": "Return to The Silent Workers",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -28649,7 +28629,7 @@ window.FGW_LORE = {
       },
       {
        "to": 211,
-       "text": "Go back to The Long Table at the Keep",
+       "text": "Return to The Long Table at the Keep",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -28768,7 +28748,7 @@ window.FGW_LORE = {
       },
       {
        "to": 69,
-       "text": "Go back to The Pine Road",
+       "text": "Return to The Pine Road",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -28878,7 +28858,7 @@ window.FGW_LORE = {
       },
       {
        "to": 111,
-       "text": "Go back to The Two Peoples",
+       "text": "Return to The Two Peoples",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -28992,7 +28972,7 @@ window.FGW_LORE = {
       },
       {
        "to": 132,
-       "text": "Go back to The Truce Talks",
+       "text": "Return to The Truce Talks",
        "needs": "",
        "effects": [
         "charisma+1"
@@ -29722,6 +29702,728 @@ window.FGW_LORE = {
        "needs": "item:grubsong",
        "effects": [
         "intelligence+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 680,
+     "title": "The Branch That Wept",
+     "epilogue": false,
+     "paragraphs": [
+      "You cut the branch, and the forest goes quiet.",
+      "It is a small one, green at the tip, and it comes away with a crack that you feel in your own arm. Sap beads on the cut like a tear. The song in the pines stops in the middle of a word. The crow hops back along its bough and looks the other way.",
+      "*Crack.*",
+      "The hermit does not shout. The hermit only turns the pot a little on its hook, and says, to the fire, \"A rule is a promise somebody made to the forest. The forest keeps its side, mostly.\"",
+      "The fire burns well. Nothing about it is wrong. You simply feel that you have said something rude in a very large room.",
+      "You could go back to the road, with a good branch and a quiet wood. Or you could put it right, and tie the branch back."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "draft",
+     "choices": [
+      {
+       "to": 72,
+       "text": "Return to Sergeant's Stripes",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 543,
+       "text": "Be honest and tie the branch back, and say sorry to the pine",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 681,
+     "title": "The Soup Goes Cold",
+     "epilogue": false,
+     "paragraphs": [
+      "You keep your spear close, and the soup goes cold.",
+      "Nobody is angry. The girl ladles out one bowl, then another, and nobody takes them. The patrol drinks from the river and looks at the water. The Works scout on the bank lowers his spear a finger's width, and raises it again, because you did not wave.",
+      "*Clink.*",
+      "After a while, the tall woman puts down her mug, wipes her hands, and walks back along the bank with her five friends. They do not look round. The girl scrapes the pot into the river, and the fish come to eat it.",
+      "You are safe. Nothing has happened. It is a very empty sort of safe.",
+      "You could go back to the road, as you were. Or you could put the spear down, and ask for a bowl."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "draft",
+     "choices": [
+      {
+       "to": 69,
+       "text": "Return to The Pine Road",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 547,
+       "text": "Be honest and put the spear down, and ask for a bowl",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 682,
+     "title": "The Drill That Went Too Fast",
+     "epilogue": false,
+     "paragraphs": [
+      "You push Bea harder, and the drill goes too fast.",
+      "She is at the head of the line, and the batch is stepping at a pace she cannot keep. Her face goes white. She misses a turn, and then the next, and somebody at the back laughs, not kindly. The brass whistle falls from her hand and rolls across the cobbles.",
+      "*Clink.*",
+      "Greaves is across the yard in four strides. She looks at Bea, and at you, and says, very quietly, \"Hard is not the same as cruel. I should know. I have been both.\"",
+      "Bea does not cry. She picks up the whistle and walks to the wall and stands with her face to the stones.",
+      "You could go back to the yard, and the Ash Road. Or you could sit with her, and start again slowly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "draft",
+     "choices": [
+      {
+       "to": 121,
+       "text": "Return to The Ash Road",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 363,
+       "text": "Be honest and sit with her, and start again slowly",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 683,
+     "title": "The Song in Your Pocket",
+     "epilogue": false,
+     "paragraphs": [
+      "You keep the song to yourself, and the ward's singing fades.",
+      "Nobody conducts it. The Horde boy tries a second chorus on his own and loses his place. A Works soldier hums the wrong key. By the third line the long room has gone back to coughing and the clink of basins, and the tune sits unfinished in the air like a half-built wall.",
+      "*Cough.*",
+      "The captain, in his bed, turns his head on the pillow and looks at you. He does not ask why. He looks rather like a man who has put down a heavy plate and found it was empty.",
+      "You have the song in your pocket. It is warm, and no use there.",
+      "You could go back to the long table, and the Keep. Or you could hum the first line, and let them take it."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "draft",
+     "choices": [
+      {
+       "to": 211,
+       "text": "Return to The Long Table at the Keep",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 367,
+       "text": "Be honest and hum the first line, and let them take it",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 684,
+     "title": "The Hot Pot",
+     "epilogue": false,
+     "paragraphs": [
+      "You boil the second herb, and the boy gets worse before he gets better.",
+      "It is fast. The kettle sings, the dark twist goes in, and the smell of rain on hot stone fills the ward. You pour it quick, while Ivo is holding the lamp. The boy gulps, and shudders, and goes grey. His mother makes a small sound.",
+      "*Hiss.*",
+      "Ivo takes the cup out of your hand, very gently. Without a word they fetch the cold cup from the sill, the one that has been under the stars, and hold it to his mouth. It takes till morning. The fever breaks late, and slowly, and he lives.",
+      "Nobody says anything. The rule was never about being right. It was about not being in a hurry.",
+      "You could go back to the road, as you were. Or you could make the cold cup now, and wait for the stars."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "draft",
+     "choices": [
+      {
+       "to": 210,
+       "text": "Return to The Road Fires",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 383,
+       "text": "Be honest and make the cold cup now, and wait for the stars",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 685,
+     "title": "Skipped Pages",
+     "epilogue": false,
+     "paragraphs": [
+      "You hurry through the reading, and a page is skipped.",
+      "It is the one with the dragon in the cave, which the Horde boy has waited a week for. You turn two leaves at once, because it is late and the nurse is waiting with the lamp. The boy raises his hand. Then he lowers it, and turns his face to the wall.",
+      "*Rustle.*",
+      "The ward is quiet. Somebody blows out a candle. In the dark the dragon is still in his cave, unread, and the boy's shoulders are very small under the blanket.",
+      "You can hear him breathing, carefully, the way people do when they are not crying.",
+      "You could go back to the road, and the lanterns. Or you could go back to the page, and read it to him again."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "draft",
+     "choices": [
+      {
+       "to": 212,
+       "text": "Return to The Lantern Evening",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 387,
+       "text": "Be honest and go back to the page, and read it to him again",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 686,
+     "title": "The Quiet Column",
+     "epilogue": false,
+     "paragraphs": [
+      "You keep it quiet, and the leak goes on in the dark.",
+      "You close the green notebook, and slide it back under the sacks. Corin watches you do it with a face like a shut door. He does not argue. He takes the broom and sweeps the same square of floor for an hour.",
+      "*Swish, swish.*",
+      "Bartle never sees the line. The flour keeps going over the hill at night, a sack at a time, and the ledger keeps looking neat. Nothing is wrong, exactly. Nothing is right either.",
+      "At supper, Corin does not look up from his bowl, and you cannot think what to say.",
+      "You could go back to the mill, and carry on. Or you could take the little book to Bartle after all."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "draft",
+     "choices": [
+      {
+       "to": 200,
+       "text": "Return to The Mill's New Book",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 403,
+       "text": "Be honest and take the little book to Bartle after all",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 687,
+     "title": "Everyone Heard",
+     "epilogue": false,
+     "paragraphs": [
+      "You tell the whole camp, and everyone hears.",
+      "You do it at supper, with a grin, standing on a log. The mistake is a small one, you say, one coin, and the captain who never makes errors has made one. There is a pause. Then the whole camp laughs, loud and long, with a kind of relief.",
+      "*Ha, ha, ha.*",
+      "Clatter's ears go red, then her neck. She puts down her ladle. She does not say anything. She does not count aloud again for a week.",
+      "It was only meant as a joke. But you watch her walk to the end of the line, very straight, and you find it is not funny at all.",
+      "You could go back to the army, and its road. Or you could say sorry to Clatter, in private."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "draft",
+     "choices": [
+      {
+       "to": 118,
+       "text": "Return to The Cost",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 407,
+       "text": "Be honest and say sorry to Clatter, in private",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 688,
+     "title": "The Rest of the Crate",
+     "epilogue": false,
+     "paragraphs": [
+      "You ship the rest, and lie awake.",
+      "The wagon goes at dawn, sixteen crates, sealed. The carter whistles. You tell yourself that most of the bolts were fine, and that the tap-test is only a fuss. By noon you have almost convinced yourself.",
+      "*Creak.*",
+      "By dusk you can hear them, a thousand little taps going round your head. You think of the bridge, and the crack that sings flat. You sit up in the dark with your hands over your ears.",
+      "In the morning the wagon is a day down the road, and there is nothing to do but wait.",
+      "You could go back to the forge, and carry on. Or you could run after the wagon, and pull the crate back."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "draft",
+     "choices": [
+      {
+       "to": 93,
+       "text": "Return to The Forge on the Hill",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 423,
+       "text": "Be honest and run after the wagon, and pull the crate back",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 689,
+     "title": "The Empty Yard",
+     "epilogue": false,
+     "paragraphs": [
+      "You send them away, and the yard goes quiet.",
+      "The line of children shuffles off down the lane with their broken things: a horse with one wheel, a drum with no skin, a doll with no arm. The boy with the brass bird goes last. He looks back once, over his shoulder, and does not wave.",
+      "*Scuff.*",
+      "The great work goes on. The tanks are good. The orders are filled. Sela, in the doorway, says nothing, and goes on saying nothing all afternoon.",
+      "By evening the yard is very big and very clean. The shelf where the toys sat is empty.",
+      "You could go back to the foundry, and its great work. Or you could call the boy back."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "draft",
+     "choices": [
+      {
+       "to": 131,
+       "text": "Return to The Great Clank",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 427,
+       "text": "Be honest and call the boy back",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 690,
+     "title": "A Clever Answer",
+     "epilogue": false,
+     "paragraphs": [
+      "You answer cleverly, and the light goes cold.",
+      "It is a good answer. It has two halves and a twist at the end. You say it in the half-dark on the boardwalk, and you are rather pleased. The blue light turns slowly, and listens, and goes dim, the way a candle does in a draught.",
+      "*Hum.*",
+      "It rises out of your jar, and hangs a moment in front of your face. Then it drifts back towards the reeds, quite slowly, with no hurry at all, and the water takes it.",
+      "The Witch, at her door, does not wave. She only lowers one hand. You have the empty jar, and a very clever answer, and no one to say it to.",
+      "You could go back to the tower, and the school. Or you could try again, plainly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "draft",
+     "choices": [
+      {
+       "to": 98,
+       "text": "Return to The Rune School",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 443,
+       "text": "Be honest and try again, and answer plainly",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 691,
+     "title": "The Road Back",
+     "epilogue": false,
+     "paragraphs": [
+      "You turn back, and tell nobody.",
+      "Lisk walks beside you in the grey light with his umbrella furled. Neither of you says a word. Behind you the ring stands under its snow, open, pale and patient, with its silver breathing in and out. You do not look over your shoulder.",
+      "*Crunch.*",
+      "It is not fear exactly. It is a feeling that something too large has been offered, too soon, and that it will keep. It will. But the long grass is cold, and the miles are long, and you keep seeing the arch against the sky.",
+      "Lisk, at last, says, very gently: \"I shan't mention it. If you would rather not.\"",
+      "You could go back to the road, with the secret. Or you could turn round, and walk back up to the snow."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "draft",
+     "choices": [
+      {
+       "to": 38,
+       "text": "Return to Knot 4: The Heart's Second Voice",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 447,
+       "text": "Be honest and turn round, and walk back up to the snow",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 692,
+     "title": "The Book in Your Coat",
+     "epilogue": false,
+     "paragraphs": [
+      "You keep it all, and take the book.",
+      "It slides into your coat as easily as a handkerchief. The narrow grey notebook, the leather strap, the neat round hand. You turn to go, and the girl is standing by the counter, quite still, with her hands folded in front of her.",
+      "*Tap.*",
+      "She does not ask for it. She picks up the little slate and chalks one word on it, and turns it round: *Oh.*",
+      "Her mother, in the back, has stopped polishing the candlestick. The shop has gone very quiet. The book is heavy against your ribs.",
+      "You could go back to the road, with the book. Or you could put it back on the counter."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "draft",
+     "choices": [
+      {
+       "to": 321,
+       "text": "Return to The Dice Hall",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 463,
+       "text": "Be honest and put the book back on the counter",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 693,
+     "title": "The Bar Stays Down",
+     "epilogue": false,
+     "paragraphs": [
+      "You stop the next one at the bar, and the bar stays down.",
+      "It is a cart with a patient pony and a family wrapped in sacking. The man turns out his pockets, again, with a face like a closed book. The keeper, in the cottage door, looks hard at the sky.",
+      "*Clink.*",
+      "Nobody is rude about it. The cart waits for a long time in the rain, and then it turns, very slowly, and goes back the way it came. The smallest child watches you over the tailboard until the road bends.",
+      "You have kept the rule. The tin has not a penny more in it. The lamp in the window has been put out.",
+      "You could go back to the road, and the Keep. Or you could lift the bar."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "draft",
+     "choices": [
+      {
+       "to": 211,
+       "text": "Return to The Long Table at the Keep",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 467,
+       "text": "Be honest and lift the bar",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 694,
+     "title": "Six Lines in the Dark",
+     "epilogue": false,
+     "paragraphs": [
+      "You keep the page, and read it in the dark.",
+      "It is a bad idea, and you do it anyway. You light a candle in the herb shed, and unfold the brown paper, and read the six lines again and again until they are only shapes. *If you are reading this, you are lonely.*",
+      "*Scritch.*",
+      "It is true. That is the trouble with it. The more you read, the more the hut seems to fill with the quiet of the field, and Crow's chair empty in the corner, and the bean rows going away into the night.",
+      "You blow out the candle. You do not feel better. You feel that something has been pointed out to you, and not mended.",
+      "You could go back to the road, with the page. Or you could take it back to the field, and bury it."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "draft",
+     "choices": [
+      {
+       "to": 105,
+       "text": "Return to The Ashes",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 483,
+       "text": "Be honest and take it back to the field, and bury it",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 695,
+     "title": "The Line You Kept",
+     "epilogue": false,
+     "paragraphs": [
+      "You keep one line back, and she knows.",
+      "You give her most of the letter, and fold the last line away in your sleeve, because it was too kind and you cannot say why. She reads, and nods, and reads again. At the end she holds out her hand, quite calmly.",
+      "*Pat.*",
+      "\"Is that all?\" she says.",
+      "You say yes. She looks at you for a long moment, and does not say what she knows. She makes the tea. She does not tie a ribbon on your wrist. When you leave, she stands at the door and watches you go all the way to the gate.",
+      "The line is warm in your sleeve, and it weighs a great deal.",
+      "You could go back to the road, with it. Or you could give her the last line, and ask her to forgive you."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "draft",
+     "choices": [
+      {
+       "to": 106,
+       "text": "Return to The Silent Workers",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 487,
+       "text": "Be honest and give her the last line, and ask her to forgive you",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 696,
+     "title": "The Main Road",
+     "epilogue": false,
+     "paragraphs": [
+      "You take the main road, and the thin boy stands on the ridge.",
+      "You send him off with a loaf and a nod. He goes without a word, with the coat flapping, and you turn the company down the wide road to the valley. It is a good road. It is flat and dry. It is also very long.",
+      "*Clatter.*",
+      "At the first bend you look back. He is standing on the ridge against the sky, a thin dark shape with a ladle over his shoulder, and he does not wave. The goat track goes up behind him into the cloud.",
+      "The company is silent. Somebody, quietly, stops humming.",
+      "You could go back to the road, as you were. Or you could run back up, and ask him to lead."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "draft",
+     "choices": [
+      {
+       "to": 211,
+       "text": "Return to The Long Table at the Keep",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 503,
+       "text": "Be honest and run back up, and ask him to lead",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 697,
+     "title": "A Won Duel",
+     "epilogue": false,
+     "paragraphs": [
+      "You win at any cost, and the crowd goes quiet.",
+      "It is a trick, and quite a clever one, with a splash of river in the champion's eyes. His spear goes wide. Yours touches his breastplate with a very small, very final *tink.* You have won.",
+      "*Tink.*",
+      "Nobody cheers. The pedlar stops with a pie in the air. The three old women lower their stools. In the shallows, the champion wipes his face and looks at you with something between hurt and puzzlement.",
+      "The stranger on the camp stool does not make a mark. She closes the notebook, and holds the towel on her knee, and waits.",
+      "You could go back to the road, with a win. Or you could offer him a rematch, fair this time."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "draft",
+     "choices": [
+      {
+       "to": 69,
+       "text": "Return to The Pine Road",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 507,
+       "text": "Be honest and offer him a rematch, fair this time",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 698,
+     "title": "The Hard Bargain",
+     "epilogue": false,
+     "paragraphs": [
+      "You press the price, and Grub's village pays it.",
+      "You are good at this. The councillor grumbles, and cannot stop adding, and you hold firm: grain for goats, goats for wool, wool for a very high number. It goes through before supper. Everyone shakes hands.",
+      "*Clink.*",
+      "Grub does not say anything. He walks out into the snow with his hat in his hands, and stands by the donkey with his back to the building. The sacks go on the cart. They are full, and the village will eat.",
+      "It will also be very poor next spring, and he knows it, and so do you.",
+      "You could go back to the road, with a good price. Or you could take it back to the council, and halve it."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "draft",
+     "choices": [
+      {
+       "to": 111,
+       "text": "Return to The Two Peoples",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 523,
+       "text": "Be honest and take the price back to the council, and halve it",
+       "needs": "",
+       "effects": [
+        "good+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 699,
+     "title": "The Clever Answer",
+     "epilogue": false,
+     "paragraphs": [
+      "You answer slyly, and Mott opens one eye.",
+      "You give him what the Works would like to hear. It is smooth and reasonable and sounds almost true. Mott, who has been asleep for an hour, lifts one eyelid, and looks at you from under it with a mild, tired, level gaze.",
+      "*Zzz.*",
+      "\"Good,\" he says. \"Now the true one.\"",
+      "Then the eye closes, and the snore resumes, as if nothing had been said. Hobb, across the fire, is carefully looking at his boots.",
+      "It is the kindest way anyone has ever caught you out, and you feel it all the way to your toes.",
+      "You could go back to the road, as you were. Or you could answer again, plainly."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "draft",
+     "choices": [
+      {
+       "to": 132,
+       "text": "Return to The Truce Talks",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      },
+      {
+       "to": 527,
+       "text": "Be honest and answer again, plainly",
+       "needs": "",
+       "effects": [
+        "good+1"
        ]
       }
      ]

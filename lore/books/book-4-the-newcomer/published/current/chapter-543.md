@@ -16,5 +16,5 @@ You could go back to the road and the squads. Or, if you have kept what the herm
 
 ## Choices
 
-- [72] Go back to Sergeant's Stripes {charisma+1}
+- [72] Return to Sergeant's Stripes {charisma+1}
 - [600] Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end (needs item:hermitwhistle) {intelligence+1}

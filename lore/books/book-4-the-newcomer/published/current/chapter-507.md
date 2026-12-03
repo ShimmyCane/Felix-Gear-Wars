@@ -16,5 +16,5 @@ You could go back to the road. Or, if you kept the towel, you could follow where
 
 ## Choices
 
-- [69] Go back to The Pine Road {charisma+1}
+- [69] Return to The Pine Road {charisma+1}
 - [651] Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end (needs item:ford_towel) {intelligence+1}

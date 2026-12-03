@@ -18,5 +18,5 @@ You could go back to the road. Or, if you kept the tin, you could follow its thr
 
 ## Choices
 
-- [210] Go back to The Road Fires {charisma+1}
+- [210] Return to The Road Fires {charisma+1}
 - [612] Follow the secret thread deeper, find out what it is for, and help whoever is waiting at the end (needs item:odasnote) {intelligence+1}

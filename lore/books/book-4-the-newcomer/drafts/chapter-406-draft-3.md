@@ -16,5 +16,5 @@ You could cover it quietly, and let it end there. Or you could tell the whole ca
 
 ## Choices
 
-- [407] Cover it quietly {good+1, item:wagepouch}
-- [407] Tell the whole camp {chaos+1}
+- [407] Cover it quietly, and give Clatter time {good+1}
+- [687] Announce it to the whole camp, so they know what kind of captain they have {chaos+1}

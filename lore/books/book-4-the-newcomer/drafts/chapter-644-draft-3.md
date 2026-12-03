@@ -15,4 +15,4 @@ There is a second thread you could follow, a letter for a mother, if you kept th
 ## Choices
 
 - [674] Carry what you have found to the next secret thread, help whoever is waiting, and learn more (needs item:tornpage) {intelligence+1}
-- [105] Go back to The Ashes {charisma+1}
+- [105] Return to The Ashes {charisma+1}

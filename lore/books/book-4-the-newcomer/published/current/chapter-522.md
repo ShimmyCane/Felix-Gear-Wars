@@ -14,5 +14,5 @@ You could give the grain, and let the rest follow. Or you could bargain hard, an
 
 ## Choices
 
-- [523] Give the grain {good+1, item:grubsong}
-- [523] Bargain hard {chaos+1}
+- [523] Give the grain, and let the rest follow {good+1}
+- [698] Bargain hard, and press for more {chaos+1}

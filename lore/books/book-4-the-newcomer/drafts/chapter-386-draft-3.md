@@ -16,5 +16,5 @@ You could keep reading, and let him have the next chapter. Or you could hurry th
 
 ## Choices
 
-- [387] Keep reading {good+1, item:wardkey}
-- [387] Hurry through the visits {chaos+1}
+- [387] Keep reading, and help him with the next chapter {good+1}
+- [685] Hurry through, and leave him to the nurses {chaos+1}

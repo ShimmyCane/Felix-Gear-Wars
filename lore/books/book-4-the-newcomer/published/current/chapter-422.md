@@ -12,5 +12,5 @@ You could check every bolt, to the end. Or you could ship the rest, and hope.
 
 ## Choices
 
-- [423] Check every bolt {good+1, item:checkedbolt}
-- [423] Ship it and hope {chaos+1}
+- [423] Check every bolt, and protect the bridge {good+1}
+- [688] Ship the rest, and hope {chaos+1}

@@ -15,4 +15,4 @@ There is a second thread you could follow, to a ring under snow, if you kept the
 ## Choices
 
 - [670] Carry what you have found to the next secret thread, help whoever is waiting, and learn more (needs item:bluelight) {intelligence+1}
-- [98] Go back to The Rune School {charisma+1}
+- [98] Return to The Rune School {charisma+1}

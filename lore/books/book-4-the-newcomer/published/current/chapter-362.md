@@ -16,5 +16,5 @@ You could say the kind thing, and let her blow it again at her own pace. Or you 
 
 ## Choices
 
-- [363] Say the kind thing {good+1, item:drillwhistle}
-- [363] Push her harder {chaos+1}
+- [363] Tell her she is doing well, and let her blow it again {good+1}
+- [682] Push her harder, and put her at the head of the drill {chaos+1}

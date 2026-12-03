@@ -18,4 +18,4 @@ You could reach for something rarer. Or you could go back to the road, and let t
 
 - [255] Find the rarest ending of all: The Smuggler's Secret Treasure (needs item:fenceslate and item:tollkey)
 - [245] Find the rarest ending of all: The Shadow Treasury (needs item:fenceslate and item:tollkey)
-- [211] Go back to The Long Table at the Keep {charisma+1}
+- [211] Return to The Long Table at the Keep {charisma+1}

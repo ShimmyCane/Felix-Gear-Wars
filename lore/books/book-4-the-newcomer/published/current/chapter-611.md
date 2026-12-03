@@ -16,4 +16,4 @@ You could reach for something rarer. Or you could go back to the road, with the 
 
 - [235] Find the rarest ending of all: The Day the Horde Learned (needs item:drillwhistle and item:sharedtune)
 - [234] Find the rarest ending of all: The Teacher of Heroes (needs item:drillwhistle and item:sharedtune)
-- [211] Go back to The Long Table at the Keep {charisma+1}
+- [211] Return to The Long Table at the Keep {charisma+1}
