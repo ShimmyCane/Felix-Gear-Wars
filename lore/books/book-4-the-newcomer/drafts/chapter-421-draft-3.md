@@ -6,11 +6,11 @@ She is at the long bench, her sleeves rolled to the elbow. She does not say anyt
 
 *Ting.*
 
-"Hear that?" she says. "A sound bolt rings. A cracked one sings flat. It is the smallest difference in the world."
+Sela looks at you. "Hear that?" "A sound bolt rings. A cracked one sings flat. It is the smallest difference in the world."
 
 She taps another from the crate. *Ting.* And a third, which gives a dull, small note, like a cup with a chip. She puts it on a pile by itself.
 
-"There," says Sela. "That is how you find them. It takes a day."
+Sela nods slowly. "There. That is how you find them. It takes a day."
 
 You could check every bolt, one at a time. Or you could ship the crate as it is.
 

@@ -12,7 +12,7 @@ From Sela, that is a speech. You will remember it for the rest of your life.
 
 Word gets about. A week later, a man in a good coat comes up from the Brass Hills, where the big smithies are. His name is Hask, and he has a gold tooth, and he smiles a great deal.
 
-"The Brass Hills smiths would like to buy your trigger," says Hask. "The design, I mean. They would make it in every crossbow they sell, from here to the coast." He puts a purse on the anvil. It clinks. "That is for the drawing. And there would be more, for every crossbow, for as long as they make them."
+"The Brass Hills smiths would like to buy your trigger. The design, I mean. They would make it in every crossbow they sell, from here to the coast." He puts a purse on the anvil. It clinks. "That is for the drawing. And there would be more, for every crossbow, for as long as they make them."
 
 It is enough money to buy the forge, and the street it stands on.
 

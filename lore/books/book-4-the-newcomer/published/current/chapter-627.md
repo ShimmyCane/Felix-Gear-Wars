@@ -8,7 +8,7 @@ It has begun to sing a tune, not just a trill. A low sweet climbing one, with a 
 
 On the fortieth day, a woman in a long grey coat comes in at the gate, listens to the whole tune, and puts out her hand.
 
-"I have heard this before," she says. "At a place that does not exist yet. May I see it?"
+Sela waits, head on one side. "I have heard this before. At a place that does not exist yet. May I see it?"
 
 You could take the careful step, and let her hold the bird. Or you could take the clever one, and ask who she is.
 

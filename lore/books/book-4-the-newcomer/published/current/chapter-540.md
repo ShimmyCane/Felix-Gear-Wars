@@ -8,7 +8,7 @@ It is a small one, in a ring of stones in a clearing, with a pot hung over it an
 
 "You took your time," says the hermit, without looking up. "Sit. Mind the stones. They are not decoration."
 
-Then the hermit presses a small wooden whistle into your hand, warm from a pocket, and goes on stirring. "For the road out," says the hermit. "People get lost in here. I am tired of finding them."
+Then the hermit presses a small wooden whistle into your hand, warm from a pocket, and goes on stirring. "For the road out. People get lost in here. I am tired of finding them."
 
 The forest is very quiet round the edges of the clearing, as if listening.
 

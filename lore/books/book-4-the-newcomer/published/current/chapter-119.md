@@ -6,7 +6,7 @@ It is Captain Ring's bell, hung in the monastery yard on a beam of black oak, an
 
 *Clang!*
 
-"I need both your hands," says Sefa. "I need them now. I need them over here."
+Sefa takes a breath. "I need both your hands. I need them now. I need them over here."
 
 There are three people on the ground you can see, and two more you can hear. The bell sways, ringing a little less each time, as the rope frays. Beyond the wall, in the open ground between the lines, someone is calling for water.
 

@@ -10,7 +10,7 @@ There are never enough beds.
 
 One cold morning there are three people waiting at the door when you open it. A town councillor's son, with a sprained wrist. A baker with a burn. And a Horde woman with a baby who is very hot and very quiet, and who is not crying, which is the worst sign of all.
 
-The councillor's son sniffs. "We were here first," he says. "And we pay taxes. They don't."
+The councillor's son sniffs. "We were here first. And we pay taxes. They don't."
 
 Your students are watching. They are learning from what you do, every day, more than from anything you say.
 

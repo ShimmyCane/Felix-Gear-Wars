@@ -8,7 +8,7 @@ It is a flock of geese. She stands in the yard with her ledger, counting them in
 
 It is the quietest hour in the whole of the war. Nobody asks for pay. Nobody asks for orders. The geese go in, and the sun goes down behind the barn, and Clatter closes the ledger without writing anything.
 
-"My mother kept geese," she says. "I counted them every night. That is where it started."
+Clatter shrugs. "My mother kept geese. I counted them every night. That is where it started."
 
 You could wait, and listen to the geese settle. Or you could make something of the hour, a plan, a sum, a kindness.
 

@@ -10,11 +10,11 @@ Then he laughs. It is the biggest laugh you have ever heard, and it goes on for 
 
 He holds up the little brass key on its ring.
 
-"Opens the pay chest," says the paymaster. "Brassback's whole company's wages for a month. You had it in your hand and you brought it back." He shakes his head, still smiling. "Do you know how rare that is? I have forty soldiers who would have run for the hills."
+"Opens the pay chest. Brassback's whole company's wages for a month. You had it in your hand and you brought it back." He shakes his head, still smiling. "Do you know how rare that is? I have forty soldiers who would have run for the hills."
 
 He pulls out a chair at his table and pushes the rest of his pie towards you.
 
-"The Baron's companies need somebody in the meadow," says the paymaster. "Somebody to carry messages. Buy the bread. Carry the pay, now and then, when I'm too fat to walk up the hill. It pays well, and you'd learn a great deal about the Horde, the friendly part of it." He taps his nose. "Or, if you'd rather, I could teach you to count like I do. Every coin, in your head. A paymaster's trick. Useful, for somebody with your hands."
+"The Baron's companies need somebody in the meadow. Somebody to carry messages. Buy the bread. Carry the pay, now and then, when I'm too fat to walk up the hill. It pays well, and you'd learn a great deal about the Horde, the friendly part of it." He taps his nose. "Or, if you'd rather, I could teach you to count like I do. Every coin, in your head. A paymaster's trick. Useful, for somebody with your hands."
 
 The pie is very good.
 

@@ -6,7 +6,7 @@ She does it on the first warm morning of the year, with the doors open and the f
 
 *Jingle.*
 
-"It's yours," she says. "I am going to go and make something small and strange, down by the river. I will be back for supper."
+Sela leans closer. "It's yours. I am going to go and make something small and strange, down by the river. I will be back for supper."
 
 The sparks have never been prettier. They rise from the anvil in long gold ropes and hang in the air, and the whole forge is lit with them. A wandering tinker stops at the gate to look, and then stays to carry coal, and then for supper.
 

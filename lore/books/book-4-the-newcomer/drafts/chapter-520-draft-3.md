@@ -6,7 +6,7 @@ He turns up at the Works' gate in the first week of the snow, with a sheepskin h
 
 *Crunch.*
 
-"The harvest failed," he says. "Half of it. The village is hungry. There is not enough for the winter. I was a bad scout, you know. I am a worse beggar."
+Grub rubs his chin. "The harvest failed. Half of it. The village is hungry. There is not enough for the winter. I was a bad scout, you know. I am a worse beggar."
 
 He has brought a small wooden bird he carved himself, for the toll, and a long round song to sing for the guards. He does not seem to know what else to do. The gatekeeper, a stout woman in a shawl, is looking away with great tact.
 

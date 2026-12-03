@@ -10,7 +10,7 @@ The wagon is heavy with sacks. The road is long and not very safe. A boy would b
 
 But his eyes are very bright, and his hands are shaking.
 
-"I won't be any trouble," he says.
+"I won't be any trouble."
 
 You could take him on and teach him what he needs. Or you could send him away, and keep the grain safe.
 

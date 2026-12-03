@@ -6,11 +6,11 @@ It is a ring of old pines, and at the foot of each stands a rusted spear head, d
 
 *Hush.*
 
-"They stayed," says the hermit. "The ones who held the line in the first war. They never went home. The forest took their watch over, and kept it."
+The hermit pauses. "They stayed. The ones who held the line in the first war. They never went home. The forest took their watch over, and kept it."
 
 The whole clearing hums, very low, with the same song.
 
-"I have waited for someone to walk in here who would understand," says the hermit. "There is something rare I can give you now. Or you can go back to the road, with the whistle, and nothing more asked."
+The hermit glances away. "I have waited for someone to walk in here who would understand. There is something rare I can give you now. Or you can go back to the road, with the whistle, and nothing more asked."
 
 You could reach for something rarer. Or you could go back.
 

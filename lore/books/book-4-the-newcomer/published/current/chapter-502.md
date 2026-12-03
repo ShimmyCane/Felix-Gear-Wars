@@ -10,7 +10,7 @@ Nobody believes him. The quartermaster raises one eyebrow. But the company is co
 
 It is a very good path. It is dry, and quick, and quite safe. At the top of the ridge, the whole valley lies below, silver in the wet.
 
-"My mother used it," says the boy. "For taking the sheep."
+The thin boy glances away. "My mother used it. For taking the sheep."
 
 You could trust him, and ask him to lead. Or you could send him off, and take the main road.
 

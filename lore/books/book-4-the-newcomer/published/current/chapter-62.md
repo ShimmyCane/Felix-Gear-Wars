@@ -4,7 +4,7 @@ The light on the slope is not a lantern. It is a boy with a candle in a jar, and
 
 He wears the Horde's red coat, two sizes too big. He holds a letter against his chest with both hands, the wax seal as big as a coin.
 
-"Please," he says. "I'm not supposed to be here. I'm supposed to be at the other camp. I got lost. It's all very bad."
+"Please. I'm not supposed to be here. I'm supposed to be at the other camp. I got lost. It's all very bad."
 
 Up on the wall, a horn blows once for the night watch. Captain Rook will be coming down the hill with a spear and a question, and the runner has seen the light of his lamp.
 

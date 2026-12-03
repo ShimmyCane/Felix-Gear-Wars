@@ -10,7 +10,7 @@ They are twenty strong, in a ring of tents with a cookpot in the middle. Their c
 
 You can read it, easily. It is a very bad map.
 
-"We pay well," she says. "We do not ask where you came from. We do not ask why you left. It is the whole point of us."
+"We pay well. We do not ask where you came from. We do not ask why you left. It is the whole point of us."
 
 The Free Spears have a place by the fire, and an empty chair. You could take the captaincy. Or you could take the pay and no stripes, and see how it feels.
 

@@ -8,7 +8,7 @@ The first captain is Sir Hobb, who sits on a hill the size of a barn, in a chair
 
 The second is Mott, who is asleep. He is always asleep. He sits on a stool at the back of the tent, chin on his chest, snoring softly through a beard like a bird's nest. Everyone says he is the cleverest of them all. Nobody has ever seen him open his eyes for long.
 
-"Welcome," says Hobb. "Sit. Eat. Talk. There is no hurry. There is never a hurry. Except for Mott's soup, which does not keep."
+Hobb leans closer. "Welcome. Sit. Eat. Talk. There is no hurry. There is never a hurry. Except for Mott's soup, which does not keep."
 
 You came to speak for the Works. You could start with Hobb on his hill, or you could wake Mott, and find out whether the stories are true.
 

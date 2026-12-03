@@ -4,7 +4,7 @@ Ivo shows you the herb shelf the next morning.
 
 There are forty jars, and every one has a label in Ivo's untidy writing. Willow bark, for pain. Yarrow, for bleeding. Feverfew, for fevers, which is a sensible name. And one jar at the very end, with a skull drawn on it instead of a word.
 
-"Never that one," says Ivo. "Not unless Oda's standing right next to you. And probably not even then."
+Ivo smiles a little. "Never that one. Not unless Oda's standing right next to you. And probably not even then."
 
 You learn fast. You learn that most cures are slow, and boring, and mostly a matter of clean water and rest and somebody sitting with you. You learn which leaves to boil and which to crush. You learn that a good healer writes everything down.
 

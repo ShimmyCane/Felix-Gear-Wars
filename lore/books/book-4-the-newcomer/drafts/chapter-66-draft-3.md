@@ -10,7 +10,7 @@ It is Sergeant Thorne.
 
 She does not shout. That is the worst part. She stands there with the lantern held high, looking at the hole you have dug, and the bones at the bottom of it, which you have been careful not to look at, and the sack of dead soldiers' buttons in your hands.
 
-"They were people," says Thorne. "Same as the ones up the hill. Same as you."
+Thorne pauses. "They were people. Same as the ones up the hill. Same as you."
 
 She takes the sack. She does not take your arm. She waits.
 

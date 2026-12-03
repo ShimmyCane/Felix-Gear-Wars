@@ -4,7 +4,7 @@ At dawn the Marsh Witch gives you a lantern that never goes out.
 
 She is waiting on the end of the boardwalk with a jar in her hands, and the little blue light inside is as steady as a star. It does not flicker. It does not smoke. It does not seem to need anything at all.
 
-"For you," says the Witch. "I have a great many. This one is the best. It will show you where you are, and where you have been, and sometimes where you are going. Sometimes it is wrong. Mostly it is not."
+The Witch glances away. "For you. I have a great many. This one is the best. It will show you where you are, and where you have been, and sometimes where you are going. Sometimes it is wrong. Mostly it is not."
 
 *Hum.*
 

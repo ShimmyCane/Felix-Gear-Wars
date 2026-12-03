@@ -8,7 +8,7 @@ When you come in through the gate at dusk, the courtyard is full of it. Soldiers
 
 At the far end of the room is a long table, with benches on both sides, and two chairs at the head, set a little apart. A Horde grandmother is sitting in one of them with her ladle. The other is empty.
 
-"We have been keeping it for you," says Teodor. "It is not very grand."
+Teodor folds his arms. "We have been keeping it for you. It is not very grand."
 
 You could reach for something rarer. Or you could go back to the road, with the whistle, and let the song go on.
 

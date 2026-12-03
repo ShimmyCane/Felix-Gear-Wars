@@ -6,11 +6,11 @@ There is a very old stone landing, half covered in moss. The girl ties up, and t
 
 *Ding.*
 
-"It is for the people who crossed," she says. "Both sides. The ones who did not come back, and the ones who did."
+"It is for the people who crossed. Both sides. The ones who did not come back, and the ones who did."
 
 She lights the lantern with a spill from her pocket. The light spreads out across the pool like a hand.
 
-"There is another thread," she says. "Further up. It begins at a hermit's fire. You will want the bell for it."
+"There is another thread. Further up. It begins at a hermit's fire. You will want the bell for it."
 
 You could go back to the ford. Or you could carry the bell on to the next thread, patiently.
 

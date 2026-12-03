@@ -6,7 +6,7 @@ You walk for an hour along a path you would never have found, over a log that is
 
 *Creak.*
 
-At the log, the hermit hesitates. "Carefully," says the hermit. "Or cleverly. Both work. They are not the same."
+At the log, the hermit hesitates. "Carefully. Or cleverly. Both work. They are not the same."
 
 Below the log runs a stream, brown and quick. On the far side is a clearing you cannot see into. On this side the whistle in your pocket hums, very faintly, as if it knew.
 

@@ -8,7 +8,7 @@ It is a small toll, a penny for a cart and a copper for a person, written on a c
 
 They pay with a grin. Nobody has ever been so pleasantly taxed. The gate's cook, a round woman called Dilly with a ladle like a sceptre, sends out a bowl at noon and another at dusk, and stands in the doorway to make sure you finish.
 
-"Eat," says Dilly. "You are far too thin for a person with so much authority."
+Dilly glances away. "Eat. You are far too thin for a person with so much authority."
 
 By the autumn you have a little house by the gate, and a lamp in the window, and someone who sits by it when you are late. The toll tin is a third full of buttons.
 

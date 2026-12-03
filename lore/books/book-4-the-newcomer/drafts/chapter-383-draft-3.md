@@ -12,7 +12,7 @@ You sit with it a long time. Ivo comes in with two mugs and sits down beside you
 
 "What did she mean?"
 
-"I think," says Ivo, "she meant that it was her."
+"I think she meant that it was her."
 
 You could go back to the road. Or, if you kept the tin, you could follow its thread a little further.
 

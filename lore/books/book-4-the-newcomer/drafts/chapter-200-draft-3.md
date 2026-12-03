@@ -10,7 +10,7 @@ Whatever you chose, somebody remembers it. If you helped Corin, he sweeps the fl
 
 Bartle comes up the stairs with two mugs of tea, and for the first time in a year, the sums balance.
 
-"Well," says Bartle. "That is that."
+Bartle leans closer. "Well. That is that."
 
 Outside, the meadow is quiet. You could close the ledger and go out into the sun. Or you could give Corin the first loaf of the new bread, still warm from the oven.
 

@@ -12,7 +12,7 @@ She does not shout. That is the worst part. She stands there with the lantern he
 
 "They were the enemy," you say. "They don't need them."
 
-"They were people," says Thorne. "Same as the ones up the hill. Same as you."
+Thorne pauses. "They were people. Same as the ones up the hill. Same as you."
 
 She takes the sack. She does not take your arm. She just walks beside you, all the way back up to the meadow, and by the time the sun comes up, everybody knows.
 

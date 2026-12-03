@@ -4,7 +4,7 @@ The smiths' contract says they own every gear you make for five years.
 
 It is on the table in front of you, six pages, in a very small hand. The headsmith, a woman with a leather apron and a face like a closed door, taps it with one finger.
 
-"Standard," she says. "Everyone signs. You get a forge and a bench and the best coal in the valley. We get your work."
+"Standard. Everyone signs. You get a forge and a bench and the best coal in the valley. We get your work."
 
 *Tap, tap.*
 

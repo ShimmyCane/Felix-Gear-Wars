@@ -6,11 +6,11 @@ Nothing needs doing. The light goes pink, then amber. A fish rises, and another.
 
 *Plop.*
 
-"My father says that the river does its own talking," she says. "You only have to be quiet long enough."
+"My father says that the river does its own talking. You only have to be quiet long enough."
 
 You listen. At first there is only the water. Then, under it, a slow low note, like a very big bell a long way off. It rises, and falls, and rises again.
 
-"There," she says. "That is where the river thinks."
+"There. That is where the river thinks."
 
 You could wait, and listen, and let it come. Or you could make something of the hour, a drawing, a knot, a message to send downstream.
 

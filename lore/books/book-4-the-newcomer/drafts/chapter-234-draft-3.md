@@ -10,7 +10,7 @@ The Keep names a hall for you. It is a long low room by the yard, with a rack of
 
 Bea is standing in the doorway when you arrive, with a pot of tea and a nervous look.
 
-"We did it wrong," she says. "The sign. We should have put your name."
+Bea rubs her chin. "We did it wrong. The sign. We should have put your name."
 
 "Leave it," you say. It is perfect.
 

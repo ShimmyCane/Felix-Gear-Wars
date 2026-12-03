@@ -6,7 +6,7 @@ You see it first from the top of the hill: a line of small gold lights, one besi
 
 *Flicker.*
 
-"It was Mum's idea," he says. "She said a road ought to say hello."
+"It was Mum's idea. She said a road ought to say hello."
 
 At the fifth, a woman in a green shawl is selling soup out of a barrow. At the seventh, there is a bench, and somebody asleep on it with a hat on his face.
 

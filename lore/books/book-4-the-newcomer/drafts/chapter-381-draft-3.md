@@ -10,7 +10,7 @@ There are three herbs in the tin. The first is sage, silver-grey and soft. The s
 
 Ivo reads it over your shoulder and goes very quiet.
 
-"She never told me," says Ivo. "Not once. In all those years."
+Ivo nods slowly. "She never told me. Not once. In all those years."
 
 You could follow the rule, to the letter. Or you could try the herb anyway, in a hot pot.
 

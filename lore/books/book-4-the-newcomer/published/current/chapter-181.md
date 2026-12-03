@@ -8,7 +8,7 @@ It is a grey morning, and the field gate is wide open. A single cow stands in th
 
 The watch muster at the gate, panting. The captain, a young man with a very new badge, says the thieves have gone over the last ridge and into the rocks.
 
-"We could send a party," he says. "A big one. With the long spears."
+"We could send a party. A big one. With the long spears."
 
 The hills are steep. The thieves know every path. You know, from the way the dust moves, that they will go to ground by nightfall.
 

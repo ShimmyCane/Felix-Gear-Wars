@@ -6,7 +6,7 @@ You meet under a white flag, halfway across the open ground, with your hands in 
 
 *Clank.*
 
-"You hold a line well," she says. "I have been watching. I have lost a great many soldiers to people who held a line well. I would rather have one."
+The Iron Captain nods slowly. "You hold a line well. I have been watching. I have lost a great many soldiers to people who held a line well. I would rather have one."
 
 She offers her hand. It is a good hand, steady and warm.
 

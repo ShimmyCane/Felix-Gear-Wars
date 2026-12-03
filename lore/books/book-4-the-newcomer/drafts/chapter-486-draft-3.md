@@ -12,7 +12,7 @@ She asks you in. She puts a mug of tea in your hands, and sits down at the kitch
 
 When she has finished, she folds it small. Her eyes are very bright, and quite dry.
 
-"I stopped waiting twenty years ago," she says. "It is odd. I find I do not mind that he was late."
+"I stopped waiting twenty years ago. It is odd. I find I do not mind that he was late."
 
 You could deliver it, whole. Or you could keep part of it, a ribbon, a line.
 

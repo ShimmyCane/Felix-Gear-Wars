@@ -8,7 +8,7 @@ It runs from the Rust Gate straight through the reeds, a causeway of black stone
 
 The Iron Captain walks it with you in the grey light of dawn, pointing out each turn with a short gloved finger. She has a map in her head, and a dry sense of humour, and no illusions whatever.
 
-"I would like someone I trust to hold it," she says. "It would be a great weight off my mind."
+The Iron Captain looks at you. "I would like someone I trust to hold it. It would be a great weight off my mind."
 
 The causeway is narrow. The reeds on either side are high, and the water under them is deep. From the far end, in the mist, you can see the little lights of the Works' watch.
 

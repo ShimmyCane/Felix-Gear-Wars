@@ -8,7 +8,7 @@ It is a small, tidy sort of theft. A handful of feverfew from the left of the sh
 
 You catch her at the edge of the field, a thin girl in a patched cloak with her hands full of leaves. She is a Horde girl, perhaps ten. She does not try to run again. She stands there with her chin up and her eyes enormous.
 
-"It's for my mother," she says. "She has the cough. We have no healer. I did not know how to ask."
+"It's for my mother. She has the cough. We have no healer. I did not know how to ask."
 
 She is shaking, but she is holding the herbs very carefully, as if they were eggs.
 

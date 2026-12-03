@@ -8,7 +8,7 @@ The road down is wet with dew. The hedges are full of small birds. You go slowly
 
 You think about Oda, and the goat on the lid of the tin, and what she meant. You think about the ward. At the last bend, a girl with a bucket falls into step beside you without a word.
 
-"They are all in the long room," she says. "The ones nobody comes to. I thought you would want to know."
+Oda nods slowly. "They are all in the long room. The ones nobody comes to. I thought you would want to know."
 
 You could walk on, and think it over. Or you could walk on, and make notes.
 

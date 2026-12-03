@@ -6,7 +6,7 @@ He tells you so himself, in the long grey hour before dawn, in a chair by the He
 
 *Tick.*
 
-"I walked in from the road," he says. "Dust on my boots. Nothing in my bag. I asked a great many questions. No one told me to stop. And in the end, I was the one who kept the Heart, and then the one who kept the gate, and then, I am afraid, the one who kept everything."
+The King takes a breath. "I walked in from the road. Dust on my boots. Nothing in my bag. I asked a great many questions. No one told me to stop. And in the end, I was the one who kept the Heart, and then the one who kept the gate, and then, I am afraid, the one who kept everything."
 
 He pats the arm of the great chair.
 

@@ -8,7 +8,7 @@ It begins with the boy's cousin, and her wooden horse with a broken wheel. Then 
 
 The big orders wait. The tanks wait. You mend a rattle, and a doll's arm, and a very small cart, and a pair of spectacles that are not a toy at all. Sela leans on the doorframe with her arms folded, grinning.
 
-"It is the best work we have done all year," she says. "And nobody is paying for it."
+Sela takes a breath. "It is the best work we have done all year. And nobody is paying for it."
 
 You could mend them all, to the end of the queue. Or you could send them away, and go back to the great work.
 

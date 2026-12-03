@@ -14,7 +14,7 @@ The other share-holders have ideas.
 
 The workers have ideas too. One of them, a woman with burn scars all up her arms from the pouring, comes to your office at the end of a shift.
 
-"We don't want to be rich," she says. "We want to be safe. Fair pay, a short day on Saturdays, and somebody to fix the pouring ladle before it kills someone. That's all."
+"We don't want to be rich. We want to be safe. Fair pay, a short day on Saturdays, and somebody to fix the pouring ladle before it kills someone. That's all."
 
 You look at the books. You can see both futures, clear as a sum.
 

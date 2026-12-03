@@ -10,7 +10,7 @@ The yard is cold and the drills are harder than they look. Spear up, spear down,
 
 By the second month your shoulders are sore. By the third, you can hold a line with your eyes shut. The recruits on either side of you, a girl with red hair and a boy with a squint, have stopped complaining and started counting.
 
-One morning, instead of "Again", Greaves says, "Better." You nearly drop the spear.
+One morning, instead of "Again" "Better." You nearly drop the spear.
 
 The Heart's wagon leaves in a week, and Greaves has two places left. You could ask for a place on the Heart's wagon, in the main guard. Or you could ask to guard the stores wagon instead, where the cargo is quieter and the sums are longer.
 

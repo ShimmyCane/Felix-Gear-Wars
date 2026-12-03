@@ -8,7 +8,7 @@ One evening, Pim sends for you.
 
 Pim is in the cellar of the Keep, sitting on a barrel, with the ledger closed for once. Upstairs, the old Rust King is asleep in his chair by the Heart. Captain Rivet is snoring beside him with a plate of biscuit crumbs on his knee.
 
-"Listen," says Pim. "Just listen."
+Pim looks at you. "Listen. Just listen."
 
 You sit down on the next barrel. You listen.
 

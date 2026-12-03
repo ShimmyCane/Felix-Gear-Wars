@@ -14,7 +14,7 @@ The new gate is not finished. The wall is half a wall. The guard is half a guard
 
 Captain Greaves gathers the old hands from the road at the gate, the ones who held the ford and the pines.
 
-"Three things want doing," says Greaves. "Somebody has to hold this gate all winter, in the cold, on short food. Somebody has to ride out after them, to the ford, and push them back into their mist." She looks along the line. "And some of you have earned your pay twice over on that road. If you want to take it, and buy a bit of land below the Keep, and never hold a spear again, nobody here will think less of you."
+"Three things want doing. Somebody has to hold this gate all winter, in the cold, on short food. Somebody has to ride out after them, to the ford, and push them back into their mist." She looks along the line. "And some of you have earned your pay twice over on that road. If you want to take it, and buy a bit of land below the Keep, and never hold a spear again, nobody here will think less of you."
 
 She means it. You can see that she means it.
 

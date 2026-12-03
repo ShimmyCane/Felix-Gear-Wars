@@ -10,7 +10,7 @@ You count again, slowly, with your finger on each line. It does not change.
 
 Bartle comes up the stairs with two mugs of tea and puts one down by your elbow without a word. He does not ask. He is looking at the window, with the look of a man who is afraid of the answer.
 
-"Well?" he says. "Is it all right?"
+Bartle tilts his head. "Well?" "Is it all right?"
 
 You could count the sacks again, alone, and be sure. Or you could sit up in the loft tonight, among the sacks, and see who comes.
 

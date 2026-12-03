@@ -10,7 +10,7 @@ The first is the foundry master, with a drawing. It shows a great slow soldier i
 
 The second is Osric Fenn, Tobin's builder, home for a few days with a bandaged arm. He has a drawing too. It shows a bridge: seven arches, over the great river below the Keep, where the floods come every spring and the ferry sinks every other year.
 
-"After the war," says Osric, "people will need to get across that river. To farms, and markets, and each other. Every year it isn't built, someone drowns." He grins. "And I have a joke I want to carve on the keystone."
+"After the war people will need to get across that river. To farms, and markets, and each other. Every year it isn't built, someone drowns." He grins. "And I have a joke I want to carve on the keystone."
 
 The foundry cannot build both. Not this year. The tanks would win the war faster. The bridge would last for a hundred years.
 

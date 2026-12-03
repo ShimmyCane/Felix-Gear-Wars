@@ -6,7 +6,7 @@ She tells you on the last night of the war, in the dark, with her helm on her kn
 
 *Tick.*
 
-"I came in off the road," she says. "Dust on my boots. Nothing in my bag. Nobody asked me who I was. They asked me what I could do, and I told them. It was the wrong answer."
+The Iron Captain pauses. "I came in off the road. Dust on my boots. Nothing in my bag. Nobody asked me who I was. They asked me what I could do, and I told them. It was the wrong answer."
 
 She puts down the mug.
 

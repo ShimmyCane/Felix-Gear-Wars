@@ -10,7 +10,7 @@ Your luck holds, and then it doesn't, and then it does, and every time the dice 
 
 The sergeant, a big man with a face like a sack of potatoes, pushes his whole purse across the barrel with the air of someone who has decided that today is the day.
 
-"One more throw," he says. "Just one."
+"One more throw. Just one."
 
 You could walk away with what you have, now, while the pile is high. Or you could bet everything on one more throw and see what the dice have to say.
 

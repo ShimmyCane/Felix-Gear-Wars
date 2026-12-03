@@ -8,7 +8,7 @@ It is the small one, the one on a string. She has written on it, very neatly, a 
 
 It is raining harder. The street is a river of lamplight. At the corner, under the arch, two men in long coats are watching the door, and she sees them, and gives a tiny shake of her head.
 
-"They are not for you," she says. "They are for the shop. It will be all right."
+"They are not for you. They are for the shop. It will be all right."
 
 You are not sure it will. But you believe her.
 

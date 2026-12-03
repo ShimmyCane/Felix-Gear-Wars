@@ -6,7 +6,7 @@ At first you only read the numbers out to her. Then you write them down. Then, o
 
 "Twenty-two sacks of flour," you tell her in the morning.
 
-"Did you count twice?" asks Mara.
+Mara raises an eyebrow. "Did you count twice?"
 
 You did.
 

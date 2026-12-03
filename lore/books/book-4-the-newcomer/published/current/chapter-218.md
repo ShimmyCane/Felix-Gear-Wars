@@ -8,7 +8,7 @@ It comes in pieces, over the weeks, a word at a time. A tune you know the shape 
 
 You tell nobody. You are afraid it will break. But on a Saturday morning, on the little bridge in the meadow, a stranger stops with a bundle on her back and stares at you, and puts her hand over her mouth.
 
-"It's you," she says. "It's really you."
+"It's you. It's really you."
 
 Behind her, coming down the road, are two more figures. One of them is running.
 

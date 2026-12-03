@@ -6,7 +6,7 @@ He is taller now, and thicker round the middle, and the red coat has been traded
 
 *Splat.*
 
-"It's you," says Grub. "It's you! I was awful. I was the worst scout the Horde ever had. I fell over you in a reed bed. I thought you would never speak to me again."
+Grub leans closer. "It's you. It's you! I was awful. I was the worst scout the Horde ever had. I fell over you in a reed bed. I thought you would never speak to me again."
 
 He is still bad at scouting. He is still very good at friends. By the second night he has introduced you to every person in the village, and half of them have given you a gift.
 

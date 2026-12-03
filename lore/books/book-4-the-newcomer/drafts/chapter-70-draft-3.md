@@ -14,7 +14,7 @@ He carries your pack. He brings your supper. He fetches water before you have ev
 
 You do not know what to say to that.
 
-"Show me," says Lew. "How you stood. How you knew to move. I want to be able to do that. For somebody else."
+Lew pauses. "Show me. How you stood. How you knew to move. I want to be able to do that. For somebody else."
 
 You look at your crooked arm. You could spend the long winter on the road learning to fight with your other hand, slowly, starting again from the beginning, until you are a soldier again. Or you could do what Lew is asking, and teach him everything you know, and let your arm rest.
 

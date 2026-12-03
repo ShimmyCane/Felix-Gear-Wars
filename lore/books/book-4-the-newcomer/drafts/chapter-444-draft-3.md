@@ -6,11 +6,11 @@ Lisk spreads the paper out on a flat stone with the care of someone laying a tab
 
 *Scratch.*
 
-"I have walked to every one of the first eleven," he says. "I know where each of them hums. This one, I only know because the others lean towards it."
+Lisk folds his arms. "I have walked to every one of the first eleven. I know where each of them hums. This one, I only know because the others lean towards it."
 
 He taps the map with his pencil. A very faint line, almost invisible, runs from each of the eleven to a single point on the plain.
 
-"If you would come with me," says Lisk, "I would be glad of a second pair of eyes. I walk, but I am slow."
+Lisk rubs his chin. "If you would come with me. I would be glad of a second pair of eyes. I walk, but I am slow."
 
 You could walk on, with him. Or you could turn back, and leave the question mark alone.
 

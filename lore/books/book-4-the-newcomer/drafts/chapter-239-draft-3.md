@@ -6,7 +6,7 @@ It is a plain brass one, on a leather thong, worn smooth at the mouthpiece. Grea
 
 *Peep.*
 
-"I am retiring," she says. "From the whistle. Not from the yard. I will be here every morning, in the corner, with a cup of tea, finding fault. Someone must do the shouting."
+Greaves takes a breath. "I am retiring. From the whistle. Not from the yard. I will be here every morning, in the corner, with a cup of tea, finding fault. Someone must do the shouting."
 
 She gives you a small, grim smile. It is the first you have ever seen.
 

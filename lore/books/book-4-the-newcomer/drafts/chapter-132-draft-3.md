@@ -12,7 +12,7 @@ On the fourth morning, Teodor sends for you.
 
 He is waiting at the gate in a good cloak, with the face of a man who has been planning something for a long time. He has a letter in his hand. It is sealed, and the seal is the Works', and the writing on the outside is the King's.
 
-"A truce," says Teodor. "If you will carry it. If you will promise whatever you must."
+Teodor looks at you. "A truce. If you will carry it. If you will promise whatever you must."
 
 You could carry the first word of a truce to the King, plainly, as you were asked. Or you could promise the captains anything at all to end the war fast, and trust you can keep every word.
 

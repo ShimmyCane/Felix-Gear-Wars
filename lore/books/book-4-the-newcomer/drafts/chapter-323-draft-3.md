@@ -8,7 +8,7 @@ It has taken a year to build, very quietly, one small share at a time. A butcher
 
 Then, on a Tuesday, Pim comes to see you with a ledger under their arm and a very careful look on their face.
 
-"There is a pattern," says Pim. "In the books. It took me a long time to see it. Every shop in the valley sends a coin to the same place, a little at a time. I would like to know whose purse it is."
+Pim leans closer. "There is a pattern. In the books. It took me a long time to see it. Every shop in the valley sends a coin to the same place, a little at a time. I would like to know whose purse it is."
 
 You could let Pim find out, and talk to you. Or you could move the money before Pim looks any further.
 

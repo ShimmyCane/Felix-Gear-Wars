@@ -10,7 +10,7 @@ One cold morning, a company of the Horde comes down the road, red coats and rust
 
 The Horde captain takes off her helmet and walks up to the gate alone.
 
-"They told us about you," she says. "In the hills. They said, there's someone on the wall at the Stone Gate who's been there since the meadow days, and if they're still standing, don't bother."
+The horde captain shrugs. "They told us about you. In the hills. They said, there's someone on the wall at the Stone Gate who's been there since the meadow days, and if they're still standing, don't bother."
 
 You let her in, and give her some bread.
 

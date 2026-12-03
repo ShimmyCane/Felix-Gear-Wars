@@ -2,7 +2,7 @@
 
 Captain Rook sits you down by the guardhouse fire and puts a mug of something hot into your hands. It tastes of honey and smoke.
 
-"Every tent," says Rook. "Every wagon. Every horse. Take your time."
+Rook leans closer. "Every tent. Every wagon. Every horse. Take your time."
 
 So you tell him. The cooking pot that takes four soldiers to stir. The wagons in a ring. The horses on a rope line by the stream. The tents, more than anyone on the wall believes, and the big one in the middle with a red flag and two guards who were both asleep.
 

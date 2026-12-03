@@ -6,7 +6,7 @@ It is empty, and wet, and very beautiful. Mist lies on the river and the planks 
 
 *Tap, tap.*
 
-"It is yours," he says. "I would say it was mine, but I am very bad at that. You found the crack."
+Osric leans closer. "It is yours. I would say it was mine, but I am very bad at that. You found the crack."
 
 The bridge sings under your feet, very softly, a single long note.
 

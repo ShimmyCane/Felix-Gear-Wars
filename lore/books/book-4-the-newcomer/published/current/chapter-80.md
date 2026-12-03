@@ -10,11 +10,11 @@ On the third evening, Mara sits down beside you at the stores wagon with the lam
 
 She stops. She goes back a page. She counts again, moving her finger down the column.
 
-"We're short," says Mara. "Eleven sacks."
+Mara leans closer. "We're short. Eleven sacks."
 
 She does not look up. She does not sound angry. She sounds the way she sounds when a number is wrong: puzzled, and a little hurt, as if the ledger has let her down.
 
-"Did we lose some at the ford?" says Mara. "I don't remember losing any at the ford."
+Mara pauses. "Did we lose some at the ford?" "I don't remember losing any at the ford."
 
 The silver is in your bag. It is about a hand's width from her elbow.
 

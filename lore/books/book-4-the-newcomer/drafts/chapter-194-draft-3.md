@@ -10,7 +10,7 @@ The young watch sit on the floor at their feet, in rows, like children at a fire
 
 "Tell it right," says Dunya, with a grin. "You were there."
 
-"Tell it big," says Hal. "It was better than that."
+Hal rubs his chin. "Tell it big. It was better than that."
 
 You have been looking at the young faces for a quarter of an hour. You could tell them the true story, exactly as it was. Or you could tell it bigger and better, the way stories like it.
 

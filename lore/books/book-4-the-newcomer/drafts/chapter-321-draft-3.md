@@ -10,7 +10,7 @@ The soldiers come first, and the carters, and a few of the council who think nob
 
 On the first Saturday a child comes in alone, no taller than the table, with a single copper coin held in a fist. She puts it on the barrel and looks up at you with enormous eyes.
 
-"Please," she says, "I want to play."
+Clatter nods slowly. "Please. I want to play."
 
 You could send her home with her coin. Or you could take it, and wave.
 

@@ -10,7 +10,7 @@ Tomas is beside you with his cart of stones and a face like a cheerful thundercl
 
 The sergeant steps forward with his hands open.
 
-"We are not here to fight," he says. "We got lost. The mist took the road. We were told there was land."
+Tomas glances away. "We are not here to fight. We got lost. The mist took the road. We were told there was land."
 
 You could talk them into settling as farmers in the empty houses, and see what comes of it. Or you could hold the old wall against them with Tomas, and send them on their way.
 

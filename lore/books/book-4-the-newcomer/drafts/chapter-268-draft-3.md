@@ -10,6 +10,6 @@ The river is wide, and the bridges go up one by one. A plank bridge at the ford.
 
 In the evenings you sit on the bank with a mug of tea, and Osric tells you that the arch is too high, and you tell him it is perfect, and he laughs.
 
-"I will say this," says Osric. "You are the only person I have ever been able to argue with for a whole year."
+Osric folds his arms. "I will say this. You are the only person I have ever been able to argue with for a whole year."
 
 The bridges are standing, and the argument is going on. To be continued.

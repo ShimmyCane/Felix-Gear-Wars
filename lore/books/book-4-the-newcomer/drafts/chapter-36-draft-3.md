@@ -16,7 +16,7 @@ It is in time with the Heart. You have heard the Heart every day of your life, s
 
 Lisk is sitting on a rock beside the ring, very thin, with his cap in his hands. He has been here for months.
 
-"I couldn't go through," says Lisk. "Not alone. Not without telling someone." He looks at you. "But you could. Or you could go back and tell them what we found. One of us should."
+"I couldn't go through. Not alone. Not without telling someone." He looks at you. "But you could. Or you could go back and tell them what we found. One of us should."
 
 The gold is humming. You could sit beside it, and listen, and learn what the second tick is saying. Or you could sit down with your notebook, and write down everything, every ring and every road, before anything else happens.
 

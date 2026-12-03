@@ -6,7 +6,7 @@ He does it at dusk, at the edge of the grave field, with his helmet under one ar
 
 *Creak.*
 
-"I do not know if she is alive," he says. "I do not know if she lives where she lived. But I have remembered the way, all this time, under the ground. It is the only thing I did remember."
+"I do not know if she is alive. I do not know if she lives where she lived. But I have remembered the way, all this time, under the ground. It is the only thing I did remember."
 
 He holds out the letter. His hand is a glove of old bone, quite steady. A thin red ribbon is tied round it, faded almost to pink.
 
