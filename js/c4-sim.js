@@ -2499,7 +2499,10 @@
     var works = S.buildings.filter(function (b) { var d = def(b.type); return (d.every || d.farm) && !b.paused; }).length;
     return Math.max(1, Math.ceil(S.carryReserve * S.villagers.length), Math.ceil(works / 4));
   }
+  // A level with no saved plan: the assist works out what to build from the goals alone (the page and the harness both use this).
+  var ASSIST_EMPTY_PLAN = { order: [], gate: 2, prio: [], treesFirst: false, autoHouse: false, spare: 1 };
   function assistStart(S, plan) {
+    plan = plan || JSON.parse(JSON.stringify(ASSIST_EMPTY_PLAN));
     var st = autoplayStart(plan);
     S.carryReserve = CARRY_SHARE;
     st.progressAt = null;
@@ -2535,7 +2538,7 @@
     });
   }
 
-  var api = { homeAdults: homeAdults, homeKids: homeKids, assistStart: assistStart, assistAct: assistAct, assistPick: assistPick, cloneValley: cloneValley, autoplayStart: autoplayStart, autoplayAct: autoplayAct, barInfo: barInfo, barCapacity: barCapacity, barTables: barTables, N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
+  var api = { homeAdults: homeAdults, homeKids: homeKids, ASSIST_EMPTY_PLAN: ASSIST_EMPTY_PLAN, assistStart: assistStart, assistAct: assistAct, assistPick: assistPick, cloneValley: cloneValley, autoplayStart: autoplayStart, autoplayAct: autoplayAct, barInfo: barInfo, barCapacity: barCapacity, barTables: barTables, N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
     goalProgress: goalProgress, buildable: buildable, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
     setMode: setMode, freeArea: freeArea, occupied: function (S, x, y) { var o = S.occ[key(x, y)]; return !!o && !isStump(o); },   // a felled tree or a quarried rock is open ground

@@ -8,7 +8,7 @@ const D = H.D, SIM = H.SIM;
 const secs = Number(process.argv[2] || 1800), id = process.argv[3] || 'free';
 const lv = D.levelById(id);
 const S = SIM.create(id);
-const st = SIM.assistStart(S, H.EMPTY_PLAN);
+const st = SIM.assistStart(S, null);
 const samples = [];
 let since = 0, t0 = S.t, lastSample = 0, idleSince = null, idleFor = 0, pausedNow = 0, stallEvents = 0;
 while (S.t - t0 < secs && !st.bad) {

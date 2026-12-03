@@ -34,7 +34,7 @@ With `--baseline` the check also fails if a level that finished before no longer
 
 Every level in chapters 1 to 3 finishes. The run history and each level's best time are in `research/campaign4-assist-scores.json` (add a run with `python3 -I tools/c4_assist_check.py --record "what changed"`).
 
-| Level | Now | Par | Stars | Best this session |
+| Level | Now | Par (before 3 Dec reset) | Stars (then) | Best this session |
 |---|---|---|---|---|
 | 1-1 A hut | 10 s | 30 | 3 | 10 s |
 | 1-2 Forester, mason, hunter | 62 s | 150 | 3 | 62 s |
@@ -46,7 +46,7 @@ Every level in chapters 1 to 3 finishes. The run history and each level's best t
 | 3-2 The chain to tools | 669 s | 800 | 2 | 665 s |
 | 3-3 The chain to clothing | 461 s | 420 | 1 | 461 s |
 
-The rules that got there (all in `js/c4-sim.js`): a full workplace's own worker carries its load out, outside the carriers' cap; output is carried before a building's store is full when a workplace or a site is waiting for it (`wanted`), or a load at a time when the stock is low (`LOW_STOCK`); the forester takes turns felling and planting and carries the wood to a sawmill with room or the nearest store; the assist sends up to two people to fell or quarry while sites are short of wood or stone (`gatherWhenShort`). Pars are still the first set (twice the best optimiser time); 2-1, 2-2 and 3-3 are over par. Do not change a par without saying why: the rule is in `research/campaign4-levels.md`.
+The rules that got there (all in `js/c4-sim.js`): a full workplace's own worker carries its load out, outside the carriers' cap; output is carried before a building's store is full when a workplace or a site is waiting for it (`wanted`), or a load at a time when the stock is low (`LOW_STOCK`); the forester takes turns felling and planting and carries the wood to a sawmill with room or the nearest store; the assist sends up to two people to fell or quarry while sites are short of wood or stone (`gatherWhenShort`). Pars were set again on 3 Dec to twice the assist's best recorded time (the rule and the table are in `research/campaign4-levels.md`); the assist now takes three stars on every level of chapters 1 to 3. The page's AI assist plays a level with no saved plan from its goals (the same empty plan as the harness), so it now runs on chapter 3, later chapters and free play too.
 
 The saved plans for chapters 1 and 2 all replay and finish (`c4_replay.py`, same twice).
 

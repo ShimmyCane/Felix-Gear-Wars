@@ -19,7 +19,7 @@ const W = globalThis.C4WORLDS || {};
 const plans = W.plans || {};
 const layouts = W.layouts || {};
 
-const EMPTY_PLAN = { order: [], gate: 2, prio: [], treesFirst: false, autoHouse: false, spare: 1 };
+const EMPTY_PLAN = SIM.ASSIST_EMPTY_PLAN;   // the same empty plan the page's assist uses
 const DT = 0.1;          // the sim step, as on the page
 const ACT_EVERY = 1;     // the assist and the autoplay decide once a game second
 
@@ -78,7 +78,7 @@ function runAssist(id, opts) {
   const t0 = Date.now();
   const S = startState(id);
   const hasPlan = !!plans[id] && !opts.noPlan;
-  const st = SIM.assistStart(S, hasPlan ? plans[id] : EMPTY_PLAN);
+  const st = SIM.assistStart(S, hasPlan ? plans[id] : null);   // null: the sim's empty plan, a fresh copy
   const start = S.t, maxT = opts.maxT || limitFor(lv);
   const stalls = [], trace = [], sites = siteWatch();
   let since = 0, wasStalled = false, nextSample = 0;

@@ -77,7 +77,11 @@ def record(rows, note, no_plan, path=SCORES):
     out = {'about': data.get('about', 'The Campaign 4 AI assist playing each level alone (tools/c4_assist_check.py). '
                                       'A run is added with --record; best is the fastest finish over all runs with the saved plans.'),
            'howToAdd': 'python3 -I tools/c4_assist_check.py --record "what changed"',
-           'levels': dict(sorted(levels.items())), 'wentWell': data.get('wentWell', []), 'runs': runs}
+           'levels': dict(sorted(levels.items())), 'wentWell': data.get('wentWell', []), 'notYet': data.get('notYet', []),
+           'runs': runs}
+    # any other notes a person added to the file are kept, before the runs
+    extra = {k: v for k, v in data.items() if k not in out}
+    out = dict(list(out.items())[:-1] + list(extra.items()) + [('runs', runs)])
     with open(path, 'w') as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
         f.write('\n')

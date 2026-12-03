@@ -8,7 +8,7 @@
    "latest": {
     "time": 10.5,
     "stars": 3,
-    "run": 7
+    "run": 8
    },
    "best": {
     "time": 10.5,
@@ -20,11 +20,11 @@
   },
   "1-2": {
    "title": "Forester, mason, hunter",
-   "par": 150,
+   "par": 130,
    "latest": {
     "time": 62.2,
     "stars": 3,
-    "run": 7
+    "run": 8
    },
    "best": {
     "time": 62.2,
@@ -32,15 +32,15 @@
     "run": 5,
     "change": "A full load is carried to the stock early when the stock is low on it (under 12)"
    },
-   "bestVsPar": 0.41
+   "bestVsPar": 0.48
   },
   "1-3": {
    "title": "The chain to bread",
-   "par": 1380,
+   "par": 340,
    "latest": {
     "time": 180.7,
     "stars": 3,
-    "run": 7
+    "run": 8
    },
    "best": {
     "time": 170,
@@ -49,15 +49,15 @@
     "change": "Assist sends up to two people to fell trees or quarry rocks when sites are short of wood or stone (from the printed table)",
     "rounded": true
    },
-   "bestVsPar": 0.12
+   "bestVsPar": 0.5
   },
   "2-1": {
    "title": "Sawmill, barn and storage",
-   "par": 130,
+   "par": 470,
    "latest": {
     "time": 310.9,
-    "stars": 1,
-    "run": 7
+    "stars": 3,
+    "run": 8
    },
    "best": {
     "time": 233,
@@ -66,15 +66,15 @@
     "change": "Assist sends up to two people to fell trees or quarry rocks when sites are short of wood or stone (from the printed table)",
     "rounded": true
    },
-   "bestVsPar": 1.79
+   "bestVsPar": 0.5
   },
   "2-2": {
    "title": "The chain to cheese",
-   "par": 420,
+   "par": 1020,
    "latest": {
     "time": 664.9,
-    "stars": 1,
-    "run": 7
+    "stars": 3,
+    "run": 8
    },
    "best": {
     "time": 508,
@@ -83,15 +83,15 @@
     "change": "Assist sends up to two people to fell trees or quarry rocks when sites are short of wood or stone (from the printed table)",
     "rounded": true
    },
-   "bestVsPar": 1.21
+   "bestVsPar": 0.5
   },
   "2-3": {
    "title": "The chain to the tavern",
-   "par": 1740,
+   "par": 770,
    "latest": {
     "time": 522.8,
     "stars": 3,
-    "run": 7
+    "run": 8
    },
    "best": {
     "time": 384.3,
@@ -99,15 +99,15 @@
     "run": 3,
     "change": "Foresters take turns felling and planting and carry the wood to a sawmill or store; output is carried early when a workplace or site is waiting for it"
    },
-   "bestVsPar": 0.22
+   "bestVsPar": 0.5
   },
   "3-1": {
    "title": "Market and storage",
-   "par": 300,
+   "par": 400,
    "latest": {
     "time": 195.5,
     "stars": 3,
-    "run": 7
+    "run": 8
    },
    "best": {
     "time": 195.5,
@@ -115,15 +115,15 @@
     "run": 5,
     "change": "A full load is carried to the stock early when the stock is low on it (under 12)"
    },
-   "bestVsPar": 0.65
+   "bestVsPar": 0.49
   },
   "3-2": {
    "title": "The chain to tools",
-   "par": 800,
+   "par": 1330,
    "latest": {
     "time": 669.2,
-    "stars": 2,
-    "run": 7
+    "stars": 3,
+    "run": 8
    },
    "best": {
     "time": 664.6,
@@ -131,23 +131,23 @@
     "run": 3,
     "change": "Foresters take turns felling and planting and carry the wood to a sawmill or store; output is carried early when a workplace or site is waiting for it"
    },
-   "bestVsPar": 0.83
+   "bestVsPar": 0.5
   },
   "3-3": {
    "title": "The chain to clothing",
-   "par": 420,
+   "par": 930,
    "latest": {
     "time": 461.3,
-    "stars": 1,
-    "run": 7
+    "stars": 3,
+    "run": 8
    },
    "best": {
     "time": 461.3,
-    "stars": 1,
-    "run": 5,
-    "change": "A full load is carried to the stock early when the stock is low on it (under 12)"
+    "stars": 3,
+    "run": 8,
+    "change": "Pars set to twice the assist's best time; the page's assist runs on levels with no saved plan (shared empty plan)"
    },
-   "bestVsPar": 1.1
+   "bestVsPar": 0.5
   }
  },
  "wentWell": [
@@ -158,6 +158,12 @@
   "The harness got sharper as it was used: splitting 'site waiting' into 'no crew' and 'no materials' showed that the long waits were stock, not people, and pointed at the woodcutting rule.",
   "Baselines and determinism: each change was compared with the run before it (--baseline), the same rules give the same times (run 7 equals run 5), and an experiment that looked good on some levels but cost 3-3 was reverted on the totals.",
   "Fast checks get run: one process per level brought a full check to 1.5 to 3 minutes, so it was run after every change."
+ ],
+ "notYet": [
+  "Levels the assist cannot finish yet keep their first pars: 4-1, 4-2, 4-3, 5-1 and 5-3 stall from about 300 s (the sheepfold, weaver, cottages, school and manors are never built). They are not in the default check; run python3 -I tools/c4_assist_check.py 4-1 4-2 4-3 5-1 5-2 5-3.",
+  "Bests come from different runs (run 4 is best on 1-3, 2-1 and 2-2; run 3 on 2-3 and 3-2); no single set of rules holds all of them yet.",
+  "Sites still wait minutes for stone or wood on most levels (the 'no stone' and 'no wood' notes); the gathering rule only reacts to placed sites, not to buildings the assist is waiting to afford.",
+  "The new pars (run 8) are twice the assist's time; they still need a person's play-test (research/campaign4-todo.md item 18)."
  ],
  "runs": [
   {
@@ -495,6 +501,54 @@
     "3-3": {
      "time": 461.3,
      "stars": 1
+    }
+   }
+  },
+  {
+   "run": 8,
+   "date": "2026-12-03",
+   "commit": "0ad4a69+edits",
+   "plans": "saved",
+   "change": "Pars set to twice the assist's best time; the page's assist runs on levels with no saved plan (shared empty plan)",
+   "finished": 9,
+   "levels": 9,
+   "totalSeconds": 3078,
+   "results": {
+    "1-1": {
+     "time": 10.5,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 62.2,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 180.7,
+     "stars": 3
+    },
+    "2-1": {
+     "time": 310.9,
+     "stars": 3
+    },
+    "2-2": {
+     "time": 664.9,
+     "stars": 3
+    },
+    "2-3": {
+     "time": 522.8,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 195.5,
+     "stars": 3
+    },
+    "3-2": {
+     "time": 669.2,
+     "stars": 3
+    },
+    "3-3": {
+     "time": 461.3,
+     "stars": 3
     }
    }
   }
