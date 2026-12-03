@@ -69,6 +69,11 @@ Written after a review of the assist check, the diagnostic, the replay and the b
 - **Judge an experiment on the totals and keep the reverted ones in the record.** Leaving low-stock loads to carriers looked better on 2-1 and 2-3 but cost 3-3 350 seconds. The scores file keeps it as run 6, marked reverted.
 - **Keep the score history in the repo.** `research/campaign4-assist-scores.json` holds every recorded run and each level's best, so a later session can see what helped without rerunning it.
 
+## Turning the valley (3 Dec 2026)
+
+- **A square hides an off-centre anchor.** Sprites were anchored at the footprint's far corner in x and its centre in y. For a square footprint that is the centre, so every check passed; a 1x2 hut (forester, mason, hunting lodge, fishery, shack, mine) swung half a cell side to side at each quarter turn, like a planet spinning while it orbits. The anchor is now the footprint's centre, `(SX - SY) / 2` cells' worth from the corner, in both the low-res and the hi-res sprites. Test a geometry rule on a non-square case. (Repeats "Check a geometry change at a fixed point".)
+- **Measure a sprite against its anchor, not a screenshot.** Drawing each pose at a known anchor and finding the middle of its pixels gave -18/+14/-15/+17 px before and within 2 px after; screenshots of the turning valley could not show it, because the camera turns about the stockpile.
+
 ## Next time
 
 1. Fast-forward `main` before each branch, and keep PRs small.
