@@ -85,3 +85,10 @@ Written after a review of the assist check, the diagnostic, the replay and the b
 7. A new Campaign 4 tool starts its levels with `tools/c4_harness.js`.
 8. After a change to the assist or the sim, record the run: `c4_assist_check.py --record "what changed"`.
 9. Keep this file current: add a line when a lesson repeats.
+
+## Spreading the town (3 Dec)
+
+- Placing every building at the nearest free square made a tight block that looked wrong and left resource huts without trees to work. Score squares by purpose instead: huts by the resource around them and away from the town, town buildings by distance to a hub with a gap.
+- Spreading out costs walking time. Districts 9 to 12 cells out (not 15+) kept 2-3 close to its old time; the rest of the loss was mills hoarding grain, fixed by pausing a surplus maker whose input another building wants.
+- Run `canPlace` only on the top-ranked squares: scoring is cheap, the placement check is not.
+- The building panel shows only the chain around the tapped building (who makes its output, who else uses its inputs); the full tree stays behind a "Full chain" fold.

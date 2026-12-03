@@ -907,12 +907,9 @@
     if (d.bar) { var bi = SIM.barInfo(S, b); lines.push('<b>Tables ' + bi.tables + '</b>, seats ' + bi.seated + ' of ' + bi.capacity + ' taken · the room is ' + bi.mood + (bi.walking ? ' · ' + bi.walking + ' on the way' : '')); }
     var out = SIM.outputOf(b);
     if (out) lines.push('Makes: ' + icon(out) + ' ' + b.buffer + '/' + b.cap + ' held');
-    var counts = {};
-    S.buildings.forEach(function (x) { counts[x.type] = (counts[x.type] || 0) + 1; });
-    var chains = Object.keys(counts).filter(function (k) { return counts[k] > 0; }).map(function (k) { return icon(k) + '×' + counts[k]; });
     var sameType = S.buildings.filter(function (x) { return x.type === b.type; });
     var busy = sameType.filter(function (x) { return x.worker; }).length;
-    lines.unshift('<b>' + d.name + 's in use: ' + busy + ' of ' + sameType.length + '</b>');
+    lines.unshift('<b>' + plural(d.name) + ' in use: ' + busy + ' of ' + sameType.length + '</b>');
     if (b.paused) lines.unshift('<b>Paused</b>: it makes nothing until it is started again');
     // a harvesting building can also prospect (restock): harvest only, prospect only, or auto (prospects when the supply nearby runs low)
     var modeRow = '';
@@ -936,8 +933,8 @@
       modeRow + upRow +
       '<div class="infoButtons"><button id="infoFocus" type="button">Focus</button> <button id="infoPause" type="button">' + (b.paused ? 'Start again' : 'Pause') + '</button> <button id="infoPull" type="button">Pull down</button></div>' +
       lines.map(function (l) { return '<div>' + l + '</div>'; }).join('') +
-      '<div class="infoChains">In the valley: ' + chains.join('  ') + '</div>' +
-      (function () { var seen = {}; seen[b.type] = true; var rows = chainTree(b.type, 0, seen); return rows.length ? '<div class="infoChains"><b>Chain</b>' + chainHtml(rows) + '</div>' : ''; })();
+      chainRows(b) +
+      (function () { var seen = {}; seen[b.type] = true; var rows = chainTree(b.type, 0, seen); return rows.length ? '<details class="infoChains"><summary>Full chain</summary>' + chainHtml(rows) + '</details>' : ''; })();
     if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }   // rebuild only when it changes, so the buttons stay put
     box.hidden = false;
   }
@@ -953,6 +950,32 @@
     var d = D.BUILD[t], seen = {};
     ['uses', 'alt', 'serves'].forEach(function (k) { if (d[k]) Object.keys(d[k]).forEach(function (i) { seen[i] = true; }); });
     return Object.keys(seen);
+  }
+  // The buildings in this one's chain, counted: who makes what it makes and who uses it, and for each thing it takes
+  // in, who makes that and who else uses it. Only buildings the valley has are named.
+  // a building's name for more than one: Brewery, Breweries; Forester hut, Forester huts
+  function plural(name) { return /[^aeiou]y$/i.test(name) ? name.slice(0, -1) + 'ies' : /(s|sh|ch|x)$/i.test(name) ? name + 'es' : name + 's'; }
+  function usersOf(item) {
+    return Object.keys(D.BUILD).filter(function (t) { var d = D.BUILD[t]; return (d.uses && d.uses[item]) || (d.alt && d.alt[item]) || (d.serves && d.serves[item]); });
+  }
+  function countLine(types, skip) {
+    return types.filter(function (t) { return t !== skip && countBuilt(t) > 0; }).map(function (t) {
+      var all = S.buildings.filter(function (x) { return x.type === t; }), on = all.filter(function (x) { return x.worker && !x.paused; }).length;
+      return D.BUILD[t].name + ' ×' + all.length + (on < all.length ? ' (' + on + ' working)' : '');
+    }).join(', ');
+  }
+  function chainRows(b) {
+    var d = D.BUILD[b.type], rows = [];
+    var out = d.forester ? 'wood' : SIM.outputOf(b);
+    if (out) {
+      var made = countLine(makersOf(out)), used = countLine(usersOf(out));
+      rows.push(icon(out) + ' <b>' + out + '</b>: made by ' + (made || 'none') + ' · ' + (used ? 'used by ' + used : 'nothing built uses it yet'));
+    }
+    Object.keys(Object.assign({}, d.uses, d.alt)).forEach(function (item) {
+      var from = countLine(makersOf(item)), also = countLine(usersOf(item), b.type);
+      rows.push(icon(item) + ' <b>' + item + '</b>: from ' + (from || 'none built yet') + (also ? ' · also used by ' + also : ''));
+    });
+    return rows.length ? '<div class="infoChains">' + rows.map(function (r) { return '<div>' + r + '</div>'; }).join('') + '</div>' : '';
   }
   function countBuilt(t) { return S.buildings.filter(function (x) { return x.type === t; }).length; }
   function chainTree(t, depth, seen) {
