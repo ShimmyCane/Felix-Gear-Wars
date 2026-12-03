@@ -8,7 +8,7 @@
    "latest": {
     "time": 10.5,
     "stars": 3,
-    "run": 10
+    "run": 11
    },
    "best": {
     "time": 10.5,
@@ -24,7 +24,7 @@
    "latest": {
     "time": 86,
     "stars": 3,
-    "run": 10
+    "run": 11
    },
    "best": {
     "time": 62.2,
@@ -40,7 +40,7 @@
    "latest": {
     "time": 120,
     "stars": 3,
-    "run": 10
+    "run": 11
    },
    "best": {
     "time": 120,
@@ -54,9 +54,9 @@
    "title": "Sawmill, barn and storage",
    "par": 470,
    "latest": {
-    "time": 245.9,
+    "time": 246.4,
     "stars": 3,
-    "run": 10
+    "run": 11
    },
    "best": {
     "time": 233,
@@ -73,7 +73,7 @@
    "latest": {
     "time": 545.5,
     "stars": 3,
-    "run": 10
+    "run": 11
    },
    "best": {
     "time": 508,
@@ -90,7 +90,7 @@
    "latest": {
     "time": 383.9,
     "stars": 3,
-    "run": 10
+    "run": 11
    },
    "best": {
     "time": 341.3,
@@ -104,9 +104,9 @@
    "title": "Market and storage",
    "par": 400,
    "latest": {
-    "time": 212.4,
+    "time": 204.7,
     "stars": 3,
-    "run": 10
+    "run": 11
    },
    "best": {
     "time": 186.9,
@@ -120,25 +120,25 @@
    "title": "The chain to tools",
    "par": 1330,
    "latest": {
-    "time": 661.7,
+    "time": 567.1,
     "stars": 3,
-    "run": 10
+    "run": 11
    },
    "best": {
-    "time": 588.9,
+    "time": 567.1,
     "stars": 3,
-    "run": 9,
-    "change": "Spread-out building: town buildings a cell apart in districts, new districts when full (store first), resource huts on the outskirts by their resource; surplus workplaces pause when their inputs are wanted elsewhere"
+    "run": 11,
+    "change": "mason comes early when stone is low; huts stay within 14 cells of the town; idle people carry site supplies past the cap (from 9 people)"
    },
-   "bestVsPar": 0.44
+   "bestVsPar": 0.43
   },
   "3-3": {
    "title": "The chain to clothing",
    "par": 930,
    "latest": {
-    "time": 478.7,
+    "time": 494.1,
     "stars": 3,
-    "run": 10
+    "run": 11
    },
    "best": {
     "time": 461.3,
@@ -643,6 +643,54 @@
     },
     "3-3": {
      "time": 478.7,
+     "stars": 3
+    }
+   }
+  },
+  {
+   "run": 11,
+   "date": "2026-12-03",
+   "commit": "d79d1e7+edits",
+   "plans": "saved",
+   "change": "mason comes early when stone is low; huts stay within 14 cells of the town; idle people carry site supplies past the cap (from 9 people)",
+   "finished": 9,
+   "levels": 9,
+   "totalSeconds": 2658,
+   "results": {
+    "1-1": {
+     "time": 10.5,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 86,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 120,
+     "stars": 3
+    },
+    "2-1": {
+     "time": 246.4,
+     "stars": 3
+    },
+    "2-2": {
+     "time": 545.5,
+     "stars": 3
+    },
+    "2-3": {
+     "time": 383.9,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 204.7,
+     "stars": 3
+    },
+    "3-2": {
+     "time": 567.1,
+     "stars": 3
+    },
+    "3-3": {
+     "time": 494.1,
      "stars": 3
     }
    }

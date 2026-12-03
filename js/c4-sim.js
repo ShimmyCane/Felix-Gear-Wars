@@ -1115,6 +1115,9 @@
   // Labourers: the people carrying, building or fetching (not working a trade). No more than a quarter of the adults.
   var LABOUR = { supply: 1, labour: 1, haul: 1, run: 1, meal: 1 };
   // With the assist on, a larger share of the adults may build at once (the valley is then built faster).
+  var IDLE_FROM = 9;   // small valleys need every hand to build: the cap is lifted only from this many people
+  var IDLE_SPARE = 3;   // idle adults kept back before the carrier cap is lifted for a site's supplies
+  function idleAdults(S) { return S.villagers.filter(function (v) { return !v.job && !v.task && !v.enrolled && isAdult(v); }).length; }
   function laborCap(S) { return Math.max(1, Math.floor((S.carryReserve ? ASSIST_LABOUR : W.laborShare) * S.villagers.filter(isAdult).length)); }
   function laborers(S) { return S.villagers.filter(function (v) { return v.task && isAdult(v) && LABOUR[v.task.kind] && v.task.kind !== 'labour' && !v.task.own && !v.job; }).length; }   // a worker fetching for their own building is not a carrier
   // The day: the last nightLength seconds of each year are night.
@@ -1340,7 +1343,8 @@
       }
       // carrying is capped (a small share of the adults); building takes whoever is idle; families carry their own meals
       if (surge && LABOUR[r.kind] && r.kind !== 'meal' && r.kind !== 'labour') return;   // in a surge the carrying waits: the people build
-      if (LABOUR[r.kind] && r.kind !== 'meal' && r.kind !== 'labour' && laborers(S) >= laborCap(S)) return;
+      // (the cap holds while few are idle; with idle people to spare, a site short of materials gets them carried)
+      if (LABOUR[r.kind] && r.kind !== 'meal' && r.kind !== 'labour' && laborers(S) >= laborCap(S) && !(S.carryReserve && r.kind === 'supply' && S.villagers.length >= IDLE_FROM && idleAdults(S) > IDLE_SPARE)) return;
       var idle = S.villagers.filter(function (v) { return !v.job && !v.task && !v.enrolled && (isAdult(v) || (LABOUR[r.kind] && v.age >= W.childWork)); });
       var v = nearestTo(idle, r.at), pulledNow = false;
       // a building that fetches its own inputs (the bakery): its worker goes, if free
@@ -2173,6 +2177,7 @@
     if (D.TIER3.indexOf(t) >= 0) return 3;
     return 0;
   }
+  var LOW_MATERIAL = 15;   // stone below this, with no mason, calls for a mason
   function balanceNeeds(S, st) {
     var people = S.villagers.length, food = FOOD_KINDS.reduce(function (n, f) { return n + (S.stock[f] || 0); }, 0);
     var tierOk = function (t) {
@@ -2184,6 +2189,8 @@
     var homing = S.sites.concat(st.queue.map(function (t) { return { type: t }; })).some(function (x) { return x.type === 'house' || x.type === 'shack'; });
     // no forester and little standing wood: the first forester comes before everything (nothing else makes wood)
     if (countOf(S, 'forester') === 0 && allowed('forester') && S.trees.filter(function (t) { return t.phase > 0; }).length < 6) add('forester');
+    // stone runs low and nothing quarries it: the first mason comes early, not only once the valley has stalled
+    if (countOf(S, 'mason') === 0 && allowed('mason') && (S.stock.stone || 0) < LOW_MATERIAL && S.rocks.some(function (r) { return r.phase > 0 && !r.ore; })) add('mason');
     // a goal's building is needed whatever the stock: the goal cannot be met without it
     (S.level.goals || []).forEach(function (g) {
       if (g.t !== 'built' || S.allowed.indexOf(g.b) < 0) return;   // a goal's building is not tiered
@@ -2482,6 +2489,7 @@
   var DISTRICT = 6;           // a district reaches this far (cells) from its centre
   var OUTSKIRTS = { forester: 'tree', hunting: 'tree', mason: 'rock', mine: 'ore', fishery: 'water', charcoal: 'tree' };
   var TOWN_GAP = 1;           // open cells kept between two town buildings
+  var HUT_REACH = 14;         // a resource hut stands at most this far (cells) beyond the town's edge
   var HUT_GAP = 2;            // and round a resource hut (it plants and prospects round it)
   function placedRects(S) {
     return S.buildings.concat(S.sites.filter(function (x) { return !x.upgrade; })).map(function (b) { return { x: b.cx, y: b.cy, w: fw(b), h: fh(b), type: b.type }; });
@@ -2535,6 +2543,7 @@
       var sc;
       if (hut) {
         if (gap < HUT_GAP) continue;
+        if (hd > edge + HUT_REACH) continue;                  // never so far out that nobody can carry its goods (a pond in a far corner)
         var tGap = gapTo(town, x, y, f.w, f.h);
         // beside its resource, out past the town's edge, with room round it; not so far that carrying takes all day
         sc = 3 * Math.min(resourceNear(S, hut, x + (f.w >> 1), y + (f.h >> 1), W.minorRadius), 12) + 0.5 * openNear(S, x, y, 2)
