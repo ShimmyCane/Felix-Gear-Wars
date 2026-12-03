@@ -44,24 +44,28 @@ function startState(id) {
 
 function unmetGoals(S) { return S.level.goals.filter(function (g, i) { return !S.goalsDone[i]; }).map(function (g) { return g.text; }); }
 function stuckSites(S) { return S.sites.filter(function (x) { return x.labour < x.need && x.crew === 0; }).map(function (x) { return x.type; }); }
-// Watches the sites: how long each one has waited with labour still to do and no crew on it. A site that
-// waits a long time is the "sites waiting for labour" stall in the assist brief.
+// Watches the sites, two ways: how long each one has had all its materials but no crew (the "sites waiting for
+// labour" stall in the assist brief), and how long each one has waited for its materials. They are different
+// problems: the first is people, the second is stock or carrying.
+function ready(s) { return Object.keys(s.cost).every(function (k) { return (s.got[k] || 0) >= s.cost[k]; }); }
 function siteWatch() {
-  const since = new Map();
-  let worst = { type: null, seconds: 0 };
+  const crewSince = new Map(), stockSince = new Map();
+  let crew = { type: null, seconds: 0 }, stock = { type: null, seconds: 0, items: [] };
+  const track = function (map, s, on, t) { if (!on) { map.delete(s); return 0; } if (!map.has(s)) map.set(s, t); return t - map.get(s); };
   return {
     tick: function (S) {
       const live = new Set(S.sites);
-      since.forEach(function (_, s) { if (!live.has(s)) since.delete(s); });
+      [crewSince, stockSince].forEach(function (m) { m.forEach(function (_, s) { if (!live.has(s)) m.delete(s); }); });
       S.sites.forEach(function (s) {
-        if (s.labour < s.need && s.crew === 0) {
-          if (!since.has(s)) since.set(s, S.t);
-          const w = S.t - since.get(s);
-          if (w > worst.seconds) worst = { type: s.type, seconds: Math.round(w) };
-        } else since.delete(s);
+        const r = ready(s);
+        const wc = track(crewSince, s, r && s.labour < s.need && s.crew === 0, S.t);
+        if (wc > crew.seconds) crew = { type: s.type, seconds: Math.round(wc) };
+        const ws = track(stockSince, s, !r, S.t);
+        if (ws > stock.seconds) stock = { type: s.type, seconds: Math.round(ws), items: Object.keys(s.cost).filter(function (k) { return (s.got[k] || 0) < s.cost[k]; }) };
       });
     },
-    worst: function () { return worst; }
+    crew: function () { return crew; },
+    stock: function () { return stock; }
   };
 }
 
@@ -95,7 +99,7 @@ function runAssist(id, opts) {
     id: id, title: lv.title, par: lv.par, done: S.done, time: S.done ? Math.round((S.t - start) * 10) / 10 : null,
     stars: S.stars, people: S.villagers.length, bad: st.bad || null, hasPlan: hasPlan,
     stalledAt: stalls.length ? stalls[0].at : null, stalls: stalls, unmet: unmetGoals(S), stuckSites: stuckSites(S),
-    longestSiteWait: sites.worst(), violations: S.violations || 0, ms: Date.now() - t0
+    longestSiteWait: sites.crew(), longestStockWait: sites.stock(), violations: S.violations || 0, ms: Date.now() - t0
   };
   if (opts.trace) result.trace = trace;
   return { S: S, st: st, start: start, result: result };

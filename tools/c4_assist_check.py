@@ -13,6 +13,9 @@ Usage:
                                                            compare with a saved baseline: what got better or worse
   python3 -I tools/c4_assist_check.py --markdown           the table as markdown, for a commit message or PR
   python3 -I tools/c4_assist_check.py --jobs 1             one level at a time
+  python3 -I tools/c4_assist_check.py --record "what changed"
+                                                           add this run to research/campaign4-assist-scores.json
+                                                           (the run history and each level's best time); a full run only
 
 Keep baselines in the scratchpad, not the repo. The usual round:
   git stash; python3 -I tools/c4_assist_check.py --save $SCRATCH/base.json; git stash pop
@@ -31,6 +34,54 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JS = os.path.join(ROOT, 'tools', 'c4_assist_check.js')
+SCORES = os.path.join(ROOT, 'research', 'campaign4-assist-scores.json')
+
+
+def record(rows, note, no_plan, path=SCORES):
+    """Adds a run to the scores file and works out each level's best (a finish, then the shortest time, then stars)."""
+    data = {}
+    if os.path.exists(path):
+        with open(path) as f:
+            data = json.load(f)
+    runs = data.setdefault('runs', [])
+    commit = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    dirty = bool(subprocess.run(['git', 'status', '--porcelain', '--', 'js'], cwd=ROOT, capture_output=True, text=True).stdout.strip())
+    runs.append({
+        'run': len(runs) + 1, 'date': time.strftime('%Y-%m-%d'), 'commit': commit + ('+edits' if dirty else ''),
+        'plans': 'none' if no_plan else 'saved', 'change': note,
+        'finished': sum(1 for r in rows if r['done']), 'levels': len(rows),
+        'totalSeconds': round(sum(r['time'] for r in rows if r['done'])) if all(r['done'] for r in rows) else None,
+        'results': {r['id']: {'time': r['time'], 'stars': r['stars']} for r in rows},
+    })
+    levels = {}
+    for r in rows:
+        levels[r['id']] = {'title': r['title'], 'par': r['par']}
+    for run in runs:
+        if run.get('plans', 'saved') != 'saved':
+            continue
+        for lid, res in run['results'].items():
+            lv = levels.setdefault(lid, {'title': lid, 'par': None})
+            lv['latest'] = dict(res, run=run['run'])
+            if res['time'] is None:
+                continue
+            best = lv.get('best')
+            # a run entered from a printed table has whole seconds: it must be a second faster to count as better
+            slack = 1 if run.get('rounded') or (best or {}).get('rounded') else 0
+            if best is None or res['time'] < best['time'] - slack or (abs(res['time'] - best['time']) <= slack and res['stars'] > best['stars']):
+                lv['best'] = dict(res, run=run['run'], change=run['change'])
+                if run.get('rounded'):
+                    lv['best']['rounded'] = True
+    for lv in levels.values():
+        b = lv.get('best')
+        lv['bestVsPar'] = round(b['time'] / lv['par'], 2) if b and lv.get('par') else None
+    out = {'about': data.get('about', 'The Campaign 4 AI assist playing each level alone (tools/c4_assist_check.py). '
+                                      'A run is added with --record; best is the fastest finish over all runs with the saved plans.'),
+           'howToAdd': 'python3 -I tools/c4_assist_check.py --record "what changed"',
+           'levels': dict(sorted(levels.items())), 'wentWell': data.get('wentWell', []), 'runs': runs}
+    with open(path, 'w') as f:
+        json.dump(out, f, indent=1, ensure_ascii=False)
+        f.write('\n')
+    return path
 
 
 def default_ids():
@@ -57,7 +108,10 @@ def notes_of(r):
         notes.append('unmet: ' + '; '.join(r['unmet']))
     wait = r.get('longestSiteWait') or {}
     if wait.get('type') and wait.get('seconds', 0) >= 60:
-        notes.append('longest site wait: %s %ds' % (wait['type'], wait['seconds']))
+        notes.append('no crew: %s %ds' % (wait['type'], wait['seconds']))
+    sw = r.get('longestStockWait') or {}
+    if sw.get('type') and sw.get('seconds', 0) >= 120:
+        notes.append('no %s: %s %ds' % ('/'.join(sw.get('items') or []) or 'stock', sw['type'], sw['seconds']))
     if r['stuckSites']:
         notes.append('stuck sites: ' + ','.join(r['stuckSites']))
     if r.get('violations'):
@@ -96,6 +150,7 @@ def main():
     ap.add_argument('--save', metavar='FILE', help='save the results as JSON (a baseline for later)')
     ap.add_argument('--baseline', metavar='FILE', help='compare with results saved by --save')
     ap.add_argument('--markdown', action='store_true', help='print the table as markdown')
+    ap.add_argument('--record', metavar='NOTE', help='add this run to research/campaign4-assist-scores.json with this note')
     a = ap.parse_args()
 
     ids = a.levels or default_ids()
@@ -145,6 +200,11 @@ def main():
         with open(a.save, 'w') as f:
             json.dump({'saved': time.strftime('%Y-%m-%d %H:%M'), 'noPlan': a.no_plan, 'rows': rows}, f, indent=1)
         print('saved %s' % a.save)
+    if a.record:
+        if a.levels:
+            print('not recorded: --record needs a run of every level')
+        else:
+            print('recorded in %s' % os.path.relpath(record(rows, a.record, a.no_plan), ROOT))
     sys.exit(1 if stalled or worse else 0)
 
 

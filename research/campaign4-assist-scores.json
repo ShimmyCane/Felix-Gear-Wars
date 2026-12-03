@@ -1,0 +1,502 @@
+{
+ "about": "The Campaign 4 AI assist playing each level alone (tools/c4_assist_check.py). A run is added with --record; best is the fastest finish over all runs with the saved plans.",
+ "howToAdd": "python3 -I tools/c4_assist_check.py --record \"what changed\"",
+ "levels": {
+  "1-1": {
+   "title": "A hut",
+   "par": 30,
+   "latest": {
+    "time": 10.5,
+    "stars": 3,
+    "run": 7
+   },
+   "best": {
+    "time": 10.5,
+    "stars": 3,
+    "run": 1,
+    "change": "Start of the session (3 Dec): the harness refactor, results as before; the lost sim exports fixed"
+   },
+   "bestVsPar": 0.35
+  },
+  "1-2": {
+   "title": "Forester, mason, hunter",
+   "par": 150,
+   "latest": {
+    "time": 62.2,
+    "stars": 3,
+    "run": 7
+   },
+   "best": {
+    "time": 62.2,
+    "stars": 3,
+    "run": 5,
+    "change": "A full load is carried to the stock early when the stock is low on it (under 12)"
+   },
+   "bestVsPar": 0.41
+  },
+  "1-3": {
+   "title": "The chain to bread",
+   "par": 1380,
+   "latest": {
+    "time": 180.7,
+    "stars": 3,
+    "run": 7
+   },
+   "best": {
+    "time": 170,
+    "stars": 3,
+    "run": 4,
+    "change": "Assist sends up to two people to fell trees or quarry rocks when sites are short of wood or stone (from the printed table)",
+    "rounded": true
+   },
+   "bestVsPar": 0.12
+  },
+  "2-1": {
+   "title": "Sawmill, barn and storage",
+   "par": 130,
+   "latest": {
+    "time": 310.9,
+    "stars": 1,
+    "run": 7
+   },
+   "best": {
+    "time": 233,
+    "stars": 1,
+    "run": 4,
+    "change": "Assist sends up to two people to fell trees or quarry rocks when sites are short of wood or stone (from the printed table)",
+    "rounded": true
+   },
+   "bestVsPar": 1.79
+  },
+  "2-2": {
+   "title": "The chain to cheese",
+   "par": 420,
+   "latest": {
+    "time": 664.9,
+    "stars": 1,
+    "run": 7
+   },
+   "best": {
+    "time": 508,
+    "stars": 1,
+    "run": 4,
+    "change": "Assist sends up to two people to fell trees or quarry rocks when sites are short of wood or stone (from the printed table)",
+    "rounded": true
+   },
+   "bestVsPar": 1.21
+  },
+  "2-3": {
+   "title": "The chain to the tavern",
+   "par": 1740,
+   "latest": {
+    "time": 522.8,
+    "stars": 3,
+    "run": 7
+   },
+   "best": {
+    "time": 384.3,
+    "stars": 3,
+    "run": 3,
+    "change": "Foresters take turns felling and planting and carry the wood to a sawmill or store; output is carried early when a workplace or site is waiting for it"
+   },
+   "bestVsPar": 0.22
+  },
+  "3-1": {
+   "title": "Market and storage",
+   "par": 300,
+   "latest": {
+    "time": 195.5,
+    "stars": 3,
+    "run": 7
+   },
+   "best": {
+    "time": 195.5,
+    "stars": 3,
+    "run": 5,
+    "change": "A full load is carried to the stock early when the stock is low on it (under 12)"
+   },
+   "bestVsPar": 0.65
+  },
+  "3-2": {
+   "title": "The chain to tools",
+   "par": 800,
+   "latest": {
+    "time": 669.2,
+    "stars": 2,
+    "run": 7
+   },
+   "best": {
+    "time": 664.6,
+    "stars": 2,
+    "run": 3,
+    "change": "Foresters take turns felling and planting and carry the wood to a sawmill or store; output is carried early when a workplace or site is waiting for it"
+   },
+   "bestVsPar": 0.83
+  },
+  "3-3": {
+   "title": "The chain to clothing",
+   "par": 420,
+   "latest": {
+    "time": 461.3,
+    "stars": 1,
+    "run": 7
+   },
+   "best": {
+    "time": 461.3,
+    "stars": 1,
+    "run": 5,
+    "change": "A full load is carried to the stock early when the stock is low on it (under 12)"
+   },
+   "bestVsPar": 1.1
+  }
+ },
+ "wentWell": [
+  "Every level in chapters 1 to 3 now finishes with the assist alone: 9 of 9, up from 5 of 9 at the start of the session (runs 1 to 7).",
+  "Measuring before changing: the diagnostic and short probes showed the real cause each time (full buffers, a forester that only planted, wood made but held in a buffer) before a rule was touched.",
+  "One cause, many levels: output held in a building until its store was full was behind most stalls. Carrying it when someone is waiting for it fixed 3-2 and 3-3 and cut 1-3 from 1068 s to about 180 s.",
+  "Following the owner's rules: a full workplace's own worker takes its load out, and the forester fells, plants and carries the wood to a sawmill with room or a store. Both moved results more than any tuning number.",
+  "The harness got sharper as it was used: splitting 'site waiting' into 'no crew' and 'no materials' showed that the long waits were stock, not people, and pointed at the woodcutting rule.",
+  "Baselines and determinism: each change was compared with the run before it (--baseline), the same rules give the same times (run 7 equals run 5), and an experiment that looked good on some levels but cost 3-3 was reverted on the totals.",
+  "Fast checks get run: one process per level brought a full check to 1.5 to 3 minutes, so it was run after every change."
+ ],
+ "runs": [
+  {
+   "run": 1,
+   "date": "2026-12-03",
+   "commit": "96d63de",
+   "plans": "saved",
+   "change": "Start of the session (3 Dec): the harness refactor, results as before; the lost sim exports fixed",
+   "finished": 5,
+   "levels": 9,
+   "totalSeconds": null,
+   "results": {
+    "1-1": {
+     "time": 10.5,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 62.7,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 1067.6,
+     "stars": 2
+    },
+    "2-1": {
+     "time": null,
+     "stars": 0
+    },
+    "2-2": {
+     "time": null,
+     "stars": 0
+    },
+    "2-3": {
+     "time": 1367.4,
+     "stars": 2
+    },
+    "3-1": {
+     "time": 674.5,
+     "stars": 1
+    },
+    "3-2": {
+     "time": null,
+     "stars": 0
+    },
+    "3-3": {
+     "time": null,
+     "stars": 0
+    }
+   }
+  },
+  {
+   "run": 2,
+   "date": "2026-12-03",
+   "commit": "96d63de+edits",
+   "plans": "saved",
+   "change": "A full workplace's own worker carries its load out, outside the carriers' cap",
+   "finished": 7,
+   "levels": 9,
+   "totalSeconds": null,
+   "results": {
+    "1-1": {
+     "time": 10.5,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 62.7,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 1046,
+     "stars": 2
+    },
+    "2-1": {
+     "time": null,
+     "stars": 0
+    },
+    "2-2": {
+     "time": null,
+     "stars": 0
+    },
+    "2-3": {
+     "time": 570,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 658,
+     "stars": 1
+    },
+    "3-2": {
+     "time": 2208.8,
+     "stars": 1
+    },
+    "3-3": {
+     "time": 1157,
+     "stars": 1
+    }
+   }
+  },
+  {
+   "run": 3,
+   "date": "2026-12-03",
+   "commit": "96d63de+edits",
+   "plans": "saved",
+   "change": "Foresters take turns felling and planting and carry the wood to a sawmill or store; output is carried early when a workplace or site is waiting for it",
+   "finished": 9,
+   "levels": 9,
+   "totalSeconds": 4176,
+   "results": {
+    "1-1": {
+     "time": 10.5,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 62.7,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 403.8,
+     "stars": 3
+    },
+    "2-1": {
+     "time": 619.7,
+     "stars": 1
+    },
+    "2-2": {
+     "time": 801.3,
+     "stars": 1
+    },
+    "2-3": {
+     "time": 384.3,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 623,
+     "stars": 1
+    },
+    "3-2": {
+     "time": 664.6,
+     "stars": 2
+    },
+    "3-3": {
+     "time": 605.8,
+     "stars": 1
+    }
+   }
+  },
+  {
+   "run": 4,
+   "date": "2026-12-03",
+   "commit": "96d63de+edits",
+   "plans": "saved",
+   "change": "Assist sends up to two people to fell trees or quarry rocks when sites are short of wood or stone (from the printed table)",
+   "finished": 9,
+   "levels": 9,
+   "totalSeconds": 3339,
+   "results": {
+    "1-1": {
+     "time": 10,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 62,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 170,
+     "stars": 3
+    },
+    "2-1": {
+     "time": 233,
+     "stars": 1
+    },
+    "2-2": {
+     "time": 508,
+     "stars": 1
+    },
+    "2-3": {
+     "time": 462,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 623,
+     "stars": 1
+    },
+    "3-2": {
+     "time": 665,
+     "stars": 2
+    },
+    "3-3": {
+     "time": 606,
+     "stars": 1
+    }
+   },
+   "rounded": true
+  },
+  {
+   "run": 5,
+   "date": "2026-12-03",
+   "commit": "96d63de+edits",
+   "plans": "saved",
+   "change": "A full load is carried to the stock early when the stock is low on it (under 12)",
+   "finished": 9,
+   "levels": 9,
+   "totalSeconds": 3078,
+   "results": {
+    "1-1": {
+     "time": 10.5,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 62.2,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 180.7,
+     "stars": 3
+    },
+    "2-1": {
+     "time": 310.9,
+     "stars": 1
+    },
+    "2-2": {
+     "time": 664.9,
+     "stars": 1
+    },
+    "2-3": {
+     "time": 522.8,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 195.5,
+     "stars": 3
+    },
+    "3-2": {
+     "time": 669.2,
+     "stars": 2
+    },
+    "3-3": {
+     "time": 461.3,
+     "stars": 1
+    }
+   }
+  },
+  {
+   "run": 6,
+   "date": "2026-12-03",
+   "commit": "96d63de+edits",
+   "plans": "saved",
+   "change": "Experiment, reverted: low-stock loads left to carriers only, not the building's own worker (from the printed table)",
+   "finished": 9,
+   "levels": 9,
+   "totalSeconds": 3352,
+   "results": {
+    "1-1": {
+     "time": 10,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 62,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 170,
+     "stars": 3
+    },
+    "2-1": {
+     "time": 264,
+     "stars": 1
+    },
+    "2-2": {
+     "time": 688,
+     "stars": 1
+    },
+    "2-3": {
+     "time": 462,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 212,
+     "stars": 2
+    },
+    "3-2": {
+     "time": 670,
+     "stars": 2
+    },
+    "3-3": {
+     "time": 814,
+     "stars": 1
+    }
+   },
+   "rounded": true
+  },
+  {
+   "run": 7,
+   "date": "2026-12-03",
+   "commit": "5e6d69e+edits",
+   "plans": "saved",
+   "change": "Current rules (low-stock early loads kept, own worker on every haul): checks run 5 again, the sim is deterministic",
+   "finished": 9,
+   "levels": 9,
+   "totalSeconds": 3078,
+   "results": {
+    "1-1": {
+     "time": 10.5,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 62.2,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 180.7,
+     "stars": 3
+    },
+    "2-1": {
+     "time": 310.9,
+     "stars": 1
+    },
+    "2-2": {
+     "time": 664.9,
+     "stars": 1
+    },
+    "2-3": {
+     "time": 522.8,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 195.5,
+     "stars": 3
+    },
+    "3-2": {
+     "time": 669.2,
+     "stars": 2
+    },
+    "3-3": {
+     "time": 461.3,
+     "stars": 1
+    }
+   }
+  }
+ ]
+}

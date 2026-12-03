@@ -21,7 +21,7 @@ Status: written 2 Dec 2026; the checks and the state table updated 3 Dec 2026. T
     node tools/balance_sim.js all 10              # balance of the campaign 1 to 3 rules (must stay green)
     bash tools/check_all.sh --full                # all of the above with the generators
 
-A level passes when it finishes (the assist meets every goal). A stall is when no goal has progressed for 300 game seconds while a goal is unmet; the table lists every stall, not only the first. "Longest site wait" is the longest a site sat with labour to do and no crew (shown from 60 s). All of the levels share one setup and run loop, `tools/c4_harness.js`, so the check, the diagnostic and the replay start a level the same way.
+A level passes when it finishes (the assist meets every goal). A stall is when no goal has progressed for 300 game seconds while a goal is unmet; the table lists every stall, not only the first. "No crew" is the longest a site sat with all its materials and no builders (shown from 60 s); "no wood" or "no stone" is the longest a site waited for materials (shown from 120 s). They are different problems: people, or stock and carrying. All of the levels share one setup and run loop, `tools/c4_harness.js`, so the check, the diagnostic and the replay start a level the same way.
 
 **Before and after each rule change**, compare with a baseline (keep the file in the scratchpad, not the repo):
 
@@ -30,27 +30,25 @@ A level passes when it finishes (the assist meets every goal). A stall is when n
 
 With `--baseline` the check also fails if a level that finished before no longer does.
 
-## The state now (3 Dec 2026)
+## The state now (3 Dec 2026, after the carrying and woodcutting rules)
 
-Measured after the export fix in `js/c4-sim.js` (see the lessons). The table at the first writing (2 Dec) was better on 2-1, 3-1 and 3-3; the rules have moved since.
+Every level in chapters 1 to 3 finishes. The run history and each level's best time are in `research/campaign4-assist-scores.json` (add a run with `python3 -I tools/c4_assist_check.py --record "what changed"`).
 
-| Level | Result | Stalls on |
-|---|---|---|
-| 1-1 A hut | 10 s, 3 stars | none |
-| 1-2 Forester, mason, hunter | 63 s, 3 stars | none |
-| 1-3 The chain to bread | 1068 s, 2 stars (par 1380) | a stall at 530 s; a mill site waited 922 s for a crew |
-| 2-1 Sawmill, barn and storage | **stalled** | "Build a sawmill", "Build 2 shacks"; the shack and sawmill sites have no crew |
-| 2-2 The chain to cheese | **stalled** | "Build a pasture", "Make 4 cheese"; the pasture site waited 956 s |
-| 2-3 The chain to the tavern | 1367 s, 2 stars (par 1740) | a mason site never got a crew (1367 s) |
-| 3-1 Market and storage | 674 s, 1 star (par 300, no saved plan) | a stall at 318 s |
-| 3-2 The chain to tools | **stalled** (no saved plan) | "Make 4 tools"; a farm site waited 1392 s |
-| 3-3 The chain to clothing | **stalled** (no saved plan) | "Make 4 clothing" |
+| Level | Now | Par | Stars | Best this session |
+|---|---|---|---|---|
+| 1-1 A hut | 10 s | 30 | 3 | 10 s |
+| 1-2 Forester, mason, hunter | 62 s | 150 | 3 | 62 s |
+| 1-3 The chain to bread | 181 s | 1380 | 3 | 170 s |
+| 2-1 Sawmill, barn and storage | 311 s | 130 | 1 | 233 s |
+| 2-2 The chain to cheese | 665 s | 420 | 1 | 508 s |
+| 2-3 The chain to the tavern | 523 s | 1740 | 3 | 384 s |
+| 3-1 Market and storage | 196 s | 300 | 3 | 196 s |
+| 3-2 The chain to tools | 669 s | 800 | 2 | 665 s |
+| 3-3 The chain to clothing | 461 s | 420 | 1 | 461 s |
 
-Pars are still the first set (twice the best optimiser time). Do not change a par without saying why: the rule is in `research/campaign4-levels.md`.
+The rules that got there (all in `js/c4-sim.js`): a full workplace's own worker carries its load out, outside the carriers' cap; output is carried before a building's store is full when a workplace or a site is waiting for it (`wanted`), or a load at a time when the stock is low (`LOW_STOCK`); the forester takes turns felling and planting and carries the wood to a sawmill with room or the nearest store; the assist sends up to two people to fell or quarry while sites are short of wood or stone (`gatherWhenShort`). Pars are still the first set (twice the best optimiser time); 2-1, 2-2 and 3-3 are over par. Do not change a par without saying why: the rule is in `research/campaign4-levels.md`.
 
-The saved plans for chapters 1 and 2 all replay and finish (`c4_replay.py`, same twice); 2-1's plan, once stale, finishes again in 238 s.
-
-The long site waits on nearly every level point at one cause, so step 2 below may now come first.
+The saved plans for chapters 1 and 2 all replay and finish (`c4_replay.py`, same twice).
 
 ## What to do, in this order
 

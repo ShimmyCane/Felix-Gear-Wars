@@ -30,7 +30,8 @@ console.log('  built ' + JSON.stringify(byType));
 console.log('  sites ' + JSON.stringify(S.sites.map(function (x) { return [x.type, Math.round(x.labour) + '/' + x.need, x.crew, Object.keys(x.cost).filter(function (k) { return x.got[k] < x.cost[k]; })]; })));
 console.log('  queue ' + JSON.stringify(st.queue) + ', urgent ' + st.urgent + ', stalled ' + !!st.stalled);
 if (run.result.stalls.length) console.log('  stalls ' + run.result.stalls.map(function (x) { return x.at + 's (' + x.unmet.join('; ') + ')'; }).join(', '));
-if (run.result.longestSiteWait.type) console.log('  longest site wait ' + run.result.longestSiteWait.type + ' ' + run.result.longestSiteWait.seconds + 's');
+if (run.result.longestSiteWait.type) console.log('  longest wait with materials in but no crew: ' + run.result.longestSiteWait.type + ' ' + run.result.longestSiteWait.seconds + 's');
+if (run.result.longestStockWait.type) console.log('  longest wait for materials: ' + run.result.longestStockWait.type + ' ' + run.result.longestStockWait.seconds + 's (' + run.result.longestStockWait.items.join(', ') + ')');
 console.log('  strategy left ' + JSON.stringify(st.strategy.map(function (x) { return x.type; })));
 st.log.filter(function (e) { return /stall|strategy|waits for|pause|upgrade/.test(e.text); }).slice(-8)
   .forEach(function (e) { console.log('    ' + e.t + 's ' + e.text); });

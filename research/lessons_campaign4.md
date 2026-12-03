@@ -61,6 +61,14 @@ Written after a review of the assist check, the diagnostic, the replay and the b
 - **Stale tests teach people to ignore red.** `tests/test_campaign4_balance.py` has 8 rule tests that fail because they assert numbers the rules have since changed (starting villagers, pars, farm size, carry load, and more), and 4 balance tests that fail on the open gaps. While the bot crashed, the whole balance class errored out, so nobody saw the difference. Rewrite those tests to check the rule, not the number. (Repeats "A test that expects a fixed number breaks" in `campaign4-lessons.md`.)
 - **A brief's state table goes stale.** The assist brief's table from 2 Dec no longer matched the code a day later (2-1, 3-1 and 3-3 had got worse, and the "stale" 2-1 plan replays and finishes again). Date the table, and re-measure it before working from it.
 
+## The stalls (3 Dec 2026)
+
+- **Look at the buffers before the rules.** Four stalls had one cause: output stayed in its building until the store was full, so the stock showed none while the pasture held 29 milk and the kiln 7 charcoal. Consumers only fetch from the stock. Carrying output when someone waits for it fixed two levels outright.
+- **Split a measure until it points at one thing.** "Site waiting" mixed sites short of builders with sites short of stone. Split, it showed the waits were stock, which led to the woodcutting rule.
+- **The owner's rule beat the tuning.** "A full workplace's worker takes the load out" and "the forester fells, plants and carries" each moved more levels than any number would have.
+- **Judge an experiment on the totals and keep the reverted ones in the record.** Leaving low-stock loads to carriers looked better on 2-1 and 2-3 but cost 3-3 350 seconds. The scores file keeps it as run 6, marked reverted.
+- **Keep the score history in the repo.** `research/campaign4-assist-scores.json` holds every recorded run and each level's best, so a later session can see what helped without rerunning it.
+
 ## Next time
 
 1. Fast-forward `main` before each branch, and keep PRs small.
@@ -70,4 +78,5 @@ Written after a review of the assist check, the diagnostic, the replay and the b
 5. Make rotation and other view changes with one transform and a probe at a fixed point.
 6. Run `bash tools/check_all.sh` before every commit, and `--full` after a change to the sim. A red round must mean something new: if a known gap keeps it red, report the gap separately.
 7. A new Campaign 4 tool starts its levels with `tools/c4_harness.js`.
-8. Keep this file current: add a line when a lesson repeats.
+8. After a change to the assist or the sim, record the run: `c4_assist_check.py --record "what changed"`.
+9. Keep this file current: add a line when a lesson repeats.
