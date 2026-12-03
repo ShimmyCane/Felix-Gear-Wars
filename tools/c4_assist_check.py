@@ -13,7 +13,7 @@ Usage:
                                                            compare with a saved baseline: what got better or worse
   python3 -I tools/c4_assist_check.py --markdown           the table as markdown, for a commit message or PR
   python3 -I tools/c4_assist_check.py --jobs 1             one level at a time
-  python3 -I tools/c4_assist_check.py --all --log          every chapter, and write research/campaign4-assist-log.md:
+  python3 -I tools/c4_assist_check.py --all --log          every chapter, and write planning/campaign4/gameplay-log.md:
                                                            a row per chapter (sub-level times, chapter total, stalls and issues)
   python3 -I tools/c4_assist_check.py --record "what changed"
                                                            add this run to research/campaign4-assist-scores.json
@@ -37,7 +37,7 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JS = os.path.join(ROOT, 'tools', 'c4_assist_check.js')
 SCORES = os.path.join(ROOT, 'research', 'campaign4-assist-scores.json')
-LOG = os.path.join(ROOT, 'research', 'campaign4-assist-log.md')
+LOG = os.path.join(ROOT, 'planning', 'campaign4', 'gameplay-log.md')
 
 
 def log_notes(r, mmss):
@@ -218,7 +218,7 @@ def main():
     ap.add_argument('--baseline', metavar='FILE', help='compare with results saved by --save')
     ap.add_argument('--markdown', action='store_true', help='print the table as markdown')
     ap.add_argument('--all', action='store_true', help='every campaign chapter, not only 1 to 3')
-    ap.add_argument('--log', action='store_true', help='write the chapter table to research/campaign4-assist-log.md')
+    ap.add_argument('--log', action='store_true', help='write the chapter table to planning/campaign4/gameplay-log.md')
     ap.add_argument('--record', metavar='NOTE', help='add this run to research/campaign4-assist-scores.json with this note')
     a = ap.parse_args()
 
