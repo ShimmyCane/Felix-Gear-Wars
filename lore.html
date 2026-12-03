@@ -86,6 +86,21 @@
   .loreChoices button[disabled] { background: var(--panel); opacity: .6; font-weight: 600; }
   .loreChoices button .why { display: block; font-size: 14px; font-weight: 600; font-style: italic; margin-top: 3px; }
   .loreChoices button.again { background: var(--panel); }
+  /* the choice panel: it rises from the bottom once the reader reaches the end of the page; the text stays above it */
+  .loreChoices.panel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; margin: 0; max-height: 56vh; overflow-y: auto; gap: 8px;
+    padding: 6px 12px calc(14px + env(safe-area-inset-bottom)); background: #fffaf0; border-top: 3px solid var(--ink); border-radius: 22px 22px 0 0;
+    box-shadow: 0 -6px 18px rgba(43, 33, 24, .18); transform: translateY(104%); visibility: hidden; transition: transform .25s, visibility .25s; }
+  .loreChoices.panel.open { transform: none; visibility: visible; }
+  .loreChoices .grip { display: block; width: 100%; min-height: 24px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .loreChoices .grip::before { content: ''; display: block; width: 46px; height: 5px; margin: 6px auto 0; border-radius: 3px; background: var(--ink); opacity: .35; }
+  .loreChoices .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .loreChoices button.tile { aspect-ratio: 1 / 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; border-width: 3px; border-radius: 16px; box-shadow: 3px 3px 0 var(--ink); font-size: 15px; padding: 10px; }
+  .loreChoices button.tile.locked { background: #e4e0d8; color: #6f675c; border-style: dashed; box-shadow: none; }
+  .loreChoices button.tile small { font-size: 12px; font-weight: 600; font-style: italic; }
+  .c-gold { background: #f6d978; } .c-violet { background: #c9b3e6; } .c-blue { background: #a9cdef; } .c-orange { background: #f8b98a; }
+  .c-cream { background: #fffaf0; } .c-green { background: #bfe3b5; } .c-grey { background: #e4e0d8; }
+  .loreChoices .dots { display: flex; flex-wrap: wrap; gap: 4px; }
+  .loreChoices .dot { width: 14px; height: 14px; border: 2px solid var(--ink); border-radius: 50%; display: inline-block; }
   .loreStub { display: inline-block; margin: 0 0 10px; padding: 2px 10px; border: 2px dashed var(--ink); border-radius: 999px; font-size: 13px; font-weight: 800; }
   .loreStub[hidden] { display: none; }
   .heroRow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
@@ -550,12 +565,62 @@
     if (onClick) x.addEventListener('click', onClick); else x.disabled = true;
     choicesBox.appendChild(x);
   }
+  // colour scheme for the choices (one for the whole book): alignment, skill families, items; the chips show colour only
+  var AXIS_COL = { good: 'gold', evil: 'violet', law: 'blue', chaos: 'orange' };
+  var SKILL_COL = { spear: 'blue', forge: 'blue', ledger: 'blue', trade: 'gold', speech: 'gold', healing: 'gold', runes: 'violet', grave: 'violet', stealth: 'violet' };
+  var HEX = { gold: '#f6d978', violet: '#c9b3e6', blue: '#a9cdef', orange: '#f8b98a', cream: '#fffaf0', green: '#bfe3b5', grey: '#e4e0d8' };
+  function fxName(e) { return e.indexOf('item:') === 0 ? 'item' : e.indexOf('lose:') === 0 ? 'lose' : e.replace(/[+-]\d+$/, ''); }
+  function fxColour(e) {
+    var n = fxName(e);
+    if (AXIS_COL[n]) return AXIS_COL[n];
+    if (SKILL_COL[n]) return SKILL_COL[n];
+    if (n === 'item') return 'green';
+    if (n === 'lose') return 'grey';
+    return 'cream';                                              // a stat
+  }
+  function cyTile(parent, label, fx, onClick, why) {
+    var x = document.createElement('button'); x.type = 'button';
+    var cols = [];
+    (fx || []).forEach(function (e) { var c = fxColour(e); if (cols.indexOf(c) < 0 && (AXIS_COL[fxName(e)] || SKILL_COL[fxName(e)])) cols.push(c); });
+    var cls = 'tile';
+    if (!onClick) { cls += ' locked'; x.style.background = HEX.grey; }
+    else if (cols.length > 1) { x.style.background = 'linear-gradient(135deg,' + HEX[cols[0]] + ' 50%,' + HEX[cols[1]] + ' 50%)'; }
+    else if (cols.length === 1) { x.classList.add('c-' + cols[0]); }
+    else { x.classList.add('c-cream'); }
+    x.className = cls + (x.className ? ' ' + x.className : '');
+    var t = document.createElement('span'); t.textContent = label; x.appendChild(t);
+    if (fx && fx.length) {
+      var row = document.createElement('span'); row.className = 'dots';
+      fx.forEach(function (e) { var d = document.createElement('i'); d.className = 'dot c-' + fxColour(e); d.title = e; row.appendChild(d); });
+      x.appendChild(row);
+    }
+    if (why) { var w = document.createElement('small'); w.textContent = why; x.appendChild(w); }
+    if (onClick) x.addEventListener('click', onClick); else x.disabled = true;
+    parent.appendChild(x);
+  }
+  // the panel: open when the reader has scrolled to the end of the page; a grip closes it until they scroll away and back
+  var panelUserClosed = false;
+  function panelSync() {
+    var card = document.getElementById('loreCard');
+    if (!choicesBox.classList.contains('panel') || !card) return;
+    var pad = parseFloat(card.style.paddingBottom) || 0;
+    var end = card.getBoundingClientRect().bottom + window.pageYOffset - pad;
+    var near = window.pageYOffset + window.innerHeight >= end - 20;
+    if (!near) panelUserClosed = false;
+    var open = near && !panelUserClosed;
+    choicesBox.classList.toggle('open', open);
+    card.style.paddingBottom = open ? (choicesBox.offsetHeight + 16) + 'px' : '';
+  }
+  window.addEventListener('scroll', panelSync, { passive: true });
+  window.addEventListener('resize', panelSync);
   function cyoaShow(book, c) {
     var on = !!book.cyoa;
     var badge = { blank: 'Blank page: not written yet', sketch: 'Sketch: a few sentences that carry the story', outline: 'Outline: to be written in full',
       draft: 'Draft: written in full, not yet polished' }[c.status];
     var sb = document.getElementById('loreStub'); sb.hidden = !(on && badge); sb.textContent = badge || '';
     choicesBox.hidden = !on; sheetBox.hidden = !on || !draftOn; steps.hidden = on;
+    choicesBox.classList.toggle('panel', on); panelUserClosed = false;
+    if (!on) { var cd = document.getElementById('loreCard'); if (cd) cd.style.paddingBottom = ''; }
     help.textContent = on ? 'Every page ends in a choice. What you have done so far opens some roads and shuts others; your sheet keeps count, on this device.' :
       'Chapters read one at a time. Start at chapter 1; the link keeps your place (for example, lore.html#2-3 for book 2, chapter 3).';
     if (!on) return;
@@ -568,15 +633,19 @@
     cySave(st);
     drawSheet(book, st.sheet);
     choicesBox.textContent = '';
+    var grip = document.createElement('button'); grip.type = 'button'; grip.className = 'grip'; grip.setAttribute('aria-label', 'Close the choices');
+    grip.addEventListener('click', function () { panelUserClosed = true; panelSync(); }); choicesBox.appendChild(grip);
     var h = document.createElement('h2'); h.textContent = (c.kind || '').indexOf('end') === 0 ? 'The end' : 'What do you do?'; choicesBox.appendChild(h);
+    var tiles = document.createElement('div'); tiles.className = 'tiles'; choicesBox.appendChild(tiles);
     (c.choices || []).forEach(function (ch) {
       if (needsOk(st.sheet, ch.needs)) {
-        cyBtn(ch.text, '', function () {
+        cyTile(tiles, ch.text, ch.effects, function () {
           var nx = cyLoad(book); nx.sheet = applyFx(nx.sheet, ch.effects, book.cyoa.cap); nx.path.push(ch.to); nx.page = ch.to; cySave(nx);
           show(bi, ch.to, 'new');                       // a new history entry: the phone's back goes to the page before
         });
-      } else if (draftOn) cyBtn(ch.text, 'Needs ' + needsText(ch.needs), null);   // outside draft mode a shut road is simply not there
+      } else if (draftOn) cyTile(tiles, ch.text, null, null, '🔒 Needs ' + needsText(ch.needs));   // outside draft mode a shut road is simply not there
     });
+    setTimeout(panelSync, 0);
     if ((c.kind || '').indexOf('end') === 0) {
       if (st.knot) {
         var hint = knotHint(book, st.knot, c.n);
