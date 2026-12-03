@@ -6,7 +6,7 @@ You give her most of the letter, and fold the last line away in your sleeve, bec
 
 *Pat.*
 
-"Is that all?" she says.
+"Is that all?"
 
 You say yes. She looks at you for a long moment, and does not say what she knows. She makes the tea. She does not tie a ribbon on your wrist. When you leave, she stands at the door and watches you go all the way to the gate.
 

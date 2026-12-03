@@ -6,7 +6,7 @@ It is a bright, cold morning at the river. The bridge is a long grey arch of sto
 
 *Ting.*
 
-"I never could hear it," he says. "I just trust them. And now I would like you to tell me if I am wrong."
+Osric folds his arms. "I never could hear it. I just trust them. And now I would like you to tell me if I am wrong."
 
 You take the hammer. You walk the bridge from end to end, a bolt at a time, with your head on one side. At the middle, there is a note you do not like.
 

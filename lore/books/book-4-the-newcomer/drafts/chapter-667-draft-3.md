@@ -6,7 +6,7 @@ She does it in front of the whole company, on a wagon tailgate in the afternoon 
 
 *Clink.*
 
-"Four hundred and twelve," she says. "Four hundred and thirteen. And one short." She looks up. "Strange. I counted twice."
+"Four hundred and twelve. Four hundred and thirteen. And one short." She looks up. "Strange. I counted twice."
 
 She has not seen you. She is looking at the pile, and the pile is looking back.
 

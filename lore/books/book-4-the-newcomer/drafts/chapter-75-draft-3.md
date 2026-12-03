@@ -2,11 +2,11 @@
 
 Lew finds you on the fourth morning of the winter drills, with five boys behind him who still have straw in their hair.
 
-"We heard you can teach," says Lew. "We're a squad now. Sort of. Sergeant Holm says we need someone to lead us who isn't me."
+Lew takes a breath. "We heard you can teach. We're a squad now. Sort of. Sergeant Holm says we need someone to lead us who isn't me."
 
 The boys line up. They are farm boys, every one, with big hands and big boots and spears they hold like hoes. One of them is crying a little, very quietly, and trying to hide it behind his sleeve. One is grinning like a gate. The other three are looking at you with the pure hope of people who have never been told no.
 
-"I'm not very good," says Lew, "at telling them what to do."
+Lew shrugs. "I'm not very good at telling them what to do."
 
 "We're fine," says the grinning one. "We're not fine."
 

@@ -4,7 +4,7 @@ Your students want to go out into the valley.
 
 There are eleven of them now, in clean aprons, with boxes of herbs and bandages as neat as folded letters. They stand in a row in the courtyard of the hospital, and the oldest one, a girl with a plait down her back, clears her throat.
 
-"We have been here a long time," she says. "We think we know enough. We would like to go and do it."
+"We have been here a long time. We think we know enough. We would like to go and do it."
 
 *Cough.*
 

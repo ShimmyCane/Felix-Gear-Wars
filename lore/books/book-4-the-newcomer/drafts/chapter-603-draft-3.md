@@ -6,7 +6,7 @@ It is evening, and the water is slow and gold. The ford falls behind. Willows di
 
 *Ding.*
 
-"There is a place I want to show you," she says. "Where the river bends. My mother used to take me. There is a way across that is not a ford, and not a bridge."
+"There is a place I want to show you. Where the river bends. My mother used to take me. There is a way across that is not a ford, and not a bridge."
 
 On the left bank, a narrow path runs into the reeds. On the right, a rope hangs from a tree.
 

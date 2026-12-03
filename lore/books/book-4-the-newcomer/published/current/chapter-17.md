@@ -12,7 +12,7 @@ And there is another kind of work, too.
 
 The Works is moving. All along the long road, its wagons are rolling up towards the Battlemage Keep: grain, timber, tools, brass. And the Horde has noticed. One night, at a fire in the woods, a Horde raider with a rusty helmet sits down beside you and pours you a cup of something hot.
 
-"You know these roads," he says. "Better than anyone. We could use a guide." He jingles a purse. "The Works' wagons go by the Pine Road on Thursdays. Very heavy wagons. Very few guards."
+"You know these roads. Better than anyone. We could use a guide." He jingles a purse. "The Works' wagons go by the Pine Road on Thursdays. Very heavy wagons. Very few guards."
 
 You think of the Works, and the Heart, and the people walking up the long road behind it. Then you think of the purse.
 

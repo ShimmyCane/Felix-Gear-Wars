@@ -2,7 +2,7 @@
 
 After the pines, the captain calls you to the front of the wagon train and pins a strip of red cloth to your sleeve. It is Captain Greaves, from the Works' gate.
 
-"Sergeant," says Captain Greaves. "Of the wagon guard. All of it. Twenty spears." She does not smile; she never does. "Holm says you're the steadiest he has. Don't make him a liar."
+"Sergeant. Of the wagon guard. All of it. Twenty spears." She does not smile; she never does. "Holm says you're the steadiest he has. Don't make him a liar."
 
 Twenty spears. You walk back along the wagon train and look at them: your guard. They are mostly young, mostly farm children who joined the Works because the floods took their fields. They are tired. Their feet are bleeding inside their boots. Three of them are asleep standing up. One is crying quietly behind the stores wagon and pretending he is not.
 

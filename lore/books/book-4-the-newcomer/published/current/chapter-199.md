@@ -10,7 +10,7 @@ He listens without saying anything, turning his mug round and round on the table
 
 He pushes the ledger across the table to you.
 
-"Keep it properly," he says. "From now on. And then go and look at that village. I would like to know what my nephew has been doing with my flour. I think I know. I would like to be sure."
+Bartle shrugs. "Keep it properly. From now on. And then go and look at that village. I would like to know what my nephew has been doing with my flour. I think I know. I would like to be sure."
 
 You could go with Corin to the village yourself. Or you could ask Bartle to send Corin away, and keep the books honest the hard way.
 

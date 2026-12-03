@@ -6,7 +6,7 @@ The rune-readers are a strange lot. They talk to themselves, and to the walls, a
 
 There is a rune-reader here called Juno Reyes, who grew up in the marsh. She can see things the others can't. She goes out at night and comes back with mud on her boots and a look on her face.
 
-"Lanterns," says Juno. "Out on the marsh. Somebody's been putting them out, one by one. The Marsh Witch. But nobody knows who made them in the first place, or what they're for."
+Juno takes a breath. "Lanterns. Out on the marsh. Somebody's been putting them out, one by one. The Marsh Witch. But nobody knows who made them in the first place, or what they're for."
 
 From the top of the tower, on a dark night, you can see them: little lights, far out on the water, bobbing and shining, cold and blue and very beautiful. You could study them. You could study anything, if you had one on your desk.
 

@@ -8,7 +8,7 @@ You open the door and there are thirty beds in two rows, with a lamp between eac
 
 At the far end a very old woman looks up from her pillow, sees the tin in your pocket, and smiles as if she knew it.
 
-"Another healer," she says. "Good. The last one read to us."
+"Another healer. Good. The last one read to us."
 
 There is a chair by the first bed. It looks as if it has been waiting a long time.
 

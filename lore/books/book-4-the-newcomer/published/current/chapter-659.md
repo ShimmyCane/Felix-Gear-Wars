@@ -8,7 +8,7 @@ It is a bright cold morning on the river. A line of stakes marks where the stone
 
 Mott, who has not been seen on his feet for years, walks slowly down the bank with a stick in one hand and your elbow in the other. He stops at the first stake. He looks down at it for some time.
 
-"I dreamed it," he says. "The whole thing. And then I woke, and it was true."
+Mott pauses. "I dreamed it. The whole thing. And then I woke, and it was true."
 
 On the far side, a small crowd has gathered. They are all looking at you.
 

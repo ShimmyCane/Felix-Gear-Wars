@@ -14,6 +14,6 @@ At noon she comes back, and stays to count. She does it very neatly, with her to
 
 "I am."
 
-"I will do it," says Linnet. "Every day. For ever."
+Linnet smiles a little. "I will do it. Every day. For ever."
 
 The stall is busy, and the bread is warm. To be continued.

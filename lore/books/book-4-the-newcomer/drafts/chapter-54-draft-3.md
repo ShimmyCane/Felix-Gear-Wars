@@ -12,11 +12,11 @@ Oda wakes up. She looks at your gear for a long time without saying anything. Th
 
 Somebody else is looking too. A trader from the Brass Hills has come up the hill to sell Oda a sack of pegs. He is a short man with a long coat and a very short beard, and his name is Hask. He has stopped in the doorway, and he is staring at your gear the way a cat stares at cream.
 
-"Who cut that?" says Hask. "The teeth. Who cut the teeth like that?"
+Hask tilts his head. "Who cut that?" "The teeth. Who cut the teeth like that?"
 
 You say you did.
 
-Hask smiles. He has a gold tooth. "I'll give you a silver for it," he says. "Two. And two more for every one you cut me after."
+Hask smiles. He has a gold tooth. "I'll give you a silver for it. Two. And two more for every one you cut me after."
 
 Oda says nothing at all. She is watching you, to see what you will do.
 

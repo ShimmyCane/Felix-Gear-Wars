@@ -10,7 +10,7 @@ You hold the key in your hand, and it is warm. The clerk offers to take it, then
 
 At the door, the old woman from the long room is waiting, in a wheelchair with a rug, and a hat with a feather. She has a very small, very steady smile.
 
-"I have something for you," she says. "It is rather rare. Or you may simply go back."
+"I have something for you. It is rather rare. Or you may simply go back."
 
 You could reach for something rarer. Or you could go back to the road.
 

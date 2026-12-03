@@ -10,7 +10,7 @@ You are on page nine. Beside your name she has written: *Pays. Nervous. Kind to 
 
 She is standing behind you with her hands folded. She does not seem angry. She seems, if anything, rather interested to see what you will do.
 
-"It is not for anything," she says. "It is only so I remember."
+"It is not for anything. It is only so I remember."
 
 You could share what you take, and let her keep the book. Or you could keep it all, and take the book.
 

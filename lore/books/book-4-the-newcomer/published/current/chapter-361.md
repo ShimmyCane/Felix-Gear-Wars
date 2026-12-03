@@ -6,7 +6,7 @@ It is a cold bright morning. Below you the yard is a small square of boots and d
 
 *Wind.*
 
-"I thought I would be good at it," she says. "I wanted to be. Everybody was. And then it all came at once, the noise and the spears and everyone looking."
+Bea looks at you. "I thought I would be good at it. I wanted to be. Everybody was. And then it all came at once, the noise and the spears and everyone looking."
 
 You tell her what Thorne told you: the drill is not for the enemy. It is so that when the day comes, your hands know what to do while your head is busy being frightened.
 

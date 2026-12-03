@@ -8,7 +8,7 @@ It takes a year of reading by candlelight with a glass. The handwriting is the s
 
 The launch is in the Keep's long room, with a barrel of cider and a plate of biscuits. It is a very small crowd, and a very proud one. And in the middle of it, in a wheelchair with a rug over his knees, is Captain Cogsworth himself, very old and very pleased.
 
-"I did not think anyone could read it," he says. "I did not think anyone would."
+"I did not think anyone could read it. I did not think anyone would."
 
 He gets through three biscuits and a long speech about gears. At the end, he asks you to sign his copy.
 

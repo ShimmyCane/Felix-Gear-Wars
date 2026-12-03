@@ -6,7 +6,7 @@ They are tall, dark trees, close together, and the road between them is narrow a
 
 Sergeant Holm walks at the front, and he does not like the pines.
 
-"Too quiet," says Holm. "No birds. Birds go quiet when there's somebody in the trees."
+Holm takes a breath. "Too quiet. No birds. Birds go quiet when there's somebody in the trees."
 
 You listen. He is right. There is nothing. Not a bird, not a squirrel. Only the creak of the wagon and the tick of the Heart in its straw, which suddenly sounds very loud.
 

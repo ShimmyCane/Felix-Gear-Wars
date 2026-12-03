@@ -8,7 +8,7 @@ It is a big, old, bronze one, hung in a small wooden frame, with a rope worn smo
 
 The girl with the rope rings it with you. She is not so much a girl now, but she is still the girl with the rope. She stands at the other end of the frame with a grin and a firm grip, and on the count of three you both pull.
 
-"Ready?" she says. "One. Two."
+"Ready?" "One. Two."
 
 The sound goes out across the whole valley, over the wall and the river and the hill. Somewhere, far off, a dog begins to bark, and a cock answers.
 

@@ -12,7 +12,7 @@ And there are people, coming up the hill towards you. A great many of them. They
 
 You are not alone. Lisk comes through the ring a moment after you, out of breath and carrying three notebooks and an umbrella, and looks around at the two suns with an expression of pure joy.
 
-"I'd hoped it would be like this," says Lisk. "I only hoped."
+Lisk smiles a little. "I'd hoped it would be like this. I only hoped."
 
 You stay.
 

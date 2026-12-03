@@ -10,7 +10,7 @@ The Horde archers on the bank have lowered their bows. One of them starts to cla
 
 Osric stands in the middle of the road, covered in mud to the eyebrows, wearing a smile that you have never seen on him before.
 
-"It worked," he says. "I did not think it would."
+Osric smiles a little. "It worked. I did not think it would."
 
 The tank needs a name, and the track needs mending. You could name it The Goose, and let the whole valley sing about it. Or you could keep quiet and fix the tracks.
 

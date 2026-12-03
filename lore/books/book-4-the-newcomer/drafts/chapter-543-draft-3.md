@@ -6,7 +6,7 @@ It is not a long walk, but it is a careful one. The hermit steps over roots with
 
 *Tweet.*
 
-"That whistle will find me," says the hermit. "If you blow it twice, near any pine. Don't blow it for nothing."
+The hermit smiles a little. "That whistle will find me. If you blow it twice, near any pine. Don't blow it for nothing."
 
 Then the hermit puts out a brown hand, and for a moment looks surprised, as if it had been a long time since anyone shook it.
 

@@ -6,7 +6,7 @@ You give him what the Works would like to hear. It is smooth and reasonable and 
 
 *Zzz.*
 
-"Good," he says. "Now the true one."
+Mott takes a breath. "Good. Now the true one."
 
 Then the eye closes, and the snore resumes, as if nothing had been said. Hobb, across the fire, is carefully looking at his boots.
 

@@ -7891,7 +7891,7 @@ window.FGW_LORE = {
   {
    "no": 4,
    "title": "The Newcomer",
-   "version": 20,
+   "version": 21,
    "chapters": [
     {
      "n": 1,
@@ -8018,13 +8018,13 @@ window.FGW_LORE = {
      "paragraphs": [
       "The wall is taller up close than it looked from the road, and much more crowded.",
       "A woman with a scar across her chin pushes a spear into your hands without looking at you. Everyone calls her Sergeant Thorne. The spear is heavier than you expected. The point is bright and the shaft is smooth where a hundred other hands have held it.",
-      "\"Point goes towards them,\" says Thorne. \"That's the whole lesson. Up you go.\"",
+      "Thorne takes a breath. \"Point goes towards them. That's the whole lesson. Up you go.\"",
       "Along the top of the wall, people are standing shoulder to shoulder: farmers, bakers, an old man in his slippers. And between them, here and there, are the strangest soldiers you have ever seen. They are small, about as tall as your shoulder, made of brass and painted tin, with little round helmets, and they stand perfectly still until the bell rings again. Then all of them turn their heads at once, towards the road.",
       "\"Gear-fighters,\" says the old man in slippers, when he sees you staring. \"The Heart makes them. Up on the hill. Don't ask me how. Ask Oda.\"",
       "Down the road, the red shape has become a crowd of soldiers in red coats and rusty helmets, banging their shields and singing something rude. The Rust Horde. You have heard of it. Everyone has heard of it.",
       "At the end of the wall, a young captain called Rook is asking for volunteers. Not for the wall: for something else.",
-      "\"I need someone small and quick,\" says Captain Rook, \"to slip out through the reeds and count their tents. We don't know how many are behind this lot. Could be ten. Could be a thousand.\"",
-      "Thorne snorts. \"Nobody goes out there,\" she says. \"You'd be mad.\"",
+      "Rook folds his arms. \"I need someone small and quick to slip out through the reeds and count their tents. We don't know how many are behind this lot. Could be ten. Could be a thousand.\"",
+      "Thorne snorts. \"Nobody goes out there. You'd be mad.\"",
       "Rook looks along the line, and stops at you."
      ],
      "audio": "audio/lore/book4-ch02.mp3",
@@ -8106,7 +8106,7 @@ window.FGW_LORE = {
      "epilogue": false,
      "paragraphs": [
       "The old woman with the oil can does not look round, but she knows you are there.",
-      "\"If you're going to follow me,\" she says, \"carry this.\" And she hands you the oil can.",
+      "\"If you're going to follow me carry this.\" And she hands you the oil can.",
       "Her name is Oda. You learn that from the people who wave to her as she passes. She climbs to the top of the hill without stopping once, and you are out of breath by the time you reach the wooden roof.",
       "Under the roof is a great wheel, taller than a house, turning slowly. And beside it is a board of dark old wood, covered all over in little brass pegs, row after row. In the middle, a big golden gear is turning, slow and steady, in time with the sound under the ground.",
       "*Tick.*",
@@ -8114,8 +8114,8 @@ window.FGW_LORE = {
       "She takes a small brass gear from her apron, presses it onto a peg, and it begins to turn. *Click. Click. Click.* A little window in its middle fills up, and fills up, until, with a *clack*, it tips open, and out tumbles a brass spearman no taller than your knee. He grows as he walks. By the time he reaches the edge of the hill, he is as tall as your shoulder, and he marches down towards the wall as if he knows exactly where he is needed.",
       "You stare.",
       "Behind the wheel, under a blanket on a camp bed, someone is groaning. And another. There are five of them, soldiers from the wall, with bandages and pale faces. A young person with untidy hair is going from one to the next with a bowl of water. They look up at you, and then at the oil can, and then at Oda.",
-      "\"Ivo,\" says Oda. \"We have a helper.\"",
-      "\"Good,\" says Ivo. \"We need about ten.\""
+      "Oda looks at you. \"Ivo. We have a helper.\"",
+      "Ivo folds their arms. \"Good. We need about ten.\""
      ],
      "audio": "audio/lore/book4-ch03.mp3",
      "timing": {
@@ -8216,10 +8216,10 @@ window.FGW_LORE = {
       "\"Don't,\" says a voice. It belongs to a girl about your own age, with flour on her nose and a great sack on her back. \"Old Bartle will know. He counts them.\"",
       "Her name is Linnet.",
       "She looks at your dusty boots, and your empty bag, and seems to understand everything at once. She tears a corner off her own loaf and gives it to you. It is the best thing you have ever tasted.",
-      "\"There's two ways to eat in this meadow,\" she says, \"if you're new. You can carry sacks for Bartle at the mill. He pays a penny a sack, which is an honest penny, and you'll ache all over. Or you can do what everyone pretends they don't do.\"",
+      "Linnet smiles a little. \"There's two ways to eat in this meadow if you're new. You can carry sacks for Bartle at the mill. He pays a penny a sack, which is an honest penny, and you'll ache all over. Or you can do what everyone pretends they don't do.\"",
       "She nods across the square.",
       "At the far end of the market, under a striped awning, sits a very large man in a red coat with brass buttons, eating a pie. He is Horde. You can tell by the coat. But he is not marching; he is sitting at a table with a purse on his belt as big as a cabbage, and nobody is chasing him away.",
-      "\"Baron Brassback's paymaster,\" says Linnet. \"Brassback's on our side now, mostly. His paymaster comes to buy bread for the friendly companies. He pays in silver and he never counts his change.\"",
+      "Linnet pauses. \"Baron Brassback's paymaster. Brassback's on our side now, mostly. His paymaster comes to buy bread for the friendly companies. He pays in silver and he never counts his change.\"",
       "The purse on his belt is very loose. He is looking at his pie.",
       "\"I'm not saying do it,\" says Linnet quickly. \"I'm saying people do.\""
      ],
@@ -8315,7 +8315,7 @@ window.FGW_LORE = {
       "The gear-fighters go first. They step down off the wall in a neat line, the brass spearmen at the front, and they hold. The Horde crashes into them like a wave on a rock. A brass spearman goes down, and then gets up again, and then goes down for good, his helmet rolling away down the slope. A Horde soldier climbs over him and reaches the foot of the wall.",
       "There is a ladder. There is a red coat at the top of it. There is a rusty sword, swinging at your face.",
       "You do not think. You push with the spear, the way the woman showed you, and the ladder tips back, and the soldier goes with it, yelling, into the crowd below.",
-      "\"Not bad,\" says Thorne. Her own spear is dark at the tip. \"Again.\"",
+      "\"Not bad.\" Her own spear is dark at the tip. \"Again.\"",
       "Along the wall, the line holds, bending a little here and there. The gear-fighters below are keeping the Horde busy, but there are gaps between them, and the Horde keeps finding the gaps.",
       "And then you see it. Halfway down the slope, standing on a rock and shouting orders, is a Horde captain in a helmet with a great red plume. He is alone. All his soldiers are ahead of him, at the wall. If someone reached him, the whole wave might break.",
       "It is a long way down, and there is nobody between you and him.",
@@ -8420,11 +8420,11 @@ window.FGW_LORE = {
       "\"Ow,\" you say, before you can stop yourself.",
       "\"Oof,\" says the somebody, and falls over you.",
       "It is a Horde scout. A young one, not much older than you, in a red coat that is too big for him, with mud all over his face. He sits up and stares at you, and you stare at him, and for a long moment neither of you moves.",
-      "\"You're not one of us,\" he says.",
+      "\"You're not one of us.\"",
       "\"No,\" you say.",
       "\"Are you a spy?\"",
       "You don't answer. He looks at you for a while longer, then shrugs, and holds out a muddy hand.",
-      "\"I'm Grub,\" he says. \"I'm supposed to be a scout too. I'm not very good at it.\" He nods at the camp. \"Come and sit by the fire if you like. It's warmer than the reeds. Nobody'll notice one more. They never notice me.\"",
+      "\"I'm Grub. I'm supposed to be a scout too. I'm not very good at it.\" He nods at the camp. \"Come and sit by the fire if you like. It's warmer than the reeds. Nobody'll notice one more. They never notice me.\"",
       "Behind you, far away, the bell on the bridge begins to ring again. The wall needs to know what you have seen. But the fire looks very warm."
      ],
      "audio": "audio/lore/book4-ch06.mp3",
@@ -8521,7 +8521,7 @@ window.FGW_LORE = {
      "paragraphs": [
       "For the rest of that morning, and the next, and the one after that, Oda teaches you the pegboard.",
       "She does not explain much. She puts a gear in your hand and watches what you do with it. You learn by getting it wrong. A gear on a peg too far from the golden gear just sits there. A gear whose teeth do not quite meet grinds and sticks. A gear pressed on top of another gear of the same kind becomes one bigger, stronger gear, and the fighter that tumbles out of it is bigger and stronger too.",
-      "\"Two small, or one big?\" asks Oda. \"Which is better?\"",
+      "Oda raises an eyebrow. \"Two small, or one big?\" \"Which is better?\"",
       "You think about it. \"It depends what's coming up the road,\" you say.",
       "Oda nods, very slightly, which is the most she ever does.",
       "The gears cost brass, and the brass comes from the hills in sacks, and every gear costs a little more than the one before. By the end of the week you can feel the board in your sleep: where the gaps are, which gears turn fastest, how long until the next fighter tumbles out.",
@@ -8779,14 +8779,14 @@ window.FGW_LORE = {
      "epilogue": false,
      "paragraphs": [
       "Bartle the miller has a beard like a haystack and a voice like a cart going over cobbles.",
-      "\"A penny a sack,\" he says. \"Carry them from the boat to the mill and up the stairs. Drop one and it's two pennies off. Eat any and I'll know.\"",
+      "Bartle folds his arms. \"A penny a sack. Carry them from the boat to the mill and up the stairs. Drop one and it's two pennies off. Eat any and I'll know.\"",
       "You carry sacks all day. By noon your back hurts. By evening everything hurts, including parts of you that you did not know you had. But at sunset Bartle counts out your pennies onto the table one at a time, and every one is there, and you go to sleep in the loft above the millstones with flour in your hair and the river turning the wheel below you, and you feel, for the first time since you came, as if you belong somewhere.",
       "You carry sacks for weeks. You get stronger. Bartle starts to talk to you, a little. He shows you how the millstones are set, and how you can tell good flour from bad by rubbing it between your fingers.",
       "Then one morning he comes down the stairs with a big book under his arm and drops it on the table.",
       "\"My eyes are going,\" he says gruffly. \"Can't read my own numbers any more. Every sack in, every sack out, every penny paid. Somebody has to keep it.\" He looks at you sideways. \"Can you count?\"",
       "You can count. You are not sure about books.",
       "That same week, Linnet finds you behind the mill, with flour on her nose as usual.",
-      "\"You know Bartle never checks the little sacks,\" she says. \"The half-sacks, for the bakers. If one or two were a bit lighter, nobody would know. There's a man at the inn who buys flour cheap and asks no questions.\" She grins. \"Just a little. A scoop here and there.\"",
+      "\"You know Bartle never checks the little sacks. The half-sacks, for the bakers. If one or two were a bit lighter, nobody would know. There's a man at the inn who buys flour cheap and asks no questions.\" She grins. \"Just a little. A scoop here and there.\"",
       "The big book is waiting on the table. The scoop is hanging on its nail."
      ],
      "audio": "audio/lore/book4-ch10.mp3",
@@ -8874,7 +8874,7 @@ window.FGW_LORE = {
       "And then one evening, a letter arrives from three valleys away.",
       "It is from a village called the Gear Works, which has mills and forges and a granary and a great many hands. If the Heart ever needs more people to keep it than one meadow can give, says the letter, it would be welcome there.",
       "Ivo reads it on the hill, beside the Keeping Wheel, with the Heart ticking under the floor. You are there. So is Oda.",
-      "\"A Heart should live where the most people can keep it,\" says Ivo.",
+      "Ivo rubs their chin. \"A Heart should live where the most people can keep it.\"",
       "Oda does not argue.",
       "So the meadow lifts the Heart out of its old hill, on ropes, with many hands. It is round and bronze and about as big as a barrel, and it is warm to the touch. They lay it in a nest of straw on a wagon, wrapped in a blanket like a sleeping baby. The pegboard stays behind. So do the wall, and the bell, and most of the people.",
       "The Works needs guards for the road, and for its gates when the Heart arrives: people who can hold a spear, or a line. It needs crafters too, people who already know a trade: the forge, the runes, the healers' work, the ledgers and the market. And the meadow will still be here, quieter than before, for anyone who wants to stay.",
@@ -9038,11 +9038,11 @@ window.FGW_LORE = {
       "The Works' guard is twenty people, a gatehouse, and a captain who shouts.",
       "You stand on the Works' gate in the rain and the sun and the snow, year after year. You learn to tell a trader from a thief by the way they walk, and a Horde scout from a lost shepherd by their boots. The Heart sits in the middle of the Works, ticking, and every mill and forge and loom in the village turns a little with it. Nobody gets near it without passing you.",
       "The Works is nothing like the meadow. It is loud and busy and full of people counting things. And the person who counts the most is a girl called Mara Quill, who was small when the Heart arrived, and stood on a barrel to watch it come in. She grows up with a pencil in her hand. By the time she is grown, she keeps the Works' books, and she counts every sack twice.",
-      "\"Counting once is how a village gets surprised,\" says Mara.",
+      "Mara pauses. \"Counting once is how a village gets surprised.\"",
       "Then the river begins to flood. A little, at first. Then more, every spring. The water comes up over the mill-race and into the bottom of the granary, and one terrible year it takes the old mill, stone by stone.",
       "The Works decides to move: all of it, up the long road, to the old Battlemage Keep on the highest hill, where no flood can reach. The Heart will go first, on a wagon, in its nest of straw. The rest of the village will follow.",
       "The captain of the guard, Greaves, calls you in.",
-      "\"Two jobs,\" says Captain Greaves. \"I need guards on the Heart's wagon, all the way up the long road. It's weeks of walking, and the Horde will hear the Heart ticking from miles off, and they will come. Or,\" and she looks at you sideways, \"Mara Quill wants a guard of her own, for the stores wagon. She says anyone who stands next to her all day had better learn to count.\""
+      "\"Two jobs. I need guards on the Heart's wagon, all the way up the long road. It's weeks of walking, and the Horde will hear the Heart ticking from miles off, and they will come. Or,\" and she looks at you sideways, \"Mara Quill wants a guard of her own, for the stores wagon. She says anyone who stands next to her all day had better learn to count.\""
      ],
      "audio": "audio/lore/book4-ch12.mp3",
      "timing": {
@@ -9507,7 +9507,7 @@ window.FGW_LORE = {
       "Mara Quill counts the stores every evening by lamplight: every sack, every barrel, every bundle of firewood. And now, so do you.",
       "At first you only read the numbers out to her. Then you write them down. Then, one evening, she hands you the ledger and the pencil and goes to bed, and you sit up half the night counting by yourself, terrified of getting one wrong.",
       "\"Twenty-two sacks of flour,\" you tell her in the morning.",
-      "\"Did you count twice?\" asks Mara.",
+      "Mara raises an eyebrow. \"Did you count twice?\"",
       "You did.",
       "She nods, and that is all, but you know it is a great deal.",
       "The Works is on the long road now, moving up to the Battlemage Keep, and the stores are everything. Every mouth on the road eats out of them. Every day, there is a little less in the sacks, and the road is still long.",
@@ -9605,7 +9605,7 @@ window.FGW_LORE = {
       "The traders keep books, some of them. Most don't. The ones who don't end up arguing about who owes what, and the arguments end with knives.",
       "And there is another kind of work, too.",
       "The Works is moving. All along the long road, its wagons are rolling up towards the Battlemage Keep: grain, timber, tools, brass. And the Horde has noticed. One night, at a fire in the woods, a Horde raider with a rusty helmet sits down beside you and pours you a cup of something hot.",
-      "\"You know these roads,\" he says. \"Better than anyone. We could use a guide.\" He jingles a purse. \"The Works' wagons go by the Pine Road on Thursdays. Very heavy wagons. Very few guards.\"",
+      "\"You know these roads. Better than anyone. We could use a guide.\" He jingles a purse. \"The Works' wagons go by the Pine Road on Thursdays. Very heavy wagons. Very few guards.\"",
       "You think of the Works, and the Heart, and the people walking up the long road behind it. Then you think of the purse.",
       "Or you could take the work you know is honest, more or less, and keep the books straight for every trader who pays you, even when what they are trading is not."
      ],
@@ -9701,7 +9701,7 @@ window.FGW_LORE = {
       "The crossbows are hard. The bow part is easy. The trigger is not. It has to hold the string back, tight as a drum, and then let it go all at once, and it keeps jamming. Sela has tried three ways. None of them is quite right.",
       "One night, alone at the forge, you take one apart and lay its pieces out on the bench, and stare at them. There is a better way. You can almost see it: a little hooked piece, a spring, a catch that slides instead of drops. It would take weeks of work to try it, and you might be wrong.",
       "In the morning, the Works' quartermaster comes in, tapping his foot.",
-      "\"Sela says you're the quickest on the hammer,\" he says. \"The order's late. If you cut a few corners, skip the tempering, you could have twenty done by Friday. Nobody'd know the difference.\" He drops a purse on the bench. \"Bonus, for speed.\"",
+      "\"Sela says you're the quickest on the hammer. The order's late. If you cut a few corners, skip the tempering, you could have twenty done by Friday. Nobody'd know the difference.\" He drops a purse on the bench. \"Bonus, for speed.\"",
       "The pieces of the trigger are still lying on the bench, waiting."
      ],
      "audio": "audio/lore/book4-ch18.mp3",
@@ -9783,7 +9783,7 @@ window.FGW_LORE = {
       "The tower stands on a hump of dry land at the edge of the Wizards' Marsh, crooked and grey, with a crooked grey roof. Inside, every wall is covered in marks.",
       "The rune-readers are a strange lot. They talk to themselves, and to the walls, and sometimes to the marks. They make you copy runes for a year before they let you read one. Your fingers ache from the pen. Your eyes ache from the candles. But slowly, the marks start to mean things. This one means *turn*. This one means *hold*. This one, on Captain Cogsworth's oldest gears, means something like *keep going*, and something like *heart*, at the same time.",
       "There is a rune-reader here called Juno Reyes, who grew up in the marsh. She can see things the others can't. She goes out at night and comes back with mud on her boots and a look on her face.",
-      "\"Lanterns,\" says Juno. \"Out on the marsh. Somebody's been putting them out, one by one. The Marsh Witch. But nobody knows who made them in the first place, or what they're for.\"",
+      "Juno takes a breath. \"Lanterns. Out on the marsh. Somebody's been putting them out, one by one. The Marsh Witch. But nobody knows who made them in the first place, or what they're for.\"",
       "From the top of the tower, on a dark night, you can see them: little lights, far out on the water, bobbing and shining, cold and blue and very beautiful. You could study them. You could study anything, if you had one on your desk.",
       "But the older rune-readers say the most important thing is right under your feet: the Heart's ticking. They say that if you listen long enough with the right runes, you can hear what it is saying. You would need to be very good at the runes already.",
       "Juno is pulling on her boots to go out to them tonight, and she looks at you as if there might be room for one more.",
@@ -9941,9 +9941,9 @@ window.FGW_LORE = {
      "paragraphs": [
       "Old Crow lets you help him dig, and then, one day, he lets you read his book.",
       "It is black, with a cracked cover, and it is full of marks you have never seen. They are not like the runes on Cogsworth's gears. They are darker, and older, and they seem to move a little when you are not looking straight at them.",
-      "\"Grave runes,\" says Crow. He sits on the edge of a half-dug grave with his feet dangling. \"The old keepers used them. A long time ago. Before the Heart.\" He coughs, for a long time. \"Say them over a grave, and the one inside sits up. Not themselves, mind. Not who they were. Just the bones and the armour, doing what you tell them.\"",
+      "\"Grave runes.\" He sits on the edge of a half-dug grave with his feet dangling. \"The old keepers used them. A long time ago. Before the Heart.\" He coughs, for a long time. \"Say them over a grave, and the one inside sits up. Not themselves, mind. Not who they were. Just the bones and the armour, doing what you tell them.\"",
       "You look across the grave field, at the rows of little stones. And past it, at the old battlefield below the wall, where the Horde's dead were buried in a great pit, rusted armour and all, years ago.",
-      "\"I never said them,\" says Crow. \"Not once. My father said them, and his mother before that. I kept the book because somebody has to. And because one day, maybe, somebody might need an army that doesn't eat.\" He holds the book out to you. \"I'm dying. You can have it. Burn it if you want. I never could.\"",
+      "\"I never said them. Not once. My father said them, and his mother before that. I kept the book because somebody has to. And because one day, maybe, somebody might need an army that doesn't eat.\" He holds the book out to you. \"I'm dying. You can have it. Burn it if you want. I never could.\"",
       "The book is warm in your hands. The marks are moving.",
       "Out on the old battlefield, under the grass, a great many rusted helmets are waiting."
      ],
@@ -10279,7 +10279,7 @@ window.FGW_LORE = {
      "paragraphs": [
       "An army is a very hungry thing. You knew that. You did not know how hungry.",
       "Mara Quill hands you the money chest on the first morning, and a ledger, and a pencil, and pats your hand. She is very old now. Her spectacles hang on a string.",
-      "\"Count it twice,\" says Mara. \"Every day. And never let anyone see you worried.\"",
+      "Mara looks at you. \"Count it twice. Every day. And never let anyone see you worried.\"",
       "Every day the gate carries four squads to the far side, and every squad needs bread, boots, arrows, bandages, and someone to pay for them. You pay for them. You count every coin, twice, and write it down, and your hand aches every night from the pencil.",
       "Then the Works hires Captain Clatter's riders.",
       "Clatter is a great clanging woman in old armour, with a laugh you can hear from the other end of the Keep. She was a Horde captain once, long ago, and her riders are the fastest on any road. They are not cheap.",
@@ -10581,7 +10581,7 @@ window.FGW_LORE = {
       "\"I suppose,\" says the Ash Wizard, crossly, \"you'll want someone to help me lay the cloud.\"",
       "It is the hardest spell you have ever seen: a great dark cloud of ash, spread over the whole sky, held there by twenty runes at once. He needs a second pair of hands.",
       "But on the other side of the hill, in the dark, you have seen something else. A ring of gears, half-buried in the grass, like the gate under the Keep but smaller and older. Inside it, the air is not silver. It is gold, and it hums. Shadow Lisk, who knows the rings better than anyone, says this one is different: it does not open onto anywhere he knows. Somewhere nobody has been.",
-      "\"Not yet,\" says Lisk. \"Not this one. Not until we know.\"",
+      "Lisk takes a breath. \"Not yet. Not this one. Not until we know.\"",
       "The gold is humming."
      ],
      "audio": "audio/lore/book4-ch27.mp3",
@@ -10834,7 +10834,7 @@ window.FGW_LORE = {
       "Then two different people come to you on the same day.",
       "The first is the foundry master, with a drawing. It shows a great slow soldier in armour so thick it would clank like a kitchen: a tank, he calls it. Two of them would walk through the Horde's lines like a ship through waves. They will take every bit of skill and every bit of brass the foundry has. They will win battles.",
       "The second is Osric Fenn, Tobin's builder, home for a few days with a bandaged arm. He has a drawing too. It shows a bridge: seven arches, over the great river below the Keep, where the floods come every spring and the ferry sinks every other year.",
-      "\"After the war,\" says Osric, \"people will need to get across that river. To farms, and markets, and each other. Every year it isn't built, someone drowns.\" He grins. \"And I have a joke I want to carve on the keystone.\"",
+      "\"After the war people will need to get across that river. To farms, and markets, and each other. Every year it isn't built, someone drowns.\" He grins. \"And I have a joke I want to carve on the keystone.\"",
       "The foundry cannot build both. Not this year. The tanks would win the war faster. The bridge would last for a hundred years."
      ],
      "audio": "audio/lore/book4-ch30.mp3",
@@ -11109,7 +11109,7 @@ window.FGW_LORE = {
       "The other share-holders have ideas.",
       "\"Pay them less,\" says one, a thin man with very clean hands. \"They'll take it. Where else will they go? Work them longer. Sell the brass dear. In five years you'll own the hills.\"",
       "The workers have ideas too. One of them, a woman with burn scars all up her arms from the pouring, comes to your office at the end of a shift.",
-      "\"We don't want to be rich,\" she says. \"We want to be safe. Fair pay, a short day on Saturdays, and somebody to fix the pouring ladle before it kills someone. That's all.\"",
+      "\"We don't want to be rich. We want to be safe. Fair pay, a short day on Saturdays, and somebody to fix the pouring ladle before it kills someone. That's all.\"",
       "You look at the books. You can see both futures, clear as a sum."
      ],
      "audio": "audio/lore/book4-ch33.mp3",
@@ -11300,7 +11300,7 @@ window.FGW_LORE = {
       "In the afternoons, you teach. That was not part of the plan, but the young ones keep turning up at the door, asking to learn, and you cannot turn them away. You teach them what you were taught, and what you learned yourself on the long road and the bell road and all the other roads: clean water first, always. Then a clean cloth. Then stay.",
       "There are never enough beds.",
       "One cold morning there are three people waiting at the door when you open it. A town councillor's son, with a sprained wrist. A baker with a burn. And a Horde woman with a baby who is very hot and very quiet, and who is not crying, which is the worst sign of all.",
-      "The councillor's son sniffs. \"We were here first,\" he says. \"And we pay taxes. They don't.\"",
+      "The councillor's son sniffs. \"We were here first. And we pay taxes. They don't.\"",
       "Your students are watching. They are learning from what you do, every day, more than from anything you say.",
       "There are two kinds of keeper you could be now, and both of them are good. You could pour everything into the students, and make a hundred healers to go out into the valley. Or you could fight for the ones nobody else will treat."
      ],
@@ -11387,7 +11387,7 @@ window.FGW_LORE = {
       "*Tick.*",
       "It is in time with the Heart. You have heard the Heart every day of your life, since the morning you came to the meadow. You would know it anywhere. But underneath it, so faint you can only hear it if you are already listening, there is another tick, answering.",
       "Lisk is sitting on a rock beside the ring, very thin, with his cap in his hands. He has been here for months.",
-      "\"I couldn't go through,\" says Lisk. \"Not alone. Not without telling someone.\" He looks at you. \"But you could. Or you could go back and tell them what we found. One of us should.\"",
+      "\"I couldn't go through. Not alone. Not without telling someone.\" He looks at you. \"But you could. Or you could go back and tell them what we found. One of us should.\"",
       "The gold is humming. You could sit beside it, and listen, and learn what the second tick is saying. Or you could sit down with your notebook, and write down everything, every ring and every road, before anything else happens."
      ],
      "audio": "audio/lore/book4-ch36.mp3",
@@ -11502,7 +11502,7 @@ window.FGW_LORE = {
       "They have been settling in the valley since the truce: soldiers who put down their spears, families who walked down out of the hills with everything they owned on their backs. They have built houses on the far side of the river. They have farms. Their children go to the same school as everyone else's. And the old villagers, the ones who held the wall and walked the long road, do not trust them.",
       "Tonight the hall is split down the middle. On one side, the Horde folk, quiet, standing close together. On the other side, the old villagers, arms folded.",
       "\"They burned our fields,\" says an old farmer, loudly. \"My father died at the wall. And now they want a seat on the council?\"",
-      "A young Horde man with a farmer's hands stands up. \"I was carried down from the hills in a basket,\" he says. \"I don't remember any fields. I only want my children to be safe.\"",
+      "A young Horde man with a farmer's hands stands up. \"I was carried down from the hills in a basket. I don't remember any fields. I only want my children to be safe.\"",
       "Everyone is looking at you. Both sides think you are on theirs."
      ],
      "audio": "audio/lore/book4-ch37.mp3",
@@ -11581,7 +11581,7 @@ window.FGW_LORE = {
       "Your hands are cold on the rail of the Keep's steps. Children in the valley know your name now, and some of them know a story about you, and the stories are only half true, which is about right for stories.",
       "One evening, Pim sends for you.",
       "Pim is in the cellar of the Keep, sitting on a barrel, with the ledger closed for once. Upstairs, the old Rust King is asleep in his chair by the Heart. Captain Rivet is snoring beside him with a plate of biscuit crumbs on his knee.",
-      "\"Listen,\" says Pim. \"Just listen.\"",
+      "Pim looks at you. \"Listen. Just listen.\"",
       "You sit down on the next barrel. You listen.",
       "*Tick.*",
       "The Heart, steady and slow, the way it has ticked every day since the morning you walked into the meadow with dust on your boots and nothing in your bag.",
@@ -11742,7 +11742,7 @@ window.FGW_LORE = {
       "You train the watch, the young ones in their blue coats, and you teach them what Sergeant Thorne taught you on the first morning: point goes towards them. That's the whole lesson. And then, when they are ready, the rest of it: that a wall is not for keeping people out. It is for keeping people safe long enough to decide whether to let them in.",
       "One cold morning, a company of the Horde comes down the road, red coats and rusty spears, the last ones who never heard about the truce. The bell rings. You climb the stairs to the top of the wall and stand there. When the company sees who is on the wall, it stops.",
       "The Horde captain takes off her helmet and walks up to the gate alone.",
-      "\"They told us about you,\" she says. \"In the hills. They said, there's someone on the wall at the Stone Gate who's been there since the meadow days, and if they're still standing, don't bother.\"",
+      "The horde captain shrugs. \"They told us about you. In the hills. They said, there's someone on the wall at the Stone Gate who's been there since the meadow days, and if they're still standing, don't bother.\"",
       "You let her in, and give her some bread.",
       "Dunya Sable is waiting at the east tower when you come down, with two mugs of tea and the look of someone who has been counting the minutes. You sit together on the top stone, and watch the road. Neither of you says much. Neither of you needs to.",
       "On the top stone, by the east tower, somebody has carved your trade, and nothing else: *Keeper.*",
@@ -11863,7 +11863,7 @@ window.FGW_LORE = {
       "It is not your meadow. The grass is a different green and the sky is a different blue, and there are two suns, one big and one small. But there is a hill, with a roof on top, and under the roof there is a wheel, turning. And under the wheel, ticking in time with your own Heart a whole world away, there is another Heart.",
       "And there are people, coming up the hill towards you. A great many of them. They have been waiting for someone to answer for a very long time.",
       "You are not alone. Lisk comes through the ring a moment after you, out of breath and carrying three notebooks and an umbrella, and looks around at the two suns with an expression of pure joy.",
-      "\"I'd hoped it would be like this,\" says Lisk. \"I only hoped.\"",
+      "Lisk smiles a little. \"I'd hoped it would be like this. I only hoped.\"",
       "You stay.",
       "You learn their words. You learn their gears, which are different from yours, and their runes, which are not. You teach them what you know, and Lisk teaches them what Lisk knows, which is more, and takes longer. Slowly, between you, you begin to build a road between the two Hearts, a ring on each side, so that anyone can cross.",
       "Back home, Pim keeps the ring on the Keep's side, and writes every week, letters passed through the gold, about the valley and what the King said that day.",
@@ -12065,7 +12065,7 @@ window.FGW_LORE = {
      "paragraphs": [
       "The wave breaks at last and goes back down the road, grumbling and limping, dragging its ladders behind it.",
       "That night, Sergeant Thorne finds you sitting on the steps of the wall with your spear across your knees.",
-      "\"You held,\" says Thorne. \"Most don't, the first time.\" She hands you a lantern and a blanket that smells of horse. \"East tower. Till dawn. Wake me if anything moves.\"",
+      "\"You held. Most don't, the first time.\" She hands you a lantern and a blanket that smells of horse. \"East tower. Till dawn. Wake me if anything moves.\"",
       "The east tower is cold and very high. From the top you can see the whole meadow asleep behind you, the dark shape of the hill, the river shining. And in front of you, the long slope down to the road, where the Horde's fires are burning in a crooked line, like a necklace somebody dropped.",
       "*Tick.* Even up here, you can hear the Heart.",
       "Below you, at the foot of the tower, the gate guards have lit a brazier and are playing dice for their pay. They are laughing too loudly. One of them keeps winning. One of them keeps losing, and getting angry about it. They wave up at you: come down, there's room, the Horde won't come back tonight.",
@@ -12168,7 +12168,7 @@ window.FGW_LORE = {
      "epilogue": false,
      "paragraphs": [
       "Captain Rook sits you down by the guardhouse fire and puts a mug of something hot into your hands. It tastes of honey and smoke.",
-      "\"Every tent,\" says Rook. \"Every wagon. Every horse. Take your time.\"",
+      "Rook leans closer. \"Every tent. Every wagon. Every horse. Take your time.\"",
       "So you tell him. The cooking pot that takes four soldiers to stir. The wagons in a ring. The horses on a rope line by the stream. The tents, more than anyone on the wall believes, and the big one in the middle with a red flag and two guards who were both asleep.",
       "Rook writes it all down in a little book with a pencil he keeps licking. He does not interrupt. When you stop, he looks up, and for the first time since you came to the meadow, someone looks at you as if you are useful.",
       "\"That,\" says Rook quietly, \"is worth more than a hundred spears.\"",
@@ -12339,9 +12339,9 @@ window.FGW_LORE = {
       "The little window fills, and fills, and with a *clack* a spearman tumbles out a good ten breaths before Oda's gears manage it.",
       "Oda wakes up. She looks at your gear for a long time without saying anything. Then she takes it off the peg, turns it over in her fingers, and puts it back.",
       "Somebody else is looking too. A trader from the Brass Hills has come up the hill to sell Oda a sack of pegs. He is a short man with a long coat and a very short beard, and his name is Hask. He has stopped in the doorway, and he is staring at your gear the way a cat stares at cream.",
-      "\"Who cut that?\" says Hask. \"The teeth. Who cut the teeth like that?\"",
+      "Hask tilts his head. \"Who cut that?\" \"The teeth. Who cut the teeth like that?\"",
       "You say you did.",
-      "Hask smiles. He has a gold tooth. \"I'll give you a silver for it,\" he says. \"Two. And two more for every one you cut me after.\"",
+      "Hask smiles. He has a gold tooth. \"I'll give you a silver for it. Two. And two more for every one you cut me after.\"",
       "Oda says nothing at all. She is watching you, to see what you will do."
      ],
      "audio": "audio/lore/book4-ch54.mp3",
@@ -12502,7 +12502,7 @@ window.FGW_LORE = {
      "paragraphs": [
       "Ivo shows you the herb shelf the next morning.",
       "There are forty jars, and every one has a label in Ivo's untidy writing. Willow bark, for pain. Yarrow, for bleeding. Feverfew, for fevers, which is a sensible name. And one jar at the very end, with a skull drawn on it instead of a word.",
-      "\"Never that one,\" says Ivo. \"Not unless Oda's standing right next to you. And probably not even then.\"",
+      "Ivo smiles a little. \"Never that one. Not unless Oda's standing right next to you. And probably not even then.\"",
       "You learn fast. You learn that most cures are slow, and boring, and mostly a matter of clean water and rest and somebody sitting with you. You learn which leaves to boil and which to crush. You learn that a good healer writes everything down.",
       "And then, three nights later, a fever starts on the camp beds.",
       "One soldier first, the boy who looks after goats. He goes hot, then shivery, then very quiet. Then the man next to him. Then three more. Ivo goes from bed to bed with cold cloths and feverfew tea, slowly, steadily, the way you have been taught.",
@@ -12715,9 +12715,9 @@ window.FGW_LORE = {
       "Then he laughs. It is the biggest laugh you have ever heard, and it goes on for so long that two of the brass buttons on his coat pop off and roll away across the cobbles. Linnet picks them up.",
       "\"An honest thief!\" roars the paymaster. \"In this meadow! Baron Brassback will want to hear about this.\" He wipes his eyes. \"And the key? You'll want to know about the key.\"",
       "He holds up the little brass key on its ring.",
-      "\"Opens the pay chest,\" says the paymaster. \"Brassback's whole company's wages for a month. You had it in your hand and you brought it back.\" He shakes his head, still smiling. \"Do you know how rare that is? I have forty soldiers who would have run for the hills.\"",
+      "\"Opens the pay chest. Brassback's whole company's wages for a month. You had it in your hand and you brought it back.\" He shakes his head, still smiling. \"Do you know how rare that is? I have forty soldiers who would have run for the hills.\"",
       "He pulls out a chair at his table and pushes the rest of his pie towards you.",
-      "\"The Baron's companies need somebody in the meadow,\" says the paymaster. \"Somebody to carry messages. Buy the bread. Carry the pay, now and then, when I'm too fat to walk up the hill. It pays well, and you'd learn a great deal about the Horde, the friendly part of it.\" He taps his nose. \"Or, if you'd rather, I could teach you to count like I do. Every coin, in your head. A paymaster's trick. Useful, for somebody with your hands.\"",
+      "\"The Baron's companies need somebody in the meadow. Somebody to carry messages. Buy the bread. Carry the pay, now and then, when I'm too fat to walk up the hill. It pays well, and you'd learn a great deal about the Horde, the friendly part of it.\" He taps his nose. \"Or, if you'd rather, I could teach you to count like I do. Every coin, in your head. A paymaster's trick. Useful, for somebody with your hands.\"",
       "The pie is very good."
      ],
      "audio": "audio/lore/book4-ch59.mp3",
@@ -12800,7 +12800,7 @@ window.FGW_LORE = {
       "You sit with the ledger open on your knees for a long time, while the millstones grind below you.",
       "Somebody in this mill is taking them. Somebody who knows Bartle's eyes are going. Somebody who is here every day.",
       "Bartle comes up the stairs with two mugs of tea, and sits down heavily across from you.",
-      "\"Well?\" says Bartle. \"Can you make sense of it?\"",
+      "Bartle tilts his head. \"Well?\" \"Can you make sense of it?\"",
       "You could tell him there is something wrong, and offer to find out who. It would take time, and it might mean finding out something you would rather not know. Or you could tell him the book is a mess, but you can keep it from now on, if he pays you properly for it."
      ],
      "audio": "audio/lore/book4-ch60.mp3",
@@ -12990,7 +12990,7 @@ window.FGW_LORE = {
      "paragraphs": [
       "The light on the slope is not a lantern. It is a boy with a candle in a jar, and he is younger than you, and he is shaking so hard the flame jumps.",
       "He wears the Horde's red coat, two sizes too big. He holds a letter against his chest with both hands, the wax seal as big as a coin.",
-      "\"Please,\" he says. \"I'm not supposed to be here. I'm supposed to be at the other camp. I got lost. It's all very bad.\"",
+      "\"Please. I'm not supposed to be here. I'm supposed to be at the other camp. I got lost. It's all very bad.\"",
       "Up on the wall, a horn blows once for the night watch. Captain Rook will be coming down the hill with a spear and a question, and the runner has seen the light of his lamp.",
       "He bolts.",
       "He doesn't bolt far. He trips over a root and sits there with the candle jar rolling away, and the letter still tight in both hands, and he looks up at you as if you were the tallest thing in the world.",
@@ -13174,7 +13174,7 @@ window.FGW_LORE = {
       "On the fifth night, you are digging in the dark with your sack half full when a lantern comes up behind you.",
       "It is Sergeant Thorne.",
       "She does not shout. That is the worst part. She stands there with the lantern held high, looking at the hole you have dug, and the bones at the bottom of it, which you have been careful not to look at, and the sack of dead soldiers' buttons in your hands.",
-      "\"They were people,\" says Thorne. \"Same as the ones up the hill. Same as you.\"",
+      "Thorne pauses. \"They were people. Same as the ones up the hill. Same as you.\"",
       "She takes the sack. She does not take your arm. She waits.",
       "You could give back every button and offer to dig for a season. You could tell her the whole truth, and ask Crow for the spade. Or you could run for the road with the sack."
      ],
@@ -13220,7 +13220,7 @@ window.FGW_LORE = {
       "Then he sits down on a sack of flour, very slowly, and puts his face in his floury hands.",
       "He knows. Of course he knows. Bartle has been a miller for forty years.",
       "In the morning he does not shout. He counts your wages out onto the table, one coin at a time, every one of them there. Then he puts a bag of flour beside them: a full one, not a half.",
-      "\"So you don't go hungry on the road,\" says Bartle. He does not look at you.",
+      "\"So you don't go hungry on the road.\" He does not look at you.",
       "Linnet is at the bakery door. Corby is polishing a mug at the inn with great attention. The whole meadow is very quiet.",
       "It is not too late. It is the kind of morning when it is not quite too late. You could pay every sack back and ask for honest work, or tell Linnet everything first. Or you could take the flour, and go."
      ],
@@ -13337,7 +13337,7 @@ window.FGW_LORE = {
       "Past the ford, the long road climbs into the pines.",
       "They are tall, dark trees, close together, and the road between them is narrow and steep and full of roots. The Heart's wagon goes slowly, a turn of the wheel at a time, with the oxen blowing and Brother Anselm walking beside it with his hand on the wood, humming to keep it calm.",
       "Sergeant Holm walks at the front, and he does not like the pines.",
-      "\"Too quiet,\" says Holm. \"No birds. Birds go quiet when there's somebody in the trees.\"",
+      "Holm takes a breath. \"Too quiet. No birds. Birds go quiet when there's somebody in the trees.\"",
       "You listen. He is right. There is nothing. Not a bird, not a squirrel. Only the creak of the wagon and the tick of the Heart in its straw, which suddenly sounds very loud.",
       "Then you see it: a glint, high up the slope on the left, in the shadow under the trees. Steel. And another, further along. The raiders are up there, waiting for the wagon to come round the next bend, where the road is narrowest and the slope is steepest.",
       "Holm sees it too. He stops, and the wagon stops behind him.",
@@ -13434,7 +13434,7 @@ window.FGW_LORE = {
       "He carries your pack. He brings your supper. He fetches water before you have even noticed you are thirsty. He sleeps by your blanket at night, as if he is guarding you, though he is still the worst guard in the wagon train and falls asleep before you do.",
       "\"You took it for me,\" says Lew, one night by the fire, very quietly. \"The axe. It was meant for me.\"",
       "You do not know what to say to that.",
-      "\"Show me,\" says Lew. \"How you stood. How you knew to move. I want to be able to do that. For somebody else.\"",
+      "Lew pauses. \"Show me. How you stood. How you knew to move. I want to be able to do that. For somebody else.\"",
       "You look at your crooked arm. You could spend the long winter on the road learning to fight with your other hand, slowly, starting again from the beginning, until you are a soldier again. Or you could do what Lew is asking, and teach him everything you know, and let your arm rest."
      ],
      "audio": "audio/lore/book4-ch70.mp3",
@@ -13534,7 +13534,7 @@ window.FGW_LORE = {
      "epilogue": false,
      "paragraphs": [
       "After the pines, the captain calls you to the front of the wagon train and pins a strip of red cloth to your sleeve. It is Captain Greaves, from the Works' gate.",
-      "\"Sergeant,\" says Captain Greaves. \"Of the wagon guard. All of it. Twenty spears.\" She does not smile; she never does. \"Holm says you're the steadiest he has. Don't make him a liar.\"",
+      "\"Sergeant. Of the wagon guard. All of it. Twenty spears.\" She does not smile; she never does. \"Holm says you're the steadiest he has. Don't make him a liar.\"",
       "Twenty spears. You walk back along the wagon train and look at them: your guard. They are mostly young, mostly farm children who joined the Works because the floods took their fields. They are tired. Their feet are bleeding inside their boots. Three of them are asleep standing up. One is crying quietly behind the stores wagon and pretending he is not.",
       "They are yours now. Every one of them. If the Horde comes down out of the hills again, it is your voice they will listen for.",
       "You do not sleep much that night. You lie by the fire and think about what Thorne would do, or Holm, or Greaves. They would all do it differently.",
@@ -13669,9 +13669,9 @@ window.FGW_LORE = {
      "epilogue": false,
      "paragraphs": [
       "Lew finds you on the fourth morning of the winter drills, with five boys behind him who still have straw in their hair.",
-      "\"We heard you can teach,\" says Lew. \"We're a squad now. Sort of. Sergeant Holm says we need someone to lead us who isn't me.\"",
+      "Lew takes a breath. \"We heard you can teach. We're a squad now. Sort of. Sergeant Holm says we need someone to lead us who isn't me.\"",
       "The boys line up. They are farm boys, every one, with big hands and big boots and spears they hold like hoes. One of them is crying a little, very quietly, and trying to hide it behind his sleeve. One is grinning like a gate. The other three are looking at you with the pure hope of people who have never been told no.",
-      "\"I'm not very good,\" says Lew, \"at telling them what to do.\"",
+      "Lew shrugs. \"I'm not very good at telling them what to do.\"",
       "\"We're fine,\" says the grinning one. \"We're not fine.\"",
       "The wagon is leaving in a week, and the squad needs a leader before then. You could take them on and teach them in your own way, however long it takes. Or you could hand them to Captain Greaves and go back to the wagon, and trust that someone better will do it."
      ],
@@ -13713,7 +13713,7 @@ window.FGW_LORE = {
       "It comes out of the mist at the river ford, a long line of red coats and torches, and nobody knows where it came from. The scouts who follow its tracks back find that they simply stop in the middle of a field, as if the Horde had stepped out of nowhere.",
       "The new gate is not finished. The wall is half a wall. The guard is half a guard.",
       "Captain Greaves gathers the old hands from the road at the gate, the ones who held the ford and the pines.",
-      "\"Three things want doing,\" says Greaves. \"Somebody has to hold this gate all winter, in the cold, on short food. Somebody has to ride out after them, to the ford, and push them back into their mist.\" She looks along the line. \"And some of you have earned your pay twice over on that road. If you want to take it, and buy a bit of land below the Keep, and never hold a spear again, nobody here will think less of you.\"",
+      "\"Three things want doing. Somebody has to hold this gate all winter, in the cold, on short food. Somebody has to ride out after them, to the ford, and push them back into their mist.\" She looks along the line. \"And some of you have earned your pay twice over on that road. If you want to take it, and buy a bit of land below the Keep, and never hold a spear again, nobody here will think less of you.\"",
       "She means it. You can see that she means it."
      ],
      "audio": "audio/lore/book4-ch76.mp3",
@@ -13991,9 +13991,9 @@ window.FGW_LORE = {
       "You have not written it in the ledger yet.",
       "On the third evening, Mara sits down beside you at the stores wagon with the lamp and the ledger and her spectacles, as she does every evening, and goes through the count.",
       "She stops. She goes back a page. She counts again, moving her finger down the column.",
-      "\"We're short,\" says Mara. \"Eleven sacks.\"",
+      "Mara leans closer. \"We're short. Eleven sacks.\"",
       "She does not look up. She does not sound angry. She sounds the way she sounds when a number is wrong: puzzled, and a little hurt, as if the ledger has let her down.",
-      "\"Did we lose some at the ford?\" says Mara. \"I don't remember losing any at the ford.\"",
+      "Mara pauses. \"Did we lose some at the ford?\" \"I don't remember losing any at the ford.\"",
       "The silver is in your bag. It is about a hand's width from her elbow.",
       "You could tell her. Right now. Take the bag out and put it on the ledger and explain. She might understand. She might not. Or you could pick up the pencil and find a quiet place in the ledger, a line that looks just like all the others, and make the numbers come right again."
      ],
@@ -14080,7 +14080,7 @@ window.FGW_LORE = {
       "And in the evenings, because the children keep following you everywhere, you teach them to count.",
       "You do it with beans, the way Mara did with you. A row of beans on the table. Take away three. How many are left? The little ones get it wrong and laugh. The older ones get it right and look smug. And the girl from the well gets every single one right, every time, and writes it all down in a bent notebook she keeps in her apron pocket.",
       "\"Why do you write it down?\" you ask her, one evening.",
-      "\"Because if you write it down, you can't pretend it didn't happen,\" says Ada. That is her name. \"That's what the woman with the ledger said. On the wagon.\"",
+      "\"Because if you write it down, you can't pretend it didn't happen.\" That is her name. \"That's what the woman with the ledger said. On the wagon.\"",
       "In the spring, the seed goes in, and the first green shoots come up in rows that Ada counts every morning.",
       "Then the village elders come to you, all six of them, with their hats in their hands.",
       "\"We need a reeve,\" says the oldest. \"Somebody to keep the stores and settle the quarrels and count the harvest. We'd like it to be you.\"",
@@ -14165,12 +14165,12 @@ window.FGW_LORE = {
       "The Works reaches the Battlemage Keep on a cold, bright morning, and by the end of the week Mara Quill does something nobody expected.",
       "She gives the ledger away.",
       "She does it in the new storeroom under the Keep, with the lamps lit and everybody watching. She puts the great book into Pim's hands, very carefully, the way you would hand somebody a sleeping baby. Pim, who used to read the ledger when nobody was looking, goes very pink.",
-      "\"Count twice,\" says Mara. \"Always count twice.\"",
-      "\"I know,\" says Pim.",
+      "Mara pauses. \"Count twice. Always count twice.\"",
+      "Pim shrugs. \"I know.\"",
       "\"I know you know,\" says Mara, and pats Pim's hand, and turns round to you.",
-      "\"Pim will need help,\" says Mara. \"More than Pim will admit.\" Pim goes even pinker. \"There are two jobs. The market on the square needs somebody to keep its books: what's bought, what's sold, what the traders owe the Works. It's busy, and noisy, and you'd learn more about people in a month than in a year of ledgers. And the Works' own ledger needs a second pair of hands. That's quieter. It's the stores, the buildings, every sack and every stone. It's how we'll know whether we're going to survive the winter.\"",
+      "\"Pim will need help. More than Pim will admit.\" Pim goes even pinker. \"There are two jobs. The market on the square needs somebody to keep its books: what's bought, what's sold, what the traders owe the Works. It's busy, and noisy, and you'd learn more about people in a month than in a year of ledgers. And the Works' own ledger needs a second pair of hands. That's quieter. It's the stores, the buildings, every sack and every stone. It's how we'll know whether we're going to survive the winter.\"",
       "She takes off her spectacles and folds them.",
-      "\"I'm going to sit by the fire,\" says Mara, \"and watch the two of you, and only interfere a little.\""
+      "Mara nods slowly. \"I'm going to sit by the fire and watch the two of you, and only interfere a little.\""
      ],
      "audio": "audio/lore/book4-ch82.mp3",
      "timing": {
@@ -14257,9 +14257,9 @@ window.FGW_LORE = {
       "The silver stays in your bag.",
       "Weeks go by. The Works reaches the Keep. Mara gives the ledger to Pim, and you feel your stomach go cold, because Pim is not like Mara. Pim reads the ledger the way other people read stories: every line, for fun, late at night by candlelight.",
       "On the tenth night, Pim comes and finds you in the storeroom. Pim has the ledger open, and one finger on a line, on a page full of nails and rope.",
-      "\"This seven,\" says Pim. \"It's a one, isn't it.\"",
+      "Pim takes a breath. \"This seven. It's a one, isn't it.\"",
       "It is not really a question.",
-      "Pim does not sound angry either. Pim sounds the way Mara sounded, puzzled and a little hurt. \"Eleven sacks,\" says Pim. \"Mara never found them. I did.\" Pim closes the book. \"I haven't told anyone. I wanted to ask you first.\"",
+      "Pim does not sound angry either. Pim sounds the way Mara sounded, puzzled and a little hurt. \"Eleven sacks. Mara never found them. I did.\" Pim closes the book. \"I haven't told anyone. I wanted to ask you first.\"",
       "The silver is still in your bag, under your bed, every coin.",
       "You could pay it all back, quietly, into the Works' chest, and ask Pim to keep it between the two of you. You could say it must have been the cartwright, who left at the ford. He will never know. Or you could take the strongbox, tonight, while everyone sleeps, and be gone before Pim tells anybody."
      ],
@@ -14502,9 +14502,9 @@ window.FGW_LORE = {
      "epilogue": false,
      "paragraphs": [
       "The Horde raider's name is Vask, and he does not waste words.",
-      "\"Thursday,\" says Vask. \"The Pine Road. Three wagons, grain and tools, going up to the Keep. Six guards. Children, mostly.\" He puts a purse on the log between you, and it is heavy. \"You know the path that comes down behind the bend. Nobody else does. You lead us, we take the wagons, you take a share.\"",
+      "\"Thursday. The Pine Road. Three wagons, grain and tools, going up to the Keep. Six guards. Children, mostly.\" He puts a purse on the log between you, and it is heavy. \"You know the path that comes down behind the bend. Nobody else does. You lead us, we take the wagons, you take a share.\"",
       "He pushes the purse towards you with one finger.",
-      "\"Half now,\" says Vask. \"Half after.\"",
+      "Vask leans closer. \"Half now. Half after.\"",
       "You know the path. You found it two summers ago, following a fox. It comes down through the pines behind the bend on the Pine Road, where the wagons have to slow to a crawl, and anybody coming down it would be on top of the wagons before the guards could turn round.",
       "You also know the marsh. On the other side of the hill, below the Pine Road, there is a stretch of green that looks like a meadow and is not. It looks firm. It is not. You have seen a cow go into it up to her ears.",
       "If you led the raiders down the wrong path, in the dark, they would walk straight into it. They would not drown, probably. It is not that deep. But they would be stuck there all night, and the wagons would be long gone by morning.",
@@ -14619,7 +14619,7 @@ window.FGW_LORE = {
       "You have the salt. You have the flour. You have, in fact, almost all the salt and flour for twenty miles.",
       "Everybody knows it.",
       "One of the farmers, a thin woman with a little boy holding her hand, puts everything she has on your counter: three coins and a silver ring.",
-      "\"Whatever that buys,\" she says.",
+      "\"Whatever that buys.\"",
       "It is a moment you will remember for the rest of your life, whatever you choose.",
       "You could open the store to everyone, and give them what they need, and take whatever they can pay, which is nothing much. You would be poorer in the spring. You could charge what the winter is worth, which is a great deal, and be the richest person in the hills by the thaw. Or you could lend it all, flour and salt, against their harvest in the autumn, written down properly, with interest."
      ],
@@ -14821,7 +14821,7 @@ window.FGW_LORE = {
       "She grunts.",
       "From Sela, that is a speech. You will remember it for the rest of your life.",
       "Word gets about. A week later, a man in a good coat comes up from the Brass Hills, where the big smithies are. His name is Hask, and he has a gold tooth, and he smiles a great deal.",
-      "\"The Brass Hills smiths would like to buy your trigger,\" says Hask. \"The design, I mean. They would make it in every crossbow they sell, from here to the coast.\" He puts a purse on the anvil. It clinks. \"That is for the drawing. And there would be more, for every crossbow, for as long as they make them.\"",
+      "\"The Brass Hills smiths would like to buy your trigger. The design, I mean. They would make it in every crossbow they sell, from here to the coast.\" He puts a purse on the anvil. It clinks. \"That is for the drawing. And there would be more, for every crossbow, for as long as they make them.\"",
       "It is enough money to buy the forge, and the street it stands on.",
       "Sela is pretending to work at the other forge. She is not hitting anything.",
       "You could give the design to Sela, for the Works, for nothing, because she taught you everything you know. Or you could sell it to Hask, and be rich, and still give Sela the trigger for her crossbows too. Hask says that would be quite all right.",
@@ -15106,7 +15106,7 @@ window.FGW_LORE = {
       "She turns up on your first morning at the forge on the hill, and every morning after that.",
       "She is about eleven. She has burnt fingers, which means she has been trying things on her own. She stands in the doorway and watches you work, and she does not say anything, and she does not go away.",
       "On the fifth morning, you ask her name. It is Mab.",
-      "\"I want to learn the hammer,\" says Mab. \"I know how to pump the bellows. I know you heat it till it's orange, not red. I know you don't quench it too fast or it goes brittle.\" She holds up her burnt fingers. \"I know some things the hard way.\"",
+      "\"I want to learn the hammer. I know how to pump the bellows. I know you heat it till it's orange, not red. I know you don't quench it too fast or it goes brittle.\" She holds up her burnt fingers. \"I know some things the hard way.\"",
       "You look at her. You remember the bellows, and the tongs, and Sela taking the hammer out of your hand and showing you once, fast, and giving it back.",
       "Teaching is slow. Mab will make mistakes, and ruin good iron, and burn herself, and ask a great many questions. For a year, perhaps two, you will get half as much done. And at the end of it, there will be two smiths on the hill instead of one, and one of them will know everything you know.",
       "Or you could send her away, gently, and work alone. You are fast alone. You have been fast alone all your life. The orders are piling up, and the Horde keeps coming out of the mist, and the farms need their ploughs.",
@@ -15237,7 +15237,7 @@ window.FGW_LORE = {
      "paragraphs": [
       "The Marsh Witch lives in a house on stilts, and her lanterns hang from the reeds in rows.",
       "They are not lanterns exactly. They are jars, and in each jar a small blue light turns slowly, like a fish. She hums to them as she walks the boards. When she sees you, she does not stop humming. She just lets the tune go on and asks, in the same voice, who you are.",
-      "\"They call me the Witch,\" she says, \"and it is fine. It is a good job. I look after what the marsh forgets.\"",
+      "The Witch folds her arms. \"They call me the Witch and it is fine. It is a good job. I look after what the marsh forgets.\"",
       "She gives you a cup of something that tastes of moss and honey. It is better than it sounds.",
       "\"The Works wants my lanterns out,\" says the Witch, pleasantly. \"They think they are a danger. Perhaps they are. Perhaps you will tell me what you think.\"",
       "You could stay and talk until dawn, and hear what a woman who keeps lights has learned. Or you could do what the Works asks, quietly, one jar at a time, and let the marsh grow dark."
@@ -15284,10 +15284,10 @@ window.FGW_LORE = {
      "paragraphs": [
       "The rune school at the Keep is a tower with no stairs.",
       "Juno stands at the bottom with a bucket of chalk and a look that says she has been waiting a long time for somebody sensible. Above her, a rope ladder swings. At the top, through the window, you can see a long room with a table in the middle and no chairs at all.",
-      "\"They keep arriving,\" says Juno. \"The young ones. From the rings. Every one with a head full of runes and not one who knows the first line. I can't teach them all. I can teach the ones who ask.\"",
+      "Juno shrugs. \"They keep arriving. The young ones. From the rings. Every one with a head full of runes and not one who knows the first line. I can't teach them all. I can teach the ones who ask.\"",
       "*Scratch.*",
       "She draws a square on the flagstone, then a circle, then something between that makes your eyes ache.",
-      "\"The battle runes are fast and loud and they win wars,\" says Juno. \"The cold blue ones, from the mine, are slow and strange and they hold things still. I need someone to teach one of them. Perhaps both. Perhaps neither, and you go back to the marsh with your books and your lantern.\"",
+      "Juno folds her arms. \"The battle runes are fast and loud and they win wars. The cold blue ones, from the mine, are slow and strange and they hold things still. I need someone to teach one of them. Perhaps both. Perhaps neither, and you go back to the marsh with your books and your lantern.\"",
       "Whatever you choose, the tower will remember it."
      ],
      "audio": null,
@@ -15345,7 +15345,7 @@ window.FGW_LORE = {
       "Everything stops with it. The mills, the forges, the clocks, the wheels, the carts on the road, for the space of one long breath. Then it ticks again, slowly, with a little shudder, and the world starts again.",
       "Nobody is hurt. The Works is badly frightened.",
       "The wizards' tower, very quietly, asks you to leave. Juno is the one who tells you, with chalk on her sleeve and a face like stone.",
-      "\"Not for ever,\" she says. \"But for a long time.\"",
+      "Juno glances away. \"Not for ever. But for a long time.\"",
       "What you left behind: a rune half drawn on a wall, and a place at the table that stays empty.",
       "Why it ended this way: You tried to rush something that needed its own time. The Heart is not slow because it is lazy; it is steady because it must be. Learning to listen first would have shown you why.",
       "You can go back to the last knot, and choose again."
@@ -15476,7 +15476,7 @@ window.FGW_LORE = {
       "Fever runs through the wagons like rats through a barn.",
       "It starts with the little ones, the ones who sleep on top of the sacks. Then the cook, then the cook's mate, then three of the guards. By the third morning the whole road has a smell of vinegar and wet wool, and the quiet is the loudest thing you have ever heard.",
       "Juno comes to find you at dusk with a rune scratched on her sleeve in cold blue chalk.",
-      "\"I have a cure,\" says Juno. \"Probably. It is untested. It worked once, on a mouse. It was a very large mouse.\"",
+      "Juno pauses. \"I have a cure. Probably. It is untested. It worked once, on a mouse. It was a very large mouse.\"",
       "*Splash.*",
       "Behind her, someone is boiling water in every pot the wagons own. The healers have already begun burning the bedding, bale by bale, and the smoke goes up grey into the evening.",
       "You have a choice to make before the night is out. You could follow the old rules: boiled water, burned cloth, clean hands. Slow, sure, and unlikely to save everyone. Or you could try Juno's rune, and see what a mouse has taught you."
@@ -15976,7 +15976,7 @@ window.FGW_LORE = {
       "The first captain is Sir Hobb, who sits on a hill the size of a barn, in a chair that was once a wheelbarrow. He has a belly like a barrel and a smile like a toast. He receives you as if you were a guest he had been expecting for a year.",
       "*Pop.*",
       "The second is Mott, who is asleep. He is always asleep. He sits on a stool at the back of the tent, chin on his chest, snoring softly through a beard like a bird's nest. Everyone says he is the cleverest of them all. Nobody has ever seen him open his eyes for long.",
-      "\"Welcome,\" says Hobb. \"Sit. Eat. Talk. There is no hurry. There is never a hurry. Except for Mott's soup, which does not keep.\"",
+      "Hobb leans closer. \"Welcome. Sit. Eat. Talk. There is no hurry. There is never a hurry. Except for Mott's soup, which does not keep.\"",
       "You came to speak for the Works. You could start with Hobb on his hill, or you could wake Mott, and find out whether the stories are true."
      ],
      "audio": null,
@@ -16181,7 +16181,7 @@ window.FGW_LORE = {
      "paragraphs": [
       "Clatter's riders ride, and the money chest is right again. For now.",
       "Pim comes to find you in the pay room one evening with a candle and a look you know very well. It is the look of somebody who has been reading the ledger for fun.",
-      "\"Count it for me,\" says Pim. \"Not the chest. The war. What it really costs.\"",
+      "Pim folds their arms. \"Count it for me. Not the chest. The war. What it really costs.\"",
       "So you do. You count every soldier's pay, and every boot, and every bandage, and every sack of biscuit and barrel of salt pork. You count the riders and the tanks and the healers and the horses. You count the wagons that bring it all up the long road from the Works, and the wagons that come back empty. It takes you two weeks, working by candlelight, and at the end of it you have a single number at the bottom of a page.",
       "It is a very big number.",
       "And something else. Somewhere in the columns, the numbers do not quite meet. A few boots more bought than worn. A few barrels more paid for than eaten. Small amounts. The kind that add up.",
@@ -16262,7 +16262,7 @@ window.FGW_LORE = {
       "The war cannot be paid for much longer. Not like this. The Works has been sending everything it has through the gate for months: grain, iron, horses, people. The stores at the Keep are lower than they have been since the long road. If the war goes on another winter, the Works will be eating its seed corn by the spring.",
       "You sit with the page for a long time.",
       "Tobin does not know. Nobody does, except you and Pim. Tobin is on the far side of the gate, moving his squads along the three roads like pieces on a board, and he thinks the Works behind him is a bottomless well.",
-      "\"Somebody has to tell him,\" says Pim. \"Somebody he'll listen to.\"",
+      "Pim looks at you. \"Somebody has to tell him. Somebody he'll listen to.\"",
       "You could cross through the gate tomorrow with the page in your pocket and put it in front of Tobin, and tell him the truth: that he has until the spring, and no longer. He might be angry. He might not believe you. He might change everything.",
       "Or you could find the money. There is always a way, if you are clever and do not ask too many questions. Sell the Keep's silver plate. Borrow from the Brass Hills smiths at a terrible rate. Quietly stop paying the riders until the end. Nobody would ever have to know how close it came.",
       "Pim is watching you."
@@ -16346,7 +16346,7 @@ window.FGW_LORE = {
       "The bell is ringing, and it will not stop.",
       "It is Captain Ring's bell, hung in the monastery yard on a beam of black oak, and the Horde has found it. Arrows hum overhead. Stones bounce off the gate. In the middle of the courtyard Sefa is kneeling over a soldier with both hands pressed to his chest, and she looks up at you with blood to her elbows.",
       "*Clang!*",
-      "\"I need both your hands,\" says Sefa. \"I need them now. I need them over here.\"",
+      "Sefa takes a breath. \"I need both your hands. I need them now. I need them over here.\"",
       "There are three people on the ground you can see, and two more you can hear. The bell sways, ringing a little less each time, as the rope frays. Beyond the wall, in the open ground between the lines, someone is calling for water.",
       "You could sit with a dying man until the bell stops, and be there at the end. You could run the wounded back under the arrows, one after another, as fast as your legs will carry you. Or you could crawl out alone between the lines to the one who is calling."
      ],
@@ -16392,7 +16392,7 @@ window.FGW_LORE = {
       "Hal stands at the gate with his back to the bell, a spear in each hand, whistling a tune that has no beginning. Nobody gets past him without a good reason. A good reason, to Hal, is anything that makes him laugh.",
       "*Drip.*",
       "A monk comes to find you. He is a thin man with a face like a spoon.",
-      "\"We have a Horde captain,\" he says. \"Wounded. He does not speak. He has a plume in his hat. Will you come?\"",
+      "Hal waits, head on one side. \"We have a Horde captain. Wounded. He does not speak. He has a plume in his hat. Will you come?\"",
       "You could go to him and heal him, whoever he is, and see what comes of it. Or you could stay in the long room and teach the monks to stitch, so every bed has a pair of hands."
      ],
      "audio": null,
@@ -16620,7 +16620,7 @@ window.FGW_LORE = {
       "It is almost too easy. The rusted soldiers march in, rank on rank, and the gate guards lay down their spears. Nobody fights. Everything is very quiet. The great doors of the Rust Gate stand open, the throne room beyond, and a long red carpet goes down the middle.",
       "*Clank, clank.*",
       "Somebody has put a crown on a cushion at the foot of the carpet. It is plain iron, a little bent, with a ring of old rust around the rim. A Horde captain stands beside it with her helmet in her hands.",
-      "\"Take it,\" she says. \"We would rather it were you.\"",
+      "The horde captain glances away. \"Take it. We would rather it were you.\"",
       "You could take the crown and hold the gate for as long as you like. You could wear it into the throne room, where the old King is sleeping. Or you could do something stranger: leave the crown where it lies, or lock it away somewhere it will never be found, or walk out into the valley with a lantern and a friend."
      ],
      "audio": null,
@@ -16847,7 +16847,7 @@ window.FGW_LORE = {
       "Mott opens one eye, just once, at the end of the third night. He looks at you, closes it, and says, quite distinctly, \"Good.\" Then he is asleep again.",
       "On the fourth morning, Teodor sends for you.",
       "He is waiting at the gate in a good cloak, with the face of a man who has been planning something for a long time. He has a letter in his hand. It is sealed, and the seal is the Works', and the writing on the outside is the King's.",
-      "\"A truce,\" says Teodor. \"If you will carry it. If you will promise whatever you must.\"",
+      "Teodor looks at you. \"A truce. If you will carry it. If you will promise whatever you must.\"",
       "You could carry the first word of a truce to the King, plainly, as you were asked. Or you could promise the captains anything at all to end the war fast, and trust you can keep every word."
      ],
      "audio": null,
@@ -17088,7 +17088,7 @@ window.FGW_LORE = {
       "The pouring ladle is the great iron bucket that carries the melted brass from the furnace to the moulds. It holds enough to fill a cart. Two men carry it on a long iron bar, slowly, very carefully.",
       "And it is cracked.",
       "The woman with the burn scars shows you. A thin line, low down on one side, you could hide it under a fingernail. But brass is very heavy and very hot, and a crack like that does not stay thin.",
-      "\"Fixing it stops the works,\" she says. \"A month. Maybe more. The furnace has to go cold.\"",
+      "\"Fixing it stops the works. A month. Maybe more. The furnace has to go cold.\"",
       "A month without brass. A month without sales. A month of wages with nothing to show for it. The other share-holders will be furious. You look at the books, and you can see exactly how much it will cost, down to the coin.",
       "\"Or,\" says the thin man with the clean hands, who has been listening at the door, \"we pour one more batch first. The big order for the Keep. That pays for the month. Then we fix it.\"",
       "One more batch. The crack has held for weeks. It will probably hold for one more pour.",
@@ -17362,7 +17362,7 @@ window.FGW_LORE = {
      "paragraphs": [
       "Your students want to go out into the valley.",
       "There are eleven of them now, in clean aprons, with boxes of herbs and bandages as neat as folded letters. They stand in a row in the courtyard of the hospital, and the oldest one, a girl with a plait down her back, clears her throat.",
-      "\"We have been here a long time,\" she says. \"We think we know enough. We would like to go and do it.\"",
+      "\"We have been here a long time. We think we know enough. We would like to go and do it.\"",
       "*Cough.*",
       "A boy at the back is looking at his boots. Another is trying to hide a jar of honey.",
       "The river villages have been calling for healers since the thaw. The Horde farms on the far bank have not seen a bandage in a year. And you have a shelf of herb remedies that only you know how to make.",
@@ -17431,7 +17431,7 @@ window.FGW_LORE = {
       "*Bubble.*",
       "But slowly, a few things work. A salve that stops a burn from scarring. A tea that brings a fever down in a night instead of a week. A powder for wounds that keeps them clean. You write them down, every one, in careful hand, and make them in big batches, and send them out to every healer's bag in the valley.",
       "Ivo comes down from the hill to taste the fever tea. They sip it slowly, with their eyes shut.",
-      "\"Oda's,\" says Ivo. \"Very nearly. Only better.\"",
+      "Ivo pauses. \"Oda's. Very nearly. Only better.\"",
       "You do not say anything. You are too pleased.",
       "The pots are bubbling, and the shelf is full. To be continued."
      ],
@@ -18426,7 +18426,7 @@ window.FGW_LORE = {
       "*Clatter.*",
       "Your luck holds, and then it doesn't, and then it does, and every time the dice settle a little cheer goes up. In front of you, the pile of coins has grown tall enough to lean.",
       "The sergeant, a big man with a face like a sack of potatoes, pushes his whole purse across the barrel with the air of someone who has decided that today is the day.",
-      "\"One more throw,\" he says. \"Just one.\"",
+      "\"One more throw. Just one.\"",
       "You could walk away with what you have, now, while the pile is high. Or you could bet everything on one more throw and see what the dice have to say."
      ],
      "audio": null,
@@ -18507,7 +18507,7 @@ window.FGW_LORE = {
       "In the Horde villages you meet Grub, and Grub has grown.",
       "He is taller now, and thicker round the middle, and the red coat has been traded for a sheepskin. He is the headman's son, and he sits by the door of the biggest house with a bowl of soup and a face like a loaf of bread. When he sees you, he drops the soup.",
       "*Splat.*",
-      "\"It's you,\" says Grub. \"It's you! I was awful. I was the worst scout the Horde ever had. I fell over you in a reed bed. I thought you would never speak to me again.\"",
+      "Grub leans closer. \"It's you. It's you! I was awful. I was the worst scout the Horde ever had. I fell over you in a reed bed. I thought you would never speak to me again.\"",
       "He is still bad at scouting. He is still very good at friends. By the second night he has introduced you to every person in the village, and half of them have given you a gift.",
       "The winter is coming, and the village has grain for perhaps half of it. The children are asking for the songs of the meadow, which Grub swears you know.",
       "You could help Grub's village through the winter. Or you could teach the children the meadow's songs, and let the grain look after itself."
@@ -18666,7 +18666,7 @@ window.FGW_LORE = {
      "paragraphs": [
       "The smiths' contract says they own every gear you make for five years.",
       "It is on the table in front of you, six pages, in a very small hand. The headsmith, a woman with a leather apron and a face like a closed door, taps it with one finger.",
-      "\"Standard,\" she says. \"Everyone signs. You get a forge and a bench and the best coal in the valley. We get your work.\"",
+      "\"Standard. Everyone signs. You get a forge and a bench and the best coal in the valley. We get your work.\"",
       "*Tap, tap.*",
       "You read it twice. The wording is very careful. Every gear, every bolt, every little hinge you make belongs to the smiths until the end of the fifth year. It is a good forge. It is a fair price. And it is a long time.",
       "Out the window you can see the hill, and the sky, and a row of anvils singing in the sun.",
@@ -18710,7 +18710,7 @@ window.FGW_LORE = {
      "paragraphs": [
       "At dawn the Marsh Witch gives you a lantern that never goes out.",
       "She is waiting on the end of the boardwalk with a jar in her hands, and the little blue light inside is as steady as a star. It does not flicker. It does not smoke. It does not seem to need anything at all.",
-      "\"For you,\" says the Witch. \"I have a great many. This one is the best. It will show you where you are, and where you have been, and sometimes where you are going. Sometimes it is wrong. Mostly it is not.\"",
+      "The Witch glances away. \"For you. I have a great many. This one is the best. It will show you where you are, and where you have been, and sometimes where you are going. Sometimes it is wrong. Mostly it is not.\"",
       "*Hum.*",
       "She puts it in your hands. It is warm and weighs nothing.",
       "\"Don't tell the Works,\" she adds, with a smile. \"Or do. I do not mind. I only ask that you do not put it out.\"",
@@ -18753,7 +18753,7 @@ window.FGW_LORE = {
       "*Rustle.*",
       "Tomas is beside you with his cart of stones and a face like a cheerful thundercloud. Behind you, in the meadow, the houses are half empty and the fields are going to seed.",
       "The sergeant steps forward with his hands open.",
-      "\"We are not here to fight,\" he says. \"We got lost. The mist took the road. We were told there was land.\"",
+      "Tomas glances away. \"We are not here to fight. We got lost. The mist took the road. We were told there was land.\"",
       "You could talk them into settling as farmers in the empty houses, and see what comes of it. Or you could hold the old wall against them with Tomas, and send them on their way."
      ],
      "audio": null,
@@ -18793,7 +18793,7 @@ window.FGW_LORE = {
       "The first batch, in its patched blue coats, has had a season to find its feet. The second, in new grey ones, has not. They meet in the yard, and for a moment nobody moves. Then one of the grey ones says something about the blue ones' boots, and the blue ones say something about the grey ones' mothers, and in a heartbeat the whole yard is a pile of boots and elbows.",
       "*Thump.*",
       "Bea is sitting on a barrel with her head in her hands. Captain Greaves has gone a colour you have not seen before.",
-      "\"They won't listen to each other,\" says Bea. \"They won't listen to me. I don't know what to do.\"",
+      "Bea leans closer. \"They won't listen to each other. They won't listen to me. I don't know what to do.\"",
       "The yard is full of noise. You could mix the batches together, in mixed squads, and let them learn each other. Or you could keep them apart, each with its own captain, until the quarrel cools."
      ],
      "audio": null,
@@ -18876,7 +18876,7 @@ window.FGW_LORE = {
       "Teodor holds you to everything you promised the captains.",
       "He is sitting at a table in the Keep's long room, a pile of paper in front of him and a pen in his hand. The list is long. It says: a salt wagon for Hobb. A letter to Mott's mother. A school for the Horde children. A road. A bridge. A seat at the table.",
       "*Scratch.*",
-      "\"You promised these,\" says Teodor. \"I wrote them down, because I thought you might. It is a great deal. Some of it is easy and some of it is very hard.\"",
+      "Teodor shrugs. \"You promised these. I wrote them down, because I thought you might. It is a great deal. Some of it is easy and some of it is very hard.\"",
       "He puts down the pen and looks at you with his mild, unreadable eyes.",
       "\"The Works will keep them if you do. If you do not, the captains will say that the Works lies, and then there will be no truce at all.\"",
       "You could keep your word, whatever it costs. Or you could break it, and run back through the gate before anyone counts the list."
@@ -19039,7 +19039,7 @@ window.FGW_LORE = {
       "It is a grey morning, and the field gate is wide open. A single cow stands in the middle of the road looking puzzled. Far up the slope, a cloud of dust drifts along the ridge: thirty cows, a hundred hoofbeats, and four riders in dark cloaks.",
       "*Moo.*",
       "The watch muster at the gate, panting. The captain, a young man with a very new badge, says the thieves have gone over the last ridge and into the rocks.",
-      "\"We could send a party,\" he says. \"A big one. With the long spears.\"",
+      "\"We could send a party. A big one. With the long spears.\"",
       "The hills are steep. The thieves know every path. You know, from the way the dust moves, that they will go to ground by nightfall.",
       "You could bring them back for a trial, with the watch behind you. Or you could follow them over the last ridge alone, and see what is on the other side."
      ],
@@ -19296,7 +19296,7 @@ window.FGW_LORE = {
       "*Stamp.*",
       "\"Again.\"",
       "By the second month your shoulders are sore. By the third, you can hold a line with your eyes shut. The recruits on either side of you, a girl with red hair and a boy with a squint, have stopped complaining and started counting.",
-      "One morning, instead of \"Again\", Greaves says, \"Better.\" You nearly drop the spear.",
+      "One morning, instead of \"Again\" \"Better.\" You nearly drop the spear.",
       "The Heart's wagon leaves in a week, and Greaves has two places left. You could ask for a place on the Heart's wagon, in the main guard. Or you could ask to guard the stores wagon instead, where the cargo is quieter and the sums are longer."
      ],
      "audio": null,
@@ -19416,7 +19416,7 @@ window.FGW_LORE = {
       "*Clink.*",
       "The young watch sit on the floor at their feet, in rows, like children at a fire. They want to hear about the gate, and the mist, and the night on the hill. They want to hear about the Iron Captain.",
       "\"Tell it right,\" says Dunya, with a grin. \"You were there.\"",
-      "\"Tell it big,\" says Hal. \"It was better than that.\"",
+      "Hal rubs his chin. \"Tell it big. It was better than that.\"",
       "You have been looking at the young faces for a quarter of an hour. You could tell them the true story, exactly as it was. Or you could tell it bigger and better, the way stories like it."
      ],
      "audio": null,
@@ -19500,7 +19500,7 @@ window.FGW_LORE = {
       "It is a small, tidy sort of theft. A handful of feverfew from the left of the shelf, three leaves of mint, a twist of willow bark, always a little, never the whole jar. You set a trap on the fourth night with a bell, and at midnight you hear it: one soft jingle, and then running feet.",
       "*Ting.*",
       "You catch her at the edge of the field, a thin girl in a patched cloak with her hands full of leaves. She is a Horde girl, perhaps ten. She does not try to run again. She stands there with her chin up and her eyes enormous.",
-      "\"It's for my mother,\" she says. \"She has the cough. We have no healer. I did not know how to ask.\"",
+      "\"It's for my mother. She has the cough. We have no healer. I did not know how to ask.\"",
       "She is shaking, but she is holding the herbs very carefully, as if they were eggs.",
       "You could teach her to gather her own and show her what each one does. Or you could report her to the wagon guard, as a thief."
      ],
@@ -19617,7 +19617,7 @@ window.FGW_LORE = {
       "*Drip.*",
       "\"I knew,\" says Bartle, at last. \"Not who. Not why. I knew the numbers were wrong. My eyes are not good, but I can still add.\" He rubs his face with one big hand. \"I let it go because I did not want to know. That is a cowardly reason.\"",
       "He pushes the ledger across the table to you.",
-      "\"Keep it properly,\" he says. \"From now on. And then go and look at that village. I would like to know what my nephew has been doing with my flour. I think I know. I would like to be sure.\"",
+      "Bartle shrugs. \"Keep it properly. From now on. And then go and look at that village. I would like to know what my nephew has been doing with my flour. I think I know. I would like to be sure.\"",
       "You could go with Corin to the village yourself. Or you could ask Bartle to send Corin away, and keep the books honest the hard way."
      ],
      "audio": null,
@@ -19654,7 +19654,7 @@ window.FGW_LORE = {
       "*Scratch.*",
       "Whatever you chose, somebody remembers it. If you helped Corin, he sweeps the floor with a whistle now, and the woman in the sheepskin sends you a jar of honey every month. If you took the cart back, the captain has looked at you in a new way, and a few people in the village have gone hungry for it.",
       "Bartle comes up the stairs with two mugs of tea, and for the first time in a year, the sums balance.",
-      "\"Well,\" says Bartle. \"That is that.\"",
+      "Bartle leans closer. \"Well. That is that.\"",
       "Outside, the meadow is quiet. You could close the ledger and go out into the sun. Or you could give Corin the first loaf of the new bread, still warm from the oven."
      ],
      "audio": null,
@@ -19691,7 +19691,7 @@ window.FGW_LORE = {
       "*Scratch.*",
       "You count again, slowly, with your finger on each line. It does not change.",
       "Bartle comes up the stairs with two mugs of tea and puts one down by your elbow without a word. He does not ask. He is looking at the window, with the look of a man who is afraid of the answer.",
-      "\"Well?\" he says. \"Is it all right?\"",
+      "Bartle tilts his head. \"Well?\" \"Is it all right?\"",
       "You could count the sacks again, alone, and be sure. Or you could sit up in the loft tonight, among the sacks, and see who comes."
      ],
      "audio": null,
@@ -19922,7 +19922,7 @@ window.FGW_LORE = {
       "*Honk!*",
       "The Horde archers on the bank have lowered their bows. One of them starts to clap, slowly. Then another. Then the whole bank is cheering, and a few are waving, and the very small one at the back has lifted his hat.",
       "Osric stands in the middle of the road, covered in mud to the eyebrows, wearing a smile that you have never seen on him before.",
-      "\"It worked,\" he says. \"I did not think it would.\"",
+      "Osric smiles a little. \"It worked. I did not think it would.\"",
       "The tank needs a name, and the track needs mending. You could name it The Goose, and let the whole valley sing about it. Or you could keep quiet and fix the tracks."
      ],
      "audio": null,
@@ -20087,7 +20087,7 @@ window.FGW_LORE = {
       "It runs the whole length of the hall, with benches on both sides and a great pot of stew at each end. At the head sits Tobin Ashgrove, in a clean coat. Dunya Sable sits beside him, with her sleeves rolled up. Teodor is at the far end, looking pleased with himself. Sir Hobb has brought a barrel. Mott is asleep with his head on the table. Bea is passing round the bread.",
       "*Clink.*",
       "And on the Horde side, in the middle, there is a grandmother in a sheepskin with a ladle. She catches your eye across the whole room and beckons, with the plain commanding gesture of someone who has waited a long time.",
-      "\"You,\" she says. \"Come. Sit. I have been waiting to meet you.\"",
+      "Bea folds her arms. \"You. Come. Sit. I have been waiting to meet you.\"",
       "You could sit with the captains. Or with the Horde folk. Or with the builders. Or you could take a season to learn what the valley needs first."
      ],
      "audio": null,
@@ -20296,7 +20296,7 @@ window.FGW_LORE = {
       "It starts at the Stone Gate, with a tune the watch makes up while marching. By the autumn it has reached the market, and by the winter every child in three valleys knows all eleven verses. Nobody is sure who wrote it. Everybody is sure whom it is about.",
       "*La, la, la.*",
       "On the first morning of spring, Dunya Sable climbs onto the wall with a ladder and a pot of paint. She paints a name above the gate. It is yours. It is rather crooked, and the *e* is too big, and she steps back to look at it with her hands on her hips.",
-      "\"It was meant to be a surprise,\" says Dunya. \"I am bad at surprises.\"",
+      "Dunya takes a breath. \"It was meant to be a surprise. I am bad at surprises.\"",
       "Down in the road, the whole valley is looking up, cheering. You are not a keeper. You are not a captain. You are the person the song is about.",
       "The gate has your name, and the road is wide open. To be continued."
      ],
@@ -20341,7 +20341,7 @@ window.FGW_LORE = {
       "It comes in pieces, over the weeks, a word at a time. A tune you know the shape of. A smell of woodsmoke that makes you stop in the road. A name, one afternoon, that comes into your head and will not go: a sister, and a brother, and a mother with a laugh like bells.",
       "*Tick.*",
       "You tell nobody. You are afraid it will break. But on a Saturday morning, on the little bridge in the meadow, a stranger stops with a bundle on her back and stares at you, and puts her hand over her mouth.",
-      "\"It's you,\" she says. \"It's really you.\"",
+      "\"It's you. It's really you.\"",
       "Behind her, coming down the road, are two more figures. One of them is running.",
       "You had forgotten them, and they had never forgotten you. They have walked a very long way.",
       "The bell on the bridge is ringing, and the whole meadow is turning to look. To be continued."
@@ -20363,7 +20363,7 @@ window.FGW_LORE = {
       "The sleeping Rust King was a newcomer once.",
       "He tells you so himself, in the long grey hour before dawn, in a chair by the Heart, with a blanket over his knees. He is very old and very mild, and he speaks as if every word cost him a penny.",
       "*Tick.*",
-      "\"I walked in from the road,\" he says. \"Dust on my boots. Nothing in my bag. I asked a great many questions. No one told me to stop. And in the end, I was the one who kept the Heart, and then the one who kept the gate, and then, I am afraid, the one who kept everything.\"",
+      "The King takes a breath. \"I walked in from the road. Dust on my boots. Nothing in my bag. I asked a great many questions. No one told me to stop. And in the end, I was the one who kept the Heart, and then the one who kept the gate, and then, I am afraid, the one who kept everything.\"",
       "He pats the arm of the great chair.",
       "\"I am tired. I would like to sleep. There should be someone in this chair who remembers what it was like to be asked who they were, and to be answered with bread.\"",
       "He gets up, slowly, and holds out a hand.",
@@ -20497,7 +20497,7 @@ window.FGW_LORE = {
       "It is a small toll, a penny for a cart and a copper for a person, written on a chalk board in your own hand. You sit by the gate with a stool and a tin and a good view of the road, and you wave each traveller through with a stately nod.",
       "*Clink.*",
       "They pay with a grin. Nobody has ever been so pleasantly taxed. The gate's cook, a round woman called Dilly with a ladle like a sceptre, sends out a bowl at noon and another at dusk, and stands in the doorway to make sure you finish.",
-      "\"Eat,\" says Dilly. \"You are far too thin for a person with so much authority.\"",
+      "Dilly glances away. \"Eat. You are far too thin for a person with so much authority.\"",
       "By the autumn you have a little house by the gate, and a lamp in the window, and someone who sits by it when you are late. The toll tin is a third full of buttons.",
       "The road is busy, and the soup is hot. To be continued."
      ],
@@ -20537,7 +20537,7 @@ window.FGW_LORE = {
       "The farm boys grow up.",
       "It takes a season. By the autumn they are broader and browner and their spears have stopped looking like hoes. Lew finds you in the yard one morning with his cap in his hand and a very serious face.",
       "*Shuffle.*",
-      "\"The harvest needs guarding,\" he says. \"The wagons, and the barns, and the roads. There are raiders about. We would like you to lead us, if you would. We would be very proud.\"",
+      "Lew nods slowly. \"The harvest needs guarding. The wagons, and the barns, and the roads. There are raiders about. We would like you to lead us, if you would. We would be very proud.\"",
       "The five boys line up behind him, straight as posts. One of them is crying a little. One is grinning like a gate.",
       "You lead them out at dawn the next day, along the ridge road, with the wagons rumbling below. Lew walks beside you. At the first barn, he stops and stays to help bring in the sheaves, and so do all of you, until the sun goes down.",
       "The squad is yours, and the harvest is in. To be continued."
@@ -20688,7 +20688,7 @@ window.FGW_LORE = {
       "*Stamp.*",
       "The Keep names a hall for you. It is a long low room by the yard, with a rack of wooden spears and a bench by the stove. On the lintel, in blue paint, someone has written: *The first teacher.*",
       "Bea is standing in the doorway when you arrive, with a pot of tea and a nervous look.",
-      "\"We did it wrong,\" she says. \"The sign. We should have put your name.\"",
+      "Bea rubs her chin. \"We did it wrong. The sign. We should have put your name.\"",
       "\"Leave it,\" you say. It is perfect.",
       "The hall is full, and the rooms are busy. To be continued."
      ],
@@ -20733,7 +20733,7 @@ window.FGW_LORE = {
       "*Stamp.*",
       "You have helped her. You sat with her every evening of the winter, going through the steps, until she stopped freezing. Now she runs the left flank without a quiver in her voice.",
       "At the feast that night, Bea saves you the seat by the window at the Keep. It is the best one. It has a cushion, and a candle, and a view of the whole yard in the last light.",
-      "\"You sit here,\" says Bea. \"Always. It is yours.\"",
+      "Bea pauses. \"You sit here. Always. It is yours.\"",
       "She sits next to you, and neither of you says much, and it is entirely enough.",
       "The seat is warm, and the window is wide. To be continued."
      ],
@@ -20774,7 +20774,7 @@ window.FGW_LORE = {
       "*Fiddle, fiddle.*",
       "People come from three valleys to learn it. Farmers, cooks, a travelling tinker with a monkey. They learn the Gentle Drill in a day and take it home, and it spreads along the roads like a rumour.",
       "One of the learners does not leave. She is a tall, quiet woman with a plait and a way of counting under her breath, and she turns up every morning at dawn with a flask of tea.",
-      "\"It is in three-four time,\" she says. \"Not four-four. Someone has been getting it wrong for years.\"",
+      "\"It is in three-four time. Not four-four. Someone has been getting it wrong for years.\"",
       "The drill is a dance, and the dance is a drill. To be continued."
      ],
      "audio": null,
@@ -20792,7 +20792,7 @@ window.FGW_LORE = {
       "Captain Greaves hands you the whistle.",
       "It is a plain brass one, on a leather thong, worn smooth at the mouthpiece. Greaves has had it round her neck for as long as anyone remembers. She takes it off, in the yard at dawn, with the winter drills just beginning, and puts it into your hand.",
       "*Peep.*",
-      "\"I am retiring,\" she says. \"From the whistle. Not from the yard. I will be here every morning, in the corner, with a cup of tea, finding fault. Someone must do the shouting.\"",
+      "Greaves takes a breath. \"I am retiring. From the whistle. Not from the yard. I will be here every morning, in the corner, with a cup of tea, finding fault. Someone must do the shouting.\"",
       "She gives you a small, grim smile. It is the first you have ever seen.",
       "The first morning, your voice cracks on the first command. By the third, it holds. By the end of the week, the line is stepping out as if it had been waiting for you.",
       "\"Better,\" says Greaves, from the corner, over her tea.",
@@ -21154,7 +21154,7 @@ window.FGW_LORE = {
       "The councillor you bribed turns out to like you.",
       "It is deeply inconvenient. You gave him a purse, a fair-sized one, with a little note, in the hope that he would vote the right way. Instead he comes to your door the next morning with a loaf and a jar of plum jam, and sits down at your table as though he had been invited.",
       "*Clink.*",
-      "\"I voted the way you wanted,\" he says. \"And then I thought: I would like to know the person who made me feel so important.\"",
+      "\"I voted the way you wanted. And then I thought: I would like to know the person who made me feel so important.\"",
       "He is a round, anxious man with ink-stained fingers and a laugh that comes in short bursts. He talks for three hours. He leaves a tin of biscuits.",
       "The bribe turns into a standing lunch. Every Thursday, at noon, he arrives with something in a napkin. You never mention the purse again.",
       "You never quite shake the feeling that the lunch was bought, and you pay for it every week.",
@@ -21197,7 +21197,7 @@ window.FGW_LORE = {
       "It starts with a loaf. You carry it, warm, to the village over the hill, and the baker there wants twenty more. The next week you take forty. By midsummer there is a wagon at the door of the bakery every dawn, and a line of customers behind it.",
       "*Pop.*",
       "Linnet makes the dough. You make the deliveries. You keep the books on a flat stone by the oven, where it is warm, and Linnet reads over your shoulder with flour on her nose.",
-      "\"That's a very neat column,\" she says.",
+      "Linnet looks at you. \"That's a very neat column.\"",
       "By the autumn you eat every supper together at the long table in the back, with the day's last loaf in the middle and the lamp turned low. It is a good business. It is a better table.",
       "The oven is hot, and the wagon is full. To be continued."
      ],
@@ -21237,7 +21237,7 @@ window.FGW_LORE = {
       "His name is Marlow, and he is a tall, grey, gloomy person with a big nose and a dry way of saying nothing at all. He does not take to people. He took to you on the first morning, when you passed him the salt without being asked.",
       "*Clink.*",
       "Together you hold the marsh road. It is a quiet, damp, important job, with a great deal of rain. In the evenings you sit under a tarpaulin with a pot of tea and a game of dice, and he tells you the long, funny, sad history of the war.",
-      "\"I didn't like her plans,\" he says. \"I liked her. There's a difference.\"",
+      "Marlow smiles a little. \"I didn't like her plans. I liked her. There's a difference.\"",
       "When the Iron Captain finally comes down the road, one grey dawn, she looks at the two of you under the tarpaulin and does not say anything for a minute. Then she laughs, once, and sits down.",
       "The road is yours, and the tea is hot. To be continued."
      ],
@@ -21362,7 +21362,7 @@ window.FGW_LORE = {
       "Sela hands you the keys to the forge on the hill.",
       "She does it on the first warm morning of the year, with the doors open and the first swallows in the eaves. There are four keys on a ring: one for the shed, one for the coal, one for the door, and one that nobody knows the use of.",
       "*Jingle.*",
-      "\"It's yours,\" she says. \"I am going to go and make something small and strange, down by the river. I will be back for supper.\"",
+      "Sela leans closer. \"It's yours. I am going to go and make something small and strange, down by the river. I will be back for supper.\"",
       "The sparks have never been prettier. They rise from the anvil in long gold ropes and hang in the air, and the whole forge is lit with them. A wandering tinker stops at the gate to look, and then stays to carry coal, and then for supper.",
       "Sela comes back at dusk with an odd little gear in her pocket, and a smile, and a bowl for two.",
       "The forge is warm, and the sparks are bright. To be continued."
@@ -21404,7 +21404,7 @@ window.FGW_LORE = {
       "*Clang.*",
       "The river is wide, and the bridges go up one by one. A plank bridge at the ford. An iron arch at the mill. A stone one, with a little roof, where the two peoples meet.",
       "In the evenings you sit on the bank with a mug of tea, and Osric tells you that the arch is too high, and you tell him it is perfect, and he laughs.",
-      "\"I will say this,\" says Osric. \"You are the only person I have ever been able to argue with for a whole year.\"",
+      "Osric folds his arms. \"I will say this. You are the only person I have ever been able to argue with for a whole year.\"",
       "The bridges are standing, and the argument is going on. To be continued."
      ],
      "audio": null,
@@ -21552,7 +21552,7 @@ window.FGW_LORE = {
       "Lisk hands you the ring maps, and follows you to the next ring with an umbrella.",
       "It is a thick roll, tied with a ribbon, covered in brown ink and gold thread. He puts it into your hands in the long room of the Keep, with a grave little bow, and stands there for a moment with his hat held against his chest.",
       "*Rustle.*",
-      "\"I have been carrying these for years,\" he says. \"I would rather they were carried by someone who knew what they were for.\"",
+      "Lisk shrugs. \"I have been carrying these for years. I would rather they were carried by someone who knew what they were for.\"",
       "The next ring is a long way off, across a grey plain, in a place with no name. Lisk follows you the whole way, in his tall hat, with his umbrella over his head. It does not rain. He keeps it up anyway.",
       "\"One never knows,\" he says, when you look.",
       "At the ring, you unroll the maps on a flat stone. Between you, you add a small gold circle. It is the first one that is yours.",
@@ -21615,7 +21615,7 @@ window.FGW_LORE = {
       "It takes a year of reading by candlelight with a glass. The handwriting is the size of a gnat. The ink has faded to the colour of weak tea. But the notes are astonishing, on every page, in every margin, and you put them into a book with a green cover and a plain title: *What Captain Cogsworth Saw.*",
       "*Scritch.*",
       "The launch is in the Keep's long room, with a barrel of cider and a plate of biscuits. It is a very small crowd, and a very proud one. And in the middle of it, in a wheelchair with a rug over his knees, is Captain Cogsworth himself, very old and very pleased.",
-      "\"I did not think anyone could read it,\" he says. \"I did not think anyone would.\"",
+      "\"I did not think anyone could read it. I did not think anyone would.\"",
       "He gets through three biscuits and a long speech about gears. At the end, he asks you to sign his copy.",
       "The book is out, and the author is happy. To be continued."
      ],
@@ -21697,7 +21697,7 @@ window.FGW_LORE = {
       "The Iron Captain was a newcomer too.",
       "She tells you on the last night of the war, in the dark, with her helm on her knee and a mug of tea in her gloved hands. The camp is quiet. The marsh is silent. The only sound is the faint tick of the Heart a long way off.",
       "*Tick.*",
-      "\"I came in off the road,\" she says. \"Dust on my boots. Nothing in my bag. Nobody asked me who I was. They asked me what I could do, and I told them. It was the wrong answer.\"",
+      "The Iron Captain pauses. \"I came in off the road. Dust on my boots. Nothing in my bag. Nobody asked me who I was. They asked me what I could do, and I told them. It was the wrong answer.\"",
       "She puts down the mug.",
       "\"I want you to do something for me. Open the gate. Not for the army. For the next one. The next newcomer who comes in off the road, with dust on their boots. Let them in.\"",
       "You do. The gate swings wide, for the first time, and a thin figure in a grey coat walks through, and stops, and stares.",
@@ -21720,7 +21720,7 @@ window.FGW_LORE = {
       "Ivo plants the first herb with you.",
       "It is a fine afternoon on the hill. The earth is dark and soft. Ivo kneels in the row with a trowel, and you kneel opposite with a seed packet, and between you, in the quiet, the first sage goes in.",
       "*Pat, pat.*",
-      "\"Oda used to say,\" says Ivo, \"that you can tell everything about a person from how they plant a seed.\"",
+      "Ivo smiles a little. \"Oda used to say that you can tell everything about a person from how they plant a seed.\"",
       "\"What does it say about me?\"",
       "\"That you are too careful.\" Ivo smiles. \"That is a good thing, in a healer.\"",
       "By midsummer the garden is full. It becomes the valley's best pharmacy, and the best bench to sit on, and the place where people come to be told it will be all right. Ivo comes most evenings, with a lantern, and sits down next to you, and neither of you needs to say anything.",
@@ -21909,7 +21909,7 @@ window.FGW_LORE = {
       "The sleepy King wakes long enough to say the dead owe you a favour.",
       "It is a clear night, and the Heart is ticking in the cellar. He sits up in his chair, with his blanket round his knees, and opens one pale eye. He looks at you for a long time. Then, very slowly, he smiles.",
       "*Tick.*",
-      "\"You are the one who laid them down,\" he says. \"All of them. I felt it, even in my sleep. They have never been so quiet.\"",
+      "\"You are the one who laid them down. All of them. I felt it, even in my sleep. They have never been so quiet.\"",
       "He takes your hand in both of his. They are very light, and very cold.",
       "\"The dead owe you a favour. They have asked me to say so. They will do anything you ask.\"",
       "You think about it for a long time, in the lamplight, with the old King watching. Then you ask for the valley's safety, quietly, and he nods, and closes his eyes.",
@@ -22156,7 +22156,7 @@ window.FGW_LORE = {
       "Sir Hobb gives you the hill with the view.",
       "It is a broad green hill, with a flat top, and from the top you can see the whole of both countries: the Works' valley on one side, the Horde's wide grass on the other, and in the middle the river like a bright thread. Hobb waves a hand at it, grandly, from his wheelbarrow chair.",
       "*Pop.*",
-      "\"Yours,\" he says. \"I have been looking at it for years. I decided I would rather share it.\"",
+      "Hobb smiles a little. \"Yours. I have been looking at it for years. I decided I would rather share it.\"",
       "You build a little house at the top. It has two rooms, and a stove, and a bench outside the door. Someone comes up every evening with a basket of something warm, and sits on the bench next to you.",
       "They do not say much. They do not need to. They watch the light go over both countries, and the lamps come on, one at a time, in the valleys on either side.",
       "The hill is yours, and the view is shared. To be continued."
@@ -22330,7 +22330,7 @@ window.FGW_LORE = {
       "At noon she comes back, and stays to count. She does it very neatly, with her tongue between her teeth, one coin at a time, arguing with the totals.",
       "\"You are a dreadful book-keeper,\" she says, fondly.",
       "\"I am.\"",
-      "\"I will do it,\" says Linnet. \"Every day. For ever.\"",
+      "Linnet smiles a little. \"I will do it. Every day. For ever.\"",
       "The stall is busy, and the bread is warm. To be continued."
      ],
      "audio": null,
@@ -22351,7 +22351,7 @@ window.FGW_LORE = {
       "You tend them. You water them in the dry weeks, and tie them to their stakes, and pick off the caterpillars. Tomas comes to look every evening, and tells you what you are doing wrong, and goes away looking gratified.",
       "By the second spring the whole slope is white with blossom. By the autumn there are apples. The neighbours come for the first harvest, with baskets and ladders and small noisy children.",
       "Tomas hands you the first apple, with a straight face.",
-      "\"Good tree,\" he says. \"Good gardener.\" It is the biggest speech he has ever made.",
+      "\"Good tree. Good gardener.\" It is the biggest speech he has ever made.",
       "The orchard is planted, and the apples are red. To be continued."
      ],
      "audio": null,
@@ -22370,7 +22370,7 @@ window.FGW_LORE = {
       "It is a big, old, bronze one, hung in a small wooden frame, with a rope worn smooth by years of hands. You ring it every morning, as the first light comes over the meadow, and again at dusk.",
       "*Ding, dong.*",
       "The girl with the rope rings it with you. She is not so much a girl now, but she is still the girl with the rope. She stands at the other end of the frame with a grin and a firm grip, and on the count of three you both pull.",
-      "\"Ready?\" she says. \"One. Two.\"",
+      "\"Ready?\" \"One. Two.\"",
       "The sound goes out across the whole valley, over the wall and the river and the hill. Somewhere, far off, a dog begins to bark, and a cock answers.",
       "She stays for breakfast, afterwards, most days. Nobody is quite sure when it began.",
       "The bell is ringing, and the bridge is bright. To be continued."
@@ -22568,10 +22568,10 @@ window.FGW_LORE = {
       "The Baron's table is long, and the soup is excellent.",
       "He is at the head of it, a large cheerful man with a napkin tucked under his chin and a ring on every finger. Everyone in the room is eating with the careful, hungry politeness of people who owe somebody something. The candles are scented. A boy is playing a lute in the corner, badly.",
       "*Clink.*",
-      "\"Eat,\" says Baron Brassback. \"Eat first. Business afterwards. I never discuss business on an empty stomach, and I will not let you discuss it on one either.\"",
+      "Brassback rubs his chin. \"Eat. Eat first. Business afterwards. I never discuss business on an empty stomach, and I will not let you discuss it on one either.\"",
       "The soup is leek and something smoky. It is the best you have ever tasted.",
       "When the bowls are cleared, he leans back and wipes his hands on the napkin, and smiles very kindly.",
-      "\"A third of the quiet trade,\" he says. \"Yours. For a small favour, now and then.\"",
+      "Brassback takes a breath. \"A third of the quiet trade. Yours. For a small favour, now and then.\"",
       "You could take the share. Or you could take the soup, and say no thank you."
      ],
      "audio": null,
@@ -22608,7 +22608,7 @@ window.FGW_LORE = {
       "*Clatter.*",
       "The soldiers come first, and the carters, and a few of the council who think nobody sees. The soup is good. The beer is better. By the end of the first week you have a regular crowd and a ledger full of numbers with a little shine on them.",
       "On the first Saturday a child comes in alone, no taller than the table, with a single copper coin held in a fist. She puts it on the barrel and looks up at you with enormous eyes.",
-      "\"Please,\" she says, \"I want to play.\"",
+      "Clatter nods slowly. \"Please. I want to play.\"",
       "You could send her home with her coin. Or you could take it, and wave."
      ],
      "audio": null,
@@ -22702,7 +22702,7 @@ window.FGW_LORE = {
       "It has taken a year to build, very quietly, one small share at a time. A butcher here. A baker there. A tavern, a mill, a cobbler, a candlemaker. Every one of them thinks they are only borrowing from an anonymous friend. Every one of them pays you a little each month, and no one has ever put the pieces together.",
       "*Scratch.*",
       "Then, on a Tuesday, Pim comes to see you with a ledger under their arm and a very careful look on their face.",
-      "\"There is a pattern,\" says Pim. \"In the books. It took me a long time to see it. Every shop in the valley sends a coin to the same place, a little at a time. I would like to know whose purse it is.\"",
+      "Pim leans closer. \"There is a pattern. In the books. It took me a long time to see it. Every shop in the valley sends a coin to the same place, a little at a time. I would like to know whose purse it is.\"",
       "You could let Pim find out, and talk to you. Or you could move the money before Pim looks any further."
      ],
      "audio": null,
@@ -22748,7 +22748,7 @@ window.FGW_LORE = {
       "*Rustle.*",
       "\"Can you read this?\" she says, holding it out. \"The last captain could. He left. We are not sure why.\"",
       "You can read it, easily. It is a very bad map.",
-      "\"We pay well,\" she says. \"We do not ask where you came from. We do not ask why you left. It is the whole point of us.\"",
+      "\"We pay well. We do not ask where you came from. We do not ask why you left. It is the whole point of us.\"",
       "The Free Spears have a place by the fire, and an empty chair. You could take the captaincy. Or you could take the pay and no stripes, and see how it feels."
      ],
      "audio": null,
@@ -22799,7 +22799,7 @@ window.FGW_LORE = {
       "*Creak.*",
       "The wagon is heavy with sacks. The road is long and not very safe. A boy would be extra mouth and extra risk, and there is not much room.",
       "But his eyes are very bright, and his hands are shaking.",
-      "\"I won't be any trouble,\" he says.",
+      "\"I won't be any trouble.\"",
       "You could take him on and teach him what he needs. Or you could send him away, and keep the grain safe."
      ],
      "audio": null,
@@ -22898,7 +22898,7 @@ window.FGW_LORE = {
       "At the Iron Wall, the enemy captain offers you her lieutenant's place instead of a fight.",
       "You meet under a white flag, halfway across the open ground, with your hands in plain view. The Iron Captain is tall, and tired, in armour dented in a hundred places. She takes off her helm and puts it under her arm, and her face is not what you expected. It is sharp, and clever, and a little amused.",
       "*Clank.*",
-      "\"You hold a line well,\" she says. \"I have been watching. I have lost a great many soldiers to people who held a line well. I would rather have one.\"",
+      "The Iron Captain nods slowly. \"You hold a line well. I have been watching. I have lost a great many soldiers to people who held a line well. I would rather have one.\"",
       "She offers her hand. It is a good hand, steady and warm.",
       "\"My second in command is leaving. The post is open. You would be very good at it.\"",
       "You could take it. Or you could refuse, and go on."
@@ -22936,7 +22936,7 @@ window.FGW_LORE = {
       "It runs from the Rust Gate straight through the reeds, a causeway of black stones that nobody else has ever found. It is half a day shorter than the Works' road. Whoever holds it holds the valley's back door.",
       "*Squelch.*",
       "The Iron Captain walks it with you in the grey light of dawn, pointing out each turn with a short gloved finger. She has a map in her head, and a dry sense of humour, and no illusions whatever.",
-      "\"I would like someone I trust to hold it,\" she says. \"It would be a great weight off my mind.\"",
+      "The Iron Captain looks at you. \"I would like someone I trust to hold it. It would be a great weight off my mind.\"",
       "The causeway is narrow. The reeds on either side are high, and the water under them is deep. From the far end, in the mist, you can see the little lights of the Works' watch.",
       "You could hold the road for her. Or you could sell it to the Works, and see what they pay."
      ],
@@ -23318,7 +23318,7 @@ window.FGW_LORE = {
       "Clatter is counting the riders' pay aloud, and her eyes are on your purse.",
       "She does it slowly, with her thumb on each coin, and a long pause between figures. Behind her, forty riders sit on their horses in a patient line, listening. The sun is high, and the road is dusty, and the only sound is the clink of silver.",
       "*Clink.*",
-      "\"Four hundred and twelve,\" says Clatter. \"Four hundred and thirteen. And one short.\" She looks up. \"Strange. I counted twice.\"",
+      "\"Four hundred and twelve. Four hundred and thirteen. And one short.\" She looks up. \"Strange. I counted twice.\"",
       "You can feel the weight of your own purse against your hip. It is a good deal heavier than it should be.",
       "She does not accuse you. She simply waits, with the courteous patience of someone who has all day.",
       "You could pay it back before she finishes counting. You could admit it and ask for time. Or you could keep it, and hope."
@@ -23453,7 +23453,7 @@ window.FGW_LORE = {
       "Then he sits down on a sack of flour, very slowly, and puts his face in his floury hands, and does not say anything at all.",
       "He knows. Of course he knows. Bartle has been a miller for forty years.",
       "In the morning he does not shout. He gives you your wages, the last ones, counted out onto the table one coin at a time, every one of them there. Then he gives you a bag of flour. A full one, not a half.",
-      "\"So you don't go hungry on the road,\" says Bartle. He does not look at you.",
+      "\"So you don't go hungry on the road.\" He does not look at you.",
       "Linnet is at the bakery door when you walk past. She does not look at you either. Corby, at the inn, pretends he has never seen you before in his life.",
       "You walk out of the meadow with a bag of flour on your back, which is all you have, and a name that nobody in the meadow will say kindly again.",
       "On the road, a long way off, you think you hear the Heart ticking. It sounds the same as it always did. It does not care what you did. Somehow that makes it worse.",
@@ -23476,7 +23476,7 @@ window.FGW_LORE = {
       "It takes the whole month. You sweep the floor before dawn. You carry the sacks without being asked. Each Friday you put a few coins on Bartle's table, counted out one at a time, and each Friday he looks at them, and at you, and says nothing.",
       "*Clink.*",
       "On the fifth Friday, he pushes the coins back across the table.",
-      "\"Enough,\" says Bartle. \"A person who pays like that is a person who is sorry. I would rather have an apprentice than a thief.\"",
+      "Bartle folds his arms. \"Enough. A person who pays like that is a person who is sorry. I would rather have an apprentice than a thief.\"",
       "He teaches you the scales. He teaches you how to feel the weight of a sack through the sacking, and how to tell good flour by the way it clings to a thumb. Linnet, at the bakery door, nods to you now, and on Saturdays she saves you the end of the loaf.",
       "You made a mistake, and mended it, and the meadow remembers both.",
       "Bartle still counts the sacks twice. He says it is habit. You both know better.",
@@ -23500,7 +23500,7 @@ window.FGW_LORE = {
       "You carry them up from the vinegar and the sack in a basket, one by one, and set each in its hole in the old earth. It takes three nights. Sergeant Thorne holds the lantern. She does not say anything, and she does not leave.",
       "*Scrape.*",
       "Then you dig. All that season you dig graves for the people the meadow has lost, and when the digging is done you tend the field. Crow, with his back turned, hands you a rag without comment. Later, with his back still turned, he hands you the spade.",
-      "\"Keep it,\" says Crow. \"It knows you now.\"",
+      "Crow shrugs. \"Keep it. It knows you now.\"",
       "On the first frost, somebody leaves a bowl of soup at the gate of the field. It is Linnet. She does not stay to see you eat it, which is how you know you are forgiven.",
       "You did a wrong thing, and put it right, and the field is quieter for it.",
       "Linnet never mentions the buttons. You never forget them.",
@@ -23526,7 +23526,7 @@ window.FGW_LORE = {
       "It is Sergeant Thorne.",
       "She does not shout. That is the worst part. She stands there with the lantern held high, looking at the hole you have dug, and the bones at the bottom of it, which you have been careful not to look at, and the sack of dead soldiers' buttons in your hands.",
       "\"They were the enemy,\" you say. \"They don't need them.\"",
-      "\"They were people,\" says Thorne. \"Same as the ones up the hill. Same as you.\"",
+      "Thorne pauses. \"They were people. Same as the ones up the hill. Same as you.\"",
       "She takes the sack. She does not take your arm. She just walks beside you, all the way back up to the meadow, and by the time the sun comes up, everybody knows.",
       "Nobody says anything to you. Nobody needs to. Linnet crosses the square so she does not have to pass you. Ivo looks at the ground. Crow, when you go to say sorry, just turns his back and goes on digging, filling in your hole.",
       "You leave before breakfast, with your bag and the silver, which suddenly is not worth very much.",
@@ -23619,7 +23619,7 @@ window.FGW_LORE = {
       "It is a quiet morning, with mist on the river. The spears go by in a long line, bright and busy, and at the end of it the thin boy turns and waves. You wave back. Then you turn, and walk the other way.",
       "*Tramp.*",
       "The quartermaster is waiting at the inn with her arms folded. She has not gone with them. She has a limp, she explains, and a sharp tongue, and a very good stew.",
-      "\"I saved you a seat,\" she says. \"Sit down. You have been in the wrong job for years.\"",
+      "\"I saved you a seat. Sit down. You have been in the wrong job for years.\"",
       "You sit. The stew is hot. The inn is warm. Nobody in the room asks what you used to be.",
       "By the end of the winter you are washing up, and by the spring you are cooking. The company writes, and you write back, and every time somebody passes through, there is always a bowl.",
       "The company never quite forgives the leaving, and sends a stiff letter at midwinter.",
@@ -23645,7 +23645,7 @@ window.FGW_LORE = {
       "You kneel, and put the crown in his lap.",
       "\"I took something that was not mine,\" you say. \"I would like to give it back. And I would like to be forgiven, if that is something that can be asked.\"",
       "He looks at the crown for a very long time. Then he looks at you. His face is as kind as it is tired.",
-      "\"It can be asked,\" says the King. \"And it can be given. Stand up.\"",
+      "The King nods slowly. \"It can be asked. And it can be given. Stand up.\"",
       "He sets the crown on a shelf, where it gathers dust. That night you sleep in the Keep's warm kitchen, with a bowl of soup and a heap of blankets, and nobody locks the door.",
       "The King forgives you at once. The Keep takes longer, and for a year you sit at the end of the table.",
       "The crown is home, and the quiet is kind. To be continued."
@@ -23754,7 +23754,7 @@ window.FGW_LORE = {
       "It is not a plan. You find a pot, a sack of barley and half a cabbage, and a very large spoon, and by dusk there is a great steaming cauldron in the middle of the yard. The watch come over, one at a time, sniffing.",
       "*Slurp.*",
       "It is not very good soup. It is, however, hot. Sergeant Holm has three bowls and says it is the best thing he has had since the Works. The cook, a round woman with arms like hams, tastes it, narrows her eyes, and adds a handful of salt.",
-      "\"Again tomorrow,\" she says. \"But properly.\"",
+      "\"Again tomorrow. But properly.\"",
       "You spend the winter learning. How to chop an onion without crying. How to make bread that rises. How to feed forty people on four turnips and an argument. By spring, the kitchen is yours, and the watch is the best-fed in the valley.",
       "The pot is hot, and the table is full. To be continued."
      ],
@@ -23813,7 +23813,7 @@ window.FGW_LORE = {
       "You take Bea up on the wall, where nobody can see.",
       "It is a cold bright morning. Below you the yard is a small square of boots and dust. Bea sits with her back to the parapet and her knees drawn up, the whistle in both hands.",
       "*Wind.*",
-      "\"I thought I would be good at it,\" she says. \"I wanted to be. Everybody was. And then it all came at once, the noise and the spears and everyone looking.\"",
+      "Bea looks at you. \"I thought I would be good at it. I wanted to be. Everybody was. And then it all came at once, the noise and the spears and everyone looking.\"",
       "You tell her what Thorne told you: the drill is not for the enemy. It is so that when the day comes, your hands know what to do while your head is busy being frightened.",
       "She looks at the whistle. She looks at the yard.",
       "You could say the kind thing, and let her take her time. Or you could push her harder, and tell her the line needs her now."
@@ -24039,7 +24039,7 @@ window.FGW_LORE = {
       "He has come to the ward on other business, with a letter and a long face, and he stops in the passage with his hand on the latch. Inside, forty voices are singing about a cat, in two languages, with a spoon for a baton. He stands very still. He takes his hand off the latch, and puts it behind his back.",
       "*La, la, la.*",
       "At the end he comes in, quietly, and looks at the ward. Then at you.",
-      "\"I have been trying for a month to write a truce,\" says Teodor. \"I think you have just done it. Would you mind if I borrowed the tune?\"",
+      "Teodor waits, head on one side. \"I have been trying for a month to write a truce. I think you have just done it. Would you mind if I borrowed the tune?\"",
       "You nod. You find that you cannot speak. The captain, on his pillow, is grinning.",
       "You could go back to the road. Or, if you kept Bea's whistle and the tune, you could follow where the song goes next."
      ],
@@ -24116,7 +24116,7 @@ window.FGW_LORE = {
       "*Tap, tap.*",
       "*The first for the fever,* she has written. *The third for the morning after. The second is for the thing nobody has a name for. Never boil it. Never. Steep it in a cold cup, overnight, under the stars. Do not ask me why.*",
       "Ivo reads it over your shoulder and goes very quiet.",
-      "\"She never told me,\" says Ivo. \"Not once. In all those years.\"",
+      "Ivo nods slowly. \"She never told me. Not once. In all those years.\"",
       "You could follow the rule, to the letter. Or you could try the herb anyway, in a hot pot."
      ],
      "audio": null,
@@ -24191,7 +24191,7 @@ window.FGW_LORE = {
       "You sit with it a long time. Ivo comes in with two mugs and sits down beside you, and neither of you says anything. Outside, the first thrush is trying a note.",
       "\"She used to say that to me,\" says Ivo, softly. \"When I was small, and wanted her to tell me the secret. I thought she meant I would find it out for myself.\"",
       "\"What did she mean?\"",
-      "\"I think,\" says Ivo, \"she meant that it was her.\"",
+      "\"I think she meant that it was her.\"",
       "You could go back to the road. Or, if you kept the tin, you could follow its thread a little further."
      ],
      "audio": null,
@@ -24340,7 +24340,7 @@ window.FGW_LORE = {
       "You hear it first from the nurse, in a whisper, in the laundry. There is a new wing, she says. The ward is too far from the kitchen. The council has been looking at the ward nobody visits and finding it, on the whole, an expense.",
       "*Knock.*",
       "A clerk comes down the steps the next morning with a roll of paper and a polite cough. He looks at the thirty beds, and the key on your belt, and the dragon storybook on the first pillow.",
-      "\"A change is proposed,\" he says. \"To the east. Quite soon.\"",
+      "\"A change is proposed. To the east. Quite soon.\"",
       "Behind you, thirty heads have turned on thirty pillows. The Horde boy, in the last bed, is holding his breath.",
       "You could go on reading, and keep a seat at the door for them. Or you could hurry through the visits, and let the council decide."
      ],
@@ -24563,7 +24563,7 @@ window.FGW_LORE = {
       "*Rustle.*",
       "It is the kind of thing that would break her heart. Captain Clatter has never made an error in her life. She is proud of it, quietly, the way a cat is proud of a clean paw.",
       "The tent flap opens. She stands in it, rolling up her sleeve, with the look of someone who has come to count again.",
-      "\"Well?\" she says.",
+      "Clatter tilts her head. \"Well?\"",
       "You could cover it quietly, and keep it between you. Or you could tell the whole camp, and let her face it."
      ],
      "audio": null,
@@ -24710,9 +24710,9 @@ window.FGW_LORE = {
       "You take the bolt to Sela, and she shows you how to check.",
       "She is at the long bench, her sleeves rolled to the elbow. She does not say anything. She takes the bolt, rubs it with a rag, and then with a very small drop of oil. She holds it flat on her palm, and taps it once with a wooden mallet, and listens.",
       "*Ting.*",
-      "\"Hear that?\" she says. \"A sound bolt rings. A cracked one sings flat. It is the smallest difference in the world.\"",
+      "Sela looks at you. \"Hear that?\" \"A sound bolt rings. A cracked one sings flat. It is the smallest difference in the world.\"",
       "She taps another from the crate. *Ting.* And a third, which gives a dull, small note, like a cup with a chip. She puts it on a pile by itself.",
-      "\"There,\" says Sela. \"That is how you find them. It takes a day.\"",
+      "Sela nods slowly. \"There. That is how you find them. It takes a day.\"",
       "You could check every bolt, one at a time. Or you could ship the crate as it is."
      ],
      "audio": null,
@@ -24782,9 +24782,9 @@ window.FGW_LORE = {
       "The crack you found was in the bridge, and you saved it.",
       "You hear about it on a bright morning. The carter comes back from the river with his cap in his hands. The new bridge is up, and tested. And one of the bolts, the very last one to go in, snapped under the proof load, and the whole span groaned and held.",
       "*Creak.*",
-      "\"It was the only one,\" he says. \"The only one that failed. They said it should have been forty.\"",
+      "\"It was the only one. The only one that failed. They said it should have been forty.\"",
       "Sela is standing by the anvil. She does not say anything. She puts one finger on the pile of bad bolts you set aside, and then on your shoulder.",
-      "\"That is the whole trade,\" she says. \"Finding the one.\"",
+      "Sela takes a breath. \"That is the whole trade. Finding the one.\"",
       "You could go back to the road. Or, if you kept the bolt, you could follow a thread a little further."
      ],
      "audio": null,
@@ -24895,7 +24895,7 @@ window.FGW_LORE = {
       "It begins with the boy's cousin, and her wooden horse with a broken wheel. Then three children with a clockwork drum. Then, by the Wednesday, the whole village, with an old music box, a tin soldier, a spinning top that has stopped. They stand in a line down the yard, holding things.",
       "*Tink.*",
       "The big orders wait. The tanks wait. You mend a rattle, and a doll's arm, and a very small cart, and a pair of spectacles that are not a toy at all. Sela leans on the doorframe with her arms folded, grinning.",
-      "\"It is the best work we have done all year,\" she says. \"And nobody is paying for it.\"",
+      "Sela takes a breath. \"It is the best work we have done all year. And nobody is paying for it.\"",
       "You could mend them all, to the end of the queue. Or you could send them away, and go back to the great work."
      ],
      "audio": null,
@@ -25115,9 +25115,9 @@ window.FGW_LORE = {
       "The twelfth ring is only a question mark on the map.",
       "Lisk spreads the paper out on a flat stone with the care of someone laying a table. Eleven rings, in brown ink, joined by thin gold lines. The twelfth, drawn lightly in pencil, sits alone at the edge with a small mark of doubt beside it.",
       "*Scratch.*",
-      "\"I have walked to every one of the first eleven,\" he says. \"I know where each of them hums. This one, I only know because the others lean towards it.\"",
+      "Lisk folds his arms. \"I have walked to every one of the first eleven. I know where each of them hums. This one, I only know because the others lean towards it.\"",
       "He taps the map with his pencil. A very faint line, almost invisible, runs from each of the eleven to a single point on the plain.",
-      "\"If you would come with me,\" says Lisk, \"I would be glad of a second pair of eyes. I walk, but I am slow.\"",
+      "Lisk rubs his chin. \"If you would come with me. I would be glad of a second pair of eyes. I walk, but I am slow.\"",
       "You could walk on, with him. Or you could turn back, and leave the question mark alone."
      ],
      "audio": null,
@@ -25304,7 +25304,7 @@ window.FGW_LORE = {
       "You sit across the counter in the dusty back room, on two stools, with a candle between you. She watches you with grave brown eyes and says: \"Now do nothing. Nothing at all. Not even a little.\"",
       "*Drip.*",
       "You try. Your eyebrow twitches. Your mouth wants to smile. She writes a word on the slate and turns it round: *Again.* By the tenth go, you have learned that the whole of the face is a kind of speech, and that nobody ever stops talking.",
-      "\"My mother says it is the whole trade,\" she says. \"The coin is only what you get for it.\"",
+      "\"My mother says it is the whole trade. The coin is only what you get for it.\"",
       "By the end of the hour your face is a blank board. It is, you find, quite restful.",
       "You could share what you take, and give her a fair cut. Or you could keep it all."
      ],
@@ -25342,7 +25342,7 @@ window.FGW_LORE = {
       "*Rustle.*",
       "You are on page nine. Beside your name she has written: *Pays. Nervous. Kind to the cat.* There is a small tick.",
       "She is standing behind you with her hands folded. She does not seem angry. She seems, if anything, rather interested to see what you will do.",
-      "\"It is not for anything,\" she says. \"It is only so I remember.\"",
+      "\"It is not for anything. It is only so I remember.\"",
       "You could share what you take, and let her keep the book. Or you could keep it all, and take the book."
      ],
      "audio": null,
@@ -25562,9 +25562,9 @@ window.FGW_LORE = {
       "Crow shows you the black book at the end of the winter, from under his bed.",
       "It is a dark little volume, bound in grey leather, with a cord round it and a lump of wax at the clasp. He holds it in both hands. He has not shown it to anyone in forty years. His fingers are shaking, and his eyes, in the lamplight, are very blue.",
       "*Creak.*",
-      "\"I never opened it,\" he says, \"except twice. It is not that kind of book. It does not want to be read. It wants to be kept.\"",
+      "Crow rubs his chin. \"I never opened it except twice. It is not that kind of book. It does not want to be read. It wants to be kept.\"",
       "You take it. It is heavy, and cold, and curiously quiet. Inside the front cover, a torn edge shows where a page has been taken out, long ago, and carefully.",
-      "\"There is a piece missing,\" says Crow. \"I tore it out myself. I cannot remember why.\"",
+      "Crow leans closer. \"There is a piece missing. I tore it out myself. I cannot remember why.\"",
       "You could burn the page when you find it. Or you could keep it, and see what it says."
      ],
      "audio": null,
@@ -25709,7 +25709,7 @@ window.FGW_LORE = {
       "The first riser asks you to deliver a letter.",
       "He does it at dusk, at the edge of the grave field, with his helmet under one arm. It is a short speech. He says he was a soldier, once, a long time ago, and that he wrote to someone just before the last battle, and never sent it.",
       "*Creak.*",
-      "\"I do not know if she is alive,\" he says. \"I do not know if she lives where she lived. But I have remembered the way, all this time, under the ground. It is the only thing I did remember.\"",
+      "\"I do not know if she is alive. I do not know if she lives where she lived. But I have remembered the way, all this time, under the ground. It is the only thing I did remember.\"",
       "He holds out the letter. His hand is a glove of old bone, quite steady. A thin red ribbon is tied round it, faded almost to pink.",
       "He is not asking for anything else. He is only asking you to take a thing a little way.",
       "You could deliver it, as he asks. Or you could keep it, and say nothing."
@@ -25787,7 +25787,7 @@ window.FGW_LORE = {
       "\"He wrote it,\" she says, at last. \"He said he would.\"",
       "She asks you in. She puts a mug of tea in your hands, and sits down at the kitchen table, and reads the whole letter slowly, with her lips moving. It takes a long time. A clock ticks. A cat comes in and sits on your foot.",
       "When she has finished, she folds it small. Her eyes are very bright, and quite dry.",
-      "\"I stopped waiting twenty years ago,\" she says. \"It is odd. I find I do not mind that he was late.\"",
+      "\"I stopped waiting twenty years ago. It is odd. I find I do not mind that he was late.\"",
       "You could deliver it, whole. Or you could keep part of it, a ribbon, a line."
      ],
      "audio": null,
@@ -25822,7 +25822,7 @@ window.FGW_LORE = {
       "She gives you a ribbon, and a promise.",
       "It is the red one, off the letter, faded almost to pink. She takes it from the paper with a very light touch, and winds it round your wrist, and ties it, and pats it flat.",
       "*Pat.*",
-      "\"For the one who carried him,\" she says. \"He will want to be told that it was delivered. Tell him she said thank you. Tell him she is not cross.\"",
+      "\"For the one who carried him. He will want to be told that it was delivered. Tell him she said thank you. Tell him she is not cross.\"",
       "You nod. You do not trust your voice.",
       "At the door, she stands with one hand on the latch and looks out at the long green valley, the stream, the limes. Then she says, very quietly, as if to herself: \"The beans do well, this year.\"",
       "You could go back to the road. Or, if you kept the ribbon, you could follow where it leads."
@@ -25898,7 +25898,7 @@ window.FGW_LORE = {
       "You wake at first light to an empty place by the fire. The coat is gone. The bundle is gone. The quartermaster stands over the cold ashes with her arms folded and says, \"I told you so.\"",
       "*Creak.*",
       "By noon you have almost given up. Then he comes down the road, very fast, out of breath, the coat flapping. In both hands he carries a round brown loaf, steaming. His face is scratched and his boots are muddy.",
-      "\"I went to the bakery in the next village,\" he says. \"It opens at four. I thought you would like it fresh.\"",
+      "\"I went to the bakery in the next village. It opens at four. I thought you would like it fresh.\"",
       "He has walked eleven miles for a loaf. He sets it on the log in front of you like a very small treasure.",
       "You could trust him, from now on. Or you could send him off."
      ],
@@ -25936,7 +25936,7 @@ window.FGW_LORE = {
       "*Squelch.*",
       "Nobody believes him. The quartermaster raises one eyebrow. But the company is cold, and tired, and the bridge is gone, and so they follow, in single file, in the dark, behind a thin boy in an enormous coat.",
       "It is a very good path. It is dry, and quick, and quite safe. At the top of the ridge, the whole valley lies below, silver in the wet.",
-      "\"My mother used it,\" says the boy. \"For taking the sheep.\"",
+      "The thin boy glances away. \"My mother used it. For taking the sheep.\"",
       "You could trust him, and ask him to lead. Or you could send him off, and take the main road."
      ],
      "audio": null,
@@ -26157,7 +26157,7 @@ window.FGW_LORE = {
       "Grub asks for grain, and he does not make a speech.",
       "He turns up at the Works' gate in the first week of the snow, with a sheepskin hood, a donkey, and three empty sacks. He is thinner than you remember. He stands at the gate with his hat in his hands and looks at his boots.",
       "*Crunch.*",
-      "\"The harvest failed,\" he says. \"Half of it. The village is hungry. There is not enough for the winter. I was a bad scout, you know. I am a worse beggar.\"",
+      "Grub rubs his chin. \"The harvest failed. Half of it. The village is hungry. There is not enough for the winter. I was a bad scout, you know. I am a worse beggar.\"",
       "He has brought a small wooden bird he carved himself, for the toll, and a long round song to sing for the guards. He does not seem to know what else to do. The gatekeeper, a stout woman in a shawl, is looking away with great tact.",
       "In your pocket is a tune he taught you, once, in the reeds.",
       "You could give the grain, and ask nothing. Or you could bargain hard, and see what he can pay."
@@ -26271,7 +26271,7 @@ window.FGW_LORE = {
       "*Rat-a-tat.*",
       "They have learned the second verse. It is about a baker's cat. It is very badly translated, and everyone knows it.",
       "Grub is at the front, with the donkey, wearing a wreath. He is crying, a little, and grinning, a lot.",
-      "\"You came across the ice,\" he says. \"We have not forgotten.\"",
+      "Grub takes a breath. \"You came across the ice. We have not forgotten.\"",
       "You could go back to the road. Or, if you kept the song, you could follow where it leads."
      ],
      "audio": null,
@@ -26306,7 +26306,7 @@ window.FGW_LORE = {
       "Mott asks a question while half asleep, and the whole camp holds its breath.",
       "It is a plain one. He says it without moving, with his eyes shut and his chin on his chest, in a very low even voice. The captains round the fire stop talking. A boy with a ladle freezes. Even the horses, tethered at the edge of the light, seem to turn an ear.",
       "*Zzz.*",
-      "\"Who,\" says Mott, \"are you for?\"",
+      "Mott raises an eyebrow. \"Who are you for?\"",
       "It is a hard question, because it is an honest one. It does not ask who you work for. It does not ask who pays you. It asks who you are for, as if it were a fact about the world, like where north is.",
       "The fire pops. The snore, very faintly, resumes.",
       "You could answer plainly. Or you could answer slyly, and see if he is really asleep."
@@ -26457,7 +26457,7 @@ window.FGW_LORE = {
       "It is a small one, in a ring of stones in a clearing, with a pot hung over it and a very large hat sitting beside the pot. Under the hat there is a person, brown and creased like a good boot, stirring something and singing the nineteenth verse of a song that has no end.",
       "*La, la, la.*",
       "\"You took your time,\" says the hermit, without looking up. \"Sit. Mind the stones. They are not decoration.\"",
-      "Then the hermit presses a small wooden whistle into your hand, warm from a pocket, and goes on stirring. \"For the road out,\" says the hermit. \"People get lost in here. I am tired of finding them.\"",
+      "Then the hermit presses a small wooden whistle into your hand, warm from a pocket, and goes on stirring. \"For the road out. People get lost in here. I am tired of finding them.\"",
       "The forest is very quiet round the edges of the clearing, as if listening.",
       "You could keep to whatever the hermit says, rule by rule. Or you could do what you came for, and take a branch for the fire."
      ],
@@ -26493,10 +26493,10 @@ window.FGW_LORE = {
      "epilogue": false,
      "paragraphs": [
       "The hermit has three rules, and says them while the pot bubbles.",
-      "\"Never cut a living branch,\" says the hermit. \"Answer the song with its second verse. And leave one bean for the crow.\"",
+      "The hermit shrugs. \"Never cut a living branch. Answer the song with its second verse. And leave one bean for the crow.\"",
       "*Bubble.*",
       "It sounds silly, and it is not. The stones round the fire are set in a very particular way. The pot is dented in three places, each by someone who broke a rule. A crow sits on the nearest pine with its head on one side, waiting for its bean.",
-      "\"People think a forest is a thing,\" says the hermit. \"It is more like a conversation. You are being rude, if you do not listen, and ruder if you shout.\"",
+      "The hermit folds their arms. \"People think a forest is a thing. It is more like a conversation. You are being rude, if you do not listen, and ruder if you shout.\"",
       "The song, up in the branches, begins its second verse. It is very sweet, and slightly sad.",
       "You could keep every rule, one at a time, as asked. Or you could cut a branch, just to see what happens."
      ],
@@ -26569,7 +26569,7 @@ window.FGW_LORE = {
       "The hermit walks you back to the Pine Road at dusk.",
       "It is not a long walk, but it is a careful one. The hermit steps over roots without looking and ducks under branches that are not there until you are under them. At the edge of the trees, where the road shows grey between the trunks, the hermit stops.",
       "*Tweet.*",
-      "\"That whistle will find me,\" says the hermit. \"If you blow it twice, near any pine. Don't blow it for nothing.\"",
+      "The hermit smiles a little. \"That whistle will find me. If you blow it twice, near any pine. Don't blow it for nothing.\"",
       "Then the hermit puts out a brown hand, and for a moment looks surprised, as if it had been a long time since anyone shook it.",
       "Behind you, in the dark of the forest, the song starts again, a long way off, a little less lonely.",
       "You could go back to the road and the squads. Or, if you have kept what the hermit gave you, you could follow the thread a little further."
@@ -26719,7 +26719,7 @@ window.FGW_LORE = {
       "It bumps against the stone landing with a wooden sigh. The girl's father lies in the bottom of the boat wrapped in a blanket, smiling up at the sky. The Horde patrol, spoons in hand, help carry him up to the cottage, and nobody is quite sure whose side anyone was on.",
       "*Ding.*",
       "At the cottage door she takes the bell from your neck and rings it once. It has a soft, clear note, like a very small star.",
-      "\"Keep it,\" she says. \"For the ford. If you ring it, I will hear. Even from the other side.\"",
+      "\"Keep it. For the ford. If you ring it, I will hear. Even from the other side.\"",
       "You can feel the weight of the bell, and the weight of the day, and the tall woman on the bank raising her mug.",
       "You could go back to the road. Or, if you have the bell, you could follow where the river goes."
      ],
@@ -26755,7 +26755,7 @@ window.FGW_LORE = {
       "The hermit leads you off the road again, deeper than before.",
       "You walk for an hour along a path you would never have found, over a log that is a good deal narrower than it looks. The pines here are the oldest in the forest. Their bark is silver, their needles long, and everything is hushed, like a house where someone is asleep.",
       "*Creak.*",
-      "At the log, the hermit hesitates. \"Carefully,\" says the hermit. \"Or cleverly. Both work. They are not the same.\"",
+      "At the log, the hermit hesitates. \"Carefully. Or cleverly. Both work. They are not the same.\"",
       "Below the log runs a stream, brown and quick. On the far side is a clearing you cannot see into. On this side the whistle in your pocket hums, very faintly, as if it knew.",
       "You could take the careful step, one foot at a time, and trust the log. Or you could take the clever step, find a better way across, and see what the hermit makes of it."
      ],
@@ -26828,9 +26828,9 @@ window.FGW_LORE = {
       "The hermit leads you to a clearing where the spears have grown.",
       "It is a ring of old pines, and at the foot of each stands a rusted spear head, driven into the earth a long time ago. Round each one a small green sapling has grown, until the spear is the sapling's stake and the sapling is the spear's own wall.",
       "*Hush.*",
-      "\"They stayed,\" says the hermit. \"The ones who held the line in the first war. They never went home. The forest took their watch over, and kept it.\"",
+      "The hermit pauses. \"They stayed. The ones who held the line in the first war. They never went home. The forest took their watch over, and kept it.\"",
       "The whole clearing hums, very low, with the same song.",
-      "\"I have waited for someone to walk in here who would understand,\" says the hermit. \"There is something rare I can give you now. Or you can go back to the road, with the whistle, and nothing more asked.\"",
+      "The hermit glances away. \"I have waited for someone to walk in here who would understand. There is something rare I can give you now. Or you can go back to the road, with the whistle, and nothing more asked.\"",
       "You could reach for something rarer. Or you could go back."
      ],
      "audio": null,
@@ -26869,7 +26869,7 @@ window.FGW_LORE = {
       "The girl poles the ferry down the river, and you go with her.",
       "It is evening, and the water is slow and gold. The ford falls behind. Willows dip their branches, a heron lifts, and the ferry glides on without a sound. She hums as she works, the same tune as the soup, and the bell round your neck chimes now and then in answer.",
       "*Ding.*",
-      "\"There is a place I want to show you,\" she says. \"Where the river bends. My mother used to take me. There is a way across that is not a ford, and not a bridge.\"",
+      "\"There is a place I want to show you. Where the river bends. My mother used to take me. There is a way across that is not a ford, and not a bridge.\"",
       "On the left bank, a narrow path runs into the reeds. On the right, a rope hangs from a tree.",
       "You could take the careful step, onto the stone she points to. Or you could take the clever one, and try the rope."
      ],
@@ -26905,9 +26905,9 @@ window.FGW_LORE = {
       "She ties the ferry to a willow, and the two of you sit in the stern and watch the water.",
       "Nothing needs doing. The light goes pink, then amber. A fish rises, and another. A line of ducks crosses in front of the boat in perfect order, as if on parade.",
       "*Plop.*",
-      "\"My father says that the river does its own talking,\" she says. \"You only have to be quiet long enough.\"",
+      "\"My father says that the river does its own talking. You only have to be quiet long enough.\"",
       "You listen. At first there is only the water. Then, under it, a slow low note, like a very big bell a long way off. It rises, and falls, and rises again.",
-      "\"There,\" she says. \"That is where the river thinks.\"",
+      "\"There. That is where the river thinks.\"",
       "You could wait, and listen, and let it come. Or you could make something of the hour, a drawing, a knot, a message to send downstream."
      ],
      "audio": null,
@@ -26942,9 +26942,9 @@ window.FGW_LORE = {
       "At the bend, the river opens into a wide, quiet pool, and a path leads away through the reeds.",
       "There is a very old stone landing, half covered in moss. The girl ties up, and takes your hand, and walks you along a path of flat stones through the shallows. At the end of it, standing in the water, is a small round shrine with a lantern in it.",
       "*Ding.*",
-      "\"It is for the people who crossed,\" she says. \"Both sides. The ones who did not come back, and the ones who did.\"",
+      "\"It is for the people who crossed. Both sides. The ones who did not come back, and the ones who did.\"",
       "She lights the lantern with a spill from her pocket. The light spreads out across the pool like a hand.",
-      "\"There is another thread,\" she says. \"Further up. It begins at a hermit's fire. You will want the bell for it.\"",
+      "\"There is another thread. Further up. It begins at a hermit's fire. You will want the bell for it.\"",
       "You could go back to the ford. Or you could carry the bell on to the next thread, patiently."
      ],
      "audio": null,
@@ -26980,7 +26980,7 @@ window.FGW_LORE = {
       "The yard is empty by dusk, and the two of you sit on the barrel with the last light on the wall. She has a list. It is a very long list, in a very small hand, of everything she thinks she is bad at, and she has not shown it to anyone.",
       "*Rustle.*",
       "You read it slowly. It is, to your surprise, mostly true. It is also, on the back, in another colour of ink, a list of everything she has been good at, which is somewhat longer.",
-      "\"I thought you had to be good at everything,\" she says. \"Or it didn't count.\"",
+      "Bea takes a breath. \"I thought you had to be good at everything. Or it didn't count.\"",
       "You could take the careful step, and go through the list line by line. Or you could take the clever one, and tear it in half."
      ],
      "audio": null,
@@ -27160,7 +27160,7 @@ window.FGW_LORE = {
       "When you come in through the gate at dusk, the courtyard is full of it. Soldiers are humming it as they mend their boots. A cook is bashing a pot to the beat. In the long room, Teodor sits at his table with a pen, listening, and has written very little.",
       "*La, la, la.*",
       "At the far end of the room is a long table, with benches on both sides, and two chairs at the head, set a little apart. A Horde grandmother is sitting in one of them with her ladle. The other is empty.",
-      "\"We have been keeping it for you,\" says Teodor. \"It is not very grand.\"",
+      "Teodor folds his arms. \"We have been keeping it for you. It is not very grand.\"",
       "You could reach for something rarer. Or you could go back to the road, with the whistle, and let the song go on."
      ],
      "audio": null,
@@ -27382,7 +27382,7 @@ window.FGW_LORE = {
       "*Click.*",
       "You hold the key in your hand, and it is warm. The clerk offers to take it, then, seeing your face, doesn't.",
       "At the door, the old woman from the long room is waiting, in a wheelchair with a rug, and a hat with a feather. She has a very small, very steady smile.",
-      "\"I have something for you,\" she says. \"It is rather rare. Or you may simply go back.\"",
+      "\"I have something for you. It is rather rare. Or you may simply go back.\"",
       "You could reach for something rarer. Or you could go back to the road."
      ],
      "audio": null,
@@ -27421,7 +27421,7 @@ window.FGW_LORE = {
       "Corin gives you the green notebook, and asks you to read the last page.",
       "It is not a ledger page. It is a list, in the round hand, of every village on the other side of the hill, with the number of mouths in each and a small drawing of a loaf. The list goes on for four pages. At the bottom Corin has written: *If I could do all of them, I would.*",
       "*Rustle.*",
-      "\"I can't,\" says Corin. \"I can't even do the one. But I thought, if someone who is good at columns looked at it...\"",
+      "Corin glances away. \"I can't. I can't even do the one. But I thought, if someone who is good at columns looked at it...\"",
       "The list is big, and the sums are not impossible. You count the mouths. You count the sacks. It is, you see, exactly one mill's worth, if every other mill did the same.",
       "You could take the careful step, and add it up line by line. Or you could take the clever one, and ask the other millers."
      ],
@@ -27566,7 +27566,7 @@ window.FGW_LORE = {
       "It is a flock of geese. She stands in the yard with her ledger, counting them in a long slow line, and the geese go by with great dignity, one after another, in the evening light. The farmer's wife brings out two mugs of cider.",
       "*Honk.*",
       "It is the quietest hour in the whole of the war. Nobody asks for pay. Nobody asks for orders. The geese go in, and the sun goes down behind the barn, and Clatter closes the ledger without writing anything.",
-      "\"My mother kept geese,\" she says. \"I counted them every night. That is where it started.\"",
+      "Clatter shrugs. \"My mother kept geese. I counted them every night. That is where it started.\"",
       "You could wait, and listen to the geese settle. Or you could make something of the hour, a plan, a sum, a kindness."
      ],
      "audio": null,
@@ -27601,7 +27601,7 @@ window.FGW_LORE = {
       "Clatter hands you the ledger at the end of the road.",
       "It is a heavy old book with a green cloth cover and every page full. She holds it out with both hands, as if it might break. Behind her the pay wagon is empty, and the mules are dozing in their traces.",
       "*Thump.*",
-      "\"I am going to the farm,\" she says. \"To count geese. The army can find another. Somebody has to keep the books, and I think it should be someone who finds the errors and says nothing.\"",
+      "Clatter smiles a little. \"I am going to the farm. To count geese. The army can find another. Somebody has to keep the books, and I think it should be someone who finds the errors and says nothing.\"",
       "She is smiling, very slightly, the first time you have seen her do it.",
       "Between the two of you, on the tailgate, the green notebook and the green ledger lie side by side. They add up, to something very large and very quiet.",
       "You could reach for something rarer. Or you could go back to the road, with the ledger, and leave the rest to someone else."
@@ -27642,7 +27642,7 @@ window.FGW_LORE = {
       "Osric asks you to come to the proof-loading, with the bolt in your pocket.",
       "It is a bright, cold morning at the river. The bridge is a long grey arch of stone and iron with a plank deck. A line of carts waits at one end, loaded with sand, drawn by oxen. Osric walks the span with a hammer, tapping each bolt, listening.",
       "*Ting.*",
-      "\"I never could hear it,\" he says. \"I just trust them. And now I would like you to tell me if I am wrong.\"",
+      "Osric folds his arms. \"I never could hear it. I just trust them. And now I would like you to tell me if I am wrong.\"",
       "You take the hammer. You walk the bridge from end to end, a bolt at a time, with your head on one side. At the middle, there is a note you do not like.",
       "You could take the careful step, and test it twice. Or you could take the clever one, and ask the oxen to stand there."
      ],
@@ -27714,7 +27714,7 @@ window.FGW_LORE = {
       "You walk over the bridge at dawn, the first to cross.",
       "It is empty, and wet, and very beautiful. Mist lies on the river and the planks shine. At the far end, Osric is waiting, with his hat in his hands and a bit of bread in his pocket, and he steps aside to let you pass.",
       "*Tap, tap.*",
-      "\"It is yours,\" he says. \"I would say it was mine, but I am very bad at that. You found the crack.\"",
+      "Osric leans closer. \"It is yours. I would say it was mine, but I am very bad at that. You found the crack.\"",
       "The bridge sings under your feet, very softly, a single long note.",
       "There is a second thread you could follow, a toy for a child, if you kept the bolt. Or you could go back to the road."
      ],
@@ -27751,7 +27751,7 @@ window.FGW_LORE = {
       "It has begun to sing a tune, not just a trill. A low sweet climbing one, with a pause at the top. The boy claims he did not do it. Sela says the spring has got tired of being a spring. Everybody agrees it is the nicest thing about the foundry.",
       "*Trill.*",
       "On the fortieth day, a woman in a long grey coat comes in at the gate, listens to the whole tune, and puts out her hand.",
-      "\"I have heard this before,\" she says. \"At a place that does not exist yet. May I see it?\"",
+      "Sela waits, head on one side. \"I have heard this before. At a place that does not exist yet. May I see it?\"",
       "You could take the careful step, and let her hold the bird. Or you could take the clever one, and ask who she is."
      ],
      "audio": null,
@@ -28095,7 +28095,7 @@ window.FGW_LORE = {
       "She shows you the last page of her book, and it is a map.",
       "It is a plan of the whole valley, drawn from memory, with the shops marked in squares and the roads in lines. Little arrows run between the squares. Each one has a number beside it, and a date. It takes you a minute to see that it is every coin that has passed in the last year.",
       "*Tap.*",
-      "\"It is the whole trade,\" she says. \"All of it. Who sells, who buys, who pays. You can see it if you stand back.\"",
+      "\"It is the whole trade. All of it. Who sells, who buys, who pays. You can see it if you stand back.\"",
       "You can. You see where the money pools, and where it leaks. You see a place, in the south-east corner, where it all goes round in a ring.",
       "You could take the careful step, and trace the ring line by line. Or you could take the clever one, and follow one coin."
      ],
@@ -28168,7 +28168,7 @@ window.FGW_LORE = {
       "It is the small one, the one on a string. She has written on it, very neatly, a single line: *You can tell me anything. I will not tell.*",
       "*Tap.*",
       "It is raining harder. The street is a river of lamplight. At the corner, under the arch, two men in long coats are watching the door, and she sees them, and gives a tiny shake of her head.",
-      "\"They are not for you,\" she says. \"They are for the shop. It will be all right.\"",
+      "\"They are not for you. They are for the shop. It will be all right.\"",
       "You are not sure it will. But you believe her.",
       "There is a second thread you could follow, a toll road, if you kept the slate. Or you could go back to the road."
      ],
@@ -28204,7 +28204,7 @@ window.FGW_LORE = {
       "The lamp in the cottage window has become a chain.",
       "You see it first from the top of the hill: a line of small gold lights, one beside every milestone, going away down the road into the dusk. Somebody has lit them. Somebody has been lighting them for a month. At the third milestone, a boy is standing on a box with a taper.",
       "*Flicker.*",
-      "\"It was Mum's idea,\" he says. \"She said a road ought to say hello.\"",
+      "\"It was Mum's idea. She said a road ought to say hello.\"",
       "At the fifth, a woman in a green shawl is selling soup out of a barrow. At the seventh, there is a bench, and somebody asleep on it with a hat on his face.",
       "You could take the careful step, and walk the whole chain, looking at each. Or you could take the clever one, and ask who is paying for the oil."
      ],
@@ -28277,7 +28277,7 @@ window.FGW_LORE = {
       "It is a plain brass key on a loop of string. It has opened and closed the bar a thousand times. It has never opened the cottage, because the cottage has never been locked. You hang it by the card that says *If you cannot pay, you can still pass.*",
       "*Clink.*",
       "The keeper, who is now simply a neighbour, comes out with two mugs and sits on the step beside you. Down the road, a long way off, a cart is approaching, slowly, with a pony and a lantern.",
-      "\"Someone to see you,\" she says.",
+      "The keeper folds her arms. \"Someone to see you.\"",
       "You do not know the driver. But he is wearing a very large hat, and he has a long grey coat, and a mark on his cheek like a thumbprint.",
       "You could reach for something rarer. Or you could go back to the road, and let the key hang."
      ],
@@ -28717,7 +28717,7 @@ window.FGW_LORE = {
       "The stranger stands up, and takes off the coat, and you know them.",
       "It is the Iron Captain. She has been sitting on a camp stool with a notebook for a week, with a plait and a plain grey coat, and not one of you knew. She folds the coat over her arm and looks at you across the water with her sharp, tired, amused face.",
       "*Splash.*",
-      "\"I wanted to see how you fought,\" she says. \"And I wanted to see how you stopped. I have not seen anyone stop in ten years.\"",
+      "The Iron Captain smiles a little. \"I wanted to see how you fought. And I wanted to see how you stopped. I have not seen anyone stop in ten years.\"",
       "She holds out the towel, once more, with great formality.",
       "\"I have two things to say to you. One is rare. The other is only thank you. I find I cannot decide which is harder.\"",
       "You could reach for something rarer. Or you could go back to the road, with the towel."
@@ -28948,7 +28948,7 @@ window.FGW_LORE = {
       "It is a bright cold morning on the river. A line of stakes marks where the stone will go. Hobb is already there, with a trowel and a very large hat, supervising two men with a barrow.",
       "*Tap, tap.*",
       "Mott, who has not been seen on his feet for years, walks slowly down the bank with a stick in one hand and your elbow in the other. He stops at the first stake. He looks down at it for some time.",
-      "\"I dreamed it,\" he says. \"The whole thing. And then I woke, and it was true.\"",
+      "Mott pauses. \"I dreamed it. The whole thing. And then I woke, and it was true.\"",
       "On the far side, a small crowd has gathered. They are all looking at you.",
       "You could reach for something rarer. Or you could go back to the road, with the riddle."
      ],
@@ -29025,7 +29025,7 @@ window.FGW_LORE = {
       "It rises thin and straight between the pines, and the smell of it is woodsmoke and a very good soup. The crow, which has been following you, flies ahead and lands on a hat.",
       "*Caw.*",
       "The hat is a very large one. Under it, stirring a pot, is a brown creased person you have never met and feel you know. The bell round your neck chimes once, and the person looks up and does not seem surprised at all.",
-      "\"You took your time,\" says the hermit. \"Sit down. Mind the stones.\"",
+      "The hermit folds their arms. \"You took your time. Sit down. Mind the stones.\"",
       "It is the start of a different story, and the same one. You could take the second thread carefully, rule by rule. Or you could take it curiously, and see where the forest leads."
      ],
      "audio": null,
@@ -29061,7 +29061,7 @@ window.FGW_LORE = {
       "She does not say much. She walks with the whistle swinging on its cord and every so often she blows a short note, just to hear it. The road runs between hedges. Wrens go in and out of them like stitches.",
       "*Peep.*",
       "At the first milestone she stops, and gives you a small bright thing out of her pocket, a bar of music, written on a scrap of paper, that she says is not hers, she found it.",
-      "\"It is for the captain,\" she says. \"The one with the fever. You will know.\"",
+      "Bea shrugs. \"It is for the captain. The one with the fever. You will know.\"",
       "You could walk on, and think about it. Or you could walk on, and practise the tune."
      ],
      "audio": null,
@@ -29133,7 +29133,7 @@ window.FGW_LORE = {
       "The road down is wet with dew. The hedges are full of small birds. You go slowly, because there is no hurry, and because the cup is still half full in your hand and you do not want to spill it.",
       "*Drip.*",
       "You think about Oda, and the goat on the lid of the tin, and what she meant. You think about the ward. At the last bend, a girl with a bucket falls into step beside you without a word.",
-      "\"They are all in the long room,\" she says. \"The ones nobody comes to. I thought you would want to know.\"",
+      "Oda nods slowly. \"They are all in the long room. The ones nobody comes to. I thought you would want to know.\"",
       "You could walk on, and think it over. Or you could walk on, and make notes."
      ],
      "audio": null,
@@ -29169,7 +29169,7 @@ window.FGW_LORE = {
       "You open the door and there are thirty beds in two rows, with a lamp between each pair. Nobody is sitting by them. There are no flowers. The windows are high and the floor is very clean.",
       "*Creak.*",
       "At the far end a very old woman looks up from her pillow, sees the tin in your pocket, and smiles as if she knew it.",
-      "\"Another healer,\" she says. \"Good. The last one read to us.\"",
+      "\"Another healer. Good. The last one read to us.\"",
       "There is a chair by the first bed. It looks as if it has been waiting a long time.",
       "You could take the second thread carefully, and sit down. Or you could take it curiously, and ask her who the last healer was."
      ],
@@ -29241,7 +29241,7 @@ window.FGW_LORE = {
       "Clatter is counting the riders' pay, aloud, with her thumb on every coin.",
       "She does it in front of the whole company, on a wagon tailgate in the afternoon sun, with forty riders sitting their horses in a patient line. The silver chinks. Her voice is level and slow. She has the face of someone who has all day.",
       "*Clink.*",
-      "\"Four hundred and twelve,\" she says. \"Four hundred and thirteen. And one short.\" She looks up. \"Strange. I counted twice.\"",
+      "\"Four hundred and twelve. Four hundred and thirteen. And one short.\" She looks up. \"Strange. I counted twice.\"",
       "She has not seen you. She is looking at the pile, and the pile is looking back.",
       "The ledger under your arm is warm, as if it knew.",
       "You could cover it quietly, and say nothing. Or you could tell the whole camp, and see what happens."
@@ -29389,7 +29389,7 @@ window.FGW_LORE = {
       "*Scratch.*",
       "\"I have been trying to find it for nine years,\" says Lisk, without looking up. \"I am told it does not exist. I am told this a great deal.\"",
       "He glances at the blue light at your belt, and raises his eyebrows, very slightly.",
-      "\"Ah,\" he says. \"You have been talking to the Witch.\"",
+      "Lisk nods slowly. \"Ah. You have been talking to the Witch.\"",
       "You could take the second thread carefully, and sit down beside him. Or you could take it curiously, and ask what he knows."
      ],
      "audio": null,
@@ -30254,7 +30254,7 @@ window.FGW_LORE = {
       "You keep one line back, and she knows.",
       "You give her most of the letter, and fold the last line away in your sleeve, because it was too kind and you cannot say why. She reads, and nods, and reads again. At the end she holds out her hand, quite calmly.",
       "*Pat.*",
-      "\"Is that all?\" she says.",
+      "\"Is that all?\"",
       "You say yes. She looks at you for a long moment, and does not say what she knows. She makes the tea. She does not tie a ribbon on your wrist. When you leave, she stands at the door and watches you go all the way to the gate.",
       "The line is warm in your sleeve, and it weighs a great deal.",
       "You could go back to the road, with it. Or you could give her the last line, and ask her to forgive you."
@@ -30399,7 +30399,7 @@ window.FGW_LORE = {
       "You answer slyly, and Mott opens one eye.",
       "You give him what the Works would like to hear. It is smooth and reasonable and sounds almost true. Mott, who has been asleep for an hour, lifts one eyelid, and looks at you from under it with a mild, tired, level gaze.",
       "*Zzz.*",
-      "\"Good,\" he says. \"Now the true one.\"",
+      "Mott takes a breath. \"Good. Now the true one.\"",
       "Then the eye closes, and the snore resumes, as if nothing had been said. Hobb, across the fire, is carefully looking at his boots.",
       "It is the kindest way anyone has ever caught you out, and you feel it all the way to your toes.",
       "You could go back to the road, as you were. Or you could answer again, plainly."

@@ -14,7 +14,7 @@
 
 ## Page counter
 
-**522 pages in the book**, about 99110 words in all (197 per page), a reader sees about 3417 words on an average road, roughly 17 minutes. By kind: end 162, knot 4, page 355, start 1. By status: draft 472, polished 50.
+**522 pages in the book**, about 101928 words in all (195 per page), a reader sees about 3379 words on an average road, roughly 17 minutes. By kind: end 162, knot 4, page 355, start 1. By status: draft 472, polished 50.
 
 | Kind of ending | Pages read, average | Median | Shortest to longest | Readers sampled |
 |---|---|---|---|---|

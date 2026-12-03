@@ -10,7 +10,7 @@ But slowly, a few things work. A salve that stops a burn from scarring. A tea th
 
 Ivo comes down from the hill to taste the fever tea. They sip it slowly, with their eyes shut.
 
-"Oda's," says Ivo. "Very nearly. Only better."
+Ivo pauses. "Oda's. Very nearly. Only better."
 
 You do not say anything. You are too pleased.
 

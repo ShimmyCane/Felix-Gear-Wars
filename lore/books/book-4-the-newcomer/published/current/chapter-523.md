@@ -10,7 +10,7 @@ They have learned the second verse. It is about a baker's cat. It is very badly 
 
 Grub is at the front, with the donkey, wearing a wreath. He is crying, a little, and grinning, a lot.
 
-"You came across the ice," he says. "We have not forgotten."
+Grub takes a breath. "You came across the ice. We have not forgotten."
 
 You could go back to the road. Or, if you kept the song, you could follow where it leads.
 

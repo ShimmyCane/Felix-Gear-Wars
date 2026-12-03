@@ -6,7 +6,7 @@ And it is cracked.
 
 The woman with the burn scars shows you. A thin line, low down on one side, you could hide it under a fingernail. But brass is very heavy and very hot, and a crack like that does not stay thin.
 
-"Fixing it stops the works," she says. "A month. Maybe more. The furnace has to go cold."
+"Fixing it stops the works. A month. Maybe more. The furnace has to go cold."
 
 A month without brass. A month without sales. A month of wages with nothing to show for it. The other share-holders will be furious. You look at the books, and you can see exactly how much it will cost, down to the coin.
 

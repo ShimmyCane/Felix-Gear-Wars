@@ -8,7 +8,7 @@ You sit across the counter in the dusty back room, on two stools, with a candle 
 
 You try. Your eyebrow twitches. Your mouth wants to smile. She writes a word on the slate and turns it round: *Again.* By the tenth go, you have learned that the whole of the face is a kind of speech, and that nobody ever stops talking.
 
-"My mother says it is the whole trade," she says. "The coin is only what you get for it."
+"My mother says it is the whole trade. The coin is only what you get for it."
 
 By the end of the hour your face is a blank board. It is, you find, quite restful.
 

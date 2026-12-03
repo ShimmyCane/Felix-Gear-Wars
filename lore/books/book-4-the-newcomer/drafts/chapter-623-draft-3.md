@@ -6,7 +6,7 @@ It is a heavy old book with a green cloth cover and every page full. She holds i
 
 *Thump.*
 
-"I am going to the farm," she says. "To count geese. The army can find another. Somebody has to keep the books, and I think it should be someone who finds the errors and says nothing."
+Clatter smiles a little. "I am going to the farm. To count geese. The army can find another. Somebody has to keep the books, and I think it should be someone who finds the errors and says nothing."
 
 She is smiling, very slightly, the first time you have seen her do it.
 

@@ -6,7 +6,7 @@ It is a plan of the whole valley, drawn from memory, with the shops marked in sq
 
 *Tap.*
 
-"It is the whole trade," she says. "All of it. Who sells, who buys, who pays. You can see it if you stand back."
+"It is the whole trade. All of it. Who sells, who buys, who pays. You can see it if you stand back."
 
 You can. You see where the money pools, and where it leaks. You see a place, in the south-east corner, where it all goes round in a ring.
 

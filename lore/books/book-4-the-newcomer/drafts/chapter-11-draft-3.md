@@ -12,7 +12,7 @@ It is from a village called the Gear Works, which has mills and forges and a gra
 
 Ivo reads it on the hill, beside the Keeping Wheel, with the Heart ticking under the floor. You are there. So is Oda.
 
-"A Heart should live where the most people can keep it," says Ivo.
+Ivo rubs their chin. "A Heart should live where the most people can keep it."
 
 Oda does not argue.
 

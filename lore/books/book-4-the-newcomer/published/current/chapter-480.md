@@ -6,11 +6,11 @@ It is a dark little volume, bound in grey leather, with a cord round it and a lu
 
 *Creak.*
 
-"I never opened it," he says, "except twice. It is not that kind of book. It does not want to be read. It wants to be kept."
+Crow rubs his chin. "I never opened it except twice. It is not that kind of book. It does not want to be read. It wants to be kept."
 
 You take it. It is heavy, and cold, and curiously quiet. Inside the front cover, a torn edge shows where a page has been taken out, long ago, and carefully.
 
-"There is a piece missing," says Crow. "I tore it out myself. I cannot remember why."
+Crow leans closer. "There is a piece missing. I tore it out myself. I cannot remember why."
 
 You could burn the page when you find it. Or you could keep it, and see what it says.
 

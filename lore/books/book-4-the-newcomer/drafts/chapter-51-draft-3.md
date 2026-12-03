@@ -4,7 +4,7 @@ The wave breaks at last and goes back down the road, grumbling and limping, drag
 
 That night, Sergeant Thorne finds you sitting on the steps of the wall with your spear across your knees.
 
-"You held," says Thorne. "Most don't, the first time." She hands you a lantern and a blanket that smells of horse. "East tower. Till dawn. Wake me if anything moves."
+"You held. Most don't, the first time." She hands you a lantern and a blanket that smells of horse. "East tower. Till dawn. Wake me if anything moves."
 
 The east tower is cold and very high. From the top you can see the whole meadow asleep behind you, the dark shape of the hill, the river shining. And in front of you, the long slope down to the road, where the Horde's fires are burning in a crooked line, like a necklace somebody dropped.
 

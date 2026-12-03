@@ -8,7 +8,7 @@ It is almost too easy. The rusted soldiers march in, rank on rank, and the gate 
 
 Somebody has put a crown on a cushion at the foot of the carpet. It is plain iron, a little bent, with a ring of old rust around the rim. A Horde captain stands beside it with her helmet in her hands.
 
-"Take it," she says. "We would rather it were you."
+The horde captain glances away. "Take it. We would rather it were you."
 
 You could take the crown and hold the gate for as long as you like. You could wear it into the throne room, where the old King is sleeping. Or you could do something stranger: leave the crown where it lies, or lock it away somewhere it will never be found, or walk out into the valley with a lantern and a friend.
 

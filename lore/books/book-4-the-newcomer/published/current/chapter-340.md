@@ -10,7 +10,7 @@ He knows. Of course he knows. Bartle has been a miller for forty years.
 
 In the morning he does not shout. He gives you your wages, the last ones, counted out onto the table one coin at a time, every one of them there. Then he gives you a bag of flour. A full one, not a half.
 
-"So you don't go hungry on the road," says Bartle. He does not look at you.
+"So you don't go hungry on the road." He does not look at you.
 
 Linnet is at the bakery door when you walk past. She does not look at you either. Corby, at the inn, pretends he has never seen you before in his life.
 

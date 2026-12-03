@@ -4,7 +4,7 @@ The Marsh Witch lives in a house on stilts, and her lanterns hang from the reeds
 
 They are not lanterns exactly. They are jars, and in each jar a small blue light turns slowly, like a fish. She hums to them as she walks the boards. When she sees you, she does not stop humming. She just lets the tune go on and asks, in the same voice, who you are.
 
-"They call me the Witch," she says, "and it is fine. It is a good job. I look after what the marsh forgets."
+The Witch folds her arms. "They call me the Witch and it is fine. It is a good job. I look after what the marsh forgets."
 
 She gives you a cup of something that tastes of moss and honey. It is better than it sounds.
 

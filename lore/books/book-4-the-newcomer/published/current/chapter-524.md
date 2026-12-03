@@ -6,7 +6,7 @@ It is a plain one. He says it without moving, with his eyes shut and his chin on
 
 *Zzz.*
 
-"Who," says Mott, "are you for?"
+Mott raises an eyebrow. "Who are you for?"
 
 It is a hard question, because it is an honest one. It does not ask who you work for. It does not ask who pays you. It asks who you are for, as if it were a fact about the world, like where north is.
 

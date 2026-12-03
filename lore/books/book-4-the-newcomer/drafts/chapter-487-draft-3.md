@@ -6,7 +6,7 @@ It is the red one, off the letter, faded almost to pink. She takes it from the p
 
 *Pat.*
 
-"For the one who carried him," she says. "He will want to be told that it was delivered. Tell him she said thank you. Tell him she is not cross."
+"For the one who carried him. He will want to be told that it was delivered. Tell him she said thank you. Tell him she is not cross."
 
 You nod. You do not trust your voice.
 

@@ -6,7 +6,7 @@ It starts with the little ones, the ones who sleep on top of the sacks. Then the
 
 Juno comes to find you at dusk with a rune scratched on her sleeve in cold blue chalk.
 
-"I have a cure," says Juno. "Probably. It is untested. It worked once, on a mouse. It was a very large mouse."
+Juno pauses. "I have a cure. Probably. It is untested. It worked once, on a mouse. It was a very large mouse."
 
 *Splash.*
 

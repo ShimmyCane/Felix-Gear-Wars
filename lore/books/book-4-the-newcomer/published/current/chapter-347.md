@@ -8,7 +8,7 @@ It is a quiet morning, with mist on the river. The spears go by in a long line, 
 
 The quartermaster is waiting at the inn with her arms folded. She has not gone with them. She has a limp, she explains, and a sharp tongue, and a very good stew.
 
-"I saved you a seat," she says. "Sit down. You have been in the wrong job for years."
+"I saved you a seat. Sit down. You have been in the wrong job for years."
 
 You sit. The stew is hot. The inn is warm. Nobody in the room asks what you used to be.
 

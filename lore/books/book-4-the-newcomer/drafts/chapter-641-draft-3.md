@@ -8,7 +8,7 @@ It is a plain brass key on a loop of string. It has opened and closed the bar a 
 
 The keeper, who is now simply a neighbour, comes out with two mugs and sits on the step beside you. Down the road, a long way off, a cart is approaching, slowly, with a pony and a lantern.
 
-"Someone to see you," she says.
+The keeper folds her arms. "Someone to see you."
 
 You do not know the driver. But he is wearing a very large hat, and he has a long grey coat, and a mark on his cheek like a thumbprint.
 

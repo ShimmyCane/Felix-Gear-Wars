@@ -6,11 +6,11 @@ You hear about it on a bright morning. The carter comes back from the river with
 
 *Creak.*
 
-"It was the only one," he says. "The only one that failed. They said it should have been forty."
+"It was the only one. The only one that failed. They said it should have been forty."
 
 Sela is standing by the anvil. She does not say anything. She puts one finger on the pile of bad bolts you set aside, and then on your shoulder.
 
-"That is the whole trade," she says. "Finding the one."
+Sela takes a breath. "That is the whole trade. Finding the one."
 
 You could go back to the road. Or, if you kept the bolt, you could follow a thread a little further.
 

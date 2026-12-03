@@ -4,7 +4,7 @@ An army is a very hungry thing. You knew that. You did not know how hungry.
 
 Mara Quill hands you the money chest on the first morning, and a ledger, and a pencil, and pats your hand. She is very old now. Her spectacles hang on a string.
 
-"Count it twice," says Mara. "Every day. And never let anyone see you worried."
+Mara looks at you. "Count it twice. Every day. And never let anyone see you worried."
 
 Every day the gate carries four squads to the far side, and every squad needs bread, boots, arrows, bandages, and someone to pay for them. You pay for them. You count every coin, twice, and write it down, and your hand aches every night from the pencil.
 

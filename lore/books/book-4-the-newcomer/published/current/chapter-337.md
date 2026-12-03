@@ -6,7 +6,7 @@ She does it slowly, with her thumb on each coin, and a long pause between figure
 
 *Clink.*
 
-"Four hundred and twelve," says Clatter. "Four hundred and thirteen. And one short." She looks up. "Strange. I counted twice."
+"Four hundred and twelve. Four hundred and thirteen. And one short." She looks up. "Strange. I counted twice."
 
 You can feel the weight of your own purse against your hip. It is a good deal heavier than it should be.
 

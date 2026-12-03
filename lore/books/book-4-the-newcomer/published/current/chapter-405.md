@@ -10,7 +10,7 @@ It is the kind of thing that would break her heart. Captain Clatter has never ma
 
 The tent flap opens. She stands in it, rolling up her sleeve, with the look of someone who has come to count again.
 
-"Well?" she says.
+Clatter tilts her head. "Well?"
 
 You could cover it quietly, and keep it between you. Or you could tell the whole camp, and let her face it.
 

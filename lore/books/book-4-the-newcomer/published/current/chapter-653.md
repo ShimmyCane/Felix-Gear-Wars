@@ -6,7 +6,7 @@ It is the Iron Captain. She has been sitting on a camp stool with a notebook for
 
 *Splash.*
 
-"I wanted to see how you fought," she says. "And I wanted to see how you stopped. I have not seen anyone stop in ten years."
+The Iron Captain smiles a little. "I wanted to see how you fought. And I wanted to see how you stopped. I have not seen anyone stop in ten years."
 
 She holds out the towel, once more, with great formality.
 

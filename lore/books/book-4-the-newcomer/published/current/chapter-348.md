@@ -12,7 +12,7 @@ You kneel, and put the crown in his lap.
 
 He looks at the crown for a very long time. Then he looks at you. His face is as kind as it is tired.
 
-"It can be asked," says the King. "And it can be given. Stand up."
+The King nods slowly. "It can be asked. And it can be given. Stand up."
 
 He sets the crown on a shelf, where it gathers dust. That night you sleep in the Keep's warm kitchen, with a bowl of soup and a heap of blankets, and nobody locks the door.
 

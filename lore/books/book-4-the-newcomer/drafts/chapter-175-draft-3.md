@@ -6,7 +6,7 @@ He is sitting at a table in the Keep's long room, a pile of paper in front of hi
 
 *Scratch.*
 
-"You promised these," says Teodor. "I wrote them down, because I thought you might. It is a great deal. Some of it is easy and some of it is very hard."
+Teodor shrugs. "You promised these. I wrote them down, because I thought you might. It is a great deal. Some of it is easy and some of it is very hard."
 
 He puts down the pen and looks at you with his mild, unreadable eyes.
 

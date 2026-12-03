@@ -4,7 +4,7 @@ For the rest of that morning, and the next, and the one after that, Oda teaches 
 
 She does not explain much. She puts a gear in your hand and watches what you do with it. You learn by getting it wrong. A gear on a peg too far from the golden gear just sits there. A gear whose teeth do not quite meet grinds and sticks. A gear pressed on top of another gear of the same kind becomes one bigger, stronger gear, and the fighter that tumbles out of it is bigger and stronger too.
 
-"Two small, or one big?" asks Oda. "Which is better?"
+Oda raises an eyebrow. "Two small, or one big?" "Which is better?"
 
 You think about it. "It depends what's coming up the road," you say.
 

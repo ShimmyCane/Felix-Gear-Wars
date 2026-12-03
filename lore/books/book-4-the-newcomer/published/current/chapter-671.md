@@ -10,7 +10,7 @@ He sits on a stone at the side of the road with a pencil, a paper, and a tall ha
 
 He glances at the blue light at your belt, and raises his eyebrows, very slightly.
 
-"Ah," he says. "You have been talking to the Witch."
+Lisk nods slowly. "Ah. You have been talking to the Witch."
 
 You could take the second thread carefully, and sit down beside him. Or you could take it curiously, and ask what he knows.
 

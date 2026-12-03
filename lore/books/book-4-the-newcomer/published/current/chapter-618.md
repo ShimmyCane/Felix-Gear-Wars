@@ -6,7 +6,7 @@ It is not a ledger page. It is a list, in the round hand, of every village on th
 
 *Rustle.*
 
-"I can't," says Corin. "I can't even do the one. But I thought, if someone who is good at columns looked at it..."
+Corin glances away. "I can't. I can't even do the one. But I thought, if someone who is good at columns looked at it..."
 
 The list is big, and the sums are not impossible. You count the mouths. You count the sacks. It is, you see, exactly one mill's worth, if every other mill did the same.
 

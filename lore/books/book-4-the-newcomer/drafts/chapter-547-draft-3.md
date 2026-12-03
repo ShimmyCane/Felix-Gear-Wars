@@ -8,7 +8,7 @@ It bumps against the stone landing with a wooden sigh. The girl's father lies in
 
 At the cottage door she takes the bell from your neck and rings it once. It has a soft, clear note, like a very small star.
 
-"Keep it," she says. "For the ford. If you ring it, I will hear. Even from the other side."
+"Keep it. For the ford. If you ring it, I will hear. Even from the other side."
 
 You can feel the weight of the bell, and the weight of the day, and the tall woman on the bank raising her mug.
 

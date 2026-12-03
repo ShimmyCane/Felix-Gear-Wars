@@ -8,7 +8,7 @@ It rises thin and straight between the pines, and the smell of it is woodsmoke a
 
 The hat is a very large one. Under it, stirring a pot, is a brown creased person you have never met and feel you know. The bell round your neck chimes once, and the person looks up and does not seem surprised at all.
 
-"You took your time," says the hermit. "Sit down. Mind the stones."
+The hermit folds their arms. "You took your time. Sit down. Mind the stones."
 
 It is the start of a different story, and the same one. You could take the second thread carefully, rule by rule. Or you could take it curiously, and see where the forest leads.
 
