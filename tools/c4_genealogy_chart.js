@@ -55,7 +55,7 @@ pre{background:#fbf6e8;border:1px solid #c9b48a;border-radius:4px;padding:10px;m
 <main>
 <h2>Settings <span class="note">(untick to hide a setting from the bars and the table)</span></h2>
 <div id="settings" class="checks"></div>
-<h2>Mean time to 100 people <span class="note">(the bar; the tick is the worst valley)</span></h2>
+<h2>Mean time to 100 people <span class="note">(a line through the settings, in round order; dashed: the worst valley)</span></h2>
 <canvas id="bars" width="1060" height="420"></canvas>
 <h2>Over time <span class="note">(pick a setting, then tick the valleys and the series to show)</span></h2>
 <p>Setting: <select id="pick"></select></p>
@@ -83,17 +83,20 @@ function axes(c,x,y,w,h,maxY,fmt){c.strokeStyle='#c9b48a';c.fillStyle='#6d5a3a';
   for(var i=0;i<=4;i++){var yy=y+h-h*i/4;c.beginPath();c.moveTo(x,yy);c.lineTo(x+w,yy);c.stroke();c.fillText(fmt(maxY*i/4),x-44,yy+3)}}
 function roundColour(tag){return COL[ROUNDS.indexOf(tag)%COL.length]}
 function bars(){
+  // a line plot: each shown setting is a point (in round order), joined by a line; the dashed line is its worst valley
   var cv=document.getElementById('bars'),c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);
   var on=R.filter(function(r){return SHOW[key(r)]&&r.meanT100!=null});
   var x=60,y=20,w=cv.width-80,h=cv.height-90,maxY=Math.max.apply(null,on.map(function(r){return r.worstT100||0}).concat([1]))*1.05;
   axes(c,x,y,w,h,maxY,mmss);
-  var bw=w/Math.max(on.length,1);
-  on.forEach(function(r,i){var bx=x+i*bw+bw*.15,bh=h*(r.meanT100||0)/maxY;
-    c.fillStyle=roundColour(r.round);c.fillRect(bx,y+h-bh,bw*.7,bh);
-    var wy=y+h-h*(r.worstT100||0)/maxY;c.fillStyle='#3a2a14';c.fillRect(bx,wy-1,bw*.7,2);
-    c.save();c.translate(bx+bw*.35,y+h+8);c.rotate(-0.9);c.font='10px Georgia';c.fillStyle='#3a2a14';c.fillText(roundName(r.round)+' '+r.setting.slice(0,22),0,0);c.restore();
-    c.fillStyle='#3a2a14';c.font='10px Georgia';c.fillText(mmss(r.meanT100),bx,y+h-bh-4)});
-  c.fillStyle='#6d5a3a';c.font='11px Georgia';c.fillText('colour = round: '+ROUNDS.map(roundName).join(', '),x,14);
+  var px=function(i){return x+(on.length>1?w*i/(on.length-1):w/2)};
+  var py=function(v){return y+h-h*v/maxY};
+  c.lineWidth=2;c.strokeStyle='#6d5a3a';c.beginPath();
+  on.forEach(function(r,i){i?c.lineTo(px(i),py(r.meanT100)):c.moveTo(px(i),py(r.meanT100))});c.stroke();
+  c.setLineDash([5,4]);c.lineWidth=1;c.strokeStyle='#999';c.beginPath();
+  on.forEach(function(r,i){i?c.lineTo(px(i),py(r.worstT100)):c.moveTo(px(i),py(r.worstT100))});c.stroke();c.setLineDash([]);
+  on.forEach(function(r,i){c.fillStyle=roundColour(r.round);c.beginPath();c.arc(px(i),py(r.meanT100),4,0,7);c.fill();
+    c.save();c.translate(px(i),y+h+8);c.rotate(-0.9);c.font='10px Georgia';c.fillStyle='#3a2a14';c.fillText(roundName(r.round)+' '+r.setting.slice(0,22),0,0);c.restore()});
+  c.fillStyle='#6d5a3a';c.font='11px Georgia';c.fillText('mean time to 100 people (solid), worst valley (dashed). colour = round: '+ROUNDS.map(roundName).join(', '),x,14);
 }
 function settingsList(){
   document.getElementById('settings').innerHTML=R.map(function(r,i){return '<label><input type="checkbox" data-k="'+key(r)+'" '+(SHOW[key(r)]?'checked':'')+'> '+roundName(r.round)+' · '+r.setting+'</label>'}).join('');
