@@ -1853,9 +1853,18 @@
       var father = villagerOf(S, mother.partner), h = mother.home;
       if (!h || !father) return;   // the father is gone: the pregnancy ends
       var kid = addPerson(S, { age: 0, home: h, genes: inheritGenes(S, mother, father) });
-      // a natural expertise: the child starts with a quarter of the best of its parents' expertise and trades
-      kid.trained = 0.25 * Math.max(mother.trained, father.trained);
-      [mother, father].forEach(function (p) { for (var tt in p.trades) kid.trades[tt] = Math.max(kid.trades[tt] || 0, 0.25 * p.trades[tt]); });
+      if (h.type === 'cottage' || h.type === 'manor') {
+        // a cottage or manor family passes its expertise on: the child takes its expertise from a parent chosen at random (4 Dec rule),
+        // for the time on a job and for each trade (a trade only one parent has is taken from that parent or not at all)
+        kid.trained = S.rng() < 0.5 ? mother.trained : father.trained;
+        var trades = {};
+        [mother, father].forEach(function (p) { Object.keys(p.trades).forEach(function (tt) { trades[tt] = true; }); });
+        Object.keys(trades).forEach(function (tt) { var p = S.rng() < 0.5 ? mother : father; kid.trades[tt] = p.trades[tt] || 0; });
+      } else {
+        // a natural expertise: the child starts with a quarter of the best of its parents' expertise and trades
+        kid.trained = 0.25 * Math.max(mother.trained, father.trained);
+        [mother, father].forEach(function (p) { for (var tt in p.trades) kid.trades[tt] = Math.max(kid.trades[tt] || 0, 0.25 * p.trades[tt]); });
+      }
       S.log.push({ t: S.t, text: 'a child was born' });
     });
   }
