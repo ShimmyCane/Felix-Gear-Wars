@@ -12,6 +12,10 @@ The Rust King sat on a throne of brass cogs, with a blanket round his shoulders,
 
 "Please, Keeper," he said gently. "Let me sleep."
 
+Then he turned to Rivet. "Corporal, take my word down the road. The marching is over. Tell every company to go home."
+
+"Yes, Your Majesty," said Rivet, and bowed so low his hat fell off. "We will be grumpy about it."
+
 "If you wanted to rest," Ivo asked, "would you want to do it alone?"
 
 The King looked at the empty space on the throne beside him. "No. Nobody would. Not even a king."
@@ -22,7 +26,7 @@ To rest is to stop working for a while, and to be still until you have your stre
 
 They walked back over the bridge and up the hill to the Keeping Wheel. The wooden roof creaked in welcome.
 
-Ivo sat on the bottom step, Nell beside them, and Tin on the carpet, very carefully.
+Ivo sat on the bottom step, Nell beside them, and Tin on the carpet, very carefully. Corporal Rivet stood at the back, his hat in his hands. He had followed them up the road.
 
 At the wheel, the wrong-way gear sat in a small gap. Ivo fitted Fogblade's gear into it. *Clink.*
 
