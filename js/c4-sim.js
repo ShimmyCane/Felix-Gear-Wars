@@ -1119,7 +1119,7 @@
   var IDLE_SPARE = 3;   // idle adults kept back before the carrier cap is lifted for a site's supplies
   function idleAdults(S) { return S.villagers.filter(function (v) { return !v.job && !v.task && !v.enrolled && isAdult(v); }).length; }
   function laborCap(S) { return Math.max(1, Math.floor((S.carryReserve ? ASSIST_LABOUR : W.laborShare) * S.villagers.filter(isAdult).length)); }
-  function laborers(S) { return S.villagers.filter(function (v) { return v.task && isAdult(v) && LABOUR[v.task.kind] && v.task.kind !== 'labour' && !v.task.own && !v.job; }).length; }   // a worker fetching for their own building is not a carrier
+  function laborers(S) { return S.villagers.filter(function (v) { return v.task && isAdult(v) && LABOUR[v.task.kind] && v.task.kind !== 'labour' && v.task.kind !== 'meal' && !v.task.own && !v.job; }).length; }   // a worker fetching for their own building is not a carrier
   // The day: the last nightLength seconds of each year are night.
   function isNight(S) { return (S.t % W.year) >= W.year - W.nightLength; }
 
@@ -1127,6 +1127,13 @@
   // An item someone is waiting for that the stock cannot give: a working building short of it for its next cycle,
   // or a site still missing it. Output of this item is then carried before its building's store is full.
   var LOW_STOCK = 12;   // below this, a building's output goes to the stock a load at a time, not only when its store is full
+  var SAW_KEEP = 6;   // planks in stock before the sawmill stops fetching logs while a building site waits for wood
+  // a building site is still missing more of this item than the stock has to give
+  function siteShort(S, item) {
+    var need = 0;
+    S.sites.forEach(function (x) { if (x.cost[item]) need += Math.max(0, x.cost[item] - x.got[item] - x.claimed[item]); });
+    return need > available(S, item);
+  }
   function wanted(S, item) {
     if (!item) return false;
     var short = 0;
@@ -1173,6 +1180,7 @@
       }
       if ((d.uses || d.alt) && b.worker && !b.paused) for (var item in Object.assign({}, d.uses, d.alt)) {
         var have = b.inbox[item] || 0, cap2 = storeOf(b);
+        if (b.type === 'sawmill' && item === 'wood' && (S.stock.planks || 0) >= SAW_KEEP && siteShort(S, 'wood')) continue;   // the logs go to the sites first, the planks in stock cover the wait
         // inputs first: a run for what the next cycle needs goes ahead of outputs; topping up to the store goes after them
         if (have < cap2 && available(S, item) > 0) R.push({ kind: 'run', ref: b, item: item, prio: have < (d.uses && d.uses[item] || 1) ? 1 : 2, urgency: 1 - have / cap2, at: pointOf(b) });
       }
@@ -1938,7 +1946,8 @@
     S.N = d.N || N; S.rivers = d.rivers || [];
     S.woods = d.woods.map(function (w) { return { cx: w.cx, cy: w.cy, game: w.game, trees: w.trees.map(function (i) { return S.trees[i]; }) }; });
     S.stores = d.stores.map(function (st) { return { x: st.x, y: st.y, start: st.start, ref: st.ref != null ? S.buildings[st.ref] : undefined }; });
-    S.sites = d.sites.map(function (s) { return Object.assign({}, s, { upgrade: s.upgrade != null ? S.buildings[s.upgrade] : undefined }); });
+    // nobody is carrying after a load (the tasks are not saved), so whatever a site had claimed is on no one's back: claim nothing
+    S.sites = d.sites.map(function (s) { return Object.assign({}, s, { claimed: zero(), upgrade: s.upgrade != null ? S.buildings[s.upgrade] : undefined }); });
     S.sites.forEach(function (s) { if (s.upgrade) s.upgrade.upgrading = s; });
     S.villagers = d.villagers.map(function (v) {
       return { id: v.id, age: v.age, sex: v.sex, genes: v.genes, home: v.home != null ? S.buildings[v.home] : null, waiting: v.waiting, trained: v.trained, pregnant: !!v.pregnant, dueAt: v.dueAt, partner: v.partner,
@@ -2177,6 +2186,9 @@
     if (D.TIER3.indexOf(t) >= 0) return 3;
     return 0;
   }
+  var FORESTER_EVERY = 6;   // people for each forester hut the assist keeps
+  var FORESTERS_MAX = 5;
+  var WOOD_COMFORT = 60;    // wood (a plank counts two) above which no new forester is wanted
   var LOW_MATERIAL = 15;   // stone below this, with no mason, calls for a mason
   function balanceNeeds(S, st) {
     var people = S.villagers.length, food = FOOD_KINDS.reduce(function (n, f) { return n + (S.stock[f] || 0); }, 0);
@@ -2189,6 +2201,10 @@
     var homing = S.sites.concat(st.queue.map(function (t) { return { type: t }; })).some(function (x) { return x.type === 'house' || x.type === 'shack'; });
     // no forester and little standing wood: the first forester comes before everything (nothing else makes wood)
     if (countOf(S, 'forester') === 0 && allowed('forester') && S.trees.filter(function (t) { return t.phase > 0; }).length < 6) add('forester');
+    // wood keeps pace with the people: a forester for about every FORESTER_EVERY of them, built early because the trees a forester
+    // plants take a while to grow (the first load of wood comes minutes after the hut goes up)
+    var foresters = countOf(S, 'forester') + st.queue.filter(function (t) { return t === 'forester'; }).length;
+    if (allowed('forester') && foresters < Math.min(FORESTERS_MAX, Math.max(1, Math.ceil(people / FORESTER_EVERY))) && (S.stock.wood || 0) + 2 * (S.stock.planks || 0) < WOOD_COMFORT) add('forester');
     // stone runs low and nothing quarries it: the first mason comes early, not only once the valley has stalled
     if (countOf(S, 'mason') === 0 && allowed('mason') && (S.stock.stone || 0) < LOW_MATERIAL && S.rocks.some(function (r) { return r.phase > 0 && !r.ore; })) add('mason');
     // a goal's building is needed whatever the stock: the goal cannot be met without it
@@ -2259,13 +2275,14 @@
     }
   }
   // Pause one workplace when building work waits for someone and no one is free; start paused ones again when free.
+  var PLANKS_ENOUGH = 60;   // planks in stock (each worth two wood) at which the sawmill stops and leaves the logs to the sites
   function balanceWorkers(S, st) {
     // the sawmill stops while planks pile up and wood is short (the wood goes to the food and the homes), and starts again when planks run low
     var saw = S.buildings.filter(function (b) { return b.type === 'sawmill'; })[0];
-    if (saw && !saw.paused && (S.stock.planks || 0) >= 60 && (S.stock.wood || 0) < 60) {
+    if (saw && !saw.paused && (S.stock.planks || 0) >= PLANKS_ENOUGH && (S.stock.wood || 0) < 2 * PLANKS_ENOUGH) {
       saw.paused = true; saw.pausedByAssist = 'planks';
       st.log.push({ t: Math.round(S.t * 10) / 10, text: 'pause the sawmill: planks are plentiful and the wood is wanted' });
-    } else if (saw && saw.paused && saw.pausedByAssist === 'planks' && (S.stock.planks || 0) < 20) {
+    } else if (saw && saw.paused && saw.pausedByAssist === 'planks' && (S.stock.planks || 0) < PLANKS_ENOUGH / 3) {
       saw.paused = false; saw.pausedByAssist = null;
       st.log.push({ t: Math.round(S.t * 10) / 10, text: 'start the sawmill again: the planks are running low' });
     }

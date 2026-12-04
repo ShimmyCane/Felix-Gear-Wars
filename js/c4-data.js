@@ -350,7 +350,7 @@
       farm: 'The farm grows the grain. Grain is the start of the bread.',
       mill: 'The mill grinds two grain into one flour.',
       bakery: 'The bakery makes bread from flour: the food for the people.',
-      forester: 'The forester plants the trees and fells the mature ones: wood for building.',
+      forester: 'The forester plants the trees and fells the mature ones: wood for building. It takes a while to get going, so it comes early and one for every few people.',
       mason: 'The stone mason digs the stone for the walls.',
       hunting: 'A hunter brings game from the woods: meat for the table.',
       fishery: 'Fish from the pond: more food.',
