@@ -4851,6 +4851,837 @@
      }
     }
    ]
+  },
+  {
+   "tag": "R4-genealogy-round4",
+   "date": "2026-12-04",
+   "maxSeconds": 4200,
+   "note": "round 4: the other free-play weights around carriers 0.35 and hoard 70",
+   "control": "control carry .35 hoard 70",
+   "rows": [
+    {
+     "name": "control carry .35 hoard 70 | w0",
+     "note": "Round 3 candidate, the control for round 4",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1021,
+     "balancedAt": 1322,
+     "avgScore": 92,
+     "scoreAfter100": 97,
+     "people": 151,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "control carry .35 hoard 70 | w1",
+     "note": "Round 3 candidate, the control for round 4",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1165,
+     "balancedAt": 1466,
+     "avgScore": 95,
+     "scoreAfter100": 100,
+     "people": 134,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "control carry .35 hoard 70 | w2",
+     "note": "Round 3 candidate, the control for round 4",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 874,
+     "balancedAt": 1175,
+     "avgScore": 96,
+     "scoreAfter100": 100,
+     "people": 125,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "control carry .35 hoard 70 | w3",
+     "note": "Round 3 candidate, the control for round 4",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 923,
+     "balancedAt": 1223,
+     "avgScore": 96,
+     "scoreAfter100": 100,
+     "people": 138,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "control carry .35 hoard 70 | w4",
+     "note": "Round 3 candidate, the control for round 4",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 983,
+     "balancedAt": 1284,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 141,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "control carry .35 hoard 70 | w5",
+     "note": "Round 3 candidate, the control for round 4",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 937,
+     "balancedAt": 1238,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 140,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "slack 1 | w0",
+     "note": "home slack one step lower",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "freeHomeSlack": 1,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1261,
+     "balancedAt": 4145,
+     "avgScore": 73,
+     "scoreAfter100": 65,
+     "people": 261,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 240,
+      "score": -19
+     }
+    },
+    {
+     "name": "slack 1 | w1",
+     "note": "home slack one step lower",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "freeHomeSlack": 1,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1028,
+     "balancedAt": 1329,
+     "avgScore": 95,
+     "scoreAfter100": 100,
+     "people": 146,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": -137,
+      "score": 0
+     }
+    },
+    {
+     "name": "slack 1 | w2",
+     "note": "home slack one step lower",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "freeHomeSlack": 1,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 1261,
+     "balancedAt": 1562,
+     "avgScore": 92,
+     "scoreAfter100": 91,
+     "people": 134,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 387,
+      "score": -4
+     }
+    },
+    {
+     "name": "slack 1 | w3",
+     "note": "home slack one step lower",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "freeHomeSlack": 1,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 1227,
+     "balancedAt": 1528,
+     "avgScore": 96,
+     "scoreAfter100": 100,
+     "people": 138,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 304,
+      "score": 0
+     }
+    },
+    {
+     "name": "slack 1 | w4",
+     "note": "home slack one step lower",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "freeHomeSlack": 1,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 1292,
+     "balancedAt": 1593,
+     "avgScore": 96,
+     "scoreAfter100": 100,
+     "people": 126,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 309,
+      "score": -1
+     }
+    },
+    {
+     "name": "slack 1 | w5",
+     "note": "home slack one step lower",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "freeHomeSlack": 1,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 1166,
+     "balancedAt": 1467,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 138,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 229,
+      "score": 0
+     }
+    },
+    {
+     "name": "slack 3 | w0",
+     "note": "home slack one step higher",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "freeHomeSlack": 3,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1021,
+     "balancedAt": 1322,
+     "avgScore": 92,
+     "scoreAfter100": 97,
+     "people": 151,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "slack 3 | w1",
+     "note": "home slack one step higher",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "freeHomeSlack": 3,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1165,
+     "balancedAt": 1466,
+     "avgScore": 95,
+     "scoreAfter100": 100,
+     "people": 134,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "slack 3 | w2",
+     "note": "home slack one step higher",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "freeHomeSlack": 3,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 874,
+     "balancedAt": 1175,
+     "avgScore": 96,
+     "scoreAfter100": 100,
+     "people": 125,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "slack 3 | w3",
+     "note": "home slack one step higher",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "freeHomeSlack": 3,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 923,
+     "balancedAt": 1223,
+     "avgScore": 96,
+     "scoreAfter100": 100,
+     "people": 138,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "slack 3 | w4",
+     "note": "home slack one step higher",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "freeHomeSlack": 3,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 983,
+     "balancedAt": 1284,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 141,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "slack 3 | w5",
+     "note": "home slack one step higher",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "freeHomeSlack": 3,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 937,
+     "balancedAt": 1238,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 140,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "parallel 2 | w0",
+     "note": "one building at a time less",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70,
+      "parallel": 2
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1261,
+     "balancedAt": 1562,
+     "avgScore": 93,
+     "scoreAfter100": 93,
+     "people": 116,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 240,
+      "score": 1
+     }
+    },
+    {
+     "name": "parallel 2 | w1",
+     "note": "one building at a time less",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70,
+      "parallel": 2
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1261,
+     "balancedAt": 1562,
+     "avgScore": 97,
+     "scoreAfter100": 98,
+     "people": 134,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 96,
+      "score": 2
+     }
+    },
+    {
+     "name": "parallel 2 | w2",
+     "note": "one building at a time less",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70,
+      "parallel": 2
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 1216,
+     "balancedAt": 1517,
+     "avgScore": 94,
+     "scoreAfter100": 94,
+     "people": 129,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 342,
+      "score": -2
+     }
+    },
+    {
+     "name": "parallel 2 | w3",
+     "note": "one building at a time less",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70,
+      "parallel": 2
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 1327,
+     "balancedAt": 1628,
+     "avgScore": 97,
+     "scoreAfter100": 99,
+     "people": 121,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 404,
+      "score": 1
+     }
+    },
+    {
+     "name": "parallel 2 | w4",
+     "note": "one building at a time less",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70,
+      "parallel": 2
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 1748,
+     "balancedAt": null,
+     "avgScore": 68,
+     "scoreAfter100": 57,
+     "people": 207,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 765,
+      "score": -29
+     }
+    },
+    {
+     "name": "parallel 2 | w5",
+     "note": "one building at a time less",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70,
+      "parallel": 2
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 1920,
+     "balancedAt": null,
+     "avgScore": 74,
+     "scoreAfter100": 64,
+     "people": 193,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 983,
+      "score": -23
+     }
+    },
+    {
+     "name": "parallel 4 | w0",
+     "note": "one building at a time more",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70,
+      "parallel": 4
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1021,
+     "balancedAt": 1322,
+     "avgScore": 92,
+     "scoreAfter100": 97,
+     "people": 151,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "parallel 4 | w1",
+     "note": "one building at a time more",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70,
+      "parallel": 4
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1165,
+     "balancedAt": 1466,
+     "avgScore": 95,
+     "scoreAfter100": 100,
+     "people": 134,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "parallel 4 | w2",
+     "note": "one building at a time more",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70,
+      "parallel": 4
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 874,
+     "balancedAt": 1175,
+     "avgScore": 96,
+     "scoreAfter100": 100,
+     "people": 125,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "parallel 4 | w3",
+     "note": "one building at a time more",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70,
+      "parallel": 4
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 923,
+     "balancedAt": 1223,
+     "avgScore": 96,
+     "scoreAfter100": 100,
+     "people": 138,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "parallel 4 | w4",
+     "note": "one building at a time more",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70,
+      "parallel": 4
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 983,
+     "balancedAt": 1284,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 141,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "parallel 4 | w5",
+     "note": "one building at a time more",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70,
+      "parallel": 4
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 937,
+     "balancedAt": 1238,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 140,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "idle chain 0 | w0",
+     "note": "idle hands go back to raw huts (the old rule)",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70,
+      "idleChain": 0
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1135,
+     "balancedAt": 1438,
+     "avgScore": 89,
+     "scoreAfter100": 90,
+     "people": 139,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 114,
+      "score": -3
+     }
+    },
+    {
+     "name": "idle chain 0 | w1",
+     "note": "idle hands go back to raw huts (the old rule)",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70,
+      "idleChain": 0
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1224,
+     "balancedAt": 1526,
+     "avgScore": 88,
+     "scoreAfter100": 90,
+     "people": 129,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 59,
+      "score": -7
+     }
+    },
+    {
+     "name": "idle chain 0 | w2",
+     "note": "idle hands go back to raw huts (the old rule)",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70,
+      "idleChain": 0
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 1141,
+     "balancedAt": 1442,
+     "avgScore": 89,
+     "scoreAfter100": 90,
+     "people": 135,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 267,
+      "score": -7
+     }
+    },
+    {
+     "name": "idle chain 0 | w3",
+     "note": "idle hands go back to raw huts (the old rule)",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70,
+      "idleChain": 0
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 1141,
+     "balancedAt": 1442,
+     "avgScore": 90,
+     "scoreAfter100": 90,
+     "people": 134,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 218,
+      "score": -6
+     }
+    },
+    {
+     "name": "idle chain 0 | w4",
+     "note": "idle hands go back to raw huts (the old rule)",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70,
+      "idleChain": 0
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 1233,
+     "balancedAt": 1534,
+     "avgScore": 89,
+     "scoreAfter100": 90,
+     "people": 134,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 250,
+      "score": -8
+     }
+    },
+    {
+     "name": "idle chain 0 | w5",
+     "note": "idle hands go back to raw huts (the old rule)",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70,
+      "idleChain": 0
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 1200,
+     "balancedAt": 1501,
+     "avgScore": 85,
+     "scoreAfter100": 87,
+     "people": 130,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 263,
+      "score": -12
+     }
+    }
+   ]
   }
  ]
 }
