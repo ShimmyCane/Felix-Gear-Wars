@@ -106,3 +106,14 @@ Written after a review of the assist check, the diagnostic, the replay and the b
 ### Free play defaults, the combined sweep (4 Dec)
 - Settings that help alone can hide each other: homes-ahead 2 plus hoard 100 was slower (33:02) than hoard 100 alone (28:27), yet adding carriers 0.3 to both gave 18:11. Test combinations, over all six valleys.
 - A weight that wins in free play can hurt the chapter levels (carriers 0.3 slowed 2-2 and 2-3 by ~2x). Give free play its own keys (`freeCarryShare`, `freeHomeSlack`) and run `c4_assist_check.py --all` before keeping them.
+
+### Lessons learned, the whole free play training (4 Dec)
+1. **Pin everything before comparing.** The valley (`C4_WORLD`), the seed (`C4_SEED`) and the settings. Two sweeps ran on random valleys and had to be marked not comparable.
+2. **One valley cannot pick a winner; three can hint; six decide.** Mean and worst case over all six valleys, plus "balanced 6/6", were the test. Sweep C's best on 3 valleys (homes 2, 29:23) was only third on 6.
+3. **Combine, don't just add.** Two good settings together were worse than one; three together were the best by a long way (18:11 against 39:38). Run the combinations.
+4. **Look for the cause of a stall before a weight.** Every real gain came from a rule found by watching a run: 45 idle-hands huts, stale site claims, one-at-a-time building, a tier check that never allowed the market. The tuner then polished.
+5. **Keep free play and the levels apart.** A weight for one can hurt the other (carriers 0.3 doubled 2-2 and 2-3). Give free play its own keys, and run `c4_assist_check.py --all` after every change.
+6. **Measure the score, not only the speed.** Time to 100 people alone rewards hoarding; the balance score (health of wood, stone, planks, food, homes) and "held five minutes" kept the fast runs honest (score 95 at 18:11).
+7. **Save the data and the map each time.** `planning/campaign4/pop-maps/` has every sweep; `research/campaign4-pop-runs.json` has the compact rows. The build order came from re-running the winner with `firsts` (when each building first appears), not from guessing.
+8. **Long runs: background them.** Checks of every level take minutes; run them with `setsid nohup` and watch with a Monitor, or a worker restart loses them.
+9. **Free play is the reference; chapters follow it.** The chapter goals proposal (`planning/campaign4/free-play-build-order.md`) is worked back from the best free-play run.

@@ -42,6 +42,7 @@ function def(t) { return D.BUILD[t]; }
 function level(S, k) { return k === 'food' ? FOODS.reduce(function (n, f) { return n + (S.stock[f] || 0); }, 0) : (S.stock[k] || 0); }
 
 function run(maxT, opts) {
+  let nb = -1; const firsts = {};
   opts = opts || {};
   // free play picks one of its valleys at random: pin it (C4_WORLD, 0 to 5) so runs can be compared, and so a run can be played again
   const wi = Number(process.env.C4_WORLD) || 0, realRandom = Math.random;
@@ -59,6 +60,7 @@ function run(maxT, opts) {
       since = 1;
       SIM.assistAct(S, st);
       const people = S.villagers.length;
+      if (S.buildings.length !== nb) { nb = S.buildings.length; const cc = {}; S.buildings.forEach(function (b) { cc[b.type] = (cc[b.type] || 0) + 1; }); Object.keys(cc).forEach(function (k) { (firsts[k] = firsts[k] || [])[cc[k] - 1] == null && (firsts[k][cc[k] - 1] = { t: Math.round(S.t - t0), people: people }); }); }
       if (t100 == null && people >= POP) t100 = Math.round(S.t - t0);
       if (t100 != null) {
         const short = Object.keys(MIN).filter(function (k) { return level(S, k) < MIN[k](S); });
@@ -83,7 +85,7 @@ function run(maxT, opts) {
   const sc = trace.map(function (x) { return x.score; }), after = trace.filter(function (x) { return t100 != null && x.t >= t100; }).map(function (x) { return x.score; });
   const avg = function (a) { return a.length ? Math.round(a.reduce(function (x, y) { return x + y; }, 0) / a.length) : null; };
   return { world: wi % 6, avgScore: avg(sc), scoreAfter100: avg(after), t100: t100, balancedAt: done, seconds: Math.round(S.t - t0), people: S.villagers.length, short: broke, markets: c.market || 0,
-    caravans: (S.caravans || []).length, coins: Math.round(S.stock.coins || 0), buildings: c, error: st.bad || null, trace: trace };
+    caravans: (S.caravans || []).length, coins: Math.round(S.stock.coins || 0), buildings: c, error: st.bad || null, firsts: firsts, trace: trace };
 }
 module.exports = { run: run, POP: POP, HOLD: HOLD };
 if (require.main === module) {
