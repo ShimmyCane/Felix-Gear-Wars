@@ -24,6 +24,8 @@ Book 2 teaches, through story, the systems behind the game. Book 1 was about kin
 
 No two captains share a wound.
 
+**Book 2 previews Book 4's choices.** Book 4 (a choose-your-own-adventure) sets its Act 2, pages 12 to 21, on Book 2's road. In Book 2 a character faces the same dilemma, both options are weighed aloud, and the reader sees the cost of the one chosen, so a Book 4 reader recognises it later. Book 2 stays an ordinary story. Matches (from `book-4-the-newcomer/planning/tree.md`): p16 share the grain with Bramley Cross or sell it; p18 make the part properly or rush and cut corners; p19 follow Juno to the lanterns or steal one; p15 hold the ford, take a blow for a friend, or save yourself; p17 honest books or no questions; p10 an honest ledger or skim the flour; p12 guard the wagon, guard Mara, or make soup for the gate; p11 who goes with the Heart and who stays. At least four, spread across the book.
+
 ## Targets (set once; the review tool reads them from `review-config.json`)
 
 | Pass | Folder | Chapters | Ch 10 | Epilogue | Total |
