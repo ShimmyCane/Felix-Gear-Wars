@@ -6,7 +6,7 @@
 Reads published/current (what the Lore page shows). These are signals, not verdicts: a person reads the page and decides.
   grade     Flesch-Kincaid grade level (target 4 to 6 for book 4, 5th grade)
   long      sentences over 30 words (target: none; over 25 is worth a look)
-  very      count of the word "very" (target: 1.5 or fewer per 1,000 words)
+  very      count of the word "very": a signal only, never a target. A person decides whether each use is filler or voice (review-passes.md, pass 3)
   care      words to read for age fit (blood, die, drunk, kiss...), each used as a signal, never as a ban
   joy       words that show playfulness and warmth (laugh, grin, soup, song...)
   epilogue  an ending that is not happy should say why it ended that way ("Why it ended this way:")

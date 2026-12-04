@@ -74,7 +74,7 @@ Done when: each road reads start to finish without a gap, and each thread above 
 Checklist:
 - **Length.** A page is 120 to 220 words; over 260 is a candidate to cut (91 pages are). Cut a page by cutting a sentence that repeats an image, not by cutting the feeling.
 - **Grammar and spelling.** British spelling. Straight quotes for speech. Present tense, second person. No comma splices in dialogue.
-- **Vocabulary.** Concrete, strong verbs, one good adjective rather than two. Avoid the stock words: **"very"** (baseline 4.5 per 1,000 words; target 1.5), "a very long time", "it is a very", "the best thing you have ever", "quite", "rather", "somewhat".
+- **Vocabulary.** Concrete, strong verbs, one good adjective rather than two. Avoid stock filler: phrases that add nothing and that a reader skims past. **"Very"** is one example of this, not a word to hunt down or a number to hit: the tool counts it as a signal only, and a person decides each use. Other examples: "a very long time", "it is a very", "the best thing you have ever", "quite", "rather", "somewhat". Judge by reading aloud. A word that carries a voice (a child's "very tired", a joke) is not filler.
 - **Stock endings.** The closing "You could X. Or you could Y." is the house shape; vary the second sentence so it does not repeat the first.
 - **Rhythm.** Mix short and long sentences; end paragraphs on a strong word.
 - **Speaker tags.** For narration, a spoken line should say who speaks ("says Oda") near it; 187 lines still have no clear speaker (this is the annotation job).
