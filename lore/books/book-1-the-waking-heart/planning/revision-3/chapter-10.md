@@ -8,13 +8,15 @@ A cough came from inside. Then a very long yawn.
 
 The Rust King sat on a throne of brass cogs, with a blanket round his shoulders, though it was not cold.
 
-"Captain Cogsworth made the Heart, and I was its first keeper," he said. "I wound it alone, for years. Then I tried to stop it, so I could rest. So I sent my Horde to make it quiet, and my smoke to hide the stars. But I could not stop being tired."
+"Captain Cogsworth made the Heart, and I was its first keeper," he said. "I wound it alone, for years. Then I tried to stop it, so I could rest. Then scouts came over the mountains, in red coats with bells on their hats. They said my Horde would make the Heart quiet, and my smoke would hide the stars. I was too tired to ask who had sent them. So I let them. But I could not stop being tired."
 
 "Please, Keeper," he said gently. "Let me sleep."
 
 Then he turned to Rivet. "Corporal, take my word down the road. The marching is over. Tell every company to go home."
 
-"Yes, Your Majesty," said Rivet, and bowed so low his hat fell off. "We will be grumpy about it."
+"Yes, Your Majesty," said Rivet, and bowed so low his hat fell off. Then he hesitated. "Some of the companies came over the mountains, Majesty. They never answered to the Throne. We were only the scouts."
+
+"Then tell them I am resting," said the King. "And that is all I can do."
 
 "If you wanted to rest," Ivo asked, "would you want to do it alone?"
 

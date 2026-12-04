@@ -2,9 +2,15 @@
 
 *Read it aloud. A little time has passed, and not everybody is friendly.*
 
-Rivet carried the King's word down the road. Company by company, the Rust Horde turned round and went home. Some of the captains did not believe him, and some were sulky about it. But the marching was over.
+Rivet carried the King's word down the road. Company by company, the companies that had come in the King's name turned round and went home. Some of the captains did not believe him, and some were sulky about it.
+
+But the companies from over the mountains did not turn round. They had never answered to the Throne. They kept coming, in waves, to see whether the road was open.
 
 Some companies had never heard the word at all. So the village built a wall anyway, across the bottom of the meadow, with a gate. Tomas brought the stones in the goat cart. Brassback lent his shields to anyone who asked, and sent a fourth. Oda said a gate is only useful if somebody stands at it.
+
+Oda brought out the old pegboard from under the wheel, covered in little brass pegs. "Cogsworth made this," she said. "Put a gear on a peg beside the big one, and it makes a spearman for the wall. Every wave needs an answer, and an answer needs hands."
+
+Ivo set the first small gear beside the big one. Its teeth caught. *Click. Click. Click.* A window filled, and out tumbled a spearman with a slightly crooked helmet. Tin saluted him very hard.
 
 The Keeping Wheel was another matter. It needed more than one pair of hands, so the village made a rota. Oda took the mornings. Nell rang the bell. Tin counted the turns out loud, seriously, all the way to one hundred and forty-one. Ivo had the handle on everyone else's days.
 

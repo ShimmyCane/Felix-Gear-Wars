@@ -84,3 +84,10 @@ The King was not introduced until chapter 10, and the Horde's orders had no sour
 - Makes Ivo's decision explicit in chapter 8 (we go to the King, up the road, to the Rust Throne) and links the wizard's tower to that road in chapter 9.
 - Explains in chapter 10 that the King sent the Horde and the smoke, and why.
 - Explains in the epilogue why the waves still come after the King sleeps (no one told the companies to stop marching).
+
+## Revision-3: the overarching cause, and the pegboard back
+
+- The scouts came over the mountains and used the King's name. The King was too tired to ask who had sent them (chapter 10).
+- The companies from over the mountains never answered the Throne, so the King's rest does not call them home. They keep coming in waves (epilogue).
+- The pegboard returns with a reason: each gear beside the big one makes a spearman for the wall, because every wave needs an answer (epilogue).
+- The whole-world map, with open threads and the conflicts to fix, is in `lore/books/OVERARCHING.md`.
