@@ -24,7 +24,7 @@ The Pike Lord opened his mouth to say something very grumpy. Then he closed it a
 
 "Do you know," he said at last, "that nobody has ever counted with me?"
 
-"I count," said Pocket, who was sitting on the bank with the long notched stick across her knees. "I counted all hundred and forty-one steps up the Keeper's hill yesterday."
+"I count," said Pocket, who was sitting on the bank with the long notched stick across her knees, and a small brass gear on a string round her neck. "I counted all hundred and forty-one steps up the Keeper's hill yesterday."
 
 "You counted *alone*," said the Pike Lord. "Behind my back. That is not the same thing at all."
 

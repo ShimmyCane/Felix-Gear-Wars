@@ -2,7 +2,7 @@
 
 The Fog Path was grey, damp and very quiet.
 
-Ivo walked into the fog with Nell right behind them, holding a lantern. The lantern made a little round room of light. Outside it, the fog pressed close like wet wool. Nell did not like the dark. Fog, she decided, was just the dark wearing a grey coat. She held the lantern very tightly.
+Ivo walked into the fog with Nell right behind them, holding a lantern. The lantern made a little round room of light. Outside it, the fog pressed close like wet wool. Nell did not like the dark. Fog, she decided, was just the dark wearing a grey coat. She held the lantern very tightly, its rusty handle cold in her palm.
 
 "Hello?" said Ivo.
 
@@ -20,7 +20,7 @@ A grey hooded figure stepped out of the mist, one step at a time. Their cloak wa
 
 "Why do you wait?" asked Ivo.
 
-"To stop the chain," said Fogblade. "The chain of gears up the hill. I want it stopped."
+"To stop the chain," said Fogblade. "The chain of cogs up the hill. A cog is a small gear, the kind that links one wheel to the next. I want it stopped."
 
 Ivo frowned. "Why?"
 
@@ -52,7 +52,7 @@ Ivo reached into a pocket and pulled out a handkerchief. It was folded, a little
 
 "You look like you need one of these," said Ivo.
 
-Fogblade took it and blew their nose so loudly that the fog jumped back in alarm. Then they laughed, a small surprised laugh that went up at the end.
+Fogblade took it and blew their nose so loudly that the fog jumped back in alarm. Then they laughed, a small trill of a laugh that went up at the end.
 
 "Thank you," they said. "Thank you for asking."
 

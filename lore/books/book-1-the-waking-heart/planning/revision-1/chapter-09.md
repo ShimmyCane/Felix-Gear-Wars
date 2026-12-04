@@ -10,7 +10,7 @@ In the middle of the cloud stood the Ash Wizard. He wore a sooty robe that trail
 
 "Exactly," said the Ash Wizard. "They just shine. And I used to shine too. Do you know what it is like to be a star keeper, and to watch the light go out of you, one spark at a time?"
 
-Nobody answered. The smoke curled round his hat, and for a moment he looked less like a grumpy cloud and more like a tired old man.
+Nobody answered. The wizard scowled at the stars. The smoke curled round his hat, and for a moment he looked less like a grumpy cloud and more like a tired old man.
 
 "When did it go out?" asked Ivo.
 
@@ -48,7 +48,7 @@ The Ash Wizard came up the last step, gasped, and looked at the stars. For a lon
 
 Ivo lifted the lantern. Nell touched the first brass star. It gave a little shiver and a glow, and then, softly, it began to glow. A glow is a light that stays warm and steady, and never flickers.
 
-One star lit. Then another. The smoke thinned, and the night sky grew clear and deep. A third star came out, and a fourth, all the way down the hill and across the meadow.
+One star lit. Then another. The smoke thinned, and through a patch of clear sky the night grew clear and deep. A third star came out, and a fourth, all the way down the hill and across the meadow.
 
 "Oh," said the Ash Wizard. He sat down on the top step, very suddenly, and put his smoking hat over his face. "Oh, oh. Oh."
 

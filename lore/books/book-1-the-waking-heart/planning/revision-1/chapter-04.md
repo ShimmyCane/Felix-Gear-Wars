@@ -1,6 +1,6 @@
 # Chapter 4: The Shiny Shield Captain
 
-The Brass Hills rang like a kitchen full of spoons.
+The Brass Hills rang like a kitchen full of spoons. Birds chirped in the hedges, but nobody else seemed to hear them.
 
 Ivo, Nell and Wend walked up the hill road. At the top they found a captain standing in the middle of the path with his arms crossed and his nose in the air. He had a stack of shields on his back so tall that he had to lean forward to keep his balance.
 
@@ -16,9 +16,9 @@ Ivo looked. The shields were all shiny, and all different, and each had a small 
 
 "No," said Ivo.
 
-"Nothing," said Brassback. "Not one word. Not 'lovely'. Not 'well done'. Not even 'nice hat'." He sniffed. "I have walked up and down this hill for three days, and nobody has said one kind thing about my shields."
+"Nothing," said Brassback. "Not one word. Not 'lovely'. Not 'well done'. Not even 'nice hat'." He sniffed. "I have counted three days on this hill, and nobody has said one kind thing about my shields."
 
-"Those are a lot of shields to carry," said Wend. "How do you not get tired?"
+"Those are a lot of shields to carry," said Wend. "How do you not get tired?" Brassback frowned, a deep frown that pushed his nose up at the sky.
 
 "I get very tired," said Brassback. "Nobody asked."
 

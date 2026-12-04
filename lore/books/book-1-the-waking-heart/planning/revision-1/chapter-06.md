@@ -4,7 +4,7 @@ The Big Plain was so wide that the sky seemed to sit on it like a lid on a pot.
 
 In the middle of the plain stood Captain Clatter, and her horses were clanging.
 
-Every horse had a shining horseshoe, and every horseshoe was a little louder than the last. When the horses tossed their heads, they went *clang, clang, clang*. When they walked, they went *clatter, clatter, clatter*, which was not a coincidence, because they were named after their captain.
+Every horse had a shining horseshoe, and every horseshoe was a little louder than the last, and the bells on their bridles gave a quick, bright trill. When the horses tossed their heads, they went *clang, clang, clang*. When they walked, they went *clatter, clatter, clatter*, which was not a coincidence, because they were named after their captain.
 
 "WE ARE THE FASTEST HORSES IN ALL THE LAND!" shouted Captain Clatter. She had a feathered helmet, a grin as wide as the plain, and a laugh that bounced off the mountains.
 
@@ -26,7 +26,7 @@ Clatter opened her mouth to say *of course*. Then she shut it again. She looked 
 
 Corporal Rivet and Pocket came over the top of the hill, carrying a tin of biscuits that Oda had sent along with a note: *Be kind, and feed them*. Rivet heard the word *race*, and his hat began to bounce.
 
-"A race?" said Rivet. "Oh, I'm very good at races. I am the most grumpy runner in the whole Horde."
+"A race?" said Rivet. "Oh, I'm very good at races. I am the most grumpy runner in the whole Horde." Rivet's face went into a scowl, which is a frown that has made up its mind.
 
 "Good," said Ivo. "Because everybody is going to win a prize. Three prizes. A prize for the fastest, a prize for the funniest, and a prize for the most polite."
 
@@ -52,7 +52,7 @@ Clatter looked at the horse, and then at the grass, and then she laughed.
 
 "Second," she said, in a small, surprised voice. "Oh. It's quite nice back here. You can see everybody's back."
 
-Then she laughed so hard that she fell over backwards into the long grass and lay there kicking her boots. The horses came over to sniff her helmet, and Gerald ate some of the feather, which was a mistake.
+Then she laughed so hard that she fell over backwards into the long grass and lay there kicking her boots. The horses came over to sniff her helmet, and Gerald ate some of the feather, which was a mistake. Ivo mended the helmet with a piece of string, and it was almost straight again.
 
 When she sat up again, she held out a hand to Rivet, who was still very out of breath. "Good race," she said. "You are not very fast, but you are the best at falling over."
 

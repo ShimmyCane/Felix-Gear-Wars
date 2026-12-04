@@ -6,7 +6,7 @@ Not every captain in the Rust Horde liked biscuits.
 
 That was the first thing Ivo learned after the King went to sleep. The Pike Lord counted slowly now. The Whistle Thief whistled nicely. Baron Brassback lent his shields to anyone who asked. But the Horde was very big, and some of its companies had never met Ivo at all. They had only heard that the Heart was ticking again. And they did not like it one bit.
 
-So they came, one company after another, marching up the road in their red coats, stamping and grumbling.
+So they came, one company after another, marching up the road in their red coats, stamping and grumbling. Between the waves there was a calm, quiet time, when the meadow could hear the bell.
 
 "Waves," said Nell, watching from the bridge. "They come in waves. Like the sea, but grumpier."
 
@@ -18,13 +18,13 @@ So they came, one company after another, marching up the road in their red coats
 
 ---
 
-The village built the wall together. Tomas brought stones in the goat cart. The smiths of the Brass Hills sent iron for the gate, and mended every old hinge they could find. Baron Brassback sent three shields, and then, after a long think, a fourth. By the end of the summer there was a good stone wall across the bottom of the meadow, with a tower at each end, and a gate that Nell rang the bell beside.
+The village built the wall together, and there was a patch of new stone where the old gate had stood. Tomas brought stones in the goat cart. The smiths of the Brass Hills sent heavy iron for the gate, and mended every old hinge they could find. Baron Brassback sent three shields, and then, after a long think, a fourth. By the end of the summer there was a good stone wall across the bottom of the meadow, with a tower at each end, and a gate that Nell rang the bell beside.
 
 But a wall only stands still. Somebody has to hold it.
 
 "Come up the hill," said Oda one morning. "There's something I have been waiting to show you."
 
-Under the wooden roof, beside the Keeping Wheel, was a board that Ivo had never really looked at. It was covered all over in little brass pegs, row after row. In the middle, where the Heart's own gear came through, a big golden gear was turning, slow and steady.
+Under the wooden roof, beside the Keeping Wheel, was a board that Ivo had never really looked at. It was covered all over in little brass pegs, row after row. In the middle, where the Heart's own gear came through, a big golden gear was turning, slow and steady, and every turn sent a quick glint of sun across the pegs, here and gone, the way a glow never is.
 
 "The pegboard," said Oda. "Captain Cogsworth made it. Put a gear on a peg beside the big one, so the teeth meet, and the Heart turns that one too."
 
@@ -54,7 +54,7 @@ The captain blinked. Nobody had asked her that before. "Our feet hurt," she said
 
 "Then come and sit by the fire," said Ivo, "and tell us the road."
 
-She sat. Brassback brought a blanket. The Pike Lord counted the steps to the fire, and got them right for once. The Thief gave one soft trill, so the feet could rest. The captain stayed for tea.
+She sat. Brassback brought a blanket. The Pike Lord counted the steps to the fire, and got them right for once. The Thief gave one soft trill, so the feet could rest. A goat began to bleat, and Nell said, "Shush," which is hush said in a hurry. The captain stayed for tea.
 
 Not every wave could be turned that way. Some needed the wall, and the gears, and the spearmen on the pegs. But the gate was open to anybody who would sit down and say what they wanted.
 
@@ -72,7 +72,7 @@ One evening, when Ivo was older and Tin was still exactly the same size, a lette
 
 It was from a village called the Gear Works. It said: *We have heard about your Heart. We have mills and forges and a granary, and a great many people. If the Heart ever needs more hands to keep it than one meadow can give, it would be welcome here.*
 
-Ivo read it twice. Then they climbed the hill and stood beside the Keeping Wheel, under a roof that glowed, and listened to the Heart ticking under the floor, steady and kind.
+Ivo read it twice, by the light from the window. Then they climbed the hill and stood beside the Keeping Wheel, under a roof that glowed, and listened to the Heart ticking under the floor, steady and kind.
 
 "A Heart should live where the most people can keep it," said Ivo.
 

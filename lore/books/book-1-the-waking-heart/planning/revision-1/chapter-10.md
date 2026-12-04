@@ -16,7 +16,7 @@ Inside, the throne room was big and quiet. Old gears turned slowly in the ceilin
 
 "Sometimes," said Ivo.
 
-"Then you will understand." His voice dropped. "Captain Cogsworth made the Heart, and I was its first keeper. He told me it should be kept by many hands. I did not listen. I wound it alone, every morning, for years. One day I could not do it any more. So I tried to stop the Heart, so that I could rest. But the rust came, and I was still tired. I could not stop being tired."
+"Then you will understand." His voice dropped, calm and quiet, the way a pond goes smooth when there is no wind on it. "Captain Cogsworth made the Heart, and I was its first keeper. He told me it should be kept by many hands. I did not listen. I wound it alone, every morning, for years. One day I could not do it any more. So I tried to stop the Heart, so that I could rest. But the rust came, and I was still tired. I could not stop being tired."
 
 "So stop the Heart," said the King gently. "Please, Keeper. Let me sleep."
 
@@ -54,11 +54,11 @@ So Ivo put one hand on the copper gear, and Nell put her hand on Ivo's shoulder,
 
 The whole Heart ticked, true and steady, *tick*, *tick*, *tick*, like a kind heartbeat under the floor of the world.
 
-The little copper gear went round the right way at last. Every gear on the wheel began to turn with it. The window in the big brass gear opened, and a tiny spearman tumbled out, and saluted the King.
+The little copper gear went round the right way at last. Every gear on the wheel began to turn with it. The window in the big brass gear opened with a warm glow, and a tiny spearman tumbled out, and saluted the King.
 
 "Oh," said the King, very softly, and he smiled. "That is a good sound."
 
-Then he yawned, sank back into the cushions, and fell fast asleep, with the blanket over his knees. Nobody woke him up. Nobody needed to.
+Then he yawned, sank back into the cushions, and began to doze. Soon he was fast asleep, with the blanket over his knees. Nobody woke him up. Nobody needed to.
 
 Far away by the bridge, a big, grumpy voice began to count again. This time it counted slowly, and it did not stamp at all.
 

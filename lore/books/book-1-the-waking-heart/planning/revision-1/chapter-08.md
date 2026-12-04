@@ -26,9 +26,9 @@ Ivo read it twice. Then they looked up at Oda.
 
 "Why didn't you tell me?"
 
-Oda put the notebook down and rubbed her eyes. "Because you were so careful with the wheel. And I was afraid that if you knew the Heart was meant to tick forever, you would want to be the one who kept it ticking forever, all by yourself. That is a very heavy thing for a child to carry." Heavy does not always mean something you can lift. Sometimes it is a worry that will not get any lighter.
+Oda put the notebook down and rubbed her eyes. "Because you were so careful with the wheel. And I was afraid that if you knew the Heart was meant to tick forever, you would want to be the one who kept it ticking forever, all by yourself. That is a very heavy thing for a child to carry." Heavy does not always mean something you can lift. Sometimes it is a worry that will not get any lighter. The opposite of heavy is light, which is how a worry feels when it finally floats away.
 
-Ivo sat very still for a while. Tin climbed up on the step beside them, and saluted, and then sat down, very solemn, as if he understood.
+Ivo sat very still for a while. Tin climbed up on the step beside them, and saluted, and then sat down, very solemn, as if he understood, and began to doze.
 
 "I'm not angry," said Ivo at last.
 
@@ -52,4 +52,4 @@ Then she stopped halfway down the hall, because she had heard the last words, an
 
 "It's a rule," said Ivo. "And we're going to start keeping it right now."
 
-Outside, a thick grey cloud rolled over the top of the hill and blotted out the moon. Somewhere in its middle, a tall voice began to laugh a long, cross, smoky laugh.
+Outside, the birds had stopped chirping, and a thick grey cloud rolled over the top of the hill and blotted out the moon. Somewhere in its middle, a tall voice began to laugh a long, cross, smoky laugh.
