@@ -23,6 +23,6 @@ How the Book 2 revision went (v003, 12,090 words, to v004, 9,293), done by agent
 ## Still open
 
 - Record Book 2 again (`python3 -I tools/lore.py record 2 --model <dir>`), after adding voices for Hush and the trader and reading the 54 guessed speakers (`python3 -I tools/lore.py voices 2`).
-- Update `bible.md`, `arc.md`, `lore/OVERARCHING.md` and `lore/cast.md` to the new Book 2 (Hush; the Battlemage King as a neighbour; the cut captains; Ada Odell; Tomas from the bakery). The proposed edits are in `spark-notes/cross-book-continuity.md`.
+- Update `bible.md`, `arc.md`, `lore/books/OVERARCHING.md` and `lore/cast.md` to the new Book 2 (Hush; the Battlemage King as a neighbour; the cut captains; Ada Odell; Tomas from the bakery). The proposed edits are in `spark-notes/cross-book-continuity.md`.
 - Book 3 needs to introduce the Bell Keeper itself (Book 2 no longer does), and to name the Marshal over the mountains.
 - Juno has little of her own after chapter 2 (polish review); left for a later pass.
