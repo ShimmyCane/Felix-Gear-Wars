@@ -2,7 +2,7 @@
 
 The Fog Path was grey, damp and quiet.
 
-Ivo walked into the fog with Nell right behind them, holding a lantern. The lantern made a little round room of light. Outside it, the fog pressed close like wet wool. Nell did not like the dark. Fog, she decided, was just the dark wearing a grey coat. She held the lantern very tightly, its rusty handle cold in her palm.
+Ivo walked into the fog with Nell right behind them, holding a lantern. The lantern made a little round room of light. Outside it, the fog pressed close like wet wool. Nell did not like the dark. Fog, she decided, was just the dark wearing a grey coat. She held the lantern very tightly, its handle gone orange with rust, cold in her palm.
 
 "Hello?" said Ivo.
 
