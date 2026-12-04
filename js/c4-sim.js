@@ -1443,7 +1443,7 @@
   }
   // Harvest, prospect or auto. Harvest only takes what is there; prospect restocks (a forester plants, a miner or mason
   // looks for new outcrops, a hunter releases game, a fisher stocks a pond); auto prospects only when the supply nearby runs low.
-  var MODES = { harvest: 1, prospect: 1, auto: 1 };
+  var MODES = { harvest: 1, prospect: 1, auto: 1, sow: 1 };
   function setMode(S, b, mode) {
     if (!MODES[mode] || S.buildings.indexOf(b) < 0) return 'not a mode';
     b.mode = mode;
@@ -1628,85 +1628,141 @@
     if (dist(c, STOCK) <= 4) return true;
     return S.buildings.concat(S.sites).some(function (b) { return dist(c, pointOf(b)) <= 4; });
   }
-  // Take a tree out altogether: its cell is free again.
+  // Take a tree out altogether: its cell is free again, and no stump is left. It stops counting in its wood.
   function removeTree(S, tr) {
     var i = S.trees.indexOf(tr);
     if (i >= 0) S.trees.splice(i, 1);
     var o = S.occ[key(tr.cx, tr.cy)];
     if (o && o.ref === tr) delete S.occ[key(tr.cx, tr.cy)];
+    tr.phase = 0; tr.worker = null;
+    S.woods.forEach(function (w) { var j = w.trees.indexOf(tr); if (j >= 0) w.trees.splice(j, 1); });
   }
-  // A free cell near the hut, away from the town, for a prospecting forester to plant a sapling in.
-  function freshPlot(S, hp) {
-    var reach0 = openReach(S), slack = Math.max(12, Math.round(reach0 * 0.05));
-    for (var tries = 0; tries < 30; tries++) {
-      var x = Math.floor(hp.x + (S.rng() * 2 - 1) * W.minorRadius), y = Math.floor(hp.y + (S.rng() * 2 - 1) * W.minorRadius);
+  // A free cell near a point, within radius (at least minDist away), and not in the town (within four cells of a building or the
+  // stockpile; the hut the forester works from counts as a building, so its ring is not planted). Every free cell in the ring is
+  // listed, shuffled, and the first that keeps the valley open is taken: where a forester plants a seedling, or a mature tree drops one.
+  function freeCell(S, c, radius, minDist) {
+    var cands = [];
+    for (var x = Math.floor(c.x - radius); x <= Math.floor(c.x + radius); x++) for (var y = Math.floor(c.y - radius); y <= Math.floor(c.y + radius); y++) {
       if (x < 0 || y < 0 || x >= S.N || y >= S.N || S.occ[key(x, y)]) continue;
-      if (dist({ x: x, y: y }, hp) < 2 || dist({ x: x, y: y }, hp) > W.minorRadius) continue;
+      var d = dist({ x: x, y: y }, c);
+      if (d < minDist || d > radius) continue;
       if (nearTown(S, { x: x, y: y })) continue;
+      cands.push({ cx: x, cy: y });
+    }
+    for (var i = cands.length - 1; i > 0; i--) { var j = Math.floor(S.rng() * (i + 1)), t = cands[i]; cands[i] = cands[j]; cands[j] = t; }
+    var reach0 = openReach(S), slack = Math.max(12, Math.round(reach0 * 0.05));
+    for (var m = 0; m < cands.length && m < 12; m++) {
+      var q = cands[m];
       // a sapling is a tree: it may not cut the valley off (the same test as the valley mix)
-      S.occ[key(x, y)] = { kind: 'tree' };
+      S.occ[key(q.cx, q.cy)] = { kind: 'tree' };
       var cut = openReach(S) < reach0 - slack;
-      delete S.occ[key(x, y)];
-      if (cut) continue;
-      return { cx: x, cy: y };
+      delete S.occ[key(q.cx, q.cy)];
+      if (!cut) return q;
     }
     return null;
   }
+  // Seedlings a forester plants on one trip: one at the first stage, and one more at each upgrade.
+  function seedsOf(b) { return W.seedsPerTrip[Math.min(b.stage || 1, W.seedsPerTrip.length) - 1]; }
+  // A seedling: a tree at its first growth phase, in free ground.
+  function plantSapling(S, c) {
+    var sap = { kind: 'tree', cx: c.cx, cy: c.cy, phase: 1, worker: null, t: 0, sapling: true, variant: ['round', 'pine', 'birch', 'bush'][Math.floor(S.rng() * 4)] };
+    S.trees.push(sap); S.occ[key(c.cx, c.cy)] = { kind: 'tree', ref: sap };
+    return sap;
+  }
+  // A mature tree (ten days old) drops a seedling in free ground near it, once every seedDays days. A tree being felled does not seed.
+  function seedTrees(S, dt) {
+    S.trees.forEach(function (tr) {
+      if (tr.phase < W.treePhases || tr.worker) return;
+      // a starting tree has its own age: its seed timer starts at a random point in the first interval
+      if (tr.seedT === undefined) tr.seedT = S.rng() * W.seedDays * W.year;
+      tr.seedT += dt;
+      if (tr.seedT < W.seedDays * W.year) return;
+      tr.seedT = 0;
+      var c = freeCell(S, { x: tr.cx + 0.5, y: tr.cy + 0.5 }, W.seedRadius, 1);
+      if (c) plantSapling(S, c);
+    });
+  }
+  // The cells one planting trip plants: the first in free ground (near the hut, or far out on a seeding mission), then the rest close
+  // beside it, up to the stage's count. Each is marked while the next is chosen, so no two share a cell.
+  function plantCells(S, hp, b, far) {
+    var first = far ? freeCell(S, hp, W.missionRadius, W.missionMin) : freeCell(S, hp, W.minorRadius, 2);
+    if (!first) return [];
+    var cells = [first], n = seedsOf(b);
+    S.occ[key(first.cx, first.cy)] = { kind: 'tree' };
+    while (cells.length < n) {
+      var nx = freeCell(S, { x: first.cx + 0.5, y: first.cy + 0.5 }, 2, 1);
+      if (!nx) break;
+      cells.push(nx); S.occ[key(nx.cx, nx.cy)] = { kind: 'tree' };
+    }
+    cells.forEach(function (c) { delete S.occ[key(c.cx, c.cy)]; });
+    return cells;
+  }
+  // A forester walks out from the hut, on the job its mode sets. Harvest: fells mature trees. Prospect: plants seedlings in free ground
+  // near the hut. Seeding mission (sow): plants far out and fells nothing. Auto: takes turns, a felling then a planting. A felled tree
+  // leaves no stump; a planting trip plants as many seedlings as its stage allows. Clearing a tree near the town comes first.
   function forestTrip(S, v, b) {
-    var hp = pointOf(b), stump = null, sd = 1e9, mature = null, md = 1e9, clear = null, cd = 1e9;
+    var hp = pointOf(b), mode = b.mode || 'auto', clear = null, cd = 1e9, mature = null, md = 1e9;
     S.trees.forEach(function (tr) {
       var q = dist({ x: tr.cx, y: tr.cy }, hp);
       var town = nearTown(S, { x: tr.cx, y: tr.cy });
       if (town && tr.phase > 0 && !tr.worker && q < cd) { cd = q; clear = tr; }     // clearing the town comes first
-      if (tr.phase <= 0 && !town && q < sd) { sd = q; stump = tr; }                   // seedlings only away from the town
       if (tr.phase >= W.treePhases && !tr.worker && q < md) { md = q; mature = tr; }
     });
-    if (b.mode === 'prospect') mature = null;          // prospecting: plant, do not fell
-    if (b.mode === 'harvest') stump = null;            // harvesting: fell, do not plant
-    // on auto the forester takes turns: fell a tree, then plant a stump, so the wood keeps coming and the woods grow back
-    var fellNext = b.lastDoing !== 'fell';
-    var target = clear || (fellNext ? (mature || stump) : (stump || mature)), fresh = null;
-    // nothing to fell or plant: a new sapling (prospecting, and auto when the wood has run out; harvesters only fell)
-    if (!target && b.mode !== 'harvest') { fresh = freshPlot(S, hp); if (!fresh) return false; target = fresh; }
-    if (!target) return false;
-    var tp = { x: target.cx + 0.5, y: target.cy + 0.5 }, planting = !clear && target === stump;
-    var k = { kind: 'forest', ref: b, i: 0, t: 0, end: hp, amt: 0, item: 'wood', picked: false, doing: clear ? 'clear' : (planting || fresh) ? 'plant' : 'fell' };
-    b.lastDoing = k.doing;
-    // felled wood is carried by the forester: to a sawmill with room for logs (it takes them like a store), else the nearest store
-    var saw = null;
-    if (k.doing !== 'plant') {
-      saw = consumerFor(S, b, 'wood');
-      if (saw && dist(pointOf(saw), tp) > W.minorRadius * 2) saw = null;   // only a sawmill nearby
+    if (mode === 'prospect' || mode === 'sow') mature = null;   // the planting modes fell nothing
+    var fellNext = b.lastDoing !== 'fell', wantFell = mode === 'harvest' || (mode === 'auto' && fellNext);
+    var target = null, doing = null, cells = [];
+    if (clear) { target = clear; doing = 'clear'; }
+    else if (wantFell && mature) { target = mature; doing = 'fell'; }
+    else if (mode !== 'harvest') {
+      cells = plantCells(S, hp, b, mode === 'sow');
+      if (cells.length) doing = 'plant';
+      else if (mature) { target = mature; doing = 'fell'; }
     }
-    var drop = saw ? pointOf(saw) : storePt(nearestStore(S, tp));
-    k.legs = [
-      walkLeg(S, hp, tp),
-      actLeg(tp, 1, function () {
-        if (clear) { if (S.trees.indexOf(target) >= 0) { removeTree(S, target); k.amt = W.treeWood; k.picked = true; S.made.wood += W.treeWood; S.log.push({ t: S.t, text: 'a tree was cleared near the town' }); } }
-        else if (fresh) {
-          if (!S.occ[key(fresh.cx, fresh.cy)]) {
-            var sap = { kind: 'tree', cx: fresh.cx, cy: fresh.cy, phase: 1, worker: null, t: 0, sapling: true, variant: ['round', 'pine', 'birch', 'bush'][Math.floor(S.rng() * 4)] };
-            S.trees.push(sap); S.occ[key(fresh.cx, fresh.cy)] = { kind: 'tree', ref: sap };
-            S.log.push({ t: S.t, text: 'a sapling was planted' });
+    if (!doing) return false;
+    var k = { kind: 'forest', ref: b, i: 0, t: 0, end: hp, amt: 0, item: 'wood', picked: false, doing: doing };
+    b.lastDoing = doing;
+    if (doing === 'plant') {
+      k.legs = [];
+      var at = hp;
+      cells.forEach(function (c) {
+        var p = { x: c.cx + 0.5, y: c.cy + 0.5 };
+        k.legs.push(walkLeg(S, at, p));
+        k.legs.push(actLeg(p, 1, function () {
+          if (!S.occ[key(c.cx, c.cy)]) { plantSapling(S, c); S.log.push({ t: S.t, text: 'a seedling was planted' }); }
+          return true;
+        }));
+        at = p;
+      });
+      k.legs.push(walkLeg(S, at, hp, true));
+    } else {
+      var tp = { x: target.cx + 0.5, y: target.cy + 0.5 };
+      // felled wood is carried by the forester: to a sawmill with room for logs (it takes them like a store), else the nearest store
+      var saw = consumerFor(S, b, 'wood');
+      if (saw && dist(pointOf(saw), tp) > W.minorRadius * 2) saw = null;   // only a sawmill nearby
+      var drop = saw ? pointOf(saw) : storePt(nearestStore(S, tp));
+      k.legs = [
+        walkLeg(S, hp, tp),
+        actLeg(tp, 1, function () {
+          if (S.trees.indexOf(target) < 0 || target.worker) return true;
+          if (doing === 'clear' || target.phase >= W.treePhases) {
+            removeTree(S, target);   // no stump: the cell is free again
+            k.amt = W.treeWood; k.picked = true; S.made.wood += W.treeWood;
+            if (doing === 'clear') S.log.push({ t: S.t, text: 'a tree was cleared near the town' });
           }
-        }
-        else if (planting) { if (target.phase <= 0) { target.phase = W.treePhases; target.t = 0; S.log.push({ t: S.t, text: 'a seedling was planted' }); } }
-        else if (target.phase >= W.treePhases && !target.worker) { target.phase -= 1; k.amt = W.treeWood; k.picked = true; S.made.wood += W.treeWood; }
-        return true;
-      })
-    ];
-    if (k.doing === 'plant') k.legs.push(walkLeg(S, tp, hp, true));
-    else k.legs.push(
-      walkLeg(S, tp, drop),
-      actLeg(drop, 0.5, function () {
-        if (saw && S.buildings.indexOf(saw) >= 0) {
-          var give = Math.min(k.amt, Math.max(0, storeOf(saw) - (saw.inbox.wood || 0)));
-          saw.inbox.wood = (saw.inbox.wood || 0) + give;
-          S.stock.wood += k.amt - give;
-        } else S.stock.wood += k.amt;
-        k.amt = 0; return true;
-      }),
-      walkLeg(S, drop, hp, true));
+          return true;
+        }),
+        walkLeg(S, tp, drop),
+        actLeg(drop, 0.5, function () {
+          if (saw && S.buildings.indexOf(saw) >= 0) {
+            var give = Math.min(k.amt, Math.max(0, storeOf(saw) - (saw.inbox.wood || 0)));
+            saw.inbox.wood = (saw.inbox.wood || 0) + give;
+            S.stock.wood += k.amt - give;
+          } else S.stock.wood += k.amt;
+          k.amt = 0; return true;
+        }),
+        walkLeg(S, drop, hp, true)
+      ];
+    }
     if (blockedTask(k)) return false;
     v.task = k;
     return true;
@@ -1756,9 +1812,10 @@
   function cycleFor(S, r, every) {
     return every + 2 * dist({ x: r.cx, y: r.cy }, storePt(nearestStore(S, { x: r.cx, y: r.cy }))) * W.walk;
   }
+  // Growth: a tree below mature grows a phase every saplingGrow seconds (three phases: ten days), unless a worker is cutting it.
   function growSaplings(S, dt) {
     S.trees.forEach(function (tr) {
-      if (!tr.sapling) return;
+      if (tr.phase >= W.treePhases || tr.worker) return;
       tr.t += dt;
       if (tr.t < W.saplingGrow) return;
       tr.t = 0; tr.phase += 1;
@@ -1774,7 +1831,7 @@
       if (tr.t < cycleFor(S, tr, W.treeEvery)) return;
       tr.t = 0; tr.phase--;
       S.stock.wood += W.treeWood; S.made.wood += W.treeWood;
-      if (tr.phase === 0) { tr.worker = null; releaseJob(v); nextNear(S, v, 'tree', tr); }
+      if (tr.phase === 0) { removeTree(S, tr); releaseJob(v); nextNear(S, v, 'tree', tr); }
     });
     S.rocks.forEach(function (rk) {
       if (rk.phase <= 0 || !rk.worker) return;
@@ -1967,7 +2024,8 @@
     S.buildings = d.buildings.map(function (b) { return Object.assign({}, b, { haulers: 0, runners: 0, meals: 0 }); });
     S.ponds = d.ponds.map(function (p) { return Object.assign({}, p); });
     S.N = d.N || N; S.rivers = d.rivers || [];
-    S.woods = d.woods.map(function (w) { return { cx: w.cx, cy: w.cy, game: w.game, trees: w.trees.map(function (i) { return S.trees[i]; }) }; });
+    // a wood keeps only the trees still standing: a layout saved before a felled tree left its wood holds an empty reference (null)
+    S.woods = d.woods.map(function (w) { return { cx: w.cx, cy: w.cy, game: w.game, trees: w.trees.map(function (i) { return S.trees[i]; }).filter(Boolean) }; }).filter(function (w) { return w.trees.length > 0; });
     S.stores = d.stores.map(function (st) { return { x: st.x, y: st.y, start: st.start, ref: st.ref != null ? S.buildings[st.ref] : undefined }; });
     // nobody is carrying after a load (the tasks are not saved), so whatever a site had claimed is on no one's back: claim nothing
     S.sites = d.sites.map(function (s) { return Object.assign({}, s, { claimed: zero(), upgrade: s.upgrade != null ? S.buildings[s.upgrade] : undefined }); });
@@ -2037,6 +2095,7 @@
     if (!night) growPeople(S, dt);
     if (!night) gather(S, dt);
     if (!night) growSaplings(S, dt);
+    if (!night) seedTrees(S, dt);
     if (!night) S.buildings.forEach(function (b) {
       var bd = def(b.type);
       if (!b.worker || b.paused || !(bd.forester || bd.miner || bd.mason)) return;

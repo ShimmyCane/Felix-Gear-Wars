@@ -54,7 +54,7 @@
     tailor:     { name: 'Tailor',         size: 2, role: 'tailor', cost: { wood: 4, stone: 2 }, every: 8, uses: { cloth: 1 }, makes: 'clothing', note: 'Cloth becomes clothing. Two trades make a specialist.' },
     apothecary: { name: 'Apothecary',     size: 2, role: 'apothecary', cost: { wood: 4, stone: 3 }, every: 12, uses: { herbs: 1 }, makes: 'remedy', note: 'Herbs make a remedy. Two trades make a specialist.' },
     // Resources and trades: the book's specialisms (smithing, healing, banking, teaching) and the food they need.
-    forester:   { name: 'Forester hut',  size: 2, w: 1, h: 2, role: 'forester', cost: { wood: 3, stone: 1 }, forester: true, every: 20, note: 'A forester leaves the hut to plant seedlings in the stumps, and to fell the mature trees.' },
+    forester:   { name: 'Forester hut',  size: 2, w: 1, h: 2, role: 'forester', cost: { wood: 3, stone: 1 }, forester: true, every: 20, note: 'A forester leaves the hut to plant seedlings in free ground, and to fell the mature trees (no stump is left). Each upgrade plants another seedling a trip. A seeding mission goes far out.' },
     charcoal:   { name: 'Charcoal kiln', size: 2, role: 'charcoal burner', cost: { wood: 3, stone: 1 }, every: 12, uses: { wood: 4 }, makes: 'charcoal', note: 'Four logs slow-burned make one charcoal for the forge.' },
     mine:       { name: 'Miner hut',      size: 2, w: 1, h: 2, role: 'miner', cost: { wood: 3, stone: 3 }, miner: true, every: 8, makes: 'ore', note: 'A miner works the ore outcrops nearby, and goes out to prospect for new ones.' },
     mason:      { name: 'Stone mason hut', size: 2, w: 1, h: 2, role: 'mason', cost: { wood: 3 }, mason: true, woodBuilt: true, every: 8, makes: 'stone', note: 'A stone mason works the stone outcrops nearby, and goes out to prospect for new ones.' },
@@ -117,7 +117,11 @@
     hungryMax: 360,                // the most a person can stay full for: variety stretches it up to here
     varietyBonus: 60,              // each different kind of food eaten in the last hungryMax seconds adds this much (after the first)
     treePhases: 3, treeWood: 4, treeEvery: 6,
-    saplingGrow: 45,               // a sapling a prospecting forester plants grows one phase every this many seconds (not felled until grown)
+    matureDays: 10,                // a tree is mature at ten days old: three growth phases, then it can be felled, and a mature tree seeds
+    saplingGrow: 600,              // seconds for each growth phase (three phases make ten days: a day is one year, 180 seconds)
+    seedDays: 10, seedRadius: 3,   // a mature tree drops a seedling in free ground within three cells, once every ten days
+    missionMin: 10, missionRadius: 16,   // a seeding mission plants between these distances from its forester hut (cells, first seedling)
+    seedsPerTrip: [1, 2, 3],       // seedlings a forester plants on one trip, by its stage: one, then two, then three (each upgrade adds one)
     rockPhases: 2, rockStone: 5, rockEvery: 5,
     train: 240, expertBonus: 0.5,  // seconds on a job to become an expert; an expert makes 150% of the output per input
     schoolBonus: 1.5,              // training speed where a school stands

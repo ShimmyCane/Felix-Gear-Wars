@@ -887,10 +887,10 @@
     else if (id === 'infoPause' && b) { b.paused = !b.paused; say(b.paused ? D.BUILD[b.type].name + ' paused.' : D.BUILD[b.type].name + ' started again.'); renderInfo(); }
     else if (id === 'infoPull') { $('demolishBtn').click(); }
     else if (id === 'infoUpgrade' && b) { var up = SIM.upgrade(S, b); say(up === 'ok' ? D.BUILD[b.type].name + ' is being upgraded: workers will bring the materials.' : up); renderInfo(); }
-    else if ((id === 'infoHarvest' || id === 'infoProspect' || id === 'infoAuto') && b) {
-      var mode = id === 'infoHarvest' ? 'harvest' : id === 'infoProspect' ? 'prospect' : 'auto';
+    else if ((id === 'infoHarvest' || id === 'infoProspect' || id === 'infoAuto' || id === 'infoSow') && b) {
+      var mode = id === 'infoHarvest' ? 'harvest' : id === 'infoProspect' ? 'prospect' : id === 'infoSow' ? 'sow' : 'auto';
       SIM.setMode(S, b, mode);
-      say(D.BUILD[b.type].name + ': ' + (mode === 'auto' ? 'auto, it prospects when the supply nearby runs low.' : mode === 'prospect' ? 'prospecting: it restocks rather than harvests.' : 'harvesting only.'));
+      say(D.BUILD[b.type].name + ': ' + (mode === 'auto' ? 'auto, it prospects when the supply nearby runs low.' : mode === 'prospect' ? 'prospecting: it restocks rather than harvests.' : mode === 'sow' ? 'seeding mission: it plants far out and fells nothing.' : 'harvesting only.'));
       renderInfo();
     }
   }
@@ -917,7 +917,8 @@
       var mode = b.mode || 'auto', on = function (m) { return mode === m ? 'background:#f3d98a;' : ''; };
       modeRow = '<div class="infoButtons"><button id="infoHarvest" type="button" style="' + on('harvest') + '" aria-pressed="' + (mode === 'harvest') + '">Harvest</button>' +
         ' <button id="infoProspect" type="button" style="' + on('prospect') + '" aria-pressed="' + (mode === 'prospect') + '">Prospect</button>' +
-        ' <button id="infoAuto" type="button" style="' + on('auto') + '" aria-pressed="' + (mode === 'auto') + '">Auto</button></div>';
+        ' <button id="infoAuto" type="button" style="' + on('auto') + '" aria-pressed="' + (mode === 'auto') + '">Auto</button>' +
+        (d.forester ? ' <button id="infoSow" type="button" style="' + on('sow') + '" aria-pressed="' + (mode === 'sow') + '">Seeding mission</button>' : '') + '</div>';
     }
     if (b.worker) {
       var wv = SIM.villagerAt(S, b.worker), wk = wv && wv.task, doing = wk && wk.doing;
