@@ -14,6 +14,8 @@ Oda rubbed her eyes. "Because you were so careful with the wheel."
 
 Tin climbed up beside Ivo, saluted, and began to doze.
 
+Ivo looked at the wheel through the open door. "I did like it," Ivo said quietly. "Being the only one who could wind it."
+
 "I'm not angry," said Ivo. "But you told me now. So I can ask a better question. What does the wheel want from us?"
 
 "To be kept by many hands," said Oda.

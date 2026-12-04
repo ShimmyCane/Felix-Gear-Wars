@@ -14,7 +14,9 @@ The Ash Wizard had covered the sky in smoke, because the stars were too bright, 
 
 Oda stood at the door in her shawl, and handed Ivo a lantern. "A light is the easiest thing in the world to carry," she said, "if you carry it together."
 
-So they went up, counting. Nell held the back of Ivo's jumper. "One," said Ivo. "Two," said Nell. At step fifty Nell shook, and Ivo held out a hand. "Ninety-nine." "One hundred."
+So they went up, counting. Nell held the back of Ivo's jumper. At the stair's bend, Ivo said, "I'll carry the lantern myself. I'm the Keeper."
+
+"We carry it together," said Nell, and took one side of the handle. "One," said Ivo. "Two," said Nell. At step fifty Nell shook, and Ivo held out a hand. "Ninety-nine." "One hundred."
 
 At the top, the wizard was looking at a ring of old brass stars, dusty and dim. Ivo whispered, "Hush now," the soft way you talk to something sleepy, and nobody made a sound.
 

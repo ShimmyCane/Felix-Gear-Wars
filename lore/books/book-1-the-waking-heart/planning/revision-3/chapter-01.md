@@ -10,7 +10,7 @@ Ivo frowned. "Can't you make them go back to work?"
 
 Oda was the only grandmother in Cogsworth Meadow who made jokes about her own legs, and she made them every day.
 
-Ivo was the Keeper today. Up on the hill stood the Keeping Wheel, which had not made a sound in a hundred years.
+Ivo was the Keeper today. Ivo liked that. Nobody else was allowed to touch the crank. Up on the hill stood the Keeping Wheel, which had not made a sound in a hundred years.
 
 "Be good to the gears," said Oda, "and they will be good to you."
 
