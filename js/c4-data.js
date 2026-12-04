@@ -361,6 +361,8 @@
       gatherDone: 20,     // stock at which they go back to their own work
       district: 6,        // cells a district reaches from its centre
       homeSlack: 1,       // a home is queued when the people plus this many would not fit in the homes
+      idleChain: 0,       // free play: 1 sends idle adults to the next production chain once raw stock is hoarded (0: more raw huts, the old rule)
+      idleHoard: 300,     // wood (a plank counts two) at which a forester is no longer wanted for idle hands; stone at half; food at this over twenty per person
       parallel: 1,        // buildings kept under way at once while the stock is rich (1: one at a time)
       richWood: 120,      // wood (a plank counts two) and stone at which the stock counts as rich...
       richStone: 60,

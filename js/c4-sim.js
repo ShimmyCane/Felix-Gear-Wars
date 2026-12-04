@@ -2189,6 +2189,7 @@
   }
   var LOW_MATERIAL = TUNE.lowMaterial;
   var RICH_WOOD = TUNE.richWood, RICH_STONE = TUNE.richStone;
+  var IDLE_CHAIN = TUNE.idleChain, IDLE_HOARD = TUNE.idleHoard;   // free play: idle hands go to a production chain, not to more raw huts, once the raw stock is hoarded
   var PARALLEL = TUNE.parallel;      // buildings the assist keeps under way at once while the stock is rich (1: one at a time)
   var HOME_SIZE = 5;                 // people a new home takes in (a house: two adults and three children)
   var HOME_SLACK = TUNE.homeSlack;   // a home is queued when the people (plus this many) would not fit
@@ -2258,8 +2259,18 @@
     if (surplus) ['forester', 'mason', 'store'].forEach(function (t) { if (countOf(S, t) < 2 && allowed(t)) add(t); });
     // unemployed: adults with no workplace (beyond the carriers) get one
     if (S.level.free && freeAdults - carriers >= 3) {
-      ['forester', 'mason', 'hunting', 'fishery'].sort(function (x, y) { return countOf(S, x) - countOf(S, y); })
-        .forEach(function (t) { if (allowed(t)) add(t); });
+      if (!IDLE_CHAIN) {
+        ['forester', 'mason', 'hunting', 'fishery'].sort(function (x, y) { return countOf(S, x) - countOf(S, y); })
+          .forEach(function (t) { if (allowed(t)) add(t); });
+      } else {
+        // a raw hut only while what it makes is short; otherwise the idle hands go to the next link of a production chain
+        var hoard = { forester: (S.stock.wood || 0) + 2 * (S.stock.planks || 0) >= IDLE_HOARD, mason: (S.stock.stone || 0) >= IDLE_HOARD / 2,
+          hunting: food >= people * IDLE_HOARD / 20, fishery: food >= people * IDLE_HOARD / 20 };
+        ['forester', 'mason', 'hunting', 'fishery'].sort(function (x, y) { return countOf(S, x) - countOf(S, y); })
+          .forEach(function (t) { if (allowed(t) && !hoard[t]) add(t); });
+        var chain = ['farm', 'mill', 'bakery', 'sawmill', 'barn', 'pasture', 'cheesemaker', 'store', 'school', 'brewery', 'sheepfold', 'weaver', 'tailor', 'bar'];
+        for (var ci = 0; ci < chain.length; ci++) if (allowed(chain[ci]) && countOf(S, chain[ci]) === 0 && out.indexOf(chain[ci]) < 0) { add(chain[ci]); break; }
+      }
     }
     // wood comes from the foresters' trees: one forester for every ten people, more when the wood runs low
     var foresters = countOf(S, 'forester');

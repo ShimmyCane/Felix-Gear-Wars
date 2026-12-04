@@ -43,7 +43,9 @@ function level(S, k) { return k === 'food' ? FOODS.reduce(function (n, f) { retu
 
 function run(maxT, opts) {
   opts = opts || {};
-  const S = SIM.create('free');
+  let S = SIM.create('free');
+  // C4_SEED: start this many seconds later, which gives the run another random stream (the births, who moves in, the weather of luck)
+  if (Number(process.env.C4_SEED)) { const d = SIM.serialize(S); d.t = S.t + Number(process.env.C4_SEED); S = SIM.deserialize(d); }
   const st = SIM.assistStart(S, null);
   const t0 = S.t, trace = [];
   const broke = {};          // seconds each minimum was short, from the first time the village reached 100

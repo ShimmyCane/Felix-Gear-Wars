@@ -16,6 +16,7 @@ const H = require('./c4_harness.js');
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i < 0 ? d : process.argv[i + 1]; };
 const OUT = path.resolve(arg('out', path.join(__dirname, '..', 'planning', 'campaign4', 'pop-race.html')));
 const MAXT = Number(arg('max', 4200)), JOBS = Number(arg('jobs', os.cpus().length)) || 2;
+const TAG = arg('tag', '');
 const VARIANTS = arg('variants') ? JSON.parse(fs.readFileSync(arg('variants'), 'utf8')) : [
   { name: 'baseline' },
   { name: 'two at once', tune: { parallel: 2 } },
@@ -32,7 +33,7 @@ function envOf(v) {
     const b = H.D.ASSIST.ratio[t];
     ratio[t] = { steps: b.steps.map(function (s) { return [Math.round(s[0] * v.scale[t]), s[1]]; }), stock: b.stock, comfort: b.comfort };
   });
-  return Object.assign({}, process.env, { C4_TUNE: JSON.stringify(v.tune || {}), C4_RATIO: JSON.stringify(ratio), C4_EVERY: '30' });
+  return Object.assign({}, process.env, { C4_TUNE: JSON.stringify(v.tune || {}), C4_RATIO: JSON.stringify(ratio), C4_EVERY: '30', C4_SEED: String(v.seed || 0) });
 }
 function play(v) {
   return new Promise(function (resolve) {
@@ -53,5 +54,14 @@ function play(v) {
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT.replace(/\.html$/, '.json'), JSON.stringify({ made: new Date().toISOString().slice(0, 10), maxSeconds: MAXT, variants: slim }));
   fs.writeFileSync(OUT, require('./c4_pop_map.js')(slim, MAXT));
+  // the compact history of every sweep (no traces): research/campaign4-pop-runs.json
+  if (TAG) {
+    const hist = path.join(__dirname, '..', 'research', 'campaign4-pop-runs.json');
+    const all = fs.existsSync(hist) ? JSON.parse(fs.readFileSync(hist, 'utf8')) : { about: 'Free play (chapter 7) population race: the assist with variants of its weights. t100 and balancedAt are game seconds (null: not reached). Made by tools/c4_pop_sweep.js --tag.', sweeps: [] };
+    all.sweeps = all.sweeps.filter(function (x) { return x.tag !== TAG; });
+    all.sweeps.push({ tag: TAG, date: new Date().toISOString().slice(0, 10), maxSeconds: MAXT, rows: slim.map(function (r) {
+      return { name: r.name, tune: r.tune, scale: r.scale, seed: (VARIANTS.find(function (v) { return v.name === r.name; }) || {}).seed || 0, t100: r.t100, balancedAt: r.balancedAt, avgScore: r.avgScore, scoreAfter100: r.scoreAfter100, people: r.people, markets: r.markets, coins: r.coins }; }) });
+    fs.writeFileSync(hist, JSON.stringify(all, null, 1) + '\n');
+  }
   console.log('map written to ' + path.relative(process.cwd(), OUT));
 })();

@@ -1,0 +1,410 @@
+{
+ "about": "Free play (chapter 7) population race: the assist with variants of its weights. t100 and balancedAt are game seconds (null: not reached). Made by tools/c4_pop_sweep.js --tag.",
+ "sweeps": [
+  {
+   "tag": "1-homes-market-huts",
+   "date": "2026-12-04",
+   "maxSeconds": 4200,
+   "note": "before the parallel-building setting: homes ahead, market at 40 (never built: tier 3 check), hut scale (no effect)",
+   "rows": [
+    {
+     "name": "baseline",
+     "tune": {},
+     "scale": {},
+     "t100": 2609,
+     "balancedAt": 2910,
+     "avgScore": 70,
+     "scoreAfter100": 64,
+     "people": 117,
+     "markets": 0,
+     "coins": 0,
+     "seed": 0
+    },
+    {
+     "name": "homes ahead (slack 4)",
+     "tune": {
+      "homeSlack": 4
+     },
+     "scale": {},
+     "t100": 2607,
+     "balancedAt": 2908,
+     "avgScore": 73,
+     "scoreAfter100": 66,
+     "people": 113,
+     "markets": 0,
+     "coins": 0,
+     "seed": 0
+    },
+    {
+     "name": "homes ahead (slack 8)",
+     "tune": {
+      "homeSlack": 8
+     },
+     "scale": {},
+     "t100": 3241,
+     "balancedAt": 3542,
+     "avgScore": 71,
+     "scoreAfter100": 60,
+     "people": 117,
+     "markets": 0,
+     "coins": 0,
+     "seed": 0
+    },
+    {
+     "name": "market at 40",
+     "tune": {
+      "marketAt": 40
+     },
+     "scale": {},
+     "t100": 2821,
+     "balancedAt": 3122,
+     "avgScore": 69,
+     "scoreAfter100": 60,
+     "people": 124,
+     "markets": 0,
+     "coins": 0,
+     "seed": 0
+    },
+    {
+     "name": "slack 4 + market 40",
+     "tune": {
+      "homeSlack": 4,
+      "marketAt": 40
+     },
+     "scale": {},
+     "t100": 2521,
+     "balancedAt": 2822,
+     "avgScore": 71,
+     "scoreAfter100": 65,
+     "people": 125,
+     "markets": 0,
+     "coins": 0,
+     "seed": 0
+    },
+    {
+     "name": "fewer huts (x2)",
+     "tune": {},
+     "scale": {
+      "forester": 2,
+      "mason": 2
+     },
+     "t100": 2609,
+     "balancedAt": 2910,
+     "avgScore": 70,
+     "scoreAfter100": 64,
+     "people": 117,
+     "markets": 0,
+     "coins": 0,
+     "seed": 0
+    },
+    {
+     "name": "slack 4 + fewer huts",
+     "tune": {
+      "homeSlack": 4
+     },
+     "scale": {
+      "forester": 2,
+      "mason": 2
+     },
+     "t100": 2607,
+     "balancedAt": 2908,
+     "avgScore": 73,
+     "scoreAfter100": 66,
+     "people": 113,
+     "markets": 0,
+     "coins": 0,
+     "seed": 0
+    },
+    {
+     "name": "slack 4 + market + fewer huts",
+     "tune": {
+      "homeSlack": 4,
+      "marketAt": 40
+     },
+     "scale": {
+      "forester": 2,
+      "mason": 2
+     },
+     "t100": 2607,
+     "balancedAt": 2908,
+     "avgScore": 73,
+     "scoreAfter100": 66,
+     "people": 113,
+     "markets": 0,
+     "coins": 0,
+     "seed": 0
+    }
+   ]
+  },
+  {
+   "tag": "2-parallel",
+   "date": "2026-12-04",
+   "maxSeconds": 3600,
+   "note": "buildings at once, homes ahead, market at 100",
+   "rows": [
+    {
+     "name": "baseline",
+     "tune": {},
+     "scale": {},
+     "t100": 2760,
+     "balancedAt": 3061,
+     "avgScore": 72,
+     "scoreAfter100": 66,
+     "people": 121,
+     "markets": 0,
+     "coins": 0,
+     "seed": 0
+    },
+    {
+     "name": "two at once",
+     "tune": {
+      "parallel": 2
+     },
+     "scale": {},
+     "t100": 2521,
+     "balancedAt": 2822,
+     "avgScore": 76,
+     "scoreAfter100": 72,
+     "people": 121,
+     "markets": 0,
+     "coins": 0,
+     "seed": 0
+    },
+    {
+     "name": "three at once",
+     "tune": {
+      "parallel": 3
+     },
+     "scale": {},
+     "t100": 2345,
+     "balancedAt": 2646,
+     "avgScore": 77,
+     "scoreAfter100": 70,
+     "people": 123,
+     "markets": 0,
+     "coins": 0,
+     "seed": 0
+    },
+    {
+     "name": "four at once",
+     "tune": {
+      "parallel": 4
+     },
+     "scale": {},
+     "t100": 3180,
+     "balancedAt": 3481,
+     "avgScore": 75,
+     "scoreAfter100": 69,
+     "people": 130,
+     "markets": 0,
+     "coins": 0,
+     "seed": 0
+    },
+    {
+     "name": "three at once + slack 4",
+     "tune": {
+      "parallel": 3,
+      "homeSlack": 4
+     },
+     "scale": {},
+     "t100": 2581,
+     "balancedAt": null,
+     "avgScore": 53,
+     "scoreAfter100": 48,
+     "people": 157,
+     "markets": 0,
+     "coins": 0,
+     "seed": 0
+    },
+    {
+     "name": "three at once + slack 8",
+     "tune": {
+      "parallel": 3,
+      "homeSlack": 8
+     },
+     "scale": {},
+     "t100": 2670,
+     "balancedAt": 2971,
+     "avgScore": 78,
+     "scoreAfter100": 73,
+     "people": 122,
+     "markets": 0,
+     "coins": 0,
+     "seed": 0
+    },
+    {
+     "name": "three at once + market 100",
+     "tune": {
+      "parallel": 3,
+      "marketAt": 100
+     },
+     "scale": {},
+     "t100": 2345,
+     "balancedAt": 3253,
+     "avgScore": 74,
+     "scoreAfter100": 65,
+     "people": 164,
+     "markets": 1,
+     "coins": 2,
+     "seed": 0
+    },
+    {
+     "name": "four at once + slack 4 + market 100",
+     "tune": {
+      "parallel": 4,
+      "homeSlack": 4,
+      "marketAt": 100
+     },
+     "scale": {},
+     "t100": 3098,
+     "balancedAt": null,
+     "avgScore": 73,
+     "scoreAfter100": 61,
+     "people": 126,
+     "markets": 1,
+     "coins": 1,
+     "seed": 0
+    }
+   ]
+  },
+  {
+   "tag": "A-chain-and-richness",
+   "date": "2026-12-04",
+   "maxSeconds": 3600,
+   "rows": [
+    {
+     "name": "three at once (ref)",
+     "tune": {
+      "parallel": 3
+     },
+     "scale": {},
+     "seed": 0,
+     "t100": 2905,
+     "balancedAt": 3206,
+     "avgScore": 73,
+     "scoreAfter100": 66,
+     "people": 129,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 + idle chain",
+     "tune": {
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "t100": 3157,
+     "balancedAt": 3458,
+     "avgScore": 85,
+     "scoreAfter100": 87,
+     "people": 127,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 + idle chain, hoard 150",
+     "tune": {
+      "parallel": 3,
+      "idleChain": 1,
+      "idleHoard": 150
+     },
+     "scale": {},
+     "seed": 0,
+     "t100": 2317,
+     "balancedAt": 2618,
+     "avgScore": 85,
+     "scoreAfter100": 75,
+     "people": 117,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 + idle chain, hoard 600",
+     "tune": {
+      "parallel": 3,
+      "idleChain": 1,
+      "idleHoard": 600
+     },
+     "scale": {},
+     "seed": 0,
+     "t100": 2521,
+     "balancedAt": 2822,
+     "avgScore": 76,
+     "scoreAfter100": 72,
+     "people": 112,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3, rich 60/30",
+     "tune": {
+      "parallel": 3,
+      "richWood": 60,
+      "richStone": 30
+     },
+     "scale": {},
+     "seed": 0,
+     "t100": 2281,
+     "balancedAt": 2582,
+     "avgScore": 78,
+     "scoreAfter100": 72,
+     "people": 110,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3, rich 240/120",
+     "tune": {
+      "parallel": 3,
+      "richWood": 240,
+      "richStone": 120
+     },
+     "scale": {},
+     "seed": 0,
+     "t100": 2581,
+     "balancedAt": 2882,
+     "avgScore": 77,
+     "scoreAfter100": 70,
+     "people": 120,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 + chain, rich 60/30",
+     "tune": {
+      "parallel": 3,
+      "idleChain": 1,
+      "richWood": 60,
+      "richStone": 30
+     },
+     "scale": {},
+     "seed": 0,
+     "t100": 3268,
+     "balancedAt": 3568,
+     "avgScore": 83,
+     "scoreAfter100": 80,
+     "people": 115,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "baseline + idle chain",
+     "tune": {
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "t100": null,
+     "balancedAt": null,
+     "avgScore": 73,
+     "scoreAfter100": null,
+     "people": 97,
+     "markets": 0,
+     "coins": 0
+    }
+   ]
+  }
+ ]
+}
