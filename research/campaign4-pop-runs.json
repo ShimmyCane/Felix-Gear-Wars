@@ -4182,6 +4182,675 @@
      "coins": 0
     }
    ]
+  },
+  {
+   "tag": "R3-genealogy-round3",
+   "date": "2026-12-04",
+   "maxSeconds": 4200,
+   "note": "round 3: fine steps around carriers 0.35 and hoard 75",
+   "control": "control carry .35 hoard 75",
+   "rows": [
+    {
+     "name": "control carry .35 hoard 75 | w0",
+     "note": "Round 2 winner (16:56), the control for round 3",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 75
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1021,
+     "balancedAt": 1322,
+     "avgScore": 92,
+     "scoreAfter100": 97,
+     "people": 151,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "control carry .35 hoard 75 | w1",
+     "note": "Round 2 winner (16:56), the control for round 3",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 75
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1165,
+     "balancedAt": 1466,
+     "avgScore": 95,
+     "scoreAfter100": 100,
+     "people": 134,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "control carry .35 hoard 75 | w2",
+     "note": "Round 2 winner (16:56), the control for round 3",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 75
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 971,
+     "balancedAt": 1272,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 135,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "control carry .35 hoard 75 | w3",
+     "note": "Round 2 winner (16:56), the control for round 3",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 75
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 969,
+     "balancedAt": 1270,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 141,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "control carry .35 hoard 75 | w4",
+     "note": "Round 2 winner (16:56), the control for round 3",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 75
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 983,
+     "balancedAt": 1284,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 141,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "control carry .35 hoard 75 | w5",
+     "note": "Round 2 winner (16:56), the control for round 3",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 75
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 991,
+     "balancedAt": 1292,
+     "avgScore": 96,
+     "scoreAfter100": 100,
+     "people": 136,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "carry 0.33 | w0",
+     "note": "one step below the control on carriers",
+     "changed": {
+      "freeCarryShare": 0.33,
+      "idleHoard": 75
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1261,
+     "balancedAt": 2009,
+     "avgScore": 88,
+     "scoreAfter100": 78,
+     "people": 157,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 240,
+      "score": -4
+     }
+    },
+    {
+     "name": "carry 0.33 | w1",
+     "note": "one step below the control on carriers",
+     "changed": {
+      "freeCarryShare": 0.33,
+      "idleHoard": 75
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1027,
+     "balancedAt": 1328,
+     "avgScore": 95,
+     "scoreAfter100": 95,
+     "people": 132,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": -138,
+      "score": 0
+     }
+    },
+    {
+     "name": "carry 0.33 | w2",
+     "note": "one step below the control on carriers",
+     "changed": {
+      "freeCarryShare": 0.33,
+      "idleHoard": 75
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 1108,
+     "balancedAt": 1409,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 136,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 137,
+      "score": 0
+     }
+    },
+    {
+     "name": "carry 0.33 | w3",
+     "note": "one step below the control on carriers",
+     "changed": {
+      "freeCarryShare": 0.33,
+      "idleHoard": 75
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 1171,
+     "balancedAt": 2130,
+     "avgScore": 88,
+     "scoreAfter100": 81,
+     "people": 164,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 202,
+      "score": -9
+     }
+    },
+    {
+     "name": "carry 0.33 | w4",
+     "note": "one step below the control on carriers",
+     "changed": {
+      "freeCarryShare": 0.33,
+      "idleHoard": 75
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 988,
+     "balancedAt": 1289,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 137,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 5,
+      "score": 0
+     }
+    },
+    {
+     "name": "carry 0.33 | w5",
+     "note": "one step below the control on carriers",
+     "changed": {
+      "freeCarryShare": 0.33,
+      "idleHoard": 75
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 901,
+     "balancedAt": 1201,
+     "avgScore": 94,
+     "scoreAfter100": 89,
+     "people": 139,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": -90,
+      "score": -2
+     }
+    },
+    {
+     "name": "carry 0.37 | w0",
+     "note": "one step above the control on carriers",
+     "changed": {
+      "freeCarryShare": 0.37,
+      "idleHoard": 75
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1200,
+     "balancedAt": 1501,
+     "avgScore": 97,
+     "scoreAfter100": 98,
+     "people": 126,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 179,
+      "score": 5
+     }
+    },
+    {
+     "name": "carry 0.37 | w1",
+     "note": "one step above the control on carriers",
+     "changed": {
+      "freeCarryShare": 0.37,
+      "idleHoard": 75
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1038,
+     "balancedAt": 1339,
+     "avgScore": 96,
+     "scoreAfter100": 97,
+     "people": 135,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": -127,
+      "score": 1
+     }
+    },
+    {
+     "name": "carry 0.37 | w2",
+     "note": "one step above the control on carriers",
+     "changed": {
+      "freeCarryShare": 0.37,
+      "idleHoard": 75
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 908,
+     "balancedAt": 1209,
+     "avgScore": 97,
+     "scoreAfter100": 98,
+     "people": 147,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": -63,
+      "score": 0
+     }
+    },
+    {
+     "name": "carry 0.37 | w3",
+     "note": "one step above the control on carriers",
+     "changed": {
+      "freeCarryShare": 0.37,
+      "idleHoard": 75
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 1141,
+     "balancedAt": 1715,
+     "avgScore": 97,
+     "scoreAfter100": 97,
+     "people": 151,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 172,
+      "score": 0
+     }
+    },
+    {
+     "name": "carry 0.37 | w4",
+     "note": "one step above the control on carriers",
+     "changed": {
+      "freeCarryShare": 0.37,
+      "idleHoard": 75
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 1200,
+     "balancedAt": 1501,
+     "avgScore": 97,
+     "scoreAfter100": 99,
+     "people": 129,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 217,
+      "score": 0
+     }
+    },
+    {
+     "name": "carry 0.37 | w5",
+     "note": "one step above the control on carriers",
+     "changed": {
+      "freeCarryShare": 0.37,
+      "idleHoard": 75
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 998,
+     "balancedAt": 1299,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 140,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 7,
+      "score": 1
+     }
+    },
+    {
+     "name": "hoard 70 | w0",
+     "note": "one step below the control on the hoard limit",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1021,
+     "balancedAt": 1322,
+     "avgScore": 92,
+     "scoreAfter100": 97,
+     "people": 151,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "hoard 70 | w1",
+     "note": "one step below the control on the hoard limit",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1165,
+     "balancedAt": 1466,
+     "avgScore": 95,
+     "scoreAfter100": 100,
+     "people": 134,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "hoard 70 | w2",
+     "note": "one step below the control on the hoard limit",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 874,
+     "balancedAt": 1175,
+     "avgScore": 96,
+     "scoreAfter100": 100,
+     "people": 125,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": -97,
+      "score": -1
+     }
+    },
+    {
+     "name": "hoard 70 | w3",
+     "note": "one step below the control on the hoard limit",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 923,
+     "balancedAt": 1223,
+     "avgScore": 96,
+     "scoreAfter100": 100,
+     "people": 138,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": -46,
+      "score": -1
+     }
+    },
+    {
+     "name": "hoard 70 | w4",
+     "note": "one step below the control on the hoard limit",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 983,
+     "balancedAt": 1284,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 141,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "hoard 70 | w5",
+     "note": "one step below the control on the hoard limit",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 937,
+     "balancedAt": 1238,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 140,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": -54,
+      "score": 1
+     }
+    },
+    {
+     "name": "hoard 80 | w0",
+     "note": "one step above the control on the hoard limit",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 80
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1021,
+     "balancedAt": 1322,
+     "avgScore": 92,
+     "scoreAfter100": 97,
+     "people": 151,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "hoard 80 | w1",
+     "note": "one step above the control on the hoard limit",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 80
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1165,
+     "balancedAt": 1466,
+     "avgScore": 95,
+     "scoreAfter100": 100,
+     "people": 134,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "hoard 80 | w2",
+     "note": "one step above the control on the hoard limit",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 80
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 971,
+     "balancedAt": 1272,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 135,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "hoard 80 | w3",
+     "note": "one step above the control on the hoard limit",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 80
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 1021,
+     "balancedAt": 1322,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 139,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 52,
+      "score": 0
+     }
+    },
+    {
+     "name": "hoard 80 | w4",
+     "note": "one step above the control on the hoard limit",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 80
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 960,
+     "balancedAt": 1261,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 138,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": -23,
+      "score": 0
+     }
+    },
+    {
+     "name": "hoard 80 | w5",
+     "note": "one step above the control on the hoard limit",
+     "changed": {
+      "freeCarryShare": 0.35,
+      "idleHoard": 80
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 991,
+     "balancedAt": 1292,
+     "avgScore": 96,
+     "scoreAfter100": 100,
+     "people": 136,
+     "markets": 0,
+     "coins": 0,
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    }
+   ]
   }
  ]
 }
