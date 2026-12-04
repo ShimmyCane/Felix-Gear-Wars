@@ -13,6 +13,8 @@ Usage:
                                                            compare with a saved baseline: what got better or worse
   python3 -I tools/c4_assist_check.py --markdown           the table as markdown, for a commit message or PR
   python3 -I tools/c4_assist_check.py --jobs 1             one level at a time
+  python3 -I tools/c4_assist_check.py --all --log          every chapter, and write planning/campaign4/gameplay-log.md:
+                                                           a row per chapter (sub-level times, chapter total, stalls and issues)
   python3 -I tools/c4_assist_check.py --record "what changed"
                                                            add this run to research/campaign4-assist-scores.json
                                                            (the run history and each level's best time); a full run only
@@ -35,6 +37,67 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JS = os.path.join(ROOT, 'tools', 'c4_assist_check.js')
 SCORES = os.path.join(ROOT, 'research', 'campaign4-assist-scores.json')
+LOG = os.path.join(ROOT, 'planning', 'campaign4', 'gameplay-log.md')
+
+
+def log_notes(r, mmss):
+    """notes_of in plain words, for the log."""
+    notes = []
+    if r.get('stalls'):
+        notes.append('stalled at %s (no goal done for 5 minutes)' % ', '.join(mmss(x['at']) for x in r['stalls']))
+    if r['unmet']:
+        notes.append('goals not done: ' + '; '.join(r['unmet']))
+    wait = r.get('longestSiteWait') or {}
+    if wait.get('type') and wait.get('seconds', 0) >= 60:
+        notes.append('%s site waited %s for builders' % (wait['type'], mmss(wait['seconds'])))
+    sw = r.get('longestStockWait') or {}
+    if sw.get('type') and sw.get('seconds', 0) >= 120:
+        notes.append('%s site waited %s for %s' % (sw['type'], mmss(sw['seconds']), ' and '.join(sw.get('items') or []) or 'materials'))
+    if r['stuckSites'] and r['done']:
+        notes.append('left unbuilt at the end: ' + ', '.join(r['stuckSites']))
+    if r.get('violations'):
+        notes.append('RULES BROKEN x%d' % r['violations'])
+    if r['bad']:
+        notes.append('refused: ' + r['bad'])
+    return '; '.join(notes)
+
+
+def write_log(rows, no_plan, path=LOG):
+    """The gameplay log: a row per chapter with each sub-level's time, the chapter total and what went wrong."""
+    chapters = {}
+    for r in rows:
+        ch, sub = r['id'].split('-')
+        chapters.setdefault(int(ch), {})[int(sub)] = r
+    commit = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    out = ['# Campaign 4 gameplay log', '',
+           'The AI assist playing each level alone (%s plans), %s, commit %s. Made by `python3 -I tools/c4_assist_check.py --all --log`.' % (
+               'no' if no_plan else 'saved', time.strftime('%Y-%m-%d'), commit),
+           'A time is game minutes:seconds; par is in brackets. STALLED means the level did not finish in its time limit (three times par, 15 to 40 minutes).', '',
+           '| Chapter | Sub-level 1 | Sub-level 2 | Sub-level 3 | Chapter total | Stalls and issues |',
+           '|---|---|---|---|---|---|']
+
+    def mmss(sec):
+        sec = int(round(sec))
+        return '%d:%02d' % (sec // 60, sec % 60)
+
+    for ch in sorted(chapters):
+        subs = chapters[ch]
+        cells, notes = [], []
+        for i in (1, 2, 3):
+            r = subs.get(i)
+            if r is None:
+                cells.append('-')
+                continue
+            cells.append(('%s (%s)' % (mmss(r['time']), mmss(r['par']))) if r['done'] else 'STALLED (%s)' % mmss(r['par']))
+            n = log_notes(r, mmss)
+            if n:
+                notes.append('**%s**: %s' % (r['id'], n))
+        done = [r for r in subs.values() if r['done']]
+        total = mmss(sum(r['time'] for r in done)) if len(done) == len(subs) else ('%s + %d stalled' % (mmss(sum(r['time'] for r in done)), len(subs) - len(done)) if done else 'all stalled')
+        out.append('| %d | %s | %s |' % (ch, ' | '.join(cells), total + ' | ' + ('<br>'.join(n.replace('|', '/') for n in notes) or 'none')))
+    with open(path, 'w') as f:
+        f.write('\n'.join(out) + '\n')
+    return path
 
 
 def record(rows, note, no_plan, path=SCORES):
@@ -88,8 +151,8 @@ def record(rows, note, no_plan, path=SCORES):
     return path
 
 
-def default_ids():
-    code = ("const H=require('./tools/c4_harness.js');process.stdout.write(JSON.stringify(H.defaultIds(3)))")
+def default_ids(max_ch=3):
+    code = ("const H=require('./tools/c4_harness.js');process.stdout.write(JSON.stringify(H.defaultIds(%d)))" % max_ch)
     out = subprocess.run(['node', '-e', code], cwd=ROOT, capture_output=True, text=True, check=True)
     return json.loads(out.stdout)
 
@@ -154,10 +217,12 @@ def main():
     ap.add_argument('--save', metavar='FILE', help='save the results as JSON (a baseline for later)')
     ap.add_argument('--baseline', metavar='FILE', help='compare with results saved by --save')
     ap.add_argument('--markdown', action='store_true', help='print the table as markdown')
+    ap.add_argument('--all', action='store_true', help='every campaign chapter, not only 1 to 3')
+    ap.add_argument('--log', action='store_true', help='write the chapter table to planning/campaign4/gameplay-log.md')
     ap.add_argument('--record', metavar='NOTE', help='add this run to research/campaign4-assist-scores.json with this note')
     a = ap.parse_args()
 
-    ids = a.levels or default_ids()
+    ids = a.levels or default_ids(99 if a.all else 3)
     t0 = time.time()
     try:
         with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, a.jobs)) as pool:
@@ -204,9 +269,11 @@ def main():
         with open(a.save, 'w') as f:
             json.dump({'saved': time.strftime('%Y-%m-%d %H:%M'), 'noPlan': a.no_plan, 'rows': rows}, f, indent=1)
         print('saved %s' % a.save)
+    if a.log:
+        print('log written to %s' % os.path.relpath(write_log(rows, a.no_plan), ROOT))
     if a.record:
-        if a.levels:
-            print('not recorded: --record needs a run of every level')
+        if a.levels or a.all:
+            print('not recorded: --record needs a plain run of chapters 1 to 3')
         else:
             print('recorded in %s' % os.path.relpath(record(rows, a.record, a.no_plan), ROOT))
     sys.exit(1 if stalled or worse else 0)

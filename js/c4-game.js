@@ -114,7 +114,7 @@
   // The camera: a base fit (Z0, centre TX0/TY0) and the player's zoom and pan on top of it.
   var Z0 = 1, TX0 = 0, TY0 = 0, zoom = 1, panX = 0, panY = 0, Z = 1, TX = 0, TY = 0;
   // zoom is an absolute scale (the artwork's own size is 1), so the in-limit never moves as the valley grows
-  var SPEEDS = [1, 2, 3, 4, 8];
+  var SPEEDS = [1, 2, 3, 4, 8, 16];
   // one button: it shows the speed, and each tap moves to the next
   function setSpeed(n) {
     speed = n;

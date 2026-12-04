@@ -14,6 +14,10 @@ const ROOT = path.join(__dirname, '..');
 // the page loads the valleys and saved layouts (js/c4-worlds.js) before the sim; Node does the same
 new Function('root', fs.readFileSync(path.join(ROOT, 'js', 'c4-worlds.js'), 'utf8'))(globalThis);
 const D = require(path.join(ROOT, 'js', 'c4-data.js'));
+// C4_TUNE (JSON) replaces some of the assist's balancing weights (D.ASSIST.tune) and C4_RATIO the resource-hut table (D.ASSIST.ratio),
+// before the rules load: this is how tools/c4_tune.js tries other values. Not set: the data file's own values.
+if (process.env.C4_TUNE) Object.assign(D.ASSIST.tune, JSON.parse(process.env.C4_TUNE));
+if (process.env.C4_RATIO) Object.assign(D.ASSIST.ratio, JSON.parse(process.env.C4_RATIO));
 const SIM = require(path.join(ROOT, 'js', 'c4-sim.js'));
 const W = globalThis.C4WORLDS || {};
 const plans = W.plans || {};

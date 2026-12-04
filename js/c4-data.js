@@ -344,13 +344,47 @@
   // AI assist: how far ahead it looks (seconds), and the reason it gives a beginner for each building it places.
   var ASSIST = {
     horizon: 480,
+    // The assist's balancing weights. tools/c4_tune.js plays the levels with other values and keeps the ones that finish fastest.
+    tune: {
+      idleFrom: 7,        // people at which idle adults carry a site's supplies past the carrier cap...
+      idleSpare: 3,       // ...while more than this many are idle
+      lowStock: 12,       // an item below this: a workplace's output goes to the stock a load at a time
+      sawKeep: 6,         // planks in stock before the sawmill stops fetching logs while a site waits for wood
+      labour: 0.2,       // the carrier share of the adults with the assist on
+      carryShare: 0.15,    // the share of the people kept free to carry
+      ample: 12,          // an item at this stock counts as ample: its maker may be paused
+      lowMaterial: 15,    // stone below this, with no mason, calls for the first mason
+      planksEnough: 60,   // planks (worth two wood each) at which the sawmill stops
+      surplus: 60,        // an output piled up to this, while another building needs its input, pauses its maker...
+      surplusLow: 20,     // ...until the stock falls to this
+      gatherMax: 2,       // people sent to fell or quarry while sites are short
+      gatherDone: 20,     // stock at which they go back to their own work
+      district: 6,        // cells a district reaches from its centre
+      homeSlack: 1,       // a home is queued when the people plus this many would not fit in the homes
+      freeCarryShare: 0.3, // free play only: the share of the people kept free to carry
+      freeHomeSlack: 2,   // free play only: homes are queued this far ahead
+      idleChain: 1,       // free play: 1 sends idle adults to the next production chain once raw stock is hoarded (0: more raw huts, the old rule)
+      idleHoard: 100,     // wood (a plank counts two) at which a forester is no longer wanted for idle hands; stone at half; food at this over twenty per person
+      parallel: 3,        // free play: buildings kept under way at once while the stock is rich (1: one at a time)
+      richWood: 120,      // wood (a plank counts two) and stone at which the stock counts as rich...
+      richStone: 60,
+      marketAt: 0,        // people at which the assist builds a market (0: never)
+      hutReach: 14        // cells a resource hut stands beyond the town's edge, at most
+    },
+    // How many resource huts the assist keeps at each size of village: [people from, huts]. A hut is added while the village has
+    // fewer than its step and the stock it makes is short: wood and stone below 'comfort' (a plank counts two wood),
+    // food below 'food' times what the people eat. Foresters come early: the trees they plant take a while to grow.
+    ratio: {
+      forester: { steps: [[0, 1], [8, 2], [16, 3], [26, 4], [40, 5], [60, 6], [90, 8]], stock: 'wood', comfort: 60 },
+      mason:    { steps: [[0, 1], [30, 2], [60, 3], [100, 4]], stock: 'stone', comfort: 20 }
+    },
     why: {
       house: 'People need a home. A hut holds two grown-ups and three children.',
       shack: 'A shack holds two grown-ups and two children, and the people need somewhere to sleep.',
       farm: 'The farm grows the grain. Grain is the start of the bread.',
       mill: 'The mill grinds two grain into one flour.',
       bakery: 'The bakery makes bread from flour: the food for the people.',
-      forester: 'The forester plants the trees and fells the mature ones: wood for building.',
+      forester: 'The forester plants the trees and fells the mature ones: wood for building. It takes a while to get going, so it comes early and one for every few people.',
       mason: 'The stone mason digs the stone for the walls.',
       hunting: 'A hunter brings game from the woods: meat for the table.',
       fishery: 'Fish from the pond: more food.',
