@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Felix Gear Wars: free play genealogy, rounds</title>
+<style>
+body{margin:0;font:14px/1.4 Georgia,serif;background:#f3ead7;color:#3a2a14}
+header{padding:12px 18px;background:#6b4a22;color:#fbf3df}h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:13px;opacity:.9}
+main{padding:12px 18px;max-width:1100px;margin:auto}h2{font-size:16px;margin:18px 0 6px;border-bottom:1px solid #c9b48a}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:4px 8px;border-bottom:1px solid #d9c9a3;text-align:right}th:first-child,td:first-child{text-align:left}
+canvas{background:#fbf6e8;border:1px solid #c9b48a;border-radius:4px;max-width:100%}.note{font-size:12px;color:#6d5a3a}
+pre{background:#fbf6e8;border:1px solid #c9b48a;border-radius:4px;padding:10px;max-height:420px;overflow:auto;font:12px/1.4 Menlo,Consolas,monospace;white-space:pre}
+</style></head><body>
+<header><h1>Free play genealogy: time to 100 people, round by round</h1>
+<p>Mean over six valleys (seed 0). Shorter bars are faster. Each bar is one setting in one round; the colour is the round.</p></header>
+<main>
+<h2>Mean time to 100 people <span class="note">(the bar; the tick is the worst valley)</span></h2>
+<canvas id="bars" width="1060" height="420"></canvas>
+<h2>Balance score by setting</h2>
+<canvas id="score" width="1060" height="260"></canvas>
+<h2>Every setting, every round</h2>
+<table id="tab"></table>
+<h2>Training data (JSON)</h2>
+<pre id="json"></pre>
+</main>
+<script>
+var DATA = {"made":"2026-12-04","rounds":["R1-genealogy-round1","R2-genealogy-round2","R3-genealogy-round3","R4-genealogy-round4","R5-genealogy-round5","R6-genealogy-round6"],"rows":[{"round":"R1-genealogy-round1","setting":"best","valleys":6,"reached":6,"meanT100":1091,"worstT100":1229,"balanced":6,"meanScore":95,"changed":{},"note":""},{"round":"R1-genealogy-round1","setting":"carry 0.2","valleys":6,"reached":6,"meanT100":1365,"worstT100":1621,"balanced":6,"meanScore":88,"changed":{"freeCarryShare":0.2},"note":""},{"round":"R1-genealogy-round1","setting":"carry 0.4","valleys":6,"reached":6,"meanT100":1015,"worstT100":1200,"balanced":5,"meanScore":89,"changed":{"freeCarryShare":0.4},"note":""},{"round":"R1-genealogy-round1","setting":"slack 1","valleys":6,"reached":6,"meanT100":1288,"worstT100":1366,"balanced":6,"meanScore":89,"changed":{"freeHomeSlack":1},"note":""},{"round":"R1-genealogy-round1","setting":"slack 3","valleys":6,"reached":6,"meanT100":1091,"worstT100":1229,"balanced":6,"meanScore":95,"changed":{"freeHomeSlack":3},"note":""},{"round":"R1-genealogy-round1","setting":"hoard 75","valleys":6,"reached":6,"meanT100":1061,"worstT100":1151,"balanced":6,"meanScore":93,"changed":{"idleHoard":75},"note":""},{"round":"R1-genealogy-round1","setting":"hoard 150","valleys":6,"reached":6,"meanT100":1325,"worstT100":1535,"balanced":5,"meanScore":86,"changed":{"idleHoard":150},"note":""},{"round":"R1-genealogy-round1","setting":"parallel 2","valleys":6,"reached":6,"meanT100":1358,"worstT100":1681,"balanced":6,"meanScore":94,"changed":{"parallel":2},"note":""},{"round":"R1-genealogy-round1","setting":"parallel 4","valleys":6,"reached":6,"meanT100":1091,"worstT100":1229,"balanced":6,"meanScore":95,"changed":{"parallel":4},"note":""},{"round":"R2-genealogy-round2","setting":"best","valleys":6,"reached":6,"meanT100":1091,"worstT100":1229,"balanced":6,"meanScore":95,"changed":{},"note":""},{"round":"R2-genealogy-round2","setting":"carry 0.35","valleys":6,"reached":6,"meanT100":1032,"worstT100":1152,"balanced":6,"meanScore":97,"changed":{"freeCarryShare":0.35},"note":""},{"round":"R2-genealogy-round2","setting":"hoard 90","valleys":6,"reached":6,"meanT100":1041,"worstT100":1141,"balanced":6,"meanScore":94,"changed":{"idleHoard":90},"note":""},{"round":"R2-genealogy-round2","setting":"carry 0.35 + hoard 75","valleys":6,"reached":6,"meanT100":1017,"worstT100":1165,"balanced":6,"meanScore":96,"changed":{"freeCarryShare":0.35,"idleHoard":75},"note":""},{"round":"R2-genealogy-round2","setting":"carry 0.4 + hoard 75","valleys":6,"reached":6,"meanT100":1019,"worstT100":1200,"balanced":5,"meanScore":90,"changed":{"freeCarryShare":0.4,"idleHoard":75},"note":""},{"round":"R3-genealogy-round3","setting":"control carry .35 hoard 75","valleys":6,"reached":6,"meanT100":1017,"worstT100":1165,"balanced":6,"meanScore":96,"changed":{"freeCarryShare":0.35,"idleHoard":75},"note":"Round 2 winner (16:56), the control for round 3"},{"round":"R3-genealogy-round3","setting":"carry 0.33","valleys":6,"reached":6,"meanT100":1076,"worstT100":1261,"balanced":6,"meanScore":93,"changed":{"freeCarryShare":0.33,"idleHoard":75},"note":"one step below the control on carriers"},{"round":"R3-genealogy-round3","setting":"carry 0.37","valleys":6,"reached":6,"meanT100":1081,"worstT100":1200,"balanced":6,"meanScore":97,"changed":{"freeCarryShare":0.37,"idleHoard":75},"note":"one step above the control on carriers"},{"round":"R3-genealogy-round3","setting":"hoard 70","valleys":6,"reached":6,"meanT100":984,"worstT100":1165,"balanced":6,"meanScore":96,"changed":{"freeCarryShare":0.35,"idleHoard":70},"note":"one step below the control on the hoard limit"},{"round":"R3-genealogy-round3","setting":"hoard 80","valleys":6,"reached":6,"meanT100":1022,"worstT100":1165,"balanced":6,"meanScore":96,"changed":{"freeCarryShare":0.35,"idleHoard":80},"note":"one step above the control on the hoard limit"},{"round":"R4-genealogy-round4","setting":"control carry .35 hoard 70","valleys":6,"reached":6,"meanT100":984,"worstT100":1165,"balanced":6,"meanScore":96,"changed":{"freeCarryShare":0.35,"idleHoard":70},"note":"Round 3 candidate, the control for round 4"},{"round":"R4-genealogy-round4","setting":"slack 1","valleys":6,"reached":6,"meanT100":1206,"worstT100":1292,"balanced":6,"meanScore":92,"changed":{"freeCarryShare":0.35,"freeHomeSlack":1,"idleHoard":70},"note":"home slack one step lower"},{"round":"R4-genealogy-round4","setting":"slack 3","valleys":6,"reached":6,"meanT100":984,"worstT100":1165,"balanced":6,"meanScore":96,"changed":{"freeCarryShare":0.35,"freeHomeSlack":3,"idleHoard":70},"note":"home slack one step higher"},{"round":"R4-genealogy-round4","setting":"parallel 2","valleys":6,"reached":6,"meanT100":1456,"worstT100":1920,"balanced":4,"meanScore":87,"changed":{"freeCarryShare":0.35,"idleHoard":70,"parallel":2},"note":"one building at a time less"},{"round":"R4-genealogy-round4","setting":"parallel 4","valleys":6,"reached":6,"meanT100":984,"worstT100":1165,"balanced":6,"meanScore":96,"changed":{"freeCarryShare":0.35,"idleHoard":70,"parallel":4},"note":"one building at a time more"},{"round":"R4-genealogy-round4","setting":"idle chain 0","valleys":6,"reached":6,"meanT100":1179,"worstT100":1233,"balanced":6,"meanScore":88,"changed":{"freeCarryShare":0.35,"idleHoard":70,"idleChain":0},"note":"idle hands go back to raw huts (the old rule)"},{"round":"R5-genealogy-round5","setting":"control carry .35 hoard 70","valleys":6,"reached":6,"meanT100":984,"worstT100":1165,"balanced":6,"meanScore":96,"changed":{"freeCarryShare":0.35,"idleHoard":70},"note":"Round 4 control (the round 3 candidate)"},{"round":"R5-genealogy-round5","setting":"hoard 65","valleys":6,"reached":6,"meanT100":1052,"worstT100":1261,"balanced":5,"meanScore":91,"changed":{"freeCarryShare":0.35,"idleHoard":65},"note":"one step lower on the hoard limit"},{"round":"R5-genealogy-round5","setting":"hoard 60","valleys":6,"reached":6,"meanT100":1077,"worstT100":1261,"balanced":5,"meanScore":92,"changed":{"freeCarryShare":0.35,"idleHoard":60},"note":"two steps lower on the hoard limit"},{"round":"R5-genealogy-round5","setting":"carry 0.34","valleys":6,"reached":6,"meanT100":1046,"worstT100":1280,"balanced":6,"meanScore":93,"changed":{"freeCarryShare":0.34,"idleHoard":70},"note":"carriers one step lower"},{"round":"R5-genealogy-round5","setting":"carry 0.36","valleys":6,"reached":6,"meanT100":923,"worstT100":1141,"balanced":6,"meanScore":96,"changed":{"freeCarryShare":0.36,"idleHoard":70},"note":"carriers one step higher"},{"round":"R6-genealogy-round6","setting":"control carry .36 hoard 70","valleys":6,"reached":6,"meanT100":923,"worstT100":1141,"balanced":6,"meanScore":96,"changed":{"freeCarryShare":0.36,"idleHoard":70},"note":"Round 5 candidate, the control for round 6"},{"round":"R6-genealogy-round6","setting":"carry 0.37","valleys":6,"reached":6,"meanT100":1084,"worstT100":1200,"balanced":6,"meanScore":97,"changed":{"freeCarryShare":0.37,"idleHoard":70},"note":"carriers one step higher again"},{"round":"R6-genealogy-round6","setting":"carry 0.36 hoard 75","valleys":6,"reached":6,"meanT100":930,"worstT100":1141,"balanced":6,"meanScore":95,"changed":{"freeCarryShare":0.36,"idleHoard":75},"note":"back to hoard 75 with the new carriers"},{"round":"R6-genealogy-round6","setting":"carry 0.36 hoard 65","valleys":6,"reached":6,"meanT100":939,"worstT100":1171,"balanced":6,"meanScore":96,"changed":{"freeCarryShare":0.36,"idleHoard":65},"note":"hoard 65 with the new carriers"}]}, R = DATA.rows, ROUNDS = DATA.rounds;
+var COL = ['#8b5a2b','#2f7d4f','#3b6fb6','#b5472f','#7a4fa3','#c28a1f','#2a8f98','#555'];
+function mmss(s){return s==null?'-':Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+function axes(c,x,y,w,h,maxY){c.strokeStyle='#c9b48a';c.fillStyle='#6d5a3a';c.font='11px Georgia';
+  for(var i=0;i<=4;i++){var yy=y+h-h*i/4;c.beginPath();c.moveTo(x,yy);c.lineTo(x+w,yy);c.stroke();c.fillText(mmss(Math.round(maxY*i/4)),x-44,yy+3)}}
+function bars(){
+  var cv=document.getElementById('bars'),c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);
+  var x=60,y=20,w=cv.width-80,h=cv.height-70,maxY=Math.max.apply(null,R.map(function(r){return r.worstT100||0}))*1.05||1;
+  axes(c,x,y,w,h,maxY);
+  var n=R.length,bw=w/n;
+  R.forEach(function(r,i){var col=COL[ROUNDS.indexOf(r.round)%COL.length];var bx=x+i*bw+bw*.15,bh=h*(r.meanT100||0)/maxY;
+    c.fillStyle=col;c.fillRect(bx,y+h-bh,bw*.7,bh);
+    var wy=y+h-h*(r.worstT100||0)/maxY;c.fillStyle='#3a2a14';c.fillRect(bx,wy-1,bw*.7,2);
+    c.save();c.translate(bx+bw*.35,y+h+8);c.rotate(-0.9);c.font='10px Georgia';c.fillStyle='#3a2a14';c.fillText(r.setting.slice(0,24),0,0);c.restore();
+    c.fillStyle='#3a2a14';c.font='10px Georgia';c.fillText(mmss(r.meanT100),bx,y+h-bh-4)});
+  c.fillStyle='#6d5a3a';c.font='11px Georgia';c.fillText('rounds: '+ROUNDS.join(', '),x,14);
+}
+function scores(){
+  var cv=document.getElementById('score'),c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);
+  var x=60,y=20,w=cv.width-80,h=cv.height-70;axes(c,x,y,w,h,100);
+  var n=R.length,bw=w/n;
+  R.forEach(function(r,i){var col=COL[ROUNDS.indexOf(r.round)%COL.length];var s=r.meanScore||0;var bh=h*s/100,bx=x+i*bw+bw*.15;
+    c.fillStyle=col;c.fillRect(bx,y+h-bh,bw*.7,bh);c.fillStyle='#3a2a14';c.font='10px Georgia';c.fillText(String(s),bx,y+h-bh-4)});
+  c.fillStyle='#6d5a3a';c.font='11px Georgia';c.fillText('balance score (100 is best)',x,14);
+}
+function table(){
+  var h='<tr><th>round</th><th>setting</th><th>changed weights</th><th>mean to 100</th><th>worst to 100</th><th>balanced</th><th>score</th></tr>';
+  R.forEach(function(r){var ch=Object.keys(r.changed).map(function(k){return k+' '+r.changed[k]}).join(', ')||'defaults';
+    h+='<tr><td>'+r.round+'</td><td>'+r.setting+'</td><td>'+ch+'</td><td>'+mmss(r.meanT100)+'</td><td>'+mmss(r.worstT100)+'</td><td>'+r.balanced+'/'+r.valleys+'</td><td>'+r.meanScore+'</td></tr>'});
+  document.getElementById('tab').innerHTML=h;
+}
+document.getElementById('json').textContent=JSON.stringify(DATA,null,2);
+bars();scores();table();
+</script></body></html>
