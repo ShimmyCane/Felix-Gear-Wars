@@ -1887,17 +1887,21 @@
     });
   }
   function births(S) {
+    // a home with room is kept open for local adults first: its hold starts when the room appears and ends when the room is taken
+    S.buildings.forEach(function (b) { if (def(b.type).home) b.roomSince = roomIn(S, b) ? (b.roomSince === undefined ? S.t : b.roomSince) : undefined; });
     S.buildings.forEach(function (h) {
       var d = def(h.type);
       if (!d.home) return;
       // a home holds its adults and kids together: grown children who wait for a house still take a place
       var ms = members(S, h), adults = ms.filter(isAdult).length, kids = ms.length - adults;
+      // an adult past childbearingEnd has no more children: only the parents under it can have one
+      var fertile = ms.filter(function (m) { return isAdult(m) && m.age < W.childbearingEnd; });
       // a family has a child only when everyone in it has eaten lately (a hungry family does not grow)
       var fed = ms.every(function (m) { return S.t - m.lastMeal <= hungerOf(m); });
       // a pregnancy: the mother (an adult woman) carries the child for a while, then it is born (see birthsDue)
       var expecting = ms.some(function (m) { return m.pregnant; });
-      if (!expecting && fed && adults >= 2 && kids < homeKids(h) && ms.length < homeAdults(h) + homeKids(h) && S.rng() < W.birthChance) {
-        var parents = ms.filter(isAdult).slice(0, 2);
+      if (!expecting && fed && fertile.length >= 2 && kids < homeKids(h) && ms.length < homeAdults(h) + homeKids(h) && S.rng() < W.birthChance) {
+        var parents = fertile.slice(0, 2);
         var mother = parents.filter(function (p) { return p.sex === 'f'; })[0];
         if (mother) {
           mother.pregnant = true;
@@ -1937,7 +1941,7 @@
     // families come to a valley that has bread or meat to spare
     if (available(S, 'bread') + available(S, 'meat') < 4) return;
     if (S.rng() >= W.immigrantChance) return;
-    var homes = S.buildings.filter(function (b) { return roomIn(S, b) && S.t - (b.doneAt || 0) >= 2 * W.year; });
+    var homes = S.buildings.filter(function (b) { return roomIn(S, b) && S.t - (b.doneAt || 0) >= 2 * W.year && b.roomSince !== undefined && S.t - b.roomSince >= W.homeHold * W.year; });
     if (!homes.length) return;
     var single = homes.filter(function (b) { return adultsIn(S, b) === 1; });
     var h = single.length && S.rng() < 0.7 ? single[Math.floor(S.rng() * single.length)] : homes[Math.floor(S.rng() * homes.length)];
