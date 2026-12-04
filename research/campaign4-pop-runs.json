@@ -5,7 +5,7 @@
    "tag": "1-homes-market-huts",
    "date": "2026-12-04",
    "maxSeconds": 4200,
-   "note": "before the parallel-building setting: homes ahead, market at 40 (never built: tier 3 check), hut scale (no effect)",
+   "note": "before the parallel-building setting: homes ahead, market at 40 (never built: tier 3 check), hut scale (no effect) [Valley chosen at random each run: variants were played on different valleys, so these rows are not comparable. Kept for the record.]",
    "rows": [
     {
      "name": "baseline",
@@ -140,7 +140,7 @@
    "tag": "2-parallel",
    "date": "2026-12-04",
    "maxSeconds": 3600,
-   "note": "buildings at once, homes ahead, market at 100",
+   "note": "buildings at once, homes ahead, market at 100 [Valley chosen at random each run: variants were played on different valleys, so these rows are not comparable. Kept for the record.]",
    "rows": [
     {
      "name": "baseline",
@@ -404,7 +404,8 @@
      "markets": 0,
      "coins": 0
     }
-   ]
+   ],
+   "note": "[Valley chosen at random each run: variants were played on different valleys, so these rows are not comparable. Kept for the record.]"
   }
  ]
 }

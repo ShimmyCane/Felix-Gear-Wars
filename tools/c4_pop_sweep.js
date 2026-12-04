@@ -33,7 +33,7 @@ function envOf(v) {
     const b = H.D.ASSIST.ratio[t];
     ratio[t] = { steps: b.steps.map(function (s) { return [Math.round(s[0] * v.scale[t]), s[1]]; }), stock: b.stock, comfort: b.comfort };
   });
-  return Object.assign({}, process.env, { C4_TUNE: JSON.stringify(v.tune || {}), C4_RATIO: JSON.stringify(ratio), C4_EVERY: '30', C4_SEED: String(v.seed || 0) });
+  return Object.assign({}, process.env, { C4_TUNE: JSON.stringify(v.tune || {}), C4_RATIO: JSON.stringify(ratio), C4_EVERY: '30', C4_SEED: String(v.seed || 0), C4_WORLD: String(v.world || 0) });
 }
 function play(v) {
   return new Promise(function (resolve) {
@@ -60,7 +60,7 @@ function play(v) {
     const all = fs.existsSync(hist) ? JSON.parse(fs.readFileSync(hist, 'utf8')) : { about: 'Free play (chapter 7) population race: the assist with variants of its weights. t100 and balancedAt are game seconds (null: not reached). Made by tools/c4_pop_sweep.js --tag.', sweeps: [] };
     all.sweeps = all.sweeps.filter(function (x) { return x.tag !== TAG; });
     all.sweeps.push({ tag: TAG, date: new Date().toISOString().slice(0, 10), maxSeconds: MAXT, rows: slim.map(function (r) {
-      return { name: r.name, tune: r.tune, scale: r.scale, seed: (VARIANTS.find(function (v) { return v.name === r.name; }) || {}).seed || 0, t100: r.t100, balancedAt: r.balancedAt, avgScore: r.avgScore, scoreAfter100: r.scoreAfter100, people: r.people, markets: r.markets, coins: r.coins }; }) });
+      return { name: r.name, tune: r.tune, scale: r.scale, seed: (VARIANTS.find(function (v) { return v.name === r.name; }) || {}).seed || 0, world: (VARIANTS.find(function (v) { return v.name === r.name; }) || {}).world || 0, t100: r.t100, balancedAt: r.balancedAt, avgScore: r.avgScore, scoreAfter100: r.scoreAfter100, people: r.people, markets: r.markets, coins: r.coins }; }) });
     fs.writeFileSync(hist, JSON.stringify(all, null, 1) + '\n');
   }
   console.log('map written to ' + path.relative(process.cwd(), OUT));

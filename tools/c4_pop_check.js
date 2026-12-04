@@ -43,7 +43,11 @@ function level(S, k) { return k === 'food' ? FOODS.reduce(function (n, f) { retu
 
 function run(maxT, opts) {
   opts = opts || {};
+  // free play picks one of its valleys at random: pin it (C4_WORLD, 0 to 5) so runs can be compared, and so a run can be played again
+  const wi = Number(process.env.C4_WORLD) || 0, realRandom = Math.random;
+  Math.random = function () { return (wi % 6 + 0.5) / 6; };
   let S = SIM.create('free');
+  Math.random = realRandom;
   // C4_SEED: start this many seconds later, which gives the run another random stream (the births, who moves in, the weather of luck)
   if (Number(process.env.C4_SEED)) { const d = SIM.serialize(S); d.t = S.t + Number(process.env.C4_SEED); S = SIM.deserialize(d); }
   const st = SIM.assistStart(S, null);
@@ -78,7 +82,7 @@ function run(maxT, opts) {
   const c = {}; S.buildings.forEach(function (b) { c[b.type] = (c[b.type] || 0) + 1; });
   const sc = trace.map(function (x) { return x.score; }), after = trace.filter(function (x) { return t100 != null && x.t >= t100; }).map(function (x) { return x.score; });
   const avg = function (a) { return a.length ? Math.round(a.reduce(function (x, y) { return x + y; }, 0) / a.length) : null; };
-  return { avgScore: avg(sc), scoreAfter100: avg(after), t100: t100, balancedAt: done, seconds: Math.round(S.t - t0), people: S.villagers.length, short: broke, markets: c.market || 0,
+  return { world: wi % 6, avgScore: avg(sc), scoreAfter100: avg(after), t100: t100, balancedAt: done, seconds: Math.round(S.t - t0), people: S.villagers.length, short: broke, markets: c.market || 0,
     caravans: (S.caravans || []).length, coins: Math.round(S.stock.coins || 0), buildings: c, error: st.bad || null, trace: trace };
 }
 module.exports = { run: run, POP: POP, HOLD: HOLD };
