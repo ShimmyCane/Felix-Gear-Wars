@@ -935,7 +935,7 @@
     draftList.textContent = '';
     allNotes().filter(function (n) { return n.where && n.where.page === 'lore.html' && n.where.item === here.item; })
       .sort(function (a, b) { return a.at < b.at ? 1 : -1; }).forEach(function (n) {
-        var li = document.createElement('li'); li.textContent = new Date(n.at).toLocaleString() + '\n' + n.text; draftList.appendChild(li);
+        var li = document.createElement('li'); li.textContent = (window.AppNotes && AppNotes.fullDate ? AppNotes.fullDate(n.at) : new Date(n.at).toLocaleString()) + '\n' + n.text; draftList.appendChild(li);
       });
   }
   function draftShow(book, c) {
