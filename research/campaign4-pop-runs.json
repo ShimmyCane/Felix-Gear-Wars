@@ -406,6 +406,153 @@
     }
    ],
    "note": "[Valley chosen at random each run: variants were played on different valleys, so these rows are not comparable. Kept for the record.]"
+  },
+  {
+   "tag": "A0-chain-richness-world0",
+   "date": "2026-12-04",
+   "maxSeconds": 3600,
+   "rows": [
+    {
+     "name": "three at once (ref)",
+     "tune": {
+      "parallel": 3
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 2905,
+     "balancedAt": 3206,
+     "avgScore": 73,
+     "scoreAfter100": 66,
+     "people": 129,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 + idle chain",
+     "tune": {
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 3157,
+     "balancedAt": 3458,
+     "avgScore": 85,
+     "scoreAfter100": 87,
+     "people": 127,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 + idle chain, hoard 150",
+     "tune": {
+      "parallel": 3,
+      "idleChain": 1,
+      "idleHoard": 150
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 2281,
+     "balancedAt": 2582,
+     "avgScore": 86,
+     "scoreAfter100": 78,
+     "people": 130,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 + idle chain, hoard 600",
+     "tune": {
+      "parallel": 3,
+      "idleChain": 1,
+      "idleHoard": 600
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 2881,
+     "balancedAt": 3181,
+     "avgScore": 76,
+     "scoreAfter100": 72,
+     "people": 126,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3, rich 60/30",
+     "tune": {
+      "parallel": 3,
+      "richWood": 60,
+      "richStone": 30
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 2905,
+     "balancedAt": 3206,
+     "avgScore": 73,
+     "scoreAfter100": 66,
+     "people": 129,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3, rich 240/120",
+     "tune": {
+      "parallel": 3,
+      "richWood": 240,
+      "richStone": 120
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 2905,
+     "balancedAt": 3206,
+     "avgScore": 73,
+     "scoreAfter100": 66,
+     "people": 129,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 + chain, rich 60/30",
+     "tune": {
+      "parallel": 3,
+      "idleChain": 1,
+      "richWood": 60,
+      "richStone": 30
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 3157,
+     "balancedAt": 3458,
+     "avgScore": 85,
+     "scoreAfter100": 87,
+     "people": 127,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "baseline + idle chain",
+     "tune": {
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": null,
+     "balancedAt": null,
+     "avgScore": 73,
+     "scoreAfter100": null,
+     "people": 97,
+     "markets": 0,
+     "coins": 0
+    }
+   ]
   }
  ]
 }
