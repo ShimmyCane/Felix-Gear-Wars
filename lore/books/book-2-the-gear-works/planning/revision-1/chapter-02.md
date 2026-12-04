@@ -4,13 +4,13 @@ By noon the road had turned to black marsh mud, and the wagon crawled.
 
 "This is why it's ten days and not seven," said Tam.
 
-Then the wheel went *crack*. A spoke had split. The goat cart tipped, and three sacks slid into the black water.
+Then the wheel went *crack*. A spoke had split. The goat cart tipped, and three sacks slid into the black water. Mara grabbed for the seed sack first. It was dry.
 
 There was no spare spoke. Tam did not say *I told you*. He did not need to.
 
 Mara wrote *3 lost*. Then, under Tam's name, she wrote *a spare spoke*.
 
-"Good," said a voice from the reeds. A young woman splashed out with a lamp in one hand and a leather notebook in the other. She had mud to her knees and a green ribbon coming loose. "A wagon, with witnesses. I need someone to see this."
+"Good," said a voice from the reeds. A young woman splashed out with a lamp in one hand and a leather notebook in the other, mud to her knees and a green ribbon coming loose. "A wagon, with witnesses. I need someone to see this."
 
 It was Juno, who sold rune-stones at the Works' market. Last week Dov had laughed at her lantern story there.
 
@@ -22,9 +22,7 @@ In the corner was a black thumbprint.
 
 "Turn back," said Tam at once.
 
-"That was not there yesterday," said Juno.
-
-Juno talked fast. Captain Cogsworth had put them up, with a rune-stone in each base. They lit themselves at dusk when the Heart was near. Last night they had woken, then gone out, one after another.
+"That was not there yesterday," said Juno. Captain Cogsworth had put up the road-lights long ago, she said, with a rune-stone in each base. They lit themselves at dusk when the Heart was near. Last night they had woken, then gone out, one after another.
 
 "Lanterns go out," Tam said, a little too quickly.
 
@@ -32,9 +30,7 @@ Juno talked fast. Captain Cogsworth had put them up, with a rune-stone in each b
 
 She looked at the cold lantern. "I could take this one home and open it. Then Dov would have to believe me." She did not touch it. "But that's one more dark post, and I'd be a lantern-taker too. Or I follow the lights and find out who's doing it, with nothing but my word."
 
-She left it on its hook.
-
-Juno's notebook was full of dots, one for each cold post. Mara joined the dots in order. It ran straight up the road, toward the pines.
+She left it on its hook. All she had was her word, and a notebook full of dots, one for each cold post. Mara joined the dots in order. They ran straight up the road, towards the pines.
 
 "Like somebody walking," she said.
 
@@ -52,7 +48,7 @@ Dov pushed the wheel. "It will hold. Perhaps. If we check it every morning."
 
 "You did," said Dov. "I just didn't believe you."
 
-Tam was looking back toward home.
+Tam was looking back towards home.
 
 "The valley floods," said Mara. "We cannot go back. We wait for dark, and we watch."
 

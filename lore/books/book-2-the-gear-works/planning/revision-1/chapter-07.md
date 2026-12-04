@@ -8,7 +8,7 @@ The archers carried their own food. Mara checked it twice.
 
 A little apart stood the Whistle Thief, in her feathered hat. She and Wend were taking care not to look at each other.
 
-"Keep your heads down," said Wend. "And keep your eyes up."
+"Ivo asked her to come," said Wend. "She pretended not to want to. Now, keep your heads down. And keep your eyes up."
 
 "Why both?" asked Tam.
 
@@ -18,7 +18,7 @@ A little apart stood the Whistle Thief, in her feathered hat. She and Wend were 
 
 Mara had asked a great many people how many. She had never asked anyone what they needed.
 
-"What do archers need?"
+"What do archers need?" she asked.
 
 "Someone in front," said Wend. "An archer can hit a thing far off, but can't stop a thing that's close. And a spear can't reach. One of each is no good. You want both."
 
@@ -28,23 +28,21 @@ Halfway in, dusk came, and every light was out. The road was too narrow to stop.
 
 "We go on," said Mara. "We can't see. But we can hear."
 
-"In the Wood we keep together by singing," said Wend. "A top, a middle, and a low hum that carries. The driver steers by the hum."
+"In the Wood we keep together in the dark with the old wood song," said Wend. "A top, a middle, and a low hum that carries. The driver steers by the hum."
 
-"Who sings the low part?" asked Mara.
-
-Mara had never asked anyone for help before, and it came out stiff. "Would you?" she asked the Thief.
+"Who sings the low part?" asked Mara. Then, because she had never asked anyone for help before, it came out stiff: "Would you?"
 
 "Wend never wanted my hum," said the Thief.
 
-"You left," said Wend. Her voice was not angry. It was just tired. "The Keeper clapped for you, and you sang with us for one whole summer. Then you left the wood and never came back."
+"You left," said Wend. Her voice was not angry. It was just tired. "Ivo clapped for you, and you sang with us for one whole summer. Then you left the wood and never came back."
 
 That was the summer Wend was nine, twenty years and a great many arrows ago.
 
-"The Keeper went home," said the Thief. "And you never clapped. You always said, *oh do be quiet, Thief*."
+"Ivo went home," said the Thief. "And you never clapped. You always said, *oh do be quiet, Thief*."
 
 "I am listening now," said Wend quietly. "Tell me what you wanted."
 
-"To be heard," the Thief whispered. "By you. The Keeper was kind, but you were my friend. You always had the top line, and I always had the hum underneath, where nobody could hear it."
+"To be heard," the Thief whispered. "By you. Ivo was kind, but you were my friend. You always had the top line, and I always had the hum underneath, where nobody could hear it."
 
 "I did not know you minded," said Wend. "I thought you wanted to be the loudest one."
 

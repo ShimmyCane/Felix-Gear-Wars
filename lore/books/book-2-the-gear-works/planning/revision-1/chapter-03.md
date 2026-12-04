@@ -14,13 +14,13 @@ The reeds were taller than Mara's head, and every step went *squelch*, as if the
 
 "I will not turn back," said Mara. "I would blame me."
 
-Every lantern along the path was dark. Mara counted as she walked. Some hung cold, with soot on the latch. Some were gone, and left only an empty hook.
+Every lantern along the path was dark. Some hung cold, with soot on the latch. Some were gone, leaving only an empty hook.
 
-"Two kinds of dark," she said.
+"Two kinds of dark," said Mara.
 
-In a clearing sat a stone bench, and on the bench sat a tall, thin woman in a cloak the colour of fog. Her hair stuck out like dry straw. Round her feet stood a ring of lanterns, and she held one close to her face, as if it might run away.
+In a clearing, on a stone bench, sat a tall, thin woman in a cloak the colour of fog. Her hair stuck out like dry straw. Round her feet stood a ring of lanterns, and she held one close, as if it might run away.
 
-"Go away," she said, without looking up. "I know who you are. You have a wagon and a very annoying ticking thing. I can hear it from here."
+"Go away," she said, without looking up. "I know who you are. You have a wagon and a ticking thing that never stops. I can hear it from here."
 
 "We have bread," said Juno.
 
@@ -38,15 +38,13 @@ Mara sat on the end of the bench and broke a loaf in two. The Witch took half, b
 
 "I say good night," said the Witch. "Every single one. I'm very polite."
 
-Mara looked at the ring of lanterns, and then at the dark path.
+She caught Mara looking. "You are counting *me*," she said, suddenly sharp.
 
-"You are counting *me*," said the Witch, suddenly sharp.
-
-"No," said Mara. "I am counting the lanterns. You are the one who is keeping them." She nodded at the bench. "A light kept on a bench lights one bench. On a post, it lights the road. And the road is how people find you."
+"No," said Mara. "I am counting the lanterns. You are the one who is keeping them. A light kept on a bench lights one bench. On a post, it lights the road. And the road is how people find you."
 
 The Witch said nothing.
 
-Mara opened the door of the nearest cold lantern. Her hands were shaking a little, so it took three matches. The light came on, bright and steady.
+Mara opened the door of the nearest cold lantern. Her hands were shaking a little, so it took three matches. Then the light came on, bright and steady.
 
 "There," said Mara. "Now there is a light here that is not stolen. It is yours, as long as you keep it lit."
 
@@ -56,6 +54,6 @@ The Witch stood by the post for a long time.
 
 "Yes," said Juno. "Light usually is."
 
-Then she hung her lanterns back on their hooks, one by one, and lit them. A line of gold ran back through the reeds toward the road.
+Then the Witch hung her lanterns back on their hooks, one by one, and lit them. A line of gold ran back through the reeds towards the road.
 
 "Come back tomorrow," she said. "Bring more bread. And don't tell the lamps I said thank you. They'll get ideas."

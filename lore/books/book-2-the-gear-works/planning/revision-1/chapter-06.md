@@ -2,11 +2,11 @@
 
 Mara did not sleep that night either. There was the count to check, and then to check again, and somewhere in the middle the sky went grey.
 
-At dawn on the sixth day only Tam was awake. They reached the fork below the pines as the sun came up. Nailed to the signpost was a note.
+At dawn on the sixth day only Tam was up, harnessing the horses. They reached the fork below the pines as the sun came up. Nailed to the signpost was a note.
 
 *PINES ROAD BLOCKED. TREES DOWN. TAKE THE RIVER ROAD. MEET YOU AT THE WATER MEADOWS. W.*
 
-W was for Wend. Mara read the note once. Her eyes felt full of sand.
+W was for Wend Tarrow, captain of the archers, who was to meet them at the pines. It was on the road plan. Mara read the note once. Her eyes felt full of sand.
 
 She did not turn it over. She did not wake anyone, or send anyone up the pines road to look. She tucked the note in the ledger.
 
@@ -36,7 +36,7 @@ She wrote it down.
 
 *Lost: one day. One sack. Keep: 2.*
 
-Pim read it. So did everyone, one after another over her shoulder.
+Pim read it. So did everyone, one after another, over her shoulder.
 
 "I read it once," said Mara. Counting once was how a village got surprised.
 
