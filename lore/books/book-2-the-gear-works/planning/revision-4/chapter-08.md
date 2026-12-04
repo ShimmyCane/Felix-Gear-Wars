@@ -70,7 +70,7 @@ Beyond the gate the Hall's forge was cold. Three shields leaned against the anvi
 
 The Warden did not answer that, which was an answer.
 
-"There is no wood up here for a day's walk," she said at last. "Charcoal came up by cart. Then I locked the gate."
+"There is no wood up here for a day's walk," she said. "Charcoal came up by cart. Then I locked the gate."
 
 Mara opened the ledger at the Wood column. *Charcoal: 2 (Bramley, given).* At Bramley, two sacks of charcoal had been nothing. Here, they were three shields.
 

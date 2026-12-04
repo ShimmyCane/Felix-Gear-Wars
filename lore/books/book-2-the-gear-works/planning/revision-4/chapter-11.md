@@ -42,7 +42,7 @@ The far companies came back in the autumn, in waves, each with a captain. Wend, 
 
 "They're from over the mountains," said Wend. "The far companies, that never heard the Rust King's word. But how they got this side of the pass, I can't tell you."
 
-They never brought carts. So each time the Works held the ford for one night, and they went home hungry. The Battlemage King would throw fire over the wall, and then turn round to see if anybody was cheering. Somebody always was. Pim made sure of it.
+They never brought carts. So each time the Works held the ford for one night, and the red coats went home hungry. The Battlemage King would throw fire over the wall, and then turn round to see if anybody was cheering. Somebody always was. Pim made sure of it.
 
 Tam drove the carts with a scar on his arm, and did not mind.
 
@@ -54,7 +54,7 @@ One spring morning, a girl of about thirteen came up the hill road with a bow ov
 
 "My name is Ada," she said to Pim. "You shared your grain, and we baked till the harvest. So we've come to dig your second field. And I want to learn to be an archer, and to keep a book like Mara's."
 
-Pim looked at her for a long time, and then at Wend, who nodded.
+Pim looked at her, and then at Wend, who nodded.
 
 "There's room," said Pim.
 

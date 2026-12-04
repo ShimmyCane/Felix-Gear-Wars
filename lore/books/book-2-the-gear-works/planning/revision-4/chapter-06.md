@@ -38,7 +38,7 @@ Pim took the note out of the ledger and turned it over. On the back was a black 
 
 "You didn't ask me," said Pim.
 
-They were not angry. It was worse than angry.
+Pim was not angry. It was worse than angry.
 
 Mara sat with the pencil over the page.
 

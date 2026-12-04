@@ -4,7 +4,7 @@ At dawn on the second day, Juno ran a loaf from the day's bread back to the Witc
 
 By the fourth evening the marsh was behind them.
 
-At Bramley Cross the fields had gone brown. The mill stood with its sails tied up. The bakery was shut. Behind the mill stood three charcoal kilns, and sacks of charcoal stacked higher than Dov's head.
+At Bramley Cross the fields had gone brown. The mill stood with its sails tied up. The bakery was shut. Behind the mill were three charcoal kilns, and sacks of charcoal stacked higher than Dov's head.
 
 Mara read the village like a column of numbers.
 
@@ -12,7 +12,7 @@ Mara read the village like a column of numbers.
 
 At the well, a girl about Pim's age was pulling up a bucket. She did not ask for anything at all, but her eyes went straight to the goat cart.
 
-Mara unlocked the grain chest with the key from round her neck. Fifteen sacks, and the seed.
+Mara unlocked the grain chest with the key from round her neck. Fifteen sacks, and the seed. Three more had gone into the bread since the wheel broke, one each morning.
 
 "Six days to go," she said. "Six for the road. Nine for the Keep."
 
@@ -20,7 +20,7 @@ Mara unlocked the grain chest with the key from round her neck. Fifteen sacks, a
 
 *From the Gear Works. Our wagon will take what it needs from every village on the road. Keep your doors shut.*
 
-In the corner was a black thumbprint. Mara laid the king's note beside it. Same thumb. So the king had not written his note either. Hush had.
+In the corner was a black thumbprint. Mara laid the king's note beside it. Same thumb. Hush had written them both.
 
 "We did not write this," said Mara.
 
@@ -36,7 +36,7 @@ A cart rattled in, driven by a cheerful man in a yellow scarf. He looked into th
 
 "So a sack isn't worth a number," said Mara slowly. "It's worth where it is."
 
-The trader grinned. He was only honest about his price.
+The trader grinned. At least he was honest about his price.
 
 Mara touched her small purse. "Gold would buy timber and tools at the Keep," she said. "Or the flour could feed Bramley Cross tonight."
 

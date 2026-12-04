@@ -10,7 +10,7 @@ The goat cart slewed sideways, and the goats sat down in a heap. The lid of the 
 
 Mara grabbed for the seed sack first, without thinking. It was dry.
 
-Dov waded in after the others, up to his waist. He came back with one sack in his arms, and black water ran out of it in a stream.
+Dov waded in after the sacks, up to his waist. He came back with one sack in his arms, and black water ran out of it in a stream.
 
 "That's not flour any more," he said. "That's paste."
 
@@ -44,7 +44,7 @@ In the corner was a black thumbprint.
 
 "They do," Juno agreed. "But not in a line."
 
-"I could take this one home and open it up," she said. "Then Dov would have to believe me. But that's one more dark post, and I'd be a lantern-taker too. Or I leave it, and follow the lights, and find out who's doing it. With nothing but my word."
+She looked at the cold lantern. "I could take this one home and open it up. Then Dov would have to believe me. But that's one more dark post, and I'd be a lantern-taker too. Or I leave it, and follow the lights, and find out who's doing it. With nothing but my word."
 
 She left it on its hook.
 
@@ -56,7 +56,7 @@ All she had was her word, and a notebook full of dots, one for each cold post. M
 
 "I have not decided yet," said Mara. "I am counting."
 
-Juno looked at the wheel. "That's ash. My father made boats, and he said ash should always rest in the rain before you use it. I'll do the knots, Tam. You do the peg."
+Juno looked at the wheel. "That's ash. My father made boats. He always said ash will hold if you bind it tight. I'll do the knots, Tam. You do the peg."
 
 Tam hit his thumb with the hammer, and did not say anything rude. Then he started again, more carefully.
 

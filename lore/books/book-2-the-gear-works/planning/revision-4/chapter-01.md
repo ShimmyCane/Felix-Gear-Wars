@@ -6,7 +6,7 @@ Beside them sat one more sack, painted SEED.
 
 The river ran high and brown. It had been over the granary step twice since spring. On the bakehouse wall was a dark line, at about the height of Mara's shoulder. Mara did not look at it.
 
-Behind her, a very large man was pulling a very small cart. That was Dov the miller. There was flour in his eyebrows, and he was not happy. He looked at the line on the wall, then at Mara, and said nothing.
+Behind her, a very large man was pulling a very small cart. That was Dov the miller. There was flour in his eyebrows, and he was not happy. He looked at the line on the wall, then at Mara.
 
 Sela the smith came up the lane with her toolbag.
 
@@ -16,11 +16,11 @@ Sela swung up onto the wagon and said nothing at all, which for Sela was a kind 
 
 The Heart sat in the wagon in a nest of straw, round and bronze and as big as a barrel. *Tick*, it went, and every gear in the Works turned with it, for the last time in this valley.
 
-"It is hungry," said Brother Anselm, patting the wheel.
+"It is hungry," said Brother Anselm, patting the bronze.
 
 "It's a heart," said Pim, who was eleven and kept a pencil behind one ear. "Hearts don't get hungry. They get tired."
 
-Tam the driver leaned down. "What are the four columns for?"
+Tam the driver leaned down to look at the ledger. "What are the four columns for?"
 
 "Food, because nobody works on an empty stomach," said Mara. "Wood, for wheels and fires. Gold, to buy what we cannot make. Runes, to light the lamps."
 
@@ -38,7 +38,7 @@ The seed sack was not on any line.
 
 "If the bread runs out before the Keep, the road is too long," said Mara.
 
-Then she wrote the rota, one morning each for minding the Heart. She wrote every name once. Then she went back to the top and wrote her own name over most of the mornings. Pim watched her do it.
+Next she wrote the rota, one morning each for minding the Heart. She wrote every name once. Then she went back to the top and wrote her own name over most of the mornings. Pim watched her do it.
 
 Hesper the granary keeper hung the iron key on a string round Mara's neck.
 
@@ -62,7 +62,7 @@ Anselm rang the Works bell one last time. The sound rolled out over the fields a
 
 "Ten days," said Tam, the way you might say *three weeks in a cold bath*. "And they say the king at the Keep sets fire to visitors. Will the wheel hold?"
 
-"I think it will hold if we check it every morning."
+"I think it will hold if we check it every morning," said Mara.
 
 She packed a new, empty book for the Keep. In the old one she wrote *the Keep*, and beside it, after a moment, a small question mark.
 

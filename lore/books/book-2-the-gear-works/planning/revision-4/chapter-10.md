@@ -38,7 +38,7 @@ Mara looked at the lamps, and at Hush on the far bank, and understood.
 
 "She wants us quiet," said Mara. "She always has. Juno. Would you cheer for Pim?"
 
-Juno did, at the top of her voice. Tam, white in the face, cheered for Sela. Dov cheered for Juno. The Thief clapped for Wend so hard her hat fell off. Anselm began the old wood song, and the line held.
+Juno did, at the top of her voice. Tam, white in the face, cheered for Sela. Dov cheered for Juno. The Thief clapped for Wend until her feathered hat fell off. Anselm began the old wood song, and the line held.
 
 Mara called, "And for the king of the hill! For coming down to see us!"
 
@@ -70,7 +70,7 @@ Hush was quiet for a long time. "To go home."
 
 "That is not a name," said Mara. "That is a job."
 
-She gave her half a loaf. Hush took it, did not say thank you, and walked up the mountain road. At the first post she lifted her pole to the lamp, then put it down and walked on. The light stayed lit.
+Mara gave her half a loaf. Hush took it, did not say thank you, and walked up the mountain road. At the first post she lifted her pole to the lamp, then put it down and walked on. The light stayed lit.
 
 ---
 
@@ -78,7 +78,7 @@ On the near bank, Sela splinted Tam's arm with a slat from the goat cart and a s
 
 "She said share it well," said Tam.
 
-Pim laid the king's note and the W. note beside the letter the king had brought. "Same thumb."
+Pim laid the king's note and the note signed W beside the letter the king had brought. "Same thumb."
 
 "I never write letters," said the Battlemage King.
 
@@ -100,9 +100,9 @@ Mara looked at the dented shield, and the lit road behind them, and the bread. "
 
 ---
 
-That night, on the roof, they could hear the Heart's tick on every road.
+That night they sat on the roof. The Heart ticked under their feet, and the lit road wound all the way back down the mountain.
 
-Pim opened the new ledger on the warm stone wall. They thought for a long time, the way Mara always did. Then they wrote the first line.
+Pim opened the new ledger on the warm stone wall. Pim counted twice, the way Mara always did, and then wrote the first line.
 
 *Bread: enough. And everyone was counted.*
 

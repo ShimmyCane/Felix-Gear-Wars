@@ -38,7 +38,7 @@ She put it in Pim's hand, warm from her neck.
 
 "Oh," said Pim, very quietly.
 
-Pim's first job as keeper was breakfast. They lifted out the oats as carefully as if the sack might bite. Dov made porridge, said porridge was not bread, and ate three bowls. No flour sack was opened that morning.
+Pim's first job as keeper was breakfast. Pim lifted out the oats as carefully as if the sack might bite. Dov made porridge, said porridge was not bread, and ate three bowls. No flour sack was opened that morning.
 
 Then Pim read the rota out: every name, one morning each for minding the Heart.
 
@@ -88,7 +88,7 @@ Mara did not write anything at all.
 
 "Then if the Works lives on that hill, the road is shut," said Mara. "That is why she doesn't want us there."
 
-Wend looked the way a scout looks, at the ground first and the people second.
+Wend looked down the way a scout looks: at the ground first, and the people second.
 
 "No carts," she said. "They're coming for our bread. An army that brings no food has to win the first night, or go home."
 

@@ -8,7 +8,7 @@ At first light Pim was already up, beside the seed sack.
 
 Mara felt along every seam, and then Pim felt along it again. One sack had a damp corner. None was spoiled.
 
-But the boards under the chest were soaked, and the chest was oak bound with iron. So Mara asked Dov, and Sela, and Tam. Each time it was a little easier to say.
+But the boards under the chest were soaked, and the chest was oak bound with iron. It would take more than two to lift it. So Mara asked Dov for help, and Sela, and Tam. Each time it was a little easier to say.
 
 "And me," said Pim.
 
@@ -48,7 +48,7 @@ Mara had asked a great many people how many. She had never asked anyone what the
 
 "What do archers need?" she asked.
 
-"Someone in front," said Wend. "An archer can hit a thing far off, but can't stop a thing that's close. One of each is no good. You want both."
+"Someone in front," said Wend. "An archer can hit a thing far off, but can't stop a thing that's close. One kind on its own is no good. You want both."
 
 Mara wrote *bows behind spears*. Dov was walking by the horses with the wagon pole over his shoulder, point up, like a spearman. She had only ever counted them as mouths.
 
