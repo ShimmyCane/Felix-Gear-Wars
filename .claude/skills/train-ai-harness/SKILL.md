@@ -42,3 +42,6 @@ How fast the assist reaches 100 people and holds wood 30, stone 30, planks 10 an
 - Do not widen the search with more weights than the runs can tell apart: with fifteen levels and noisy runs, a gain under about 0.02 in score is noise.
 - Run long jobs in the background and wait for them to report; never poll with sleeps. A restart kills foreground runs.
 - Public repo: first names only, no model names in commit messages. Commit and push to the working branch; open a draft PR; merge only when asked.
+
+## Free play defaults (4 Dec)
+Current free-play-only weights: `freeCarryShare` 0.3, `freeHomeSlack` 2, `idleHoard` 100, `parallel` 3, `idleChain` 1 (mean 18:11 to 100 people over six valleys, balanced 6/6, score 95). Chapter levels keep `carryShare` 0.15 and `homeSlack` 1. Always confirm a free-play change on all six valleys (`--tag`, then `c4_pop_report.py`) and run `c4_assist_check.py --all`.

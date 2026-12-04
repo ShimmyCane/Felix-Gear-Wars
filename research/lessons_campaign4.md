@@ -102,3 +102,7 @@ Written after a review of the assist check, the diagnostic, the replay and the b
 - The assist built one thing at a time, so a rich valley grew slowly: several buildings at once (`parallel` 2 or 3) reached 100 people sooner; four was too many for the builders.
 - A market is a tier 3 building: a check that went through the tier rules never allowed it, so no run built one.
 - Saved layouts must drop a site's claims on load: nobody is carrying afterwards, and a stale claim hid a site's missing wood for a whole level (the 2-3 mason wait).
+
+### Free play defaults, the combined sweep (4 Dec)
+- Settings that help alone can hide each other: homes-ahead 2 plus hoard 100 was slower (33:02) than hoard 100 alone (28:27), yet adding carriers 0.3 to both gave 18:11. Test combinations, over all six valleys.
+- A weight that wins in free play can hurt the chapter levels (carriers 0.3 slowed 2-2 and 2-3 by ~2x). Give free play its own keys (`freeCarryShare`, `freeHomeSlack`) and run `c4_assist_check.py --all` before keeping them.
