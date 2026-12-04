@@ -57,6 +57,7 @@ flowchart LR
 ## Skills (`.claude/skills/`)
 | Skill | Use it to | Runs |
 |---|---|---|
+| `train-ai-harness` | train and tune the Campaign 4 AI assist: baseline check, find a stall, search the weights by playing the levels, race free play to 100 people with a balance score, record the results | `c4_assist_check.py`, `c4_assist_diag.js`, `c4_tune.js`, `c4_pop_check.js`, `c4_pop_sweep.js`, `c4_pop_report.py` |
 | `reimagine-asset` | redraw assets (buildings, trees, rock, animals, villagers) at 4x the resolution, review, then write back the low-res and the hi-res data | `make_c4_hires.py`, `make_building_art.py` |
 | `write` | write, outline, review or extend a lore book (and book 4's choose-your-own-adventure), with its narration and tests | `lore.py`, `write_check.py`, `lore_cyoa.py`, `make_planning_schematics.py` |
 | `lore-chapter-pipeline` | take a chapter from draft to published text, the Lore page and narration audio | `lore.py`, `publish_lore.py`, `make_lore.py`, `make_lore_voice.py`, `audio_status.py` |
