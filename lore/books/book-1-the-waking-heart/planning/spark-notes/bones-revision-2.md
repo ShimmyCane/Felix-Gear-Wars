@@ -63,3 +63,14 @@ The stakes are not a separate threat; they are the rust, spreading from the stop
 ## Still to do after the thinking
 
 The low-hanging fixes from the spark notes that the lean draft does not already cover: the remaining small continuity notes (the notebook's exact words, the lantern's rust handle in ch 9), a read-aloud pass by a child, and the schedule and tool numbers once the open decisions are settled.
+
+## Revision-3: the three-thousand-word version
+
+Added after the author asked for a much shorter book, about 3,000 words, that can be built back up later from its essentials.
+
+- **Length:** about 2,910 words across ten numbered chapters and the epilogue, each about 200 to 350 words (ch 10 is 357).
+- **Kept:** every scene that carries the spine (the Heart and the Horde's want, the counting, the Thief's clap, Brassback's honest kindness, Fogblade's "What would you like?", the wall's pillow, Oda's notebook and "many hands", the wizard's stair, the King's "would you want to do it alone?", the gate and the captain). The closing rule stays in chapter 10.
+- **Cut from revision-2:** most of the supporting detail (the bakery, the milk cart, the stranger, the monks and shield casters, the shield-casters' bell, most of the epilogue summary, and the wizard's longer backstory).
+- **Spine:** the same nine words; all callbacks pass the review tool.
+- **Tool targets:** set to 200 to 350 for chapters and 200 to 400 for the epilogue, in both `tools/review_book1.py` and `.js`. Earlier revisions were checked against the older ranges.
+- **Build-back:** to add back detail, start from the cut list above and restore one scene at a time, checking the review tool after each.
