@@ -4,7 +4,9 @@ Sela Brand had a rule. If a job was hard, you did it yourself, and you did it be
 
 That evening Tam had checked the wheel, as he did every morning now. The rope round the cracked spoke had frayed to a few threads. "It won't get us up the high road," he said.
 
-Bramley Cross had a forge, cold since its smith left in the autumn. The village opened the door and shared the last of its charcoal.
+Bramley Cross had a forge, cold since its smith left in the autumn. The village opened the door and carried in the last of its charcoal.
+
+"You shared your flour," said Ada. "We share our fire."
 
 "There," said Dov. "That's the first of it coming back."
 
@@ -16,7 +18,7 @@ Mara was awake in the wagon, counting by lamplight, and her eyes stung. Pim was 
 
 "Yes," said Mara.
 
-That surprised everybody, Mara most. She made tea, so that her hands had something to do, and followed. At the forge door she stopped.
+That surprised everybody, Mara most. She made tea and followed. At the forge door she stopped.
 
 "Mara writes *sleep: none* under your name," Pim was saying.
 

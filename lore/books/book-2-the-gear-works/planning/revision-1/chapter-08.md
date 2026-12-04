@@ -1,6 +1,6 @@
 # Chapter 8: The Bronze Warden Counts
 
-On the eighth afternoon the road ran straight into the Bronze Hall, and its great gate was locked. They went in by the small door beside it.
+On the eighth afternoon the road ran straight into the Bronze Hall, and its great gate was locked.
 
 Inside, the Hall was round, like a pot turned upside down, and every inch of its walls was covered in shields.
 
@@ -31,8 +31,6 @@ Mara laid the note from the fork beside the letter. The same black thumb.
 "Why do you count them aloud?" asked Pim.
 
 The white stick trembled. "If I make a mistake in the count, there is nobody to tell me," said the Warden. "So I count them aloud. So at least the walls can hear me."
-
-Mara knew that feeling the way you know your own voice from the next room.
 
 "I made mine because I did not ask anybody," she said. "So nobody could tell me."
 

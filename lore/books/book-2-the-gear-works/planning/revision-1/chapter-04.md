@@ -1,8 +1,8 @@
 # Chapter 4: The Granary on Wheels
 
-By the fourth evening the marsh was behind them. Juno had stayed with the wagon, and she lit each dark post with her lamp as they passed.
+By the fourth evening the marsh was behind them. Juno, who had stayed with them, lit each dark post as they passed.
 
-Bramley Cross was where three roads met. Its fields had gone brown. Its mill stood with the sails tied up. Its bakery door was shut, under a sign that said *BREAD SOLD HERE*, with the paint peeling off the B.
+At Bramley Cross, where three roads met, the fields had gone brown. The mill stood with its sails tied up. The bakery door was shut, under a sign that said *BREAD SOLD HERE*, with the paint peeling off the B.
 
 Mara read it like a column of numbers. "No harvest, so nothing to mill. No mill, so no flour. No flour, so no bread. One breaks, and they all stop."
 
@@ -18,11 +18,11 @@ Mara opened the grain chest with the key from round her neck. Fifteen sacks, and
 
 In the corner was a black thumbprint. Mara laid the king's note beside it. The same thumb. So the king had not written his note either. Hush had.
 
-"That is why nobody came out," said Ada.
-
 "We did not write this," said Mara.
 
-A cart rattled in from the third road. Its cheerful driver looked into the chest.
+"That is why nobody came out," said Ada.
+
+A cheerful trader rattled in from the third road and looked into the chest.
 
 "Flour's scarce this year, so flour's dear," he said. "I'll give you twice the usual price for those nine. Then I'll sell it here, at a fair price for a hard year."
 
@@ -48,9 +48,9 @@ The numbers were the same. But this time Mara looked at Ada, not the page, and w
 
 "Six to Bramley Cross," she said. "Given, not sold. Three kept for the Keep."
 
-The trader tipped his hat and drove on. The purse stayed small, and the Keep's spare was only three.
+The trader drove on. The purse stayed small, and the Keep's spare was only three.
 
-That night the bakery chimney smoked, and the village set a long table of planks and barrels.
+That night the bakery chimney smoked again.
 
 *Shared: 6 sacks. Eaten by many hands. Enough.*
 

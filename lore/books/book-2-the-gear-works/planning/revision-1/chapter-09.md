@@ -16,15 +16,13 @@ She turned to ask Pim, and Pim had already come forward.
 
 "Mostly," said Mara, and almost smiled.
 
-She gave Pim the ledger. Then, though nobody had asked, she pulled the iron key out of her collar on its string.
+She gave Pim the ledger. Then, unasked, she pulled the key out of her collar on its string.
 
 "Hesper said to pass it on before I got tired of it," she said. "I think I am late."
 
 "Then you are only a little late," said Pim.
 
 "It is the village's," said Mara. "It always was. I only kept it for a while."
-
-The key was warm from Mara's neck when it reached Pim's palm.
 
 Pim read the rota out: every name, one morning each. Mara's came once, like anybody's.
 
@@ -36,7 +34,7 @@ On the steepest bend, Sela's band held, where a rushed one would have cracked.
 
 "Bramley charcoal," said Dov, patting the wheel.
 
-Mara walked with nothing to carry. Her hands felt strange and empty. It was not comfortable. But it was shared. She laid her hand on the Heart's blanket. *Tick.*
+Mara walked with nothing to carry. Her hands felt strange and empty. But it was shared. She laid her hand on the Heart's blanket. *Tick.*
 
 "Still ticking," she said. "Good."
 
@@ -50,9 +48,9 @@ Beyond the river, down the mountain road, came a long line of red coats, with no
 
 "The Keep was the old kingdom's watch-keep," said Anselm. "It watched that road."
 
-"Then if the Works lives on that hill, the road is shut," said Mara slowly. "That is why she doesn't want us there."
+"Then if the Works lives on that hill, the road is shut," said Mara. "That is why she doesn't want us there."
 
-Wend looked the way a scout looks. "No carts. They're coming for our bread. An army that brings no food has to win the first night, or go home." She pointed. "So we stand at the ford, the shallow place where you walk across. They'll come over the stones one at a time, slow in the water. We only have to hold it one night."
+Wend looked the way a scout looks. "No carts. They're coming for our bread. An army that brings no food has to win the first night, or go home." "So we stand at the ford, the shallow place where you walk across. They'll come over the stones one at a time, slow in the water. We only have to hold it one night."
 
 Mara's hand went out for the ledger. She stopped it halfway.
 
@@ -64,6 +62,6 @@ Mara's hand went out for the ledger. She stopped it halfway.
 
 That night Pim read the count aloud to her. Mara fell asleep halfway through, and nobody woke her.
 
-In the morning, in Pim's careful hand:
+In the morning, Pim wrote:
 
 *Sleep: Mara. Good.*

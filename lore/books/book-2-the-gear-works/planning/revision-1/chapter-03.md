@@ -6,7 +6,7 @@ Mara tucked the ledger under her arm, with the bread basket. "Somebody has to ke
 
 Pim went quiet, with nothing to hold.
 
-The reeds were taller than Mara's head, and every step went *squelch*, as if the ground wanted to keep her.
+The reeds were taller than Mara's head, and every step went *squelch*.
 
 "You can turn back," said Juno, walking ahead with her lamp. "Nobody would blame you."
 
@@ -32,11 +32,7 @@ Mara sat on the end of the bench and broke a loaf in two. The Witch took half, b
 
 "Nobody came from the Works but us," said Mara. She wrote *Hush: says she is from us.*
 
-"What do you do with them all?" asked Juno.
-
-"I say good night," said the Witch. "Every single one. I'm very polite."
-
-She caught Mara looking. "You are counting *me*," she said, suddenly sharp.
+"I say good night to them," she said. "Every single one. I'm very polite." She caught Mara looking. "You are counting *me*."
 
 "No," said Mara. "I am counting the lanterns. You are the one who is keeping them. A light kept on a bench lights one bench. On a post, it lights the road. And the road is how people find you."
 
@@ -45,8 +41,6 @@ The Witch said nothing.
 Mara opened the door of the nearest cold lantern. Her hands were shaking a little, so it took three matches. The light came on.
 
 "There," said Mara. "Now there is a light here that is not stolen. It is yours, as long as you keep it lit."
-
-The Witch stood by the post for a long time.
 
 "It's warm," she said, in a surprised voice.
 

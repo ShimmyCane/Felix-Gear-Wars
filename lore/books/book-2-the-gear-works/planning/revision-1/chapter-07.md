@@ -36,7 +36,7 @@ Halfway in, dusk came, and every light was out. The road was too narrow to stop.
 
 "You left," said Wend. Her voice was not angry. It was just tired. "Ivo clapped for you, and you sang with us for one whole summer. Then you left the wood and never came back."
 
-"Ivo went home," said the Thief. "And you never clapped. You always said, *oh do be quiet, Thief*."
+"And you never clapped," said the Thief. "You always said, *oh do be quiet, Thief*."
 
 "I am listening now," said Wend quietly. "Tell me what you wanted."
 

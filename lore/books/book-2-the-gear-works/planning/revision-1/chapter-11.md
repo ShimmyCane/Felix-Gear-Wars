@@ -2,7 +2,7 @@
 
 The first page of the new ledger said *Bread: enough.* The second page said *Now what?*
 
-The rest of the village came up the lit road over the next month, cart by cart, and every cart had a question for Pim. Where does the mill go? Where do the goats go? (The goats had already decided.)
+The rest of the village came up the lit road over the next month, cart by cart, and every cart had a question for Pim. Where do the goats go? (The goats had already decided.)
 
 Pim looked at Mara, who had promised not to keep the count any more but had not promised not to help.
 
@@ -30,17 +30,13 @@ Hush did not come back. On clear nights Juno saw one light, high on the mountain
 
 Wend never went home to the Whistling Wood, and the Thief stayed wherever Wend stayed.
 
-One spring morning, a girl came up the hill road with a bow over her shoulder and a bent notebook in her pocket. She was about thirteen. Behind her came six people from Bramley Cross, with spades.
+One spring morning, a girl of about thirteen came up the hill road with a bow over her shoulder and a bent notebook in her pocket. Behind her came six people from Bramley Cross, with spades.
 
-"My name is Ada," she said to Pim. "You came through our village once, with a wagon. You shared your grain, and we baked till the harvest. So we've come to dig your second field. And I want to learn to be an archer, and to keep a book like Mara's."
+"My name is Ada," she said to Pim. "You shared your grain, and we baked till the harvest. So we've come to dig your second field. And I want to learn to be an archer, and to keep a book like Mara's."
 
-Under *Shared: 6 sacks*, Pim wrote *Came back: six pairs of hands.*
+"There's room," said Pim. Under *Shared: 6 sacks*, Pim wrote *Came back: six pairs of hands.*
 
 "A store you keep feeds one wagon," said Mara. "A store you share comes back."
-
-Pim looked at Wend, who nodded.
-
-"There's room," said Pim.
 
 ---
 

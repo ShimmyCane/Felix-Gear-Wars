@@ -12,15 +12,13 @@ Mara wrote *3 lost*. Then, under Tam's name, she wrote *a spare spoke*.
 
 "Good," said a voice from the reeds. A young woman splashed out with a lamp and a leather notebook, mud to her knees. "A wagon, with witnesses. I need someone to see this."
 
-It was Juno, who sold rune-stones at the Works' market. Last week Dov had laughed at her lantern story there.
+It was Juno, the rune-seller. At the Works' market last week, Dov had laughed at her lantern story.
 
 On the post by the road, a lantern hung cold, its little door open, soot on the latch. Under it was a note.
 
 *TURN BACK. THE KEEP IS MINE. COME UP MY HILL AND I WILL BURN IT. THE BATTLEMAGE KING.*
 
 In the corner was a black thumbprint.
-
-"Turn back," said Tam at once.
 
 "That was not there yesterday," said Juno. Captain Cogsworth had put up the road-lights long ago, she said, with a rune-stone in each base. They lit themselves at dusk when the Heart was near. Last night they had woken, then gone out, one after another.
 
@@ -50,7 +48,7 @@ Tam was looking back towards home.
 
 "The valley floods," said Mara. "We cannot go back. We wait for dark, and we watch."
 
-At dusk, far up the road, the lights woke for the Heart, one, two, three. Then they went out again, one after another, moving away. On the skyline, something long and thin moved against the last of the light.
+At dusk, far up the road, the lights woke for the Heart, one, two, three, and went out again, one after another. On the skyline, something long and thin moved against the last of the light.
 
 "There," whispered Juno. "Now you believe me."
 

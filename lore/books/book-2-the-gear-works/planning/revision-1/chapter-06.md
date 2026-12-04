@@ -12,7 +12,7 @@ She did not turn it over. She did not wake anyone, or send anyone up the pines r
 
 "The river road," she said.
 
-Tam had been dreading the dark pines since the valley. "The river road," he agreed, gladly.
+Tam had dreaded the dark pines since the valley. "The river road," he agreed, gladly.
 
 It was flat and easy. Then it was wet. Then it was mud. By noon they reached the water meadows, and the water meadows were under water. Nobody was waiting.
 
@@ -46,7 +46,7 @@ Dov rubbed his stomach. "There's the seed sack."
 
 "Seed is next year's bread," said Mara. "Eat it now, and next year there is nothing to eat."
 
-Dov nodded. He had known that. He had only wanted somebody to say it.
+Dov nodded. He had only wanted somebody to say it.
 
 "You're tired," he said.
 
