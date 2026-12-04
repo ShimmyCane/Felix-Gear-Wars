@@ -20,7 +20,7 @@ A reread of `planning/revision-3/` (3,460 words in all) and a plan to grow it by
 - Ch 6, first quote: `"Then let's have a race," said Ivo, "right here on the King's road." "Three prizes...` is two quotes run together. Make it two sentences in one quote.
 - Ch 8: Oda's line `"Yes," said Oda. "I was afraid...` answers nothing. A question from Ivo has been lost. Restore it.
 - Ch 8: "The goats brought a card from the Walking Wall!" is a joke that does not parse (the wall is up the pass). Cut it, or send a runner.
-- Ch 7: "So Ivo gave up their own patchwork blanket." This is the only place Ivo gets "their". Check Ivo's pronouns against the lore brief and `lore_check` before the expansion, and use them the same way everywhere.
+- Ch 7: "So Ivo gave up their own patchwork blanket." Checked: Ivo is they/them (`tools/lore_check.py`), so this is right. The real error was the Walking Wall, who is they/them in `bible.md` but was called "it" in revision-3.
 - Ch 10 is 507 words against a 350 target, and the epilogue is 460 against 400. The author said the last chapters may run longer. The review targets should say so, rather than the text being trimmed to fit an old number.
 - `bones-revision-2.md` gives ch 10 as 357 words. That figure is stale and should be corrected.
 
@@ -73,3 +73,27 @@ The failure in ch 6 answers open decision 3 in `bones-revision-2.md`. It is the 
 5. Correct the stale numbers in `bones-revision-2.md`, regenerate the review CSV, and commit.
 
 Each step: run `tools/review_book1.py`, check word spine and callbacks, commit and push. Nothing is published or recorded.
+
+## Done: revision-4 (4,753 words)
+
+The author approved all five decisions. The expansion lives in `planning/revision-4/`. Revision-3 is kept unchanged as the short version. A one-page reading copy is `planning/revision-4-reading-copy.md`, rebuilt with:
+
+```
+cd lore/books/book-1-the-waking-heart/planning
+{ echo "# The Waking Heart (revision-4, reading copy)"; for f in revision-4/chapter-*.md; do echo; echo "---"; echo; cat "$f"; done; } > revision-4-reading-copy.md
+```
+
+**Review targets** (both tools): chapters 200–450; chapter 10, the climax, 200–650; the epilogue 400–550. Over the chapter target are ch 1 (501), ch 6 (451) and ch 9 (522). No word-spine problems: the missing `mend` callback in the epilogue (revision-3) is fixed, because Ivo mends the captain's boots.
+
+What went in, beyond the table above:
+
+- **The day trips are explicit.** Ivo goes "a little way, and back by supper" (ch 1). Each chapter from 2 to 7 goes a little further down the road. In ch 8, "Tomorrow we don't come back by supper" turns the refusal into the journey.
+- **Ivo lets go on the page** (ch 9): Ivo takes a hand off the crank, gives Oda the handle, and tells Tomas to ring "as loud as you like". Nell lends Tomas her bell.
+- **Rivet's turn is seen** (ch 3). He hears the wood hum, claps first, and marches his company back to think. This sets up the biscuits in ch 6 and his place beside the King in ch 10.
+- **The chain of cogs has a reason** (ch 5): it runs from the Heart to the bakery, and the bread is warm again.
+- **The rust is tied to the Heart** (ch 4): "Everything on this road went orange when the Heart stopped."
+- **Pocket's gear pays off twice.** It brings Pocket to tell the wall it can stop (ch 7), and it hangs on the gate (ch 11).
+- **The wizard was used by the scouts too** (ch 9), which ties him to the overarching cause.
+- **Oda was a Keeper before Ivo** (ch 8), and heard the wheel every morning. That is the answer to Ivo's wound.
+- **Payoffs in the epilogue:** the wall sits at the gate, the King takes the evening turn on the rota, the Thief whistles for the wheel and Ivo claps, and Oda's legs are back.
+- **Tin keeps the gate** while Ivo is away (ch 2) and lets the goats through.

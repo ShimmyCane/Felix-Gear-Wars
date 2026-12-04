@@ -63,7 +63,7 @@ function checkChapter(num, text) {
   const nWords = sents.reduce((n, s) => n + words(s).length, 0);
   const long = sents.filter((s) => words(s).length > 30);
   const very = (body.match(/\bvery\b/gi) || []).length;
-  const [lo, hi] = num === 11 ? [200, 400] : [200, 350];
+  const [lo, hi] = num === 11 ? [400, 550] : num === 10 ? [200, 650] : [200, 450];
   let status = 'in target';
   if (nWords < lo) status = 'short';
   else if (nWords > hi) status = 'long';

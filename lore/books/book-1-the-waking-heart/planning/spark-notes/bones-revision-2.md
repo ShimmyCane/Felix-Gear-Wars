@@ -68,7 +68,7 @@ The low-hanging fixes from the spark notes that the lean draft does not already 
 
 Added after the author asked for a much shorter book, about 3,000 words, that can be built back up later from its essentials.
 
-- **Length:** about 2,910 words across ten numbered chapters and the epilogue, each about 200 to 350 words (ch 10 is 357).
+- **Length:** about 2,910 words across ten numbered chapters and the epilogue, each about 200 to 350 words (ch 10 was 357 at first; after the King and the overarching cause it is 502). Revision-4, the 4,750-word expansion, is described in `expansion-to-5000.md`.
 - **Kept:** every scene that carries the spine (the Heart and the Horde's want, the counting, the Thief's clap, Brassback's honest kindness, Fogblade's "What would you like?", the wall's pillow, Oda's notebook and "many hands", the wizard's stair, the King's "would you want to do it alone?", the gate and the captain). The closing rule stays in chapter 10.
 - **Cut from revision-2:** most of the supporting detail (the bakery, the milk cart, the stranger, the monks and shield casters, the shield-casters' bell, most of the epilogue summary, and the wizard's longer backstory).
 - **Spine:** the same nine words; all callbacks pass the review tool.

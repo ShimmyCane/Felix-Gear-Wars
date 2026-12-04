@@ -6,7 +6,7 @@ lore/books/book-1-the-waking-heart/planning/review-passes.md.
     python3 -I tools/review_book1.py --dir published/current   # the live text
 
 Checks, per chapter:
-  words     word count against the target (200 to 350; the epilogue 200 to 400)
+  words     word count against the target (200 to 450; chapter 10, the climax, 200 to 650; the epilogue 400 to 550)
   long      narration sentences over 30 words (a signal: read the page aloud)
   very      the word "very" (a signal only, never a target: a person judges each use)
 Checks, per word (planning/word-schedule.json, from word-spine.md):
@@ -57,7 +57,7 @@ def check_chapter(num, text):
     n_words = sum(len(words(s)) for s in sentences(body))
     long_sentences = [s for s in sentences(body) if len(words(s)) > 30]
     very = len(re.findall(r'\bvery\b', body, flags=re.I))
-    target = (200, 400) if num == 11 else (200, 350)
+    target = (400, 550) if num == 11 else (200, 650) if num == 10 else (200, 450)
     if n_words < target[0]:
         status = 'short'
     elif n_words > target[1]:
