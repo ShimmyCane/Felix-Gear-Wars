@@ -351,7 +351,7 @@
       lowStock: 12,       // an item below this: a workplace's output goes to the stock a load at a time
       sawKeep: 6,         // planks in stock before the sawmill stops fetching logs while a site waits for wood
       labour: 0.2,       // the carrier share of the adults with the assist on
-      carryShare: 0.3,     // the share of the people kept free to carry
+      carryShare: 0.15,    // the share of the people kept free to carry
       ample: 12,          // an item at this stock counts as ample: its maker may be paused
       lowMaterial: 15,    // stone below this, with no mason, calls for the first mason
       planksEnough: 60,   // planks (worth two wood each) at which the sawmill stops
@@ -360,7 +360,9 @@
       gatherMax: 2,       // people sent to fell or quarry while sites are short
       gatherDone: 20,     // stock at which they go back to their own work
       district: 6,        // cells a district reaches from its centre
-      homeSlack: 2,       // a home is queued when the people plus this many would not fit in the homes
+      homeSlack: 1,       // a home is queued when the people plus this many would not fit in the homes
+      freeCarryShare: 0.3, // free play only: the share of the people kept free to carry
+      freeHomeSlack: 2,   // free play only: homes are queued this far ahead
       idleChain: 1,       // free play: 1 sends idle adults to the next production chain once raw stock is hoarded (0: more raw huts, the old rule)
       idleHoard: 100,     // wood (a plank counts two) at which a forester is no longer wanted for idle hands; stone at half; food at this over twenty per person
       parallel: 3,        // free play: buildings kept under way at once while the stock is rich (1: one at a time)

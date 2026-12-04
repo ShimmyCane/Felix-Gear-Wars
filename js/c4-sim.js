@@ -2192,6 +2192,8 @@
   var IDLE_CHAIN = TUNE.idleChain, IDLE_HOARD = TUNE.idleHoard;   // free play: idle hands go to a production chain, not to more raw huts, once the raw stock is hoarded
   var PARALLEL = TUNE.parallel;      // buildings the assist keeps under way at once while the stock is rich (1: one at a time)
   var HOME_SIZE = 5;                 // people a new home takes in (a house: two adults and three children)
+  function carryShare(S) { return S.level && S.level.free ? TUNE.freeCarryShare : TUNE.carryShare; }   // free play keeps more hands free to carry
+  function homeSlack(S) { return S.level && S.level.free ? TUNE.freeHomeSlack : TUNE.homeSlack; }
   var HOME_SLACK = TUNE.homeSlack;   // a home is queued when the people (plus this many) would not fit
   var MARKET_AT = TUNE.marketAt;     // people at which the assist builds a market (0: never)   // stone below this, with no mason, calls for the first mason
   // stock to build with freely: wood and stone well beyond what the next building costs
@@ -2237,8 +2239,8 @@
     });
     // carriers: about a tenth of the people are free adults, to carry the stock while the rest work
     var freeAdults = S.villagers.filter(function (v) { return !v.job && isAdult(v); }).length;
-    var carriers = Math.max(1, Math.ceil(CARRY_SHARE * people));
-    if ((people + HOME_SLACK > homeCapacity(S) + HOME_SIZE * homesUnder || freeAdults < carriers) && !homing) { if (allowed('house')) add('house'); if (allowed('shack')) add('shack'); }
+    var carriers = Math.max(1, Math.ceil(carryShare(S) * people));
+    if ((people + homeSlack(S) > homeCapacity(S) + HOME_SIZE * homesUnder || freeAdults < carriers) && !homing) { if (allowed('house')) add('house'); if (allowed('shack')) add('shack'); }
     // food grows with the people: farms about one for every fifteen, a mill and a bakery for every two farms,
     // a hunting lodge for every twenty-five, and a fishery
     var farmsWant = Math.ceil(people / 15);
@@ -2486,7 +2488,7 @@
     var people = S.villagers.length;
     var food = FOOD_KINDS.reduce(function (n, f) { return n + (S.stock[f] || 0); }, 0);
     var freeAdults = S.villagers.filter(function (v) { return !v.job && isAdult(v); }).length;
-    var carriers = Math.max(1, Math.ceil(CARRY_SHARE * people));
+    var carriers = Math.max(1, Math.ceil(carryShare(S) * people));
     var waiting = S.sites.some(function (x) { return !complete(x); });
     return food >= FOOD_PER_PERSON * people && freeAdults >= carriers && !waiting && S.sites.length <= 1;
   }
@@ -2699,7 +2701,7 @@
   function assistStart(S, plan) {
     plan = plan || JSON.parse(JSON.stringify(ASSIST_EMPTY_PLAN));
     var st = autoplayStart(plan);
-    S.carryReserve = CARRY_SHARE;
+    S.carryReserve = carryShare(S);
     st.progressAt = null;
     st.assist = { plan: plan, horizon: D.ASSIST.horizon };
     st.strategy = dissect(S, S.level);
