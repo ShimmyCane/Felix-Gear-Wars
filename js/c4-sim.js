@@ -624,7 +624,8 @@
     var d = def(b.type);
     if (!(d.every || d.farm || d.bar || d.tiers)) return 'that does not upgrade';
     var stage = b.stage || 1, need = stage === 1 ? D.UNLOCK.tier2 : D.UNLOCK.tier3;
-    if (D.LEVELS.indexOf(S.level) < D.UPGRADE.fromLevel && S.villagers.length < need) return 'upgrades open later in the campaign, or with ' + need + ' people';
+    if (d.tiers) { need = stage === 1 ? D.UNLOCK.homeStage2 : D.UNLOCK.homeStage3; if (stage < 3 && S.villagers.length < need) return 'stage ' + (stage + 1) + ' of the ' + d.name.toLowerCase() + ' opens at ' + need + ' people'; }   // a home: population only, in any level
+    else if (D.LEVELS.indexOf(S.level) < D.UPGRADE.fromLevel && S.villagers.length < need) return 'upgrades open later in the campaign, or with ' + need + ' people';
     if (stage >= 3) return 'already at the top stage';
     if (b.upgrading) return 'already being upgraded';
     var mult = stage === 1 ? D.UPGRADE.mult2 : D.UPGRADE.mult3;
@@ -2258,11 +2259,17 @@
     // carriers: about a tenth of the people are free adults, to carry the stock while the rest work
     var freeAdults = S.villagers.filter(function (v) { return !v.job && isAdult(v); }).length;
     var carriers = Math.max(1, Math.ceil(carryShare(S) * people));
-    if ((people + homeSlack(S) > homeCapacity(S) + HOME_SIZE * homesUnder || freeAdults < carriers) && !homing) { if (allowed('house')) add('house'); if (allowed('shack')) add('shack'); }
-    // a shack needs a sausage and cheese made first: the barn feeds the pasture and the pig sty; the cheese maker and the tavern make them
-    if (S.level.free && allowed('shack') && missingNeeds(S, 'shack') && people + homeSlack(S) > homeCapacity(S)) {
-      ['barn', 'pasture', 'cheesemaker', 'sty', 'bar'].forEach(function (t) { if (allowed(t) && countOf(S, t) + queuedOf(t) === 0) add(t); });
+    // homes (free play): when the valley is short of homes, a manor is preferred, then a cottage, then a shack; a hut is the last. A manor houses
+    // the most people for its goods (the owner's rule), so it goes first once its goods can be queued. Each home's makers (and their inputs)
+    // are queued first; add() holds a home until its goods exist. Tier 2 homes open at 50 people (allowed).
+    if (S.level.free && !homing && people + homeSlack(S) > homeCapacity(S)) {
+      ['manor', 'cottage', 'shack'].forEach(function (h) {
+        if (!allowed(h)) return;
+        homeChain(S, h).forEach(function (t) { if (allowed(t)) add(t); });
+        add(h);
+      });
     }
+    if ((people + homeSlack(S) > homeCapacity(S) + HOME_SIZE * homesUnder || freeAdults < carriers) && !homing) { if (allowed('house')) add('house'); if (allowed('shack')) add('shack'); }
     // food grows with the people: farms about one for every fifteen, a mill and a bakery for every two farms,
     // a hunting lodge for every twenty-five, and a fishery
     var farmsWant = Math.ceil(people / 15);
@@ -2317,6 +2324,37 @@
     else if ((S.stock.meat || 0) >= 150 && has('bar')) said = 'Meat is piling up. A tavern would serve it as a sausage.';
     else if ((S.stock.stone || 0) >= 200 && has('school')) said = 'Stone is building up. A school would train the workers.';
     if (said) { st.lastSuggest = S.t; st.log.push({ t: Math.round(S.t * 10) / 10, text: 'suggest: ' + said }); }
+  }
+  // The makers a home needs before it can be built: the makers of its goods, and of their inputs, and any building it needs built.
+  // A building already standing is taken as working, so its own inputs are not walked again.
+  function makerFor(item) { return item === 'sausages' ? 'bar' : item === 'soap' ? 'chandlery' : item === 'meat' ? 'sty' : makerOf(item); }
+  function homeChain(S, type) {
+    var out = [], seen = {};
+    var visit = function (t, depth) {
+      if (!t || seen[t] || depth > 12 || countOf(S, t) > 0) return;
+      seen[t] = true;
+      var d = D.BUILD[t];
+      if (!d) return;
+      Object.keys(d.uses || {}).forEach(function (item) { visit(makerFor(item), depth + 1); });
+      if (t === 'bar') visit('sty', depth + 1);                                  // the tavern's meat comes from a pig sty
+      ((d.needs && d.needs.made) || []).forEach(function (item) { visit(makerFor(item), depth + 1); });
+      ((d.needs && d.needs.built) || []).forEach(function (b) { visit(b, depth + 1); });
+      out.push(t);
+    };
+    var d = D.BUILD[type];
+    ((d.needs && d.needs.made) || []).forEach(function (item) { visit(makerFor(item), 1); });
+    ((d.needs && d.needs.built) || []).forEach(function (b) { visit(b, 1); });
+    return out;
+  }
+  // Free play: homes grow with the people. When the homes are short, the next stage of a cottage or manor is built (stage 2 at 50 people, stage 3 at 100).
+  function upgradeHomes(S, st) {
+    if (!S.level.free || S.sites.some(function (x) { return x.upgrade; })) return;
+    if (S.villagers.length + homeSlack(S) <= homeCapacity(S)) return;
+    if (S.stock.coins < 10) return;
+    var homes = S.buildings.filter(function (b) { return def(b.type).tiers && (b.stage || 1) < 3 && !b.upgrading; });
+    for (var i = 0; i < homes.length; i++) {
+      if (upgrade(S, homes[i]) === 'ok') { st.log.push({ t: Math.round(S.t * 10) / 10, text: 'upgrade the ' + def(homes[i].type).name.toLowerCase() + ' to stage ' + ((homes[i].stage || 1) + 1) }); return; }
+    }
   }
   // From a hundred people, the food and home buildings are upgraded (a second stage makes more, a third more still).
   function balanceUpgrades(S, st) {
@@ -2746,6 +2784,7 @@
     balanceWorkers(S, st);
     balanceQueue(S, st);
     balanceUpgrades(S, st);
+    upgradeHomes(S, st);
     strategyStep(S, st);
     unblockStep(S, st);
     assistSuggest(S, st);

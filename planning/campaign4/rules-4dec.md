@@ -19,16 +19,33 @@ Agreed with the owner. The free-play race now runs to 50 people with five minute
 | Food chain (owner, later 4 Dec) | one wheat makes two flour; one flour makes two breads (so one wheat makes four breads) | done: `mill` uses 1 grain, multiplier 2; `bakery` multiplier 2 (fancy bread with honey unchanged, `altMultiplier` 1) |
 | Corn | corn is a crop; eaten straight off the cob, or fed to the animals in the barn | unchanged (no new recipe given) |
 | Hunting and fisheries | only to get started; bigger settlements rely on agriculture | done for free play: the assist builds at most 2 hunting lodges and 1 fishery (`D.WILD.startHunting`, `startFishing`) |
-| Shack | needs sausages and cheese made before it can be built | done: `needs: { made: ['sausages', 'cheese'] }`; a sausage is counted as made when the tavern makes it from two meat; the assist builds the barn, pasture, cheese maker, pig sty and tavern when a shack is needed |
+| Shack | needs milk, beer and sausages made | done: `needs: { made: ['milk', 'beer', 'sausages'] }`; the assist queues the barn, pasture, brewery, pig sty and tavern (and their inputs) when a shack is needed |
+| Cottage | needs cheese and clothing made; owner to confirm the extra requirement (the message said "Also Required for cottages" with no item named) | partly done: `needs: { made: ['cheese', 'clothing'] }`. Chain: wool into cloth at the weaver (two wool make one cloth, as built), cloth into clothing at the tailor (one cloth makes one clothing). The assist queues the cheese maker, sheepfold, weaver and tailor once two shacks stand |
+| Manor | needs remedy and luxury goods made, a school built, and a keep built | done: `needs: { made: ['remedy', 'soap'], built: ['school', 'keep'] }`. Luxury goods are soap (the chandlery already calls soap a luxury). The keep is tier 2 now, so the assist can build it. The assist queues the apothecary, garden hall, chandlery, butcher, school, keep (and their inputs) once two cottages stand |
+| Home stages | stage 2 at 50 people, stage 3 at 100; no other unlock | done: `D.UNLOCK.homeStage2` 50, `homeStage3` 100; `upgrade()` gates homes by population in any level; the assist upgrades a home when the homes are short |
+| Home priority (owner, later 4 Dec) | manors are more efficient for the population than the goods they cost, so a manor is preferred to a cottage, a shack or a hut once unlocked | done as written: when homes are short, the assist queues manor, then cottage, then shack, then hut (`balanceNeeds`). Measured cost: see below |
 
 Runs: the first genealogical run is four seeds by six valleys, 0 to 50 people with five minutes of stability. Each candidate is 24 games. Three generations after that: pick the best of each to breed or vary.
 
 Check (4 Dec, after the builds): `node tools/c4_api_check.js` passes; one valley per world at `C4_POP=50`, seed 0: worlds 0 and 3 both reach 50 people and neither is balanced within 3000 s. Hunting lodges (17 to 22) and fisheries (17 to 21) are the most built workplaces by then; see the next check.
 
-## Shack triggers and the trade tiers (4 Dec, latest)
+## Home priority test (4 Dec, latest)
+
+Six valleys, seed 0, to 100 people (`--max 4200`):
+
+| Version | Reached 100 | Balanced |
+|---|---|---|
+| Huts first (shacks, no cottage or manor queued early) | 2249 to 2588 s | 6 of 6, by 2675 to 2931 s |
+| Cottage chain queued after two shacks, huts still first | 2478 to 2954 s | 5 of 6 |
+| Manor first (current rule, from the start) | 2548 to 4081 s | 4 of 6 (valleys 0 and 3 not balanced by 4200 s) |
+
+Manor first: manors built in one valley only (three, from 3275 s); cottages in two. The keep, apothecary, chandlery, butcher and herb garden were built before 100 people in most valleys, which costs stock and builders the huts did not need. So in the early game the manor chain slows growth.
+
+Open choices for the owner: (a) keep manor first from the start (as written); (b) manor first only from 100 people, when stage 3 opens and the huts run out; (c) back to huts first. The cottage's extra requirement is still to be named (the message said "Also Required for cottages" with no item).
+
 
 The shack needs sausages and cheese made (milk is in the cheese). The cheese maker, tailor and apothecary had no tier, so the assist could never build them; they are now tier 2 (from 50 people), like the other trades.
 
 Six valleys, seed 0, to 50 people, `--max 3000`: all six reach 50 and balance (2003 to 2765 s). Shacks built in valleys 2, 3 and 4 (4 to 5 each, first at 1996 to 2415 s); valleys 0, 1 and 5 never needed one (houses kept up). Every valley built one cheese maker.
 
-Cottage and manor rules: not changed yet. Recommendation is in the chat, waiting for the owner.
+Cottage and manor rules: see the table above; the cottage's extra requirement is still to be confirmed.

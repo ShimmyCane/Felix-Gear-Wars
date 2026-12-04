@@ -31,9 +31,9 @@
 
   var BUILD = {
     house:      { name: 'Hut',            size: 1, cost: { wood: 3, stone: 1 }, home: true, quality: 0, adults: 2, kids: 1, note: 'A small home for a couple and their children.' },
-    shack:      { name: 'Shack',          size: 2, w: 1, h: 2, cost: { wood: 4, stone: 1 }, home: true, quality: 1, needs: { made: ['sausages', 'cheese'] }, adults: 4, kids: 2, note: 'A little bigger than a hut, with a stove and a loft for the children. A shack is built once sausages and cheese have been made in the valley.' },
-    cottage:    { name: 'Cottage',        size: 2, cost: { wood: 8, stone: 5 }, home: true, quality: 2, needs: { made: ['cheese', 'cloth'] }, adults: 8, kids: 4, tiers: { adults: 1, kids: 1 }, note: 'Two rooms round a yard. Tailors work here, and families are happier. Each stage adds a room: one more adult and one more child.' },
-    manor:      { name: 'Manor',          size: 2, cost: { wood: 12, stone: 8 }, home: true, quality: 3, needs: { made: ['remedy'], built: ['school'] }, adults: 16, kids: 8, tiers: { adults: 2, kids: 2 }, note: 'The top home: several apartments under one roof. Apothecaries live here. Each stage adds apartments: two more adults and two more children.' },
+    shack:      { name: 'Shack',          size: 2, w: 1, h: 2, cost: { wood: 4, stone: 1 }, home: true, quality: 1, needs: { made: ['milk', 'beer', 'sausages'] }, adults: 4, kids: 2, note: 'A little bigger than a hut, with a stove and a loft for the children. A shack is built once milk, beer and sausages have been made in the valley.' },
+    cottage:    { name: 'Cottage',        size: 2, cost: { wood: 8, stone: 5 }, home: true, quality: 2, needs: { made: ['cheese', 'clothing'] }, adults: 8, kids: 4, tiers: { adults: 1, kids: 1 }, note: 'Two rooms round a yard. Tailors work here, and families are happier. Each stage adds a room: one more adult and one more child.' },
+    manor:      { name: 'Manor',          size: 2, cost: { wood: 12, stone: 8 }, home: true, quality: 3, needs: { made: ['remedy', 'soap'], built: ['school', 'keep'] }, adults: 16, kids: 8, tiers: { adults: 2, kids: 2 }, note: 'The top home: several apartments under one roof. Apothecaries live here. Each stage adds apartments: two more adults and two more children.' },
     townhall:   { name: 'Town hall',      size: 2, cost: { wood: 6, stone: 6 }, townhall: true, note: 'The Works gathers here. The Great Heart gear turns in its face and keeps the year. Everyone is a little happier for it.' },
     farm:       { name: 'Farm',           size: 2, role: 'farmer', cost: { wood: 6, stone: 2 }, farm: true, makes: 'grain', plots: 4, note: 'Four plots of wheat. A farmer plants them, one plant for every two plots, and brings the harvest in.' },
     pasture:    { name: 'Pasture',        size: 2, role: 'cowherd', cost: { wood: 4, stone: 1 }, every: 8, uses: { feed: 1 }, makes: 'milk', note: 'Cows eat feed and give milk, one for one. A cowherd tends them.' },
@@ -138,9 +138,9 @@
   };
 
   // Tier 2 and tier 3 buildings. Chapters 2 and 3 open them by level; a valley of enough people opens them too (UNLOCK).
-  var TIER2 = ['brewery', 'smithy', 'charcoal', 'mine', 'mason', 'forge', 'sty', 'coop', 'herbs', 'apiary', 'school', 'counting', 'bar', 'butcher', 'chandlery', 'sheepfold', 'weaver', 'cheesemaker', 'tailor', 'apothecary'];   // cheese, clothes and remedies open with the other trades from fifty people
-  var TIER3 = ['cart', 'market', 'hospital', 'keep', 'oilpress', 'brassworks', 'runetower', 'trading'];
-  var UNLOCK = { tier2: 100, tier3: 200 };   // people in the valley: tier 2 buildings and upgrade stage 2 at 100; tier 3 buildings and stage 3 at 200
+  var TIER2 = ['brewery', 'smithy', 'charcoal', 'mine', 'mason', 'forge', 'sty', 'coop', 'herbs', 'apiary', 'school', 'counting', 'bar', 'butcher', 'chandlery', 'sheepfold', 'weaver', 'cheesemaker', 'tailor', 'apothecary', 'keep', 'cottage', 'manor'];   // cheese, clothes and remedies open with the other trades from fifty people
+  var TIER3 = ['cart', 'market', 'hospital', 'oilpress', 'brassworks', 'runetower', 'trading'];
+  var UNLOCK = { tier2: 100, tier3: 200, homeStage2: 50, homeStage3: 100 };   // people in the valley: tier 2 buildings and upgrade stage 2 at 100; tier 3 buildings and stage 3 at 200; a cottage or manor goes to stage 2 at 50 people and stage 3 at 100 (population only)
   // Pars: twice the AI assist's best recorded time, rounded up to ten seconds (research/campaign4-assist-scores.json);
   // a level the assist cannot finish yet keeps its first par. The rule: research/campaign4-levels.md.
   var LEVELS = [
