@@ -1,136 +1,97 @@
-# Chapter 6: The Lord of the Pines
+# Chapter 6: The Wrong Road
 
-The pine forest began where the road went up. The trees were tall and dark, and their branches reached over the road like
-a roof made of needles.
+Mara did not sleep that night either. There was the count to check, and then to check again, and somewhere in the middle the sky went grey. Every time she added it up, the woman's voice came in between. *Three for a hill with nothing on it. It would be easier.*
 
-Wend Tarrow had met the wagon at the edge of the pines with twelve archers from the Whistling Wood, as she had promised
-Mara long ago. Now she walked at the front, with her bow across her back and her quiver full of arrows. The archers walked behind her in
-a long, careful line. Nobody spoke. Even the goats were quiet.
+At dawn on the sixth day only Tam was up. Mara climbed onto the bench beside him. Her eyes felt full of sand.
 
-"Keep your heads down," said Wend. "And keep your eyes up."
+At the fork below the pines, a note was nailed to the signpost.
 
-"Why both?" asked Tam, who was holding his hat on with one hand.
+*PINES ROAD BLOCKED. TREES DOWN. TAKE THE RIVER ROAD. MEET YOU AT THE WATER MEADOWS. W.*
 
-"Because the trees are watching," said Wend, and then she grinned, so Tam would know she was joking. Mostly.
+W was for Wend Tarrow, captain of the archers, who was to meet them at the pines. It was on the road plan.
 
----
+The signpost's lantern hung cold, with soot on its latch. On any other morning, Mara would have counted it.
 
-The first stone came out of nowhere.
+Mara read the note once. She did not turn it over. She did not wake anyone, or send anyone up the pines road to look. She tucked it into the ledger.
 
-*Whump!* It bounced off the road, right in front of the wagon, and rolled into the ditch with a cloud of dust. The horses reared. Tam shouted. The
-goats bleated in a bunch.
+"The river road," she said.
 
-Then a second stone came down, and a third. They fell out of the branches like rain made of rock.
+Tam had dreaded the dark pines since the valley. "The river road," he agreed, gladly.
 
-"Shields up!" shouted Wend. The archers lifted their shields, and the stones bounced off them with loud *clonks*.
+He was so glad that after a mile he began to sing, a little, under his breath. The river road was flat and easy. Then it was wet. Then it was mud.
 
-"Who is throwing them?" yelled Dov, from under a shield of his own.
+By noon the water meadows were under water. Brown water spread across the fields and came up round the wheels. It came up through the boards of the goat cart, and in at the bottom of the grain chest.
 
-"The trees are throwing them," said Juno, crouching behind the wagon wheel with her notebook pressed to her chest. "Look up.
-Look at the top."
+Mara stood still on the bench. She was in the bakehouse again, with the water at her shoulder. She could not move her hands.
 
-Mara looked up. High above the road, where the trunks were thickest, the branches were moving. They moved slowly, with a
-creak like an old door, and each time they moved, a stone dropped out of them.
+"Push!" shouted Dov. He and Sela were in the water, shoulders to the boards. The goats complained, one at a time. Pim climbed into the goat cart without being asked, lifted out the seed sack, and carried it up onto the bench.
 
-"Oh my," said Mara.
+Mara looked at the sack beside her, dry. Then she could move again.
 
----
+Nobody was waiting at the water meadows. There was no Wend, no archers, nobody at all. There was only water, and a heron, which flew away.
 
-Wend drew her bow. She aimed carefully at the branch with the biggest stone. She let the arrow fly.
+It was dark by the time they had dragged the wagon back to the fork.
 
-*Thock.* The arrow stuck fast in the bark. The branch shook, and a deep voice rumbled through the whole forest, like thunder
-under a hill.
+A day gone.
 
-"OW."
+Pim took the note out of the ledger and turned it over. On the back was a black thumbprint.
 
-Everyone stopped. Even the stones stopped falling for a moment.
+"You didn't ask me," said Pim.
 
-"Who said that?" asked Tam, very quietly.
+Pim was not angry. It was worse than angry.
 
-"The tree did," said Juno.
+Mara sat with the pencil over the page.
 
-A huge face slowly formed in the bark of the biggest pine. It had deep grooves for eyes, a long crooked nose, and a mouth
-made of a split in the wood. It looked down at them, not angrily, but very grumpily, the way a sleepy old dog looks at
-children who wake it up.
+"I could leave today out," she said slowly. "Nobody would know but me. And every number after it would be wrong, all the way to the Keep."
 
-"Go away," said the face. "I am busy being the Lord of the Pines."
+"Or?" said Dov.
 
-"Are you?" asked Mara politely.
+"Or I write it down, and everybody sees it."
 
-"Yes. It is a very important job. I stand here. I throw things. I make people go away." The face sighed, and a little shower
-of pine needles drifted down. "It is also very boring."
+She wrote it down.
 
----
+*Lost: one day. One sack. Keep: 2.*
 
-Wend put down her bow, very slowly. She walked forward, out of the line of archers, until she was standing right beneath the
-great trunk. The face looked down at her.
+"I read it once," said Mara. Counting once was how a village got surprised.
 
-"You're one of the bowmen," said the Lord. "You hurt my branch."
+Then she said sorry to each of them, one at a time, because a sorry said to everybody at once is not quite a sorry.
 
-"I'm sorry," said Wend. "I didn't mean to hurt you. I was trying to stop the stones. The stones were landing on my friends."
+She began with Tam, at the horses' heads.
 
-"Your friends," said the Lord, and his voice went gruff. "Your friends are always so noisy. They should be more careful."
+"I was glad of the river road," said Tam. "I sang. That makes it mine too."
 
-Wend did not answer for a moment. She looked up at the great, creaking face, and she seemed to be remembering something
-very far away.
+"No," said Mara. "You drive. I chose. It's mine."
 
-"Why do you throw the stones?" she asked.
+Dov was wringing out his sleeves. She said it to him.
 
-"Because the Horde came," said the Lord. "A long time ago. They came with their rust and their red coats and their
-counting sticks. They took my name. They said a name was too much trouble for a tree. So now I am only the Lord of the Pines.
-That is not a name. That is a job."
+"Well," said Dov, and nothing else.
 
-"What was your name?" asked Mara gently.
+She said it to Sela, who nodded once, and to Anselm, who patted her hand.
 
-The Lord's grooves seemed to deepen. The pine needles shivered. "I do not remember," he said. "It has been so long since
-anybody called me by it. It is gone. Like a leaf in the wind."
+Pim was last, sitting on the wagon steps with the note.
 
----
+"I'm sorry," said Mara. "I should have asked you."
 
-Then Wend began to sing.
+Pim did not say it was all right.
 
-It was not loud. It was a soft, low song, like the ones she had heard as a girl in the Whistling Wood, from her grandmother,
-who had sung it while she sewed. The song had a line in it that went up, and then down, and then up again, very gently, like
-a cradle being rocked.
+"I know you're sorry," said Pim, and gave her back the note.
 
-Wend sang the first verse. The Lord was quiet. She sang the second verse, and the branches stopped creaking.
+Mara put it in the ledger, at the page with the lost day. "So I remember," she said.
 
-On the third verse, she stopped, and listened, and in the stillness, she said a word.
+Dov lifted the lid of the chest and put his hand inside. "Water's in the chest."
 
-It was a long word, with three soft parts in it, like a stream going over stones. *El-le-RITH-a.*
+"In the morning," said Mara. "In the light." She had counted by lamplight in a hurry once.
 
-The great face stopped moving. Its grooves softened. Then something happened that nobody expected: a single drop of golden sap
-ran down the bark, slowly, from the Lord's left eye, and shone in the light.
+Dov looked at the seed sack on the bench, and rubbed his stomach.
 
-"Elleritha," breathed the Lord. "That is my name. That is who I was."
+"Seed is next year's bread," said Mara. "Eat it now, and next year there is nothing to eat."
 
-"Yes," said Wend. "It is still yours, Elleritha."
+Dov nodded. He had only wanted somebody to say it.
 
-"Nobody has said it in a hundred years," said the Lord. He sounded very young, and very tired. "Oh, how kind. Oh, how very
-kind."
+"You're tired," he said.
 
-Then, with a long, peaceful sigh, the Lord of the Pines closed his eyes and went to sleep. The branches drooped, gently. The
-last stone fell from a branch, bounced softly in the moss, and stayed there.
+"I'm not," said Mara.
 
-The road was clear.
+That night Tam stood at the foot of the pines road. Every light between the trees was out, and the dark under the branches was thick and close. He stood there a long time. Then he came back to the wagon.
 
----
-
-"You knew his name," said Dov, as they walked past the great tree.
-
-"My grandmother sang it," said Wend, and her voice had gone strange and thoughtful. "I used to think it was just a song."
-
-"What else did she sing?" asked Juno.
-
-Wend looked back into the forest, the way somebody looks back at a house where they once lived.
-
-"Songs with a friend in them," she said. "A friend who used to whistle along with me, when we were little. She is not
-here now. I think I will have to see her again soon."
-
-Mara wrote the Lord's name in the ledger, very carefully, the way you would write something that was precious.
-
-*Elleritha. Given back.*
-
-Then, beneath it, a small, bright line she did not understand yet, but was sure she would.
-
-*Friend: whistling.*
+"I would rather be scared on the right road," he said, "than comfortable on the wrong one."

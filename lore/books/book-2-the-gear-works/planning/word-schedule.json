@@ -1,0 +1,13 @@
+{
+  "note": "Book 2 word spine, chosen by agent E after the short version (planning/revision-1) settled. Shared by tools/review_book1.py and tools/review_book1.js (--book 2). Eight words the text already uses for the book's ideas: counting with others (count, ledger), planting before eating (seed), the road-lights (light), giving that comes back (share), scouting and ground (scout, ford), and a line that holds together (ring). 'hush' is kept out (Book 1's word). taught = chapter where the word is first used in its meaning. callbacks = chapters that bring it back: the first within taught+1..taught+2, the second within taught+3..taught+7 \"late\": true lets the second callback fall anywhere from taught+1 to chapter 11 (ford is taught in ch 9, too late for the full window). Callback lines added in revision-1 only where they fit: seed (ch 2, the dry seed sack), share (ch 5, Ada: 'We share our fire'), scout (ch 11, Wend the Works' scout), ring (ch 10, a ring with a gap).",
+  "words": [
+    {"word": "count",  "taught": 1, "callbacks": [2, 4]},
+    {"word": "ledger", "taught": 1, "callbacks": [2, 5]},
+    {"word": "seed",   "taught": 1, "callbacks": [2, 6]},
+    {"word": "light",  "taught": 2, "callbacks": [3, 5]},
+    {"word": "share",  "taught": 4, "callbacks": [5, 8]},
+    {"word": "scout",  "taught": 7, "callbacks": [9, 11]},
+    {"word": "ring",   "taught": 8, "callbacks": [10, 11]},
+    {"word": "ford",   "taught": 9, "callbacks": [10, 11], "late": true}
+  ]
+}

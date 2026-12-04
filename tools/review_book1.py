@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
-"""Book 1 editing review: the numbers and checks for the passes in
-lore/books/book-1-the-waking-heart/planning/review-passes.md.
+"""Lore book editing review (Book 1 by default; any book with --book).
 
-    python3 -I tools/review_book1.py                  # the revision (planning/revision-1)
-    python3 -I tools/review_book1.py --dir published/current   # the live text
+    python3 -I tools/review_book1.py                  # Book 1, planning/revision-1
+    python3 -I tools/review_book1.py --dir published/current   # Book 1, the live text
+    python3 -I tools/review_book1.py --book 2 --dir planning/revision-1
+
+Targets come from <book>/planning/review-config.json when it exists:
+  {"targets": {"default": [lo, hi], "10": [lo, hi], "11": [lo, hi]}, "long_sentence": 30,
+   "by_dir": {"planning/revision-1": {"targets": {...}}}}   (a revision's own targets win)
+The word spine is checked only when <book>/planning/word-schedule.json exists.
 
 Checks, per chapter:
-  words     word count against the target (200 to 450; chapter 10, the climax, 200 to 650; the epilogue 400 to 550)
-  long      narration sentences over 30 words (a signal: read the page aloud)
+  words     word count against the target (from review-config.json; Book 1: 200 to 450,
+            chapter 10, the climax, 200 to 650, the epilogue 400 to 550)
+  long      narration sentences over the limit (default 30 words) (a signal: read the page aloud)
   very      the word "very" (a signal only, never a target: a person judges each use)
 Checks, per word (planning/word-schedule.json, from word-spine.md):
   taught    the word appears in the chapter where it is explained
@@ -19,9 +25,25 @@ import argparse, csv, glob, json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-BOOK = os.path.join(ROOT, 'lore', 'books', 'book-1-the-waking-heart')
+BOOKS = os.path.join(ROOT, 'lore', 'books')
+BOOK = os.path.join(BOOKS, 'book-1-the-waking-heart')
 PLAN = os.path.join(BOOK, 'planning')
 SCHEDULE = os.path.join(PLAN, 'word-schedule.json')
+BOOK1_CONFIG = {'targets': {'default': [200, 450], '10': [200, 650], '11': [400, 550]}, 'long_sentence': 30}
+CONFIG = BOOK1_CONFIG
+
+
+def find_book(arg):
+    """'2', 'book-2' or the full folder name."""
+    for name in sorted(os.listdir(BOOKS)):
+        if name == arg or name.startswith(f'book-{arg}-') or name.startswith(f'{arg}-'):
+            return os.path.join(BOOKS, name)
+    raise SystemExit(f'no book folder matches {arg!r} in {BOOKS}')
+
+
+def target_for(num):
+    t = CONFIG['targets']
+    return tuple(t.get(str(num), t['default']))
 
 
 def chapter_files(folder):
@@ -55,9 +77,10 @@ def form_pattern(word):
 def check_chapter(num, text):
     body = narration(text)
     n_words = sum(len(words(s)) for s in sentences(body))
-    long_sentences = [s for s in sentences(body) if len(words(s)) > 30]
+    limit = CONFIG.get('long_sentence', 30)
+    long_sentences = [s for s in sentences(body) if len(words(s)) > limit]
     very = len(re.findall(r'\bvery\b', body, flags=re.I))
-    target = (400, 550) if num == 11 else (200, 650) if num == 10 else (200, 450)
+    target = target_for(num)
     if n_words < target[0]:
         status = 'short'
     elif n_words > target[1]:
@@ -99,21 +122,30 @@ def check_words(chapters_text, schedule):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--dir', default=os.path.join(PLAN, 'revision-1'),
-                    help='folder of chapter-NN.md files (default: planning/revision-1)')
+    ap.add_argument('--book', default='1', help="book number or folder name (default: 1)")
+    ap.add_argument('--dir', default='planning/revision-1',
+                    help='folder of chapter-NN.md files, relative to the book (default: planning/revision-1)')
     args = ap.parse_args()
+    global BOOK, PLAN, SCHEDULE, CONFIG
+    BOOK = find_book(args.book)
+    PLAN = os.path.join(BOOK, 'planning')
+    SCHEDULE = os.path.join(PLAN, 'word-schedule.json')
+    cfg = os.path.join(PLAN, 'review-config.json')
+    CONFIG = json.load(open(cfg, encoding='utf-8')) if os.path.exists(cfg) else BOOK1_CONFIG
+    rel = os.path.normpath(args.dir) if not os.path.isabs(args.dir) else os.path.relpath(args.dir, BOOK)
+    CONFIG = {**CONFIG, **CONFIG.get('by_dir', {}).get(rel, {})}  # a revision's own targets win
     folder = args.dir if os.path.isabs(args.dir) else os.path.join(BOOK, args.dir)
 
     files = chapter_files(folder)
     if not files:
         raise SystemExit(f'no chapter-NN.md files in {folder}')
     texts = {n: open(f, encoding='utf-8').read() for n, f in files}
-    schedule = json.load(open(SCHEDULE, encoding='utf-8'))
+    schedule = json.load(open(SCHEDULE, encoding='utf-8')) if os.path.exists(SCHEDULE) else {'words': []}
 
     chapter_rows = [check_chapter(n, texts[n]) for n in sorted(texts)]
     word_rows, problems = check_words(texts, schedule)
 
-    print(f'Book 1 review: {os.path.relpath(folder, ROOT)}\n')
+    print(f'Book review: {os.path.relpath(folder, ROOT)}\n')
     print(f"{'ch':>3} {'words':>6} {'target':>9} {'long':>5} {'very':>5}")
     for r in chapter_rows:
         print(f"{r['chapter']:>3} {r['words']:>6} {r['target']:>9} {r['long']:>5} {r['very']:>5}")
@@ -133,9 +165,10 @@ def main():
         for p in problems:
             print('  -', p)
     else:
-        print('\nNo word-spine problems.')
+        print('\nNo word-spine problems.' if word_rows else '\nNo word schedule for this book yet.')
 
     label = re.sub(r'[^A-Za-z0-9]+', '-', os.path.relpath(folder, BOOK)).strip('-')
+    os.makedirs(PLAN, exist_ok=True)
     out = os.path.join(PLAN, f'review-metrics-{label}.csv')
     with open(out, 'w', newline='', encoding='utf-8') as f:
         w = csv.writer(f)
