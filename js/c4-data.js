@@ -31,7 +31,7 @@
 
   var BUILD = {
     house:      { name: 'Hut',            size: 1, cost: { wood: 3, stone: 1 }, home: true, quality: 0, adults: 2, kids: 1, note: 'A small home for a couple and their children.' },
-    shack:      { name: 'Shack',          size: 2, w: 1, h: 2, cost: { wood: 4, stone: 1 }, home: true, quality: 1, adults: 4, kids: 2, note: 'A little bigger than a hut, with a stove and a loft for the children.' },
+    shack:      { name: 'Shack',          size: 2, w: 1, h: 2, cost: { wood: 4, stone: 1 }, home: true, quality: 1, needs: { made: ['sausages', 'milk'] }, adults: 4, kids: 2, note: 'A little bigger than a hut, with a stove and a loft for the children. A shack is built once sausages and milk have been made in the valley.' },
     cottage:    { name: 'Cottage',        size: 2, cost: { wood: 8, stone: 5 }, home: true, quality: 2, needs: { made: ['cheese', 'cloth'] }, adults: 8, kids: 4, tiers: { adults: 1, kids: 1 }, note: 'Two rooms round a yard. Tailors work here, and families are happier. Each stage adds a room: one more adult and one more child.' },
     manor:      { name: 'Manor',          size: 2, cost: { wood: 12, stone: 8 }, home: true, quality: 3, needs: { made: ['remedy'], built: ['school'] }, adults: 16, kids: 8, tiers: { adults: 2, kids: 2 }, note: 'The top home: several apartments under one roof. Apothecaries live here. Each stage adds apartments: two more adults and two more children.' },
     townhall:   { name: 'Town hall',      size: 2, cost: { wood: 6, stone: 6 }, townhall: true, note: 'The Works gathers here. The Great Heart gear turns in its face and keeps the year. Everyone is a little happier for it.' },
@@ -43,8 +43,8 @@
     hunting:    { name: 'Hunting lodge', size: 2, w: 1, h: 2, role: 'hunter', cost: { wood: 3, stone: 1 }, every: 6, hunt: true, buffer: 32, home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'A hunter brings in game from the woods. A family lives upstairs.' },
     store:      { name: 'Store',          size: 2, cost: { wood: 3 }, store: true, note: 'A second stockpile. Carriers bring the stock here.' },
     barn:       { name: 'Barn',           size: 2, role: 'farmer', cost: { wood: 4 }, every: 4, uses: { grain: 1 }, alt: { corn: 1 }, makes: 'feed', multiplier: 1.5, ownInputs: true, note: 'One grain makes one and a half feed for the animals: the barn is the efficient way to feed them.' },
-    mill:       { name: 'Mill',           size: 2, role: 'miller', cost: { wood: 2, stone: 3 }, every: 3, uses: { grain: 2 }, makes: 'flour', ownInputs: true, note: 'Two grain make one flour. The miller fetches the grain.' },
-    bakery:     { name: 'Bakery',         size: 2, role: 'baker', cost: { wood: 3, stone: 2 }, every: 3, uses: { flour: 1 }, makes: 'bread', alt: { flour: 1, honey: 1 }, altMakes: 'fancybread', altFirst: true, ownInputs: true, note: 'Flour makes bread. With honey as well, flour makes fancy bread, which keeps the people full for longer. The baker fetches the flour.' },
+    mill:       { name: 'Mill',           size: 2, role: 'miller', cost: { wood: 2, stone: 3 }, every: 3, uses: { grain: 1 }, multiplier: 2, makes: 'flour', ownInputs: true, note: 'One grain makes two flour. The miller fetches the grain.' },
+    bakery:     { name: 'Bakery',         size: 2, role: 'baker', cost: { wood: 3, stone: 2 }, every: 3, uses: { flour: 1 }, makes: 'bread', multiplier: 2, alt: { flour: 1, honey: 1 }, altMakes: 'fancybread', altFirst: true, altMultiplier: 1, ownInputs: true, note: 'Each flour makes two breads. With honey as well, flour makes fancy bread, which keeps the people full for longer. The baker fetches the flour.' },
     brewery:    { name: 'Brewery',        size: 2, role: 'brewer', cost: { wood: 3, stone: 2 }, every: 5, uses: { grain: 2 }, makes: 'beer', note: 'Two grain make a jug of beer.' },
     sawmill:    { name: 'Sawmill',        size: 2, role: 'sawyer', cost: { wood: 3, stone: 2 }, every: 4, uses: { wood: 2 }, makes: 'planks', ownInputs: true, note: 'Two logs make a plank. The sawyer fetches the logs.' },
     smithy:     { name: 'Smithy',         size: 2, role: 'ironsmith', cost: { wood: 3, stone: 3 }, every: 6, uses: { iron: 1, wood: 1 }, makes: 'tools', note: 'Iron and wood make a tool. Workers need tools.' },
@@ -94,6 +94,7 @@
   var WILD = { cap: 6, fishCap: 10, fishRefillsPerDay: 3, fishMeat: 2, pondStart: 6,
     spawnEveryDays: 2, spawnFactor: 0.75, spawnVariation: 0.2, blockSize: 10, perBlock: 3,
     bowHit: 0.6, shotTime: 1.5,
+    startHunting: 2, startFishing: 1,   // free play: the assist's hunting lodges and fisheries only start the food; farms carry it after that
     fleeRange: 5, fleeMiss: 0.5,      // people within 5 cells of a wood make its animals run: a shot is then half as likely to hit
     fishReach: 12 };                  // a fishery works only lakes within 12 cells of it (its fish monger lives by the lake)
 
@@ -389,7 +390,7 @@
       house: 'People need a home. A hut holds two grown-ups and three children.',
       shack: 'A shack holds two grown-ups and two children, and the people need somewhere to sleep.',
       farm: 'The farm grows the grain. Grain is the start of the bread.',
-      mill: 'The mill grinds two grain into one flour.',
+      mill: 'The mill grinds one grain into two flour.',
       bakery: 'The bakery makes bread from flour: the food for the people.',
       forester: 'The forester plants the trees and fells the mature ones: wood for building. It takes a while to get going, so it comes early and one for every few people.',
       mason: 'The stone mason digs the stone for the walls.',

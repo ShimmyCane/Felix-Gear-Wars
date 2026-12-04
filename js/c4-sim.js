@@ -1012,7 +1012,7 @@
       actLeg(hp, D.TAVERN.sitting, function () {
         var seat = freeSeat(S, h);
         if (seat < 0) { if (item === 'meat') S.reserved[item] -= needUnits; k.amt = 0; return false; }
-        if (item === 'meat') { S.reserved[item] -= needUnits; if (S.stock[item] < needUnits) { k.amt = 0; return false; } S.stock[item] -= needUnits; }
+        if (item === 'meat') { S.reserved[item] -= needUnits; if (S.stock[item] < needUnits) { k.amt = 0; return false; } S.stock[item] -= needUnits; S.made.sausages += 1; }   // two meat make a sausage
         else { if ((h.inbox[item] || 0) < 1) { k.amt = 0; return false; } h.inbox[item] -= 1; }
         eat(S, v, item === 'meat' ? 'sausages' : item);
         if (drink && S.stock.beer >= 1) { S.stock.beer -= 1; eat(S, v, 'beer'); }
@@ -1530,7 +1530,7 @@
     b.t = 0;
     var used = d[src] || d.uses;
     for (var u in used) b.inbox[u] -= used[u];
-    yieldOut(S, b, src === 'alt' && d.altMakes ? d.altMakes : d.makes, effOf(S, b.worker, b.type) * (d.multiplier || 1));   // a barn's multiplier: more feed from the same grain
+    yieldOut(S, b, src === 'alt' && d.altMakes ? d.altMakes : d.makes, effOf(S, b.worker, b.type) * (src === 'alt' && d.altMakes ? (d.altMultiplier || 1) : (d.multiplier || 1)));   // a barn's multiplier: more feed from the same grain
   }
 
   // A fisher walks to the nearest pond with fish in it, fishes, and walks the catch back to the fishery.
@@ -2217,7 +2217,15 @@
       return tier === 1 || (tier === 2 && people >= TIER2_AT);
     };
     var allowed = function (t) { return S.allowed.indexOf(t) >= 0 && tierOk(t); };
-    var out = [], add = function (t) { if (t && out.indexOf(t) < 0) out.push(t); };
+    // free play: hunting lodges and fisheries stop at their start counts; a home that needs goods made first waits for them
+    var queuedOf = function (t) { return st.queue.filter(function (q) { return q === t; }).length; };
+    var startCap = { hunting: D.WILD.startHunting, fishery: D.WILD.startFishing };
+    var out = [], add = function (t) {
+      if (!t || out.indexOf(t) >= 0) return;
+      if (S.level.free && startCap[t] !== undefined && countOf(S, t) + queuedOf(t) >= startCap[t]) return;
+      if (missingNeeds(S, t)) return;
+      out.push(t);
+    };
     var homesUnder = S.sites.concat(st.queue.map(function (t) { return { type: t }; })).filter(function (x) { return x.type === 'house' || x.type === 'shack'; }).length;
     var homing = homesUnder >= parallelNow(S);   // with stock to spare, several homes go up at once
     // no forester and little standing wood: the first forester comes before everything (nothing else makes wood)
@@ -2251,6 +2259,10 @@
     var freeAdults = S.villagers.filter(function (v) { return !v.job && isAdult(v); }).length;
     var carriers = Math.max(1, Math.ceil(carryShare(S) * people));
     if ((people + homeSlack(S) > homeCapacity(S) + HOME_SIZE * homesUnder || freeAdults < carriers) && !homing) { if (allowed('house')) add('house'); if (allowed('shack')) add('shack'); }
+    // a shack needs a sausage and milk made first: the barn feeds the pasture and the pig sty, and the tavern makes the sausage
+    if (S.level.free && allowed('shack') && missingNeeds(S, 'shack') && people + homeSlack(S) > homeCapacity(S)) {
+      ['barn', 'pasture', 'sty', 'bar'].forEach(function (t) { if (allowed(t) && countOf(S, t) + queuedOf(t) === 0) add(t); });
+    }
     // food grows with the people: farms about one for every fifteen, a mill and a bakery for every two farms,
     // a hunting lodge for every twenty-five, and a fishery
     var farmsWant = Math.ceil(people / 15);

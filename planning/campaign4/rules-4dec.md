@@ -16,12 +16,17 @@ Agreed with the owner. The free-play race now runs to 50 people with five minute
 | No trees, no game | if the local trees are all cut, hunters walk far for game; trees are then a shared resource for food and wood | done: the hunter walks to the nearest wood with game anywhere on the map, so when the local trees are cut he walks further (`huntStep`) |
 | Fish | fish come from nearby lakes; a depleted lake must regrow its stock before it can be fished again; fish mongers live near the lakes | done: depletion flag and regrowth to half cap (`p.depleted`, `fishRefillsPerDay` 3); a fishery works only lakes within 12 cells (`fishReach`). The assist places fisheries by water (3 cells) |
 | Tiers | a tier opens when at least one of each amenity it needs is unlocked | already the rule (`needs` on cottage and manor, `missingNeeds`); no change |
-| Space | a premium: many trees, and each home uses room | not built: needs a definition from the owner (placement already keeps homes off trees and rock) |
+| Food chain (owner, later 4 Dec) | one wheat makes two flour; one flour makes two breads (so one wheat makes four breads) | done: `mill` uses 1 grain, multiplier 2; `bakery` multiplier 2 (fancy bread with honey unchanged, `altMultiplier` 1) |
+| Corn | corn is a crop; eaten straight off the cob, or fed to the animals in the barn | unchanged (no new recipe given) |
+| Hunting and fisheries | only to get started; bigger settlements rely on agriculture | done for free play: the assist builds at most 2 hunting lodges and 1 fishery (`D.WILD.startHunting`, `startFishing`) |
+| Shack | needs sausages and milk made before it can be built | done: `needs: { made: ['sausages', 'milk'] }`; a sausage is counted as made when the tavern makes it from two meat; the assist builds the barn, pasture, pig sty and tavern when a shack is needed |
 
 Runs: the first genealogical run is four seeds by six valleys, 0 to 50 people with five minutes of stability. Each candidate is 24 games. Three generations after that: pick the best of each to breed or vary.
 
 Check (4 Dec, after the builds): `node tools/c4_api_check.js` passes; one valley per world at `C4_POP=50`, seed 0: worlds 0 and 3 both reach 50 people and neither is balanced within 3000 s. Hunting lodges (17 to 22) and fisheries (17 to 21) are the most built workplaces by then; see the next check.
 
-## Test after the build (4 Dec)
+## Test after the food chain (4 Dec, later)
 
-World 0, seed 0, to 50 people at 3000 s: 177 people, not balanced, 22 hunting lodges and 21 fisheries built. World 3: 140 people, not balanced, 17 and 17. The genealogical run has not been done yet.
+Six valleys, seed 0, to 50 people (`C4_POP=50`, `--max 3000`): all six reach 50 and balance. Balanced at 2123 s (world 1), 2217 (world 5), 2231 (world 2), 2644 (world 0), 2660 (world 3), 2690 (world 4). Hunting lodges 2 and fisheries 1 in the valleys checked. Mean score 56 to 68. No errors. World 0 never needed a shack (29 houses); world 3 built 6 shacks, the first at 1804 s.
+
+Known: the assist built 5 taverns in world 3 (the "meat piling up" rule), so the tavern count needs a look. The genealogical run has not been done yet.
