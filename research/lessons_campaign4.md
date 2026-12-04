@@ -92,3 +92,17 @@ Written after a review of the assist check, the diagnostic, the replay and the b
 - Spreading out costs walking time. Districts 9 to 12 cells out (not 15+) kept 2-3 close to its old time; the rest of the loss was mills hoarding grain, fixed by pausing a surplus maker whose input another building wants.
 - Run `canPlace` only on the top-ranked squares: scoring is cheap, the placement check is not.
 - The building panel shows only the chain around the tapped building (who makes its output, who else uses its inputs); the full tree stays behind a "Full chain" fold.
+
+## Tuning and the free play race (4 Dec)
+
+- Searching weights by playing the levels (`c4_tune.js`) beat hand tuning on chapters 4 and 5 (score 1.186 to 0.910 in one pass), but it trained on those levels only and chapters 1-3 got slower: put every level in the training set and keep the others as a guard.
+- Free play picks one of six valleys with `Math.random`, so runs differ for no visible reason. Pin the valley (`C4_WORLD`) before comparing anything, and judge a setting by its mean and worst case over all six, not one run.
+- Results jump a lot with small changes (hoard 150 gave 38 minutes to 100 people, 300 gave 52, 600 gave 48): a single valley cannot pick a winner.
+- The free-play "unemployed" rule added raw huts (forester, mason, hunting, fishery) for every three idle adults: about 45 huts and 1000+ wood by 100 people. Idle hands belong in a production chain once the raw stock is hoarded (`idleChain`).
+- The assist built one thing at a time, so a rich valley grew slowly: several buildings at once (`parallel` 2 or 3) reached 100 people sooner; four was too many for the builders.
+- A market is a tier 3 building: a check that went through the tier rules never allowed it, so no run built one.
+- Saved layouts must drop a site's claims on load: nobody is carrying afterwards, and a stale claim hid a site's missing wood for a whole level (the 2-3 mason wait).
+
+### Free play defaults, the combined sweep (4 Dec)
+- Settings that help alone can hide each other: homes-ahead 2 plus hoard 100 was slower (33:02) than hoard 100 alone (28:27), yet adding carriers 0.3 to both gave 18:11. Test combinations, over all six valleys.
+- A weight that wins in free play can hurt the chapter levels (carriers 0.3 slowed 2-2 and 2-3 by ~2x). Give free play its own keys (`freeCarryShare`, `freeHomeSlack`) and run `c4_assist_check.py --all` before keeping them.
