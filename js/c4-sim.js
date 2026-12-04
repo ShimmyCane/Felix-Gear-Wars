@@ -23,6 +23,7 @@
   var PAIRS = D.TRADE_PAIRS || {};
   var FOOD = ['bread', 'meat', 'cheese', 'eggs', 'sausages', 'fancybread', 'corn'];   // corn is eaten straight off the cob
   var W = D.WORK, ADULT = W.adultAge;
+  var TUNE = D.ASSIST.tune;   // the assist's balancing weights (data; tools/c4_tune.js searches for better ones)
 
   function zero() { var o = {}; RES.forEach(function (k) { o[k] = 0; }); return o; }
   function key(x, y) { return x + ',' + y; }
@@ -1115,8 +1116,8 @@
   // Labourers: the people carrying, building or fetching (not working a trade). No more than a quarter of the adults.
   var LABOUR = { supply: 1, labour: 1, haul: 1, run: 1, meal: 1 };
   // With the assist on, a larger share of the adults may build at once (the valley is then built faster).
-  var IDLE_FROM = 9;   // small valleys need every hand to build: the cap is lifted only from this many people
-  var IDLE_SPARE = 3;   // idle adults kept back before the carrier cap is lifted for a site's supplies
+  var IDLE_FROM = TUNE.idleFrom;   // small valleys need every hand to build: the cap is lifted only from this many people
+  var IDLE_SPARE = TUNE.idleSpare;   // idle adults kept back before the carrier cap is lifted for a site's supplies
   function idleAdults(S) { return S.villagers.filter(function (v) { return !v.job && !v.task && !v.enrolled && isAdult(v); }).length; }
   function laborCap(S) { return Math.max(1, Math.floor((S.carryReserve ? ASSIST_LABOUR : W.laborShare) * S.villagers.filter(isAdult).length)); }
   function laborers(S) { return S.villagers.filter(function (v) { return v.task && isAdult(v) && LABOUR[v.task.kind] && v.task.kind !== 'labour' && v.task.kind !== 'meal' && !v.task.own && !v.job; }).length; }   // a worker fetching for their own building is not a carrier
@@ -1126,8 +1127,8 @@
   // ---- the dispatcher: what needs doing, most urgent first ----
   // An item someone is waiting for that the stock cannot give: a working building short of it for its next cycle,
   // or a site still missing it. Output of this item is then carried before its building's store is full.
-  var LOW_STOCK = 12;   // below this, a building's output goes to the stock a load at a time, not only when its store is full
-  var SAW_KEEP = 6;   // planks in stock before the sawmill stops fetching logs while a building site waits for wood
+  var LOW_STOCK = TUNE.lowStock;   // below this, a building's output goes to the stock a load at a time, not only when its store is full
+  var SAW_KEEP = TUNE.sawKeep;   // planks in stock before the sawmill stops fetching logs while a building site waits for wood
   // a building site is still missing more of this item than the stock has to give
   function siteShort(S, item) {
     var need = 0;
@@ -2166,9 +2167,9 @@
   // a step at a time with stock to spare. A workplace is paused (its worker is pulled off) when the
   // building work has no one free, and is started again when someone is free.
   var FOOD_KINDS = ['bread', 'meat', 'cheese', 'eggs', 'sausages', 'fancybread', 'corn'];
-  var ASSIST_LABOUR = 0.15;  // the builder share with the assist on (the player's own share is WORK.laborShare)
-  var CARRY_SHARE = 0.1;     // the assist keeps this share of the people free to carry (at least one)
-  var AMPLE = 12;            // stock of an item that counts as ample: a workplace making it may be paused
+  var ASSIST_LABOUR = TUNE.labour;  // the builder share with the assist on (the player's own share is WORK.laborShare)
+  var CARRY_SHARE = TUNE.carryShare;     // the assist keeps this share of the people free to carry (at least one)
+  var AMPLE = TUNE.ample;            // stock of an item that counts as ample: a workplace making it may be paused
   var FOOD_PER_PERSON = 1;   // the stock of food the balancer keeps, in meals per person
   function countOf(S, t) { return S.buildings.concat(S.sites).filter(function (b) { return b.type === t; }).length; }
   function homeCapacity(S) {
@@ -2186,7 +2187,7 @@
     if (D.TIER3.indexOf(t) >= 0) return 3;
     return 0;
   }
-  var LOW_MATERIAL = 15;   // stone below this, with no mason, calls for the first mason
+  var LOW_MATERIAL = TUNE.lowMaterial;   // stone below this, with no mason, calls for the first mason
   function balanceNeeds(S, st) {
     var people = S.villagers.length, food = FOOD_KINDS.reduce(function (n, f) { return n + (S.stock[f] || 0); }, 0);
     var tierOk = function (t) {
@@ -2281,7 +2282,7 @@
     }
   }
   // Pause one workplace when building work waits for someone and no one is free; start paused ones again when free.
-  var PLANKS_ENOUGH = 60;   // planks in stock (each worth two wood) at which the sawmill stops and leaves the logs to the sites
+  var PLANKS_ENOUGH = TUNE.planksEnough;   // planks in stock (each worth two wood) at which the sawmill stops and leaves the logs to the sites
   function balanceWorkers(S, st) {
     // the sawmill stops while planks pile up and wood is short (the wood goes to the food and the homes), and starts again when planks run low
     var saw = S.buildings.filter(function (b) { return b.type === 'sawmill'; })[0];
@@ -2330,7 +2331,7 @@
   // A workplace whose goods pile up (SURPLUS or more) while another working building waits for one of its inputs is
   // paused, and the inputs it holds go back to the stock for the one that needs them (three mills turning grain into
   // flour, with a hundred flour in stock, left a brewery dry). It starts again once its goods run below SURPLUS_LOW.
-  var SURPLUS = 60, SURPLUS_LOW = 20;
+  var SURPLUS = TUNE.surplus, SURPLUS_LOW = TUNE.surplusLow;
   function pauseSurplus(S, st) {
     S.buildings.forEach(function (b) {
       var d = def(b.type), out = outputOf(b);
@@ -2362,7 +2363,7 @@
   // Sites waiting for wood or stone that the stock cannot give: up to two people fell trees (or quarry rocks) until it
   // is in stock again. A free adult goes first; otherwise a workplace whose goods are plentiful is paused and its worker
   // goes (never one that makes building materials). When the stock has some to spare, they go back and it starts again.
-  var GATHER_MAX = 2, GATHER_DONE = 20;
+  var GATHER_MAX = TUNE.gatherMax, GATHER_DONE = TUNE.gatherDone;
   var MATERIAL_MAKERS = ['forester', 'mason', 'sawmill', 'mine', 'charcoal'];
   function gatherWhenShort(S, st) {
     // a woodcutter or quarrier who has run out of work nearby: the workplace they came from starts again
@@ -2509,10 +2510,10 @@
   // first). Resource huts go to the outskirts, beside their trees, rocks, ore or water, with open ground round them
   // to plant and prospect in. If nothing fits that way, the nearest free square will do (small valleys).
   var ASSIST_RING = 3;        // cells (walking) kept open round the stockpile for the assist's buildings
-  var DISTRICT = 6;           // a district reaches this far (cells) from its centre
+  var DISTRICT = TUNE.district;           // a district reaches this far (cells) from its centre
   var OUTSKIRTS = { forester: 'tree', hunting: 'tree', mason: 'rock', mine: 'ore', fishery: 'water', charcoal: 'tree' };
   var TOWN_GAP = 1;           // open cells kept between two town buildings
-  var HUT_REACH = 14;         // a resource hut stands at most this far (cells) beyond the town's edge
+  var HUT_REACH = TUNE.hutReach;         // a resource hut stands at most this far (cells) beyond the town's edge
   var HUT_GAP = 2;            // and round a resource hut (it plants and prospects round it)
   function placedRects(S) {
     return S.buildings.concat(S.sites.filter(function (x) { return !x.upgrade; })).map(function (b) { return { x: b.cx, y: b.cy, w: fw(b), h: fh(b), type: b.type }; });

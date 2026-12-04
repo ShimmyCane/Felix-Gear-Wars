@@ -344,6 +344,24 @@
   // AI assist: how far ahead it looks (seconds), and the reason it gives a beginner for each building it places.
   var ASSIST = {
     horizon: 480,
+    // The assist's balancing weights. tools/c4_tune.js plays the levels with other values and keeps the ones that finish fastest.
+    tune: {
+      idleFrom: 9,        // people at which idle adults carry a site's supplies past the carrier cap...
+      idleSpare: 3,       // ...while more than this many are idle
+      lowStock: 12,       // an item below this: a workplace's output goes to the stock a load at a time
+      sawKeep: 6,         // planks in stock before the sawmill stops fetching logs while a site waits for wood
+      labour: 0.15,       // the carrier share of the adults with the assist on
+      carryShare: 0.1,    // the share of the people kept free to carry
+      ample: 12,          // an item at this stock counts as ample: its maker may be paused
+      lowMaterial: 15,    // stone below this, with no mason, calls for the first mason
+      planksEnough: 60,   // planks (worth two wood each) at which the sawmill stops
+      surplus: 60,        // an output piled up to this, while another building needs its input, pauses its maker...
+      surplusLow: 20,     // ...until the stock falls to this
+      gatherMax: 2,       // people sent to fell or quarry while sites are short
+      gatherDone: 20,     // stock at which they go back to their own work
+      district: 6,        // cells a district reaches from its centre
+      hutReach: 14        // cells a resource hut stands beyond the town's edge, at most
+    },
     // How many resource huts the assist keeps at each size of village: [people from, huts]. A hut is added while the village has
     // fewer than its step and the stock it makes is short: wood and stone below 'comfort' (a plank counts two wood),
     // food below 'food' times what the people eat. Foresters come early: the trees they plant take a while to grow.
