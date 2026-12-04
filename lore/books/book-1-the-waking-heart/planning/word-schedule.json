@@ -1,27 +1,14 @@
 {
-  "note": "Shared by tools/review_book1.py and tools/review_book1.js. taught = chapter where the word is explained. callbacks = chapters that bring it back: the first within taught+1..taught+2, the second within taught+3..taught+7. \"late\": true lets the second callback fall anywhere from taught+1 to the last chapter (11), for words taught too late in the book for the full window. [] means the book ends first. Keep in step with word-spine.md.",
+  "note": "Shared by tools/review_book1.py and tools/review_book1.js. Revised for revision-2 (the lean book): nine words that survive the cuts. taught = chapter where the word is explained or first used in its meaning. callbacks = chapters that bring it back: the first within taught+1..taught+2, the second within taught+3..taught+7. \"late\": true lets the second callback fall anywhere from taught+1 to the last chapter (11). [] means the book ends first. Keep in step with word-spine.md.",
   "words": [
-    {"word": "tick",  "taught": 1,  "callbacks": [3, 8]},
-    {"word": "gear",  "taught": 1,  "callbacks": [2, 5]},
-    {"word": "wind",  "taught": 1,  "callbacks": [3, 6]},
-    {"word": "count", "taught": 2,  "callbacks": [4, 7]},
-    {"word": "frown", "taught": 2,  "callbacks": [4, 5]},
-    {"word": "trill", "taught": 3,  "callbacks": [5, 6]},
-    {"word": "chirp", "taught": 3,  "callbacks": [4, 8]},
-    {"word": "mend",  "taught": 4,  "callbacks": [6, 7]},
-    {"word": "rust",  "taught": 4,  "callbacks": [5, 7]},
-    {"word": "still", "taught": 5,  "callbacks": [7, 10]},
-    {"word": "cogs",  "taught": 5,  "callbacks": [7, 10]},
-    {"word": "scowl", "taught": 6,  "callbacks": [7, 9]},
-    {"word": "patch", "taught": 7,  "callbacks": [9, 11]},
-    {"word": "doze",  "taught": 7,  "callbacks": [8, 10]},
-    {"word": "heavy", "taught": 8,  "callbacks": [10, 11]},
-    {"word": "light", "taught": 8,  "callbacks": [9, 11]},
-    {"word": "glow",  "taught": 9,  "callbacks": [10, 11], "late": true},
-    {"word": "hush",  "taught": 9,  "callbacks": [10, 11], "late": true},
-    {"word": "rest",  "taught": 10, "callbacks": [11]},
-    {"word": "calm",  "taught": 10, "callbacks": [11]},
-    {"word": "glint", "taught": 11, "callbacks": []},
-    {"word": "shush", "taught": 11, "callbacks": []}
+    {"word": "tick",  "taught": 1, "callbacks": [3, 8]},
+    {"word": "gear",  "taught": 1, "callbacks": [2, 5]},
+    {"word": "count", "taught": 2, "callbacks": [4, 7]},
+    {"word": "rust",  "taught": 4, "callbacks": [5, 7]},
+    {"word": "mend",  "taught": 4, "callbacks": [6, 11]},
+    {"word": "still", "taught": 5, "callbacks": [7, 10]},
+    {"word": "doze",  "taught": 8, "callbacks": [10]},
+    {"word": "glow",  "taught": 9, "callbacks": [10]},
+    {"word": "hush",  "taught": 9, "callbacks": [10]}
   ]
 }

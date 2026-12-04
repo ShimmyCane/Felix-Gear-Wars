@@ -1,0 +1,65 @@
+# Book 1, The Waking Heart: the bones (revision-2)
+
+The thinking pass before any polish. This is what the lean draft in `planning/revision-2/` is built on, why it is shaped this way, and what is still open.
+
+## Decisions
+
+- **Keep ten numbered chapters and an epilogue.** The episode shape works for read-aloud at 5 to 8: one neighbour, one want, one small change per chapter. Cutting chapters would not make the book stronger; cutting words inside them does.
+- **About 5,800 words, down from 8,160.** Chapters run 400 to 650 words, the epilogue up to 700. That is still long for a read-aloud book of this age, but it is a real cut of about 30 per cent, and every chapter now holds one scene. If you want the next step, the candidates are the race (ch 6) and the stranger (epilogue).
+- **Nine spine words, not 22.** The brief was 5 to 8 taught words, and the lean text only keeps words that appear naturally: tick, gear, count, rust, mend, still, doze, glow, hush. The other words came out of the text when the chapters were cut.
+- **The game carries the context.** Narrator glosses are almost gone. Only "to mend a thing is to make it whole again" and "to rest is to stop working for a while" remain, because they are the two places a child may not know the word from the scene. Everything else is shown in speech and action.
+
+## The spine, in one line
+
+Ivo learns that the Heart, like the wheel, is kept by many hands. Each neighbour who asks to be heard turns a little, and the Rust King, who tried to keep the Heart alone and stopped it, is the root of the rust.
+
+## The rising chain
+
+The stakes are not a separate threat; they are the rust, spreading from the stopped Heart. Each chapter moves it a step closer to the source.
+
+| Chapter | Rust, or the cost | What Ivo asks |
+|---|---|---|
+| 1 The Wheel | The Horde comes up the hill to make the Heart quiet | Why do you want it quiet? |
+| 2 The Pike Lord Counts | The Horde is lost and lonely | Would you like a hand with the counting? |
+| 3 The Whistle Thief | The trees go quiet; a quiet wood lets the Horde through | (Ivo claps; the Thief asks to be heard) |
+| 4 The Shiny Shield Captain | Rust on the shields, and Ned's broken shield | Your shields are lovely (true, and useful) |
+| 5 The Foggy Path | The chain of cogs is to be stopped, and would leave the bread cold | Would the bread still be warm? What would you like? |
+| 6 The Big Race | Clatter's horses, and the Horde kept busy | Who came second? Have you raced anybody else? |
+| 7 The Sleepy Wall | The wall that was ordered to hold the pass; black smoke over the pass | What would help you sleep? |
+| 8 Oda's Notebook | The birds stop singing; the rule is found | What does the wheel want from us? |
+| 9 The Grumpy Wizard and the Stars | The stars are dark; the smoke covers the sky | Then we'll count them. Carry it together. |
+| 10 The Rust Throne | The root: the King, who is too tired to stop being tired | Would you want to do it alone? |
+| Epilogue | The waves, as the Heart is kept | What would you like? |
+
+## What is in each chapter now
+
+- **1. The Wheel (534 words).** Oda's legs, the wheel, the copper gear turning the wrong way, Tin's arrival, Rivet's want. Cut: the three special things, the "saying" exchange beyond one line, the Horde's extra names.
+- **2. The Pike Lord Counts (441).** The loneliness, the counting, the smile nobody sees. Added: Pocket's brass gear (so "gear" comes back in ch 2).
+- **3. The Whistle Thief (554).** The clap, the hum, "I had forgotten what it feels like to be listened to." Cut: the archers, the second "far off". Added: the trees humming when the Heart ticks (so "tick" comes back in ch 3).
+- **4. The Shiny Shield Captain (474).** Brassback's list, the rain, Ned, the rust line, the mended shield.
+- **5. The Foggy Path (467).** The best chapter for the golden rule. Cut: the narrator's reveal about the bread, the "Ivo frowned" beat (now "Ivo tilted their head").
+- **6. The Big Race (477).** The second place, "You can see everybody's back," the please-prize. Still the weakest tie to the rest of the book (see open decisions).
+- **7. The Sleepy Wall (477).** The Pike Lord's order, the bed, the pillow, "wake me up at breakfast". Cut: the second "still" passage and the extra "very".
+- **8. Oda's Notebook (401).** The notebook, "that is a heavy thing for a child to carry," "What does the wheel want from us?" Fixed: "Nobody goes in… except me," and Nell's "kept by many hands" now matches the book.
+- **9. The Grumpy Wizard and the Stars (601).** The stairs, the counting, "carry it together," the stars. Fixed: "glow" no longer doubled in one sentence; Oda is at the door.
+- **10. The Rust Throne (689).** Over the 650 ceiling by about 40 words, to keep the closing rule ("And be good to each other, too") that the book is built on. The King, "would you want to do it alone?", the gap for Fogblade's gear, the turn together, the rule with its addition. The closing line is the far-off count, which is the one chapter-end hook I kept for the climax.
+- **Epilogue (672).** The waves, the gate, the captain's question, the letter. Cut: the price and crown lines, the "eight lands" list, the monks and shield casters, the bell duplicate (the bridge bell is now the one bell at the gate).
+
+## What I did not change
+
+- **The Ivo failure.** The spark notes asked for one. I did not add it, because the book is tight and a failure would add words. It is an open decision below.
+- **The tie in chapter 6.** The race is still charming but not connected to the rust. It is an open decision, not a fix.
+
+## Open decisions for the author
+
+1. **The race (ch 6).** Keep it as comedy, cut it, or tie it to the rust (for example, the Horde's companies are on the plain, and the race keeps them there).
+2. **The stranger (epilogue).** Give the stranger one line at the gate, or cut them.
+3. **A failure for Ivo.** Add one short beat where Ivo gets something wrong and asks for help, probably in ch 6 or ch 9.
+4. **The spine.** Keep nine words, or cut to eight?
+5. **Length.** Accept about 5,800 words, or go further?
+6. **Epilogue ending.** "But that is the beginning of another story" as its own line, or the book ends on Oda not arguing.
+7. **The fairness row** in `long-term/vocabulary.md` (Book 4). Not part of this book.
+
+## Still to do after the thinking
+
+The low-hanging fixes from the spark notes that the lean draft does not already cover: the remaining small continuity notes (the notebook's exact words, the lantern's rust handle in ch 9), a read-aloud pass by a child, and the schedule and tool numbers once the open decisions are settled.
