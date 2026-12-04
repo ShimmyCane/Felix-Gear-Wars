@@ -31,7 +31,7 @@ Everything else (gear costs, counters, cultures, the crown gear) is not carried 
 - **The captains do not meet each other.** The Thief's old friend Wend (ch 3), the wall's "told by a captain a long time ago" (ch 7), Clatter's "nobody has ever come second" (ch 6): each is planted and then dropped. Only the Pike Lord and Brassback come back, in the epilogue.
 - **The last chapter drops the thesis.** The Horde's new waves are met with walls, towers and a machine. The golden rule is not applied to them. The book answers "how do we stop the waves?" with gears, when its own question was "how do we treat the people we are afraid of?"
 - **Length is uneven.** Targets are 600 to 700 words. Chapter 1 is 1,205, chapter 10 is 1,038 and the epilogue is 1,162. Chapter 2 is 536, chapter 8 is 556 and chapter 7 is 582.
-- **Prose tics.** "very" appears 124 times across about 8,000 words (roughly once every 65 words). "nobody" 28 times, "alone" 10, "a little" 12, "tiny" 6, "terribly" 3, "many hands" 5 (in chapters 8 and 10). "Very" and "nobody" are doing the work that specific nouns and verbs should do.
+- **Prose tics.** "very" appears 81 times across about 8,400 words (about 10 per 1,000 words; a first count of 124 was a substring match that also caught "every" and "everybody"). "nobody" 28 times, "alone" 10, "a little" 12, "tiny" 6, "terribly" 3, "many hands" 5 (in chapters 8 and 10). "Very" and "nobody" are doing the work that specific nouns and verbs should do.
 
 ## 3. Structural fixes, in priority order
 
