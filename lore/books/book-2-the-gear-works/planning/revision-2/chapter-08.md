@@ -6,9 +6,7 @@ Below the road, on narrow terraces, grew thin grey-green oats.
 
 "Nothing else will grow up here," said Dov, who knew fields. "Too cold."
 
-Across the road, on bare rock, stood the Bronze Hall. The road ran straight into it, and its great gate was locked. Beside the gate, a small door stood open. From inside came a voice.
-
-"One," it said. *Tap*. "Two." *Tap*.
+Across the road, on bare rock, stood the Bronze Hall. The road ran straight into it, and its great gate was locked. Beside the gate, a small door stood open. From inside came the sound of counting.
 
 Inside, the Hall was round, like a pot turned upside down, and every inch of its walls was covered in shields.
 
@@ -34,7 +32,7 @@ She took the note from the fork out of the ledger and laid it beside the letter.
 
 "We did not write that," she said. "Two days ago a note like this sent me down the wrong road."
 
-Then she stopped. Pim was looking at her. Writing a mistake in your own book was one thing. Saying it to a stranger with a stick was another.
+Pim was looking at her. Writing a mistake in your own book was one thing. Saying it to a stranger was another.
 
 "I read it once," said Mara. "I was tired, and I did not turn it over. It cost us a day."
 
@@ -50,19 +48,15 @@ She stopped, because she had heard herself. Then she said the rest anyway.
 
 "Count with me. Then there is somebody."
 
-The Warden's mouth went thin. For a moment it seemed she would say no. Then she lifted her stick and pointed it at the first shield.
+The Warden's mouth went thin. Then she lifted her stick and pointed at the first shield.
 
 "One." *Tap*.
 
-"One," said Mara and Pim together. Juno's lips moved. She was counting in her head.
+"One," said Mara and Pim together. Juno counted in her head.
 
-"Two." *Tap*.
+Round the hall they went. The stick tapped. Mara and Pim counted. Dov sat down on Tam's bucket.
 
-"Two."
-
-Round the hall they went. The stick tapped. Mara and Pim counted. Outside, the wind blew, and Dov sat down on Tam's bucket.
-
-At about two hundred, the shields began to swim in front of Mara's eyes. Was that two hundred and six, or two hundred and sixteen? She had lost her place.
+At about two hundred, the shields began to swim in front of Mara's eyes, and she lost her place.
 
 Pim's voice did not stop. "Two hundred and seven. Two hundred and eight."
 
@@ -86,17 +80,17 @@ Under the grime, there was a pattern of little birds around the rim.
 
 ---
 
-Beyond the gate was the Hall's forge. It was cold. Grey ash lay in the hearth, and a spider had built a web across the bellows. Three shields leaned against the anvil, each with a crack through its rim.
+Beyond the gate was the Hall's forge. It was cold. A spider had built a web across the bellows. Three shields leaned against the anvil, each with a crack through its rim.
 
 Sela went straight to them, the way she went to anything broken. "These want mending."
 
-"They have wanted mending since spring," said the Warden. "There is no wood up here for a day's walk. Charcoal comes up the road by cart. Or it did." She looked at her letter. "Then I locked the gate. No cart has come all year."
+"They have wanted mending since spring," said the Warden. "There is no wood up here for a day's walk. Charcoal comes up the road by cart. Or it did." "Then I locked the gate. No cart has come all year."
 
 "So there are three gaps in your ring," said Pim.
 
 The Warden did not answer that, which was an answer.
 
-Mara opened the ledger. In the Wood column was a line she had written at Bramley Cross without thinking much about it. *Charcoal: 2 (Bramley, given).*
+Mara opened the ledger. In the Wood column was a line from Bramley Cross. *Charcoal: 2 (Bramley, given).*
 
 At Bramley, two sacks of charcoal had been nothing. Here, they were three shields.
 
@@ -104,7 +98,7 @@ At Bramley, two sacks of charcoal had been nothing. Here, they were three shield
 
 The Warden turned round. "Name your price."
 
-Mara could have asked for almost anything. She could see it in the way the Warden gripped her stick. She worked it out aloud instead, slowly.
+Mara could have asked for almost anything. Instead she worked it out aloud.
 
 "At Bramley Cross they have charcoal to the roof, and nobody to sell it to," she said. "Up here there is no wood for a day's walk. But oats grow where nothing else will." She looked down at the cold terraces. "One sack of oats, for the two of charcoal."
 
@@ -130,6 +124,6 @@ The Warden stood in the doorway with her stick under one arm, and watched them g
 
 "Polish it *properly*," she called.
 
-Then she went back inside, and they heard her counting the ring again, all the way round.
+Then they heard her counting the ring again.
 
 "Four hundred and eleven," she said, and then, after a moment, "and one shared."
