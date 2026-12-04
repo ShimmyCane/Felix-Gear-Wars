@@ -2,7 +2,7 @@
 
 Whistling came out of the Whistling Wood.
 
-It was a tune Ivo had never heard. It was clever and bright and very loud. It went up, then up again, then did a little trill at the top, like a bird that wanted a biscuit. A trill is one note shaken very quickly, the way a bird's voice wobbles at the top. A chirp is shorter and sharper, like a sparrow asking a question.
+It was a tune Ivo had never heard. It was clever and bright and loud. It went up, then up again, then did a little trill at the top, like a bird that wanted a biscuit. A trill is one note shaken quickly, the way a bird's voice wobbles at the top. A chirp is shorter and sharper, like a sparrow asking a question.
 
 "Who is that?" asked Nell.
 
@@ -40,7 +40,7 @@ Wend sat down on a log, put her bow across her knees, and began to sing.
 
 It was the old wood song, the one with the low hum underneath. Ivo hummed the hum. Nell clapped the beat. And the Thief, who had been whistling alone for years, stopped, and listened.
 
-Then, very quietly, she began to hum too.
+Then, quietly, she began to hum too.
 
 A little wind came down through the bracken. The trees began to hum. They hummed low, then louder, until the whole wood was humming like a big warm kettle. The archers in the bracken sang along, and their voices came out of the trees like birds coming home.
 

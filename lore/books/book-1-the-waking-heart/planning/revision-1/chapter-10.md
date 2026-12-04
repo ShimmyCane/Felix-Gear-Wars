@@ -2,7 +2,7 @@
 
 The Rust Throne stood on a hill of old broken gears. Its gates were made of rust so thick and lacy that the sun came through them in patterns on the ground.
 
-Ivo walked up to the gate with Nell on one side and Tin on the other, with Oda's lantern still in hand, because nobody had told them to put it down.
+Ivo walked up to the gate with Nell on one side and Tin on the other, Oda's lantern was still in hand, because nobody had told them to put it down.
 
 A cough came from behind the gate. Then a yawn, a very long one.
 
@@ -20,7 +20,7 @@ Inside, the throne room was big and quiet. Old gears turned slowly in the ceilin
 
 "So stop the Heart," said the King gently. "Please, Keeper. Let me sleep."
 
-Ivo sat down on the bottom step of the throne. Nell sat beside them. Tin looked up at the King with very wide eyes, and then sat down on the carpet, very carefully.
+Ivo sat down on the bottom step of the throne. Nell sat beside them. Tin looked up at the King with wide eyes, and then sat down on the carpet, very carefully.
 
 "Can I ask you something?" said Ivo.
 
@@ -40,11 +40,11 @@ He took off his crown and set it on the arm of the throne. Without it, he looked
 
 So they walked back down the broken road, over the bridge, and all the way up the hill to the Keeping Wheel. The wooden roof creaked in welcome.
 
-Under the roof, the wheel was still. The wrong-way gear turned very quietly in its dark corner, going backwards.
+Under the roof, the wheel was still. The wrong-way gear turned quietly in its dark corner, going backwards.
 
 Ivo knelt down and looked at it. There was a gap beside it, a small empty space where one more gear should have been. Ivo took Fogblade's little brass gear out of their pocket. It fitted the gap exactly, *clink*, with its teeth between the copper gear and the wheel.
 
-Oda came up the hill on her stick, very slowly, with her shawl pulled tight.
+Oda came up the hill on her stick, slowly, with her shawl pulled tight.
 
 "Turn it," said Oda. "Together."
 
@@ -56,12 +56,12 @@ The whole Heart ticked, true and steady, *tick*, *tick*, *tick*, like a kind hea
 
 The little copper gear went round the right way at last. Every gear on the wheel began to turn with it. The window in the big brass gear opened with a warm glow, and a tiny spearman tumbled out, and saluted the King.
 
-"Oh," said the King, very softly, and he smiled. "That is a good sound."
+"Oh," said the King softly, and he smiled. "That is a good sound."
 
 Then he yawned, sank back into the cushions, and began to doze. Soon he was fast asleep, with the blanket over his knees. Nobody woke him up. Nobody needed to.
 
 Far away by the bridge, a big, grumpy voice began to count again. This time it counted slowly, and it did not stamp at all.
 
-In the morning, the village wound the Keeping Wheel together. Oda did it on her good days, and Ivo on the others, and Nell held the handle while Tin counted the turns out loud, very seriously, all the way to one hundred and forty-one.
+In the morning, the village wound the Keeping Wheel together. Oda did it on her good days, and Ivo on the others, and Nell held the handle while Tin counted the turns out loud, seriously, all the way to one hundred and forty-one.
 
 And every morning after that, somebody in Cogsworth Meadow said the old rule before they began: "Be good to the gears, and they will be good to you." Then, because Ivo had added a line to it, they said the rest. "And be good to each other, too."

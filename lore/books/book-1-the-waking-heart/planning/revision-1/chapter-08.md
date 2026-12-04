@@ -28,7 +28,7 @@ Ivo read it twice. Then they looked up at Oda.
 
 Oda put the notebook down and rubbed her eyes. "Because you were so careful with the wheel. And I was afraid that if you knew the Heart was meant to tick forever, you would want to be the one who kept it ticking forever, all by yourself. That is a very heavy thing for a child to carry." Heavy does not always mean something you can lift. Sometimes it is a worry that will not get any lighter. The opposite of heavy is light, which is how a worry feels when it finally floats away.
 
-Ivo sat very still for a while. Tin climbed up on the step beside them, and saluted, and then sat down, very solemn, as if he understood, and began to doze.
+Ivo sat still for a while. Tin climbed up on the step beside them, and saluted, and then sat down, very solemn, as if he understood, and began to doze.
 
 "I'm not angry," said Ivo at last.
 
@@ -40,7 +40,7 @@ Ivo sat very still for a while. Tin climbed up on the step beside them, and salu
 
 "What does the wheel want from us?"
 
-Oda looked at the cupboard, and the notebook, and at Ivo's hands on the stair rail, which were small and brave and very steady.
+Oda looked at the cupboard, and the notebook, and at Ivo's hands on the stair rail, which were small, brave and steady.
 
 "To be kept by many hands," she said quietly. "That is what Cogsworth wrote. That is what I think, too."
 

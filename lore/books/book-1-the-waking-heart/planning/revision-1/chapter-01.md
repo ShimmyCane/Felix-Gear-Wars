@@ -46,7 +46,7 @@ At the top, the wooden roof creaked. Under it, the Keeping Wheel was as tall as 
 
 "You're turning the wrong way," said Ivo to the copper gear.
 
-The gear went *tick-tick-tick*, backwards, very quietly. It did not answer. Ivo decided it was shy.
+The gear went *tick-tick-tick*, backwards, softly. It did not answer. Ivo decided it was shy.
 
 Ivo fitted the handle into the crank and began to wind, turning it round and round to fill the wheel with power. *Click. Click. Click.*
 
@@ -58,7 +58,7 @@ Then, from deep inside the hill, there was a sound.
 
 *Tick.*
 
-A tick is the short, sharp sound a clock makes. This one was bigger, a big, round sound, like a stone dropping down a well. The oil can jumped on the boards. Down the hill, a cow sat down in surprise.
+A tick is the short, sharp sound a clock makes. This one was bigger: a round, deep sound, like a stone dropping down a well. The oil can jumped on the boards. Down the hill, a cow sat down in surprise.
 
 *Tick.*
 
@@ -68,7 +68,7 @@ The gear turned again. *Clack!*
 
 Something tumbled out of the window and landed on the floor with a bump.
 
-It was a spearman. He was tiny, the size of Ivo's thumb, and he wore a tin helmet much too big for him. He had a very serious face and a very pointy spear.
+It was a spearman. He was tiny, the size of Ivo's thumb, and he wore a tin helmet much too big for him. He had a serious face and a pointy spear.
 
 He sat up, rubbed his head, and said in a squeaky voice, "Private Tin, reporting for duty!"
 
@@ -76,7 +76,7 @@ He sat up, rubbed his head, and said in a squeaky voice, "Private Tin, reporting
 
 "The wheel did," said Tin. "It clicked me."
 
-Then he stood up very straight, and saluted. He saluted again, just to make sure.
+Then he stood up straight, and saluted. He saluted again, just to make sure.
 
 Ivo ran down the hill with Tin riding on their shoulder and holding on to one ear.
 
@@ -122,7 +122,7 @@ Rivet thought about it. "Do you have biscuits?"
 
 "We have biscuits," said Nell, so fast that everybody laughed.
 
-Ivo looked back up the hill. The little spearman had gone back to the door of the roof, and was standing very straight, guarding the Heart.
+Ivo looked back up the hill. The little spearman had gone back to the door of the roof, and was standing straight, guarding the Heart.
 
 "He is brave," said Ivo.
 

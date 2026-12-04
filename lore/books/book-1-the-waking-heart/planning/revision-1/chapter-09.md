@@ -32,7 +32,7 @@ So they went. Ivo carried the lantern. Nell held the back of Ivo's jumper. The A
 
 "One," said Ivo, on the first step.
 
-"Two," said Nell, very quietly.
+"Two," said Nell, quietly.
 
 "Three," said the wizard. "Four. Five. Do keep going, I'm counting too."
 
@@ -50,7 +50,7 @@ Ivo lifted the lantern. Nell touched the first brass star. It gave a little shiv
 
 One star lit. Then another. The smoke thinned, and through a patch of clear sky the night grew clear and deep. A third star came out, and a fourth, all the way down the hill and across the meadow.
 
-"Oh," said the Ash Wizard. He sat down on the top step, very suddenly, and put his smoking hat over his face. "Oh, oh. Oh."
+"Oh," said the Ash Wizard. He sat down on the top step, suddenly, and put his smoking hat over his face. "Oh, oh. Oh."
 
 "Are you crying?" asked Nell.
 

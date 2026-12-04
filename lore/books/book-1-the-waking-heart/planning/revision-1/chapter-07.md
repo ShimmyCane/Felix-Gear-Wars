@@ -1,8 +1,8 @@
 # Chapter 7: The Sleepy Wall
 
-The mountain pass was narrow, cold and very high. Right across the middle of it stood a wall.
+The mountain pass was narrow, cold and high. Right across the middle of it stood a wall.
 
-It was made of grey stone, with iron plates riveted across it, gone red with rust, and a face carved in the middle with a tiny wrinkle over one eye.
+It was made of grey stone, with iron plates riveted across it, gone red with rust. A face was carved in the middle, with a tiny wrinkle over one eye.
 
 The face snored.
 
@@ -44,7 +44,7 @@ They pulled the cart back up the pass.
 
 "It's a pillow," said Ivo. "Shaped like a hill. Oda says it's good for dreaming."
 
-The wall was still for a long time. Then, very carefully, it lowered itself, one plate at a time, until it lay along the side of the pass like a sleeping dog. Its head rested on the pillow, and its eyes were shut.
+The wall was still for a long time. Then, carefully, it lowered itself, one plate at a time, until it lay along the side of the pass like a sleeping dog. Its head rested on the pillow, and its eyes were shut.
 
 "Thank you," it said sleepily, and pulled Ivo's patchwork blanket up to its chin. "That was the first sensible question anybody has asked me in a hundred years. Wake me up at breakfast."
 

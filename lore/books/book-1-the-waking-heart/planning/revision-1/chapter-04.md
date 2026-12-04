@@ -6,7 +6,7 @@ Ivo, Nell and Wend walked up the hill road. At the top they found a captain stan
 
 "Good morning," said Ivo politely.
 
-"It is not a good morning," said the captain. "It is a morning on which I am not looked at." He turned round, very slowly, so that every shield caught the sun at once. "Look at them. Look at my shields."
+"It is not a good morning," said the captain. "It is a morning on which I am not looked at." He turned round slowly, so that every shield caught the sun at once. "Look at them. Look at my shields."
 
 Ivo looked. The shields were all shiny, and all different, and each had a small painted crest that Ivo did not know.
 
@@ -44,17 +44,17 @@ At the bottom of the hill, a boy stood in the rain. He was about Ivo's age, with
 
 Brassback looked at the shield on his back. He looked at Ned, who was holding his broken shield with both hands, and dripping.
 
-"Does anybody ever mend a shield?" asked Ned, very quietly, to nobody in particular. "Or do they just get thrown away?"
+"Does anybody ever mend a shield?" asked Ned quietly, to nobody in particular. "Or do they just get thrown away?"
 
 Brassback took one shield off his back, the smallest and shiniest of all, and walked down the hill to Ned. He held it out.
 
 "It's mine," said Brassback. He sniffed. "For now."
 
-Ned took it with both hands. His face went very red. "Thank you," he said.
+Ned took it with both hands. His face went red. "Thank you," he said.
 
 "Don't say thank you," said Brassback, going pinker than Ned. "Just keep it dry. Wet iron goes orange and crumbly, and that is called rust."
 
-Ivo and Nell grinned at each other. Nell rang the little bell on her raincoat, and the village children came running down the lane with a tin roof, a sack of rags and a pot of oil. They mended Ned's shield on the spot, while Brassback stood in the rain and pretended he was not watching. To mend a thing is to make it whole again.
+Ivo and Nell grinned at each other. Nell rang the little bell on her raincoat. The village children came running down the lane with a tin roof, a sack of rags and a pot of oil. They mended Ned's shield on the spot, while Brassback stood in the rain and pretended he was not watching. To mend a thing is to make it whole again.
 
 "It is still mine," he said to his boots, when the job was done. "But I suppose it can be borrowed."
 
