@@ -9,6 +9,21 @@ The same approach as Book 1 (`lore/books/book-1-the-waking-heart/planning/lesson
 - Lead: Mara Quill, the bookkeeper. The Heart rides in a wagon from the flooding valley up the long road to the Battlemage Keep.
 - Plan files: `arc.md`, `bible.md`, `beats.md`, `reviews/book-review.md`.
 
+## What Book 2 is for (from the author)
+
+Book 2 teaches, through story, the systems behind the game. Book 1 was about kindness at the scale of one wheel; Book 2 is about how a village and an army work. Each goal is carried by at least one chapter, as a story event with a reason, never a tutorial:
+
+1. **Delayed satisfaction:** spend now to have more later (plant before you eat, build the mill before the bread, wait for the forge).
+2. **A little economics:** the stores (food, wood, gold, runes) and what each is for; production chains (field, mill, bakery); trade; scarcity; what sharing or hoarding does to a store. The food sum must add up, because the sum is the lesson.
+3. **Logistics:** armies and villages on the move travel on food and carts. The wagon is a supply train. Running out of food stops everyone.
+4. **What an army is made of:** the roles (spears, archers, knights, shield casters, monks, wizards), why you need a mix, and that each takes time and stores to make.
+5. **A little tactics:** terrain (the marsh slows, the pines block missiles), scouting, choosing where to stand (the ford), timing.
+6. **Organisation and teamwork at scale:** roles, handing work on, a rota, trusting others to do their part.
+
+**The heart of the book is Mara's inner journey:** her hardships, and learning about the work outside her own job. She counts everything, and learns what the numbers stand for, and that a system of people works when each is trusted. Her learning is how the reader learns the systems.
+
+No two captains share a wound.
+
 ## Targets (set once; the review tool reads them from `review-config.json`)
 
 | Pass | Folder | Chapters | Ch 10 | Epilogue | Total |
@@ -29,7 +44,7 @@ python3 -I tools/lore_check.py
 1. **The whole-story map comes first.** Book 2 must agree with `lore/books/OVERARCHING.md` and with Book 1 as it now stands (`book-1-the-waking-heart/planning/revision-4/`, the newest intent, not yet published).
 2. **Name the antagonist, their want, and where the threat comes from in chapter 1.** Then check that every chapter moves toward or away from them.
 3. **Write the hero's want, flaw, wound, obstacle and change on one line each** before any chapter. Show the flaw early, a failure in the middle, and the change on the page, not just in speech.
-4. **Every game mechanic needs a story reason.** If the mechanic were removed, would the scene still make sense? The arc's "gameplay echoes" table is a list of suspects, not a requirement.
+4. **Every game mechanic needs a story reason.** In Book 2 the mechanics are wanted (see the goals above), but each must be a story event that teaches something, not a tutorial line.
 5. **Choose the word spine after the short draft**, from words that appear naturally (Book 2 has none yet). Gloss at most eight words.
 6. **Vary chapter endings on purpose.** Book 2 ends every chapter on a ledger line. That is a device, and may be a tic: decide.
 7. **Pay off every plant; cut every plant that is not paid off.**
