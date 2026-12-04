@@ -346,12 +346,12 @@
     horizon: 480,
     // The assist's balancing weights. tools/c4_tune.js plays the levels with other values and keeps the ones that finish fastest.
     tune: {
-      idleFrom: 9,        // people at which idle adults carry a site's supplies past the carrier cap...
+      idleFrom: 7,        // people at which idle adults carry a site's supplies past the carrier cap...
       idleSpare: 3,       // ...while more than this many are idle
       lowStock: 12,       // an item below this: a workplace's output goes to the stock a load at a time
       sawKeep: 6,         // planks in stock before the sawmill stops fetching logs while a site waits for wood
-      labour: 0.15,       // the carrier share of the adults with the assist on
-      carryShare: 0.1,    // the share of the people kept free to carry
+      labour: 0.2,       // the carrier share of the adults with the assist on
+      carryShare: 0.15,    // the share of the people kept free to carry
       ample: 12,          // an item at this stock counts as ample: its maker may be paused
       lowMaterial: 15,    // stone below this, with no mason, calls for the first mason
       planksEnough: 60,   // planks (worth two wood each) at which the sawmill stops

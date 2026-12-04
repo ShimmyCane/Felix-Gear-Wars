@@ -8,7 +8,7 @@
    "latest": {
     "time": 10.5,
     "stars": 3,
-    "run": 13
+    "run": 14
    },
    "best": {
     "time": 10.5,
@@ -24,7 +24,7 @@
    "latest": {
     "time": 84.5,
     "stars": 3,
-    "run": 13
+    "run": 14
    },
    "best": {
     "time": 62.2,
@@ -40,7 +40,7 @@
    "latest": {
     "time": 132.9,
     "stars": 3,
-    "run": 13
+    "run": 14
    },
    "best": {
     "time": 120,
@@ -54,9 +54,9 @@
    "title": "Sawmill, barn and storage",
    "par": 470,
    "latest": {
-    "time": 174.9,
+    "time": 227.7,
     "stars": 3,
-    "run": 13
+    "run": 14
    },
    "best": {
     "time": 174.9,
@@ -70,9 +70,9 @@
    "title": "The chain to cheese",
    "par": 1020,
    "latest": {
-    "time": 440.7,
+    "time": 696.9,
     "stars": 3,
-    "run": 13
+    "run": 14
    },
    "best": {
     "time": 440.7,
@@ -86,9 +86,9 @@
    "title": "The chain to the tavern",
    "par": 770,
    "latest": {
-    "time": 463.2,
+    "time": 361.6,
     "stars": 3,
-    "run": 13
+    "run": 14
    },
    "best": {
     "time": 341.3,
@@ -104,7 +104,7 @@
    "latest": {
     "time": 185.6,
     "stars": 3,
-    "run": 13
+    "run": 14
    },
    "best": {
     "time": 185.6,
@@ -118,17 +118,17 @@
    "title": "The chain to tools",
    "par": 1330,
    "latest": {
-    "time": 459.8,
+    "time": 439.7,
     "stars": 3,
-    "run": 13
+    "run": 14
    },
    "best": {
-    "time": 459.8,
+    "time": 439.7,
     "stars": 3,
-    "run": 12,
-    "change": "forester ratio (one per 6 people, built early); sawmill leaves logs to waiting sites; meal trips outside the carrier cap; saved layouts drop stale site claims (the 2-3 mason wait)"
+    "run": 14,
+    "change": "tuned weights (tools/c4_tune.js): idleFrom 7, labour 0.2, carryShare 0.15"
    },
-   "bestVsPar": 0.35
+   "bestVsPar": 0.33
   },
   "3-3": {
    "title": "The chain to clothing",
@@ -136,7 +136,7 @@
    "latest": {
     "time": 595.2,
     "stars": 3,
-    "run": 13
+    "run": 14
    },
    "best": {
     "time": 461.3,
@@ -781,6 +781,54 @@
     },
     "3-2": {
      "time": 459.8,
+     "stars": 3
+    },
+    "3-3": {
+     "time": 595.2,
+     "stars": 3
+    }
+   }
+  },
+  {
+   "run": 14,
+   "date": "2026-12-04",
+   "commit": "fb28bd3+edits",
+   "plans": "saved",
+   "change": "tuned weights (tools/c4_tune.js): idleFrom 7, labour 0.2, carryShare 0.15",
+   "finished": 9,
+   "levels": 9,
+   "totalSeconds": 2735,
+   "results": {
+    "1-1": {
+     "time": 10.5,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 84.5,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 132.9,
+     "stars": 3
+    },
+    "2-1": {
+     "time": 227.7,
+     "stars": 3
+    },
+    "2-2": {
+     "time": 696.9,
+     "stars": 3
+    },
+    "2-3": {
+     "time": 361.6,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 185.6,
+     "stars": 3
+    },
+    "3-2": {
+     "time": 439.7,
      "stars": 3
     },
     "3-3": {
