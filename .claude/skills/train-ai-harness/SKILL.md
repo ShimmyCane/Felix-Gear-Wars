@@ -68,6 +68,15 @@ The aim of this training is a free-play run that reaches 100 people fast and sta
 - Long sweeps run in the background and are waited on with a Monitor that ends when the output is complete. Never poll with sleeps. A restart kills foreground runs.
 - Public repo: first names only, no model names in commit messages. Commit and push to the working branch; open a draft PR; merge only when asked.
 
+## The 100 to 200 race (the next training)
+
+The next race starts from the 100-people state and runs to 200 people, then needs five minutes of balance after 200 (`--pop 200 --max 4800` or `6000`). Its start point is the checkpoint: `planning/campaign4/checkpoints/pop-100-build-order.md` (the build order to 100, twelve runs over two seeds).
+
+- **Start point:** the race starts at about 18:00 game time, with the 100-people build in place (the user's plan). In the data, 100 people is reached at a median of 15:08 on seed 0 and 16:36 to 16:55 across the two seeds, so 18:00 is a few houses later than the typical 100-people state. Record the start time and the population used in every 100-to-200 round.
+- **What gets built from 100 to 200** (the control setting, six valleys, seed 0, round 10; medians): houses 17 (from 15:18, at about 108 people, to about 27:51 at 200), then in some valleys hunting lodges (6 by 25:33 in 2 of 6 valleys), fishing (5 by 25:37, 2 of 6), a forester (2, 2 of 6), a mason (1, 2 of 6) and a store (1, 2 of 6). No cheese maker, cottage or manor is built in this window.
+- **Median times:** 100 people at 15:08 and 200 people at 27:46 (the control's own times, `R10-pop200-round10`).
+- **Food and housing** are the limits to watch: the food low point and the house count decide whether the population grows. Check the food series and the house count at every 100-to-200 round, not only the time.
+
 ## Free play defaults (4 Dec)
 
 Current free-play weights: `freeCarryShare` 0.3, `freeHomeSlack` 2, `idleHoard` 100, `parallel` 3, `idleChain` 1. Mean 18:11 to 100 people over six valleys, balanced 6/6, score 95 (sweep `D-combos-6-valleys`). This is the baseline to beat; it is the first variant of every new sweep.
