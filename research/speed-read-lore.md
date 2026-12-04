@@ -1,6 +1,6 @@
 # Speed read for the Lore books (research and build notes)
 
-Status: built on the Lore page (all four books), tested headless at 390, 768 and 1180 px. Not yet tested with readers, on an iPad, or by listening.
+Status: built on the Lore page (all four books), tested headless at 390, 768 and 1180 px. Not yet tested with readers or on an iPad.
 
 ## What the reader asked for
 
@@ -8,7 +8,7 @@ Status: built on the Lore page (all four books), tested headless at 390, 768 and
 - One letter in each word marked (red, and/or underlined), where the eye should land.
 - A guide line under the word, as an option.
 - Each option switched on or off on its own.
-- It works with the narration: the words follow the voice when it plays, and go at a set speed when it does not.
+- It is its own mode, separate from the narration: the words go at a set speed, from slow to fast.
 
 ## Research behind the approach
 
@@ -28,16 +28,14 @@ Take-away: the approach is well supported for quick reading of short text. Wheth
 
 ## What was built (Lore page, `lore.html`)
 
-- **Settings, "Speed read" panel**: the on/off switch, red letter (on by default), guide line (on by default), and words a minute (120 to 500, default 250). All remembered on the device.
+- **Settings, "Speed read" panel**: the on/off switch, red letter (on by default), guide line (on by default), and words a minute (100 to 500, default 250). All remembered on the device.
 - **Panel above the text**: the word in three parts, the focus letter in red and the guide line under it, and buttons for word back, play or pause, and word forward. It sticks to the top while the reader scrolls.
-- **With narration**: the words are timed inside each paragraph, from the paragraph's start and end in the recording. Within a paragraph, each word takes time by its letters, with extra time after a comma (about 3 letters' worth) and after a full stop (about 6). The shown word follows the audio. Play and pause control the narration.
-- **Without narration**: a timer goes through the words at the set speed, with the same extra time for long words, sentence ends and new paragraphs.
-- **A tap on a paragraph** starts the words at its first word and, with narration, moves the audio there.
-- **Chapters without a timing file** use each paragraph's share of the audio length, which is less exact.
+- **Timer**: the words go at the set speed, with extra time for long words, sentence ends and new paragraphs. Play and pause control it, and word back and forward step through it.
+- **Narration and speed read do not run together.** Turning speed read on pauses the narration. Starting the narration turns speed read off.
+- **A tap on a paragraph** starts the words at its first word.
 
 ## Limits
 
-- Word times inside a paragraph are estimates. They are right at the paragraph's start and end, and can drift between them. A real word-timing file would need the narration to be analysed again (`tools/make_lore_voice.py` would need to write word times).
+- The speed is a set rate, not the reader's own pace. Long words get a little more time, but nothing else adjusts to the page.
 - The panel's sticky position depends on the page's layout, which was only checked in headless Chromium.
-- The first words can appear before the narration reaches them, in the pause after the chapter title.
 - No one has read with it yet. Ask the readers whether the red letter, the guide line and the speed feel right, and whether the default 250 words a minute is too fast for them.
