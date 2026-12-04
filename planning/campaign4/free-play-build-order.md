@@ -74,7 +74,7 @@ Notes: the first nine steps are single economy buildings that bring the valley t
 
 ## Full build list, the control setting (carriers 0.36, hoard 70), two seeds
 
-Twelve runs: six valleys on seed 0 (round 7, `R7-genealogy-round7`) and six on seed 1 (round 9, `R9-genealogy-round9-seed1`). Median game time, the people living at that moment, and how many runs had it. Every run reached 100 people (median 16:55, range 13:37 to 20:21).
+Twelve runs: six valleys on seed 0 (round 7, `R7-genealogy-round7`) and six on seed 1 (round 9, `R9-genealogy-round9-seed1`). Median game time, the people living at that moment, and how many runs had it. Every run reached 100 people (each run's own time: median 16:36, range 13:37 to 20:21).
 
 Population milestones (median): 25 people at 3:34, 50 at 8:41, 75 at 13:48, 100 at 16:55.
 
@@ -122,6 +122,6 @@ Population milestones (median): 25 people at 3:34, 50 at 8:41, 75 at 13:48, 100 
 | 40 | 19:22 | 111 | House 28 | | 12 |
 | 41 | 20:26 | 118 | House 29 | | 12 |
 
-Houses after 29 are built in fewer runs (30 to 40 houses in the longest run), because those runs had not finished. The house times are medians, so they are not in step order across runs.
+Houses 30 and later appear in fewer runs (the longest run had 40 houses); I have not checked why. The house times are medians, so they are not in step order across runs.
 
 Notes: houses keep ahead of the people, so the population passes 100 only after houses 25 and 26. Houses 1 to 25 were all built before 100 people in every run; the forester and mason are optional steps, and no building type appears after the weaver before 100 people in these runs.
