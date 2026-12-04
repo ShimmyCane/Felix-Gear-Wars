@@ -122,7 +122,7 @@ Rivet thought about it. "Do you have biscuits?"
 
 "We have biscuits," said Nell, so fast that everybody laughed.
 
-Ivo looked back up the hill. The little spearman had gone back to the door of the roof, and was standing straight, guarding the Heart.
+Ivo looked back at the gate. The little spearman was still there, as straight as a pin, guarding it.
 
 "He is brave," said Ivo.
 

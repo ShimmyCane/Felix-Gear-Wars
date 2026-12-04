@@ -14,11 +14,11 @@ So they came, one company after another, marching up the road in their red coats
 
 "Then we need a wall," said Nell.
 
-"Then we need a wall," said Oda. "And a gate. And somebody at the gate who will ask what they want."
+"A wall, and a gate," said Oda. "And somebody at the gate who will ask what they want."
 
 ---
 
-The village built the wall together, and there was a patch of new stone where the old gate had stood. Tomas brought stones in the goat cart. The smiths of the Brass Hills sent heavy iron for the gate, and mended every old hinge they could find. Baron Brassback sent three shields, and then, after a long think, a fourth. By the end of the summer there was a good stone wall across the bottom of the meadow. It had a tower at each end, and a gate that Nell rang the bell beside.
+The village built the wall together, and there was a patch of new stone where the old fence had stood. Tomas brought stones in the goat cart. The smiths of the Brass Hills sent heavy iron for the gate, and mended every old hinge they could find. Baron Brassback sent three shields, and then, after a long think, a fourth. By the end of the summer there was a good stone wall across the bottom of the meadow. It had a tower at each end, and a gate that Nell rang the bell beside.
 
 But a wall only stands still. Somebody has to hold it.
 
@@ -54,7 +54,7 @@ The captain blinked. Nobody had asked her that before. "Our feet hurt," she said
 
 "Then come and sit by the fire," said Ivo, "and tell us the road."
 
-She sat. Brassback brought a blanket. The Pike Lord counted the steps to the fire, and got them right for once. The Thief gave one soft trill, so the feet could rest. A goat began to bleat, and Nell said, "Shush," which is hush said in a hurry. The captain stayed for tea.
+She sat. Brassback brought a blanket for her feet, and she was allowed to rest. The Pike Lord counted the steps to the fire, and got them right for once. The Thief whistled softly, so nobody would be startled. A goat began to bleat, and Nell said, "Shush," which is hush said in a hurry. The captain stayed for tea.
 
 Not every wave could be turned that way. Some needed the wall, and the gears, and the spearmen on the pegs. But the gate was open to anybody who would sit down and say what they wanted.
 

@@ -2,7 +2,7 @@
 
 The Rust Throne stood on a hill of old broken gears. Its gates were made of rust so thick and lacy that the sun came through them in patterns on the ground.
 
-Ivo walked up to the gate with Nell on one side and Tin on the other, Oda's lantern was still in hand, because nobody had told them to put it down.
+Ivo walked up to the gate with Nell on one side and Tin on the other. Oda's lantern was still in hand, because nobody had told them to put it down.
 
 A cough came from behind the gate. Then a yawn, a very long one.
 
@@ -31,6 +31,8 @@ Ivo sat down on the bottom step of the throne. Nell sat beside them. Tin looked 
 The King opened his heavy eyes. The gears above him turned slowly. He looked at Ivo, and then at the empty space on the throne beside him.
 
 "No," he said at last. "I would not want to rest alone. Nobody would. Not even a king."
+
+"Then come and help us keep it," said Ivo. "That way nobody has to keep it alone."
 
 To rest is to stop working for a while, and to be still until you have your strength back.
 
