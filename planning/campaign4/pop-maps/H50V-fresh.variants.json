@@ -1,0 +1,1346 @@
+[
+ {
+  "name": "control | s4 w0",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "control | s4 w1",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "control | s4 w2",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "control | s4 w3",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "control | s4 w4",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "control | s4 w5",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "control | s5 w0",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "control | s5 w1",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "control | s5 w2",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "control | s5 w3",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "control | s5 w4",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "control | s5 w5",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "control | s6 w0",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "control | s6 w1",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "control | s6 w2",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "control | s6 w3",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "control | s6 w4",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "control | s6 w5",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "control | s7 w0",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "control | s7 w1",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "control | s7 w2",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "control | s7 w3",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "control | s7 w4",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "control | s7 w5",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): control"
+ },
+ {
+  "name": "g2.6 | s4 w0",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.6 | s4 w1",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.6 | s4 w2",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.6 | s4 w3",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.6 | s4 w4",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.6 | s4 w5",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.6 | s5 w0",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.6 | s5 w1",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.6 | s5 w2",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.6 | s5 w3",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.6 | s5 w4",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.6 | s5 w5",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.6 | s6 w0",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.6 | s6 w1",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.6 | s6 w2",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.6 | s6 w3",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.6 | s6 w4",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.6 | s6 w5",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.6 | s7 w0",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.6 | s7 w1",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.6 | s7 w2",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.6 | s7 w3",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.6 | s7 w4",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.6 | s7 w5",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.6"
+ },
+ {
+  "name": "g2.3 | s4 w0",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.3 | s4 w1",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.3 | s4 w2",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.3 | s4 w3",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.3 | s4 w4",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.3 | s4 w5",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.3 | s5 w0",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.3 | s5 w1",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.3 | s5 w2",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.3 | s5 w3",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.3 | s5 w4",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.3 | s5 w5",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.3 | s6 w0",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.3 | s6 w1",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.3 | s6 w2",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.3 | s6 w3",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.3 | s6 w4",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.3 | s6 w5",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.3 | s7 w0",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.3 | s7 w1",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.3 | s7 w2",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.3 | s7 w3",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.3 | s7 w4",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.3 | s7 w5",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 1,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.3"
+ },
+ {
+  "name": "g2.1 | s4 w0",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ },
+ {
+  "name": "g2.1 | s4 w1",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ },
+ {
+  "name": "g2.1 | s4 w2",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ },
+ {
+  "name": "g2.1 | s4 w3",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ },
+ {
+  "name": "g2.1 | s4 w4",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ },
+ {
+  "name": "g2.1 | s4 w5",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 4,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ },
+ {
+  "name": "g2.1 | s5 w0",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ },
+ {
+  "name": "g2.1 | s5 w1",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ },
+ {
+  "name": "g2.1 | s5 w2",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ },
+ {
+  "name": "g2.1 | s5 w3",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ },
+ {
+  "name": "g2.1 | s5 w4",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ },
+ {
+  "name": "g2.1 | s5 w5",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 5,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ },
+ {
+  "name": "g2.1 | s6 w0",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ },
+ {
+  "name": "g2.1 | s6 w1",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ },
+ {
+  "name": "g2.1 | s6 w2",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ },
+ {
+  "name": "g2.1 | s6 w3",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ },
+ {
+  "name": "g2.1 | s6 w4",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ },
+ {
+  "name": "g2.1 | s6 w5",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 6,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ },
+ {
+  "name": "g2.1 | s7 w0",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ },
+ {
+  "name": "g2.1 | s7 w1",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ },
+ {
+  "name": "g2.1 | s7 w2",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ },
+ {
+  "name": "g2.1 | s7 w3",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ },
+ {
+  "name": "g2.1 | s7 w4",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ },
+ {
+  "name": "g2.1 | s7 w5",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 7,
+  "note": "Validation on fresh seeds 4 to 7 (not used by the search): g2.1"
+ }
+]
