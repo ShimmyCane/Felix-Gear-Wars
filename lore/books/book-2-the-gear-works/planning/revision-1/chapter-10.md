@@ -6,7 +6,7 @@ On the far bank sat Hush, her brass pole across her knees, and down the mountain
 
 Pim gave everyone a place, out loud.
 
-"Dov and Sela, at the stones, with the wagon poles for spears. Wend, your archers behind them, up on the bank. Tam, take the shield and stand by the Heart. Juno, your lamp. Anselm, in the middle, to sing." All here."
+"Dov and Sela, at the stones, with the wagon poles for spears. Wend, your archers behind them, up on the bank. Tam, take the Warden's shield and stand by the Heart. Juno, your lamp. Anselm, in the middle, to sing. All here."
 
 Spears in front, to stop what came close; bows behind, to reach what was far. Mara did not count it.
 
@@ -24,11 +24,9 @@ The village went still. Somebody's hand went to a lamp.
 
 The red coats waded in, one at a time over the stones. Dov and Sela pushed them back, but one got past and swung his spear at Pim.
 
-Tam had one breath to choose. He could step back behind the wagon, where it was safe, and leave a gap in the line. Or he could step in. He stepped in with the Warden's shield. The blow cracked his arm. He did not step back.
+Tam had one breath to choose. He could step back behind the wagon, where it was safe, and leave a gap in the line. Or he could step in. He stepped in with the shield. The blow cracked his arm. He did not step back.
 
-Mara looked at Hush. "She wants us quiet. She has wanted us quiet since the valley."
-
-"Juno. Would you cheer for Pim?"
+Mara looked at Hush. "She wants us quiet. She has wanted us quiet since the valley." She turned. "Juno. Would you cheer for Pim?"
 
 Juno did. Tam, white in the face, cheered for Sela. Dov cheered for Juno. The Thief clapped for Wend so hard her hat fell off. Anselm began the old wood song, and the line held steady on it.
 
