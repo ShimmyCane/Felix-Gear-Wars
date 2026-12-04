@@ -30,7 +30,7 @@ Mara sat on the end of the bench and broke a loaf in two. The Witch took half, b
 
 "Why do you take the lanterns?" asked Juno.
 
-"A woman came through," said the Witch. "Red coat. Black on her thumbs. She said she was from the Works, and the Works was coming to take every light in the marsh." "So I took them first."
+"A woman came through," said the Witch. "Red coat. Black on her thumbs. She said she was from the Works, and the Works was coming to take every light in the marsh. So I took them first."
 
 "Nobody came from the Works but us," said Mara. She wrote *Hush: says she is from us.*
 

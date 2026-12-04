@@ -6,8 +6,6 @@ Bramley Cross was where three roads met. Its fields had gone brown. Its mill sto
 
 Mara read it like a column of numbers. "No harvest, so nothing to mill. No mill, so no flour. No flour, so no bread. One breaks, and they all stop."
 
-"That's how it goes," said Dov.
-
 Faces watched from shut windows.
 
 At the well, a girl about Pim's age did not ask for anything at all, but her eyes went straight to the goat cart.
@@ -30,7 +28,7 @@ A cart rattled in from the third road. Its cheerful driver looked into the chest
 
 "Flour's scarce this year, so flour's dear," he said. "I'll give you twice the usual price for those nine. Then I'll sell it here, at a fair price for a hard year."
 
-"Nobody here can pay," said Ada quietly.
+"Nobody here can pay," said Ada.
 
 The trader shrugged. He was only honest about his price.
 
@@ -38,9 +36,9 @@ Mara touched her small purse. Gold would buy timber and tools at the Keep. Or th
 
 "We could share," said Dov.
 
-"No," said Mara. "Nothing grows at the Keep yet." "Three winters ago, after the flood, I counted the bakehouse loaves. Once, in a hurry, by myself. I missed a shelf the water had spoiled. The Works ate thin soup for nine days. I will not be wrong again."
+"No," said Mara. "Nothing grows at the Keep yet. Three winters ago, after the flood, I counted the bakehouse loaves. Once, in a hurry, by myself. I missed a shelf the water had spoiled. The Works ate thin soup for nine days. I will not be wrong again."
 
-Dov was quiet. "I was at that bakehouse window too," he said. "We got through because everybody brought soup. Not because of the count." "I know what it is to lose a mill. It took everything I had."
+Dov was quiet. "I was at that bakehouse window too," he said. "We got through because everybody brought soup. Not because of the count. I know what it is to lose a mill. It took everything I had. Share it."
 
 "Are you sure?" asked Mara.
 
@@ -62,6 +60,6 @@ That night the bakery chimney smoked, and the village set a long table of planks
 
 "How?"
 
-"I don't know yet." "Why keep three?"
+"I don't know yet. Why keep three?"
 
 "In case I am wrong," said Mara.
