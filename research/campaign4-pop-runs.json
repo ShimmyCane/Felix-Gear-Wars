@@ -2488,6 +2488,1093 @@
      "coins": 0
     }
    ]
+  },
+  {
+   "tag": "R1-genealogy-round1",
+   "date": "2026-12-04",
+   "maxSeconds": 4200,
+   "rows": [
+    {
+     "name": "best | w0",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1229,
+     "balancedAt": 1530,
+     "avgScore": 97,
+     "scoreAfter100": 99,
+     "people": 128,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "best | w1",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1035,
+     "balancedAt": 1336,
+     "avgScore": 94,
+     "scoreAfter100": 93,
+     "people": 135,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "best | w2",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 1021,
+     "balancedAt": 1322,
+     "avgScore": 95,
+     "scoreAfter100": 92,
+     "people": 144,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "best | w3",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 980,
+     "balancedAt": 1281,
+     "avgScore": 93,
+     "scoreAfter100": 100,
+     "people": 143,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "best | w4",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 1141,
+     "balancedAt": 1442,
+     "avgScore": 96,
+     "scoreAfter100": 95,
+     "people": 128,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "best | w5",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 1141,
+     "balancedAt": 1442,
+     "avgScore": 95,
+     "scoreAfter100": 98,
+     "people": 150,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "carry 0.2 | w0",
+     "tune": {
+      "freeCarryShare": 0.2,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1392,
+     "balancedAt": 1693,
+     "avgScore": 92,
+     "scoreAfter100": 93,
+     "people": 119,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "carry 0.2 | w1",
+     "tune": {
+      "freeCarryShare": 0.2,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1161,
+     "balancedAt": 1462,
+     "avgScore": 91,
+     "scoreAfter100": 92,
+     "people": 128,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "carry 0.2 | w2",
+     "tune": {
+      "freeCarryShare": 0.2,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 1456,
+     "balancedAt": 2149,
+     "avgScore": 84,
+     "scoreAfter100": 79,
+     "people": 144,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "carry 0.2 | w3",
+     "tune": {
+      "freeCarryShare": 0.2,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 1394,
+     "balancedAt": 1695,
+     "avgScore": 86,
+     "scoreAfter100": 91,
+     "people": 120,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "carry 0.2 | w4",
+     "tune": {
+      "freeCarryShare": 0.2,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 1165,
+     "balancedAt": 1466,
+     "avgScore": 94,
+     "scoreAfter100": 90,
+     "people": 132,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "carry 0.2 | w5",
+     "tune": {
+      "freeCarryShare": 0.2,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 1621,
+     "balancedAt": 2314,
+     "avgScore": 80,
+     "scoreAfter100": 75,
+     "people": 142,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "carry 0.4 | w0",
+     "tune": {
+      "freeCarryShare": 0.4,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1141,
+     "balancedAt": 1716,
+     "avgScore": 84,
+     "scoreAfter100": 83,
+     "people": 160,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "carry 0.4 | w1",
+     "tune": {
+      "freeCarryShare": 0.4,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1200,
+     "balancedAt": 1501,
+     "avgScore": 96,
+     "scoreAfter100": 98,
+     "people": 143,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "carry 0.4 | w2",
+     "tune": {
+      "freeCarryShare": 0.4,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 866,
+     "balancedAt": 1167,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 138,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "carry 0.4 | w3",
+     "tune": {
+      "freeCarryShare": 0.4,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 1021,
+     "balancedAt": null,
+     "avgScore": 66,
+     "scoreAfter100": 58,
+     "people": 294,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "carry 0.4 | w4",
+     "tune": {
+      "freeCarryShare": 0.4,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 901,
+     "balancedAt": 1400,
+     "avgScore": 96,
+     "scoreAfter100": 95,
+     "people": 174,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "carry 0.4 | w5",
+     "tune": {
+      "freeCarryShare": 0.4,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 960,
+     "balancedAt": 1261,
+     "avgScore": 96,
+     "scoreAfter100": 99,
+     "people": 132,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "slack 1 | w0",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 1,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1351,
+     "balancedAt": 1652,
+     "avgScore": 82,
+     "scoreAfter100": 76,
+     "people": 118,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "slack 1 | w1",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 1,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1350,
+     "balancedAt": 1651,
+     "avgScore": 95,
+     "scoreAfter100": 93,
+     "people": 121,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "slack 1 | w2",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 1,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 1366,
+     "balancedAt": 1667,
+     "avgScore": 95,
+     "scoreAfter100": 100,
+     "people": 122,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "slack 1 | w3",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 1,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 1341,
+     "balancedAt": 2472,
+     "avgScore": 82,
+     "scoreAfter100": 72,
+     "people": 160,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "slack 1 | w4",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 1,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 1288,
+     "balancedAt": 2068,
+     "avgScore": 83,
+     "scoreAfter100": 77,
+     "people": 144,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "slack 1 | w5",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 1,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 1033,
+     "balancedAt": 1334,
+     "avgScore": 96,
+     "scoreAfter100": 100,
+     "people": 146,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "slack 3 | w0",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 3,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1229,
+     "balancedAt": 1530,
+     "avgScore": 97,
+     "scoreAfter100": 99,
+     "people": 128,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "slack 3 | w1",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 3,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1035,
+     "balancedAt": 1336,
+     "avgScore": 94,
+     "scoreAfter100": 93,
+     "people": 135,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "slack 3 | w2",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 3,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 1021,
+     "balancedAt": 1322,
+     "avgScore": 95,
+     "scoreAfter100": 92,
+     "people": 144,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "slack 3 | w3",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 3,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 980,
+     "balancedAt": 1281,
+     "avgScore": 93,
+     "scoreAfter100": 100,
+     "people": 143,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "slack 3 | w4",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 3,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 1141,
+     "balancedAt": 1442,
+     "avgScore": 96,
+     "scoreAfter100": 95,
+     "people": 128,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "slack 3 | w5",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 3,
+      "idleHoard": 100,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 1141,
+     "balancedAt": 1442,
+     "avgScore": 95,
+     "scoreAfter100": 98,
+     "people": 150,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "hoard 75 | w0",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 75,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1046,
+     "balancedAt": 1398,
+     "avgScore": 90,
+     "scoreAfter100": 89,
+     "people": 138,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "hoard 75 | w1",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 75,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1151,
+     "balancedAt": 1452,
+     "avgScore": 95,
+     "scoreAfter100": 96,
+     "people": 140,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "hoard 75 | w2",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 75,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 932,
+     "balancedAt": 1232,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 142,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "hoard 75 | w3",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 75,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 1141,
+     "balancedAt": 1633,
+     "avgScore": 85,
+     "scoreAfter100": 84,
+     "people": 150,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "hoard 75 | w4",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 75,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 1087,
+     "balancedAt": 1388,
+     "avgScore": 96,
+     "scoreAfter100": 95,
+     "people": 132,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "hoard 75 | w5",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 75,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 1009,
+     "balancedAt": 1310,
+     "avgScore": 96,
+     "scoreAfter100": 96,
+     "people": 135,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "hoard 150 | w0",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 150,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1261,
+     "balancedAt": 1562,
+     "avgScore": 87,
+     "scoreAfter100": 95,
+     "people": 128,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "hoard 150 | w1",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 150,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1021,
+     "balancedAt": 1345,
+     "avgScore": 90,
+     "scoreAfter100": 89,
+     "people": 136,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "hoard 150 | w2",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 150,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 1535,
+     "balancedAt": 1875,
+     "avgScore": 87,
+     "scoreAfter100": 87,
+     "people": 124,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "hoard 150 | w3",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 150,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 1405,
+     "balancedAt": null,
+     "avgScore": 81,
+     "scoreAfter100": 79,
+     "people": 222,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "hoard 150 | w4",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 150,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 1347,
+     "balancedAt": 1660,
+     "avgScore": 87,
+     "scoreAfter100": 89,
+     "people": 127,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "hoard 150 | w5",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 150,
+      "parallel": 3,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 1381,
+     "balancedAt": 1768,
+     "avgScore": 85,
+     "scoreAfter100": 88,
+     "people": 138,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "parallel 2 | w0",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 2,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1200,
+     "balancedAt": 1501,
+     "avgScore": 97,
+     "scoreAfter100": 97,
+     "people": 135,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "parallel 2 | w1",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 2,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1681,
+     "balancedAt": 1982,
+     "avgScore": 94,
+     "scoreAfter100": 96,
+     "people": 141,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "parallel 2 | w2",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 2,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 1500,
+     "balancedAt": 1801,
+     "avgScore": 96,
+     "scoreAfter100": 94,
+     "people": 138,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "parallel 2 | w3",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 2,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 1305,
+     "balancedAt": 2149,
+     "avgScore": 85,
+     "scoreAfter100": 76,
+     "people": 149,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "parallel 2 | w4",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 2,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 1261,
+     "balancedAt": 1562,
+     "avgScore": 96,
+     "scoreAfter100": 95,
+     "people": 128,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "parallel 2 | w5",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 2,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 1200,
+     "balancedAt": 1501,
+     "avgScore": 94,
+     "scoreAfter100": 94,
+     "people": 124,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "parallel 4 | w0",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 4,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1229,
+     "balancedAt": 1530,
+     "avgScore": 97,
+     "scoreAfter100": 99,
+     "people": 128,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "parallel 4 | w1",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 4,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1035,
+     "balancedAt": 1336,
+     "avgScore": 94,
+     "scoreAfter100": 93,
+     "people": 135,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "parallel 4 | w2",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 4,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 1021,
+     "balancedAt": 1322,
+     "avgScore": 95,
+     "scoreAfter100": 92,
+     "people": 144,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "parallel 4 | w3",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 4,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 980,
+     "balancedAt": 1281,
+     "avgScore": 93,
+     "scoreAfter100": 100,
+     "people": 143,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "parallel 4 | w4",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 4,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 1141,
+     "balancedAt": 1442,
+     "avgScore": 96,
+     "scoreAfter100": 95,
+     "people": 128,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "parallel 4 | w5",
+     "tune": {
+      "freeCarryShare": 0.3,
+      "freeHomeSlack": 2,
+      "idleHoard": 100,
+      "parallel": 4,
+      "idleChain": 1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 1141,
+     "balancedAt": 1442,
+     "avgScore": 95,
+     "scoreAfter100": 98,
+     "people": 150,
+     "markets": 0,
+     "coins": 0
+    }
+   ]
   }
  ]
 }
