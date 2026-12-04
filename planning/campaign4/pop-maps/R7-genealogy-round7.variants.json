@@ -1,0 +1,536 @@
+[
+ {
+  "name": "control carry .36 hoard 70 | w0",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "Best so far (round 5 and 6), the control for round 7"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w1",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "Best so far (round 5 and 6), the control for round 7"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w2",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "Best so far (round 5 and 6), the control for round 7"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w3",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "Best so far (round 5 and 6), the control for round 7"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w4",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "Best so far (round 5 and 6), the control for round 7"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w5",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "Best so far (round 5 and 6), the control for round 7"
+ },
+ {
+  "name": "market 100 | w0",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "marketAt": 100
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "a market once 100 wood is in stock (never tried in free play)"
+ },
+ {
+  "name": "market 100 | w1",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "marketAt": 100
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "a market once 100 wood is in stock (never tried in free play)"
+ },
+ {
+  "name": "market 100 | w2",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "marketAt": 100
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "a market once 100 wood is in stock (never tried in free play)"
+ },
+ {
+  "name": "market 100 | w3",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "marketAt": 100
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "a market once 100 wood is in stock (never tried in free play)"
+ },
+ {
+  "name": "market 100 | w4",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "marketAt": 100
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "a market once 100 wood is in stock (never tried in free play)"
+ },
+ {
+  "name": "market 100 | w5",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "marketAt": 100
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "a market once 100 wood is in stock (never tried in free play)"
+ },
+ {
+  "name": "rich wood 100 | w0",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "richWood": 100
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "wood counts as rich at 100 (was 120)"
+ },
+ {
+  "name": "rich wood 100 | w1",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "richWood": 100
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "wood counts as rich at 100 (was 120)"
+ },
+ {
+  "name": "rich wood 100 | w2",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "richWood": 100
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "wood counts as rich at 100 (was 120)"
+ },
+ {
+  "name": "rich wood 100 | w3",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "richWood": 100
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "wood counts as rich at 100 (was 120)"
+ },
+ {
+  "name": "rich wood 100 | w4",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "richWood": 100
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "wood counts as rich at 100 (was 120)"
+ },
+ {
+  "name": "rich wood 100 | w5",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "richWood": 100
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "wood counts as rich at 100 (was 120)"
+ },
+ {
+  "name": "rich stone 40 | w0",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "richStone": 40
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "stone counts as rich at 40 (was 60)"
+ },
+ {
+  "name": "rich stone 40 | w1",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "richStone": 40
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "stone counts as rich at 40 (was 60)"
+ },
+ {
+  "name": "rich stone 40 | w2",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "richStone": 40
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "stone counts as rich at 40 (was 60)"
+ },
+ {
+  "name": "rich stone 40 | w3",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "richStone": 40
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "stone counts as rich at 40 (was 60)"
+ },
+ {
+  "name": "rich stone 40 | w4",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "richStone": 40
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "stone counts as rich at 40 (was 60)"
+ },
+ {
+  "name": "rich stone 40 | w5",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "richStone": 40
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "stone counts as rich at 40 (was 60)"
+ },
+ {
+  "name": "hut reach 10 | w0",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "resource huts sit within 10 cells of their trees or rock (was 14)"
+ },
+ {
+  "name": "hut reach 10 | w1",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "resource huts sit within 10 cells of their trees or rock (was 14)"
+ },
+ {
+  "name": "hut reach 10 | w2",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "resource huts sit within 10 cells of their trees or rock (was 14)"
+ },
+ {
+  "name": "hut reach 10 | w3",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "resource huts sit within 10 cells of their trees or rock (was 14)"
+ },
+ {
+  "name": "hut reach 10 | w4",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "resource huts sit within 10 cells of their trees or rock (was 14)"
+ },
+ {
+  "name": "hut reach 10 | w5",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "resource huts sit within 10 cells of their trees or rock (was 14)"
+ },
+ {
+  "name": "district 4 | w0",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "district": 4
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "a new district starts 4 cells out (was 6)"
+ },
+ {
+  "name": "district 4 | w1",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "district": 4
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "a new district starts 4 cells out (was 6)"
+ },
+ {
+  "name": "district 4 | w2",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "district": 4
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "a new district starts 4 cells out (was 6)"
+ },
+ {
+  "name": "district 4 | w3",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "district": 4
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "a new district starts 4 cells out (was 6)"
+ },
+ {
+  "name": "district 4 | w4",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "district": 4
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "a new district starts 4 cells out (was 6)"
+ },
+ {
+  "name": "district 4 | w5",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "district": 4
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "a new district starts 4 cells out (was 6)"
+ }
+]
