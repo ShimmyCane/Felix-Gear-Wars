@@ -24,6 +24,17 @@
   .loreCard { background: var(--panel); border: var(--line) solid var(--ink); border-radius: 18px; padding: 18px 20px; box-shadow: 0 4px 0 rgba(43,26,18,.25); }
   .loreCard p { font-size: 19px; line-height: 1.55; margin: 0 0 14px; border-radius: 8px; transition: background .25s; padding: 2px 6px; margin-left: -6px; margin-right: -6px; }
   .loreCard p.reading { background: #fff0a6; box-shadow: inset 4px 0 0 var(--gold); }
+  /* speed read: one word at a time above the text; the focus letter is the one the eye lands on */
+  .rsvp { position: sticky; top: 0; z-index: 30; margin: 8px 0; padding: 8px 12px; background: var(--panel); border: var(--line) solid var(--ink); border-radius: 16px; box-shadow: 0 3px 0 rgba(43,26,18,.25); }
+  .rsvp[hidden] { display: none; }
+  .rsvpWord { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; min-height: 40px; font-size: 26px; font-weight: 800; }
+  .rsvpWord #rL { text-align: right; white-space: pre; }
+  .rsvpWord #rR { text-align: left; white-space: pre; }
+  .rsvp.red #rF { color: #c0392b; }
+  .rsvpLine { display: none; height: 3px; margin: 4px 0 2px; background: var(--ink); border-radius: 2px; }
+  .rsvp.line .rsvpLine { display: block; }
+  .rsvpBtns { display: flex; gap: 6px; justify-content: center; margin-top: 6px; }
+  .rsvpBtns button { min-height: 40px; min-width: 52px; padding: 0 10px; border: 2px solid var(--ink); border-radius: 12px; background: var(--btn); color: var(--ink); font-weight: 800; font-size: 16px; }
   .loreFab { position: fixed; right: 18px; bottom: 102px; width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--ink); background: var(--btn); color: var(--ink); box-shadow: 0 4px 0 rgba(43,26,18,.35); font-size: 30px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 5; }
   .loreFab[hidden] { display: none; }
   .loreFab:active { transform: translateY(2px); }
@@ -173,6 +184,14 @@
     <label class="loreCheck"><input id="optMusic" type="checkbox" checked> Quiet music under the story</label>
     <label class="loreCheck"><input id="optSounds" type="checkbox" checked> Story sounds (the tick, the bell, the clap)</label>
 </div></details>
+<details class="setPanel" data-panel="speed-read"><summary>Speed read</summary><div class="setBody">
+    <label class="loreCheck"><input id="rsvpOpt" type="checkbox"> Speed read: one word at a time, above the text</label>
+    <label class="loreCheck"><input id="rsvpRed" type="checkbox" checked> Red letter: the letter your eye lands on</label>
+    <label class="loreCheck"><input id="rsvpLineOpt" type="checkbox" checked> Guide line under the word</label>
+    <div class="speedRow"><label for="wpmSlider">Words a minute, when there is no audio</label><output id="wpmOut" for="wpmSlider">250</output></div>
+    <input id="wpmSlider" type="range" min="120" max="500" step="10" value="250" aria-label="Words a minute">
+    <p class="loreNote">With the narration on, the words follow the voice. Without it, they go at this speed; a long word, or the end of a sentence, waits a little longer. Your choices are remembered on this device.</p>
+</div></details>
 <details class="setPanel" data-panel="page-ratings"><summary>Page ratings</summary><div class="setBody">
     <label class="loreCheck"><input id="optDraft" type="checkbox" checked> Page ratings: rate each page and leave a note (at the bottom of the page); in book 4, also show your sheet and the choices it does not allow yet</label>
     <p class="loreNote">Notes are kept on this device with the game's notes (⚙️ in the game), and sent to the family database when you are signed in there.</p>
@@ -196,6 +215,11 @@
   <div id="loreBooks" class="loreBooks" role="group" aria-label="Books"></div>
   <nav id="loreNav" class="loreNav" aria-label="Chapters"></nav>
   <span id="loreStub" class="loreStub" hidden></span>
+  <section id="rsvp" class="rsvp" aria-label="Speed read" hidden>
+    <div class="rsvpWord" aria-live="off"><span id="rL"></span><span id="rF"></span><span id="rR"></span></div>
+    <div class="rsvpLine" aria-hidden="true"></div>
+    <div class="rsvpBtns"><button id="rBack" type="button" aria-label="Back one word">&#8249; word</button><button id="rPlay" type="button" aria-label="Play">&#9654;</button><button id="rFwd" type="button" aria-label="Forward one word">word &#8250;</button></div>
+  </section>
   <article class="loreCard" id="loreCard"></article>
   <section id="loreChoices" class="loreChoices" aria-label="What do you do?" hidden></section>
   <details id="loreSheet" class="loreSheet" hidden><summary>Your sheet</summary><div id="loreSheetBody"></div></details>
@@ -348,6 +372,138 @@
     setPanel.hidden = !open; setBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
   setSpeed(speed);
+  // ---- speed read: one word at a time above the text, in step with the narration when it plays (or at a set speed without it) ----
+  var RS_KEY = 'fgw.lore.rsvp', rs = { on: false, red: true, line: true, wpm: 250 };
+  try { var rv = JSON.parse(localStorage.getItem(RS_KEY) || 'null'); if (rv) { rs.on = !!rv.on; rs.red = rv.red !== false; rs.line = rv.line !== false; rs.wpm = Math.max(120, Math.min(500, +rv.wpm || 250)); } } catch (e) { /* storage blocked: defaults */ }
+  function rsSave() { try { localStorage.setItem(RS_KEY, JSON.stringify(rs)); } catch (e) { /* storage blocked: keep for this visit */ } }
+  var rsBox = document.getElementById('rsvp'), rsL = document.getElementById('rL'), rsF = document.getElementById('rF'), rsR = document.getElementById('rR');
+  var rsPlay = document.getElementById('rPlay'), rsWords = [], rsKey = null, rsIdx = 0, rsTimer = 0;
+  // the focus letter sits about a third of the way into the word, as in other speed-reading apps; punctuation stays outside it
+  function rsSplit(w) {
+    var m = /^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/u.exec(w), core = Array.from(m[2] || w), n = core.length;
+    var o = n <= 1 ? 0 : n <= 5 ? 1 : n <= 9 ? 2 : n <= 13 ? 3 : 4;
+    return [m[1] + core.slice(0, o).join(''), core[o] || '', core.slice(o + 1).join('') + m[3]];
+  }
+  function audioTimed() { return !!audio.getAttribute('src') && isFinite(audio.duration) && audio.duration > 0; }
+  // the words of the chapter, each with the time it starts: from the paragraph times in the recording, or (no timing file) from the paragraph's share of the audio
+  function rsBuild() {
+    rsWords = [];
+    var ps = card.children, useT = timing && timing.paras && timing.paras.length === ps.length, useW = !useT && audioTimed() && weights.length === ps.length;
+    for (var p = 0; p < ps.length; p++) {
+      var toks = (ps[p].textContent || '').split(/\s+/).filter(Boolean), wts = [], total = 0, acc = 0, s = null, e = null;
+      toks.forEach(function (w) {
+        var end = w.slice(-1), pause = /[.!?]/.test(end) ? 6 : /[,;:]/.test(end) ? 3 : 0;
+        var len = Math.max(1, Array.from(w.replace(/[^\p{L}\p{N}]/gu, '')).length);
+        var x = len + 1 + pause; wts.push(x); total += x;
+      });
+      if (useT) { s = timing.paras[p][0]; e = timing.paras[p][1]; }
+      else if (useW) { s = weights[p].from * audio.duration; e = weights[p].to * audio.duration; }
+      toks.forEach(function (w, i) {
+        rsWords.push({ p: p, text: w, t0: s === null ? null : s + (e - s) * acc / total });
+        acc += wts[i];
+      });
+    }
+    rsKey = { node: card.firstChild, timing: timing, dur: audioTimed() ? audio.duration : 0 };
+    rsIdx = 0;
+  }
+  function rsEnsure() {
+    if (!rsKey || rsKey.node !== card.firstChild || rsKey.timing !== timing || rsKey.dur !== (audioTimed() ? audio.duration : 0)) rsBuild();
+  }
+  function rsTimed() { return rsWords.length > 0 && rsWords[0].t0 !== null; }
+  function rsShow(i) {
+    rsIdx = i; var w = rsWords[i];
+    if (!w) { rsL.textContent = ''; rsF.textContent = ''; rsR.textContent = ''; return; }
+    var s = rsSplit(w.text); rsL.textContent = s[0]; rsF.textContent = s[1]; rsR.textContent = s[2];
+  }
+  function rsWordAt(sec) {
+    var lo = 0, hi = rsWords.length - 1, ans = 0;
+    while (lo <= hi) { var mid = (lo + hi) >> 1; if (rsWords[mid].t0 <= sec) { ans = mid; lo = mid + 1; } else hi = mid - 1; }
+    return ans;
+  }
+  // without the audio: a word takes 60 s / wpm, longer for a long word, a sentence end or a new paragraph
+  function rsDelay(i) {
+    var w = rsWords[i].text, end = w.slice(-1), len = Array.from(w.replace(/[^\p{L}\p{N}]/gu, '')).length;
+    var f = 1 + Math.max(0, len - 6) * 0.08;
+    if (/[.!?]/.test(end)) f *= 2.2; else if (/[,;:]/.test(end)) f *= 1.5;
+    if (rsWords[i + 1] && rsWords[i + 1].p !== rsWords[i].p) f *= 1.4;
+    return 60000 / rs.wpm * f;
+  }
+  function rsStep() {
+    rsShow(rsIdx);
+    rsTimer = setTimeout(function () {
+      if (rsIdx >= rsWords.length - 1) { rsStop(); return; }
+      rsIdx++; rsStep();
+    }, rsDelay(rsIdx));
+  }
+  function rsStop() {
+    clearTimeout(rsTimer); rsTimer = 0;
+    rsPlay.innerHTML = '&#9654;'; rsPlay.setAttribute('aria-label', 'Play');
+  }
+  function rsPlaying() { return rsTimer !== 0 || (!audio.paused && rsTimed()); }
+  function rsSetPlayIcon() {
+    var on = rsPlaying();
+    rsPlay.innerHTML = on ? '&#10074;&#10074;' : '&#9654;'; rsPlay.setAttribute('aria-label', on ? 'Pause' : 'Play');
+  }
+  function rsSync() {
+    if (!rs.on || !rsTimed() || audio.paused) return;
+    rsEnsure();
+    var i = rsWordAt(audio.currentTime);
+    if (i !== rsIdx || !rsL.textContent && !rsF.textContent) rsShow(i);
+  }
+  function rsApply() {
+    rsBox.hidden = !rs.on;
+    rsBox.classList.toggle('red', rs.red); rsBox.classList.toggle('line', rs.line);
+    if (!rs.on) { rsStop(); return; }
+    rsEnsure();
+    rsShow(Math.min(rsIdx, Math.max(0, rsWords.length - 1)));
+    rsSetPlayIcon();
+  }
+  function rsSeekTo(i) {
+    rsShow(i);
+    if (rsTimed() && audioTimed()) audio.currentTime = rsWords[i].t0;
+  }
+  rsPlay.addEventListener('click', function () {
+    rsEnsure();
+    if (!rsWords.length) return;
+    if (rsTimed() && audioTimed()) { if (audio.paused) audio.play(); else audio.pause(); return; }
+    if (rsTimer) { rsStop(); return; }
+    rsStep();
+    rsSetPlayIcon();
+  });
+  document.getElementById('rFwd').addEventListener('click', function () {
+    rsEnsure(); if (!rsWords.length) return;
+    var wasTimer = rsTimer !== 0; rsStop();
+    rsSeekTo(Math.min(rsWords.length - 1, rsIdx + 1));
+    if (wasTimer) rsStep();
+  });
+  document.getElementById('rBack').addEventListener('click', function () {
+    rsEnsure(); if (!rsWords.length) return;
+    var wasTimer = rsTimer !== 0; rsStop();
+    rsSeekTo(Math.max(0, rsIdx - 1));
+    if (wasTimer) rsStep();
+  });
+  // a tap on a paragraph starts the words at its first word
+  card.addEventListener('click', function (ev) {
+    if (!rs.on) return;
+    var el = ev.target.closest ? ev.target.closest('p') : null, ps = Array.prototype.indexOf.call(card.children, el);
+    if (ps < 0) return;
+    rsEnsure();
+    var first = rsWords.findIndex(function (w) { return w.p === ps; });
+    if (first < 0) return;
+    var wasTimer = rsTimer !== 0; rsStop(); rsSeekTo(first); if (wasTimer) rsStep();
+  });
+  audio.addEventListener('timeupdate', rsSync);
+  audio.addEventListener('play', function () { rsStop(); rsSetPlayIcon(); });
+  audio.addEventListener('pause', rsSetPlayIcon);
+  // settings
+  var rsOpt = document.getElementById('rsvpOpt'), rsRed = document.getElementById('rsvpRed'), rsLineOpt = document.getElementById('rsvpLineOpt');
+  var wpmSlider = document.getElementById('wpmSlider'), wpmOut = document.getElementById('wpmOut');
+  rsOpt.checked = rs.on; rsRed.checked = rs.red; rsLineOpt.checked = rs.line; wpmSlider.value = rs.wpm; wpmOut.textContent = rs.wpm;
+  rsOpt.addEventListener('change', function () { rs.on = rsOpt.checked; rsSave(); rsApply(); });
+  rsRed.addEventListener('change', function () { rs.red = rsRed.checked; rsSave(); rsApply(); });
+  rsLineOpt.addEventListener('change', function () { rs.line = rsLineOpt.checked; rsSave(); rsApply(); });
+  wpmSlider.addEventListener('input', function () { rs.wpm = +wpmSlider.value; wpmOut.textContent = rs.wpm; rsSave(); });
+  rsApply();
   document.getElementById('loreSetClose').addEventListener('click', function () { setPanel.hidden = true; setBtn.setAttribute('aria-expanded', 'false'); });
   if (window.AppNotes) AppNotes.setContext({ page: 'lore.html', item: '', label: 'Books' });
   document.getElementById('verInfo').textContent = 'Felix Gear Wars ' + FGW.version;
@@ -445,6 +601,7 @@
       card.appendChild(p);
     });
     pendingFrac = null; pendingSec = null; timing = c.timing || null; chapterNo = c.n; stopBed();
+    if (rsBox) rsApply();
     buildPics(c);
     if (c.audio) { audio.src = c.audio; audio.preload = 'metadata'; audio.playbackRate = speed; audio.hidden = false; fab.hidden = false; } else { audio.removeAttribute('src'); audio.hidden = true; fab.hidden = true; }
     stopReading(); weights = paragraphWeights(c.paragraphs);
