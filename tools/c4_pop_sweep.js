@@ -75,7 +75,8 @@ function play(v) {
     const seriesOf = function (tr) { const out = []; const last = (tr || []).length ? tr[tr.length - 1].t : 0; for (let m = 300; m <= last; m += 300) { const p = tr.find(function (x) { return x.t >= m; }); if (p) out.push({ t: p.t, people: p.people, wood: p.wood, stone: p.stone, planks: p.planks, food: p.food, score: p.score }); } return out; };
     const setting = function (name) { return String(name).split(' | ')[0]; };
     const controlSetting = slim[0] ? setting(slim[0].name) : '';
-    const sameValley = function (r) { return slim.find(function (x) { return setting(x.name) === controlSetting && (meta(x.name).world || 0) === (meta(r.name).world || 0); }) || {}; };
+    // the control's game in the same valley AND on the same seed (a sweep over several seeds compares like with like)
+  const sameValley = function (r) { return slim.find(function (x) { return setting(x.name) === controlSetting && (meta(x.name).world || 0) === (meta(r.name).world || 0) && (meta(x.name).seed || 0) === (meta(r.name).seed || 0); }) || {}; };
     all.sweeps.push({ tag: TAG, date: new Date().toISOString().slice(0, 10), maxSeconds: MAXT, note: arg('note', ''), control: controlSetting, rows: slim.map(function (r) {
       const m = meta(r.name), changed = {};
       Object.keys(r.tune || {}).forEach(function (k) { if (r.tune[k] !== defaults[k]) changed[k] = r.tune[k]; });

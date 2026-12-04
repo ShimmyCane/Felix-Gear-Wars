@@ -30,10 +30,10 @@
   };
 
   var BUILD = {
-    house:      { name: 'Hut',            size: 1, cost: { wood: 3, stone: 1 }, home: true, quality: 0, adults: 2, kids: 3, note: 'A small home for a couple and their children.' },
-    shack:      { name: 'Shack',          size: 2, w: 1, h: 2, cost: { wood: 4, stone: 1 }, home: true, quality: 1, adults: 2, kids: 2, note: 'A little bigger than a hut, with a stove and a loft for the children.' },
-    cottage:    { name: 'Cottage',        size: 2, cost: { wood: 8, stone: 5 }, home: true, quality: 2, needs: { made: ['cheese', 'cloth'] }, adults: 3, kids: 4, tiers: { adults: 1, kids: 1 }, note: 'Two rooms round a yard. Tailors work here, and families are happier. Each stage adds a room: one more adult and one more child.' },
-    manor:      { name: 'Manor',          size: 2, cost: { wood: 12, stone: 8 }, home: true, quality: 3, needs: { made: ['remedy'], built: ['school'] }, adults: 4, kids: 6, tiers: { adults: 2, kids: 2 }, note: 'The top home: several apartments under one roof. Apothecaries live here. Each stage adds apartments: two more adults and two more children.' },
+    house:      { name: 'Hut',            size: 1, cost: { wood: 3, stone: 1 }, home: true, quality: 0, adults: 2, kids: 1, note: 'A small home for a couple and their children.' },
+    shack:      { name: 'Shack',          size: 2, w: 1, h: 2, cost: { wood: 4, stone: 1 }, home: true, quality: 1, needs: { made: ['milk', 'beer', 'sausages'] }, adults: 4, kids: 2, note: 'A little bigger than a hut, with a stove and a loft for the children. A shack is built once milk, beer and sausages have been made in the valley.' },
+    cottage:    { name: 'Cottage',        size: 2, cost: { wood: 8, stone: 5 }, home: true, quality: 2, needs: { made: ['cheese', 'clothing'] }, adults: 8, kids: 4, tiers: { adults: 1, kids: 1 }, note: 'Two rooms round a yard. Tailors work here, and families are happier. Each stage adds a room: one more adult and one more child.' },
+    manor:      { name: 'Manor',          size: 2, cost: { wood: 12, stone: 8 }, home: true, quality: 3, needs: { made: ['remedy', 'soap'], built: ['school', 'keep'] }, adults: 16, kids: 8, tiers: { adults: 2, kids: 2 }, note: 'The top home: several apartments under one roof. Apothecaries live here. Each stage adds apartments: two more adults and two more children.' },
     townhall:   { name: 'Town hall',      size: 2, cost: { wood: 6, stone: 6 }, townhall: true, note: 'The Works gathers here. The Great Heart gear turns in its face and keeps the year. Everyone is a little happier for it.' },
     farm:       { name: 'Farm',           size: 2, role: 'farmer', cost: { wood: 6, stone: 2 }, farm: true, makes: 'grain', plots: 4, note: 'Four plots of wheat. A farmer plants them, one plant for every two plots, and brings the harvest in.' },
     pasture:    { name: 'Pasture',        size: 2, role: 'cowherd', cost: { wood: 4, stone: 1 }, every: 8, uses: { feed: 1 }, makes: 'milk', note: 'Cows eat feed and give milk, one for one. A cowherd tends them.' },
@@ -43,8 +43,8 @@
     hunting:    { name: 'Hunting lodge', size: 2, w: 1, h: 2, role: 'hunter', cost: { wood: 3, stone: 1 }, every: 6, hunt: true, buffer: 32, home: true, single: true, quality: 0, adults: 2, kids: 2, note: 'A hunter brings in game from the woods. A family lives upstairs.' },
     store:      { name: 'Store',          size: 2, cost: { wood: 3 }, store: true, note: 'A second stockpile. Carriers bring the stock here.' },
     barn:       { name: 'Barn',           size: 2, role: 'farmer', cost: { wood: 4 }, every: 4, uses: { grain: 1 }, alt: { corn: 1 }, makes: 'feed', multiplier: 1.5, ownInputs: true, note: 'One grain makes one and a half feed for the animals: the barn is the efficient way to feed them.' },
-    mill:       { name: 'Mill',           size: 2, role: 'miller', cost: { wood: 2, stone: 3 }, every: 3, uses: { grain: 2 }, makes: 'flour', ownInputs: true, note: 'Two grain make one flour. The miller fetches the grain.' },
-    bakery:     { name: 'Bakery',         size: 2, role: 'baker', cost: { wood: 3, stone: 2 }, every: 3, uses: { flour: 1 }, makes: 'bread', alt: { flour: 1, honey: 1 }, altMakes: 'fancybread', altFirst: true, ownInputs: true, note: 'Flour makes bread. With honey as well, flour makes fancy bread, which keeps the people full for longer. The baker fetches the flour.' },
+    mill:       { name: 'Mill',           size: 2, role: 'miller', cost: { wood: 2, stone: 3 }, every: 3, uses: { grain: 1 }, multiplier: 2, makes: 'flour', ownInputs: true, note: 'One grain makes two flour. The miller fetches the grain.' },
+    bakery:     { name: 'Bakery',         size: 2, role: 'baker', cost: { wood: 3, stone: 2 }, every: 3, uses: { flour: 1 }, makes: 'bread', multiplier: 2, alt: { flour: 1, honey: 1 }, altMakes: 'fancybread', altFirst: true, altMultiplier: 1, ownInputs: true, note: 'Each flour makes two breads. With honey as well, flour makes fancy bread, which keeps the people full for longer. The baker fetches the flour.' },
     brewery:    { name: 'Brewery',        size: 2, role: 'brewer', cost: { wood: 3, stone: 2 }, every: 5, uses: { grain: 2 }, makes: 'beer', note: 'Two grain make a jug of beer.' },
     sawmill:    { name: 'Sawmill',        size: 2, role: 'sawyer', cost: { wood: 3, stone: 2 }, every: 4, uses: { wood: 2 }, makes: 'planks', ownInputs: true, note: 'Two logs make a plank. The sawyer fetches the logs.' },
     smithy:     { name: 'Smithy',         size: 2, role: 'ironsmith', cost: { wood: 3, stone: 3 }, every: 6, uses: { iron: 1, wood: 1 }, makes: 'tools', note: 'Iron and wood make a tool. Workers need tools.' },
@@ -54,7 +54,7 @@
     tailor:     { name: 'Tailor',         size: 2, role: 'tailor', cost: { wood: 4, stone: 2 }, every: 8, uses: { cloth: 1 }, makes: 'clothing', note: 'Cloth becomes clothing. Two trades make a specialist.' },
     apothecary: { name: 'Apothecary',     size: 2, role: 'apothecary', cost: { wood: 4, stone: 3 }, every: 12, uses: { herbs: 1 }, makes: 'remedy', note: 'Herbs make a remedy. Two trades make a specialist.' },
     // Resources and trades: the book's specialisms (smithing, healing, banking, teaching) and the food they need.
-    forester:   { name: 'Forester hut',  size: 2, w: 1, h: 2, role: 'forester', cost: { wood: 3, stone: 1 }, forester: true, every: 20, note: 'A forester leaves the hut to plant seedlings in the stumps, and to fell the mature trees.' },
+    forester:   { name: 'Forester hut',  size: 2, w: 1, h: 2, role: 'forester', cost: { wood: 3, stone: 1 }, forester: true, every: 20, note: 'A forester leaves the hut to plant seedlings in free ground, and to fell the mature trees (no stump is left). Each upgrade plants another seedling a trip. A seeding mission goes far out.' },
     charcoal:   { name: 'Charcoal kiln', size: 2, role: 'charcoal burner', cost: { wood: 3, stone: 1 }, every: 12, uses: { wood: 4 }, makes: 'charcoal', note: 'Four logs slow-burned make one charcoal for the forge.' },
     mine:       { name: 'Miner hut',      size: 2, w: 1, h: 2, role: 'miner', cost: { wood: 3, stone: 3 }, miner: true, every: 8, makes: 'ore', note: 'A miner works the ore outcrops nearby, and goes out to prospect for new ones.' },
     mason:      { name: 'Stone mason hut', size: 2, w: 1, h: 2, role: 'mason', cost: { wood: 3 }, mason: true, woodBuilt: true, every: 8, makes: 'stone', note: 'A stone mason works the stone outcrops nearby, and goes out to prospect for new ones.' },
@@ -83,12 +83,23 @@
   // The tavern: guests sit at tables (four seats a table) and stay a while. Each stage adds a table. A room this full is merry, and the guests
   // who finish in a merry room stay full a little longer. Anonymous guests: they are the villagers who come in for a meal.
   var TAVERN = { baseTables: 2, tablesPerStage: 1, seatsPerTable: 4, stay: 16, sitting: 0.6, merryAt: 0.7, merryFull: 30 };
+  // Huts and shacks get dearer as the valley grows (4 Dec rule): a hut costs twice once there are 25 people, and at 50 people huts and shacks
+  // each cost another twice; the cost then holds. Early on the valley builds huts and shacks, mid game cottages, late game manors.
+  var HOME_COST = { hutAt: 25, bothAt: 50, mult: 2 };
   var UPGRADE = { coins2: 10, coins3: 20, mult2: 1, mult3: 1.5, speed2: 1.5, speed3: 2, fromLevel: 9, hp: 60, storeGain: 32 };   // stage 2: 50% faster; stage 3: a second worker, 100% more (300% in all); upgrades open from the fourth level (index 3); hit points per cell
 
   // Game in the woods: each kind, its meat per animal, and how long a hunter takes to catch one.
   // Fish: each fish gives fishMeat, and a fishing spot (a pond) refills slowly.
   var GAME = { rabbit: { meat: 2, weight: 3 }, deer: { meat: 6, weight: 1 } };
-  var WILD = { cap: 6, refillsPerDay: 6, fishCap: 10, fishRefillsPerDay: 9, fishMeat: 2, pondStart: 6 };   // game and fish come back a number of times a day
+  // Game lives in the woods (4 Dec rules): each standing tree spawns about three-quarters of an animal every two days, with variation;
+  // a 10 by 10 block of a wood holds at most three. A hunter walks out, shoots with a bow (the animal may flee), and carries the meat back.
+  // Fish come from lakes: a lake fished down to nothing is depleted until it refills to half its cap; it refills slowly.
+  var WILD = { cap: 6, fishCap: 10, fishRefillsPerDay: 3, fishMeat: 2, pondStart: 6,
+    spawnEveryDays: 2, spawnFactor: 0.75, spawnVariation: 0.2, blockSize: 10, perBlock: 3,
+    bowHit: 0.6, shotTime: 1.5,
+    startHunting: 2, startFishing: 1,   // free play: the assist's hunting lodges and fisheries only start the food; farms carry it after that
+    fleeRange: 5, fleeMiss: 0.5,      // people within 5 cells of a wood make its animals run: a shot is then half as likely to hit
+    fishReach: 12 };                  // a fishery works only lakes within 12 cells of it (its fish monger lives by the lake)
 
   var WORK = {
     year: 180,                     // a year is one day: 165 seconds of sun, then the night (below)
@@ -100,13 +111,17 @@
     caravanMult: 1,                // the Settings slider: how many more units each caravan carries
     childWork: 3,                  // a child (under three) does not work; from three an adolescent works at 25% speed (carrying, supplies)
     childStart: 0.25, childFull: 9, // ...growing in a straight line to 100% by nine, which is when they are an adult
-    adultAge: 9,                   // adolescents grow up at this age and may move out (six years as an adolescent, in school if there is one)
+    adultAge: 3,                   // adolescents grow up at this age (three day cycles, from the 4 Dec rule change) and may move out (six years as an adolescent, in school if there is one)
     pregnancy: 1,                  // a pregnancy lasts this many days (one day cycle is a year): the mother works at half pace until the birth
     hungry: 180,                   // seconds without a meal before a person is hungry (people eat every three minutes)
     hungryMax: 360,                // the most a person can stay full for: variety stretches it up to here
     varietyBonus: 60,              // each different kind of food eaten in the last hungryMax seconds adds this much (after the first)
     treePhases: 3, treeWood: 4, treeEvery: 6,
-    saplingGrow: 45,               // a sapling a prospecting forester plants grows one phase every this many seconds (not felled until grown)
+    matureDays: 10,                // a tree is mature at ten days old: three growth phases, then it can be felled, and a mature tree seeds
+    saplingGrow: 600,              // seconds for each growth phase (three phases make ten days: a day is one year, 180 seconds)
+    seedDays: 10, seedRadius: 3,   // a mature tree drops a seedling in free ground within three cells, once every ten days
+    missionMin: 10, missionRadius: 16,   // a seeding mission plants between these distances from its forester hut (cells, first seedling)
+    seedsPerTrip: [1, 2, 3],       // seedlings a forester plants on one trip, by its stage: one, then two, then three (each upgrade adds one)
     rockPhases: 2, rockStone: 5, rockEvery: 5,
     train: 240, expertBonus: 0.5,  // seconds on a job to become an expert; an expert makes 150% of the output per input
     schoolBonus: 1.5,              // training speed where a school stands
@@ -130,9 +145,9 @@
   };
 
   // Tier 2 and tier 3 buildings. Chapters 2 and 3 open them by level; a valley of enough people opens them too (UNLOCK).
-  var TIER2 = ['brewery', 'smithy', 'charcoal', 'mine', 'mason', 'forge', 'sty', 'coop', 'herbs', 'apiary', 'school', 'counting', 'bar', 'butcher', 'chandlery', 'sheepfold', 'weaver'];
-  var TIER3 = ['cart', 'market', 'hospital', 'keep', 'oilpress', 'brassworks', 'runetower', 'trading'];
-  var UNLOCK = { tier2: 100, tier3: 200 };   // people in the valley: tier 2 buildings and upgrade stage 2 at 100; tier 3 buildings and stage 3 at 200
+  var TIER2 = ['brewery', 'smithy', 'charcoal', 'mine', 'mason', 'forge', 'sty', 'coop', 'herbs', 'apiary', 'school', 'counting', 'bar', 'butcher', 'chandlery', 'sheepfold', 'weaver', 'cheesemaker', 'tailor', 'apothecary', 'keep', 'cottage', 'manor'];   // cheese, clothes and remedies open with the other trades from fifty people
+  var TIER3 = ['cart', 'market', 'hospital', 'oilpress', 'brassworks', 'runetower', 'trading'];
+  var UNLOCK = { tier2: 100, tier3: 200, homeStage2: 50, homeStage3: 100 };   // people in the valley: tier 2 buildings and upgrade stage 2 at 100; tier 3 buildings and stage 3 at 200; a cottage or manor goes to stage 2 at 50 people and stage 3 at 100 (population only)
   // Pars: twice the AI assist's best recorded time, rounded up to ten seconds (research/campaign4-assist-scores.json);
   // a level the assist cannot finish yet keeps its first par. The rule: research/campaign4-levels.md.
   var LEVELS = [
@@ -223,7 +238,7 @@
       goals: [{ t: 'built', b: 'manor', n: 2, text: 'Build 2 manors' }, { t: 'res', n: 12, text: '12 residents' }] },
 
     { id: 'free', ch: 7, lv: 1, title: 'Free play', par: 0, trees: 18, rocks: 6, free: true, unlock: { built: { manor: 1 } },
-      start: { wood: 300, stone: 300, grain: 300, bread: 50, meat: 50, milk: 50, cheese: 20, beer: 20, planks: 50, flour: 50 }, allow: Object.keys(BUILD),
+      start: { wood: 20, stone: 20, bread: 50 }, allow: Object.keys(BUILD),   // 4 Dec rules: 20 wood, 20 stone, 50 food (bread)
       story: 'No goals and no end. Build what you like, and see how the valley grows.',
       done: 'The valley is yours.',
       goals: [] }
@@ -376,13 +391,15 @@
     // food below 'food' times what the people eat. Foresters come early: the trees they plant take a while to grow.
     ratio: {
       forester: { steps: [[0, 1], [8, 2], [16, 3], [26, 4], [40, 5], [60, 6], [90, 8]], stock: 'wood', comfort: 60 },
-      mason:    { steps: [[0, 1], [30, 2], [60, 3], [100, 4]], stock: 'stone', comfort: 20 }
+      mason:    { steps: [[0, 1], [30, 2], [60, 3], [100, 4]], stock: 'stone', comfort: 20 },
+      // planks run short once the tier 2 buildings (keep, school, apothecary, chandlery) take them for their wood: a second sawmill at 30 people
+      sawmill:  { steps: [[0, 1], [30, 2], [60, 3]], stock: 'planks', comfort: 10 }
     },
     why: {
       house: 'People need a home. A hut holds two grown-ups and three children.',
       shack: 'A shack holds two grown-ups and two children, and the people need somewhere to sleep.',
       farm: 'The farm grows the grain. Grain is the start of the bread.',
-      mill: 'The mill grinds two grain into one flour.',
+      mill: 'The mill grinds one grain into two flour.',
       bakery: 'The bakery makes bread from flour: the food for the people.',
       forester: 'The forester plants the trees and fells the mature ones: wood for building. It takes a while to get going, so it comes early and one for every few people.',
       mason: 'The stone mason digs the stone for the walls.',
@@ -395,7 +412,7 @@
       store: 'A second stockpile, so the carriers do not walk so far.'
     }
   };
-  var api = { ASSIST: ASSIST, TAVERN: TAVERN, VERSIONS: VERSIONS, TIER1: TIER1, TIER2: TIER2, TIER3: TIER3, UNLOCK: UNLOCK, GAME: GAME, WILD: WILD, UPGRADE: UPGRADE, TAX: TAX, CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById, TRADE_PAIRS: TRADE_PAIRS };
+  var api = { ASSIST: ASSIST, HOME_COST: HOME_COST, TAVERN: TAVERN, VERSIONS: VERSIONS, TIER1: TIER1, TIER2: TIER2, TIER3: TIER3, UNLOCK: UNLOCK, GAME: GAME, WILD: WILD, UPGRADE: UPGRADE, TAX: TAX, CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById, TRADE_PAIRS: TRADE_PAIRS };
   root.C4DATA = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

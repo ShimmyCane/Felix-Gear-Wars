@@ -35,6 +35,16 @@ files.forEach(function (f) {
     }
   }
 });
+// the sim's own uses of the data (D.name inside js/c4-sim.js): the sim is not a file that uses the rules from outside, so check it here
+{
+  const simSrc = fs.readFileSync(path.join(ROOT, 'js', 'c4-sim.js'), 'utf8');
+  const re = /\bD\.([A-Za-z_$][\w$]*)/g;
+  let m;
+  while ((m = re.exec(simSrc))) {
+    seen++;
+    if (!(m[1] in API.D)) missing.push('js/c4-sim.js:' + simSrc.slice(0, m.index).split('\n').length + '  D.' + m[1]);
+  }
+}
 const unique = missing.filter(function (x, i, a) { return a.indexOf(x) === i; });
 if (unique.length) {
   console.log('missing from the Campaign 4 API (' + unique.length + '):');

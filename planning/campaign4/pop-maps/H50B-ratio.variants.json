@@ -1,0 +1,2354 @@
+[
+ {
+  "name": "control | s0 w0",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 0,
+  "world": 0
+ },
+ {
+  "name": "control | s0 w1",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 0,
+  "world": 1
+ },
+ {
+  "name": "control | s0 w2",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 0,
+  "world": 2
+ },
+ {
+  "name": "control | s0 w3",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 0,
+  "world": 3
+ },
+ {
+  "name": "control | s0 w4",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 0,
+  "world": 4
+ },
+ {
+  "name": "control | s0 w5",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 0,
+  "world": 5
+ },
+ {
+  "name": "control | s1 w0",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 1,
+  "world": 0
+ },
+ {
+  "name": "control | s1 w1",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 1,
+  "world": 1
+ },
+ {
+  "name": "control | s1 w2",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 1,
+  "world": 2
+ },
+ {
+  "name": "control | s1 w3",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 1,
+  "world": 3
+ },
+ {
+  "name": "control | s1 w4",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 1,
+  "world": 4
+ },
+ {
+  "name": "control | s1 w5",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 1,
+  "world": 5
+ },
+ {
+  "name": "control | s2 w0",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 2,
+  "world": 0
+ },
+ {
+  "name": "control | s2 w1",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 2,
+  "world": 1
+ },
+ {
+  "name": "control | s2 w2",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 2,
+  "world": 2
+ },
+ {
+  "name": "control | s2 w3",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 2,
+  "world": 3
+ },
+ {
+  "name": "control | s2 w4",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 2,
+  "world": 4
+ },
+ {
+  "name": "control | s2 w5",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 2,
+  "world": 5
+ },
+ {
+  "name": "control | s3 w0",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 3,
+  "world": 0
+ },
+ {
+  "name": "control | s3 w1",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 3,
+  "world": 1
+ },
+ {
+  "name": "control | s3 w2",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 3,
+  "world": 2
+ },
+ {
+  "name": "control | s3 w3",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 3,
+  "world": 3
+ },
+ {
+  "name": "control | s3 w4",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 3,
+  "world": 4
+ },
+ {
+  "name": "control | s3 w5",
+  "note": "defaults, no scale (control)",
+  "tune": {},
+  "scale": {},
+  "seed": 3,
+  "world": 5
+ },
+ {
+  "name": "forester x0.5 | s0 w0",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 0,
+  "world": 0
+ },
+ {
+  "name": "forester x0.5 | s0 w1",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 0,
+  "world": 1
+ },
+ {
+  "name": "forester x0.5 | s0 w2",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 0,
+  "world": 2
+ },
+ {
+  "name": "forester x0.5 | s0 w3",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 0,
+  "world": 3
+ },
+ {
+  "name": "forester x0.5 | s0 w4",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 0,
+  "world": 4
+ },
+ {
+  "name": "forester x0.5 | s0 w5",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 0,
+  "world": 5
+ },
+ {
+  "name": "forester x0.5 | s1 w0",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 1,
+  "world": 0
+ },
+ {
+  "name": "forester x0.5 | s1 w1",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 1,
+  "world": 1
+ },
+ {
+  "name": "forester x0.5 | s1 w2",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 1,
+  "world": 2
+ },
+ {
+  "name": "forester x0.5 | s1 w3",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 1,
+  "world": 3
+ },
+ {
+  "name": "forester x0.5 | s1 w4",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 1,
+  "world": 4
+ },
+ {
+  "name": "forester x0.5 | s1 w5",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 1,
+  "world": 5
+ },
+ {
+  "name": "forester x0.5 | s2 w0",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 2,
+  "world": 0
+ },
+ {
+  "name": "forester x0.5 | s2 w1",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 2,
+  "world": 1
+ },
+ {
+  "name": "forester x0.5 | s2 w2",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 2,
+  "world": 2
+ },
+ {
+  "name": "forester x0.5 | s2 w3",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 2,
+  "world": 3
+ },
+ {
+  "name": "forester x0.5 | s2 w4",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 2,
+  "world": 4
+ },
+ {
+  "name": "forester x0.5 | s2 w5",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 2,
+  "world": 5
+ },
+ {
+  "name": "forester x0.5 | s3 w0",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 3,
+  "world": 0
+ },
+ {
+  "name": "forester x0.5 | s3 w1",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 3,
+  "world": 1
+ },
+ {
+  "name": "forester x0.5 | s3 w2",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 3,
+  "world": 2
+ },
+ {
+  "name": "forester x0.5 | s3 w3",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 3,
+  "world": 3
+ },
+ {
+  "name": "forester x0.5 | s3 w4",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 3,
+  "world": 4
+ },
+ {
+  "name": "forester x0.5 | s3 w5",
+  "note": "forester ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "forester": 0.5
+  },
+  "seed": 3,
+  "world": 5
+ },
+ {
+  "name": "forester x0.75 | s0 w0",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 0,
+  "world": 0
+ },
+ {
+  "name": "forester x0.75 | s0 w1",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 0,
+  "world": 1
+ },
+ {
+  "name": "forester x0.75 | s0 w2",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 0,
+  "world": 2
+ },
+ {
+  "name": "forester x0.75 | s0 w3",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 0,
+  "world": 3
+ },
+ {
+  "name": "forester x0.75 | s0 w4",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 0,
+  "world": 4
+ },
+ {
+  "name": "forester x0.75 | s0 w5",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 0,
+  "world": 5
+ },
+ {
+  "name": "forester x0.75 | s1 w0",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 1,
+  "world": 0
+ },
+ {
+  "name": "forester x0.75 | s1 w1",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 1,
+  "world": 1
+ },
+ {
+  "name": "forester x0.75 | s1 w2",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 1,
+  "world": 2
+ },
+ {
+  "name": "forester x0.75 | s1 w3",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 1,
+  "world": 3
+ },
+ {
+  "name": "forester x0.75 | s1 w4",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 1,
+  "world": 4
+ },
+ {
+  "name": "forester x0.75 | s1 w5",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 1,
+  "world": 5
+ },
+ {
+  "name": "forester x0.75 | s2 w0",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 2,
+  "world": 0
+ },
+ {
+  "name": "forester x0.75 | s2 w1",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 2,
+  "world": 1
+ },
+ {
+  "name": "forester x0.75 | s2 w2",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 2,
+  "world": 2
+ },
+ {
+  "name": "forester x0.75 | s2 w3",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 2,
+  "world": 3
+ },
+ {
+  "name": "forester x0.75 | s2 w4",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 2,
+  "world": 4
+ },
+ {
+  "name": "forester x0.75 | s2 w5",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 2,
+  "world": 5
+ },
+ {
+  "name": "forester x0.75 | s3 w0",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 3,
+  "world": 0
+ },
+ {
+  "name": "forester x0.75 | s3 w1",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 3,
+  "world": 1
+ },
+ {
+  "name": "forester x0.75 | s3 w2",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 3,
+  "world": 2
+ },
+ {
+  "name": "forester x0.75 | s3 w3",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 3,
+  "world": 3
+ },
+ {
+  "name": "forester x0.75 | s3 w4",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 3,
+  "world": 4
+ },
+ {
+  "name": "forester x0.75 | s3 w5",
+  "note": "forester ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "forester": 0.75
+  },
+  "seed": 3,
+  "world": 5
+ },
+ {
+  "name": "forester x1.25 | s0 w0",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 0,
+  "world": 0
+ },
+ {
+  "name": "forester x1.25 | s0 w1",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 0,
+  "world": 1
+ },
+ {
+  "name": "forester x1.25 | s0 w2",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 0,
+  "world": 2
+ },
+ {
+  "name": "forester x1.25 | s0 w3",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 0,
+  "world": 3
+ },
+ {
+  "name": "forester x1.25 | s0 w4",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 0,
+  "world": 4
+ },
+ {
+  "name": "forester x1.25 | s0 w5",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 0,
+  "world": 5
+ },
+ {
+  "name": "forester x1.25 | s1 w0",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 1,
+  "world": 0
+ },
+ {
+  "name": "forester x1.25 | s1 w1",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 1,
+  "world": 1
+ },
+ {
+  "name": "forester x1.25 | s1 w2",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 1,
+  "world": 2
+ },
+ {
+  "name": "forester x1.25 | s1 w3",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 1,
+  "world": 3
+ },
+ {
+  "name": "forester x1.25 | s1 w4",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 1,
+  "world": 4
+ },
+ {
+  "name": "forester x1.25 | s1 w5",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 1,
+  "world": 5
+ },
+ {
+  "name": "forester x1.25 | s2 w0",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 2,
+  "world": 0
+ },
+ {
+  "name": "forester x1.25 | s2 w1",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 2,
+  "world": 1
+ },
+ {
+  "name": "forester x1.25 | s2 w2",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 2,
+  "world": 2
+ },
+ {
+  "name": "forester x1.25 | s2 w3",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 2,
+  "world": 3
+ },
+ {
+  "name": "forester x1.25 | s2 w4",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 2,
+  "world": 4
+ },
+ {
+  "name": "forester x1.25 | s2 w5",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 2,
+  "world": 5
+ },
+ {
+  "name": "forester x1.25 | s3 w0",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 3,
+  "world": 0
+ },
+ {
+  "name": "forester x1.25 | s3 w1",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 3,
+  "world": 1
+ },
+ {
+  "name": "forester x1.25 | s3 w2",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 3,
+  "world": 2
+ },
+ {
+  "name": "forester x1.25 | s3 w3",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 3,
+  "world": 3
+ },
+ {
+  "name": "forester x1.25 | s3 w4",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 3,
+  "world": 4
+ },
+ {
+  "name": "forester x1.25 | s3 w5",
+  "note": "forester ratio steps scaled 1.25",
+  "tune": {},
+  "scale": {
+   "forester": 1.25
+  },
+  "seed": 3,
+  "world": 5
+ },
+ {
+  "name": "forester x1.5 | s0 w0",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 0,
+  "world": 0
+ },
+ {
+  "name": "forester x1.5 | s0 w1",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 0,
+  "world": 1
+ },
+ {
+  "name": "forester x1.5 | s0 w2",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 0,
+  "world": 2
+ },
+ {
+  "name": "forester x1.5 | s0 w3",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 0,
+  "world": 3
+ },
+ {
+  "name": "forester x1.5 | s0 w4",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 0,
+  "world": 4
+ },
+ {
+  "name": "forester x1.5 | s0 w5",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 0,
+  "world": 5
+ },
+ {
+  "name": "forester x1.5 | s1 w0",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 1,
+  "world": 0
+ },
+ {
+  "name": "forester x1.5 | s1 w1",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 1,
+  "world": 1
+ },
+ {
+  "name": "forester x1.5 | s1 w2",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 1,
+  "world": 2
+ },
+ {
+  "name": "forester x1.5 | s1 w3",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 1,
+  "world": 3
+ },
+ {
+  "name": "forester x1.5 | s1 w4",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 1,
+  "world": 4
+ },
+ {
+  "name": "forester x1.5 | s1 w5",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 1,
+  "world": 5
+ },
+ {
+  "name": "forester x1.5 | s2 w0",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 2,
+  "world": 0
+ },
+ {
+  "name": "forester x1.5 | s2 w1",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 2,
+  "world": 1
+ },
+ {
+  "name": "forester x1.5 | s2 w2",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 2,
+  "world": 2
+ },
+ {
+  "name": "forester x1.5 | s2 w3",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 2,
+  "world": 3
+ },
+ {
+  "name": "forester x1.5 | s2 w4",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 2,
+  "world": 4
+ },
+ {
+  "name": "forester x1.5 | s2 w5",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 2,
+  "world": 5
+ },
+ {
+  "name": "forester x1.5 | s3 w0",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 3,
+  "world": 0
+ },
+ {
+  "name": "forester x1.5 | s3 w1",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 3,
+  "world": 1
+ },
+ {
+  "name": "forester x1.5 | s3 w2",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 3,
+  "world": 2
+ },
+ {
+  "name": "forester x1.5 | s3 w3",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 3,
+  "world": 3
+ },
+ {
+  "name": "forester x1.5 | s3 w4",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 3,
+  "world": 4
+ },
+ {
+  "name": "forester x1.5 | s3 w5",
+  "note": "forester ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "forester": 1.5
+  },
+  "seed": 3,
+  "world": 5
+ },
+ {
+  "name": "mason x0.5 | s0 w0",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 0,
+  "world": 0
+ },
+ {
+  "name": "mason x0.5 | s0 w1",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 0,
+  "world": 1
+ },
+ {
+  "name": "mason x0.5 | s0 w2",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 0,
+  "world": 2
+ },
+ {
+  "name": "mason x0.5 | s0 w3",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 0,
+  "world": 3
+ },
+ {
+  "name": "mason x0.5 | s0 w4",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 0,
+  "world": 4
+ },
+ {
+  "name": "mason x0.5 | s0 w5",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 0,
+  "world": 5
+ },
+ {
+  "name": "mason x0.5 | s1 w0",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 1,
+  "world": 0
+ },
+ {
+  "name": "mason x0.5 | s1 w1",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 1,
+  "world": 1
+ },
+ {
+  "name": "mason x0.5 | s1 w2",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 1,
+  "world": 2
+ },
+ {
+  "name": "mason x0.5 | s1 w3",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 1,
+  "world": 3
+ },
+ {
+  "name": "mason x0.5 | s1 w4",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 1,
+  "world": 4
+ },
+ {
+  "name": "mason x0.5 | s1 w5",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 1,
+  "world": 5
+ },
+ {
+  "name": "mason x0.5 | s2 w0",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 2,
+  "world": 0
+ },
+ {
+  "name": "mason x0.5 | s2 w1",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 2,
+  "world": 1
+ },
+ {
+  "name": "mason x0.5 | s2 w2",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 2,
+  "world": 2
+ },
+ {
+  "name": "mason x0.5 | s2 w3",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 2,
+  "world": 3
+ },
+ {
+  "name": "mason x0.5 | s2 w4",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 2,
+  "world": 4
+ },
+ {
+  "name": "mason x0.5 | s2 w5",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 2,
+  "world": 5
+ },
+ {
+  "name": "mason x0.5 | s3 w0",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 3,
+  "world": 0
+ },
+ {
+  "name": "mason x0.5 | s3 w1",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 3,
+  "world": 1
+ },
+ {
+  "name": "mason x0.5 | s3 w2",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 3,
+  "world": 2
+ },
+ {
+  "name": "mason x0.5 | s3 w3",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 3,
+  "world": 3
+ },
+ {
+  "name": "mason x0.5 | s3 w4",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 3,
+  "world": 4
+ },
+ {
+  "name": "mason x0.5 | s3 w5",
+  "note": "mason ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "mason": 0.5
+  },
+  "seed": 3,
+  "world": 5
+ },
+ {
+  "name": "mason x0.75 | s0 w0",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 0,
+  "world": 0
+ },
+ {
+  "name": "mason x0.75 | s0 w1",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 0,
+  "world": 1
+ },
+ {
+  "name": "mason x0.75 | s0 w2",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 0,
+  "world": 2
+ },
+ {
+  "name": "mason x0.75 | s0 w3",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 0,
+  "world": 3
+ },
+ {
+  "name": "mason x0.75 | s0 w4",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 0,
+  "world": 4
+ },
+ {
+  "name": "mason x0.75 | s0 w5",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 0,
+  "world": 5
+ },
+ {
+  "name": "mason x0.75 | s1 w0",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 1,
+  "world": 0
+ },
+ {
+  "name": "mason x0.75 | s1 w1",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 1,
+  "world": 1
+ },
+ {
+  "name": "mason x0.75 | s1 w2",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 1,
+  "world": 2
+ },
+ {
+  "name": "mason x0.75 | s1 w3",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 1,
+  "world": 3
+ },
+ {
+  "name": "mason x0.75 | s1 w4",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 1,
+  "world": 4
+ },
+ {
+  "name": "mason x0.75 | s1 w5",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 1,
+  "world": 5
+ },
+ {
+  "name": "mason x0.75 | s2 w0",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 2,
+  "world": 0
+ },
+ {
+  "name": "mason x0.75 | s2 w1",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 2,
+  "world": 1
+ },
+ {
+  "name": "mason x0.75 | s2 w2",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 2,
+  "world": 2
+ },
+ {
+  "name": "mason x0.75 | s2 w3",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 2,
+  "world": 3
+ },
+ {
+  "name": "mason x0.75 | s2 w4",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 2,
+  "world": 4
+ },
+ {
+  "name": "mason x0.75 | s2 w5",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 2,
+  "world": 5
+ },
+ {
+  "name": "mason x0.75 | s3 w0",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 3,
+  "world": 0
+ },
+ {
+  "name": "mason x0.75 | s3 w1",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 3,
+  "world": 1
+ },
+ {
+  "name": "mason x0.75 | s3 w2",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 3,
+  "world": 2
+ },
+ {
+  "name": "mason x0.75 | s3 w3",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 3,
+  "world": 3
+ },
+ {
+  "name": "mason x0.75 | s3 w4",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 3,
+  "world": 4
+ },
+ {
+  "name": "mason x0.75 | s3 w5",
+  "note": "mason ratio steps scaled 0.75",
+  "tune": {},
+  "scale": {
+   "mason": 0.75
+  },
+  "seed": 3,
+  "world": 5
+ },
+ {
+  "name": "mason x1.5 | s0 w0",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 0,
+  "world": 0
+ },
+ {
+  "name": "mason x1.5 | s0 w1",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 0,
+  "world": 1
+ },
+ {
+  "name": "mason x1.5 | s0 w2",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 0,
+  "world": 2
+ },
+ {
+  "name": "mason x1.5 | s0 w3",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 0,
+  "world": 3
+ },
+ {
+  "name": "mason x1.5 | s0 w4",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 0,
+  "world": 4
+ },
+ {
+  "name": "mason x1.5 | s0 w5",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 0,
+  "world": 5
+ },
+ {
+  "name": "mason x1.5 | s1 w0",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 1,
+  "world": 0
+ },
+ {
+  "name": "mason x1.5 | s1 w1",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 1,
+  "world": 1
+ },
+ {
+  "name": "mason x1.5 | s1 w2",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 1,
+  "world": 2
+ },
+ {
+  "name": "mason x1.5 | s1 w3",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 1,
+  "world": 3
+ },
+ {
+  "name": "mason x1.5 | s1 w4",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 1,
+  "world": 4
+ },
+ {
+  "name": "mason x1.5 | s1 w5",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 1,
+  "world": 5
+ },
+ {
+  "name": "mason x1.5 | s2 w0",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 2,
+  "world": 0
+ },
+ {
+  "name": "mason x1.5 | s2 w1",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 2,
+  "world": 1
+ },
+ {
+  "name": "mason x1.5 | s2 w2",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 2,
+  "world": 2
+ },
+ {
+  "name": "mason x1.5 | s2 w3",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 2,
+  "world": 3
+ },
+ {
+  "name": "mason x1.5 | s2 w4",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 2,
+  "world": 4
+ },
+ {
+  "name": "mason x1.5 | s2 w5",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 2,
+  "world": 5
+ },
+ {
+  "name": "mason x1.5 | s3 w0",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 3,
+  "world": 0
+ },
+ {
+  "name": "mason x1.5 | s3 w1",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 3,
+  "world": 1
+ },
+ {
+  "name": "mason x1.5 | s3 w2",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 3,
+  "world": 2
+ },
+ {
+  "name": "mason x1.5 | s3 w3",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 3,
+  "world": 3
+ },
+ {
+  "name": "mason x1.5 | s3 w4",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 3,
+  "world": 4
+ },
+ {
+  "name": "mason x1.5 | s3 w5",
+  "note": "mason ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "mason": 1.5
+  },
+  "seed": 3,
+  "world": 5
+ },
+ {
+  "name": "sawmill x0.5 | s0 w0",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 0,
+  "world": 0
+ },
+ {
+  "name": "sawmill x0.5 | s0 w1",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 0,
+  "world": 1
+ },
+ {
+  "name": "sawmill x0.5 | s0 w2",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 0,
+  "world": 2
+ },
+ {
+  "name": "sawmill x0.5 | s0 w3",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 0,
+  "world": 3
+ },
+ {
+  "name": "sawmill x0.5 | s0 w4",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 0,
+  "world": 4
+ },
+ {
+  "name": "sawmill x0.5 | s0 w5",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 0,
+  "world": 5
+ },
+ {
+  "name": "sawmill x0.5 | s1 w0",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 1,
+  "world": 0
+ },
+ {
+  "name": "sawmill x0.5 | s1 w1",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 1,
+  "world": 1
+ },
+ {
+  "name": "sawmill x0.5 | s1 w2",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 1,
+  "world": 2
+ },
+ {
+  "name": "sawmill x0.5 | s1 w3",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 1,
+  "world": 3
+ },
+ {
+  "name": "sawmill x0.5 | s1 w4",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 1,
+  "world": 4
+ },
+ {
+  "name": "sawmill x0.5 | s1 w5",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 1,
+  "world": 5
+ },
+ {
+  "name": "sawmill x0.5 | s2 w0",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 2,
+  "world": 0
+ },
+ {
+  "name": "sawmill x0.5 | s2 w1",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 2,
+  "world": 1
+ },
+ {
+  "name": "sawmill x0.5 | s2 w2",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 2,
+  "world": 2
+ },
+ {
+  "name": "sawmill x0.5 | s2 w3",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 2,
+  "world": 3
+ },
+ {
+  "name": "sawmill x0.5 | s2 w4",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 2,
+  "world": 4
+ },
+ {
+  "name": "sawmill x0.5 | s2 w5",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 2,
+  "world": 5
+ },
+ {
+  "name": "sawmill x0.5 | s3 w0",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 3,
+  "world": 0
+ },
+ {
+  "name": "sawmill x0.5 | s3 w1",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 3,
+  "world": 1
+ },
+ {
+  "name": "sawmill x0.5 | s3 w2",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 3,
+  "world": 2
+ },
+ {
+  "name": "sawmill x0.5 | s3 w3",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 3,
+  "world": 3
+ },
+ {
+  "name": "sawmill x0.5 | s3 w4",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 3,
+  "world": 4
+ },
+ {
+  "name": "sawmill x0.5 | s3 w5",
+  "note": "sawmill ratio steps scaled 0.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 0.5
+  },
+  "seed": 3,
+  "world": 5
+ },
+ {
+  "name": "sawmill x1.5 | s0 w0",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 0,
+  "world": 0
+ },
+ {
+  "name": "sawmill x1.5 | s0 w1",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 0,
+  "world": 1
+ },
+ {
+  "name": "sawmill x1.5 | s0 w2",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 0,
+  "world": 2
+ },
+ {
+  "name": "sawmill x1.5 | s0 w3",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 0,
+  "world": 3
+ },
+ {
+  "name": "sawmill x1.5 | s0 w4",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 0,
+  "world": 4
+ },
+ {
+  "name": "sawmill x1.5 | s0 w5",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 0,
+  "world": 5
+ },
+ {
+  "name": "sawmill x1.5 | s1 w0",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 1,
+  "world": 0
+ },
+ {
+  "name": "sawmill x1.5 | s1 w1",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 1,
+  "world": 1
+ },
+ {
+  "name": "sawmill x1.5 | s1 w2",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 1,
+  "world": 2
+ },
+ {
+  "name": "sawmill x1.5 | s1 w3",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 1,
+  "world": 3
+ },
+ {
+  "name": "sawmill x1.5 | s1 w4",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 1,
+  "world": 4
+ },
+ {
+  "name": "sawmill x1.5 | s1 w5",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 1,
+  "world": 5
+ },
+ {
+  "name": "sawmill x1.5 | s2 w0",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 2,
+  "world": 0
+ },
+ {
+  "name": "sawmill x1.5 | s2 w1",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 2,
+  "world": 1
+ },
+ {
+  "name": "sawmill x1.5 | s2 w2",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 2,
+  "world": 2
+ },
+ {
+  "name": "sawmill x1.5 | s2 w3",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 2,
+  "world": 3
+ },
+ {
+  "name": "sawmill x1.5 | s2 w4",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 2,
+  "world": 4
+ },
+ {
+  "name": "sawmill x1.5 | s2 w5",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 2,
+  "world": 5
+ },
+ {
+  "name": "sawmill x1.5 | s3 w0",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 3,
+  "world": 0
+ },
+ {
+  "name": "sawmill x1.5 | s3 w1",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 3,
+  "world": 1
+ },
+ {
+  "name": "sawmill x1.5 | s3 w2",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 3,
+  "world": 2
+ },
+ {
+  "name": "sawmill x1.5 | s3 w3",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 3,
+  "world": 3
+ },
+ {
+  "name": "sawmill x1.5 | s3 w4",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 3,
+  "world": 4
+ },
+ {
+  "name": "sawmill x1.5 | s3 w5",
+  "note": "sawmill ratio steps scaled 1.5",
+  "tune": {},
+  "scale": {
+   "sawmill": 1.5
+  },
+  "seed": 3,
+  "world": 5
+ }
+]
