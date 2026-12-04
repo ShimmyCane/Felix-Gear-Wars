@@ -60,8 +60,19 @@ function play(v) {
     const hist = path.join(__dirname, '..', 'research', 'campaign4-pop-runs.json');
     const all = fs.existsSync(hist) ? JSON.parse(fs.readFileSync(hist, 'utf8')) : { about: 'Free play (chapter 7) population race: the assist with variants of its weights. t100 and balancedAt are game seconds (null: not reached). Made by tools/c4_pop_sweep.js --tag.', sweeps: [] };
     all.sweeps = all.sweeps.filter(function (x) { return x.tag !== TAG; });
-    all.sweeps.push({ tag: TAG, date: new Date().toISOString().slice(0, 10), maxSeconds: MAXT, rows: slim.map(function (r) {
-      return { name: r.name, tune: r.tune, scale: r.scale, seed: (VARIANTS.find(function (v) { return v.name === r.name; }) || {}).seed || 0, world: (VARIANTS.find(function (v) { return v.name === r.name; }) || {}).world || 0, t100: r.t100, balancedAt: r.balancedAt, avgScore: r.avgScore, scoreAfter100: r.scoreAfter100, people: r.people, markets: r.markets, coins: r.coins }; }) });
+    // Each row says what it changed from the file's defaults (changed), its valley and seed, and its note (from the variant, or --note for the sweep).
+    // control is the first variant of the sweep: the row's t100 and score are compared with it in the same valley (vsControl).
+    const meta = function (name) { return VARIANTS.find(function (v) { return v.name === name; }) || {}; };
+    const defaults = H.D.ASSIST.tune;
+    const setting = function (name) { return String(name).split(' | ')[0]; };
+    const controlSetting = slim[0] ? setting(slim[0].name) : '';
+    const sameValley = function (r) { return slim.find(function (x) { return setting(x.name) === controlSetting && (meta(x.name).world || 0) === (meta(r.name).world || 0); }) || {}; };
+    all.sweeps.push({ tag: TAG, date: new Date().toISOString().slice(0, 10), maxSeconds: MAXT, note: arg('note', ''), control: controlSetting, rows: slim.map(function (r) {
+      const m = meta(r.name), changed = {};
+      Object.keys(r.tune || {}).forEach(function (k) { if (r.tune[k] !== defaults[k]) changed[k] = r.tune[k]; });
+      const c = sameValley(r);
+      return { name: r.name, note: m.note || '', changed: changed, scale: r.scale, seed: m.seed || 0, world: m.world || 0, t100: r.t100, balancedAt: r.balancedAt, avgScore: r.avgScore, scoreAfter100: r.scoreAfter100, people: r.people, markets: r.markets, coins: r.coins,
+        vsControl: { t100: r.t100 == null || c.t100 == null ? null : r.t100 - c.t100, score: r.avgScore == null || c.avgScore == null ? null : r.avgScore - c.avgScore } }; }) });
     fs.writeFileSync(hist, JSON.stringify(all, null, 1) + '\n');
   }
   console.log('map written to ' + path.relative(process.cwd(), OUT));
