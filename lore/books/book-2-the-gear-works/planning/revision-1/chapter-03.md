@@ -1,10 +1,8 @@
 # Chapter 3: The Marsh Witch
 
-Mara tucked the ledger under her arm, with the bread basket.
-
 "I could keep the book here," said Pim. "While you're gone."
 
-"Somebody has to keep it," said Mara, "and it may as well be me."
+Mara tucked the ledger under her arm, with the bread basket. "Somebody has to keep it, and it may as well be me."
 
 Pim went quiet, with nothing to hold.
 
@@ -18,7 +16,7 @@ Every lantern along the path was dark. Some hung cold, with soot on the latch. S
 
 "Two kinds of dark," said Mara.
 
-In a clearing, on a stone bench, sat a tall, thin woman in a cloak the colour of fog. Her hair stuck out like dry straw. Round her feet stood a ring of lanterns, and she held one close, as if it might run away.
+In a clearing, on a stone bench, sat a tall, thin woman in a cloak the colour of fog. Round her feet stood a ring of lanterns, and she held one close, as if it might run away.
 
 "Go away," she said, without looking up. "I know who you are. You have a wagon and a ticking thing that never stops. I can hear it from here."
 
@@ -44,7 +42,7 @@ She caught Mara looking. "You are counting *me*," she said, suddenly sharp.
 
 The Witch said nothing.
 
-Mara opened the door of the nearest cold lantern. Her hands were shaking a little, so it took three matches. Then the light came on, bright and steady.
+Mara opened the door of the nearest cold lantern. Her hands were shaking a little, so it took three matches. The light came on.
 
 "There," said Mara. "Now there is a light here that is not stolen. It is yours, as long as you keep it lit."
 

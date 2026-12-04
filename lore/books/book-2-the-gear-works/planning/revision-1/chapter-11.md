@@ -18,23 +18,27 @@ At the ford they built a wall with a gate, open to anybody who would sit down an
 
 ---
 
-The far companies came back in the autumn, in waves, each with a captain. Wend followed their tracks back. They stopped in the middle of a field.
+The far companies came back in the autumn, in waves, each with a captain. Wend, the Works' scout now, followed their tracks back. They stopped in the middle of a field.
 
 "They're the far companies, from over the mountains," said Wend. "The ones that never heard the Rust King's word. But how they got this side of the pass, I can't tell you."
 
-They never brought carts, so the Works held the ford for one night, and they went home hungry. The Battlemage King would throw fire over the wall, and then turn round to see if anybody was cheering. Somebody always was. Pim made sure of it.
+They never brought carts. So each time the Works held the ford for one night, and they went home hungry. The Battlemage King would throw fire over the wall, and then turn round to see if anybody was cheering. Somebody always was. Pim made sure of it.
 
 Tam drove the carts with a scar on his arm, and did not mind.
 
 Hush did not come back. On clear nights Juno saw one light, high on the mountain road, where nobody from the Works had ever been.
 
-Wend had meant to go home to the Whistling Wood after the road. She stayed, and so did the Thief, who stayed wherever Wend stayed.
+Wend never went home to the Whistling Wood, and the Thief stayed wherever Wend stayed.
 
-One spring morning, a girl came up the hill road with a bow over her shoulder and a bent notebook in her pocket. She was about thirteen, and she had walked all the way from Bramley Cross.
+One spring morning, a girl came up the hill road with a bow over her shoulder and a bent notebook in her pocket. She was about thirteen. Behind her came six people from Bramley Cross, with spades.
 
-"My name is Ada," she said to Pim. "You came through our village once, with a wagon. You shared your grain, and we baked till the harvest. I want to learn to be an archer, and to keep a book like Mara's."
+"My name is Ada," she said to Pim. "You came through our village once, with a wagon. You shared your grain, and we baked till the harvest. So we've come to dig your second field. And I want to learn to be an archer, and to keep a book like Mara's."
 
-Dov looked as if he had known all along. Pim looked at Wend, who nodded.
+Under *Shared: 6 sacks*, Pim wrote *Came back: six pairs of hands.*
+
+"A store you keep feeds one wagon," said Mara. "A store you share comes back."
+
+Pim looked at Wend, who nodded.
 
 "There's room," said Pim.
 

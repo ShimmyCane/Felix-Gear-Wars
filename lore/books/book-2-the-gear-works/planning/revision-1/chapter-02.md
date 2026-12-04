@@ -10,11 +10,11 @@ There was no spare spoke. Tam did not say *I told you*. He did not need to.
 
 Mara wrote *3 lost*. Then, under Tam's name, she wrote *a spare spoke*.
 
-"Good," said a voice from the reeds. A young woman splashed out with a lamp in one hand and a leather notebook in the other, mud to her knees and a green ribbon coming loose. "A wagon, with witnesses. I need someone to see this."
+"Good," said a voice from the reeds. A young woman splashed out with a lamp and a leather notebook, mud to her knees. "A wagon, with witnesses. I need someone to see this."
 
 It was Juno, who sold rune-stones at the Works' market. Last week Dov had laughed at her lantern story there.
 
-She pointed at the post by the road. Its lantern hung cold, with the little glass door open and soot on the latch. Under it was a note.
+On the post by the road, a lantern hung cold, its little door open, soot on the latch. Under it was a note.
 
 *TURN BACK. THE KEEP IS MINE. COME UP MY HILL AND I WILL BURN IT. THE BATTLEMAGE KING.*
 
@@ -28,7 +28,7 @@ In the corner was a black thumbprint.
 
 "They do," Juno agreed. "But not in a line."
 
-She looked at the cold lantern. "I could take this one home and open it. Then Dov would have to believe me." She did not touch it. "But that's one more dark post, and I'd be a lantern-taker too. Or I follow the lights and find out who's doing it, with nothing but my word."
+She looked at the cold lantern. "I could take this one home and open it. Then Dov would have to believe me. But that's one more dark post, and I'd be a lantern-taker too. Or I follow the lights and find out who's doing it, with nothing but my word."
 
 She left it on its hook. All she had was her word, and a notebook full of dots, one for each cold post. Mara joined the dots in order. They ran straight up the road, towards the pines.
 
@@ -39,8 +39,6 @@ She left it on its hook. All she had was her word, and a notebook full of dots, 
 "I have not decided yet," said Mara. "I am counting."
 
 Juno roped the cracked spoke. Tam hammered in a peg, hit his thumb, and did not say anything rude.
-
-"You did not run away," said Juno. "Most people would have run away."
 
 Dov pushed the wheel. "It will hold. Perhaps. If we check it every morning."
 

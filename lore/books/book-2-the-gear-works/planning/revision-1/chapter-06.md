@@ -36,7 +36,7 @@ She wrote it down.
 
 *Lost: one day. One sack. Keep: 2.*
 
-Pim read it. So did everyone, one after another, over her shoulder.
+Pim read it. So did everyone.
 
 "I read it once," said Mara. Counting once was how a village got surprised.
 

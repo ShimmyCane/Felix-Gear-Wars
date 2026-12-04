@@ -48,7 +48,7 @@ Pim looked at her. "You write *sleep: none* for yourself too. Every night."
 
 Sela did not look up from the fire. "Is it?"
 
-Mara had no answer, so she went to the door. Far up the road ahead, the old lights had woken for the Heart. As she watched, the nearest went out. Then the next. Then the next.
+Mara had no answer. Far up the road, the lights woke for the Heart, and went out, one by one.
 
 "She's just ahead of us," said Pim quietly.
 

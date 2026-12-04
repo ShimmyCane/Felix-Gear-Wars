@@ -2,7 +2,7 @@
 
 Wend Tarrow and a handful of archers had been waiting at the edge of the pines since yesterday.
 
-"The road was never blocked," she said, cross with a whole day of worry. "Never take a road nobody has walked first. That's what scouts are for."
+"The road was never blocked," she said crossly. "Never take a road nobody has walked first. That's what scouts are for."
 
 The archers carried their own food. Mara checked it twice.
 
@@ -35,8 +35,6 @@ Halfway in, dusk came, and every light was out. The road was too narrow to stop.
 "Wend never wanted my hum," said the Thief.
 
 "You left," said Wend. Her voice was not angry. It was just tired. "Ivo clapped for you, and you sang with us for one whole summer. Then you left the wood and never came back."
-
-That was the summer Wend was nine, twenty years and a great many arrows ago.
 
 "Ivo went home," said the Thief. "And you never clapped. You always said, *oh do be quiet, Thief*."
 

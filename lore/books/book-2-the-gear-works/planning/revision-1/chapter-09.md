@@ -1,10 +1,8 @@
 # Chapter 9: The Keeper's Choice
 
-Mara had not slept properly since the valley.
+Mara had not slept properly since the valley. She wrote it down every night. Last night's line said *sleep: none, but the book was very well kept.*
 
-She wrote it down every night. Last night's line said *sleep: none, but the book was very well kept.*
-
-On the ninth morning they passed a sign that said *THE KEEP: THREE DAYS*. Three sacks for the road. Two for the Keep. And the seed, which was not bread. Mara found that she could not remember how to add two sacks to three. There were too many numbers, and she could not see the people behind them.
+On the ninth morning they passed a sign that said *THE KEEP: THREE DAYS*. Three sacks for the road. Two for the Keep. Mara found that she could not remember how to add two sacks to three. There were too many numbers, and she could not see the people behind them.
 
 She thought of the Warden's hall. *Count with me. Then there is somebody.* She had said it. She had not done it.
 
@@ -34,15 +32,19 @@ Pim read the rota out: every name, one morning each. Mara's came once, like anyb
 
 The high road was steep. Pim called the count at every bend. Juno lit each dark post as they passed.
 
-"Post six," said Juno. "Lit."
-
 On the steepest bend, Sela's band held, where a rushed one would have cracked.
 
-Mara walked with nothing to carry. Her hands felt strange and empty. It was not comfortable. It was not easy. But it was shared. She laid her hand on the Heart's blanket. *Tick.*
+"Bramley charcoal," said Dov, patting the wheel.
+
+Mara walked with nothing to carry. Her hands felt strange and empty. It was not comfortable. But it was shared. She laid her hand on the Heart's blanket. *Tick.*
 
 "Still ticking," she said. "Good."
 
-At evening they reached the pass, and the whole kingdom lay spread out beneath them. Behind, the posts were lit. Ahead, they were dark all the way down to a river below a far hill, where the Keep stood black against the sky.
+At evening they reached the pass, and the whole kingdom lay spread out beneath them. Behind, the posts were lit, all the way back to the Witch's marsh.
+
+"Half a loaf of bread," said Juno. "That's what that cost."
+
+Ahead, they were dark all the way down to a river below a far hill, where the Keep stood black against the sky.
 
 Beyond the river, down the mountain road, came a long line of red coats, with no lights and no carts. At the water's edge stood one small figure with a long pole.
 
