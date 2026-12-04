@@ -1,135 +1,97 @@
-# Chapter 7: The Bell at the Crossing
+# Chapter 7: Singing in the Dark
 
-At the Crossing, the river was wide and brown, and the bridge was old and grey. Halfway across, in a stone tower, hung the
-bell.
+At first light Pim was already up, beside the seed sack.
 
-Brother Anselm had learned to ring on this bell when he was a boy, long before he went to the Works and rang its bell every
-morning for thirty years. He had sung the hours with it: dawn, midday, and evening. The bell said the hour, Anselm sang the
-words, and the whole river valley knew what time it was. He had been looking forward to ringing it again for the whole trip.
+"Will you help me?" asked Mara, before she could think better of it. "I want every sack looked at by two people. I missed a shelf once. I looked at it by myself."
 
-But this morning, Anselm stood at the bottom of the tower with his hand on the cold stone, and he did not climb the stairs.
+"Then we'll look twice," said Pim.
 
-"Something is wrong," said Pim, who was carrying the water bucket beside him. "The bell hasn't rung."
+Mara felt along every seam, and then Pim felt along it again. One sack had a damp corner. None was spoiled.
 
-"No," said Anselm. He looked tired, and older than he had looked on the first day of the trip. "The bell is quiet. And my
-voice is tired. It is not as strong as it was when I was young. Last night, I tried to sing the evening hour, and only
-half of it came out. The other half was a croak."
+But the boards under the chest were soaked, and the chest was oak bound with iron. It would take more than two to lift it. So Mara asked Dov for help, and Sela, and Tam. Each time it was a little easier to say.
 
-"You can rest your voice," said Pim.
+"And me," said Pim.
 
-"I would rather keep it," said Anselm, with a small, sad smile. "That is the hard part of keeping a song. You worry you will
-be the last one who knows it."
+It took all four of them. Under the chest, in the dry straw, was a bundle wrapped in oilcloth. Inside lay flat brown loaves, hard as roof tiles, and a scrap of paper in neat tally marks.
 
----
+*For when you are low. 1 day. Counted twice. Ada.*
 
-Then a voice came from the top of the tower, rich and rolling, and full of jokes.
+"Road bread," said Sela. "Baked twice so it keeps."
 
-"Good morning, good morning! Is that Brother Anselm? You look like a bell that has lost its clapper!"
+"She asked me if anybody ever lifted that chest!" said Tam.
 
-A man came out onto the high window ledge, waving his arms. He wore a long coat covered in tiny bells, and every time he moved,
-they jingled. He had a big nose, a bigger grin, and a pair of spectacles that had been mended with string.
+Mara held the note for a long time.
 
-"This is the Bell Keeper," said Anselm, not smiling. "And that is my old bell."
+"I kept three in case I was wrong," she said at last. "I was wrong. And it was the six that came back."
 
-"Not any more!" said the Bell Keeper cheerfully. "I borrowed its tune. The bell was far too lonely up here. Why did the bell go to the doctor?"
+Ada's bread fed them all day, and no sack was opened. Beside *Keep: 2*, Mara wrote:
 
-"Please do not," said Pim.
-
-"Because it was feeling *a bit tinny*!" The Bell Keeper laughed at his own joke, and then he laughed even harder, as if somebody
-had tickled him. "Oh, I'm terrible. I know. But I am very good at tunes. Shall I play you one?"
-
-He lifted a small brass instrument to his lips and blew. A tune came out, bright and bouncy. It was not the bell's tune. It was
-the Bell Keeper's own, and it was stolen, and everybody in the crossing knew it.
-
-Then every soldier of the Horde who was standing on the bridge froze in the middle of a step, one foot in the air, and did not
-move again.
+*Came back: one day's bread, from Bramley Cross. Keep: 3.*
 
 ---
 
-"You can't keep the tune," said Mara, who had come running down the road with the ledger under her arm.
+Wend Tarrow and her archers had been waiting a mile up the pines road since yesterday.
 
-"Why not?" The Bell Keeper blew another note. A soldier on the bridge wobbled and did not fall. "It is mine now. It is the best
-tune in the world, because it makes people stop."
+"The road was never blocked," she said crossly. "Never take a road nobody has walked first. That's what scouts are for."
 
-"It is Anselm's tune," said Mara. "It was made for the whole valley to hear. A tune made for one person is only a trick."
+The archers carried their own food. Mara checked it twice, and then let Pim check it.
 
-The Bell Keeper stopped playing. He looked down at the bridge with a strange, hurt expression, the look of somebody who has
-told too many jokes and has not been heard once.
+A little apart stood the Whistle Thief, in her feathered hat. She and Wend were taking care not to look at each other.
 
-"Nobody ever sings with me," he said quietly. "They only ever listen to the bell."
+"Ivo asked her to come," said Wend. "She pretended not to want to."
 
-Then, from the far end of the bridge, a whistle came. It was high and clear and very, very confident.
+"This morning a woman with a long pole put out the lantern I was sitting under," said the Thief. "I'd have clapped if she'd done it with any style."
+
+"Keep your heads down," said Wend. "And keep your eyes up. The trunks stop arrows and stones, so nothing can shoot you. But nothing can see you coming either."
+
+Mara had asked a great many people how many. She had never asked anyone what they needed.
+
+"What do archers need?" she asked.
+
+"Someone in front," said Wend. "An archer can hit a thing far off, but can't stop a thing that's close. One kind on its own is no good. You want both."
+
+Mara wrote *bows behind spears*. Dov was walking by the horses with the wagon pole over his shoulder, point up, like a spearman. She had only ever counted them as mouths.
 
 ---
 
-The Whistle Thief came strolling across the bridge, her feathered hat at a rakish angle, with a basket of wild plums on one arm.
-She stopped when she saw the frozen soldiers, and laughed.
+Halfway through the pines, dusk came, and every light had been put out. The road was too narrow to stop, and another lost day would undo Ada's bread.
 
-"Bell Keeper, you silly fox," she said. "You've been stealing again."
+"We go on," said Mara. "We can't see. But we can hear."
 
-"I have been *borrowing*," said the Bell Keeper, in an injured voice.
+"In the Wood we keep together in the dark with the old wood song," said Wend. "A top, a middle, and a low hum that carries. The driver steers by the hum."
 
-Then the Thief looked up and saw Wend Tarrow, who had come down from the archers' line at the end of the bridge. The two of
-them stared at each other across the wet boards, and for a long moment, nobody moved, not even the soldiers.
+"Who sings the low part?" asked Mara. Asking a stranger was harder than asking Pim. "Would you?"
 
-"Wend," said the Thief.
+"Wend never wanted my hum," said the Thief.
 
-"You left," said Wend. Her voice was not angry. It was just very tired. "The Keeper clapped for you, and you sang with us
-for one whole summer. Then you left the wood and never came back."
+"You left," said Wend. Her voice was not angry. It was just tired. "Ivo clapped for you, and you sang with us one whole summer. Then you left the Wood and never came back."
 
-"The Keeper went home," said the Thief. "And you never clapped. Not once. You always said, *oh do be quiet, Thief*."
+That was the summer Wend was nine, twenty years and a great many arrows ago.
 
-Wend opened her mouth. Then she closed it again. She looked at the bell tower, and the Bell Keeper, and Anselm, and then at
-the plums in the Thief's basket.
+"And you never clapped," said the Thief. "You always said, *oh do be quiet, Thief*."
 
-"I am listening now," said Wend quietly. "Tell me what you wanted."
+Wend looked away, the way somebody looks back at a house where they once lived.
 
-The Thief's hat slipped sideways. "To be heard," she whispered. "By you. The Keeper was kind, but you were my friend. And
-when we sang, you always had the top line, and I always had the hum underneath, where nobody could hear it."
+"I am listening now," she said quietly. "Tell me what you wanted."
+
+The Thief's hat slipped sideways. "To be heard," she whispered. "By you. Ivo was kind, but you were my friend. You always had the top line, and I always had the hum underneath, where nobody could hear it."
 
 "I did not know you minded," said Wend. "I thought you wanted to be the loudest one."
 
-"I do," said the Thief, very small. "I do. But I also wanted you."
+"I do," said the Thief, in a small voice. "But I also wanted you."
 
----
+Wend sang the top line, high and clear. Pim, Juno and Anselm took the middle. Pim's voice wobbled, then found its feet. Underneath them all, so low it was more of a feeling than a sound, the Thief hummed.
 
-Anselm had been listening from the bottom of the tower, and now he took a deep breath, and then another, and climbed the
-first step.
+Tam steered by the hum. "Left!" went down the line at the bends, and "Root!", and everybody stepped high.
 
-"Would you sing with me?" he asked the Thief. "I am tired. My voice is not what it was. But the children have young voices,
-and I think they would like to learn it."
+Mara had no part to sing. She walked beside the wheel, listening for Pim. The line they all steered by was the one you could hardly hear.
 
-The children came running. Pim came. Juno came with her notebook. Tomas's goats, which were not children at all, came and
-stood very politely at the edge of the bridge.
+Nobody was lost, because everybody could hear where everybody was.
 
-Anselm taught them the tune slowly, one line at a time. The Thief listened closely, and then she began to hum the low part
-underneath, just as she had in the wood. Wend sang the top line, clear and sweet. The children sang the middle, in their
-bright, wobbly voices.
+At midnight they came out under the stars. Mara wrote *Through the pines. Lost: nothing.*
 
-Then the Bell Keeper, who had been standing quite still with his instrument in his hand, began to hum too.
+"Next time," said the Thief, "you have to clap."
 
-The soldiers on the bridge began to move again, one foot at a time, and looked around, a little confused, and then started to
-hum along. Nobody had ever sung with them before.
+"I will clap so loudly the trees will be jealous," said Wend.
 
-The bell in the tower gave a small, happy shiver. Then it rang. It rang once, and then again, and then the whole valley
-joined in, the sound going out over the river and up the hills like a wave.
-
----
-
-When the song was over, the Bell Keeper took off his spectacles and wiped his eyes with his coat sleeve, which jingled.
-
-"That was better than a trick," he said. "Can I have a turn at the top line?"
-
-"Only if you say please," said Wend.
-
-"Please," said the Bell Keeper, and he was very serious, and very happy, and nobody laughed at him.
-
-The Thief put her arm through Wend's. The plums were squashed a little, but she did not mind.
-
-"Next time," she said, "you have to clap."
-
-"I will clap," said Wend. "I will clap so loudly the bell will be jealous."
-
-Mara wrote in the ledger, beside the bell's line. *Tune: shared. Harmony: more than one.*
-
-Then, under it, very small, she added: *Old friends: heard.*
+And there in the dark, for the first time, she clapped.

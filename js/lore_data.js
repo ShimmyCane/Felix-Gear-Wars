@@ -2072,252 +2072,51 @@ window.FGW_LORE = {
   {
    "no": 2,
    "title": "The Long Road",
-   "version": 3,
+   "version": 4,
    "chapters": [
     {
      "n": 1,
      "title": "The Wagon Leaves the Valley",
      "epilogue": false,
      "paragraphs": [
-      "The sky was still dark blue when Mara Quill counted the sacks.",
-      "There were twenty-two sacks of flour stacked on the wagon. She counted them out loud, one finger at a time, while the lamp\nswung on its hook above her head. Then she counted them again. Counting once was how a village got surprised, and Mara did\nnot like surprises.",
-      "\"Twenty-two,\" she said, and wrote it in her ledger.",
-      "Behind her, a very large man was pulling a very small cart. That was Dov Halloran, the miller. There was flour in his\neyebrows, and he was not happy.",
-      "\"The river is low,\" Dov grumbled. \"I do not like leaving the mill with the wheel still stuck.\"",
-      "\"The mill has the Brand boys,\" said Mara. \"And the wagon has Sela. Sela can fix almost anything with a hammer.\"",
+      "Before dawn, Mara Quill counted the sacks of flour by the granary door. Twenty-two. She counted them out loud, one finger at a time, and then she counted them again. Counting once was how a village got surprised, and Mara did not like surprises.",
+      "Beside them sat one more sack, painted SEED.",
+      "The river ran high and brown. It had been over the granary step twice since spring. On the bakehouse wall was a dark line, at about the height of Mara's shoulder. Mara did not look at it.",
+      "Behind her, a very large man was pulling a very small cart. That was Dov the miller. There was flour in his eyebrows, and he was not happy. He looked at the line on the wall, then at Mara.",
+      "Sela the smith came up the lane with her toolbag.",
       "\"Sela can fix anything,\" said Dov. \"That is what worries me. She will hammer all day and forget to sleep.\"",
-      "Dov did not say the rest of it, but Mara knew. Three winters ago the flood had taken the old mill, stone by stone, and\nDov had built the new one with his own two hands. Since then he counted everything twice, and worried about the other\nhalf. Mara wrote *Sela: one hammer* in the ledger, and under it she drew a small line. The line meant *watch this*.",
-      "The Heart sat in the middle of the wagon, in a nest of straw, wrapped in a blanket like a sleeping baby. It was round and\nbronze, and about as big as a barrel. Every few seconds it made a small sound, *tick*, and every gear in the Works turned a\nlittle bit with it, for the last time in this valley.",
-      "The Heart had come to the Works from Cogsworth Meadow when Mara was small. Many hands had lifted it out of its old hill on\nropes, because Ivo had said a Heart should live where the most people could keep it. But the valley flooded now, more often\nevery year. So the Works had decided to move, all of it, up the long road to the old Battlemage Keep on the highest hill,\nwhere no flood could reach and the Heart's tick could be heard on every road. The rest of the village would follow with the\ncarts. The Heart went first.",
-      "\"It is hungry,\" said Brother Anselm, who stood beside the big wagon wheel with one hand resting on the wood. \"It always\ngets hungry before a trip.\"",
-      "\"It's a heart,\" said Pim, who was sitting on the tailboard with a pencil tucked behind one ear. \"Hearts don't get hungry.\nThey get tired.\"",
-      "\"You sound very sure,\" said Anselm kindly.",
-      "\"I read it in a book,\" said Pim, and went a little pink. Pim had read the ledger too, late at night, when Mara thought the\nlamp was out. Nobody else had noticed yet, except Mara, who had noticed everything.",
-      "The driver was a young man named Tam Greer. He wore a long brown coat, a hat that he kept pulling down over his ears, and a\nface that looked as if someone had told him a very scary story about the big road, and he had believed every word.",
-      "\"Three days to the first stop,\" said Tam. He said it the way you might say *three weeks in a cold bath*. \"Then the marsh.\nThen the pines. Then the crossing, and the bridge. And then the keep.\"",
-      "\"And then home,\" said Mara.",
-      "\"Is it home?\" asked Tam. \"I have never been past the hill before.\"",
-      "\"Then it is a new road,\" said Mara. \"New roads are the best kind to count.\"",
-      "Tam looked at her, then at the wagon, then at the big wheel with its gear teeth. Each time the Heart ticked, the wheel gave a\nsmall click, like a knuckle cracking. \"Do you think it will hold?\" he asked. \"The wheel, I mean?\"",
-      "Mara did not know. So she told him the true thing. \"I think it will hold if we check it every morning.\"",
-      "Ivo came up the lane just as the sun touched the top of the bell tower. They had Tin the spearman riding on one shoulder.\nTin saluted everybody, including the wagon, which did not salute back.",
-      "\"We came to say goodbye,\" said Ivo. \"Oda says the Heart needs a proper send-off. And Tomas brought the goats.\"",
-      "Tomas was at the back of the lane with six goats on ropes. The goats were looking at the wagon with great suspicion.",
-      "\"They are coming too?\" asked Dov, in a voice that suggested he would count them twice.",
-      "\"All the way,\" said Tomas. \"They are moving house too. They are very fussy about grass, and they have heard the grass at the Keep is the best.\"",
-      "\"The goats have strong opinions,\" said Ivo, and everybody laughed, even Tam.",
-      "Then Ivo walked up to the wagon and laid one hand on the blanket, and listened. *Tick.* Ivo smiled. \"It is still ticking,\" they\nsaid. \"Good.\"",
-      "Hesper Vale stood at the granary gate, and for the first time in forty years there was no big iron key hanging from her\nbelt. An hour ago she had put it into Mara's hand, and she was still not sure about it. When the wagon passed, she lifted one hand and gave Mara a small, dry nod, the\nkind that means *I will be watching*.",
-      "\"Ivo,\" said Mara, \"would you do something for me?\"",
-      "\"Yes?\"",
-      "\"Would you count the goats?\"",
-      "Ivo counted the goats. Six. Tomas counted them too. Six. Tin counted them on his fingers and his spear, came to seven,\nand insisted on it for the rest of the morning.",
-      "When the wagon finally rolled out of the valley, the bell rang. Anselm pulled the rope himself, one last time. The sound went\nout over the fields and rolled up the hills, like a hand waving goodbye. Then Anselm came puffing down the lane with his robe\nheld up in both hands, and climbed onto the back of the wagon, because a long road needs somebody to sing the hours.",
-      "Sela Brand swung up last of all, with her hammer in her belt and her toolbag on her back. She said nothing at all, which for\nSela was a kind of hello.",
-      "Mara sat on the front bench beside Tam and opened the ledger on her knees. She wrote the date. She wrote the number of\nsacks, the number of loaves in the basket, and the number of lamps. Then she wrote four words that the wagon would need for\nthe whole trip.",
-      "*Food. Wood. Gold. Runes.*",
-      "\"What is that?\" asked Tam.",
-      "\"Those are the four things the Heart drinks,\" said Mara. \"Bread for the spearmen. Timber for the bows. Gold for the knights.\nRunes for the mages. If one of them runs out, the Heart gets sad, and the gears slow down. A village is a bit like a heart, I\nthink. It needs all four, and it needs to notice when one is running thin.\"",
-      "\"That's a lot of counting,\" said Tam.",
-      "\"Yes,\" said Mara. \"That is why I like it.\"",
-      "Under the four words she wrote one more: *the Keep*. And beside it, after a moment, she drew a small question mark.\n\"What is the question for?\" asked Tam.",
-      "\"Whether it will be home,\" said Mara. \"I do not know yet. But I think the answer is waiting at the end of the road, the same\nway the first stop is waiting for us now.\"",
-      "Far ahead of them, at the first stop, a lantern hung on a wooden post by the marsh. Juno was standing beside it, with her\nlamp in one hand and her notebook in the other, and she was watching the lantern very carefully.",
-      "Nobody on the wagon knew yet that it was about to go out."
+      "Sela swung up onto the wagon and said nothing at all, which for Sela was a kind of hello. Mara unwrapped the ledger from the old blue cloth it always lived in. She wrote *Sela: one hammer*, and under it a small line. The line meant *watch this*.",
+      "The Heart sat in the wagon in a nest of straw, round and bronze and as big as a barrel. *Tick*, it went, and every gear in the Works turned with it, for the last time in this valley.",
+      "\"It is hungry,\" said Brother Anselm, patting the bronze.",
+      "\"It's a heart,\" said Pim, who was eleven and kept a pencil behind one ear. \"Hearts don't get hungry. They get tired.\"",
+      "Tam the driver leaned down to look at the ledger. \"What are the four columns for?\"",
+      "\"Food, because nobody works on an empty stomach,\" said Mara. \"Wood, for wheels and fires. Gold, to buy what we cannot make. Runes, to light the lamps.\"",
+      "\"And where's the spare spoke?\"",
+      "\"I left it off to fit two more sacks. A spoke is only wood.\"",
+      "Tam looked at the big wheel. \"Sacks don't mend wheels,\" he said quietly.",
+      "Mara wrote the sum. \"A sack a day: ten for the road, twelve for the Keep.\"",
+      "*22. One a day. Road 10. Keep 12.*",
+      "The seed sack was not on any line.",
+      "\"If the bread runs out before the Keep, the road is too long,\" said Mara.",
+      "Next she wrote the rota, one morning each for minding the Heart. She wrote every name once. Then she went back to the top and wrote her own name over most of the mornings. Pim watched her do it.",
+      "Hesper the granary keeper hung the iron key on a string round Mara's neck.",
+      "\"Why me?\" asked Mara.",
+      "\"Because you count,\" said Hesper. \"Pass it on before you get tired of it. That is the only rule.\" She tapped the painted sack. \"And the seed is not bread. You plant it.\"",
+      "Then she lowered her voice. \"We had a visitor last night. A woman in a red coat, with a hole in her hat where a bell used to be, and a long brass pole. She read your road plan twice. She said her name was Hush. The lane lamp was out this morning, with a black thumbprint on the post.\"",
+      "Mara wrote *Hush*. Hesper gave her a small, dry nod, the kind that means *I will be watching*.",
+      "Ivo came to see them off, with Tin the spearman on one shoulder. Tin saluted everybody, including the wagon, which did not salute back. Tomas from the meadow bakery brought the old goat cart and six suspicious goats. They lifted the grain chest onto the cart, and Mara counted the sacks in.",
+      "\"I could come and bake for you,\" said Tomas. \"You'd have proper bread every day of the road. But the meadow still needs bread. So I'll stay.\"",
+      "So the road would have no baker, only Mara's griddle bread, honest but terrible. Tin counted the goats, came to seven, and insisted on it for the rest of the morning.",
+      "Ivo listened to the Heart. \"It is still ticking,\" they said. \"Good. A Heart should live where the most people can keep it.\"",
+      "Anselm rang the Works bell one last time. The sound rolled out over the fields and up the hills, like a hand waving goodbye. Then he climbed on at the back, because a long road needs somebody to sing the hours.",
+      "\"Ten days,\" said Tam, the way you might say *three weeks in a cold bath*. \"And they say the king at the Keep sets fire to visitors. Will the wheel hold?\"",
+      "\"I think it will hold if we check it every morning,\" said Mara.",
+      "She packed a new, empty book for the Keep. In the old one she wrote *the Keep*, and beside it, after a moment, a small question mark.",
+      "\"What's that for?\" asked Tam.",
+      "\"Whether it will be home,\" she said. \"I do not know yet.\""
      ],
      "audio": "audio/lore/book2-ch01.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.56,
-        8.85
-       ],
-       [
-        9.35,
-        24.04
-       ],
-       [
-        24.54,
-        28.85
-       ],
-       [
-        29.35,
-        38.2
-       ],
-       [
-        38.7,
-        46.78
-       ],
-       [
-        47.1,
-        54.95
-       ],
-       [
-        55.27,
-        64.51
-       ],
-       [
-        65.01,
-        83.44
-       ],
-       [
-        84.74,
-        100.44
-       ],
-       [
-        100.94,
-        128.48
-       ],
-       [
-        128.98,
-        140.01
-       ],
-       [
-        140.33,
-        149.56
-       ],
-       [
-        149.88,
-        154.5
-       ],
-       [
-        154.82,
-        167.61
-       ],
-       [
-        168.91,
-        182.73
-       ],
-       [
-        183.23,
-        193.66
-       ],
-       [
-        193.98,
-        196.74
-       ],
-       [
-        197.06,
-        202.05
-       ],
-       [
-        202.37,
-        208.16
-       ],
-       [
-        208.66,
-        222.17
-       ],
-       [
-        222.67,
-        229.22
-       ],
-       [
-        230.52,
-        241.74
-       ],
-       [
-        242.24,
-        250.37
-       ],
-       [
-        250.87,
-        257.74
-       ],
-       [
-        258.24,
-        264.54
-       ],
-       [
-        264.86,
-        273.72
-       ],
-       [
-        274.04,
-        280.03
-       ],
-       [
-        280.53,
-        292.37
-       ],
-       [
-        292.87,
-        310.55
-       ],
-       [
-        311.05,
-        315.54
-       ],
-       [
-        315.86,
-        316.84
-       ],
-       [
-        317.16,
-        318.87
-       ],
-       [
-        319.37,
-        329.97
-       ],
-       [
-        331.27,
-        350.69
-       ],
-       [
-        351.19,
-        360.1
-       ],
-       [
-        360.6,
-        374.28
-       ],
-       [
-        374.78,
-        377.6
-       ],
-       [
-        378.1,
-        380.77
-       ],
-       [
-        381.09,
-        400.98
-       ],
-       [
-        401.3,
-        404.37
-       ],
-       [
-        404.69,
-        409.09
-       ],
-       [
-        409.59,
-        419.65
-       ],
-       [
-        420.15,
-        430.8
-       ],
-       [
-        431.3,
-        443.4
-       ],
-       [
-        444.5,
-        448.79
-       ]
-      ],
-      "cues": [
-       [
-        285.78,
-        "tick",
-        1
-       ]
-      ],
-      "duration": 449.39
-     },
+     "timing": null,
      "prompts": [
       {
        "title": "The Wagon Leaves the Valley",
@@ -2330,265 +2129,53 @@ window.FGW_LORE = {
      "title": "The Lantern at the First Stop",
      "epilogue": false,
      "paragraphs": [
-      "The wagon reached the first stop just after noon. The road had turned to thick, sucking mud, and the wagon crawled through it\nlike a tired snail. Then the wheel made a very unhappy noise.",
-      "*Crack.*",
-      "Tam stopped the horses so fast that the goats tumbled over in the back. \"That's the wheel,\" he gasped, and his voice\nwent high and wobbly. \"That's the wheel, that's it, I knew it, we should never have left the hill.\"",
-      "Mara climbed down from the front bench and walked round to look. One of the wooden spokes on the big wheel had split from\nthe rim to the hub, like a crack in a plate. The gear teeth on the wheel were still clicking, but more slowly now.",
-      "\"Can it be fixed?\" asked Mara.",
-      "\"It cannot be fixed,\" Tam said miserably. \"Not out here. We would have to turn around and go back.\"",
-      "\"We are not going back,\" Dov called from the back of the wagon. He had been counting the flour again, very quietly. \"We are\ngoing forward.\"",
-      "\"We cannot go forward with a broken wheel!\"",
-      "\"Then we will wait,\" said Dov. \"And think.\"",
-      "Juno came splashing out of the reeds at the edge of the marsh. She carried her lamp in one hand and a small leather notebook\nin the other. There was mud up to her knees, and she did not seem to mind it at all. Her hair was tied back with a green ribbon, and it was coming loose.",
-      "\"Good,\" she said, when she saw the wagon. \"A wagon, with witnesses. I need someone to see this.\"",
-      "\"See what?\" asked Mara.",
-      "Juno pointed to the wooden post at the edge of the reeds. There was a lantern hanging on it, black and cold, with its little\nglass door open. \"That was lit last night,\" said Juno. \"Yesterday evening, I saw the light. Then it went out. And that's the\nthird one this week.\"",
-      "\"Lanterns go out,\" Tam said, a little too quickly.",
+      "By noon the road had turned to black marsh mud, and the wagon crawled through it like a tired snail.",
+      "\"This is why it's ten days and not seven,\" said Tam.",
+      "Then the wheel went *crack*.",
+      "The goat cart slewed sideways, and the goats sat down in a heap. The lid of the grain chest, unlocked for the morning's sack, bounced open, and three sacks slid out into the black water.",
+      "Mara grabbed for the seed sack first, without thinking. It was dry.",
+      "Dov waded in after the sacks, up to his waist. He came back with one sack in his arms, and black water ran out of it in a stream.",
+      "\"That's not flour any more,\" he said. \"That's paste.\"",
+      "A spoke on the big wheel had split from rim to hub. There was no spare. Tam did not say *I told you*. He did not need to.",
+      "Mara opened the ledger on her knee. Day one's sack had gone into the morning's bread. Now three more were gone.",
+      "*3 lost. 18 left.*",
+      "Under Tam's name she wrote *a spare spoke*.",
+      "\"Good,\" said a voice from the reeds.",
+      "A young woman splashed out with a lamp and a leather notebook. She had mud up to her knees and a green ribbon coming loose in her hair.",
+      "\"A wagon, with witnesses,\" she said. \"I need someone to see this.\"",
+      "\"You're the rune-stone girl,\" said Dov. \"From the market.\"",
+      "\"Juno.\" She held up a grey pebble with a mark cut into it. \"The mud makes them. I cut the runes. A copper each at your market. And you laughed at my lantern story.\"",
+      "On the post by the road hung a cold lantern, its little door open and soot on the latch. Nailed under it was a note.",
+      "*TURN BACK. THE KEEP IS MINE. COME UP MY HILL AND I WILL BURN IT. THE BATTLEMAGE KING.*",
+      "In the corner was a black thumbprint.",
+      "\"Captain Cogsworth put up these road-lights long ago,\" said Juno. \"They light themselves at dusk, when the Heart is near. Last night they woke, all the way up the road. Then they went out, one after another.\"",
+      "\"Lanterns go out,\" said Tam, a little too quickly.",
       "\"They do,\" Juno agreed. \"But not in a line.\"",
-      "She opened her notebook. Inside were drawings: little dots, and little circles, and lines between them, all done in careful\npencil. Some of the dots were crossed out. Some had a small word written beside them, like *cold* or *gone*.",
-      "\"Every night, a lantern goes out in the reeds,\" said Juno. \"And the next one goes out a little way over. Always toward the\npines. Like someone is walking through the marsh with a big bag, and blowing them out one by one.\"",
-      "Mara looked at the drawings for a long time. Then she looked at her ledger, and took out her pencil.",
-      "\"Tell me the dates,\" she said, in her calmest voice.",
-      "Juno did. Mara wrote them down. Then she drew a line from one dot to the next, and noticed something about it.",
-      "\"They are not only going out,\" said Mara slowly. \"They are going out in the same order every night. From the post, and then\nthe next post, and then the next.\"",
-      "Juno's face lit up as if somebody had at last found her lost mitten. \"Yes!\" she cried. \"Nobody believes me. Dov says I am seeing things. Brother Anselm says the marsh is full of ghosts.\nBut you listen to me, and that is different.\"",
+      "She looked at the cold lantern. \"I could take this one home and open it up. Then Dov would have to believe me. But that's one more dark post, and I'd be a lantern-taker too. Or I leave it, and follow the lights, and find out who's doing it. With nothing but my word.\"",
+      "She left it on its hook.",
+      "All she had was her word, and a notebook full of dots, one for each cold post. Mara joined the dots with her pencil. The line ran straight up the road, towards the pines.",
+      "\"Like somebody walking,\" she said.",
+      "\"So you believe me?\"",
       "\"I have not decided yet,\" said Mara. \"I am counting.\"",
-      "While Mara counted, Tam went round to the back of the wagon and looked at the broken spoke. He sat down in the mud beside it and did not know what\nto do with his hands.",
-      "Juno came round the wagon with her lamp. She looked at the crack, then at the rim, then at the hub.",
-      "\"That is ash wood,\" she said. \"Good, strong wood. It splits when it dries too fast. My father made boats, you know. He used to say\nash should always rest in the rain before you use it.\"",
-      "\"It did not rest,\" Tam said. \"It sat in a shed all winter.\"",
-      "\"Then we'll give it a rope and a new peg,\" said Juno. \"And we'll wrap it, so it doesn't split any more. I can do the knots.\nYou do the peg.\"",
-      "So they worked together. Juno wound the rope round the spoke in tight, neat turns, and Tam hammered a new peg through the\nrim. Tam was not a good hammerer. He hit his thumb twice. He did not say anything rude. He only shook his hand and started again,\nmore carefully.",
-      "\"You are doing well,\" Juno said kindly.",
-      "\"I am not,\" Tam said.",
-      "\"You are,\" Juno said. \"You did not run away. Most people would have run away.\"",
-      "Tam looked up, a little surprised. Nobody had ever said that about him before.",
-      "When the wheel was wrapped and the peg was in, Dov came over and walked all round the wagon, pushing it gently, the way a\nbaker tests a loaf.",
-      "\"Hmm,\" he said. \"It will hold. Perhaps. If we check it every morning.\"",
+      "Juno looked at the wheel. \"That's ash. My father made boats. He always said ash will hold if you bind it tight. I'll do the knots, Tam. You do the peg.\"",
+      "Tam hit his thumb with the hammer, and did not say anything rude. Then he started again, more carefully.",
+      "\"You are doing well,\" said Juno.",
+      "\"I am not,\" said Tam.",
+      "\"You are. You did not run away. Most people would have run away.\"",
+      "Tam looked at his thumb, as if it might know.",
+      "Dov walked all round the mended wheel and pressed it, the way a baker tests a loaf. \"It will hold,\" he said. \"Perhaps. If we check it every morning.\"",
       "\"That's what I said,\" said Mara.",
       "\"You did,\" said Dov. \"I just didn't believe you.\"",
-      "Then he looked at the marsh, and at the line of lanterns, and at Juno's notebook in Mara's hands.",
-      "\"What do you want to do?\" he asked Mara, gently for such a big man.",
-      "Mara thought of the four words in her ledger: food, wood, gold, runes. She thought of the marsh, and the lanterns, and the\npines beyond them. She thought of the road, and the keep, and the long way home.",
-      "\"We will wait,\" she said. \"Juno wants to watch the post tonight, to see which lantern goes out next. I think the road\nshould wait for the one who sees.\"",
-      "\"That is a very long time to wait,\" said Tam, who had hoped for a shorter answer.",
-      "\"It is,\" said Mara. \"But it is shorter than going back and starting again.\"",
-      "So they waited. The goats ate the grass by the post and seemed very pleased about it. Dov sat on the wagon steps and fell\nasleep with his mouth open. Pim sat with Juno and watched the reeds, and asked a lot of questions, and wrote the answers down.",
-      "As the sun went down, the first lantern on the post flickered and went out.",
-      "Juno did not move. She just pointed, very quietly, into the marsh.",
-      "Out in the reeds, a second light went out. Then a third, a little further away, toward the pines.",
+      "\"We cannot go back,\" said Mara. \"The valley floods. We wait for dark, and we watch.\"",
+      "So they waited. The goats ate the grass round the post and seemed pleased about it. Dov fell asleep on the wagon steps with his mouth open. Pim sat with Juno, and asked a lot of questions, and wrote the answers down.",
+      "At sunset, far up the road, the lights woke for the Heart, one, two, three, little gold points in the dusk. Then they went out again, one after another, in a line. On the skyline, something long and thin moved against the last of the light.",
       "\"There,\" whispered Juno. \"Now you believe me.\"",
-      "Mara did. She wrote it down."
+      "\"I do,\" said Mara. She folded the note into the ledger.",
+      "\"The Marsh Witch lives out there,\" said Juno. \"She sees everything that walks through.\"",
+      "Mara picked up the bread basket. \"Then we will bring bread.\""
      ],
      "audio": "audio/lore/book2-ch02.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.69,
-        15.2
-       ],
-       [
-        15.7,
-        16.3
-       ],
-       [
-        16.8,
-        30.16
-       ],
-       [
-        30.66,
-        43.18
-       ],
-       [
-        43.68,
-        46.83
-       ],
-       [
-        47.15,
-        53.72
-       ],
-       [
-        54.04,
-        63.87
-       ],
-       [
-        64.19,
-        66.58
-       ],
-       [
-        66.9,
-        70.9
-       ],
-       [
-        72.2,
-        86.37
-       ],
-       [
-        86.87,
-        93.66
-       ],
-       [
-        93.98,
-        96.74
-       ],
-       [
-        97.24,
-        113.9
-       ],
-       [
-        114.4,
-        118.78
-       ],
-       [
-        119.1,
-        122.99
-       ],
-       [
-        123.49,
-        136.59
-       ],
-       [
-        137.09,
-        150.71
-       ],
-       [
-        151.21,
-        156.86
-       ],
-       [
-        157.36,
-        161.62
-       ],
-       [
-        162.12,
-        169.2
-       ],
-       [
-        169.7,
-        180.01
-       ],
-       [
-        180.51,
-        196.79
-       ],
-       [
-        197.29,
-        202.35
-       ],
-       [
-        203.65,
-        212.97
-       ],
-       [
-        213.47,
-        219.4
-       ],
-       [
-        219.9,
-        232.15
-       ],
-       [
-        232.47,
-        237.36
-       ],
-       [
-        237.68,
-        246.41
-       ],
-       [
-        246.91,
-        261.63
-       ],
-       [
-        262.13,
-        265.81
-       ],
-       [
-        266.13,
-        268.8
-       ],
-       [
-        269.12,
-        274.68
-       ],
-       [
-        275.18,
-        280.49
-       ],
-       [
-        281.79,
-        289.92
-       ],
-       [
-        290.42,
-        296.78
-       ],
-       [
-        297.1,
-        300.08
-       ],
-       [
-        300.4,
-        305.4
-       ],
-       [
-        305.9,
-        311.68
-       ],
-       [
-        312.18,
-        317.54
-       ],
-       [
-        318.04,
-        329.26
-       ],
-       [
-        329.76,
-        339.52
-       ],
-       [
-        339.84,
-        345.38
-       ],
-       [
-        345.7,
-        351.55
-       ],
-       [
-        352.05,
-        365.89
-       ],
-       [
-        366.39,
-        371.38
-       ],
-       [
-        371.88,
-        376.68
-       ],
-       [
-        377.18,
-        383.46
-       ],
-       [
-        383.96,
-        388.02
-       ],
-       [
-        389.12,
-        391.8
-       ]
-      ],
-      "cues": [
-       [
-        15.75,
-        "crack",
-        1
-       ]
-      ],
-      "duration": 392.4
-     },
+     "timing": null,
      "prompts": [
       {
        "title": "The Lantern at the First Stop",
@@ -2601,234 +2188,45 @@ window.FGW_LORE = {
      "title": "The Marsh Witch",
      "epilogue": false,
      "paragraphs": [
-      "Mara did not like the marsh.",
-      "The reeds were taller than her head, and they whispered when the wind came through them. The water was black and still, and it\nsmelled of old leaves and cold pennies. Every step made a wet sound, *squelch*, as if the ground was trying to keep her.",
+      "\"I could keep the book here,\" said Pim, holding out a hand for the ledger. \"While you're gone.\"",
+      "Mara tucked it under her arm, with the bread basket. \"Somebody has to keep it, and it may as well be me.\"",
+      "Pim's hand stayed out for a moment. Then it dropped. Pim went quiet, with nothing to hold.",
+      "The reeds were taller than Mara's head. The water was black and still, and it smelled of old leaves and cold pennies. Every step went *squelch*, as if the ground was trying to keep her.",
+      "It took a long time to go a short way. Mara thought of the wagon, crawling through this for three whole days. No wonder the road was ten days and not seven.",
       "\"You can turn back,\" said Juno, walking ahead with her lamp. \"Nobody would blame you.\"",
       "\"I will not turn back,\" said Mara. \"I would blame me.\"",
-      "Juno laughed, a quick bright laugh, and then the reeds closed behind them and it was very quiet again.",
-      "Mara carried a basket of bread, four loaves wrapped in a cloth. Juno carried the lamp. Pim had wanted to come, but Mara had\nsaid that somebody had to keep the book at the wagon, and Pim had gone very quiet and then, after a while, nodded and picked\nup the pencil.",
-      "The lanterns were all along the path now. Each one hung on a thin wooden post, and each one had a small glass door.\nMost were dark. A few still glowed, very faintly, like coals under ash.",
-      "\"Who lights them?\" asked Mara.",
-      "\"Nobody,\" said Juno. \"That's the strange part. The posts are old. Older than the wagon road. And every evening, when it gets\ndark, a light comes on by itself, very quietly. And then, a few hours later, it goes out again. Somebody takes it.\"",
-      "\"Taken,\" said Mara quietly. She would write it down later, when there was light enough to write by.",
-      "They came round a bend, and the reeds opened up into a little round clearing. In the middle of it sat a stone bench, and on\nthe bench sat a very grumpy woman.",
-      "She was tall and thin, with a long grey cloak that looked like it had been woven out of fog. Her hair was the colour of dry\nstraw, and it stuck out in all directions. On her lap was a lantern, and inside the lantern was a tiny, trembling light.\nShe was holding it very, very close to her face, as if it might run away.",
-      "\"Go away,\" she said, without looking up.",
-      "\"Hello,\" said Mara politely. \"We are from the Gear Works.\"",
-      "\"I know who you are. You have a wagon and a very annoying ticking thing. I can hear it from here.\"",
+      "Every lantern along the path was dark. Some hung cold, with soot on the latch. Some were gone, and only an empty hook was left. Mara counted them as they passed.",
+      "The reeds opened into a small round clearing. On a stone bench sat a tall, thin woman in a grey cloak that looked woven out of fog. Her hair was the colour of dry straw, and it stuck out in all directions. Round her feet stood a ring of lanterns, every one lit. She held one more on her lap, as if it might run away.",
+      "\"Go away,\" she said, without looking up. \"I know who you are. You have a wagon and a ticking thing that never stops. I can hear it from here.\"",
       "\"We have bread,\" said Juno.",
-      "The woman looked up then. Her eyes were the colour of the lantern, pale and bright.",
-      "\"Bread,\" she said slowly, as if she had never heard the word before. \"Nobody brings me bread.\"",
-      "Mara sat down on the end of the bench, which creaked. She unwrapped the cloth and put one loaf on her knee, and broke it in\ntwo, and gave half to the Witch.",
-      "The Witch did not eat it. She turned the lantern over in her hands, and the little light inside flickered and went dim.",
-      "\"Why do you take the lanterns?\" asked Juno, sitting on the grass beside the bench.",
-      "\"Because they are *mine*,\" said the Witch fiercely. Then her voice went small. \"Because they are the only lights in the whole\nmarsh. Nobody lights a path for me. Nobody comes this way at night. So I go out, and I take the little lights, and I keep\nthem here, where it's warm, and I talk to them.\"",
-      "\"What do you say to them?\" asked Mara.",
-      "\"I say good night,\" said the Witch. \"Every single one. I'm very polite.\"",
-      "Juno made a sound that was almost a sob, and then covered it with a cough.",
-      "Mara looked at the lantern in the Witch's lap, and at the dim, sad light in it. Then she looked at the posts through the reeds,\nall the way down the path to the wagon, each one dark.",
-      "\"The Heart needs light,\" she said slowly. \"The mages use runes, and runes are made from light. The mine digs them out of\nthe hills, and the lamps help them grow. I have been counting runes all week. I did not know they were this hard to keep.\"",
-      "\"You are counting *me*,\" said the Witch, suddenly sharp.",
+      "The Witch looked up. Her eyes were the colour of the lantern, pale and bright.",
+      "\"Bread,\" she said slowly, as if she had never heard the word before.",
+      "Mara sat on the end of the bench, which creaked. She broke a loaf in two and held out half. The Witch took it, but she did not eat it. She held it the way she held the lantern.",
+      "\"Why do you take the lanterns?\" asked Juno.",
+      "\"A woman came through,\" said the Witch. \"Red coat. Black on her thumbs. She said she was from the Works, and the Works was coming to take every light in the marsh. So I took them first.\"",
+      "\"And you believed her?\" said Juno.",
+      "\"She knew the ticking. She knew the wagon. She knew more than I did.\" The Witch sniffed. \"She sounded so sure.\"",
+      "\"Nobody came from the Works but us,\" said Mara. She opened the ledger and wrote *Hush: says she is from us.*",
+      "The Witch bent over her lanterns. \"I say good night to them,\" she said. \"Every single one. I'm very polite.\" She caught Mara looking. \"You are counting *me*.\"",
       "\"No,\" said Mara. \"I am counting the lanterns. You are the one who is keeping them.\"",
-      "Mara stood up. She took her own lamp from Juno, and carefully opened the glass door of the nearest post. Then she lit the\nwick, using the match from her pocket, and her hands were shaking a little, so it took three matches.",
-      "The light came on, bright and steady.",
-      "\"There,\" said Mara. \"Now there is a light here that is not stolen. You can come and see it any time you like. Nobody will\ntake it. It is yours, as long as you keep it lit.\"",
-      "The Witch stared at the lamp. Then she stood up, slowly, and walked over to the post, and looked at the light for a very long\ntime.",
-      "\"It's warm,\" she said, in a surprised voice.",
+      "She looked back down the path, dark post after dark post, all the way to the road. Somewhere out there, Pim was sitting with nothing to hold.",
+      "Mara worked it out aloud, one step at a time.",
+      "\"A light kept on a bench lights one bench,\" she said. \"On a post, it lights the road. And the road is how people find you.\"",
+      "\"Then people find me,\" said the Witch. \"I don't want people.\"",
+      "\"You wanted bread,\" said Mara.",
+      "The Witch looked at the half loaf for a long time. Then she took a bite.",
+      "Mara opened the door of the nearest cold lantern. Her hands were shaking. The first match went out. The second broke. The third caught, and the wick took the flame.",
+      "\"There,\" said Mara. \"Now there is a light here that is not stolen. It is yours, as long as you keep it lit.\"",
+      "The Witch held her hand near the little glass door. \"It's warm,\" she said, in a surprised voice.",
       "\"Yes,\" said Juno. \"Light usually is.\"",
-      "The Witch laughed, a sudden, cracked, delighted laugh, and then put her own tiny lantern down beside Mara's, and the two lights\nshone together.",
-      "\"Come back tomorrow,\" she said. \"Bring more bread. And don't tell the lamps I said thank you. They'll get ideas.\"",
-      "They walked back through the reeds in the dark. The path glowed gold behind them, one post at a time.",
+      "The Witch laughed, a sudden, cracked, delighted laugh. She put her own small lantern down at the foot of the post, and the two lights shone together. Then she picked up her lanterns, two at a time, and hung them back on their hooks. A line of gold began to run back through the reeds.",
+      "\"Come back tomorrow,\" said the Witch, when the last hook was full. \"Bring more bread. And don't tell the lamps I said thank you. They'll get ideas.\"",
+      "They walked back in the dark. The path glowed gold all round them, one post at a time, all the way to the wagon.",
       "\"You lit a lantern for her,\" said Juno softly.",
-      "\"I lit one for the road,\" said Mara. \"She decided to light the rest.\"",
-      "Halfway back, Juno stopped. She pointed.",
-      "Out in the reeds, very faintly, a new light had come on. Then another, a little further down the path toward the pines.",
-      "\"Somebody else is lighting them,\" whispered Juno.",
-      "Mara wrote it down, and then she wrote one more line under it, very small. *Someone is listening.*"
+      "\"I lit one for the road,\" said Mara. \"She decided to light the rest.\""
      ],
      "audio": "audio/lore/book2-ch03.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.09,
-        6.67
-       ],
-       [
-        7.17,
-        19.95
-       ],
-       [
-        20.45,
-        26.3
-       ],
-       [
-        26.62,
-        31.3
-       ],
-       [
-        31.8,
-        38.05
-       ],
-       [
-        38.55,
-        53.03
-       ],
-       [
-        54.33,
-        65.6
-       ],
-       [
-        66.1,
-        69.05
-       ],
-       [
-        69.37,
-        86.45
-       ],
-       [
-        86.77,
-        93.75
-       ],
-       [
-        94.25,
-        103.56
-       ],
-       [
-        104.06,
-        121.61
-       ],
-       [
-        122.11,
-        125.92
-       ],
-       [
-        126.24,
-        131.45
-       ],
-       [
-        131.77,
-        137.75
-       ],
-       [
-        138.07,
-        140.73
-       ],
-       [
-        141.23,
-        146.41
-       ],
-       [
-        146.91,
-        154.0
-       ],
-       [
-        155.3,
-        164.07
-       ],
-       [
-        164.57,
-        171.37
-       ],
-       [
-        171.87,
-        177.33
-       ],
-       [
-        177.65,
-        196.02
-       ],
-       [
-        196.34,
-        199.53
-       ],
-       [
-        199.85,
-        205.83
-       ],
-       [
-        206.33,
-        211.17
-       ],
-       [
-        211.67,
-        221.85
-       ],
-       [
-        222.35,
-        237.8
-       ],
-       [
-        238.12,
-        242.61
-       ],
-       [
-        242.93,
-        249.19
-       ],
-       [
-        250.49,
-        262.8
-       ],
-       [
-        263.3,
-        266.35
-       ],
-       [
-        266.85,
-        278.33
-       ],
-       [
-        278.83,
-        286.25
-       ],
-       [
-        286.75,
-        290.89
-       ],
-       [
-        291.21,
-        295.07
-       ],
-       [
-        295.57,
-        304.13
-       ],
-       [
-        304.63,
-        312.4
-       ],
-       [
-        313.7,
-        319.78
-       ],
-       [
-        320.28,
-        324.11
-       ],
-       [
-        324.43,
-        329.81
-       ],
-       [
-        330.31,
-        333.72
-       ],
-       [
-        334.22,
-        341.5
-       ],
-       [
-        342.0,
-        345.64
-       ],
-       [
-        346.74,
-        352.67
-       ]
-      ],
-      "cues": [],
-      "duration": 353.27
-     },
+     "timing": null,
      "prompts": [
       {
        "title": "The Marsh Witch",
@@ -2841,234 +2239,50 @@ window.FGW_LORE = {
      "title": "The Granary on Wheels",
      "epilogue": false,
      "paragraphs": [
-      "Before the wagon left the valley, Hesper Vale had taken Mara's hand and put a heavy iron key into it.",
-      "\"That opens the grain chest on the back of the wagon,\" Hesper had said. \"It is the Works' granary, on wheels. Forty years I\nhave kept that key. Now you keep it.\"",
-      "\"Why me?\" Mara had asked.",
-      "\"Because you count,\" said Hesper. \"And because I want you to give it back to somebody one day. Pass it on before you get tired\nof it. That is the only rule.\"",
-      "Mara had put the key on a string round her neck. Now, five days down the road, it was cold against her skin, and the chest it\nopened was almost empty.",
-      "\"Eleven sacks,\" said Dov, from the back of the wagon. He did not sound happy. \"Eleven. We started with twenty-two.\"",
-      "\"Some were used for the bread,\" said Mara.",
-      "\"Some were used for the goats,\" said Tomas, sadly. \"The goats eat a lot.\"",
-      "\"And some were spilled in the marsh,\" said Tam, who was still rubbing his thumb from the hammer. \"I'm sorry. That was my wheel.\"",
-      "Dov looked at the sacks, then at the empty road ahead. He put one big hand on the top sack, the way you might touch a\nsleeping dog.",
-      "\"We keep these,\" he said. \"All of them. For the Works. For the winter. The Works will need it, and we will not have anything\nto give them if we give it away on the road.\"",
-      "Mara looked at Dov for a long moment. She remembered the flood, three winters ago, and the mill that had floated down the\nriver like a barrel. She remembered Dov at the bakehouse window that winter, counting loaves and not sleeping.",
-      "\"Dov,\" she said gently, \"I want to count it again.\"",
-      "\"You've counted it twice.\"",
-      "\"Then I will count it three times,\" said Mara, \"and you can watch.\"",
-      "They counted. Mara took out the ledger and wrote down every sack, one by one. Pim held the lamp. Tam held the pencil,\nbecause Mara's hands were tired. Juno read out the numbers, because Juno had the sharpest eyes.",
-      "When they were finished, Mara turned the ledger round so Dov could read it.",
-      "\"We have eleven sacks now,\" she said. \"If we eat only what we need, every day, it will last until the Works is in sight. We\nwill be hungry at the end, but we will not starve.\"",
-      "Dov's shoulders went down a little. \"There,\" he said. \"You see? We keep them.\"",
-      "\"Yes,\" said Mara. \"But look at the last column.\"",
-      "Dov looked. There was a word written there in Mara's neat hand: *hungry*. And beside it, in small letters, a number.",
-      "\"What does that mean?\" asked Dov.",
-      "\"It means that somebody on this road is hungry too,\" said Juno quietly. \"I saw smoke on the hill this morning, Dov. Only a\nthin thread of it. At Bramley Cross, the chimneys are almost cold. There is a village up there, and it is hungry.\"",
-      "Bramley Cross was a small village where three roads met. It had a well, a bakery with the door shut, and a sign that said\n*BREAD SOLD HERE*, with the paint peeling off the B. In the old days, the village had sold its bread for coins. The coins had\nbought the wood, and the wood had built the houses. Now the coins were gone, and so was the bread.",
-      "At the well stood a girl about the age of Pim, with a bucket that was almost too heavy for her. Her name was Ada, and she was\nvery polite, and she did not ask for anything at all, but her eyes went straight to the wagon.",
-      "\"We have bread,\" said Ada. \"Not much. We have not had flour since the autumn. The harvest failed, and the mill is closed.\"",
-      "\"Why is the mill closed?\" asked Pim.",
-      "\"Because the miller has gone to find work,\" said Ada. \"He said he would send money. The money has not come.\"",
-      "Dov walked slowly down the hill. He looked at the bucket, and at the girl, and at the shut bakery. Then he looked back at the\nwagon, and the eleven sacks inside it, and his face changed in a way that Mara had not seen before.",
-      "\"I know what it is to lose a mill,\" he said quietly. \"It took everything I had. It took three years to build back.\"",
-      "Ada did not say anything. She just waited.",
-      "\"We will share the grain,\" said Dov. He said it so loudly that a goat looked up from the grass. \"Not all of it. The Works still needs it. But\nenough for this village to bake until the next harvest. And we will ask the Works to send more when it can.\"",
+      "At dawn on the second day, Juno ran a loaf from the day's bread back to the Witch. After that, every post behind them stayed lit. Ahead, wherever a lantern hung cold, Juno held up her lamp and lit it as they passed.",
+      "By the fourth evening the marsh was behind them.",
+      "At Bramley Cross the fields had gone brown. The mill stood with its sails tied up. The bakery was shut. Behind the mill were three charcoal kilns, and sacks of charcoal stacked higher than Dov's head.",
+      "Mara read the village like a column of numbers.",
+      "\"No harvest, so nothing to mill,\" she said. \"No mill, so no flour. No flour, so no bread. One breaks, and they all stop.\"",
+      "At the well, a girl about Pim's age was pulling up a bucket. She did not ask for anything at all, but her eyes went straight to the goat cart.",
+      "Mara unlocked the grain chest with the key from round her neck. Fifteen sacks, and the seed. Three more had gone into the bread since the wheel broke, one each morning.",
+      "\"Six days to go,\" she said. \"Six for the road. Nine for the Keep.\"",
+      "\"I'm Ada Odell,\" said the girl, and held out a letter.",
+      "*From the Gear Works. Our wagon will take what it needs from every village on the road. Keep your doors shut.*",
+      "In the corner was a black thumbprint. Mara laid the King's note beside it. Same thumb. Hush had written them both.",
+      "\"We did not write this,\" said Mara.",
+      "\"That is why nobody came out,\" said Ada. \"And why no carts come for our charcoal. We've charcoal to the roof.\" She shrugged. \"You can't eat charcoal.\"",
+      "A cart rattled in, driven by a cheerful man in a yellow scarf. He looked into the grain chest.",
+      "\"Flour's scarce this year, so flour's dear,\" he said. \"I'll give you twice the usual price for those nine.\"",
+      "\"Nobody here can pay,\" said Ada.",
+      "\"Then nobody here can buy. Down your valley every mill is grinding, and flour's cheap as dust. Up here the wheat failed. Same sack, twice the money. I don't make the price. The road does.\"",
+      "\"So a sack isn't worth a number,\" said Mara slowly. \"It's worth where it is.\"",
+      "The trader grinned. At least he was honest about his price.",
+      "Mara touched her small purse. \"Gold would buy timber and tools at the Keep,\" she said. \"Or the flour could feed Bramley Cross tonight.\"",
+      "\"We could share,\" said Dov.",
+      "\"No,\" said Mara, so loudly that a goat looked up from the grass.",
+      "\"You've seen the line on the bakehouse wall,\" she said. \"Three winters ago the water came up to there. After the flood I counted the bakehouse loaves. Once, in a hurry, by myself. I missed a shelf the water had spoiled.\" She swallowed. \"We ate soup for nine days. It was so thin you could see the crack in your bowl. I will not be wrong again.\"",
+      "Dov put one big hand on the top sack, the way you might touch a sleeping dog.",
+      "\"I know what it is to lose a mill,\" he said quietly. \"It took everything I had. And I was at that bakehouse window too. We got through because everybody brought soup. Not because of the count. Share it.\"",
       "\"Are you sure?\" asked Mara.",
       "\"No,\" said Dov. \"But I am tired of being sure of things I was afraid of.\"",
-      "Mara opened the grain chest with Hesper's key. Dov carried the sacks down the hill, one on each shoulder, and Tam carried the\nlast one on his back and grumbled all the way. Ada's little brother cried with joy. The bakery door opened, and the smell of\nbread came out of it, warm and brown and wonderful.",
-      "That night, the wagon's lamps shone on the village square, and the people of Bramley Cross made a long table out of planks and\nbarrels. They set out bread and beans and a jug of milk from Tomas's goats, which Tomas said were very proud of themselves.",
-      "Mara wrote in the ledger, under the word *hungry*, a new line.",
-      "*Shared: 9 sacks. Eaten by many hands. Enough.*",
-      "Then she looked at the number left in the chest, and it was two.",
-      "\"Two,\" said Dov, looking over her shoulder. He was smiling, which Mara had not seen him do since the wagon left the valley.\n\"Two sacks, and a whole village fed. Is that a good trade?\"",
-      "\"It is the best trade I have ever made,\" said Mara. \"And I think it will come back to us.\"",
-      "\"How?\" asked Dov.",
-      "\"I do not know yet,\" said Mara, and she meant it. \"But the grain was meant to be shared. Hesper knew that the whole time.\"",
-      "Far down the hill, a small light went on by the well, as if someone was saying thank you."
+      "So Mara counted again, and this time not alone. Pim held the lamp. Tam held the pencil. Juno read out the numbers. Ada counted too, on tiptoe, her lips moving.",
+      "The numbers were the same. But this time Mara looked at Ada, not the page. Ada's sleeves were too short, and her wrists were thin.",
+      "Mara took the pencil back and wrote *hungry*.",
+      "\"Six to Bramley Cross,\" she said. \"Given, not sold. Three kept for the Keep.\"",
+      "The trader drove on, with no hard feelings at all. The purse stayed small, and the Keep's spare was only three.",
+      "Dov carried the sacks down to the bakery, one on each shoulder. The door opened, and the baker came out. She took the first sack in her arms, and did not say a word.",
+      "That night Bramley Cross made a long table of planks and barrels in the square. Tomas's goats gave milk for it. The bakery chimney smoked again, and the baker worked all night with flour to her elbows. Every hour or so, the smell of bread came out of her door, warm and brown and wonderful.",
+      "Mara sat at the end of the table and wrote under *hungry*:",
+      "*Shared: 6 sacks. Eaten by many hands. Enough.*",
+      "Dov sat down beside her with a heel of new bread.",
+      "\"It will come back to us,\" he said.",
+      "\"How?\"",
+      "\"I don't know yet.\" He chewed. \"Why keep three?\"",
+      "\"In case I am wrong,\" said Mara."
      ],
      "audio": "audio/lore/book2-ch04.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.32,
-        10.55
-       ],
-       [
-        11.05,
-        23.55
-       ],
-       [
-        23.87,
-        26.93
-       ],
-       [
-        27.25,
-        39.18
-       ],
-       [
-        39.68,
-        48.81
-       ],
-       [
-        50.11,
-        59.39
-       ],
-       [
-        59.71,
-        62.91
-       ],
-       [
-        63.23,
-        68.86
-       ],
-       [
-        69.18,
-        76.87
-       ],
-       [
-        77.37,
-        85.01
-       ],
-       [
-        85.51,
-        96.94
-       ],
-       [
-        97.44,
-        109.77
-       ],
-       [
-        110.27,
-        114.9
-       ],
-       [
-        115.22,
-        117.6
-       ],
-       [
-        117.92,
-        123.06
-       ],
-       [
-        124.36,
-        137.1
-       ],
-       [
-        137.6,
-        142.1
-       ],
-       [
-        142.6,
-        153.81
-       ],
-       [
-        154.31,
-        161.69
-       ],
-       [
-        162.19,
-        166.61
-       ],
-       [
-        167.11,
-        174.34
-       ],
-       [
-        174.84,
-        178.09
-       ],
-       [
-        178.41,
-        193.82
-       ],
-       [
-        195.12,
-        213.38
-       ],
-       [
-        213.88,
-        225.81
-       ],
-       [
-        226.31,
-        234.9
-       ],
-       [
-        235.22,
-        239.03
-       ],
-       [
-        239.35,
-        246.97
-       ],
-       [
-        247.47,
-        259.89
-       ],
-       [
-        260.39,
-        270.33
-       ],
-       [
-        270.83,
-        274.37
-       ],
-       [
-        274.87,
-        291.65
-       ],
-       [
-        291.97,
-        294.89
-       ],
-       [
-        295.21,
-        302.15
-       ],
-       [
-        303.45,
-        319.97
-       ],
-       [
-        320.47,
-        334.46
-       ],
-       [
-        334.96,
-        339.19
-       ],
-       [
-        339.69,
-        343.72
-       ],
-       [
-        344.22,
-        348.21
-       ],
-       [
-        348.71,
-        361.32
-       ],
-       [
-        361.64,
-        367.62
-       ],
-       [
-        367.94,
-        370.25
-       ],
-       [
-        370.57,
-        378.83
-       ],
-       [
-        379.93,
-        385.35
-       ]
-      ],
-      "cues": [],
-      "duration": 385.95
-     },
+     "timing": null,
      "prompts": [
       {
        "title": "The Granary on Wheels",
@@ -3082,274 +2296,63 @@ window.FGW_LORE = {
      "epilogue": false,
      "paragraphs": [
       "Sela Brand had a rule. If a job was hard, you did it yourself, and you did it before anybody else woke up.",
-      "That was why the old forge at Bramley Cross, which nobody had lit since the smith went away in the autumn, was glowing at midnight. Sela stood in front of the fire in her leather\napron, with sweat running down her face and a hammer as heavy as a loaf of bread in her hand. The anvil rang. *Clang.\nClang. Clang.*",
-      "Behind her, in a long row on the cold stone floor, stood six knights. They were not finished yet. They had helmets with no\nvisors, and shields with no paint, and arms that were only half fitted, so they looked a bit like puzzles nobody had solved.",
-      "\"Six knights,\" muttered Sela. \"Six knights in one night. Easy.\"",
-      "It was not easy. Knights are made in a line. Each one needs its iron shoes and its iron gloves, its helmet, its shield, and\nits strong, bent sword. One knight at a time, one piece at a time, and nobody can jump the line.",
-      "\"Six in a row,\" said Sela, to nobody at all. \"That is the limit.\"",
-      "*Clang.*",
-      "Somebody came to the door of the forge. A lamp came in first, swinging on a hook, and then Pim, carrying a stool under one arm\nand a cup of hot tea in the other hand.",
-      "\"Sela,\" said Pim. \"You have been up since the sun went down. Mara says so.\"",
-      "\"Mara counts sleep too, does she?\" Sela did not turn round.",
-      "\"She writes it in the book. Under *Sela: forge*. And then she writes *sleep: none*.\" Pim put the tea on the anvil's edge. \"It's a\nvery long line.\"",
-      "Sela stopped hammering. She looked at the tea, and then at the stool, and then at the six knights, who had not moved at all.\nShe was very tired. She could feel it in her arms, and in her back, and in the back of her eyes.",
-      "\"I can do it,\" she said. \"I have always done it.\"",
+      "That evening the rope round the cracked spoke had frayed to a few threads.",
+      "\"It won't get us up the high road,\" said Tam.",
+      "The village forge was cold. Its smith had left in the autumn.",
+      "Then, across the dark square, came a line of people with sacks on their backs, Ada at the front. They tipped the sacks into the hearth, and charcoal rattled out, black and dry.",
+      "\"You shared your flour,\" said Ada. \"We share our fire.\"",
+      "\"There,\" said Dov. \"That's the first of it coming back.\"",
+      "They heaved two more sacks onto the goat cart. \"For your smith,\" said Ada. \"Somebody always needs a fire.\"",
+      "Mara opened the ledger at the Wood column and wrote *Charcoal: 2 (Bramley, given).*",
+      "By midnight the forge was glowing, and Sela was alone in it. Mara was counting by lamplight, with Pim reading over her shoulder.",
+      "\"Could I go and help Sela?\" asked Pim.",
+      "\"Yes,\" said Mara.",
+      "That surprised them both. Mara made a cup of tea and followed.",
+      "At the edge of the empty square stood one of Cogsworth's posts. As Mara crossed, its light went out.",
+      "Under it stood a woman in a red coat, with a hole in her hat where a bell used to be. She lowered a long brass pole with a little cup on the end.",
+      "\"Mara Quill,\" she said. Her voice was flat and polite. \"Nine sacks. Six days of road. Three for a hill with nothing on it.\"",
+      "It was exactly right.",
+      "\"Go home, Mara Quill. It would be easier.\"",
+      "\"Home is under water,\" said Mara.",
+      "She took a heel of bread out of her pocket and held it out.",
+      "\"No,\" said the woman.",
+      "Mara put the bread away and struck a match. Her hands were cold, but they did not shake this time. The wick caught, and the post was lit again.",
+      "Hush watched her do it. Then she walked away up the hill road, into the dark.",
+      "At the forge, Sela was hammering, with Pim on a stool beside her.",
+      "\"Mara writes *sleep: none* under your name,\" Pim was saying.",
+      "\"Mara counts sleep too, does she?\" Sela did not turn round. \"I can do it. I have always done it.\"",
       "\"I know,\" said Pim. \"That's what Dov says. He says you would hammer all day and forget to sleep.\"",
       "\"Dov says a lot of things.\"",
       "\"He's right, though,\" said Pim. \"Isn't he?\"",
-      "Sela did not answer. She picked up the tea and drank it. It was too sweet, and it was warm, and she had not noticed how cold\nshe had become until it was in her hands.",
-      "\"Show me how to make the sword,\" said Pim.",
-      "\"You'll get it wrong.\"",
-      "\"Then show me how to get it right,\" said Pim. \"I can hold a hammer. I held one at the sawmill last spring.\"",
-      "Sela looked at Pim for a long moment. Then she put the cup down and took Pim's hands in hers. Pim's hands were small and stained with ink, and they did not shake at all.",
-      "\"Hold it like this,\" said Sela. \"Loosely, at the very end of the handle. Let the hammer do the work, not your arm. Tap,\nnever swing. The metal will tell you when it is ready.\"",
-      "*Tap.* Pim's hammer rang softly on the steel. It was the wrong note, a bit too sharp.",
-      "\"Again,\" said Sela.",
-      "*Tap.* A better note.",
-      "\"Again.\"",
-      "*Tap.* A good note, round and clear.",
-      "Sela smiled, which she had not done all week. \"There,\" she said. \"You can hear it, can't you? When the metal says yes?\"",
-      "\"I can hear it,\" said Pim, and they were very serious and very happy at the same time.",
-      "They worked all night. The second knight was finished before the moon went behind the hill. The third was done before the\nbirds began. Juno came in at four o'clock, yawning, with a bucket of coal from the wagon's spare chest, and sat on the\nfloor to polish the shields until they shone like small suns.",
-      "\"Shine is nice,\" said Juno, rubbing hard at a rim. \"But it's not the important part.\"",
-      "\"What is the important part?\" asked Pim.",
-      "\"That they hold,\" said Juno. \"A shield that shines and doesn't hold is only a mirror.\"",
-      "Sela laughed, and then it turned into a yawn, and then she sat on the anvil stool and looked at the row of knights.",
-      "\"Four done,\" she said. \"Two to go.\"",
-      "\"Four in one night,\" said Pim. \"With help. That is better than six alone who fall over on the road.\"",
-      "Sela thought about this. She rubbed her eyes with the back of her wrist, which left a black smudge across her cheek.",
-      "\"That is a fair point,\" she said. \"Write it in the book.\"",
-      "When the sun came up, Sela did something she had never done before. She put down her hammer with two knights still\nunfinished, and lay down on a sack in the corner, and went to sleep.",
-      "At noon she woke up, rested, and she and Pim finished the last two knights in an hour. They stood in the row, shining, with\ntheir shields on their arms and their visors up. Tam came to the door with the wagon's horses, and stopped, and whistled\nthrough his teeth.",
-      "\"Did you do all that?\" he asked.",
-      "\"No,\" said Sela. She put her hand on Pim's shoulder. \"We did.\"",
-      "Mara arrived a few minutes later with the ledger under her arm. She opened it at the page marked *Sela: forge*. Then she\nlooked at the line under it, the one that said *sleep: none*.",
-      "Very carefully, in small neat letters, Mara wrote a new line beside it.",
+      "Mara gave Sela the tea. It was too sweet, and it was warm, and Sela had not noticed how cold she was until it was in her hands.",
+      "\"I could hammer a band on by dawn, on my own,\" said Sela. \"It would crack on the steep part of the high road. Or I do it properly. Heat it twice, drop it on hot, let it shrink tight. That needs two pairs of hands, and it won't be ready till noon. A knight takes a month of iron and a horse. This takes half a day. It only feels long.\"",
+      "She put the cup down. Then, as if each word weighed as much as the anvil: \"I need help.\"",
+      "\"Show me,\" said Pim.",
+      "Sela took Pim's hands. They were small and stained with ink, and they did not shake at all.",
+      "\"Tap, never swing. The metal will tell you when it is ready.\"",
+      "*Tap.* Too sharp. *Tap.* Better. *Tap.* A good note, round and clear.",
+      "Sela smiled, which she had not done all week. \"You can hear it, can't you? When the metal says yes?\"",
+      "Mara wrote under Sela's name: *heat, time, two hands.*",
+      "Pim looked up. \"You write *sleep: none* for yourself too. Every night.\"",
+      "\"That is different,\" said Mara.",
+      "Sela did not look up from the fire. \"Is it?\"",
+      "Mara had no answer. *It would be easier*, the woman had said. Far up the hill road, the lights woke for the Heart, and went out, one by one.",
+      "\"She's just ahead of us,\" said Pim quietly.",
+      "\"I know,\" said Mara. \"I met her.\"",
+      "At sunrise Sela put down her hammer, with the band not finished, and lay down on a sack in the corner, and slept. She had never done that before.",
+      "At noon Ada stopped by the goat cart.",
+      "\"Does anybody ever lift that chest?\" she asked.",
+      "\"Not since the valley,\" said Tam. \"It takes four of us.\"",
+      "\"Good,\" said Ada, and ran off.",
+      "Sela and Pim dropped the glowing band over the wheel. Pim poured the bucket. Water hissed, and the iron shrank tight.",
+      "\"Did you do all that?\" asked Tam.",
+      "\"No,\" said Sela, and put her hand on Pim's shoulder. \"We did.\"",
+      "Beside *sleep: none*, under Sela's name, Mara wrote:",
       "*Sleep: some. Help: yes. Pim: yes.*",
-      "\"Pim,\" she said, \"I think you have just done the first honest count of this whole trip.\"",
-      "Pim went red, and then went very quiet, and then, for the first time all journey, they did not look away."
+      "On her own line, further down, she wrote nothing new."
      ],
      "audio": "audio/lore/book2-ch05.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.26,
-        11.17
-       ],
-       [
-        11.67,
-        28.68
-       ],
-       [
-        29.18,
-        43.23
-       ],
-       [
-        43.73,
-        48.5
-       ],
-       [
-        49.0,
-        61.8
-       ],
-       [
-        62.3,
-        67.32
-       ],
-       [
-        67.82,
-        68.42
-       ],
-       [
-        69.72,
-        79.27
-       ],
-       [
-        79.77,
-        85.79
-       ],
-       [
-        86.11,
-        90.51
-       ],
-       [
-        90.83,
-        100.48
-       ],
-       [
-        100.98,
-        112.37
-       ],
-       [
-        112.87,
-        116.59
-       ],
-       [
-        116.91,
-        123.89
-       ],
-       [
-        124.21,
-        125.68
-       ],
-       [
-        126.0,
-        130.51
-       ],
-       [
-        131.01,
-        140.7
-       ],
-       [
-        142.0,
-        145.63
-       ],
-       [
-        145.95,
-        146.93
-       ],
-       [
-        147.25,
-        154.74
-       ],
-       [
-        155.24,
-        164.99
-       ],
-       [
-        165.49,
-        177.15
-       ],
-       [
-        177.65,
-        183.74
-       ],
-       [
-        184.24,
-        186.45
-       ],
-       [
-        186.95,
-        189.06
-       ],
-       [
-        189.56,
-        190.26
-       ],
-       [
-        190.76,
-        194.26
-       ],
-       [
-        194.76,
-        203.01
-       ],
-       [
-        203.51,
-        209.78
-       ],
-       [
-        211.08,
-        226.76
-       ],
-       [
-        227.26,
-        233.34
-       ],
-       [
-        233.66,
-        237.51
-       ],
-       [
-        237.83,
-        243.86
-       ],
-       [
-        244.36,
-        250.84
-       ],
-       [
-        251.34,
-        254.55
-       ],
-       [
-        254.87,
-        262.42
-       ],
-       [
-        262.92,
-        269.6
-       ],
-       [
-        270.1,
-        273.88
-       ],
-       [
-        275.18,
-        285.33
-       ],
-       [
-        285.83,
-        299.27
-       ],
-       [
-        299.77,
-        302.58
-       ],
-       [
-        302.9,
-        308.02
-       ],
-       [
-        308.52,
-        318.95
-       ],
-       [
-        319.45,
-        324.53
-       ],
-       [
-        325.03,
-        328.21
-       ],
-       [
-        328.71,
-        334.43
-       ],
-       [
-        335.53,
-        341.93
-       ]
-      ],
-      "cues": [
-       [
-        27.29,
-        "clang",
-        3
-       ],
-       [
-        67.87,
-        "clang",
-        1
-       ],
-       [
-        177.7,
-        "tap",
-        1
-       ],
-       [
-        187.0,
-        "tap",
-        1
-       ],
-       [
-        190.81,
-        "tap",
-        1
-       ]
-      ],
-      "duration": 342.53
-     },
+     "timing": null,
      "prompts": [
       {
        "title": "The Forge at Night",
@@ -3359,288 +2362,60 @@ window.FGW_LORE = {
     },
     {
      "n": 6,
-     "title": "The Lord of the Pines",
+     "title": "The Wrong Road",
      "epilogue": false,
      "paragraphs": [
-      "The pine forest began where the road went up. The trees were tall and dark, and their branches reached over the road like\na roof made of needles.",
-      "Wend Tarrow had met the wagon at the edge of the pines with twelve archers from the Whistling Wood, as she had promised\nMara long ago. Now she walked at the front, with her bow across her back and her quiver full of arrows. The archers walked behind her in\na long, careful line. Nobody spoke. Even the goats were quiet.",
-      "\"Keep your heads down,\" said Wend. \"And keep your eyes up.\"",
-      "\"Why both?\" asked Tam, who was holding his hat on with one hand.",
-      "\"Because the trees are watching,\" said Wend, and then she grinned, so Tam would know she was joking. Mostly.",
-      "The first stone came out of nowhere.",
-      "*Whump!* It bounced off the road, right in front of the wagon, and rolled into the ditch with a cloud of dust. The horses reared. Tam shouted. The\ngoats bleated in a bunch.",
-      "Then a second stone came down, and a third. They fell out of the branches like rain made of rock.",
-      "\"Shields up!\" shouted Wend. The archers lifted their shields, and the stones bounced off them with loud *clonks*.",
-      "\"Who is throwing them?\" yelled Dov, from under a shield of his own.",
-      "\"The trees are throwing them,\" said Juno, crouching behind the wagon wheel with her notebook pressed to her chest. \"Look up.\nLook at the top.\"",
-      "Mara looked up. High above the road, where the trunks were thickest, the branches were moving. They moved slowly, with a\ncreak like an old door, and each time they moved, a stone dropped out of them.",
-      "\"Oh my,\" said Mara.",
-      "Wend drew her bow. She aimed carefully at the branch with the biggest stone. She let the arrow fly.",
-      "*Thock.* The arrow stuck fast in the bark. The branch shook, and a deep voice rumbled through the whole forest, like thunder\nunder a hill.",
-      "\"OW.\"",
-      "Everyone stopped. Even the stones stopped falling for a moment.",
-      "\"Who said that?\" asked Tam, very quietly.",
-      "\"The tree did,\" said Juno.",
-      "A huge face slowly formed in the bark of the biggest pine. It had deep grooves for eyes, a long crooked nose, and a mouth\nmade of a split in the wood. It looked down at them, not angrily, but very grumpily, the way a sleepy old dog looks at\nchildren who wake it up.",
-      "\"Go away,\" said the face. \"I am busy being the Lord of the Pines.\"",
-      "\"Are you?\" asked Mara politely.",
-      "\"Yes. It is a very important job. I stand here. I throw things. I make people go away.\" The face sighed, and a little shower\nof pine needles drifted down. \"It is also very boring.\"",
-      "Wend put down her bow, very slowly. She walked forward, out of the line of archers, until she was standing right beneath the\ngreat trunk. The face looked down at her.",
-      "\"You're one of the bowmen,\" said the Lord. \"You hurt my branch.\"",
-      "\"I'm sorry,\" said Wend. \"I didn't mean to hurt you. I was trying to stop the stones. The stones were landing on my friends.\"",
-      "\"Your friends,\" said the Lord, and his voice went gruff. \"Your friends are always so noisy. They should be more careful.\"",
-      "Wend did not answer for a moment. She looked up at the great, creaking face, and she seemed to be remembering something\nvery far away.",
-      "\"Why do you throw the stones?\" she asked.",
-      "\"Because the Horde came,\" said the Lord. \"A long time ago. They came with their rust and their red coats and their\ncounting sticks. They took my name. They said a name was too much trouble for a tree. So now I am only the Lord of the Pines.\nThat is not a name. That is a job.\"",
-      "\"What was your name?\" asked Mara gently.",
-      "The Lord's grooves seemed to deepen. The pine needles shivered. \"I do not remember,\" he said. \"It has been so long since\nanybody called me by it. It is gone. Like a leaf in the wind.\"",
-      "Then Wend began to sing.",
-      "It was not loud. It was a soft, low song, like the ones she had heard as a girl in the Whistling Wood, from her grandmother,\nwho had sung it while she sewed. The song had a line in it that went up, and then down, and then up again, very gently, like\na cradle being rocked.",
-      "Wend sang the first verse. The Lord was quiet. She sang the second verse, and the branches stopped creaking.",
-      "On the third verse, she stopped, and listened, and in the stillness, she said a word.",
-      "It was a long word, with three soft parts in it, like a stream going over stones. *El-le-RITH-a.*",
-      "The great face stopped moving. Its grooves softened. Then something happened that nobody expected: a single drop of golden sap\nran down the bark, slowly, from the Lord's left eye, and shone in the light.",
-      "\"Elleritha,\" breathed the Lord. \"That is my name. That is who I was.\"",
-      "\"Yes,\" said Wend. \"It is still yours, Elleritha.\"",
-      "\"Nobody has said it in a hundred years,\" said the Lord. He sounded very young, and very tired. \"Oh, how kind. Oh, how very\nkind.\"",
-      "Then, with a long, peaceful sigh, the Lord of the Pines closed his eyes and went to sleep. The branches drooped, gently. The\nlast stone fell from a branch, bounced softly in the moss, and stayed there.",
-      "The road was clear.",
-      "\"You knew his name,\" said Dov, as they walked past the great tree.",
-      "\"My grandmother sang it,\" said Wend, and her voice had gone strange and thoughtful. \"I used to think it was just a song.\"",
-      "\"What else did she sing?\" asked Juno.",
-      "Wend looked back into the forest, the way somebody looks back at a house where they once lived.",
-      "\"Songs with a friend in them,\" she said. \"A friend who used to whistle along with me, when we were little. She is not\nhere now. I think I will have to see her again soon.\"",
-      "Mara wrote the Lord's name in the ledger, very carefully, the way you would write something that was precious.",
-      "*Elleritha. Given back.*",
-      "Then, beneath it, a small, bright line she did not understand yet, but was sure she would.",
-      "*Friend: whistling.*"
+      "Mara did not sleep that night either. There was the count to check, and then to check again, and somewhere in the middle the sky went grey. Every time she added it up, the woman's voice came in between. *Three for a hill with nothing on it. It would be easier.*",
+      "At dawn on the sixth day only Tam was up. Mara climbed onto the bench beside him. Her eyes felt full of sand.",
+      "At the fork below the pines, a note was nailed to the signpost.",
+      "*PINES ROAD BLOCKED. TREES DOWN. TAKE THE RIVER ROAD. MEET YOU AT THE WATER MEADOWS. W.*",
+      "W was for Wend Tarrow, captain of the archers, who was to meet them at the pines. It was on the road plan.",
+      "The signpost's lantern hung cold, with soot on its latch. On any other morning, Mara would have counted it.",
+      "Mara read the note once. She did not turn it over. She did not wake anyone, or send anyone up the pines road to look. She tucked it into the ledger.",
+      "\"The river road,\" she said.",
+      "Tam had dreaded the dark pines since the valley. \"The river road,\" he agreed, gladly.",
+      "He was so glad that after a mile he began to sing, a little, under his breath. The river road was flat and easy. Then it was wet. Then it was mud.",
+      "By noon the water meadows were under water. Brown water spread across the fields and came up round the wheels. It came up through the boards of the goat cart, and in at the bottom of the grain chest.",
+      "Mara stood still on the bench. She was in the bakehouse again, with the water at her shoulder. She could not move her hands.",
+      "\"Push!\" shouted Dov. He and Sela were in the water, shoulders to the boards. The goats complained, one at a time. Pim climbed into the goat cart without being asked, lifted out the seed sack, and carried it up onto the bench.",
+      "Mara looked at the sack beside her, dry. Then she could move again.",
+      "Nobody was waiting at the water meadows. There was no Wend, no archers, nobody at all. There was only water, and a heron, which flew away.",
+      "It was dark by the time they had dragged the wagon back to the fork.",
+      "A day gone.",
+      "Pim took the note out of the ledger and turned it over. On the back was a black thumbprint.",
+      "\"You didn't ask me,\" said Pim.",
+      "Pim was not angry. It was worse than angry.",
+      "Mara sat with the pencil over the page.",
+      "\"I could leave today out,\" she said slowly. \"Nobody would know but me. And every number after it would be wrong, all the way to the Keep.\"",
+      "\"Or?\" said Dov.",
+      "\"Or I write it down, and everybody sees it.\"",
+      "She wrote it down.",
+      "*Lost: one day. One sack. Keep: 2.*",
+      "\"I read it once,\" said Mara. Counting once was how a village got surprised.",
+      "Then she said sorry to each of them, one at a time, because a sorry said to everybody at once is not quite a sorry.",
+      "She began with Tam, at the horses' heads.",
+      "\"I was glad of the river road,\" said Tam. \"I sang. That makes it mine too.\"",
+      "\"No,\" said Mara. \"You drive. I chose. It's mine.\"",
+      "Dov was wringing out his sleeves. She said it to him.",
+      "\"Well,\" said Dov, and nothing else.",
+      "She said it to Sela, who nodded once, and to Anselm, who patted her hand.",
+      "Pim was last, sitting on the wagon steps with the note.",
+      "\"I'm sorry,\" said Mara. \"I should have asked you.\"",
+      "Pim did not say it was all right.",
+      "\"I know you're sorry,\" said Pim, and gave her back the note.",
+      "Mara put it in the ledger, at the page with the lost day. \"So I remember,\" she said.",
+      "Dov lifted the lid of the chest and put his hand inside. \"Water's in the chest.\"",
+      "\"In the morning,\" said Mara. \"In the light.\" She had counted by lamplight in a hurry once.",
+      "Dov looked at the seed sack on the bench, and rubbed his stomach.",
+      "\"Seed is next year's bread,\" said Mara. \"Eat it now, and next year there is nothing to eat.\"",
+      "Dov nodded. He had only wanted somebody to say it.",
+      "\"You're tired,\" he said.",
+      "\"I'm not,\" said Mara.",
+      "That night Tam stood at the foot of the pines road. Every light between the trees was out, and the dark under the branches was thick and close. He stood there a long time. Then he came back to the wagon.",
+      "\"I would rather be scared on the right road,\" he said, \"than comfortable on the wrong one.\""
      ],
      "audio": "audio/lore/book2-ch06.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.45,
-        12.71
-       ],
-       [
-        13.21,
-        30.19
-       ],
-       [
-        30.69,
-        35.58
-       ],
-       [
-        35.9,
-        40.76
-       ],
-       [
-        41.08,
-        48.41
-       ],
-       [
-        49.71,
-        52.46
-       ],
-       [
-        52.96,
-        63.01
-       ],
-       [
-        63.51,
-        69.5
-       ],
-       [
-        70.0,
-        77.52
-       ],
-       [
-        77.84,
-        83.58
-       ],
-       [
-        83.9,
-        92.12
-       ],
-       [
-        92.62,
-        103.44
-       ],
-       [
-        103.94,
-        106.45
-       ],
-       [
-        107.75,
-        114.0
-       ],
-       [
-        114.5,
-        122.87
-       ],
-       [
-        123.37,
-        124.29
-       ],
-       [
-        124.79,
-        128.95
-       ],
-       [
-        129.45,
-        133.4
-       ],
-       [
-        133.72,
-        136.4
-       ],
-       [
-        136.9,
-        152.09
-       ],
-       [
-        152.59,
-        160.05
-       ],
-       [
-        160.37,
-        163.78
-       ],
-       [
-        164.1,
-        179.76
-       ],
-       [
-        181.06,
-        190.51
-       ],
-       [
-        191.01,
-        197.38
-       ],
-       [
-        197.7,
-        206.2
-       ],
-       [
-        206.52,
-        216.86
-       ],
-       [
-        217.36,
-        225.08
-       ],
-       [
-        225.58,
-        228.83
-       ],
-       [
-        229.15,
-        251.44
-       ],
-       [
-        251.76,
-        255.76
-       ],
-       [
-        256.26,
-        271.54
-       ],
-       [
-        272.84,
-        275.35
-       ],
-       [
-        275.85,
-        290.32
-       ],
-       [
-        290.82,
-        297.6
-       ],
-       [
-        298.1,
-        303.31
-       ],
-       [
-        303.81,
-        309.7
-       ],
-       [
-        310.2,
-        321.89
-       ],
-       [
-        322.39,
-        329.68
-       ],
-       [
-        330.0,
-        334.8
-       ],
-       [
-        335.12,
-        347.0
-       ],
-       [
-        347.5,
-        358.7
-       ],
-       [
-        359.2,
-        361.2
-       ],
-       [
-        362.5,
-        367.65
-       ],
-       [
-        367.97,
-        376.16
-       ],
-       [
-        376.48,
-        379.72
-       ],
-       [
-        380.22,
-        385.81
-       ],
-       [
-        386.31,
-        396.42
-       ],
-       [
-        396.92,
-        403.41
-       ],
-       [
-        403.91,
-        406.17
-       ],
-       [
-        406.67,
-        412.3
-       ],
-       [
-        413.4,
-        415.41
-       ]
-      ],
-      "cues": [
-       [
-        53.01,
-        "thud",
-        1
-       ],
-       [
-        114.55,
-        "thud",
-        1
-       ]
-      ],
-      "duration": 416.01
-     },
+     "timing": null,
      "prompts": [
       {
        "title": "The Lord of the Pines",
@@ -3650,267 +2425,58 @@ window.FGW_LORE = {
     },
     {
      "n": 7,
-     "title": "The Bell at the Crossing",
+     "title": "Singing in the Dark",
      "epilogue": false,
      "paragraphs": [
-      "At the Crossing, the river was wide and brown, and the bridge was old and grey. Halfway across, in a stone tower, hung the\nbell.",
-      "Brother Anselm had learned to ring on this bell when he was a boy, long before he went to the Works and rang its bell every\nmorning for thirty years. He had sung the hours with it: dawn, midday, and evening. The bell said the hour, Anselm sang the\nwords, and the whole river valley knew what time it was. He had been looking forward to ringing it again for the whole trip.",
-      "But this morning, Anselm stood at the bottom of the tower with his hand on the cold stone, and he did not climb the stairs.",
-      "\"Something is wrong,\" said Pim, who was carrying the water bucket beside him. \"The bell hasn't rung.\"",
-      "\"No,\" said Anselm. He looked tired, and older than he had looked on the first day of the trip. \"The bell is quiet. And my\nvoice is tired. It is not as strong as it was when I was young. Last night, I tried to sing the evening hour, and only\nhalf of it came out. The other half was a croak.\"",
-      "\"You can rest your voice,\" said Pim.",
-      "\"I would rather keep it,\" said Anselm, with a small, sad smile. \"That is the hard part of keeping a song. You worry you will\nbe the last one who knows it.\"",
-      "Then a voice came from the top of the tower, rich and rolling, and full of jokes.",
-      "\"Good morning, good morning! Is that Brother Anselm? You look like a bell that has lost its clapper!\"",
-      "A man came out onto the high window ledge, waving his arms. He wore a long coat covered in tiny bells, and every time he moved,\nthey jingled. He had a big nose, a bigger grin, and a pair of spectacles that had been mended with string.",
-      "\"This is the Bell Keeper,\" said Anselm, not smiling. \"And that is my old bell.\"",
-      "\"Not any more!\" said the Bell Keeper cheerfully. \"I borrowed its tune. The bell was far too lonely up here. Why did the bell go to the doctor?\"",
-      "\"Please do not,\" said Pim.",
-      "\"Because it was feeling *a bit tinny*!\" The Bell Keeper laughed at his own joke, and then he laughed even harder, as if somebody\nhad tickled him. \"Oh, I'm terrible. I know. But I am very good at tunes. Shall I play you one?\"",
-      "He lifted a small brass instrument to his lips and blew. A tune came out, bright and bouncy. It was not the bell's tune. It was\nthe Bell Keeper's own, and it was stolen, and everybody in the crossing knew it.",
-      "Then every soldier of the Horde who was standing on the bridge froze in the middle of a step, one foot in the air, and did not\nmove again.",
-      "\"You can't keep the tune,\" said Mara, who had come running down the road with the ledger under her arm.",
-      "\"Why not?\" The Bell Keeper blew another note. A soldier on the bridge wobbled and did not fall. \"It is mine now. It is the best\ntune in the world, because it makes people stop.\"",
-      "\"It is Anselm's tune,\" said Mara. \"It was made for the whole valley to hear. A tune made for one person is only a trick.\"",
-      "The Bell Keeper stopped playing. He looked down at the bridge with a strange, hurt expression, the look of somebody who has\ntold too many jokes and has not been heard once.",
-      "\"Nobody ever sings with me,\" he said quietly. \"They only ever listen to the bell.\"",
-      "Then, from the far end of the bridge, a whistle came. It was high and clear and very, very confident.",
-      "The Whistle Thief came strolling across the bridge, her feathered hat at a rakish angle, with a basket of wild plums on one arm.\nShe stopped when she saw the frozen soldiers, and laughed.",
-      "\"Bell Keeper, you silly fox,\" she said. \"You've been stealing again.\"",
-      "\"I have been *borrowing*,\" said the Bell Keeper, in an injured voice.",
-      "Then the Thief looked up and saw Wend Tarrow, who had come down from the archers' line at the end of the bridge. The two of\nthem stared at each other across the wet boards, and for a long moment, nobody moved, not even the soldiers.",
-      "\"Wend,\" said the Thief.",
-      "\"You left,\" said Wend. Her voice was not angry. It was just very tired. \"The Keeper clapped for you, and you sang with us\nfor one whole summer. Then you left the wood and never came back.\"",
-      "\"The Keeper went home,\" said the Thief. \"And you never clapped. Not once. You always said, *oh do be quiet, Thief*.\"",
-      "Wend opened her mouth. Then she closed it again. She looked at the bell tower, and the Bell Keeper, and Anselm, and then at\nthe plums in the Thief's basket.",
-      "\"I am listening now,\" said Wend quietly. \"Tell me what you wanted.\"",
-      "The Thief's hat slipped sideways. \"To be heard,\" she whispered. \"By you. The Keeper was kind, but you were my friend. And\nwhen we sang, you always had the top line, and I always had the hum underneath, where nobody could hear it.\"",
+      "At first light Pim was already up, beside the seed sack.",
+      "\"Will you help me?\" asked Mara, before she could think better of it. \"I want every sack looked at by two people. I missed a shelf once. I looked at it by myself.\"",
+      "\"Then we'll look twice,\" said Pim.",
+      "Mara felt along every seam, and then Pim felt along it again. One sack had a damp corner. None was spoiled.",
+      "But the boards under the chest were soaked, and the chest was oak bound with iron. It would take more than two to lift it. So Mara asked Dov for help, and Sela, and Tam. Each time it was a little easier to say.",
+      "\"And me,\" said Pim.",
+      "It took all four of them. Under the chest, in the dry straw, was a bundle wrapped in oilcloth. Inside lay flat brown loaves, hard as roof tiles, and a scrap of paper in neat tally marks.",
+      "*For when you are low. 1 day. Counted twice. Ada.*",
+      "\"Road bread,\" said Sela. \"Baked twice so it keeps.\"",
+      "\"She asked me if anybody ever lifted that chest!\" said Tam.",
+      "Mara held the note for a long time.",
+      "\"I kept three in case I was wrong,\" she said at last. \"I was wrong. And it was the six that came back.\"",
+      "Ada's bread fed them all day, and no sack was opened. Beside *Keep: 2*, Mara wrote:",
+      "*Came back: one day's bread, from Bramley Cross. Keep: 3.*",
+      "Wend Tarrow and her archers had been waiting a mile up the pines road since yesterday.",
+      "\"The road was never blocked,\" she said crossly. \"Never take a road nobody has walked first. That's what scouts are for.\"",
+      "The archers carried their own food. Mara checked it twice, and then let Pim check it.",
+      "A little apart stood the Whistle Thief, in her feathered hat. She and Wend were taking care not to look at each other.",
+      "\"Ivo asked her to come,\" said Wend. \"She pretended not to want to.\"",
+      "\"This morning a woman with a long pole put out the lantern I was sitting under,\" said the Thief. \"I'd have clapped if she'd done it with any style.\"",
+      "\"Keep your heads down,\" said Wend. \"And keep your eyes up. The trunks stop arrows and stones, so nothing can shoot you. But nothing can see you coming either.\"",
+      "Mara had asked a great many people how many. She had never asked anyone what they needed.",
+      "\"What do archers need?\" she asked.",
+      "\"Someone in front,\" said Wend. \"An archer can hit a thing far off, but can't stop a thing that's close. One kind on its own is no good. You want both.\"",
+      "Mara wrote *bows behind spears*. Dov was walking by the horses with the wagon pole over his shoulder, point up, like a spearman. She had only ever counted them as mouths.",
+      "Halfway through the pines, dusk came, and every light had been put out. The road was too narrow to stop, and another lost day would undo Ada's bread.",
+      "\"We go on,\" said Mara. \"We can't see. But we can hear.\"",
+      "\"In the Wood we keep together in the dark with the old wood song,\" said Wend. \"A top, a middle, and a low hum that carries. The driver steers by the hum.\"",
+      "\"Who sings the low part?\" asked Mara. Asking a stranger was harder than asking Pim. \"Would you?\"",
+      "\"Wend never wanted my hum,\" said the Thief.",
+      "\"You left,\" said Wend. Her voice was not angry. It was just tired. \"Ivo clapped for you, and you sang with us one whole summer. Then you left the Wood and never came back.\"",
+      "That was the summer Wend was nine, twenty years and a great many arrows ago.",
+      "\"And you never clapped,\" said the Thief. \"You always said, *oh do be quiet, Thief*.\"",
+      "Wend looked away, the way somebody looks back at a house where they once lived.",
+      "\"I am listening now,\" she said quietly. \"Tell me what you wanted.\"",
+      "The Thief's hat slipped sideways. \"To be heard,\" she whispered. \"By you. Ivo was kind, but you were my friend. You always had the top line, and I always had the hum underneath, where nobody could hear it.\"",
       "\"I did not know you minded,\" said Wend. \"I thought you wanted to be the loudest one.\"",
-      "\"I do,\" said the Thief, very small. \"I do. But I also wanted you.\"",
-      "Anselm had been listening from the bottom of the tower, and now he took a deep breath, and then another, and climbed the\nfirst step.",
-      "\"Would you sing with me?\" he asked the Thief. \"I am tired. My voice is not what it was. But the children have young voices,\nand I think they would like to learn it.\"",
-      "The children came running. Pim came. Juno came with her notebook. Tomas's goats, which were not children at all, came and\nstood very politely at the edge of the bridge.",
-      "Anselm taught them the tune slowly, one line at a time. The Thief listened closely, and then she began to hum the low part\nunderneath, just as she had in the wood. Wend sang the top line, clear and sweet. The children sang the middle, in their\nbright, wobbly voices.",
-      "Then the Bell Keeper, who had been standing quite still with his instrument in his hand, began to hum too.",
-      "The soldiers on the bridge began to move again, one foot at a time, and looked around, a little confused, and then started to\nhum along. Nobody had ever sung with them before.",
-      "The bell in the tower gave a small, happy shiver. Then it rang. It rang once, and then again, and then the whole valley\njoined in, the sound going out over the river and up the hills like a wave.",
-      "When the song was over, the Bell Keeper took off his spectacles and wiped his eyes with his coat sleeve, which jingled.",
-      "\"That was better than a trick,\" he said. \"Can I have a turn at the top line?\"",
-      "\"Only if you say please,\" said Wend.",
-      "\"Please,\" said the Bell Keeper, and he was very serious, and very happy, and nobody laughed at him.",
-      "The Thief put her arm through Wend's. The plums were squashed a little, but she did not mind.",
-      "\"Next time,\" she said, \"you have to clap.\"",
-      "\"I will clap,\" said Wend. \"I will clap so loudly the bell will be jealous.\"",
-      "Mara wrote in the ledger, beside the bell's line. *Tune: shared. Harmony: more than one.*",
-      "Then, under it, very small, she added: *Old friends: heard.*"
+      "\"I do,\" said the Thief, in a small voice. \"But I also wanted you.\"",
+      "Wend sang the top line, high and clear. Pim, Juno and Anselm took the middle. Pim's voice wobbled, then found its feet. Underneath them all, so low it was more of a feeling than a sound, the Thief hummed.",
+      "Tam steered by the hum. \"Left!\" went down the line at the bends, and \"Root!\", and everybody stepped high.",
+      "Mara had no part to sing. She walked beside the wheel, listening for Pim. The line they all steered by was the one you could hardly hear.",
+      "Nobody was lost, because everybody could hear where everybody was.",
+      "At midnight they came out under the stars. Mara wrote *Through the pines. Lost: nothing.*",
+      "\"Next time,\" said the Thief, \"you have to clap.\"",
+      "\"I will clap so loudly the trees will be jealous,\" said Wend.",
+      "And there in the dark, for the first time, she clapped."
      ],
      "audio": "audio/lore/book2-ch07.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.3,
-        12.15
-       ],
-       [
-        12.65,
-        30.96
-       ],
-       [
-        31.46,
-        38.58
-       ],
-       [
-        39.08,
-        46.8
-       ],
-       [
-        47.12,
-        69.61
-       ],
-       [
-        69.93,
-        73.43
-       ],
-       [
-        73.75,
-        85.81
-       ],
-       [
-        87.11,
-        92.21
-       ],
-       [
-        92.71,
-        99.05
-       ],
-       [
-        99.55,
-        112.9
-       ],
-       [
-        113.4,
-        120.72
-       ],
-       [
-        121.04,
-        130.82
-       ],
-       [
-        131.14,
-        134.18
-       ],
-       [
-        134.5,
-        147.97
-       ],
-       [
-        148.47,
-        160.37
-       ],
-       [
-        160.87,
-        168.68
-       ],
-       [
-        169.98,
-        176.35
-       ],
-       [
-        176.67,
-        188.43
-       ],
-       [
-        188.75,
-        197.27
-       ],
-       [
-        197.77,
-        207.32
-       ],
-       [
-        207.82,
-        214.19
-       ],
-       [
-        214.69,
-        221.09
-       ],
-       [
-        222.39,
-        233.1
-       ],
-       [
-        233.6,
-        239.44
-       ],
-       [
-        239.76,
-        244.47
-       ],
-       [
-        244.97,
-        257.49
-       ],
-       [
-        257.99,
-        260.63
-       ],
-       [
-        260.95,
-        272.43
-       ],
-       [
-        272.75,
-        280.59
-       ],
-       [
-        281.09,
-        289.9
-       ],
-       [
-        290.4,
-        296.36
-       ],
-       [
-        296.86,
-        311.14
-       ],
-       [
-        311.64,
-        317.62
-       ],
-       [
-        317.94,
-        324.47
-       ],
-       [
-        325.77,
-        333.21
-       ],
-       [
-        333.71,
-        347.14
-       ],
-       [
-        347.64,
-        357.36
-       ],
-       [
-        357.86,
-        372.9
-       ],
-       [
-        373.4,
-        379.7
-       ],
-       [
-        380.2,
-        390.67
-       ],
-       [
-        391.17,
-        402.37
-       ],
-       [
-        403.67,
-        410.71
-       ],
-       [
-        411.21,
-        416.59
-       ],
-       [
-        416.91,
-        420.26
-       ],
-       [
-        420.58,
-        426.99
-       ],
-       [
-        427.49,
-        432.82
-       ],
-       [
-        433.32,
-        437.78
-       ],
-       [
-        438.1,
-        443.88
-       ],
-       [
-        444.38,
-        450.53
-       ],
-       [
-        451.63,
-        455.85
-       ]
-      ],
-      "cues": [],
-      "duration": 456.45
-     },
+     "timing": null,
      "prompts": [
       {
        "title": "The Bell at the Crossing",
@@ -3923,220 +2489,58 @@ window.FGW_LORE = {
      "title": "The Bronze Warden Counts",
      "epilogue": false,
      "paragraphs": [
-      "The Bronze Hall was round, like a pot turned upside down, and every inch of its walls was covered in shields.",
-      "There were big shields and small shields. There were shields with painted birds and shields with plain iron rims. And every\nsingle one of them was polished so brightly that the wagon's lamps seemed to dim when they walked in.",
-      "In the middle of the hall stood the Bronze Warden. She was tall and very straight, with grey hair pinned tightly back and a\nvoice like a closed door. In her hands she held a long white stick, and she used it to point at each shield in turn.",
-      "\"One,\" she said. *Tap*. \"Two.\" *Tap*. \"Three. Four. Five.\"",
+      "On the eighth afternoon the road climbed out of the last of the trees, and there was nothing above it but rock and sky. The wind came off the mountains with nothing to stop it. On cold terraces below the road grew thin grey oats. Nothing else would grow up here.",
+      "Across the road stood the Bronze Hall, and its great gate was locked. Through a small door came the sound of counting.",
+      "Inside, the Hall was round, like a pot turned upside down, and every inch of its walls was covered in shields. In the middle stood the Bronze Warden, with a voice like a closed door. She pointed a white stick at each shield in turn.",
       "\"She's counting them,\" whispered Pim.",
       "\"She's counting them *aloud*,\" said Mara. \"That is much more alarming.\"",
-      "The Warden did not stop when the wagon came in. She did not stop when Dov said good morning, or when Tam dropped a bucket.\nShe went on pointing and counting, all the way round the hall, until she came to the last shield and stopped.",
-      "\"Four hundred and twelve,\" she said. \"Four hundred and twelve shields, all bronze, all polished, all *mine*. Each one must be\ncounted every day. If one goes missing, the ring fails. And if the ring fails, the stones get through.\"",
-      "\"Why are they all yours?\" asked Juno.",
-      "\"Because I am the keeper of bronze,\" said the Warden. \"Somebody must be. This bronze was made in the old Horde forges,\na long time ago. When the forges went quiet, the keeping was left to the Warden. Only the Warden keeps it correctly.\"",
-      "Mara was writing in the ledger. She looked up. \"The Horde made this?\"",
-      "\"The forges made it,\" said the Warden. \"I am its keeper, and I keep it right. The Works' bronze is too shiny. It is far too shiny for a village that does not know how to look after it. I shall be taking it into my own care.\"",
-      "Mara looked at the Works' shields, which were hanging in the wagon's side rack, bright and gleaming in the lamplight. Then\nshe looked back at the Warden, and she wrote a small, careful question mark beside the word *shiny*.",
-      "Sela came in through the side door, wiping her hands on her apron. She had been in the forge all morning, and her face was\nblack with soot, and her eyes were narrow from the glare of the fire. She did not look like a person who was in the mood\nfor anybody to take anything away from her.",
-      "\"Warden,\" said Sela. \"I've been making shields for twelve years. Every one of them is bronze, and I polish each one with my\nown cloth. Nobody has ever said they were too shiny.\"",
-      "\"Then you have not been keeping them properly,\" said the Warden. \"Shine is a kind of vanity. A shield should be dull and\nstrong.\"",
-      "\"A shield should be bright,\" said Sela. \"So people can see it coming. A dull shield is a shield you can't find in a hurry.\"",
-      "The Warden lifted her white stick and tapped the floor, once, very sharply. \"I am not here to argue about polish.\"",
-      "\"Then what are you here for?\" asked Pim, from the doorway.",
-      "The Warden's stick trembled, very slightly, in her hand. She did not answer. She looked up at the great round ceiling, where\nthe shields were hung in a ring, and her face, which had been as stern as stone, went very quiet.",
-      "\"Because nobody comes here,\" she said at last, very softly. \"Four hundred and twelve shields, and nobody to share them with.\nIf I make a mistake in the count, there is nobody to tell me. So I count them aloud. So at least the walls can hear me.\"",
-      "Nobody spoke for a while. Then Sela walked across the hall, past the rows of shields, and stood beside the Warden. She was\nnot quite as tall, but she did not look away.",
-      "\"Shine is for everybody,\" said Sela. \"That's what my master taught me, when I was a girl. You polish a shield so the next\nperson can see it, and the next person after that, and so on down the road. It is not a prize for the one who owns it.\"",
-      "The Warden was silent. Then she looked at the Works' shields in the wagon's rack, and then at her own.",
-      "\"You would let the village polish them?\" she asked.",
-      "\"We would *ask* the village to polish them,\" said Sela. \"And we would ask you to show them how. You know more about bronze than\nany of us. You have counted it for years. That is worth a lot.\"",
-      "The Warden's mouth went thin. It was clear she did not like being asked. But she also did not like being alone, and that\nwas a harder thing for her to admit.",
-      "She took a long breath. Then she walked to the wall, took down one small round shield from the very edge of the ring, the\nplainest and dullest of all, and held it out to Sela with both hands.",
-      "\"One,\" she said. \"Share it well.\"",
-      "Sela took the shield. It was lighter than she had expected, and it was not dull at all, not really. Under the grime, there was a\npattern of little birds around the rim.",
-      "\"Thank you,\" said Sela.",
+      "The Warden did not stop when Dov said good afternoon, or when Tam dropped a bucket. She went all the way round.",
+      "\"Four hundred and twelve,\" she said at last. \"My shield-bearers stand in a ring. Each shield covers the next, and a ring has no back to get round. If one goes missing, the ring fails, and the stones come through the gap.\"",
+      "She held up a letter. *From the Gear Works. We are coming for your bronze.* In the corner was a black thumbprint.",
+      "\"Your wagon stays here,\" said the Warden, \"until your village learns some manners.\"",
+      "Mara did the sum without wanting to. A sack had gone into the pot that morning. One more day here, and the Keep would be back to two.",
+      "She laid the note from the fork beside the letter. The same black thumb.",
+      "\"We did not write that,\" she said. \"Two days ago a note like this sent me down the wrong road, because I read it once and did not ask. It cost us a day.\"",
+      "\"Why do you count them aloud?\" asked Pim.",
+      "The white stick trembled. \"If I make a mistake in the count, there is nobody to tell me,\" said the Warden. \"So at least the walls can hear me.\"",
+      "\"I made mine because I did not ask anybody,\" said Mara. \"So nobody could tell me.\"",
+      "She stopped, because she had heard herself. Then she said the rest anyway.",
+      "\"Count with me. Then there is somebody.\"",
+      "The Warden's mouth went thin. Then she pointed her stick at the first shield.",
+      "\"One.\" *Tap.*",
+      "\"One,\" said Mara and Pim together.",
+      "At about two hundred, the shields began to swim in front of Mara's eyes, and she lost her place.",
+      "Pim's voice did not stop. \"Two hundred and seven. Two hundred and eight.\"",
+      "The Warden's eyes flicked to Mara. Her stick did not stop either.",
+      "\"Two hundred and nine,\" said Mara, and went on with Pim. Nobody said anything about it.",
+      "At the end the Warden said, \"Four hundred and twelve,\" and this time somebody said it with her.",
+      "She was not smiling, exactly. But something in her face had loosened, like a knot pulled too tight for years.",
+      "She unlocked the gate. Then she put her hand on the smallest, plainest shield in the ring.",
+      "\"A ring with a gap is not a ring,\" she said, and took it down anyway. \"One. Share it well.\"",
+      "Under the grime there was a pattern of little birds round the rim.",
+      "\"Thank you,\" said Mara.",
       "\"Do not thank me,\" said the Warden. \"Count it.\"",
-      "So they counted together. Pim counted out loud. Juno counted in her head and got the same answer. Sela counted with her hands,\ntouching each shield one by one. The Warden counted with her white stick, very precisely, and when they reached the end, she\nsaid, \"Four hundred and eleven,\" and then, after a moment, \"and one shared.\"",
-      "She was not smiling, exactly. But something in her face had loosened, like a knot that had been pulled too tight for years.",
-      "When the wagon left the Bronze Hall, the Warden stood in the doorway with her stick under one arm, and watched them go.\nHer voice followed them down the road. It was not loud. It was almost a little friendly.",
-      "\"Polish them *properly*,\" she called. \"And bring them back on time!\"",
-      "Mara wrote the count in the ledger. *Bronze: 411 kept, 1 shared. Shine: for everybody.* And beside it, under her small\nquestion mark, she drew a little bird.",
-      "\"What's the bird for?\" asked Tam.",
-      "\"Birds are for coming home,\" said Mara. \"And the bird on that shield came home to the Works today. So it is kept by two\npeople now.\""
+      "Beyond the gate the Hall's forge was cold. Three shields leaned against the anvil, each with a cracked rim.",
+      "\"So there are three gaps in your ring,\" said Pim.",
+      "The Warden did not answer that, which was an answer.",
+      "\"There is no wood up here for a day's walk,\" she said. \"Charcoal came up by cart. Then I locked the gate.\"",
+      "Mara opened the ledger at the Wood column. *Charcoal: 2 (Bramley, given).* At Bramley, two sacks of charcoal had been nothing. Here, they were three shields.",
+      "\"We have two sacks of charcoal,\" she said.",
+      "The Warden turned round. \"Name your price.\"",
+      "Mara could have asked for almost anything. Instead she worked it out aloud.",
+      "\"At Bramley Cross they have charcoal to the roof, and nobody to sell it to. Up here there is no wood. But oats grow where nothing else will. One sack of oats, for the two of charcoal.\"",
+      "The Warden's eyebrows went up. \"A cart would ask me twice that.\"",
+      "\"Then we'll come back with more,\" said Mara.",
+      "The Warden counted the sacks aloud, of course. Mara wrote:",
+      "*Traded: 2 charcoal for 1 sack of oats. Keep: 4.*",
+      "Then, on a line of its own: *Shield: 1, given.*",
+      "\"Why two lines?\" asked Pim.",
+      "\"Because we paid for one,\" said Mara, \"and not for the other.\"",
+      "As they rolled through the gate, smoke was rising from the forge chimney. The Warden stood in the doorway with her stick under one arm, and watched them go. \"Polish it *properly*,\" she called. Then they heard her counting the ring again.",
+      "\"Four hundred and eleven,\" she said, and then, after a moment, \"and one shared.\""
      ],
      "audio": "audio/lore/book2-ch08.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.56,
-        11.36
-       ],
-       [
-        11.86,
-        23.79
-       ],
-       [
-        24.29,
-        37.17
-       ],
-       [
-        37.67,
-        43.67
-       ],
-       [
-        43.99,
-        47.44
-       ],
-       [
-        47.76,
-        53.06
-       ],
-       [
-        54.36,
-        67.09
-       ],
-       [
-        67.59,
-        81.71
-       ],
-       [
-        82.03,
-        85.28
-       ],
-       [
-        85.6,
-        100.93
-       ],
-       [
-        101.43,
-        106.5
-       ],
-       [
-        107.0,
-        121.49
-       ],
-       [
-        121.99,
-        133.63
-       ],
-       [
-        134.93,
-        149.8
-       ],
-       [
-        150.3,
-        162.77
-       ],
-       [
-        163.09,
-        171.02
-       ],
-       [
-        171.34,
-        179.67
-       ],
-       [
-        180.17,
-        187.75
-       ],
-       [
-        188.25,
-        193.08
-       ],
-       [
-        193.58,
-        205.44
-       ],
-       [
-        205.94,
-        221.31
-       ],
-       [
-        222.61,
-        232.48
-       ],
-       [
-        232.98,
-        248.8
-       ],
-       [
-        249.3,
-        255.21
-       ],
-       [
-        255.71,
-        259.3
-       ],
-       [
-        259.62,
-        271.51
-       ],
-       [
-        272.01,
-        280.76
-       ],
-       [
-        281.26,
-        291.86
-       ],
-       [
-        292.36,
-        295.81
-       ],
-       [
-        297.11,
-        306.51
-       ],
-       [
-        307.01,
-        309.35
-       ],
-       [
-        309.67,
-        314.01
-       ],
-       [
-        314.51,
-        334.84
-       ],
-       [
-        335.34,
-        342.55
-       ],
-       [
-        343.85,
-        355.22
-       ],
-       [
-        355.72,
-        360.92
-       ],
-       [
-        361.42,
-        371.87
-       ],
-       [
-        372.37,
-        375.31
-       ],
-       [
-        376.23,
-        385.05
-       ]
-      ],
-      "cues": [
-       [
-        39.99,
-        "tap",
-        1
-       ],
-       [
-        41.51,
-        "tap",
-        1
-       ]
-      ],
-      "duration": 385.65
-     },
+     "timing": null,
      "prompts": [
       {
        "title": "The Bronze Warden Counts",
@@ -4149,229 +2553,63 @@ window.FGW_LORE = {
      "title": "The Keeper's Choice",
      "epilogue": false,
      "paragraphs": [
-      "Mara had not slept properly since the valley.",
-      "She knew this because she had written it down. Every night, in small neat letters at the bottom of the page: *sleep: two\nhours*. Then *sleep: one hour and a half*. Then, on the night after the bell, *sleep: none, but the book was very well kept.*",
-      "On the morning they reached the high road, the wagon rolled past a sign that said *THE KEEP: THREE DAYS*, and Mara did not\ncheer. She sat on the front bench with the ledger open on her knees, and found that she could not remember how to add\ntwo sacks to three.",
-      "\"Mara,\" said Juno, who had come to sit beside her. \"You are doing the sum again.\"",
-      "\"I know,\" said Mara. \"I cannot get it to come out.\"",
-      "\"Give me the book.\"",
-      "\"No.\"",
-      "\"Mara,\" said Juno, very gently. \"You have counted the sacks, the loaves, the lamps, the goats, the runes, the bells, the shields,\nand the Lord of the Pines' name. You have counted everything on this road. And you are tired. I can see it from the back of the\nwagon.\"",
-      "Mara looked down at the ledger. Her pencil was in her hand, and the page was full. There were too many numbers, and she could\nnot see the people behind them.",
-      "Pim had been watching from the back, the way Pim always watched, with a pencil behind one ear and a notebook in their lap.\nNow they came forward along the wagon, carefully, holding the side rail, and stopped beside the bench.",
+      "Mara had not slept properly since the valley. She knew, because she wrote it down every night at the bottom of the page. *sleep: two hours.* Then *sleep: one hour and a half.* Then *sleep: none.* Last night's line said *sleep: none, but the book was very well kept.*",
+      "At first light she sat under a signpost with the ledger on her knees.",
+      "*THE KEEP: THREE DAYS*",
+      "Seven sacks in the chest: six of flour and one of oats. Three for the road. Four for the Keep. Mara found that she could not remember how to add three sacks to four.",
+      "There were too many numbers, and she could not see the people behind them.",
+      "\"I am tired,\" she said aloud, to the empty road.",
+      "She had never said it before. The sky did not fall in.",
+      "She thought of the place at two hundred where she had lost the count, and Pim's voice going on without her. *Count with me. Then there is somebody.* She had said it. She had not done it.",
+      "She turned to ask Pim, and Pim had already come.",
       "\"I can keep the count,\" said Pim. \"For a day. If you want.\"",
-      "Mara looked up. \"You would?\"",
-      "\"I have been reading your book for a long time,\" said Pim. \"I know the words. I know which numbers go in which column. And I\nknow what the question marks mean, mostly.\"",
+      "\"I was going to ask you,\" said Mara.",
+      "\"I know what the question marks mean, mostly.\"",
       "\"Mostly,\" said Mara, and almost smiled.",
-      "\"Mostly,\" said Pim.",
-      "Mara held the ledger for a moment longer. Then she thought about what Hesper had said, in the valley, with the big iron key\nin Mara's hand. *Pass it on before you get tired of it. That is the only rule.*",
-      "She reached into her collar and pulled out the key on its string, and held it up so it caught the light.",
-      "\"Hesper said I should give it to someone before I was tired of it,\" said Mara. \"I think I am very tired of it. Will you take\nthis too?\"",
-      "Pim stared at the key. Their mouth opened and shut. \"I can't. It's yours. It's the granary's. It's—\"",
+      "She gave Pim the ledger. Then she pulled the key out of her collar on its string.",
+      "\"Hesper said to pass it on before I got tired of it,\" she said. \"I think I am late.\"",
+      "\"Then you are only a little late,\" said Pim. \"But it's yours.\"",
       "\"It is the village's,\" said Mara. \"It always was. I only kept it for a while.\"",
-      "Pim took the key. It was heavy and cold, and it was warm by the time it reached their palm.",
+      "She put it in Pim's hand, warm from her neck.",
       "\"Oh,\" said Pim, very quietly.",
-      "Tam was sitting on the wagon box with the reins loose in his hands. He had been listening, and his face looked worried.",
-      "\"The high road is steep,\" he said. \"The horses don't like it. I don't like it either. I keep thinking about the wheel, and the\nmarsh, and the big drop at the edge of the pass. Maybe we should go back down and find a flatter way.\"",
-      "\"Maybe,\" said Mara. \"What do you think?\"",
-      "Tam did not answer straight away. He looked at the horses, then at the road, then at the very high mountain that was waiting\nfor them at the top of the pass.",
-      "\"I think we should go up,\" he said at last, in a small voice. \"I think it's the long way, and the long way is the one that gets\nus to the keep. And I would rather be scared on the right road than comfortable on the wrong one.\"",
-      "\"Then you should drive it,\" said Mara. \"All the way up. You have been checking that wheel every morning. You know it better\nthan anyone.\"",
-      "Tam's ears went pink. \"Really?\"",
-      "\"Really,\" said Mara.",
-      "So Tam took the reins, and sat very straight on the box, and the wagon began to climb.",
-      "It was a long, slow climb. At the top, the wind was cold and sharp, and the road was narrow, with a very long drop on one side.\nPim walked at the front with the key round their neck and the ledger under one arm. Pim called out the count at each bend.\nJuno watched the lanterns on the posts behind them, and every time one lit up, she called out the name of the post.",
-      "\"Post six,\" said Juno. \"Lit. Post seven. Lit.\"",
-      "\"Post eight,\" said Pim, writing it down. \"Lit. Good.\"",
-      "Mara walked beside the wagon, with nothing to carry. Her hands felt strange and empty. For the first time in the whole\njourney, she was not holding the book.",
-      "It was not comfortable. It was not easy. But it was shared, and every time someone called out a number, somebody else was\nthere to hear it.",
-      "At the top of the pass, Tam stopped the horses and climbed down, and took off his hat, and stood looking at the view.\n\"Look,\" he said. \"Look at all of it.\"",
-      "Mara looked. The whole kingdom lay spread out beneath them, green and gold, with the road running down and down, and at the\nvery end of it, on a far hill, the Battlemage Keep stood tall and black against the sky.",
-      "\"It is a long way home,\" said Tam.",
-      "\"It is a long way,\" said Mara, and sat down on a rock, and let her tired legs rest. She did not write anything at all.",
-      "That night, Pim came to her tent with the ledger, and sat down on the blanket, and read the count aloud. It took a long time,\nand Mara fell asleep halfway through, and nobody woke her.",
-      "In the morning, Pim had written a new line at the bottom of the page, in their own careful hand.",
+      "Pim's first job as keeper was breakfast. Pim lifted out the oats as carefully as if the sack might bite. Dov made porridge, said porridge was not bread, and ate three bowls. No flour sack was opened that morning.",
+      "Then Pim read the rota out: every name, one morning each for minding the Heart.",
+      "\"Dov. Tomorrow, at dawn.\"",
+      "\"Dawn,\" grumbled Dov. \"The Heart ticks whether I'm there or not. It doesn't need me at dawn.\"",
+      "\"Tam. The day after.\"",
+      "Tam sat up straight. \"Me? With the Heart?\" He looked pleased with himself all morning.",
+      "Sela, Juno, Anselm, Wend. Then Pim came to Mara's name. It came once, like anybody's. Mara opened her mouth to say she could take more. Then she shut it again.",
+      "The high road was steep. Pim walked at the front with the key round their neck and called the count at every bend. \"Bend four. All here.\"",
+      "Juno walked at the back, lighting each dark post as they passed. \"Post six,\" she called. \"Lit.\"",
+      "On the steepest bend, Sela's band held, where a rushed one would have cracked.",
+      "\"Bramley charcoal,\" said Dov, patting the wheel.",
+      "Mara's hands felt strange and empty. Twice she reached for the pencil behind her ear, and it was behind Pim's.",
+      "It was not comfortable. It was not easy. But it was shared, and every time someone called out a number, somebody else was there to hear it.",
+      "She laid her hand on the Heart. *Tick.*",
+      "\"Still ticking,\" she said. \"Good.\"",
+      "At evening they reached the pass. Tam stopped the horses, climbed down and took off his hat.",
+      "\"Look,\" he said. \"Look at all of it.\"",
+      "Behind them the posts were lit, a thread of tiny gold lights all the way back to the Witch's marsh.",
+      "\"Half a loaf of bread,\" said Juno. \"That's what that cost.\"",
+      "Ahead, the posts were dark all the way down to a river below a far hill, where the Keep stood black against the sky. Down the mountain road beyond the river came a long line of red coats, with no lights and no carts. At the water's edge stood one small figure with a long pole.",
+      "Mara did not write anything at all.",
+      "\"The Keep was the old kingdom's watch-keep,\" said Anselm. \"It watched that road.\"",
+      "\"Then if the Works lives on that hill, the road is shut,\" said Mara. \"That is why she doesn't want us there.\"",
+      "Wend looked down the way a scout looks: at the ground first, and the people second.",
+      "\"No carts,\" she said. \"They're coming for our bread. An army that brings no food has to win the first night, or go home.\"",
+      "She pointed at the river. \"So we stand at the ford, the shallow place where you walk across. They'll come over the stones one at a time, slow in the water. We only have to hold it one night.\"",
+      "\"How do you know?\" asked Tam.",
+      "\"Because I looked, while you were all admiring the view,\" said Wend.",
+      "Mara's hand went out for the ledger. She stopped it halfway.",
+      "\"Pim,\" she said. \"What's the count?\"",
+      "\"Two days. Six sacks, and the seed. Everyone here.\"",
+      "\"Good,\" said Mara.",
+      "That night Pim read the count aloud to her. Mara fell asleep halfway through, and nobody woke her.",
+      "In the morning, Pim wrote:",
       "*Sleep: Mara. Good.*"
      ],
      "audio": "audio/lore/book2-ch09.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.28,
-        7.67
-       ],
-       [
-        8.17,
-        21.12
-       ],
-       [
-        21.62,
-        35.49
-       ],
-       [
-        35.99,
-        41.75
-       ],
-       [
-        42.07,
-        47.03
-       ],
-       [
-        47.35,
-        48.44
-       ],
-       [
-        48.76,
-        49.76
-       ],
-       [
-        50.08,
-        67.07
-       ],
-       [
-        67.57,
-        76.16
-       ],
-       [
-        77.46,
-        89.86
-       ],
-       [
-        90.36,
-        95.8
-       ],
-       [
-        96.3,
-        99.09
-       ],
-       [
-        99.59,
-        110.2
-       ],
-       [
-        110.52,
-        114.76
-       ],
-       [
-        115.08,
-        117.74
-       ],
-       [
-        118.24,
-        129.44
-       ],
-       [
-        129.94,
-        135.59
-       ],
-       [
-        136.09,
-        144.56
-       ],
-       [
-        145.06,
-        151.8
-       ],
-       [
-        152.3,
-        158.15
-       ],
-       [
-        158.65,
-        164.37
-       ],
-       [
-        164.87,
-        168.38
-       ],
-       [
-        169.68,
-        176.74
-       ],
-       [
-        177.24,
-        189.4
-       ],
-       [
-        189.72,
-        193.76
-       ],
-       [
-        194.26,
-        203.09
-       ],
-       [
-        203.59,
-        216.24
-       ],
-       [
-        216.56,
-        224.93
-       ],
-       [
-        225.43,
-        228.87
-       ],
-       [
-        229.37,
-        232.07
-       ],
-       [
-        232.57,
-        238.41
-       ],
-       [
-        239.71,
-        258.74
-       ],
-       [
-        259.24,
-        263.83
-       ],
-       [
-        264.15,
-        269.8
-       ],
-       [
-        270.3,
-        279.37
-       ],
-       [
-        279.87,
-        287.89
-       ],
-       [
-        288.39,
-        298.61
-       ],
-       [
-        299.11,
-        310.82
-       ],
-       [
-        311.32,
-        314.46
-       ],
-       [
-        314.78,
-        322.7
-       ],
-       [
-        323.2,
-        333.61
-       ],
-       [
-        334.11,
-        339.83
-       ],
-       [
-        340.93,
-        343.24
-       ]
-      ],
-      "cues": [],
-      "duration": 343.84
-     },
+     "timing": null,
      "prompts": [
       {
        "title": "The Keeper's Choice",
@@ -4381,247 +2619,64 @@ window.FGW_LORE = {
     },
     {
      "n": 10,
-     "title": "Home at the Battlemage Keep",
+     "title": "The Ford and the Keep",
      "epilogue": false,
      "paragraphs": [
-      "The Battlemage Keep stood on the highest hill on the whole road, with a view of everything. It had tall windows, and\ntowers with pointed roofs, and a great stone door with a knocker shaped like a lightning bolt.",
-      "At the top of the steps, in front of the door, stood the Battlemage King.",
-      "He was very tall, and very splendid. He wore a red cape that flapped in the wind, and a golden crown with little flames\non the points. Sparks came off his fingers when he moved them, *fizz, fizz*, and every time he breathed out, a small\npuff of fire drifted from his mouth.",
-      "\"Welcome!\" he shouted. \"You are late! I have been waiting for hours! I have been practising my entrance all morning. Did\nyou see my cape? Did you see my crown? Everyone must cheer when I come in, or I will set something on fire!\"",
-      "Tam stopped the wagon at the bottom of the hill and sat very still.",
-      "\"Is he going to set something on fire?\" he whispered.",
-      "\"Probably,\" said Pim, who was standing on the step beside the wagon with Hesper's key round their neck. \"But I think he is\nmostly lonely.\"",
-      "The village was quiet.",
-      "It was not a sad quiet. It was the kind of quiet people fall into when they are not sure what to do. Dov stood with his arms\nfolded, looking up at the fire-sparks. Sela stood with her hammer in her belt, looking at the King's crown. Juno looked at\nthe lightning bolt on the knocker, and then back at the lanterns along the path, which had all lit up, one after another,\nas the wagon came up the hill.",
-      "Nobody cheered.",
-      "The King's face fell a little. His crown dimmed. A spark on his fingers went out with a small sad *pff*.",
-      "\"Hmm,\" he said. \"I see. Nobody cheers. Very well. Then I shall burn this whole hill down, and you can cheer about *that*.\"",
-      "He lifted both hands. Fire began to gather in his palms, bright and crackling, and the air grew hot.",
-      "\"Wait,\" said Mara.",
-      "She had come up the path with the ledger under her arm, and now she stood at the foot of the steps, and looked up at the\nKing, not at the fire.",
-      "\"Why do you want us to cheer?\" she asked him.",
-      "The King blinked. The fire in his hands wobbled. \"Because I am the Battlemage King. Because I am the most magnificent person\non the entire road. Because a king is nothing without a crowd!\"",
-      "\"Do you have a crowd?\" asked Mara.",
-      "The King opened his mouth. Then he closed it again.",
-      "\"No,\" he said, in a very small voice, and the fire in his palms went out, one spark at a time. \"Nobody has ever come up the\nhill. The Horde comes up with its noise, and the Works goes round, and the whole road is always looking somewhere else. I just\nwanted somebody to look up here.\"",
-      "Mara did not say anything clever. She just turned round, and looked at the village, and said, very clearly:",
-      "\"Juno. Would you cheer for Pim?\"",
-      "Juno looked surprised. Then she grinned, and turned to Pim, and shouted, \"Pim! You kept the count all the way up the pass! Hip,\nhip, hooray!\"",
-      "Pim went red right to the tips of their ears. But they also smiled, very widely.",
-      "\"Tam,\" said Mara. \"Would you cheer for Sela?\"",
-      "Tam did it so loudly that the goats jumped. \"Sela! You made the best knights on this whole road! Three cheers!\"",
-      "Sela folded her arms, and then, slowly, unfolded them. \"Thank you, Tam,\" she said, very gruffly. \"You drive well, by the way.\"",
-      "Dov cheered for Hesper's key, and for the granary, and for Mara. The Warden, who had walked up from the Bronze Hall to see her\nshield come home, cheered for the village, in her strict clear voice, and then looked surprised at herself.\nBrother Anselm cheered for the Thief, who cheered for Wend, who cheered for Juno, and the Bell Keeper cheered for everybody\nat once, and the Lord of the Pines, from far away among the trees, rumbled a cheer that shook the nearest branches.",
-      "And then the whole village turned to the Battlemage King, standing alone at the top of the steps, with his crown dim and his\ncape hanging still, and cheered for *him*.",
-      "The King stared down at them all. His mouth had fallen open.",
-      "\"For me?\" he said.",
-      "\"For you,\" said Mara. \"For coming up the hill. That is harder than fire.\"",
-      "The King's crown flickered. Then, very slowly, it brightened, and the sparks on his fingers came back, but they were not\nangry sparks any more. They fizzed up into the air like tiny stars, and drifted down over the village, and every child\ncaught one in their hands, and laughed.",
-      "\"Oh,\" said the King, and he sat down on the top step, very suddenly, and put his face in his hands. \"Oh, nobody has ever\ncheered for me when I was not on fire.\"",
-      "\"You can come down and eat with us,\" said Dov, clearing his throat, which had gone a little husky. \"There is bread. We have\nplenty now.\"",
-      "The King looked up, wiping his eyes with the red edge of his cape. \"Bread?\" he said. \"You would share it with me?\"",
-      "\"We would share it with anybody,\" said Dov. \"That is how the long road works.\"",
-      "That evening, the village ate on the Keep's stone steps: bread and beans and a jug of milk from Tomas's goats, who had\nfinally found the grass they liked best. The King sat in the middle, with a plate on his knees, and told them a very bad joke\nabout a candle, and everybody laughed, and he went pink with pleasure.",
-      "Late at night, when the stars came out, Pim climbed the steps to the Keep's wide flat roof, carrying the ledger in both arms.\nMara came up behind them, and Juno, and Tam, and Sela, and the Warden, and Brother Anselm, who had walked the whole long road\nwith a cough and a stubborn face.",
-      "The wagon stood below them in the courtyard, with the Heart asleep in its straw, ticking softly. Every lantern along the road\nwas lit, all the way back to the marsh.",
-      "\"Write it,\" said Mara. \"You are the keeper now.\"",
-      "Pim opened the new ledger on the flat stone wall of the roof, which was still warm from the day's sun.\nThey took the pencil from behind their ear. They thought for a long time, the way Mara always did.",
-      "Then, very carefully, in their own neat hand, Pim wrote the first line of the new book.",
+      "They reached the ford on the eleventh day, at dusk, with four sacks in the chest, all for the Keep, and the seed. One more than Mara had kept in case she was wrong.",
+      "The river ran wide and shallow, with a line of stepping stones across it. On the far bank sat Hush, her brass pole across her knees. Down the mountain road behind her came the red coats.",
+      "Pim gave everyone a place, out loud.",
+      "\"Dov and Sela, at the stones, with the wagon poles for spears. Wend, your archers behind them, up on the bank. Tam, take the Warden's shield and stand by the Heart. Juno, your lamp. Anselm, in the middle, to sing. All here.\"",
+      "Mara stood beside Pim and did not count anything.",
+      "From the hill behind them came a crackle and a shout. Down the path strode the Battlemage King, red cape flapping, sparks fizzing off his fingers.",
+      "\"Thieves! Come to take my hill! I had your letter!\"",
+      "His fire was thin, though, and it wobbled like a candle in a draught. In the middle of his crown sat a rune-stone, worn almost to nothing.",
+      "\"Is he going to set something on fire?\" whispered Tam.",
+      "\"Probably,\" said Pim. \"But I think he is mostly lonely.\"",
+      "Across the water, Hush stood up.",
+      "\"Hush now,\" she called. The soft words you say to a baby, said like an order. \"Put out your lamps.\"",
+      "The village went still. Somebody's hand went to a lamp, and stayed there.",
+      "The red coats waded in, one at a time over the stones, slow in the water, just as Wend had said. Dov and Sela pushed them back with the wagon poles, and the archers shot over their heads.",
+      "But one red coat got past. He came up out of the river and swung his spear at Pim.",
+      "\"Tam, get behind the wagon!\" shouted Dov.",
+      "Behind the wagon was safe. But it would leave a gap in the line, and a ring with a gap is not a ring. Tam stepped in with the shield. The blow cracked his arm. He did not step back.",
+      "Mara looked at the lamps, and at Hush on the far bank, and understood.",
+      "\"She wants us quiet,\" said Mara. \"She always has. Juno. Would you cheer for Pim?\"",
+      "Juno did, at the top of her voice. Tam, white in the face, cheered for Sela. Dov cheered for Juno. The Thief clapped for Wend until her feathered hat fell off. Anselm began the old wood song, and the line held.",
+      "Mara called, \"And for the king of the hill! For coming down to see us!\"",
+      "The whole village cheered him. His fire wobbled, then brightened, and he threw it high. It lit the ford like noon.",
+      "\"Nobody has ever cheered for me before,\" he said.",
+      "The far company had been promised a dark road, a sleeping village and a wagon full of bread. Instead they saw lights, spears, bows, a shield and a king on fire. They had brought nothing to eat. They stopped in the river, and turned back.",
+      "When the water was empty, Mara took the bread basket and crossed the stepping stones. They were slippery, and she did not hurry. Hush watched her come.",
+      "\"Why must the Heart be quiet?\" asked Mara.",
+      "\"I was not told,\" said Hush.",
+      "\"Who sent you?\"",
+      "\"The Marshal. Over the mountains.\"",
+      "\"What would you like?\"",
+      "Hush was quiet for a long time. \"To go home.\"",
+      "\"What is your name?\"",
+      "\"Hush.\"",
+      "\"That is not a name,\" said Mara. \"That is a job.\"",
+      "Mara gave her half a loaf. Hush took it, did not say thank you, and walked up the mountain road. At the first post she lifted her pole to the lamp, then put it down and walked on. The light stayed lit.",
+      "On the near bank, Sela splinted Tam's arm with a slat from the goat cart and a strip torn from the old blue cloth the ledger had always lived in. The shield lay in his lap, with a deep dent in it. Round the dent, the Warden's little birds were still there.",
+      "\"She said share it well,\" said Tam.",
+      "Pim laid the note from the marsh post and the note signed W beside the letter the Battlemage King had brought. \"Same thumb.\"",
+      "\"I never write letters,\" said the Battlemage King.",
+      "\"Are you the King who sent the Horde?\" asked Tam.",
+      "\"I am not *that* King. That one is asleep in a meadow, I hear. I am the king of this hill. Forty years I have watched that road, and nobody has ever come up the hill.\"",
+      "He looked at them all, and at the wagon, and at the goats, who were already eating his grass. \"Well,\" he said. \"You had better come up.\"",
+      "Halfway up the hill stood an old stone oven, still warm. Along the wall, loaves were cooling in a long row, far too many for one man.",
+      "\"Every Sunday for forty years I have baked for a crowd,\" said the King, \"in case one came.\" He coughed. \"It is Sunday.\"",
+      "So they ate on the Keep's steps, and no sack was opened. The King's sparks fizzed up into the air like tiny stars and drifted down, and Pim caught one in both hands and laughed. Then the King told them a very bad joke about a candle. Everybody laughed anyway, and he went pink with pleasure.",
+      "\"Told you,\" said Dov. \"It came back to us.\"",
+      "Mara looked at the dented shield, and the lit road behind them, and the bread. \"All of it,\" she said.",
+      "That night they sat on the roof. The Heart ticked under their feet, and the lit road wound all the way back down the mountain.",
+      "Pim opened the new ledger on the warm stone wall, counted twice, the way Mara always did, and then wrote the first line.",
       "*Bread: enough. And everyone was counted.*",
-      "Then Mara opened the old ledger at its first page, where her small question mark had been waiting beside *the Keep* since\nthe valley. She answered it at last with one word, written in the smallest and happiest letters of all.",
+      "Then Pim handed Mara the old ledger without a word. Beside *the Keep*, her small question mark had waited since the valley. She answered it with one word, in the smallest and happiest letters of all.",
       "*Home.*"
      ],
      "audio": "audio/lore/book2-ch10.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.73,
-        16.31
-       ],
-       [
-        16.81,
-        21.38
-       ],
-       [
-        21.88,
-        37.19
-       ],
-       [
-        37.69,
-        55.01
-       ],
-       [
-        55.51,
-        59.82
-       ],
-       [
-        60.32,
-        63.91
-       ],
-       [
-        64.23,
-        73.53
-       ],
-       [
-        74.83,
-        76.94
-       ],
-       [
-        77.44,
-        97.36
-       ],
-       [
-        97.86,
-        99.59
-       ],
-       [
-        100.09,
-        107.26
-       ],
-       [
-        107.76,
-        117.56
-       ],
-       [
-        118.06,
-        124.76
-       ],
-       [
-        126.06,
-        128.5
-       ],
-       [
-        129.0,
-        136.79
-       ],
-       [
-        137.29,
-        140.78
-       ],
-       [
-        141.28,
-        155.12
-       ],
-       [
-        155.62,
-        158.76
-       ],
-       [
-        159.26,
-        162.93
-       ],
-       [
-        163.43,
-        182.85
-       ],
-       [
-        184.15,
-        190.63
-       ],
-       [
-        191.13,
-        193.03
-       ],
-       [
-        193.53,
-        202.51
-       ],
-       [
-        203.01,
-        208.51
-       ],
-       [
-        209.01,
-        213.01
-       ],
-       [
-        213.51,
-        220.34
-       ],
-       [
-        220.84,
-        230.5
-       ],
-       [
-        231.0,
-        253.97
-       ],
-       [
-        254.47,
-        263.63
-       ],
-       [
-        264.93,
-        269.26
-       ],
-       [
-        269.76,
-        272.02
-       ],
-       [
-        272.34,
-        278.06
-       ],
-       [
-        278.56,
-        293.52
-       ],
-       [
-        294.02,
-        305.03
-       ],
-       [
-        305.35,
-        315.9
-       ],
-       [
-        316.4,
-        324.88
-       ],
-       [
-        325.38,
-        333.01
-       ],
-       [
-        334.31,
-        350.93
-       ],
-       [
-        351.43,
-        367.05
-       ],
-       [
-        367.55,
-        377.06
-       ],
-       [
-        377.56,
-        381.73
-       ],
-       [
-        382.23,
-        393.49
-       ],
-       [
-        393.99,
-        399.54
-       ],
-       [
-        400.04,
-        403.18
-       ],
-       [
-        403.68,
-        415.94
-       ],
-       [
-        417.04,
-        417.96
-       ]
-      ],
-      "cues": [],
-      "duration": 418.56
-     },
+     "timing": null,
      "prompts": [
       {
        "title": "Home at the Battlemage Keep",
@@ -4634,32 +2689,36 @@ window.FGW_LORE = {
      "title": "The New Works",
      "epilogue": true,
      "paragraphs": [
-      "The first page of Pim's new ledger said *Home.* The second page said *Now what?*",
-      "The Works had arrived at the Battlemage Keep with one wagon, one Heart, a cart of goats and a great deal of hope. The rest of the village followed over the next month, cart by cart, along the road the wagon had taken, and every cart that came up the hill had the same question for Pim.",
-      "\"Where do we put the mill?\"",
-      "\"Where do we put the forge?\"",
-      "\"Where do we put the goats?\" That one was Tomas, and the goats had already decided for themselves.",
-      "Pim looked at the hill, which was wide and green and empty except for the Keep, and then at the ledger, and then at Mara, who had promised not to keep the count any more but had not promised not to help.",
+      "The first page of the new ledger said *Bread: enough.* The second page said *Now what?*",
+      "The Works had arrived at the Battlemage Keep with one wagon, one Heart, a cart of goats and a great deal of hope. The rest of the village came up the road over the next month, cart by cart. They travelled by night as easily as by day, because every post was lit, all the way back to the marsh.",
+      "The first cart brought a lantern from the Witch, with a note tied to its handle.",
+      "*For the Keep. Do not tell it I said so.*",
+      "Juno laughed until she had to sit down.",
+      "Every cart had a question for Pim. Where does the mill go? Where does the forge go? Where do the goats go? (The goats had already decided.)",
+      "Pim looked at Mara, who had promised not to keep the count any more but had not promised not to help.",
       "\"Food first,\" said Mara. \"Always food first. Nobody builds anything on an empty stomach.\"",
-      "So the first building on the hill was a farm.",
-      "Dov dug the fields himself, grumbling about the soil, and Hesper chose where the granary would go, and by the end of the first week there were rows of green shoots and a barn with a red door. The farm made food, a little at a time, every day, and Pim wrote it in the ledger every evening: *Food: a little more.*",
-      "Then a sawmill, down by the stream, for timber. Then a mine in the rocks behind the Keep, where Juno found the cold blue runes the mages needed. Then a market on the square, where traders from the valleys came to buy bread and pay in gold.",
-      "\"Four stores,\" said Pim, writing them across the top of a page, the way Mara had on the first morning of the long road. *Food. Wood. Gold. Runes.* \"Everything we build or train costs some of each. If one runs out, everything slows down.\"",
-      "\"And if you want more,\" said Mara, \"you make the building better. A bigger farm. A deeper mine. It costs something now, and it pays you back for years. That is the hardest kind of sum, Pim: spending today to have more tomorrow.\"",
-      "Pim underlined it twice.",
-      "It was a good thing they had started with food. Because the Horde came back.",
-      "It came out of the mist at the river ford, one evening in the autumn: a line of red coats and silly hats, with torches and rusty spears. Nobody knew where they had come from. The scouts who followed their tracks back found that they simply stopped, in the middle of a field, as if the Horde had stepped out of nowhere.",
-      "\"They're not from round here,\" said Wend Tarrow, who had come up from the Whistling Wood to help, and had stayed. \"They're not from anywhere I know.\"",
-      "There was no pegboard at the Keep, and no Keeping Wheel. The Heart had come, but the old way of putting gears on pegs had stayed behind in the meadow. So the Works did what the Works was good at. It built.",
-      "Sela built a barracks, where spearmen trained, and every spearman cost a sack of bread, a bundle of timber and a little gold, and took time to train. Wend built an archery workshop, and the archers came out with yew bows. Juno built a wizards' tower beside the mine, and the mages who studied there spent runes on every spell. Later there were stables for riders and knights, and a church where Brother Anselm's monks rang their bells, and a forge for crossbows, and a hall for healers. Each building could train more than one kind of fighter, once it was made bigger.",
-      "Pim learned the rhythm of it. Keep the farm busy before you train the barracks. Don't build a tower you cannot feed. Put the archers behind the spears, and the mages behind the archers.",
-      "The land helped too, if you knew it. Arrows stuck in the trees by the stream, so the Horde could not shoot through the wood. The marsh slowed everybody who walked into it. And archers on the high ground could shoot further than archers down below. Pim drew the hill in the ledger, with every tree and bog and slope, and planned around them.",
-      "The Horde came wave after wave, all that winter and into the next year. At the ford. In the wood. Up the ridge. Once with catapults hidden in the pines, once with riders racing along the hills, once in a fog so thick you could not see your own hand. Each time there was a captain at the end of it, bigger than the rest, and each time the Works held.",
-      "The Battlemage King helped. He would come out onto the Keep's steps when the Horde came, sparks fizzing from his fingers, and throw great sheets of fire over the wall, and then turn round to see if anybody was cheering. Somebody always was. Pim made sure of it.",
-      "One spring morning, a girl came up the hill road with a bow over her shoulder and a bent notebook in her pocket. She was about thirteen, and she had walked all the way from Bramley Cross.",
-      "\"My name is Ada,\" she said to Pim. \"You came through our village once, with a wagon. You shared your grain. My brother cried. I want to learn to be an archer, and to keep a book like Mara's.\"",
-      "Pim looked at her for a long time, and then at Wend, who nodded.",
+      "There were the Keep's four sacks, and the flour the carts had brought, and the seed. The first thing they planted was the seed sack, though everybody was hungry for something faster. By the end of the first week there were rows of green shoots.",
+      "All winter, while the green came up, the Battlemage King's oven fed them, and Juno paid for it with a box of rune-stones.",
+      "\"At your market they're a copper each,\" she said. \"The marsh mud is full of them. But there's no mud on a mountain, so there are no stones.\"",
+      "The King had made his worn stone last for years, one careful spark at a time.",
+      "\"A winter of bread for a box of pebbles,\" he said. \"It is the best bargain I have ever made.\" He set a new stone in his crown and threw a fountain of sparks at the ceiling. Then he looked round. \"Did anybody see that? Did you see my new sparks?\"",
+      "Everybody had.",
+      "In spring they built the chain that had broken at Bramley Cross: a field, then a mill by the stream, then a bakery. In summer they ate the first loaf from their own wheat. Pim wrote *Spend now, eat later*, and underlined it.",
+      "The purse was small, so they could not build everything at once. Juno wanted her rune tower first. Sela wanted her forge. Pim chose the forge, because spears cost least and hold the line while everything else is built. The tower came later, and the Battlemage King came down most afternoons to teach fire.",
+      "Each autumn a cart went down to Bramley Cross for charcoal, took it up to the Bronze Hall, and came home full of oats.",
+      "At the ford they built a wall with a gate, open to anybody who would sit down and say what they wanted. On the gate hung the rota, with Mara's name once.",
+      "The far companies came back in the autumn, in waves, each with a captain. Wend, the Works' scout now, followed their tracks back, and the tracks stopped in the middle of a field.",
+      "\"They're from over the mountains,\" said Wend. \"The far companies, who never heard the Rust King's word. But how they got this side of the pass, I can't tell you.\"",
+      "They never brought carts. So each time the Works held the ford for one night, and the red coats went home hungry. The Battlemage King would throw fire over the wall, and then turn round to see if anybody was cheering. Somebody always was. Pim made sure of it.",
+      "Tam drove the carts with a scar on his arm, and did not mind.",
+      "Hush did not come back. On clear nights Juno saw one light, high on the mountain road, where nobody from the Works had ever been.",
+      "Wend stayed, though she had meant to go home to the Whistling Wood. The Thief stayed wherever Wend stayed.",
+      "One spring morning, a girl of about thirteen came up the hill road with a bow over her shoulder and a bent notebook in her pocket. Behind her came six people from Bramley Cross, with spades.",
+      "\"My name is Ada,\" she said to Pim. \"You shared your grain, and we baked till the harvest. So we've come to dig your second field. And I want to learn to be an archer, and to keep a book like Mara's.\"",
+      "Pim looked at her, and then at Wend, who nodded.",
       "\"There's room,\" said Pim.",
+      "Mara opened the old ledger at *Shared: 6 sacks* and held it out. Under it, Pim wrote *Came back: six pairs of hands.*",
+      "\"A store you keep feeds one wagon,\" said Mara. \"A store you share comes back.\"",
       "That summer, the Works needed a bigger cellar, for the grain.",
       "They dug under the Keep, below the kitchens and the wine racks and the room where the old brooms lived. Dov's spade went through a wall that should not have been there, into a room that nobody had known about. And in the middle of the room, standing on its edge, taller than a door, was a ring of old gears, rusted and silent, the same shape as the gears in the old stories of the Keeping Wheel.",
       "Pim stood in front of it with a lamp for a long time.",
@@ -4667,136 +2726,7 @@ window.FGW_LORE = {
       "But that is the beginning of another story."
      ],
      "audio": "audio/lore/book2-ch11.mp3",
-     "timing": {
-      "paras": [
-       [
-        3.83,
-        9.17
-       ],
-       [
-        9.67,
-        25.37
-       ],
-       [
-        25.87,
-        27.79
-       ],
-       [
-        28.11,
-        30.22
-       ],
-       [
-        30.54,
-        36.8
-       ],
-       [
-        37.3,
-        47.91
-       ],
-       [
-        48.41,
-        55.49
-       ],
-       [
-        56.79,
-        60.08
-       ],
-       [
-        60.58,
-        77.07
-       ],
-       [
-        77.57,
-        90.63
-       ],
-       [
-        91.13,
-        107.13
-       ],
-       [
-        107.45,
-        122.13
-       ],
-       [
-        122.63,
-        125.02
-       ],
-       [
-        126.32,
-        130.9
-       ],
-       [
-        131.4,
-        148.09
-       ],
-       [
-        148.59,
-        157.68
-       ],
-       [
-        158.18,
-        169.34
-       ],
-       [
-        169.84,
-        200.68
-       ],
-       [
-        201.18,
-        211.7
-       ],
-       [
-        212.2,
-        228.73
-       ],
-       [
-        229.23,
-        247.73
-       ],
-       [
-        248.23,
-        262.31
-       ],
-       [
-        263.61,
-        273.93
-       ],
-       [
-        274.43,
-        287.58
-       ],
-       [
-        288.08,
-        292.11
-       ],
-       [
-        292.61,
-        295.46
-       ],
-       [
-        296.76,
-        300.58
-       ],
-       [
-        301.08,
-        320.69
-       ],
-       [
-        321.19,
-        324.9
-       ],
-       [
-        325.4,
-        331.45
-       ],
-       [
-        332.55,
-        335.81
-       ]
-      ],
-      "cues": [],
-      "duration": 336.41
-     },
+     "timing": null,
      "prompts": []
     }
    ]

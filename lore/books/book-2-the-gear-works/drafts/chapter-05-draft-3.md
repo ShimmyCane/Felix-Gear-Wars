@@ -2,38 +2,55 @@
 
 Sela Brand had a rule. If a job was hard, you did it yourself, and you did it before anybody else woke up.
 
-That was why the old forge at Bramley Cross, which nobody had lit since the smith went away in the autumn, was glowing at midnight. Sela stood in front of the fire in her leather
-apron, with sweat running down her face and a hammer as heavy as a loaf of bread in her hand. The anvil rang. *Clang.
-Clang. Clang.*
+That evening the rope round the cracked spoke had frayed to a few threads.
 
-Behind her, in a long row on the cold stone floor, stood six knights. They were not finished yet. They had helmets with no
-visors, and shields with no paint, and arms that were only half fitted, so they looked a bit like puzzles nobody had solved.
+"It won't get us up the high road," said Tam.
 
-"Six knights," muttered Sela. "Six knights in one night. Easy."
+The village forge was cold. Its smith had left in the autumn.
 
-It was not easy. Knights are made in a line. Each one needs its iron shoes and its iron gloves, its helmet, its shield, and
-its strong, bent sword. One knight at a time, one piece at a time, and nobody can jump the line.
+Then, across the dark square, came a line of people with sacks on their backs, Ada at the front. They tipped the sacks into the hearth, and charcoal rattled out, black and dry.
 
-"Six in a row," said Sela, to nobody at all. "That is the limit."
+"You shared your flour," said Ada. "We share our fire."
 
-*Clang.*
+"There," said Dov. "That's the first of it coming back."
 
----
+They heaved two more sacks onto the goat cart. "For your smith," said Ada. "Somebody always needs a fire."
 
-Somebody came to the door of the forge. A lamp came in first, swinging on a hook, and then Pim, carrying a stool under one arm
-and a cup of hot tea in the other hand.
+Mara opened the ledger at the Wood column and wrote *Charcoal: 2 (Bramley, given).*
 
-"Sela," said Pim. "You have been up since the sun went down. Mara says so."
+By midnight the forge was glowing, and Sela was alone in it. Mara was counting by lamplight, with Pim reading over her shoulder.
 
-"Mara counts sleep too, does she?" Sela did not turn round.
+"Could I go and help Sela?" asked Pim.
 
-"She writes it in the book. Under *Sela: forge*. And then she writes *sleep: none*." Pim put the tea on the anvil's edge. "It's a
-very long line."
+"Yes," said Mara.
 
-Sela stopped hammering. She looked at the tea, and then at the stool, and then at the six knights, who had not moved at all.
-She was very tired. She could feel it in her arms, and in her back, and in the back of her eyes.
+That surprised them both. Mara made a cup of tea and followed.
 
-"I can do it," she said. "I have always done it."
+At the edge of the empty square stood one of Cogsworth's posts. As Mara crossed, its light went out.
+
+Under it stood a woman in a red coat, with a hole in her hat where a bell used to be. She lowered a long brass pole with a little cup on the end.
+
+"Mara Quill," she said. Her voice was flat and polite. "Nine sacks. Six days of road. Three for a hill with nothing on it."
+
+It was exactly right.
+
+"Go home, Mara Quill. It would be easier."
+
+"Home is under water," said Mara.
+
+She took a heel of bread out of her pocket and held it out.
+
+"No," said the woman.
+
+Mara put the bread away and struck a match. Her hands were cold, but they did not shake this time. The wick caught, and the post was lit again.
+
+Hush watched her do it. Then she walked away up the hill road, into the dark.
+
+At the forge, Sela was hammering, with Pim on a stool beside her.
+
+"Mara writes *sleep: none* under your name," Pim was saying.
+
+"Mara counts sleep too, does she?" Sela did not turn round. "I can do it. I have always done it."
 
 "I know," said Pim. "That's what Dov says. He says you would hammer all day and forget to sleep."
 
@@ -41,78 +58,54 @@ She was very tired. She could feel it in her arms, and in her back, and in the b
 
 "He's right, though," said Pim. "Isn't he?"
 
-Sela did not answer. She picked up the tea and drank it. It was too sweet, and it was warm, and she had not noticed how cold
-she had become until it was in her hands.
+Mara gave Sela the tea. It was too sweet, and it was warm, and Sela had not noticed how cold she was until it was in her hands.
 
----
+"I could hammer a band on by dawn, on my own," said Sela. "It would crack on the steep part of the high road. Or I do it properly. Heat it twice, drop it on hot, let it shrink tight. That needs two pairs of hands, and it won't be ready till noon. A knight takes a month of iron and a horse. This takes half a day. It only feels long."
 
-"Show me how to make the sword," said Pim.
+She put the cup down. Then, as if each word weighed as much as the anvil: "I need help."
 
-"You'll get it wrong."
+"Show me," said Pim.
 
-"Then show me how to get it right," said Pim. "I can hold a hammer. I held one at the sawmill last spring."
+Sela took Pim's hands. They were small and stained with ink, and they did not shake at all.
 
-Sela looked at Pim for a long moment. Then she put the cup down and took Pim's hands in hers. Pim's hands were small and stained with ink, and they did not shake at all.
+"Tap, never swing. The metal will tell you when it is ready."
 
-"Hold it like this," said Sela. "Loosely, at the very end of the handle. Let the hammer do the work, not your arm. Tap,
-never swing. The metal will tell you when it is ready."
+*Tap.* Too sharp. *Tap.* Better. *Tap.* A good note, round and clear.
 
-*Tap.* Pim's hammer rang softly on the steel. It was the wrong note, a bit too sharp.
+Sela smiled, which she had not done all week. "You can hear it, can't you? When the metal says yes?"
 
-"Again," said Sela.
+Mara wrote under Sela's name: *heat, time, two hands.*
 
-*Tap.* A better note.
+Pim looked up. "You write *sleep: none* for yourself too. Every night."
 
-"Again."
+"That is different," said Mara.
 
-*Tap.* A good note, round and clear.
+Sela did not look up from the fire. "Is it?"
 
-Sela smiled, which she had not done all week. "There," she said. "You can hear it, can't you? When the metal says yes?"
+Mara had no answer. *It would be easier*, the woman had said. Far up the hill road, the lights woke for the Heart, and went out, one by one.
 
-"I can hear it," said Pim, and they were very serious and very happy at the same time.
+"She's just ahead of us," said Pim quietly.
 
----
+"I know," said Mara. "I met her."
 
-They worked all night. The second knight was finished before the moon went behind the hill. The third was done before the
-birds began. Juno came in at four o'clock, yawning, with a bucket of coal from the wagon's spare chest, and sat on the
-floor to polish the shields until they shone like small suns.
+At sunrise Sela put down her hammer, with the band not finished, and lay down on a sack in the corner, and slept. She had never done that before.
 
-"Shine is nice," said Juno, rubbing hard at a rim. "But it's not the important part."
+At noon Ada stopped by the goat cart.
 
-"What is the important part?" asked Pim.
+"Does anybody ever lift that chest?" she asked.
 
-"That they hold," said Juno. "A shield that shines and doesn't hold is only a mirror."
+"Not since the valley," said Tam. "It takes four of us."
 
-Sela laughed, and then it turned into a yawn, and then she sat on the anvil stool and looked at the row of knights.
+"Good," said Ada, and ran off.
 
-"Four done," she said. "Two to go."
+Sela and Pim dropped the glowing band over the wheel. Pim poured the bucket. Water hissed, and the iron shrank tight.
 
-"Four in one night," said Pim. "With help. That is better than six alone who fall over on the road."
+"Did you do all that?" asked Tam.
 
-Sela thought about this. She rubbed her eyes with the back of her wrist, which left a black smudge across her cheek.
+"No," said Sela, and put her hand on Pim's shoulder. "We did."
 
-"That is a fair point," she said. "Write it in the book."
-
----
-
-When the sun came up, Sela did something she had never done before. She put down her hammer with two knights still
-unfinished, and lay down on a sack in the corner, and went to sleep.
-
-At noon she woke up, rested, and she and Pim finished the last two knights in an hour. They stood in the row, shining, with
-their shields on their arms and their visors up. Tam came to the door with the wagon's horses, and stopped, and whistled
-through his teeth.
-
-"Did you do all that?" he asked.
-
-"No," said Sela. She put her hand on Pim's shoulder. "We did."
-
-Mara arrived a few minutes later with the ledger under her arm. She opened it at the page marked *Sela: forge*. Then she
-looked at the line under it, the one that said *sleep: none*.
-
-Very carefully, in small neat letters, Mara wrote a new line beside it.
+Beside *sleep: none*, under Sela's name, Mara wrote:
 
 *Sleep: some. Help: yes. Pim: yes.*
 
-"Pim," she said, "I think you have just done the first honest count of this whole trip."
-
-Pim went red, and then went very quiet, and then, for the first time all journey, they did not look away.
+On her own line, further down, she wrote nothing new.

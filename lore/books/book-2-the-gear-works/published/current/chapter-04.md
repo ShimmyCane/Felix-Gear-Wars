@@ -1,115 +1,83 @@
 # Chapter 4: The Granary on Wheels
 
-Before the wagon left the valley, Hesper Vale had taken Mara's hand and put a heavy iron key into it.
+At dawn on the second day, Juno ran a loaf from the day's bread back to the Witch. After that, every post behind them stayed lit. Ahead, wherever a lantern hung cold, Juno held up her lamp and lit it as they passed.
 
-"That opens the grain chest on the back of the wagon," Hesper had said. "It is the Works' granary, on wheels. Forty years I
-have kept that key. Now you keep it."
+By the fourth evening the marsh was behind them.
 
-"Why me?" Mara had asked.
+At Bramley Cross the fields had gone brown. The mill stood with its sails tied up. The bakery was shut. Behind the mill were three charcoal kilns, and sacks of charcoal stacked higher than Dov's head.
 
-"Because you count," said Hesper. "And because I want you to give it back to somebody one day. Pass it on before you get tired
-of it. That is the only rule."
+Mara read the village like a column of numbers.
 
-Mara had put the key on a string round her neck. Now, five days down the road, it was cold against her skin, and the chest it
-opened was almost empty.
+"No harvest, so nothing to mill," she said. "No mill, so no flour. No flour, so no bread. One breaks, and they all stop."
 
----
+At the well, a girl about Pim's age was pulling up a bucket. She did not ask for anything at all, but her eyes went straight to the goat cart.
 
-"Eleven sacks," said Dov, from the back of the wagon. He did not sound happy. "Eleven. We started with twenty-two."
+Mara unlocked the grain chest with the key from round her neck. Fifteen sacks, and the seed. Three more had gone into the bread since the wheel broke, one each morning.
 
-"Some were used for the bread," said Mara.
+"Six days to go," she said. "Six for the road. Nine for the Keep."
 
-"Some were used for the goats," said Tomas, sadly. "The goats eat a lot."
+"I'm Ada Odell," said the girl, and held out a letter.
 
-"And some were spilled in the marsh," said Tam, who was still rubbing his thumb from the hammer. "I'm sorry. That was my wheel."
+*From the Gear Works. Our wagon will take what it needs from every village on the road. Keep your doors shut.*
 
-Dov looked at the sacks, then at the empty road ahead. He put one big hand on the top sack, the way you might touch a
-sleeping dog.
+In the corner was a black thumbprint. Mara laid the King's note beside it. Same thumb. Hush had written them both.
 
-"We keep these," he said. "All of them. For the Works. For the winter. The Works will need it, and we will not have anything
-to give them if we give it away on the road."
+"We did not write this," said Mara.
 
-Mara looked at Dov for a long moment. She remembered the flood, three winters ago, and the mill that had floated down the
-river like a barrel. She remembered Dov at the bakehouse window that winter, counting loaves and not sleeping.
+"That is why nobody came out," said Ada. "And why no carts come for our charcoal. We've charcoal to the roof." She shrugged. "You can't eat charcoal."
 
-"Dov," she said gently, "I want to count it again."
+A cart rattled in, driven by a cheerful man in a yellow scarf. He looked into the grain chest.
 
-"You've counted it twice."
+"Flour's scarce this year, so flour's dear," he said. "I'll give you twice the usual price for those nine."
 
-"Then I will count it three times," said Mara, "and you can watch."
+"Nobody here can pay," said Ada.
 
----
+"Then nobody here can buy. Down your valley every mill is grinding, and flour's cheap as dust. Up here the wheat failed. Same sack, twice the money. I don't make the price. The road does."
 
-They counted. Mara took out the ledger and wrote down every sack, one by one. Pim held the lamp. Tam held the pencil,
-because Mara's hands were tired. Juno read out the numbers, because Juno had the sharpest eyes.
+"So a sack isn't worth a number," said Mara slowly. "It's worth where it is."
 
-When they were finished, Mara turned the ledger round so Dov could read it.
+The trader grinned. At least he was honest about his price.
 
-"We have eleven sacks now," she said. "If we eat only what we need, every day, it will last until the Works is in sight. We
-will be hungry at the end, but we will not starve."
+Mara touched her small purse. "Gold would buy timber and tools at the Keep," she said. "Or the flour could feed Bramley Cross tonight."
 
-Dov's shoulders went down a little. "There," he said. "You see? We keep them."
+"We could share," said Dov.
 
-"Yes," said Mara. "But look at the last column."
+"No," said Mara, so loudly that a goat looked up from the grass.
 
-Dov looked. There was a word written there in Mara's neat hand: *hungry*. And beside it, in small letters, a number.
+"You've seen the line on the bakehouse wall," she said. "Three winters ago the water came up to there. After the flood I counted the bakehouse loaves. Once, in a hurry, by myself. I missed a shelf the water had spoiled." She swallowed. "We ate soup for nine days. It was so thin you could see the crack in your bowl. I will not be wrong again."
 
-"What does that mean?" asked Dov.
+Dov put one big hand on the top sack, the way you might touch a sleeping dog.
 
-"It means that somebody on this road is hungry too," said Juno quietly. "I saw smoke on the hill this morning, Dov. Only a
-thin thread of it. At Bramley Cross, the chimneys are almost cold. There is a village up there, and it is hungry."
-
----
-
-Bramley Cross was a small village where three roads met. It had a well, a bakery with the door shut, and a sign that said
-*BREAD SOLD HERE*, with the paint peeling off the B. In the old days, the village had sold its bread for coins. The coins had
-bought the wood, and the wood had built the houses. Now the coins were gone, and so was the bread.
-
-At the well stood a girl about the age of Pim, with a bucket that was almost too heavy for her. Her name was Ada, and she was
-very polite, and she did not ask for anything at all, but her eyes went straight to the wagon.
-
-"We have bread," said Ada. "Not much. We have not had flour since the autumn. The harvest failed, and the mill is closed."
-
-"Why is the mill closed?" asked Pim.
-
-"Because the miller has gone to find work," said Ada. "He said he would send money. The money has not come."
-
-Dov walked slowly down the hill. He looked at the bucket, and at the girl, and at the shut bakery. Then he looked back at the
-wagon, and the eleven sacks inside it, and his face changed in a way that Mara had not seen before.
-
-"I know what it is to lose a mill," he said quietly. "It took everything I had. It took three years to build back."
-
-Ada did not say anything. She just waited.
-
-"We will share the grain," said Dov. He said it so loudly that a goat looked up from the grass. "Not all of it. The Works still needs it. But
-enough for this village to bake until the next harvest. And we will ask the Works to send more when it can."
+"I know what it is to lose a mill," he said quietly. "It took everything I had. And I was at that bakehouse window too. We got through because everybody brought soup. Not because of the count. Share it."
 
 "Are you sure?" asked Mara.
 
 "No," said Dov. "But I am tired of being sure of things I was afraid of."
 
----
+So Mara counted again, and this time not alone. Pim held the lamp. Tam held the pencil. Juno read out the numbers. Ada counted too, on tiptoe, her lips moving.
 
-Mara opened the grain chest with Hesper's key. Dov carried the sacks down the hill, one on each shoulder, and Tam carried the
-last one on his back and grumbled all the way. Ada's little brother cried with joy. The bakery door opened, and the smell of
-bread came out of it, warm and brown and wonderful.
+The numbers were the same. But this time Mara looked at Ada, not the page. Ada's sleeves were too short, and her wrists were thin.
 
-That night, the wagon's lamps shone on the village square, and the people of Bramley Cross made a long table out of planks and
-barrels. They set out bread and beans and a jug of milk from Tomas's goats, which Tomas said were very proud of themselves.
+Mara took the pencil back and wrote *hungry*.
 
-Mara wrote in the ledger, under the word *hungry*, a new line.
+"Six to Bramley Cross," she said. "Given, not sold. Three kept for the Keep."
 
-*Shared: 9 sacks. Eaten by many hands. Enough.*
+The trader drove on, with no hard feelings at all. The purse stayed small, and the Keep's spare was only three.
 
-Then she looked at the number left in the chest, and it was two.
+Dov carried the sacks down to the bakery, one on each shoulder. The door opened, and the baker came out. She took the first sack in her arms, and did not say a word.
 
-"Two," said Dov, looking over her shoulder. He was smiling, which Mara had not seen him do since the wagon left the valley.
-"Two sacks, and a whole village fed. Is that a good trade?"
+That night Bramley Cross made a long table of planks and barrels in the square. Tomas's goats gave milk for it. The bakery chimney smoked again, and the baker worked all night with flour to her elbows. Every hour or so, the smell of bread came out of her door, warm and brown and wonderful.
 
-"It is the best trade I have ever made," said Mara. "And I think it will come back to us."
+Mara sat at the end of the table and wrote under *hungry*:
 
-"How?" asked Dov.
+*Shared: 6 sacks. Eaten by many hands. Enough.*
 
-"I do not know yet," said Mara, and she meant it. "But the grain was meant to be shared. Hesper knew that the whole time."
+Dov sat down beside her with a heel of new bread.
 
-Far down the hill, a small light went on by the well, as if someone was saying thank you.
+"It will come back to us," he said.
+
+"How?"
+
+"I don't know yet." He chewed. "Why keep three?"
+
+"In case I am wrong," said Mara.
