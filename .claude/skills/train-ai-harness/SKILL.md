@@ -16,13 +16,31 @@ Read `research/lessons_campaign4.md` (the free play section, "Tuning and the fre
 - Outputs, in `planning/campaign4/pop-maps/`: `<tag>.html` (the chart page), `<tag>.json` (every run with its 30 s traces), `<tag>.variants.json` (the settings tried). Compact rows for every sweep: `research/campaign4-pop-runs.json`.
 - Scratch files (variant lists you are still testing, probes) go in the scratchpad, not the repo.
 
-## The chart page and its JSON
+## What every round records
+
+Every run records, and every round keeps, these data so they can be looked at later:
+
+- **Stock and people over time**, every 30 s in the round file (`pop-maps/<tag>.json`, `traces`): wood, stone, planks, food, people, balance score. In the history (`research/campaign4-pop-runs.json`) every 5 minutes (`series`).
+- **The build order**: `buildOrder` (each building, the game second it first appears, the people then, and its count) and `milestones` (the first time 25, 50, 75 and 100 people are reached).
+- **The settings**: `tune`, `changed` (only the weights that differ from the file defaults), `note`, `world`, `seed`, and `vsControl` (time to 100 and score against the round's control in the same valley).
+
+A round is not recorded until these are in its files. Run the sweep with `--tag` and `--note`, and copy its variants file to `pop-maps/<tag>.variants.json`.
+
+## The chart pages and their JSON
 
 Every sweep writes a self-contained page (no server, open from `file://`):
 
 - the runs table (click a row to map it), the balance score and population over time for every run, and the health map (3D and heat grid);
 - a **Training data (JSON)** panel: the settings (`tune`, `scale`) and results of every run, without the traces, as text. It is read from the same data as the charts, so the panel and the charts cannot disagree;
 - a **Download the full JSON** button, which saves `training-results.json` with the traces too.
+
+The **genealogy page** (`pop-maps/genealogy.html`, built by `node tools/c4_genealogy_chart.js` from every round) has the same data with options to look at it closely:
+
+- a **Settings** list: untick any setting to hide it from the bars and the table;
+- the **mean time to 100 people** bars, and the table of changed weights;
+- for one setting (the picker), tick the **valleys** and the **series** (wood, stone, planks, food, people, balance score) to show. Each series has its own chart over time, with each valley as a line.
+
+Rebuild the genealogy page after every round, and check it in headless Chromium (no page errors; the toggles hide what they should).
 
 Check a page after changing the builder: `node -e` to rebuild it from a saved `<tag>.json`, then load it in headless Chromium and confirm no page errors and that the JSON panel lists every run. (The map builder is `tools/c4_pop_map.js(variants, maxSeconds, made)`.)
 

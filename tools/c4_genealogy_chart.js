@@ -33,7 +33,7 @@ tags.forEach(function (tag) {
   if (!fs.existsSync(file)) return;
   JSON.parse(fs.readFileSync(file, 'utf8')).variants.forEach(function (v) {
     runs.push({ round: tag, setting: settingOf(v.name), valley: (v.name.match(/w(\d)$/) || [, '?'])[1], t100: v.t100, balancedAt: v.balancedAt,
-      trace: (v.trace || []).map(function (p) { return [p.t, p.score, p.people]; }) });
+      trace: (v.trace || []).map(function (p) { return [p.t, p.score, p.people, p.wood, p.stone, p.planks, p.food]; }) });
   });
 });
 const data = JSON.stringify({ made: new Date().toISOString().slice(0, 10), rounds: tags, rows: rows, runs: runs });
@@ -47,17 +47,21 @@ main{padding:12px 18px;max-width:1100px;margin:auto}h2{font-size:16px;margin:18p
 table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:4px 8px;border-bottom:1px solid #d9c9a3;text-align:right}th:first-child,td:first-child{text-align:left}
 canvas{background:#fbf6e8;border:1px solid #c9b48a;border-radius:4px;max-width:100%}.note{font-size:12px;color:#6d5a3a}
 select{font:inherit;padding:3px 6px;margin-left:6px}
+.checks{font-size:13px;margin:6px 0;line-height:1.9}.checks label{margin-right:12px;white-space:nowrap}
 pre{background:#fbf6e8;border:1px solid #c9b48a;border-radius:4px;padding:10px;max-height:420px;overflow:auto;font:12px/1.4 Menlo,Consolas,monospace;white-space:pre}
 </style></head><body>
 <header><h1>Felix Gear Wars: free play genealogy, rounds</h1>
 <p>Each round's settings against the old defaults. Six valleys each, seed 0. Shorter bars are faster; the balance score is 100 when every resource is healthy.</p></header>
 <main>
+<h2>Settings <span class="note">(untick to hide a setting from the bars and the table)</span></h2>
+<div id="settings" class="checks"></div>
 <h2>Mean time to 100 people <span class="note">(the bar; the tick is the worst valley)</span></h2>
 <canvas id="bars" width="1060" height="420"></canvas>
-<h2>Runs over time <span class="note">(pick a setting; its six valleys are drawn)</span>
-  <select id="pick"></select></h2>
-<h2>Balance score over time, the six valleys</h2><canvas id="score" width="1060" height="240"></canvas>
-<h2>Population over time, the six valleys <span class="note">(dashed: 100)</span></h2><canvas id="pop" width="1060" height="240"></canvas>
+<h2>Over time <span class="note">(pick a setting, then tick the valleys and the series to show)</span></h2>
+<p>Setting: <select id="pick"></select></p>
+<div class="checks" id="valleys"></div>
+<div class="checks" id="series"></div>
+<div id="charts"></div>
 <h2>Every setting, every round</h2>
 <table id="tab"></table>
 <h2>Training data (JSON)</h2>
@@ -66,51 +70,77 @@ pre{background:#fbf6e8;border:1px solid #c9b48a;border-radius:4px;padding:10px;m
 <script>
 var DATA = ${data}, R = DATA.rows, RUNS = DATA.runs, ROUNDS = DATA.rounds;
 var COL = ['#8b5a2b','#2f7d4f','#3b6fb6','#b5472f','#7a4fa3','#c28a1f','#2a8f98','#555'];
+// the stock and people are the fields of each sample: [t, score, people, wood, stone, planks, food]
+var SERIES = [{k:'wood',i:3,max:null,on:true,col:'#8b5a2b'},{k:'stone',i:4,max:null,on:true,col:'#6d6d6d'},{k:'planks',i:5,max:null,on:false,col:'#b5472f'},
+  {k:'food',i:6,max:null,on:true,col:'#2f7d4f'},{k:'people',i:2,max:null,on:true,col:'#3b6fb6'},{k:'score',i:1,max:100,on:true,col:'#7a4fa3'}];
+var VALLEYS = [0,1,2,3,4,5].map(function(v){return {v:v,on:true}});
+var SHOW = {};
+function key(r){return r.round+'|'+r.setting}
+R.forEach(function(r){SHOW[key(r)]=true});
 function mmss(s){return s==null?'-':Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+function roundName(t){return t.replace(/-genealogy.*/,'')}
 function axes(c,x,y,w,h,maxY,fmt){c.strokeStyle='#c9b48a';c.fillStyle='#6d5a3a';c.font='11px Georgia';
   for(var i=0;i<=4;i++){var yy=y+h-h*i/4;c.beginPath();c.moveTo(x,yy);c.lineTo(x+w,yy);c.stroke();c.fillText(fmt(maxY*i/4),x-44,yy+3)}}
 function roundColour(tag){return COL[ROUNDS.indexOf(tag)%COL.length]}
 function bars(){
   var cv=document.getElementById('bars'),c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);
-  var x=60,y=20,w=cv.width-80,h=cv.height-90,maxY=Math.max.apply(null,R.map(function(r){return r.worstT100||0}))*1.05||1;
+  var on=R.filter(function(r){return SHOW[key(r)]&&r.meanT100!=null});
+  var x=60,y=20,w=cv.width-80,h=cv.height-90,maxY=Math.max.apply(null,on.map(function(r){return r.worstT100||0}).concat([1]))*1.05;
   axes(c,x,y,w,h,maxY,mmss);
-  var bw=w/R.length;
-  R.forEach(function(r,i){var bx=x+i*bw+bw*.15,bh=h*(r.meanT100||0)/maxY;
+  var bw=w/Math.max(on.length,1);
+  on.forEach(function(r,i){var bx=x+i*bw+bw*.15,bh=h*(r.meanT100||0)/maxY;
     c.fillStyle=roundColour(r.round);c.fillRect(bx,y+h-bh,bw*.7,bh);
     var wy=y+h-h*(r.worstT100||0)/maxY;c.fillStyle='#3a2a14';c.fillRect(bx,wy-1,bw*.7,2);
-    c.save();c.translate(bx+bw*.35,y+h+8);c.rotate(-0.9);c.font='10px Georgia';c.fillStyle='#3a2a14';c.fillText(r.setting.slice(0,26),0,0);c.restore();
+    c.save();c.translate(bx+bw*.35,y+h+8);c.rotate(-0.9);c.font='10px Georgia';c.fillStyle='#3a2a14';c.fillText(roundName(r.round)+' '+r.setting.slice(0,22),0,0);c.restore();
     c.fillStyle='#3a2a14';c.font='10px Georgia';c.fillText(mmss(r.meanT100),bx,y+h-bh-4)});
-  c.fillStyle='#6d5a3a';c.font='11px Georgia';c.fillText('colour = round: '+ROUNDS.join(', '),x,14);
+  c.fillStyle='#6d5a3a';c.font='11px Georgia';c.fillText('colour = round: '+ROUNDS.map(roundName).join(', '),x,14);
+}
+function settingsList(){
+  document.getElementById('settings').innerHTML=R.map(function(r,i){return '<label><input type="checkbox" data-k="'+key(r)+'" '+(SHOW[key(r)]?'checked':'')+'> '+roundName(r.round)+' · '+r.setting+'</label>'}).join('');
+  document.querySelectorAll('#settings input').forEach(function(b){b.onchange=function(){SHOW[b.dataset.k]=b.checked;bars()}});
+}
+function valleysList(){
+  document.getElementById('valleys').innerHTML='<span class="note">valleys:</span> '+VALLEYS.map(function(v){return '<label><input type="checkbox" data-v="'+v.v+'" '+(v.on?'checked':'')+'> '+v.v+'</label>'}).join('');
+  document.querySelectorAll('#valleys input').forEach(function(b){b.onchange=function(){VALLEYS[+b.dataset.v].on=b.checked;draw()}});
+}
+function seriesList(){
+  document.getElementById('series').innerHTML='<span class="note">series:</span> '+SERIES.map(function(s){return '<label><input type="checkbox" data-s="'+s.k+'" '+(s.on?'checked':'')+'> '+s.k+'</label>'}).join('');
+  document.querySelectorAll('#series input').forEach(function(b){b.onchange=function(){SERIES.forEach(function(s){if(s.k===b.dataset.s)s.on=b.checked});draw()}});
+}
+function chartsBox(){
+  document.getElementById('charts').innerHTML=SERIES.map(function(s){return '<div id="box-'+s.k+'" style="'+(s.on?'':'display:none')+'"><h2 style="font-size:14px">'+s.k+'</h2><canvas id="c-'+s.k+'" width="1060" height="180"></canvas></div>'}).join('');
 }
 function current(){return document.getElementById('pick').value}
-function lines(id,key,maxY,fmt,label){
-  var cv=document.getElementById(id),c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);
-  var x=60,y=22,w=cv.width-80,h=cv.height-50,sel=RUNS.filter(function(r){return r.round+'|'+r.setting===current()});
-  var mx=1;sel.forEach(function(r){r.trace.forEach(function(p){mx=Math.max(mx,p[0])})});
-  axes(c,x,y,w,h,maxY,fmt);
-  c.fillStyle='#6d5a3a';c.font='11px Georgia';c.fillText(label,x,y-8);
+function drawSeries(s){
+  var cv=document.getElementById('c-'+s.k);if(!cv)return;var c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);
+  var x=60,y=18,w=cv.width-80,h=cv.height-44;
+  var sel=RUNS.filter(function(r){return r.round+'|'+r.setting===current()&&VALLEYS[+r.valley].on});
+  var mx=1,my=s.max||1;sel.forEach(function(r){r.trace.forEach(function(p){mx=Math.max(mx,p[0]);if(!s.max)my=Math.max(my,p[s.i]||0)})});
+  if(!s.max)my=my*1.08||1;
+  axes(c,x,y,w,h,my,function(v){return String(Math.round(v))});
+  c.fillStyle='#6d5a3a';c.font='11px Georgia';c.fillText(s.k+(s.max?' (0 to 100)':''),x,y-6);
   for(var j=0;j<=6;j++){c.fillText(mmss(Math.round(mx*j/6)),x+w*j/6-12,y+h+14)}
-  sel.forEach(function(r){c.strokeStyle=COL[+r.valley%COL.length];c.lineWidth=1.5;c.beginPath();
-    r.trace.forEach(function(p,k){var px=x+w*p[0]/mx,py=y+h-h*Math.min(key==1?p[1]:p[2],maxY)/maxY;k?c.lineTo(px,py):c.moveTo(px,py)});c.stroke();
-    if(r.t100!=null&&key==2){c.fillStyle=COL[+r.valley%COL.length];c.beginPath();c.arc(x+w*r.t100/mx,y+h-h*Math.min(100,maxY)/maxY,3,0,7);c.fill()}});
-  if(key==2){c.strokeStyle='#999';c.setLineDash([4,4]);var yy=y+h-h*100/maxY;c.beginPath();c.moveTo(x,yy);c.lineTo(x+w,yy);c.stroke();c.setLineDash([])}
+  sel.forEach(function(r){var col=COL[+r.valley%COL.length];c.strokeStyle=col;c.lineWidth=1.5;c.beginPath();
+    r.trace.forEach(function(p,k){var px=x+w*p[0]/mx,py=y+h-h*Math.min(p[s.i]||0,my)/my;k?c.lineTo(px,py):c.moveTo(px,py)});c.stroke();
+    c.fillStyle=col;c.font='10px Georgia';c.fillText('v'+r.valley,x+w+4,y+h-h*((r.trace[r.trace.length-1]||[0,0,0,0,0,0,0])[s.i]||0)/my);});
+  if(s.k==='people'){c.strokeStyle='#999';c.setLineDash([4,4]);var yy=y+h-h*100/my;c.beginPath();c.moveTo(x,yy);c.lineTo(x+w,yy);c.stroke();c.setLineDash([])}
 }
 function pickers(){
-  var seen={},h='';RUNS.forEach(function(r){var k=r.round+'|'+r.setting;if(!seen[k]){seen[k]=1;h+='<option value="'+k+'">'+r.round.replace(/-genealogy.*/,'')+' · '+r.setting+'</option>'}});
-  var fastest=R.filter(function(r){return r.meanT100!=null}).sort(function(a,b){return a.meanT100-b.meanT100})[0];
+  var seen={},h='';RUNS.forEach(function(r){var k=key(r);if(!seen[k]){seen[k]=1;h+='<option value="'+k+'">'+roundName(r.round)+' · '+r.setting+'</option>'}});
   document.getElementById('pick').innerHTML=h;
-  if(fastest){document.getElementById('pick').value=fastest.round+'|'+fastest.setting}
+  var fastest=R.filter(function(r){return r.meanT100!=null}).sort(function(a,b){return a.meanT100-b.meanT100})[0];
+  if(fastest){document.getElementById('pick').value=key(fastest)}
   document.getElementById('pick').onchange=draw;
 }
 function table(){
   var h='<tr><th>round</th><th>setting</th><th>changed weights</th><th>mean to 100</th><th>worst to 100</th><th>balanced</th><th>score</th></tr>';
   R.forEach(function(r){var ch=Object.keys(r.changed).map(function(k){return k+' '+r.changed[k]}).join(', ')||'defaults';
-    h+='<tr><td>'+r.round.replace(/-genealogy.*/,'')+'</td><td>'+r.setting+'</td><td>'+ch+'</td><td>'+mmss(r.meanT100)+'</td><td>'+mmss(r.worstT100)+'</td><td>'+r.balanced+'/'+r.valleys+'</td><td>'+r.meanScore+'</td></tr>'});
+    h+='<tr><td>'+roundName(r.round)+'</td><td>'+r.setting+'</td><td>'+ch+'</td><td>'+mmss(r.meanT100)+'</td><td>'+mmss(r.worstT100)+'</td><td>'+r.balanced+'/'+r.valleys+'</td><td>'+r.meanScore+'</td></tr>'});
   document.getElementById('tab').innerHTML=h;
 }
-function draw(){lines('score',1,100,function(v){return Math.round(v)},'balance score');lines('pop',2,Math.max(120,Math.max.apply(null,RUNS.map(function(r){return Math.max.apply(null,r.trace.map(function(p){return p[2]}))}))),function(v){return Math.round(v)},'people')}
+function draw(){SERIES.forEach(function(s){var b=document.getElementById('box-'+s.k);if(b)b.style.display=s.on?'':'none';drawSeries(s)})}
 document.getElementById('json').textContent=JSON.stringify({made:DATA.made,rounds:DATA.rounds,rows:R},null,2);
-pickers();bars();table();draw();
+settingsList();valleysList();seriesList();chartsBox();pickers();bars();table();draw();
 </script></body></html>
 `;
 fs.mkdirSync(path.dirname(OUT), { recursive: true });

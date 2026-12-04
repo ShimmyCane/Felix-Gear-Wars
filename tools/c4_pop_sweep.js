@@ -69,6 +69,8 @@ function play(v) {
     const defaults = H.D.ASSIST.tune;
     // buildOrder: each building in the order it first appears, with the game second and the people then
     const buildOrderOf = function (firsts) { return Object.keys(firsts || {}).map(function (b) { const e = (firsts[b] || []).find(function (x) { return x; }); return e ? { building: b, t: e.t, people: e.people, count: firsts[b].filter(function (x) { return x; }).length } : null; }).filter(Boolean).sort(function (a, b) { return a.t - b.t; }); };
+    // series: the stock and the people every 5 minutes of game time (wood, stone, planks, food, people, balance score)
+    const seriesOf = function (tr) { return (tr || []).filter(function (p) { return p.t % 300 === 0; }).map(function (p) { return { t: p.t, people: p.people, wood: p.wood, stone: p.stone, planks: p.planks, food: p.food, score: p.score }; }); };
     const setting = function (name) { return String(name).split(' | ')[0]; };
     const controlSetting = slim[0] ? setting(slim[0].name) : '';
     const sameValley = function (r) { return slim.find(function (x) { return setting(x.name) === controlSetting && (meta(x.name).world || 0) === (meta(r.name).world || 0); }) || {}; };
@@ -77,7 +79,7 @@ function play(v) {
       Object.keys(r.tune || {}).forEach(function (k) { if (r.tune[k] !== defaults[k]) changed[k] = r.tune[k]; });
       const c = sameValley(r);
       return { name: r.name, note: m.note || '', changed: changed, scale: r.scale, seed: m.seed || 0, world: m.world || 0, t100: r.t100, balancedAt: r.balancedAt, avgScore: r.avgScore, scoreAfter100: r.scoreAfter100, people: r.people, markets: r.markets, coins: r.coins,
-        milestones: r.milestones, buildOrder: buildOrderOf(r.firsts),
+        milestones: r.milestones, buildOrder: buildOrderOf(r.firsts), series: seriesOf(r.trace),
         vsControl: { t100: r.t100 == null || c.t100 == null ? null : r.t100 - c.t100, score: r.avgScore == null || c.avgScore == null ? null : r.avgScore - c.avgScore } }; }) });
     fs.writeFileSync(hist, JSON.stringify(all, null, 1) + '\n');
   }
