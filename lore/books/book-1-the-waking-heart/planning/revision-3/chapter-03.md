@@ -4,7 +4,7 @@ A whistle came out of the Whistling Wood. It was clever and bright, and it did a
 
 Wend Tarrow came out of the bracken with muddy knees and a voice that carried.
 
-"That is the Whistle Thief," said Wend. "She has taken our song. The trees used to hum back whenever the Heart ticked. Now they are quiet, and a quiet wood lets the Horde march through."
+"That is the Whistle Thief," said Wend. "She has taken our song. The trees used to hum back whenever the Heart ticked. Now they are quiet, and a quiet wood lets the Horde march through, up the road to the King."
 
 "Nobody has ever clapped for me," said a voice from high in a tree. "Honestly, I just want a clap."
 

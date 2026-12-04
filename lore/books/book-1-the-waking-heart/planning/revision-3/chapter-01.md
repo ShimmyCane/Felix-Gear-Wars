@@ -46,7 +46,7 @@ Down the hill, the long grass rustled. Four figures came out in red coats, with 
 
 "The Rust Horde," said Oda.
 
-"I am Corporal Rivet," said the tallest. "We have been sent to make that Heart be quiet."
+"I am Corporal Rivet," said the tallest. "The Rust King sent us up from his Throne at the end of the road. He wants that Heart quiet, so he can sleep."
 
 "Why?" asked Ivo.
 

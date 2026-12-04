@@ -6,7 +6,7 @@ The Ash Wizard had covered the sky in smoke, because the stars were too bright, 
 
 "That sounds lonely," said Ivo. The wizard blinked, and smoke came out of his eyes, which surprised everybody.
 
-"Then let's go and see," said Ivo.
+"Then let's go and see. Our road to the King runs right past your tower," said Ivo.
 
 "The Tower of Stars has a hundred steps," said Nell, in a small voice. "In the dark. With no railing."
 

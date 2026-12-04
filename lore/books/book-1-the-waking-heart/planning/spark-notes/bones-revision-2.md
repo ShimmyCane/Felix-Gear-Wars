@@ -74,3 +74,13 @@ Added after the author asked for a much shorter book, about 3,000 words, that ca
 - **Spine:** the same nine words; all callbacks pass the review tool.
 - **Tool targets:** set to 200 to 350 for chapters and 200 to 400 for the epilogue, in both `tools/review_book1.py` and `.js`. Earlier revisions were checked against the older ranges.
 - **Build-back:** to add back detail, start from the cut list above and restore one scene at a time, checking the review tool after each.
+
+## Revision-3: the King and the road (follow-up)
+
+The King was not introduced until chapter 10, and the Horde's orders had no source, so the journey had no clear direction. Revision-3 now:
+
+- Names the King in chapter 1 (Rivet: the Rust King sent them from his Throne at the end of the road, to make the Heart quiet so he can sleep).
+- Gives each stop on the way a line that places it on the road to the King (the Pike Lord, the trees, Brassback, Fogblade, Clatter's plain, the wall on the King's orders).
+- Makes Ivo's decision explicit in chapter 8 (we go to the King, up the road, to the Rust Throne) and links the wizard's tower to that road in chapter 9.
+- Explains in chapter 10 that the King sent the Horde and the smoke, and why.
+- Explains in the epilogue why the waves still come after the King sleeps (no one told the companies to stop marching).

@@ -4,7 +4,7 @@ The Brass Hills rang like a kitchen full of spoons.
 
 A captain stood in the middle of the path, under a stack of shiny shields so tall that he had to lean forward.
 
-"Not one kind word," said Baron Brassback. "Not 'lovely', not 'well done', not even 'nice hat'. I have counted three days on this hill."
+"Not one kind word," said Baron Brassback. "Not 'lovely', not 'well done', not even 'nice hat'. The King sent me up this road, and I have counted three days on this hill."
 
 "Your shields are lovely," said Ivo. "And the rain is getting in under them."
 

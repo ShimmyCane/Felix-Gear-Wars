@@ -22,7 +22,7 @@ The front door banged. Nell came running down the hall. "The goats brought a car
 
 She looked at the notebook. "Kept by many hands. Is that a rule?"
 
-"It's a rule," said Ivo. "And we start now."
+"It's a rule," said Ivo. "And we start now. We go to the King, up the road, all the way to the Rust Throne."
 
 Oda smiled for the first time all night.
 

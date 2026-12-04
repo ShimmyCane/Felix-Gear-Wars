@@ -8,7 +8,7 @@ On the Big Plain, Captain Clatter's horses clanged so loudly that the goats stop
 
 Clatter's grin wobbled. "No," she said. "We don't race anybody else."
 
-"Then let's have a race," said Ivo. "Three prizes. The fastest, the funniest and the most polite."
+"Then let's have a race," said Ivo, "right here on the King's road." "Three prizes. The fastest, the funniest and the most polite."
 
 The horses looked at the prizes, and then at the grass, and did not care at all.
 

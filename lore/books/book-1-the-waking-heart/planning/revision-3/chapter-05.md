@@ -8,7 +8,7 @@ Then the fog sneezed.
 
 A grey, hooded figure stepped out of the mist. Their cloak faded at the edges, so that Ivo could not tell where it stopped.
 
-"Fogblade," they said. "I want the chain of cogs up the hill stopped."
+"Fogblade," they said. "I wait on the road to the King. I want the chain of cogs up the hill stopped."
 
 "Why?" asked Ivo.
 

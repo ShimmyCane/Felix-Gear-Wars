@@ -1,6 +1,6 @@
 # Chapter 10: The Rust Throne
 
-The Rust Throne had gates of rust so lacy that the sun came through them in patterns.
+At the end of the road, past the mountains, the Rust Throne had gates of rust so lacy that the sun came through them in patterns.
 
 A cough came from inside. Then a very long yawn.
 
@@ -8,7 +8,7 @@ A cough came from inside. Then a very long yawn.
 
 The Rust King sat on a throne of brass cogs, with a blanket round his shoulders, though it was not cold.
 
-"Captain Cogsworth made the Heart, and I was its first keeper," he said. "I wound it alone, for years. Then I tried to stop it, so I could rest. But I could not stop being tired."
+"Captain Cogsworth made the Heart, and I was its first keeper," he said. "I wound it alone, for years. Then I tried to stop it, so I could rest. So I sent my Horde to make it quiet, and my smoke to hide the stars. But I could not stop being tired."
 
 "Please, Keeper," he said gently. "Let me sleep."
 

@@ -6,7 +6,7 @@ Across the mountain pass stood a wall of grey stone, gone red with rust. A face 
 
 "Excuse me," called Ivo. "Are you the Walking Wall?"
 
-The wall opened one eye. "I am resting," it said, in a voice like a cellar door. "The Pike Lord stood me here, a long time ago, to count the travellers. Then he forgot to tell me when to stop."
+The wall opened one eye. "I am resting," it said, in a voice like a cellar door. "The Pike Lord stood me here, a long time ago, on the King's orders, to count the travellers. Then he forgot to tell me when to stop."
 
 "What would help you sleep?" asked Nell.
 

@@ -2,7 +2,7 @@
 
 *Read it aloud. A little time has passed, and not everybody is friendly.*
 
-Not every captain in the Rust Horde liked biscuits. So they came up the road in waves, stamping and grumbling.
+Not every captain in the Rust Horde liked biscuits. The King had gone to sleep, but nobody had told the companies to stop marching. So they came up the road in waves, stamping and grumbling.
 
 "Then we need a wall," said Nell.
 

@@ -8,7 +8,7 @@ Round the bend came the Rust Pike Lord. He was taller than the bridge gate, and 
 
 "One. Two." He stopped and looked at his feet. "Where did the stamp go?"
 
-"I am counting," he said. "A captain counts alone."
+"I am counting my way to the King," he said. "A captain counts alone."
 
 He had counted alone for a week. The goats had stopped listening. Nobody had stayed to hear the number.
 
