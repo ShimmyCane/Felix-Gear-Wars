@@ -78,7 +78,12 @@ python3 -I tools/lore_check.py
 | 1. Read | A: spark notes on the live text. B: cross-book continuity. (in parallel) | `spark-notes/book-2-spark-notes.md`, `spark-notes/cross-book-continuity.md` |
 | 2. Bones | C: the bones, the hero's journey, the decisions, and a chapter-by-chapter plan for the short version with budgets | `spark-notes/bones.md`, `spark-notes/mara-hero-journey.md` |
 | 3. Short version | D1, D2, D3 write chapters 1–4, 5–8, 9–11 from the bones (in parallel); then E makes one voice of them, picks the word spine and writes `word-schedule.json` | `revision-1/`, `word-schedule.json` |
-| 4. Build-back | F: the expansion plan; G1, G2 draft chapters 1–6 and 7–11; then H reads it whole and fixes seams | `spark-notes/expansion-plan.md`, `revision-2/` |
-| 5. Close | Lead: review tool (both), lore check, reading copy, lessons learned, commit, PR | `revision-2-reading-copy.md`, `lessons-learned.md` |
+| 4. Full scenes | F: the expansion plan; G1, G2 grow every chapter back into full scenes (chapters 1–6 and 7–11), well past the final length if a scene needs it; H reads it whole and fixes seams | `spark-notes/expansion-plan.md`, `revision-2/` (about 9,000 to 10,000) |
+| 5. Harsh cut | I: a hard edit, scene by scene. Every line has to earn its place; cut to about 6,500 | `revision-3/`, `spark-notes/revision-3-notes.md` |
+| 6. Flesh out again | J: grow back only what the cut showed was missing, to about 8,000 | `revision-4/` |
+| 7. Reading passes | K, L: read the whole book straight through, again and again, each time with a different eye (story and Mara's arc; the learning goals and the giving loops; the sound read aloud and the sentences); edit after each read | `revision-4/`, `spark-notes/reading-passes.md` |
+| 8. Close | Lead: review tool (both), lore check, reading copy, lessons learned, commit, PR | `revision-4-reading-copy.md`, `lessons-learned.md` |
+
+**Writing is fluid (from the author).** The book is not drafted once and fixed. It grows into full scenes, is cut hard, and is fleshed out again, and every pass starts by reading the whole book through, with the weak parts read again and again. Each pass is its own folder, so any earlier version can be gone back to.
 
 Decisions an agent cannot settle go in an "Open decisions" list with a recommendation. The lead takes the recommendation and lists it for the author.
