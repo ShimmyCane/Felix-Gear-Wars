@@ -387,7 +387,9 @@
     // food below 'food' times what the people eat. Foresters come early: the trees they plant take a while to grow.
     ratio: {
       forester: { steps: [[0, 1], [8, 2], [16, 3], [26, 4], [40, 5], [60, 6], [90, 8]], stock: 'wood', comfort: 60 },
-      mason:    { steps: [[0, 1], [30, 2], [60, 3], [100, 4]], stock: 'stone', comfort: 20 }
+      mason:    { steps: [[0, 1], [30, 2], [60, 3], [100, 4]], stock: 'stone', comfort: 20 },
+      // planks run short once the tier 2 buildings (keep, school, apothecary, chandlery) take them for their wood: a second sawmill at 30 people
+      sawmill:  { steps: [[0, 1], [30, 2], [60, 3]], stock: 'planks', comfort: 10 }
     },
     why: {
       house: 'People need a home. A hut holds two grown-ups and three children.',
