@@ -52,8 +52,9 @@ function play(v) {
   const slim = results.map(function (r) { return { name: r.name, tune: r.tune, scale: r.scale, t100: r.t100, balancedAt: r.balancedAt, avgScore: r.avgScore, scoreAfter100: r.scoreAfter100,
     people: r.people, markets: r.markets, caravans: r.caravans, coins: r.coins, error: r.error, trace: r.trace }; });
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
-  fs.writeFileSync(OUT.replace(/\.html$/, '.json'), JSON.stringify({ made: new Date().toISOString().slice(0, 10), maxSeconds: MAXT, variants: slim }));
-  fs.writeFileSync(OUT, require('./c4_pop_map.js')(slim, MAXT));
+  const made = new Date().toISOString().slice(0, 10);
+  fs.writeFileSync(OUT.replace(/\.html$/, '.json'), JSON.stringify({ made: made, maxSeconds: MAXT, variants: slim }));
+  fs.writeFileSync(OUT, require('./c4_pop_map.js')(slim, MAXT, made));   // the page shows this JSON too (its training data panel)
   // the compact history of every sweep (no traces): research/campaign4-pop-runs.json
   if (TAG) {
     const hist = path.join(__dirname, '..', 'research', 'campaign4-pop-runs.json');

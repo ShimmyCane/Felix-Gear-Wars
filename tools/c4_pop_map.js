@@ -1,7 +1,7 @@
 // The map page for tools/c4_pop_sweep.js: builds one self-contained HTML string (canvas, no libraries) from the sweep's results.
 'use strict';
-module.exports = function (variants, maxT) {
-  const data = JSON.stringify({ variants: variants, maxT: maxT });
+module.exports = function (variants, maxT, made) {
+  const data = JSON.stringify({ made: made || '', maxSeconds: maxT, variants: variants });
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Felix Gear Wars: free play population race</title>
@@ -25,6 +25,9 @@ canvas{background:#fbf6e8;border:1px solid #c9b48a;border-radius:4px;max-width:1
 <h2>Health map: <span id="which"></span> <span class="note">(drag to turn it)</span></h2>
 <div class="row"><canvas id="surf" width="620" height="380"></canvas><canvas id="heat" width="420" height="380"></canvas></div>
 <p class="note">3D: time runs left to right, the five resources go back in depth, and height is health (0 to 1). Heat grid: the same, from above: green healthy, red short, blue hoarded.</p>
+<h2>Training data (JSON) <span class="note">(the settings and results of every run in this sweep; the 30 s traces are in the download)</span></h2>
+<p><button id="dl" style="font:inherit;padding:4px 10px;background:#6b4a22;color:#fbf3df;border:0;border-radius:4px;cursor:pointer">Download the full JSON</button> <span class="note" id="jsonmeta"></span></p>
+<pre id="json" style="background:#fbf6e8;border:1px solid #c9b48a;border-radius:4px;padding:10px;max-height:420px;overflow:auto;font:12px/1.4 Menlo,Consolas,monospace;white-space:pre"></pre>
 </main>
 <script>
 var DATA = ${data}, V = DATA.variants, RES = ['wood','stone','planks','food','home'];
@@ -88,6 +91,16 @@ sc.onmousedown=function(e){drag=[e.clientX,e.clientY]};window.onmouseup=function
 window.onmousemove=function(e){if(!drag)return;rotY+=(e.clientX-drag[0])*.01;rotX=Math.max(.05,Math.min(1.4,rotX+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];surf()};
 sc.addEventListener('touchstart',function(e){drag=[e.touches[0].clientX,e.touches[0].clientY]});
 sc.addEventListener('touchmove',function(e){if(!drag)return;e.preventDefault();var t=e.touches[0];rotY+=(t.clientX-drag[0])*.01;rotX=Math.max(.05,Math.min(1.4,rotX+(t.clientY-drag[1])*.01));drag=[t.clientX,t.clientY];surf()},{passive:false});
-table();draw();
-</script></body></html>`;
+// The training data as text: every run's settings and results, without the traces (the download has them).
+function summary(){
+  return {made:DATA.made,maxSeconds:DATA.maxSeconds,runs:V.map(function(v){return {name:v.name,tune:v.tune,scale:v.scale,t100:v.t100,balancedAt:v.balancedAt,avgScore:v.avgScore,scoreAfter100:v.scoreAfter100,people:v.people,markets:v.markets,caravans:v.caravans,coins:v.coins,error:v.error,traceSamples:v.trace.length}})};
+}
+function jsonView(){
+  document.getElementById('json').textContent=JSON.stringify(summary(),null,2);
+  document.getElementById('jsonmeta').textContent=V.length+' runs, sweep made '+(DATA.made||'(unknown)')+', '+DATA.maxSeconds+' s limit';
+  document.getElementById('dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(DATA,null,1)],{type:'application/json'}));a.download='training-results.json';a.click()};
+}
+table();draw();jsonView();
+</script></body></html>
+`;
 };
