@@ -53679,6 +53679,7764 @@
      }
     }
    ]
+  },
+  {
+   "tag": "R12-pop200-round12",
+   "date": "2026-12-04",
+   "maxSeconds": 4800,
+   "note": "round 12, 100 to 200 people: rich stock, market, district and hut reach against the round 11 control",
+   "control": "control carry .36 hoard 70",
+   "rows": [
+    {
+     "name": "control carry .36 hoard 70 | w0",
+     "note": "round 11 control (27:46)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1685,
+     "balancedAt": 4688,
+     "avgScore": 83,
+     "scoreAfter100": 76,
+     "people": 401,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 522,
+      "75": 798,
+      "100": 985,
+      "125": 1173,
+      "150": 1264,
+      "175": 1510,
+      "200": 1694
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 45
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 26
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 13
+      },
+      {
+       "building": "bakery",
+       "t": 46,
+       "people": 9,
+       "count": 13
+      },
+      {
+       "building": "sawmill",
+       "t": 65,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 69,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 89,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 102,
+       "people": 11,
+       "count": 2
+      },
+      {
+       "building": "fishery",
+       "t": 272,
+       "people": 34,
+       "count": 26
+      },
+      {
+       "building": "hunting",
+       "t": 273,
+       "people": 35,
+       "count": 27
+      },
+      {
+       "building": "forester",
+       "t": 318,
+       "people": 38,
+       "count": 4
+      },
+      {
+       "building": "brewery",
+       "t": 520,
+       "people": 51,
+       "count": 1
+      },
+      {
+       "building": "school",
+       "t": 548,
+       "people": 55,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 555,
+       "people": 55,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 573,
+       "people": 55,
+       "count": 19
+      },
+      {
+       "building": "weaver",
+       "t": 594,
+       "people": 55,
+       "count": 1
+      },
+      {
+       "building": "mason",
+       "t": 1929,
+       "people": 218,
+       "count": 4
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 38,
+       "wood": 43,
+       "stone": 210,
+       "planks": 66,
+       "food": 234,
+       "score": 98
+      },
+      {
+       "t": 614,
+       "people": 59,
+       "wood": 83,
+       "stone": 147,
+       "planks": 16,
+       "food": 280,
+       "score": 95
+      },
+      {
+       "t": 924,
+       "people": 98,
+       "wood": 169,
+       "stone": 111,
+       "planks": 64,
+       "food": 550,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 135,
+       "wood": 472,
+       "stone": 90,
+       "planks": 64,
+       "food": 636,
+       "score": 100
+      },
+      {
+       "t": 1510,
+       "people": 179,
+       "wood": 769,
+       "stone": 57,
+       "planks": 64,
+       "food": 625,
+       "score": 92
+      },
+      {
+       "t": 1818,
+       "people": 211,
+       "wood": 815,
+       "stone": 27,
+       "planks": 64,
+       "food": 351,
+       "score": 86
+      },
+      {
+       "t": 2128,
+       "people": 233,
+       "wood": 700,
+       "stone": 10,
+       "planks": 64,
+       "food": 329,
+       "score": 81
+      },
+      {
+       "t": 2406,
+       "people": 251,
+       "wood": 634,
+       "stone": 28,
+       "planks": 64,
+       "food": 396,
+       "score": 85
+      },
+      {
+       "t": 2713,
+       "people": 280,
+       "wood": 550,
+       "stone": 24,
+       "planks": 64,
+       "food": 378,
+       "score": 82
+      },
+      {
+       "t": 3023,
+       "people": 291,
+       "wood": 436,
+       "stone": 19,
+       "planks": 64,
+       "food": 344,
+       "score": 78
+      },
+      {
+       "t": 3303,
+       "people": 301,
+       "wood": 380,
+       "stone": 22,
+       "planks": 52,
+       "food": 117,
+       "score": 64
+      },
+      {
+       "t": 3609,
+       "people": 306,
+       "wood": 348,
+       "stone": 62,
+       "planks": 16,
+       "food": 19,
+       "score": 56
+      },
+      {
+       "t": 3917,
+       "people": 319,
+       "wood": 489,
+       "stone": 398,
+       "planks": 1,
+       "food": 210,
+       "score": 69
+      },
+      {
+       "t": 4230,
+       "people": 343,
+       "wood": 390,
+       "stone": 358,
+       "planks": 17,
+       "food": 147,
+       "score": 70
+      },
+      {
+       "t": 4506,
+       "people": 374,
+       "wood": 327,
+       "stone": 334,
+       "planks": 17,
+       "food": 710,
+       "score": 84
+      }
+     ],
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "control carry .36 hoard 70 | w1",
+     "note": "round 11 control (27:46)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1861,
+     "balancedAt": 2162,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 235,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 430,
+      "50": 736,
+      "75": 985,
+      "100": 1142,
+      "125": 1326,
+      "150": 1541,
+      "175": 1694,
+      "200": 1879
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 49
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 46,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 61,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 78,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 81,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 98,
+       "people": 11,
+       "count": 2
+      },
+      {
+       "building": "fishery",
+       "t": 516,
+       "people": 36,
+       "count": 6
+      },
+      {
+       "building": "hunting",
+       "t": 522,
+       "people": 37,
+       "count": 6
+      },
+      {
+       "building": "forester",
+       "t": 586,
+       "people": 41,
+       "count": 2
+      },
+      {
+       "building": "mason",
+       "t": 604,
+       "people": 42,
+       "count": 2
+      },
+      {
+       "building": "bar",
+       "t": 911,
+       "people": 74,
+       "count": 2
+      },
+      {
+       "building": "school",
+       "t": 1059,
+       "people": 97,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 1062,
+       "people": 97,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 1088,
+       "people": 97,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 1090,
+       "people": 97,
+       "count": 1
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 23,
+       "wood": 142,
+       "stone": 243,
+       "planks": 66,
+       "food": 231,
+       "score": 96
+      },
+      {
+       "t": 614,
+       "people": 42,
+       "wood": 310,
+       "stone": 216,
+       "planks": 66,
+       "food": 116,
+       "score": 100
+      },
+      {
+       "t": 924,
+       "people": 74,
+       "wood": 340,
+       "stone": 162,
+       "planks": 42,
+       "food": 247,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 110,
+       "wood": 401,
+       "stone": 134,
+       "planks": 24,
+       "food": 672,
+       "score": 95
+      },
+      {
+       "t": 1510,
+       "people": 147,
+       "wood": 547,
+       "stone": 136,
+       "planks": 91,
+       "food": 891,
+       "score": 100
+      },
+      {
+       "t": 1818,
+       "people": 192,
+       "wood": 807,
+       "stone": 160,
+       "planks": 155,
+       "food": 937,
+       "score": 99
+      },
+      {
+       "t": 2128,
+       "people": 227,
+       "wood": 767,
+       "stone": 551,
+       "planks": 227,
+       "food": 898,
+       "score": 100
+      }
+     ],
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "control carry .36 hoard 70 | w2",
+     "note": "round 11 control (27:46)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 1681,
+     "balancedAt": 1982,
+     "avgScore": 96,
+     "scoreAfter100": 93,
+     "people": 236,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 184,
+      "50": 461,
+      "75": 676,
+      "100": 893,
+      "125": 1047,
+      "150": 1234,
+      "175": 1479,
+      "200": 1694
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 40
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 47,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 63,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 79,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 84,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 97,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "hunting",
+       "t": 279,
+       "people": 34,
+       "count": 18
+      },
+      {
+       "building": "fishery",
+       "t": 297,
+       "people": 35,
+       "count": 17
+      },
+      {
+       "building": "school",
+       "t": 455,
+       "people": 50,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 471,
+       "people": 50,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 475,
+       "people": 50,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 574,
+       "people": 67,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 595,
+       "people": 67,
+       "count": 2
+      },
+      {
+       "building": "forester",
+       "t": 639,
+       "people": 69,
+       "count": 2
+      },
+      {
+       "building": "mason",
+       "t": 658,
+       "people": 69,
+       "count": 1
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 36,
+       "wood": 132,
+       "stone": 216,
+       "planks": 58,
+       "food": 237,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 68,
+       "wood": 297,
+       "stone": 153,
+       "planks": 20,
+       "food": 248,
+       "score": 97
+      },
+      {
+       "t": 924,
+       "people": 107,
+       "wood": 343,
+       "stone": 105,
+       "planks": 56,
+       "food": 444,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 147,
+       "wood": 586,
+       "stone": 87,
+       "planks": 88,
+       "food": 535,
+       "score": 100
+      },
+      {
+       "t": 1510,
+       "people": 187,
+       "wood": 526,
+       "stone": 61,
+       "planks": 160,
+       "food": 483,
+       "score": 94
+      },
+      {
+       "t": 1818,
+       "people": 216,
+       "wood": 341,
+       "stone": 52,
+       "planks": 232,
+       "food": 562,
+       "score": 91
+      }
+     ],
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "control carry .36 hoard 70 | w3",
+     "note": "round 11 control (27:46)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 1652,
+     "balancedAt": 1953,
+     "avgScore": 96,
+     "scoreAfter100": 100,
+     "people": 232,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 491,
+      "75": 706,
+      "100": 924,
+      "125": 1080,
+      "150": 1264,
+      "175": 1388,
+      "200": 1663
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 50
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 64,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 67,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 90,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 104,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 112,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "fishery",
+       "t": 279,
+       "people": 34,
+       "count": 6
+      },
+      {
+       "building": "hunting",
+       "t": 283,
+       "people": 35,
+       "count": 7
+      },
+      {
+       "building": "forester",
+       "t": 299,
+       "people": 36,
+       "count": 4
+      },
+      {
+       "building": "school",
+       "t": 623,
+       "people": 71,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 634,
+       "people": 71,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 638,
+       "people": 71,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 654,
+       "people": 71,
+       "count": 2
+      },
+      {
+       "building": "weaver",
+       "t": 660,
+       "people": 74,
+       "count": 1
+      },
+      {
+       "building": "mason",
+       "t": 1917,
+       "people": 227,
+       "count": 2
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 36,
+       "wood": 52,
+       "stone": 216,
+       "planks": 66,
+       "food": 208,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 70,
+       "wood": 149,
+       "stone": 156,
+       "planks": 51,
+       "food": 280,
+       "score": 100
+      },
+      {
+       "t": 924,
+       "people": 108,
+       "wood": 109,
+       "stone": 93,
+       "planks": 56,
+       "food": 531,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 138,
+       "wood": 250,
+       "stone": 66,
+       "planks": 112,
+       "food": 827,
+       "score": 98
+      },
+      {
+       "t": 1510,
+       "people": 183,
+       "wood": 515,
+       "stone": 48,
+       "planks": 184,
+       "food": 915,
+       "score": 91
+      },
+      {
+       "t": 1818,
+       "people": 217,
+       "wood": 590,
+       "stone": 150,
+       "planks": 256,
+       "food": 855,
+       "score": 100
+      }
+     ],
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "control carry .36 hoard 70 | w4",
+     "note": "round 11 control (27:46)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 1561,
+     "balancedAt": 1862,
+     "avgScore": 98,
+     "scoreAfter100": 100,
+     "people": 243,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 461,
+      "75": 676,
+      "100": 860,
+      "125": 985,
+      "150": 1204,
+      "175": 1326,
+      "200": 1572
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 53
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 46,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 65,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 69,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 89,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 91,
+       "people": 11,
+       "count": 2
+      },
+      {
+       "building": "hunting",
+       "t": 278,
+       "people": 34,
+       "count": 6
+      },
+      {
+       "building": "fishery",
+       "t": 282,
+       "people": 35,
+       "count": 6
+      },
+      {
+       "building": "school",
+       "t": 523,
+       "people": 59,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 550,
+       "people": 61,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 556,
+       "people": 61,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 577,
+       "people": 61,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 694,
+       "people": 81,
+       "count": 1
+      },
+      {
+       "building": "forester",
+       "t": 1425,
+       "people": 193,
+       "count": 2
+      },
+      {
+       "building": "mason",
+       "t": 1517,
+       "people": 196,
+       "count": 2
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 36,
+       "wood": 142,
+       "stone": 216,
+       "planks": 66,
+       "food": 239,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 68,
+       "wood": 217,
+       "stone": 147,
+       "planks": 17,
+       "food": 280,
+       "score": 94
+      },
+      {
+       "t": 924,
+       "people": 117,
+       "wood": 220,
+       "stone": 96,
+       "planks": 80,
+       "food": 776,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 161,
+       "wood": 516,
+       "stone": 66,
+       "planks": 144,
+       "food": 1003,
+       "score": 97
+      },
+      {
+       "t": 1510,
+       "people": 196,
+       "wood": 643,
+       "stone": 228,
+       "planks": 224,
+       "food": 1079,
+       "score": 100
+      },
+      {
+       "t": 1818,
+       "people": 242,
+       "wood": 494,
+       "stone": 302,
+       "planks": 296,
+       "food": 927,
+       "score": 100
+      }
+     ],
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "control carry .36 hoard 70 | w5",
+     "note": "round 11 control (27:46)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 1561,
+     "balancedAt": 1862,
+     "avgScore": 98,
+     "scoreAfter100": 100,
+     "people": 244,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 430,
+      "75": 676,
+      "100": 829,
+      "125": 985,
+      "150": 1142,
+      "175": 1264,
+      "200": 1572
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 56
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 2
+      },
+      {
+       "building": "bakery",
+       "t": 42,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 51,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 68,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 81,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 98,
+       "people": 11,
+       "count": 2
+      },
+      {
+       "building": "pasture",
+       "t": 99,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "fishery",
+       "t": 274,
+       "people": 38,
+       "count": 6
+      },
+      {
+       "building": "hunting",
+       "t": 283,
+       "people": 39,
+       "count": 7
+      },
+      {
+       "building": "school",
+       "t": 511,
+       "people": 60,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 544,
+       "people": 66,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 551,
+       "people": 66,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 564,
+       "people": 66,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 570,
+       "people": 66,
+       "count": 2
+      },
+      {
+       "building": "forester",
+       "t": 1414,
+       "people": 193,
+       "count": 2
+      },
+      {
+       "building": "mason",
+       "t": 1453,
+       "people": 193,
+       "count": 2
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 42,
+       "wood": 150,
+       "stone": 210,
+       "planks": 82,
+       "food": 249,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 67,
+       "wood": 192,
+       "stone": 126,
+       "planks": 56,
+       "food": 326,
+       "score": 100
+      },
+      {
+       "t": 924,
+       "people": 112,
+       "wood": 324,
+       "stone": 90,
+       "planks": 106,
+       "food": 793,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 164,
+       "wood": 509,
+       "stone": 57,
+       "planks": 170,
+       "food": 1041,
+       "score": 94
+      },
+      {
+       "t": 1510,
+       "people": 196,
+       "wood": 582,
+       "stone": 179,
+       "planks": 250,
+       "food": 1116,
+       "score": 100
+      },
+      {
+       "t": 1818,
+       "people": 239,
+       "wood": 423,
+       "stone": 312,
+       "planks": 314,
+       "food": 1088,
+       "score": 100
+      }
+     ],
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "rich wood 80 | w0",
+     "note": "wood counts as rich at 80 (was 120)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "richWood": 80
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1801,
+     "balancedAt": null,
+     "avgScore": 78,
+     "scoreAfter100": 68,
+     "people": 336,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 522,
+      "75": 798,
+      "100": 1047,
+      "125": 1234,
+      "150": 1388,
+      "175": 1633,
+      "200": 1818
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 47
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 22
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 11
+      },
+      {
+       "building": "bakery",
+       "t": 46,
+       "people": 9,
+       "count": 11
+      },
+      {
+       "building": "sawmill",
+       "t": 65,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 69,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 89,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 102,
+       "people": 11,
+       "count": 2
+      },
+      {
+       "building": "fishery",
+       "t": 272,
+       "people": 34,
+       "count": 16
+      },
+      {
+       "building": "hunting",
+       "t": 273,
+       "people": 35,
+       "count": 16
+      },
+      {
+       "building": "forester",
+       "t": 318,
+       "people": 38,
+       "count": 10
+      },
+      {
+       "building": "brewery",
+       "t": 520,
+       "people": 51,
+       "count": 1
+      },
+      {
+       "building": "school",
+       "t": 548,
+       "people": 55,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 555,
+       "people": 55,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 573,
+       "people": 55,
+       "count": 22
+      },
+      {
+       "building": "weaver",
+       "t": 594,
+       "people": 55,
+       "count": 1
+      },
+      {
+       "building": "mason",
+       "t": 2242,
+       "people": 232,
+       "count": 5
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 38,
+       "wood": 43,
+       "stone": 210,
+       "planks": 66,
+       "food": 234,
+       "score": 98
+      },
+      {
+       "t": 614,
+       "people": 59,
+       "wood": 83,
+       "stone": 147,
+       "planks": 16,
+       "food": 280,
+       "score": 95
+      },
+      {
+       "t": 924,
+       "people": 92,
+       "wood": 62,
+       "stone": 108,
+       "planks": 64,
+       "food": 550,
+       "score": 96
+      },
+      {
+       "t": 1204,
+       "people": 123,
+       "wood": 147,
+       "stone": 87,
+       "planks": 64,
+       "food": 676,
+       "score": 100
+      },
+      {
+       "t": 1510,
+       "people": 163,
+       "wood": 372,
+       "stone": 54,
+       "planks": 64,
+       "food": 611,
+       "score": 94
+      },
+      {
+       "t": 1818,
+       "people": 200,
+       "wood": 700,
+       "stone": 42,
+       "planks": 64,
+       "food": 456,
+       "score": 89
+      },
+      {
+       "t": 2128,
+       "people": 223,
+       "wood": 845,
+       "stone": 21,
+       "planks": 64,
+       "food": 112,
+       "score": 71
+      },
+      {
+       "t": 2406,
+       "people": 244,
+       "wood": 819,
+       "stone": 0,
+       "planks": 64,
+       "food": 18,
+       "score": 61
+      },
+      {
+       "t": 2713,
+       "people": 261,
+       "wood": 793,
+       "stone": 40,
+       "planks": 64,
+       "food": 19,
+       "score": 68
+      },
+      {
+       "t": 3023,
+       "people": 263,
+       "wood": 737,
+       "stone": 52,
+       "planks": 64,
+       "food": 20,
+       "score": 71
+      },
+      {
+       "t": 3303,
+       "people": 264,
+       "wood": 715,
+       "stone": 37,
+       "planks": 64,
+       "food": 17,
+       "score": 68
+      },
+      {
+       "t": 3609,
+       "people": 272,
+       "wood": 703,
+       "stone": 139,
+       "planks": 64,
+       "food": 16,
+       "score": 81
+      },
+      {
+       "t": 3917,
+       "people": 278,
+       "wood": 885,
+       "stone": 201,
+       "planks": 12,
+       "food": 12,
+       "score": 64
+      },
+      {
+       "t": 4230,
+       "people": 287,
+       "wood": 1212,
+       "stone": 432,
+       "planks": 16,
+       "food": 30,
+       "score": 63
+      },
+      {
+       "t": 4506,
+       "people": 310,
+       "wood": 1305,
+       "stone": 413,
+       "planks": 8,
+       "food": 82,
+       "score": 63
+      }
+     ],
+     "vsControl": {
+      "t100": 116,
+      "score": -5
+     }
+    },
+    {
+     "name": "rich wood 80 | w1",
+     "note": "wood counts as rich at 80 (was 120)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "richWood": 80
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1861,
+     "balancedAt": 2162,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 235,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 430,
+      "50": 736,
+      "75": 985,
+      "100": 1142,
+      "125": 1326,
+      "150": 1541,
+      "175": 1694,
+      "200": 1879
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 49
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 46,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 61,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 78,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 81,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 98,
+       "people": 11,
+       "count": 2
+      },
+      {
+       "building": "fishery",
+       "t": 516,
+       "people": 36,
+       "count": 6
+      },
+      {
+       "building": "hunting",
+       "t": 522,
+       "people": 37,
+       "count": 6
+      },
+      {
+       "building": "forester",
+       "t": 586,
+       "people": 41,
+       "count": 2
+      },
+      {
+       "building": "mason",
+       "t": 604,
+       "people": 42,
+       "count": 2
+      },
+      {
+       "building": "bar",
+       "t": 911,
+       "people": 74,
+       "count": 2
+      },
+      {
+       "building": "school",
+       "t": 1059,
+       "people": 97,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 1062,
+       "people": 97,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 1088,
+       "people": 97,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 1090,
+       "people": 97,
+       "count": 1
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 23,
+       "wood": 142,
+       "stone": 243,
+       "planks": 66,
+       "food": 231,
+       "score": 96
+      },
+      {
+       "t": 614,
+       "people": 42,
+       "wood": 310,
+       "stone": 216,
+       "planks": 66,
+       "food": 116,
+       "score": 100
+      },
+      {
+       "t": 924,
+       "people": 74,
+       "wood": 340,
+       "stone": 162,
+       "planks": 42,
+       "food": 247,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 110,
+       "wood": 401,
+       "stone": 134,
+       "planks": 24,
+       "food": 672,
+       "score": 95
+      },
+      {
+       "t": 1510,
+       "people": 147,
+       "wood": 547,
+       "stone": 136,
+       "planks": 91,
+       "food": 891,
+       "score": 100
+      },
+      {
+       "t": 1818,
+       "people": 192,
+       "wood": 807,
+       "stone": 160,
+       "planks": 155,
+       "food": 937,
+       "score": 99
+      },
+      {
+       "t": 2128,
+       "people": 227,
+       "wood": 767,
+       "stone": 551,
+       "planks": 227,
+       "food": 898,
+       "score": 100
+      }
+     ],
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "rich wood 80 | w2",
+     "note": "wood counts as rich at 80 (was 120)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "richWood": 80
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 1681,
+     "balancedAt": 1982,
+     "avgScore": 96,
+     "scoreAfter100": 93,
+     "people": 236,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 184,
+      "50": 461,
+      "75": 676,
+      "100": 893,
+      "125": 1047,
+      "150": 1234,
+      "175": 1479,
+      "200": 1694
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 40
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 47,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 63,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 79,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 84,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 97,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "hunting",
+       "t": 279,
+       "people": 34,
+       "count": 18
+      },
+      {
+       "building": "fishery",
+       "t": 297,
+       "people": 35,
+       "count": 17
+      },
+      {
+       "building": "school",
+       "t": 455,
+       "people": 50,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 471,
+       "people": 50,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 475,
+       "people": 50,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 574,
+       "people": 67,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 595,
+       "people": 67,
+       "count": 2
+      },
+      {
+       "building": "forester",
+       "t": 639,
+       "people": 69,
+       "count": 2
+      },
+      {
+       "building": "mason",
+       "t": 658,
+       "people": 69,
+       "count": 1
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 36,
+       "wood": 132,
+       "stone": 216,
+       "planks": 58,
+       "food": 237,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 68,
+       "wood": 297,
+       "stone": 153,
+       "planks": 20,
+       "food": 248,
+       "score": 97
+      },
+      {
+       "t": 924,
+       "people": 107,
+       "wood": 343,
+       "stone": 105,
+       "planks": 56,
+       "food": 444,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 147,
+       "wood": 586,
+       "stone": 87,
+       "planks": 88,
+       "food": 535,
+       "score": 100
+      },
+      {
+       "t": 1510,
+       "people": 187,
+       "wood": 526,
+       "stone": 61,
+       "planks": 160,
+       "food": 483,
+       "score": 94
+      },
+      {
+       "t": 1818,
+       "people": 216,
+       "wood": 341,
+       "stone": 52,
+       "planks": 232,
+       "food": 562,
+       "score": 91
+      }
+     ],
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "rich wood 80 | w3",
+     "note": "wood counts as rich at 80 (was 120)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "richWood": 80
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 1652,
+     "balancedAt": 1953,
+     "avgScore": 96,
+     "scoreAfter100": 100,
+     "people": 232,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 491,
+      "75": 706,
+      "100": 924,
+      "125": 1080,
+      "150": 1264,
+      "175": 1388,
+      "200": 1663
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 50
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 64,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 67,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 90,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 104,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 112,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "fishery",
+       "t": 279,
+       "people": 34,
+       "count": 6
+      },
+      {
+       "building": "hunting",
+       "t": 283,
+       "people": 35,
+       "count": 7
+      },
+      {
+       "building": "forester",
+       "t": 299,
+       "people": 36,
+       "count": 4
+      },
+      {
+       "building": "school",
+       "t": 623,
+       "people": 71,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 634,
+       "people": 71,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 638,
+       "people": 71,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 654,
+       "people": 71,
+       "count": 2
+      },
+      {
+       "building": "weaver",
+       "t": 660,
+       "people": 74,
+       "count": 1
+      },
+      {
+       "building": "mason",
+       "t": 1917,
+       "people": 227,
+       "count": 2
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 36,
+       "wood": 52,
+       "stone": 216,
+       "planks": 66,
+       "food": 208,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 70,
+       "wood": 149,
+       "stone": 156,
+       "planks": 51,
+       "food": 280,
+       "score": 100
+      },
+      {
+       "t": 924,
+       "people": 108,
+       "wood": 109,
+       "stone": 93,
+       "planks": 56,
+       "food": 531,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 138,
+       "wood": 250,
+       "stone": 66,
+       "planks": 112,
+       "food": 827,
+       "score": 98
+      },
+      {
+       "t": 1510,
+       "people": 183,
+       "wood": 515,
+       "stone": 48,
+       "planks": 184,
+       "food": 915,
+       "score": 91
+      },
+      {
+       "t": 1818,
+       "people": 217,
+       "wood": 590,
+       "stone": 150,
+       "planks": 256,
+       "food": 855,
+       "score": 100
+      }
+     ],
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "rich wood 80 | w4",
+     "note": "wood counts as rich at 80 (was 120)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "richWood": 80
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 1561,
+     "balancedAt": 1862,
+     "avgScore": 98,
+     "scoreAfter100": 100,
+     "people": 243,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 461,
+      "75": 676,
+      "100": 860,
+      "125": 985,
+      "150": 1204,
+      "175": 1326,
+      "200": 1572
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 53
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 46,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 65,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 69,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 89,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 91,
+       "people": 11,
+       "count": 2
+      },
+      {
+       "building": "hunting",
+       "t": 278,
+       "people": 34,
+       "count": 6
+      },
+      {
+       "building": "fishery",
+       "t": 282,
+       "people": 35,
+       "count": 6
+      },
+      {
+       "building": "school",
+       "t": 523,
+       "people": 59,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 550,
+       "people": 61,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 556,
+       "people": 61,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 577,
+       "people": 61,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 694,
+       "people": 81,
+       "count": 1
+      },
+      {
+       "building": "forester",
+       "t": 1425,
+       "people": 193,
+       "count": 2
+      },
+      {
+       "building": "mason",
+       "t": 1517,
+       "people": 196,
+       "count": 2
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 36,
+       "wood": 142,
+       "stone": 216,
+       "planks": 66,
+       "food": 239,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 68,
+       "wood": 217,
+       "stone": 147,
+       "planks": 17,
+       "food": 280,
+       "score": 94
+      },
+      {
+       "t": 924,
+       "people": 117,
+       "wood": 220,
+       "stone": 96,
+       "planks": 80,
+       "food": 776,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 161,
+       "wood": 516,
+       "stone": 66,
+       "planks": 144,
+       "food": 1003,
+       "score": 97
+      },
+      {
+       "t": 1510,
+       "people": 196,
+       "wood": 643,
+       "stone": 228,
+       "planks": 224,
+       "food": 1079,
+       "score": 100
+      },
+      {
+       "t": 1818,
+       "people": 242,
+       "wood": 494,
+       "stone": 302,
+       "planks": 296,
+       "food": 927,
+       "score": 100
+      }
+     ],
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "rich wood 80 | w5",
+     "note": "wood counts as rich at 80 (was 120)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "richWood": 80
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 1561,
+     "balancedAt": 1862,
+     "avgScore": 98,
+     "scoreAfter100": 100,
+     "people": 244,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 430,
+      "75": 676,
+      "100": 829,
+      "125": 985,
+      "150": 1142,
+      "175": 1264,
+      "200": 1572
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 56
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 2
+      },
+      {
+       "building": "bakery",
+       "t": 42,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 51,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 68,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 81,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 98,
+       "people": 11,
+       "count": 2
+      },
+      {
+       "building": "pasture",
+       "t": 99,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "fishery",
+       "t": 274,
+       "people": 38,
+       "count": 6
+      },
+      {
+       "building": "hunting",
+       "t": 283,
+       "people": 39,
+       "count": 7
+      },
+      {
+       "building": "school",
+       "t": 511,
+       "people": 60,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 544,
+       "people": 66,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 551,
+       "people": 66,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 564,
+       "people": 66,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 570,
+       "people": 66,
+       "count": 2
+      },
+      {
+       "building": "forester",
+       "t": 1414,
+       "people": 193,
+       "count": 2
+      },
+      {
+       "building": "mason",
+       "t": 1453,
+       "people": 193,
+       "count": 2
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 42,
+       "wood": 150,
+       "stone": 210,
+       "planks": 82,
+       "food": 249,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 67,
+       "wood": 192,
+       "stone": 126,
+       "planks": 56,
+       "food": 326,
+       "score": 100
+      },
+      {
+       "t": 924,
+       "people": 112,
+       "wood": 324,
+       "stone": 90,
+       "planks": 106,
+       "food": 793,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 164,
+       "wood": 509,
+       "stone": 57,
+       "planks": 170,
+       "food": 1041,
+       "score": 94
+      },
+      {
+       "t": 1510,
+       "people": 196,
+       "wood": 582,
+       "stone": 179,
+       "planks": 250,
+       "food": 1116,
+       "score": 100
+      },
+      {
+       "t": 1818,
+       "people": 239,
+       "wood": 423,
+       "stone": 312,
+       "planks": 314,
+       "food": 1088,
+       "score": 100
+      }
+     ],
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "rich stone 40 | w0",
+     "note": "stone counts as rich at 40 (was 60)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "richStone": 40
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1681,
+     "balancedAt": 4598,
+     "avgScore": 84,
+     "scoreAfter100": 78,
+     "people": 379,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 522,
+      "75": 798,
+      "100": 985,
+      "125": 1173,
+      "150": 1264,
+      "175": 1510,
+      "200": 1694
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 45
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 23
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 12
+      },
+      {
+       "building": "bakery",
+       "t": 46,
+       "people": 9,
+       "count": 12
+      },
+      {
+       "building": "sawmill",
+       "t": 65,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 69,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 89,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 102,
+       "people": 11,
+       "count": 2
+      },
+      {
+       "building": "fishery",
+       "t": 272,
+       "people": 34,
+       "count": 24
+      },
+      {
+       "building": "hunting",
+       "t": 273,
+       "people": 35,
+       "count": 24
+      },
+      {
+       "building": "forester",
+       "t": 318,
+       "people": 38,
+       "count": 4
+      },
+      {
+       "building": "brewery",
+       "t": 520,
+       "people": 51,
+       "count": 1
+      },
+      {
+       "building": "school",
+       "t": 548,
+       "people": 55,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 555,
+       "people": 55,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 573,
+       "people": 55,
+       "count": 20
+      },
+      {
+       "building": "weaver",
+       "t": 594,
+       "people": 55,
+       "count": 1
+      },
+      {
+       "building": "mason",
+       "t": 1772,
+       "people": 210,
+       "count": 4
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 38,
+       "wood": 43,
+       "stone": 210,
+       "planks": 66,
+       "food": 234,
+       "score": 98
+      },
+      {
+       "t": 614,
+       "people": 59,
+       "wood": 83,
+       "stone": 147,
+       "planks": 16,
+       "food": 280,
+       "score": 95
+      },
+      {
+       "t": 924,
+       "people": 98,
+       "wood": 169,
+       "stone": 111,
+       "planks": 64,
+       "food": 550,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 135,
+       "wood": 472,
+       "stone": 90,
+       "planks": 64,
+       "food": 636,
+       "score": 100
+      },
+      {
+       "t": 1510,
+       "people": 179,
+       "wood": 769,
+       "stone": 57,
+       "planks": 64,
+       "food": 625,
+       "score": 92
+      },
+      {
+       "t": 1818,
+       "people": 213,
+       "wood": 786,
+       "stone": 27,
+       "planks": 64,
+       "food": 375,
+       "score": 86
+      },
+      {
+       "t": 2128,
+       "people": 239,
+       "wood": 679,
+       "stone": 20,
+       "planks": 64,
+       "food": 280,
+       "score": 80
+      },
+      {
+       "t": 2406,
+       "people": 256,
+       "wood": 573,
+       "stone": 10,
+       "planks": 64,
+       "food": 360,
+       "score": 81
+      },
+      {
+       "t": 2713,
+       "people": 278,
+       "wood": 509,
+       "stone": 32,
+       "planks": 64,
+       "food": 347,
+       "score": 82
+      },
+      {
+       "t": 3023,
+       "people": 290,
+       "wood": 428,
+       "stone": 16,
+       "planks": 64,
+       "food": 361,
+       "score": 78
+      },
+      {
+       "t": 3303,
+       "people": 299,
+       "wood": 372,
+       "stone": 41,
+       "planks": 16,
+       "food": 68,
+       "score": 54
+      },
+      {
+       "t": 3609,
+       "people": 307,
+       "wood": 488,
+       "stone": 300,
+       "planks": 4,
+       "food": 59,
+       "score": 64
+      },
+      {
+       "t": 3917,
+       "people": 318,
+       "wood": 447,
+       "stone": 322,
+       "planks": 0,
+       "food": 160,
+       "score": 67
+      },
+      {
+       "t": 4230,
+       "people": 338,
+       "wood": 527,
+       "stone": 352,
+       "planks": 9,
+       "food": 712,
+       "score": 82
+      },
+      {
+       "t": 4506,
+       "people": 367,
+       "wood": 367,
+       "stone": 328,
+       "planks": 33,
+       "food": 1357,
+       "score": 88
+      }
+     ],
+     "vsControl": {
+      "t100": -4,
+      "score": 1
+     }
+    },
+    {
+     "name": "rich stone 40 | w1",
+     "note": "stone counts as rich at 40 (was 60)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "richStone": 40
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1861,
+     "balancedAt": 2162,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 235,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 430,
+      "50": 736,
+      "75": 985,
+      "100": 1142,
+      "125": 1326,
+      "150": 1541,
+      "175": 1694,
+      "200": 1879
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 49
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 46,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 61,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 78,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 81,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 98,
+       "people": 11,
+       "count": 2
+      },
+      {
+       "building": "fishery",
+       "t": 516,
+       "people": 36,
+       "count": 6
+      },
+      {
+       "building": "hunting",
+       "t": 522,
+       "people": 37,
+       "count": 6
+      },
+      {
+       "building": "forester",
+       "t": 586,
+       "people": 41,
+       "count": 2
+      },
+      {
+       "building": "mason",
+       "t": 604,
+       "people": 42,
+       "count": 2
+      },
+      {
+       "building": "bar",
+       "t": 911,
+       "people": 74,
+       "count": 2
+      },
+      {
+       "building": "school",
+       "t": 1059,
+       "people": 97,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 1062,
+       "people": 97,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 1088,
+       "people": 97,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 1090,
+       "people": 97,
+       "count": 1
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 23,
+       "wood": 142,
+       "stone": 243,
+       "planks": 66,
+       "food": 231,
+       "score": 96
+      },
+      {
+       "t": 614,
+       "people": 42,
+       "wood": 310,
+       "stone": 216,
+       "planks": 66,
+       "food": 116,
+       "score": 100
+      },
+      {
+       "t": 924,
+       "people": 74,
+       "wood": 340,
+       "stone": 162,
+       "planks": 42,
+       "food": 247,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 110,
+       "wood": 401,
+       "stone": 134,
+       "planks": 24,
+       "food": 672,
+       "score": 95
+      },
+      {
+       "t": 1510,
+       "people": 147,
+       "wood": 547,
+       "stone": 136,
+       "planks": 91,
+       "food": 891,
+       "score": 100
+      },
+      {
+       "t": 1818,
+       "people": 192,
+       "wood": 807,
+       "stone": 160,
+       "planks": 155,
+       "food": 937,
+       "score": 99
+      },
+      {
+       "t": 2128,
+       "people": 227,
+       "wood": 767,
+       "stone": 551,
+       "planks": 227,
+       "food": 898,
+       "score": 100
+      }
+     ],
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "rich stone 40 | w2",
+     "note": "stone counts as rich at 40 (was 60)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "richStone": 40
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 1681,
+     "balancedAt": 1982,
+     "avgScore": 96,
+     "scoreAfter100": 92,
+     "people": 237,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 184,
+      "50": 461,
+      "75": 676,
+      "100": 893,
+      "125": 1047,
+      "150": 1234,
+      "175": 1479,
+      "200": 1694
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 40
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 47,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 63,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 79,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 84,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 97,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "hunting",
+       "t": 279,
+       "people": 34,
+       "count": 18
+      },
+      {
+       "building": "fishery",
+       "t": 297,
+       "people": 35,
+       "count": 18
+      },
+      {
+       "building": "school",
+       "t": 455,
+       "people": 50,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 471,
+       "people": 50,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 475,
+       "people": 50,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 574,
+       "people": 67,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 595,
+       "people": 67,
+       "count": 2
+      },
+      {
+       "building": "forester",
+       "t": 639,
+       "people": 69,
+       "count": 2
+      },
+      {
+       "building": "mason",
+       "t": 658,
+       "people": 69,
+       "count": 1
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 36,
+       "wood": 132,
+       "stone": 216,
+       "planks": 58,
+       "food": 237,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 68,
+       "wood": 297,
+       "stone": 153,
+       "planks": 20,
+       "food": 248,
+       "score": 97
+      },
+      {
+       "t": 924,
+       "people": 107,
+       "wood": 343,
+       "stone": 105,
+       "planks": 56,
+       "food": 444,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 147,
+       "wood": 586,
+       "stone": 87,
+       "planks": 88,
+       "food": 535,
+       "score": 100
+      },
+      {
+       "t": 1510,
+       "people": 187,
+       "wood": 526,
+       "stone": 61,
+       "planks": 160,
+       "food": 483,
+       "score": 94
+      },
+      {
+       "t": 1818,
+       "people": 216,
+       "wood": 341,
+       "stone": 49,
+       "planks": 232,
+       "food": 562,
+       "score": 90
+      }
+     ],
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "rich stone 40 | w3",
+     "note": "stone counts as rich at 40 (was 60)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "richStone": 40
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 1621,
+     "balancedAt": 1921,
+     "avgScore": 96,
+     "scoreAfter100": 99,
+     "people": 247,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 491,
+      "75": 706,
+      "100": 924,
+      "125": 1080,
+      "150": 1264,
+      "175": 1388,
+      "200": 1633
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 53
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 64,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 67,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 90,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 104,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 112,
+       "people": 11,
+       "count": 2
+      },
+      {
+       "building": "fishery",
+       "t": 279,
+       "people": 34,
+       "count": 6
+      },
+      {
+       "building": "hunting",
+       "t": 283,
+       "people": 35,
+       "count": 7
+      },
+      {
+       "building": "forester",
+       "t": 299,
+       "people": 36,
+       "count": 4
+      },
+      {
+       "building": "school",
+       "t": 623,
+       "people": 71,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 634,
+       "people": 71,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 638,
+       "people": 71,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 654,
+       "people": 71,
+       "count": 2
+      },
+      {
+       "building": "weaver",
+       "t": 660,
+       "people": 74,
+       "count": 1
+      },
+      {
+       "building": "mason",
+       "t": 1769,
+       "people": 226,
+       "count": 2
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 36,
+       "wood": 52,
+       "stone": 216,
+       "planks": 66,
+       "food": 208,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 70,
+       "wood": 149,
+       "stone": 156,
+       "planks": 51,
+       "food": 280,
+       "score": 100
+      },
+      {
+       "t": 924,
+       "people": 108,
+       "wood": 109,
+       "stone": 93,
+       "planks": 56,
+       "food": 531,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 138,
+       "wood": 250,
+       "stone": 66,
+       "planks": 112,
+       "food": 827,
+       "score": 98
+      },
+      {
+       "t": 1510,
+       "people": 187,
+       "wood": 488,
+       "stone": 45,
+       "planks": 184,
+       "food": 934,
+       "score": 90
+      },
+      {
+       "t": 1818,
+       "people": 233,
+       "wood": 513,
+       "stone": 174,
+       "planks": 256,
+       "food": 897,
+       "score": 100
+      }
+     ],
+     "vsControl": {
+      "t100": -31,
+      "score": 0
+     }
+    },
+    {
+     "name": "rich stone 40 | w4",
+     "note": "stone counts as rich at 40 (was 60)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "richStone": 40
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 1561,
+     "balancedAt": 1862,
+     "avgScore": 98,
+     "scoreAfter100": 100,
+     "people": 243,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 461,
+      "75": 676,
+      "100": 860,
+      "125": 985,
+      "150": 1204,
+      "175": 1326,
+      "200": 1572
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 53
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 46,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 65,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 69,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 89,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 91,
+       "people": 11,
+       "count": 2
+      },
+      {
+       "building": "hunting",
+       "t": 278,
+       "people": 34,
+       "count": 6
+      },
+      {
+       "building": "fishery",
+       "t": 282,
+       "people": 35,
+       "count": 6
+      },
+      {
+       "building": "school",
+       "t": 523,
+       "people": 59,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 550,
+       "people": 61,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 556,
+       "people": 61,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 577,
+       "people": 61,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 694,
+       "people": 81,
+       "count": 1
+      },
+      {
+       "building": "forester",
+       "t": 1425,
+       "people": 193,
+       "count": 2
+      },
+      {
+       "building": "mason",
+       "t": 1517,
+       "people": 196,
+       "count": 2
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 36,
+       "wood": 142,
+       "stone": 216,
+       "planks": 66,
+       "food": 239,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 68,
+       "wood": 217,
+       "stone": 147,
+       "planks": 17,
+       "food": 280,
+       "score": 94
+      },
+      {
+       "t": 924,
+       "people": 117,
+       "wood": 220,
+       "stone": 96,
+       "planks": 80,
+       "food": 776,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 161,
+       "wood": 516,
+       "stone": 66,
+       "planks": 144,
+       "food": 1003,
+       "score": 97
+      },
+      {
+       "t": 1510,
+       "people": 196,
+       "wood": 643,
+       "stone": 228,
+       "planks": 224,
+       "food": 1079,
+       "score": 100
+      },
+      {
+       "t": 1818,
+       "people": 242,
+       "wood": 494,
+       "stone": 302,
+       "planks": 296,
+       "food": 927,
+       "score": 100
+      }
+     ],
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "rich stone 40 | w5",
+     "note": "stone counts as rich at 40 (was 60)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "richStone": 40
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 1500,
+     "balancedAt": 1801,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 249,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 430,
+      "75": 676,
+      "100": 829,
+      "125": 985,
+      "150": 1142,
+      "175": 1264,
+      "200": 1510
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 55
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 2
+      },
+      {
+       "building": "bakery",
+       "t": 42,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 51,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 68,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 81,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 98,
+       "people": 11,
+       "count": 2
+      },
+      {
+       "building": "pasture",
+       "t": 99,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "fishery",
+       "t": 274,
+       "people": 38,
+       "count": 6
+      },
+      {
+       "building": "hunting",
+       "t": 283,
+       "people": 39,
+       "count": 7
+      },
+      {
+       "building": "school",
+       "t": 511,
+       "people": 60,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 544,
+       "people": 66,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 551,
+       "people": 66,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 564,
+       "people": 66,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 570,
+       "people": 66,
+       "count": 2
+      },
+      {
+       "building": "forester",
+       "t": 1413,
+       "people": 198,
+       "count": 2
+      },
+      {
+       "building": "mason",
+       "t": 1452,
+       "people": 198,
+       "count": 2
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 42,
+       "wood": 150,
+       "stone": 210,
+       "planks": 82,
+       "food": 249,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 67,
+       "wood": 192,
+       "stone": 126,
+       "planks": 56,
+       "food": 326,
+       "score": 100
+      },
+      {
+       "t": 924,
+       "people": 112,
+       "wood": 324,
+       "stone": 90,
+       "planks": 106,
+       "food": 793,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 164,
+       "wood": 509,
+       "stone": 57,
+       "planks": 170,
+       "food": 1041,
+       "score": 94
+      },
+      {
+       "t": 1510,
+       "people": 203,
+       "wood": 564,
+       "stone": 183,
+       "planks": 250,
+       "food": 1086,
+       "score": 100
+      }
+     ],
+     "vsControl": {
+      "t100": -61,
+      "score": -1
+     }
+    },
+    {
+     "name": "market 150 | w0",
+     "note": "a market once 150 wood is in stock",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "marketAt": 150
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1681,
+     "balancedAt": 4630,
+     "avgScore": 75,
+     "scoreAfter100": 63,
+     "people": 332,
+     "markets": 1,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 522,
+      "75": 798,
+      "100": 985,
+      "125": 1173,
+      "150": 1264,
+      "175": 1510,
+      "200": 1694
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 49
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 22
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 11
+      },
+      {
+       "building": "bakery",
+       "t": 46,
+       "people": 9,
+       "count": 11
+      },
+      {
+       "building": "sawmill",
+       "t": 65,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 69,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 89,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 102,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "fishery",
+       "t": 272,
+       "people": 34,
+       "count": 13
+      },
+      {
+       "building": "hunting",
+       "t": 273,
+       "people": 35,
+       "count": 13
+      },
+      {
+       "building": "forester",
+       "t": 318,
+       "people": 38,
+       "count": 5
+      },
+      {
+       "building": "brewery",
+       "t": 520,
+       "people": 51,
+       "count": 1
+      },
+      {
+       "building": "school",
+       "t": 548,
+       "people": 55,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 555,
+       "people": 55,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 573,
+       "people": 55,
+       "count": 7
+      },
+      {
+       "building": "weaver",
+       "t": 594,
+       "people": 55,
+       "count": 1
+      },
+      {
+       "building": "market",
+       "t": 1285,
+       "people": 153,
+       "count": 1
+      },
+      {
+       "building": "mason",
+       "t": 1728,
+       "people": 202,
+       "count": 4
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 38,
+       "wood": 43,
+       "stone": 210,
+       "planks": 66,
+       "food": 234,
+       "score": 98
+      },
+      {
+       "t": 614,
+       "people": 59,
+       "wood": 83,
+       "stone": 147,
+       "planks": 16,
+       "food": 280,
+       "score": 95
+      },
+      {
+       "t": 924,
+       "people": 98,
+       "wood": 169,
+       "stone": 111,
+       "planks": 64,
+       "food": 550,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 135,
+       "wood": 472,
+       "stone": 90,
+       "planks": 64,
+       "food": 636,
+       "score": 100
+      },
+      {
+       "t": 1510,
+       "people": 178,
+       "wood": 697,
+       "stone": 49,
+       "planks": 52,
+       "food": 623,
+       "score": 92
+      },
+      {
+       "t": 1818,
+       "people": 213,
+       "wood": 669,
+       "stone": 26,
+       "planks": 52,
+       "food": 315,
+       "score": 85
+      },
+      {
+       "t": 2128,
+       "people": 234,
+       "wood": 411,
+       "stone": 27,
+       "planks": 52,
+       "food": 288,
+       "score": 80
+      },
+      {
+       "t": 2406,
+       "people": 255,
+       "wood": 183,
+       "stone": 37,
+       "planks": 52,
+       "food": 268,
+       "score": 78
+      },
+      {
+       "t": 2713,
+       "people": 275,
+       "wood": 35,
+       "stone": 73,
+       "planks": 52,
+       "food": 67,
+       "score": 56
+      },
+      {
+       "t": 3023,
+       "people": 285,
+       "wood": 76,
+       "stone": 108,
+       "planks": 42,
+       "food": 40,
+       "score": 62
+      },
+      {
+       "t": 3303,
+       "people": 288,
+       "wood": 12,
+       "stone": 30,
+       "planks": 33,
+       "food": 63,
+       "score": 39
+      },
+      {
+       "t": 3609,
+       "people": 292,
+       "wood": 42,
+       "stone": 175,
+       "planks": 27,
+       "food": 76,
+       "score": 56
+      },
+      {
+       "t": 3917,
+       "people": 299,
+       "wood": 91,
+       "stone": 68,
+       "planks": 13,
+       "food": 213,
+       "score": 55
+      },
+      {
+       "t": 4230,
+       "people": 311,
+       "wood": 22,
+       "stone": 44,
+       "planks": 39,
+       "food": 399,
+       "score": 57
+      },
+      {
+       "t": 4506,
+       "people": 321,
+       "wood": 64,
+       "stone": 55,
+       "planks": 65,
+       "food": 847,
+       "score": 73
+      }
+     ],
+     "vsControl": {
+      "t100": -4,
+      "score": -8
+     }
+    },
+    {
+     "name": "market 150 | w1",
+     "note": "a market once 150 wood is in stock",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "marketAt": 150
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1861,
+     "balancedAt": 2162,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 250,
+     "markets": 1,
+     "coins": 0,
+     "milestones": {
+      "25": 430,
+      "50": 736,
+      "75": 985,
+      "100": 1142,
+      "125": 1326,
+      "150": 1541,
+      "175": 1694,
+      "200": 1879
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 50
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 46,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 61,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 78,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 81,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 98,
+       "people": 11,
+       "count": 2
+      },
+      {
+       "building": "fishery",
+       "t": 516,
+       "people": 36,
+       "count": 11
+      },
+      {
+       "building": "hunting",
+       "t": 522,
+       "people": 37,
+       "count": 11
+      },
+      {
+       "building": "forester",
+       "t": 586,
+       "people": 41,
+       "count": 2
+      },
+      {
+       "building": "mason",
+       "t": 604,
+       "people": 42,
+       "count": 2
+      },
+      {
+       "building": "bar",
+       "t": 911,
+       "people": 74,
+       "count": 2
+      },
+      {
+       "building": "school",
+       "t": 1059,
+       "people": 97,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 1062,
+       "people": 97,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 1088,
+       "people": 97,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 1090,
+       "people": 97,
+       "count": 1
+      },
+      {
+       "building": "market",
+       "t": 1537,
+       "people": 152,
+       "count": 1
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 23,
+       "wood": 142,
+       "stone": 243,
+       "planks": 66,
+       "food": 231,
+       "score": 96
+      },
+      {
+       "t": 614,
+       "people": 42,
+       "wood": 310,
+       "stone": 216,
+       "planks": 66,
+       "food": 116,
+       "score": 100
+      },
+      {
+       "t": 924,
+       "people": 74,
+       "wood": 340,
+       "stone": 162,
+       "planks": 42,
+       "food": 247,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 110,
+       "wood": 401,
+       "stone": 134,
+       "planks": 24,
+       "food": 672,
+       "score": 95
+      },
+      {
+       "t": 1510,
+       "people": 147,
+       "wood": 547,
+       "stone": 136,
+       "planks": 91,
+       "food": 891,
+       "score": 100
+      },
+      {
+       "t": 1818,
+       "people": 189,
+       "wood": 726,
+       "stone": 141,
+       "planks": 143,
+       "food": 835,
+       "score": 100
+      },
+      {
+       "t": 2128,
+       "people": 237,
+       "wood": 575,
+       "stone": 232,
+       "planks": 215,
+       "food": 591,
+       "score": 100
+      }
+     ],
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "market 150 | w2",
+     "note": "a market once 150 wood is in stock",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "marketAt": 150
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 1637,
+     "balancedAt": 1938,
+     "avgScore": 96,
+     "scoreAfter100": 92,
+     "people": 231,
+     "markets": 1,
+     "coins": 0,
+     "milestones": {
+      "25": 184,
+      "50": 461,
+      "75": 676,
+      "100": 893,
+      "125": 1047,
+      "150": 1234,
+      "175": 1418,
+      "200": 1663
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 43
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 47,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 63,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 79,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 84,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 97,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "hunting",
+       "t": 279,
+       "people": 34,
+       "count": 14
+      },
+      {
+       "building": "fishery",
+       "t": 297,
+       "people": 35,
+       "count": 14
+      },
+      {
+       "building": "school",
+       "t": 455,
+       "people": 50,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 471,
+       "people": 50,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 475,
+       "people": 50,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 574,
+       "people": 67,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 595,
+       "people": 67,
+       "count": 2
+      },
+      {
+       "building": "forester",
+       "t": 639,
+       "people": 69,
+       "count": 2
+      },
+      {
+       "building": "mason",
+       "t": 658,
+       "people": 69,
+       "count": 1
+      },
+      {
+       "building": "market",
+       "t": 1279,
+       "people": 157,
+       "count": 1
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 36,
+       "wood": 132,
+       "stone": 216,
+       "planks": 58,
+       "food": 237,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 68,
+       "wood": 297,
+       "stone": 153,
+       "planks": 20,
+       "food": 248,
+       "score": 97
+      },
+      {
+       "t": 924,
+       "people": 107,
+       "wood": 343,
+       "stone": 105,
+       "planks": 56,
+       "food": 444,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 147,
+       "wood": 586,
+       "stone": 87,
+       "planks": 88,
+       "food": 535,
+       "score": 100
+      },
+      {
+       "t": 1510,
+       "people": 187,
+       "wood": 421,
+       "stone": 66,
+       "planks": 148,
+       "food": 582,
+       "score": 95
+      },
+      {
+       "t": 1818,
+       "people": 215,
+       "wood": 229,
+       "stone": 47,
+       "planks": 220,
+       "food": 550,
+       "score": 90
+      }
+     ],
+     "vsControl": {
+      "t100": -44,
+      "score": 0
+     }
+    },
+    {
+     "name": "market 150 | w3",
+     "note": "a market once 150 wood is in stock",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "marketAt": 150
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 1640,
+     "balancedAt": 4552,
+     "avgScore": 78,
+     "scoreAfter100": 68,
+     "people": 385,
+     "markets": 1,
+     "coins": 1,
+     "milestones": {
+      "25": 215,
+      "50": 491,
+      "75": 706,
+      "100": 924,
+      "125": 1080,
+      "150": 1264,
+      "175": 1388,
+      "200": 1663
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 54
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 25
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 12
+      },
+      {
+       "building": "sawmill",
+       "t": 64,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 67,
+       "people": 11,
+       "count": 12
+      },
+      {
+       "building": "barn",
+       "t": 90,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 104,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 112,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "fishery",
+       "t": 279,
+       "people": 34,
+       "count": 16
+      },
+      {
+       "building": "hunting",
+       "t": 283,
+       "people": 35,
+       "count": 16
+      },
+      {
+       "building": "forester",
+       "t": 299,
+       "people": 36,
+       "count": 8
+      },
+      {
+       "building": "school",
+       "t": 623,
+       "people": 71,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 634,
+       "people": 71,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 638,
+       "people": 71,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 654,
+       "people": 71,
+       "count": 12
+      },
+      {
+       "building": "weaver",
+       "t": 660,
+       "people": 74,
+       "count": 1
+      },
+      {
+       "building": "market",
+       "t": 1359,
+       "people": 169,
+       "count": 1
+      },
+      {
+       "building": "mason",
+       "t": 1717,
+       "people": 207,
+       "count": 4
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 36,
+       "wood": 52,
+       "stone": 216,
+       "planks": 66,
+       "food": 208,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 70,
+       "wood": 149,
+       "stone": 156,
+       "planks": 51,
+       "food": 280,
+       "score": 100
+      },
+      {
+       "t": 924,
+       "people": 108,
+       "wood": 109,
+       "stone": 93,
+       "planks": 56,
+       "food": 531,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 138,
+       "wood": 250,
+       "stone": 66,
+       "planks": 112,
+       "food": 827,
+       "score": 98
+      },
+      {
+       "t": 1510,
+       "people": 183,
+       "wood": 495,
+       "stone": 48,
+       "planks": 172,
+       "food": 913,
+       "score": 91
+      },
+      {
+       "t": 1818,
+       "people": 217,
+       "wood": 548,
+       "stone": 26,
+       "planks": 244,
+       "food": 734,
+       "score": 85
+      },
+      {
+       "t": 2128,
+       "people": 249,
+       "wood": 404,
+       "stone": 21,
+       "planks": 308,
+       "food": 478,
+       "score": 84
+      },
+      {
+       "t": 2406,
+       "people": 279,
+       "wood": 232,
+       "stone": 13,
+       "planks": 357,
+       "food": 322,
+       "score": 78
+      },
+      {
+       "t": 2713,
+       "people": 297,
+       "wood": 70,
+       "stone": 68,
+       "planks": 198,
+       "food": 99,
+       "score": 64
+      },
+      {
+       "t": 3023,
+       "people": 319,
+       "wood": 46,
+       "stone": 59,
+       "planks": 94,
+       "food": 61,
+       "score": 57
+      },
+      {
+       "t": 3303,
+       "people": 330,
+       "wood": 38,
+       "stone": 269,
+       "planks": 65,
+       "food": 27,
+       "score": 62
+      },
+      {
+       "t": 3609,
+       "people": 343,
+       "wood": 4,
+       "stone": 235,
+       "planks": 13,
+       "food": 65,
+       "score": 46
+      },
+      {
+       "t": 3917,
+       "people": 357,
+       "wood": 57,
+       "stone": 116,
+       "planks": 13,
+       "food": 297,
+       "score": 57
+      },
+      {
+       "t": 4230,
+       "people": 368,
+       "wood": 17,
+       "stone": 70,
+       "planks": 61,
+       "food": 831,
+       "score": 66
+      },
+      {
+       "t": 4506,
+       "people": 383,
+       "wood": 101,
+       "stone": 36,
+       "planks": 61,
+       "food": 1091,
+       "score": 68
+      }
+     ],
+     "vsControl": {
+      "t100": -12,
+      "score": -18
+     }
+    },
+    {
+     "name": "market 150 | w4",
+     "note": "a market once 150 wood is in stock",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "marketAt": 150
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 1500,
+     "balancedAt": 1801,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 243,
+     "markets": 1,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 461,
+      "75": 676,
+      "100": 860,
+      "125": 985,
+      "150": 1204,
+      "175": 1326,
+      "200": 1510
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 56
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 46,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 65,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 69,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 89,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 91,
+       "people": 11,
+       "count": 2
+      },
+      {
+       "building": "hunting",
+       "t": 278,
+       "people": 34,
+       "count": 6
+      },
+      {
+       "building": "fishery",
+       "t": 282,
+       "people": 35,
+       "count": 6
+      },
+      {
+       "building": "school",
+       "t": 523,
+       "people": 59,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 550,
+       "people": 61,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 556,
+       "people": 61,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 577,
+       "people": 61,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 694,
+       "people": 81,
+       "count": 1
+      },
+      {
+       "building": "market",
+       "t": 1204,
+       "people": 161,
+       "count": 1
+      },
+      {
+       "building": "forester",
+       "t": 1478,
+       "people": 199,
+       "count": 2
+      },
+      {
+       "building": "mason",
+       "t": 1518,
+       "people": 202,
+       "count": 2
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 36,
+       "wood": 142,
+       "stone": 216,
+       "planks": 66,
+       "food": 239,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 68,
+       "wood": 217,
+       "stone": 147,
+       "planks": 17,
+       "food": 280,
+       "score": 94
+      },
+      {
+       "t": 924,
+       "people": 117,
+       "wood": 220,
+       "stone": 96,
+       "planks": 80,
+       "food": 776,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 161,
+       "wood": 516,
+       "stone": 63,
+       "planks": 132,
+       "food": 1005,
+       "score": 96
+      },
+      {
+       "t": 1510,
+       "people": 202,
+       "wood": 599,
+       "stone": 218,
+       "planks": 212,
+       "food": 974,
+       "score": 100
+      }
+     ],
+     "vsControl": {
+      "t100": -61,
+      "score": -1
+     }
+    },
+    {
+     "name": "market 150 | w5",
+     "note": "a market once 150 wood is in stock",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "marketAt": 150
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 1561,
+     "balancedAt": 1862,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 240,
+     "markets": 1,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 430,
+      "75": 676,
+      "100": 829,
+      "125": 985,
+      "150": 1142,
+      "175": 1264,
+      "200": 1572
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 52
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 2
+      },
+      {
+       "building": "bakery",
+       "t": 42,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 51,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 68,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 81,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 98,
+       "people": 11,
+       "count": 2
+      },
+      {
+       "building": "pasture",
+       "t": 99,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "fishery",
+       "t": 274,
+       "people": 38,
+       "count": 6
+      },
+      {
+       "building": "hunting",
+       "t": 283,
+       "people": 39,
+       "count": 7
+      },
+      {
+       "building": "school",
+       "t": 511,
+       "people": 60,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 544,
+       "people": 66,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 551,
+       "people": 66,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 564,
+       "people": 66,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 570,
+       "people": 66,
+       "count": 2
+      },
+      {
+       "building": "market",
+       "t": 1198,
+       "people": 159,
+       "count": 1
+      },
+      {
+       "building": "forester",
+       "t": 1463,
+       "people": 194,
+       "count": 2
+      },
+      {
+       "building": "mason",
+       "t": 1561,
+       "people": 205,
+       "count": 2
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 42,
+       "wood": 150,
+       "stone": 210,
+       "planks": 82,
+       "food": 249,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 67,
+       "wood": 192,
+       "stone": 126,
+       "planks": 56,
+       "food": 326,
+       "score": 100
+      },
+      {
+       "t": 924,
+       "people": 112,
+       "wood": 324,
+       "stone": 90,
+       "planks": 106,
+       "food": 793,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 164,
+       "wood": 509,
+       "stone": 54,
+       "planks": 158,
+       "food": 1041,
+       "score": 94
+      },
+      {
+       "t": 1510,
+       "people": 197,
+       "wood": 615,
+       "stone": 136,
+       "planks": 238,
+       "food": 948,
+       "score": 100
+      },
+      {
+       "t": 1818,
+       "people": 236,
+       "wood": 435,
+       "stone": 311,
+       "planks": 302,
+       "food": 743,
+       "score": 100
+      }
+     ],
+     "vsControl": {
+      "t100": 0,
+      "score": -1
+     }
+    },
+    {
+     "name": "district 5 | w0",
+     "note": "a new district starts 5 cells out (was 6)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "district": 5
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1809,
+     "balancedAt": 2110,
+     "avgScore": 95,
+     "scoreAfter100": 87,
+     "people": 223,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 552,
+      "75": 860,
+      "100": 985,
+      "125": 1204,
+      "150": 1418,
+      "175": 1603,
+      "200": 1818
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 44
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 46,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 65,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 70,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 86,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 95,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "forester",
+       "t": 226,
+       "people": 29,
+       "count": 4
+      },
+      {
+       "building": "fishery",
+       "t": 242,
+       "people": 32,
+       "count": 9
+      },
+      {
+       "building": "hunting",
+       "t": 258,
+       "people": 33,
+       "count": 9
+      },
+      {
+       "building": "school",
+       "t": 692,
+       "people": 61,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 728,
+       "people": 65,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 738,
+       "people": 65,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 746,
+       "people": 65,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 812,
+       "people": 71,
+       "count": 2
+      },
+      {
+       "building": "mason",
+       "t": 1912,
+       "people": 204,
+       "count": 4
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 34,
+       "wood": 69,
+       "stone": 216,
+       "planks": 66,
+       "food": 210,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 57,
+       "wood": 155,
+       "stone": 192,
+       "planks": 66,
+       "food": 187,
+       "score": 100
+      },
+      {
+       "t": 924,
+       "people": 89,
+       "wood": 113,
+       "stone": 117,
+       "planks": 32,
+       "food": 253,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 126,
+       "wood": 223,
+       "stone": 87,
+       "planks": 64,
+       "food": 547,
+       "score": 100
+      },
+      {
+       "t": 1510,
+       "people": 160,
+       "wood": 579,
+       "stone": 63,
+       "planks": 64,
+       "food": 626,
+       "score": 96
+      },
+      {
+       "t": 1818,
+       "people": 200,
+       "wood": 782,
+       "stone": 36,
+       "planks": 64,
+       "food": 584,
+       "score": 88
+      }
+     ],
+     "vsControl": {
+      "t100": 124,
+      "score": 12
+     }
+    },
+    {
+     "name": "district 5 | w1",
+     "note": "a new district starts 5 cells out (was 6)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "district": 5
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1981,
+     "balancedAt": 2282,
+     "avgScore": 94,
+     "scoreAfter100": 87,
+     "people": 223,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 583,
+      "75": 829,
+      "100": 1047,
+      "125": 1264,
+      "150": 1572,
+      "175": 1756,
+      "200": 2005
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 46
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 2
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 46,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 61,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 78,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 95,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 100,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "hunting",
+       "t": 420,
+       "people": 33,
+       "count": 9
+      },
+      {
+       "building": "fishery",
+       "t": 432,
+       "people": 35,
+       "count": 9
+      },
+      {
+       "building": "bar",
+       "t": 747,
+       "people": 71,
+       "count": 2
+      },
+      {
+       "building": "school",
+       "t": 884,
+       "people": 83,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 902,
+       "people": 87,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 919,
+       "people": 87,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 1021,
+       "people": 101,
+       "count": 1
+      },
+      {
+       "building": "mason",
+       "t": 2192,
+       "people": 215,
+       "count": 2
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 25,
+       "wood": 151,
+       "stone": 240,
+       "planks": 66,
+       "food": 211,
+       "score": 99
+      },
+      {
+       "t": 614,
+       "people": 57,
+       "wood": 209,
+       "stone": 186,
+       "planks": 66,
+       "food": 117,
+       "score": 100
+      },
+      {
+       "t": 924,
+       "people": 87,
+       "wood": 184,
+       "stone": 120,
+       "planks": 17,
+       "food": 625,
+       "score": 92
+      },
+      {
+       "t": 1204,
+       "people": 113,
+       "wood": 149,
+       "stone": 90,
+       "planks": 48,
+       "food": 1156,
+       "score": 98
+      },
+      {
+       "t": 1510,
+       "people": 145,
+       "wood": 245,
+       "stone": 69,
+       "planks": 114,
+       "food": 1494,
+       "score": 96
+      },
+      {
+       "t": 1818,
+       "people": 177,
+       "wood": 421,
+       "stone": 45,
+       "planks": 186,
+       "food": 1725,
+       "score": 89
+      },
+      {
+       "t": 2128,
+       "people": 211,
+       "wood": 616,
+       "stone": 33,
+       "planks": 266,
+       "food": 1923,
+       "score": 87
+      }
+     ],
+     "vsControl": {
+      "t100": 120,
+      "score": -3
+     }
+    },
+    {
+     "name": "district 5 | w2",
+     "note": "a new district starts 5 cells out (was 6)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "district": 5
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 2101,
+     "balancedAt": 2402,
+     "avgScore": 94,
+     "scoreAfter100": 86,
+     "people": 227,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 246,
+      "50": 614,
+      "75": 860,
+      "100": 1080,
+      "125": 1264,
+      "150": 1510,
+      "175": 1849,
+      "200": 2128
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 44
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 5
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 47,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 63,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 87,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 92,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 112,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "hunting",
+       "t": 556,
+       "people": 47,
+       "count": 8
+      },
+      {
+       "building": "fishery",
+       "t": 564,
+       "people": 48,
+       "count": 7
+      },
+      {
+       "building": "school",
+       "t": 976,
+       "people": 95,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 1003,
+       "people": 95,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 1026,
+       "people": 98,
+       "count": 2
+      },
+      {
+       "building": "weaver",
+       "t": 1220,
+       "people": 118,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 1227,
+       "people": 118,
+       "count": 1
+      },
+      {
+       "building": "mason",
+       "t": 2219,
+       "people": 208,
+       "count": 5
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 25,
+       "wood": 190,
+       "stone": 243,
+       "planks": 66,
+       "food": 237,
+       "score": 98
+      },
+      {
+       "t": 614,
+       "people": 53,
+       "wood": 246,
+       "stone": 204,
+       "planks": 122,
+       "food": 104,
+       "score": 100
+      },
+      {
+       "t": 924,
+       "people": 90,
+       "wood": 121,
+       "stone": 144,
+       "planks": 186,
+       "food": 301,
+       "score": 98
+      },
+      {
+       "t": 1204,
+       "people": 118,
+       "wood": 196,
+       "stone": 78,
+       "planks": 120,
+       "food": 436,
+       "score": 100
+      },
+      {
+       "t": 1510,
+       "people": 150,
+       "wood": 349,
+       "stone": 57,
+       "planks": 120,
+       "food": 661,
+       "score": 95
+      },
+      {
+       "t": 1818,
+       "people": 173,
+       "wood": 564,
+       "stone": 42,
+       "planks": 120,
+       "food": 779,
+       "score": 90
+      },
+      {
+       "t": 2128,
+       "people": 200,
+       "wood": 801,
+       "stone": 30,
+       "planks": 120,
+       "food": 848,
+       "score": 86
+      }
+     ],
+     "vsControl": {
+      "t100": 420,
+      "score": -2
+     }
+    },
+    {
+     "name": "district 5 | w3",
+     "note": "a new district starts 5 cells out (was 6)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "district": 5
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 2062,
+     "balancedAt": 3148,
+     "avgScore": 77,
+     "scoreAfter100": 77,
+     "people": 249,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 491,
+      "75": 736,
+      "100": 1016,
+      "125": 1264,
+      "150": 1388,
+      "175": 1694,
+      "200": 2067
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 46
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 6
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 3
+      },
+      {
+       "building": "sawmill",
+       "t": 64,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 67,
+       "people": 11,
+       "count": 3
+      },
+      {
+       "building": "barn",
+       "t": 87,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 101,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 112,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "forester",
+       "t": 236,
+       "people": 29,
+       "count": 17
+      },
+      {
+       "building": "hunting",
+       "t": 516,
+       "people": 51,
+       "count": 4
+      },
+      {
+       "building": "fishery",
+       "t": 607,
+       "people": 57,
+       "count": 4
+      },
+      {
+       "building": "bar",
+       "t": 671,
+       "people": 66,
+       "count": 2
+      },
+      {
+       "building": "mason",
+       "t": 1839,
+       "people": 183,
+       "count": 14
+      },
+      {
+       "building": "school",
+       "t": 2907,
+       "people": 234,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 2911,
+       "people": 234,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 2930,
+       "people": 234,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 2947,
+       "people": 235,
+       "count": 1
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 35,
+       "wood": 65,
+       "stone": 216,
+       "planks": 66,
+       "food": 199,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 57,
+       "wood": 103,
+       "stone": 156,
+       "planks": 66,
+       "food": 74,
+       "score": 97
+      },
+      {
+       "t": 924,
+       "people": 91,
+       "wood": 0,
+       "stone": 81,
+       "planks": 51,
+       "food": 284,
+       "score": 80
+      },
+      {
+       "t": 1204,
+       "people": 122,
+       "wood": 20,
+       "stone": 54,
+       "planks": 23,
+       "food": 503,
+       "score": 74
+      },
+      {
+       "t": 1510,
+       "people": 155,
+       "wood": 16,
+       "stone": 27,
+       "planks": 20,
+       "food": 749,
+       "score": 60
+      },
+      {
+       "t": 1818,
+       "people": 183,
+       "wood": 4,
+       "stone": 12,
+       "planks": 31,
+       "food": 851,
+       "score": 57
+      },
+      {
+       "t": 2128,
+       "people": 207,
+       "wood": 4,
+       "stone": 0,
+       "planks": 44,
+       "food": 954,
+       "score": 58
+      },
+      {
+       "t": 2406,
+       "people": 218,
+       "wood": 63,
+       "stone": 0,
+       "planks": 60,
+       "food": 999,
+       "score": 69
+      },
+      {
+       "t": 2713,
+       "people": 229,
+       "wood": 141,
+       "stone": 26,
+       "planks": 60,
+       "food": 977,
+       "score": 85
+      },
+      {
+       "t": 3023,
+       "people": 235,
+       "wood": 244,
+       "stone": 92,
+       "planks": 50,
+       "food": 952,
+       "score": 96
+      }
+     ],
+     "vsControl": {
+      "t100": 410,
+      "score": -19
+     }
+    },
+    {
+     "name": "district 5 | w4",
+     "note": "a new district starts 5 cells out (was 6)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "district": 5
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 1822,
+     "balancedAt": 2123,
+     "avgScore": 98,
+     "scoreAfter100": 100,
+     "people": 255,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 491,
+      "75": 736,
+      "100": 924,
+      "125": 1142,
+      "150": 1264,
+      "175": 1633,
+      "200": 1849
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 59
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 46,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 65,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 70,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 93,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 97,
+       "people": 11,
+       "count": 2
+      },
+      {
+       "building": "hunting",
+       "t": 295,
+       "people": 34,
+       "count": 6
+      },
+      {
+       "building": "fishery",
+       "t": 299,
+       "people": 35,
+       "count": 6
+      },
+      {
+       "building": "school",
+       "t": 555,
+       "people": 60,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 557,
+       "people": 60,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 698,
+       "people": 68,
+       "count": 2
+      },
+      {
+       "building": "sheepfold",
+       "t": 746,
+       "people": 75,
+       "count": 1
+      },
+      {
+       "building": "forester",
+       "t": 752,
+       "people": 75,
+       "count": 2
+      },
+      {
+       "building": "weaver",
+       "t": 818,
+       "people": 83,
+       "count": 1
+      },
+      {
+       "building": "mason",
+       "t": 1581,
+       "people": 174,
+       "count": 2
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 35,
+       "wood": 115,
+       "stone": 222,
+       "planks": 74,
+       "food": 210,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 61,
+       "wood": 243,
+       "stone": 168,
+       "planks": 50,
+       "food": 315,
+       "score": 100
+      },
+      {
+       "t": 924,
+       "people": 100,
+       "wood": 291,
+       "stone": 111,
+       "planks": 40,
+       "food": 593,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 135,
+       "wood": 509,
+       "stone": 81,
+       "planks": 112,
+       "food": 888,
+       "score": 100
+      },
+      {
+       "t": 1510,
+       "people": 167,
+       "wood": 729,
+       "stone": 169,
+       "planks": 184,
+       "food": 984,
+       "score": 99
+      },
+      {
+       "t": 1818,
+       "people": 199,
+       "wood": 590,
+       "stone": 316,
+       "planks": 256,
+       "food": 1097,
+       "score": 100
+      }
+     ],
+     "vsControl": {
+      "t100": 261,
+      "score": 0
+     }
+    },
+    {
+     "name": "district 5 | w5",
+     "note": "a new district starts 5 cells out (was 6)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "district": 5
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 1740,
+     "balancedAt": 2042,
+     "avgScore": 98,
+     "scoreAfter100": 99,
+     "people": 234,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 552,
+      "75": 860,
+      "100": 1047,
+      "125": 1234,
+      "150": 1388,
+      "175": 1572,
+      "200": 1756
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 44
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 8
+      },
+      {
+       "building": "bakery",
+       "t": 42,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 51,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 68,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 92,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 93,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 114,
+       "people": 11,
+       "count": 2
+      },
+      {
+       "building": "hunting",
+       "t": 287,
+       "people": 34,
+       "count": 13
+      },
+      {
+       "building": "fishery",
+       "t": 290,
+       "people": 35,
+       "count": 13
+      },
+      {
+       "building": "brewery",
+       "t": 583,
+       "people": 57,
+       "count": 1
+      },
+      {
+       "building": "school",
+       "t": 586,
+       "people": 57,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 603,
+       "people": 59,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 607,
+       "people": 59,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 630,
+       "people": 59,
+       "count": 2
+      },
+      {
+       "building": "forester",
+       "t": 666,
+       "people": 59,
+       "count": 2
+      },
+      {
+       "building": "mason",
+       "t": 694,
+       "people": 59,
+       "count": 2
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 36,
+       "wood": 134,
+       "stone": 219,
+       "planks": 66,
+       "food": 227,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 59,
+       "wood": 274,
+       "stone": 168,
+       "planks": 60,
+       "food": 334,
+       "score": 100
+      },
+      {
+       "t": 924,
+       "people": 86,
+       "wood": 244,
+       "stone": 123,
+       "planks": 104,
+       "food": 526,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 121,
+       "wood": 465,
+       "stone": 107,
+       "planks": 168,
+       "food": 645,
+       "score": 100
+      },
+      {
+       "t": 1510,
+       "people": 163,
+       "wood": 685,
+       "stone": 264,
+       "planks": 240,
+       "food": 599,
+       "score": 100
+      },
+      {
+       "t": 1818,
+       "people": 211,
+       "wood": 478,
+       "stone": 364,
+       "planks": 312,
+       "food": 474,
+       "score": 100
+      }
+     ],
+     "vsControl": {
+      "t100": 179,
+      "score": 0
+     }
+    },
+    {
+     "name": "hut reach 12 | w0",
+     "note": "resource huts within 12 cells of their trees or rock (was 14)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "hutReach": 12
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1685,
+     "balancedAt": 4688,
+     "avgScore": 83,
+     "scoreAfter100": 76,
+     "people": 401,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 522,
+      "75": 798,
+      "100": 985,
+      "125": 1173,
+      "150": 1264,
+      "175": 1510,
+      "200": 1694
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 45
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 26
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 13
+      },
+      {
+       "building": "bakery",
+       "t": 46,
+       "people": 9,
+       "count": 13
+      },
+      {
+       "building": "sawmill",
+       "t": 65,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 69,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 89,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 102,
+       "people": 11,
+       "count": 2
+      },
+      {
+       "building": "fishery",
+       "t": 272,
+       "people": 34,
+       "count": 26
+      },
+      {
+       "building": "hunting",
+       "t": 273,
+       "people": 35,
+       "count": 27
+      },
+      {
+       "building": "forester",
+       "t": 318,
+       "people": 38,
+       "count": 4
+      },
+      {
+       "building": "brewery",
+       "t": 520,
+       "people": 51,
+       "count": 1
+      },
+      {
+       "building": "school",
+       "t": 548,
+       "people": 55,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 555,
+       "people": 55,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 573,
+       "people": 55,
+       "count": 19
+      },
+      {
+       "building": "weaver",
+       "t": 594,
+       "people": 55,
+       "count": 1
+      },
+      {
+       "building": "mason",
+       "t": 1929,
+       "people": 218,
+       "count": 4
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 38,
+       "wood": 43,
+       "stone": 210,
+       "planks": 66,
+       "food": 234,
+       "score": 98
+      },
+      {
+       "t": 614,
+       "people": 59,
+       "wood": 83,
+       "stone": 147,
+       "planks": 16,
+       "food": 280,
+       "score": 95
+      },
+      {
+       "t": 924,
+       "people": 98,
+       "wood": 169,
+       "stone": 111,
+       "planks": 64,
+       "food": 550,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 135,
+       "wood": 472,
+       "stone": 90,
+       "planks": 64,
+       "food": 636,
+       "score": 100
+      },
+      {
+       "t": 1510,
+       "people": 179,
+       "wood": 769,
+       "stone": 57,
+       "planks": 64,
+       "food": 625,
+       "score": 92
+      },
+      {
+       "t": 1818,
+       "people": 211,
+       "wood": 815,
+       "stone": 27,
+       "planks": 64,
+       "food": 351,
+       "score": 86
+      },
+      {
+       "t": 2128,
+       "people": 233,
+       "wood": 700,
+       "stone": 10,
+       "planks": 64,
+       "food": 329,
+       "score": 81
+      },
+      {
+       "t": 2406,
+       "people": 251,
+       "wood": 634,
+       "stone": 28,
+       "planks": 64,
+       "food": 396,
+       "score": 85
+      },
+      {
+       "t": 2713,
+       "people": 280,
+       "wood": 550,
+       "stone": 24,
+       "planks": 64,
+       "food": 378,
+       "score": 82
+      },
+      {
+       "t": 3023,
+       "people": 291,
+       "wood": 436,
+       "stone": 19,
+       "planks": 64,
+       "food": 344,
+       "score": 78
+      },
+      {
+       "t": 3303,
+       "people": 301,
+       "wood": 380,
+       "stone": 22,
+       "planks": 52,
+       "food": 117,
+       "score": 64
+      },
+      {
+       "t": 3609,
+       "people": 306,
+       "wood": 348,
+       "stone": 62,
+       "planks": 16,
+       "food": 19,
+       "score": 56
+      },
+      {
+       "t": 3917,
+       "people": 319,
+       "wood": 489,
+       "stone": 398,
+       "planks": 1,
+       "food": 210,
+       "score": 69
+      },
+      {
+       "t": 4230,
+       "people": 343,
+       "wood": 390,
+       "stone": 358,
+       "planks": 17,
+       "food": 147,
+       "score": 70
+      },
+      {
+       "t": 4506,
+       "people": 374,
+       "wood": 327,
+       "stone": 334,
+       "planks": 17,
+       "food": 710,
+       "score": 84
+      }
+     ],
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "hut reach 12 | w1",
+     "note": "resource huts within 12 cells of their trees or rock (was 14)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "hutReach": 12
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 1861,
+     "balancedAt": 2162,
+     "avgScore": 97,
+     "scoreAfter100": 100,
+     "people": 235,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 430,
+      "50": 736,
+      "75": 985,
+      "100": 1142,
+      "125": 1326,
+      "150": 1541,
+      "175": 1694,
+      "200": 1879
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 49
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 46,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 61,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 78,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 81,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 98,
+       "people": 11,
+       "count": 2
+      },
+      {
+       "building": "fishery",
+       "t": 516,
+       "people": 36,
+       "count": 6
+      },
+      {
+       "building": "hunting",
+       "t": 522,
+       "people": 37,
+       "count": 6
+      },
+      {
+       "building": "forester",
+       "t": 586,
+       "people": 41,
+       "count": 2
+      },
+      {
+       "building": "mason",
+       "t": 604,
+       "people": 42,
+       "count": 2
+      },
+      {
+       "building": "bar",
+       "t": 911,
+       "people": 74,
+       "count": 2
+      },
+      {
+       "building": "school",
+       "t": 1059,
+       "people": 97,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 1062,
+       "people": 97,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 1088,
+       "people": 97,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 1090,
+       "people": 97,
+       "count": 1
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 23,
+       "wood": 142,
+       "stone": 243,
+       "planks": 66,
+       "food": 231,
+       "score": 96
+      },
+      {
+       "t": 614,
+       "people": 42,
+       "wood": 310,
+       "stone": 216,
+       "planks": 66,
+       "food": 116,
+       "score": 100
+      },
+      {
+       "t": 924,
+       "people": 74,
+       "wood": 340,
+       "stone": 162,
+       "planks": 42,
+       "food": 247,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 110,
+       "wood": 401,
+       "stone": 134,
+       "planks": 24,
+       "food": 672,
+       "score": 95
+      },
+      {
+       "t": 1510,
+       "people": 147,
+       "wood": 547,
+       "stone": 136,
+       "planks": 91,
+       "food": 891,
+       "score": 100
+      },
+      {
+       "t": 1818,
+       "people": 192,
+       "wood": 807,
+       "stone": 160,
+       "planks": 155,
+       "food": 937,
+       "score": 99
+      },
+      {
+       "t": 2128,
+       "people": 227,
+       "wood": 767,
+       "stone": 551,
+       "planks": 227,
+       "food": 898,
+       "score": 100
+      }
+     ],
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "hut reach 12 | w2",
+     "note": "resource huts within 12 cells of their trees or rock (was 14)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "hutReach": 12
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 1681,
+     "balancedAt": 1982,
+     "avgScore": 96,
+     "scoreAfter100": 93,
+     "people": 236,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 184,
+      "50": 461,
+      "75": 676,
+      "100": 893,
+      "125": 1047,
+      "150": 1234,
+      "175": 1479,
+      "200": 1694
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 40
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 47,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 63,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 79,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 84,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 97,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "hunting",
+       "t": 279,
+       "people": 34,
+       "count": 18
+      },
+      {
+       "building": "fishery",
+       "t": 297,
+       "people": 35,
+       "count": 17
+      },
+      {
+       "building": "school",
+       "t": 455,
+       "people": 50,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 471,
+       "people": 50,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 475,
+       "people": 50,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 574,
+       "people": 67,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 595,
+       "people": 67,
+       "count": 2
+      },
+      {
+       "building": "forester",
+       "t": 639,
+       "people": 69,
+       "count": 2
+      },
+      {
+       "building": "mason",
+       "t": 658,
+       "people": 69,
+       "count": 1
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 36,
+       "wood": 132,
+       "stone": 216,
+       "planks": 58,
+       "food": 237,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 68,
+       "wood": 297,
+       "stone": 153,
+       "planks": 20,
+       "food": 248,
+       "score": 97
+      },
+      {
+       "t": 924,
+       "people": 107,
+       "wood": 343,
+       "stone": 105,
+       "planks": 56,
+       "food": 444,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 147,
+       "wood": 586,
+       "stone": 87,
+       "planks": 88,
+       "food": 535,
+       "score": 100
+      },
+      {
+       "t": 1510,
+       "people": 187,
+       "wood": 526,
+       "stone": 61,
+       "planks": 160,
+       "food": 483,
+       "score": 94
+      },
+      {
+       "t": 1818,
+       "people": 216,
+       "wood": 341,
+       "stone": 52,
+       "planks": 232,
+       "food": 562,
+       "score": 91
+      }
+     ],
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "hut reach 12 | w3",
+     "note": "resource huts within 12 cells of their trees or rock (was 14)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "hutReach": 12
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 1652,
+     "balancedAt": 1953,
+     "avgScore": 96,
+     "scoreAfter100": 100,
+     "people": 232,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 491,
+      "75": 706,
+      "100": 924,
+      "125": 1080,
+      "150": 1264,
+      "175": 1388,
+      "200": 1663
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 50
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 64,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 67,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 90,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 104,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 112,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "fishery",
+       "t": 279,
+       "people": 34,
+       "count": 6
+      },
+      {
+       "building": "hunting",
+       "t": 283,
+       "people": 35,
+       "count": 7
+      },
+      {
+       "building": "forester",
+       "t": 299,
+       "people": 36,
+       "count": 4
+      },
+      {
+       "building": "school",
+       "t": 623,
+       "people": 71,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 634,
+       "people": 71,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 638,
+       "people": 71,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 654,
+       "people": 71,
+       "count": 2
+      },
+      {
+       "building": "weaver",
+       "t": 660,
+       "people": 74,
+       "count": 1
+      },
+      {
+       "building": "mason",
+       "t": 1917,
+       "people": 227,
+       "count": 2
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 36,
+       "wood": 52,
+       "stone": 216,
+       "planks": 66,
+       "food": 208,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 70,
+       "wood": 149,
+       "stone": 156,
+       "planks": 51,
+       "food": 280,
+       "score": 100
+      },
+      {
+       "t": 924,
+       "people": 108,
+       "wood": 109,
+       "stone": 93,
+       "planks": 56,
+       "food": 531,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 138,
+       "wood": 250,
+       "stone": 66,
+       "planks": 112,
+       "food": 827,
+       "score": 98
+      },
+      {
+       "t": 1510,
+       "people": 183,
+       "wood": 515,
+       "stone": 48,
+       "planks": 184,
+       "food": 915,
+       "score": 91
+      },
+      {
+       "t": 1818,
+       "people": 217,
+       "wood": 590,
+       "stone": 150,
+       "planks": 256,
+       "food": 855,
+       "score": 100
+      }
+     ],
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "hut reach 12 | w4",
+     "note": "resource huts within 12 cells of their trees or rock (was 14)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "hutReach": 12
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 1561,
+     "balancedAt": 1862,
+     "avgScore": 98,
+     "scoreAfter100": 100,
+     "people": 243,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 461,
+      "75": 676,
+      "100": 860,
+      "125": 985,
+      "150": 1204,
+      "175": 1326,
+      "200": 1572
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 53
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 37,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "bakery",
+       "t": 46,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 65,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 69,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "pasture",
+       "t": 89,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 91,
+       "people": 11,
+       "count": 2
+      },
+      {
+       "building": "hunting",
+       "t": 278,
+       "people": 34,
+       "count": 6
+      },
+      {
+       "building": "fishery",
+       "t": 282,
+       "people": 35,
+       "count": 6
+      },
+      {
+       "building": "school",
+       "t": 523,
+       "people": 59,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 550,
+       "people": 61,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 556,
+       "people": 61,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 577,
+       "people": 61,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 694,
+       "people": 81,
+       "count": 1
+      },
+      {
+       "building": "forester",
+       "t": 1425,
+       "people": 193,
+       "count": 2
+      },
+      {
+       "building": "mason",
+       "t": 1517,
+       "people": 196,
+       "count": 2
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 36,
+       "wood": 142,
+       "stone": 216,
+       "planks": 66,
+       "food": 239,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 68,
+       "wood": 217,
+       "stone": 147,
+       "planks": 17,
+       "food": 280,
+       "score": 94
+      },
+      {
+       "t": 924,
+       "people": 117,
+       "wood": 220,
+       "stone": 96,
+       "planks": 80,
+       "food": 776,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 161,
+       "wood": 516,
+       "stone": 66,
+       "planks": 144,
+       "food": 1003,
+       "score": 97
+      },
+      {
+       "t": 1510,
+       "people": 196,
+       "wood": 643,
+       "stone": 228,
+       "planks": 224,
+       "food": 1079,
+       "score": 100
+      },
+      {
+       "t": 1818,
+       "people": 242,
+       "wood": 494,
+       "stone": 302,
+       "planks": 296,
+       "food": 927,
+       "score": 100
+      }
+     ],
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    },
+    {
+     "name": "hut reach 12 | w5",
+     "note": "resource huts within 12 cells of their trees or rock (was 14)",
+     "changed": {
+      "freeCarryShare": 0.36,
+      "idleHoard": 70,
+      "hutReach": 12
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 1561,
+     "balancedAt": 1862,
+     "avgScore": 98,
+     "scoreAfter100": 100,
+     "people": 244,
+     "markets": 0,
+     "coins": 0,
+     "milestones": {
+      "25": 215,
+      "50": 430,
+      "75": 676,
+      "100": 829,
+      "125": 985,
+      "150": 1142,
+      "175": 1264,
+      "200": 1572
+     },
+     "buildOrder": [
+      {
+       "building": "townhall",
+       "t": 0,
+       "people": 5,
+       "count": 1
+      },
+      {
+       "building": "house",
+       "t": 8,
+       "people": 7,
+       "count": 56
+      },
+      {
+       "building": "farm",
+       "t": 20,
+       "people": 7,
+       "count": 2
+      },
+      {
+       "building": "bakery",
+       "t": 42,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "mill",
+       "t": 51,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "sawmill",
+       "t": 68,
+       "people": 9,
+       "count": 1
+      },
+      {
+       "building": "barn",
+       "t": 81,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "store",
+       "t": 98,
+       "people": 11,
+       "count": 2
+      },
+      {
+       "building": "pasture",
+       "t": 99,
+       "people": 11,
+       "count": 1
+      },
+      {
+       "building": "fishery",
+       "t": 274,
+       "people": 38,
+       "count": 6
+      },
+      {
+       "building": "hunting",
+       "t": 283,
+       "people": 39,
+       "count": 7
+      },
+      {
+       "building": "school",
+       "t": 511,
+       "people": 60,
+       "count": 1
+      },
+      {
+       "building": "brewery",
+       "t": 544,
+       "people": 66,
+       "count": 1
+      },
+      {
+       "building": "sheepfold",
+       "t": 551,
+       "people": 66,
+       "count": 1
+      },
+      {
+       "building": "weaver",
+       "t": 564,
+       "people": 66,
+       "count": 1
+      },
+      {
+       "building": "bar",
+       "t": 570,
+       "people": 66,
+       "count": 2
+      },
+      {
+       "building": "forester",
+       "t": 1414,
+       "people": 193,
+       "count": 2
+      },
+      {
+       "building": "mason",
+       "t": 1453,
+       "people": 193,
+       "count": 2
+      }
+     ],
+     "series": [
+      {
+       "t": 307,
+       "people": 42,
+       "wood": 150,
+       "stone": 210,
+       "planks": 82,
+       "food": 249,
+       "score": 100
+      },
+      {
+       "t": 614,
+       "people": 67,
+       "wood": 192,
+       "stone": 126,
+       "planks": 56,
+       "food": 326,
+       "score": 100
+      },
+      {
+       "t": 924,
+       "people": 112,
+       "wood": 324,
+       "stone": 90,
+       "planks": 106,
+       "food": 793,
+       "score": 100
+      },
+      {
+       "t": 1204,
+       "people": 164,
+       "wood": 509,
+       "stone": 57,
+       "planks": 170,
+       "food": 1041,
+       "score": 94
+      },
+      {
+       "t": 1510,
+       "people": 196,
+       "wood": 582,
+       "stone": 179,
+       "planks": 250,
+       "food": 1116,
+       "score": 100
+      },
+      {
+       "t": 1818,
+       "people": 239,
+       "wood": 423,
+       "stone": 312,
+       "planks": 314,
+       "food": 1088,
+       "score": 100
+      }
+     ],
+     "vsControl": {
+      "t100": 0,
+      "score": 0
+     }
+    }
+   ]
   }
  ]
 }
