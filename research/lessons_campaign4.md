@@ -117,3 +117,16 @@ Written after a review of the assist check, the diagnostic, the replay and the b
 7. **Save the data and the map each time.** `planning/campaign4/pop-maps/` has every sweep; `research/campaign4-pop-runs.json` has the compact rows. The build order came from re-running the winner with `firsts` (when each building first appears), not from guessing.
 8. **Long runs: background them.** Checks of every level take minutes; run them with `setsid nohup` and watch with a Monitor, or a worker restart loses them.
 9. **Free play is the reference; chapters follow it.** The chapter goals proposal (`planning/campaign4/free-play-build-order.md`) is worked back from the best free-play run.
+
+## Free play, 100 people: checkpoint and lessons (4 Dec, rounds 1 to 9)
+
+- **A gain has to hold on a second seed.** Hut reach 10 looked 7 s faster on seed 0 (rounds 7 and 8), and on seed 1 it was identical in all six valleys (round 9). Seed 0 alone picked a winner that was noise. Confirm every candidate on two seeds, all six valleys, before keeping it.
+- **Check the valleys one by one, not the mean.** A mean of -7 s came from one valley at -37 s and the rest at zero. The per-valley difference (the control against the candidate in each valley) is the table to read.
+- **Seed matters as much as a weight.** The control setting averaged 15:22 on seed 0 and 18:37 on seed 1. Compare settings only on the same seeds.
+- **Say which median.** The population milestone (from the trace, every 30 s) and each run's own time to 100 differ by about 20 s (16:55 against 16:36). Name the one used in every number.
+- **Count finished buildings.** `firsts` records a building when it is in the finished list, not when it is placed. Build times are completion times; say so in any build list.
+- **A build list has to name every type.** The first 100-people list counted houses as one number, so the housing steps were missing and the list seemed to stop at 77 people. Give every building its own step, and the housing steps too.
+- **Save the record as the round runs.** The stock series was empty at first because the sampling tested `t % 300 === 0`, and the trace samples are not on those marks. The fix (the first sample at or after each mark) and a backfill of rounds 1 to 7 were needed. Test a recorder on one run before a round, and check that its output has data.
+- **Look at the food and housing when the population grows.** The food low point (about 119 in one valley, around 10 minutes) was close, and no cheese maker is built by 100 people. So the cheese chain, the cottage and the manor are missing from the build. Check each building type's unlock rule against what the build actually makes.
+- **Don't say "saved" until it is in the repo.** The build list was offered as saved before it was written. Commit, then report it.
+- **Keep the search honest about the baseline.** The control (carriers 0.36, hoard 70) is the best setting on seed 0, and on seed 1 nothing beat it. Name it the baseline, not the optimum.
