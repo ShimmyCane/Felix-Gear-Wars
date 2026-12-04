@@ -70,7 +70,8 @@ function play(v) {
     // buildOrder: each building in the order it first appears, with the game second and the people then
     const buildOrderOf = function (firsts) { return Object.keys(firsts || {}).map(function (b) { const e = (firsts[b] || []).find(function (x) { return x; }); return e ? { building: b, t: e.t, people: e.people, count: firsts[b].filter(function (x) { return x; }).length } : null; }).filter(Boolean).sort(function (a, b) { return a.t - b.t; }); };
     // series: the stock and the people every 5 minutes of game time (wood, stone, planks, food, people, balance score)
-    const seriesOf = function (tr) { return (tr || []).filter(function (p) { return p.t % 300 === 0; }).map(function (p) { return { t: p.t, people: p.people, wood: p.wood, stone: p.stone, planks: p.planks, food: p.food, score: p.score }; }); };
+    // the first trace sample at or after each 5-minute mark (the trace samples every 30 s, starting at about 30 s, so not exactly on the mark)
+    const seriesOf = function (tr) { const out = []; const last = (tr || []).length ? tr[tr.length - 1].t : 0; for (let m = 300; m <= last; m += 300) { const p = tr.find(function (x) { return x.t >= m; }); if (p) out.push({ t: p.t, people: p.people, wood: p.wood, stone: p.stone, planks: p.planks, food: p.food, score: p.score }); } return out; };
     const setting = function (name) { return String(name).split(' | ')[0]; };
     const controlSetting = slim[0] ? setting(slim[0].name) : '';
     const sameValley = function (r) { return slim.find(function (x) { return setting(x.name) === controlSetting && (meta(x.name).world || 0) === (meta(r.name).world || 0); }) || {}; };
