@@ -442,7 +442,9 @@
       .sort(function (a, b) { return (a.x + a.y) - (b.x + b.y) || a.z - b.z; });
     const ox = SY * G.hw + 4;                            // the footprint's far corner sits at the left edge
     for (const v of vs) drawCube(g, ox, oy, v, G);
-    cv.dw = width; cv.dh = hgt; cv.ax = ox; cv.ay = ay;
+    // the anchor is the footprint's centre on the ground: (SX/2, SY/2) in voxels. Its x is (SX - SY)/2 cells' worth from
+    // the far corner, which is only zero for a square footprint (a 1x2 hut was drawn half a cell off, swinging side to side as the valley turned)
+    cv.dw = width; cv.dh = hgt; cv.ax = ox + (SX - SY) / 2 * G.hw; cv.ay = ay;
     sprites.set(id, cv);
     return cv;
   }

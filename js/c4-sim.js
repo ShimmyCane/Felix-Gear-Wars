@@ -1116,11 +1116,27 @@
   var LABOUR = { supply: 1, labour: 1, haul: 1, run: 1, meal: 1 };
   // With the assist on, a larger share of the adults may build at once (the valley is then built faster).
   function laborCap(S) { return Math.max(1, Math.floor((S.carryReserve ? ASSIST_LABOUR : W.laborShare) * S.villagers.filter(isAdult).length)); }
-  function laborers(S) { return S.villagers.filter(function (v) { return v.task && isAdult(v) && LABOUR[v.task.kind] && v.task.kind !== 'labour'; }).length; }
+  function laborers(S) { return S.villagers.filter(function (v) { return v.task && isAdult(v) && LABOUR[v.task.kind] && v.task.kind !== 'labour' && !v.task.own; }).length; }
   // The day: the last nightLength seconds of each year are night.
   function isNight(S) { return (S.t % W.year) >= W.year - W.nightLength; }
 
   // ---- the dispatcher: what needs doing, most urgent first ----
+  // An item someone is waiting for that the stock cannot give: a working building short of it for its next cycle,
+  // or a site still missing it. Output of this item is then carried before its building's store is full.
+  var LOW_STOCK = 12;   // below this, a building's output goes to the stock a load at a time, not only when its store is full
+  function wanted(S, item) {
+    if (!item) return false;
+    var short = 0;
+    S.buildings.forEach(function (c) {
+      var d = def(c.type);
+      if (!c.worker || c.paused || !d.uses || !d.uses[item]) return;
+      short += Math.max(0, d.uses[item] - (c.inbox[item] || 0));
+    });
+    S.sites.forEach(function (site) {
+      if (site.cost[item]) short += Math.max(0, site.cost[item] - site.got[item] - site.claimed[item]);
+    });
+    return short > 0 && available(S, item) < short;
+  }
   function requests(S) {
     var R = [];
     S.sites.forEach(function (site) {
@@ -1145,6 +1161,12 @@
         var fed = !d.uses || Object.keys(d.uses).every(function (i) { return (b.inbox[i] || 0) >= d.uses[i]; });
         // among full buildings, the one that has waited longest for a haul goes first (so none is left out)
         R.push({ kind: 'haul', ref: b, prio: fed ? 1 : 2, urgency: Math.min(1, (S.t - (b.haulDoneT || -999)) / 180), at: pointOf(b) });
+      } else if (b.buffer >= 1 && !b.haulers && wanted(S, outputOf(b))) {
+        // not full, but a workplace or a site is waiting for this and the stock has none to give: carry it now
+        R.push({ kind: 'haul', ref: b, prio: 1, urgency: 0.5, at: pointOf(b) });
+      } else if (b.buffer >= W.carryOut && !b.haulers && outputOf(b) && (S.stock[outputOf(b)] || 0) < LOW_STOCK) {
+        // a full load is ready and the stock is low on it: carry it now, so the stock shows what the valley has
+        R.push({ kind: 'haul', ref: b, prio: 2, urgency: 0.3, at: pointOf(b) });
       }
       if ((d.uses || d.alt) && b.worker && !b.paused) for (var item in Object.assign({}, d.uses, d.alt)) {
         var have = b.inbox[item] || 0, cap2 = storeOf(b);
@@ -1309,6 +1331,12 @@
       if (r.kind === 'run' && r.prio === 1 && r.ref.worker && isWorkplace(r.ref)) {
         var mine0 = villagerOf(S, r.ref.worker);
         if (mine0 && !mine0.task && assignRequest(S, mine0, r)) return;
+      }
+      // a full workplace: its own worker takes the load out (to the building that uses it, else the store) and comes
+      // back, rather than wait for a carrier. This trip is not counted against the carriers' cap.
+      if (r.kind === 'haul' && r.ref.worker && isWorkplace(r.ref)) {
+        var mine1 = villagerOf(S, r.ref.worker);
+        if (mine1 && !mine1.task && assignRequest(S, mine1, r)) { mine1.task.own = true; return; }
       }
       // carrying is capped (a small share of the adults); building takes whoever is idle; families carry their own meals
       if (surge && LABOUR[r.kind] && r.kind !== 'meal' && r.kind !== 'labour') return;   // in a surge the carrying waits: the people build
@@ -1609,16 +1637,26 @@
     });
     if (b.mode === 'prospect') mature = null;          // prospecting: plant, do not fell
     if (b.mode === 'harvest') stump = null;            // harvesting: fell, do not plant
-    var target = clear || stump || mature, fresh = null;
+    // on auto the forester takes turns: fell a tree, then plant a stump, so the wood keeps coming and the woods grow back
+    var fellNext = b.lastDoing !== 'fell';
+    var target = clear || (fellNext ? (mature || stump) : (stump || mature)), fresh = null;
     // nothing to fell or plant: a new sapling (prospecting, and auto when the wood has run out; harvesters only fell)
     if (!target && b.mode !== 'harvest') { fresh = freshPlot(S, hp); if (!fresh) return false; target = fresh; }
     if (!target) return false;
-    var tp = { x: target.cx + 0.5, y: target.cy + 0.5 }, planting = !clear && !!stump;
-    var k = { kind: 'forest', ref: b, i: 0, t: 0, end: hp, doing: clear ? 'clear' : (planting || fresh) ? 'plant' : 'fell' };
+    var tp = { x: target.cx + 0.5, y: target.cy + 0.5 }, planting = !clear && target === stump;
+    var k = { kind: 'forest', ref: b, i: 0, t: 0, end: hp, amt: 0, item: 'wood', picked: false, doing: clear ? 'clear' : (planting || fresh) ? 'plant' : 'fell' };
+    b.lastDoing = k.doing;
+    // felled wood is carried by the forester: to a sawmill with room for logs (it takes them like a store), else the nearest store
+    var saw = null;
+    if (k.doing !== 'plant') {
+      saw = consumerFor(S, b, 'wood');
+      if (saw && dist(pointOf(saw), tp) > W.minorRadius * 2) saw = null;   // only a sawmill nearby
+    }
+    var drop = saw ? pointOf(saw) : storePt(nearestStore(S, tp));
     k.legs = [
       walkLeg(S, hp, tp),
       actLeg(tp, 1, function () {
-        if (clear) { if (S.trees.indexOf(target) >= 0) { removeTree(S, target); S.stock.wood += W.treeWood; S.made.wood += W.treeWood; S.log.push({ t: S.t, text: 'a tree was cleared near the town' }); } }
+        if (clear) { if (S.trees.indexOf(target) >= 0) { removeTree(S, target); k.amt = W.treeWood; k.picked = true; S.made.wood += W.treeWood; S.log.push({ t: S.t, text: 'a tree was cleared near the town' }); } }
         else if (fresh) {
           if (!S.occ[key(fresh.cx, fresh.cy)]) {
             var sap = { kind: 'tree', cx: fresh.cx, cy: fresh.cy, phase: 1, worker: null, t: 0, sapling: true, variant: ['round', 'pine', 'birch', 'bush'][Math.floor(S.rng() * 4)] };
@@ -1627,11 +1665,22 @@
           }
         }
         else if (planting) { if (target.phase <= 0) { target.phase = W.treePhases; target.t = 0; S.log.push({ t: S.t, text: 'a seedling was planted' }); } }
-        else if (target.phase >= W.treePhases && !target.worker) { target.phase -= 1; S.stock.wood += W.treeWood; S.made.wood += W.treeWood; }
+        else if (target.phase >= W.treePhases && !target.worker) { target.phase -= 1; k.amt = W.treeWood; k.picked = true; S.made.wood += W.treeWood; }
         return true;
-      }),
-      walkLeg(S, tp, hp, true)
+      })
     ];
+    if (k.doing === 'plant') k.legs.push(walkLeg(S, tp, hp, true));
+    else k.legs.push(
+      walkLeg(S, tp, drop),
+      actLeg(drop, 0.5, function () {
+        if (saw && S.buildings.indexOf(saw) >= 0) {
+          var give = Math.min(k.amt, Math.max(0, storeOf(saw) - (saw.inbox.wood || 0)));
+          saw.inbox.wood = (saw.inbox.wood || 0) + give;
+          S.stock.wood += k.amt - give;
+        } else S.stock.wood += k.amt;
+        k.amt = 0; return true;
+      }),
+      walkLeg(S, drop, hp, true));
     if (blockedTask(k)) return false;
     v.task = k;
     return true;
@@ -2225,6 +2274,8 @@
     S.buildings.filter(function (b) { return b.type === 'forester' && b.mode !== 'prospect' && b.mode !== 'harvest'; }).forEach(function (b) {
       if (standing < 6) { setMode(S, b, 'prospect'); st.log.push({ t: Math.round(S.t * 10) / 10, text: 'the forester plants new saplings: the valley is short of standing wood' }); }
     });
+    gatherWhenShort(S, st);
+    pauseSurplus(S, st);
     var free = S.villagers.filter(function (v) { return !v.job && !v.task && isAdult(v); }).length;
     var waiting = S.sites.some(function (x) { return complete(x) && x.labour < x.need && x.crew < W.crewMax; });
     st.paused = st.paused || [];
@@ -2244,6 +2295,84 @@
       var b = st.paused.shift(); b.paused = false;
       st.log.push({ t: Math.round(S.t * 10) / 10, text: 'start the ' + def(b.type).name.toLowerCase() + ' again: there are people to spare' });
     }
+  }
+  // A workplace whose goods pile up (SURPLUS or more) while another working building waits for one of its inputs is
+  // paused, and the inputs it holds go back to the stock for the one that needs them (three mills turning grain into
+  // flour, with a hundred flour in stock, left a brewery dry). It starts again once its goods run below SURPLUS_LOW.
+  var SURPLUS = 60, SURPLUS_LOW = 20;
+  function pauseSurplus(S, st) {
+    S.buildings.forEach(function (b) {
+      var d = def(b.type), out = outputOf(b);
+      if (!d.uses || !out || b.type === 'sawmill') return;           // the sawmill has its own rule (planks and wood)
+      if (b.paused && b.pausedByAssist === 'surplus') {
+        if ((S.stock[out] || 0) < SURPLUS_LOW) {
+          b.paused = false; b.pausedByAssist = null;
+          st.log.push({ t: Math.round(S.t * 10) / 10, text: 'start the ' + def(b.type).name.toLowerCase() + ' again: the ' + out + ' is running low' });
+        }
+        return;
+      }
+      if (b.paused || (S.stock[out] || 0) < SURPLUS) return;
+      var input = Object.keys(d.uses).filter(function (i) { return wantedBy(S, i, b); })[0];
+      if (!input) return;
+      var v = b.worker && villagerOf(S, b.worker);
+      if (v) releaseJob(v);
+      b.paused = true; b.worker = null; b.pausedByAssist = 'surplus';
+      for (var it in b.inbox) { S.stock[it] += b.inbox[it]; b.inbox[it] = 0; }
+      st.log.push({ t: Math.round(S.t * 10) / 10, text: 'pause the ' + def(b.type).name.toLowerCase() + ': there is ' + out + ' to spare, and its ' + input + ' is wanted elsewhere' });
+    });
+  }
+  // Another working building (not b) is short of this item for its next cycle.
+  function wantedBy(S, item, b) {
+    return S.buildings.some(function (c) {
+      var d = def(c.type);
+      return c !== b && c.worker && !c.paused && d.uses && d.uses[item] && (c.inbox[item] || 0) < d.uses[item] && def(c.type).makes !== def(b.type).makes;
+    });
+  }
+  // Sites waiting for wood or stone that the stock cannot give: up to two people fell trees (or quarry rocks) until it
+  // is in stock again. A free adult goes first; otherwise a workplace whose goods are plentiful is paused and its worker
+  // goes (never one that makes building materials). When the stock has some to spare, they go back and it starts again.
+  var GATHER_MAX = 2, GATHER_DONE = 20;
+  var MATERIAL_MAKERS = ['forester', 'mason', 'sawmill', 'mine', 'charcoal'];
+  function gatherWhenShort(S, st) {
+    // a woodcutter or quarrier who has run out of work nearby: the workplace they came from starts again
+    st.gather = (st.gather || []).filter(function (g) {
+      var v = villagerOf(S, g.vid), on = !!(v && v.job && v.job.kind === g.kind);
+      if (!on && g.from && S.buildings.indexOf(g.from) >= 0 && g.from.pausedByAssist === 'gather') { g.from.paused = false; g.from.pausedByAssist = null; }
+      return on;
+    });
+    ['wood', 'stone'].forEach(function (item) {
+      var kind = item === 'wood' ? 'tree' : 'rock', need = 0;
+      S.sites.forEach(function (site) { if (site.cost[item]) need += Math.max(0, site.cost[item] - site.got[item] - site.claimed[item]); });
+      var mine = st.gather.filter(function (g) { return g.item === item; });
+      if (need > available(S, item) && mine.length < GATHER_MAX) {
+        var spots = (item === 'wood' ? S.trees : S.rocks).filter(function (r) { return r.phase > 0 && !r.worker && !r.ore; });
+        if (!spots.length) return;
+        var v = S.villagers.filter(function (u) { return !u.job && !u.task && isAdult(u); })[0], from = null;
+        if (!v) {
+          from = S.buildings.filter(function (b) {
+            var d = def(b.type), out = outputOf(b);
+            return (d.every || d.farm) && b.worker && !b.paused && out && MATERIAL_MAKERS.indexOf(b.type) < 0 && (S.stock[out] || 0) >= AMPLE;
+          }).sort(function (a, b) { return (S.stock[outputOf(b)] || 0) - (S.stock[outputOf(a)] || 0); })[0] || null;
+          v = from && villagerOf(S, from.worker);
+          if (!v || v.task) return;
+        }
+        var p = vpos(v), spot = spots.sort(function (a, b) { return dist({ x: a.cx, y: a.cy }, p) - dist({ x: b.cx, y: b.cy }, p); })[0];
+        if (from) { releaseJob(v); from.paused = true; from.worker = null; from.pausedByAssist = 'gather'; }
+        if (assign(S, v.id, kind, spot) === 'ok') {
+          st.gather.push({ vid: v.id, from: from, item: item, kind: kind });
+          st.log.push({ t: Math.round(S.t * 10) / 10, text: (from ? 'pause the ' + def(from.type).name.toLowerCase() + ': its worker ' : 'a free hand ') +
+            (item === 'wood' ? 'fells trees' : 'quarries stone') + ', the building sites are waiting for ' + item });
+        } else if (from) { from.paused = false; from.pausedByAssist = null; }
+      } else if (mine.length && need <= available(S, item) && available(S, item) >= GATHER_DONE) {
+        mine.forEach(function (g) {
+          var v = villagerOf(S, g.vid);
+          if (v && v.job && v.job.kind === kind) releaseJob(v);
+          if (g.from && S.buildings.indexOf(g.from) >= 0 && g.from.pausedByAssist === 'gather') { g.from.paused = false; g.from.pausedByAssist = null; }
+        });
+        st.gather = st.gather.filter(function (g) { return g.item !== item; });
+        st.log.push({ t: Math.round(S.t * 10) / 10, text: 'there is ' + item + ' to spare: the ' + (item === 'wood' ? 'woodcutters' : 'quarriers') + ' go back to their own work' });
+      }
+    });
   }
   // Queues the building that fixes the shortfall in front of the plan, one at a time, when its cost is in stock.
   function balanceQueue(S, st) {
@@ -2342,16 +2471,107 @@
   // plays each choice forward on a copy of the valley for a while (the rest of the plan, staffing included),
   // and takes the one that gets the most goals met soonest. The player can take over at any time.
   function cloneValley(S) { return deserialize(JSON.parse(JSON.stringify(serialize(S)))); }
-  // the free squares for a building, nearest the stockpile first (up to n of them)
-  var ASSIST_RING = 3;   // cells (walking) kept open round the stockpile for the assist's buildings
-  function freeSquares(S, type, n) {
+  // Where the assist builds. Town buildings fill a district round its centre, a cell apart so the town has paths and
+  // room; when a district has no spaced square left, the assist starts a new one further out (a store goes there
+  // first). Resource huts go to the outskirts, beside their trees, rocks, ore or water, with open ground round them
+  // to plant and prospect in. If nothing fits that way, the nearest free square will do (small valleys).
+  var ASSIST_RING = 3;        // cells (walking) kept open round the stockpile for the assist's buildings
+  var DISTRICT = 6;           // a district reaches this far (cells) from its centre
+  var OUTSKIRTS = { forester: 'tree', hunting: 'tree', mason: 'rock', mine: 'ore', fishery: 'water', charcoal: 'tree' };
+  var TOWN_GAP = 1;           // open cells kept between two town buildings
+  var HUT_GAP = 2;            // and round a resource hut (it plants and prospects round it)
+  function placedRects(S) {
+    return S.buildings.concat(S.sites.filter(function (x) { return !x.upgrade; })).map(function (b) { return { x: b.cx, y: b.cy, w: fw(b), h: fh(b), type: b.type }; });
+  }
+  // the open cells between a footprint and the nearest other building (edge to edge, by rows and columns)
+  function gapTo(rects, cx, cy, w, h) {
+    var g = 99;
+    rects.forEach(function (r) {
+      var dx = Math.max(r.x - (cx + w), cx - (r.x + r.w), 0), dy = Math.max(r.y - (cy + h), cy - (r.y + r.h), 0);
+      g = Math.min(g, Math.max(dx, dy));
+    });
+    return g;
+  }
+  function allowedNow(S, type) { return (S.allowed || S.level.allow).indexOf(type) >= 0 || unlockedNow(S, type); }
+  function hubsOf(S, st) {
+    if (!st) return [{ x: STOCK.x, y: STOCK.y }];
+    // after a load the assist starts afresh: each store it built stands in a district, so the districts come back from them
+    if (!st.hubs) st.hubs = [{ x: STOCK.x, y: STOCK.y }].concat(S.buildings.filter(function (b) {
+      return b.type === 'store' && Math.abs(b.cx - STOCK.x) + Math.abs(b.cy - STOCK.y) > DISTRICT;
+    }).map(function (b) { return { x: b.cx, y: b.cy }; }));
+    return st.hubs;
+  }
+  // how much of a hut's resource lies within reach of a square, and how much open ground (for planting and prospecting)
+  function resourceNear(S, kind, cx, cy, r) {
+    var n = 0;
+    if (kind === 'tree') S.trees.forEach(function (t) { if (t.phase > 0 && Math.abs(t.cx - cx) <= r && Math.abs(t.cy - cy) <= r) n++; });
+    else if (kind === 'rock' || kind === 'ore') S.rocks.forEach(function (k) { if (k.phase > 0 && !!k.ore === (kind === 'ore') && Math.abs(k.cx - cx) <= r && Math.abs(k.cy - cy) <= r) n++; });
+    else if (kind === 'water') S.ponds.forEach(function (p) { if (Math.abs(p.cx - cx) <= r && Math.abs(p.cy - cy) <= r) n += 4; });
+    return n;
+  }
+  function openNear(S, cx, cy, r) {
+    var n = 0;
+    for (var x = cx - r; x <= cx + r; x++) for (var y = cy - r; y <= cy + r; y++) if (x >= 0 && y >= 0 && x < S.N && y < S.N && !S.occ[key(x, y)]) n++;
+    return n;
+  }
+  // The squares to try for a building, best first (up to n of them). st (the assist's state) holds the districts.
+  function freeSquares(S, type, n, st) {
+    var f = footOf(type), rects = placedRects(S), hubs = hubsOf(S, st), hut = OUTSKIRTS[type];
+    var town = rects.filter(function (r) { return !OUTSKIRTS[r.type]; });
+    var edge = 0;   // how far the town reaches from its nearest district centre
+    town.forEach(function (r) { hubs.forEach(function (h) { edge = Math.max(edge, Math.min(99, Math.abs(r.x - h.x) + Math.abs(r.y - h.y))); }); });
+    var scored = [];
+    for (var x = 0; x < S.N; x++) for (var y = 0; y < S.N; y++) {
+      var d0 = Math.abs(x - STOCK.x) + Math.abs(y - STOCK.y);
+      if (d0 < ASSIST_RING) continue;
+      if (freeArea(S, x, y, f.w, f.h)) continue;            // the cheap test first; the full one only for the best
+      var gap = gapTo(rects, x, y, f.w, f.h), hd = 1e9;
+      // the store of a new district goes in that district; everything else in the nearest one
+      (type === 'store' && st && st.newHub ? [st.newHub] : hubs).forEach(function (h) { hd = Math.min(hd, Math.abs(x - h.x) + Math.abs(y - h.y)); });
+      var sc;
+      if (hut) {
+        if (gap < HUT_GAP) continue;
+        var tGap = gapTo(town, x, y, f.w, f.h);
+        // beside its resource, out past the town's edge, with room round it; not so far that carrying takes all day
+        sc = 3 * Math.min(resourceNear(S, hut, x + (f.w >> 1), y + (f.h >> 1), W.minorRadius), 12) + 0.5 * openNear(S, x, y, 2)
+          - (tGap < 2 ? 20 : 0) - 0.6 * Math.max(0, hd - (edge + 6));
+        if (hut === 'water' && resourceNear(S, 'water', x, y, 3) === 0) continue;   // a fishery stands by a pond
+      } else {
+        if (gap < TOWN_GAP || hd > DISTRICT) continue;
+        sc = -hd;                                            // the nearest square in a district, a cell from its neighbours
+      }
+      scored.push({ cx: x, cy: y, sc: sc });
+    }
+    scored.sort(function (a, b) { return b.sc - a.sc; });
+    var out = [];
+    for (var i = 0; i < scored.length && out.length < n; i++) if (!canPlace(S, type, scored[i].cx, scored[i].cy)) out.push({ cx: scored[i].cx, cy: scored[i].cy });
+    // a town building with no spaced square in any district: a new district, further out where the ground is open
+    if (!out.length && !hut && st && hubs.length < 6) {
+      var hub = newDistrict(S, hubs);
+      if (hub) { hubs.push(hub); st.newHub = hub; st.log.push({ t: Math.round(S.t * 10) / 10, text: 'the town is full: a new district starts at ' + hub.x + ',' + hub.y }); return freeSquares(S, type, n, st); }
+    }
+    if (!out.length) out = nearestSquares(S, type, n);       // nothing spaced: the nearest free square, as before
+    return out;
+  }
+  // The centre of a new district: just past the reach of the others (9 to 12 cells), where the most ground is open and walkable.
+  function newDistrict(S, hubs) {
+    var best = null, open = reach(S, null);
+    for (var x = 2; x < S.N - 2; x++) for (var y = 2; y < S.N - 2; y++) {
+      var hd = 1e9;
+      hubs.forEach(function (h) { hd = Math.min(hd, Math.abs(x - h.x) + Math.abs(y - h.y)); });
+      if (hd < DISTRICT + 3 || hd > 2 * DISTRICT || !open[key(x, y)]) continue;
+      var sc = openNear(S, x, y, 3) - 0.3 * hd;
+      if (!best || sc > best.sc) best = { x: x, y: y, sc: sc };
+    }
+    return best && best.sc > 20 ? { x: best.x, y: best.y } : null;
+  }
+  function nearestSquares(S, type, n) {
     var cells = [];
     for (var x = 0; x < S.N; x++) for (var y = 0; y < S.N; y++) cells.push({ cx: x, cy: y, d: Math.abs(x - STOCK.x) + Math.abs(y - STOCK.y) });
     cells.sort(function (a, b) { return a.d - b.d; });
     var out = [];
     for (var i = 0; i < cells.length && out.length < n; i++) {
       var c = cells[i];
-      // the assist keeps a ring of open ground round the stockpile: a building packed against it locks the valley
       if (c.d < ASSIST_RING) continue;
       if (!canPlace(S, type, c.cx, c.cy) && !wallsOff(S, type, c.cx, c.cy, false)) out.push({ cx: c.cx, cy: c.cy });
     }
@@ -2376,14 +2596,22 @@
   // The assist's choice of the next place (see the note above). Returns null when there is no choice to make.
   function assistPick(S, st) {
     if (st.urgent && st.queue.indexOf(st.urgent) >= 0) {        // a fix the balancer queued: placed on the nearest square
-      var u = freeSquares(S, st.urgent, 1)[0];
+      var u = freeSquares(S, st.urgent, 1, st)[0];
       return u ? { type: st.urgent, cx: u.cx, cy: u.cy } : null;
+    }
+    // a new district: its store comes first, so the goods made there are carried a short way
+    if (st.newHub && allowedNow(S, 'store')) {
+      var sq = freeSquares(S, 'store', 1, st)[0];
+      st.newHub = null;
+      if (sq && Object.keys(costOf('store')).every(function (k) { return available(S, k) >= costOf('store')[k]; })) {
+        st.queue.unshift('store'); return { type: 'store', cx: sq.cx, cy: sq.cy };
+      }
     }
     var a = st.assist, types = [];
     st.queue.forEach(function (t) { if (types.indexOf(t) < 0) types.push(t); });   // every kind still waiting: the plan's order breaks ties
     var best = null;
     types.forEach(function (t) {
-      freeSquares(S, t, 3).forEach(function (c) {
+      freeSquares(S, t, 3, st).forEach(function (c) {
         var S2 = cloneValley(S);
         if (place(S2, t, c.cx, c.cy) !== 'ok') return;
         var q = st.queue.slice(); q.splice(q.indexOf(t), 1);
@@ -2403,7 +2631,10 @@
     var works = S.buildings.filter(function (b) { var d = def(b.type); return (d.every || d.farm) && !b.paused; }).length;
     return Math.max(1, Math.ceil(S.carryReserve * S.villagers.length), Math.ceil(works / 4));
   }
+  // A level with no saved plan: the assist works out what to build from the goals alone (the page and the harness both use this).
+  var ASSIST_EMPTY_PLAN = { order: [], gate: 2, prio: [], treesFirst: false, autoHouse: false, spare: 1 };
   function assistStart(S, plan) {
+    plan = plan || JSON.parse(JSON.stringify(ASSIST_EMPTY_PLAN));
     var st = autoplayStart(plan);
     S.carryReserve = CARRY_SHARE;
     st.progressAt = null;
@@ -2439,10 +2670,11 @@
     });
   }
 
-  var api = { homeAdults: homeAdults, homeKids: homeKids, assistStart: assistStart, assistAct: assistAct, assistPick: assistPick, cloneValley: cloneValley, autoplayStart: autoplayStart, autoplayAct: autoplayAct, barInfo: barInfo, barCapacity: barCapacity, barTables: barTables, N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
+  var api = { homeAdults: homeAdults, homeKids: homeKids, ASSIST_EMPTY_PLAN: ASSIST_EMPTY_PLAN, assistStart: assistStart, assistAct: assistAct, assistPick: assistPick, cloneValley: cloneValley, autoplayStart: autoplayStart, autoplayAct: autoplayAct, barInfo: barInfo, barCapacity: barCapacity, barTables: barTables, N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
     goalProgress: goalProgress, buildable: buildable, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
-    setMode: setMode, freeArea: freeArea, occupied: function (S, x, y) { var o = S.occ[key(x, y)]; return !!o && !isStump(o); },   // a felled tree or a quarried rock is open ground costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
+    setMode: setMode, freeArea: freeArea, occupied: function (S, x, y) { var o = S.occ[key(x, y)]; return !!o && !isStump(o); },   // a felled tree or a quarried rock is open ground
+    costOf: costOf, census: census, speedOf: speedOf, happiness: happiness, requests: requests,
     hairOf: hairOf, clothOf: clothOf, heightOf: heightOf, nextLevel: nextLevel, serialize: serialize, deserialize: deserialize, workRate: workRate, upgrade: upgrade, damage: damage, ruin: ruin, effOf: effOf, crossBonus: crossBonus, deathChance: deathChance, setCrop: setCrop, yieldOut: yieldOut, tierOf: tierOf, brings: brings };
   root.C4SIM = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

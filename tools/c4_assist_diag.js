@@ -4,35 +4,17 @@
 // strategy still to do, and the last stall notes. Use it to see why a level stalls.
 // Run: node tools/c4_assist_diag.js <levelId> [seconds=the level's own limit] [--no-plan]
 'use strict';
-const fs = require('fs');
-const path = require('path');
-const ROOT = path.join(__dirname, '..');
-new Function('root', fs.readFileSync(path.join(ROOT, 'js', 'c4-worlds.js'), 'utf8'))(globalThis);
-const D = require(path.join(ROOT, 'js', 'c4-data.js'));
-const SIM = require(path.join(ROOT, 'js', 'c4-sim.js'));
+const H = require('./c4_harness.js');
+const D = H.D;
 const args = process.argv.slice(2);
 const noPlan = args.includes('--no-plan');
-const pos = args.filter(function (a) { return a.indexOf("--") !== 0; });
+const pos = args.filter(function (a) { return a.indexOf('--') !== 0; });
 const id = pos[0];
+if (!D.levelById(id)) { console.error('no level ' + id); process.exit(2); }
 const lv = D.levelById(id);
-if (!lv) { console.error('no level ' + id); process.exit(2); }
-const plans = (globalThis.C4WORLDS && globalThis.C4WORLDS.plans) || {};
-const layouts = (globalThis.C4WORLDS && globalThis.C4WORLDS.layouts) || {};
-const EMPTY = { order: [], gate: 2, prio: [], treesFirst: false, autoHouse: false, spare: 1 };
-const limit = Number(pos[1]) || Math.min(2400, Math.max(900, 3 * lv.par));
-
-const d = layouts[id] ? JSON.parse(JSON.stringify(layouts[id])) : SIM.serialize(SIM.create(id));
-d.level = id; d.done = false; d.stars = 0; d.levelStart = d.t;
-d.allowed = (d.allowed || []).concat(lv.allow).filter(function (t, i, a) { return a.indexOf(t) === i; });
-const S = SIM.deserialize(d);
-const st = SIM.assistStart(S, (!noPlan && plans[id]) || EMPTY);
-const start = S.t;
-let since = 0;
-while (!S.done && S.t - start < limit && !st.bad) {
-  if (since <= 0) { since = 1; SIM.assistAct(S, st); }
-  SIM.step(S, 0.1);
-  since -= 0.1;
-}
+const limit = Number(pos[1]) || H.limitFor(lv);
+const run = H.runAssist(id, { noPlan: noPlan, maxT: limit });
+const S = run.S, st = run.st, start = run.start;
 const count = function (t) { return S.buildings.concat(S.sites).filter(function (b) { return b.type === t; }).length; };
 console.log(id + ' ' + lv.title + ' at ' + Math.round(S.t - start) + 's: ' + (S.done ? 'DONE' : 'not done') + (st.bad ? ' (refused: ' + st.bad + ')' : ''));
 lv.goals.forEach(function (g, i) {
@@ -47,6 +29,9 @@ S.buildings.forEach(function (b) { byType[b.type] = (byType[b.type] || 0) + 1; }
 console.log('  built ' + JSON.stringify(byType));
 console.log('  sites ' + JSON.stringify(S.sites.map(function (x) { return [x.type, Math.round(x.labour) + '/' + x.need, x.crew, Object.keys(x.cost).filter(function (k) { return x.got[k] < x.cost[k]; })]; })));
 console.log('  queue ' + JSON.stringify(st.queue) + ', urgent ' + st.urgent + ', stalled ' + !!st.stalled);
+if (run.result.stalls.length) console.log('  stalls ' + run.result.stalls.map(function (x) { return x.at + 's (' + x.unmet.join('; ') + ')'; }).join(', '));
+if (run.result.longestSiteWait.type) console.log('  longest wait with materials in but no crew: ' + run.result.longestSiteWait.type + ' ' + run.result.longestSiteWait.seconds + 's');
+if (run.result.longestStockWait.type) console.log('  longest wait for materials: ' + run.result.longestStockWait.type + ' ' + run.result.longestStockWait.seconds + 's (' + run.result.longestStockWait.items.join(', ') + ')');
 console.log('  strategy left ' + JSON.stringify(st.strategy.map(function (x) { return x.type; })));
 st.log.filter(function (e) { return /stall|strategy|waits for|pause|upgrade/.test(e.text); }).slice(-8)
   .forEach(function (e) { console.log('    ' + e.t + 's ' + e.text); });

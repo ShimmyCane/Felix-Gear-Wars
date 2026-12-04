@@ -47,11 +47,48 @@ Written after the build-out of the valley: the town rules, the walking model, th
 - **Confirm the state after a refusal.** After a blocked push, check whether the commit landed and where HEAD is before doing anything else.
 - **Write scratch tests outside the repo.** The test scripts stayed in the scratchpad, so the repo only holds the game, the data and the tools.
 
+## The harness (3 Dec 2026)
+
+Written after a review of the assist check, the diagnostic, the replay and the balance bot. Lessons that repeat one above say so.
+
+- **A syntax check is not a load check.** A comment added at the end of the export line in `js/c4-sim.js` swallowed `costOf`, `census`, `speedOf`, `happiness` and `requests`. `node --check` passed, because it was still valid code, but `tools/c4_check.js` crashed and the page's census line would have thrown. `tools/c4_api_check.js` now checks that every `SIM.x` and `D.x` the page, tools and tests use is exported, and `check_all.sh` runs it. Never end a line of code with a comment that something else may later be appended to.
+- **A check that fails for two reasons hides one of them.** The balance bot exited 1 both when a level was not finished (a known balance gap) and when it crashed. The gap made the round red every time, so the crash looked like more of the same. `check_all.sh` now reads the bot's last line: a missing summary is a crash and stops the round, while an unfinished level is reported. Keep exit 1 for "the game is not there yet" and 2 for "the check broke".
+- **One setup, not four copies.** The assist check, the diagnostic, the replay and the free-play check each had their own copy of "start this level from its saved layout". They now share `tools/c4_harness.js`. The refactor was checked by running the old tool and the new one and comparing the tables line by line (they matched). (Repeats "Define a transform once".)
+- **Test the check on a known failure first.** The API check was run on the old code (with the fix stashed), and it found the lost export in all three places that use it before it was trusted. (Repeats "Test a check on a line you know is present".)
+- **Independent levels run side by side.** The assist check ran nine levels one after another for two minutes. One Node process per level, four at once, takes 52 seconds with the same results. A check that is quick gets run. (Repeats "Keep browser runs short".)
+- **Report the whole story, not the first stall.** The old table showed only the first stall and the sites stuck at the end. The new one lists every stall and the longest any site waited with no crew. It showed that a site waits for many minutes on nearly every level (the mason on 2-3 for the whole level), which points at one cause rather than nine.
+- **A baseline belongs in the check, not in memory.** `--save` and `--baseline` turn "run it on the unchanged code first" into one command, and the diff fails the check when a level that used to finish stops finishing. `--markdown` gives the table for the commit message. (Repeats "Check the balance bot against a baseline".)
+- **Stale tests teach people to ignore red.** `tests/test_campaign4_balance.py` has 8 rule tests that fail because they assert numbers the rules have since changed (starting villagers, pars, farm size, carry load, and more), and 4 balance tests that fail on the open gaps. While the bot crashed, the whole balance class errored out, so nobody saw the difference. Rewrite those tests to check the rule, not the number. (Repeats "A test that expects a fixed number breaks" in `campaign4-lessons.md`.)
+- **A brief's state table goes stale.** The assist brief's table from 2 Dec no longer matched the code a day later (2-1, 3-1 and 3-3 had got worse, and the "stale" 2-1 plan replays and finishes again). Date the table, and re-measure it before working from it.
+
+## The stalls (3 Dec 2026)
+
+- **Look at the buffers before the rules.** Four stalls had one cause: output stayed in its building until the store was full, so the stock showed none while the pasture held 29 milk and the kiln 7 charcoal. Consumers only fetch from the stock. Carrying output when someone waits for it fixed two levels outright.
+- **Split a measure until it points at one thing.** "Site waiting" mixed sites short of builders with sites short of stone. Split, it showed the waits were stock, which led to the woodcutting rule.
+- **The owner's rule beat the tuning.** "A full workplace's worker takes the load out" and "the forester fells, plants and carries" each moved more levels than any number would have.
+- **Judge an experiment on the totals and keep the reverted ones in the record.** Leaving low-stock loads to carriers looked better on 2-1 and 2-3 but cost 3-3 350 seconds. The scores file keeps it as run 6, marked reverted.
+- **Keep the score history in the repo.** `research/campaign4-assist-scores.json` holds every recorded run and each level's best, so a later session can see what helped without rerunning it.
+
+## Turning the valley (3 Dec 2026)
+
+- **A square hides an off-centre anchor.** Sprites were anchored at the footprint's far corner in x and its centre in y. For a square footprint that is the centre, so every check passed; a 1x2 hut (forester, mason, hunting lodge, fishery, shack, mine) swung half a cell side to side at each quarter turn, like a planet spinning while it orbits. The anchor is now the footprint's centre, `(SX - SY) / 2` cells' worth from the corner, in both the low-res and the hi-res sprites. Test a geometry rule on a non-square case. (Repeats "Check a geometry change at a fixed point".)
+- **Measure a sprite against its anchor, not a screenshot.** Drawing each pose at a known anchor and finding the middle of its pixels gave -18/+14/-15/+17 px before and within 2 px after; screenshots of the turning valley could not show it, because the camera turns about the stockpile.
+
 ## Next time
 
 1. Fast-forward `main` before each branch, and keep PRs small.
-2. Add the touch-input and save-round-trip tests to the headless checks.
-3. Run the balance bot before and after each rule change, and record the table in the PR.
+2. Add the touch-input and save-round-trip tests to the headless checks. *(Still open.)*
+3. Run the balance bot and the assist check before and after each rule change: `c4_assist_check.py --save` on the unchanged code, then `--baseline … --markdown`, and put the table in the PR.
 4. Before judging a branch, compare its added lines with `main` and test the comparison on a known line first.
 5. Make rotation and other view changes with one transform and a probe at a fixed point.
-6. Keep this file current: add a line when a lesson repeats.
+6. Run `bash tools/check_all.sh` before every commit, and `--full` after a change to the sim. A red round must mean something new: if a known gap keeps it red, report the gap separately.
+7. A new Campaign 4 tool starts its levels with `tools/c4_harness.js`.
+8. After a change to the assist or the sim, record the run: `c4_assist_check.py --record "what changed"`.
+9. Keep this file current: add a line when a lesson repeats.
+
+## Spreading the town (3 Dec)
+
+- Placing every building at the nearest free square made a tight block that looked wrong and left resource huts without trees to work. Score squares by purpose instead: huts by the resource around them and away from the town, town buildings by distance to a hub with a gap.
+- Spreading out costs walking time. Districts 9 to 12 cells out (not 15+) kept 2-3 close to its old time; the rest of the loss was mills hoarding grain, fixed by pausing a surplus maker whose input another building wants.
+- Run `canPlace` only on the top-ranked squares: scoring is cheap, the placement check is not.
+- The building panel shows only the chain around the tapped building (who makes its output, who else uses its inputs); the full tree stays behind a "Full chain" fold.

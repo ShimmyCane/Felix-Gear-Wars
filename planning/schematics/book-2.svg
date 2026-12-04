@@ -86,5 +86,5 @@
 <text x="972" y="554" font-size="11" font-weight="400" text-anchor="middle" fill="#2b1a12" opacity="1">long road</text>
 <text x="972" y="652" font-size="10" font-weight="700" text-anchor="middle" fill="#b5482f" opacity="1">Act three</text>
 <path d="M 972 430 L 972 447 L 124 447 L 124 464" fill="none" stroke="#2b1a12" stroke-width="3" marker-end="url(#ah)"/>
-<text x="30" y="704" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-12-01. Source: lore/books/book-2-the-gear-works/arc.md, published chapters, world.json</text>
+<text x="30" y="704" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-12-03. Source: lore/books/book-2-the-gear-works/arc.md, published chapters, world.json</text>
 </svg>
