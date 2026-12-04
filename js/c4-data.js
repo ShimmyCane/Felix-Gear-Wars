@@ -30,10 +30,10 @@
   };
 
   var BUILD = {
-    house:      { name: 'Hut',            size: 1, cost: { wood: 3, stone: 1 }, home: true, quality: 0, adults: 2, kids: 3, note: 'A small home for a couple and their children.' },
-    shack:      { name: 'Shack',          size: 2, w: 1, h: 2, cost: { wood: 4, stone: 1 }, home: true, quality: 1, adults: 2, kids: 2, note: 'A little bigger than a hut, with a stove and a loft for the children.' },
-    cottage:    { name: 'Cottage',        size: 2, cost: { wood: 8, stone: 5 }, home: true, quality: 2, needs: { made: ['cheese', 'cloth'] }, adults: 3, kids: 4, tiers: { adults: 1, kids: 1 }, note: 'Two rooms round a yard. Tailors work here, and families are happier. Each stage adds a room: one more adult and one more child.' },
-    manor:      { name: 'Manor',          size: 2, cost: { wood: 12, stone: 8 }, home: true, quality: 3, needs: { made: ['remedy'], built: ['school'] }, adults: 4, kids: 6, tiers: { adults: 2, kids: 2 }, note: 'The top home: several apartments under one roof. Apothecaries live here. Each stage adds apartments: two more adults and two more children.' },
+    house:      { name: 'Hut',            size: 1, cost: { wood: 3, stone: 1 }, home: true, quality: 0, adults: 2, kids: 1, note: 'A small home for a couple and their children.' },
+    shack:      { name: 'Shack',          size: 2, w: 1, h: 2, cost: { wood: 4, stone: 1 }, home: true, quality: 1, adults: 4, kids: 2, note: 'A little bigger than a hut, with a stove and a loft for the children.' },
+    cottage:    { name: 'Cottage',        size: 2, cost: { wood: 8, stone: 5 }, home: true, quality: 2, needs: { made: ['cheese', 'cloth'] }, adults: 8, kids: 4, tiers: { adults: 1, kids: 1 }, note: 'Two rooms round a yard. Tailors work here, and families are happier. Each stage adds a room: one more adult and one more child.' },
+    manor:      { name: 'Manor',          size: 2, cost: { wood: 12, stone: 8 }, home: true, quality: 3, needs: { made: ['remedy'], built: ['school'] }, adults: 16, kids: 8, tiers: { adults: 2, kids: 2 }, note: 'The top home: several apartments under one roof. Apothecaries live here. Each stage adds apartments: two more adults and two more children.' },
     townhall:   { name: 'Town hall',      size: 2, cost: { wood: 6, stone: 6 }, townhall: true, note: 'The Works gathers here. The Great Heart gear turns in its face and keeps the year. Everyone is a little happier for it.' },
     farm:       { name: 'Farm',           size: 2, role: 'farmer', cost: { wood: 6, stone: 2 }, farm: true, makes: 'grain', plots: 4, note: 'Four plots of wheat. A farmer plants them, one plant for every two plots, and brings the harvest in.' },
     pasture:    { name: 'Pasture',        size: 2, role: 'cowherd', cost: { wood: 4, stone: 1 }, every: 8, uses: { feed: 1 }, makes: 'milk', note: 'Cows eat feed and give milk, one for one. A cowherd tends them.' },
@@ -100,7 +100,7 @@
     caravanMult: 1,                // the Settings slider: how many more units each caravan carries
     childWork: 3,                  // a child (under three) does not work; from three an adolescent works at 25% speed (carrying, supplies)
     childStart: 0.25, childFull: 9, // ...growing in a straight line to 100% by nine, which is when they are an adult
-    adultAge: 9,                   // adolescents grow up at this age and may move out (six years as an adolescent, in school if there is one)
+    adultAge: 3,                   // adolescents grow up at this age (three day cycles, from the 4 Dec rule change) and may move out (six years as an adolescent, in school if there is one)
     pregnancy: 1,                  // a pregnancy lasts this many days (one day cycle is a year): the mother works at half pace until the birth
     hungry: 180,                   // seconds without a meal before a person is hungry (people eat every three minutes)
     hungryMax: 360,                // the most a person can stay full for: variety stretches it up to here
@@ -223,7 +223,7 @@
       goals: [{ t: 'built', b: 'manor', n: 2, text: 'Build 2 manors' }, { t: 'res', n: 12, text: '12 residents' }] },
 
     { id: 'free', ch: 7, lv: 1, title: 'Free play', par: 0, trees: 18, rocks: 6, free: true, unlock: { built: { manor: 1 } },
-      start: { wood: 300, stone: 300, grain: 300, bread: 50, meat: 50, milk: 50, cheese: 20, beer: 20, planks: 50, flour: 50 }, allow: Object.keys(BUILD),
+      start: { wood: 20, stone: 20, bread: 50 }, allow: Object.keys(BUILD),   // 4 Dec rules: 20 wood, 20 stone, 50 food (bread)
       story: 'No goals and no end. Build what you like, and see how the valley grows.',
       done: 'The valley is yours.',
       goals: [] }
