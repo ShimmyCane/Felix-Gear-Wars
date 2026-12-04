@@ -93,7 +93,9 @@
   // Fish come from lakes: a lake fished down to nothing is depleted until it refills to half its cap; it refills slowly.
   var WILD = { cap: 6, fishCap: 10, fishRefillsPerDay: 3, fishMeat: 2, pondStart: 6,
     spawnEveryDays: 2, spawnFactor: 0.75, spawnVariation: 0.2, blockSize: 10, perBlock: 3,
-    bowHit: 0.6, shotTime: 1.5 };
+    bowHit: 0.6, shotTime: 1.5,
+    fleeRange: 5, fleeMiss: 0.5,      // people within 5 cells of a wood make its animals run: a shot is then half as likely to hit
+    fishReach: 12 };                  // a fishery works only lakes within 12 cells of it (its fish monger lives by the lake)
 
   var WORK = {
     year: 180,                     // a year is one day: 165 seconds of sun, then the night (below)

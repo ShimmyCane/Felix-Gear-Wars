@@ -241,24 +241,6 @@
     return { cx: cx / trees.length, cy: cy / trees.length, trees: trees, game: game };
   }
   function gameIn(w) { return (w.game.rabbit || 0) + (w.game.deer || 0); }
-  // The nearest wood with game in it, anywhere on the map (hunters scour the whole map).
-  function takeGame(S, b) {
-    var best = null, bd = 1e9;
-    S.woods.forEach(function (w) { if (gameIn(w) > 0) { var d = dist({ x: w.cx, y: w.cy }, pointOf(b)); if (d < bd) { bd = d; best = w; } } });
-    if (!best) return null;
-    var kind = best.game.deer > 0 && S.rng() < 0.5 ? 'deer' : (best.game.rabbit > 0 ? 'rabbit' : 'deer');
-    best.game[kind] -= 1;
-    return { meat: D.GAME[kind].meat, at: { x: best.cx, y: best.cy }, what: kind };
-  }
-  // The nearest pond with fish in it.
-  function takeFish(S, b) {
-    var best = null, bd = 1e9;
-    S.ponds.forEach(function (p) { if (p.fish > 0 && !p.depleted) { var d = dist({ x: p.cx + 1, y: p.cy + 1 }, pointOf(b)); if (d < bd) { bd = d; best = p; } } });
-    if (!best) return null;
-    best.fish -= 1;
-    if (best.fish <= 0) best.depleted = true;
-    return { meat: D.WILD.fishMeat, at: { x: best.cx + 1, y: best.cy + 1 }, what: 'fish' };
-  }
   // Genes: each trait has two alleles, one from each parent. Hair: D (dark) dominates L (fair), which dominates R (red).
   // Clothing colour: A (green) dominates B (blue), which dominates C (brown). Height: T (tall) and s (short) add up.
   var GENE_ALLELES = { hair: ['D', 'L', 'R'], cloth: ['A', 'B', 'C'], height: ['T', 's'] };
@@ -1464,23 +1446,6 @@
     if (m === 'harvest') return false;
     return !!low;
   }
-  function harvest(S, b, dt, d) {
-    if (!b.worker) return;
-    b.pending = b.pending || [];
-    b.t += dt * speedOfId(S, b.worker) * stageSpeed(b);
-    if (b.t < d.every) return;
-    if (b.buffer + b.pending.reduce(function (a, p) { return a + p.meat; }, 0) >= b.cap) { b.t = d.every; return; }
-    b.t = 0;
-    if (d.hunt || d.fish) {
-      // restocking: game is released into the nearest wood, or fish into the nearest pond, instead of taking one
-      var stock = d.hunt ? S.woods.reduce(function (a, w) { return a + gameIn(w); }, 0) : S.ponds.reduce(function (a, p) { return a + p.fish; }, 0);
-      if (prospecting(b, stock < W.minorKeep) && release(S, b, d)) return;
-    }
-    var got = d.hunt ? takeGame(S, b) : takeFish(S, b);
-    if (!got) return;                                     // nothing left to catch: the hunter waits
-    var walk = dist(got.at, pointOf(b)) * W.walk * 2;      // there and back, carrying the catch
-    b.pending.push({ at: S.t + walk, meat: got.meat });
-  }
   // A hunter walks to the nearest wood with game, takes a bow shot (the animal may flee, so a shot can miss), harvests the meat and carries it back.
   function huntStep(S, b, dt, d) {
     if (!b.worker) return;
@@ -1497,7 +1462,9 @@
     k.legs = [
       walkLeg(S, hp, edge),
       actLeg(edge, D.WILD.shotTime, function () {
-        if (gameIn(w) <= 0 || S.rng() >= D.WILD.bowHit) return true;          // a miss: it ran off, and the hunter comes back empty
+        var near = S.villagers.some(function (q) { return q.id !== b.worker && Math.hypot(q.x - w.cx, q.y - w.cy) <= D.WILD.fleeRange; });
+        var hit = near ? D.WILD.bowHit * (1 - D.WILD.fleeMiss) : D.WILD.bowHit;     // animals run from people: a shot near others mostly misses
+        if (gameIn(w) <= 0 || S.rng() >= hit) return true;                     // a miss: it ran off, and the hunter comes back empty
         var kind = w.game.deer > 0 && S.rng() < 0.5 ? 'deer' : (w.game.rabbit > 0 ? 'rabbit' : 'deer');
         w.game[kind] -= 1; k.catch = D.GAME[kind].meat; return true;
       }),
@@ -1525,14 +1492,6 @@
     return D.WILD.perBlock * blocks * blocks;
   }
   // A hunter releases a rabbit into the nearest wood with room; a fisher puts a fish into the nearest pond with room.
-  function release(S, b, d) {
-    var hp = pointOf(b), best = null, bd = 1e9;
-    if (d.hunt) S.woods.forEach(function (w) { if (gameIn(w) < D.WILD.cap) { var q = dist({ x: w.cx, y: w.cy }, hp); if (q < bd) { bd = q; best = w; } } });
-    else S.ponds.forEach(function (p) { if (p.fish < p.cap) { var q = dist({ x: p.cx + 1, y: p.cy + 1 }, hp); if (q < bd) { bd = q; best = p; } } });
-    if (!best) return false;
-    if (d.hunt) best.game.rabbit = (best.game.rabbit || 0) + 1; else best.fish += 1;
-    return true;
-  }
   // A building takes its inputs from one recipe: its usual inputs (uses), or its alternative (alt, such as corn for a barn).
   function inputSource(b, d) {
     var covered = function (rec) { return !!rec && Object.keys(rec).every(function (i) { return (b.inbox[i] || 0) >= rec[i]; }); };
@@ -1582,7 +1541,7 @@
     b.t += dt * speedOfId(S, b.worker) * stageSpeed(b);
     if (b.t < d.every || v.task || b.buffer >= b.cap) return;
     var hp = pointOf(b), pond = null, pd = 1e9;
-    S.ponds.forEach(function (p) { if (p.fish > 0 && !p.depleted) { var q = dist({ x: p.cx + 1, y: p.cy + 1 }, hp); if (q < pd) { pd = q; pond = p; } } });
+    S.ponds.forEach(function (p) { if (p.fish > 0 && !p.depleted) { var q = dist({ x: p.cx + 1, y: p.cy + 1 }, hp); if (q < pd && q <= D.WILD.fishReach) { pd = q; pond = p; } } });
     if (!pond) return;
     var edge = pondEdge(S, pond, hp);
     if (!edge) return;                                       // no open ground by this pond
