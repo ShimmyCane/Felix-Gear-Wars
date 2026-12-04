@@ -13,3 +13,7 @@ Sweep G50-gen0 (pop-maps/G50-gen0.html, .json, .variants.json). Fitness: balance
 | 7 | g0.6 | carry 0.3 slack 2 hoard 160 par 3 chain 1 | 21 | 52:26 | 24 | 33:30 | 39:58 | -3 balanced, +2:50 | one gene changed: hoard 160 |
 | 8 | g0.2 | carry 0.4 slack 2 hoard 100 par 3 chain 1 | 19 | 62:41 | 24 | 32:40 | 40:57 | -5 balanced, +13:05 | one gene changed: carry 0.4 |
 
+
+## Correction (follow-up to 638f6d0)
+
+The commit message of 638f6d0 says the single-gene founders "hoard 60 and slack 1 or 3 each cost 1 to 5 balanced games or a few minutes". The table above shows: hoard 60 cost no balanced games (24 of 24) and 0:42 of mean time; slack 1 and slack 3 each cost one balanced game (23 of 24), +4:56 and +2:02. Hoard 160 cost three balanced games and +2:50, which the message did not mention. The pushed commit message is not rewritten; this section is the corrected record.

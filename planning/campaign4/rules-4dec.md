@@ -73,3 +73,19 @@ The shack needs sausages and cheese made (milk is in the cheese). The cheese mak
 Six valleys, seed 0, to 50 people, `--max 3000`: all six reach 50 and balance (2003 to 2765 s). Shacks built in valleys 2, 3 and 4 (4 to 5 each, first at 1996 to 2415 s); valleys 0, 1 and 5 never needed one (houses kept up). Every valley built one cheese maker.
 
 Cottage and manor rules: see the table above; the cottage's extra requirement is still to be confirmed.
+
+## Chapter check on the forester rules (4 Dec)
+
+`node tools/c4_check.js` runs every level of chapters 1 to 5 with the bot. Both builds below have the saved-layout fix, so both finish without crashing.
+
+| | Pre-forester (829bb09 + layout fix) | Forester rules (2e63634) |
+|---|---|---|
+| Not finished | 8: 2-1, 2-2, 3-3, 4-1, 4-2, 4-3, 5-1, 5-3 | 5: 2-1, 4-2, 4-3, 5-1, 5-3 |
+| Adults in house broken | 5: 2-2, 2-3, 3-1, 3-2, 3-3 | 7: 2-2, 2-3, 3-1, 3-2, 3-3, 4-1, 4-2 |
+| Over par (finished) | 1-2, 3-1, 5-2 | 1-2, 1-3, 2-2, 4-1, 5-2 |
+
+The forester rules did not cause the adults-in-house breaks. Five of the seven are on the pre-forester build too, on the same levels. The forester build finishes more levels (5 unfinished, not 8). Its two extra breaks, 4-1 and 4-2, are levels where the pre-forester build never passed 8 people; the forester build grew them to 39 and 48 people, and the check fired there.
+
+Cause of the adults-in-house breaks: not found yet. The check is in `js/c4-sim.js` (`check`, which counts adults against `homeAdults`). Not verified: children who grow up in a home already full of adults may be the route. Not changed in this commit.
+
+The forester build's log was run after its last code edit, so no re-run is needed for this record.
