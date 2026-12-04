@@ -38,7 +38,8 @@ The **genealogy page** (`pop-maps/genealogy.html`, built by `node tools/c4_genea
 
 - a **Settings** list: untick any setting to hide it from the bars and the table;
 - the **mean time to 100 people** bars, and the table of changed weights;
-- for one setting (the picker), tick the **valleys** and the **series** (wood, stone, planks, food, people, balance score) to show. Each series has its own chart over time, with each valley as a line.
+- for one setting (the picker), tick the **valleys** and the **series** (wood, stone, planks, food, people, balance score) to show. Each series has its own chart over time, with each valley as a line;
+- the **population and resources chart** (two axes): population on the left axis, and wood, stone, planks and food on the right axis, all over time. Each valley is a thin line and the solid line is the mean of the ticked valleys. Use it to see whether a resource runs short when the population grows. Tick or untick series to change its lines.
 
 Rebuild the genealogy page after every round, and check it in headless Chromium (no page errors; the toggles hide what they should).
 
