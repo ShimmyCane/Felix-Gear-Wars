@@ -8,7 +8,7 @@
 const H = require('./c4_harness.js');
 const D = H.D, SIM = H.SIM;
 const FOODS = ['bread', 'meat', 'cheese', 'eggs', 'sausages', 'fancybread', 'corn', 'grain'];
-const POP = 100, HOLD = 300;
+const POP = Number(process.env.C4_POP) || 100, HOLD = 300;   // the population to reach: 100 for chapter 7's first race, 200 for the 100 to 200 race (C4_POP)
 // the minimums a balanced valley keeps: wood and stone to build with, planks for the next homes, and food for everyone
 const MIN = {
   wood: function (S) { return 30; },

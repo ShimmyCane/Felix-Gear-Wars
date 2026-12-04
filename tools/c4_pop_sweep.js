@@ -17,6 +17,7 @@ const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i < 0 ?
 const OUT = path.resolve(arg('out', path.join(__dirname, '..', 'planning', 'campaign4', 'pop-race.html')));
 const MAXT = Number(arg('max', 4200)), JOBS = Number(arg('jobs', os.cpus().length)) || 2;
 const TAG = arg('tag', '');
+const POP = Number(arg('pop', 100)) || 100;   // the population the race is run to (C4_POP in the check)
 const VARIANTS = arg('variants') ? JSON.parse(fs.readFileSync(arg('variants'), 'utf8')) : [
   { name: 'baseline' },
   { name: 'two at once', tune: { parallel: 2 } },
@@ -33,7 +34,7 @@ function envOf(v) {
     const b = H.D.ASSIST.ratio[t];
     ratio[t] = { steps: b.steps.map(function (s) { return [Math.round(s[0] * v.scale[t]), s[1]]; }), stock: b.stock, comfort: b.comfort };
   });
-  return Object.assign({}, process.env, { C4_TUNE: JSON.stringify(v.tune || {}), C4_RATIO: JSON.stringify(ratio), C4_EVERY: '30', C4_SEED: String(v.seed || 0), C4_WORLD: String(v.world || 0) });
+  return Object.assign({}, process.env, { C4_TUNE: JSON.stringify(v.tune || {}), C4_RATIO: JSON.stringify(ratio), C4_EVERY: '30', C4_SEED: String(v.seed || 0), C4_WORLD: String(v.world || 0), C4_POP: String(POP) });
 }
 function play(v) {
   return new Promise(function (resolve) {
@@ -51,7 +52,7 @@ function play(v) {
   results.sort(function (a, b) { return VARIANTS.findIndex(function (v) { return v.name === a.name; }) - VARIANTS.findIndex(function (v) { return v.name === b.name; }); });
   // the build order of a run: when each building first appears (firsts, from c4_pop_check --json) and the first time each population
   // milestone is reached in the trace (milestones: 25, 50, 75 and 100 people)
-  const milestones = function (tr) { const o = {}; [25, 50, 75, 100].forEach(function (m) { const h = (tr || []).find(function (p) { return p.people >= m; }); o[m] = h ? h.t : null; }); return o; };
+  const milestones = function (tr) { const o = {}; [25, 50, 75, 100, 125, 150, 175, 200].forEach(function (m) { const h = (tr || []).find(function (p) { return p.people >= m; }); o[m] = h ? h.t : null; }); return o; };
   const slim = results.map(function (r) { return { name: r.name, tune: r.tune, scale: r.scale, t100: r.t100, balancedAt: r.balancedAt, avgScore: r.avgScore, scoreAfter100: r.scoreAfter100,
     people: r.people, markets: r.markets, caravans: r.caravans, coins: r.coins, error: r.error, trace: r.trace, firsts: r.firsts || {}, milestones: milestones(r.trace) }; });
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
