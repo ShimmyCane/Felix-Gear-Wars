@@ -1,0 +1,338 @@
+[
+ {
+  "name": "control carry .36 hoard 70 | w0",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "Round 5 candidate, the control for round 6"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w1",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "Round 5 candidate, the control for round 6"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w2",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "Round 5 candidate, the control for round 6"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w3",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "Round 5 candidate, the control for round 6"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w4",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "Round 5 candidate, the control for round 6"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w5",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "Round 5 candidate, the control for round 6"
+ },
+ {
+  "name": "carry 0.37 | w0",
+  "tune": {
+   "freeCarryShare": 0.37,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "carriers one step higher again"
+ },
+ {
+  "name": "carry 0.37 | w1",
+  "tune": {
+   "freeCarryShare": 0.37,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "carriers one step higher again"
+ },
+ {
+  "name": "carry 0.37 | w2",
+  "tune": {
+   "freeCarryShare": 0.37,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "carriers one step higher again"
+ },
+ {
+  "name": "carry 0.37 | w3",
+  "tune": {
+   "freeCarryShare": 0.37,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "carriers one step higher again"
+ },
+ {
+  "name": "carry 0.37 | w4",
+  "tune": {
+   "freeCarryShare": 0.37,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "carriers one step higher again"
+ },
+ {
+  "name": "carry 0.37 | w5",
+  "tune": {
+   "freeCarryShare": 0.37,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "carriers one step higher again"
+ },
+ {
+  "name": "carry 0.36 hoard 75 | w0",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "back to hoard 75 with the new carriers"
+ },
+ {
+  "name": "carry 0.36 hoard 75 | w1",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "back to hoard 75 with the new carriers"
+ },
+ {
+  "name": "carry 0.36 hoard 75 | w2",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "back to hoard 75 with the new carriers"
+ },
+ {
+  "name": "carry 0.36 hoard 75 | w3",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "back to hoard 75 with the new carriers"
+ },
+ {
+  "name": "carry 0.36 hoard 75 | w4",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "back to hoard 75 with the new carriers"
+ },
+ {
+  "name": "carry 0.36 hoard 75 | w5",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "back to hoard 75 with the new carriers"
+ },
+ {
+  "name": "carry 0.36 hoard 65 | w0",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 65,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "hoard 65 with the new carriers"
+ },
+ {
+  "name": "carry 0.36 hoard 65 | w1",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 65,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "hoard 65 with the new carriers"
+ },
+ {
+  "name": "carry 0.36 hoard 65 | w2",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 65,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "hoard 65 with the new carriers"
+ },
+ {
+  "name": "carry 0.36 hoard 65 | w3",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 65,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "hoard 65 with the new carriers"
+ },
+ {
+  "name": "carry 0.36 hoard 65 | w4",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 65,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "hoard 65 with the new carriers"
+ },
+ {
+  "name": "carry 0.36 hoard 65 | w5",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 65,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "hoard 65 with the new carriers"
+ }
+]
