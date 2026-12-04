@@ -6,7 +6,7 @@ Ivo walked up to the gate with Nell on one side and Tin on the other, with Oda's
 
 A cough came from behind the gate. Then a yawn, a very long one.
 
-"Come in," said a voice. "If you must. But be quiet. I am very tired."
+"Come in," said a voice. "If you must. But hush, please. I am very tired."
 
 Inside, the throne room was big and quiet. Old gears turned slowly in the ceiling. At the end of a thin red carpet, on a throne of huge brass cogs, sat the Rust King. He wore a crown made of tiny gears and a cloak that had once been grand. He held a blanket round his shoulders, though it was not cold.
 
@@ -31,6 +31,8 @@ Ivo sat down on the bottom step of the throne. Nell sat beside them. Tin looked 
 The King opened his heavy eyes. The gears above him turned slowly. He looked at Ivo, and then at the empty space on the throne beside him.
 
 "No," he said at last. "I would not want to rest alone. Nobody would. Not even a king."
+
+To rest is to stop working for a while, and to be still until you have your strength back.
 
 He took off his crown and set it on the arm of the throne. Without it, he looked like somebody's grandfather.
 

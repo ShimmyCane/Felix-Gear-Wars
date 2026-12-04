@@ -44,9 +44,9 @@ At step fifty, Nell stopped and shook. Ivo held out a hand, and she took it. The
 
 At the top was a round room with a window in every wall. In the middle was a ring of old brass stars, dusty and dim, waiting to be lit.
 
-The Ash Wizard came up the last step, gasped, and looked at the stars. For a long time he said nothing.
+The Ash Wizard came up the last step, gasped, and looked at the stars. For a long time he said nothing. Ivo whispered, "Hush now," the soft way you talk to something sleepy, and nobody made a sound.
 
-Ivo lifted the lantern. Nell touched the first brass star. It gave a little shiver and a glow, and then, softly, it began to shine.
+Ivo lifted the lantern. Nell touched the first brass star. It gave a little shiver and a glow, and then, softly, it began to glow. A glow is a light that stays warm and steady, and never flickers.
 
 One star lit. Then another. The smoke thinned, and the night sky grew clear and deep. A third star came out, and a fourth, all the way down the hill and across the meadow.
 

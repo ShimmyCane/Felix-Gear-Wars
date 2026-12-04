@@ -24,7 +24,7 @@ A grey hooded figure stepped out of the mist, one step at a time. Their cloak wa
 
 Ivo frowned. "Why?"
 
-Fogblade was quiet. Then they said, very softly, "Because it holds you still. I used to live with the gear-makers, up by the big wheel. I was small, and everyone said, 'Hold still, child, the chain needs you still.' So I held still. And then the chain stopped, and nobody needed me to hold still any more. Nobody needed me at all."
+Fogblade was quiet. Then they said, very softly, "Because it holds you still. I used to live with the gear-makers, up by the big wheel. I was small, and everyone said, 'Hold still, child, the chain needs you still.' So I held still, which means not moving at all. And then the chain stopped, and nobody needed me to hold still any more. Nobody needed me at all."
 
 Nell reached out and held Fogblade's sleeve. Fogblade did not pull away.
 

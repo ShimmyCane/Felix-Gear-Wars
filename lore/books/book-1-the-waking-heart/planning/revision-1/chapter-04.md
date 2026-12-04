@@ -52,9 +52,9 @@ Brassback took one shield off his back, the smallest and shiniest of all, and wa
 
 Ned took it with both hands. His face went very red. "Thank you," he said.
 
-"Don't say thank you," said Brassback, going pinker than Ned. "Just keep it dry."
+"Don't say thank you," said Brassback, going pinker than Ned. "Just keep it dry. Wet iron goes orange and crumbly, and that is called rust."
 
-Ivo and Nell grinned at each other. Nell rang the little bell on her raincoat, and the village children came running down the lane with a tin roof, a sack of rags and a pot of oil. They mended Ned's shield on the spot, while Brassback stood in the rain and pretended he was not watching.
+Ivo and Nell grinned at each other. Nell rang the little bell on her raincoat, and the village children came running down the lane with a tin roof, a sack of rags and a pot of oil. They mended Ned's shield on the spot, while Brassback stood in the rain and pretended he was not watching. To mend a thing is to make it whole again.
 
 "It is still mine," he said to his boots, when the job was done. "But I suppose it can be borrowed."
 

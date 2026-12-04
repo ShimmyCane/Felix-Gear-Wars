@@ -2,7 +2,7 @@
 
 Whistling came out of the Whistling Wood.
 
-It was a tune Ivo had never heard. It was clever and bright and very loud. It went up, then up again, then did a little trill at the top, like a bird that wanted a biscuit.
+It was a tune Ivo had never heard. It was clever and bright and very loud. It went up, then up again, then did a little trill at the top, like a bird that wanted a biscuit. A trill is one note shaken very quickly, the way a bird's voice wobbles at the top.
 
 "Who is that?" asked Nell.
 

@@ -26,7 +26,7 @@ Ivo read it twice. Then they looked up at Oda.
 
 "Why didn't you tell me?"
 
-Oda put the notebook down and rubbed her eyes. "Because you were so careful with the wheel. And I was afraid that if you knew the Heart was meant to tick forever, you would want to be the one who kept it ticking forever, all by yourself. That is a very heavy thing for a child to carry."
+Oda put the notebook down and rubbed her eyes. "Because you were so careful with the wheel. And I was afraid that if you knew the Heart was meant to tick forever, you would want to be the one who kept it ticking forever, all by yourself. That is a very heavy thing for a child to carry." Heavy does not always mean something you can lift. Sometimes it is a worry that will not get any lighter.
 
 Ivo sat very still for a while. Tin climbed up on the step beside them, and saluted, and then sat down, very solemn, as if he understood.
 

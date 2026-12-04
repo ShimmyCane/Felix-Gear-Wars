@@ -8,7 +8,7 @@ The next morning, Ivo and Nell were sitting on the bridge, eating toast, when th
 
 "It's a captain," said Ivo. "A captain who has lost his place."
 
-Round the bend in the road came the Rust Pike Lord. He was taller than the bridge gate, and he carried a pike so long that it had to be tied on with string. He wore a red coat with three gold buttons, and a frown so deep it looked painted on.
+Round the bend in the road came the Rust Pike Lord. He was taller than the bridge gate, and he carried a pike so long that it had to be tied on with string. He wore a red coat with three gold buttons, and a frown so deep it looked painted on. A frown is what a face does when it is cross, or when it is thinking very hard.
 
 "One," he said. "Two." He stopped. He turned round. He looked at his feet. "Stamp?" he said, in a small, worried voice. "Where did the stamp go?"
 
@@ -32,7 +32,7 @@ Ivo stepped up beside his boots, which were very big and very shiny.
 
 "Would you like a hand with the counting?" asked Ivo. "You say one, I'll say two, and Nell can say stamp."
 
-The Pike Lord thought about this for a very long time. A bird landed on his pike, then flew off again, because it was not going to wait.
+The Pike Lord thought about this for a very long time. A bird landed on his pike, then flew off again, because it was not going to wait. To count with someone means saying the numbers together, one after another, so that nobody counts alone.
 
 "Very well," he said. "One."
 

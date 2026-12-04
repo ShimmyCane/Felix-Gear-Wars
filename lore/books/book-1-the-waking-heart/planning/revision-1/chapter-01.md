@@ -42,13 +42,13 @@ Nell gave Ivo the bread. "For the walk up. It's a hundred and forty-one steps."
 
 Ivo walked up the hill with a copper handle in one hand and a small oil can in the other.
 
-At the top, the wooden roof creaked. Under it, the Keeping Wheel was as tall as Ivo. Most of its gears were shiny brass, and some were black with age. One small gear near the bottom was copper, and it was turning the wrong way.
+At the top, the wooden roof creaked. Under it, the Keeping Wheel was as tall as Ivo. Most of its gears were shiny brass, and some were black with age. A gear is a wheel with teeth round its edge, and each tooth catches the next gear and pushes it round. One small gear near the bottom was copper, and it was turning the wrong way.
 
 "You're turning the wrong way," said Ivo to the copper gear.
 
 The gear went *tick-tick-tick*, backwards, very quietly. It did not answer. Ivo decided it was shy.
 
-Ivo fitted the handle into the crank and began to wind. *Click. Click. Click.*
+Ivo fitted the handle into the crank and began to wind, turning it round and round to fill the wheel with power. *Click. Click. Click.*
 
 "Come on," Ivo whispered. "Let's see what you can do."
 
@@ -58,7 +58,7 @@ Then, from deep inside the hill, there was a sound.
 
 *Tick.*
 
-It was a big, round sound, like a stone dropping down a well. The oil can jumped on the boards. Down the hill, a cow sat down in surprise.
+A tick is the short, sharp sound a clock makes. This one was bigger, a big, round sound, like a stone dropping down a well. The oil can jumped on the boards. Down the hill, a cow sat down in surprise.
 
 *Tick.*
 

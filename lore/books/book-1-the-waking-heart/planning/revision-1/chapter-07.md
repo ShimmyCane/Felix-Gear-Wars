@@ -34,7 +34,7 @@ The wall thought about this. A goat in the front row sneezed.
 
 "Oda's," said Nell. "Obviously. But she'll want it back."
 
-So Ivo and Nell went back down the pass, to the village, and knocked on every door. Tomas brought the goat cart. They filled it with hay and two blankets. Ivo's own patchwork blanket went in too. Ivo had slept under it every night of their life, and did not really want to give it away. Then they added a pillow that Oda had sewn out of an old shawl. It was very much the shape of a hill, because Oda had made it that way on purpose.
+So Ivo and Nell went back down the pass, to the village, and knocked on every door. Tomas brought the goat cart. They filled it with hay and two blankets. Ivo's own patchwork blanket went in too. It was stitched from small squares of old cloth, and each square is called a patch. Ivo had slept under it every night of their life, and did not really want to give it away. Then they added a pillow that Oda had sewn out of an old shawl. It was very much the shape of a hill, because Oda had made it that way on purpose.
 
 They pulled the cart back up the pass.
 
