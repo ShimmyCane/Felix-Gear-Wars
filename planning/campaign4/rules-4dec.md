@@ -24,13 +24,27 @@ Agreed with the owner. The free-play race now runs to 50 people with five minute
 | Manor | needs remedy and luxury goods made, a school built, and a keep built | done: `needs: { made: ['remedy', 'soap'], built: ['school', 'keep'] }`. Luxury goods are soap (the chandlery already calls soap a luxury). The keep is tier 2 now, so the assist can build it. The assist queues the apothecary, garden hall, chandlery, butcher, school, keep (and their inputs) once two cottages stand |
 | Home stages | stage 2 at 50 people, stage 3 at 100; no other unlock | done: `D.UNLOCK.homeStage2` 50, `homeStage3` 100; `upgrade()` gates homes by population in any level; the assist upgrades a home when the homes are short |
 | Expertise in families (owner) | a cottage or manor child takes its expertise (time on a job and each trade) from a parent chosen at random; huts keep the quarter-of-the-best rule | done: `births` / `birthsDue` in `js/c4-sim.js` |
+| Home phases and cost (owner) | early game huts and shacks; mid game cottages (from 50 people); late game manors (from 100). Huts cost 2x from 25 people; from 50 people huts and shacks cost another 2x, then the cost holds | done: `D.HOME_COST` (25 and 50, x2), `homeMult` in `costOf(type, S)`; the assist's home order follows the phase (`balanceNeeds`). Taverns for the food short are capped at two |
 | Home priority (owner, later 4 Dec) | manors are more efficient for the population than the goods they cost, so a manor is preferred to a cottage, a shack or a hut once unlocked | done as written: when homes are short, the assist queues manor, then cottage, then shack, then hut (`balanceNeeds`). Measured cost: see below |
 
 Runs: the first genealogical run is four seeds by six valleys, 0 to 50 people with five minutes of stability. Each candidate is 24 games. Three generations after that: pick the best of each to breed or vary.
 
 Check (4 Dec, after the builds): `node tools/c4_api_check.js` passes; one valley per world at `C4_POP=50`, seed 0: worlds 0 and 3 both reach 50 people and neither is balanced within 3000 s. Hunting lodges (17 to 22) and fisheries (17 to 21) are the most built workplaces by then; see the next check.
 
-## Expertise test (4 Dec, latest)
+## Phases and cost test (4 Dec, latest)
+
+Six valleys, seed 0, to 150 people (`--max 4200`):
+
+| Version | Reached 150 | Balanced |
+|---|---|---|
+| Phases and cost rise, taverns not capped | 3601 to 3793 s (5 of 6) | none |
+| Phases and cost rise, taverns capped at two | 3384 to 3841 s (all 6) | 4 of 6, by 3685 to 4142 s |
+
+Manors built: 3 in one valley (from 3681 s). Huts are still most of the homes (24 to 46 per valley). Why: a manor needs the herb garden, apothecary, butcher, chandlery, keep and school built, then remedy and soap made. Those chains were complete by about 3300 s in valley 4, after which the manor is queued; in the other valleys the population did not grow past the huts' room before 150, so no manor was needed in that window. Taverns: uncapped, five were built in one valley, which crowded out the homes.
+
+Earlier: the expertise test, then the home priority test (below).
+
+## Expertise test (4 Dec)
 
 The expertise rule is in, but up to 100 people it barely changes the result: the manor-first runs have one to three manors and a cottage or two by then, so few children are born in them. Six valleys to 100 people, manor first: 100 reached at 2548 to 3961 s, 4 of 6 balanced, the same as before the rule except valley 0 (3961 s, was 4081). The owner's claim that it speeds things up in the long run needs a run to 150 or 200 people to test.
 

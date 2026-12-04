@@ -83,6 +83,9 @@
   // The tavern: guests sit at tables (four seats a table) and stay a while. Each stage adds a table. A room this full is merry, and the guests
   // who finish in a merry room stay full a little longer. Anonymous guests: they are the villagers who come in for a meal.
   var TAVERN = { baseTables: 2, tablesPerStage: 1, seatsPerTable: 4, stay: 16, sitting: 0.6, merryAt: 0.7, merryFull: 30 };
+  // Huts and shacks get dearer as the valley grows (4 Dec rule): a hut costs twice once there are 25 people, and at 50 people huts and shacks
+  // each cost another twice; the cost then holds. Early on the valley builds huts and shacks, mid game cottages, late game manors.
+  var HOME_COST = { hutAt: 25, bothAt: 50, mult: 2 };
   var UPGRADE = { coins2: 10, coins3: 20, mult2: 1, mult3: 1.5, speed2: 1.5, speed3: 2, fromLevel: 9, hp: 60, storeGain: 32 };   // stage 2: 50% faster; stage 3: a second worker, 100% more (300% in all); upgrades open from the fourth level (index 3); hit points per cell
 
   // Game in the woods: each kind, its meat per animal, and how long a hunter takes to catch one.
@@ -403,7 +406,7 @@
       store: 'A second stockpile, so the carriers do not walk so far.'
     }
   };
-  var api = { ASSIST: ASSIST, TAVERN: TAVERN, VERSIONS: VERSIONS, TIER1: TIER1, TIER2: TIER2, TIER3: TIER3, UNLOCK: UNLOCK, GAME: GAME, WILD: WILD, UPGRADE: UPGRADE, TAX: TAX, CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById, TRADE_PAIRS: TRADE_PAIRS };
+  var api = { ASSIST: ASSIST, HOME_COST: HOME_COST, TAVERN: TAVERN, VERSIONS: VERSIONS, TIER1: TIER1, TIER2: TIER2, TIER3: TIER3, UNLOCK: UNLOCK, GAME: GAME, WILD: WILD, UPGRADE: UPGRADE, TAX: TAX, CHAPTERS: CHAPTERS, BUILD: BUILD, CROPS: CROPS, WORK: WORK, LEVELS: LEVELS, levelById: levelById, TRADE_PAIRS: TRADE_PAIRS };
   root.C4DATA = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

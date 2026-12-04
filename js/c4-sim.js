@@ -37,9 +37,17 @@
   function fw(o) { return o.w || o.size || 1; }
   function fh(o) { return o.h || o.size || 1; }
   // The advanced buildings (tiers 2 and 3) are built of planks; the beginners' wood can be planks too, two wood to a plank.
-  function costOf(type) {
+  // The extra cost of a home as the valley grows (D.HOME_COST): huts from 25 people, then huts and shacks from 50; it holds after that.
+  function homeMult(S, type) {
+    if (!S || (type !== 'house' && type !== 'shack')) return 1;
+    var n = S.villagers.length, m = 1;
+    if (type === 'house' && n >= D.HOME_COST.hutAt) m *= D.HOME_COST.mult;
+    if (n >= D.HOME_COST.bothAt) m *= D.HOME_COST.mult;
+    return m;
+  }
+  function costOf(type, S) {
     // Tier 2 and 3 buildings take planks for their wood. A building marked woodBuilt (the stone mason, a chapter-1 goal) keeps its wood.
-    var c = {}, m = W.costMult || 1, advanced = (D.TIER2.indexOf(type) >= 0 || D.TIER3.indexOf(type) >= 0) && !def(type).woodBuilt;
+    var c = {}, m = (W.costMult || 1) * homeMult(S, type), advanced = (D.TIER2.indexOf(type) >= 0 || D.TIER3.indexOf(type) >= 0) && !def(type).woodBuilt;
     for (var k in def(type).cost) {
       var key = advanced && k === 'wood' ? 'planks' : k;
       c[key] = (c[key] || 0) + Math.ceil(def(type).cost[k] * m);
@@ -526,7 +534,7 @@
     var why = canPlace(S, type, cx, cy, setup);
     if (why) return why;
     var f = footOf(type), w = f.w, h = f.h;
-    var site = { type: type, cx: cx, cy: cy, w: w, h: h, size: Math.max(w, h), cost: costOf(type), got: zero(), claimed: zero(),
+    var site = { type: type, cx: cx, cy: cy, w: w, h: h, size: Math.max(w, h), cost: costOf(type, S), got: zero(), claimed: zero(),
       labour: 0, need: W.labourBase + 2 * w * h, crew: 0 };
     for (x = cx; x < cx + w; x++) for (y = cy; y < cy + h; y++) {   // a stump under the footprint is cleared away
       var st = S.occ[key(x, y)];
@@ -2271,8 +2279,10 @@
     // homes (free play): when the valley is short of homes, a manor is preferred, then a cottage, then a shack; a hut is the last. A manor houses
     // the most people for its goods (the owner's rule), so it goes first once its goods can be queued. Each home's makers (and their inputs)
     // are queued first; add() holds a home until its goods exist. Tier 2 homes open at 50 people (allowed).
-    if (S.level.free && !homing && people + homeSlack(S) > homeCapacity(S)) {
-      ['manor', 'cottage', 'shack'].forEach(function (h) {
+    if (S.level.free && people + homeSlack(S) > homeCapacity(S)) {
+      // the phase of the valley: shacks early, cottages mid game (from the stage 2 population), manors late (from stage 3)
+      var order = people >= D.UNLOCK.homeStage3 ? ['manor', 'cottage', 'shack'] : people >= D.UNLOCK.homeStage2 ? ['cottage', 'shack'] : ['shack'];
+      order.forEach(function (h) {
         if (!allowed(h)) return;
         homeChain(S, h).forEach(function (t) { if (allowed(t)) add(t); });
         add(h);
@@ -2286,7 +2296,7 @@
       [['farm', farmsWant], ['mill', Math.ceil(farmsWant / 2)], ['bakery', Math.ceil(farmsWant / 2)], ['hunting', Math.ceil(people / 25)], ['fishery', 1]]
         .forEach(function (c) { if (countOf(S, c[0]) < c[1] && allowed(c[0])) add(c[0]); });
       // from fifty people a tavern serves the meat as sausages (a tier 2 food)
-      if (people >= TIER2_AT && food < FOOD_PER_PERSON * people) { if (allowed('bar')) add('bar'); }
+      if (people >= TIER2_AT && food < FOOD_PER_PERSON * people && countOf(S, 'bar') < 2) { if (allowed('bar')) add('bar'); }   // two taverns at most for the food short; more would crowd out the homes
     }
     // the market is the bank: once the village is this big, a caravan each day sells the surplus and brings what is short
     if (MARKET_AT > 0 && people >= MARKET_AT && countOf(S, 'market') + st.queue.filter(function (q) { return q === 'market'; }).length === 0 && allowedNow(S, 'market')) add('market');
@@ -2506,7 +2516,7 @@
     st.urgent = null;
     if (S.sites.length >= parallelNow(S) && !st.stalled) return;   // one building under way at a time (several when the stock is rich), unless stalled
     var pick = balanceNeeds(S, st).filter(function (t) {        // the first fix the stock can pay for
-      var cost = costOf(t);
+      var cost = costOf(t, S);
       // a plank pays for two wood (the sim swaps them when wood runs out)
       var wood = (S.stock.wood || 0) + 2 * (S.stock.planks || 0);
       return Object.keys(cost).every(function (k) { return k === 'wood' ? wood >= cost[k] : k === 'planks' ? (S.stock.planks || 0) >= cost[k] : (S.stock[k] || 0) >= cost[k]; });
@@ -2586,7 +2596,7 @@
     var next = null;
     st.strategy.forEach(function (x) { if (!next && countOf(S, x.type) + st.queue.filter(function (t) { return t === x.type; }).length < x.n) next = x.type; });
     if (!next || S.allowed.indexOf(next) < 0 || missingNeeds(S, next)) return;
-    var cost = costOf(next);
+    var cost = costOf(next, S);
     var wood = (S.stock.wood || 0) + 2 * (S.stock.planks || 0);
     var pay = Object.keys(cost).every(function (k) { return k === 'wood' ? wood >= cost[k] : (S.stock[k] || 0) >= cost[k]; });
     if (!pay) return;
