@@ -22,6 +22,8 @@ Book 2 teaches, through story, the systems behind the game. Book 1 was about kin
 
 7. **Giving is investing (from the author).** Managing resources is not only about not hoarding: it is about giving. Food given away is an investment in relationships and a network, and it comes back as a return. The community the village builds into comes back to support it, and that is one of the most rewarding things in the book. At least three give-and-return loops, each with the gift, the moment it returns in another form (help, tools, charcoal, bread, people at the ford), and someone noticing the link. The returns save them at the hard moments. The food sum still adds up, with gifts out and returns in.
 
+8. **Trade (from the author).** Bring something of one value to someone who badly needs it, or needs it for their own purpose, and who will reward it greatly. What is easy to get in one place, for its own reason, can be scarce and wanted somewhere else (the marsh's reeds and rune-stones, the pines' resin and timber, Bramley Cross's charcoal, the Works' flour). At least one or two trade scenes where the wagon carries something cheap from one stop to a place where it is precious, and the characters see why. Echoes Book 4 p16 and p17.
+
 **The heart of the book is Mara's inner journey:** her hardships, and learning about the work outside her own job. She counts everything, and learns what the numbers stand for, and that a system of people works when each is trusted. Her learning is how the reader learns the systems.
 
 No two captains share a wound.
@@ -33,7 +35,9 @@ No two captains share a wound.
 | Pass | Folder | Chapters | Ch 10 | Epilogue | Total |
 |---|---|---|---|---|---|
 | Short version | `planning/revision-1/` | 380–560 | 400–700 | 400–650 | about 5,500 |
-| Build-back | `planning/revision-2/` | 550–800 | 600–1,000 | 600–900 | about 8,000 |
+| Full scenes | `planning/revision-2/` | 800–1,100 | 900–1,400 | 800–1,200 | about 10,500 |
+| Harsh cut | `planning/revision-3/` | 500–750 | 600–950 | 550–850 | about 7,500 |
+| Final (raised by the author) | `planning/revision-4/`, `polished/` | 700–950 | 800–1,200 | 700–1,100 | about 9,000 |
 
 Same ratio as Book 1: cut to under half, then build back with only what earns its place. Check with:
 
@@ -78,11 +82,12 @@ python3 -I tools/lore_check.py
 | 1. Read | A: spark notes on the live text. B: cross-book continuity. (in parallel) | `spark-notes/book-2-spark-notes.md`, `spark-notes/cross-book-continuity.md` |
 | 2. Bones | C: the bones, the hero's journey, the decisions, and a chapter-by-chapter plan for the short version with budgets | `spark-notes/bones.md`, `spark-notes/mara-hero-journey.md` |
 | 3. Short version | D1, D2, D3 write chapters 1–4, 5–8, 9–11 from the bones (in parallel); then E makes one voice of them, picks the word spine and writes `word-schedule.json` | `revision-1/`, `word-schedule.json` |
-| 4. Full scenes | F: the expansion plan; G1, G2 grow every chapter back into full scenes (chapters 1–6 and 7–11), well past the final length if a scene needs it; H reads it whole and fixes seams | `spark-notes/expansion-plan.md`, `revision-2/` (about 9,000 to 10,000) |
-| 5. Harsh cut | I: a hard edit, scene by scene. Every line has to earn its place; cut to about 6,500 | `revision-3/`, `spark-notes/revision-3-notes.md` |
-| 6. Flesh out again | J: grow back only what the cut showed was missing, to about 8,000 | `revision-4/` |
+| 4. Full scenes | F: the expansion plan; G1, G2 grow every chapter back into full scenes (chapters 1–6 and 7–11), well past the final length if a scene needs it; H reads it whole and fixes seams | `spark-notes/expansion-plan.md`, `revision-2/` (about 10,500) |
+| 5. Harsh cut | I: a hard edit, scene by scene. Every line has to earn its place; cut to about 7,500 | `revision-3/`, `spark-notes/revision-3-notes.md` |
+| 6. Flesh out again | J: grow back only what the cut showed was missing, to about 9,000 | `revision-4/` |
 | 7. Reading passes | K, L: read the whole book straight through, again and again, each time with a different eye (story and Mara's arc; the learning goals and the giving loops; the sound read aloud and the sentences); edit after each read | `revision-4/`, `spark-notes/reading-passes.md` |
-| 8. Close | Lead: review tool (both), lore check, reading copy, lessons learned, commit, PR | `revision-4-reading-copy.md`, `lessons-learned.md` |
+| 8. Polish | M: a polished version from revision-4, read whole, then cleaned up after a whole-book review | `polished/`, `spark-notes/polish-review.md` |
+| 9. Publish | Lead: copy the polished text into `drafts/` as the next draft, publish with `tools/lore.py publish 2 "note"` (which archives v003 first and rebuilds the Lore page). **No audio**: nothing is recorded. Then merge the PR. | `published/current/` (v004), `published/archive/v003/` |
 
 **Writing is fluid (from the author).** The book is not drafted once and fixed. It grows into full scenes, is cut hard, and is fleshed out again, and every pass starts by reading the whole book through, with the weak parts read again and again. Each pass is its own folder, so any earlier version can be gone back to.
 

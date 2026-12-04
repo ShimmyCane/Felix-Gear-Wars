@@ -1,17 +1,17 @@
 {
-  "note": "Book 2 targets, read by tools/review_book1.py and .js (--book 2). Set in planning/brief.md. 'targets' is the final length (about 8,000 words: revision-4). 'by_dir' gives each pass its own targets: revision-1 short (about 5,500), revision-2 full scenes (about 9,500), revision-3 harsh cut (about 6,500). Ages 7 to 11.",
+  "note": "Book 2 targets, read by tools/review_book1.py and .js (--book 2). Set in planning/brief.md. 'targets' is the final length (about 9,000 words, raised by the author: revision-4 and polished). 'by_dir' gives each pass its own: revision-1 short (about 5,500), revision-2 full scenes (about 10,500), revision-3 harsh cut (about 7,500). Ages 7 to 11.",
   "targets": {
     "default": [
-      550,
-      800
+      700,
+      950
     ],
     "10": [
-      600,
-      1000
+      800,
+      1200
     ],
     "11": [
-      600,
-      900
+      700,
+      1100
     ]
   },
   "long_sentence": 30,
@@ -35,32 +35,32 @@
     "planning/revision-2": {
       "targets": {
         "default": [
-          700,
-          1000
+          800,
+          1100
         ],
         "10": [
-          800,
-          1300
+          900,
+          1400
         ],
         "11": [
-          700,
-          1100
+          800,
+          1200
         ]
       }
     },
     "planning/revision-3": {
       "targets": {
         "default": [
-          450,
-          650
+          500,
+          750
         ],
         "10": [
-          500,
-          800
+          600,
+          950
         ],
         "11": [
-          450,
-          750
+          550,
+          850
         ]
       }
     }
