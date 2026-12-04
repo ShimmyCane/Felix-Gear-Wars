@@ -49,8 +49,11 @@ function play(v) {
     while (queue.length) { const v = queue.shift(); const r = await play(v); results.push(r); console.log(r.name + ': 100 at ' + r.t100 + ', balanced by ' + r.balancedAt + ', mean score ' + r.avgScore + ' (' + r.people + ' people, ' + r.markets + ' markets)'); }
   }));
   results.sort(function (a, b) { return VARIANTS.findIndex(function (v) { return v.name === a.name; }) - VARIANTS.findIndex(function (v) { return v.name === b.name; }); });
+  // the build order of a run: when each building first appears (firsts, from c4_pop_check --json) and the first time each population
+  // milestone is reached in the trace (milestones: 25, 50, 75 and 100 people)
+  const milestones = function (tr) { const o = {}; [25, 50, 75, 100].forEach(function (m) { const h = (tr || []).find(function (p) { return p.people >= m; }); o[m] = h ? h.t : null; }); return o; };
   const slim = results.map(function (r) { return { name: r.name, tune: r.tune, scale: r.scale, t100: r.t100, balancedAt: r.balancedAt, avgScore: r.avgScore, scoreAfter100: r.scoreAfter100,
-    people: r.people, markets: r.markets, caravans: r.caravans, coins: r.coins, error: r.error, trace: r.trace }; });
+    people: r.people, markets: r.markets, caravans: r.caravans, coins: r.coins, error: r.error, trace: r.trace, firsts: r.firsts || {}, milestones: milestones(r.trace) }; });
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   const made = new Date().toISOString().slice(0, 10);
   fs.writeFileSync(OUT.replace(/\.html$/, '.json'), JSON.stringify({ made: made, maxSeconds: MAXT, variants: slim }));
@@ -64,6 +67,8 @@ function play(v) {
     // control is the first variant of the sweep: the row's t100 and score are compared with it in the same valley (vsControl).
     const meta = function (name) { return VARIANTS.find(function (v) { return v.name === name; }) || {}; };
     const defaults = H.D.ASSIST.tune;
+    // buildOrder: each building in the order it first appears, with the game second and the people then
+    const buildOrderOf = function (firsts) { return Object.keys(firsts || {}).map(function (b) { const e = (firsts[b] || []).find(function (x) { return x; }); return e ? { building: b, t: e.t, people: e.people, count: firsts[b].filter(function (x) { return x; }).length } : null; }).filter(Boolean).sort(function (a, b) { return a.t - b.t; }); };
     const setting = function (name) { return String(name).split(' | ')[0]; };
     const controlSetting = slim[0] ? setting(slim[0].name) : '';
     const sameValley = function (r) { return slim.find(function (x) { return setting(x.name) === controlSetting && (meta(x.name).world || 0) === (meta(r.name).world || 0); }) || {}; };
@@ -72,6 +77,7 @@ function play(v) {
       Object.keys(r.tune || {}).forEach(function (k) { if (r.tune[k] !== defaults[k]) changed[k] = r.tune[k]; });
       const c = sameValley(r);
       return { name: r.name, note: m.note || '', changed: changed, scale: r.scale, seed: m.seed || 0, world: m.world || 0, t100: r.t100, balancedAt: r.balancedAt, avgScore: r.avgScore, scoreAfter100: r.scoreAfter100, people: r.people, markets: r.markets, coins: r.coins,
+        milestones: r.milestones, buildOrder: buildOrderOf(r.firsts),
         vsControl: { t100: r.t100 == null || c.t100 == null ? null : r.t100 - c.t100, score: r.avgScore == null || c.avgScore == null ? null : r.avgScore - c.avgScore } }; }) });
     fs.writeFileSync(hist, JSON.stringify(all, null, 1) + '\n');
   }
