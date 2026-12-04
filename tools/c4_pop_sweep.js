@@ -18,13 +18,13 @@ const OUT = path.resolve(arg('out', path.join(__dirname, '..', 'planning', 'camp
 const MAXT = Number(arg('max', 4200)), JOBS = Number(arg('jobs', os.cpus().length)) || 2;
 const VARIANTS = arg('variants') ? JSON.parse(fs.readFileSync(arg('variants'), 'utf8')) : [
   { name: 'baseline' },
-  { name: 'homes ahead (slack 4)', tune: { homeSlack: 4 } },
-  { name: 'homes ahead (slack 8)', tune: { homeSlack: 8 } },
-  { name: 'market at 40', tune: { marketAt: 40 } },
-  { name: 'slack 4 + market 40', tune: { homeSlack: 4, marketAt: 40 } },
-  { name: 'fewer huts (x2)', scale: { forester: 2, mason: 2 } },
-  { name: 'slack 4 + fewer huts', tune: { homeSlack: 4 }, scale: { forester: 2, mason: 2 } },
-  { name: 'slack 4 + market + fewer huts', tune: { homeSlack: 4, marketAt: 40 }, scale: { forester: 2, mason: 2 } }
+  { name: 'two at once', tune: { parallel: 2 } },
+  { name: 'three at once', tune: { parallel: 3 } },
+  { name: 'four at once', tune: { parallel: 4 } },
+  { name: 'three at once + slack 4', tune: { parallel: 3, homeSlack: 4 } },
+  { name: 'three at once + slack 8', tune: { parallel: 3, homeSlack: 8 } },
+  { name: 'three at once + market 100', tune: { parallel: 3, marketAt: 100 } },
+  { name: 'four at once + slack 4 + market 100', tune: { parallel: 4, homeSlack: 4, marketAt: 100 } }
 ];
 function envOf(v) {
   const ratio = {};

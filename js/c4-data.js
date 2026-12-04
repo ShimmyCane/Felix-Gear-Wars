@@ -361,6 +361,9 @@
       gatherDone: 20,     // stock at which they go back to their own work
       district: 6,        // cells a district reaches from its centre
       homeSlack: 1,       // a home is queued when the people plus this many would not fit in the homes
+      parallel: 1,        // buildings kept under way at once while the stock is rich (1: one at a time)
+      richWood: 120,      // wood (a plank counts two) and stone at which the stock counts as rich...
+      richStone: 60,
       marketAt: 0,        // people at which the assist builds a market (0: never)
       hutReach: 14        // cells a resource hut stands beyond the town's edge, at most
     },
