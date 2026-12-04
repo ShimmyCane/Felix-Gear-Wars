@@ -253,9 +253,10 @@
   // The nearest pond with fish in it.
   function takeFish(S, b) {
     var best = null, bd = 1e9;
-    S.ponds.forEach(function (p) { if (p.fish > 0) { var d = dist({ x: p.cx + 1, y: p.cy + 1 }, pointOf(b)); if (d < bd) { bd = d; best = p; } } });
+    S.ponds.forEach(function (p) { if (p.fish > 0 && !p.depleted) { var d = dist({ x: p.cx + 1, y: p.cy + 1 }, pointOf(b)); if (d < bd) { bd = d; best = p; } } });
     if (!best) return null;
     best.fish -= 1;
+    if (best.fish <= 0) best.depleted = true;
     return { meat: D.WILD.fishMeat, at: { x: best.cx + 1, y: best.cy + 1 }, what: 'fish' };
   }
   // Genes: each trait has two alleles, one from each parent. Hair: D (dark) dominates L (fair), which dominates R (red).
@@ -1398,6 +1399,7 @@
         b.plots.push({ x: px, y: py, ph: 'bare', t: 0 });
       }
     }
+    b.doneAt = S.t;                                        // when it was finished: a new home waits two day cycles for an immigrant
     S.buildings.push(b);
     for (var x = s.cx; x < s.cx + fw(s); x++) for (var y = s.cy; y < s.cy + fh(s); y++) S.occ[key(x, y)] = { kind: 'building', ref: b };
     if (d.store) S.stores.push({ x: s.cx, y: s.cy, ref: b });
@@ -1479,6 +1481,49 @@
     var walk = dist(got.at, pointOf(b)) * W.walk * 2;      // there and back, carrying the catch
     b.pending.push({ at: S.t + walk, meat: got.meat });
   }
+  // A hunter walks to the nearest wood with game, takes a bow shot (the animal may flee, so a shot can miss), harvests the meat and carries it back.
+  function huntStep(S, b, dt, d) {
+    if (!b.worker) return;
+    var v = villagerOf(S, b.worker);
+    if (!v) return;
+    b.t += dt * speedOfId(S, b.worker) * stageSpeed(b);
+    if (b.t < d.every || v.task || b.buffer >= b.cap) return;
+    var hp = pointOf(b), w = null, wd = 1e9;
+    S.woods.forEach(function (x) { if (gameIn(x) > 0) { var q = dist({ x: x.cx, y: x.cy }, hp); if (q < wd) { wd = q; w = x; } } });
+    if (!w) return;                                         // no game in any wood: the hunter waits (the trees are the game's home)
+    var edge = woodEdge(S, w);
+    b.t = 0;
+    var k = { kind: 'hunt', ref: b, i: 0, t: 0, end: hp, catch: 0 };
+    k.legs = [
+      walkLeg(S, hp, edge),
+      actLeg(edge, D.WILD.shotTime, function () {
+        if (gameIn(w) <= 0 || S.rng() >= D.WILD.bowHit) return true;          // a miss: it ran off, and the hunter comes back empty
+        var kind = w.game.deer > 0 && S.rng() < 0.5 ? 'deer' : (w.game.rabbit > 0 ? 'rabbit' : 'deer');
+        w.game[kind] -= 1; k.catch = D.GAME[kind].meat; return true;
+      }),
+      walkLeg(S, edge, hp, true),
+      actLeg(hp, 0.5, function () { b.buffer = Math.min(b.cap, b.buffer + k.catch); S.made.meat += k.catch; k.catch = 0; return true; })
+    ];
+    if (blockedTask(k)) return;
+    v.task = k;
+  }
+  // The open square nearest a wood's middle, where a hunter can stand (the trees themselves block the middle).
+  function woodEdge(S, w) {
+    var cx = Math.round(w.cx), cy = Math.round(w.cy);
+    for (var r = 0; r <= 4; r++) for (var x = cx - r; x <= cx + r; x++) for (var y = cy - r; y <= cy + r; y++) {
+      if (Math.max(Math.abs(x - cx), Math.abs(y - cy)) !== r) continue;
+      if (openCell(S, x, y)) return { x: x + 0.5, y: y + 0.5 };
+    }
+    return { x: w.cx, y: w.cy };
+  }
+  // The most animals a wood can hold: three in every ten by ten block of its trees.
+  function woodCap(w) {
+    var xs = w.trees.map(function (t) { return t.cx; }), ys = w.trees.map(function (t) { return t.cy; });
+    if (!xs.length) return 0;
+    var span = Math.max(Math.max.apply(null, xs) - Math.min.apply(null, xs), Math.max.apply(null, ys) - Math.min.apply(null, ys)) + 1;
+    var blocks = Math.ceil(span / D.WILD.blockSize);
+    return D.WILD.perBlock * blocks * blocks;
+  }
   // A hunter releases a rabbit into the nearest wood with room; a fisher puts a fish into the nearest pond with room.
   function release(S, b, d) {
     var hp = pointOf(b), best = null, bd = 1e9;
@@ -1502,7 +1547,7 @@
     if (b.paused) return;                                  // paused: makes nothing
     if (b.worker) { var pv = villagerOf(S, b.worker); if (pv && pv.task) return; }   // the output is made in the shop: on a trip, none
     if (d.fish) return fishStep(S, b, dt, d);
-    if (d.hunt) return harvest(S, b, dt, d);
+    if (d.hunt) return huntStep(S, b, dt, d);
     if (d.miner || d.mason) return digStep(S, b, dt, d);
     if (d.farm) return farmStep(S, b, dt, (b.worker ? speedOfId(S, b.worker) : 1) * stageSpeed(b), b.worker ? effOf(S, b.worker, b.type) : 1);
     if (d.chandler) {
@@ -1537,7 +1582,7 @@
     b.t += dt * speedOfId(S, b.worker) * stageSpeed(b);
     if (b.t < d.every || v.task || b.buffer >= b.cap) return;
     var hp = pointOf(b), pond = null, pd = 1e9;
-    S.ponds.forEach(function (p) { if (p.fish > 0) { var q = dist({ x: p.cx + 1, y: p.cy + 1 }, hp); if (q < pd) { pd = q; pond = p; } } });
+    S.ponds.forEach(function (p) { if (p.fish > 0 && !p.depleted) { var q = dist({ x: p.cx + 1, y: p.cy + 1 }, hp); if (q < pd) { pd = q; pond = p; } } });
     if (!pond) return;
     var edge = pondEdge(S, pond, hp);
     if (!edge) return;                                       // no open ground by this pond
@@ -1545,7 +1590,7 @@
     var wp = { x: edge.x + 0.5, y: edge.y + 0.5 }, k = { kind: 'fish', ref: b, i: 0, t: 0, end: hp, catch: 0 };
     k.legs = [
       walkLeg(S, hp, wp),
-      actLeg(wp, 1, function () { if (pond.fish <= 0) return false; pond.fish -= 1; k.catch = D.WILD.fishMeat; return true; }),
+      actLeg(wp, 1, function () { if (pond.fish <= 0 || pond.depleted) return false; pond.fish -= 1; if (pond.fish <= 0) pond.depleted = true; k.catch = D.WILD.fishMeat; return true; }),
       walkLeg(S, wp, hp, true),
       actLeg(hp, 0.5, function () { b.buffer = Math.min(b.cap, b.buffer + k.catch); S.made.meat += k.catch; k.catch = 0; return true; })
     ];
@@ -1858,7 +1903,7 @@
     // families come to a valley that has bread or meat to spare
     if (available(S, 'bread') + available(S, 'meat') < 4) return;
     if (S.rng() >= W.immigrantChance) return;
-    var homes = S.buildings.filter(function (b) { return roomIn(S, b); });
+    var homes = S.buildings.filter(function (b) { return roomIn(S, b) && S.t - (b.doneAt || 0) >= 2 * W.year; });
     if (!homes.length) return;
     var single = homes.filter(function (b) { return adultsIn(S, b) === 1; });
     var h = single.length && S.rng() < 0.7 ? single[Math.floor(S.rng() * single.length)] : homes[Math.floor(S.rng() * homes.length)];
@@ -2042,14 +2087,20 @@
       });
     });
     S.regrowT = (S.regrowT || 0) + dt;
-    if (S.regrowT >= W.year / D.WILD.refillsPerDay) {
+    if (S.regrowT >= W.year * D.WILD.spawnEveryDays) {
+      // every standing tree spawns game (about three-quarters of one, with variation); a wood never holds more than its cap
       S.regrowT = 0;
-      S.woods.forEach(function (w) { if (gameIn(w) < D.WILD.cap) { if (S.rng() < 0.6) w.game.rabbit = (w.game.rabbit || 0) + 1; else w.game.deer = (w.game.deer || 0) + 1; } });
+      S.woods.forEach(function (w) {
+        var standing = w.trees.filter(function (t) { return t.phase > 0; }).length;
+        var add = Math.round(standing * D.WILD.spawnFactor * (1 - D.WILD.spawnVariation + 2 * D.WILD.spawnVariation * S.rng()));
+        var cap = woodCap(w);
+        for (var i = 0; i < add && gameIn(w) < cap; i++) { if (S.rng() < 0.6) w.game.rabbit = (w.game.rabbit || 0) + 1; else w.game.deer = (w.game.deer || 0) + 1; }
+      });
     }
     S.fishT = (S.fishT || 0) + dt;
     if (S.fishT >= W.year / D.WILD.fishRefillsPerDay) {
       S.fishT = 0;
-      S.ponds.forEach(function (p) { if (p.fish < p.cap) p.fish += 1; });
+      S.ponds.forEach(function (p) { if (p.fish < p.cap) p.fish += 1; if (p.depleted && p.fish >= Math.ceil(p.cap / 2)) p.depleted = false; });
     }
     // The tax collector: while the counting house has a worker, every cottage and manor with people in it pays once a day.
     if (S.buildings.some(function (b) { return b.type === 'counting' && b.worker; })) {

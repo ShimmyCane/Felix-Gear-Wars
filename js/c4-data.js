@@ -88,7 +88,12 @@
   // Game in the woods: each kind, its meat per animal, and how long a hunter takes to catch one.
   // Fish: each fish gives fishMeat, and a fishing spot (a pond) refills slowly.
   var GAME = { rabbit: { meat: 2, weight: 3 }, deer: { meat: 6, weight: 1 } };
-  var WILD = { cap: 6, refillsPerDay: 6, fishCap: 10, fishRefillsPerDay: 9, fishMeat: 2, pondStart: 6 };   // game and fish come back a number of times a day
+  // Game lives in the woods (4 Dec rules): each standing tree spawns about three-quarters of an animal every two days, with variation;
+  // a 10 by 10 block of a wood holds at most three. A hunter walks out, shoots with a bow (the animal may flee), and carries the meat back.
+  // Fish come from lakes: a lake fished down to nothing is depleted until it refills to half its cap; it refills slowly.
+  var WILD = { cap: 6, fishCap: 10, fishRefillsPerDay: 3, fishMeat: 2, pondStart: 6,
+    spawnEveryDays: 2, spawnFactor: 0.75, spawnVariation: 0.2, blockSize: 10, perBlock: 3,
+    bowHit: 0.6, shotTime: 1.5 };
 
   var WORK = {
     year: 180,                     // a year is one day: 165 seconds of sun, then the night (below)
