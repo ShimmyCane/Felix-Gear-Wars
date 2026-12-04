@@ -553,6 +553,613 @@
      "coins": 0
     }
    ]
+  },
+  {
+   "tag": "B-robust-6-valleys",
+   "date": "2026-12-04",
+   "maxSeconds": 3300,
+   "rows": [
+    {
+     "name": "baseline | v0",
+     "tune": {},
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 2581,
+     "balancedAt": 2882,
+     "avgScore": 71,
+     "scoreAfter100": 65,
+     "people": 122,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "2 at once | v0",
+     "tune": {
+      "parallel": 2
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 2811,
+     "balancedAt": 3112,
+     "avgScore": 74,
+     "scoreAfter100": 68,
+     "people": 116,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 at once | v0",
+     "tune": {
+      "parallel": 3
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 2905,
+     "balancedAt": 3206,
+     "avgScore": 73,
+     "scoreAfter100": 66,
+     "people": 129,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 + chain 150 | v0",
+     "tune": {
+      "parallel": 3,
+      "idleChain": 1,
+      "idleHoard": 150
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 2281,
+     "balancedAt": 2582,
+     "avgScore": 86,
+     "scoreAfter100": 78,
+     "people": 130,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 + chain 300 | v0",
+     "tune": {
+      "parallel": 3,
+      "idleChain": 1,
+      "idleHoard": 300
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 3157,
+     "balancedAt": null,
+     "avgScore": 85,
+     "scoreAfter100": 87,
+     "people": 114,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "2 + chain 150 | v0",
+     "tune": {
+      "parallel": 2,
+      "idleChain": 1,
+      "idleHoard": 150
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 2040,
+     "balancedAt": 2342,
+     "avgScore": 86,
+     "scoreAfter100": 87,
+     "people": 115,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "baseline | v1",
+     "tune": {},
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 2609,
+     "balancedAt": 2910,
+     "avgScore": 70,
+     "scoreAfter100": 64,
+     "people": 117,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "2 at once | v1",
+     "tune": {
+      "parallel": 2
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 2521,
+     "balancedAt": 2822,
+     "avgScore": 75,
+     "scoreAfter100": 72,
+     "people": 116,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 at once | v1",
+     "tune": {
+      "parallel": 3
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 2710,
+     "balancedAt": 3010,
+     "avgScore": 75,
+     "scoreAfter100": 67,
+     "people": 126,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 + chain 150 | v1",
+     "tune": {
+      "parallel": 3,
+      "idleChain": 1,
+      "idleHoard": 150
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 2521,
+     "balancedAt": 2822,
+     "avgScore": 85,
+     "scoreAfter100": 86,
+     "people": 116,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 + chain 300 | v1",
+     "tune": {
+      "parallel": 3,
+      "idleChain": 1,
+      "idleHoard": 300
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 2581,
+     "balancedAt": 2882,
+     "avgScore": 85,
+     "scoreAfter100": 86,
+     "people": 119,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "2 + chain 150 | v1",
+     "tune": {
+      "parallel": 2,
+      "idleChain": 1,
+      "idleHoard": 150
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 1,
+     "t100": 2281,
+     "balancedAt": 2582,
+     "avgScore": 87,
+     "scoreAfter100": 83,
+     "people": 129,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "baseline | v2",
+     "tune": {},
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 2821,
+     "balancedAt": 3122,
+     "avgScore": 69,
+     "scoreAfter100": 60,
+     "people": 124,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "2 at once | v2",
+     "tune": {
+      "parallel": 2
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 2521,
+     "balancedAt": 2822,
+     "avgScore": 76,
+     "scoreAfter100": 72,
+     "people": 121,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 at once | v2",
+     "tune": {
+      "parallel": 3
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 2345,
+     "balancedAt": 2646,
+     "avgScore": 77,
+     "scoreAfter100": 70,
+     "people": 123,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 + chain 150 | v2",
+     "tune": {
+      "parallel": 3,
+      "idleChain": 1,
+      "idleHoard": 150
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 2236,
+     "balancedAt": 2537,
+     "avgScore": 90,
+     "scoreAfter100": 85,
+     "people": 118,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 + chain 300 | v2",
+     "tune": {
+      "parallel": 3,
+      "idleChain": 1,
+      "idleHoard": 300
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 3268,
+     "balancedAt": null,
+     "avgScore": 83,
+     "scoreAfter100": 82,
+     "people": 102,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "2 + chain 150 | v2",
+     "tune": {
+      "parallel": 2,
+      "idleChain": 1,
+      "idleHoard": 150
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 2760,
+     "balancedAt": 3061,
+     "avgScore": 86,
+     "scoreAfter100": 78,
+     "people": 121,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "baseline | v3",
+     "tune": {},
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 2760,
+     "balancedAt": 3061,
+     "avgScore": 72,
+     "scoreAfter100": 66,
+     "people": 121,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "2 at once | v3",
+     "tune": {
+      "parallel": 2
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 2572,
+     "balancedAt": 2873,
+     "avgScore": 75,
+     "scoreAfter100": 68,
+     "people": 121,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 at once | v3",
+     "tune": {
+      "parallel": 3
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 2720,
+     "balancedAt": 3020,
+     "avgScore": 76,
+     "scoreAfter100": 66,
+     "people": 123,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 + chain 150 | v3",
+     "tune": {
+      "parallel": 3,
+      "idleChain": 1,
+      "idleHoard": 150
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 2317,
+     "balancedAt": 2618,
+     "avgScore": 85,
+     "scoreAfter100": 75,
+     "people": 117,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 + chain 300 | v3",
+     "tune": {
+      "parallel": 3,
+      "idleChain": 1,
+      "idleHoard": 300
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 2640,
+     "balancedAt": 2941,
+     "avgScore": 86,
+     "scoreAfter100": 85,
+     "people": 130,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "2 + chain 150 | v3",
+     "tune": {
+      "parallel": 2,
+      "idleChain": 1,
+      "idleHoard": 150
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 3,
+     "t100": 3060,
+     "balancedAt": null,
+     "avgScore": 79,
+     "scoreAfter100": 57,
+     "people": 114,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "baseline | v4",
+     "tune": {},
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 3001,
+     "balancedAt": null,
+     "avgScore": 70,
+     "scoreAfter100": 65,
+     "people": 115,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "2 at once | v4",
+     "tune": {
+      "parallel": 2
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 3121,
+     "balancedAt": null,
+     "avgScore": 76,
+     "scoreAfter100": 69,
+     "people": 119,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 at once | v4",
+     "tune": {
+      "parallel": 3
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 3180,
+     "balancedAt": null,
+     "avgScore": 75,
+     "scoreAfter100": 69,
+     "people": 111,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 + chain 150 | v4",
+     "tune": {
+      "parallel": 3,
+      "idleChain": 1,
+      "idleHoard": 150
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 2460,
+     "balancedAt": 2761,
+     "avgScore": 85,
+     "scoreAfter100": 73,
+     "people": 119,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 + chain 300 | v4",
+     "tune": {
+      "parallel": 3,
+      "idleChain": 1,
+      "idleHoard": 300
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 3028,
+     "balancedAt": null,
+     "avgScore": 83,
+     "scoreAfter100": 70,
+     "people": 115,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "2 + chain 150 | v4",
+     "tune": {
+      "parallel": 2,
+      "idleChain": 1,
+      "idleHoard": 150
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 2281,
+     "balancedAt": 2582,
+     "avgScore": 86,
+     "scoreAfter100": 86,
+     "people": 121,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "baseline | v5",
+     "tune": {},
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 3121,
+     "balancedAt": null,
+     "avgScore": 69,
+     "scoreAfter100": 60,
+     "people": 110,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "2 at once | v5",
+     "tune": {
+      "parallel": 2
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 2240,
+     "balancedAt": 2541,
+     "avgScore": 78,
+     "scoreAfter100": 70,
+     "people": 117,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 at once | v5",
+     "tune": {
+      "parallel": 3
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 2281,
+     "balancedAt": 2582,
+     "avgScore": 78,
+     "scoreAfter100": 72,
+     "people": 110,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 + chain 150 | v5",
+     "tune": {
+      "parallel": 3,
+      "idleChain": 1,
+      "idleHoard": 150
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 2453,
+     "balancedAt": 2754,
+     "avgScore": 86,
+     "scoreAfter100": 86,
+     "people": 138,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "3 + chain 300 | v5",
+     "tune": {
+      "parallel": 3,
+      "idleChain": 1,
+      "idleHoard": 300
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 3121,
+     "balancedAt": null,
+     "avgScore": 85,
+     "scoreAfter100": 81,
+     "people": 109,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "2 + chain 150 | v5",
+     "tune": {
+      "parallel": 2,
+      "idleChain": 1,
+      "idleHoard": 150
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 5,
+     "t100": 1861,
+     "balancedAt": 2162,
+     "avgScore": 88,
+     "scoreAfter100": 81,
+     "people": 123,
+     "markets": 0,
+     "coins": 0
+    }
+   ]
   }
  ]
 }

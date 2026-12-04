@@ -2196,6 +2196,8 @@
   var MARKET_AT = TUNE.marketAt;     // people at which the assist builds a market (0: never)   // stone below this, with no mason, calls for the first mason
   // stock to build with freely: wood and stone well beyond what the next building costs
   function richStock(S) { return (S.stock.wood || 0) + 2 * (S.stock.planks || 0) >= RICH_WOOD && (S.stock.stone || 0) >= RICH_STONE; }
+  // buildings under way at once: free play only (the levels keep one at a time: 5-3, with its rich start, got slower), and only while the stock is rich
+  function parallelNow(S) { return S.level.free && richStock(S) ? PARALLEL : 1; }
   function balanceNeeds(S, st) {
     var people = S.villagers.length, food = FOOD_KINDS.reduce(function (n, f) { return n + (S.stock[f] || 0); }, 0);
     var tierOk = function (t) {
@@ -2205,7 +2207,7 @@
     var allowed = function (t) { return S.allowed.indexOf(t) >= 0 && tierOk(t); };
     var out = [], add = function (t) { if (t && out.indexOf(t) < 0) out.push(t); };
     var homesUnder = S.sites.concat(st.queue.map(function (t) { return { type: t }; })).filter(function (x) { return x.type === 'house' || x.type === 'shack'; }).length;
-    var homing = homesUnder >= (richStock(S) ? PARALLEL : 1);   // with stock to spare, several homes go up at once
+    var homing = homesUnder >= parallelNow(S);   // with stock to spare, several homes go up at once
     // no forester and little standing wood: the first forester comes before everything (nothing else makes wood)
     if (countOf(S, 'forester') === 0 && allowed('forester') && S.trees.filter(function (t) { return t.phase > 0; }).length < 6) add('forester');
     // resource huts keep pace with the people: a target number at each size of village (D.ASSIST.ratio), added while the stock they make is short.
@@ -2431,7 +2433,7 @@
   function balanceQueue(S, st) {
     if (st.urgent && st.queue.indexOf(st.urgent) >= 0) return;   // the last fix is still waiting to be placed
     st.urgent = null;
-    if (S.sites.length >= (richStock(S) ? PARALLEL : 1) && !st.stalled) return;   // one building under way at a time (several when the stock is rich), unless stalled
+    if (S.sites.length >= parallelNow(S) && !st.stalled) return;   // one building under way at a time (several when the stock is rich), unless stalled
     var pick = balanceNeeds(S, st).filter(function (t) {        // the first fix the stock can pay for
       var cost = costOf(t);
       // a plank pays for two wood (the sim swaps them when wood runs out)
