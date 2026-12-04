@@ -44,7 +44,7 @@ The Witch bent over her lanterns. "I say good night to them," she said. "Every s
 
 She looked back down the path, dark post after dark post, all the way to the road. Somewhere out there, Pim was sitting with nothing to hold.
 
-Mara worked it out slowly, out loud.
+Mara worked it out aloud, one step at a time.
 
 "A light kept on a bench lights one bench," she said. "On a post, it lights the road. And the road is how people find you."
 

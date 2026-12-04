@@ -60,7 +60,7 @@ At the forge, Sela was hammering, with Pim on a stool beside her.
 
 Mara gave Sela the tea. It was too sweet, and it was warm, and Sela had not noticed how cold she was until it was in her hands.
 
-"I could hammer a band on by dawn, on my own," Sela said. "It would crack on the steep part of the high road. Or I do it properly. Heat it twice, drop it on hot, let it shrink tight. That needs two pairs of hands, and it won't be ready till noon. A knight takes a month of iron and a horse. This takes half a day. It only feels long."
+"I could hammer a band on by dawn, on my own," said Sela. "It would crack on the steep part of the high road. Or I do it properly. Heat it twice, drop it on hot, let it shrink tight. That needs two pairs of hands, and it won't be ready till noon. A knight takes a month of iron and a horse. This takes half a day. It only feels long."
 
 She put the cup down. Then, as if each word weighed as much as the anvil: "I need help."
 

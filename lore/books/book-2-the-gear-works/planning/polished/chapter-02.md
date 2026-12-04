@@ -40,7 +40,7 @@ In the corner was a black thumbprint.
 
 "Captain Cogsworth put up these road-lights long ago," said Juno. "They light themselves at dusk, when the Heart is near. Last night they woke, all the way up the road. Then they went out, one after another."
 
-"Lanterns go out," Tam said, a little too quickly.
+"Lanterns go out," said Tam, a little too quickly.
 
 "They do," Juno agreed. "But not in a line."
 
@@ -68,7 +68,7 @@ Tam hit his thumb with the hammer, and did not say anything rude. Then he starte
 
 Tam looked at his thumb, as if it might know.
 
-Dov pushed the mended wagon all round, the way a baker tests a loaf. "It will hold," he said. "Perhaps. If we check it every morning."
+Dov walked all round the mended wheel and pressed it, the way a baker tests a loaf. "It will hold," he said. "Perhaps. If we check it every morning."
 
 "That's what I said," said Mara.
 

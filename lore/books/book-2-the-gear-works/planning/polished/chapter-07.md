@@ -2,7 +2,7 @@
 
 At first light Pim was already up, beside the seed sack.
 
-"Will you help me?" said Mara, before she could think better of it. "I want every sack looked at by two people. I missed a shelf once. I looked at it by myself."
+"Will you help me?" asked Mara, before she could think better of it. "I want every sack looked at by two people. I missed a shelf once. I looked at it by myself."
 
 "Then we'll look twice," said Pim.
 
@@ -64,7 +64,7 @@ Halfway through the pines, dusk came, and every light had been put out. The road
 
 "Wend never wanted my hum," said the Thief.
 
-"You left," said Wend. Her voice was not angry. It was just tired. "Ivo clapped for you, and you sang with us one whole summer. Then you left the wood and never came back."
+"You left," said Wend. Her voice was not angry. It was just tired. "Ivo clapped for you, and you sang with us one whole summer. Then you left the Wood and never came back."
 
 That was the summer Wend was nine, twenty years and a great many arrows ago.
 

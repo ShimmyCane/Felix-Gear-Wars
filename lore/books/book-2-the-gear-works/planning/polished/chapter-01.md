@@ -46,7 +46,7 @@ Hesper the granary keeper hung the iron key on a string round Mara's neck.
 
 "Because you count," said Hesper. "Pass it on before you get tired of it. That is the only rule." She tapped the painted sack. "And the seed is not bread. You plant it."
 
-Then, more quietly: "We had a visitor last night. A woman in a red coat, with a hole in her hat where a bell used to be, and a long brass pole. She read your road plan twice. She said her name was Hush. The lane lamp was out this morning, with a black thumbprint on the post."
+Then she lowered her voice. "We had a visitor last night. A woman in a red coat, with a hole in her hat where a bell used to be, and a long brass pole. She read your road plan twice. She said her name was Hush. The lane lamp was out this morning, with a black thumbprint on the post."
 
 Mara wrote *Hush*. Hesper gave her a small, dry nod, the kind that means *I will be watching*.
 

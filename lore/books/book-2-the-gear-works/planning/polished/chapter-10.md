@@ -78,7 +78,7 @@ On the near bank, Sela splinted Tam's arm with a slat from the goat cart and a s
 
 "She said share it well," said Tam.
 
-Pim laid the king's note and the note signed W beside the letter the king had brought. "Same thumb."
+Pim laid the note from the marsh post and the note signed W beside the letter the Battlemage King had brought. "Same thumb."
 
 "I never write letters," said the Battlemage King.
 
@@ -102,7 +102,7 @@ Mara looked at the dented shield, and the lit road behind them, and the bread. "
 
 That night they sat on the roof. The Heart ticked under their feet, and the lit road wound all the way back down the mountain.
 
-Pim opened the new ledger on the warm stone wall. Pim counted twice, the way Mara always did, and then wrote the first line.
+Pim opened the new ledger on the warm stone wall, counted twice, the way Mara always did, and then wrote the first line.
 
 *Bread: enough. And everyone was counted.*
 

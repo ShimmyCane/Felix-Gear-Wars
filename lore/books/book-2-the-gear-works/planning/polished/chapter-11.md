@@ -18,7 +18,7 @@ Pim looked at Mara, who had promised not to keep the count any more but had not 
 
 There were the Keep's four sacks, and the flour the carts had brought, and the seed. The first thing they planted was the seed sack, though everybody was hungry for something faster. By the end of the first week there were rows of green shoots.
 
-All winter, while the green came up, the King's oven fed them, and Juno paid for it with a box of rune-stones.
+All winter, while the green came up, the Battlemage King's oven fed them, and Juno paid for it with a box of rune-stones.
 
 "At your market they're a copper each," she said. "The marsh mud is full of them. But there's no mud on a mountain, so there are no stones."
 
@@ -40,7 +40,7 @@ At the ford they built a wall with a gate, open to anybody who would sit down an
 
 The far companies came back in the autumn, in waves, each with a captain. Wend, the Works' scout now, followed their tracks back, and the tracks stopped in the middle of a field.
 
-"They're from over the mountains," said Wend. "The far companies, that never heard the Rust King's word. But how they got this side of the pass, I can't tell you."
+"They're from over the mountains," said Wend. "The far companies, who never heard the Rust King's word. But how they got this side of the pass, I can't tell you."
 
 They never brought carts. So each time the Works held the ford for one night, and the red coats went home hungry. The Battlemage King would throw fire over the wall, and then turn round to see if anybody was cheering. Somebody always was. Pim made sure of it.
 

@@ -44,7 +44,7 @@ Then Pim read the rota out: every name, one morning each for minding the Heart.
 
 "Dov. Tomorrow, at dawn."
 
-"Dawn," grumbled Dov. "The Heart's been ticking for a hundred years. It doesn't need me at dawn."
+"Dawn," grumbled Dov. "The Heart ticks whether I'm there or not. It doesn't need me at dawn."
 
 "Tam. The day after."
 

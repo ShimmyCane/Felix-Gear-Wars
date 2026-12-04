@@ -20,7 +20,7 @@ Mara unlocked the grain chest with the key from round her neck. Fifteen sacks, a
 
 *From the Gear Works. Our wagon will take what it needs from every village on the road. Keep your doors shut.*
 
-In the corner was a black thumbprint. Mara laid the king's note beside it. Same thumb. Hush had written them both.
+In the corner was a black thumbprint. Mara laid the King's note beside it. Same thumb. Hush had written them both.
 
 "We did not write this," said Mara.
 

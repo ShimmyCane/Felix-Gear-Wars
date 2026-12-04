@@ -36,7 +36,7 @@ She stopped, because she had heard herself. Then she said the rest anyway.
 
 The Warden's mouth went thin. Then she pointed her stick at the first shield.
 
-"One." *Tap*.
+"One." *Tap.*
 
 "One," said Mara and Pim together.
 
@@ -56,7 +56,7 @@ She unlocked the gate. Then she put her hand on the smallest, plainest shield in
 
 "A ring with a gap is not a ring," she said, and took it down anyway. "One. Share it well."
 
-Under the grime there was a pattern of little birds around the rim.
+Under the grime there was a pattern of little birds round the rim.
 
 "Thank you," said Mara.
 
