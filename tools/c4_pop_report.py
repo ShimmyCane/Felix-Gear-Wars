@@ -27,6 +27,9 @@ def main():
     limit = sweep['maxSeconds']
     groups = {}
     for r in sweep['rows']:
+        # a game that errored (or was stopped) has no times: read as not reached, and counted in the setting's name
+        for k in ('t100', 'balancedAt', 'avgScore', 'scoreAfter100', 'people'):
+            r.setdefault(k, None)
         groups.setdefault(r['name'].split(' | ')[0], []).append(r)
     out = []
     for name, rows in groups.items():
