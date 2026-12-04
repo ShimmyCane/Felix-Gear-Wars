@@ -1160,6 +1160,637 @@
      "coins": 0
     }
    ]
+  },
+  {
+   "tag": "C-dimensions-3-valleys",
+   "date": "2026-12-04",
+   "maxSeconds": 3300,
+   "rows": [
+    {
+     "name": "new default | v0",
+     "tune": {},
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 2281,
+     "balancedAt": 2582,
+     "avgScore": 86,
+     "scoreAfter100": 78,
+     "people": 130,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "market 60 | v0",
+     "tune": {
+      "marketAt": 60
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 2340,
+     "balancedAt": 2641,
+     "avgScore": 86,
+     "scoreAfter100": 77,
+     "people": 114,
+     "markets": 1,
+     "coins": 1
+    },
+    {
+     "name": "market 100 | v0",
+     "tune": {
+      "marketAt": 100
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 2281,
+     "balancedAt": 2582,
+     "avgScore": 86,
+     "scoreAfter100": 79,
+     "people": 130,
+     "markets": 1,
+     "coins": 2
+    },
+    {
+     "name": "market 140 | v0",
+     "tune": {
+      "marketAt": 140
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 2281,
+     "balancedAt": 2582,
+     "avgScore": 86,
+     "scoreAfter100": 78,
+     "people": 130,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "homes ahead 2 | v0",
+     "tune": {
+      "homeSlack": 2
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1599,
+     "balancedAt": 1900,
+     "avgScore": 88,
+     "scoreAfter100": 80,
+     "people": 114,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "homes ahead 4 | v0",
+     "tune": {
+      "homeSlack": 4
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1837,
+     "balancedAt": 2137,
+     "avgScore": 87,
+     "scoreAfter100": 81,
+     "people": 118,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "carriers 0.3 | v0",
+     "tune": {
+      "labour": 0.3,
+      "carryShare": 0.2
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1740,
+     "balancedAt": 2042,
+     "avgScore": 88,
+     "scoreAfter100": 88,
+     "people": 124,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "carriers 0.1 | v0",
+     "tune": {
+      "labour": 0.1,
+      "carryShare": 0.1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1561,
+     "balancedAt": 1862,
+     "avgScore": 94,
+     "scoreAfter100": 98,
+     "people": 121,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "district 9 | v0",
+     "tune": {
+      "district": 9
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1740,
+     "balancedAt": 2042,
+     "avgScore": 87,
+     "scoreAfter100": 85,
+     "people": 131,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "huts near (reach 8) | v0",
+     "tune": {
+      "hutReach": 8
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 2281,
+     "balancedAt": 2582,
+     "avgScore": 86,
+     "scoreAfter100": 78,
+     "people": 130,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "huts far (reach 24) | v0",
+     "tune": {
+      "hutReach": 24
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 2281,
+     "balancedAt": 2582,
+     "avgScore": 86,
+     "scoreAfter100": 78,
+     "people": 130,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "hoard 100 | v0",
+     "tune": {
+      "idleHoard": 100
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 1418,
+     "balancedAt": 1720,
+     "avgScore": 93,
+     "scoreAfter100": 90,
+     "people": 120,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "hoard 200 | v0",
+     "tune": {
+      "idleHoard": 200
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 0,
+     "t100": 2483,
+     "balancedAt": 2785,
+     "avgScore": 85,
+     "scoreAfter100": 77,
+     "people": 120,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "new default | v2",
+     "tune": {},
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 2236,
+     "balancedAt": 2537,
+     "avgScore": 90,
+     "scoreAfter100": 85,
+     "people": 118,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "market 60 | v2",
+     "tune": {
+      "marketAt": 60
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 2302,
+     "balancedAt": 2603,
+     "avgScore": 91,
+     "scoreAfter100": 90,
+     "people": 123,
+     "markets": 1,
+     "coins": 1
+    },
+    {
+     "name": "market 100 | v2",
+     "tune": {
+      "marketAt": 100
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 2236,
+     "balancedAt": 2537,
+     "avgScore": 91,
+     "scoreAfter100": 86,
+     "people": 119,
+     "markets": 1,
+     "coins": 2
+    },
+    {
+     "name": "market 140 | v2",
+     "tune": {
+      "marketAt": 140
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 2236,
+     "balancedAt": 2537,
+     "avgScore": 90,
+     "scoreAfter100": 85,
+     "people": 118,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "homes ahead 2 | v2",
+     "tune": {
+      "homeSlack": 2
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 1711,
+     "balancedAt": 2012,
+     "avgScore": 87,
+     "scoreAfter100": 88,
+     "people": 111,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "homes ahead 4 | v2",
+     "tune": {
+      "homeSlack": 4
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 1641,
+     "balancedAt": 1942,
+     "avgScore": 90,
+     "scoreAfter100": 88,
+     "people": 115,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "carriers 0.3 | v2",
+     "tune": {
+      "labour": 0.3,
+      "carryShare": 0.2
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 1920,
+     "balancedAt": 2221,
+     "avgScore": 87,
+     "scoreAfter100": 90,
+     "people": 120,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "carriers 0.1 | v2",
+     "tune": {
+      "labour": 0.1,
+      "carryShare": 0.1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 2614,
+     "balancedAt": 2915,
+     "avgScore": 87,
+     "scoreAfter100": 100,
+     "people": 118,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "district 9 | v2",
+     "tune": {
+      "district": 9
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 2426,
+     "balancedAt": 2727,
+     "avgScore": 85,
+     "scoreAfter100": 75,
+     "people": 129,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "huts near (reach 8) | v2",
+     "tune": {
+      "hutReach": 8
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 2236,
+     "balancedAt": 2537,
+     "avgScore": 90,
+     "scoreAfter100": 85,
+     "people": 118,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "huts far (reach 24) | v2",
+     "tune": {
+      "hutReach": 24
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 2236,
+     "balancedAt": 2537,
+     "avgScore": 90,
+     "scoreAfter100": 85,
+     "people": 118,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "hoard 100 | v2",
+     "tune": {
+      "idleHoard": 100
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 1745,
+     "balancedAt": 2046,
+     "avgScore": 91,
+     "scoreAfter100": 84,
+     "people": 117,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "hoard 200 | v2",
+     "tune": {
+      "idleHoard": 200
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 2,
+     "t100": 2909,
+     "balancedAt": 3210,
+     "avgScore": 82,
+     "scoreAfter100": 76,
+     "people": 122,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "new default | v4",
+     "tune": {},
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 2460,
+     "balancedAt": 2761,
+     "avgScore": 85,
+     "scoreAfter100": 73,
+     "people": 119,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "market 60 | v4",
+     "tune": {
+      "marketAt": 60
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 2543,
+     "balancedAt": 2844,
+     "avgScore": 85,
+     "scoreAfter100": 73,
+     "people": 118,
+     "markets": 1,
+     "coins": 31
+    },
+    {
+     "name": "market 100 | v4",
+     "tune": {
+      "marketAt": 100
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 2460,
+     "balancedAt": 2761,
+     "avgScore": 85,
+     "scoreAfter100": 74,
+     "people": 119,
+     "markets": 1,
+     "coins": 2
+    },
+    {
+     "name": "market 140 | v4",
+     "tune": {
+      "marketAt": 140
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 2460,
+     "balancedAt": 2761,
+     "avgScore": 85,
+     "scoreAfter100": 73,
+     "people": 119,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "homes ahead 2 | v4",
+     "tune": {
+      "homeSlack": 2
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 1981,
+     "balancedAt": 2282,
+     "avgScore": 86,
+     "scoreAfter100": 86,
+     "people": 115,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "homes ahead 4 | v4",
+     "tune": {
+      "homeSlack": 4
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 2340,
+     "balancedAt": 2641,
+     "avgScore": 86,
+     "scoreAfter100": 84,
+     "people": 134,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "carriers 0.3 | v4",
+     "tune": {
+      "labour": 0.3,
+      "carryShare": 0.2
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 2185,
+     "balancedAt": 2486,
+     "avgScore": 88,
+     "scoreAfter100": 86,
+     "people": 133,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "carriers 0.1 | v4",
+     "tune": {
+      "labour": 0.1,
+      "carryShare": 0.1
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 1706,
+     "balancedAt": null,
+     "avgScore": 85,
+     "scoreAfter100": 77,
+     "people": 155,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "district 9 | v4",
+     "tune": {
+      "district": 9
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 2728,
+     "balancedAt": 3029,
+     "avgScore": 80,
+     "scoreAfter100": 68,
+     "people": 113,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "huts near (reach 8) | v4",
+     "tune": {
+      "hutReach": 8
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 2101,
+     "balancedAt": 2402,
+     "avgScore": 88,
+     "scoreAfter100": 79,
+     "people": 119,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "huts far (reach 24) | v4",
+     "tune": {
+      "hutReach": 24
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 2460,
+     "balancedAt": 2761,
+     "avgScore": 85,
+     "scoreAfter100": 73,
+     "people": 119,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "hoard 100 | v4",
+     "tune": {
+      "idleHoard": 100
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 2220,
+     "balancedAt": 2521,
+     "avgScore": 90,
+     "scoreAfter100": 76,
+     "people": 115,
+     "markets": 0,
+     "coins": 0
+    },
+    {
+     "name": "hoard 200 | v4",
+     "tune": {
+      "idleHoard": 200
+     },
+     "scale": {},
+     "seed": 0,
+     "world": 4,
+     "t100": 2401,
+     "balancedAt": 2702,
+     "avgScore": 88,
+     "scoreAfter100": 85,
+     "people": 113,
+     "markets": 0,
+     "coins": 0
+    }
+   ]
   }
  ]
 }
