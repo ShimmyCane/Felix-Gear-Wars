@@ -13,7 +13,7 @@ The five passes from Book 4 (`lore/books/book-4-the-newcomer/planning/review-pas
 |---|---|---|
 | Words per chapter | 530 to 1,185 | 600 to 700; epilogue up to 800 |
 | Sentences over 30 words | 31 | 0 (over 25 worth a look) |
-| "very" per 1,000 words | 9.6 | 4 or fewer |
+| "very" (a signal, not a target) | 9.6 per 1,000 words before the polish | a person judges each use |
 | Average sentence length | 8.3 to 12.6 | 8 to 10 |
 
 ## Pass 1: age appropriateness
@@ -38,7 +38,7 @@ The five passes from Book 4 (`lore/books/book-4-the-newcomer/planning/review-pas
 ## Pass 3: well written
 **Question:** could it be shorter, and are the words good?
 - Length: most chapters are at target; **ch 1 (1,040), ch 10 (809), and the epilogue (991) are still long**.
-- "very": 61 still. The biggest counts are in ch 1, 2, 6, 8 and 10. Cut the ones that add nothing.
+- Stock filler, of which "very" is one example. It is a signal, not a target: read each chapter aloud and cut the words a reader skims past. Keep a "very" that carries a child's voice or a joke ("very tired", "very big and very shiny"). Judge by reading, not by count.
 - Stock words: "terribly" appears three times; check it once more.
 
 ## Pass 4: themes and motifs
@@ -55,7 +55,7 @@ The five passes from Book 4 (`lore/books/book-4-the-newcomer/planning/review-pas
 
 ## Order of work
 1. Pass 2 (story) first, because it can change the story: done in revision 1.
-2. Pass 1 and 3 (words): partly done; "very" and the three long chapters remain.
+2. Pass 1 and 3 (words): partly done; the filler read-through and the three long chapters remain.
 3. Pass 4 and 5 over the finished text.
 4. Annotation (speakers, voices, sound cues) only after all five. Not started.
 
