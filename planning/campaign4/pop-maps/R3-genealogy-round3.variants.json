@@ -1,0 +1,422 @@
+[
+ {
+  "name": "control carry .35 hoard 75 | w0",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "Round 2 winner (16:56), the control for round 3"
+ },
+ {
+  "name": "control carry .35 hoard 75 | w1",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "Round 2 winner (16:56), the control for round 3"
+ },
+ {
+  "name": "control carry .35 hoard 75 | w2",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "Round 2 winner (16:56), the control for round 3"
+ },
+ {
+  "name": "control carry .35 hoard 75 | w3",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "Round 2 winner (16:56), the control for round 3"
+ },
+ {
+  "name": "control carry .35 hoard 75 | w4",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "Round 2 winner (16:56), the control for round 3"
+ },
+ {
+  "name": "control carry .35 hoard 75 | w5",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "Round 2 winner (16:56), the control for round 3"
+ },
+ {
+  "name": "carry 0.33 | w0",
+  "tune": {
+   "freeCarryShare": 0.33,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "one step below the control on carriers"
+ },
+ {
+  "name": "carry 0.33 | w1",
+  "tune": {
+   "freeCarryShare": 0.33,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "one step below the control on carriers"
+ },
+ {
+  "name": "carry 0.33 | w2",
+  "tune": {
+   "freeCarryShare": 0.33,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "one step below the control on carriers"
+ },
+ {
+  "name": "carry 0.33 | w3",
+  "tune": {
+   "freeCarryShare": 0.33,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "one step below the control on carriers"
+ },
+ {
+  "name": "carry 0.33 | w4",
+  "tune": {
+   "freeCarryShare": 0.33,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "one step below the control on carriers"
+ },
+ {
+  "name": "carry 0.33 | w5",
+  "tune": {
+   "freeCarryShare": 0.33,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "one step below the control on carriers"
+ },
+ {
+  "name": "carry 0.37 | w0",
+  "tune": {
+   "freeCarryShare": 0.37,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "one step above the control on carriers"
+ },
+ {
+  "name": "carry 0.37 | w1",
+  "tune": {
+   "freeCarryShare": 0.37,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "one step above the control on carriers"
+ },
+ {
+  "name": "carry 0.37 | w2",
+  "tune": {
+   "freeCarryShare": 0.37,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "one step above the control on carriers"
+ },
+ {
+  "name": "carry 0.37 | w3",
+  "tune": {
+   "freeCarryShare": 0.37,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "one step above the control on carriers"
+ },
+ {
+  "name": "carry 0.37 | w4",
+  "tune": {
+   "freeCarryShare": 0.37,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "one step above the control on carriers"
+ },
+ {
+  "name": "carry 0.37 | w5",
+  "tune": {
+   "freeCarryShare": 0.37,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "one step above the control on carriers"
+ },
+ {
+  "name": "hoard 70 | w0",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "one step below the control on the hoard limit"
+ },
+ {
+  "name": "hoard 70 | w1",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "one step below the control on the hoard limit"
+ },
+ {
+  "name": "hoard 70 | w2",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "one step below the control on the hoard limit"
+ },
+ {
+  "name": "hoard 70 | w3",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "one step below the control on the hoard limit"
+ },
+ {
+  "name": "hoard 70 | w4",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "one step below the control on the hoard limit"
+ },
+ {
+  "name": "hoard 70 | w5",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "one step below the control on the hoard limit"
+ },
+ {
+  "name": "hoard 80 | w0",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "one step above the control on the hoard limit"
+ },
+ {
+  "name": "hoard 80 | w1",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "one step above the control on the hoard limit"
+ },
+ {
+  "name": "hoard 80 | w2",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "one step above the control on the hoard limit"
+ },
+ {
+  "name": "hoard 80 | w3",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "one step above the control on the hoard limit"
+ },
+ {
+  "name": "hoard 80 | w4",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "one step above the control on the hoard limit"
+ },
+ {
+  "name": "hoard 80 | w5",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "one step above the control on the hoard limit"
+ }
+]

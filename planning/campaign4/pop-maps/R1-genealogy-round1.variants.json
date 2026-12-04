@@ -1,0 +1,704 @@
+[
+ {
+  "name": "best | w0",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0
+ },
+ {
+  "name": "best | w1",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0
+ },
+ {
+  "name": "best | w2",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0
+ },
+ {
+  "name": "best | w3",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0
+ },
+ {
+  "name": "best | w4",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0
+ },
+ {
+  "name": "best | w5",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0
+ },
+ {
+  "name": "carry 0.2 | w0",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0
+ },
+ {
+  "name": "carry 0.2 | w1",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0
+ },
+ {
+  "name": "carry 0.2 | w2",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0
+ },
+ {
+  "name": "carry 0.2 | w3",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0
+ },
+ {
+  "name": "carry 0.2 | w4",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0
+ },
+ {
+  "name": "carry 0.2 | w5",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0
+ },
+ {
+  "name": "carry 0.4 | w0",
+  "tune": {
+   "freeCarryShare": 0.4,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0
+ },
+ {
+  "name": "carry 0.4 | w1",
+  "tune": {
+   "freeCarryShare": 0.4,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0
+ },
+ {
+  "name": "carry 0.4 | w2",
+  "tune": {
+   "freeCarryShare": 0.4,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0
+ },
+ {
+  "name": "carry 0.4 | w3",
+  "tune": {
+   "freeCarryShare": 0.4,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0
+ },
+ {
+  "name": "carry 0.4 | w4",
+  "tune": {
+   "freeCarryShare": 0.4,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0
+ },
+ {
+  "name": "carry 0.4 | w5",
+  "tune": {
+   "freeCarryShare": 0.4,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0
+ },
+ {
+  "name": "slack 1 | w0",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 1,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0
+ },
+ {
+  "name": "slack 1 | w1",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 1,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0
+ },
+ {
+  "name": "slack 1 | w2",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 1,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0
+ },
+ {
+  "name": "slack 1 | w3",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 1,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0
+ },
+ {
+  "name": "slack 1 | w4",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 1,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0
+ },
+ {
+  "name": "slack 1 | w5",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 1,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0
+ },
+ {
+  "name": "slack 3 | w0",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0
+ },
+ {
+  "name": "slack 3 | w1",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0
+ },
+ {
+  "name": "slack 3 | w2",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0
+ },
+ {
+  "name": "slack 3 | w3",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0
+ },
+ {
+  "name": "slack 3 | w4",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0
+ },
+ {
+  "name": "slack 3 | w5",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 3,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0
+ },
+ {
+  "name": "hoard 75 | w0",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0
+ },
+ {
+  "name": "hoard 75 | w1",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0
+ },
+ {
+  "name": "hoard 75 | w2",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0
+ },
+ {
+  "name": "hoard 75 | w3",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0
+ },
+ {
+  "name": "hoard 75 | w4",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0
+ },
+ {
+  "name": "hoard 75 | w5",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 75,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0
+ },
+ {
+  "name": "hoard 150 | w0",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 150,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0
+ },
+ {
+  "name": "hoard 150 | w1",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 150,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0
+ },
+ {
+  "name": "hoard 150 | w2",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 150,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0
+ },
+ {
+  "name": "hoard 150 | w3",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 150,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0
+ },
+ {
+  "name": "hoard 150 | w4",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 150,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0
+ },
+ {
+  "name": "hoard 150 | w5",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 150,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0
+ },
+ {
+  "name": "parallel 2 | w0",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0
+ },
+ {
+  "name": "parallel 2 | w1",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0
+ },
+ {
+  "name": "parallel 2 | w2",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0
+ },
+ {
+  "name": "parallel 2 | w3",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0
+ },
+ {
+  "name": "parallel 2 | w4",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0
+ },
+ {
+  "name": "parallel 2 | w5",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0
+ },
+ {
+  "name": "parallel 4 | w0",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 4,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0
+ },
+ {
+  "name": "parallel 4 | w1",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 4,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0
+ },
+ {
+  "name": "parallel 4 | w2",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 4,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0
+ },
+ {
+  "name": "parallel 4 | w3",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 4,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0
+ },
+ {
+  "name": "parallel 4 | w4",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 4,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0
+ },
+ {
+  "name": "parallel 4 | w5",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 4,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0
+ }
+]
