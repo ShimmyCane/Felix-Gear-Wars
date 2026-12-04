@@ -1,10 +1,10 @@
 # Chapter 8: The Bronze Warden Counts
 
-On the eighth afternoon the road climbed out of the last of the trees, and there was nothing above it but rock and sky. The wind came straight down off the mountains with nothing to stop it.
+On the eighth afternoon the road climbed out of the last of the trees, and there was nothing above it but rock and sky. The wind came off the mountains with nothing to stop it.
 
 Below the road, on narrow terraces, grew thin grey-green oats.
 
-"Nothing else will grow up here," said Dov, who knew fields. "Too cold."
+"Nothing else will grow up here," said Dov. "Too cold."
 
 Across the road, on bare rock, stood the Bronze Hall. The road ran straight into it, and its great gate was locked. Beside the gate, a small door stood open. From inside came the sound of counting.
 
@@ -82,9 +82,9 @@ Under the grime, there was a pattern of little birds around the rim.
 
 Beyond the gate was the Hall's forge. It was cold. A spider had built a web across the bellows. Three shields leaned against the anvil, each with a crack through its rim.
 
-Sela went straight to them, the way she went to anything broken. "These want mending."
+Sela went straight to them. "These want mending."
 
-"They have wanted mending since spring," said the Warden. "There is no wood up here for a day's walk. Charcoal comes up the road by cart. Or it did." "Then I locked the gate. No cart has come all year."
+"They have wanted mending since spring," said the Warden. "There is no wood up here for a day's walk. Charcoal comes up the road by cart. Or it did. Then I locked the gate. No cart has come all year."
 
 "So there are three gaps in your ring," said Pim.
 
