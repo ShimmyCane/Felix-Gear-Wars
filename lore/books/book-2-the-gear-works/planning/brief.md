@@ -1,0 +1,65 @@
+# Book 2, The Long Road: revision brief
+
+The same approach as Book 1 (`lore/books/book-1-the-waking-heart/planning/lessons-learned.md`), done before any drafting this time. Every agent and every pass starts here.
+
+## The book now
+
+- Live text: `published/current/` (v003), ten chapters plus an epilogue, **12,090 words** (the review tool's count). The live text is not changed by this work. Nothing is published or recorded until the author asks.
+- For ages 7 to 11 (second to fifth grade), read alone or aloud. Less silly than Book 1, with real work and real worry.
+- Lead: Mara Quill, the bookkeeper. The Heart rides in a wagon from the flooding valley up the long road to the Battlemage Keep.
+- Plan files: `arc.md`, `bible.md`, `beats.md`, `reviews/book-review.md`.
+
+## Targets (set once; the review tool reads them from `review-config.json`)
+
+| Pass | Folder | Chapters | Ch 10 | Epilogue | Total |
+|---|---|---|---|---|---|
+| Short version | `planning/revision-1/` | 380–560 | 400–700 | 400–650 | about 5,500 |
+| Build-back | `planning/revision-2/` | 550–800 | 600–1,000 | 600–900 | about 8,000 |
+
+Same ratio as Book 1: cut to under half, then build back with only what earns its place. Check with:
+
+```
+python3 -I tools/review_book1.py --book 2 --dir planning/revision-1
+node tools/review_book1.js --book 2 --dir planning/revision-1     # must match
+python3 -I tools/lore_check.py
+```
+
+## Lessons from Book 1 to apply from the start
+
+1. **The whole-story map comes first.** Book 2 must agree with `lore/books/OVERARCHING.md` and with Book 1 as it now stands (`book-1-the-waking-heart/planning/revision-4/`, the newest intent, not yet published).
+2. **Name the antagonist, their want, and where the threat comes from in chapter 1.** Then check that every chapter moves toward or away from them.
+3. **Write the hero's want, flaw, wound, obstacle and change on one line each** before any chapter. Show the flaw early, a failure in the middle, and the change on the page, not just in speech.
+4. **Every game mechanic needs a story reason.** If the mechanic were removed, would the scene still make sense? The arc's "gameplay echoes" table is a list of suspects, not a requirement.
+5. **Choose the word spine after the short draft**, from words that appear naturally (Book 2 has none yet). Gloss at most eight words.
+6. **Vary chapter endings on purpose.** Book 2 ends every chapter on a ledger line. That is a device, and may be a tic: decide.
+7. **Pay off every plant; cut every plant that is not paid off.**
+8. **"very" is a signal, never a target** (Book 2 has about 6.5 per 1,000 against Book 1's 0.4). A person judges each use.
+9. **One scene, one want per chapter** works best. Book 2 gives fifteen characters an arc in ten chapters. That is probably too many for this length.
+
+## Known cross-book facts (from Book 1, revision-4)
+
+- Ivo is they/them; Tin is a thumb-sized spearman; Nell rings the bell; Oda was Keeper before Ivo.
+- **Tomas** is the bakery boy in Cogsworth Meadow who rang the bell and brought the stones in the goat cart. Book 2's bible calls him "the goat-keeper": reconcile, do not contradict.
+- **Wend Tarrow** was a girl in the Whistling Wood in Book 1; Book 2 makes her captain of the archers (years later).
+- The Rust King rests; the scouts (Rivet, Pocket, the Pike Lord) used his name; the far Horde comes from **over the mountains** in waves; the wall, the gate, the pegboard and the rota are the meadow's answers.
+- Book 1 ends with a letter from the Gear Works ("If the Heart ever needs more hands than one meadow can give") and Ivo: "A Heart should live where the most people can keep it."
+- The Battlemage King must not be confused with the Rust King (OVERARCHING, open thread).
+
+## Rules for every agent
+
+- Public repo: first names only; no photos, school or location details.
+- Write only in `lore/books/book-2-the-gear-works/planning/` (and only the files your task names). Do not edit `published/`, `arc.md`, `bible.md`, Book 1 or the tools.
+- Do not commit, push, publish or record. The lead session commits after each phase.
+- British spelling and the voice of the live books: short sentences for reading aloud, warm, a little funny, no stock filler.
+
+## The plan (each phase is done by agents; the lead session checks and commits between phases)
+
+| Phase | Agents | Output |
+|---|---|---|
+| 1. Read | A: spark notes on the live text. B: cross-book continuity. (in parallel) | `spark-notes/book-2-spark-notes.md`, `spark-notes/cross-book-continuity.md` |
+| 2. Bones | C: the bones, the hero's journey, the decisions, and a chapter-by-chapter plan for the short version with budgets | `spark-notes/bones.md`, `spark-notes/mara-hero-journey.md` |
+| 3. Short version | D1, D2, D3 write chapters 1–4, 5–8, 9–11 from the bones (in parallel); then E makes one voice of them, picks the word spine and writes `word-schedule.json` | `revision-1/`, `word-schedule.json` |
+| 4. Build-back | F: the expansion plan; G1, G2 draft chapters 1–6 and 7–11; then H reads it whole and fixes seams | `spark-notes/expansion-plan.md`, `revision-2/` |
+| 5. Close | Lead: review tool (both), lore check, reading copy, lessons learned, commit, PR | `revision-2-reading-copy.md`, `lessons-learned.md` |
+
+Decisions an agent cannot settle go in an "Open decisions" list with a recommendation. The lead takes the recommendation and lists it for the author.

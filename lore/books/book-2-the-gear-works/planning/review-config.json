@@ -1,0 +1,8 @@
+{
+  "note": "Book 2 targets, read by tools/review_book1.py and .js (--book 2). Set once in planning/brief.md. 'targets' is the build-back (about 8,000 words); 'by_dir' gives the short version its own targets. Ages 7 to 11, read alone or aloud.",
+  "targets": {"default": [550, 800], "10": [600, 1000], "11": [600, 900]},
+  "long_sentence": 30,
+  "by_dir": {
+    "planning/revision-1": {"targets": {"default": [380, 560], "10": [400, 700], "11": [400, 650]}}
+  }
+}
