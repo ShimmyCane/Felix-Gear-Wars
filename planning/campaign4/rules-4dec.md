@@ -19,14 +19,16 @@ Agreed with the owner. The free-play race now runs to 50 people with five minute
 | Food chain (owner, later 4 Dec) | one wheat makes two flour; one flour makes two breads (so one wheat makes four breads) | done: `mill` uses 1 grain, multiplier 2; `bakery` multiplier 2 (fancy bread with honey unchanged, `altMultiplier` 1) |
 | Corn | corn is a crop; eaten straight off the cob, or fed to the animals in the barn | unchanged (no new recipe given) |
 | Hunting and fisheries | only to get started; bigger settlements rely on agriculture | done for free play: the assist builds at most 2 hunting lodges and 1 fishery (`D.WILD.startHunting`, `startFishing`) |
-| Shack | needs sausages and milk made before it can be built | done: `needs: { made: ['sausages', 'milk'] }`; a sausage is counted as made when the tavern makes it from two meat; the assist builds the barn, pasture, pig sty and tavern when a shack is needed |
+| Shack | needs sausages and cheese made before it can be built | done: `needs: { made: ['sausages', 'cheese'] }`; a sausage is counted as made when the tavern makes it from two meat; the assist builds the barn, pasture, cheese maker, pig sty and tavern when a shack is needed |
 
 Runs: the first genealogical run is four seeds by six valleys, 0 to 50 people with five minutes of stability. Each candidate is 24 games. Three generations after that: pick the best of each to breed or vary.
 
 Check (4 Dec, after the builds): `node tools/c4_api_check.js` passes; one valley per world at `C4_POP=50`, seed 0: worlds 0 and 3 both reach 50 people and neither is balanced within 3000 s. Hunting lodges (17 to 22) and fisheries (17 to 21) are the most built workplaces by then; see the next check.
 
-## Test after the food chain (4 Dec, later)
+## Shack triggers and the trade tiers (4 Dec, latest)
 
-Six valleys, seed 0, to 50 people (`C4_POP=50`, `--max 3000`): all six reach 50 and balance. Balanced at 2123 s (world 1), 2217 (world 5), 2231 (world 2), 2644 (world 0), 2660 (world 3), 2690 (world 4). Hunting lodges 2 and fisheries 1 in the valleys checked. Mean score 56 to 68. No errors. World 0 never needed a shack (29 houses); world 3 built 6 shacks, the first at 1804 s.
+The shack needs sausages and cheese made (milk is in the cheese). The cheese maker, tailor and apothecary had no tier, so the assist could never build them; they are now tier 2 (from 50 people), like the other trades.
 
-Known: the assist built 5 taverns in world 3 (the "meat piling up" rule), so the tavern count needs a look. The genealogical run has not been done yet.
+Six valleys, seed 0, to 50 people, `--max 3000`: all six reach 50 and balance (2003 to 2765 s). Shacks built in valleys 2, 3 and 4 (4 to 5 each, first at 1996 to 2415 s); valleys 0, 1 and 5 never needed one (houses kept up). Every valley built one cheese maker.
+
+Cottage and manor rules: not changed yet. Recommendation is in the chat, waiting for the owner.

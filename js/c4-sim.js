@@ -2259,9 +2259,9 @@
     var freeAdults = S.villagers.filter(function (v) { return !v.job && isAdult(v); }).length;
     var carriers = Math.max(1, Math.ceil(carryShare(S) * people));
     if ((people + homeSlack(S) > homeCapacity(S) + HOME_SIZE * homesUnder || freeAdults < carriers) && !homing) { if (allowed('house')) add('house'); if (allowed('shack')) add('shack'); }
-    // a shack needs a sausage and milk made first: the barn feeds the pasture and the pig sty, and the tavern makes the sausage
+    // a shack needs a sausage and cheese made first: the barn feeds the pasture and the pig sty; the cheese maker and the tavern make them
     if (S.level.free && allowed('shack') && missingNeeds(S, 'shack') && people + homeSlack(S) > homeCapacity(S)) {
-      ['barn', 'pasture', 'sty', 'bar'].forEach(function (t) { if (allowed(t) && countOf(S, t) + queuedOf(t) === 0) add(t); });
+      ['barn', 'pasture', 'cheesemaker', 'sty', 'bar'].forEach(function (t) { if (allowed(t) && countOf(S, t) + queuedOf(t) === 0) add(t); });
     }
     // food grows with the people: farms about one for every fifteen, a mill and a bakery for every two farms,
     // a hunting lodge for every twenty-five, and a fishery
