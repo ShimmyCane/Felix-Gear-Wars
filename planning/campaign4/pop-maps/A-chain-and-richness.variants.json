@@ -1,0 +1,10 @@
+[
+ {"name":"three at once (ref)","tune":{"parallel":3}},
+ {"name":"3 + idle chain","tune":{"parallel":3,"idleChain":1}},
+ {"name":"3 + idle chain, hoard 150","tune":{"parallel":3,"idleChain":1,"idleHoard":150}},
+ {"name":"3 + idle chain, hoard 600","tune":{"parallel":3,"idleChain":1,"idleHoard":600}},
+ {"name":"3, rich 60/30","tune":{"parallel":3,"richWood":60,"richStone":30}},
+ {"name":"3, rich 240/120","tune":{"parallel":3,"richWood":240,"richStone":120}},
+ {"name":"3 + chain, rich 60/30","tune":{"parallel":3,"idleChain":1,"richWood":60,"richStone":30}},
+ {"name":"baseline + idle chain","tune":{"idleChain":1}}
+]

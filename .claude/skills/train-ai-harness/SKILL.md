@@ -45,3 +45,9 @@ How fast the assist reaches 100 people and holds wood 30, stone 30, planks 10 an
 
 ## Free play defaults (4 Dec)
 Current free-play-only weights: `freeCarryShare` 0.3, `freeHomeSlack` 2, `idleHoard` 100, `parallel` 3, `idleChain` 1 (mean 18:11 to 100 people over six valleys, balanced 6/6, score 95). Chapter levels keep `carryShare` 0.15 and `homeSlack` 1. Always confirm a free-play change on all six valleys (`--tag`, then `c4_pop_report.py`) and run `c4_assist_check.py --all`.
+
+## After every training round
+1. Save the data: the sweep map and data go to `planning/campaign4/pop-maps/<tag>.html/.json` (and the variants list as `<tag>.variants.json`); the compact rows go in with `--tag`.
+2. Write what you learned in `research/lessons_campaign4.md` (the nine lessons there are the checklist: pin valley and seed, six valleys decide, combine settings, find the cause before a weight, keep free play and levels apart, score as well as speed).
+3. For the build order of a run: `node tools/c4_pop_check.js 4200 --json` has `firsts` (when each building first appears and the people then); `planning/campaign4/free-play-build-order.md` is the latest.
+4. Chapter goals come from free play, not from tuning on the chapter levels.
