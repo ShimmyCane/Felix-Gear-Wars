@@ -2186,10 +2186,7 @@
     if (D.TIER3.indexOf(t) >= 0) return 3;
     return 0;
   }
-  var FORESTER_EVERY = 6;   // people for each forester hut the assist keeps
-  var FORESTERS_MAX = 5;
-  var WOOD_COMFORT = 60;    // wood (a plank counts two) above which no new forester is wanted
-  var LOW_MATERIAL = 15;   // stone below this, with no mason, calls for a mason
+  var LOW_MATERIAL = 15;   // stone below this, with no mason, calls for the first mason
   function balanceNeeds(S, st) {
     var people = S.villagers.length, food = FOOD_KINDS.reduce(function (n, f) { return n + (S.stock[f] || 0); }, 0);
     var tierOk = function (t) {
@@ -2201,12 +2198,21 @@
     var homing = S.sites.concat(st.queue.map(function (t) { return { type: t }; })).some(function (x) { return x.type === 'house' || x.type === 'shack'; });
     // no forester and little standing wood: the first forester comes before everything (nothing else makes wood)
     if (countOf(S, 'forester') === 0 && allowed('forester') && S.trees.filter(function (t) { return t.phase > 0; }).length < 6) add('forester');
-    // wood keeps pace with the people: a forester for about every FORESTER_EVERY of them, built early because the trees a forester
-    // plants take a while to grow (the first load of wood comes minutes after the hut goes up)
-    var foresters = countOf(S, 'forester') + st.queue.filter(function (t) { return t === 'forester'; }).length;
-    if (allowed('forester') && foresters < Math.min(FORESTERS_MAX, Math.max(1, Math.ceil(people / FORESTER_EVERY))) && (S.stock.wood || 0) + 2 * (S.stock.planks || 0) < WOOD_COMFORT) add('forester');
-    // stone runs low and nothing quarries it: the first mason comes early, not only once the valley has stalled
-    if (countOf(S, 'mason') === 0 && allowed('mason') && (S.stock.stone || 0) < LOW_MATERIAL && S.rocks.some(function (r) { return r.phase > 0 && !r.ore; })) add('mason');
+    // resource huts keep pace with the people: a target number at each size of village (D.ASSIST.ratio), added while the stock they make is short.
+    // Foresters come early, because the trees they plant take a while to grow.
+    Object.keys(D.ASSIST.ratio).forEach(function (t) {
+      var r = D.ASSIST.ratio[t], want = 0;
+      r.steps.forEach(function (x) { if (people >= x[0]) want = x[1]; });
+      var have = countOf(S, t) + st.queue.filter(function (q) { return q === t; }).length;
+      if (!allowed(t) || have >= want) return;
+      if (have > 0 && !S.villagers.some(function (v) { return !v.job && !v.task && isAdult(v); })) return;   // a hut with no one to work it only makes the others short-handed
+      var short = r.stock ? (S.stock[r.stock] || 0) + (r.stock === 'wood' ? 2 * (S.stock.planks || 0) : 0) < r.comfort : food < r.food * FOOD_PER_PERSON * people;
+      if (t === 'mason' && have === 0) short = (S.stock.stone || 0) < LOW_MATERIAL;                 // the first quarry only when stone really runs low
+      if (t === 'mason' && food < FOOD_PER_PERSON * people && countOf(S, 'mason') > 0) return;   // the people eat before a second quarry
+      if (t === 'mason' && !S.rocks.some(function (k) { return k.phase > 0 && !k.ore; })) return;
+      if (t === 'fishery' && !S.ponds.length) return;
+      if (short) add(t);
+    });
     // a goal's building is needed whatever the stock: the goal cannot be met without it
     (S.level.goals || []).forEach(function (g) {
       if (g.t !== 'built' || S.allowed.indexOf(g.b) < 0) return;   // a goal's building is not tiered

@@ -344,6 +344,13 @@
   // AI assist: how far ahead it looks (seconds), and the reason it gives a beginner for each building it places.
   var ASSIST = {
     horizon: 480,
+    // How many resource huts the assist keeps at each size of village: [people from, huts]. A hut is added while the village has
+    // fewer than its step and the stock it makes is short: wood and stone below 'comfort' (a plank counts two wood),
+    // food below 'food' times what the people eat. Foresters come early: the trees they plant take a while to grow.
+    ratio: {
+      forester: { steps: [[0, 1], [8, 2], [16, 3], [26, 4], [40, 5], [60, 6], [90, 8]], stock: 'wood', comfort: 60 },
+      mason:    { steps: [[0, 1], [30, 2], [60, 3], [100, 4]], stock: 'stone', comfort: 20 }
+    },
     why: {
       house: 'People need a home. A hut holds two grown-ups and three children.',
       shack: 'A shack holds two grown-ups and two children, and the people need somewhere to sleep.',

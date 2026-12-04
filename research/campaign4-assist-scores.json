@@ -8,7 +8,7 @@
    "latest": {
     "time": 10.5,
     "stars": 3,
-    "run": 12
+    "run": 13
    },
    "best": {
     "time": 10.5,
@@ -24,7 +24,7 @@
    "latest": {
     "time": 84.5,
     "stars": 3,
-    "run": 12
+    "run": 13
    },
    "best": {
     "time": 62.2,
@@ -40,7 +40,7 @@
    "latest": {
     "time": 132.9,
     "stars": 3,
-    "run": 12
+    "run": 13
    },
    "best": {
     "time": 120,
@@ -56,7 +56,7 @@
    "latest": {
     "time": 174.9,
     "stars": 3,
-    "run": 12
+    "run": 13
    },
    "best": {
     "time": 174.9,
@@ -72,7 +72,7 @@
    "latest": {
     "time": 440.7,
     "stars": 3,
-    "run": 12
+    "run": 13
    },
    "best": {
     "time": 440.7,
@@ -88,7 +88,7 @@
    "latest": {
     "time": 463.2,
     "stars": 3,
-    "run": 12
+    "run": 13
    },
    "best": {
     "time": 341.3,
@@ -102,17 +102,17 @@
    "title": "Market and storage",
    "par": 400,
    "latest": {
-    "time": 254.3,
+    "time": 185.6,
     "stars": 3,
-    "run": 12
+    "run": 13
    },
    "best": {
-    "time": 186.9,
+    "time": 185.6,
     "stars": 3,
-    "run": 9,
-    "change": "Spread-out building: town buildings a cell apart in districts, new districts when full (store first), resource huts on the outskirts by their resource; surplus workplaces pause when their inputs are wanted elsewhere"
+    "run": 13,
+    "change": "resource huts follow a target table by village size (D.ASSIST.ratio): foresters early, masons only when stone is short and someone is free"
    },
-   "bestVsPar": 0.47
+   "bestVsPar": 0.46
   },
   "3-2": {
    "title": "The chain to tools",
@@ -120,7 +120,7 @@
    "latest": {
     "time": 459.8,
     "stars": 3,
-    "run": 12
+    "run": 13
    },
    "best": {
     "time": 459.8,
@@ -134,9 +134,9 @@
    "title": "The chain to clothing",
    "par": 930,
    "latest": {
-    "time": 506.1,
+    "time": 595.2,
     "stars": 3,
-    "run": 12
+    "run": 13
    },
    "best": {
     "time": 461.3,
@@ -737,6 +737,54 @@
     },
     "3-3": {
      "time": 506.1,
+     "stars": 3
+    }
+   }
+  },
+  {
+   "run": 13,
+   "date": "2026-12-04",
+   "commit": "8f8d07b+edits",
+   "plans": "saved",
+   "change": "resource huts follow a target table by village size (D.ASSIST.ratio): foresters early, masons only when stone is short and someone is free",
+   "finished": 9,
+   "levels": 9,
+   "totalSeconds": 2547,
+   "results": {
+    "1-1": {
+     "time": 10.5,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 84.5,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 132.9,
+     "stars": 3
+    },
+    "2-1": {
+     "time": 174.9,
+     "stars": 3
+    },
+    "2-2": {
+     "time": 440.7,
+     "stars": 3
+    },
+    "2-3": {
+     "time": 463.2,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 185.6,
+     "stars": 3
+    },
+    "3-2": {
+     "time": 459.8,
+     "stars": 3
+    },
+    "3-3": {
+     "time": 595.2,
      "stars": 3
     }
    }
