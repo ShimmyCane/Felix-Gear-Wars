@@ -16,6 +16,29 @@ const MIN = {
   planks: function (S) { return 10; },
   food: function (S) { return S.villagers.length; }
 };
+// Balance health, 0 to 1 for each resource: how well the stock sits between "enough" and "far too much". Below its target a resource is
+// short (health = stock over target); up to SPREAD times the target is healthy (1); more than that is hoarding, which is waste
+// (health falls as SPREAD times target over the stock). The score is the mean of the five, as a percentage.
+const TARGET = {
+  wood: function (n) { return 30 + 0.5 * n; }, stone: function (n) { return 30 + 0.3 * n; }, planks: function (n) { return 10 + 0.2 * n; },
+  food: function (n) { return 1.5 * n; }, home: function (n) { return n; }
+};
+const SPREAD = 6;
+function healthOf(v, target) {
+  const r = v / Math.max(1, target);
+  return r < 1 ? Math.max(0, r) : r <= SPREAD ? 1 : Math.max(0, SPREAD / r);
+}
+function health(S) {
+  const n = S.villagers.length, h = {};
+  ['wood', 'stone', 'planks', 'food'].forEach(function (k) { h[k] = healthOf(level(S, k), TARGET[k](n)); });
+  // homes: room for everyone now and the next few
+  const room = S.buildings.filter(function (b) { return def(b.type).home; }).reduce(function (m, b) { return m + SIM.homeAdults(b) + SIM.homeKids(b); }, 0);
+  h.home = healthOf(room, n + 4);
+  const vals = Object.keys(h).map(function (k) { return h[k]; });
+  h.score = Math.round(100 * vals.reduce(function (a, b) { return a + b; }, 0) / vals.length);
+  return h;
+}
+function def(t) { return D.BUILD[t]; }
 function level(S, k) { return k === 'food' ? FOODS.reduce(function (n, f) { return n + (S.stock[f] || 0); }, 0) : (S.stock[k] || 0); }
 
 function run(maxT, opts) {
@@ -38,24 +61,28 @@ function run(maxT, opts) {
         if (short.length) heldFrom = null; else if (heldFrom == null) heldFrom = S.t;
         if (heldFrom != null && S.t - heldFrom >= HOLD) done = Math.round(S.t - t0);
       }
-      if (opts.trace && S.t - lastSample >= 120) {
+      if (opts.trace && S.t - lastSample >= (opts.every || 120)) {
         lastSample = S.t;
         const c = {}; S.buildings.forEach(function (b) { c[b.type] = (c[b.type] || 0) + 1; });
-        trace.push({ t: Math.round(S.t - t0), people: people, wood: Math.round(S.stock.wood || 0), stone: Math.round(S.stock.stone || 0), planks: Math.round(S.stock.planks || 0),
-          food: Math.round(level(S, 'food')), coins: Math.round(S.stock.coins || 0), market: c.market || 0, houses: (c.house || 0) + (c.shack || 0) + (c.cottage || 0) + (c.manor || 0) });
+        const hl = health(S);
+        trace.push({ t: Math.round(S.t - t0), score: hl.score, health: { wood: hl.wood, stone: hl.stone, planks: hl.planks, food: hl.food, home: hl.home }, people: people, wood: Math.round(S.stock.wood || 0), stone: Math.round(S.stock.stone || 0), planks: Math.round(S.stock.planks || 0),
+          food: Math.round(level(S, 'food')), coins: Math.round(S.stock.coins || 0), market: c.market || 0, houses: (c.house || 0) + (c.shack || 0) + (c.cottage || 0) + (c.manor || 0),
+          huts: (c.forester || 0) + (c.mason || 0) + (c.hunting || 0) + (c.fishery || 0), free: S.villagers.filter(function (v) { return !v.job && v.age >= D.WORK.adultAge; }).length });
       }
     }
     SIM.step(S, H.DT);
     since -= H.DT;
   }
   const c = {}; S.buildings.forEach(function (b) { c[b.type] = (c[b.type] || 0) + 1; });
-  return { t100: t100, balancedAt: done, seconds: Math.round(S.t - t0), people: S.villagers.length, short: broke, markets: c.market || 0,
+  const sc = trace.map(function (x) { return x.score; }), after = trace.filter(function (x) { return t100 != null && x.t >= t100; }).map(function (x) { return x.score; });
+  const avg = function (a) { return a.length ? Math.round(a.reduce(function (x, y) { return x + y; }, 0) / a.length) : null; };
+  return { avgScore: avg(sc), scoreAfter100: avg(after), t100: t100, balancedAt: done, seconds: Math.round(S.t - t0), people: S.villagers.length, short: broke, markets: c.market || 0,
     caravans: (S.caravans || []).length, coins: Math.round(S.stock.coins || 0), buildings: c, error: st.bad || null, trace: trace };
 }
 module.exports = { run: run, POP: POP, HOLD: HOLD };
 if (require.main === module) {
   const maxT = Number(process.argv.slice(2).filter(function (a) { return a[0] !== '-'; })[0]) || 5400;
-  const r = run(maxT, { trace: process.argv.includes('--trace') });
+  const r = run(maxT, { trace: process.argv.includes('--trace'), every: Number(process.env.C4_EVERY) || 120 });
   if (process.argv.includes('--json')) { process.stdout.write(JSON.stringify(r) + '\n'); return; }
   const m = function (s) { return s == null ? 'not reached' : Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
   console.log('100 people at ' + m(r.t100) + '; balanced for five minutes by ' + m(r.balancedAt) + ' (ran ' + m(r.seconds) + ', ' + r.people + ' people)');

@@ -2187,7 +2187,9 @@
     if (D.TIER3.indexOf(t) >= 0) return 3;
     return 0;
   }
-  var LOW_MATERIAL = TUNE.lowMaterial;   // stone below this, with no mason, calls for the first mason
+  var LOW_MATERIAL = TUNE.lowMaterial;
+  var HOME_SLACK = TUNE.homeSlack;   // a home is queued when the people (plus this many) would not fit
+  var MARKET_AT = TUNE.marketAt;     // people at which the assist builds a market (0: never)   // stone below this, with no mason, calls for the first mason
   function balanceNeeds(S, st) {
     var people = S.villagers.length, food = FOOD_KINDS.reduce(function (n, f) { return n + (S.stock[f] || 0); }, 0);
     var tierOk = function (t) {
@@ -2227,7 +2229,7 @@
     // carriers: about a tenth of the people are free adults, to carry the stock while the rest work
     var freeAdults = S.villagers.filter(function (v) { return !v.job && isAdult(v); }).length;
     var carriers = Math.max(1, Math.ceil(CARRY_SHARE * people));
-    if ((people + 1 > homeCapacity(S) || freeAdults < carriers) && !homing) { if (allowed('house')) add('house'); if (allowed('shack')) add('shack'); }
+    if ((people + HOME_SLACK > homeCapacity(S) || freeAdults < carriers) && !homing) { if (allowed('house')) add('house'); if (allowed('shack')) add('shack'); }
     // food grows with the people: farms about one for every fifteen, a mill and a bakery for every two farms,
     // a hunting lodge for every twenty-five, and a fishery
     var farmsWant = Math.ceil(people / 15);
@@ -2237,6 +2239,8 @@
       // from fifty people a tavern serves the meat as sausages (a tier 2 food)
       if (people >= TIER2_AT && food < FOOD_PER_PERSON * people) { if (allowed('bar')) add('bar'); }
     }
+    // the market is the bank: once the village is this big, a caravan each day sells the surplus and brings what is short
+    if (MARKET_AT > 0 && people >= MARKET_AT && countOf(S, 'market') + st.queue.filter(function (q) { return q === 'market'; }).length === 0 && allowed('market')) add('market');
     // a surplus is used, not left to pile up: meat goes to the tavern, grain to the brewery (both tier 2, from fifty people)
     if ((S.stock.meat || 0) >= 200 && countOf(S, 'bar') < 2) { if (allowed('bar')) add('bar'); }
     if ((S.stock.grain || 0) >= 200 && countOf(S, 'brewery') < 1) { if (allowed('brewery')) add('brewery'); }

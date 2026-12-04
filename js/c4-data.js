@@ -360,6 +360,8 @@
       gatherMax: 2,       // people sent to fell or quarry while sites are short
       gatherDone: 20,     // stock at which they go back to their own work
       district: 6,        // cells a district reaches from its centre
+      homeSlack: 1,       // a home is queued when the people plus this many would not fit in the homes
+      marketAt: 0,        // people at which the assist builds a market (0: never)
       hutReach: 14        // cells a resource hut stands beyond the town's edge, at most
     },
     // How many resource huts the assist keeps at each size of village: [people from, huts]. A hut is added while the village has
