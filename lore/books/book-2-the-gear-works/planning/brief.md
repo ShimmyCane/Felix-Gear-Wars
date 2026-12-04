@@ -20,6 +20,8 @@ Book 2 teaches, through story, the systems behind the game. Book 1 was about kin
 5. **A little tactics:** terrain (the marsh slows, the pines block missiles), scouting, choosing where to stand (the ford), timing.
 6. **Organisation and teamwork at scale:** roles, handing work on, a rota, trusting others to do their part.
 
+7. **Giving is investing (from the author).** Managing resources is not only about not hoarding: it is about giving. Food given away is an investment in relationships and a network, and it comes back as a return. The community the village builds into comes back to support it, and that is one of the most rewarding things in the book. At least three give-and-return loops, each with the gift, the moment it returns in another form (help, tools, charcoal, bread, people at the ford), and someone noticing the link. The returns save them at the hard moments. The food sum still adds up, with gifts out and returns in.
+
 **The heart of the book is Mara's inner journey:** her hardships, and learning about the work outside her own job. She counts everything, and learns what the numbers stand for, and that a system of people works when each is trusted. Her learning is how the reader learns the systems.
 
 No two captains share a wound.
