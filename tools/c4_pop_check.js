@@ -54,14 +54,14 @@ function run(maxT, opts) {
   const st = SIM.assistStart(S, null);
   const t0 = S.t, trace = [];
   const broke = {};          // seconds each minimum was short, from the first time the village reached 100
-  let since = 0, t100 = null, heldFrom = null, done = null, lastSample = 0;
+  let since = 0, t100 = null, heldFrom = null, done = null, lastSample = 0, dens100 = null;
   while (S.t - t0 < maxT && !st.bad && done == null) {
     if (since <= 0) {
       since = 1;
       SIM.assistAct(S, st);
       const people = S.villagers.length;
       if (S.buildings.length !== nb) { nb = S.buildings.length; const cc = {}; S.buildings.forEach(function (b) { cc[b.type] = (cc[b.type] || 0) + 1; }); Object.keys(cc).forEach(function (k) { (firsts[k] = firsts[k] || [])[cc[k] - 1] == null && (firsts[k][cc[k] - 1] = { t: Math.round(S.t - t0), people: people }); }); }
-      if (t100 == null && people >= POP) t100 = Math.round(S.t - t0);
+      if (t100 == null && people >= POP) { t100 = Math.round(S.t - t0); dens100 = SIM.levelDensity(S); }   // the level density when the valley first has POP people
       if (t100 != null) {
         const short = Object.keys(MIN).filter(function (k) { return level(S, k) < MIN[k](S); });
         short.forEach(function (k) { broke[k] = (broke[k] || 0) + 1; });
@@ -85,7 +85,8 @@ function run(maxT, opts) {
   const sc = trace.map(function (x) { return x.score; }), after = trace.filter(function (x) { return t100 != null && x.t >= t100; }).map(function (x) { return x.score; });
   const avg = function (a) { return a.length ? Math.round(a.reduce(function (x, y) { return x + y; }, 0) / a.length) : null; };
   return { world: wi % 6, avgScore: avg(sc), scoreAfter100: avg(after), t100: t100, balancedAt: done, seconds: Math.round(S.t - t0), people: S.villagers.length, short: broke, markets: c.market || 0,
-    caravans: (S.caravans || []).length, coins: Math.round(S.stock.coins || 0), buildings: c, error: st.bad || null, firsts: firsts, trace: trace };
+    caravans: (S.caravans || []).length, coins: Math.round(S.stock.coins || 0), buildings: c, error: st.bad || null, firsts: firsts, trace: trace,
+    density100: dens100 ? dens100.density : null, levels100: dens100 ? dens100.levels : null, manors100: dens100 ? dens100.manors : null, buildings100: dens100 ? dens100.buildings : null };
 }
 module.exports = { run: run, POP: POP, HOLD: HOLD };
 if (require.main === module) {

@@ -111,7 +111,9 @@
     caravanMult: 1,                // the Settings slider: how many more units each caravan carries
     childWork: 3,                  // a child (under three) does not work; from three an adolescent works at 25% speed (carrying, supplies)
     childStart: 0.25, childFull: 9, // ...growing in a straight line to 100% by nine, which is when they are an adult
-    adultAge: 3,                   // adolescents grow up at this age (three day cycles, from the 4 Dec rule change) and may move out (six years as an adolescent, in school if there is one)
+    adultAge: 9,                   // adults from this age (nine day cycles, a day cycle is a year): children from three work at a part pace and count as children in a home (in school if there is one); at nine they are adults and may move out
+    childbearingEnd: 40,           // an adult this old or older has no more children (only the parents under it can have a child)
+    homeHold: 1,                   // a home with room is kept open this many years (one day cycle each) for local adults first, before a family from the road may take it
     pregnancy: 1,                  // a pregnancy lasts this many days (one day cycle is a year): the mother works at half pace until the birth
     hungry: 180,                   // seconds without a meal before a person is hungry (people eat every three minutes)
     hungryMax: 360,                // the most a person can stay full for: variety stretches it up to here
@@ -384,7 +386,13 @@
       richWood: 120,      // wood (a plank counts two) and stone at which the stock counts as rich...
       richStone: 60,
       marketAt: 0,        // people at which the assist builds a market (0: never)
-      hutReach: 14        // cells a resource hut stands beyond the town's edge, at most
+      hutReach: 14,       // cells a resource hut stands beyond the town's edge, at most
+      hoardWood: 300,     // free play: a forester stops while wood (a plank counts two) is at this, and starts again below hoardWoodLow
+      hoardWoodLow: 120,
+      hoardStone: 200,    // free play: a stone mason stops while stone is at this, and starts again below hoardStoneLow
+      hoardStoneLow: 60,
+      upgradeAt: 50,      // free play: producers are upgraded from this many people (a stage each, see balanceUpgrades); 100 gave density 1.00 at 100 people
+      manorAt: 100       // free play: manors are built from this many people (0: never); a manor needs its chain first
     },
     // How many resource huts the assist keeps at each size of village: [people from, huts]. A hut is added while the village has
     // fewer than its step and the stock it makes is short: wood and stone below 'comfort' (a plank counts two wood),

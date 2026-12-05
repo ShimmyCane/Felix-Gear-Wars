@@ -48,6 +48,9 @@
   .playRow { display: flex; gap: 6px; justify-content: center; margin-top: 4px; flex-wrap: wrap; }
   .playRow button { min-height: 44px; min-width: 64px; border: 2px solid var(--ink, #3a2a1a); border-radius: 12px; background: var(--btn, #fffaf0); font: inherit; font-weight: 700; padding: 6px 12px; }
   #playMsg { text-align: center; font-weight: 700; min-height: 1.2em; margin-top: 4px; }
+  #assistBox { margin: 6px auto; max-width: 560px; padding: 8px 12px; border: 2px solid #c9a24a; border-radius: 8px; background: #fbf3dc; text-align: center; font-size: 14px; }
+  #assistBox[hidden] { display: none; }
+  #assistBox p { margin: 4px 0; }
   #mapLock { text-align: center; font-weight: 700; max-width: 720px; margin: 12px auto; }
   .c4Foot { text-align: center; margin: 18px auto; }
   .c4Foot a { font-weight: 700; }
@@ -92,6 +95,7 @@
     <div id="tray" class="tray"></div>
     <div class="playRow"><button id="rotLeft" type="button" aria-label="Rotate left a quarter turn">⟲</button><button id="rotRight" type="button" aria-label="Rotate right a quarter turn">⟳</button><button id="pauseBtn" type="button">Pause</button><button id="assistBtn" type="button" aria-pressed="false" title="The helper builds and sets people to work, and says why">AI assist: off</button><button id="nextBtn" type="button" hidden>Next level</button><button id="speedBtn" type="button" aria-label="Game speed">1×</button><button id="quitBtn" type="button">Back to the map</button></div>
     <div id="playMsg" aria-live="polite"></div>
+    <div id="assistBox" hidden><p id="assistText" aria-live="polite"></p><p class="playRow"><button id="assistYes" type="button">Build it</button> <button id="assistNo" type="button">Not this one</button></p></div>
   </div>
 </section>
 

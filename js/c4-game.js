@@ -353,16 +353,37 @@
   function startAssist() {
     // a level with a saved plan starts from it; any other level (and free play) works from its goals alone
     var plan = window.C4WORLDS && C4WORLDS.plans && C4WORLDS.plans[current.id];
-    assist = SIM.assistStart(S, plan || null); assistNext = S.t;
-    say(plan ? 'AI assist is on: it places buildings and says why. Tap the button to stop it.'
+    // free play: the assist looks at the valley and sets its strategy first, and checks in before every other new build
+    assist = SIM.assistStart(S, plan || null, { checkIn: !!S.level.free }); assistNext = S.t;
+    var look = assist.log.filter(function (l) { return /^(assess|strategy)/.test(l.text); }).map(function (l) { return l.text; });
+    if (look.length) showAsk('AI assist, looking at the valley: ' + look.join('. ') + '.', false);
+    else say(plan ? 'AI assist is on: it places buildings and says why. Tap the button to stop it.'
       : 'AI assist is on: it works out what this valley needs from the goals, places buildings and says why. Tap the button to stop it.');
   }
-  // One move: the helper's next building (with its reason), shown beside the valley.
+  // The check-in panel: the text, and whether the two answers show (a build waiting for the player, or the assessment on its own).
+  function showAsk(text, asking) {
+    var box = $('assistBox');
+    if (!box) return;
+    box.hidden = !text;
+    $('assistText').textContent = text || '';
+    $('assistYes').hidden = !asking; $('assistNo').hidden = !asking;
+  }
+  // One move: the helper's next building (with its reason), shown beside the valley. A build waiting for the player is asked about here.
   function assistMove() {
     var lines = SIM.assistAct(S, assist).filter(function (l) { return /^place /.test(l.text); });   // the buildings, with their reasons
     if (lines.length) say('AI assist: ' + lines[lines.length - 1].text);
-    if (assist.bad) { say('AI assist has stopped: ' + assist.bad + '. You are in charge.'); assist = null; assistOn = false; assistLabel(); }
-    if (S.done) assist = null;
+    if (assist.waiting) {
+      var ask = assist.log.filter(function (l) { return /^check in/.test(l.text); }).pop();
+      showAsk(ask ? ask.text : 'AI assist: may I build?', true);
+    } else if (!$('assistBox').hidden && $('assistYes').hidden && assist.built > 0) showAsk('', false);   // answered, or the assessment has done its work: hide it
+    if (assist.bad) { say('AI assist has stopped: ' + assist.bad + '. You are in charge.'); assist = null; assistOn = false; assistLabel(); showAsk('', false); }
+    if (S.done) { assist = null; showAsk('', false); }
+  }
+  function assistAnswer(yes) {
+    if (!assist) return;
+    if (yes) { SIM.assistApprove(assist); say('AI assist: building it.'); }
+    else { SIM.assistSkip(S, assist); say('AI assist: not that one. It will leave it for a few minutes.'); }
+    showAsk('', false);
   }
 
   function screenToCell(px, py) {
@@ -1063,8 +1084,10 @@
     $('assistBtn').addEventListener('click', function () {
       assistOn = !assistOn; assistLabel();
       if (assistOn && S && !S.done) startAssist();
-      else { assist = null; say('AI assist is off. You are in charge.'); }
+      else { assist = null; showAsk('', false); say('AI assist is off. You are in charge.'); }
     });
+    $('assistYes').addEventListener('click', function () { assistAnswer(true); });
+    $('assistNo').addEventListener('click', function () { assistAnswer(false); });
     $('speedBtn').addEventListener('click', function () { var k = SPEEDS.indexOf(speed); setSpeed(SPEEDS[(k + 1) % SPEEDS.length]); });
     // the drawer: each panel opens and closes from its header
     Array.prototype.forEach.call(document.querySelectorAll('#drawer .pHead'), function (h) {
