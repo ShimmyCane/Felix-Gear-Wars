@@ -14,7 +14,7 @@ She showed Clatter every coin. Clatter did not grin.
 
 The riders rode away.
 
-Mara wrote it down. *Clatter's riders: gone. Our promise: broken, by bad luck. Owed: one week.*
+Mara wrote: *Clatter's riders: gone. Our promise: broken, by bad luck. Owed: one week.*
 
 "A promise to people matters as much as a store of grain," she said. "Sometimes more."
 
@@ -44,7 +44,7 @@ By noon they stood before the Iron Wall.
 
 *Clang.*
 
-The wall stretched across all three roads: soldiers in grey plate, shoulder to shoulder. In the middle stood the Iron Captain, in a helmet like an upside-down bucket. Some soldiers stepped forward at every "advance" and some stopped at every "hold", so the whole wall wobbled like a jelly.
+The wall of grey plate stretched across all three roads. In the middle stood the Iron Captain, in a helmet like an upside-down bucket. Some soldiers stepped forward at every "advance" and some stopped at every "hold", so the whole wall wobbled like a jelly.
 
 "She's not very good at orders," said Osric.
 
@@ -64,11 +64,11 @@ Bea went pink. Then she said it, once.
 
 Tobin looked. She was right.
 
-"You only had to say it once," said Tobin.
+"You only had to say it once," he said.
 
 ---
 
-So every squad slipped behind the hedges to the Hill Road end, until there were far more of them there than the wall had.
+So every squad slipped behind the hedges to the Hill Road end.
 
 "ADVANCE!" boomed the Iron Captain.
 
@@ -80,7 +80,7 @@ The tanks went first, and the shields came behind. The far end of the wall did n
 
 "HOLD! ADVANCE! HOLD!"
 
-Nobody knew which order to follow. Then, very carefully, the Iron Captain said one word, once.
+Nobody knew which order to follow. Then the Iron Captain said one word, once.
 
 "Fall back."
 
@@ -102,4 +102,4 @@ Wend came up beside Tobin, her bow already strung.
 
 "Not tonight," said Tobin. "I don't know the hill yet. And I need you more than I need it quick."
 
-Wend, very crossly, unstrung her bow.
+Wend, crossly, unstrung her bow.

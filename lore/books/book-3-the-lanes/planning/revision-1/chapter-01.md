@@ -1,30 +1,26 @@
 # Chapter 1: The Gate Opens
 
-Under the Keep, below the kitchens and the wine racks and the room where the old brooms lived, stood a ring of old gears, taller than a door. Dov's spade had found it years ago.
-
-Pim had oiled it every spring, and it never moved. This week it began to tick, in time with the Heart.
+Under the Keep, below the kitchens and the wine racks and the room where the old brooms lived, stood a ring of old gears, taller than a door. Dov's spade had found it years ago. Pim had oiled it every spring, and it had never moved. This week it began to tick, in time with the Heart.
 
 On the first morning of autumn, Pim pushed the biggest gear, Hesper's iron key swinging on its string.
 
 *Click.*
 
-The gears spun faster until the ring went silver, like the top of a pond on a still day. Through it lay a wet green plain.
+The gears spun faster and faster, until the ring went silver, like the top of a pond on a still day. Through it lay a wet green plain.
 
 Tobin Ashgrove stepped closer, his brown coat patched at both elbows. He looked at the plain through the gate the way he looked at all ground: carefully, as if it might tell him something.
 
 ---
 
-Two days before, Ivo ran in from the meadow. The King's chair was gone from the Keeping Wheel, blanket and all. Nailed to the wheel was an order:
+Two days before, Ivo had run in from the meadow. The King's chair was gone from the Keeping Wheel, blanket and all. Nailed to the wheel was an order:
 
 *THE KING GOES TO HIS THRONE. EVERY COMPANY TO THE RUST THRONE. BY ORDER OF THE MARSHAL.*
 
 At the bottom was a thumbprint of black lamp soot.
 
-"Not the same thumb," Pim had said. "But the same trick."
+"Not the same thumb," Pim had said. "But the same trick." And in the ledger Pim had written: *The old King: taken. By order of the Marshal, over the mountains.*
 
-In the ledger Pim had written: *The old King: taken. By order of the Marshal, over the mountains.*
-
-"The Marshal wants a king for the Horde to march behind," said Pim. "When the first snow falls, every company will be gathered. Then they come for the Keep."
+"The Marshal wants a king for the Horde to march behind," said Pim now. "When the first snow falls, every company will be gathered. Then they come for the Keep."
 
 Tam Greer unrolled a map. "The old road takes weeks, and the Horde holds every bridge. The gate puts you there this morning. Three roads: Ash on the left, Reed in the middle, Hill on the right. Don't trust the middle. It's all mud."
 
@@ -36,7 +32,7 @@ Tam Greer unrolled a map. "The old road takes weeks, and the Horde holds every b
 
 ---
 
-Everyone offered something: to pay, heal, train or build. Tobin chose his squad slowly.
+Everyone offered something: to pay, heal, train or build. Tobin took his time to choose.
 
 Hal Brennick was first into the yard every morning and last out, with a small limp he said was nothing. Sefa Marrow, the healer, said least and did most. Osric Fenn, the builder, was telling a joke about a wheel. Pell, nineteen, from the wizards' school, had asked the only question nobody else had thought of. With fifteen spears, that made twenty.
 
@@ -46,7 +42,7 @@ A knight pushed forward, all plume and polish. "Sir Florian Gilt. Naturally we'l
 
 The other places went to the Ash Road archers and two squads of Dunya Sable's shields. Dunya was big and quiet. Her grandmother's round shield had one old dent.
 
-"Bring him home," called Ivo from the steps. "He likes his blanket tucked in at the corners."
+"Bring him home," Ivo called from the steps. "He likes his blanket tucked in at the corners."
 
 ---
 
@@ -54,11 +50,11 @@ On the far side, Tobin stood still and looked.
 
 To the left rose a firm grassy bank, with a road along its top, grey with old ash. In the middle, tall reeds swallowed the next road. Below waited the Horde.
 
-Dunya's column had come out lower, in the reeds, and was sinking.
+Dunya's column had come out lower down, in the reeds, and was sinking.
 
 "Up," said Tobin. "Everyone up onto the rise. Now."
 
-On top, Tobin placed every archer himself, then went back and moved two of them again.
+On top, Tobin placed every archer himself. Then he went back along the line and moved two of them again.
 
 "I could do that," said Hal.
 
@@ -66,7 +62,7 @@ On top, Tobin placed every archer himself, then went back and moved two of them 
 
 Below, a scout called Brask the Thin, all knees and elbows, ran for help.
 
-"Then we have until he comes back," said Tobin. "Nobody shoots until I say, and then all together. One arrow is a nuisance. Twenty arrows at once is a wall."
+"Then we have until he comes back," said Tobin. "Nobody shoots until I say. Then all together. One arrow is a nuisance. Twenty arrows at once is a wall."
 
 The Horde came up the slope, slipping. Tobin waited.
 
@@ -74,7 +70,7 @@ The Horde came up the slope, slipping. Tobin waited.
 
 Twenty arrows went up at once and came down at once. The whole front line sat down and slid, very fast and not at all on purpose, to the bottom.
 
-At midday Brask came back with too few soldiers, saw the steep, wet bank, and ran the other way, with most of the Horde.
+At midday Brask came back with too few soldiers, took one look at the wet bank, and ran the other way.
 
 "You chose the hill," said Hal.
 

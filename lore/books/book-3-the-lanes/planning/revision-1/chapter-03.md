@@ -1,6 +1,6 @@
 # Chapter 3: The Road That Ran Away
 
-At dusk, riders had been seen gathering on the hills above the Ash Road. So at dawn Tobin was at the gate early, checking every strap on every spearman himself.
+At dusk, riders had been seen on the hills above the Ash Road. So at dawn Tobin was at the gate early, checking every strap on every spearman himself.
 
 The silver opened. "Dunya's places," said Pim.
 
@@ -8,23 +8,19 @@ A plume bobbed up at Pim's shoulder: Sir Florian Gilt, shining.
 
 "Riders against riders, Captain!" said Florian. "We'll see to it. A man who reads ground as you do will see it at once."
 
-Tobin had a buckle in one hand and a strap in the other, and four more spearmen waiting. It was a long time since anybody had offered to see to something for him. It was quicker to say yes than to think about it.
+Tobin had a buckle in one hand and a strap in the other, and four more spearmen waiting. It was a long time since anybody had offered to see to something for him. It was quicker to say yes than to stop and choose.
 
 "Two places for the knights," he said. "Two for Wend's archers."
 
-A knight and his horse take the room of two, so twenty knights filled two places.
-
 "And Dunya?" asked Pim.
 
-"Tomorrow," said Tobin, already bending to the next strap.
-
-Pim wrote it down.
+Tobin was already bending to the next strap. He did not answer, and Pim wrote that down too.
 
 ---
 
 Wend Tarrow stepped through with her archers, grey in her plait now. Beside her walked Ada Odell, from Bramley Cross, with a bent notebook in her pocket. At the back, the Whistle Thief whistled the low part of the old wood song.
 
-Then Florian's knights rode through, all plumes and polish, and their horses stopped to eat the grass.
+Then came Florian's twenty knights, all plumes and polish. A knight and his horse take the room of two, so they filled two places. That made two hundred and twenty in the field.
 
 ---
 
@@ -32,7 +28,7 @@ Above the road, red riders were gathering. In front sat a man with a feather in 
 
 "Good morning!" he called. "Sir Hobb Greywater, at your service. With the greatest respect, you are standing on a very silly little road, with hardly any soldiers, a long way from home. With respect, we are about to ride over you. I do hope you don't mind."
 
-He lifted his hand, and the riders started down the hill.
+The riders started down the hill.
 
 Tobin looked at the ground. Behind him, the Ash Road ran down into the Larchwood. The larches had gone gold, and white mist lay among them.
 
@@ -54,15 +50,13 @@ The rest turned their backs on the riders and walked away, not running, the way 
 
 ---
 
-The riders galloped after them into the mist. Among the close trunks the horses slowed, then stopped, turning in circles. Arrows fell among them from every side. Tobin's spears stood in the gaps between the trees, so that no horse could get through.
+The riders galloped after them into the mist. Among the close trunks the horses slowed, then stopped, turning in circles. Arrows fell among them from every side. Tobin's spears stood between the trees, so no horse could get through.
 
 It was over quickly. The riders galloped back up their hill. Some of them left their horses behind. One of them left his hat.
 
-Sir Hobb sat in a ditch, with mud on his silver buttons and his long feather broken in the middle.
+Sir Hobb sat in a ditch, with mud on his silver buttons and his feather broken in the middle.
 
 "With respect," he said, and stopped. "No. With *real* respect, this time. That was very clever. I have never been led into a trap so politely." He bowed, caught his horse, and rode home.
-
-Tobin sat down at the side of the road. His legs had gone wobbly all at once.
 
 "That was brave," said Pell.
 
@@ -78,7 +72,7 @@ Behind the trees, half buried in moss, stood a ring of old gears, taller than a 
 
 Wend looked at it for a long time. Once she had followed the far companies' tracks across a field, and they had simply stopped.
 
-"So that's where the tracks went," said Wend.
+"So that's where the tracks went," she said.
 
 Sir Florian rode up when it was all over, terribly sorry to have missed it.
 

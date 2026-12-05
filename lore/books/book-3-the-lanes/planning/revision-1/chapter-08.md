@@ -6,13 +6,17 @@ Between the army and the hill ran the river, wide and dark.
 
 "It's a full moon tonight," said Pell. "We'll be as easy to see as ducks on a pond."
 
-It would be dark in two hours, and Tobin had no plan. Once, he would have sat alone with it. Now he sat everyone down round the fire, and asked.
+Tobin had no plan. Once, he would have sat alone with it. Now he sat everyone down round the fire, and asked.
 
 ---
 
 At sunset Lisk came back, dusty and pleased.
 
-"The ring in the Brass Hills is ours," he said. "I took a squad by a scout's path. It turns at first light." "And a Horde runner found me. Gate Captain Teodor will pay gold for your plan. I'd know it by midnight. My old friends said I should sell it. I said no."
+"The ring in the Brass Hills is ours," he said. "I took a squad by a scout's path. It turns at first light."
+
+"Eight places a turn, then," said Tobin.
+
+"And a Horde runner found me," said Lisk. "Gate Captain Teodor will pay gold for your plan. I'd know it by midnight. My old friends said I should sell it. I said no."
 
 Tobin looked at him the way he looked at a stretch of ground before he crossed it.
 
@@ -22,7 +26,7 @@ Tobin looked at him the way he looked at a stretch of ground before he crossed i
 
 That left the moon.
 
-"We could wait a week for it to shrink," said Dunya. "And the snow comes closer every day."
+"We could wait a week for it to shrink," said Dunya. "But the snow comes closer every day."
 
 "Or we ask the Ash Wizard for a cloud," said Pell. "His smoke goes up over the Brass Hills."
 
@@ -54,21 +58,21 @@ In the dark, nobody could see each other either. So Tobin took the Witch's lante
 
 Tobin held it first, then Dunya, then Ada, then Bea, whose hands shook only a little. It was a very small light. But it was enough.
 
-The Whistle Thief's owl called *ready*, and a nightjar answered, *ready*. Round the back, Lisk led Wend's archers up the hill.
+The Whistle Thief's owl called *ready*, and a nightjar answered, *ready*. Round the back, Lisk found a gap in the brambles and led Wend's archers up the hill.
 
 Near dawn, Tobin opened the shutter.
 
 The whole ring of shields swung round to face the light. The Thief whistled once, like a lark. Behind the ring, Wend's archers stood up.
 
-The ring could not face both ways. The shield casters sat down on the grass, very surprised.
+The ring could not face both ways. The shield casters sat down on the grass.
 
 Teodor closed his book. "Oh. Oh, I didn't see that coming. I've been sitting by this gate so long, I thought I'd heard every plan there was."
 
-"I wanted to be a storyteller, once," he said. "Before I was a gate. I'd like to see how it ends. May I follow? I'll stay out of the way. I'll only write it down."
+He looked at the lantern. "I wanted to be a storyteller, once. Before I was a gate. I'd like to see how it ends. May I follow? I'll stay out of the way. I'll only write it down."
 
 Tobin looked at him a long moment. "All right."
 
-At first light the Brass Hills ring turned. Up the scout's path came the second batch of trainees, forty of them, as green as the first.
+At first light the Brass Hills ring turned. The second batch of trainees came up the scout's path, forty of them, as green as the first. That made three hundred and forty-eight.
 
 Tobin set the lantern on the hilltop before the Rust Gate, still lit. It had been passed through a hundred hands in the night, and nobody had dropped it.
 

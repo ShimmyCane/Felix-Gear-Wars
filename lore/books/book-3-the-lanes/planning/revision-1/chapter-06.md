@@ -20,7 +20,7 @@ Dunya waited until the others had gone.
 
 Tobin did not make an excuse.
 
-"I didn't ask. I didn't listen. I chose the one who talked loudest, because it was quicker."
+"I didn't ask you. I didn't listen. I chose the one who talked loudest, because it was quicker."
 
 He looked at the ground.
 
@@ -42,7 +42,7 @@ The Golden Farms lay along the Hill Road, all wheat and orchards.
 
 "Not take them," said Mara. She had come through for the first time, spectacles on a string, pay book under her arm. "We don't take them. We give them back."
 
-So for a week the army mended roofs and sowed the winter wheat, and Mara's pay book counted people. *Farm with the blue door: roof mended. Six people fed. One cow found.* A hungry Horde company found the barns empty, and was met alone at the farm gate, and went home.
+So for a week the army mended roofs and sowed the winter wheat, and Mara's pay book counted people. *Farm with the blue door: roof mended. Six people fed. One cow found.* A hungry Horde company found the barns empty, met the army alone at the farm gate, and went home.
 
 With the farms' first gold, Mara hired forty riders who had left the Horde.
 
@@ -62,9 +62,7 @@ On the left end, where Hal used to stand, there was nothing at all. Just a gap.
 
 "Me," said Bea. "I'm a flanker. Hal was a flanker. It should be a flanker."
 
-Tobin looked at Dunya.
-
-Dunya remembered the girl who froze, and came back into the line.
+Tobin looked at Dunya. Dunya remembered the girl who froze, and came back into the line.
 
 "All right," said Dunya. "But I'll stand next to you."
 
@@ -84,7 +82,7 @@ His name was Lisk.
 
 Lisk blinked. It had clearly never occurred to him.
 
-Tobin looked at Dunya and Ada. "You know how a line gets broken. So you know how it gets mended. Would you scout for us, instead of stealing from us?"
+Tobin looked at Dunya and Ada before he spoke. "You know how a line gets broken. So you know how it gets mended. Would you scout for us, instead of stealing from us?"
 
 "A second chance," said Lisk slowly. "I'll try not to waste it."
 
@@ -92,8 +90,8 @@ Tobin looked at Dunya and Ada. "You know how a line gets broken. So you know how
 
 At the week's end, Pocket came to Tobin, turning her notched stick.
 
-"Half my company want to stay," she said. "Fifteen, counting me. They've planted seed all week, and they say it's the first thing they've done that they're proud of."
+"Half my company want to stay. Fifteen, counting me. They've sown wheat all week, and they say it's the first thing they've done that they're proud of."
 
-Tobin counted. Forty riders in, and one thief. Fifteen out, to the farms. He thought of the farm with the blue door.
+Tobin counted. Forty riders in, and one thief. Fifteen out, to the farms.
 
 "Stay," he said. "It's what we came for."
