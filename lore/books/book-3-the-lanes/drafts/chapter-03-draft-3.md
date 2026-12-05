@@ -1,96 +1,84 @@
 # Chapter 3: The Road That Ran Away
 
-Pim gave the next four places to the Hill Road.
+Riders had been seen on the hills above the Ash Road at dusk, so Tobin was at the gate long before the sun.
 
-It was not an easy choice. Dunya's column needed help. But Pim had looked at Tam's map, and at the reports from the rise, and seen something the others had not: the Horde had riders, and riders would come down the Ash Road next, where it was firm and fast. And the Ash Road ran along the edge of the Pines.
+He checked every strap on every spearman himself, and tightened two. Then he counted the archers' arrows, quiver by quiver, moving his lips.
 
-So in the cold grey morning, the gate opened, and Wend Tarrow stepped through with her archers.
+"I can count those, Captain," said one of the archers.
 
-Wend had been a girl in the Whistling Wood once. Now she was the captain of the archers, tall and patient, with her bow across her back. Ada Odell walked beside her with a bent notebook in her pocket, and at the back, whistling a tune nobody else knew, came the Whistle Thief, who went wherever Wend went these days. Behind them came a squad of knights from the Keep's stables, and a summoner from the Keep's workshop, a quiet old man with stone dust on his sleeves, who could call stoneguards up out of the ground.
+"I've got it," said Tobin, without looking up. "Fourteen. Fifteen."
 
-"Pim says you'll need us before lunch," said Wend.
+Down by the reeds, Dunya's column sat on their shields in the grey light, bandaging their feet. They were eating the last of yesterday's bread, in small bites, to make it last. Every so often one of them looked up at the place where the gate would open.
 
-"Pim's right," said Tobin, and pointed.
+They had been promised the next places. Dunya said nothing. She checked a strap on her own shield, and pulled it tight.
+
+---
+
+The silver opened. "Dunya's places," said Pim.
+
+A plume bobbed up at Pim's shoulder, on the cellar side: Sir Florian Gilt, shining.
+
+"Riders against riders, Captain!" said Florian. "We'll see to it. A man who reads ground as you do will see it at once."
+
+Four more spearmen were still waiting for Tobin to check their straps. It was a long time since anybody had offered to see to something for him. It was quicker to say yes than to stop and choose.
+
+"Two places for the knights," said Tobin. "Two for Wend's archers."
+
+"And Dunya?" asked Pim.
+
+Tobin was already bending to the next strap. He did not answer, and Pim wrote that down too.
 
 ---
 
-On the high ground beyond the Ash Road, where the road came down out of the hills, a line of riders was gathering. They had red coats and tall helmets, and their horses stamped and snorted in the mist. In front of them, on a grey horse, sat a man with a feather in his hat so long that it bounced every time the horse moved.
+Wend Tarrow stepped through with her archers, grey in her plait. Beside her walked Ada Odell, from Bramley Cross, with a bent notebook in her pocket. At the back, the Whistle Thief whistled the low part of the old wood song.
 
-"Sir Hobb Greywater," said Pell. "He commands the Horde's riders. He's famous for being very polite and very rude at the same time."
+Then came Florian's twenty knights, their horses stepping through the silver as if they were going to a party. A knight and his horse take the room of two, so they filled two places. That made two hundred and twenty in the field.
 
-Sir Hobb lifted his voice so that it carried all the way across the plain.
+Down by the reeds, one of Dunya's shield-bearers stood up to see. "Are they for us?"
 
-"Good morning!" he called. "With the greatest respect, you are standing on a very silly little road, with very few soldiers, a very long way from home. With respect, we are about to ride over you. I do hope you don't mind."
+"No," said Dunya.
 
-Then he lifted his hand, and the riders began to come down the hill, slowly at first, then faster.
+She lifted her shield, and her column got to its feet without a word and went after her, down the Reed Road towards the river. Nobody new walked with them.
 
-"Tobin," said Hal, "there are a lot of horses."
-
-"I know," said Tobin.
-
-"What do we do?"
-
-Tobin looked at the riders coming down the hill. He looked at the Ash Road, running away from them along the edge of the Pines, where the mist lay thick and white among the trees. He looked at Wend.
-
-"We run away," said Tobin.
+Tobin did not see her go.
 
 ---
+
+On the hill above, red riders were gathering. In front sat a man with a feather in his hat so long that it bounced.
+
+"Good morning!" he called. "Sir Hobb Greywater, at your service. With the greatest respect, you are standing on a very silly little road, with hardly any soldiers. We are about to ride over you. I do hope you don't mind."
+
+Tobin looked at the ground.
+
+Behind him, the Ash Road ran down into the Larchwood. The larches had gone gold, and white mist lay among them like milk in a bowl. The trunks stood so close you could hardly lead a pony between them.
+
+"That mist lies till noon, this time of year," said Wend.
+
+Tobin looked at the riders' long-legged horses, made for open fields, and back at the trunks.
+
+"We run away," he said.
 
 Osric stared at him. "We what?"
 
-"We fall back," said Tobin. "Slowly. Down the road, into the trees. We let them think they've won. Wend, take your archers into the Pines now, quickly, and hide. When the riders follow us into the mist, they'll be among the trees, where horses can't charge. And you'll be waiting."
+"Slowly, into the trees. Wend, hide your archers in there first. Among the trunks, horses can't charge."
 
-Wend nodded once, and was gone into the trees with her archers before anyone could argue.
+Wend nodded once and was gone, her archers melting into the gold behind her.
 
-The summoner tapped his stick on the road. "I can put a few surprises among the trees too," he said, and went after her.
+Florian clapped his hands, delighted. "Run away? Oh, cunning. We'll catch you up." His knights went on fixing their plumes.
 
-It was the hardest thing Tobin's squad had ever done. Every part of them wanted to stand and fight. Instead they turned their backs on the riders and walked away, down the road, not running, not too fast, the way you walk past a dog you are not sure about. Behind them came the thunder of hooves, louder and louder.
+The rest turned their backs on the riders and walked away, the way you walk past a dog you are not sure about. Behind them came the thunder of hooves, and laughter.
 
-"They're laughing at us," said Osric. "I can hear them laughing."
+"They're laughing at us," said Osric.
 
-"Let them," said Tobin. His mouth was dry. His hands were shaking. He kept walking.
+"Let them," said Tobin. His mouth was dry and his hands were shaking. He kept walking.
 
-The mist got thicker. The first trees closed round the road. And then, from somewhere in the Pines, there came a soft, sleepy voice that Tobin did not know.
+The riders galloped after them into the mist. Among the trunks the horses slowed, and stopped, and bumped into trees and into each other. Arrows fell among them out of the white, from nowhere at all. Tobin's spears stood between the trees, so no horse could get through.
 
-"Oh, it's you lot," said the voice. "The ones from the Keep. I heard about you. Do you want some fog? I've got lots."
+Sir Hobb sat in a ditch, his feather broken in the middle.
 
-A grey hooded shape drifted out between the trees, sniffing. Its cloak was the colour of rain on a window, and it faded at the edges so that you could not tell where the cloak stopped and the mist began.
+"With respect," he said, and stopped. "No. With *real* respect, this time. That was very clever. I have never been led into a trap so politely." He bowed, caught his horse, and rode home.
 
-"Fogblade," said Hal, who had heard the old stories about the Keeper's friend on the foggy path. "From the meadow."
-
-"I live in the Pines now," said Fogblade. "Nobody needs me to hold still here. Shall I?"
-
-"Please," said Tobin.
-
-Fogblade breathed out, a long slow breath, and the fog came pouring out between the trees, thicker than porridge, so thick that you could not see your own hand.
-
----
-
-The riders came down the road at a gallop, shouting, and rode straight into the fog.
-
-Inside it, everything went wrong for them. The road was narrow and the trees were close. The horses could not see where they were going, and they slowed, and then they stopped, snorting and turning in circles. And then, out of the white, came a sound like wind through grass, and a rain of arrows fell among them from every side at once.
-
-Wend's archers had been waiting in the trees all along.
-
-The riders turned to charge the archers, and found boulders in their way, great grey stones that had not been there a moment before. The stones stood up. They had arms and legs and mossy heads. They were the summoner's stoneguards, and they stood in the gaps between the trees like a wall, so that no horse could get through.
-
-It was over very quickly. The riders turned and galloped back out of the fog the way they had come, and they did not stop until they had reached the top of their hill. Some of them left their horses behind. One of them left his hat.
-
----
-
-When the fog thinned, Tobin found Sir Hobb sitting in a ditch at the side of the road, with mud on his silver buttons and his long feather broken in the middle.
-
-Sir Hobb looked up at him.
-
-"With respect," he said, and stopped. He looked at the broken feather, and at the trees, and at the archers coming out of the mist. "No. With *real* respect, this time. That was very clever. I have never been led into a trap so politely."
-
-"You can go home," said Tobin.
-
-"I believe I shall," said Sir Hobb, climbing out of the ditch. He bowed, with a good deal of dignity for someone with so much mud on him, caught his horse, and rode away up the hill.
-
-Tobin sat down on the side of the road. His legs had gone wobbly all at once.
-
-"That was the bravest thing I've ever seen anyone do," said Pell. "Walking away like that. With them laughing."
+"That was brave," said Pell.
 
 "It didn't feel brave," said Tobin. "It felt like losing."
 
@@ -98,20 +86,28 @@ Tobin sat down on the side of the road. His legs had gone wobbly all at once.
 
 ---
 
-Ada had wandered a little way into the trees, writing in her notebook. When she came back, her eyes were very bright.
+Ada came out of the brambles with her eyes bright. "Come and see."
 
-"Come and see," said Ada.
+Half buried in moss stood a ring of old gears, taller than a door. One gear was missing, like a lost tooth.
 
-Behind the trees, half buried in brambles and moss, stood a ring of old gears, taller than a door, set on its edge. It was rusted and overgrown, and one of the gears was missing. But it was the same shape as the gate in the Keep's cellar.
+"There's a Horde camp guarding it," said Ada. "They just don't know what it is."
 
-"Another portal," said Pell, very softly. "If we could get it working, more squads could come through every turn."
+Once, Wend had followed the far companies' tracks across a field, and they had simply stopped.
 
-"There's a Horde camp just over the hill," said Ada. "They're guarding it. They just don't know what it is."
+"So that's where the tracks went," she said.
 
-That afternoon, people went home through the gate, too. A crowd of families had come out of the Pines while the riders fled, ragged and hungry, carrying their children and their cooking pots. They had been hiding in the forest since the Horde came. Pim gave them a whole turn of the gate. On the other side, at the Keep, Mara found them beds and bread, and by the next day the men and women among them were working in the Keep's mills and fields, making more food for the army.
+---
 
-Pim wrote it down. *Refugees from the Pines: home, and working. An old portal in the Pines: found.*
+Sir Florian rode up when it was all over, without one speck of mud on him. "Captain! We missed the whole thing! Was it marvellous? You must tell me how you did it. I'm writing a letter home tonight."
 
-Then a message came back from Dunya's column, which had gone ahead along the Reed Road. It was short.
+Tobin was tired. He explained the trap anyway, while Florian drew it on the back of his glove with a stub of charcoal. Florian drew the trees in the wrong place, and the riders going the wrong way, and himself in the middle, on his horse.
 
-*River ahead. A boom of spikes across it. Somebody asleep on top. Cannot pass.*
+"There!" said Florian. "Splendid."
+
+He was so pleased that it was hard not to like him. He had done nothing at all.
+
+---
+
+Far behind them, in the cellar, Pim's line from that morning lay on the page, underlined. *Reed Road: nothing this turn.*
+
+Tobin had not read it.
