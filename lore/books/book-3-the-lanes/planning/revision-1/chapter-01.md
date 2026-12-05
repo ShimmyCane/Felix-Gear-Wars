@@ -8,9 +8,9 @@ On the first morning of autumn, Pim pushed the biggest gear, Hesper's iron key s
 
 *Click.*
 
-The gears turned faster and faster, until the ring went silver, like the top of a pond on a still day. Through it lay a wet green plain.
+The gears spun faster until the ring went silver, like the top of a pond on a still day. Through it lay a wet green plain.
 
-Tobin Ashgrove stepped closer, in his brown coat patched at both elbows. He looked at the plain through the gate the way he looked at all ground: carefully, as if it might tell him something.
+Tobin Ashgrove stepped closer, his brown coat patched at both elbows. He looked at the plain through the gate the way he looked at all ground: carefully, as if it might tell him something.
 
 ---
 
@@ -28,15 +28,15 @@ In the ledger Pim had written: *The old King: taken. By order of the Marshal, ov
 
 Tam Greer unrolled a map. "The old road takes weeks, and the Horde holds every bridge. The gate puts you there this morning. Three roads: Ash on the left, Reed in the middle, Hill on the right. Don't trust the middle. It's all mud."
 
-"Four places a turn," said Pim. "One turn each dawn. A place holds one squad, and a squad is twenty people."
+"Four places a turn," said Pim. "One turn each dawn. A place is one squad: twenty people."
 
-Mara Quill looked round. "Who goes first?"
+"Who goes first?" asked Mara Quill.
 
 "I will," said Tobin.
 
 ---
 
-He chose his squad slowly.
+Everyone offered something: to pay, heal, train or build. Tobin chose his squad slowly.
 
 Hal Brennick was first into the yard every morning and last out, with a small limp he said was nothing. Sefa Marrow, the healer, said least and did most. Osric Fenn, the builder, was telling a joke about a wheel. Pell, nineteen, from the wizards' school, had asked the only question nobody else had thought of. With fifteen spears, that made twenty.
 
@@ -64,7 +64,7 @@ On top, Tobin placed every archer himself, then went back and moved two of them 
 
 "It's quicker if I do." Tobin put Hal at the end of the line. "Every place in the line is a promise. Hold yours."
 
-Below, a Horde scout called Brask the Thin, all knees and elbows, ran for help.
+Below, a scout called Brask the Thin, all knees and elbows, ran for help.
 
 "Then we have until he comes back," said Tobin. "Nobody shoots until I say, and then all together. One arrow is a nuisance. Twenty arrows at once is a wall."
 

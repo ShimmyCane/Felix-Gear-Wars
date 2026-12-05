@@ -1,6 +1,6 @@
 # Chapter 8: Night on the Hill
 
-Gate Captain Teodor sat on a stool before the Rust Gate, reading. He wore a velvet coat and boots like mirrors. Around him stood a ring of bronze shields, overlapping like the scales of a fish.
+Gate Captain Teodor sat on a stool before the Rust Gate, reading. He wore velvet, and boots like mirrors. Around him stood a ring of bronze shields, overlapping like the scales of a fish.
 
 Between the army and the hill ran the river, wide and dark.
 
@@ -12,7 +12,7 @@ It would be dark in two hours, and Tobin had no plan. Once, he would have sat al
 
 At sunset Lisk came back, dusty and pleased.
 
-"The ring in the Brass Hills is ours," he said. "I took a squad by a scout's path. It turns at first light." "And a Horde runner found me. Gate Captain Teodor will pay gold for your plan. I'd know it by midnight. My old friends say I should sell it."
+"The ring in the Brass Hills is ours," he said. "I took a squad by a scout's path. It turns at first light." "And a Horde runner found me. Gate Captain Teodor will pay gold for your plan. I'd know it by midnight. My old friends said I should sell it. I said no."
 
 Tobin looked at him the way he looked at a stretch of ground before he crossed it.
 
@@ -32,7 +32,7 @@ They chose to ask. Pell and Lisk went.
 
 ---
 
-On the far side of the hill, Lisk's path ran past a ring of gears half buried in the grass. The air inside it was not silver. It was gold, and it hummed.
+On the far side of the hill, Lisk's path passed a ring of gears half buried in the grass. The air inside it was not silver. It was gold, and it hummed.
 
 Pell took a step towards it.
 
@@ -40,11 +40,11 @@ Pell took a step towards it.
 
 The Ash Wizard stood on a crag, in a sooty robe and a hat that smoked gently, leaning on a staff like a crooked chimney.
 
-"I hid the stars once because some scouts in red coats told me to," he said crossly. "Now I make clouds when someone asks me nicely." "I suppose you'll want someone to help me lay it."
+"I hid the stars once because some scouts in red coats told me to," he said crossly. "Now I make clouds when someone asks me nicely. I suppose you'll want someone to help me lay it."
 
-Pell looked back once, towards the gold humming in the grass. Then they took half the runes.
+Pell looked back once, towards the humming gold. Then they took half the runes.
 
-Soon a long dark cloud slid across the moon. It smelled faintly of burnt toast and old chimneys. Pell held their half of it all night, on the crag, and missed the crossing.
+A long dark cloud slid across the moon. It smelled faintly of burnt toast and old chimneys. Pell held their half of it all night, on the crag, and missed the crossing.
 
 ---
 
@@ -54,7 +54,7 @@ In the dark, nobody could see each other either. So Tobin took the Witch's lante
 
 Tobin held it first, then Dunya, then Ada, then Bea, whose hands shook only a little. It was a very small light. But it was enough.
 
-The Whistle Thief's owl called *ready*, and a nightjar answered, *ready*. Round the back of the hill, Lisk led Wend's archers up in the dark.
+The Whistle Thief's owl called *ready*, and a nightjar answered, *ready*. Round the back, Lisk led Wend's archers up the hill.
 
 Near dawn, Tobin opened the shutter.
 
@@ -64,11 +64,11 @@ The ring could not face both ways. The shield casters sat down on the grass, ver
 
 Teodor closed his book. "Oh. Oh, I didn't see that coming. I've been sitting by this gate so long, I thought I'd heard every plan there was."
 
-"I wanted to be a storyteller, once. Before I was a gate. I'd like to see how it ends. May I follow? I'll stay out of the way. I'll only write it down."
+"I wanted to be a storyteller, once," he said. "Before I was a gate. I'd like to see how it ends. May I follow? I'll stay out of the way. I'll only write it down."
 
-Tobin looked at him for a long moment. "All right."
+Tobin looked at him a long moment. "All right."
 
-At first light the Brass Hills ring turned for the first time. Up the scout's path came the second batch of trainees, forty of them, as green as the first.
+At first light the Brass Hills ring turned. Up the scout's path came the second batch of trainees, forty of them, as green as the first.
 
 Tobin set the lantern on the hilltop before the Rust Gate, still lit. It had been passed through a hundred hands in the night, and nobody had dropped it.
 

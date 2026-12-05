@@ -24,9 +24,9 @@ Tobin did not make an excuse.
 
 He looked at the ground.
 
-"When I was twelve, the river came up at the ford," he said. "I asked the other children to help me sandbag the wall. They all went to the harvest fair. I held it on my own, all night, and it held. Nobody even noticed." "So I stopped asking. I do everything myself. And then there's no time left to choose properly."
+"When I was twelve, the river came up at the ford," he said. "I asked the other children to help me sandbag the wall. They all went to the harvest fair. I held it on my own, all night, and it held. Nobody even noticed. So I stopped asking. I do everything myself. And then there's no time left to choose properly."
 
-"People always give me the last place," she said. "They think I'll manage. I do manage. That's not the same as being all right."
+"People always give me the last place," said Dunya. "They think I'll manage. I do manage. That's not the same as being all right."
 
 "No," said Tobin. "I'm sorry."
 
@@ -64,7 +64,9 @@ On the left end, where Hal used to stand, there was nothing at all. Just a gap.
 
 Tobin looked at Dunya.
 
-"She froze," said Dunya. "Then she came back into the line." "All right. But I'll stand next to you."
+Dunya remembered the girl who froze, and came back into the line.
+
+"All right," said Dunya. "But I'll stand next to you."
 
 On the fifth evening, a grey cloak slipped low along the hedge, straight for the gap. Bea's legs did not freeze. She looked at the one in front of her, just the one, and she stepped into its way.
 

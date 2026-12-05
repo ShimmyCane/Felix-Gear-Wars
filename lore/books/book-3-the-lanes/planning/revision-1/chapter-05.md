@@ -16,7 +16,7 @@ The trainees came through at dawn, forty of them. None had ever seen a real figh
 
 "Bea," she said. "Flanker. First batch."
 
-"Stay next to me," said Ada, who had asked to meet them.
+"Stay next to me," said Ada.
 
 ---
 
@@ -72,7 +72,7 @@ Ada pulled her back by the collar.
 
 Bea looked at the one in front of her. Her legs started working again.
 
-They did not try to win. They only tried to stay. Hold, then step back, then hold. The five wagons reached the river and rolled across. Tam and the second driver counted the sacks twice. They were a few short, and not from the lost wagon.
+They did not try to win. They only tried to stay. Hold, step back, hold. The five wagons reached the river and rolled across. Tam and the second driver counted the sacks twice. They were a few short, and not from the lost wagon.
 
 On the Ash Road, Ring's bell had emptied the Horde camp by the Larchwood ring. Wend's archers walked in, and a builder fitted the missing gear.
 
@@ -82,7 +82,7 @@ Near dark, Hal's knee gave way. He sat down in the road and could not get up.
 
 Four of them carried him on a shield, and the others closed the gap. With nothing left to chase, the Horde drifted off, and Ring sang to an empty road until her voice gave out.
 
-At dusk the bronze bell rang out, deep and round. The Abbot of the Bell had unwrapped it. She stood in the doorway and sang instead of talking: *Bring in the hurt. Bring in every side.*
+At dusk the bronze bell rang out, deep and round, for the first time since the first morning. The Abbot of the Bell had unwrapped it. She stood in the doorway and sang instead of talking: *Bring in the hurt. Bring in every side.*
 
 On the stone floor lay rows of the hurt, red coats beside the Keep's, far more than the monks could manage. Sefa went from row to row and did not stop.
 

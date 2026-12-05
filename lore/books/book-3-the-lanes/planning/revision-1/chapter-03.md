@@ -30,7 +30,7 @@ Then Florian's knights rode through, all plumes and polish, and their horses sto
 
 Above the road, red riders were gathering. In front sat a man with a feather in his hat so long that it bounced.
 
-"Good morning!" he called. "Sir Hobb Greywater, at your service. With the greatest respect, you are standing on a very silly little road, with very few soldiers, a long way from home. With respect, we are about to ride over you. I do hope you don't mind."
+"Good morning!" he called. "Sir Hobb Greywater, at your service. With the greatest respect, you are standing on a very silly little road, with hardly any soldiers, a long way from home. With respect, we are about to ride over you. I do hope you don't mind."
 
 He lifted his hand, and the riders started down the hill.
 

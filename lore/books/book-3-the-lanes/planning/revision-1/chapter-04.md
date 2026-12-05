@@ -2,7 +2,7 @@
 
 The river was wide and slow and brown, and the fog lay on it like a lid.
 
-Across it, from bank to bank, lay a chain of logs bolted together, with iron spikes along the top like the teeth of a comb.
+Across it lay a chain of logs, with iron spikes along the top like the teeth of a comb.
 
 "A boom," said Osric. "A fence across a river, so nothing can float past. Or walk across."
 
@@ -10,13 +10,13 @@ Beyond it the Horde's boats waited. On top of the boom, on a heap of old coats, 
 
 *Fwee-ooo,* went the snore, a slow whistle through the brim of the hat. *Fwee-ooo.*
 
-That was Mott, who kept the crossing, and Mott was always asleep.
+That was Mott, who kept the crossing, and was always asleep.
 
 By nightfall Tobin's squad had joined Dunya's column on the bank. Osric's builders had come through that dawn, with six wagons for Tam's convoy, two to a place. The convoy had gone round by the bell road. Nobody had a plan.
 
 ---
 
-Then, out of the fog, came a voice.
+Out of the fog came a voice.
 
 "Don't shoot! Don't shoot! White flag! I've got a white flag!"
 
@@ -26,7 +26,7 @@ A short, square woman came along the bank, waving a rag on a stick. Her red coat
 
 Hal looked at the stick. "You were the Pike Lord's scout. On the bridge. You counted with the Keeper."
 
-"Thirty. Three notches." Something like a smile crossed her face. "Long time ago. I've still got the stick."
+"Thirty. Three notches." "Long time ago. I've still got the stick."
 
 Her company was camped by the boats, thirty of them, counting her. "The captains eat first, and we eat last, and lately there hasn't been a last." She looked at the soup on Dunya's fires. "We heard you feed people. Even the ones who aren't yours. Is it true?"
 
@@ -40,7 +40,7 @@ They made the plan round the fire, all together, and it was Osric who had the id
 
 "Lanterns," said Osric. "Little rafts, a lantern on each, pushed out upstream in the fog. All the boats will see is lights coming. They'll think it's us."
 
-"They'll row out after them," said Pocket. "Where there are sandbanks. I know every one of them."
+"They'll row out onto my sandbanks," said Pocket. "I know every one of them."
 
 "And while the boats are stuck, my builders burn the boom," said Osric. "Not the boats, not anybody. Just the boom."
 
@@ -54,19 +54,19 @@ By midnight they had twenty-four rafts. Pell lit the wicks one by one, cupping e
 
 The lights drifted down the black river. From the far bank came a great deal of shouting. "Boats! Hundreds of them! Row out!"
 
-The Horde rowed hard after the lights, and one after another the boats ran onto Pocket's sandbanks. *Thud.* The little rafts floated gently on.
+The boats rowed hard after the lights and ran, one after another, onto the sandbanks. *Thud.* The little rafts floated gently on.
 
 The builders lit a fire on the boom and nothing else. It sagged, and broke apart with a hiss of steam.
 
 Mott woke on the bank, where Dunya's soldiers had kindly carried them, coats and all, looked at the stuck boats, and laughed like a kettle starting to boil.
 
-"Oh, that's the funniest thing I've seen in years," said Mott. "That's my boom gone. I suppose that means I can have a proper sleep." And they did.
+"That's my boom gone," said Mott. "I suppose that means I can have a proper sleep." And they did.
 
 ---
 
-By dawn the column was across, and Pocket's company sat round the fires with bowls of soup. Pocket ate three bowls, very slowly, and then sat looking at the empty bowl as if it were a treasure.
+By dawn everyone was across. Pocket ate three bowls of soup, very slowly, and then sat looking at the empty bowl as if it were a treasure.
 
-The builders had brought Pim's dawn page with them the morning before. It said *In the field: 240.*
+Pim's dawn page, brought by the builders, said *In the field: 240.*
 
 "Thirty," said Pocket, patting her stick. "Three notches."
 
