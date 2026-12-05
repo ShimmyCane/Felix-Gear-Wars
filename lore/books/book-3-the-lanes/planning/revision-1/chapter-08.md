@@ -1,6 +1,6 @@
 # Chapter 8: Night on the Hill
 
-Gate Captain Teodor sat on a stool before the Rust Gate, reading. He wore a velvet coat and boots like mirrors. Around him, his shield casters held up a ring of bronze shields that overlapped like the scales of a fish.
+Gate Captain Teodor sat on a stool before the Rust Gate, reading. He wore a velvet coat and boots like mirrors. Around him stood a ring of bronze shields, overlapping like the scales of a fish.
 
 Between the army and the hill ran the river, wide and dark.
 
@@ -12,15 +12,13 @@ It would be dark in two hours, and Tobin had no plan. Once, he would have sat al
 
 At sunset Lisk came back, dusty and pleased.
 
-"The ring in the Brass Hills is ours," he said. "I took a squad there by a scout's path. It turns at first light." Then he stopped smiling. "And a Horde runner found me. Gate Captain Teodor will pay gold for your plan. I'd know it by midnight. My old friends say I should sell it."
+"The ring in the Brass Hills is ours," he said. "I took a squad by a scout's path. It turns at first light." "And a Horde runner found me. Gate Captain Teodor will pay gold for your plan. I'd know it by midnight. My old friends say I should sell it."
 
 Tobin looked at him the way he looked at a stretch of ground before he crossed it.
 
 "They won't speak to me now," said Lisk.
 
 "Then you lead the archers up the back of the hill tonight," said Tobin.
-
-Wend sat up straight.
 
 That left the moon.
 
@@ -29,8 +27,6 @@ That left the moon.
 "Or we ask the Ash Wizard for a cloud," said Pell. "His smoke goes up over the Brass Hills."
 
 "The one who put out the stars?" said Dunya.
-
-"That was a long time ago," said Lisk. "He's done nothing like it since."
 
 They chose to ask. Pell and Lisk went.
 
@@ -52,21 +48,19 @@ Soon a long dark cloud slid across the moon. It smelled faintly of burnt toast a
 
 ---
 
-Osric's builders had made boats. "Tonight you'll have me," said Osric. "Tomorrow I build a bridge."
-
 In the dark, nobody could see each other either. So Tobin took the Witch's lantern from Tam's wagons, her note still tied to the handle: *For the Keep. Do not tell it I said so.* He shuttered it to a line of gold.
 
 "We pass it from hand to hand, all the way across. Everyone follows the light in front of them. Nobody gets lost."
 
 Tobin held it first, then Dunya, then Ada, then Bea, whose hands shook only a little. It was a very small light. But it was enough.
 
-From the Ash Road side came the Whistle Thief's owl: *ready*. From the Reed Road side, a nightjar: *ready*. Round the back of the hill, Lisk led Wend's archers up in the dark.
+The Whistle Thief's owl called *ready*, and a nightjar answered, *ready*. Round the back of the hill, Lisk led Wend's archers up in the dark.
 
 Near dawn, Tobin opened the shutter.
 
 The whole ring of shields swung round to face the light. The Thief whistled once, like a lark. Behind the ring, Wend's archers stood up.
 
-The ring could not face both ways at once. The casters sat down on the grass, very surprised.
+The ring could not face both ways. The shield casters sat down on the grass, very surprised.
 
 Teodor closed his book. "Oh. Oh, I didn't see that coming. I've been sitting by this gate so long, I thought I'd heard every plan there was."
 
