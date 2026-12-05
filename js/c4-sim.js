@@ -2637,7 +2637,7 @@
       return Object.keys(cost).every(function (k) { return k === 'wood' ? wood >= cost[k] : k === 'planks' ? (S.stock.planks || 0) >= cost[k] : (S.stock[k] || 0) >= cost[k]; });
     })[0];
     if (!pick) return;                                           // wait for the stock: no overbuilding
-    st.queue.unshift(pick); st.urgent = pick;
+    st.queue.unshift(pick); st.urgent = pick; st.urgentAt = S.t;
     st.log.push({ t: Math.round(S.t * 10) / 10, text: 'queue a ' + def(pick).name.toLowerCase() + ': the valley needs it' });
   }
 
@@ -2699,7 +2699,7 @@
         var maker = item === 'planks' ? 'sawmill' : item === 'wood' ? 'forester' : makerOf(item);
         if (!maker || S.allowed.indexOf(maker) < 0 || countOf(S, maker) > 0) continue;   // built already: its output is on the way
         if (st.queue.indexOf(maker) >= 0) return;
-        st.queue.unshift(maker); st.urgent = maker;
+        st.queue.unshift(maker); st.urgent = maker; st.urgentAt = S.t;
         st.log.push({ t: Math.round(S.t * 10) / 10, text: 'the ' + def(site.type).name.toLowerCase() + ' waits for ' + item + ': build a ' + def(maker).name.toLowerCase() + ' for it' });
         return;
       }
