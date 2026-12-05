@@ -2707,11 +2707,16 @@
   }
   // Once stable, the next strategy building is queued (if the goals still need it and nothing else is queued).
   function strategyStep(S, st) {
-    if (!st.strategy || !st.strategy.length || st.urgent || S.sites.length || !economyStable(S)) return;
+    if (!st.strategy || !st.strategy.length || st.urgent) return;
+    // A valley short of food may not wait for its open sites: hungry people do not build, so the food makers go first, up to three sites.
+    var FOOD_MAKERS = ['farm', 'hunting', 'fishery', 'mill', 'bakery'];
+    var fed = FOOD_KINDS.reduce(function (n, f) { return n + (S.stock[f] || 0); }, 0) >= FOOD_PER_PERSON * S.villagers.length;
+    if (fed ? (S.sites.length || !economyStable(S)) : S.sites.length >= 3) return;
     var next = null;
     // the first step of the strategy that is still short and can be placed (a step that cannot be placed yet does not hold up the others)
     st.strategy.forEach(function (x) {
       if (next || (st.cool && st.cool[x.type] > S.t) || S.allowed.indexOf(x.type) < 0 || missingNeeds(S, x.type)) return;
+      if (!fed && FOOD_MAKERS.indexOf(x.type) < 0) return;
       if (countOf(S, x.type) + st.queue.filter(function (t) { return t === x.type; }).length < x.n) next = x.type;
     });
     if (!next) return;
