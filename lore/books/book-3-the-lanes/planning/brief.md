@@ -10,19 +10,25 @@ Revised by the playbook (`lore/books/REVISION-PROCESS.md`), the same way as Book
 - Plan files: `arc.md`, `bible.md`, `beats.md`, `outline-drafts/outline-draft-d.md`, `reviews/`.
 - Nothing is published or recorded until the author asks. The live text is not changed by this work.
 
-## What Book 3 is for (DRAFT from `arc.md`: to confirm with the author)
+## What Book 3 is for (the author confirmed the draft, 2026-12-05)
 
-Book 1 was kindness at the scale of one wheel; Book 2, how a village and an army work (economics, logistics, army roles, giving, trade). Book 3, from its arc:
+Book 1 was kindness at the scale of one wheel; Book 2, how a village and an army work (economics, logistics, army roles, giving, trade). **Book 3 is about tactics and the people you choose.** Each goal is a story event the characters discover, never a tutorial:
 
 1. **Tactics:** choosing ground, timing, the feint and the pretend retreat, the reserve, striking one point together, terrain on three roads.
-2. **Leading when there are never enough of you:** trusting other leaders and green troops; you cannot be on every road.
-3. **An army changes:** people join, leave, are hurt, go home and come back; the count grows and shrinks.
-4. **Fairness in war:** "Is a clever thing also a fair thing?" (a question, not an answer); promises to people (the unpaid free company).
-5. **Who you choose to help** wins the war: a Horde company changes sides; feed people, not only soldiers.
+2. **The people you choose (the heart of the book, from the author).** Find good people and they make amazing things happen. Choose people who do not care, or who only coast, and they drag you down with them. The author asks for this harsh lesson to be made simple and kind for young readers. Suggested shape:
+   - It is shown in who the leads pick and trust, not told: one choice made well pays off far beyond its size; one choice made for an easy reason (the loudest, the nearest, the one who flatters) costs the army.
+   - "Good" means people who care, keep their word and do the work, not the strongest or the cleverest. A green trainee who cares can be a better pick than a famous captain who does not.
+   - Nobody is a villain for coasting; the lead learns to see it, to choose again, and to be someone worth following (good people choose their leaders too).
+   - Choosing well is also helping: a Horde company changes sides because of who they meet.
+3. **Leading when there are never enough of you:** trusting other leaders and green troops; you cannot be on every road.
+4. **An army changes:** people join, leave, are hurt, go home and come back; the count grows and shrinks, and it adds up on the page.
+5. **Fairness in war:** "Is a clever thing also a fair thing?" (a question, not an answer); promises to people (the unpaid free company).
 
-**Questions for the author:** Is this list right, and what is missing? What must Book 3 set up for Book 4, and should it preview Book 4's choices as Book 2 did (Book 4's Act 3, pages 22 to 30, is the Gate War)? What final length?
+**Book 3 previews Book 4's choices (author: yes).** Book 4's Act 3, pages 22 to 30, is the Gate War. As in Book 2, a character faces the same dilemma, both options are weighed aloud, and the reader sees the cost of the one chosen, so a Book 4 reader recognises it. At least four, spread across the book; the list comes from `spark-notes/cross-book-continuity.md`. Book 3 also sets up the people, places and events the Book 4 reader meets there.
 
-## Targets (PROPOSED; the review tool reads them from `review-config.json`)
+**Final length (author: yes to the proposal):** about 11,000 words.
+
+## Targets (set; the review tool reads them from `review-config.json`)
 
 | Pass | Folder | Chapters | Ch 10 | Epilogue | Total |
 |---|---|---|---|---|---|
@@ -56,4 +62,4 @@ Book 1 was kindness at the scale of one wheel; Book 2, how a village and an army
 
 ## The plan
 
-The playbook's phases 1 to 9. Phase 1 (read) runs now: spark notes and the cross-book check, in parallel. Phase 2 (bones) waits for the author's answers to the questions above.
+The playbook's phases 1 to 9. Phase 1 (read): spark notes done; the cross-book check is finishing. Phase 2 (bones) starts when both are in: the bones must answer the spark notes' open decisions, plan the 'people you choose' lesson chapter by chapter, and place the Book 4 previews.
