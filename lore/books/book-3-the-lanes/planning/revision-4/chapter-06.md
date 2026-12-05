@@ -36,7 +36,7 @@ Dunya waited until she and Tobin were alone by the ring. She rubbed her thumb ov
 
 "You promised me the next places," she said. "Then you gave them to the shiniest squad at the gate, and you didn't tell me. I read it on Pim's page."
 
-Tobin looked at the ground. For once, it told him nothing. He did not make an excuse.
+Tobin looked at the ground. It told him nothing. He did not make an excuse.
 
 "I didn't ask you. I didn't listen. I chose the one who talked loudest, because it was quicker."
 
@@ -60,9 +60,9 @@ Along the Hill Road lay the Golden Farms, all wheat and orchards and red-roofed 
 
 "Then we take the farms," said Tobin.
 
-"We give them back," said Mara. She had come through with her pay book under her arm, and she was puffing a little on the hill.
+"We give them back," said Mara. She had come through with her pay book under her arm.
 
-So for a week the army mended roofs and sowed winter wheat and picked apples. Osric mended the roof of the farm with the blue door himself, whistling, and fell through it only once. In its barn, Sefa kept the hurt from the bell road: eight of them. Mara's pay book counted people. *Farm with the blue door: roof mended. Six people fed. One cow found.*
+So for a week the army mended roofs and sowed winter wheat and picked apples. Osric mended the roof of the farm with the blue door himself, whistling, and fell through it only once. In its barn, Sefa kept the hurt from the bell road who were too sore yet to move: eight of them. Mara's pay book counted people. *Farm with the blue door: roof mended. Six people fed. One cow found.*
 
 On the third day a hungry Horde company marched in, all on its own, and found the barns empty. The army met it at the farm gate. Its captain held out the Marshal's order. It had been read so often that it had gone soft as cloth, and the black thumb was still on it.
 
@@ -72,7 +72,7 @@ On the third day a hungry Horde company marched in, all on its own, and found th
 
 The company looked at the order, and at the farms, and went home.
 
-With the farms' first gold, Mara hired forty riders who had left the Horde. They came over the hill at a gallop and stopped all at once in a spray of mud.
+With gold from the Keep, Mara hired forty riders who had left the Horde. They came over the hill at a gallop and stopped all at once in a spray of mud.
 
 "CAPTAIN CLATTER!" shouted the one in front, grinning. "We came second to a goat once. Lovely view. Pay on the first of the month. Every month. Riders who aren't paid don't ride."
 

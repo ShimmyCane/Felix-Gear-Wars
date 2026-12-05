@@ -60,7 +60,7 @@ Oars splashed in the dark. Then the boats ran, one after another, onto the sandb
 
 The shouts went thin and puzzled. "We're stuck!" "So are we!"
 
-The builders burned the boom and nothing else, and the river carried the pieces away. Mott woke on the bank, where Dunya's soldiers had kindly carried them, coats and all. They looked at the stuck boats and laughed like a kettle starting to boil.
+The builders burned the boom and nothing else, and the river carried the pieces away. Mott woke on the bank, coats and all. Dunya's soldiers had kindly carried them there. Mott looked at the stuck boats and laughed like a kettle starting to boil.
 
 "That's my boom gone," said Mott. "I suppose that means I can have a proper sleep." And they did.
 

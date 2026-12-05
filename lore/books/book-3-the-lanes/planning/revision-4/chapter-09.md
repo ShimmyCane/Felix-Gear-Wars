@@ -2,7 +2,7 @@
 
 From the hill before the Rust Gate, three roads ran down the valley side by side, with bare brown hedges between them. At the bottom stood the Stone Gate, and beyond it the Rust Throne. On the throne, small and far off, with a blanket over his knees, the old King was asleep.
 
-The Three-Lane Captain could not agree which road to hold, so they held all three. Their army lay across the valley like one small blanket pulled over three beds.
+The Three-Lane Captain could not agree with themselves which road to hold, so they held all three. Their army lay across the valley like one small blanket pulled over three beds.
 
 "They're everywhere," said Bea.
 

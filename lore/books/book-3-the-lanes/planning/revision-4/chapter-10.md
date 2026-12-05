@@ -8,7 +8,7 @@ That morning, Pim had nobody left at the Keep to send, except one. He came out o
 
 Tobin held Hal's arm for a moment, hard, and said nothing at all.
 
-"Sefa says I'm not to stand in any lines," said Hal. "Or carry anything. Or enjoy myself." He looked round at Bea and the crossbowmen and the healers in their green aprons. "There's a lot more of you than there were."
+"Sefa says I'm not to stand in any lines," said Hal. "Or enjoy myself." He looked round at Bea and the crossbowmen and the healers in their green aprons. "There's a lot more of you than there were."
 
 Hal had brought Pim's dawn page. At the top it said *399*. Under that, Pim had written *400*, and crossed it out. Underneath, underlined: *everyone*.
 
@@ -62,7 +62,7 @@ At the top, the Whistle Thief whistled once, like a lark.
 
 The army came down behind the line on both sides. Dunya stepped forward, one step, then another, and the last line sat down in the arch, looking rather relieved.
 
-Dunya sat down on the step of the arch and took off her helmet. Her arms were shaking. She did not seem to mind.
+She sat down on the step of the arch and took off her helmet. Her arms were shaking. She did not seem to mind.
 
 ---
 

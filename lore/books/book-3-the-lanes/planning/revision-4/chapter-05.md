@@ -64,7 +64,7 @@ Red coats came up out of the ditch and grabbed the last wagon's horses. The wago
 
 *Every place in the line is a promise.* Tobin heard his own words from the first morning. He did not say them.
 
-Dunya climbed onto Tam's seat. "Somebody stays behind the wagons and holds the road," she said. "A rearguard: the ones who stay, so everyone else gets away."
+Dunya climbed onto Tam's seat. "Somebody stays behind the wagons and holds the road," she said. "So everyone else gets away."
 
 ---
 
@@ -98,7 +98,7 @@ Ada pulled her back by the collar. "Don't look at all of them. Look at the one i
 
 Bea looked at the one in front of her, and her legs started working again.
 
-The rearguard leaned in to shove the Horde back. It was the wrong thing. The line bent in the middle like a bow, and two shields tipped.
+The line leaned in to shove the Horde back. It was the wrong thing. The line bent in the middle like a bow, and two shields tipped.
 
 "Don't push!" called Hal. "Hold. Step back. Hold."
 

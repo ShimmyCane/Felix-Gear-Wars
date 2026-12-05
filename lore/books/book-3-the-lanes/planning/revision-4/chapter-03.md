@@ -20,7 +20,7 @@ A plume bobbed up at Pim's shoulder, on the cellar side: Sir Florian Gilt, shini
 
 "Riders against riders, Captain!" said Florian. "We'll see to it. A man who reads ground as you do will see it at once."
 
-Four more spearmen were waiting for Tobin. It was a long time since anybody had offered to see to something for him. It was quicker to say yes than to stop and choose.
+Four more spearmen were still waiting for Tobin to check their straps. It was a long time since anybody had offered to see to something for him. It was quicker to say yes than to stop and choose.
 
 "Two places for the knights," he said. "Two for Wend's archers."
 

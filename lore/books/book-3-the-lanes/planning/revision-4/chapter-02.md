@@ -22,7 +22,7 @@ At first light the gate opened at the foot of the rise. Through the silver, Tobi
 
 Pell tugged at his sleeve. Tobin shook the hand off without looking round. He was watching Vell.
 
-"Tobin," said Pell, a little louder. He did not really hear.
+"Tobin," said Pell, a little louder. Tobin did not really hear.
 
 Pell pulled the grey scarf down from their chin and said it slowly and plainly, the way you say something to someone who is very busy. "Tobin. The frost is coming for us next."
 

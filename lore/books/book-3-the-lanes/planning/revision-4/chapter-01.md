@@ -44,7 +44,7 @@ Hal Brennick was first into the yard every morning and last out, with a small li
 
 "You," said Tobin. "Tell me the end on the other side."
 
-Pell, nineteen, from the wizards' school, had asked the only question nobody else had thought of. They pulled the grey scarf up round their chin and stepped forward. With fifteen spears, that made twenty.
+Pell, nineteen, from the wizards' school, had asked the only question nobody else had thought of. Pell pulled the grey scarf up round their chin and stepped forward. With fifteen spears, that made twenty.
 
 A knight pushed through the crowd, all plume and polish. "Sir Florian Gilt," he said. "Naturally we'll go first."
 
