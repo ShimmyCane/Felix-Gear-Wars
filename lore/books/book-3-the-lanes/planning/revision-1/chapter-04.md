@@ -6,13 +6,13 @@ Across it lay a chain of logs, with iron spikes along the top like the teeth of 
 
 "A boom," said Osric. "A fence across a river, so nothing can float past. Or walk across."
 
-Beyond it the Horde's boats waited. On top of the boom, on a heap of old coats, somebody slept with a woolly hat over their eyes.
+Beyond it waited the Horde's boats. On top, on a heap of old coats, somebody slept with a woolly hat over their eyes.
 
 *Fwee-ooo,* went the snore, a slow whistle through the brim of the hat. *Fwee-ooo.*
 
-That was Mott, who kept the crossing, and was always asleep.
+That was Mott, who kept the crossing.
 
-Osric's builders had come through that dawn, with six wagons for Tam's convoy, two to a place. The convoy had gone round by the bell road. By nightfall the army stood on the bank, and nobody had a plan.
+Osric's builders had come through that dawn, with six wagons for Tam's convoy, which had gone round by the bell road. Nobody had a plan.
 
 ---
 
@@ -20,15 +20,15 @@ Out of the fog came a voice.
 
 "Don't shoot! Don't shoot! White flag! I've got a white flag!"
 
-A short, square woman came along the bank, waving a rag on a stick. Her red coat was buttoned wrong, and a notched stick hung from her belt.
+A short, square woman came along the bank, waving a rag. Her red coat was buttoned wrong, and a notched stick hung from her belt.
 
 "Sergeant Pocket," she said. "Golden Farms company. Well, what's left of it."
 
-Hal looked at the stick. "You were the Pike Lord's scout. On the bridge. You counted with the Keeper."
+"You were the Pike Lord's scout," said Hal. "On the bridge. You counted with the Keeper."
 
 "Thirty. Three notches," said Pocket. "Long time ago. I've still got the stick."
 
-Her company was camped by the boats, thirty of them, counting her. "The captains eat first, and we eat last, and lately there hasn't been a last." She looked at the soup on Dunya's fires. "We heard you feed people. Even the ones who aren't yours. Is it true?"
+Her company was camped by the boats: thirty, counting her. "The captains eat first, and we eat last, and lately there hasn't been a last." She looked at the soup on Dunya's fires. "We heard you feed people. Even the ones who aren't yours. Is it true?"
 
 "It's true," said Dunya.
 
@@ -36,7 +36,7 @@ Her company was camped by the boats, thirty of them, counting her. "The captains
 
 ---
 
-They made the plan round the fire, all together, and it was Osric who had the idea.
+They made the plan round the fire, all together. Osric had the idea.
 
 "Little rafts, a lantern on each, pushed out upstream in the fog. All the boats will see is lights coming. They'll think it's us."
 
@@ -54,9 +54,9 @@ By midnight they had twenty-four rafts. Pell lit the wicks one by one, cupping e
 
 The lights drifted down the black river. On the far bank somebody shouted, "Boats! Hundreds of them! Row out!"
 
-The boats rowed hard after the lights and ran, one after another, onto the sandbanks. *Thud.* The little rafts floated gently on.
+The boats rowed after the lights and ran, one after another, onto the sandbanks. *Thud.*
 
-The builders lit a fire on the boom and nothing else. It sagged, and broke apart with a hiss of steam.
+The builders burned the boom and nothing else. It broke apart with a hiss of steam.
 
 Mott woke on the bank, where Dunya's soldiers had kindly carried them, coats and all. They looked at the stuck boats and laughed like a kettle starting to boil.
 
@@ -74,16 +74,14 @@ Tobin looked only at the number at the bottom. *In the field: 240.*
 
 Tobin wrote it under Pim's number, and the sum came out at 270. It was the first time the count had gone up because somebody came *over*.
 
-Later, Pell sat down beside him.
-
-"Tobin. Was that fair?"
+Later, Pell found him. "Tobin. Was that fair?"
 
 "Was what fair?"
 
 "The lanterns. They rowed out in the dark because of a lie we told them."
 
-Tobin looked at the stuck boats. Their crews sat along the sides, bored and wet but perfectly safe.
+Out on the sandbanks, the crews sat bored and wet but perfectly safe.
 
-"Nobody was hurt," he said slowly. "And a trick on an enemy isn't the same as a lie to a friend. I'd never lie to you. Or to Dunya." He stopped. "But I'm not sure. I think you should keep asking it."
+"Nobody was hurt," said Tobin slowly. "And a trick on an enemy isn't the same as a lie to a friend. I'd never lie to you. Or to Dunya." He stopped. "But I'm not sure. I think you should keep asking it."
 
 Pell nodded, pulled the grey scarf up round their chin, and kept asking it, quietly, to themselves.

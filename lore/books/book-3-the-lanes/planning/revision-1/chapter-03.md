@@ -1,6 +1,6 @@
 # Chapter 3: The Road That Ran Away
 
-At dusk, riders had been seen on the hills above the Ash Road. So at dawn Tobin was at the gate early, checking every strap on every spearman himself.
+Riders had been seen on the hills above the Ash Road. So at dawn Tobin was at the gate early, checking every strap on every spearman himself.
 
 The silver opened. "Dunya's places," said Pim.
 
@@ -8,7 +8,7 @@ A plume bobbed up at Pim's shoulder: Sir Florian Gilt, shining.
 
 "Riders against riders, Captain!" said Florian. "We'll see to it. A man who reads ground as you do will see it at once."
 
-Tobin had a buckle in one hand and a strap in the other, and four more spearmen waiting. It was a long time since anybody had offered to see to something for him. It was quicker to say yes than to stop and choose.
+Four more spearmen were waiting for Tobin. It was a long time since anybody had offered to see to something for him. It was quicker to say yes than to stop and choose.
 
 "Two places for the knights," he said. "Two for Wend's archers."
 
@@ -24,7 +24,7 @@ Then came Florian's twenty knights, all plumes and polish. A knight and his hors
 
 ---
 
-Above the road, red riders were gathering. In front sat a man with a feather in his hat so long that it bounced.
+On the hill above, red riders were gathering. In front sat a man with a feather in his hat so long that it bounced.
 
 "Good morning!" he called. "Sir Hobb Greywater, at your service. With the greatest respect, you are standing on a very silly little road, with hardly any soldiers, a long way from home. With respect, we are about to ride over you. I do hope you don't mind."
 
@@ -38,7 +38,7 @@ Tobin looked at the ground. Behind him, the Ash Road ran down into the Larchwood
 
 Osric stared at him. "We what?"
 
-"Slowly. Down the road, into the trees. Wend, take your archers in first and hide. Among the trunks, horses can't charge."
+"Slowly, into the trees. Wend, hide your archers in there first. Among the trunks, horses can't charge."
 
 Wend nodded once and was gone. Florian's knights were still fixing their plumes.
 
@@ -50,11 +50,11 @@ The rest turned their backs on the riders and walked away, not running, the way 
 
 ---
 
-The riders galloped after them into the mist. Among the close trunks the horses slowed, then stopped, turning in circles. Arrows fell among them from every side. Tobin's spears stood between the trees, so no horse could get through.
+The riders galloped after them into the mist. Among the trunks the horses slowed, and stopped, and turned in circles. Arrows fell among them from every side. Tobin's spears stood between the trees, so no horse could get through.
 
 It was over quickly. The riders galloped back up their hill. Some of them left their horses behind. One of them left his hat.
 
-Sir Hobb sat in a ditch, with mud on his silver buttons and his feather broken in the middle.
+Sir Hobb sat in a ditch, his feather broken in the middle.
 
 "With respect," he said, and stopped. "No. With *real* respect, this time. That was very clever. I have never been led into a trap so politely." He bowed, caught his horse, and rode home.
 
@@ -68,13 +68,13 @@ Sir Hobb sat in a ditch, with mud on his silver buttons and his feather broken i
 
 Ada came out of the brambles with her eyes bright. "Come and see."
 
-Behind the trees, half buried in moss, stood a ring of old gears, taller than a door. One gear was missing. Beyond the next hill sat a Horde camp. "They're guarding it," said Ada. "They just don't know what it is."
+Half buried in moss stood a ring of old gears, taller than a door. One gear was missing. Beyond the next hill sat a Horde camp. "They're guarding it," said Ada. "They just don't know what it is."
 
 Wend looked at it for a long time. Once she had followed the far companies' tracks across a field, and they had simply stopped.
 
 "So that's where the tracks went," she said.
 
-Sir Florian rode up when it was all over, terribly sorry to have missed it.
+Sir Florian rode up, terribly sorry to have missed it.
 
 Far behind them, in the cellar, Pim's line from that morning lay on the page, underlined. *Reed Road: nothing this turn.*
 

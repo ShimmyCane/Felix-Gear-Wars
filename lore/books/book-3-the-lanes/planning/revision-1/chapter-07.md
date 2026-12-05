@@ -2,15 +2,15 @@
 
 On the first of the month, the money chest came through the Larchwood ring short. The wagons to the Keep had been late in the autumn rain.
 
-Captain Clatter waited at the pay table, with forty riders behind her.
+Captain Clatter waited at the pay table, her forty riders behind her.
 
 Pim's dawn page said: *You have your own savings.*
 
 "Then next month is short too," said Mara, "and the month after. I'll show her the book."
 
-She showed Clatter every coin. Clatter did not grin.
+She showed Clatter every coin.
 
-"I'm sorry. I truly am. But my riders have families, and a free company rides for pay. That's the bargain. No pay, no riders. If the gold ever turns up, send word. We're very fast."
+"I'm sorry," said Clatter. "I truly am. But my riders have families, and a free company rides for pay. That's the bargain. No pay, no riders. If the gold ever turns up, send word. We're very fast."
 
 The riders rode away.
 
@@ -18,13 +18,7 @@ Mara wrote: *Clatter's riders: gone. Our promise: broken, by bad luck. Owed: one
 
 "A promise to people matters as much as a store of grain," she said. "Sometimes more."
 
-The same turn brought two tanks, great slow soldiers in armour so thick they clanked like kitchens. Yesterday's page had said *Two tanks, or the iron for Osric's bridge. Not both.* Tobin had asked Osric first.
-
-"A bridge lasts a hundred years," Osric had said.
-
-"Two tanks, and the wall comes down this week," Dunya had said.
-
-Tobin had chosen the tanks, and promised Osric his bridge after.
+The same turn brought two tanks, great slow soldiers in armour so thick they clanked like kitchens. Yesterday's page had said *Two tanks, or the iron for Osric's bridge. Not both.* "A bridge lasts a hundred years," Osric had said, when Tobin asked him first. "Two tanks, and the wall comes down this week," Dunya had said. Tobin had chosen the tanks, and promised Osric his bridge after.
 
 The turn would carry eight of the hurt home, too.
 
@@ -44,7 +38,7 @@ By noon they stood before the Iron Wall.
 
 *Clang.*
 
-The wall of grey plate stretched across all three roads. In the middle stood the Iron Captain, in a helmet like an upside-down bucket. Some soldiers stepped forward at every "advance" and some stopped at every "hold", so the whole wall wobbled like a jelly.
+The wall of grey plate stretched across all three roads. In the middle stood the Iron Captain, in a helmet like an upside-down bucket. Half of them stepped forward at every order and half stood still, so the wall wobbled like a jelly.
 
 "She's not very good at orders," said Osric.
 
@@ -52,7 +46,7 @@ The wall of grey plate stretched across all three roads. In the middle stood the
 
 He counted. Three hundred and fifty-five yesterday. Forty riders gone. Sefa and eight of the hurt gone home. Two tanks come. *308.*
 
-"Fewer than yesterday," said Tobin. "And the wall is the same size. We hit the whole wall at once. Every road. If we all push together—"
+"Fewer than yesterday," said Tobin. "And the wall is the same size. We hit it all at once. Every road—"
 
 He stopped. Bea had been watching the wall for an hour.
 
@@ -84,15 +78,15 @@ Nobody knew which order to follow. Then the Iron Captain said one word, once.
 
 "Fall back."
 
-Every soldier heard it, and they all marched away together. She did not say thank you. She did not change sides. But as she went, Tobin heard her inside her helmet, practising.
+Every soldier heard it, and they marched away together. She did not say thank you. She did not change sides. But as she went, Tobin heard her inside her helmet, practising.
 
 "Fall back. Once. Fall back."
 
 ---
 
-At dusk Tobin climbed the heap of dropped shields and looked ahead.
+At dusk Tobin climbed a heap of dropped shields.
 
-Beyond the river rose a long green hill, with a stone wall across its top and a great red gate in it: the Rust Gate. Before it stood a ring of bronze shields, and in the middle, on a stool, somebody was reading a book.
+Beyond the river rose a long green hill, with a stone wall across its top and a great red gate: the Rust Gate. Before it stood a ring of bronze shields, and in the middle, on a stool, somebody was reading a book.
 
 Far off along the Brass Hills, something round caught the last of the sun. By the time the stars came out, Lisk had gone to look.
 

@@ -6,37 +6,33 @@ The evening before, Dunya found Tobin under one of Tam's wagons, checking every 
 
 "Take them," said Tobin. "Take the whole turn."
 
-He did not look up.
-
-So Dunya wrote the list for Pim's page herself: two more squads of her shields, and two of the trainees.
+He did not look up. So Dunya wrote the list for Pim's page herself: two more squads of her shields, and two of the trainees.
 
 "Not the shiny ones," she said. "The ones who were drilling in the yard before the sun was up."
 
-The trainees came through at dawn, forty of them. None had ever seen a real fight. Among them was a girl of about sixteen, with a fierce face and a short spear held much too tightly.
+The trainees came through at dawn, forty of them. None had seen a real fight. Among them was a girl of about sixteen, with a fierce face and a short spear held much too tightly.
 
-"Bea," she said. "Flanker. First batch."
-
-"Stay next to me," said Ada.
+Her name was Bea. "Stay next to me," said Ada.
 
 ---
 
 That afternoon the six wagons took the bell road towards the river. The old scar on Tam's arm ached in the cold.
 
-Above the road stood a grey stone monastery, the Silent Bell. Its great bronze bell hung wrapped in cloth.
+Above the road stood a grey stone monastery, the Silent Bell, its great bronze bell wrapped in cloth.
 
 At the back rode Sir Florian and his knights. Florian had asked for "the place of honour", and Tobin had given it, because it was quicker than arguing.
 
 *Clang.*
 
-Below the monastery, Captain Ring, broad and red-haired, was hammering an iron bell on a cart. She sang her orders, very loudly and very nearly in tune.
+Below the monastery, Captain Ring was hammering an iron bell on a cart. She sang her orders, very loudly and very nearly in tune.
 
 "Come down, my Horde, come down to the road! And take me those wagons, and take me them quick!"
 
-Red coats came running from every field. Then somebody waved a Horde banner on a hill behind the convoy.
+Red coats came running. Then somebody waved a Horde banner on a hill behind the convoy.
 
 "Think of the story, chaps!" cried Florian, and the knights galloped after it.
 
-The place at the back was empty. The Horde reached the last wagon first and dragged it off into the fields, flour and all.
+The place at the back was empty. The Horde dragged the last wagon off into the fields, flour and all.
 
 "One wagon gone," said Tam, white in the face. "Five left."
 
@@ -58,7 +54,7 @@ Tobin opened his mouth to say no. Then he shut it. He needed one more shield. Th
 
 Tobin said nothing.
 
-"I'll come too," said Osric. "Did you hear the one about the bell that couldn't stop ringing?"
+"I'll come," said Osric. "Did you hear the one about the bell that couldn't stop ringing?"
 
 "Please, no," said Hal. People laughed, and stepped up, until twenty stood across the road.
 
@@ -72,9 +68,9 @@ Bea looked at the one in front of her. Her legs started working again.
 
 They did not try to win. They only tried to stay. Hold, step back, hold. The five wagons reached the river and rolled across. On the far side Tam counted the sacks twice. They were a few short, and not from the lost wagon.
 
-Far off on the Ash Road, Ring's bell had emptied the Horde camp by the Larchwood ring. Wend's archers walked in, and a builder fitted the missing gear.
+Far off, Ring's bell had emptied the Horde camp by the Larchwood ring. Wend's archers walked in and fitted the missing gear.
 
-Near dark, Hal's knee gave way. He sat down in the road and could not get up.
+Near dark, Hal's knee gave way, and he could not get up.
 
 "Nobody gets left behind," said Dunya.
 
