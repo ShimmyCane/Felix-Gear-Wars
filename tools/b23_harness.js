@@ -115,6 +115,7 @@ var POLICIES = {
   eco:      { upRes: true, upUnit: false, reserve: 0, queue: 2, resFirst: true },
   army:     { upRes: false, upUnit: true, reserve: 40, queue: 4, resFirst: false },
   smith:    { upRes: true, upUnit: true, reserve: 0, queue: 2, resFirst: false },   // unit buildings first: the only policy that reaches high unit-building levels
+  clicker:  { upRes: true, upUnit: true, reserve: 0, queue: 2, resFirst: false, random: true },   // a child who clicks: trains what he can, upgrades a random building now and then, no plan
   rush:     { upRes: false, upUnit: false, reserve: 0, queue: 6, resFirst: false },
 };
 function act(sim, rnd, pol) {
@@ -145,6 +146,7 @@ function act(sim, rnd, pol) {
     return res ? pol.upRes : (pol.upUnit && (sim.cfg.free || b.level < cap));
   });
   up.sort(function (x, y) { var rx = F.B2_BUILDINGS[x.type].kind === 'res' ? 0 : 1, ry = F.B2_BUILDINGS[y.type].kind === 'res' ? 0 : 1; return (pol.resFirst ? rx - ry : 0) || x.level - y.level; });
+  if (pol.random) { if (rnd() < 0.15 && up.length) { var rb = up[Math.floor(rnd() * up.length)], rc = upgradeCost(sim, rb); if (sim.coins >= rc.gold && sim.res.wood >= rc.wood) sim.b2Upgrade(rb.id); } return; }
   for (i = 0; i < up.length; i++) {
     var c = upgradeCost(sim, up[i]);
     if (sim.coins >= c.gold + pol.reserve && sim.res.wood >= c.wood + (pol.reserve ? 10 : 0)) { sim.b2Upgrade(up[i].id); break; }
