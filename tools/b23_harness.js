@@ -108,12 +108,13 @@ function unitBuildingCap(sim) { return WHATIF.unitCap || 3; }
 
 // ---- policies: fixed ways of playing, so a number can be repeated and compared -------------------------------
 // balanced = the bot of tools/bot2.js. eco = leans on the resource buildings. army = never upgrades a resource building.
-// rush = trains at once, never upgrades anything. A harness result is "what a simple, steady player gets", not what a player can do.
+// smith = upgrades unit buildings before resource buildings (needed to test stars from building level). rush = trains at once, never upgrades anything. A harness result is "what a simple, steady player gets", not what a player can do.
 var ORDER = ['market', 'farm', 'barracks', 'sawmill', 'mine', 'archery', 'wizards', 'stables', 'church'], EXTRA3 = ['icehouse', 'foundry', 'shrine'];
 var POLICIES = {
   balanced: { upRes: true, upUnit: true, reserve: 40, queue: 2, resFirst: true },
   eco:      { upRes: true, upUnit: false, reserve: 0, queue: 2, resFirst: true },
   army:     { upRes: false, upUnit: true, reserve: 40, queue: 4, resFirst: false },
+  smith:    { upRes: true, upUnit: true, reserve: 0, queue: 2, resFirst: false },   // unit buildings first: the only policy that reaches high unit-building levels
   rush:     { upRes: false, upUnit: false, reserve: 0, queue: 6, resFirst: false },
 };
 function act(sim, rnd, pol) {
