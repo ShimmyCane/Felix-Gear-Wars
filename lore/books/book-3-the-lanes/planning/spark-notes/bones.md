@@ -339,7 +339,7 @@ Seasonal touches to use: larches gold (3), apples in the orchards and winter whe
 | 3 | The old rings are how the far companies travel (Wend) | Pim knows Dunya got nothing; **Tobin has not read Pim's line**; Dunya has not yet seen it |
 | 4 | Pocket's company chose the army because it feeds people | Dunya reads Pim's dawn page (*Reed Road: nothing this turn*), and says nothing yet |
 | 5 | What his easy choices cost | Everyone saw the empty place at the back; Hal knows Tobin saw his knee |
-| 6 | Dunya's wound; she knows his | Only Dunya hears the ford-bell story. Florian goes home cheerful |
+| 6 | Dunya's wound; she knows his | Only Dunya hears the ford-wall story. Florian goes home cheerful |
 | 7 | New soldiers step on the first word (Bea) | Mara's pay book says *Owed* |
 | 8 | Teodor tried to buy the plan from Lisk; Lisk refused | Pell and Lisk alone know about the gold ring |
 | 9 | He cannot be on every road | — |
