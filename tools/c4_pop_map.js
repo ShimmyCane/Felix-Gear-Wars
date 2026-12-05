@@ -1,7 +1,8 @@
 // The map page for tools/c4_pop_sweep.js: builds one self-contained HTML string (canvas, no libraries) from the sweep's results.
 'use strict';
-module.exports = function (variants, maxT, made) {
-  const data = JSON.stringify({ made: made || '', maxSeconds: maxT, variants: variants });
+module.exports = function (variants, maxT, made, pop) {
+  const P = pop || 100;   // the population the race was run to
+  const data = JSON.stringify({ made: made || '', maxSeconds: maxT, pop: P, variants: variants });
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Felix Gear Wars: free play population race</title>
@@ -15,8 +16,8 @@ canvas{background:#fbf6e8;border:1px solid #c9b48a;border-radius:4px;max-width:1
 .row{display:flex;flex-wrap:wrap;gap:12px}.note{font-size:12px;color:#6d5a3a}
 .sw{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
 </style></head><body>
-<header><h1>Free play: who reaches 100 people fastest, and stays balanced</h1>
-<p>Balanced = wood, stone, planks and food above their minimum for five minutes in a row after 100 people. Health is 1 between "enough" and six times enough; short or hoarded stock scores lower.</p></header>
+<header><h1>Free play: who reaches ${P} people fastest, and stays balanced</h1>
+<p>Balanced = wood, stone, planks and food above their minimum for five minutes in a row after ${P} people. Health is 1 between "enough" and six times enough; short or hoarded stock scores lower.</p></header>
 <main>
 <h2>The runs <span class="note">(click a row to map it)</span></h2>
 <table id="tab"></table>
@@ -30,12 +31,12 @@ canvas{background:#fbf6e8;border:1px solid #c9b48a;border-radius:4px;max-width:1
 <pre id="json" style="background:#fbf6e8;border:1px solid #c9b48a;border-radius:4px;padding:10px;max-height:420px;overflow:auto;font:12px/1.4 Menlo,Consolas,monospace;white-space:pre"></pre>
 </main>
 <script>
-var DATA = ${data}, V = DATA.variants, RES = ['wood','stone','planks','food','home'];
+var DATA = ${data}, V = DATA.variants, POP = DATA.pop || 100, RES =['wood','stone','planks','food','home'];
 var COL = ['#8b5a2b','#2f7d4f','#3b6fb6','#b5472f','#7a4fa3','#c28a1f','#2a8f98','#555'];
 var sel = 0, rotY = -0.7, rotX = 0.55;
 function mmss(s){return s==null?'-':Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
 function table(){
-  var h='<tr><th>variant</th><th>100 people</th><th>balanced for 5 min by</th><th>mean score</th><th>score after 100</th><th>people at end</th><th>markets</th></tr>';
+  var h='<tr><th>variant</th><th>'+POP+' people</th><th>balanced for 5 min by</th><th>mean score</th><th>score after '+POP+'</th><th>people at end</th><th>markets</th></tr>';
   V.forEach(function(v,i){h+='<tr class="'+(i==sel?'pick':'')+'" onclick="pick('+i+')"><td><span class="sw" style="background:'+COL[i%COL.length]+'"></span>'+v.name+'</td><td>'+mmss(v.t100)+'</td><td>'+mmss(v.balancedAt)+'</td><td>'+(v.avgScore==null?'-':v.avgScore)+'</td><td>'+(v.scoreAfter100==null?'-':v.scoreAfter100)+'</td><td>'+v.people+'</td><td>'+v.markets+'</td></tr>'});
   document.getElementById('tab').innerHTML=h;
 }
@@ -52,9 +53,9 @@ function lineChart(id,key,maxY,label){
   axes(c,x,y,w,h,mx,maxY,label);
   V.forEach(function(v,i){c.strokeStyle=COL[i%COL.length];c.lineWidth=i==sel?3:1.5;c.globalAlpha=i==sel?1:.6;c.beginPath();
     v.trace.forEach(function(p,k){var px=x+w*p.t/mx,py=y+h-h*Math.min(p[key],maxY)/maxY;k?c.lineTo(px,py):c.moveTo(px,py)});c.stroke();
-    if(v.t100!=null){var tx=x+w*v.t100/mx;c.globalAlpha=.8;c.fillStyle=COL[i%COL.length];c.beginPath();c.arc(tx,y+h-h*Math.min(key=='people'?100:100,maxY)/maxY,3,0,7);if(key=='people')c.fill()}
+    if(v.t100!=null){var tx=x+w*v.t100/mx;c.globalAlpha=.8;c.fillStyle=COL[i%COL.length];c.beginPath();c.arc(tx,y+h-h*Math.min(key=='people'?POP:100,maxY)/maxY,3,0,7);if(key=='people')c.fill()}
     c.globalAlpha=1;c.lineWidth=1});
-  if(key=='people'){c.strokeStyle='#999';c.setLineDash([4,4]);var yy=y+h-h*100/maxY;c.beginPath();c.moveTo(x,yy);c.lineTo(x+w,yy);c.stroke();c.setLineDash([])}
+  if(key=='people'){c.strokeStyle='#999';c.setLineDash([4,4]);var yy=y+h-h*POP/maxY;c.beginPath();c.moveTo(x,yy);c.lineTo(x+w,yy);c.stroke();c.setLineDash([])}
 }
 function heatColor(v){ // green healthy, red short; hoarding handled by the sign of the second channel
   var r=Math.round(220*(1-v)+40*v),g=Math.round(70*(1-v)+170*v),b=Math.round(60*(1-v)+80*v);return 'rgb('+r+','+g+','+b+')'}
@@ -85,7 +86,7 @@ function surf(){
   c.beginPath();c.moveTo(o[0],o[1]);c.lineTo(e[0],e[1]);c.lineTo(e2[0],e2[1]);c.lineTo(o2[0],o2[1]);c.closePath();c.stroke();
   c.fillStyle='#6d5a3a';c.font='11px Georgia';c.fillText('0:00',o[0]-10,o[1]+16);c.fillText(mmss(tr[n-1].t),e[0]-10,e[1]+16);
 }
-function draw(){document.getElementById('which').textContent=V[sel].name;lineChart('lines','score',100,'balance score');lineChart('pop','people',Math.max(120,Math.max.apply(null,V.map(function(v){return v.people}))),'people (dashed: 100)');heat();surf()}
+function draw(){document.getElementById('which').textContent=V[sel].name;lineChart('lines','score',100,'balance score');lineChart('pop','people',Math.max(Math.ceil(POP*1.2),Math.max.apply(null,V.map(function(v){return v.people}))),'people (dashed: '+POP+')');heat();surf()}
 var drag=null,sc=document.getElementById('surf');
 sc.onmousedown=function(e){drag=[e.clientX,e.clientY]};window.onmouseup=function(){drag=null};
 window.onmousemove=function(e){if(!drag)return;rotY+=(e.clientX-drag[0])*.01;rotX=Math.max(.05,Math.min(1.4,rotX+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];surf()};
