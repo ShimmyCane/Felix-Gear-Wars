@@ -454,7 +454,7 @@
   F.UNITS.healer     = { name: 'Healer', cost: 70, hp: 90, atk: 6, def: 4, range: 200, speed: 44, cd: 1.6, kind: 'ranged', magic: true, power: 'heal', draw: 'monk', vs: {}, order: 0 };
   F.B2_SEQ = ['spearman', 'archer', 'mage', 'knight', 'fighter', 'catapult', 'apprentice', 'rider', 'monk', 'tank', 'assassin', 'shield', 'crossbow', 'healer', 'battlemage'];
   F.B2_BUILDINGS = {
-    farm:     { name: 'Farm', kind: 'res', makes: 'food', rate: 1.0, cost: 40, wood: 0, runes: 0, unlock: 1 },
+    farm:     { name: 'Farm', kind: 'res', makes: 'food', rate: 3.0,   /* x3 (was 1.0): food was what every idle unit building waited for, see research/lessons_campaign23.md */ cost: 40, wood: 0, runes: 0, unlock: 1 },
     sawmill:  { name: 'Sawmill', kind: 'res', makes: 'wood', rate: 0.8, cost: 40, wood: 0, runes: 0, unlock: 1 },
     mine:     { name: 'Mine', kind: 'res', makes: 'runes', rate: 0.5, cost: 60, wood: 0, runes: 0, unlock: 2 },
     market:   { name: 'Market', kind: 'res', makes: 'gold', rate: 1.2, cost: 60, wood: 0, runes: 0, unlock: 2 },

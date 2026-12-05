@@ -48,3 +48,20 @@ Expected: enemy stars capped helps most; farms x2 fixes idle buildings. Found:
 ## Next
 
 Agree a target with Felix and Jimmy before changing a rule (for example: balanced policy 3 stars on half the levels, eco on most, army worse). Then test combinations: farms, early upgrade price, wave ratio together. Add a `--trace` run for the levels that fail.
+
+## Target (Jimmy, 5 Dec)
+
+Felix is a child and likes to click. **2 stars means he paid attention** (a clicker policy with no plan should get 2). **3 stars means he is developing a strategy** (the eco and balanced policies). Stars are 3 at 10% of lives lost or less, 2 at 40% or less. Increase farms; do not be stingy.
+
+## Round 4 and 5 (clicker policy added)
+
+- Farms x2 to x4: book 2 clicker 0.92 to 1.3 stars, then flat. Food idle fell from 92% and 98% to 0% and 2%; wood, runes and gold are the next idle causes. **Farms are now x3 in `js/data.js`** (the rule change of this round).
+- All other resources up as well made **book 2 worse** (clicker 1.34 to 0.19 stars at x3). More income trains more units, a live army raises the wave (`playerPower`), and book 2's army still dies at once (average 1 unit).
+- Waves x0.7 (press) with all resources x3 is the only lever that moved the stars: book 3 clicker 1.64, balanced 1.73, eco 1.82 (leaks 42%, 40%, 35%). Book 2 stayed near 1.0 to 1.3.
+- `playerPower` counts each unit building at full potential output, whether or not it produces, and the `*_LEVEL_PRESS` tables were tuned against the old starved economy. Both are the next things to look at.
+
+## Next
+
+1. Book 2: why does a trained unit die at once (army 0.6 to 0.9)? Trace one level with `diagnose`, check where the units walk to and what the enemy is at that moment.
+2. Wave sizing: count actual production, not building potential; re-tune the press tables (`tools/balance_tune.js`) for the new economy. Aim: clicker 2 stars, balanced and eco 3 stars, army-only worse.
+3. Early upgrade price, so building level (and later stars) matters inside 7 minutes.
