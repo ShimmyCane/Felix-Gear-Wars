@@ -1,5 +1,5 @@
 {
-  "note": "Book 3 targets (PROPOSED, to confirm with the author), read by tools/review_book1.py and .js (--book 3). 'targets' is the final (about 11,000 words); 'by_dir' gives each pass its own: revision-1 short (about 7,000), revision-2 full scenes (about 13,000), revision-3 hard cut (about 9,000). Ages 8 to 11.",
+  "note": "Book 3 targets (confirmed by the author 2026-12-05), read by tools/review_book1.py and .js (--book 3). 'targets' is the final (about 11,000 words); 'by_dir' gives each pass its own: revision-1 short (about 7,000), revision-2 full scenes (about 13,000), revision-3 hard cut (about 9,000). Ages 8 to 11.",
   "targets": {"default": [850, 1150], "10": [1000, 1400], "11": [800, 1200]},
   "long_sentence": 30,
   "by_dir": {
