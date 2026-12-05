@@ -391,7 +391,7 @@
       hoardWoodLow: 120,
       hoardStone: 200,    // free play: a stone mason stops while stone is at this, and starts again below hoardStoneLow
       hoardStoneLow: 60,
-      upgradeAt: 100,     // free play: producers are upgraded from this many people (a stage each, see balanceUpgrades)
+      upgradeAt: 50,      // free play: producers are upgraded from this many people (a stage each, see balanceUpgrades); 100 gave density 1.00 at 100 people
       manorAt: 100       // free play: manors are built from this many people (0: never); a manor needs its chain first
     },
     // How many resource huts the assist keeps at each size of village: [people from, huts]. A hut is added while the village has
