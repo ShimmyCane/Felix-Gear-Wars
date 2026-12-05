@@ -64,7 +64,7 @@
   var B2ONES = []; for (var b2i = 0; b2i < 45; b2i++) B2ONES.push(1);
   var B2ONES30 = []; for (var b3i = 0; b3i < 30; b3i++) B2ONES30.push(1);
   // tuned2:begin (written by tools/balance_tune.js apply; re-tune after changing the rules)
-  F.B2_MODE_PRESS = { easy: 1.34, medium: 1.311, hard: 1.854 };
+  F.B2_MODE_PRESS = { easy: 0.67, medium: 0.656, hard: 0.927 };   // x0.5 on 5 Dec (harness round 6): a child who just clicks should reach 2 stars
   F.B2_LEVEL_PRESS = {
     easy: [0.778, 0.716, 0.659, 0.778, 0.778, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.846, 0.846, 0.92, 0.716, 0.778, 0.659, 0.778, 0.606, 0.716, 0.659, 1, 0.92, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.92, 0.92, 0.846, 0.846, 0.92, 1, 1, 0.92, 0.92, 1, 0.92, 0.92, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     medium: [0.967, 0.817, 0.954, 1.536, 1.154, 1.354, 1.246, 1.363, 1.379, 1.048, 1.246, 1.379, 1.271, 1.246, 1.254, 0.808, 0.809, 0.856, 0.808, 0.667, 0.606, 0.744, 0.6, 0.6, 0.614, 1.036, 1.126, 1.224, 1.126, 1.14, 1.154, 1.239, 1.254, 1.21, 1.113, 1.126, 1.239, 1.239, 1.363, 1.14, 1.036, 1.154, 1.126, 1.049, 1.024, 1.362, 1.14, 1.238, 1.499, 1.499, 1.464, 1.364, 1.255, 1.378, 1.346, 1.346, 1.254, 1.481, 1.499, 1.254, 1.6, 1.6, 1.6, 1.472, 1.6, 1.483, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6],
@@ -72,7 +72,7 @@
   };
   // tuned2:end
   // tuned3:begin (written by tools/balance_tune.js apply; re-tune after changing the rules)
-  F.B3_MODE_PRESS = { easy: 0.78, medium: 0.699, hard: 1.056 };
+  F.B3_MODE_PRESS = { easy: 0.335, medium: 0.3, hard: 0.454 };   // x0.43 on 5 Dec (harness rounds 6 and 7): the clicker reaches 2 stars
   F.B3_LEVEL_PRESS = {
     easy: [0.716, 0.846, 0.716, 0.846, 0.846, 1, 1, 1, 1, 1, 1, 0.92, 1, 0.92, 1, 0.92, 0.92, 0.92, 0.846, 0.716, 1, 1, 1, 1, 0.92, 1, 1, 0.92, 1, 0.92, 1, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     medium: [1.154, 1.141, 1.271, 1.6, 1.6, 1.6, 1.6, 1.6, 1.472, 1.507, 1.472, 1.254, 1.363, 1.364, 1.269, 1.048, 1.036, 1.036, 0.964, 0.954, 1.397, 1.387, 1.24, 1.536, 1.284, 1.396, 1.167, 1.363, 1.379, 1.154, 1.499, 1.499, 1.379, 1.254, 1.14, 1.286, 1.379, 1.239, 1.413, 1.363, 1.472, 1.379, 1.379, 1.554, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6],
@@ -454,7 +454,7 @@
   F.UNITS.healer     = { name: 'Healer', cost: 70, hp: 90, atk: 6, def: 4, range: 200, speed: 44, cd: 1.6, kind: 'ranged', magic: true, power: 'heal', draw: 'monk', vs: {}, order: 0 };
   F.B2_SEQ = ['spearman', 'archer', 'mage', 'knight', 'fighter', 'catapult', 'apprentice', 'rider', 'monk', 'tank', 'assassin', 'shield', 'crossbow', 'healer', 'battlemage'];
   F.B2_BUILDINGS = {
-    farm:     { name: 'Farm', kind: 'res', makes: 'food', rate: 1.0, cost: 40, wood: 0, runes: 0, unlock: 1 },
+    farm:     { name: 'Farm', kind: 'res', makes: 'food', rate: 3.0,   /* x3 (was 1.0): food was what every idle unit building waited for, see research/lessons_campaign23.md */ cost: 40, wood: 0, runes: 0, unlock: 1 },
     sawmill:  { name: 'Sawmill', kind: 'res', makes: 'wood', rate: 0.8, cost: 40, wood: 0, runes: 0, unlock: 1 },
     mine:     { name: 'Mine', kind: 'res', makes: 'runes', rate: 0.5, cost: 60, wood: 0, runes: 0, unlock: 2 },
     market:   { name: 'Market', kind: 'res', makes: 'gold', rate: 1.2, cost: 60, wood: 0, runes: 0, unlock: 2 },

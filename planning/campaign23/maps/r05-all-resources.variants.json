@@ -1,0 +1,42 @@
+[
+ {
+  "name": "farms x3 (control)",
+  "res": {
+   "farm": 3
+  }
+ },
+ {
+  "name": "farms x3, others x2",
+  "res": {
+   "farm": 3,
+   "sawmill": 2,
+   "mine": 2,
+   "market": 2
+  }
+ },
+ {
+  "name": "farms x3, others x3",
+  "res": {
+   "farm": 3,
+   "sawmill": 3,
+   "mine": 3,
+   "market": 3
+  }
+ },
+ {
+  "name": "all resources x4",
+  "res": {
+   "rate": 4
+  }
+ },
+ {
+  "name": "farms x3, others x3, waves x0.7",
+  "res": {
+   "farm": 3,
+   "sawmill": 3,
+   "mine": 3,
+   "market": 3
+  },
+  "press": 0.7
+ }
+]

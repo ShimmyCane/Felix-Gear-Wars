@@ -991,7 +991,7 @@
     function applyFun() {
       if (+S.funFade < +S.funPeak + 1) S.funFade = +S.funPeak + 1;
       $('funFade').value = S.funFade; $('funPeakVal').textContent = S.funPeak; $('funFadeVal').textContent = S.funFade;
-      var ch = +S.challenge; $('challengeVal').textContent = ch < 0.9 ? 'softer (' + ch.toFixed(2) + ')' : ch > 1.1 ? 'harder (' + ch.toFixed(2) + ')' : 'normal';
+      var ch = Math.min(1.2, Math.max(0.1, +S.challenge || 1)); S.challenge = ch; $('challenge').value = ch; $('challengeVal').textContent = Math.round(ch * 100) + '%';   // wave size: 10% to 120% of the tuned size
       saveSettings(); drawFunPlot();
       if (sim) { var qk = cfg.quick ? 0.6 : 1; sim.fun.peak = S.funPeak * 60 * qk * sim.pace; sim.fun.fade = S.funFade * 60 * qk * sim.pace; sim.fun.ch = ch; if (!cfg.free) sim.waveCount = Math.max(sim.waveIdx + 1, Math.floor(sim.fun.fade / sim.gap)); }
     }
