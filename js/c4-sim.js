@@ -1514,6 +1514,7 @@
     var d = def(b.type);
     if (b.paused) return;                                  // paused: makes nothing
     if (b.worker) { var pv = villagerOf(S, b.worker); if (pv && pv.task) return; }   // the output is made in the shop: on a trip, none
+    if (d.forester) return;                                // a forester's trips are timed in step() (forestTrip); its clock is not run twice
     if (d.fish) return fishStep(S, b, dt, d);
     if (d.hunt) return huntStep(S, b, dt, d);
     if (d.miner || d.mason) return digStep(S, b, dt, d);
@@ -1566,9 +1567,9 @@
     v.task = k;
   }
   // The outcrops within reach of a miner (ore) or a stone mason (stone) that still have something in them.
-  function outcropNear(S, b, ore) {
-    var hp = pointOf(b);
-    return S.rocks.filter(function (r) { return !!r.ore === ore && r.phase > 0 && dist({ x: r.cx, y: r.cy }, hp) <= W.minorRadius; });
+  function outcropNear(S, b, ore, reach) {
+    var hp = pointOf(b), R = reach || W.minorRadius;
+    return S.rocks.filter(function (r) { return !!r.ore === ore && r.phase > 0 && dist({ x: r.cx, y: r.cy }, hp) <= R; });
   }
   // The miner or the stone mason digs one unit at a time from the nearest outcrop of its kind; the output is hauled like anything else.
   // The miner or the stone mason walks out to the nearest outcrop of its kind, digs one unit, and walks it back to the hut.
@@ -1580,6 +1581,7 @@
     var v = villagerOf(S, b.worker);
     if (!v || v.task) return;
     var ores = outcropNear(S, b, ore);
+    if (!ores.length) ores = outcropNear(S, b, ore, 2 * W.minorRadius);   // none by the hut: the outcrops it has found further out
     if (!ores.length || b.buffer >= b.cap) { b.t = d.every; return; }
     var hp = pointOf(b), best = ores[0];
     ores.forEach(function (r) { if (dist({ x: r.cx, y: r.cy }, hp) < dist({ x: best.cx, y: best.cy }, hp)) best = r; });
@@ -1597,9 +1599,11 @@
   // The minor walks out to a cell near the hut and finds a new outcrop there (mostly ore, sometimes stone).
   function prospect(S, v, b, wantOre) {
     var hp = pointOf(b), cell = null;
-    for (var tries = 0; tries < 30 && !cell; tries++) {
-      var x = Math.floor(hp.x + (S.rng() * 2 - 1) * W.minorRadius), y = Math.floor(hp.y + (S.rng() * 2 - 1) * W.minorRadius);
-      if (x < 0 || y < 0 || x >= S.N || y >= S.N || S.occ[key(x, y)] || dist({ x: x, y: y }, STOCK) <= 2 || dist({ x: x, y: y }, hp) < 2 || dist({ x: x, y: y }, hp) > W.minorRadius) continue;
+    // open ground near the hut; in a full town none is left that close, so the search looks twice as far after thirty tries
+    for (var tries = 0; tries < 60 && !cell; tries++) {
+      var rad = tries < 30 ? W.minorRadius : 2 * W.minorRadius;
+      var x = Math.floor(hp.x + (S.rng() * 2 - 1) * rad), y = Math.floor(hp.y + (S.rng() * 2 - 1) * rad);
+      if (x < 0 || y < 0 || x >= S.N || y >= S.N || S.occ[key(x, y)] || dist({ x: x, y: y }, STOCK) <= 2 || dist({ x: x, y: y }, hp) < 2 || dist({ x: x, y: y }, hp) > rad) continue;
       cell = { x: x, y: y };
     }
     if (!cell) return false;
@@ -1624,9 +1628,16 @@
   }
   // A forester walks out from the hut: plants a seedling in a stump, or fells a mature tree (one that has grown all its phases).
   // A tree within reach of the town (the stockpile or a building): the forester clears it, so the ground can be built on.
+  // Round a forester hut (within its minor radius) the town rule is relaxed: a tree may stand one open cell from a building, not four.
+  // Without that a town filled with huts left its foresters no ground to plant in, and the foresters stood idle.
+  var TOWN_TREE_GAP = 4, FOREST_TREE_GAP = 2;
+  function inForesterZone(S, c) {
+    return S.buildings.some(function (b) { return b.type === 'forester' && dist(c, pointOf(b)) <= W.minorRadius; });
+  }
   function nearTown(S, c) {
     if (dist(c, STOCK) <= 4) return true;
-    return S.buildings.concat(S.sites).some(function (b) { return dist(c, pointOf(b)) <= 4; });
+    var gap = inForesterZone(S, c) ? FOREST_TREE_GAP : TOWN_TREE_GAP;
+    return S.buildings.concat(S.sites).some(function (b) { return dist(c, pointOf(b)) <= gap; });
   }
   // Take a tree out altogether: its cell is free again, and no stump is left. It stops counting in its wood.
   function removeTree(S, tr) {
@@ -1685,7 +1696,8 @@
   // The cells one planting trip plants: the first in free ground (near the hut, or far out on a seeding mission), then the rest close
   // beside it, up to the stage's count. Each is marked while the next is chosen, so no two share a cell.
   function plantCells(S, hp, b, far) {
-    var first = far ? freeCell(S, hp, W.missionRadius, W.missionMin) : freeCell(S, hp, W.minorRadius, 2);
+    // near the hut first; when the ground round it is full, the forester goes on a seeding mission further out instead
+    var first = far ? freeCell(S, hp, W.missionRadius, W.missionMin) : (freeCell(S, hp, W.minorRadius, 2) || freeCell(S, hp, W.missionRadius, W.missionMin));
     if (!first) return [];
     var cells = [first], n = seedsOf(b);
     S.occ[key(first.cx, first.cy)] = { kind: 'tree' };
@@ -2301,9 +2313,12 @@
     // free play: hunting lodges and fisheries stop at their start counts; a home that needs goods made first waits for them
     var queuedOf = function (t) { return st.queue.filter(function (q) { return q === t; }).length; };
     var startCap = { hunting: D.WILD.startHunting, fishery: D.WILD.startFishing };
+    // a mason needs an outcrop to work: no more masons than there are stone outcrops (a mason with no stone near it only stands idle)
+    var stoneOutcrops = S.rocks.filter(function (k) { return !k.ore && k.phase > 0; }).length;
     var out = [], add = function (t) {
       if (!t || out.indexOf(t) >= 0) return;
       if (S.level.free && startCap[t] !== undefined && countOf(S, t) + queuedOf(t) >= startCap[t]) return;
+      if (t === 'mason' && countOf(S, 'mason') + queuedOf('mason') >= Math.max(1, stoneOutcrops)) return;
       if (missingNeeds(S, t)) return;
       out.push(t);
     };
@@ -2452,22 +2467,24 @@
   var PLANKS_ENOUGH = TUNE.planksEnough;   // planks in stock (each worth two wood) at which the sawmill stops and leaves the logs to the sites
   function balanceWorkers(S, st) {
     // the sawmill stops while planks pile up and wood is short (the wood goes to the food and the homes), and starts again when planks run low
-    var saw = S.buildings.filter(function (b) { return b.type === 'sawmill'; })[0];
-    if (saw && !saw.paused && (S.stock.planks || 0) >= PLANKS_ENOUGH && (S.stock.wood || 0) < 2 * PLANKS_ENOUGH) {
-      saw.paused = true; saw.pausedByAssist = 'planks';
-      st.log.push({ t: Math.round(S.t * 10) / 10, text: 'pause the sawmill: planks are plentiful and the wood is wanted' });
-    } else if (saw && saw.paused && saw.pausedByAssist === 'planks' && (S.stock.planks || 0) < PLANKS_ENOUGH / 3) {
-      saw.paused = false; saw.pausedByAssist = null;
-      st.log.push({ t: Math.round(S.t * 10) / 10, text: 'start the sawmill again: the planks are running low' });
-    }
-    // no wood at all: the sawmill gives up its logs, so a forester (nine wood) can be built
-    if (saw && !saw.paused && (S.stock.wood || 0) < 12 && countOf(S, 'forester') === 0) {
-      saw.paused = true; saw.pausedByAssist = 'wood';
-      st.log.push({ t: Math.round(S.t * 10) / 10, text: 'pause the sawmill: the valley needs the wood for a forester' });
-    } else if (saw && saw.paused && saw.pausedByAssist === 'wood' && ((S.stock.wood || 0) >= 30 || countOf(S, 'forester') > 0)) {
-      saw.paused = false; saw.pausedByAssist = null;
-      st.log.push({ t: Math.round(S.t * 10) / 10, text: 'start the sawmill again: there is wood to spare' });
-    }
+    // every sawmill (a second one used to keep eating the wood while the first was paused)
+    S.buildings.filter(function (b) { return b.type === 'sawmill'; }).forEach(function (saw) {
+      if (!saw.paused && (S.stock.planks || 0) >= PLANKS_ENOUGH && (S.stock.wood || 0) < 2 * PLANKS_ENOUGH) {
+        saw.paused = true; saw.pausedByAssist = 'planks';
+        st.log.push({ t: Math.round(S.t * 10) / 10, text: 'pause the sawmill: planks are plentiful and the wood is wanted' });
+      } else if (saw.paused && saw.pausedByAssist === 'planks' && (S.stock.planks || 0) < PLANKS_ENOUGH / 3) {
+        saw.paused = false; saw.pausedByAssist = null;
+        st.log.push({ t: Math.round(S.t * 10) / 10, text: 'start the sawmill again: the planks are running low' });
+      }
+      // no wood at all: the sawmill gives up its logs, so a forester (nine wood) can be built
+      if (!saw.paused && (S.stock.wood || 0) < 12 && countOf(S, 'forester') === 0) {
+        saw.paused = true; saw.pausedByAssist = 'wood';
+        st.log.push({ t: Math.round(S.t * 10) / 10, text: 'pause the sawmill: the valley needs the wood for a forester' });
+      } else if (saw.paused && saw.pausedByAssist === 'wood' && ((S.stock.wood || 0) >= 30 || countOf(S, 'forester') > 0)) {
+        saw.paused = false; saw.pausedByAssist = null;
+        st.log.push({ t: Math.round(S.t * 10) / 10, text: 'start the sawmill again: there is wood to spare' });
+      }
+    });
     // standing wood is short: foresters plant fresh saplings (their default plants only stumps away from the town)
     var standing = S.trees.filter(function (t) { return t.phase > 0; }).length;
     S.buildings.filter(function (b) { return b.type === 'forester' && b.mode !== 'prospect' && b.mode !== 'harvest'; }).forEach(function (b) {
@@ -2475,6 +2492,7 @@
     });
     gatherWhenShort(S, st);
     pauseSurplus(S, st);
+    pauseHoard(S, st);
     var free = S.villagers.filter(function (v) { return !v.job && !v.task && isAdult(v); }).length;
     var waiting = S.sites.some(function (x) { return complete(x) && x.labour < x.need && x.crew < W.crewMax; });
     st.paused = st.paused || [];
@@ -2499,6 +2517,26 @@
   // paused, and the inputs it holds go back to the stock for the one that needs them (three mills turning grain into
   // flour, with a hundred flour in stock, left a brewery dry). It starts again once its goods run below SURPLUS_LOW.
   var SURPLUS = TUNE.surplus, SURPLUS_LOW = TUNE.surplusLow;
+  // A forester or a stone mason stops while its goods are hoarded (wood, a plank counting two; stone), and starts again when the stock
+  // falls. Its trees and outcrops stay where they are; the worker goes to the building work or to a chain. Free play only.
+  var HOARD = { forester: [TUNE.hoardWood, TUNE.hoardWoodLow], mason: [TUNE.hoardStone, TUNE.hoardStoneLow] };
+  function pauseHoard(S, st) {
+    if (!S.level.free) return;
+    S.buildings.forEach(function (b) {
+      var h = HOARD[b.type];
+      if (!h) return;
+      var ample = b.type === 'forester' ? (S.stock.wood || 0) + 2 * (S.stock.planks || 0) : (S.stock.stone || 0);
+      if (!b.paused && ample >= h[0]) {
+        var v = b.worker && villagerOf(S, b.worker);
+        if (v) releaseJob(v);
+        b.paused = true; b.worker = null; b.pausedByAssist = 'hoard';
+        st.log.push({ t: Math.round(S.t * 10) / 10, text: 'pause the ' + def(b.type).name.toLowerCase() + ': the ' + (b.type === 'forester' ? 'wood' : 'stone') + ' is piling up' });
+      } else if (b.paused && b.pausedByAssist === 'hoard' && ample < h[1]) {
+        b.paused = false; b.pausedByAssist = null;
+        st.log.push({ t: Math.round(S.t * 10) / 10, text: 'start the ' + def(b.type).name.toLowerCase() + ' again: the ' + (b.type === 'forester' ? 'wood' : 'stone') + ' is running low' });
+      }
+    });
+  }
   function pauseSurplus(S, st) {
     S.buildings.forEach(function (b) {
       var d = def(b.type), out = outputOf(b);
