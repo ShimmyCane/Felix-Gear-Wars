@@ -10,6 +10,7 @@ const H = require('./c4_harness.js');
 const D = H.D, SIM = H.SIM, DT = H.DT;
 const POP = Number(process.env.C4_POP) || 100, START = Number(process.env.C4_START) || 30, MAX = Number(process.env.C4_MAX) || 6000;
 const RANDOM_MAX = Number(process.env.C4_RANDOM_MAX) || 6000;   // game seconds the random player may take to reach START people
+const OPEN_MAX = Number(process.env.C4_OPEN) || 2;   // the random player waits until fewer than this many builds are open (a player finishes one thing before the next)
 // what the random player builds: a mix of everything, in no particular order; the cost must be in stock when it tries
 const RANDOM_TYPES = ['house', 'house', 'farm', 'forester', 'hunting', 'mason', 'sawmill', 'store', 'barn', 'pasture', 'mill', 'bakery',
   'shack', 'fishery', 'sty', 'brewery', 'bar', 'forester', 'house', 'cheesemaker', 'sheepfold', 'weaver', 'tailor', 'school'];
@@ -19,12 +20,15 @@ function lcg(seed) { let s = seed >>> 0; return function () { s = (s * 1664525 +
 
 // one random, unoptimised build: a type the valley can afford, on a random free square near the stockpile
 // place() gives a reason string when the spot or the building is refused, and nothing (or 'ok') when it is placed
-// The one rule kept: the first build of a valley with no forester is a forester, or no wood ever comes in and the valley stalls.
+// Two rules kept: the first build of a valley with no forester is a forester (or no wood ever comes in), and a valley short of stone gets a stone mason (or the valleys stall on stone).
 function randomBuild(S, rnd) {
   const ok = RANDOM_TYPES.filter(function (t) { return S.allowed.indexOf(t) >= 0; });
   const hasForester = S.buildings.concat(S.sites).some(function (b) { return b.type === 'forester'; });
+  const hasMason = S.buildings.concat(S.sites).some(function (b) { return b.type === 'mason'; });
+  const needMason = !hasMason && (S.stock.stone || 0) < 6 && ok.indexOf('mason') >= 0;   // stone runs out before the stone runs out: quarry it first
+  if (S.sites.filter(function (x) { return !x.upgrade; }).length >= OPEN_MAX) return null;
   for (let tries = 0; tries < 6; tries++) {
-    const t = (!hasForester && tries === 0 && ok.indexOf('forester') >= 0) ? 'forester' : ok[Math.floor(rnd() * ok.length)];
+    const t = (!hasForester && tries === 0 && ok.indexOf('forester') >= 0) ? 'forester' : (needMason && tries <= 1) ? 'mason' : ok[Math.floor(rnd() * ok.length)];
     const cost = (D.BUILD[t] || {}).cost || {};
     const wood = (S.stock.wood || 0) + 2 * (S.stock.planks || 0);
     const paid = Object.keys(cost).every(function (k) { return k === 'wood' ? wood >= cost[k] : (S.stock[k] || 0) >= cost[k]; });
