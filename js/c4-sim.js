@@ -2724,7 +2724,7 @@
     var wood = (S.stock.wood || 0) + 2 * (S.stock.planks || 0);
     var pay = Object.keys(cost).every(function (k) { return k === 'wood' ? wood >= cost[k] : (S.stock[k] || 0) >= cost[k]; });
     if (!pay) return;
-    st.queue.unshift(next); st.urgent = next;
+    st.queue.unshift(next); st.urgent = next; st.urgentAt = S.t;
     st.log.push({ t: Math.round(S.t * 10) / 10, text: 'strategy: the economy is steady, so build the ' + def(next).name.toLowerCase() + ' for the goals' });
   }
 
@@ -3015,6 +3015,8 @@
   // One step of the assist: its next place (with the reason) and the staffing. Returns the new log lines,
   // each with a plain reason for a beginner.
   var STALL_SECONDS = 300;   // no goal progress this long, with a goal unmet, is a stall
+  var SITE_IDLE = 600;       // free play: a site nobody has worked on this long (its people are on jobs or too hungry to build) is pulled down, its materials back in stock
+  var QUEUED_WAIT = 300;     // free play: a step the assist queued and could not place this long is dropped, so it can plan again
   function goalSum(S) { var t = 0; S.level.goals.forEach(function (g) { t += Math.min(goalValue(S, g), g.n); }); return t; }
   function assistAct(S, st) {
     var n = st.log.length;
@@ -3034,6 +3036,17 @@
       var a2 = assessValley(S);
       st.assessment = a2; st.strategy = planStrategy(S, a2);
       st.log.push({ t: Math.round(S.t * 10) / 10, text: 'assess again: ' + summarizeAssessment(a2) });
+    }
+    if (S.level.free) {
+      // a site nobody works on (its people have jobs, or are too hungry to build) is pulled down after SITE_IDLE, and its materials go back to the stock
+      S.sites.slice().forEach(function (s) {
+        if (s.upgrade) return;
+        if (s.labour > 0 || s.crew) { s.idleSince = null; return; }
+        if (s.idleSince == null) s.idleSince = S.t;
+        if (S.t - s.idleSince > SITE_IDLE && pullDownSite(S, s) === 'ok') st.log.push({ t: Math.round(S.t * 10) / 10, text: 'the ' + def(s.type).name.toLowerCase() + ' had no builders for ten minutes: pulled down' });
+      });
+      // a queued step that could not be placed in time is dropped, so the strategy can pick the next step
+      if (st.urgent && S.t - (st.urgentAt || S.t) > QUEUED_WAIT) { st.queue = st.queue.filter(function (t) { return t !== st.urgent; }); st.urgent = null; }
     }
     strategyStep(S, st);
     unblockStep(S, st);
