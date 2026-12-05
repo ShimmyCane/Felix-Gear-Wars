@@ -47,18 +47,18 @@ function play(v) {
 (async function () {
   const queue = VARIANTS.slice(), results = [];
   await Promise.all(Array.from({ length: Math.min(JOBS, queue.length) }, async function () {
-    while (queue.length) { const v = queue.shift(); const r = await play(v); results.push(r); console.log(r.name + ': 100 at ' + r.t100 + ', balanced by ' + r.balancedAt + ', mean score ' + r.avgScore + ' (' + r.people + ' people, ' + r.markets + ' markets)'); }
+    while (queue.length) { const v = queue.shift(); const r = await play(v); results.push(r); console.log(r.name + ': ' + POP + ' at ' + r.t100 + ', balanced by ' + r.balancedAt + ', mean score ' + r.avgScore + ' (' + r.people + ' people, ' + r.markets + ' markets)'); }
   }));
   results.sort(function (a, b) { return VARIANTS.findIndex(function (v) { return v.name === a.name; }) - VARIANTS.findIndex(function (v) { return v.name === b.name; }); });
   // the build order of a run: when each building first appears (firsts, from c4_pop_check --json) and the first time each population
-  // milestone is reached in the trace (milestones: 25, 50, 75 and 100 people)
-  const milestones = function (tr) { const o = {}; [25, 50, 75, 100, 125, 150, 175, 200].forEach(function (m) { const h = (tr || []).find(function (p) { return p.people >= m; }); o[m] = h ? h.t : null; }); return o; };
+  // milestone is reached in the trace (milestones: 25 to 400 people, every 25 from 25 to 200, then every 50)
+  const milestones = function (tr) { const o = {}; [25, 50, 75, 100, 125, 150, 175, 200, 250, 300, 350, 400].forEach(function (m) { const h = (tr || []).find(function (p) { return p.people >= m; }); o[m] = h ? h.t : null; }); return o; };
   const slim = results.map(function (r) { return { name: r.name, tune: r.tune, scale: r.scale, t100: r.t100, balancedAt: r.balancedAt, avgScore: r.avgScore, scoreAfter100: r.scoreAfter100,
     people: r.people, markets: r.markets, caravans: r.caravans, coins: r.coins, error: r.error, trace: r.trace, firsts: r.firsts || {}, milestones: milestones(r.trace) }; });
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   const made = new Date().toISOString().slice(0, 10);
-  fs.writeFileSync(OUT.replace(/\.html$/, '.json'), JSON.stringify({ made: made, maxSeconds: MAXT, variants: slim }));
-  fs.writeFileSync(OUT, require('./c4_pop_map.js')(slim, MAXT, made));   // the page shows this JSON too (its training data panel)
+  fs.writeFileSync(OUT.replace(/\.html$/, '.json'), JSON.stringify({ made: made, maxSeconds: MAXT, pop: POP, variants: slim }));
+  fs.writeFileSync(OUT, require('./c4_pop_map.js')(slim, MAXT, made, POP));   // the page shows this JSON too (its training data panel)
   // the compact history of every sweep (no traces): research/campaign4-pop-runs.json
   if (TAG) {
     const hist = path.join(__dirname, '..', 'research', 'campaign4-pop-runs.json');
