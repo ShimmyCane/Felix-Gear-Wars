@@ -2097,7 +2097,8 @@
       var d = def(b.type);
       if (d.home && adultsIn(S, b) > homeAdults(b)) bad.push('adults in ' + b.type);
       if (d.home && kidsIn(S, b) > homeKids(b)) bad.push('kids in ' + b.type);
-      if (d.home && members(S, b).length > homeAdults(b) + homeKids(b)) bad.push('people in ' + b.type);
+      // a grown child with no room may stay in the parents' home (it moves out when a home opens): they are not a breach
+      if (d.home && members(S, b).filter(function (v) { return !(isAdult(v) && v.waiting); }).length > homeAdults(b) + homeKids(b)) bad.push('people in ' + b.type);
     });
     if (bad.length) { S.violations += bad.length; S.lastViolation = bad[0]; }
   }
@@ -2243,8 +2244,21 @@
         if (!c) { st.bad = 'no room for ' + st.queue[0]; return; }
         pick = { type: st.queue[0], cx: c.cx, cy: c.cy };
       }
+      if (st.checkIn && S.level.free && st.built % 2 === 1) {      // every other new build waits for the player (see brainStart)
+        if (!st.waiting) {
+          st.waiting = pick;
+          st.log.push({ t: Math.round(S.t * 10) / 10, text: 'check in: may I build a ' + def(pick.type).name.toLowerCase() + ' at ' + pick.cx + ',' + pick.cy + '? ' + strategyWhy(st, pick.type) });
+        }
+        if (!st.approved) return;
+        pick = st.waiting; st.waiting = null; st.approved = false;
+      }
       var why = place(S, pick.type, pick.cx, pick.cy);
-      if (why !== 'ok') { st.bad = 'refused ' + pick.type + ': ' + why; return; }
+      if (why !== 'ok') {
+        // a square that was free when it was asked for may not be free once approved: the assist picks again, it is not stopped
+        if (st.checkIn && S.level.free) { if (st.queue.indexOf(pick.type) >= 0) st.queue.splice(st.queue.indexOf(pick.type), 1); st.log.push({ t: Math.round(S.t * 10) / 10, text: 'the square is taken now: the assist picks another place' }); return; }
+        st.bad = 'refused ' + pick.type + ': ' + why; return;
+      }
+      st.built = (st.built || 0) + 1;
       st.queue.splice(st.queue.indexOf(pick.type), 1);
       st.log.push({ t: Math.round(S.t * 10) / 10, text: 'place ' + pick.type + ' at ' + pick.cx + ',' + pick.cy });
     }
@@ -2283,7 +2297,7 @@
   // js/c4-data.js, with the farm, mill and bakery chain. Tier 2 opens at fifty people. From a hundred people the
   // balancer upgrades producers instead of building tier 3. Goal buildings are not tiered: a level needs them.
   var BASE_BUILDINGS = ['house', 'shack', 'townhall', 'forester', 'store'];
-  var TIER2_AT = 50, UPGRADE_AT = 100;
+  var TIER2_AT = 50, UPGRADE_AT = TUNE.upgradeAt;   // producers are upgraded from this many people (the level density target: see TUNE)
   function tierOf(t) {
     if (BASE_BUILDINGS.indexOf(t) >= 0 || D.TIER1.indexOf(t) >= 0 || t === 'bakery') return 1;
     if (D.TIER2.indexOf(t) >= 0) return 2;
@@ -2695,8 +2709,12 @@
   function strategyStep(S, st) {
     if (!st.strategy || !st.strategy.length || st.urgent || S.sites.length || !economyStable(S)) return;
     var next = null;
-    st.strategy.forEach(function (x) { if (!next && countOf(S, x.type) + st.queue.filter(function (t) { return t === x.type; }).length < x.n) next = x.type; });
-    if (!next || S.allowed.indexOf(next) < 0 || missingNeeds(S, next)) return;
+    // the first step of the strategy that is still short and can be placed (a step that cannot be placed yet does not hold up the others)
+    st.strategy.forEach(function (x) {
+      if (next || (st.cool && st.cool[x.type] > S.t) || S.allowed.indexOf(x.type) < 0 || missingNeeds(S, x.type)) return;
+      if (countOf(S, x.type) + st.queue.filter(function (t) { return t === x.type; }).length < x.n) next = x.type;
+    });
+    if (!next) return;
     var cost = costOf(next, S);
     var wood = (S.stock.wood || 0) + 2 * (S.stock.planks || 0);
     var pay = Object.keys(cost).every(function (k) { return k === 'wood' ? wood >= cost[k] : (S.stock[k] || 0) >= cost[k]; });
@@ -2853,7 +2871,7 @@
       }
     }
     var a = st.assist, types = [];
-    st.queue.forEach(function (t) { if (types.indexOf(t) < 0) types.push(t); });   // every kind still waiting: the plan's order breaks ties
+    st.queue.forEach(function (t) { if (types.indexOf(t) < 0 && !(st.cool && st.cool[t] > S.t)) types.push(t); });   // every kind still waiting: the plan's order breaks ties (a skipped kind waits)
     var best = null;
     types.forEach(function (t) {
       freeSquares(S, t, 3, st).forEach(function (c) {
@@ -2877,8 +2895,108 @@
     return Math.max(1, Math.ceil(S.carryReserve * S.villagers.length), Math.ceil(works / 4));
   }
   // A level with no saved plan: the assist works out what to build from the goals alone (the page and the harness both use this).
+  // ---- the assist's brain (free play). On turning it on, and every few minutes, it looks at the valley (assessValley), works out a
+  // build strategy from what is there (planStrategy), and builds it in order (strategyStep). With check-ins on, every other new build
+  // waits for the player: assistApprove lets it go ahead, assistSkip drops it for a while.
+  var REPLAN_EVERY = 300, SKIP_FOR = 300;
+  // Density of levels: each building counts its stage (1 new, 2 and 3 once upgraded); a manor is a home at stage 1 to 3 like the rest.
+  function levelDensity(S) {
+    var n = 0, levels = 0, manors = 0;
+    S.buildings.forEach(function (b) {
+      var d = def(b.type);
+      if (b.type === 'manor') manors++;
+      if (d.home || d.every || d.farm || d.bar) { n++; levels += b.stage || 1; }
+    });
+    return { density: n ? Math.round(100 * levels / n) / 100 : 0, buildings: n, levels: levels, manors: manors };
+  }
+  // What the valley has and lacks: people, homes and room, workplaces and sites, stock, and what is short.
+  function assessValley(S) {
+    var people = S.villagers.length, adults = S.villagers.filter(isAdult).length;
+    var idle = S.villagers.filter(function (v) { return !v.job && !v.task && isAdult(v); }).length;
+    var count = {};
+    S.buildings.forEach(function (b) { count[b.type] = (count[b.type] || 0) + 1; });
+    var food = FOOD_KINDS.reduce(function (n, f) { return n + (S.stock[f] || 0); }, 0);
+    var wood = (S.stock.wood || 0) + 2 * (S.stock.planks || 0), room = homeCapacity(S) - people;
+    var short = [];
+    if (food < people) short.push('food');
+    if (wood < 30) short.push('wood');
+    if ((S.stock.stone || 0) < 30) short.push('stone');
+    if (room < 2) short.push('homes');
+    if (idle >= 3) short.push('workplaces');
+    return { t: Math.round(S.t), people: people, adults: adults, kids: people - adults, idle: idle, room: room, count: count,
+      sites: S.sites.map(function (x) { return x.type; }),
+      stock: { wood: Math.round(S.stock.wood || 0), planks: Math.round(S.stock.planks || 0), stone: Math.round(S.stock.stone || 0), food: Math.round(food) }, short: short };
+  }
+  function summarizeAssessment(a) {
+    return a.people + ' people (' + a.idle + ' idle), ' + a.room + ' spare places in the homes; wood ' + a.stock.wood + ', planks ' + a.stock.planks +
+      ', stone ' + a.stock.stone + ', food ' + a.stock.food + (a.short.length ? '; short of ' + a.short.join(', ') : '; nothing short');
+  }
+  // The build strategy: the buildings still to add, in order, each with the count the valley should reach (strategyStep builds them one by one).
+  // Food first (farms, mills, bakeries, hunting), then the wood and stone (the ratio table), then the homes for the people (with their makers),
+  // then manors once the valley has the people for them (TUNE.manorAt; 0 never). Upgrades come from balanceUpgrades.
+  function planStrategy(S, a) {
+    var people = a.people, out = [], have = function (t) { return countOf(S, t); };
+    var add = function (t, target, why) {
+      if (!t || S.allowed.indexOf(t) < 0 || target <= have(t) || out.some(function (x) { return x.type === t; })) return;
+      out.push({ type: t, n: target, why: why });
+    };
+    var farms = Math.ceil(people / 15);
+    add('farm', farms, 'the farm grows the grain the people eat');
+    add('mill', Math.ceil(farms / 2), 'a mill grinds the grain into flour');
+    add('bakery', Math.ceil(farms / 2), 'a bakery makes the bread');
+    add('hunting', Math.ceil(people / 25), 'a hunter brings in game for the table');
+    if (S.ponds.length) add('fishery', 1, 'a fishery for the table');
+    Object.keys(D.ASSIST.ratio).forEach(function (t) {
+      var r = D.ASSIST.ratio[t], want = 0;
+      r.steps.forEach(function (x) { if (people >= x[0]) want = x[1]; });
+      if (t === 'mason' && have(t) >= Math.max(1, S.rocks.filter(function (k) { return !k.ore && k.phase > 0; }).length)) return;
+      add(t, want, t === 'forester' ? 'the forester plants and fells the trees: wood for building' : t === 'mason' ? 'the stone mason quarries the stone' : 'the sawmill makes the planks');
+    });
+    // homes for the people now: the cheapest that can be built (a shack once its goods are made, else a hut), with the makers they need
+    var need = Math.ceil(Math.max(0, people + homeSlack(S) - homeCapacity(S)) / HOME_SIZE);
+    if (need > 0) {
+      var order = people >= D.UNLOCK.homeStage2 ? ['cottage', 'shack', 'house'] : ['shack', 'house'];
+      var h = order.filter(function (t) { return S.allowed.indexOf(t) >= 0 && !missingNeeds(S, t); })[0] || 'house';
+      homeChain(S, h).forEach(function (t) { add(t, have(t) + 1, 'a ' + def(h).name.toLowerCase() + ' needs it first'); });
+      add(h, have(h) + need, 'the people need homes');
+    }
+    // the coins for upgrades: a counting house sells the planks (the valley hoards them) for coins, from the tier 2 people
+    if (people >= TIER2_AT && (S.stock.planks || 0) >= 40) add('counting', 1, 'clerks sell the planks for coins, and the coins pay for the upgrades');
+    // manors: the top homes, once the valley has the people (the chain for them is built first)
+    if (D.ASSIST && TUNE.manorAt > 0 && people >= TUNE.manorAt) {
+      var manors = Math.floor((people - TUNE.manorAt) / 25) + 1;
+      homeChain(S, 'manor').forEach(function (t) { add(t, have(t) + 1, 'a manor needs it first'); });
+      add('manor', have('manor') + Math.max(0, manors - have('manor')), 'a manor houses the most people for its goods');
+    }
+    return out;
+  }
+  function strategyWhy(st, type) {
+    var x = (st.strategy || []).filter(function (e) { return e.type === type && e.why; })[0];
+    return x ? x.why : (D.ASSIST.why[type] || '');
+  }
+  function brainStart(S, st, opts) {
+    var a = assessValley(S);
+    st.checkIn = !!opts.checkIn; st.built = 0; st.waiting = null; st.approved = false; st.cool = {};
+    st.assessment = a;
+    st.strategy = planStrategy(S, a);
+    st.replanAt = S.t + REPLAN_EVERY;
+    st.log.push({ t: Math.round(S.t * 10) / 10, text: 'assess: ' + summarizeAssessment(a) });
+    st.log.push({ t: Math.round(S.t * 10) / 10, text: 'strategy: ' + (st.strategy.length ? st.strategy.map(function (x) { return x.type + ' to ' + x.n; }).join(', ') : 'nothing new; the valley is steady') });
+  }
+  // The player's answer to a check-in: approve lets the waiting build go ahead; skip drops it for a few minutes.
+  function assistApprove(st) { if (!st.waiting) return false; st.approved = true; return true; }
+  function assistSkip(S, st) {
+    if (!st.waiting) return false;
+    var type = st.waiting.type;
+    st.cool[type] = S.t + SKIP_FOR;
+    st.queue = st.queue.filter(function (t) { return t !== type; });
+    st.waiting = null; st.approved = false;
+    st.log.push({ t: Math.round(S.t * 10) / 10, text: 'skipped: no ' + def(type).name.toLowerCase() + ' for five minutes' });
+    return true;
+  }
   var ASSIST_EMPTY_PLAN = { order: [], gate: 2, prio: [], treesFirst: false, autoHouse: false, spare: 1 };
-  function assistStart(S, plan) {
+  // opts.checkIn (free play): every other new build waits for the player's approval (assistApprove).
+  function assistStart(S, plan, opts) {
     plan = plan || JSON.parse(JSON.stringify(ASSIST_EMPTY_PLAN));
     var st = autoplayStart(plan);
     S.carryReserve = carryShare(S);
@@ -2886,6 +3004,7 @@
     st.assist = { plan: plan, horizon: D.ASSIST.horizon };
     st.strategy = dissect(S, S.level);
     st.choose = assistPick;
+    if (S.level.free) brainStart(S, st, opts || {});   // the brain looks at the valley first, then builds to its strategy
     return st;
   }
   // One step of the assist: its next place (with the reason) and the staffing. Returns the new log lines,
@@ -2905,6 +3024,12 @@
     balanceQueue(S, st);
     balanceUpgrades(S, st);
     upgradeHomes(S, st);
+    if (S.level.free && st.replanAt != null && S.t >= st.replanAt) {       // every few minutes the valley is looked at again
+      st.replanAt = S.t + REPLAN_EVERY;
+      var a2 = assessValley(S);
+      st.assessment = a2; st.strategy = planStrategy(S, a2);
+      st.log.push({ t: Math.round(S.t * 10) / 10, text: 'assess again: ' + summarizeAssessment(a2) });
+    }
     strategyStep(S, st);
     unblockStep(S, st);
     assistSuggest(S, st);
@@ -2916,7 +3041,7 @@
     });
   }
 
-  var api = { homeAdults: homeAdults, homeKids: homeKids, ASSIST_EMPTY_PLAN: ASSIST_EMPTY_PLAN, assistStart: assistStart, assistAct: assistAct, assistPick: assistPick, cloneValley: cloneValley, autoplayStart: autoplayStart, autoplayAct: autoplayAct, barInfo: barInfo, barCapacity: barCapacity, barTables: barTables, N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
+  var api = { homeAdults: homeAdults, homeKids: homeKids, ASSIST_EMPTY_PLAN: ASSIST_EMPTY_PLAN, assistStart: assistStart, assistAct: assistAct, assistPick: assistPick, assistApprove: assistApprove, assistSkip: assistSkip, assessValley: assessValley, planStrategy: planStrategy, summarizeAssessment: summarizeAssessment, levelDensity: levelDensity, cloneValley: cloneValley, autoplayStart: autoplayStart, autoplayAct: autoplayAct, barInfo: barInfo, barCapacity: barCapacity, barTables: barTables, N: N, gridN: gridN, sizeFor: sizeFor, demolish: demolish, pullDownSite: pullDownSite, outputOf: outputOf, STOCK: STOCK, RES: RES, create: create, place: place, canPlace: canPlace, step: step,
     goalProgress: goalProgress, buildable: buildable, nearestFree: nearestFree, targetAt: targetAt, assign: assign, villagerAt: villagerAt,
     unassignedCount: unassignedCount, workable: workable, taskPosition: taskPosition, sizeOf: sizeOf,
     setMode: setMode, freeArea: freeArea, occupied: function (S, x, y) { var o = S.occ[key(x, y)]; return !!o && !isStump(o); },   // a felled tree or a quarried rock is open ground

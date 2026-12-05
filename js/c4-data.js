@@ -390,7 +390,9 @@
       hoardWood: 300,     // free play: a forester stops while wood (a plank counts two) is at this, and starts again below hoardWoodLow
       hoardWoodLow: 120,
       hoardStone: 200,    // free play: a stone mason stops while stone is at this, and starts again below hoardStoneLow
-      hoardStoneLow: 60
+      hoardStoneLow: 60,
+      upgradeAt: 100,     // free play: producers are upgraded from this many people (a stage each, see balanceUpgrades)
+      manorAt: 100       // free play: manors are built from this many people (0: never); a manor needs its chain first
     },
     // How many resource huts the assist keeps at each size of village: [people from, huts]. A hut is added while the village has
     // fewer than its step and the stock it makes is short: wood and stone below 'comfort' (a plank counts two wood),

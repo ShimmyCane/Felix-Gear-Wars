@@ -54,7 +54,8 @@ function play(v) {
   // milestone is reached in the trace (milestones: 25 to 400 people, every 25 from 25 to 200, then every 50)
   const milestones = function (tr) { const o = {}; [25, 50, 75, 100, 125, 150, 175, 200, 250, 300, 350, 400].forEach(function (m) { const h = (tr || []).find(function (p) { return p.people >= m; }); o[m] = h ? h.t : null; }); return o; };
   const slim = results.map(function (r) { return { name: r.name, tune: r.tune, scale: r.scale, t100: r.t100, balancedAt: r.balancedAt, avgScore: r.avgScore, scoreAfter100: r.scoreAfter100,
-    people: r.people, markets: r.markets, caravans: r.caravans, coins: r.coins, error: r.error, trace: r.trace, firsts: r.firsts || {}, milestones: milestones(r.trace) }; });
+    people: r.people, markets: r.markets, caravans: r.caravans, coins: r.coins, error: r.error, trace: r.trace, firsts: r.firsts || {}, milestones: milestones(r.trace),
+    density100: r.density100, levels100: r.levels100, manors100: r.manors100, buildings100: r.buildings100 }; });
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   const made = new Date().toISOString().slice(0, 10);
   fs.writeFileSync(OUT.replace(/\.html$/, '.json'), JSON.stringify({ made: made, maxSeconds: MAXT, pop: POP, variants: slim }));
