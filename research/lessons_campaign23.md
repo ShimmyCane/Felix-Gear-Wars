@@ -65,3 +65,25 @@ Felix is a child and likes to click. **2 stars means he paid attention** (a clic
 1. Book 2: why does a trained unit die at once (army 0.6 to 0.9)? Trace one level with `diagnose`, check where the units walk to and what the enemy is at that moment.
 2. Wave sizing: count actual production, not building potential; re-tune the press tables (`tools/balance_tune.js`) for the new economy. Aim: clicker 2 stars, balanced and eco 3 stars, army-only worse.
 3. Early upgrade price, so building level (and later stars) matters inside 7 minutes.
+
+## Round 6 to 9: the wave retune (5 Dec) and the slider
+
+**Rule changes made** (all in `js/data.js`, plus the settings page):
+- Farms x3 (round 4).
+- Wave size: `B2_MODE_PRESS` x0.5 (easy 0.67, medium 0.656, hard 0.927); `B3_MODE_PRESS` x0.43 (easy 0.335, medium 0.30, hard 0.454). The per-level tables are unchanged, so each level keeps its own shape.
+- Settings: the old Challenge slider (60% to 140%) is now **Wave size, 10% to 120% of the tuned size**, in `index.html` and `campaign3.html`. A saved value outside the range is clamped. It multiplies every wave of every book, as Challenge did.
+
+**Result (medium, 3 seeds, clicker policy = a child who just clicks):** book 2 2.03 stars, book 3 1.95 (was 0.92 and 1.08 at the start of the day). Win rate 100% for every policy. Hard mode: 1.93 and 1.87 (round 9), only a little harder than medium.
+
+**What the sweep taught (wave size x1.0, x0.7, x0.5, x0.35, x0.25):**
+1. Stars rise smoothly as waves shrink: book 2 clicker 1.34, 1.73, 2.00, 2.13, 2.19.
+2. **No policy beats another by more than about 0.1 stars at any wave size.** Eco, balanced, army-only and the clicker finish together. The economy and the upgrades do not yet buy a better result, because the wave grows with the army (`playerPower`) and a trained unit dies fast. So the 3-star goal (some strategy) is **not met**: no policy gets 3 stars, even at x0.25.
+3. About 17 to 20% of lives leak even at x0.25: they leak before any army exists (the first waves), and 3 stars needs 10% or less. Opening the first waves more gently, or a free starting squad, would fix that without changing strength.
+4. The harness policies do not move fighters, choose lanes, use the hero or flank, so they are not the strategy the target talks about. A 3-star path may exist in play that the harness cannot see.
+
+**Open items (not done):**
+- Book 2: a trained unit dies at once (army about 1). Trace it.
+- `playerPower` counts building potential, not production. Making waves follow strength less (a blend with a fixed per-level strength) is the way to let strategy pay. Test it in the harness first (a `tune` key), then move it to `js/sim.js`.
+- Gentler first waves or a starting squad, to bring the 3-star floor under 10%.
+- Earlier, cheaper upgrades, so building levels (and stars from building level) matter inside 7 minutes.
+- Add lane and hero play to a harness policy so 3 stars can be tested.
