@@ -2734,297 +2734,64 @@ window.FGW_LORE = {
   {
    "no": 3,
    "title": "The Lanes",
-   "version": 3,
+   "version": 4,
    "chapters": [
     {
      "n": 1,
      "title": "The Gate Opens",
      "epilogue": false,
      "paragraphs": [
-      "Under the Battlemage Keep, below the kitchens and the wine racks and the room where the old brooms lived, there was a cellar that nobody had used for a hundred years. That morning, before the sun was up, it was full of people.",
-      "In the middle of the floor stood a ring of old gears, taller than a door, set on its edge like a great brass wheel. Mara Quill held a lamp up to it. Her hair was grey now, and she wore her spectacles on a string. Beside her, Pim had the ledger open on a barrel.",
-      "\"Turn it,\" said Mara.",
-      "Pim put both hands on the biggest gear and pushed. It did not want to move. Then, with a sound like a very old door, it did.",
-      "*Click.*",
-      "The gears began to turn, one after another, faster and faster, until the space inside the ring went silver, like the top of a pond on a still day. And through it, as if through a window, they could see a wet green plain under a grey sky, and a long way off, a line of red coats.",
-      "\"The Horde's land,\" said Pim quietly.",
-      "Tobin Ashgrove stepped closer. He was twenty-three, with a brown coat patched at both elbows, and he looked at the plain through the gate the way he looked at all ground: carefully, as if it might tell him something.",
-      "\"How many can go through?\" he asked.",
-      "Pim watched the silver ring for a long time, and counted on their fingers, and wrote it down.",
-      "\"Four squads,\" said Pim. \"Four a turn. Then the gears need to rest before they can turn again.\"",
-      "\"Four,\" said Dunya Sable, from the back. She was big and quiet, with her grandmother's round shield on her back. \"Against the whole Horde.\"",
-      "\"Against the whole Horde,\" said Pim. \"And you know why.\" Pim turned the ledger round so that everyone could see the page. It said: *The old King: taken.* \"They carried him off from his nap at the Keeping Wheel, chair and blanket and all, down to the Rust Throne. Now they march behind him as if he were their flag. Every Horde company in the land is gathering under him. If we wait, they will come here.\"",
-      "Mara looked at the faces round the gate, one by one.",
-      "\"Who goes first?\" she asked.",
+      "Under the Keep, below the kitchens and the wine racks and the room where the old brooms lived, there was a cellar. That morning, before the sun was up, it was full of people.",
+      "They stood between the barrels and sat on the steps. Some had spears. Some had baskets. One had brought her knitting. In the middle of the floor stood a ring of old gears, taller than a door, set on its edge like a great brass wheel. This week it had begun to tick, in time with the Heart.",
+      "*Tick. Tick. Tick.*",
+      "Pim sat by it with the ledger, the old iron key on a string round their neck.",
+      "Two days before, Ivo had run in from the meadow. The old King's chair was gone from the Keeping Wheel, blanket and all. Nailed to the wheel was an order:",
+      "*THE KING GOES TO HIS THRONE. EVERY COMPANY TO THE RUST THRONE. BY ORDER OF THE MARSHAL.*",
+      "Under it was a thumbprint of black lamp soot. \"Not the same thumb,\" Pim had said. \"But the same trick.\" And in the ledger Pim had written: *The old King: taken. By order of the Marshal, over the mountains.*",
+      "\"The Marshal wants a king for the Horde to march behind,\" said Pim now. \"When the first snow falls, every company will be gathered. Then they come for the Keep.\"",
+      "\"The old road takes weeks, and the Horde holds every bridge,\" said Tam Greer. \"The gate puts you there this morning. Three roads: Ash on the left, Reed in the middle, Hill on the right. Don't trust the middle. It's all mud.\"",
+      "\"Four places a turn,\" said Pim. \"One turn each dawn. A place is one squad: twenty people on foot.\"",
+      "The cellar went quiet while everyone did the sum.",
+      "A quiet voice spoke from the back. \"And if someone's hurt over there? How do they come home?\"",
+      "\"The same way,\" said Pim. \"Going home doesn't take a place. But they have to be standing at a ring when it turns.\"",
+      "Tobin Ashgrove turned to see who had asked. A grey scarf, wound twice.",
+      "\"Who goes first?\" asked Mara Quill, who kept the Keep's books.",
       "\"I will,\" said Tobin.",
-      "There was not much time to say goodbye. Tam Greer, who drove the Keep's wagons, pressed a rolled-up map into Tobin's hands. \"Three roads,\" said Tam. \"Ash on the left, Reed in the middle, Hill on the right. They all meet at the Stone Gate, in front of the throne. I drew it from the old stories. Don't trust the middle. It's all mud.\"",
-      "And at the top of the cellar steps, an old friend waved. It was Ivo, grey at the temples now, with a tiny spearman in a tin helmet standing very straight on one shoulder. The spearman saluted every squad as it passed.",
-      "\"Bring him home,\" called Ivo. \"He likes his blanket tucked in at the corners.\"",
-      "Then the first four squads went through the gate.",
-      "Tobin's squad went first: Tobin, and Hal Brennick, the flanker, who walked with a small limp he said was nothing; Osric Fenn, the builder, who was telling a joke about a wheel; Sefa Marrow, the healer, who said nothing at all; and Pell, nineteen, from the wizards' school, with a grey scarf wound twice round their neck. Behind them came three squads of Dunya's shield column, with Dunya in front.",
-      "The fourth turn of the gears finished. The silver flickered. Behind them, in the cellar, Wend Tarrow and her archers would have to wait.",
-      "The plain on the other side was wet and cold, and it smelled of reeds. Tobin's boots sank into the ground at once.",
-      "He did not move. He stood still and looked.",
-      "To the left, the ground rose into a long, low bank of firm grass, with the start of a road along the top of it, grey with old ash. In front of them, the plain sank into a great sea of reeds, taller than a person, where the middle road disappeared into mud. And down at the bottom of the slope, not far at all, the Horde was waiting: a long line of red coats and silly hats, with spears, shouting rude things about the weather.",
-      "\"There are a lot of them,\" said Osric. \"Shall I tell them a joke? Distract them?\"",
-      "\"Up,\" said Tobin. \"Everyone up onto the rise. Now.\"",
-      "They climbed. It was harder than it looked, with the wet grass slipping under their boots, but in a few minutes Tobin's squad stood on top of the bank, on firm ground, with the whole slope below them.",
-      "Dunya's column had not been so lucky. They had come through the gate lower down, at the edge of the reeds, and their boots were already sinking. Dunya shouted something, and her shields came together in a wall, but they could not climb out of the mud quickly. They were stuck where they were.",
-      "\"Dunya can't move,\" said Hal.",
-      "\"Then we make sure nobody reaches her,\" said Tobin.",
-      "Down below, one of the Horde soldiers broke out of the line and ran. He was the thinnest person any of them had ever seen, all knees and elbows, and he ran faster than anybody had a right to run.",
-      "\"Brask the Thin,\" said Pell, who had read every report the wizards' school had on the Horde. \"Their fastest scout. He's seen how few we are. He's gone to fetch the rest.\"",
-      "Tobin watched Brask go, a little thin shape getting smaller across the plain.",
-      "\"Then we have until he comes back,\" said Tobin.",
-      "He did not waste the time. He put his archers in a line along the top of the bank, where they could see the whole slope. He put Hal and the spearmen in front of them. He told everybody to wait, and not to shoot until he said, and to shoot all together when he did.",
-      "\"All together?\" said Osric. \"Not one at a time? It's very hard to wait when someone's shouting about your hat.\"",
-      "\"All together,\" said Tobin. \"One arrow is a nuisance. Forty arrows at once is a wall.\"",
-      "The Horde came up the slope.",
-      "They came up slowly, because the grass was wet and the bank was steep, and by the time they were halfway up they were puffing and slipping and grabbing at each other's coats. Tobin waited. Osric bit his lip. Pell held their breath.",
-      "\"Now,\" said Tobin.",
-      "Forty arrows went up at once, and came down at once, in a hiss like rain on a roof. They did not have to hit anybody. The Horde saw them coming, all together, and the whole front line sat down on the wet grass at the same moment and slid, very fast and not at all on purpose, all the way back to the bottom.",
-      "\"Again,\" said Tobin.",
-      "The second time, the Horde did not even get halfway.",
-      "It was nearly midday when Brask came back. He came running across the plain with a crowd of Horde soldiers puffing along behind him, but not as many as he had hoped, and they arrived just in time to see their friends sitting in the mud at the bottom of the slope, rubbing their bruises and looking very cross.",
-      "Brask looked up at the line of archers on the rise. He looked at the soldiers he had fetched. He looked at the steep, wet bank.",
-      "Then he turned round and ran again, the other way, and most of the Horde ran with him.",
-      "On the bank, Tobin let out a breath he felt he had been holding all morning.",
+      "Tobin took his time to choose. He did not pick the tallest, or the loudest. He looked at what people did.",
+      "Hal Brennick was first into the yard every morning and last out, with a small limp he said was nothing. Tobin had seen him there in the dark, polishing his shield. Sefa Marrow, the healer, said least and did most. She was already packing bandages. Osric Fenn was halfway through a joke.",
+      "\"So the wheel says to the cart, 'I'm tired.' And the cart says...\"",
+      "\"You,\" said Tobin. \"Tell me the end on the other side.\"",
+      "Pell, nineteen, from the wizards' school, had asked the only question nobody else had thought of. Pell pulled the grey scarf up round their chin and stepped forward. With fifteen spears, that made twenty.",
+      "A knight pushed through the crowd, all plume and polish. \"Sir Florian Gilt,\" he said. \"Naturally we'll go first.\"",
+      "\"Not this turn,\" said Tobin.",
+      "Florian beamed, not offended at all. \"Next turn, then! We'll polish.\"",
+      "The other places went to the Ash Road archers and to two squads of Dunya Sable's shields. Dunya was big and quiet, and her grandmother's round shield had one old dent. Wend's archers, on the stairs, would have to wait.",
+      "\"Turn it,\" said Mara.",
+      "Pim pushed the biggest gear. *Click.* The gears spun, faster and faster, until the ring went silver, like the top of a pond on a still day. Through it lay a wet green plain under a grey sky.",
+      "Tobin, twenty-three, in a brown coat patched at both elbows, looked at the plain the way he looked at all ground: carefully, as if it might tell him something.",
+      "\"Bring him home,\" Ivo called from the steps. \"He likes his blanket tucked in at the corners.\"",
+      "On the far side, a firm grassy bank rose on the left, with the Ash Road along its top. In the middle the reeds began, taller than a person. Dunya's column had come out lower, in the reeds, and was sinking.",
+      "\"Up,\" said Tobin. \"Everyone up onto the rise.\"",
+      "On top, Tobin placed every archer himself. Then he went back along the line and moved two of them again, the way he had once laid sandbags: one at a time, by himself.",
+      "\"I could do that,\" said Hal.",
+      "\"It's quicker if I do.\" Tobin put Hal at the end of the line. \"Every place in the line is a promise. Hold yours.\"",
+      "Below them, a Horde scout called Brask the Thin, all knees and elbows, took one look at the rise and ran for help.",
+      "\"Nobody shoots until I say,\" said Tobin.",
+      "The Horde came across the wet grass, jeering. \"Nice hats!\" one shouted.",
+      "A young archer could not bear it. His arrow went whizzing off on its own and stuck in the mud, wobbling.",
+      "\"One arrow is a nuisance,\" said Tobin quietly. \"Twenty arrows at once is a wall. Wait for me.\"",
+      "The Horde started up the wet rise. They slipped, and grabbed each other, and slipped again. Tobin waited until they were halfway.",
+      "\"Now.\"",
+      "Twenty arrows came down at once. The whole front line sat down and slid, very fast and not at all on purpose, to the bottom.",
+      "At midday Brask came back with too few. He looked at the wet bank, and at the heap of his friends at the bottom of it, and ran the other way.",
       "\"You chose the hill,\" said Hal.",
       "\"I chose the ground,\" said Tobin. \"The hill just happened to be there.\"",
-      "Down at the edge of the reeds, Dunya's column was still stuck, but safe. Dunya looked up at the rise and lifted one hand, very slightly, which for Dunya was like shouting thank you.",
-      "Back in the cellar, Pim watched the silver ring flicker and dim as the gears slowed for their rest. Pim dipped the pen and wrote a new line in the ledger.",
-      "*Ash Road: through, and holding. Reed Road: one turn behind.*",
-      "Then, far off across the Horde's land, a bell began to ring. It was not the clang of a Horde bell. It was softer and older, the bell of a village, and it rang and rang, as if it were asking somebody, anybody, for help."
+      "In the reeds, Dunya lifted one hand, very slightly, which for Dunya was like shouting thank you.",
+      "In the cellar, Pim wrote: *Ash Road: through, and holding. Reed Road: one turn behind. In the field: 80.*",
+      "Far off, a bell began to ring, soft and old, as if it were asking somebody, anybody, for help."
      ],
      "audio": "audio/lore/book3-ch01.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.0,
-        15.67
-       ],
-       [
-        16.17,
-        29.91
-       ],
-       [
-        30.41,
-        32.89
-       ],
-       [
-        33.39,
-        40.77
-       ],
-       [
-        41.27,
-        41.87
-       ],
-       [
-        42.37,
-        57.22
-       ],
-       [
-        57.72,
-        61.53
-       ],
-       [
-        62.03,
-        73.38
-       ],
-       [
-        73.88,
-        76.74
-       ],
-       [
-        77.24,
-        82.73
-       ],
-       [
-        83.23,
-        90.09
-       ],
-       [
-        90.41,
-        99.24
-       ],
-       [
-        99.56,
-        124.37
-       ],
-       [
-        124.87,
-        128.52
-       ],
-       [
-        129.02,
-        131.71
-       ],
-       [
-        132.03,
-        134.52
-       ],
-       [
-        135.82,
-        154.29
-       ],
-       [
-        154.79,
-        167.0
-       ],
-       [
-        167.5,
-        173.37
-       ],
-       [
-        173.87,
-        176.88
-       ],
-       [
-        177.38,
-        196.83
-       ],
-       [
-        197.33,
-        204.86
-       ],
-       [
-        206.16,
-        213.18
-       ],
-       [
-        213.68,
-        216.71
-       ],
-       [
-        217.21,
-        238.89
-       ],
-       [
-        239.39,
-        244.17
-       ],
-       [
-        244.49,
-        249.38
-       ],
-       [
-        249.88,
-        260.16
-       ],
-       [
-        260.66,
-        274.85
-       ],
-       [
-        275.35,
-        278.41
-       ],
-       [
-        278.73,
-        282.71
-       ],
-       [
-        284.01,
-        294.68
-       ],
-       [
-        295.18,
-        305.28
-       ],
-       [
-        305.78,
-        310.8
-       ],
-       [
-        311.3,
-        315.09
-       ],
-       [
-        315.59,
-        328.9
-       ],
-       [
-        329.4,
-        336.04
-       ],
-       [
-        336.36,
-        343.34
-       ],
-       [
-        343.84,
-        346.1
-       ],
-       [
-        346.6,
-        358.5
-       ],
-       [
-        359.0,
-        361.3
-       ],
-       [
-        361.8,
-        377.86
-       ],
-       [
-        378.36,
-        380.75
-       ],
-       [
-        381.25,
-        384.68
-       ],
-       [
-        385.98,
-        401.64
-       ],
-       [
-        402.14,
-        409.24
-       ],
-       [
-        409.74,
-        414.71
-       ],
-       [
-        415.21,
-        419.65
-       ],
-       [
-        420.15,
-        423.13
-       ],
-       [
-        423.45,
-        428.64
-       ],
-       [
-        429.14,
-        439.44
-       ],
-       [
-        439.94,
-        448.37
-       ],
-       [
-        448.87,
-        453.24
-       ],
-       [
-        454.34,
-        466.16
-       ]
-      ],
-      "cues": [
-       [
-        41.32,
-        "click",
-        1
-       ]
-      ],
-      "duration": 466.76
-     },
+     "timing": null,
      "prompts": []
     },
     {
@@ -3032,275 +2799,51 @@ window.FGW_LORE = {
      "title": "Through the Reed Sea",
      "epilogue": false,
      "paragraphs": [
-      "The next morning was so cold that the reeds crackled.",
-      "Tobin woke on the rise with frost on his blanket. Below him, the Reed Sea stretched away into the mist, grey and silent, and in the middle of it, where it had been green and wet the day before, everything had turned white.",
-      "\"Dunya,\" said Hal, sitting up.",
-      "Dunya's column had spent the night where it had come through the gate, at the edge of the reeds, trying to dig its carts out of the mud. Now the mud was frozen hard around their boots and their wheels. The reeds around them stood stiff and white, like a forest of glass. The column could not go forward. It could not go back.",
-      "And standing on the ice beyond them, tall and thin and pale as a candle, was a woman in a long white coat.",
-      "\"Frostmane Vell,\" said Pell, very quietly.",
-      "She did not shout. She did not move. She simply lifted one hand, and a thin white line of frost ran out across the reeds towards Dunya's column, with a sound like a cup cracking.",
-      "*Crack.*",
-      "Back in the cellar of the Keep, Pim had the next four places in the gate to give. Pim did not take long to decide.",
-      "The silver ring opened, and four squads came through onto the frozen plain. The first was led by a woman with mud up to her knees and a green ribbon in her hair, coming loose. It was Juno Reyes, the rune-reader of the marsh, who had walked the Reed Sea since she was a girl. With her came two marsh rune-readers with lamps, who were mages now, and two squads from the Keep's new ice house, carrying long brass tubes that puffed out clouds of cold.",
-      "\"Frost-throwers,\" said Juno, when she saw Tobin's face. \"Pim thought you might need to answer frost with frost.\"",
-      "Tobin's first idea was the obvious one.",
-      "\"Shields and spears,\" he said. \"Straight down the slope and across the ice to Dunya. We break Vell's line and pull them out.\"",
+      "The next morning was so cold that the reeds crackled. It was far too early in the year for frost. That was how they knew whose frost it was.",
+      "Dunya's column was frozen into the mud at the edge of the reeds, boots, carts and all. The reeds stood stiff and white round them, like a forest of glass.",
+      "From the rise, Tobin could see them clearly. One shield-bearer was stuck to the ankles, and kept trying to lift one foot, then the other. A cart wheel had gone white with rime, every spoke furred like a cat. Nobody had slept.",
+      "In front of them all stood Dunya. She was not stamping, or rubbing her hands. She was standing still, with her shield, facing the ice.",
+      "On the ice beyond stood Frostmane Vell, in a long white coat, pale as a candle. She did not shout. She did not move. She lifted one hand, and a thin white line of frost ran out across the reeds, with a sound like a cup cracking.",
+      "At first light the gate opened at the foot of the rise. Through the silver, Tobin could see the warm cellar, and Pim's breath, and the lamp. \"Four places,\" said Pim. \"Who?\"",
+      "\"Spears,\" said Tobin. \"Four squads, straight across the ice to Dunya. We break Vell's line and pull them out.\"",
       "\"Tobin,\" said Pell.",
-      "\"Not now, Pell. Hal, take the spearmen to the left.\"",
-      "\"Tobin,\" said Pell, a little louder. \"The frost is moving. Look. It isn't only round Dunya. It's creeping up the side of the rise, towards the Ash Road. If it reaches the road, we'll be stuck on the ice too, and then there'll be nobody left who can move.\"",
-      "Tobin was looking at Vell. He did not really hear.",
-      "Pell took a breath, and said it again, slowly and plainly, the way you say something to someone who is very busy.",
-      "\"Tobin. The frost is coming for us next.\"",
-      "Tobin stopped, and looked down at his own feet. There, on the grass at the edge of the rise, was a thin white line, creeping. He had been looking at Vell the whole time. Pell had been looking at everything else.",
+      "\"Not now, Pell.\"",
+      "Pell tugged at his sleeve. Tobin shook the hand off without looking round. He was watching the woman on the ice.",
+      "\"Tobin,\" said Pell, a little louder. Tobin did not really hear.",
+      "Pell pulled the grey scarf down from their chin and said it slowly and plainly, the way you say something to someone who is very busy. \"Tobin. The frost is coming for us next.\"",
+      "Tobin looked down. A thin white line was creeping through the grass at his own feet. He had been looking at Vell the whole time. Pell had been looking at everything else.",
       "\"Thank you,\" said Tobin. \"Say it three times next time if you have to.\"",
-      "Then Juno knelt down at the edge of the reeds and put her hand flat on the frozen mud.",
-      "\"There's something under here,\" said Juno. \"I remember my father talking about it. When the marsh people still crossed the Reed Sea, they laid a road of planks under the mud, so the carts wouldn't sink. Nobody's used it for years. It'll be covered. But it'll still be there.\"",
-      "\"Can you find it?\" asked Tobin.",
-      "Juno was already walking out into the white reeds, tapping the ground ahead of her with the end of her lamp. Tap. Tap. Tap. Then a different sound, hollow, like a knock on a door.",
-      "*Thud.*",
-      "\"Here,\" said Juno.",
-      "So they made a plan, and this time Tobin listened to everybody while they made it.",
-      "The frost-throwers went first. Where Juno found the old planks under the mud, they puffed their cold over them, and the mud froze hard and flat on top of the boards, like a path of white stone. Vell's frost had made the reeds stiff, and now the reeds stood on either side of the new path like two walls, and a road opened through the middle of the Reed Sea, straight and firm, where there had been no road at all.",
-      "The rune-readers went next, with their lamps. Vell's own frost-mages had come up behind her across the ice, and every time they lifted their hands to send more frost, the rune-readers' lamps flared and threw it back.",
-      "And Tobin's archers went along the top of the rise, where the ground was firm, and shot from the side at Vell's line, so that the frost-mages had to turn and face two ways at once.",
-      "\"Combined arms,\" said Pell, who liked to know the names of things. \"Different kinds of fighters, doing different jobs, at the same time.\"",
-      "\"I call it everybody helping,\" said Osric.",
-      "Dunya's column came along the causeway one squad at a time, with their frozen carts sliding behind them. It took all morning. Nobody spoke much. The reeds creaked on either side, and the frost hissed against the rune-readers' lamps.",
-      "When the last cart was across, Vell stood alone on the ice and looked at them for a long moment.",
-      "She did not smile. She did not say well done, or sorry, or that she had been unkind. She looked at the path through the reeds, and at the lamps, and at the frost-throwers puffing away beside it, as if she were adding them up.",
-      "\"You brought cold to meet cold,\" she said. Her voice was soft and exact. \"I had not counted on that.\"",
-      "Then she turned and walked away into the mist, and the frost went with her, a little at a time, until the reeds were only wet and green again.",
-      "Dunya came up the rise, soaked to the waist, with ice in her hair. She sat down heavily next to Tobin.",
+      "\"I did,\" said Pell.",
+      "Tobin stepped back from the white line, onto the mud at the edge of the reeds. Yesterday that mud had sucked Dunya's people in to the knees. This morning it held him. He stamped, once. It was as hard as a kitchen floor.",
+      "The thing Vell had made to trap them could hold them up instead.",
+      "He turned back to the silver before it could close. \"Not four squads of spears, Pim. Two. And two of frost-throwers.\"",
+      "So two squads came from the Keep's ice house, with long brass tubes that puffed out cold, and two squads of spears came behind. That made a hundred and sixty in the field.",
+      "Dunya did not wait to be rescued. She worked one foot free, then the other, and knelt at the edge of the reeds, tapping the frozen mud with the rim of her shield.",
+      "Tobin slid down the rise to her. Round the rim of the shield ran a pattern of little lines, side by side, like planks.",
+      "\"My grandmother came from the marsh folk,\" said Dunya, without looking up. \"This was their kingdom. They laid a road of planks under the Reed Sea, long ago. She put it on her shield so nobody would forget it.\"",
+      "*Tap. Tap.* *Thud.*",
+      "\"Here,\" said Dunya.",
+      "This time Tobin listened. \"Throwers! Where she taps!\"",
+      "*Fssst.* The mud froze hard and flat, like a path of white stone. The stiff reeds stood on either side like two walls, and a road opened through the middle of the Reed Sea.",
+      "From the rise, the archers shot at Vell's side, so she had to face two ways at once. She turned to them, and turned back, and turned to them again.",
+      "Dunya walked ahead, tapping, and her column crossed behind her one squad at a time, the frozen carts sliding after. The shield-bearer with the stuck boots got them free at last and ran, hopping.",
+      "Dunya came last. She always did.",
+      "Vell looked at the white road, and the brass tubes, and the archers on the rise, as if she were adding them up.",
+      "\"You brought cold to meet cold,\" she said, soft and exact. \"I had not counted on that.\"",
+      "She walked away into the mist, and the frost went with her. Behind her the reeds began to drip, and the white road turned back into ordinary mud.",
+      "Dunya came up the rise, soaked to the waist, and sat down heavily next to Tobin.",
       "\"Are you all right?\" asked Tobin.",
-      "Dunya did not answer straight away. She was not a person who complained. Then she looked at her column, half of them shivering and half of them still digging mud out of their boots, and she said it plainly.",
-      "\"No,\" said Dunya. \"My road is the slowest, and my people are the most tired, and we have only just started. We need help on this side, Tobin. Not a speech.\"",
-      "Tobin nodded slowly. It was not what he had wanted to hear. It was what he needed to hear.",
-      "\"Then you'll get help,\" he said. \"The next places through the gate.\"",
-      "\"And who will you leave out?\" asked Dunya.",
-      "Tobin did not have an answer for that yet.",
-      "Juno did not come back up the rise. She stood at the near end of the causeway, with her lamp and her muddy knees, looking out at the road she had found under the Reed Sea.",
-      "\"Somebody has to keep it open,\" said Juno, when Tobin went down to her. \"The frost will come back, and the mud will creep over the planks again, and then the next column will be stuck the way Dunya was.\" She smiled. \"I've walked the marsh my whole life looking for where I belong. I think it might be here.\"",
-      "So Juno stayed at the causeway, and the column went on without her.",
-      "That evening, in the cellar, Pim wrote in the ledger: *Reed Road: across. Juno: staying at the causeway.* And then, after a moment: *Hill Road: asking to come through early.*",
-      "Pim looked at the silver ring of the gate, and at the four places it would have tomorrow, and frowned, and began to count."
+      "Dunya was not a person who complained. She looked at her people, wringing out their socks.",
+      "\"No,\" she said at last. \"My road is the slowest, and my people are the most tired, and we have only just started. We need help on this side, Tobin. Not a speech.\"",
+      "Tobin opened his mouth. Dunya held up one hand and counted on her fingers.",
+      "\"Dry socks. Bread. More shields, because two of ours cracked in the cold. And one night's sleep without somebody freezing us.\"",
+      "\"Then you'll get help,\" said Tobin. \"The next places through the gate. I promise.\"",
+      "Dunya looked at him for a long time. Down below, one of her people sneezed, and somebody else said, \"Bless you,\" through chattering teeth.",
+      "\"And who will you leave out?\" she asked.",
+      "Tobin did not have an answer for that yet."
      ],
      "audio": "audio/lore/book3-ch02.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.02,
-        7.67
-       ],
-       [
-        8.17,
-        19.93
-       ],
-       [
-        20.43,
-        23.62
-       ],
-       [
-        24.12,
-        39.82
-       ],
-       [
-        40.32,
-        46.95
-       ],
-       [
-        47.45,
-        51.31
-       ],
-       [
-        51.81,
-        61.93
-       ],
-       [
-        62.43,
-        63.03
-       ],
-       [
-        64.33,
-        71.02
-       ],
-       [
-        71.52,
-        92.84
-       ],
-       [
-        93.34,
-        100.32
-       ],
-       [
-        101.62,
-        104.9
-       ],
-       [
-        105.4,
-        113.81
-       ],
-       [
-        114.13,
-        116.33
-       ],
-       [
-        116.65,
-        120.07
-       ],
-       [
-        120.39,
-        134.03
-       ],
-       [
-        134.53,
-        137.88
-       ],
-       [
-        138.38,
-        145.08
-       ],
-       [
-        145.58,
-        147.95
-       ],
-       [
-        148.45,
-        159.33
-       ],
-       [
-        159.83,
-        165.02
-       ],
-       [
-        166.32,
-        171.68
-       ],
-       [
-        172.18,
-        188.67
-       ],
-       [
-        188.99,
-        191.99
-       ],
-       [
-        192.49,
-        202.03
-       ],
-       [
-        202.53,
-        203.42
-       ],
-       [
-        203.92,
-        206.18
-       ],
-       [
-        206.68,
-        211.46
-       ],
-       [
-        211.96,
-        231.41
-       ],
-       [
-        231.91,
-        243.73
-       ],
-       [
-        244.23,
-        254.26
-       ],
-       [
-        254.76,
-        263.07
-       ],
-       [
-        263.39,
-        266.35
-       ],
-       [
-        267.65,
-        280.43
-       ],
-       [
-        280.93,
-        286.47
-       ],
-       [
-        286.97,
-        298.53
-       ],
-       [
-        299.03,
-        306.57
-       ],
-       [
-        307.07,
-        314.75
-       ],
-       [
-        316.05,
-        322.47
-       ],
-       [
-        322.97,
-        325.9
-       ],
-       [
-        326.4,
-        337.13
-       ],
-       [
-        337.63,
-        348.13
-       ],
-       [
-        348.63,
-        354.07
-       ],
-       [
-        354.57,
-        359.14
-       ],
-       [
-        359.46,
-        362.68
-       ],
-       [
-        363.18,
-        366.1
-       ],
-       [
-        367.4,
-        376.28
-       ],
-       [
-        376.78,
-        394.86
-       ],
-       [
-        395.36,
-        399.5
-       ],
-       [
-        400.0,
-        410.02
-       ],
-       [
-        411.12,
-        417.69
-       ]
-      ],
-      "cues": [
-       [
-        62.48,
-        "crack",
-        1
-       ]
-      ],
-      "duration": 418.29
-     },
+     "timing": null,
      "prompts": []
     },
     {
@@ -3308,279 +2851,59 @@ window.FGW_LORE = {
      "title": "The Road That Ran Away",
      "epilogue": false,
      "paragraphs": [
-      "Pim gave the next four places to the Hill Road.",
-      "It was not an easy choice. Dunya's column needed help. But Pim had looked at Tam's map, and at the reports from the rise, and seen something the others had not: the Horde had riders, and riders would come down the Ash Road next, where it was firm and fast. And the Ash Road ran along the edge of the Pines.",
-      "So in the cold grey morning, the gate opened, and Wend Tarrow stepped through with her archers.",
-      "Wend had been a girl in the Whistling Wood once. Now she was the captain of the archers, tall and patient, with her bow across her back. Ada Odell walked beside her with a bent notebook in her pocket, and at the back, whistling a tune nobody else knew, came the Whistle Thief, who went wherever Wend went these days. Behind them came a squad of knights from the Keep's stables, and a summoner from the Keep's workshop, a quiet old man with stone dust on his sleeves, who could call stoneguards up out of the ground.",
-      "\"Pim says you'll need us before lunch,\" said Wend.",
-      "\"Pim's right,\" said Tobin, and pointed.",
-      "On the high ground beyond the Ash Road, where the road came down out of the hills, a line of riders was gathering. They had red coats and tall helmets, and their horses stamped and snorted in the mist. In front of them, on a grey horse, sat a man with a feather in his hat so long that it bounced every time the horse moved.",
-      "\"Sir Hobb Greywater,\" said Pell. \"He commands the Horde's riders. He's famous for being very polite and very rude at the same time.\"",
-      "Sir Hobb lifted his voice so that it carried all the way across the plain.",
-      "\"Good morning!\" he called. \"With the greatest respect, you are standing on a very silly little road, with very few soldiers, a very long way from home. With respect, we are about to ride over you. I do hope you don't mind.\"",
-      "Then he lifted his hand, and the riders began to come down the hill, slowly at first, then faster.",
-      "\"Tobin,\" said Hal, \"there are a lot of horses.\"",
-      "\"I know,\" said Tobin.",
-      "\"What do we do?\"",
-      "Tobin looked at the riders coming down the hill. He looked at the Ash Road, running away from them along the edge of the Pines, where the mist lay thick and white among the trees. He looked at Wend.",
-      "\"We run away,\" said Tobin.",
+      "Riders had been seen on the hills above the Ash Road at dusk, so Tobin was at the gate long before the sun.",
+      "He checked every strap on every spearman himself, and tightened two. Then he counted the archers' arrows, quiver by quiver, moving his lips.",
+      "\"I can count those, Captain,\" said one of the archers.",
+      "\"I've got it,\" said Tobin, without looking up. \"Fourteen. Fifteen.\"",
+      "Down by the reeds, Dunya's column sat on their shields in the grey light, bandaging their feet. They were eating the last of yesterday's bread, in small bites, to make it last. Every so often one of them looked up at the place where the gate would open.",
+      "They had been promised the next places. Dunya said nothing. She checked a strap on her own shield, and pulled it tight.",
+      "The silver opened. \"Dunya's places,\" said Pim.",
+      "A plume bobbed up at Pim's shoulder, on the cellar side: Sir Florian Gilt, shining.",
+      "\"Riders against riders, Captain!\" said Florian. \"We'll see to it. A man who reads ground as you do will see it at once.\"",
+      "Four more spearmen were still waiting for Tobin to check their straps. It was a long time since anybody had offered to see to something for him. It was quicker to say yes than to stop and choose.",
+      "\"Two places for the knights,\" said Tobin. \"Two for Wend's archers.\"",
+      "\"And Dunya?\" asked Pim.",
+      "Tobin was already bending to the next strap. He did not answer, and Pim wrote that down too.",
+      "Wend Tarrow stepped through with her archers, grey in her plait. Beside her walked Ada Odell, from Bramley Cross, with a bent notebook in her pocket. At the back, the Whistle Thief whistled the low part of the old wood song.",
+      "Then came Florian's twenty knights, their horses stepping through the silver as if they were going to a party. A knight and his horse take the room of two, so they filled two places. That made two hundred and twenty in the field.",
+      "Down by the reeds, one of Dunya's shield-bearers stood up to see. \"Are they for us?\"",
+      "\"No,\" said Dunya.",
+      "She lifted her shield, and her column got to its feet without a word and went after her, down the Reed Road towards the river. Nobody new walked with them.",
+      "Tobin did not see her go.",
+      "On the hill above, red riders were gathering. In front sat a man with a feather in his hat so long that it bounced.",
+      "\"Good morning!\" he called. \"Sir Hobb Greywater, at your service. With the greatest respect, you are standing on a very silly little road, with hardly any soldiers. We are about to ride over you. I do hope you don't mind.\"",
+      "Tobin looked at the ground.",
+      "Behind him, the Ash Road ran down into the Larchwood. The larches had gone gold, and white mist lay among them like milk in a bowl. The trunks stood so close you could hardly lead a pony between them.",
+      "\"That mist lies till noon, this time of year,\" said Wend.",
+      "Tobin looked at the riders' long-legged horses, made for open fields, and back at the trunks.",
+      "\"We run away,\" he said.",
       "Osric stared at him. \"We what?\"",
-      "\"We fall back,\" said Tobin. \"Slowly. Down the road, into the trees. We let them think they've won. Wend, take your archers into the Pines now, quickly, and hide. When the riders follow us into the mist, they'll be among the trees, where horses can't charge. And you'll be waiting.\"",
-      "Wend nodded once, and was gone into the trees with her archers before anyone could argue.",
-      "The summoner tapped his stick on the road. \"I can put a few surprises among the trees too,\" he said, and went after her.",
-      "It was the hardest thing Tobin's squad had ever done. Every part of them wanted to stand and fight. Instead they turned their backs on the riders and walked away, down the road, not running, not too fast, the way you walk past a dog you are not sure about. Behind them came the thunder of hooves, louder and louder.",
-      "\"They're laughing at us,\" said Osric. \"I can hear them laughing.\"",
-      "\"Let them,\" said Tobin. His mouth was dry. His hands were shaking. He kept walking.",
-      "The mist got thicker. The first trees closed round the road. And then, from somewhere in the Pines, there came a soft, sleepy voice that Tobin did not know.",
-      "\"Oh, it's you lot,\" said the voice. \"The ones from the Keep. I heard about you. Do you want some fog? I've got lots.\"",
-      "A grey hooded shape drifted out between the trees, sniffing. Its cloak was the colour of rain on a window, and it faded at the edges so that you could not tell where the cloak stopped and the mist began.",
-      "\"Fogblade,\" said Hal, who had heard the old stories about the Keeper's friend on the foggy path. \"From the meadow.\"",
-      "\"I live in the Pines now,\" said Fogblade. \"Nobody needs me to hold still here. Shall I?\"",
-      "\"Please,\" said Tobin.",
-      "Fogblade breathed out, a long slow breath, and the fog came pouring out between the trees, thicker than porridge, so thick that you could not see your own hand.",
-      "The riders came down the road at a gallop, shouting, and rode straight into the fog.",
-      "Inside it, everything went wrong for them. The road was narrow and the trees were close. The horses could not see where they were going, and they slowed, and then they stopped, snorting and turning in circles. And then, out of the white, came a sound like wind through grass, and a rain of arrows fell among them from every side at once.",
-      "Wend's archers had been waiting in the trees all along.",
-      "The riders turned to charge the archers, and found boulders in their way, great grey stones that had not been there a moment before. The stones stood up. They had arms and legs and mossy heads. They were the summoner's stoneguards, and they stood in the gaps between the trees like a wall, so that no horse could get through.",
-      "It was over very quickly. The riders turned and galloped back out of the fog the way they had come, and they did not stop until they had reached the top of their hill. Some of them left their horses behind. One of them left his hat.",
-      "When the fog thinned, Tobin found Sir Hobb sitting in a ditch at the side of the road, with mud on his silver buttons and his long feather broken in the middle.",
-      "Sir Hobb looked up at him.",
-      "\"With respect,\" he said, and stopped. He looked at the broken feather, and at the trees, and at the archers coming out of the mist. \"No. With *real* respect, this time. That was very clever. I have never been led into a trap so politely.\"",
-      "\"You can go home,\" said Tobin.",
-      "\"I believe I shall,\" said Sir Hobb, climbing out of the ditch. He bowed, with a good deal of dignity for someone with so much mud on him, caught his horse, and rode away up the hill.",
-      "Tobin sat down on the side of the road. His legs had gone wobbly all at once.",
-      "\"That was the bravest thing I've ever seen anyone do,\" said Pell. \"Walking away like that. With them laughing.\"",
+      "\"Slowly, into the trees. Wend, hide your archers in there first. Among the trunks, horses can't charge.\"",
+      "Wend nodded once and was gone, her archers melting into the gold behind her.",
+      "Florian clapped his hands, delighted. \"Run away? Oh, cunning. We'll catch you up.\" His knights went on fixing their plumes.",
+      "The rest turned their backs on the riders and walked away, the way you walk past a dog you are not sure about. Behind them came the thunder of hooves, and laughter.",
+      "\"They're laughing at us,\" said Osric.",
+      "\"Let them,\" said Tobin. His mouth was dry and his hands were shaking. He kept walking.",
+      "The riders galloped after them into the mist. Among the trunks the horses slowed, and stopped, and bumped into trees and into each other. Arrows fell among them out of the white, from nowhere at all. Tobin's spears stood between the trees, so no horse could get through.",
+      "Sir Hobb sat in a ditch, his feather broken in the middle.",
+      "\"With respect,\" he said, and stopped. \"No. With *real* respect, this time. That was very clever. I have never been led into a trap so politely.\" He bowed, caught his horse, and rode home.",
+      "\"That was brave,\" said Pell.",
       "\"It didn't feel brave,\" said Tobin. \"It felt like losing.\"",
       "\"That's what made it work,\" said Wend.",
-      "Ada had wandered a little way into the trees, writing in her notebook. When she came back, her eyes were very bright.",
-      "\"Come and see,\" said Ada.",
-      "Behind the trees, half buried in brambles and moss, stood a ring of old gears, taller than a door, set on its edge. It was rusted and overgrown, and one of the gears was missing. But it was the same shape as the gate in the Keep's cellar.",
-      "\"Another portal,\" said Pell, very softly. \"If we could get it working, more squads could come through every turn.\"",
-      "\"There's a Horde camp just over the hill,\" said Ada. \"They're guarding it. They just don't know what it is.\"",
-      "That afternoon, people went home through the gate, too. A crowd of families had come out of the Pines while the riders fled, ragged and hungry, carrying their children and their cooking pots. They had been hiding in the forest since the Horde came. Pim gave them a whole turn of the gate. On the other side, at the Keep, Mara found them beds and bread, and by the next day the men and women among them were working in the Keep's mills and fields, making more food for the army.",
-      "Pim wrote it down. *Refugees from the Pines: home, and working. An old portal in the Pines: found.*",
-      "Then a message came back from Dunya's column, which had gone ahead along the Reed Road. It was short.",
-      "*River ahead. A boom of spikes across it. Somebody asleep on top. Cannot pass.*"
+      "Ada came out of the brambles with her eyes bright. \"Come and see.\"",
+      "Half buried in moss stood a ring of old gears, taller than a door. One gear was missing, like a lost tooth.",
+      "\"There's a Horde camp guarding it,\" said Ada. \"They just don't know what it is.\"",
+      "Once, Wend had followed the far companies' tracks across a field, and they had simply stopped.",
+      "\"So that's where the tracks went,\" she said.",
+      "Sir Florian rode up when it was all over, without one speck of mud on him. \"Captain! We missed the whole thing! Was it marvellous? You must tell me how you did it. I'm writing a letter home tonight.\"",
+      "Tobin was tired. He explained the trap anyway, while Florian drew it on the back of his glove with a stub of charcoal. Florian drew the trees in the wrong place, and the riders going the wrong way, and himself in the middle, on his horse.",
+      "\"There!\" said Florian. \"Splendid.\"",
+      "He was so pleased that it was hard not to like him. He had done nothing at all.",
+      "Far behind them, in the cellar, Pim's line from that morning lay on the page, underlined. *Reed Road: nothing this turn.*",
+      "Tobin had not read it."
      ],
      "audio": "audio/lore/book3-ch03.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.41,
-        7.78
-       ],
-       [
-        8.28,
-        24.13
-       ],
-       [
-        24.63,
-        30.18
-       ],
-       [
-        30.68,
-        57.72
-       ],
-       [
-        58.22,
-        61.84
-       ],
-       [
-        62.16,
-        65.74
-       ],
-       [
-        67.04,
-        83.57
-       ],
-       [
-        84.07,
-        92.25
-       ],
-       [
-        92.75,
-        97.25
-       ],
-       [
-        97.75,
-        111.54
-       ],
-       [
-        112.04,
-        118.2
-       ],
-       [
-        118.7,
-        123.02
-       ],
-       [
-        123.34,
-        125.8
-       ],
-       [
-        126.12,
-        127.34
-       ],
-       [
-        127.84,
-        138.06
-       ],
-       [
-        138.56,
-        141.34
-       ],
-       [
-        142.64,
-        145.58
-       ],
-       [
-        146.08,
-        165.24
-       ],
-       [
-        165.74,
-        171.2
-       ],
-       [
-        171.7,
-        179.95
-       ],
-       [
-        180.45,
-        196.71
-       ],
-       [
-        197.21,
-        201.14
-       ],
-       [
-        201.46,
-        207.42
-       ],
-       [
-        207.92,
-        216.48
-       ],
-       [
-        216.98,
-        225.03
-       ],
-       [
-        225.53,
-        236.21
-       ],
-       [
-        236.71,
-        244.38
-       ],
-       [
-        244.7,
-        252.32
-       ],
-       [
-        252.64,
-        254.98
-       ],
-       [
-        255.48,
-        264.33
-       ],
-       [
-        265.63,
-        270.73
-       ],
-       [
-        271.23,
-        287.81
-       ],
-       [
-        288.31,
-        292.15
-       ],
-       [
-        292.65,
-        308.43
-       ],
-       [
-        308.93,
-        320.69
-       ],
-       [
-        321.99,
-        330.54
-       ],
-       [
-        331.04,
-        333.26
-       ],
-       [
-        333.76,
-        347.7
-       ],
-       [
-        348.02,
-        350.82
-       ],
-       [
-        351.14,
-        361.53
-       ],
-       [
-        362.03,
-        367.15
-       ],
-       [
-        367.65,
-        374.21
-       ],
-       [
-        374.53,
-        379.27
-       ],
-       [
-        379.59,
-        382.68
-       ],
-       [
-        383.98,
-        390.89
-       ],
-       [
-        391.39,
-        393.92
-       ],
-       [
-        394.42,
-        407.28
-       ],
-       [
-        407.78,
-        415.18
-       ],
-       [
-        415.5,
-        421.91
-       ],
-       [
-        422.41,
-        444.66
-       ],
-       [
-        445.16,
-        451.8
-       ],
-       [
-        452.3,
-        458.12
-       ],
-       [
-        459.22,
-        464.54
-       ]
-      ],
-      "cues": [],
-      "duration": 465.14
-     },
+     "timing": null,
      "prompts": []
     },
     {
@@ -3588,260 +2911,50 @@ window.FGW_LORE = {
      "title": "Lanterns on the River",
      "epilogue": false,
      "paragraphs": [
-      "The river was wide and slow and brown, and the fog lay on it like a lid.",
-      "Across it, from bank to bank, stretched a boom: a long chain of logs bolted together, with iron spikes sticking up along the top like the teeth of a comb. No boat could pass it. No column could cross while it was there. And beyond the boom, moored in a long row along the far bank, waited the Horde's boats, full of soldiers, ready to row out the moment anybody tried.",
-      "In the middle of the boom, lying on a heap of old coats with a woolly hat over their eyes, was somebody fast asleep.",
-      "*Zzzzzzzzz-HONK.*",
-      "\"Mott the Gatekeeper,\" said Pell. \"They keep the river crossing. They're always asleep.\"",
-      "\"Can we wake them up?\" asked Osric.",
-      "\"Not in living memory,\" said Pell. \"And if we did, they'd just call the boats.\"",
-      "It was night by the time Tobin's squad joined Dunya's column on the bank. Pim had sent Osric's builders through the gate that afternoon, with their hammers and saws and a cart full of spike walls, and they had spent the evening trying to think of a way across. None of them had a good one.",
-      "Then, out of the fog, came a voice.",
-      "\"Don't shoot! Don't shoot! White flag! I've got a white flag!\"",
-      "A short, square woman came walking along the bank towards them, holding up a stick with a dirty white rag tied to the end of it. She had a red Horde coat, very faded, with the buttons done up wrong, and a long stick with notches cut into it hanging from her belt.",
-      "\"Sergeant Pocket,\" she said, when she reached them. \"Golden Farms company. Well, what's left of it. You won't remember me.\"",
-      "\"I know the stories,\" said Hal slowly. \"You were with Corporal Rivet. On the hill. You counted the steps.\"",
-      "\"A hundred and forty-one,\" said Pocket, and something like a smile went across her face. \"Long time ago. I've still got the stick.\" She patted the notched stick at her belt. Then her face went serious again. \"Listen. My company's camped on the far bank, by the boats. Forty of us. We've been in the Horde all our lives, and we're tired. We're tired of being shouted at. We're tired of marching up and down. Most of all, we're tired of being hungry. The captains eat first, and we eat last, and lately there hasn't been a last.\"",
-      "\"And Brask the Thin has gone home,\" Pocket added. \"Ran all the way back to his mother's after the first day. Says he's never running for the Horde again.\"",
-      "She looked at the cooking fires along the bank, where Dunya's column was heating soup.",
-      "\"We heard you feed people,\" said Pocket. \"Even the ones who aren't yours. Is it true?\"",
+      "The river was wide and slow and brown, and the fog lay on it like a lid. Across it lay a chain of logs, with iron spikes along the top like the teeth of a comb.",
+      "\"A boom,\" said Osric. \"A fence across a river, so nothing can float past.\"",
+      "Beyond it waited the Horde's boats, nose to tail. On top of the boom, on a heap of old coats, somebody slept with a woolly hat over their eyes.",
+      "*Fwee-ooo,* went the snore, a slow whistle through the brim of the hat. That was Mott, who kept the crossing.",
+      "Osric's builders had come through that dawn with Tam's six wagons. In the first wagon, under a sack, rode a small brass lantern from the Marsh Witch, with a note tied to its handle.",
+      "Nobody had a plan.",
+      "Dunya's column had got there first. They were short of bread, but they had the soup on anyway, mostly water and onions. Across the water, the Horde's fires glowed through the fog. Somebody over there was singing, badly.",
+      "Out of the fog came a voice. \"Don't shoot! White flag! I've got a white flag!\"",
+      "A short, square woman came along the bank, waving a rag. Her red coat was buttoned one button too high all the way down, and a notched stick hung from her belt.",
+      "\"Sergeant Pocket,\" she said. \"Golden Farms company. What's left of it.\"",
+      "\"You were the Pike Lord's scout,\" said Hal. \"On the bridge.\"",
+      "\"Long time ago,\" said Pocket. \"The captains eat first, and we eat last, and lately there hasn't been a last.\" She looked at the soup, and swallowed. \"We heard you feed people. Even the ones who aren't yours. Is it true?\"",
       "\"It's true,\" said Dunya.",
-      "\"Then we'll come over,\" said Pocket. \"All of us. For bread. And we'll help you get across. But we need a way past those boats, or they'll see us leave and come after us.\"",
-      "So they made a plan, all of them together, round the fire, in the fog. And it was Osric who had the idea.",
-      "\"Lanterns,\" said Osric. \"The Horde's boats are waiting for something to come down the river. So let's give them something. We make rafts. Little ones, out of the spare logs. Put a lantern on each one, and push them out into the current, upstream of the boom. In the fog, all they'll see is the lights, coming down the river towards them, dozens of them. They'll think it's us.\"",
-      "\"And they'll row out to stop them,\" said Tobin slowly, \"into the middle of the river, in the dark, in the fog.\"",
-      "\"Where there are sandbanks,\" said Pocket. \"I know every one of them. They'll be stuck till morning.\"",
-      "\"And while they're stuck,\" said Osric, \"my builders burn the boom. Just the logs. Not the boats, not anybody. Just the boom.\"",
-      "They worked all night. Osric's builders made the rafts, small and flat, out of logs and rope, and Pocket's company crept along the far bank and set a lantern on each one. Pell lit the wicks, one by one, cupping each little flame with their hands. By midnight there were forty little rafts waiting in the shallows, each with a light that flickered in the fog like a star.",
+      "She filled a bowl from her own column's pot and held it out. Her people looked at each other. Then they shuffled along the log, without a word, to make room.",
+      "Pocket held the bowl in both hands, to feel the warm. \"Then we'll come over,\" she said. \"If you can get past those boats.\"",
+      "They made the plan round the fire, all together. For once, Tobin did not do the talking. He sat and listened.",
+      "Pell lit a lamp so they could see Tam's map. The fog took the light and spread it, until one small lamp looked like three, moving.",
+      "Osric stared at it. \"One light, and the fog makes it a crowd. Little rafts, a lantern on each, pushed out upstream. All the boats will see is lights coming.\"",
+      "\"They'll row out onto my sandbanks,\" said Pocket. \"I know every one of them. I've waded them in the dark for years.\" She drew them in the mud with her stick: here, and here, and a long one like a sleeping cat.",
+      "\"And while the boats are stuck, my builders burn the boom,\" said Osric. \"Not the boats, not anybody. Just the boom.\" He looked at the dark water. \"One day I'd like to build something here that lasts. Instead of setting fire to things.\"",
+      "The builders hammered with rags round their hammers, so the fog would not carry the sound. By midnight they had twenty-four rafts, made of driftwood and old crates and one door. Pell lit the wicks one by one, cupping each little flame.",
       "\"Now,\" whispered Tobin.",
-      "They pushed the rafts out into the current, all at once.",
-      "The lanterns drifted down the dark river, forty little lights in the fog, bobbing and turning. From the far bank came a shout, and then another, and then a great deal of shouting.",
-      "\"Boats coming! Hundreds of them! Row out! Row out!\"",
-      "The Horde's boats pushed off from the bank, oars splashing, and rowed hard into the middle of the river towards the lights. They rowed and rowed. And one after another, with a soft crunch, they ran onto the sandbanks that Pocket had known were there, and stuck fast in the mud, while the little lantern-rafts floated gently past them and away downstream.",
-      "*Thud.*",
-      "On the boom, Osric's builders got to work. They did not burn the boats, and they did not burn the bank. They lit a fire only on the logs of the boom itself, and the old dry wood caught quickly, and the chain sagged, and with a hiss of steam, the spiked boom broke apart and drifted away in pieces.",
-      "The noise woke Mott up.",
-      "The Gatekeeper sat up on their heap of coats, which was now on the riverbank where Dunya's soldiers had kindly carried it, pushed the woolly hat off their eyes, and looked around. The boom was gone. The boats were stuck on sandbanks, with their crews shouting at each other. Forty little lanterns were floating away down the river.",
-      "Mott began to laugh. It was a deep, slow, bubbling laugh, like a kettle starting to boil.",
-      "\"Oh,\" said Mott, wiping their eyes. \"Oh, that's the funniest thing I've seen in years. All those big boats, chasing little lights.\" They yawned, enormously. \"Well. That's my boom gone. I suppose that means I can have a proper sleep.\"",
-      "And they lay back down on their coats, pulled the hat over their eyes, and were snoring again before anybody could say goodbye.",
-      "By dawn the column was across the river, and Pocket's company with it. Forty hungry Horde soldiers sat round Dunya's cooking fires with bowls of soup, eating as if they had never eaten before. Some of them were crying a little. Pocket ate three bowls, very slowly, and then sat looking at the empty bowl as if it were a treasure.",
-      "\"Thank you,\" said Pocket.",
-      "Pell sat down beside Tobin, a little apart from the others. Pell had been quiet all night, ever since the boats ran aground.",
-      "\"Tobin,\" said Pell. \"Was that fair?\"",
+      "The lights drifted down the black river, wobbling and doubling in the fog.",
+      "\"Boats!\" somebody shouted on the far bank. \"Hundreds of them! Row out!\"",
+      "Oars splashed in the dark. Then the boats ran, one after another, onto the sandbanks.",
+      "*Thud.* *Thud.*",
+      "The shouts went thin and puzzled. \"We're stuck!\" \"So are we!\"",
+      "The builders burned the boom and nothing else, and the river carried the pieces away. Mott woke on the bank, coats and all. Dunya's soldiers had kindly carried them there. Mott looked at the stuck boats and laughed like a kettle starting to boil.",
+      "\"That's my boom gone,\" said Mott. \"I suppose that means I can have a proper sleep.\" And they did.",
+      "By dawn everyone was across. Pocket's company sat in a row along the log and ate. Pocket ate three bowls of soup, slowly, and then sat looking at the empty bowl as if it were treasure.",
+      "Pim's dawn page had come, and Dunya read it first. At the top, Pim had copied one line from the day before, underlined: *Reed Road: nothing this turn.*",
+      "Dunya's thumb stopped on it. Then she folded the corner of the page down, neatly, and passed it on. She said nothing at all.",
+      "Tobin looked only at the number at the bottom. *In the field: 240.*",
+      "\"Thirty,\" said Pocket, patting her stick. \"Three notches.\"",
+      "Tobin wrote it under Pim's number, and the sum came out at two hundred and seventy. It was the first time the count had gone up because somebody came *over*.",
+      "Later, Pell found him by the water. \"Tobin. Was that fair?\"",
       "\"Was what fair?\"",
-      "\"The lanterns. We tricked them. We made them think we were coming, and we weren't. They rowed out in the dark because of a lie we told them.\"",
-      "Tobin did not answer straight away. He looked at the river, and at the boats still stuck on the sandbanks, with their crews sitting on the sides, bored and wet but perfectly safe.",
-      "\"Nobody was hurt,\" he said slowly. \"And a trick on an enemy isn't the same as a lie to a friend. I'd never lie to you. Or to Dunya, or to Pocket.\" He stopped. \"But I'm not sure. I think it's a good question, Pell. I think you should keep asking it.\"",
-      "Pell nodded, and pulled their scarf up round their chin, and kept asking it, quietly, to themselves.",
-      "Back at the Keep, Pim wrote: *The river: open. The Golden Farms company: with us. Forty, and hungry.* Then Pim looked at the next line in the ledger, where Mara had written something in small, worried letters.",
-      "*Convoy of food on the bell road tomorrow. Twelve wagons. Something has been following our wagons in the shadows.*"
+      "\"The lanterns. They rowed out in the dark because of a lie we told them.\"",
+      "Out on the sandbanks, the crews sat bored and wet but perfectly safe. One of them was playing cards on an upturned bucket.",
+      "\"Nobody was hurt,\" said Tobin slowly. \"And a trick on an enemy isn't the same as a lie to a friend. I'd never lie to you. Or to Dunya.\" He stopped. \"But I'm not sure. I think you should keep asking it.\"",
+      "Pell pulled the grey scarf up round their chin, and kept asking it, quietly, to themselves."
      ],
      "audio": "audio/lore/book3-ch04.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.24,
-        8.91
-       ],
-       [
-        9.41,
-        28.37
-       ],
-       [
-        28.87,
-        35.38
-       ],
-       [
-        35.88,
-        36.48
-       ],
-       [
-        36.98,
-        42.74
-       ],
-       [
-        43.06,
-        45.66
-       ],
-       [
-        45.98,
-        51.34
-       ],
-       [
-        51.84,
-        66.49
-       ],
-       [
-        67.79,
-        70.55
-       ],
-       [
-        71.05,
-        76.65
-       ],
-       [
-        77.15,
-        91.42
-       ],
-       [
-        91.92,
-        103.21
-       ],
-       [
-        103.53,
-        111.52
-       ],
-       [
-        111.84,
-        157.86
-       ],
-       [
-        158.18,
-        171.83
-       ],
-       [
-        172.33,
-        177.22
-       ],
-       [
-        177.72,
-        185.14
-       ],
-       [
-        185.46,
-        187.88
-       ],
-       [
-        188.2,
-        203.69
-       ],
-       [
-        204.99,
-        211.3
-       ],
-       [
-        211.8,
-        230.51
-       ],
-       [
-        230.83,
-        238.39
-       ],
-       [
-        238.71,
-        246.74
-       ],
-       [
-        247.06,
-        254.51
-       ],
-       [
-        255.01,
-        273.12
-       ],
-       [
-        273.62,
-        276.18
-       ],
-       [
-        276.68,
-        280.26
-       ],
-       [
-        281.56,
-        291.5
-       ],
-       [
-        292.0,
-        295.73
-       ],
-       [
-        296.23,
-        313.83
-       ],
-       [
-        314.33,
-        315.23
-       ],
-       [
-        315.73,
-        331.07
-       ],
-       [
-        331.57,
-        333.66
-       ],
-       [
-        334.16,
-        350.46
-       ],
-       [
-        350.96,
-        356.61
-       ],
-       [
-        357.11,
-        373.49
-       ],
-       [
-        373.99,
-        381.11
-       ],
-       [
-        382.41,
-        399.63
-       ],
-       [
-        400.13,
-        402.75
-       ],
-       [
-        403.25,
-        410.65
-       ],
-       [
-        411.15,
-        414.8
-       ],
-       [
-        415.12,
-        416.31
-       ],
-       [
-        416.63,
-        422.73
-       ],
-       [
-        423.23,
-        432.88
-       ],
-       [
-        433.38,
-        451.09
-       ],
-       [
-        451.59,
-        457.48
-       ],
-       [
-        457.98,
-        469.99
-       ],
-       [
-        471.09,
-        478.0
-       ]
-      ],
-      "cues": [
-       [
-        35.93,
-        "snore",
-        1
-       ]
-      ],
-      "duration": 478.6
-     },
+     "timing": null,
      "prompts": []
     },
     {
@@ -3849,315 +2962,69 @@ window.FGW_LORE = {
      "title": "The Bell Road",
      "epilogue": false,
      "paragraphs": [
-      "The bell road left the Reed Road just past the river, and wound away across the fields to a grey stone monastery on a little hill. The monastery was called the Silent Bell, because its great bronze bell had not rung for years. It was the bell they had heard on the first day, far off, asking for help. Somebody inside had been ringing it as hard as they could, and then it had stopped.",
-      "That afternoon, Tam Greer's convoy came along the bell road: twelve wagons of flour and dried apples and salted fish from the Keep, for the army and for Pocket's hungry company. Tam drove the first wagon himself, with his hat pulled down over his ears.",
-      "They were halfway along the road when the other bell began.",
+      "The evening before, Dunya found Tobin under one of Tam's wagons. He had already checked the spokes on all six, and two horses' shoes. Now he was lying on his back in the mud with a lamp, going over the wheels again, because nobody else would do it right.",
+      "\"My places, Tobin,\" said Dunya. \"Tomorrow's turn.\"",
+      "\"Take them,\" said Tobin. \"Take the whole turn.\"",
+      "He did not look up. Dunya waited a moment for him to look. He did not.",
+      "So Dunya asked Ada, who had trained the first batch of trainees all summer, which of them worked hardest.",
+      "\"The ones who were in the yard before the sun was up,\" said Ada. \"Every morning. Even in the rain.\"",
+      "\"Then those,\" said Dunya. \"Not the shiny ones.\"",
+      "She wrote the list for Pim's page herself: two more squads of her shields, and two of the trainees.",
+      "The trainees came through at dawn, forty of them. Among them was a girl of about sixteen, with a fierce face and a short spear held much too tightly.",
+      "Her name was Bea.",
+      "\"Stay next to me,\" said Ada.",
+      "That afternoon the convoy lined up at the start of the bell road. Tobin was holding up a horse's hoof, frowning at a loose shoe, when Sir Florian rode up, gleaming.",
+      "\"Captain! The back of the convoy. Give us the place of honour! Where the danger is!\"",
+      "Dunya opened her mouth. She wanted her shields at the back.",
+      "Tobin had eleven other things in his head. The shoe. The sacks. Tam's map. Whether the trainees had eaten.",
+      "\"Yes,\" he said. \"Fine. The back.\"",
+      "It was quicker than arguing. Dunya shut her mouth again.",
+      "Six wagons rolled out along the bell road, with the trainees and Dunya's shields marching beside them. Tam drove the first, his hat pulled down over his ears. The old scar on his arm ached in the cold, and he rubbed it without noticing.",
+      "Above the road, on a little hill, stood a grey stone monastery, the Silent Bell. Its great bronze bell hung in the arch, wrapped up in cloth like a parcel.",
       "*Clang.*",
-      "It was not the monastery's bell. It was iron, and harsh, and very loud. On the monastery steps stood a broad woman in a red coat, with a great deal of red hair, swinging a hammer at an iron bell on a cart. She did not talk. She sang, very loudly and very nearly in tune.",
-      "\"Come down, my Horde, come down to the road! Come down from the fields and come down from the hills, and take me those wagons, and take me them quick!\"",
-      "*Clang.*",
-      "\"Captain Ring,\" said Pell. \"She calls the whole Horde with that bell. Every company that hears it comes.\"",
-      "And they came. From the fields on either side of the bell road, from the hills behind the monastery, red coats came running, more than any of them had seen since the first day.",
-      "There was no time to think. The Horde reached the last wagon before anyone could stop them. Its driver jumped clear, and the wagon was dragged off into the fields, flour and all.",
-      "\"One wagon gone,\" said Tam, white in the face. \"Eleven left.\"",
-      "\"Then eleven get through,\" said Dunya.",
-      "She stood up on the seat of Tam's wagon so everyone could see her.",
-      "\"The wagons have to keep moving,\" said Dunya. \"All the way to the Reed Road, and over the river, to the army. Somebody has to stay behind them and hold the road, so the Horde can't catch them. It'll be hard. It'll be long. I need volunteers.\"",
-      "For a moment nobody moved.",
-      "Then Hal Brennick stepped forward.",
-      "\"Me,\" said Hal.",
-      "He said it straight away, without looking at anybody, and he did not limp as he stepped forward, because he was trying very hard not to. Tobin saw it anyway. He had seen it every day since the gate.",
-      "\"Hal,\" said Tobin quietly. \"Your knee.\"",
-      "\"It's fine,\" said Hal.",
+      "Below it, Captain Ring was hammering an iron bell on a cart. She sang her orders, very loudly and very nearly in tune.",
+      "\"Come down, my Horde, come down to the road! And take me those wagons, and take me them quick!\"",
+      "Red coats came running. Dunya's shields closed in round the wagons like a fence, and the wheels kept turning.",
+      "Then somebody waved a Horde banner on a hill behind the convoy.",
+      "\"Think of the story, chaps!\" cried Florian.",
+      "At the front, Tobin heard hooves going the wrong way. He turned. Twenty plumes were bobbing away over the hill after the banner, bright as flags. Behind the last wagon there was nothing but road, and dust settling on it.",
+      "Red coats came up out of the ditch and grabbed the last wagon's horses. The wagon was dragged off into the field. A sack split as it went, and flour poured out, white across the road.",
+      "\"One wagon gone,\" said Tam, grey in the face.",
+      "\"Then five get through,\" said Dunya.",
+      "*Every place in the line is a promise.* Tobin heard his own words from the first morning. He did not say them.",
+      "Dunya climbed onto Tam's seat. \"Somebody stays behind the wagons and holds the road,\" she said. \"So everyone else gets away.\"",
+      "Hal stepped forward. He did not limp, because he was trying very hard not to. Tobin saw it anyway. He had seen it every day since the gate.",
+      "Tobin counted the shields he had. He counted the empty road at the back, where the knights should have been. Up by the bell, the Horde was gathering again.",
+      "Tobin opened his mouth to say no.",
+      "Hal looked at him. His eyes said, as plainly as words, *Please don't send me home.*",
+      "Tobin shut his mouth. He needed one more shield, and Hal was the nearest.",
+      "\"My knee's fine,\" said Hal.",
       "\"It isn't,\" said Sefa. It was the first thing she had said all day.",
-      "Hal looked at her, and for a moment his face went very tired. \"No,\" he said. \"It isn't. But I'm a flanker, and I'm the best you've got at holding a road, and the wagons need holding for. I'll stand still. Standing still I can do.\"",
-      "Then Osric stepped up beside him. \"And I'll come too,\" said Osric. \"Somebody has to keep the rearguard cheerful. Did you hear the one about the bell that couldn't stop ringing?\"",
-      "\"Please, no,\" said Hal, and a few people laughed, and after that the others stepped forward one by one, until there was a rearguard of twenty, standing across the bell road with their shields together.",
-      "Just then the gate's turn came round, and something came down the bell road from the river at a run: a new squad, just through from the Keep. They were flankers, quick and light, with short spears. And they were very, very young.",
-      "The first trainees. Pim had sent them to fill the ranks. They had trained in the Keep's yard all summer, and they knew all the right moves, and none of them had ever seen a real fight.",
-      "The youngest-looking of them was a girl of about sixteen, with a fierce face and a short spear held much too tightly.",
-      "\"Bea,\" she said to Ada, when Ada asked her name. \"Flanker. First batch. Where do you want us?\"",
-      "\"With the rearguard,\" said Ada, who had come down with the convoy to meet the new trainees. \"Stay next to me.\"",
-      "The Horde charged.",
-      "It was a big charge, a shouting, stamping, red-coated charge, with Captain Ring's bell clanging behind it. The rearguard braced. Hal set his feet. And Bea, at the end of the line, froze.",
-      "She did not mean to. Her legs simply stopped working. She stood with her short spear in her hands and her mouth open, staring at the Horde coming towards her, and she could not move at all.",
-      "Ada grabbed her by the collar and pulled her back into the line, just as the charge hit.",
-      "\"Shields,\" said Ada, very calmly, right in Bea's ear. \"Shoulder to shoulder. Don't look at all of them. Look at the one in front of you. That's all. Just the one.\"",
-      "Bea looked at the one in front of her. Her legs started working again.",
-      "The rearguard held the bell road all afternoon and into the evening. They did not try to win. They only tried to stay. Every time the Horde charged, the shields met it. Every time the Horde fell back, the rearguard stepped back too, a few steps, still between the Horde and the wagons, and the wagons rolled on.",
-      "Behind them, the eleven wagons reached the Reed Road. Then the river. Then they were across.",
-      "And while all this was happening, on the Hill Road, out of sight, Wend's archers did something else. They crept over the hill to the Horde camp beside the old portal in the Pines, which had been left nearly empty when Captain Ring's bell called everyone to the bell road. The archers walked in, chased off the few guards who were left, and stood round the old ring of gears. A builder found the missing gear in the brambles and fitted it back.",
-      "*Click.*",
-      "The old portal turned. It went silver.",
-      "It was nearly dark when Hal's knee gave way.",
-      "He did not fall. He just sat down, very suddenly, in the middle of the road, with his face gone white, and he could not get up. The Horde saw it, and surged forward.",
+      "\"I'll stand still,\" said Hal. \"Standing still I can do.\"",
+      "Tobin said nothing. Saying nothing was quicker.",
+      "\"I'll come,\" said Osric. \"Did you hear the one about the bell that couldn't stop ringing?\"",
+      "\"Please, no,\" said Hal. People laughed, and stepped up beside him, until twenty stood across the road.",
+      "The Horde charged. Bea, at the end of the line, froze.",
+      "Ada pulled her back by the collar. \"Don't look at all of them. Look at the one in front of you. Just the one.\"",
+      "Bea looked at the one in front of her, and her legs started working again.",
+      "The line leaned in to shove the Horde back. It was the wrong thing. The line bent in the middle like a bow, and two shields tipped.",
+      "\"Don't push!\" called Hal. \"Hold. Step back. Hold.\"",
+      "They held. They stepped back. They held again, until they found it like the beat of a song: hold, step, hold, step. Down the line, a trainee was whispering, \"Just the one, just the one.\" Bea's spear shook, but she stayed in her place.",
+      "They did not try to win. They only tried to stay.",
+      "Every step back, Tobin saw Hal's knee take it.",
+      "Ahead, the five wagons rolled over the hill and away. Far off on the Ash Road, Ring's bell had emptied the Horde camp by the Larchwood ring, and Wend's archers walked in and fitted the missing gear.",
+      "Near dark, Hal sat down in the road, white in the face, and could not get up.",
       "\"Nobody gets left behind,\" said Dunya.",
-      "Four of the rearguard lifted Hal onto a shield and carried him. The others closed the gap where he had been and kept stepping back, step by step, still holding, all the way down the bell road.",
-      "Then, from the monastery on the hill, a different bell began to ring.",
-      "It was the old bronze bell of the Silent Bell, and it rang deep and round and warm, louder than it had rung in years. On the monastery tower, a line of monks in brown robes was pulling on the ropes, and one of them, a round man with a big nose and spectacles mended with string, was laughing as he pulled.",
-      "\"That's the Bell Keeper,\" said Pell in surprise. \"From the Crossing, in the old stories. He's a monk now?\"",
-      "\"Why did the iron bell go quiet?\" the Bell Keeper shouted down, merrily. \"Because it was out-rung!\"",
-      "Captain Ring stopped swinging her hammer. She listened to the bronze bell ringing over her iron one, deeper and fuller, with all the monks singing under it. And the Horde, which had come at the sound of her bell, heard a different bell now, and did not know which one to follow, and wandered off into the fields in twos and threes.",
-      "Ring put her hammer down. She sat on the steps of her cart, and she did not sing anything at all.",
-      "That night, Hal was carried home through the gate.",
-      "Tobin walked beside the shield all the way to the silver ring. Hal lay very still, with his eyes shut, and Sefa's bandage round his knee.",
-      "\"Don't you dare get better without me,\" said Tobin.",
-      "Hal opened one eye. \"Hold the road,\" he said. \"I'll be back for the end.\" And then the silver closed behind him.",
-      "In the cellar, Pim wrote it all down. *One wagon lost. Eleven through. Hal: home, hurt. The first trainees: through.* And at the bottom of the page, in bigger letters than usual: *The Pines portal: open. Two more squads a turn.*",
-      "Out on the Reed Road, Tam counted the sacks in the eleven wagons, twice, the way Mara had taught him.",
-      "The count was wrong. There were fewer sacks than there should have been. Not a whole wagon's worth. Just a few, here and there, as if someone had been taking a little from every wagon, every night, for a long time."
+      "They lifted him onto a shield, and Tobin took one corner himself. Up on her cart, Ring sang to an empty road until her voice gave out.",
+      "At dusk the bronze bell rang out, deep and round. Somebody had unwrapped it.",
+      "The Abbot of the Bell stood in the doorway and sang instead of talking. *Bring in the hurt. Bring in every side.*",
+      "Inside, on the stone floor, lay rows of the hurt, red coats beside the Keep's, far more than the monks could manage. A Horde soldier with a bandaged head passed his cup of water to the boy beside him, who was one of Dunya's. Sefa went from row to row and did not stop.",
+      "Tobin knelt by Hal.",
+      "\"Don't look like that,\" said Hal. \"I chose to stand.\"",
+      "\"And I let you,\" said Tobin."
      ],
      "audio": "audio/lore/book3-ch05.mp3",
-     "timing": {
-      "paras": [
-       [
-        3.9,
-        22.8
-       ],
-       [
-        23.3,
-        37.42
-       ],
-       [
-        37.92,
-        41.5
-       ],
-       [
-        42.0,
-        42.6
-       ],
-       [
-        43.1,
-        58.21
-       ],
-       [
-        58.71,
-        67.93
-       ],
-       [
-        68.43,
-        69.03
-       ],
-       [
-        69.53,
-        76.04
-       ],
-       [
-        76.54,
-        85.97
-       ],
-       [
-        87.27,
-        97.23
-       ],
-       [
-        97.73,
-        103.3
-       ],
-       [
-        103.62,
-        106.63
-       ],
-       [
-        107.13,
-        111.42
-       ],
-       [
-        111.92,
-        127.23
-       ],
-       [
-        127.73,
-        130.2
-       ],
-       [
-        130.7,
-        133.32
-       ],
-       [
-        133.82,
-        135.91
-       ],
-       [
-        136.41,
-        147.33
-       ],
-       [
-        147.83,
-        152.08
-       ],
-       [
-        152.4,
-        154.85
-       ],
-       [
-        155.17,
-        160.15
-       ],
-       [
-        160.65,
-        177.52
-       ],
-       [
-        178.02,
-        189.37
-       ],
-       [
-        189.87,
-        201.34
-       ],
-       [
-        202.64,
-        214.52
-       ],
-       [
-        215.02,
-        224.79
-       ],
-       [
-        225.29,
-        232.35
-       ],
-       [
-        232.85,
-        239.17
-       ],
-       [
-        239.49,
-        246.57
-       ],
-       [
-        247.07,
-        248.73
-       ],
-       [
-        249.23,
-        260.11
-       ],
-       [
-        260.61,
-        270.83
-       ],
-       [
-        271.33,
-        276.6
-       ],
-       [
-        277.1,
-        286.85
-       ],
-       [
-        287.35,
-        291.56
-       ],
-       [
-        292.86,
-        308.75
-       ],
-       [
-        309.25,
-        314.84
-       ],
-       [
-        315.34,
-        335.97
-       ],
-       [
-        336.47,
-        337.07
-       ],
-       [
-        337.57,
-        340.81
-       ],
-       [
-        342.11,
-        345.25
-       ],
-       [
-        345.75,
-        354.81
-       ],
-       [
-        355.31,
-        358.63
-       ],
-       [
-        359.13,
-        369.55
-       ],
-       [
-        370.05,
-        374.27
-       ],
-       [
-        374.77,
-        391.3
-       ],
-       [
-        391.8,
-        398.84
-       ],
-       [
-        399.16,
-        405.97
-       ],
-       [
-        406.47,
-        422.25
-       ],
-       [
-        422.75,
-        428.43
-       ],
-       [
-        429.73,
-        432.91
-       ],
-       [
-        433.41,
-        441.47
-       ],
-       [
-        441.97,
-        445.7
-       ],
-       [
-        446.2,
-        455.72
-       ],
-       [
-        456.22,
-        469.11
-       ],
-       [
-        469.61,
-        476.07
-       ],
-       [
-        477.17,
-        488.29
-       ]
-      ],
-      "cues": [
-       [
-        42.05,
-        "clang",
-        1
-       ],
-       [
-        68.48,
-        "clang",
-        1
-       ],
-       [
-        336.52,
-        "click",
-        1
-       ]
-      ],
-      "duration": 488.89
-     },
+     "timing": null,
      "prompts": []
     },
     {
@@ -4165,289 +3032,65 @@ window.FGW_LORE = {
      "title": "Shadows and Shields",
      "epilogue": false,
      "paragraphs": [
-      "The Golden Farms lay along the Hill Road, in a long valley of wheat fields and orchards and red-roofed barns. Once they had fed the whole old kingdom. Now the Horde lived off them.",
-      "\"That's why they're so strong,\" said Pocket, standing on a hill with Tobin and Wend and looking down at the valley. \"Every company that marches against you has a full belly, from these farms. And every farmer in that valley has an empty one.\"",
+      "At dawn they brought Hal to the Larchwood ring, which turned now. Sir Florian had lent his lovely horse to pull Hal's litter, so Hal came along the Ash Road at the back, with his leg strapped straight.",
+      "\"I've always wanted to ride at the back,\" said Hal. \"The place of honour.\"",
+      "Florian came and stood by Tobin. For once he was not smiling.",
+      "\"I say,\" he said quietly. \"Was that... because of us?\"",
+      "Tobin looked at him. Then he looked at Hal.",
+      "\"No,\" said Tobin. \"It was because of me.\"",
+      "He told Florian, kindly, that the knights should go home. He needed people who stayed where they were put.",
+      "\"Parades are more my line, really,\" said Florian, not offended in the least. \"We're awfully good at parades.\"",
+      "\"Hold the road,\" said Hal. \"I'll be back for the end.\" He poked Tobin in the chest. \"And stop checking everybody's straps. You look tired.\"",
+      "The ring went silver, and the knights rode through, shining, with Hal in the middle of them.",
+      "Pim's page had come with the turn. *350. Knights: 20, home. Hal: home.* Pim had written *329*, and then, beside it, very small: *the one is Hal.* Underneath: *Six places a turn now. Nobody to fill them.*",
+      "Pell read it over Tobin's arm, then looked from the page to the ring, and back.",
+      "\"Six,\" said Pell. \"Two more than the gate alone, because of this ring. The gate sends people to every ring we hold. Hold another, and it's eight.\"",
+      "\"I heard you,\" said Tobin. \"The first time.\"",
+      "Pell went a little pink, and looked pleased.",
+      "Dunya waited until she and Tobin were alone by the ring. She rubbed her thumb over the old dent in her shield.",
+      "\"You promised me the next places,\" she said. \"Then you gave them to the shiniest squad at the gate, and you didn't tell me. I read it on Pim's page.\"",
+      "Tobin looked at the ground. It told him nothing. He did not make an excuse.",
+      "\"I didn't ask you. I didn't listen. I chose the one who talked loudest, because it was quicker.\"",
+      "Dunya waited.",
+      "\"When I was twelve, the river came up at the ford,\" said Tobin. \"I asked the other children to help me sandbag the wall. They all went to the harvest fair. I held it on my own, all night, and it held. Nobody even noticed. So I stopped asking. I do everything myself. And then there's no time left to choose properly.\"",
+      "Dunya was quiet for a long time. Her thumb went round and round the dent.",
+      "\"People always give me the last place,\" she said. \"They think I'll manage.\" She took a breath. \"I do manage. That's not the same as being all right.\"",
+      "\"No,\" said Tobin. \"I'm sorry.\"",
+      "\"Then choose the ones who turn up, Tobin. Not the ones who shine.\"",
+      "She hitched her shield onto her back and went to find her column. After a moment Tobin went with her, and this time he carried the cooking pot.",
+      "Along the Hill Road lay the Golden Farms, all wheat and orchards and red-roofed barns. Pocket stood on the hill above them and pointed. \"Every Horde company eats from these.\"",
       "\"Then we take the farms,\" said Tobin.",
-      "\"Not take them,\" said Mara.",
-      "She had come through the gate that morning herself, for the first time, with her ledger under her arm and her spectacles on a string. She was older than anyone else in the army, and slower on the hills, but she had wanted to see the farms.",
-      "\"We don't take them,\" said Mara. \"We give them back. And then we feed the people who stayed.\"",
-      "So that was what the army did, for a week.",
-      "Tam drove the wagons down the Hill Road, and at every farm they stopped. The soldiers mended fences and dug ditches and planted seed. The builders fixed the roofs of the barns. The cooks made soup for the farmers who had stayed behind, thin and tired people who had hidden in their cellars when the Horde came. And Mara sat at the tailboard of the last wagon each evening and wrote it all in her ledger.",
-      "It was not the kind of ledger she had kept in the old days. It did not count only sacks. It said things like: *Farm with the blue door: roof mended. Six people fed. One cow found.* And: *Orchard by the stream: two families home.* Every evening the count of people went up.",
-      "And every evening, the Horde companies that came to the farms for their supper found the barns empty and the farmers gone over to the other side, and went away hungry. Without the farms, they could not all march together. They had to split up and go looking for food, one company here and one company there. And one company at a time, Tobin's squads met them, and beat them, and sent them home.",
-      "\"Defeat in detail,\" said Pell, who liked to know the names of things. \"You can't beat a big army all at once. So you wait until it splits into small ones.\"",
-      "\"I call it waiting until they're hungry,\" said Osric.",
-      "With the first gold from the farms, Mara did something nobody expected. She hired help.",
-      "The help arrived on the third morning in a great clatter of hooves: forty riders on tall horses, with bright armour and feathered helmets, and a woman at the front with a grin as wide as the valley.",
-      "\"CAPTAIN CLATTER!\" she shouted, before anybody had asked. \"Free company, riders for hire! Fastest horses in all the land! We've won against the wind, and the rain, and my own shadow, and a goat called Gerald, though he says he won.\"",
-      "\"You're Captain Clatter,\" said Pell, delighted. \"From the old stories. The big race.\"",
-      "\"The very same,\" said Clatter. \"Older, wiser, faster. The Horde never paid me properly. Your Mara pays in gold, on time, every week. That's a contract I like.\" She winked at Mara. \"As long as the gold keeps coming, my riders are yours.\"",
-      "Mara wrote it in the ledger: *Clatter's riders: hired. Forty. Paid weekly. Do not be late.*",
-      "Through the gate that week also came a squad of apprentices from the wizards' school, young and eager, who threw sparks instead of fire. And every time the gate turned, it brought six squads now, because the old portal in the Pines was turning too.",
-      "But every night, things went missing.",
-      "It happened at dusk, when the shadows of the barns grew long across the fields. A sack of flour would vanish from a wagon. A basket of apples. A coil of rope. The guards never saw anyone. Sometimes, just as the light went, they heard a giggle.",
-      "\"He's coming through the line,\" said Dunya grimly, on the fifth evening. \"I don't know how. My shields are all in their places.\"",
-      "Ada said nothing for a while. Then she took out her bent notebook, the one she never showed anyone, and opened it on the tailboard of the wagon.",
-      "\"I write everything down,\" said Ada. \"Where we stand. Who goes where.\" She turned the pages. \"Look. Here's our line on the bell road, before the rearguard. Dunya in the middle. Hal on the left end, where the hedges have the most gaps.\"",
-      "She turned another page.",
-      "\"And here's our line now.\"",
-      "There was Dunya in the middle. There were the shields. And on the left end, where Hal used to stand, there was nothing at all. Just a gap.",
-      "\"Nobody's been standing there since Hal went home,\" said Ada. \"That's where he comes in.\"",
-      "Dunya looked at the notebook for a long moment. Then she picked up her shield.",
-      "\"Then somebody stands there,\" she said.",
-      "\"Me,\" said a voice, a bit shakily. It was Bea, the young trainee, holding her short spear tightly. \"I'm a flanker. Hal was a flanker. It should be a flanker.\"",
-      "Dunya looked at her. She remembered the bell road, and the girl who froze.",
+      "\"We give them back,\" said Mara. She had come through with her pay book under her arm.",
+      "So for a week the army mended roofs and sowed winter wheat and picked apples. Osric mended the roof of the farm with the blue door himself, whistling, and fell through it only once. In its barn, Sefa kept eight of the hurt from the bell road, who were still too sore to move. Mara's pay book counted people. *Farm with the blue door: roof mended. Six people fed. One cow found.*",
+      "On the third day a hungry Horde company marched in, all on its own, and found the barns empty. The army met it at the farm gate. Its captain held out the Marshal's order. It had been read so often that it had gone soft as cloth, and the black thumb was still on it.",
+      "\"We were told there'd be food,\" said the captain.",
+      "\"Not for marching,\" said Tobin.",
+      "The company looked at the order, and at the farms, and went home.",
+      "With gold from the Keep, Mara hired forty riders who had left the Horde. They came over the hill at a gallop and stopped all at once in a spray of mud.",
+      "\"CAPTAIN CLATTER!\" shouted the one in front, grinning. \"We came second to a goat once. Lovely view. Pay on the first of the month. Every month. Riders who aren't paid don't ride.\"",
+      "Every dusk, sacks vanished from the carts, and once a guard heard a giggle in the dark.",
+      "Ada opened her bent notebook. \"Our line on the bell road. Hal on the left end.\" She turned the page. \"Our line now.\"",
+      "On the left end, where Hal used to stand, there was nothing at all. Just a gap.",
+      "\"I'll stand...\" Tobin began.",
+      "His mouth was open, exactly as it had been on the bell road. This time he shut it for the right reason.",
+      "\"Who should stand there?\" he asked.",
+      "\"Me,\" said Bea. \"I'm a flanker. Hal was a flanker. It should be a flanker.\"",
+      "Tobin looked at Dunya, and asked her with a look.",
       "\"All right,\" said Dunya. \"But I'll stand next to you.\"",
-      "That night, Dunya and Bea stood at the left end of the line, in the gap where Hal used to be, with Dunya's big round shield beside Bea's small one.",
-      "They did not have long to wait.",
-      "A shadow moved among the barns. A grey cloak flitted low and fast along the hedge, heading straight for the gap that had always been there. Bea saw it coming. Her legs did not freeze. She looked at the one in front of her, just the one, the way Ada had told her, and she stepped into its way.",
+      "On the fifth evening, a grey cloak slipped low along the hedge, straight for the gap. Bea looked at the one in front of her, just the one, and stepped into its way.",
       "*Thump.*",
-      "The shadow ran straight into Bea's shield and sat down hard on the ground. Its hood fell back. It was a young man with a thin, clever face and a lot of untidy hair, and his arms were full of apples.",
-      "\"Oh,\" he said. \"There's somebody there now.\"",
-      "\"Shadow Lisk,\" said Pell, coming up with a lantern. \"The Horde's best raider.\"",
-      "Lisk looked up at them all. He did not giggle. He looked at the apples in his arms, and at Bea's shield, and at Ada's notebook, which she was still holding.",
-      "\"Fair's fair,\" said Lisk. \"You found the gap.\" He sighed. \"The thing is, the Horde captains don't feed us either. I've been taking from your wagons to feed the scouts. They're as hungry as Pocket's lot were.\"",
+      "A thin young man sat down hard, his arms full of apples.",
+      "\"Oh,\" he said. \"There's somebody there now. I'm Lisk. I'm the Horde's raider. So I raid. Nobody ever asked me to be on a side.\"",
       "\"You could have asked,\" said Mara.",
-      "Lisk blinked. It had clearly never occurred to him.",
-      "Tobin crouched down beside him. \"You know how a line gets broken,\" said Tobin. \"So you know how it gets mended. And you can slip anywhere without being seen. Would you scout for us, instead of stealing from us?\"",
-      "Lisk looked at him for a long time. \"A second chance,\" he said slowly. \"I'll try not to waste it.\"",
-      "At the end of the week, the Golden Farms were green again, and the barns were full, and the farmers were home.",
-      "Pocket came to Tobin that last evening, turning her notched stick over in her hands.",
-      "\"Half my company want to stay,\" she said. \"Here, on the farms. They've been soldiers all their lives, and they've never had a home. They've been planting seed all week, and they say it's the first thing they've done that they're proud of.\" She looked down at the stick. \"I want to stay too. If that's all right.\"",
-      "Tobin was sorry to lose them. Twenty fewer soldiers was a lot, when you were always the smaller army. But he thought about the farm with the blue door, and the orchard by the stream, and the soup.",
-      "\"It's more than all right,\" said Tobin. \"It's what we came for.\"",
-      "So Pocket stayed on the Golden Farms with twenty of her company, and the rest marched on with the army.",
-      "That night, Pim wrote: *Six squads a turn. Clatter's riders: hired. Lisk: our scout. Half the Golden Farms company: home, on the farms.* And then Ada came back from the top of the highest hill with her notebook open.",
-      "\"There's another ring of gears,\" she said, \"in the Brass Hills. Far off. I could see it shine.\"",
-      "From somewhere across the roads, as the dark came down, they heard a voice. It was a huge, flat, clanging voice, and it was saying the same word over and over, and every time it said the word, something went *clang*."
+      "\"You know how a line gets broken,\" said Tobin. \"So you know how it gets mended. Would you scout for us, instead of stealing from us?\"",
+      "\"A second chance,\" said Lisk slowly. \"I'll try not to waste it.\" He gave back the apples. All but one.",
+      "At the week's end, Pocket came to Tobin, turning her notched stick over in her hands.",
+      "\"Half my company want to stay. Fifteen, counting me. They say farming is the first thing they've done that they're proud of.\"",
+      "Tobin counted. Forty riders in, and one thief. Fifteen out, to the farms.",
+      "\"Stay,\" he said. \"It's what we came for.\""
      ],
      "audio": "audio/lore/book3-ch06.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.3,
-        14.54
-       ],
-       [
-        15.04,
-        34.33
-       ],
-       [
-        34.65,
-        37.85
-       ],
-       [
-        38.17,
-        40.96
-       ],
-       [
-        41.46,
-        53.79
-       ],
-       [
-        54.29,
-        60.51
-       ],
-       [
-        61.81,
-        64.73
-       ],
-       [
-        65.23,
-        85.37
-       ],
-       [
-        85.87,
-        100.74
-       ],
-       [
-        101.24,
-        119.99
-       ],
-       [
-        120.49,
-        130.01
-       ],
-       [
-        130.33,
-        133.72
-       ],
-       [
-        135.02,
-        140.67
-       ],
-       [
-        141.17,
-        151.92
-       ],
-       [
-        152.42,
-        167.25
-       ],
-       [
-        167.57,
-        173.75
-       ],
-       [
-        174.07,
-        190.34
-       ],
-       [
-        190.84,
-        196.81
-       ],
-       [
-        197.31,
-        210.29
-       ],
-       [
-        211.59,
-        214.27
-       ],
-       [
-        214.77,
-        227.96
-       ],
-       [
-        228.46,
-        236.74
-       ],
-       [
-        237.24,
-        245.5
-       ],
-       [
-        246.0,
-        261.16
-       ],
-       [
-        261.66,
-        263.79
-       ],
-       [
-        264.29,
-        265.97
-       ],
-       [
-        266.47,
-        273.76
-       ],
-       [
-        274.26,
-        279.81
-       ],
-       [
-        280.31,
-        284.93
-       ],
-       [
-        285.43,
-        288.54
-       ],
-       [
-        288.86,
-        298.57
-       ],
-       [
-        299.07,
-        303.5
-       ],
-       [
-        304.0,
-        308.31
-       ],
-       [
-        309.61,
-        317.63
-       ],
-       [
-        318.13,
-        320.47
-       ],
-       [
-        320.97,
-        335.95
-       ],
-       [
-        336.45,
-        337.3
-       ],
-       [
-        337.8,
-        348.94
-       ],
-       [
-        349.44,
-        353.0
-       ],
-       [
-        353.32,
-        359.24
-       ],
-       [
-        359.74,
-        367.87
-       ],
-       [
-        368.37,
-        382.38
-       ],
-       [
-        382.7,
-        385.59
-       ],
-       [
-        386.09,
-        389.61
-       ],
-       [
-        390.11,
-        404.81
-       ],
-       [
-        405.31,
-        413.26
-       ],
-       [
-        414.56,
-        420.51
-       ],
-       [
-        421.01,
-        425.85
-       ],
-       [
-        426.35,
-        454.82
-       ],
-       [
-        455.32,
-        465.82
-       ],
-       [
-        466.32,
-        470.95
-       ],
-       [
-        471.45,
-        477.45
-       ],
-       [
-        477.95,
-        490.72
-       ],
-       [
-        491.22,
-        497.42
-       ],
-       [
-        498.52,
-        509.92
-       ]
-      ],
-      "cues": [],
-      "duration": 510.52
-     },
+     "timing": null,
      "prompts": []
     },
     {
@@ -4455,305 +3098,63 @@ window.FGW_LORE = {
      "title": "The Iron Wall",
      "epilogue": false,
      "paragraphs": [
-      "\"HOLD! HOLD! HOLD! ADVANCE! HOLD! HOLD!\"",
-      "*Clang.*",
-      "The Iron Wall stretched across all three roads at once, from the marsh on the left to the hills on the right. It was not made of stone. It was made of soldiers in plate armour, standing shoulder to shoulder, with a long row of crossbows poking out between their shields. And in the middle of it, taller than anyone, wrapped from head to toe in grey iron with a helmet like an upside-down bucket, stood the Iron Captain.",
-      "\"ADVANCE! HOLD! ADVANCE! ADVANCE! HOLD!\"",
-      "*Clang. Clang.*",
-      "It was noon, and the sun beat down on the iron, and the whole army had come up to face the wall: Tobin's squads on the Ash Road, Dunya's column on the Reed Road, Wend's archers on the Hill Road, and behind them, Clatter's riders, stamping and jingling. With them now walked the monks of the Silent Bell, who had followed the army ever since the bell road. And through the gate that morning had come something new from the Keep's foundry: two tanks, great slow soldiers in armour so thick they clanked like kitchens.",
-      "\"Look at her soldiers,\" said Osric. \"They don't know whether they're coming or going.\"",
-      "It was true. Every time the Iron Captain shouted \"advance,\" some of her soldiers stepped forward. Every time she shouted \"hold,\" some of them stopped. Since she shouted both, over and over, the wall wobbled along the roads like a jelly, never quite moving and never quite still.",
-      "\"She's not very good at orders,\" said Osric.",
-      "\"She doesn't need to be,\" said Tobin. \"That wall goes across all three roads. We can't get round it. And if we hit it, those crossbows will hit back.\"",
-      "Then the bad news came.",
-      "Lisk came slipping back through the lines from the hills, where he had been scouting, and his clever face was not giggling at all.",
-      "\"The courier,\" said Lisk. \"The one Mara sent through the gate to the Brass Hills, with the riders' pay and the map of the new portal. He never got there. His horse came back without him. I followed the tracks into the hills and lost them in the rocks.\"",
-      "Mara closed her ledger very slowly.",
-      "\"That was the pay,\" she said. \"For the whole month. For the riders.\"",
-      "Captain Clatter had been listening. For once she was not grinning.",
-      "\"I'm sorry,\" said Clatter, and she meant it. \"I truly am. You've been good to us, and I like your army. But my riders have families, and a free company rides for pay. That's the bargain. No pay, no riders.\" She took off her feathered helmet and turned it round in her hands. \"We'll ride home today. If the gold ever turns up, send word. We'll come back. We're very fast.\"",
-      "So the riders rode away down the Hill Road, forty of them, in a great clatter of hooves, and the army watched them go and felt very small.",
-      "\"We promised them,\" said Pell quietly. \"We promised to pay them every week.\"",
-      "\"We did,\" said Mara. She opened the ledger again and wrote it down, plainly, the way she wrote everything. *Clatter's riders: gone. Our promise: broken, by bad luck. Owed: one month.* \"A promise to people matters as much as a store of grain,\" she said. \"Sometimes more. We will pay it, when we can.\"",
-      "And the bad news was not finished. There were wounded in the army now, from the bell road and the farms: soldiers with bandaged arms and sore heads, who needed beds and quiet. Sefa looked at them, and at the hard road ahead, and made up her mind.",
-      "\"I'll take them home,\" said Sefa. \"Through the gate. They'll mend faster in the Keep.\"",
-      "\"We need you,\" said Tobin.",
-      "\"You need them mended more,\" said Sefa. \"I'll come back.\" And she said nothing else, which was the most Sefa thing she could have done.",
-      "Mara went too. \"Somebody has to find a month's pay,\" she said, tucking the ledger under her arm, \"and it won't be found out here.\"",
-      "So Tobin stood in front of the Iron Wall with fewer soldiers than he had had in a week. No riders. No courier. No portal in the Brass Hills. And the Iron Captain clanging in front of him.",
-      "\"ADVANCE! HOLD! ADVANCE!\"",
-      "\"We hit the whole wall at once,\" said Tobin. \"Every road. Shields in front. If we all push together...\"",
-      "He stopped. Sefa had not gone yet. She was standing by the gate with the wounded, and she had been watching the wall for an hour, the way she watched everything: quietly, all the way through.",
-      "\"Sefa,\" said Tobin. \"You've been watching. What do you see?\"",
-      "Sefa said nothing for a moment. Then she said one thing, once, clearly.",
-      "\"Watch their feet. The far end, on the Hill Road, has the newest soldiers. They step forward every time she says advance. They're always a step ahead of the rest. That end is thin.\"",
-      "Tobin looked. She was right. On the Hill Road, at the right-hand end of the wall, the soldiers kept stepping forward and back, forward and back, and every time they stepped forward, the wall behind them stretched thin as a thread.",
-      "\"Say it once more,\" said Tobin. \"So I'm sure.\"",
-      "\"The far end,\" said Sefa. \"On the Hill Road.\"",
-      "\"Thank you,\" said Tobin.",
-      "So they did not hit the whole wall. They hit one end of it, all together.",
-      "Every squad in the army slipped across the fields to the Hill Road, quietly, behind the hedges. Wend's archers. Dunya's shields. The two great clanking tanks. The monks, walking in front with their staffs. Tobin's spearmen. They gathered behind the last hedge before the far end of the wall, more of them than the wall had there, many more.",
-      "\"ADVANCE!\" boomed the Iron Captain.",
-      "The soldiers at the far end stepped forward.",
-      "\"Now,\" said Tobin.",
-      "The whole army came through the hedge at once and struck the far end of the wall. The tanks went first, slow and enormous. The shields came behind. And the far end of the Iron Wall did not break. It folded. It swung back, like a door on a hinge, and all the soldiers in the wall found themselves facing the wrong way, with the army coming at them from the side.",
+      "That evening on the Golden Farms, Pim's dawn page was still in Tobin's pocket. *Two tanks, or the iron for Osric's bridge. Not both.*",
+      "Tobin went and found Osric. \"Pim's page,\" he said. \"Tell me about the bridge.\"",
+      "Osric wiped his hands on his coat and unfolded a drawing by the fire. It showed a bridge over the river, with seven arches.",
+      "\"No more rafts,\" said Osric. \"No more fog and hoping. Just wagons rolling over in the rain. A bridge lasts a hundred years.\"",
+      "\"Two tanks,\" said Dunya, \"and the Iron Wall comes down this week.\"",
+      "Both of them were right. That was the trouble.",
+      "\"The tanks,\" said Tobin at last. \"After the war, the iron goes to your bridge. All of it.\"",
+      "Osric folded the drawing. \"Then I'll hold you to it.\"",
+      "At first light it was the first of the month. Captain Clatter's riders stood by the Larchwood ring in a long jingling row. Mara sat at the pay table with her pay book open.",
+      "The ring went silver. \"The tanks, Pim,\" said Tobin, through it.",
+      "First came the money chest, with Pim's dawn page tied to its lid. Mara counted. Then she counted again. The grin went slowly off Clatter's face.",
+      "*Chest short,* said the page. *Wagons late in the autumn rain. You have your own savings.*",
+      "\"If I pay from my purse, the book says all is well, and it isn't,\" said Mara. \"Then next month is short too, and the month after. I'll show her the book.\"",
+      "She turned the pay book round so Clatter could read it, tipped the chest out on the table, and showed her every coin.",
+      "Clatter took off her feathered helmet and turned it round in her hands.",
+      "\"I'm sorry,\" she said. \"You've been straight with us. But my riders have families, and a free company rides for pay. If the gold ever turns up, send word. We're very fast.\"",
+      "Nobody shouted *CAPTAIN CLATTER!* this time. The riders went down the Hill Road at a walk, and the field by the ring felt bigger, and much quieter.",
+      "Mara wrote it down plainly. *Clatter's riders: gone. Our promise: broken, by bad luck. Owed: one week.*",
+      "Behind her the tanks came through the silver: great slow soldiers in armour so thick they clanked like kitchens.",
+      "Sefa's eight hurt had come down from the barn in the dark, on carts, to go home with the turn.",
+      "\"I'll take them,\" said Sefa. \"They'll mend faster in the Keep.\"",
+      "\"We need you,\" said Tobin. \"There's nobody else who can set a bone.\"",
+      "\"You need them mended more. I'll come back.\" And she said nothing else, which was the most Sefa thing she could have done.",
+      "Mara went with her, to find a week's pay.",
+      "By noon they stood before the Iron Wall.",
       "\"HOLD! HOLD! ADVANCE! HOLD!\"",
-      "Nobody knew which order to follow. The wall fell apart into a crowd of clanking, confused soldiers, bumping into each other.",
-      "The Iron Captain stood in the middle of the crowd, with her bucket helmet tipped to one side, as if she were listening to something.",
-      "Then, very carefully, as if she were trying something new, she said one word. Only once. Not loud. Just clear.",
+      "The wall stretched across all three roads. It was soldiers in grey plate, shoulder to shoulder, with crossbows poking out between their shields. In the middle stood the Iron Captain, in a helmet like an upside-down bucket.",
+      "Half her soldiers stepped forward at every order, and half stood still, so the wall wobbled like a jelly.",
+      "\"She's not very good at orders,\" said Osric.",
+      "\"She doesn't need to be,\" said Tobin. \"If we hit it, those crossbows will hit back.\"",
+      "He counted. Three hundred and fifty-five yesterday. Forty riders gone. Sefa and eight of the hurt gone home. Two tanks come. *308.*",
+      "\"Fewer than yesterday,\" said Tobin. \"And the wall is the same size. We hit it all at once. Every road...\"",
+      "He stopped.",
+      "Bea had not said a word for an hour. She sat on a gate with her chin on her spear, and her lips moved with every order. *Hold. Advance. Hold.* All summer in the Keep's yard, her batch had stepped off on the first word, before the sergeant had finished.",
+      "\"Bea,\" said Tobin. \"You've been watching. What do you see?\"",
+      "Bea went pink. Then she said it, once. \"Their feet. The far end, on the Hill Road. They're new. They go on the first word, like we did. That end is thin.\"",
+      "Tobin looked. At the Hill Road end, the soldiers jerked forward on every \"ADVANCE\" before the rest had moved. Each time, the wall behind them stretched thin as a thread.",
+      "\"You only had to say it once,\" he said.",
+      "So every squad slipped behind the hedges to the Hill Road end.",
+      "\"ADVANCE!\" boomed the Iron Captain.",
+      "The far end stepped forward.",
+      "\"Now,\" said Tobin.",
+      "The tanks went first, and the shields came behind. The far end of the wall did not break. It folded, like a door on a hinge, and the whole wall found itself facing the wrong way.",
+      "The Iron Captain stood in the muddle with her bucket tipped to one side. Then she said one word, once.",
       "\"Fall back.\"",
-      "And every one of her soldiers heard it. For the first time all day, they all moved in the same direction at the same time, turning round and marching away up the road in a neat line, the Iron Captain clanking along behind them.",
-      "She did not say thank you. She did not change sides. She had been beaten, and she knew it, and she went. But as she went, Tobin heard her say it again, quietly, inside her helmet, as if she were practising.",
-      "\"Fall back. Once. Fall back.\"",
-      "That evening, Sefa went home through the gate with the wounded. Tobin walked her to the silver ring.",
-      "\"You saw it,\" said Tobin. \"And I nearly didn't ask.\"",
-      "\"You asked,\" said Sefa. Then she stepped through, and was gone.",
-      "In the cellar, Pim wrote: *The Iron Wall: broken. Clatter's riders: gone, unpaid. The courier: lost. Sefa and the wounded: home.* It was the shortest page Pim had written since the gate opened, and the saddest.",
-      "Tobin climbed up onto what was left of the wall, a heap of dropped shields and helmets on the Hill Road, and looked ahead.",
-      "Beyond the roads, on a long green hill, he could see a great red gate in a stone wall. In front of it, across the top of the hill, hung a ring of round bronze shields, catching the evening sun. And sitting in the middle of the ring, very small at that distance, on a stool, someone was reading a book."
+      "Every soldier heard it, and they marched away together. She did not say thank you. She did not change sides. But as she went, Tobin heard her inside her helmet, practising. \"Fall back. Once.\"",
+      "At dusk Tobin climbed a heap of dropped shields. Beyond the river's lower reach rose a long green hill, with a stone wall across its top and a great red gate in it: the Rust Gate. Before it stood a ring of bronze shields, and in the middle, on a stool, somebody was reading a book.",
+      "Far off along the Brass Hills, something round caught the last of the sun. By the time the stars came out, Lisk had gone to look.",
+      "Wend climbed up beside Tobin, her bow already strung.",
+      "\"Tonight,\" she said. \"A bored guard is half asleep. Give me the archers and I'll be behind that ring before he turns a page.\"",
+      "\"Not tonight,\" said Tobin. \"I don't know the hill yet. And I need you more than I need it quick.\"",
+      "\"That's a whole day,\" said Wend.",
+      "\"I know.\"",
+      "Wend unstrung her bow and sat down on the far side of the heap, with her back to him. Neither of them said goodnight."
      ],
      "audio": "audio/lore/book3-ch07.mp3",
-     "timing": {
-      "paras": [
-       [
-        3.98,
-        6.83
-       ],
-       [
-        7.33,
-        7.93
-       ],
-       [
-        8.43,
-        28.95
-       ],
-       [
-        29.45,
-        32.28
-       ],
-       [
-        32.78,
-        33.8
-       ],
-       [
-        34.3,
-        61.51
-       ],
-       [
-        62.01,
-        66.76
-       ],
-       [
-        67.26,
-        86.38
-       ],
-       [
-        86.88,
-        89.77
-       ],
-       [
-        90.09,
-        100.23
-       ],
-       [
-        101.53,
-        103.69
-       ],
-       [
-        104.19,
-        111.19
-       ],
-       [
-        111.69,
-        126.62
-       ],
-       [
-        127.12,
-        130.15
-       ],
-       [
-        130.65,
-        135.48
-       ],
-       [
-        135.98,
-        140.12
-       ],
-       [
-        140.62,
-        164.07
-       ],
-       [
-        164.57,
-        172.46
-       ],
-       [
-        172.96,
-        178.7
-       ],
-       [
-        179.02,
-        198.26
-       ],
-       [
-        198.76,
-        211.92
-       ],
-       [
-        212.42,
-        218.7
-       ],
-       [
-        219.02,
-        221.7
-       ],
-       [
-        222.02,
-        231.25
-       ],
-       [
-        231.75,
-        240.87
-       ],
-       [
-        242.17,
-        252.86
-       ],
-       [
-        253.36,
-        255.33
-       ],
-       [
-        255.65,
-        263.03
-       ],
-       [
-        263.53,
-        273.54
-       ],
-       [
-        274.04,
-        278.57
-       ],
-       [
-        279.07,
-        283.61
-       ],
-       [
-        284.11,
-        294.78
-       ],
-       [
-        295.28,
-        306.88
-       ],
-       [
-        307.38,
-        311.57
-       ],
-       [
-        311.89,
-        316.5
-       ],
-       [
-        316.82,
-        319.27
-       ],
-       [
-        320.57,
-        324.96
-       ],
-       [
-        325.46,
-        342.81
-       ],
-       [
-        343.31,
-        346.79
-       ],
-       [
-        347.29,
-        350.49
-       ],
-       [
-        350.99,
-        353.28
-       ],
-       [
-        353.78,
-        372.3
-       ],
-       [
-        372.8,
-        374.95
-       ],
-       [
-        375.45,
-        382.84
-       ],
-       [
-        383.34,
-        390.48
-       ],
-       [
-        390.98,
-        397.85
-       ],
-       [
-        398.35,
-        399.36
-       ],
-       [
-        399.86,
-        412.36
-       ],
-       [
-        412.86,
-        424.08
-       ],
-       [
-        424.58,
-        426.64
-       ],
-       [
-        427.94,
-        433.51
-       ],
-       [
-        434.01,
-        438.51
-       ],
-       [
-        438.83,
-        443.46
-       ],
-       [
-        443.96,
-        456.46
-       ],
-       [
-        456.96,
-        463.61
-       ],
-       [
-        464.71,
-        480.09
-       ]
-      ],
-      "cues": [
-       [
-        7.38,
-        "clang",
-        1
-       ],
-       [
-        32.83,
-        "clang",
-        2
-       ]
-      ],
-      "duration": 480.69
-     },
+     "timing": null,
      "prompts": []
     },
     {
@@ -4761,279 +3162,58 @@ window.FGW_LORE = {
      "title": "Night on the Hill",
      "epilogue": false,
      "paragraphs": [
-      "The man on the stool was Gate Captain Teodor, and he had held the hill in front of the Rust Gate for longer than anyone could remember.",
-      "He was tall and thin and beautifully dressed, in a long velvet coat and boots so shiny you could see your face in them. Around him, across the top of the hill, stood his shield casters, holding up a ring of round bronze shields that overlapped like the scales of a fish. Nothing could get through that ring. Arrows bounced off it. Stones bounced off it.",
-      "The river ran between the army and the hill, wide and dark, much further down than the place where they had crossed it before.",
-      "\"We can't cross in daylight,\" said Wend, lying in the long grass beside Tobin, looking at the hill. \"He'd see us coming the whole way. Every boat, every soldier.\"",
-      "\"Then we cross at night,\" said Tobin.",
-      "\"He'll see the stars on our shields,\" said Pell. \"There's a full moon tonight. The water will shine. We'll be as easy to see as ducks on a pond.\"",
-      "Tobin did not answer. He was thinking. He had been thinking all afternoon, and he did not have a plan yet, and it was going to be dark in two hours.",
-      "The first good news came just before sunset, and it came from Lisk.",
-      "He came slipping out of the hills at a run, and behind him, leaning on his shoulder, limping, came a dusty young man in a courier's coat.",
-      "\"The courier!\" said Tobin.",
-      "\"He fell in the rocks and hurt his ankle,\" said Lisk, out of breath and grinning. \"He's been hiding in a cave for a week, living on berries. I found his tracks again this morning. And look.\" The courier held up a leather bag. Inside, still safe, was the riders' gold, and a folded map.",
-      "\"The Brass Hills portal,\" said Pim, through the gate, reading the map. \"If we can get people to it...\"",
-      "They could. That evening, Lisk led a squad over the hills by a path only a scout would know, and before the sun went down, the old ring of gears in the Brass Hills was turning too. Now the gate brought eight squads a turn. Through the new portal came help from an old friend: a squad of shield casters, sent by the Bronze Warden from the Bronze Hall, with a note that said, *Shine them properly.* And with them came a second batch of trainees, as green as the first had been.",
-      "Through the gate, Pim sent a rider after Clatter with the gold, and a letter from Mara that said, *Sorry it was late.*",
-      "But one person went the other way.",
-      "\"I'm staying here,\" said Osric, at the river, that evening. He had been looking at the water for a long time. \"Not for the battle. After. Somebody needs to build a proper bridge across this river, so the convoys never have to cross on rafts again. A bridge that'll last a hundred years.\" He grinned, but it was a different grin from his joking one. \"I've always wanted to build something that lasts.\"",
-      "\"We'll need you tonight,\" said Tobin.",
-      "\"You'll have me tonight,\" said Osric. \"Tomorrow, I build a bridge.\"",
-      "The second good news came after sunset, and it came from the sky.",
-      "The moon was coming up, big and silver, over the hills. Pell had been right: the river shone like a mirror. Then, from the west, a long dark cloud came drifting across the sky. It smelled faintly of burnt toast and old chimneys. It slid across the face of the moon and stopped there, very neatly, as if it had been put there on purpose.",
-      "It had. On a hilltop behind the army stood an old man in a sooty robe, with a tall hat smoking gently at the top, leaning on a staff like a crooked chimney.",
-      "\"The Ash Wizard,\" said Pell, astonished. \"The star keeper. From the oldest stories.\"",
-      "\"I heard you needed a dark night,\" called the Ash Wizard, a little crossly, as if he were not used to helping. \"I used to make clouds to hide the stars because I was sulking. Now I make them when someone asks nicely. It's much more satisfying. You have until dawn.\"",
-      "The river went dark. The hill went dark. Even Teodor's bronze shields went dark.",
-      "But a dark night has a problem of its own. In the dark, you cannot see each other either.",
-      "\"We'll be lost before we're halfway over,\" said Wend. \"Squads crossing in the wrong place. People falling in the river.\"",
-      "\"One light,\" said Tobin slowly. \"Just one. Small. Low down, where the hill can't see it.\"",
-      "He took a small brass lantern from the wagon, the kind with a glass front, and lit it, and closed the shutter until only a thin line of gold showed.",
-      "\"This lantern goes first,\" said Tobin. \"We pass it from hand to hand, all the way across. Everyone follows the light in front of them. Nobody gets lost.\"",
-      "So they crossed the river in the dark, one squad at a time, in boats that Osric's builders had made that afternoon, passing one small lantern from hand to hand. Tobin held it first, and then Dunya, and then Ada, and then Bea, whose hands shook only a little. It was a very small light. But it was enough. Squad after squad followed it across the black water and up onto the far bank, at the bottom of the hill, without a sound.",
-      "The Whistle Thief went with them. She had come through the gate with Wend's archers on the morning of the road that ran away, and now she was the army's messenger. She could whistle like a lark or an owl or a nightjar, and each bird meant something different. From the Ash Road side of the hill came a soft owl call: *ready.* From the Reed Road side, a nightjar: *ready.*",
-      "Wend's archers did not cross with the others. They went further along the bank, and climbed the back of the hill in the dark, and waited behind Teodor's ring, out of sight. They had been held back the whole war, always waiting for the right moment.",
-      "This was it.",
-      "Near dawn, Tobin opened the shutter of the lantern.",
-      "The little light shone out at the bottom of the hill, gold and bright, and up on the top, Teodor's shield casters saw it at once. The whole ring of bronze shields swung round to face it, clanking, ready.",
-      "The Thief whistled once, like a lark.",
-      "From behind the ring, out of the dark, Wend's archers stood up.",
-      "The ring was facing the wrong way. It had turned to face the lantern, and now the archers were behind it, and the army was coming up the front of the hill at the same time. The shield casters tried to turn back and found they could not face both ways at once. The ring broke into pieces, and the shield casters put down their bronze shields and sat on the grass, very surprised.",
-      "Gate Captain Teodor was still sitting on his stool, in the middle of it all, with his book on his knee.",
-      "He did not shout. He did not run. He looked at the archers behind him, and at the army in front of him, and at the little lantern at the bottom of the hill, and for the first time in years, his long, bored face looked interested.",
-      "\"Oh,\" said Teodor. \"Oh, I didn't see that coming. I've been sitting by this gate so long, I thought I'd heard every plan there was.\" He closed his book. \"Do you know, I wanted to be a storyteller, once. Before I was a gate. And this is a better story than any I've read in years.\"",
-      "\"You can go home,\" said Tobin.",
-      "\"I'd rather not,\" said Teodor. \"I'd like to see how it ends. May I follow? I'll stay out of the way. I'll only write it down.\"",
-      "Tobin looked at him for a long moment. \"All right,\" he said.",
-      "As the sun came up and the Ash Wizard's cloud drifted away, Tobin set the little brass lantern down on top of the hill, in front of the Rust Gate. It was still lit. It had been passed through a hundred hands in the night, and nobody had dropped it.",
-      "\"Leave it there,\" said Dunya. \"Let them see it from the throne.\"",
-      "In the cellar, Pim wrote: *The hill: ours. The Brass Hills portal: open. Eight squads a turn. Osric: staying to build the bridge.*",
-      "Through the Rust Gate, beyond the hill, the land fell away into a wide valley, and the three roads ran on down it, side by side, towards a dark old fort far off, and a throne. And on the three roads, the Horde's last army was splitting into three parts.",
-      "Even from the hill, they could hear them arguing.",
+      "Gate Captain Teodor sat on a stool before the Rust Gate, reading, in velvet and boots like mirrors. Around him stood a ring of bronze shields, overlapping like the scales of a fish.",
+      "\"It's a full moon tonight,\" said Pell. \"We'll be as easy to see as ducks on a pond.\"",
+      "Tobin had no plan, and it would be dark in two hours. Once, he would have sat alone with it and told everyone at the end. Now he sat everyone down round the fire, and asked them, one by one.",
+      "Dunya said they would need boats that made no noise. Ada drew the hill in her notebook: open grass at the front, steep brambles at the back. Bea asked whether the shields could turn round. Nobody knew.",
+      "Last of all, he looked at Wend, who had not spoken to him since the heap of shields.",
+      "Wend poked the fire for a while. \"Now you're asking,\" she said. \"The back of that hill is all brambles. No shields that side. Archers could climb it, in the dark, if somebody knew the way.\"",
+      "Tobin looked round the fire at them all. He had asked, and every one of them had come.",
+      "At sunset Lisk came back from the Brass Hills, scratched and pleased.",
+      "\"The ring in the Brass Hills is ours,\" he said. \"I took a squad by a scout's path. It turns at first light.\"",
+      "\"Eight places a turn, then,\" said Tobin. Across the fire, Pell nodded.",
+      "\"And a Horde runner found me,\" said Lisk. \"Gate Captain Teodor will pay gold for your plan.\" He held his hands out to the fire, and did not look at anybody. \"I could have sold it to him. I could have sold you a bit and him a bit, like I used to. My old friends say I should have. They won't speak to me now.\"",
+      "Tobin looked at him the way he looked at a stretch of ground before he crossed it.",
+      "\"Then you lead the archers up the back of the hill tonight,\" said Tobin.",
+      "Lisk looked up. For once he had nothing clever to say.",
+      "That left the moon.",
+      "\"We could wait a week for it to shrink,\" said Dunya. \"But the snow won't.\"",
+      "\"Or we ask the Ash Wizard for a cloud,\" said Pell.",
+      "\"The one who put out the stars?\" said Dunya.",
+      "\"Once,\" said Pell. \"Nobody's asked him what he does now.\"",
+      "So Pell and Lisk went to ask. Osric's builders lashed boats out of barn doors and barrels.",
+      "\"Boats tonight,\" said Osric. \"Tomorrow, I build a bridge.\"",
+      "On the far side of the hill, Lisk led Pell past a ring of gears half buried in the grass. The air inside it was not silver. It was gold, and it hummed.",
+      "Pell stopped. \"If I go in, we find out where it leads, before anyone else does. And if I don't, I help lay the cloud, and the army crosses in the dark.\"",
+      "Pell took a step towards the gold.",
+      "\"Not yet,\" said Lisk. \"Not this one. Not until we know.\"",
+      "The Ash Wizard stood on a crag in a sooty robe, his hat gently smoking. Pell asked him, politely, for a cloud.",
+      "\"I hid the stars once because some scouts in red coats told me to,\" said the Ash Wizard crossly. \"Now I make clouds when someone asks me nicely. I suppose you'll want someone to help me lay it.\"",
+      "Pell looked back once at the humming gold. Then they took half the runes.",
+      "A long dark cloud slid across the moon. It smelled faintly of burnt toast and old chimneys. Pell stayed on the crag all night, holding their half of it, and saw the crossing only as a thin line of gold, far below.",
+      "In the dark, nobody could see each other either. So Tobin took the Witch's lantern from Tam's wagon. It was small and brass, with a shutter, and her note was still tied to the handle: *For the Keep. Do not tell it I said so.* He shuttered it to a line of gold.",
+      "\"We pass it from hand to hand, all the way across. Everyone follows the light in front of them.\"",
+      "Tobin held it first, then Dunya, then Ada, then Bea, whose hands shook only a little.",
+      "Halfway over, Bea's thumb slipped, and the shutter opened for one breath. The whole bronze ring on the hilltop swung round towards the flash. Bea froze.",
+      "Tobin closed the shutter over her fingers. \"Don't be sorry,\" he whispered. \"Look what they did.\" He left the lantern in her hands.",
+      "On the far bank, a spearman turned his ankle on the stones. There was no healer, so he bound it with his own scarf and limped on.",
+      "Round the back, Lisk found a gap in the brambles and led Wend's archers up the hill.",
+      "Near dawn, Tobin nodded, and Bea opened the shutter wide.",
+      "The whole ring of shields swung round to the light, clanking. Behind the ring, Wend's archers stood up.",
+      "The shield-bearers looked at the archers, and at the lantern, and sat down on the grass.",
+      "Gate Captain Teodor closed his book. \"Oh. I've sat by this gate so long, I thought I'd heard every plan there was.\"",
+      "He stood up and brushed off his velvet. \"I wanted to be a storyteller, once. May I follow? I'll only write it down.\"",
+      "Tobin looked at him for a long moment. Then he looked at Lisk, who had been offered Teodor's gold and said no.",
+      "\"All right,\" said Tobin.",
+      "At first light the second batch of trainees came from the Brass Hills ring, forty of them, as green as the first. That made three hundred and forty-eight. Tobin sent word back with the turn, and Pim wrote: *Teodor: following. Not counted. He says he is a reader.*",
+      "They set the lantern on the hilltop before the Rust Gate, still lit. Beyond it, the Horde's last army was splitting three ways.",
       "\"LEFT!\" said one voice.",
       "\"RIGHT!\" said another.",
       "\"NO, MIDDLE!\" said a third.",
       "All three voices came from the same captain."
      ],
      "audio": "audio/lore/book3-ch08.mp3",
-     "timing": {
-      "paras": [
-       [
-        3.9,
-        11.51
-       ],
-       [
-        12.01,
-        30.32
-       ],
-       [
-        30.82,
-        37.75
-       ],
-       [
-        38.25,
-        48.52
-       ],
-       [
-        48.84,
-        51.96
-       ],
-       [
-        52.28,
-        60.18
-       ],
-       [
-        60.68,
-        68.89
-       ],
-       [
-        70.19,
-        74.63
-       ],
-       [
-        75.13,
-        82.94
-       ],
-       [
-        83.44,
-        85.93
-       ],
-       [
-        86.25,
-        104.77
-       ],
-       [
-        105.09,
-        112.21
-       ],
-       [
-        112.71,
-        135.37
-       ],
-       [
-        135.87,
-        142.55
-       ],
-       [
-        143.05,
-        145.63
-       ],
-       [
-        146.13,
-        169.24
-       ],
-       [
-        169.56,
-        172.58
-       ],
-       [
-        172.9,
-        177.07
-       ],
-       [
-        178.37,
-        182.79
-       ],
-       [
-        183.29,
-        200.42
-       ],
-       [
-        200.92,
-        209.9
-       ],
-       [
-        210.4,
-        216.62
-       ],
-       [
-        216.94,
-        234.93
-       ],
-       [
-        235.43,
-        240.74
-       ],
-       [
-        242.04,
-        247.48
-       ],
-       [
-        247.98,
-        255.28
-       ],
-       [
-        255.6,
-        262.67
-       ],
-       [
-        263.17,
-        271.68
-       ],
-       [
-        272.18,
-        283.39
-       ],
-       [
-        283.89,
-        304.82
-       ],
-       [
-        305.32,
-        323.34
-       ],
-       [
-        323.84,
-        336.62
-       ],
-       [
-        337.12,
-        338.4
-       ],
-       [
-        339.7,
-        343.26
-       ],
-       [
-        343.76,
-        354.94
-       ],
-       [
-        355.44,
-        358.34
-       ],
-       [
-        358.84,
-        362.83
-       ],
-       [
-        363.33,
-        382.04
-       ],
-       [
-        382.54,
-        388.28
-       ],
-       [
-        388.78,
-        401.09
-       ],
-       [
-        401.59,
-        421.51
-       ],
-       [
-        421.83,
-        424.63
-       ],
-       [
-        424.95,
-        434.0
-       ],
-       [
-        434.5,
-        439.8
-       ],
-       [
-        441.1,
-        454.09
-       ],
-       [
-        454.59,
-        459.18
-       ],
-       [
-        459.68,
-        467.94
-       ],
-       [
-        468.44,
-        482.14
-       ],
-       [
-        482.64,
-        485.84
-       ],
-       [
-        486.34,
-        489.02
-       ],
-       [
-        489.34,
-        491.5
-       ],
-       [
-        491.82,
-        494.72
-       ],
-       [
-        495.82,
-        499.1
-       ]
-      ],
-      "cues": [],
-      "duration": 499.7
-     },
+     "timing": null,
      "prompts": []
     },
     {
@@ -5041,339 +3221,49 @@ window.FGW_LORE = {
      "title": "Every Road at Once",
      "epilogue": false,
      "paragraphs": [
-      "The Three-Lane Captain was everywhere at once, and they were arguing with themselves.",
-      "\"We hold the left road,\" said the first voice, gruff and low, from somewhere on the Ash Road.",
-      "\"We hold the right road,\" said the second voice, high and squeaky, from the Hill Road.",
-      "\"We hold the middle,\" said the third voice, very bossy, from the Reed Road. \"We always hold the middle.\"",
-      "\"We do not!\"",
-      "\"We do too!\"",
-      "\"Well, we never agree, do we?\"",
-      "Nobody could quite see the Three-Lane Captain. There was a flash of a coat with three collars on the left road, the brim of a hat with three brims on the right, a pair of boots in the middle. And because they could not agree which road to hold, they held all three. The Horde's last army had split into three, one part on each road, spread out across the whole valley like butter scraped over too much bread.",
-      "It was the next morning. The army stood on the hill in front of the Rust Gate, beside the little lantern, and looked down at the three roads.",
-      "\"They're everywhere,\" said Bea, who had never seen so many red coats.",
+      "From the hill before the Rust Gate, three roads ran down the valley side by side, with bare brown hedges between them. At the bottom stood the Stone Gate, and beyond it the Rust Throne. On the throne, small and far off, with a blanket over his knees, the old King was asleep.",
+      "The Three-Lane Captain could not agree with themselves which road to hold, so they held all three. Their army lay across the valley like one small blanket pulled over three beds.",
+      "\"They're everywhere,\" said Bea.",
       "\"No,\" said Pell slowly. \"They're everywhere a little. Which means they're nowhere a lot.\"",
-      "Through the gate that morning came Sefa, back from the Keep as she had promised, with a squad of healers in green aprons, carrying bags that smelled of mint. And with them, to everyone's surprise, came a company of crossbowmen in grey plate, looking a little embarrassed.",
-      "\"We were the Iron Captain's,\" said their sergeant. \"After the wall, we went home with her. But she's practising saying things once now, and it's very slow, and we thought...\" He shuffled his feet. \"We'd rather follow somebody who already knows how.\"",
-      "Tobin looked at them for a moment, and then at Sefa, who shrugged very slightly.",
+      "At first light Sefa stepped out of the Brass Hills ring, as she had promised, with twenty healers in green aprons, smelling of mint. They had their bandages unrolled under an apple tree before anybody had said good morning.",
+      "\"The gold came,\" she told Tobin. \"Pim's sent a rider after Clatter with it, and a note from Mara. *Sorry it was late.*\"",
+      "Then thirty crossbowmen came up the road under a white flag. They looked embarrassed.",
+      "\"We were the Iron Captain's,\" said their sergeant. \"But she's practising saying things once now, and it's ever so slow. And we saw who you asked, at the wall. One of the green ones. We'd rather follow somebody who already knows how.\"",
       "\"Welcome,\" said Tobin.",
-      "Pell and Pim made the plan together, one on each side of the gate, passing the ledger back and forth through the silver ring.",
-      "\"The Horde has split into three,\" said Pell, drawing on the page. \"One part on each road. Each part is smaller than our whole army. So we don't fight all three at once. We fight one, with everything we've got, at the same moment, at the same place.\"",
-      "\"Which place?\" asked Tobin.",
-      "Pell put their finger on the map. It was the place where the three roads came closest together, halfway down the valley, a stone bridge where the Reed Road crossed a stream and the other two roads ran past on either side, only a field away.",
-      "\"Here,\" said Pell. \"If all three of our roads strike here at once, from three sides, the part of the Horde on the Reed Road is beaten before the other two parts can get there. Then we turn and beat the next. They can't help each other, because they can't agree.\"",
-      "\"Concentration,\" said Mara, from the other side of the gate. \"All your strength at one point, at one time.\"",
-      "\"But it has to be at the same time,\" said Pell. \"Exactly. If one road is late, it won't work.\"",
-      "Tobin looked at the map for a long time. He could see the problem. There were three roads, and there was one of him. He could not be on all three. He could not see all three. He could not tell all three when to go.",
-      "For a moment he wanted, more than anything, to run from road to road and do it all himself. That was what he had always done.",
-      "Then he thought about Pell, who had seen the frost first. He thought about Dunya, who had said plainly when her road was failing, and Wend, who had waited the whole war for the right moment. He thought about Sefa watching the soldiers' feet, and Ada's notebook in the lantern light, and Bea stepping into the gap.",
-      "\"I can't be on every road,\" said Tobin out loud. It was strange to say. It was also true. \"So I won't try.\"",
-      "He turned to them, one at a time.",
-      "\"Dunya, the Reed Road is yours. Wend, the Hill Road is yours. I'll take the Ash Road.\" He turned to Pell. \"Pell, you call the time. You'll be on the hill with the Whistle Thief, where you can see all three roads. When you say go, she whistles, and every road goes at once.\"",
-      "Pell went very still. Then they nodded.",
-      "\"And somebody has to hold the Ash Road behind us,\" said Tobin, \"so the left part of the Horde can't come up behind us while we're at the bridge.\" He looked at the trainees. \"Bea. Your squad. Can you hold it?\"",
-      "Bea's face went white, and then pink. She looked at Ada. Ada nodded.",
+      "Pell watched from the hilltop all morning, the grey scarf pulled up round their chin. Every time the middle part of the Horde came to the stone bridge on the Reed Road, it stopped, and the three voices argued. At the bridge, the other two roads ran only a field away on either side.",
+      "Pell came down and drew the roads in the dirt, and a cross for the bridge.",
+      "\"We don't fight all of them,\" said Pell. \"We fight the part at the bridge, with everything we've got, from three sides. But we have to go at the same time. Exactly.\"",
+      "Tobin listened to the end. Then he looked at the three lines in the dirt. Three roads, and one of him. For a moment he wanted to run from road to road and do it all himself. That was what he had always done.",
+      "\"I can't be on every road,\" he said, out loud. \"So I won't try. Dunya, the Reed Road is yours. Wend, the Hill Road. I'll take the Ash Road. Pell, you call the time.\"",
+      "Pell went still. Then they nodded, and pulled the scarf down from their chin, so their voice would carry.",
+      "Somebody also had to hold the Ash Road behind them, or the Horde's left part would come up at their backs. This time Tobin did not choose alone.",
+      "\"Keep the trainees with us,\" said Dunya. \"They froze on the bell road. I was there.\"",
+      "\"They held the gap at the farms,\" said Ada. \"Send them. I was there too.\"",
+      "Tobin rubbed his face. \"If they break, there's nobody behind us at all. And they've never held a road on their own.\"",
+      "Bea stood at the front of the trainees, holding her short spear a little less tightly than she used to.",
+      "\"Bea,\" said Tobin. \"Your squad. Can you hold it?\"",
+      "Bea went white, and then pink. She looked at Ada, and Ada nodded.",
       "\"Yes,\" said Bea.",
-      "So they went down the hill, and split up, each road with its own leader, and Tobin did not see Dunya or Wend again all morning.",
-      "It was the longest morning of his life.",
-      "He marched down the Ash Road with his squads, towards the bridge, and he could not see the Reed Road through the hedges, and he could not see the Hill Road at all. He did not know if Dunya was ready. He did not know if Wend was ready. Behind him, a long way back, Bea's trainee squad was standing across the Ash Road on its own, and he did not know if they were holding. Every part of him wanted to turn round and look.",
+      "Dunya gave her a short nod of her own, and went to find her road.",
+      "Tobin marched down the Ash Road, with Bea's squad far behind him. He could not see the other roads through the hedges. He counted the hedges as he passed them, to keep his mind busy. Somewhere back there, a long way off, there was a shout, and then a clash.",
+      "Every part of him wanted to turn round and look.",
       "He did not turn round.",
-      "Up on the hill, Pell watched all three roads at once. They watched the Horde on the Reed Road march towards the bridge. They watched Dunya's column, hidden behind a hedge on one side. They watched Wend's archers, hidden in an orchard on the other. They watched Tobin's squads, coming down the Ash Road. Pell counted under their breath, the way Pocket used to count her steps.",
-      "Not yet. Not yet. Not yet.",
+      "On the hill, Pell watched every road. \"Not yet. Not yet. Not yet.\"",
+      "The Horde's middle part marched onto the bridge, and stopped to argue.",
       "\"Now,\" said Pell.",
-      "The Whistle Thief put two fingers to her mouth and whistled, high and clear, like a lark going up.",
-      "And every road went at once.",
-      "Dunya's column came through the hedge on one side of the bridge. Wend's archers came out of the orchard on the other. Tobin's squads came down the Ash Road from the third side. And the part of the Horde on the Reed Road, which had been marching along quite happily thinking about lunch, found itself facing the whole army, from three sides, all at the same moment.",
-      "\"LEFT!\" shouted one voice of the Three-Lane Captain. \"Come and help!\"",
-      "\"RIGHT!\" shouted another. \"No, come and help us!\"",
-      "\"MIDDLE!\" shouted the third. \"We need help in the middle!\"",
-      "But the other two parts of the Horde could not agree which way to go, so none of them went anywhere. The part at the bridge sat down on the road and put its hands up. And before the other two parts had stopped arguing, the army had turned and marched on the next one.",
-      "Behind them, on the Ash Road, the left part of the Horde had tried to come up from behind, just as Tobin had feared. It had marched straight into Bea's trainee squad, standing across the road with their short spears and their shields together, shoulder to shoulder, looking only at the one in front of them.",
-      "The trainees did not freeze. They held.",
-      "By midday, all three parts of the Horde had given up.",
-      "The army came back together at the bridge. Dunya had a new dent in her shield, next to the old one. Wend's archers had used every arrow they had. Bea came running up the Ash Road with her squad behind her, out of breath, with a scraped chin and the biggest grin anyone had ever seen.",
-      "\"We held it,\" said Bea. \"We held the whole road.\"",
-      "\"You did,\" said Ada.",
-      "Tobin looked at all of them, his three roads, all together again.",
-      "\"You led that,\" said Tobin. \"All of you. Dunya, Wend, Pell, Bea. I didn't do it. You did.\"",
-      "Nobody knew quite what to say. Pell looked at their boots, but they were smiling.",
-      "Somewhere nearby, three voices had gone quiet. Then they started up again, but differently.",
-      "\"They didn't argue,\" said the gruff voice, wonderingly.",
-      "\"They each did their own road,\" said the squeaky voice.",
-      "\"And they all went at the same time,\" said the bossy voice. \"Because they agreed.\"",
-      "There was a long pause.",
-      "\"Do you suppose,\" said all three voices together, slowly, \"that we could agree too?\"",
-      "They tried it. \"Let's go home,\" they said, all three at once, in the same direction. And the Three-Lane Captain, coat and collars and three-brimmed hat, came out from behind the hedges onto the road, and walked away up the valley, humming, for the first time, in three-part harmony.",
-      "In the cellar, Pim wrote: *Every road: held. All at once.* Then Pim crossed something out and wrote it again, bigger. *Bea's trainees held the Ash Road.*",
-      "At the bottom of the valley, where the three roads met again, a dark old fort stood across the way, with a great stone arch and a wall on either side. Beyond it, on a mound of old broken gears, stood the Rust Throne.",
-      "On the throne, very small, with a blanket over his knees, the old King was asleep."
+      "The Whistle Thief whistled, high and clear, like a lark going up, and every road went at once. Dunya's column came through the hedge. Wend's archers came out of the orchard. Tobin's squads came down the road. The Horde at the bridge saw everybody coming from three sides, and sat down.",
+      "Behind them, the left part came round the bend of the Ash Road, shouting, straight into Bea's squad. The trainees stood shoulder to shoulder, each looking only at the one in front. They did not freeze. They held.",
+      "At noon they met at the bridge. Dunya had a new dent in her shield, next to the old one. Bea came running, with a scraped chin.",
+      "\"They came round the bend all shouting,\" she said, out of breath. \"And I looked at the one in front. Just the one. And then the next one.\" She wiped her chin and looked surprised to find it bleeding. \"We held the whole road.\"",
+      "\"You did,\" said Ada. \"You'll never be green again.\"",
+      "\"You led that,\" said Tobin. \"All of you. I didn't do it. You did.\"",
+      "Pell had come down from the hill. They looked at their boots, smiling.",
+      "Wend clapped for the Thief, so loudly that a blackbird left the hedge in disgust.",
+      "\"Do you suppose,\" said the Three-Lane Captain's three voices, slowly, all together, \"that we could agree too?\" And they walked home up the valley, humming in three-part harmony.",
+      "In the cellar next morning, Pim wrote, in big letters: *Bea's trainees held the Ash Road.*"
      ],
      "audio": "audio/lore/book3-ch09.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.22,
-        9.27
-       ],
-       [
-        9.77,
-        16.16
-       ],
-       [
-        16.48,
-        22.58
-       ],
-       [
-        22.9,
-        30.45
-       ],
-       [
-        30.77,
-        32.18
-       ],
-       [
-        32.5,
-        33.97
-       ],
-       [
-        34.29,
-        36.62
-       ],
-       [
-        37.12,
-        56.7
-       ],
-       [
-        57.2,
-        64.88
-       ],
-       [
-        65.38,
-        70.24
-       ],
-       [
-        70.56,
-        77.0
-       ],
-       [
-        78.3,
-        92.42
-       ],
-       [
-        92.92,
-        109.79
-       ],
-       [
-        110.29,
-        115.19
-       ],
-       [
-        115.69,
-        118.12
-       ],
-       [
-        119.42,
-        126.05
-       ],
-       [
-        126.55,
-        140.35
-       ],
-       [
-        140.67,
-        143.39
-       ],
-       [
-        143.89,
-        156.78
-       ],
-       [
-        157.28,
-        170.59
-       ],
-       [
-        170.91,
-        178.2
-       ],
-       [
-        178.52,
-        184.67
-       ],
-       [
-        185.17,
-        195.96
-       ],
-       [
-        196.46,
-        203.86
-       ],
-       [
-        204.36,
-        219.43
-       ],
-       [
-        219.93,
-        228.1
-       ],
-       [
-        228.6,
-        231.25
-       ],
-       [
-        231.75,
-        250.38
-       ],
-       [
-        250.88,
-        253.84
-       ],
-       [
-        254.34,
-        268.09
-       ],
-       [
-        268.59,
-        273.33
-       ],
-       [
-        273.83,
-        275.81
-       ],
-       [
-        277.11,
-        284.15
-       ],
-       [
-        284.65,
-        287.45
-       ],
-       [
-        287.95,
-        308.07
-       ],
-       [
-        308.57,
-        310.64
-       ],
-       [
-        311.14,
-        329.35
-       ],
-       [
-        329.85,
-        332.52
-       ],
-       [
-        333.02,
-        335.16
-       ],
-       [
-        335.66,
-        341.48
-       ],
-       [
-        341.98,
-        344.5
-       ],
-       [
-        345.8,
-        363.66
-       ],
-       [
-        364.16,
-        370.05
-       ],
-       [
-        370.37,
-        375.01
-       ],
-       [
-        375.33,
-        380.13
-       ],
-       [
-        380.63,
-        393.99
-       ],
-       [
-        394.49,
-        410.06
-       ],
-       [
-        410.56,
-        413.46
-       ],
-       [
-        413.96,
-        417.39
-       ],
-       [
-        418.69,
-        433.18
-       ],
-       [
-        433.68,
-        437.52
-       ],
-       [
-        437.84,
-        440.14
-       ],
-       [
-        440.64,
-        444.84
-       ],
-       [
-        445.34,
-        452.09
-       ],
-       [
-        452.59,
-        457.32
-       ],
-       [
-        457.82,
-        463.44
-       ],
-       [
-        463.94,
-        468.56
-       ],
-       [
-        468.88,
-        473.35
-       ],
-       [
-        473.67,
-        480.33
-       ],
-       [
-        480.83,
-        482.9
-       ],
-       [
-        483.4,
-        490.47
-       ],
-       [
-        490.97,
-        507.46
-       ],
-       [
-        507.96,
-        516.86
-       ],
-       [
-        517.36,
-        528.92
-       ],
-       [
-        530.02,
-        535.2
-       ]
-      ],
-      "cues": [],
-      "duration": 535.8
-     },
+     "timing": null,
      "prompts": []
     },
     {
@@ -5381,284 +3271,62 @@ window.FGW_LORE = {
      "title": "The Stone Gate",
      "epilogue": false,
      "paragraphs": [
-      "The Stone Gate was the oldest thing in the Horde's land. It was a fort of grey stone, built so long ago that moss grew in every crack, with one great arch in the middle where all three roads went through, and a thick wall on either side. Behind it, on a mound of rusted gears, stood the Rust Throne. And across the arch, shoulder to shoulder, stood the Horde's last line.",
-      "The sun was going down when the army came to it.",
-      "Through the gate at the Keep that afternoon had come everybody who was left: the last of the trainees, the last of the shield casters, the healers and the crossbowmen and the monks. Pim had written *everyone* in the ledger, and underlined it. And with them came two people Tobin had not expected.",
-      "The first was a woman in a long blue cloak, with sparks fizzing gently at her fingertips.",
-      "\"Corra,\" she said. \"Battlemage. The Battlemage King sends his greetings, and says he would very much like to be cheered for helping.\" She smiled. \"He's still like that.\"",
-      "The second walked with a stick, slowly, and he grinned when he saw Tobin's face.",
+      "The Stone Gate was the oldest thing in the Horde's land: a fort of grey stone, moss in every crack, and one great arch where all three roads went through. Behind it, on a mound of old broken gears, stood the Rust Throne. Across the arch stood the Horde's last line.",
+      "That morning, Pim had nobody left at the Keep to send, except one. He came out of the Brass Hills ring on a stick, grinning.",
       "\"Told you I'd be back for the end,\" said Hal.",
-      "Tobin did not trust his voice, so he just held Hal's arm for a moment, very tightly.",
-      "A rider had come too, with a short message from Captain Clatter. It said: *Gold received. Thank you. If you ever need us again, we are very fast. And next time, pay on time.* Mara read it twice and smiled, and wrote *paid* in the ledger, beside the line that said *owed*.",
-      "In front of the arch, guarding it, stood the last Lane Captain.",
-      "He was old. His red coat had faded to pink, and his hat had a bell on it that had long since stopped ringing, and he leaned on his spear the way an old man leans on a stick. But he stood very straight when he saw them.",
-      "\"Halt,\" he said. \"In the name of the Horde. Captain Rivet, last Lane Captain, at your service. Well. Not at your service. Against it.\" He frowned. \"You know what I mean.\"",
-      "\"Rivet,\" said Hal, very softly. \"From the meadow. In the old stories. You liked biscuits.\"",
+      "Tobin held Hal's arm for a moment, hard, and said nothing at all.",
+      "\"Sefa says I'm not to stand in any lines,\" said Hal. \"Or enjoy myself.\" He looked round at Bea and the crossbowmen and the healers in their green aprons. \"There's a lot more of you than there were.\"",
+      "Hal had brought Pim's dawn page. At the top it said *399*. Under that, Pim had written *400*, and crossed it out. Underneath, underlined: *everyone*.",
+      "In front of the arch stood an old man in a red coat faded to pink, with a bell on his hat that had long ago stopped ringing.",
+      "\"Halt,\" he said. \"Captain Rivet, last Lane Captain, at your service. Well. Not at your service. Against it.\"",
+      "\"Rivet,\" said Hal softly. \"You liked biscuits.\"",
       "\"Still do,\" said Captain Rivet. \"Doesn't mean you're getting past.\"",
-      "They tried. For an hour, as the sun sank, the army tried to get through the Stone Gate, and could not. The arch was narrow, and the walls were high, and the Horde's last line held it the way Dunya's column had held the bell road: shoulder to shoulder, just standing, just staying.",
-      "\"We can't get round it,\" said Wend. \"The walls go right across the valley.\"",
-      "\"Then we don't go round it,\" said Dunya. \"We go through it. And then we hold it.\"",
-      "She explained, and Pell drew it on the ledger as she spoke. Dunya's shield column would push into the arch itself, and take it, and hold it, standing in the middle of the gate with the Horde on both sides. While the Horde was busy trying to push Dunya back out, the other two roads would climb the low places in the walls on either side, where the moss was thickest and the stones were loose, and come down behind the Horde's line.",
-      "\"You'll be in the middle,\" said Tobin. \"With them all around you. It'll be the hardest place in the whole war.\"",
-      "\"I know,\" said Dunya. \"That's why it should be my column. We're the slowest. But we're the best at staying.\"",
-      "Dunya's column went into the arch at sunset.",
-      "They went in shields first, all together, and the Horde's last line pushed back, and for a long time nobody moved at all. It was like two people leaning on the same door from opposite sides. Dunya's boots slid. Her shield creaked. Behind her, her column leaned with her, every one of them, shoulder to shoulder, and did not give a single step.",
+      "For an hour they tried, and could not. The arch was narrow, and the last line held it shoulder to shoulder. Wend came back from scouting with burrs in her plait.",
+      "\"There's no way round,\" she said. \"The walls run right across the valley.\"",
+      "\"Then we go through it,\" said Dunya. \"And then we hold it. While they lean on us, the rest of you climb.\"",
+      "\"You'll be in the middle,\" said Tobin. \"With them all around you.\"",
+      "\"I know. That's why it should be my column. We're the slowest. But we're the best at staying.\"",
+      "*I'll take the middle myself,* Tobin nearly said. He always had. He looked at Dunya instead.",
+      "\"It's yours,\" he said.",
+      "Dunya did not choose the biggest of her shield-bearers, or the loudest. She walked along her column and picked the ones who had stood across the bell road. \"They know how to step back without breaking.\"",
+      "At the end of the line stood a young shield-bearer whose hands shook so hard that her shield rattled. She was the one who had asked, down by the reeds, if the knights were for them. Dunya stopped in front of her.",
+      "\"I need someone to climb with Tobin,\" said Dunya. \"Someone with quick hands. Will you?\"",
+      "The girl nodded hard. Her shield stopped rattling.",
+      "Dunya had always come last. This time Dunya went first.",
+      "Her column went into the arch at sunset, shields first. The Horde pushed back, and nobody moved. It was like two people leaning on the same door from opposite sides. Dunya's boots slid on the old stones, and her shield creaked.",
       "\"Stay,\" said Dunya, through her teeth. \"Just stay.\"",
       "They stayed.",
-      "And while every soldier in the Horde's line was leaning on Dunya's shields, Tobin's squads climbed the left wall, and Wend's archers climbed the right, quietly, where the stones were loose and the moss was thick. Lisk went first on both sides, finding the handholds. Corra lit the way with a small ball of fire in her palm, just enough to see by. At the top of each wall, the Whistle Thief whistled once, like a lark.",
-      "Then the army came down behind the Horde's line, on both sides at once.",
-      "The last line turned round to see what was happening behind it, and the moment it turned, Dunya's column stepped forward, one step, then another, then another, and the Horde's last line found itself squeezed between Dunya's shields in front and the whole army behind.",
-      "It did not fight. It sat down. One after another, the last soldiers of the Horde put down their spears and sat on the ground in the arch of the Stone Gate, looking very tired, and very relieved.",
-      "Captain Rivet stood alone in front of the throne steps, with his old spear in his hands. The first stars were coming out.",
-      "\"Well,\" said Rivet. \"That's a lot of people. I suppose you've come to take him.\"",
-      "\"We've come to bring him home,\" said Tobin. \"Why did you carry him all the way down here, Rivet?\"",
-      "Rivet looked up at the sleeping King on his throne, and his old face went soft.",
-      "\"Because he looked lonely,\" said Rivet. \"Up there in the meadow, all on his own, asleep by that empty wheel. The Heart went off to the Keep years ago, and the meadow got very quiet. I used to go and have biscuits with him. And one day I thought, a king shouldn't be on his own in an empty meadow. A king should have a throne, and a crowd, and an army marching behind him. So we brought him here.\" He sniffed. \"I meant it kindly.\"",
+      "Tobin's squads climbed the left wall, and Wend's archers the right. Lisk went first, feeling for handholds in the moss, and the Witch's lantern showed each next stone. Tobin climbed behind the girl with quick hands, and did not tell her where to put them. Below him he could hear the shields grinding, and Dunya's voice, low and steady.",
+      "At the top, the Whistle Thief whistled once, like a lark.",
+      "The army came down behind the line on both sides. Dunya stepped forward, one step, then another, and the last line sat down in the arch, looking rather relieved.",
+      "She sat down on the step of the arch and took off her helmet. Her arms were shaking. She did not seem to mind.",
+      "Rivet stood alone at the throne steps, under the first stars.",
+      "\"Why did you carry him all the way down here, Rivet?\" asked Tobin.",
+      "\"Because he looked lonely,\" said Rivet. \"Most of the meadow had gone after the Heart, and the wheel didn't tick any more. Then the Marshal's man came. He said a king should have a throne, and an army marching behind him. I meant it kindly.\"",
       "\"Did you ask him?\" said Sefa.",
-      "Rivet opened his mouth. Then he closed it.",
       "\"No,\" said Rivet, in a very small voice. \"I didn't ask him.\"",
-      "On the throne, the old Rust King woke up.",
-      "He blinked at the stars. He blinked at the army filling the valley, and the soldiers of his Horde sitting in the arch of the Stone Gate, and the little brass lantern that Tobin had carried down from the hill, still lit. Then he pushed off his blanket, very slowly, and stood up.",
+      "Tobin thought of Dunya's places, given away without a word. He knew exactly how Rivet felt.",
+      "On the throne, the old King woke. He blinked at the stars and the little lantern, and pushed off his blanket.",
       "\"Captain Rivet,\" said the King gently. \"Thank you for the throne. It is very grand. But I did not ask for it. I was having a very nice rest.\"",
-      "He turned to the Horde, sitting in the arch.",
-      "\"Horde,\" said the King. His voice was old and tired, but everybody heard it. \"I do not want a war. I want a truce. I am resting, not stopping. Go home.\"",
-      "And the Horde, all down the valley, got up and went home.",
-      "Then the King looked at Tobin.",
-      "\"And you,\" said the King. \"Tell me how you got here. All of it.\"",
-      "So Tobin told him. He told him about the gate that carried four, and the Reed Sea, and the road that ran away. He told him about the lanterns on the river, the trick that tricked the boats, even though he was still not sure it had been fair. He told him about the people who came and the people who went: Juno at the causeway, Pocket on the farms, Clatter's riders who left unpaid, Osric at his bridge, Hal on his shield. He told him about Bea. He did not leave anything out.",
+      "He turned to his Horde. \"I do not want a war. I want a truce. A truce is a promise to stop fighting. I am resting, not stopping. Go home.\"",
+      "All down the valley, the old kingdom's companies got up and went home. On the far hills, a few red coats did not stir. Then they slipped away over the ridge. They had never answered to the Throne.",
+      "\"And you,\" said the King to Tobin. \"Tell me how you got here. All of it.\"",
+      "So Tobin told him. He told the good parts first, because they were easier. Then he slowed down.",
+      "\"We tricked the boats on the river with lanterns. Nobody was hurt. I'm still not sure it was fair.\" He took a breath. \"And I promised Dunya the next places. Then I gave them away, because it was quicker, and I didn't tell her. Hal paid for it, on the bell road.\"",
+      "Hal, leaning on his stick, said nothing. But he did not look away either.",
       "\"Thank you for telling me the true thing,\" said the King. \"Even the part you weren't sure of.\"",
-      "Pell, standing at the back, let out a long breath.",
-      "That night, under the stars, almost everyone went somewhere new.",
-      "Dunya stayed at the Stone Gate. Somebody had to keep it, she said, and she was the best at staying. Wend and Ada went home towards the Whistling Wood, with the Whistle Thief whistling ahead of them like a bird. Lisk went off alone into the dark, to find out where the old portals had come from in the first place. Teodor sat on the steps of the throne with his book open on his knee, and wrote the last line of his story, and smiled, and closed it.",
-      "And Tobin walked the old King home.",
-      "They went back up the valley by starlight, all together: the King in the middle with his blanket round his shoulders and Captain Rivet beside him carrying the biscuits, and Hal with his stick, and Sefa and Pell and Bea and Corra and the monks, past the hill and through the Rust Gate, over Osric's half-built bridge, and up into the Brass Hills, to the nearest ring of gears, which opened into the Keep's cellar like all the others.",
-      "At the front, Tobin carried the little brass lantern, still lit.",
-      "On the other side of the gate, in the cellar of the Keep, Pim and Mara were waiting with the ledger open. Above them, the Heart was ticking, steady and slow, like a kind heartbeat under the floor of the world.",
-      "\"I should like to hear it properly,\" said the King, listening. \"I find I sleep better when it ticks.\""
+      "At the back, Pell pulled the grey scarf down from their chin. They had asked that question quietly, to themselves, all the way from the river. Now it had been said out loud, to a king.",
+      "\"What would you like?\" asked Tobin. \"Now, I mean.\"",
+      "Nobody had asked the King that for a long time. \"To go home,\" he said. He looked down at Rivet. \"You may carry the biscuits.\"",
+      "Dunya stayed to keep the Stone Gate. Her grandmother had come from this country. At the arch she lifted one hand, the way she had in the reeds on the first morning. This time she said it too.",
+      "\"Thank you, Tobin.\"",
+      "The rest walked home by starlight, the King with his blanket round his shoulders, tucked in at the corners. Hal came slowly on his stick, and nobody hurried him. They crossed Osric's half-built bridge, where Osric was asleep beside his first arch, and reached the Brass Hills ring at first light, Tobin at the front with the lantern.",
+      "On the other side, Pim was counting them in through the silver, one by one. Halfway through, Pim stopped counting and just watched.",
+      "Mara had Clatter's note. *Gold received. Thank you. If you ever need us again, we are very fast. And next time, pay on time.* Mara wrote *paid* in the pay book, beside *owed*.",
+      "Above them the Heart was ticking, steady and slow. The King listened, and smiled. \"I find I sleep better when it ticks.\""
      ],
      "audio": "audio/lore/book3-ch10.mp3",
-     "timing": {
-      "paras": [
-       [
-        3.81,
-        22.67
-       ],
-       [
-        23.17,
-        26.43
-       ],
-       [
-        26.93,
-        41.93
-       ],
-       [
-        42.43,
-        47.87
-       ],
-       [
-        48.37,
-        59.09
-       ],
-       [
-        59.59,
-        64.35
-       ],
-       [
-        64.85,
-        68.57
-       ],
-       [
-        69.07,
-        74.51
-       ],
-       [
-        75.01,
-        89.82
-       ],
-       [
-        91.12,
-        95.3
-       ],
-       [
-        95.8,
-        107.15
-       ],
-       [
-        107.65,
-        119.72
-       ],
-       [
-        120.04,
-        127.4
-       ],
-       [
-        127.72,
-        132.11
-       ],
-       [
-        133.41,
-        147.91
-       ],
-       [
-        148.41,
-        153.88
-       ],
-       [
-        154.2,
-        159.59
-       ],
-       [
-        160.09,
-        180.59
-       ],
-       [
-        181.09,
-        188.6
-       ],
-       [
-        188.92,
-        195.8
-       ],
-       [
-        197.1,
-        200.38
-       ],
-       [
-        200.88,
-        218.38
-       ],
-       [
-        218.88,
-        223.42
-       ],
-       [
-        223.92,
-        225.06
-       ],
-       [
-        225.56,
-        246.29
-       ],
-       [
-        246.79,
-        251.42
-       ],
-       [
-        251.92,
-        265.87
-       ],
-       [
-        266.37,
-        277.44
-       ],
-       [
-        278.74,
-        285.81
-       ],
-       [
-        286.31,
-        291.52
-       ],
-       [
-        291.84,
-        298.41
-       ],
-       [
-        298.91,
-        303.88
-       ],
-       [
-        304.38,
-        328.8
-       ],
-       [
-        329.12,
-        332.16
-       ],
-       [
-        332.66,
-        335.94
-       ],
-       [
-        336.44,
-        341.15
-       ],
-       [
-        342.45,
-        345.57
-       ],
-       [
-        346.07,
-        359.98
-       ],
-       [
-        360.48,
-        370.97
-       ],
-       [
-        371.47,
-        374.43
-       ],
-       [
-        374.93,
-        385.56
-       ],
-       [
-        386.06,
-        389.54
-       ],
-       [
-        390.04,
-        392.36
-       ],
-       [
-        392.86,
-        398.58
-       ],
-       [
-        399.08,
-        421.2
-       ],
-       [
-        421.7,
-        428.4
-       ],
-       [
-        428.9,
-        432.42
-       ],
-       [
-        433.72,
-        437.86
-       ],
-       [
-        438.36,
-        459.42
-       ],
-       [
-        459.92,
-        462.62
-       ],
-       [
-        463.12,
-        483.24
-       ],
-       [
-        483.74,
-        487.8
-       ],
-       [
-        488.3,
-        499.62
-       ],
-       [
-        500.72,
-        508.26
-       ]
-      ],
-      "cues": [],
-      "duration": 508.86
-     },
+     "timing": null,
      "prompts": []
     },
     {
@@ -5667,153 +3335,41 @@ window.FGW_LORE = {
      "epilogue": true,
      "paragraphs": [
       "A truce is a promise, and not everybody keeps every promise at once.",
-      "Most of the Horde went home after the Stone Gate, the way the old King had asked. Brask stayed with his mother. Sir Hobb sat on his hill and admired the view. Mott slept. The Three-Lane Captain argued only on Tuesdays. But the Horde's land was wide, and some of its companies had been marching for so long that they did not know how to stop, and some had never heard the King at all. Every so often, a company would come stamping down one of the three roads, or down two of them, or down all three at once, as if nobody had told them the war was over.",
-      "So the roads stayed open, and somebody had to keep them.",
-      "Dunya kept the Stone Gate. She made the old fort into a castle, with a flag on top and a bell in the arch, and a stable of good horses. Whenever a Horde company came down the roads, the bell rang, and a rider went out from the castle along whichever road needed help, a hero for the morning. Dunya never went herself. She said she was better at staying, and she was right.",
-      "Along the three roads, the Works built for the long haul. Pim and Tam sent wagons through the gate all summer, and at every place where the roads ran close together, a building went up: a barracks here, an archery workshop there, a wizards' tower, a stable, a church, an ice house for the frost-throwers. There were farms and sawmills behind them, and a mine in the Brass Hills, and a market at the crossroads. Nobody in the lanes had to build anything any more. It was all ready. The squads only had to train from what was there, one at a time, and make the buildings better when they could.",
-      "Bea trained the new trainees. She taught them the first thing Ada had taught her (look at the one in front of you, just the one) and the thing she had learned for herself on the Ash Road: when to slip through a gap in the hedge to help the next road, and when to stay where you promised. \"Every flank is a promise,\" she told them, the way Tobin had said it on the first day, before she was even there to hear it. Nobody had told her he said it. She had worked it out.",
-      "And when the companies came, the roads held, wave after wave, on and on, the way the sea keeps coming back to the shore.",
-      "The rest of the army went home, or did not.",
-      "Hal went back to the Keep and opened a school for flankers with a very comfortable chair. Sefa went with the healers to the Silent Bell. Osric finished his bridge. It had seven arches and a little roof in the middle where travellers could shelter from the rain, and he carved a joke into the keystone that is so old-fashioned no one can work out the ending. Pocket grew wheat on the Golden Farms and was the best farmer in the valley by the second year. Captain Clatter's riders raced the Hill Road every spring, for a prize of biscuits.",
-      "Tobin walked the old King home to the Keep, as he had promised. The King sat in a chair by the Heart and slept better than he had in a hundred years, and Captain Rivet brought the biscuits every afternoon. Sometimes, when he was awake, the King asked Tobin what the old kingdom looked like now. Tobin took to walking out along the roads to find out, so he would have something true to tell him.",
-      "What he found was that the war had turned into a valley.",
-      "Soldiers who had marched for years were putting down their spears and picking up spades. Pocket's company had farms. The trainees who had come through the portals, green as grass, were building houses with their own hands. Mills went up beside the rivers, and bakeries beside the mills, and a tavern beside the bakery, because people like to sit down at the end of the day. Nobody had planned it. It grew, the way a garden grows when people keep showing up to tend it.",
-      "Late that autumn, Lisk came back.",
-      "He had been gone since the night of the truce, looking for where the portals had come from. He came through the ring of gears in the Brass Hills one evening, thinner than before, with a strange look on his face. He went straight to the cellar of the Keep, where Pim was counting, and sat down on a barrel.",
-      "\"I followed the rings,\" said Lisk. \"The gate, and the Pines, and the Brass Hills. There are more. Old ones, hidden, all over the Horde's land. I found eleven.\" He turned his cap round in his hands. \"Most of them only open onto places we know. But one of them doesn't.\"",
-      "\"Where does it open?\" asked Pim.",
-      "\"I don't know,\" said Lisk. \"Somewhere none of us has been. There were lights, and a sound like bells, very far off. And a tick.\" He looked up at the ceiling, towards the room where the Heart was. \"Pim, it ticked in time with ours.\"",
-      "Pim went very still.",
-      "Upstairs, the Heart was ticking, as it always did, steady and slow. Pim had heard it every day for years. But that night, sitting very quietly in the cellar beside Lisk, Pim listened harder than ever before. And underneath the Heart's own tick, so faint that you could only hear it if you were already listening, there was another one, answering.",
-      "Teodor wrote it all down. He had a whole shelf of notebooks by then: the gate that carried four, the road that ran away, the lanterns on the river, the night on the hill. When he had finished the last one, he went back to the beginning and read it all again, and found that something was missing.",
-      "\"It's all about the leaders,\" he said to the old King, one afternoon by the Heart. \"Tobin, and Dunya, and Wend, and Pim, and the rest. It's a good story. But it isn't everyone's story.\"",
-      "\"Whose story is missing?\" asked the King.",
-      "Teodor thought about it. He thought about all the people who had come and gone: the refugees in the Pines, the trainees, the farmers who stayed, the soldiers who settled. Thousands of people, each with a story nobody had written down.",
-      "\"Somebody who arrived knowing nothing,\" said Teodor slowly. \"Who didn't know what the Heart was, or why the gears turned, or who to trust. Who had to find it all out, one choice at a time.\" He frowned. \"Ivo told me about someone like that, once. Somebody who came to the meadow with dust on their boots, on the very first morning, and asked a great many questions.\"",
+      "The Marshal's companies had never heard the King. Every so often one came stamping out of an old ring and down a road, as if nobody had told them. So the roads stayed open, and somebody had to keep them.",
+      "Dunya made the Stone Gate into a castle, with a bell in the arch. When a company came, the bell rang, deep and slow, and riders went out along whichever road needed help. Most companies heard the bell and turned round before the riders reached them. Dunya never went herself. She was better at staying.",
+      "Bea trained the new trainees in the Keep's yard.",
+      "On the first morning, two of them stood at the yard gate. One had bright new armour that squeaked when he moved, and a helmet with a feather. The other had mud to her knees and a broom in her hand. She had been there since before dawn, sweeping, because nobody had told her what time to come.",
+      "Bea looked at the shiny one, and then at the muddy one. She remembered a cold morning, and a spear held much too tightly.",
+      "\"You,\" she said to the muddy one. \"You turned up. Come in.\"",
+      "The shiny one's face fell.",
+      "\"Come back tomorrow,\" said Bea, kindly. \"Early. Bring a broom.\"",
+      "He did, and Bea took him too, in the end. She taught them to look at the one in front of them, just the one. She taught them that every place in the line is a promise.",
+      "Hal opened a school for flankers, with a very comfortable chair. Sefa went to the Silent Bell, to the Abbot and the long rows of beds. Ada stayed at the Keep with a new ledger Pim gave her, the book of the roads.",
+      "Sir Florian led the midsummer parade, and was splendid at it. Wend went home to the Whistling Wood at last, and the Whistle Thief whistled ahead of her all the way.",
+      "Osric finished his bridge, with seven arches and a joke on the keystone that nobody can work out the end of. On the day it opened, Tobin walked over it first.",
+      "\"You held me to it,\" said Tobin.",
+      "\"I did,\" said Osric. \"You let me.\"",
+      "At the Keep, the King slept in a chair by the Heart, and Rivet brought biscuits every afternoon. When the King woke, he asked what the old kingdom looked like now. So Tobin walked the roads to find out, so he would have something true to tell him.",
+      "He walked them slowly, the way he looked at ground. He did not check every strap. He did not have to.",
+      "The war, he found, was turning back into a valley. Soldiers who had marched for years were putting down their spears and picking up spades. Mills went up beside the streams, and smoke came out of chimneys that had been cold for a long time. On the Golden Farms, Pocket was the best farmer in the valley.",
+      "\"The cow at the farm with the blue door has had a calf,\" Tobin told the King. \"So that's two cows now.\"",
+      "The King nodded, as if that were the best news in the world, and went back to sleep.",
+      "The first snow fell. The gathered Horde never came. There was no king to march behind. High on the mountain road, one light was still lit.",
+      "At the thaw, Clatter's riders raced along the Hill Road for a prize of biscuits. Clatter came second, and liked the view.",
+      "That same week, Lisk came back through the Brass Hills ring, thinner. He went down to the cellar, where Pim was counting, and sat on a barrel without taking off his cloak.",
+      "\"I followed the rings,\" he said. \"I found eleven. Most of them open onto places we know. But the gold one, on the far side of Teodor's hill, doesn't. One night it went silver, and I looked through.\"",
+      "\"Where does it go?\" asked Pim.",
+      "\"Somewhere none of us has been. There were lights, and a sound like bells, far off. And a tick.\" Lisk looked up. \"Pim, it ticked in time with ours.\"",
+      "Pim listened harder than ever before. And under the Heart's own tick, so faint you could only hear it if you were already listening, there was another one, answering.",
+      "By then Teodor had a whole shelf of notebooks beside the King's chair. One afternoon he read them all, and frowned.",
+      "\"It's a good story,\" he told the King. \"But it's all about the leaders. The story that's missing is somebody who arrived knowing nothing, who had to find it all out, one choice at a time. Ivo says there was someone like that, on the very first morning, with dust on their boots, who asked a great many questions.\"",
       "\"What happened to them?\" asked the King.",
       "\"I don't know,\" said Teodor. \"It depends what they chose.\"",
-      "That is somebody else's story. It begins a long time ago, on the morning the Heart first ticked, with a stranger at the edge of a meadow, a bag on their back, and no idea at all how anything works.",
+      "That is somebody else's story. It begins on the morning the Heart first ticked, with a stranger at the edge of a meadow and no idea at all how anything works.",
       "It could be yours."
      ],
      "audio": "audio/lore/book3-ch11.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.09,
-        8.65
-       ],
-       [
-        9.15,
-        38.5
-       ],
-       [
-        39.0,
-        42.78
-       ],
-       [
-        44.08,
-        62.96
-       ],
-       [
-        63.46,
-        93.81
-       ],
-       [
-        94.31,
-        118.13
-       ],
-       [
-        118.63,
-        125.67
-       ],
-       [
-        126.97,
-        130.09
-       ],
-       [
-        130.59,
-        158.96
-       ],
-       [
-        159.46,
-        178.29
-       ],
-       [
-        178.79,
-        182.33
-       ],
-       [
-        182.83,
-        205.11
-       ],
-       [
-        206.41,
-        209.18
-       ],
-       [
-        209.68,
-        224.29
-       ],
-       [
-        224.79,
-        242.49
-       ],
-       [
-        242.81,
-        245.94
-       ],
-       [
-        246.26,
-        260.88
-       ],
-       [
-        261.38,
-        263.56
-       ],
-       [
-        264.06,
-        281.42
-       ],
-       [
-        282.72,
-        297.42
-       ],
-       [
-        297.92,
-        310.33
-       ],
-       [
-        310.65,
-        314.61
-       ],
-       [
-        315.11,
-        327.65
-       ],
-       [
-        328.15,
-        352.86
-       ],
-       [
-        353.18,
-        356.87
-       ],
-       [
-        357.19,
-        361.99
-       ],
-       [
-        362.49,
-        373.54
-       ],
-       [
-        374.64,
-        376.28
-       ]
-      ],
-      "cues": [],
-      "duration": 376.88
-     },
+     "timing": null,
      "prompts": []
     }
    ]
