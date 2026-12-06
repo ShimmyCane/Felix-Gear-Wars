@@ -51,10 +51,11 @@
     // book 3: the castle is always plot 1, so no building goes there (-1 marks it taken, and the screen draws the castle)
     this.hero = null; this.heroT = F.HERO_EVERY[cfg.mode] || F.HERO_EVERY.medium;
     if (this.book === 3) this.plotUse[F.B3_CASTLE_PLOT] = -1;
+    if (this.book === 2) this.startBuildings();      // book 2 starts with a farm, a sawmill and a market
     if (this.book === 3) this.prebuild(cfg.ch);      // the lanes come with their buildings: the player only trains and upgrades them
     if (!this.book) F.multTiers(cfg.free ? 0 : cfg.ch).forEach(function (v) { this.pool.push('mult@' + v); }, this);
     this.maxChamps = o.champMax || F.MAX_CHAMPIONS;                                                       // the player's champions on the map at once
-    this.maxArmy = cfg.free ? (o.armyMax || F.FREE_ARMY) : F.MAX_UNITS;                                  // free-for-all: 25 by default, up to 50 in the settings
+    this.maxArmy = cfg.free ? (o.armyMax || F.FREE_ARMY) : F.MAX_UNITS * (cfg.plots ? F.ALLY_CAP_MUL : 1);                                  // free-for-all: 25 by default, up to 50 in the settings
     // the enemy army: free-for-all is 1x, 2x or 3x yours by mode; campaign enemies get the same army limit as yours (the sum of their unit caps)
     this.maxEnemy = cfg.free ? Math.ceil(this.maxArmy * F.freeFoe(cfg.mode)) : (cfg.pool && cfg.pool.length ? F.armyCap(cfg.pool) : F.MAX_UNITS);
     this.tray = [null, null, null];
@@ -284,6 +285,14 @@
     var tot = w.reduce(function (a, b) { return a + b; }, 0), x = this.rnd() * tot;
     for (var i = 0; i < pool.length; i++) { x -= w[i]; if (x <= 0) return pool[i]; }
     return pool[0];
+  };
+  // Book 2: a farm, a sawmill and a market stand on the first plots at the start, free, so food, wood and gold flow from the first second
+  P.startBuildings = function () {
+    var self = this;
+    F.START_BUILDINGS.forEach(function (k, i) {
+      var b = { id: self.nid++, type: k, plot: i, x: self.plotX[i], lane: Math.floor(i / self.cols), level: 1, queue: [], kind: F.B2_BUILDINGS[k].kind };
+      self.buildings.push(b); self.plotUse[i] = b.id;
+    });
   };
   // Book 3: the prebuilt buildings go on their plots at the start (no tray, no placing)
   P.prebuild = function (ch) {
@@ -735,9 +744,9 @@
   P.b2Upgrade = function (bid) {
     var b = this.buildings.filter(function (x) { return x.id === bid; })[0];
     var res = b ? F.B2_BUILDINGS[b.type].kind === 'res' : false;
-    // unit buildings stop at level 3 in the chapters; in endless they keep going, on the same growing price as resource buildings
-    if (!b || (!res && !this.cfg.free && b.level >= 3)) return 'none';
-    var cost = res || b.level >= 3 ? F.resUpgradeCost(b.level, this.cfg.free) : { gold: 60 * b.level, wood: 20 * b.level };
+    // unit buildings go up to level 6 (six stars) in the chapters; in endless they keep going, on the same growing price as resource buildings
+    if (!b || (!res && !this.cfg.free && b.level >= F.MAXLEVEL)) return 'none';
+    var cost = F.b2UpgradeCost(b.level, this.cfg.free);
     var gold = cost.gold, wood = cost.wood;
     if (this.coins < gold || this.res.wood < wood) return 'poor';
     this.coins -= gold; this.res.wood -= wood; this.spent += gold; b.level++;
@@ -755,10 +764,11 @@
         var q = b.queue[0]; q.left -= dt;
         if (q.left <= 0) {
           var ally = 0; for (var k = 0; k < this.units.length; k++) if (this.units[k].side === 'ally' && !this.units[k].dead) ally++;
-          if (ally >= this.maxArmy || this.typeCount(q.type, 'ally') >= F.UNIT_CAP(q.type)) { q.left = 0; continue; }   // stalls until there is room
+          if (ally >= this.maxArmy || this.typeCount(q.type, 'ally') >= F.UNIT_CAP(q.type) * F.ALLY_CAP_MUL) { q.left = 0; continue; }   // stalls until there is room (the player's cap is twice the enemy's)
           b.queue.shift();
-          var u = this.makeUnit('ally', q.type, 1, b.x + (this.rnd() - 0.5) * 24, false); u.bid = b.id; u.lane = b.lane || 0;
-          this.emit({ k: 'pop', gear: b.id, c: 0, r: 0, unit: u.id, type: q.type, level: 1 });
+          var stars = Math.min(F.MAXLEVEL, b.level);     // a building level is a star
+          var u = this.makeUnit('ally', q.type, stars, b.x + (this.rnd() - 0.5) * 24, false); u.bid = b.id; u.lane = b.lane || 0;
+          this.emit({ k: 'pop', gear: b.id, c: 0, r: 0, unit: u.id, type: q.type, level: stars });
         }
       }
     }

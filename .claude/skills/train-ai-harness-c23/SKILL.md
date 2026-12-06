@@ -18,8 +18,8 @@ Unit attack, defence and hit points come from Campaign 1 and are **not** tuned h
 
 ## What the game does (checked in the code, 5 Dec)
 
-- A unit building's level only shortens training: seconds / (1 + 0.25 x (level - 1)). A unit always leaves the building at **star level 1** (`b2Tick` calls `makeUnit('ally', type, 1, ...)`). There is no path from a building's level to a unit's stars.
-- In the chapters a unit building stops at **level 3** (`b2Upgrade`: `!this.cfg.free && b.level >= 3`). Only endless goes on.
+- (6 Dec) A unit building goes up to **level 6**, and each level is one **star**: a unit leaves its building at star level = the building's level (`b2Tick`), so the Campaign 1 star behaviours switch on by themselves. The building level also shortens training: seconds / (1 + 0.25 x (level - 1)). One price curve for every building (`F.b2UpgradeCost`).
+- The player's cap of each fighter and the army are **twice the enemy's** (`F.ALLY_CAP_MUL`). Every book 2 level starts with a farm, a sawmill and a market (`F.START_BUILDINGS`); book 3 comes prebuilt. The first wave waits `F.START_GRACE` (30 s). A rally line (`F.RALLY`) is off by default.
 - Resource buildings upgrade without a limit: output x1.4 a level, price x1.25 (endless: x1.25 and x1.4). Book 3 multiplies resource output by `B3_RES_RATE` (1.6) and its buildings come up from the start.
 - The Horde trains along the fun curve (`F.enemyLevel`): level 1, then level 2 once the curve passes 0.6, level 3 near the peak from level index 12. Star multipliers `F.SM = 1, 2.2, 4.6, 9.4, 19.5, 41`. Waves are sized by power (sum of `unitPower x SM`), so a level-3 wave is a few very strong units.
 - The level ends at the fade time (7 minutes): the Horde loses heart. So a "win" can come with almost every life lost. Use **stars** (3 = at most 10% of lives lost) and the leak share, not only the win rate.
@@ -42,7 +42,7 @@ Unit attack, defence and hit points come from Campaign 1 and are **not** tuned h
 2. **Baseline.** `node tools/b23_harness.js sweep --variants planning/campaign23/variants/baseline.json --tag rNN-baseline --seeds 3 --trace --note "..."` (about 2 minutes, two books in parallel). Run long sweeps in the background and wait for the finish notice; never poll with sleeps.
 3. **One lever at a time.** A variant is `{ "name", "tune", "res": {rate, farm|sawmill|mine|market, b3, growth, costGrowth}, "train": {time, cost, units: {spearman: {time}}}, "press", "trickleSec", "queue", "enemyLevelMax", "whatIf": {unitCap, starEvery, speedPerLevel} }`. Say what you expect before running; report what happened, bad results too. A change of under about 0.05 in the win rate or 0.1 in the stars is noise at 3 seeds.
 4. **Combine** only after the single levers are understood; combinations hide each other, so test them together.
-5. **Decide the plan** with the user before touching `js/data.js` or `js/sim.js`. `whatIf` rules (stars from building level, a higher unit-building cap, a different training speed per level) are in-memory patches in the harness; if kept, they move into `js/sim.js` and `js/data.js` and the harness patch is deleted.
+5. **Decide the plan** with the user before touching `js/data.js` or `js/sim.js`. `whatIf` rules (a different training speed per level, a custom unit-building cap) are in-memory patches in the harness; if kept, they move into `js/sim.js` and `js/data.js` and the harness patch is deleted.
 6. **Record.** The sweep writes `<tag>.html`, `<tag>.json`, `<tag>.variants.json`. Add the finding to `research/lessons_campaign23.md`. Check the page in headless Chromium (no page errors, the JSON panel lists every run, the selectors redraw).
 
 ## Rules for the work
