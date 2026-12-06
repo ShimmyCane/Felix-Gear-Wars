@@ -618,8 +618,8 @@
   // Each book has its own table, so each book is balanced on its own: tools/balance_book2.py and tools/balance_book3.py write these.
   F.TRAIN_BOOK = {
   2: {
-    spearman: [15, 5, 5, 0, 6.5],
-    archer: [15, 10, 5, 0, 7],
+    spearman: [15, 5, 0, 0, 6.5],   // no gold (was 5): chapter 1 has no market, and the trickle gives 1.5 units a minute
+    archer: [15, 10, 0, 0, 7],      // no gold (was 5): same reason
     mage: [20, 5, 20, 15, 9.5],
     knight: [25, 10, 20, 0, 8.5],
     fighter: [20, 5, 10, 0, 7.5],
@@ -665,6 +665,7 @@
   F.RES_GROWTH_ENDLESS = 1.25; F.RES_COST_GROWTH_ENDLESS = 1.4;
   F.resGrowth = function (level, endless) { return Math.pow(endless ? F.RES_GROWTH_ENDLESS : F.RES_GROWTH, (level || 1) - 1); };
   F.resUpgradeCost = function (level, endless) { var k = Math.pow(endless ? F.RES_COST_GROWTH_ENDLESS : F.RES_COST_GROWTH, (level || 1) - 1); return { gold: Math.round(60 * k), wood: Math.round(20 * k) }; };
+  F.START_GRACE = 30;   // books 2 and 3: seconds before the first wave, so a new player can place buildings
   F.RALLY = { min: 0, x: 500, near: 160 };   // books 2 and 3 rally line: min 0 = off (see P.rallyHold in sim.js)
   F.B2_QUEUE = 6;                    // units a building can hold in its queue (was three)
   F.b2Config = function (ch, lv, o) {

@@ -365,7 +365,7 @@
   P.undoLast = function () { var u = this.undo.pop(); if (u) { u(); return true; } return false; };
 
   // ---- waves -------------------------------------------------------------------------------
-  P.start = function () { if (this.status === 'build') { this.status = 'running'; this.waveTimer = 0; this.startT = this.t; } };
+  P.start = function () { if (this.status === 'build') { this.status = 'running'; this.waveTimer = this.hasBuildings ? (F.START_GRACE || 0) : 0; this.startT = this.t; } };
   P.callNext = function () { if (this.status === 'running' && this.waveIdx + 1 < this.waveCount) this.waveTimer = 0; };
   // How strong is Felix right now, and how strong will he be by the time a wave arrives? In "spearman power" units.
   P.playerPower = function (window) {

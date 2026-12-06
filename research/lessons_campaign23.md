@@ -87,3 +87,21 @@ Felix is a child and likes to click. **2 stars means he paid attention** (a clic
 - Gentler first waves or a starting squad, to bring the 3-star floor under 10%.
 - Earlier, cheaper upgrades, so building levels (and stars from building level) matter inside 7 minutes.
 - Add lane and hero play to a harness policy so 3 stars can be tested.
+
+## Round 10 to 12: the start of campaign 2 (6 Dec)
+
+**Problem (reported):** "lots of issues starting out." The harness showed it: a clicker lost 43 to 52% of its lives on levels 1.1 to 1.3 (1 star), while chapters 2 and 3 cost it almost nothing. The early levels were the hardest, backwards.
+
+**Cause (found in the trace of level 1.1):**
+- Chapter 1 has no market (it unlocks in chapter 2), so gold came only from the trickle, 1 coin per 8 s. Every spearman and archer cost 5 gold, so training was capped near 1.5 units a minute while food (after farms x3) piled up unused (330 by minute 2).
+- The first wave was launched at second 0, before any building stood.
+- Units came out one at a time and walked alone into the Horde.
+
+**Fixes (rules, `js/data.js` and `js/sim.js`):**
+- Campaign 2 spearman and archer cost no gold (`F.TRAIN_BOOK[2]`).
+- `F.START_GRACE = 30`: the first wave of books 2 and 3 waits 30 s.
+- A rally line (`F.RALLY`, `P.rallyHold`): units gather and go together. **Off by default** (`min: 0`). On campaign 2 chapters 1 to 3 it added about 0.1 stars (2.62 to 2.76); it is not tested on book 3, so it stays off until it is.
+
+**Result (round 11, book 2 chapters 1 to 3, 3 seeds, clicker):** 2.62 stars, 9% of lives lost. Round 12, all levels, 2 seeds: clicker 1.91 stars in both books, win 100%; levels 1.1 to 1.5 now give 2, 2, 2, 2.5, 2 stars.
+
+**Still open:** late book 3 (chapters 7 to 10) and level 2.8.5 give a clicker 1 star; no policy reaches 3 stars anywhere (waves follow the army, and the first waves leak before an army exists). The earlier list stands: make waves follow strength less, test the rally on book 3, and add lane and hero play to a policy.
