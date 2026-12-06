@@ -457,7 +457,7 @@
     farm:     { name: 'Farm', kind: 'res', makes: 'food', rate: 3.0,   /* x3 (was 1.0): food was what every idle unit building waited for, see research/lessons_campaign23.md */ cost: 40, wood: 0, runes: 0, unlock: 1 },
     sawmill:  { name: 'Sawmill', kind: 'res', makes: 'wood', rate: 0.8, cost: 40, wood: 0, runes: 0, unlock: 1 },
     mine:     { name: 'Mine', kind: 'res', makes: 'runes', rate: 0.5, cost: 60, wood: 0, runes: 0, unlock: 2 },
-    market:   { name: 'Market', kind: 'res', makes: 'gold', rate: 1.2, cost: 60, wood: 0, runes: 0, unlock: 2 },
+    market:   { name: 'Market', kind: 'res', makes: 'gold', rate: 1.2, cost: 60, wood: 0, runes: 0, unlock: 1 },
     barracks: { name: 'Barracks', kind: 'unit', units: ['spearman', 'fighter', 'tank'], cost: 80, wood: 20, runes: 0, unlock: 1 },
     archery:  { name: 'Archery workshop', kind: 'unit', units: ['archer', 'catapult', 'crossbow'], cost: 90, wood: 30, runes: 0, unlock: 2 },
     wizards:  { name: 'Wizards tower', kind: 'unit', units: ['mage', 'apprentice', 'battlemage'], cost: 110, wood: 0, runes: 10, unlock: 3 },
@@ -618,8 +618,8 @@
   // Each book has its own table, so each book is balanced on its own: tools/balance_book2.py and tools/balance_book3.py write these.
   F.TRAIN_BOOK = {
   2: {
-    spearman: [15, 5, 0, 0, 6.5],   // no gold (was 5): chapter 1 has no market, and the trickle gives 1.5 units a minute
-    archer: [15, 10, 0, 0, 7],      // no gold (was 5): same reason
+    spearman: [15, 5, 5, 0, 6.5],
+    archer: [15, 10, 5, 0, 7],
     mage: [20, 5, 20, 15, 9.5],
     knight: [25, 10, 20, 0, 8.5],
     fighter: [20, 5, 10, 0, 7.5],
@@ -666,7 +666,13 @@
   F.resGrowth = function (level, endless) { return Math.pow(endless ? F.RES_GROWTH_ENDLESS : F.RES_GROWTH, (level || 1) - 1); };
   F.resUpgradeCost = function (level, endless) { var k = Math.pow(endless ? F.RES_COST_GROWTH_ENDLESS : F.RES_COST_GROWTH, (level || 1) - 1); return { gold: Math.round(60 * k), wood: Math.round(20 * k) }; };
   F.START_GRACE = 30;   // books 2 and 3: seconds before the first wave, so a new player can place buildings
+  F.START_BUILDINGS = ['farm', 'sawmill', 'market'];   // book 2: every level starts with these three, level 1, free
   F.RALLY = { min: 0, x: 500, near: 160 };   // books 2 and 3 rally line: min 0 = off (see P.rallyHold in sim.js)
+  // Books 2 and 3 (5 Dec, Jimmy): the player may have twice the enemy's cap of each fighter, and a unit building goes up to level 6.
+  // Each building level is one star: a unit leaves its building with the building's level as its star level (1 to 6), so the star
+  // behaviours of campaign 1 (waiting for the group, skills, falling back, healing, the crown) switch on by themselves.
+  F.ALLY_CAP_MUL = 2;
+  F.b2UpgradeCost = function (level, endless) { return F.resUpgradeCost(level, endless); };   // one price curve for every building
   F.B2_QUEUE = 6;                    // units a building can hold in its queue (was three)
   F.b2Config = function (ch, lv, o) {
     o = o || {}; var idx = (ch - 1) * F.B2_LV + (lv - 1), C = F.B2_CHAPTERS[ch - 1];

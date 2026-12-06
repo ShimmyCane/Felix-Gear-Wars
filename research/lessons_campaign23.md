@@ -105,3 +105,12 @@ Felix is a child and likes to click. **2 stars means he paid attention** (a clic
 **Result (round 11, book 2 chapters 1 to 3, 3 seeds, clicker):** 2.62 stars, 9% of lives lost. Round 12, all levels, 2 seeds: clicker 1.91 stars in both books, win 100%; levels 1.1 to 1.5 now give 2, 2, 2, 2.5, 2 stars.
 
 **Still open:** late book 3 (chapters 7 to 10) and level 2.8.5 give a clicker 1 star; no policy reaches 3 stars anywhere (waves follow the army, and the first waves leak before an army exists). The earlier list stands: make waves follow strength less, test the rally on book 3, and add lane and hero play to a policy.
+
+## Round 13: Jimmy's rules (6 Dec). Harness set aside, rules made directly
+
+Jimmy felt the harness was not working and asked for rules instead:
+- **Twice the unit cap for the player**: `F.ALLY_CAP_MUL = 2`. Per fighter 10 where the enemy has 5; the army 100 where the enemy has 50 (books 2 and 3).
+- **Unit buildings to level 6, one star per level** (it was 3, and units always came out at star 1). The unit's star level is the building's level, so the campaign 1 star behaviours work with no new code: wait for the group (2), skills (3), fall back when hurt (4), heal (5), the crown and boss size (6). One upgrade price curve for all buildings (the old unit price was not monotone: level 2 cost more than level 3). The popup shows the stars.
+- **Every book 2 level starts with a farm, a sawmill and a market** (`F.START_BUILDINGS`), free, on the first plots; the market now unlocks in chapter 1. The gold-free spearman and archer of round 11 are back to 5 gold, since gold now flows from the start.
+
+**Check (round 13, 2 seeds, all levels):** clicker 2.11 stars in book 2 and 1.94 in book 3, win 100%, levels 1.1 to 1.5 at 2 to 2.5 stars. Still weak for a clicker: late book 3 (levels 3.8.1, 3.8.5, 3.9.x, 3.10.5). The harness policies do not show a payoff for the stars (smith, which upgrades unit buildings first, gets 2.03 against the clicker's 2.11), because waves still grow with the army and the policies never use the star behaviours on purpose. Whether the stars feel strong is a question for play, not for this harness.

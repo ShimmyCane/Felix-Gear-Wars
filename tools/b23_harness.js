@@ -103,9 +103,9 @@ function patchWhatIf() {
 // the price of the next upgrade of a building: what the rules charge (and what the what-if cap charges past level 3)
 function upgradeCost(sim, b) {
   var res = F.B2_BUILDINGS[b.type].kind === 'res';
-  return res || b.level >= 3 ? F.resUpgradeCost(b.level, sim.cfg.free) : { gold: 60 * b.level, wood: 20 * b.level };
+  return F.b2UpgradeCost(b.level, sim.cfg.free);
 }
-function unitBuildingCap(sim) { return WHATIF.unitCap || 3; }
+function unitBuildingCap(sim) { return WHATIF.unitCap || F.MAXLEVEL; }
 
 // ---- policies: fixed ways of playing, so a number can be repeated and compared -------------------------------
 // balanced = the bot of tools/bot2.js. eco = leans on the resource buildings. army = never upgrades a resource building.
