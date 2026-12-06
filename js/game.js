@@ -195,7 +195,7 @@
     function add(id, icon, w, fill) { var b = { id: id, icon: icon, x: bx - (w - 64), y: hy + 4, w: w, h: 48, fill: fill }; bx -= w + 8; hudBtns.push(b); return b; }
     add('merge', 'merge', 64); add('home', 'home', 64); add('pause', paused ? 'play' : 'pause', 64); add('speed', 'speed', 64); add('undo', 'undo', 64);
     if (sim.status === 'build') add('go', 'play', 124, Art.C('#8fd18a')).label = 'Start';
-    else if (sim.status === 'running' && sim.waveIdx + 1 < sim.waveCount && sim.waveTimer > 2) add('next', 'next', 96, Art.C('#8fd18a'));
+    else if (sim.status === 'running' && sim.waveIdx + 1 < sim.waveCount && sim.waveTimer > (sim.book && cfg.free ? 0.3 : 2)) add('next', 'next', 96, Art.C('#8fd18a'));   // endless: the star calls the round at any time in its five seconds
     hudBtns.forEach(function (b) { button(c, b); });
     // pace of the next wave
     if (sim.hasBuildings) {
@@ -205,7 +205,7 @@
       txt(c, tr.length ? 'Training: ' + tr.join('  ·  ') : (sim.book === 3 ? 'Tap a unit to queue it' : 'Tap a building to train units'), 560, hy + 62, 13, T.text, 'left', '600');
     }
     if (sim.status === 'running' && sim.waveIdx + 1 < sim.waveCount && isFinite(sim.waveTimer) && !sim.hasBuildings) {
-      var wt = Math.max(0, sim.waveTimer), fr = 1 - Math.min(1, wt / sim.gap);
+      var wt = Math.max(0, sim.waveTimer), fr = 1 - Math.min(1, wt / (sim.waveLen || sim.gap));
       c.fillStyle = 'rgba(0,0,0,0.15)'; Art.rr(c, 560, 44, 150, 8, 4); c.fill(); c.fillStyle = Art.C('#e0a43a'); Art.rr(c, 560, 44, Math.max(3, 150 * fr), 8, 4); c.fill();
       txt(c, 'next wave', 560, 29, 14, Art.theme.text, 'left', '600');
     }
@@ -248,7 +248,7 @@
       var g = sim.gears[i]; if (drag && drag.kind === 'gear' && drag.gear === g && drag.moved) continue;
       g.need = F.ticksNeeded(g.type, g.level);
       Art.drawGear(c, g, cellX(g.c), cellY(g.r), cs, gearAngle(g), { glow: g.ready || (selGear === g.id), star: g.type === Art.specialty() });
-      if (F.UNITS[g.type] && !F.UNITS[g.type].champ && sim.typeCount(g.type, 'ally') >= F.UNIT_CAP(g.type)) txt(c, 'MAX ' + F.UNIT_CAP(g.type), cellX(g.c), cellY(g.r) - cs * 0.95, 13, Art.C('#c0392b'), 'center', '900');
+      if (F.UNITS[g.type] && !F.UNITS[g.type].champ && sim.typeCount(g.type, 'ally') >= sim.allyCap(g.type)) txt(c, 'MAX ' + sim.allyCap(g.type), cellX(g.c), cellY(g.r) - cs * 0.95, 13, Art.C('#c0392b'), 'center', '900');
     }
   }
   function cardRects() {
@@ -304,7 +304,7 @@
     Art.drawBattlefield(c, bf, scroll, cfg.biome, tAnim, { hpFrac: cfg.free ? 1 : sim.baseHp / sim.baseMax, ebx: sim.ebx, world: sim.world, towers: sim.structs.filter(function (s) { return s.tower; }) });
     c.save(); c.beginPath(); c.rect(bf.x, bf.y, bf.w, bf.h); c.clip();
     if (sim.lanes > 1) {   // book 3: dashed lane lines, and the spike walls the builders place
-      for (i = 0; i < 3; i++) { c.strokeStyle = Art.ink; c.lineWidth = 1.6; c.setLineDash([10, 8]); c.globalAlpha = 0.45; c.beginPath(); c.moveTo(bf.x, laneY(i)); c.lineTo(bf.x + bf.w, laneY(i)); c.stroke(); c.globalAlpha = 1; c.setLineDash([]); }
+      for (i = 0; i < 3; i++) { c.strokeStyle = Art.ink; c.lineWidth = i === sim.trainLane ? 3.2 : 1.6; c.setLineDash([10, 8]); c.globalAlpha = i === sim.trainLane ? 0.9 : 0.45; c.beginPath(); c.moveTo(bf.x, laneY(i)); c.lineTo(bf.x + bf.w, laneY(i)); c.stroke(); c.globalAlpha = 1; c.setLineDash([]); }
       sim.spikes.forEach(function (sp) { var spx = sp.x - scroll + bf.x, spy = laneY(sp.lane); c.fillStyle = sp.side === 'ally' ? '#b8844a' : '#7a3b30'; c.strokeStyle = Art.ink; c.lineWidth = 2; for (var k = -2; k <= 2; k++) { c.beginPath(); c.moveTo(spx + k * 12 - 5, spy + 4); c.lineTo(spx + k * 12, spy - 14); c.lineTo(spx + k * 12 + 5, spy + 4); c.closePath(); c.fill(); c.stroke(); } });
     }
     var list = sim.units.slice().sort(function (a, b) { return uy(a) - uy(b); });
@@ -561,7 +561,7 @@
     } else txt(c, 'Fully upgraded', ur.x + ur.w / 2, ur.y + 31, 15, T.text, 'center', '800');
   }
   // ---- book 3 battle, seen from above: three lanes, units as tokens, flank arrows on the selected one -----------------
-  var b3Sel = 0;
+  var b3Sel = 0, LANE_NAMES = ['top', 'middle', 'bottom'];
   function b3Rects() {
     var y = H - 84, out = {};
     out.move = { x: 24, y: y, w: 118, h: 36 }; out.attach = { x: 152, y: y, w: 118, h: 36 };
@@ -569,6 +569,9 @@
     out.build = { x: W - 150, y: L.bf.y + 6, w: 128, h: 34 };
     out.heroAttack = { x: 560, y: y, w: 118, h: 36 }; out.heroDefend = { x: 688, y: y, w: 118, h: 36 };
     out.heroUp = { x: 816, y: y, w: 118, h: 36 }; out.heroDown = { x: 944, y: y, w: 118, h: 36 };
+    // book 3 lane row, above the unit tray: the lane for the next unit (top, middle, bottom) and an attack or defend order for that lane
+    out.lane0 = { x: 24, y: H - 196, w: 96, h: 28 }; out.lane1 = { x: 126, y: H - 196, w: 96, h: 28 }; out.lane2 = { x: 228, y: H - 196, w: 96, h: 28 };
+    out.laneAttack = { x: 340, y: H - 196, w: 120, h: 28 }; out.laneDefend = { x: 468, y: H - 196, w: 120, h: 28 };
     return out;
   }
   // Book 3: the units you can train, as pictures in a row above the order buttons. A tap queues one; the number in the
@@ -606,6 +609,19 @@
       [['heroAttack', 'Attack'], ['heroDefend', 'Defend'], ['heroUp', 'Lane up'], ['heroDown', 'Lane down']].forEach(function (p) { var r = R[p[0]]; panel(c, r.x, r.y, r.w, r.h, Art.C(T.btn), 12); txt(c, p[1], r.x + r.w / 2, r.y + 23, 15, T.text, 'center', '800'); });
       txt(c, 'Hero ' + Math.round(sim.hero.hp) + ' hp', W - 24, H - 96, 14, Art.ink, 'right', '800');
     } else txt(c, 'Hero in ' + Math.ceil(Math.max(0, sim.heroT)) + ' s', W - 24, H - 96, 14, Art.ink, 'right', '800');
+    // the lanes: the lane the next unit comes out on (gold when chosen), its stance, and the attack or defend order for that lane
+    [0, 1, 2].forEach(function (l) {
+      var r = R['lane' + l], on = sim.trainLane === l, st = sim.laneStance[l];
+      panel(c, r.x, r.y, r.w, r.h, Art.C(on ? T.gold2 : T.btn), 12);
+      txt(c, LANE_NAMES[l].charAt(0).toUpperCase() + LANE_NAMES[l].slice(1) + (st ? ' · ' + st : ''), r.x + r.w / 2, r.y + 19, 13, T.text, 'center', '800');
+    });
+    var stNow = sim.laneStance[sim.trainLane];
+    [['laneAttack', 'Attack lane', 'attack'], ['laneDefend', 'Defend lane', 'defend']].forEach(function (p) {
+      var r = R[p[0]];
+      panel(c, r.x, r.y, r.w, r.h, Art.C(stNow === p[2] ? T.gold2 : T.btn), 12);
+      txt(c, p[1], r.x + r.w / 2, r.y + 19, 13, T.text, 'center', '800');
+    });
+    txt(c, 'Next unit: ' + LANE_NAMES[sim.trainLane] + ' road', R.laneDefend.x + R.laneDefend.w + 16, R.laneDefend.y + 19, 13, T.text, 'left', '700');
     if (!su || su.side !== 'ally') { b3Sel = 0; return; }
     txt(c, Art.unitName(su.type) + (su.hidden ? ' (hidden)' : su.order ? ' (' + su.order.type + ')' : ''), 24, H - 96, 14, Art.ink, 'left', '800');
     [['move', 'Move'], ['attach', 'Attach'], ['hide', 'Hide'], ['clear', 'Clear']].forEach(function (p) {
@@ -622,6 +638,12 @@
     if (card) { var qr = sim.b3Queue(card.unit); if (qr === 'ok') Au.play('tap'); else say(trainMsg(qr, card.unit)); return; }
     var R = b3Rects(), su = b3Sel ? sim.units.filter(function (u) { return u.id === b3Sel && !u.dead; })[0] : null;
     if (hit(R.build, x, y)) { b3Build = !b3Build; layout(); Au.play('tap'); return; }
+    var ln = hit(R.lane0, x, y) ? 0 : hit(R.lane1, x, y) ? 1 : hit(R.lane2, x, y) ? 2 : -1;
+    if (ln >= 0) { sim.setTrainLane(ln); say('The next unit comes out on the ' + LANE_NAMES[ln] + ' road'); Au.play('tap'); return; }
+    if (hit(R.laneAttack, x, y) || hit(R.laneDefend, x, y)) {
+      var stance = hit(R.laneAttack, x, y) ? 'attack' : 'defend';
+      sim.laneCommand(sim.trainLane, stance); say((stance === 'attack' ? 'Attack' : 'Defend') + ' the ' + LANE_NAMES[sim.trainLane] + ' road'); Au.play('tap'); return;
+    }
     var hc = null; if (hit(R.heroAttack, x, y)) hc = ['attack', 'The hero leads the attack']; else if (hit(R.heroDefend, x, y)) hc = ['defend', 'The hero brings the army back to the castle']; else if (hit(R.heroUp, x, y)) hc = ['up', 'The hero moves up a lane']; else if (hit(R.heroDown, x, y)) hc = ['down', 'The hero moves down a lane'];
     if (hc) { var hr = sim.heroCommand(hc[0]); if (hr === 'none') say('No hero yet'); else if (hr === 'edge') say('No lane that way'); else { say(hc[1]); Au.play('tap'); } return; }
     if (su) {
@@ -946,7 +968,7 @@
     $('resTitle').textContent = cfg.free ? 'Waves held: ' + Math.max(0, sim.waveIdx) : win ? 'The fortress falls!' : 'The Horde got through';
     $('resStars').textContent = win ? '★'.repeat(stars) + '☆'.repeat(3 - stars) : '';
     $('resStars').hidden = !win;
-    $('resText').textContent = cfg.free ? 'Best: wave ' + (P[bestKey(cfg)] || 0) : win ? 'Lives left ' + sim.lives + ' of ' + sim.maxLives + ' · Coins earned ' + sim.earned + ' · Enemies beaten ' + sim.kills
+    $('resText').textContent = cfg.free ? 'Best: wave ' + (P[bestKey(cfg)] || 0) : win ? 'Lives left ' + sim.lives + ' of ' + sim.maxLives + ' · Coins earned ' + Math.floor(sim.earned) + ' · Enemies beaten ' + sim.kills
       : resting ? 'Time for a break. Felix can play again in 15 minutes.' : 'Next time you start with a few extra coins. Try other gears, or merge to make stronger fighters.';
     var nxt = $('resNext'), idx = cfg.idx;
     nxt.hidden = !(win && !cfg.free && (cfg.book === 2 ? idx < F.B2_CHAPTERS.length * F.B2_LV - 1 : cfg.book === 3 ? idx < F.B3_CHAPTERS.length * F.B3_LV - 1 : true));

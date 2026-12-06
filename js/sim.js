@@ -43,6 +43,8 @@
     // book 2: resources, buildings on plots, unit queues and terrain (no multipliers, no pegboard)
     this.book = cfg.book || 0; this.terrain = cfg.terrain || [];
     this.spikes = []; this.hasBuildings = this.book === 2 || this.book === 3; this.lanes = cfg.lanes || 1;   // book 3: three lanes seen from above
+    this.trainLane = 1;            // book 3: the lane the next trained unit comes out on (0 top, 1 middle, 2 bottom); the middle by default
+    this.laneStance = [null, null, null];   // book 3: 'attack' or 'defend' for each lane, kept for the fighters that come out there later
     this.res = Object.assign({ food: 0, wood: 0, runes: 0 }, cfg.res || {});
     this.buildings = []; this.plotUse = {}; this.plotX = [];
     // plots sit in a grid of this.cols columns; the x of a plot depends on its column, so each column has a spot along the front (180 to 980)
@@ -279,7 +281,7 @@
     var lv = this.trayLevel(p.type);
     return lv > 1 ? p.type + '@' + lv : t;
   };
-  P.armyCap = function () { return Math.min(this.maxArmy, F.armyCap(this.cfg.pool)); };
+  P.armyCap = function () { return Math.min(this.maxArmy, F.armyCap(this.cfg.pool) * (this.book ? F.ALLY_CAP_MUL : 1)); };   // books 2 and 3: the player's cap is twice the enemy's (the HUD showed the enemy's)
   P.rollPick = function () {
     var pool = this.pool, w = pool.map(function (t) { return F.trayParts(t).type === 'mult' ? 0.7 : t === 'boss' ? 0.35 : F.UNITS[t] ? 1 : 0.8; });
     var tot = w.reduce(function (a, b) { return a + b; }, 0), x = this.rnd() * tot;
@@ -419,6 +421,7 @@
   P.launchWave = function () {
     this.waveIdx++;
     if (this.book && this.cfg.free) {                    // endless books: the Horde starts weak and climbs to the end-of-book strength over 30 waves
+      this.speed = 1;                                    // every round starts at speed ×1 (the player speeds it up again)
       this.es = F.enemyScale(F.endlessIdx(this.cfg.idx, this.waveIdx));
       this.es.foe = Math.sqrt(Math.max(1, F.modePress(this.cfg.mode, this.cfg.idx, this.cfg.book)));
       if (this.cfg.tired) { this.es.hp *= F.BREAK.power; this.es.atk *= F.BREAK.power; }
@@ -428,7 +431,8 @@
     w.spawn.forEach(function (s) { self.queue.push({ at: self.t + s.at, type: s.type, boss: s.boss, level: s.level || 1 }); });
     this.emit({ k: 'wave', n: this.waveIdx + 1, total: this.waveCount, boss: w.spawn.some(function (s) { return s.boss; }), size: w.spawn.length });
     var nextAt = (this.waveIdx + 1) * this.gap;
-    this.waveTimer = (this.waveIdx + 1 < this.waveCount && (this.cfg.free || nextAt < this.fun.fade)) ? this.gap : Infinity;
+    this.waveLen = this.book && this.cfg.free ? F.ENDLESS_ROUND_WAIT : this.gap;   // endless: the next round starts by itself after five seconds
+    this.waveTimer = (this.waveIdx + 1 < this.waveCount && (this.cfg.free || nextAt < this.fun.fade)) ? this.waveLen : Infinity;
   };
 
   // ---- units -------------------------------------------------------------------------------
@@ -724,7 +728,27 @@
       if (!best || b.queue.length < best.queue.length) best = b;
     });
     if (!best) return 'full';
-    return this.b2Train(best.id, unit);
+    var r = this.b2Train(best.id, unit);
+    if (r === 'ok') best.queue[best.queue.length - 1].lane = this.trainLane;   // the unit comes out on the lane chosen for the next unit
+    return r;
+  };
+  // Book 3: the lane for the next trained unit.
+  P.setTrainLane = function (l) { if (l >= 0 && l < this.lanes) this.trainLane = l; return this.trainLane; };
+  // Book 3: a lane order. 'attack' sends every fighter on that lane at the nearest enemy on it; 'defend' holds them at the castle.
+  // The order stays with the lane, so a fighter that comes out there later follows it too.
+  P.laneCommand = function (lane, cmd) {
+    if (!(this.lanes > 1) || lane < 0 || lane >= this.lanes) return 'edge';
+    this.laneStance[lane] = cmd === 'defend' ? 'defend' : 'attack';
+    var self = this;
+    this.units.forEach(function (u) { if (u.side === 'ally' && !u.dead && u.state !== 'dying' && !u.hero && u.lane === lane) self.laneOrder(u, self.laneStance[lane]); });
+    return 'ok';
+  };
+  P.laneOrder = function (u, cmd) {
+    var near = null;
+    this.units.forEach(function (e) { if (e.side === 'enemy' && !e.dead && e.state !== 'dying' && e.lane === u.lane && (near === null || e.x < near)) near = e.x; });
+    var tx = cmd === 'defend' ? 260 : (near !== null ? near + 40 : this.world * 0.5);
+    this.order(u, cmd === 'defend' ? 'guard' : 'move', { x: tx, lane: u.lane });
+    return 'ok';
   };
   // How many of a unit are waiting in the queues (the number in its picture's corner)
   P.queuedOf = function (unit) {
@@ -744,9 +768,9 @@
   P.b2Upgrade = function (bid) {
     var b = this.buildings.filter(function (x) { return x.id === bid; })[0];
     var res = b ? F.B2_BUILDINGS[b.type].kind === 'res' : false;
-    // unit buildings go up to level 6 (six stars) in the chapters; in endless they keep going, on the same growing price as resource buildings
+    // unit buildings go up to level 6 (six stars) in the chapters; in endless they keep going. Each merge doubles a unit building's price.
     if (!b || (!res && !this.cfg.free && b.level >= F.MAXLEVEL)) return 'none';
-    var cost = F.b2UpgradeCost(b.level, this.cfg.free);
+    var cost = res ? F.b2UpgradeCost(b.level, this.cfg.free) : F.unitUpgradeCost(b.level);
     var gold = cost.gold, wood = cost.wood;
     if (this.coins < gold || this.res.wood < wood) return 'poor';
     this.coins -= gold; this.res.wood -= wood; this.spent += gold; b.level++;
@@ -767,7 +791,8 @@
           if (ally >= this.maxArmy || this.typeCount(q.type, 'ally') >= F.UNIT_CAP(q.type) * F.ALLY_CAP_MUL) { q.left = 0; continue; }   // stalls until there is room (the player's cap is twice the enemy's)
           b.queue.shift();
           var stars = Math.min(F.MAXLEVEL, b.level);     // a building level is a star
-          var u = this.makeUnit('ally', q.type, stars, b.x + (this.rnd() - 0.5) * 24, false); u.bid = b.id; u.lane = b.lane || 0;
+          var u = this.makeUnit('ally', q.type, stars, b.x + (this.rnd() - 0.5) * 24, false); u.bid = b.id; u.lane = q.lane != null ? q.lane : (b.lane || 0);   // a book 3 unit comes out on the lane it was queued for (the middle by default)
+          if (this.book === 3 && this.laneStance[u.lane]) this.laneOrder(u, this.laneStance[u.lane]);
           this.emit({ k: 'pop', gear: b.id, c: 0, r: 0, unit: u.id, type: q.type, level: stars });
         }
       }
@@ -890,6 +915,8 @@
   P.countChampions = function (side) {
     var n = 0; for (var i = 0; i < this.units.length; i++) { var o = this.units[i]; if (o.side === side && o.champ && !o.dead && o.state !== 'dying') n++; } return n;
   };
+  // The most of one fighter kind the player may have: the campaign's cap, twice over in books 2 and 3 (F.ALLY_CAP_MUL).
+  P.allyCap = function (type) { return F.UNIT_CAP(type) * (this.book ? F.ALLY_CAP_MUL : 1); };
   P.typeCount = function (type, side) {
     var n = 0; for (var i = 0; i < this.units.length; i++) { var o = this.units[i]; if (o.side === side && o.type === type && !o.dead && o.state !== 'dying') n++; } return n;
   };
@@ -1109,7 +1136,7 @@
     var guard = 0;
     while (g.charge >= need && guard++ < 1) {
       if (F.UNITS[g.type]) {
-        if (allies >= this.maxArmy || this.typeCount(g.type, 'ally') >= F.UNIT_CAP(g.type)) { g.charge = need; return; }
+        if (allies >= this.maxArmy || this.typeCount(g.type, 'ally') >= this.allyCap(g.type)) { g.charge = need; return; }
         var x = this.dropX(g.c) + (this.rnd() - 0.5) * 24;
         var u = this.makeUnit('ally', g.type, g.level, x, false);
         u.gc = g.c; u.gr = g.r; allies++;
@@ -1211,6 +1238,7 @@
       this.trickleAcc -= this.trickleSec;
       this.coins += F.TRICKLE_GOLD; this.earned += F.TRICKLE_GOLD;
       this.emit({ k: 'coin', x: 90, y: 0, n: F.TRICKLE_GOLD });
+      ['food', 'wood', 'runes'].forEach(function (r) { this.res[r] = (this.res[r] || 0) + F.TRICKLE_RES; }, this);   // the other base resources tick too
     }
   };
   P.enemiesAlive = function () { return this.units.filter(function (u) { return u.side === 'enemy'; }).length; };

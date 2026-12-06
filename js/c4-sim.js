@@ -18,10 +18,10 @@
   function sizeFor(idx) { var n = N; for (var j = 1; j <= idx; j++) n += 2 * ringWidth(j); return n; }   // a ring on every side
   function levelIndex(id) { for (var i = 0; i < D.LEVELS.length; i++) if (D.LEVELS[i].id === id) return i; return 0; }
   function gridN(S) { return S.N || N; }
-  var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy', 'eggs',
+  var RES = ['wood', 'stone', 'grain', 'flour', 'bread', 'planks', 'meat', 'fish', 'milk', 'cheese', 'beer', 'tools', 'cloth', 'remedy', 'eggs',
     'charcoal', 'ore', 'iron', 'herbs', 'honey', 'coins', 'feed', 'carts', 'care', 'oil', 'brass', 'runes', 'corn', 'sausages', 'lard', 'candles', 'soap', 'fancybread', 'wool', 'clothing'];
   var PAIRS = D.TRADE_PAIRS || {};
-  var FOOD = ['bread', 'meat', 'cheese', 'eggs', 'sausages', 'fancybread', 'corn'];   // corn is eaten straight off the cob
+  var FOOD = ['bread', 'meat', 'fish', 'cheese', 'eggs', 'sausages', 'fancybread', 'corn'];   // corn is eaten straight off the cob
   var W = D.WORK, ADULT = W.adultAge;
   var TUNE = D.ASSIST.tune;   // the assist's balancing weights (data; tools/c4_tune.js searches for better ones)
 
@@ -245,7 +245,7 @@
   function newWood(S, trees) {
     var cx = 0, cy = 0;
     trees.forEach(function (t) { cx += t.cx; cy += t.cy; });
-    var game = { rabbit: 3, deer: S.rng() < 0.5 ? 1 : 0 };
+    var game = { rabbit: Math.min(6, 1 + trees.length), deer: trees.length >= 3 && S.rng() < 0.5 ? 1 : 0 };   // the game lives where the trees are: a rabbit for each tree and one more (up to six), a deer in a wood of three or more
     return { cx: cx / trees.length, cy: cy / trees.length, trees: trees, game: game };
   }
   function gameIn(w) { return (w.game.rabbit || 0) + (w.game.deer || 0); }
@@ -333,7 +333,7 @@
     return list;
   })();
   var BASE_STOCK = 25, GOLD_RESERVE = 30;
-  function marketFloor(S) { return Math.max(BASE_STOCK, Math.floor(S.stock.coins / 10)); }
+  function marketFloor(S) { return Math.max(BASE_STOCK, Math.floor(S.stock.coins)); }   // the market keeps at least 25 of each material, and one of each for every coin: as gold rises, the stock rises too
   function caravan(S, b) {
     var stage = (b.upgrade && b.upgrade.stage) || b.stage || 1, units = Math.round(W.caravanUnits * W.caravanMult * (1 + 0.5 * (stage - 1))), sold = 0, bought = 0, floor = marketFloor(S);
     while (sold < units) {
@@ -413,9 +413,10 @@
   function missingNeeds(S, type) {
     var n = def(type).needs;
     if (!n) return null;
-    var miss = [];
-    (n.made || []).forEach(function (g) { if (!S.made[g]) miss.push(g); });
-    (n.built || []).forEach(function (b) { if (!S.buildings.some(function (x) { return x.type === b; })) miss.push(b); });
+    var miss = [], nameOf = function (t) { return def(t) ? def(t).name.toLowerCase() : t; };
+    // each missing thing says what is still missing in its chain: the good not yet made, and the building that makes it
+    (n.made || []).forEach(function (g) { if (!S.made[g]) { var mk = makerFor(g); miss.push(g + ' made (' + (mk && def(mk) ? 'a ' + nameOf(mk) + ' makes it' : 'not yet') + ')'); } });
+    (n.built || []).forEach(function (b) { if (!S.buildings.some(function (x) { return x.type === b; })) miss.push('a ' + nameOf(b) + ' built'); });
     return miss.length ? 'needs ' + miss.join(' and ') : null;
   }
   // Everything in the valley moves by w when a ring is added on the left and top, so the middle stays the middle.
@@ -474,7 +475,7 @@
   }
   function canPlace(S, type, cx, cy, setup) {
     if (!def(type)) return 'no such building';
-    if ((S.allowed || S.level.allow).indexOf(type) < 0 && !unlockedNow(S, type)) return 'not in this level';
+    if ((S.allowed || S.level.allow).indexOf(type) < 0 && !unlockedNow(S, type)) return 'not in this level yet: it opens later in the campaign, or when the people unlock it';
     var need = missingNeeds(S, type);
     if (need) return need;
     var f = footOf(type), x, y, o;
@@ -859,7 +860,7 @@
     return true;
   }
   // What a building makes: a farm its crop, a hunting lodge or fishery meat, anything else its product.
-  function outputOf(b) { var d = def(b.type); return d.farm ? b.crop : (d.hunt || d.fish) ? 'meat' : (d.makes || null); }
+  function outputOf(b) { var d = def(b.type); return d.farm ? b.crop : d.hunt ? 'meat' : d.fish ? 'fish' : (d.makes || null); }   // a hunting lodge makes meat, a fishery fish (sausages are made from meat only)
   // Output moves carry 2; a specialist carrier carries 3 and an expert 4.
   function carryOf(S, v, b) {
     var tier = tierOf(effOf(S, v.id, b.type));
@@ -1561,7 +1562,7 @@
       walkLeg(S, hp, wp),
       actLeg(wp, 1, function () { if (pond.fish <= 0 || pond.depleted) return false; pond.fish -= 1; if (pond.fish <= 0) pond.depleted = true; k.catch = D.WILD.fishMeat; return true; }),
       walkLeg(S, wp, hp, true),
-      actLeg(hp, 0.5, function () { b.buffer = Math.min(b.cap, b.buffer + k.catch); S.made.meat += k.catch; k.catch = 0; return true; })
+      actLeg(hp, 0.5, function () { b.buffer = Math.min(b.cap, b.buffer + k.catch); S.made.fish += k.catch; k.catch = 0; return true; })
     ];
     if (blockedTask(k)) return;
     v.task = k;
@@ -2283,7 +2284,7 @@
   // the shortfall. It adds one building at a time, only when the stock can pay for it, so the valley grows
   // a step at a time with stock to spare. A workplace is paused (its worker is pulled off) when the
   // building work has no one free, and is started again when someone is free.
-  var FOOD_KINDS = ['bread', 'meat', 'cheese', 'eggs', 'sausages', 'fancybread', 'corn'];
+  var FOOD_KINDS = ['bread', 'meat', 'fish', 'cheese', 'eggs', 'sausages', 'fancybread', 'corn'];
   var ASSIST_LABOUR = TUNE.labour;  // the builder share with the assist on (the player's own share is WORK.laborShare)
   var CARRY_SHARE = TUNE.carryShare;     // the assist keeps this share of the people free to carry (at least one)
   var AMPLE = TUNE.ample;            // stock of an item that counts as ample: a workplace making it may be paused
@@ -2373,14 +2374,14 @@
     // are queued first; add() holds a home until its goods exist. Tier 2 homes open at 50 people (allowed).
     if (S.level.free && people + homeSlack(S) > homeCapacity(S)) {
       // the phase of the valley: shacks early, cottages mid game (from the stage 2 population), manors late (from stage 3)
-      var order = people >= D.UNLOCK.homeStage3 ? ['manor', 'cottage', 'shack'] : people >= D.UNLOCK.homeStage2 ? ['cottage', 'shack'] : ['shack'];
+      var order = people >= D.UNLOCK.homeStage3 ? ['manor', 'cottage'] : people >= D.UNLOCK.homeStage2 ? ['cottage', 'shack'] : ['shack'];   // from a hundred people: no more huts or shacks (their price has doubled twice, D.HOME_COST)
       order.forEach(function (h) {
         if (!allowed(h)) return;
         homeChain(S, h).forEach(function (t) { if (allowed(t)) add(t); });
         add(h);
       });
     }
-    if ((people + homeSlack(S) > homeCapacity(S) + HOME_SIZE * homesUnder || freeAdults < carriers) && !homing) { if (allowed('house')) add('house'); if (allowed('shack')) add('shack'); }
+    if ((people + homeSlack(S) > homeCapacity(S) + HOME_SIZE * homesUnder || freeAdults < carriers) && !homing) { if (people < D.UNLOCK.homeStage3 && allowed('house')) add('house'); if (people < D.UNLOCK.homeStage3 && allowed('shack')) add('shack'); }
     // food grows with the people: farms about one for every fifteen, a mill and a bakery for every two farms,
     // a hunting lodge for every twenty-five, and a fishery
     var farmsWant = Math.ceil(people / 15);
@@ -2399,7 +2400,7 @@
     }
     // surplus: wood and stone in stock go into homes and useful workplaces, not left to pile up
     var surplus = S.level.free && (S.stock.wood || 0) >= 300 && (S.stock.stone || 0) >= 150;   // free play only: the goals decide the levels
-    if (surplus && !homing && allowed('shack') && homeCapacity(S) < people + 6) add('shack');
+    if (surplus && !homing && allowed('shack') && people < D.UNLOCK.homeStage3 && homeCapacity(S) < people + 6) add('shack');
     if (surplus) ['forester', 'mason', 'store'].forEach(function (t) { if (countOf(S, t) < 2 && allowed(t)) add(t); });
     // unemployed: adults with no workplace (beyond the carriers) get one
     if (S.level.free && freeAdults - carriers >= 3) {
@@ -2410,6 +2411,8 @@
         // a raw hut only while what it makes is short; otherwise the idle hands go to the next link of a production chain
         var hoard = { forester: (S.stock.wood || 0) + 2 * (S.stock.planks || 0) >= IDLE_HOARD, mason: (S.stock.stone || 0) >= IDLE_HOARD / 2,
           hunting: food >= people * IDLE_HOARD / 20, fishery: food >= people * IDLE_HOARD / 20 };
+        // many free adults: the wood and stone workplaces are built even with a hoard, and the foresters fell mature trees (harvest mode)
+        if (freeAdults - carriers >= 6) { hoard.forester = false; hoard.mason = false; S.buildings.forEach(function (b) { if (b.type === 'forester' && (b.mode || 'auto') === 'auto') setMode(S, b, 'harvest'); }); }
         ['forester', 'mason', 'hunting', 'fishery'].sort(function (x, y) { return countOf(S, x) - countOf(S, y); })
           .forEach(function (t) { if (allowed(t) && !hoard[t]) add(t); });
         var chain = ['farm', 'mill', 'bakery', 'sawmill', 'barn', 'pasture', 'cheesemaker', 'store', 'school', 'brewery', 'sheepfold', 'weaver', 'tailor', 'bar'];
@@ -2644,7 +2647,7 @@
   // ---- objectives, dissected: each goal becomes the buildings it needs, prerequisites first. The assist keeps
   // this list as its strategy and builds from it once the economy is stable (see strategyStep).
   // The building that makes an item: the first in this preference order, else any building whose output it is.
-  var MAKER_PREF = { grain: 'farm', flour: 'mill', bread: 'bakery', planks: 'sawmill', wood: 'forester', stone: 'mason', meat: 'hunting',
+  var MAKER_PREF = { grain: 'farm', flour: 'mill', bread: 'bakery', planks: 'sawmill', wood: 'forester', stone: 'mason', meat: 'hunting', fish: 'fishery',
     milk: 'pasture', cheese: 'cheesemaker', feed: 'barn', eggs: 'coop', honey: 'apiary', wool: 'sheepfold', cloth: 'weaver', clothing: 'tailor',
     beer: 'brewery', ore: 'mine', charcoal: 'charcoal', iron: 'forge', tools: 'smithy', remedy: 'apothecary', herbs: 'herbs', lard: 'butcher',
     candles: 'chandlery', oil: 'oilpress', brass: 'brassworks', runes: 'runetower', care: 'hospital', sausages: 'bar', fancybread: 'bakery' };
@@ -2783,6 +2786,7 @@
     var f = footOf(type), rects = placedRects(S), hubs = hubsOf(S, st), hut = OUTSKIRTS[type];
     var town = rects.filter(function (r) { return !OUTSKIRTS[r.type]; });
     var edge = 0;   // how far the town reaches from its nearest district centre
+    var homeRects = rects.filter(function (r) { return r.type === 'house' || r.type === 'shack' || r.type === 'cottage' || r.type === 'manor'; });   // the homes already placed
     town.forEach(function (r) { hubs.forEach(function (h) { edge = Math.max(edge, Math.min(99, Math.abs(r.x - h.x) + Math.abs(r.y - h.y))); }); });
     var scored = [];
     for (var x = 0; x < S.N; x++) for (var y = 0; y < S.N; y++) {
@@ -2805,6 +2809,8 @@
         if (gap < TOWN_GAP || hd > DISTRICT) continue;
         sc = -hd;                                            // the nearest square in a district, a cell from its neighbours
       }
+      // cottages and manors cluster into neighbourhoods: a square with other homes within three cells scores higher
+      if (!hut && (type === 'cottage' || type === 'manor')) sc += 1.5 * Math.min(4, homeRects.filter(function (r) { return Math.abs(r.x - x) <= 3 && Math.abs(r.y - y) <= 3; }).length);
       scored.push({ cx: x, cy: y, sc: sc });
     }
     scored.sort(function (a, b) { return b.sc - a.sc; });
@@ -3027,9 +3033,12 @@
       st.stalled = true;
       st.log.push({ t: Math.round(S.t * 10) / 10, text: 'the valley has stalled: trying harder' });
     }
+    // from a hundred people the valley upgrades what it has before it builds more (the 6 Dec notes)
+    var upgradeFirst = S.villagers.length >= D.UNLOCK.homeStage3;
+    if (upgradeFirst) balanceUpgrades(S, st);
     balanceWorkers(S, st);
     balanceQueue(S, st);
-    balanceUpgrades(S, st);
+    if (!upgradeFirst) balanceUpgrades(S, st);
     upgradeHomes(S, st);
     if (S.level.free && st.replanAt != null && S.t >= st.replanAt) {       // every few minutes the valley is looked at again
       st.replanAt = S.t + REPLAN_EVERY;

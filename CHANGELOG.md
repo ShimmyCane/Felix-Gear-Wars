@@ -2,6 +2,18 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.19.8
+
+- **Campaign 2, notes of 6 Dec:**
+  - **Endless rounds:** every round starts at speed ×1, and the next round starts by itself after five seconds. The star calls it sooner.
+  - **Endless buildings:** output grows 1.25 times a level up to level 4, then 1.6 times a level (the high levels were too weak). The price is unchanged.
+  - **Unit buildings:** each merge doubles the price (before, the resource buildings' curve).
+  - **Base trickle:** each tick also gives one food, one wood and one rune, not only gold.
+  - **Army cap:** the HUD shows the player's cap (twice the enemy's), and a gear's MAX label shows the same number.
+  - **End screen:** coins earned are whole numbers.
+- **Campaign 3, notes of 6 Dec:** a lane row above the unit tray. Pick the lane for the next unit (top, middle or bottom; the middle is the default, and the chosen lane is drawn brighter), then give that lane Attack or Defend. A fighter that comes out on a lane later follows its order.
+- **Campaign 4:** version 0.3.16 (Settings, version log): fish is its own food, the market floor rises with gold, upgrades come first from a hundred people, no new huts or shacks from a hundred, homes cluster, and a clearer "needs" message.
+
 ## 0.19.7
 
 - **Books have their own colour:** the home screen book cards and the Lore book tabs are a paler yellow (`--bookBtn` in `css/style.css`); the campaigns keep the gold.
