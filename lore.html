@@ -98,13 +98,15 @@
   .loreChoices button .why { display: block; font-size: 14px; font-weight: 600; font-style: italic; margin-top: 3px; }
   .loreChoices button.again { background: var(--panel); }
   /* the choice panel: it rises from the bottom once the reader reaches the end of the page; the text stays above it */
-  .loreChoices.panel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; margin: 0; max-height: 56vh; overflow-y: auto; gap: 8px;
+  .loreChoices.panel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; margin: 0; max-height: 56vh; max-height: 56dvh; overflow-y: auto; gap: 8px; grid-template-columns: minmax(0, 1fr);
     padding: 6px 12px calc(14px + env(safe-area-inset-bottom)); background: #fffaf0; border-top: 3px solid var(--ink); border-radius: 22px 22px 0 0;
     box-shadow: 0 -6px 18px rgba(43, 33, 24, .18); transform: translateY(104%); visibility: hidden; transition: transform .25s, visibility .25s; }
   .loreChoices.panel.open { transform: none; visibility: visible; }
   .loreChoices .grip { display: block; width: 100%; min-height: 24px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
   .loreChoices .grip::before { content: ''; display: block; width: 46px; height: 5px; margin: 6px auto 0; border-radius: 3px; background: var(--ink); opacity: .35; }
   .loreChoices .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  /* on a tablet the tiles would fill the width and grow taller than the panel: the grid stops at 640px, as many tiles across as fit */
+  .loreChoices.panel .tiles { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); width: 100%; max-width: 640px; justify-self: center; }
   .loreChoices button.tile { aspect-ratio: 1 / 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; border-width: 3px; border-radius: 16px; box-shadow: 3px 3px 0 var(--ink); font-size: 15px; padding: 10px; }
   .loreChoices button.tile.locked { background: #e4e0d8; color: #6f675c; border-style: dashed; box-shadow: none; }
   .loreChoices button.tile small { font-size: 12px; font-weight: 600; font-style: italic; }
@@ -552,6 +554,8 @@
     document.getElementById('loreBook').textContent = 'Book ' + book.no + ': ' + book.title;
     var head = c.epilogue ? 'Epilogue' : (book.cyoa ? 'Page ' : 'Chapter ') + c.n;
     document.getElementById('loreTitle').textContent = head + ': ' + c.title;
+    // notes written while reading name the book and the page (the same label as the draft box)
+    if (window.AppNotes) AppNotes.setContext({ page: 'lore.html', item: book.no + '-' + c.n, label: 'Lore · Book ' + book.no + ' · ' + head + ': ' + c.title });
     document.title = 'Lore: Book ' + book.no + ', ' + head + ' \u00b7 ' + c.title;
     card.textContent = '';
     var hero = book.cyoa ? (cyLoad(book).hero || null) : null;
@@ -723,13 +727,17 @@
   var panelUserClosed = false;
   function panelSync() {
     var card = document.getElementById('loreCard');
-    if (!choicesBox.classList.contains('panel') || !card) return;
+    if (!choicesBox.classList.contains('panel') || !card) { setBtn.style.bottom = ''; fab.style.bottom = ''; return; }
     var pad = parseFloat(card.style.paddingBottom) || 0;
     var end = card.getBoundingClientRect().bottom + window.pageYOffset - pad;
     var near = window.pageYOffset + window.innerHeight >= end - 20;
     if (!near) panelUserClosed = false;
     var open = near && !panelUserClosed;
     choicesBox.classList.toggle('open', open);
+    // the settings button (and the play button, when there is one) rise above the open panel, so they stay in reach
+    var lift = open ? choicesBox.offsetHeight + 12 : 0;
+    setBtn.style.bottom = open ? lift + 'px' : '';
+    fab.style.bottom = open ? (lift + 84) + 'px' : '';
     card.style.paddingBottom = open ? (choicesBox.offsetHeight + 16) + 'px' : '';
   }
   window.addEventListener('scroll', panelSync, { passive: true });
