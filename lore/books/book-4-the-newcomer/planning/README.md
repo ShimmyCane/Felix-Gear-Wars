@@ -10,6 +10,7 @@ The whole book as a framework: every page written or planned, checked and drawn 
 | `cyoa_config.json` | The sheet (stats, skills, start), the axes, the targets, and the **eras** (the letters of road codes) | by hand |
 | `book.json`, `analysis.json` | The tree and its numbers as JSON | `python3 -I tools/lore_cyoa.py tree` |
 | `tree.html` | The interactive map: click a page, search, heat map, charts, endings, audit | the same command |
+| `book-4-map.html` | Every page and every page turn in one map: hover a page to read it, click it for its road from the start, a note box per page (the Lore page's notes), and the checks (flags, dead ends, loops, routes between knots, the storyline review). Linked from the Lore page's settings | `python3 -I tools/make_book4_map.py` |
 | `report.md` | The numbers as a table | the same command |
 
 **Version 8 (2 December 2026):**
