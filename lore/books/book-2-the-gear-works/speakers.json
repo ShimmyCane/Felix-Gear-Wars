@@ -1,9 +1,13 @@
 {
  "_about": "Who says a line, where tools/make_lore_voice.py would guess wrong. Chapter, then the first words of the quote. Check with: python3 -I tools/make_lore_voice.py --plan --guesses --book 2",
+ "01": {"We had a visitor last night": "Hesper"},
+ "02": {"Good,": "Juno", "A wagon, with witnesses,": "Juno", "Juno.": "Juno", "I could take this one home": "Juno", "So you believe me?": "Juno"},
  "03": {"Go away": "Marsh Witch", "I know who you are": "Marsh Witch", "Come back tomorrow": "Marsh Witch"},
- "04": {"I'm Ada Odell": "Ada"},
+ "04": {"I'm Ada Odell": "Ada", "Flour's scarce this year": "Narrator", "Then nobody here can buy": "Narrator"},
+ "05": {"Go home, Mara Quill": "Hush", "Mara writes": "Pim", "Mara counts sleep too": "Sela", "Dov says a lot of things": "Sela", "I need help.": "Sela"},
  "07": {"Next time": "Whistle Thief"},
- "08": {"One,": "Bronze Warden"},
- "10": {"Dov and Sela, at the stones": "Pim", "Thieves! Come to take my hill": "Battlemage King"},
+ "08": {"One,": "Bronze Warden", "Count with me": "Mara", "One.": "Bronze Warden", "Four hundred and twelve,": "Bronze Warden"},
+ "09": {"Dov. Tomorrow, at dawn.": "Pim", "Tam. The day after.": "Pim", "So we stand at the ford": "Wend", "Two days. Six sacks": "Pim"},
+ "10": {"Dov and Sela, at the stones": "Pim", "Thieves! Come to take my hill": "Battlemage King", "Hush now,": "Hush", "I was not told,": "Hush", "The Marshal. Over the mountains.": "Hush", "To go home.": "Hush", "Hush.": "Hush"},
  "11": {"My name is Ada": "Ada"}
 }

@@ -207,6 +207,15 @@
       "Hesper Vale"
      ]
     },
+    "Hush": {
+     "voice": "af_river",
+     "speed": 0.92,
+     "pitch": -1,
+     "pron": "she",
+     "aliases": [
+      "the woman in the red coat"
+     ]
+    },
     "Sela": {
      "voice": "af_kore",
      "speed": 1.04,
