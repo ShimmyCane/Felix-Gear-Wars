@@ -278,6 +278,14 @@
 
   // The version log, newest first. Shown in the Settings drawer of Campaign 4.
   var VERSIONS = [
+    { v: '0.3.16', when: '2026-12-06', notes: [
+      'Fish is food of its own: a fishery makes fish, and sausages are made from meat only; the stock lists fish apart from meat and eggs',
+      'The market keeps at least 25 of each material, and one of each for every coin: as gold rises, the stock rises with it',
+      'From a hundred people the valley upgrades its buildings before it builds more, and it builds no more huts or shacks; cottages and manors cluster into neighbourhoods',
+      'With many free adults, the valley builds foresters and masons even when the stock is high, and the foresters fell the mature trees',
+      'A wood has a rabbit for each of its trees (up to six), and a deer in a wood of three or more',
+      'A building that cannot be placed says what is still missing: the good not yet made and the building that makes it, or the building not yet built'
+    ] },
     { v: '0.3.15', when: '2026-12-03', notes: [
       'Hunting lodges and fisheries make 50 percent more meat: a hunter takes game every six seconds (was nine), a fisher lands a fish every four (was six)',
       'The AI assist builds huts and homes for the people, tiers its buildings, upgrades producers from a hundred people, and suggests the other chains instead of building them',

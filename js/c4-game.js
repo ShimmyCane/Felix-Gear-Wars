@@ -103,7 +103,7 @@
     coop: '🐔', herbs: '🌿', apiary: '🐝', school: '🎓', cart: '🛒', market: '🏪', hospital: '🏥', keep: '🏯',
     oilpress: '🫒', brassworks: '🥁', runetower: '🗼', trading: '💱', counting: '🧮', mason: '🧱', bridge: '🌉',
     wood: '🪵', stone: '🪨', grain: '🌾', flour: '⚪', bread: '🍞', planks: '🪚', meat: '🥩', milk: '🥛', cheese: '🧀',
-    beer: '🍺', tools: '🔧', cloth: '🧶', remedy: '💊', eggs: '🥚', ore: '⛏️', iron: '🔩', honey: '🍯',
+    beer: '🍺', tools: '🔧', cloth: '🧶', remedy: '💊', eggs: '🥚', fish: '🐟', ore: '⛏️', iron: '🔩', honey: '🍯',
     coins: '🪙', feed: '🥣', carts: '🛒', care: '💗', oil: '🫒', brass: '🎺', runes: '᛭', corn: '🌽', look: '👁️',
     caravan: '🐪', bar: '🍻', sausages: '🌭', fancybread: '🥐', wool: '🐑', clothing: '👕', sheepfold: '🐑', weaver: '🧵', tailor: '🧵', butcher: '🔪', chandlery: '🕯️', lard: '🫙', candles: '🕯️', soap: '🧼', villager: '🙂', child: '🧒', adult: '🧑'
   };
