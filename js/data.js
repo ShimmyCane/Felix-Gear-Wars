@@ -665,6 +665,7 @@
   F.RES_GROWTH_ENDLESS = 1.25; F.RES_COST_GROWTH_ENDLESS = 1.4;
   F.resGrowth = function (level, endless) { return Math.pow(endless ? F.RES_GROWTH_ENDLESS : F.RES_GROWTH, (level || 1) - 1); };
   F.resUpgradeCost = function (level, endless) { var k = Math.pow(endless ? F.RES_COST_GROWTH_ENDLESS : F.RES_COST_GROWTH, (level || 1) - 1); return { gold: Math.round(60 * k), wood: Math.round(20 * k) }; };
+  F.RALLY = { min: 0, x: 500, near: 160 };   // books 2 and 3 rally line: min 0 = off (see P.rallyHold in sim.js)
   F.B2_QUEUE = 6;                    // units a building can hold in its queue (was three)
   F.b2Config = function (ch, lv, o) {
     o = o || {}; var idx = (ch - 1) * F.B2_LV + (lv - 1), C = F.B2_CHAPTERS[ch - 1];

@@ -11,7 +11,7 @@
 //
 // A variant is { "name": "...", "tune": {F.TUNE keys}, "res": {"rate": 1.2, "farm": 1.5, "b3": 1.6, "growth": 1.4, "costGrowth": 1.25},
 //   "train": {"time": 0.8, "cost": 1.0, "units": {"spearman": {"time": 0.7}}}, "press": 1.0, "trickleSec": 8, "queue": 6,
-//   "enemyLevelMax": 3, "whatIf": {"unitCap": 6, "starEvery": 2, "speedPerLevel": 0.25} }.
+//   "enemyLevelMax": 3, "rally": {"min": 3, "x": 500, "near": 160}, "whatIf": {"unitCap": 6, "starEvery": 2, "speedPerLevel": 0.25} }.
 // Everything except `whatIf` is a number the rules already read. `whatIf` are rules the game does not have yet: the harness
 // patches them in memory, so an idea can be measured before it goes into js/sim.js (and then it must move there).
 'use strict';
@@ -33,7 +33,7 @@ function args(argv) {
 var saved = null;
 function snapshot() {
   saved = { TUNE: Object.assign({}, F.TUNE), TRAIN: JSON.parse(JSON.stringify(F.TRAIN_BOOK)), rates: {}, b3: F.B3_RES_RATE, g: F.RES_GROWTH, cg: F.RES_COST_GROWTH,
-    tr: F.TRICKLE_SEC, q: F.B2_QUEUE, el: F.enemyLevel, m2: Object.assign({}, F.B2_MODE_PRESS), m3: Object.assign({}, F.B3_MODE_PRESS),
+    tr: F.TRICKLE_SEC, q: F.B2_QUEUE, rally: Object.assign({}, F.RALLY), el: F.enemyLevel, m2: Object.assign({}, F.B2_MODE_PRESS), m3: Object.assign({}, F.B3_MODE_PRESS),
     b2Tick: P.b2Tick, b2Train: P.b2Train, b2Upgrade: P.b2Upgrade };
   Object.keys(F.B2_BUILDINGS).forEach(function (k) { saved.rates[k] = F.B2_BUILDINGS[k].rate; });
 }
@@ -42,7 +42,7 @@ function restore() {
   Object.keys(saved.TUNE).forEach(function (k) { F.TUNE[k] = saved.TUNE[k]; });
   F.TRAIN_BOOK = JSON.parse(JSON.stringify(saved.TRAIN));
   Object.keys(saved.rates).forEach(function (k) { F.B2_BUILDINGS[k].rate = saved.rates[k]; });
-  F.B3_RES_RATE = saved.b3; F.RES_GROWTH = saved.g; F.RES_COST_GROWTH = saved.cg; F.TRICKLE_SEC = saved.tr; F.B2_QUEUE = saved.q; F.enemyLevel = saved.el;
+  F.B3_RES_RATE = saved.b3; F.RES_GROWTH = saved.g; F.RES_COST_GROWTH = saved.cg; F.TRICKLE_SEC = saved.tr; F.B2_QUEUE = saved.q; Object.assign(F.RALLY, saved.rally); F.enemyLevel = saved.el;
   Object.assign(F.B2_MODE_PRESS, saved.m2); Object.assign(F.B3_MODE_PRESS, saved.m3);
   P.b2Tick = saved.b2Tick; P.b2Train = saved.b2Train; P.b2Upgrade = saved.b2Upgrade;
 }
@@ -63,6 +63,7 @@ function applyVariant(v) {
   if (v.press) { Object.keys(F.B2_MODE_PRESS).forEach(function (m) { F.B2_MODE_PRESS[m] *= v.press; }); Object.keys(F.B3_MODE_PRESS).forEach(function (m) { F.B3_MODE_PRESS[m] *= v.press; }); }
   if (v.trickleSec) F.TRICKLE_SEC = v.trickleSec;
   if (v.queue) F.B2_QUEUE = v.queue;
+  if (v.rally) Object.assign(F.RALLY, v.rally);
   if (v.enemyLevelMax) { var cap = v.enemyLevelMax, orig = saved.el; F.enemyLevel = function (c, idx) { return Math.min(cap, orig(c, idx)); }; }
   patchWhatIf();
 }

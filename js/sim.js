@@ -835,6 +835,14 @@
     g.kills = 0;
     this.emit({ k: 'reform', x: x, y: 0 });
   };
+  // Books 2 and 3: units come out of a building one at a time and used to walk alone into the Horde. They now stop at the rally line
+  // (F.RALLY.x) until F.RALLY.min fighters of the same lane are within F.RALLY.near of each other, then march on together.
+  P.rallyHold = function (u) {
+    var R = F.RALLY; if (!R.min || u.x < R.x || u.x > R.x + 60) return false;
+    var n = 0;
+    for (var i = 0; i < this.units.length; i++) { var o = this.units[i]; if (o.side === 'ally' && !o.dead && o.state !== 'dying' && o.state !== 'fall' && !o.hero && (o.lane || 0) === (u.lane || 0) && Math.abs(o.x - u.x) <= R.near) n++; }
+    return n < R.min;
+  };
   // How far a fighter is ahead of the rearmost fighter on its side.
   P.leadGap = function (u) {
     var rear = u.x;
@@ -942,6 +950,7 @@
       if (this.tooClose(u)) { u.x -= dir * spd * 0.6 * dt; u.anim = 'walk'; }
       else if (u.side === 'ally' && u.x >= this.ebx + 50) u.anim = 'idle';
       else if (u.side === 'ally' && u.level >= 2 && this.leadGap(u) > 260) u.anim = 'idle';   // too far ahead: wait for the others
+      else if (u.side === 'ally' && this.hasBuildings && this.rallyHold(u)) u.anim = 'idle';   // books 2 and 3: gather at the rally line, then go together
       else { u.x += dir * spd * dt; u.anim = 'walk'; }
     }
     if (u.side === 'enemy' && u.x <= F.BASE_X) {         // got through: one life
