@@ -6,13 +6,13 @@ Something under the ground is ticking, slow and patient.
 
 *Tick.*
 
-Your boots have walked for nine days. They are grey with dust and tired of it. In your bag there is one clean shirt, a tin cup and a stub of pencil. That is all there is.
+Your boots have walked for nine days. They are grey with dust and tired of it. In your bag there is one clean shirt, a tin cup and a stub of pencil.
 
-You try to remember something from before. You get a blue door, a pan on a stove, and somebody humming a song they never finished. You try for your father and get a hat. You try for a brother or a sister, and there is only the road.
+You try to remember something from before. You get a blue door, and somebody humming a song they never finished. You try for your father and get a hat. You try for a brother or a sister. There is only the road.
 
 So you stop trying, and you look.
 
-In front of you is a meadow with a river, a little wooden bridge, and a long grey wall along the bottom. On the hill above it all, under a wooden roof, something huge and gold is turning. Every time it turns, the ground ticks.
+In front of you is a meadow, with a river and a mill wheel splashing round in it. A painted board on the bridge says COGSWORTH MEADOW. Along the bottom runs a long grey wall, with flags snapping from both towers. On the hill above it all, under a wooden roof, something huge and gold is turning. Every time it turns, the ground ticks.
 
 *Tick.*
 
@@ -20,19 +20,31 @@ In front of you is a meadow with a river, a little wooden bridge, and a long gre
 
 "The Heart's up early. Here they come again. They always come in waves. Every time I think, this one will be the big one," says Tomas.
 
+---
+
 *DING! DING!*
 
-On the bridge, a girl with a rope is pulling a bell so hard her feet leave the ground. People run in every direction.
+On the bridge, a girl with a rope is pulling a bell so hard her feet leave the ground.
 
-Far down the road, something red is coming. A lot of red, moving like paint spilled down a slope.
+*DING! DING!*
+
+Down the road, past the wall, something red is coming. It was a smudge a moment ago. Now it has edges.
 
 "That's the Horde!" shouts the bell girl, between rings. "Get a spear if you've got two hands!"
 
-At the wall, a woman with a scar on her chin is pulling spears out of a barrel.
+People are running. A man drops a sack and does not stop for it.
+
+*Clonk.*
+
+At the wall, a woman with a scar on her chin is pulling spears out of a barrel as fast as she can.
+
+*Clang.*
+
+The gate slams behind the last farmer.
 
 Up the hill, an old woman is climbing with a big oil can. It goes *clank* against her knee at every step. She is not waiting for anybody.
 
-In the market, the baker has gone to the wall with a broom and left a tray of warm bread on the step. You can smell it from here.
+In the market, the baker has gone to the wall with a broom and left a tray of warm bread on the step. A dog has its nose on the tray, and it looks at you as if you are not having any.
 
 Look at what everyone is holding. The bell girl has a rope. Tomas has stones. The old woman has her oil can, and the baker has a broom. You have a shirt, a cup and a pencil.
 
