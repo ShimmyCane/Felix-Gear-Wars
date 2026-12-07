@@ -2,27 +2,41 @@
 
 *Tick.*
 
-You hear it before you see anything. It is a sound under the ground, slow and steady, like a clock in a house you have never been inside.
+Something under the ground is ticking, slow and patient.
 
 *Tick.*
 
-You have been walking for nine days. Your boots are grey with dust. Your bag holds one clean shirt, a tin cup and a stub of pencil. You do not know where you came from. You try to remember your mother's face, or your father's voice, or whether there was a brother or a sister who used to call you in for supper. There is nothing there. There is only the road.
+Your boots have walked for nine days. They are grey with dust and tired of it. In your bag there is one clean shirt, a tin cup and a stub of pencil. That is all there is.
 
-In front of you is a meadow, green and wide, with a river, a little bridge, and a hill with a wooden roof on top. Across the bottom of it all runs a long stone wall, with a tower at each end.
+You try to remember something from before. You get a blue door, a pan on a stove, and somebody humming a song they never finished. You try for your father and get a hat. You try for a brother or a sister, and there is only the road.
+
+So you stop trying, and you look.
+
+In front of you is a meadow with a river, a little wooden bridge, and a long grey wall along the bottom. On the hill above it all, under a wooden roof, something huge and gold is turning. Every time it turns, the ground ticks.
 
 *Tick.*
 
-That sound is the Heart. It is a great turning gear, bigger than a cart wheel, and the meadow's machines all turn with it.
+"Morning," says Tomas, to you or to the stones. He is sitting on a cart piled high with them, and he does not get up.
 
-A bell is ringing on the bridge. A girl with a rope in her hands is pulling it as hard as she can, and people are running: some towards the wall, some up the hill, some just running. Far down the road on the other side of the wall, something red is moving. A lot of something red. That is the Horde, the people from beyond the hills, and they have come to attack.
+"The Heart's up early. Here they come again. They always come in waves. Every time I think, this one will be the big one," says Tomas.
 
-"Oh, great," says Tomas, a man with a cart full of stones. "Here come the waves. They always come in waves."
+*DING! DING!*
 
-Nobody asks who you are. Nobody has time.
+On the bridge, a girl with a rope is pulling a bell so hard her feet leave the ground. People run in every direction.
 
-Down at the wall, someone is handing out spears from a barrel, one to anyone with two hands. Up on the hill, an old woman with an oil can is climbing slowly towards the wooden roof. Right beside you, a baker is pulling the shutters down over a tray of warm bread, and nobody is watching the bread at all.
+Far down the road, something red is coming. A lot of red, moving like paint spilled down a slope.
 
-Look at what the people around you are holding. The bell girl has a rope. Tomas has a cart full of stones. The baker has bread, and the old woman has her oil can. Everyone has something in their hands. You have a shirt, a cup and a pencil. That is where you start.
+"That's the Horde!" shouts the bell girl, between rings. "Get a spear if you've got two hands!"
+
+At the wall, a woman with a scar on her chin is pulling spears out of a barrel.
+
+Up the hill, an old woman is climbing with a big oil can. It goes *clank* against her knee at every step. She is not waiting for anybody.
+
+In the market, the baker has gone to the wall with a broom and left a tray of warm bread on the step. You can smell it from here.
+
+Look at what everyone is holding. The bell girl has a rope. Tomas has stones. The old woman has her oil can, and the baker has a broom. You have a shirt, a cup and a pencil.
+
+The one thing you are sure of is that you notice things. So notice a little more. Then choose.
 
 ## Choices
 
