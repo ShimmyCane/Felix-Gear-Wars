@@ -18,6 +18,8 @@ Lisk is sitting on a rock beside the ring, very thin, with his cap in his hands.
 
 "I couldn't go through. Not alone. Not without telling someone." He looks at you. "But you could. Or you could go back and tell them what we found. One of us should."
 
+Lisk's map has a twelfth ring on it too, drawn as a question mark in the margin, with no road to it at all. You have not told him yet that you have seen it in your head.
+
 The gold is humming. You could sit beside it, and listen, and learn what the second tick is saying. Or you could sit down with your notebook, and write down everything, every ring and every road, before anything else happens.
 
 ## Choices

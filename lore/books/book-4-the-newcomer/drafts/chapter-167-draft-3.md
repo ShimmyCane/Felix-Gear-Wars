@@ -10,6 +10,8 @@ Each Thursday the mist rolls in off the marsh, thick as wool. And each Thursday 
 
 You have a pot of soup and a short sword and a lot of stubbornness.
 
+On the wall, the youngest guard has begun to count the soldiers coming out of the mist, out loud, in a steady voice. Nobody told him to do it. Someone further down the wall starts counting too, and the numbers begin to match.
+
 You could share your rations with the young guards and keep their spirits up. Or you could send the young ones home and hold the line with the old hands. Or you could take a lantern, and go into the mist to see where they are coming from.
 
 ## Choices

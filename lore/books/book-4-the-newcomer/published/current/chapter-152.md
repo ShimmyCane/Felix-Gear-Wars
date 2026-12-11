@@ -12,6 +12,8 @@ A thin girl in a patched cloak puts a penny on the counter and says, "Who is the
 
 You tell her. She smiles, and puts down another.
 
+Across the square, the baker's wife has seen you take the penny. She has a question of her own, and she is waiting, with her arms folded, to find out whether you will sell that one too.
+
 It is a good trade, and quiet, and nobody will ever call it a crime. But it could grow into something larger, a business of secrets that the whole valley depends on. Or you could give it up, today, and go straight.
 
 ## Choices

@@ -12,6 +12,8 @@ It is tiring and it is lovely.
 
 The first trade is a bag of salt for a bolt of wool, and the whole street watches it change hands. Behind you, Horde children have found Works children, and between them they have invented a game with no rules at all.
 
+Not everyone is pleased. A man from the Works calls the Horde traders thieves, and a Horde woman says the Works' wool is shoddy. You hear both of them, and you know both of them are a little bit right.
+
 You could carry the first great trade between the two peoples, and see how far it goes. Or you could teach the Horde children the Works' letters, so the next trade can be written down.
 
 ## Choices

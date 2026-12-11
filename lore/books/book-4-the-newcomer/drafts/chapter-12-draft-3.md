@@ -16,6 +16,10 @@ The captain of the guard, Greaves, calls you in.
 
 "Two jobs. I need guards on the Heart's wagon, all the way up the long road. It's weeks of walking, and the Horde will hear the Heart ticking from miles off, and they will come. Or," and she looks at you sideways, "Mara Quill wants a guard of her own, for the stores wagon. She says anyone who stands next to her all day had better learn to count."
 
+Down by the river, a girl is hauling a ferry rope across on her own, and nobody has gone to help her. Up the bank, a champion in a dented helmet paces back and forth, shouting for someone to fight him. You have started noticing things like that, and you have not yet decided what to do about any of them.
+
+In the kitchen, the cook is shouting for somebody to make soup for the whole gate, because the new guard are cold and nobody else will do it.
+
 ## Choices
 
 - [15] Ride guard on the Heart's wagon down the long road {spear+1, defence+1}

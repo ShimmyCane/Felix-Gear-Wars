@@ -10,6 +10,8 @@ A boy on the end of the line is trying not to laugh at the goose. You can hear h
 
 Dunya, on the wall behind you, calls down that a cattle thief has been seen in the hills. Behind her, the captain of the watch is retiring, and the badge is yours if you want it.
 
+The young watch take their first shift at the market gate with great seriousness, and get the pig arguments wrong twice before lunch. One of them, a tall girl with a whistle, has already started settling disputes with a stick and a wink, and the square is quieter for it.
+
 You could keep the watch strict, and make it the best in the valley. You could take the captain's badge and the long summer it brings. Or you could chase the cattle thieves into the hills yourself, alone.
 
 ## Choices

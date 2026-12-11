@@ -18,6 +18,8 @@ You wade into the ford with the others and make a line in front of the wagon, up
 
 You have about half a second.
 
+Up the bank, past the trees, you can see a girl hauling a ferry rope alone, and a champion in a dented helmet shouting for someone to fight him. Neither of them is part of this, and both of them are the thread you have been following in your head.
+
 You could hold your place in the line, where you are needed, and trust Lew to his luck. If the line breaks, the wagon goes. Or you could throw yourself sideways and take the axe meant for Lew, and see what is left of you after. Or you could let the line break, and get yourself out of the river while you still can.
 
 ## Choices

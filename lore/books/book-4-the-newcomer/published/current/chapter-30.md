@@ -12,6 +12,8 @@ The second is Osric Fenn, Tobin's builder, home for a few days with a bandaged a
 
 "After the war people will need to get across that river. To farms, and markets, and each other. Every year it isn't built, someone drowns." He grins. "And I have a joke I want to carve on the keystone."
 
+At the foundry gate, a small child is holding a broken brass bird, a toy with one wing torn off. Nobody has time to look at it, and the child is not crying, which is worse.
+
 The foundry cannot build both. Not this year. The tanks would win the war faster. The bridge would last for a hundred years.
 
 ## Choices

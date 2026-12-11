@@ -10,6 +10,8 @@ The first village is silent. Doors are shut and chimneys cold. Then a child's fa
 
 There are twenty sick houses, and a well in the middle that tastes of iron.
 
+On the far bank, a Horde grandmother is waiting for you on her step with a pot already boiling. She has been waiting since the ferryman left. She hands you a cup of something hot without a word, and then points at the nearest house with her chin, as if it has been waiting for you longest.
+
 You know the old way: boiled water, burned bedding, clean hands, and the patience of a stone. You could do all of that, as you always have. Or you could stay in the sick houses day and night, and see if it makes any difference.
 
 ## Choices

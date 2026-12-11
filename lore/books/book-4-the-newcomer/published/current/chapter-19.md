@@ -12,6 +12,8 @@ From the top of the tower, on a dark night, you can see them: little lights, far
 
 But the older rune-readers say the most important thing is right under your feet: the Heart's ticking. They say that if you listen long enough with the right runes, you can hear what it is saying. You would need to be very good at the runes already.
 
+Behind you, on the marsh path, one of those blue lights has begun to follow you home, very slowly, keeping just out of reach. Nobody has told you it is safe to follow it.
+
 Juno is pulling on her boots to go out to them tonight, and she looks at you as if there might be room for one more.
 
 The lanterns are bobbing out on the marsh. They are not far.

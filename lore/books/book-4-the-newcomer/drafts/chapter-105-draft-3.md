@@ -10,6 +10,8 @@ In the morning the grave field is yours. You have a spade, a dead man's boots, a
 
 The meadow is quiet. The Works is calling for healers. The graves need keeping.
 
+On the third day, Ada comes up the hill with a basket of bread and stands at the gate without knocking. She has heard the news from the Works, and she has heard about the field. She does not ask what you are going to do with it. She only asks whether you know how to pick beans without crushing them, and when you say you are learning, she sits down on the step to watch.
+
 You could walk to the Keep and join the healers, and put what you know to a use the living can see. Or you could keep the field honestly, as Crow did, and tend its graves and its beans for whoever needs them.
 
 ## Choices

@@ -10,6 +10,8 @@ You are good at it. All those years on the roads taught you what people want and
 
 Your trading house can be two things. It can be the most honest house in the valley, the one with the books that always balance, where a Horde grandmother and a council clerk get exactly the same price.
 
+Or you could quietly take a share of every shop on the square, and let the deeds stand in other people's names.
+
 Or it can trade in something worth more than wool and honey. Because everybody who comes through your door also brings news, whether they mean to or not. Who is buying iron. Who is short of money. Which councillor is quarrelling with which. In a new valley, with a new council and an old war only just over, knowing things first is worth a great deal.
 
 ## Choices

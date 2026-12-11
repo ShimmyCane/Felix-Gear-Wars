@@ -10,6 +10,8 @@ Lew shrugs. "I'm not very good at telling them what to do."
 
 "We're fine," says the grinning one. "We're not fine."
 
+Down in the yard the Works' drums start for the morning drill. The squad is late, all six of them, and they all look at you as if the drums were your fault.
+
 The wagon is leaving in a week, and the squad needs a leader before then. You could take them on and teach them in your own way, however long it takes. Or you could hand them to Captain Greaves and go back to the wagon, and trust that someone better will do it.
 
 ## Choices

@@ -16,6 +16,8 @@ But on a warm evening, with the river running and the swallows over the wall, it
 
 Word comes that the Works is hiring wagon guards for the long road, and that its guard will even take a raw recruit and teach them the spear, for pay. Word comes that the traders on the back roads are hiring too, for jobs nobody asks too many questions about. Crow is looking at you from the grave field as if he wants to ask you something.
 
+On the walk back from the grave field you noticed three things, and you have not stopped thinking about any of them: a girl hauling a ferry rope alone at the river, a black book that Crow keeps under his bed, and a champion on the bank sharpening his axe and watching the road for someone to fight.
+
 You are old enough now to decide what the rest of your life looks like.
 
 ## Choices

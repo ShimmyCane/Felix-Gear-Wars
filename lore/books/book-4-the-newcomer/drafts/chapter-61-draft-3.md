@@ -14,6 +14,8 @@ You saw him yesterday, on his knees on the mill floor with a half-sack in each h
 
 "Double," says Corby again. "Think about it. You could have a room at the inn by winter. A proper bed."
 
+Behind the inn, a girl with a slate is chalking numbers on the back of the door. She is the fence's daughter, and she has been watching you count out the coins for three weeks. She does not look away when you see her looking.
+
 You think about it. A proper bed. Silver in your pocket. No more sleeping in the loft with the mice.
 
 Then you think about Bartle on his knees, weighing the sacks, his eyes screwed up because he cannot see the numbers any more.

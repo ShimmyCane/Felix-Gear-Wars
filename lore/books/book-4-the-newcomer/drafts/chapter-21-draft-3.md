@@ -12,6 +12,8 @@ You look across the grave field, at the rows of little stones. And past it, at t
 
 The book is warm in your hands. The marks are moving.
 
+Out on the old battlefield, under the grass, a great many rusted helmets are waiting. One of them has lifted its head out of the grass and is holding out a folded letter, very politely, towards the road below the wall.
+
 Out on the old battlefield, under the grass, a great many rusted helmets are waiting.
 
 ## Choices

@@ -10,6 +10,8 @@ It is a small town, and a small crowd, and nobody has said a word. But the whole
 
 You have a few moments. You have a purse and a very good secret, the biggest one yet, that two different people would give a great deal for.
 
+Down the street, the man who sells lamp oil has already packed his cart and gone. The cheese-seller's wife is counting coins on her step, and she is watching you over the top of them. Somewhere behind her, a Horde child asks his mother, loud enough for everyone to hear, whether you are the one who sold the map.
+
 You could vanish into the Horde camps tonight and start again, alone. Or you could sell one more secret, the biggest yet, and see how far the money carries you.
 
 ## Choices

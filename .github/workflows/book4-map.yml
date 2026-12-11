@@ -1,0 +1,46 @@
+# Rebuilds the Book 4 map from the book's own files whenever they change.
+# The map (planning/book-4-map.html) is a snapshot of the plan, the chapter text and the review;
+# this workflow reruns tools/make_book4_map.py on each push that touches them and commits the result.
+name: Book 4 map
+
+on:
+  push:
+    paths:
+      - 'lore/books/book-4-the-newcomer/**'
+      - 'tools/make_book4_map.py'
+      - 'tools/lore_cyoa.py'
+      - 'tools/cyoa/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: book4-map-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Rebuild the map from the book files
+        run: python3 -I tools/make_book4_map.py
+
+      - name: Commit the map if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lore/books/book-4-the-newcomer/planning/book-4-map.html
+          if git diff --cached --quiet; then
+            echo "The map is already up to date."
+          else
+            git commit -m "Rebuild the Book 4 map from the book files [skip ci]"
+            git pull --rebase --autostash
+            git push
+          fi

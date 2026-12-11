@@ -14,6 +14,8 @@ By the end of the first month, the soldiers coming back from the gate know your 
 
 You could keep doing this: the farm, the bread, the wall. It is a small thing, but it is a thing.
 
+Some nights you think about the meadow: the bell on the bridge, the girl who pulled it, and the old woman's hill with the pegboard turning on top. Those roads are still there, if you wanted to walk back to them.
+
 Or you could load your cart and follow them through. They need bread on the other side too.
 
 ## Choices

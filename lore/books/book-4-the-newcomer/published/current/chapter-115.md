@@ -12,6 +12,8 @@ She sees the line closing in. She sees Dunya on the hill with the long spear. Sh
 
 The marsh is dark and long and full of reeds. The hill behind you is high and quiet and has a view of the whole valley.
 
+On the hill, Dunya has her long spear across her knees, and she is counting the Iron Captain's soldiers as they walk back into the reeds. She does not say the number out loud. You can see her lips moving, and that she is getting the same answer you are.
+
 You could hold the hill with Dunya, and keep the road safe from above. Or you could go after the Iron Captain, into the marsh, where the reeds hide everything and the ground is a trick.
 
 ## Choices

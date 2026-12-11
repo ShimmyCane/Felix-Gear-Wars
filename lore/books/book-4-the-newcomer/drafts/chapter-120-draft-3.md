@@ -12,6 +12,8 @@ A monk comes to find you. He is a thin man with a face like a spoon.
 
 Hal waits, head on one side. "We have a Horde captain. Wounded. He does not speak. He has a plume in his hat. Will you come?"
 
+Nobody has asked whether you can hear the tune he hums under his breath. You can. It has a Horde shape to it, and you know another tune that fits it perfectly.
+
 You could go to him and heal him, whoever he is, and see what comes of it. Or you could stay in the long room and teach the monks to stitch, so every bed has a pair of hands.
 
 ## Choices

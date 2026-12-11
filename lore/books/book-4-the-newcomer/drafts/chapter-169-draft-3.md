@@ -15,3 +15,4 @@ You could try to step back through the mist, ahead of yourself, if you know how.
 ## Choices
 
 - [211] Follow the smoke back to the Keep {runes+1}
+- [703] Stay by the cooking fire until the mist lifts {charisma+1}

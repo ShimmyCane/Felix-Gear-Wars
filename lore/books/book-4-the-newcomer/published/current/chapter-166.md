@@ -12,6 +12,8 @@ He is still bad at scouting. He is still very good at friends. By the second nig
 
 The winter is coming, and the village has grain for perhaps half of it. The children are asking for the songs of the meadow, which Grub swears you know.
 
+Far up the valley road, past the hills, a village with an empty granary is waiting for a cart that nobody has yet offered to drive.
+
 You could help Grub's village through the winter. Or you could teach the children the meadow's songs, and let the grain look after itself.
 
 ## Choices

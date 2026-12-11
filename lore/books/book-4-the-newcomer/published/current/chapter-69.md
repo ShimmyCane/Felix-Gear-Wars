@@ -18,6 +18,8 @@ Holm sees it too. He stops, and the wagon stops behind him.
 
 There are two ways to go up. Straight up the slope with every spear the wagon can spare, shouting, so the raiders have to fight before they are ready. Or one person, alone, quietly, through the trees, to find out how many there are and where they are camped, and come back before anyone knows they were there.
 
+Far off over the ridge, above the pines, a thin thread of smoke goes up where no camp should be. Nobody else has noticed it. You have, and it is bothering you.
+
 Holm looks at you. You have been on the road long enough for him to ask.
 
 ## Choices

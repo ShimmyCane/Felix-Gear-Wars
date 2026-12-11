@@ -10,6 +10,8 @@ The Baron's paymaster is sitting on the front bench, humming. He sees you lookin
 
 You have the Baron's books on your lap. The numbers do not add up, and the difference between what the Baron says he has and what he has is exactly the size of a wagon.
 
+The driver looks back at you once, then away, and you can tell he has counted the bars too. Ahead on the road, the Works' tollhouse is coming into view, with its tollkeeper, its ledger, and a clerk who has not yet noticed the difference between what the cart says and what the cart carries.
+
 You could keep the books straight, as an honest clerk should, and say what you saw. Or you could skim a little of the brass for yourself, and see how long the Baron stays quiet. Or you could make a far bigger bargain.
 
 ## Choices

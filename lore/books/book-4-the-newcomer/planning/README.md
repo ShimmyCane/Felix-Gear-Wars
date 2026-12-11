@@ -10,7 +10,7 @@ The whole book as a framework: every page written or planned, checked and drawn 
 | `cyoa_config.json` | The sheet (stats, skills, start), the axes, the targets, and the **eras** (the letters of road codes) | by hand |
 | `book.json`, `analysis.json` | The tree and its numbers as JSON | `python3 -I tools/lore_cyoa.py tree` |
 | `tree.html` | The interactive map: click a page, search, heat map, charts, endings, audit | the same command |
-| `book-4-map.html` | Every page and every page turn in one map: hover a page to read it, click it for its road from the start, a note box per page (the Lore page's notes), and the checks (flags, dead ends, loops, routes between knots, the storyline review). Linked from the Lore page's settings | `python3 -I tools/make_book4_map.py` |
+| `book-4-map.html` | Every page and every page turn in one map: hover a page to read it, click it for its road from the start, a note box per page (the Lore page's notes), and the checks (flags, dead ends, loops, routes between knots, the storyline review). Linked from the Lore page's settings | Rebuilt by `.github/workflows/book4-map.yml` on each push that changes the book, the plan or the map tools (also `python3 -I tools/make_book4_map.py` by hand) |
 | `book-4-review.md` | The storyline review of all 522 pages against the plan and the text: 167 findings (break, promise, choppy, thin), the patterns to fix first, and what was checked by hand | Written by hand from `book-4-review.json` |
 | `book-4-review.json` | The same findings as data (page, severity, issue, fix). The map reads it to show a flag on each page | Read by `tools/make_book4_map.py` |
 | `report.md` | The numbers as a table | the same command |

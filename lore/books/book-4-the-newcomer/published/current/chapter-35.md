@@ -14,6 +14,8 @@ The councillor's son sniffs. "We were here first. And we pay taxes. They don't."
 
 Your students are watching. They are learning from what you do, every day, more than from anything you say.
 
+And there is the ward nobody visits: a long room at the back of the house, behind a door that always sticks. You have walked past it every day. Nobody has ever asked you to go in. You have started to wonder who is in there, and why no one counts them.
+
 There are two kinds of keeper you could be now, and both of them are good. You could pour everything into the students, and make a hundred healers to go out into the valley. Or you could fight for the ones nobody else will treat.
 
 ## Choices

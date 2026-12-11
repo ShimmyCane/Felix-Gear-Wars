@@ -6,6 +6,8 @@ It starts with the little ones, the ones who sleep on top of the sacks. Then the
 
 Juno comes to find you at dusk with a rune scratched on her sleeve in cold blue chalk.
 
+On the shelf above the wagon bed, behind the herb jars, there is a small tin with Oda's handwriting on the lid. You have walked past it every day since the road began, and you have never opened it.
+
 Juno pauses. "I have a cure. Probably. It is untested. It worked once, on a mouse. It was a very large mouse."
 
 *Splash.*

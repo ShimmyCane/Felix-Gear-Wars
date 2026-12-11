@@ -12,6 +12,8 @@ He puts down the pen and looks at you with his mild, unreadable eyes.
 
 "The Works will keep them if you do. If you do not, the captains will say that the Works lies, and then there will be no truce at all."
 
+Outside the door, a Horde courier waits with a fresh list of his own, and a Works guard drums his fingers on the wall. The list includes a school. You think you wrote that part yourself, last winter, and then forgot about it, which is worse.
+
 You could keep your word, whatever it costs. Or you could break it, and run back through the gate before anyone counts the list.
 
 ## Choices

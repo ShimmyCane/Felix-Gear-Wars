@@ -10,6 +10,8 @@ Now there is a column of numbers that goes down the page and round the corner. E
 
 The first payment is due on the first of the month. It is a very large payment. The councillors have been very quiet for several days, and one of them has started bringing you cakes.
 
+In the corner of the hall, the councillor's son is copying figures into a fresh book, very neatly, with his tongue between his teeth. He has been told to keep the council's accounts for a year. He does not know yet that the first line he copies is the one that will decide what happens next.
+
 You could forgive the debt and go back to honest trading. Or you could call it in, every coin, on the day it is due, and see what the council does.
 
 ## Choices

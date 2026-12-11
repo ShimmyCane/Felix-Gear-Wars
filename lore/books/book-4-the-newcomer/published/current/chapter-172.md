@@ -12,6 +12,8 @@ The sergeant steps forward with his hands open.
 
 Tomas glances away. "We are not here to fight. We got lost. The mist took the road. We were told there was land."
 
+A small Horde girl has come out from behind the cart and is standing a few steps from Tomas, holding a stick the way Thorne holds a spear. She is not frightened. She is looking at the empty houses on the slope, and then at you, as if she has already made up her mind about them.
+
 You could talk them into settling as farmers in the empty houses, and see what comes of it. Or you could hold the old wall against them with Tomas, and send them on their way.
 
 ## Choices
