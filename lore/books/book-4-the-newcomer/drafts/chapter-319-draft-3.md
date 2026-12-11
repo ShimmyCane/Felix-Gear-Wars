@@ -14,6 +14,8 @@ Through the back window of the shop, a row of tin lamps hangs from a beam, and t
 
 On the back wall, a row of bottles has been lined up in order of colour, and the candle at the end of the row has burned down so low that its flame seems to be sitting on the bottle's lip.
 
+Under the counter, a heap of mismatched candlesticks waits to be sold, and the girl has been arranging them by height, quite seriously, while the coins change hands above her head.
+
 The coin is good. The risk is real. You could pay her to say nothing, and hope she accepts. Or you could make her your lookout, and see how far she is willing to go.
 
 ## Choices

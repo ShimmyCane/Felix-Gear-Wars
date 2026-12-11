@@ -14,6 +14,8 @@ In the tent a tin cup is steaming on a camp table, and a plate of bread sits bes
 
 Through the open flap, the smell of baking drifts in from the cookhouse, and somebody has put a plate of hot bread on the step to cool, where the early birds are already eyeing it.
 
+Behind the tent, the first riser's hut has its door open, and the morning air carries a faint smell of baking bread from the old kitchen at the edge of the field.
+
 You could go back to the road. Or, if you kept the riddle, you could follow where it leads.
 
 ## Choices

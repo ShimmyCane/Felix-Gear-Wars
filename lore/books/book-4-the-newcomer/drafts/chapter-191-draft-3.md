@@ -16,6 +16,8 @@ The Heart's wagon leaves in a week, and Greaves has two places left. Every night
 
 Greaves watches the line for a whole week without saying a word. Then she stops at the end of it and says, "Heart's wagon, or stores. Tell me by Friday."
 
+Outside the barracks, a boy is practising his sword drill against a wooden post, and each time he strikes it he counts aloud, in a voice that cracks on the big numbers, but never stops.
+
 You could ask for a place on the Heart's wagon, in the main guard. Or you could ask to guard the stores wagon instead, where the cargo is quieter and the sums are longer.
 
 ## Choices

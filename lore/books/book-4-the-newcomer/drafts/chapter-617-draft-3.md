@@ -16,6 +16,8 @@ On the step outside, the first delivery cart is standing ready with its flour sa
 
 On the step outside the ward, a basket of fresh eggs has been left by somebody who did not want to be thanked, and a note tied to its handle reads simply *For the ones who wait*.
 
+Down the corridor, the nurses are singing a song about the new wing, and the old man from the third bed is joining in, a little out of tune, with great enthusiasm.
+
 You could reach for something rarer. Or you could go back to the road.
 
 ## Choices

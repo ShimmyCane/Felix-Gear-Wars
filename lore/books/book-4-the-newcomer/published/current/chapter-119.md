@@ -12,6 +12,8 @@ There are three people on the ground you can see, and two more you can hear. The
 
 Above the courtyard the monastery's bell goes on swinging, and every swing pulls a little more of the frayed rope through the old beam. It will hold for one more ring, perhaps two. Nobody has the time to look up and count them.
 
+In the monastery gate, a monk is holding a basin of cool water, offering it to each runner who comes through, and each runner takes a single sip and then runs on without a word.
+
 You could sit with a dying man until the bell stops, and be there at the end. You could run the wounded back under the arrows, one after another, as fast as your legs will carry you. Or you could crawl out alone between the lines to the one who is calling.
 
 ## Choices

@@ -14,6 +14,8 @@ At the bottom of the hill, the road bends round an old stone wall, and a child i
 
 Along the milestones, the lamps are fixed to posts that are still raw with fresh paint, and a small boy is tracing the letters of each name on the posts with a finger, sounding out the words.
 
+Along the path, a stray dog has trotted out of the hedge and is walking beside the lamps, pausing at each one to sniff the post, as though it were checking the names.
+
 You could walk the whole chain, looking at each lamp in turn. Or you could ask who is paying for the oil, and whether they have enough.
 
 ## Choices

@@ -14,6 +14,8 @@ At the foot of the bed, the boy's mother has fallen asleep sitting upright on a 
 
 On the sill of the ward window, a row of small green seedlings has been planted in cracked teacups, and the nurse has been watering them every morning with the last drops from the kettle.
 
+On the stove, a second pot is simmering quietly, and its lid rattles every so often as the steam pushes against it, as though something inside were trying to get out.
+
 You could go back to the road, as you were. Or you could make the cold cup now, and wait for the stars.
 
 ## Choices

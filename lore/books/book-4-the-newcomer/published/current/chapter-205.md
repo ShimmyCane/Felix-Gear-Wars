@@ -14,6 +14,8 @@ The forge is lit, but nobody is pumping the bellows, and the fire burns low and 
 
 Outside the forge door, a cart of iron bars is waiting for collection, and the carter has fallen asleep on top of it with his hat over his face and his boots dangling in the dust.
 
+On the bench outside the forge, a little heap of brass filings glints in the sun, and a sparrow hops down to peck at them, then flies off again, disappointed by the taste.
+
 You could call her in, and let her learn at your elbow. Or you could keep working alone, and let the quiet be what it is.
 
 ## Choices

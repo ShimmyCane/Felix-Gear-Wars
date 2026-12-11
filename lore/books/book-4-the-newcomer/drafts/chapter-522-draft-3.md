@@ -14,6 +14,8 @@ Outside the council chamber, a young Horde woman sits on the steps with a basket
 
 On the council chamber's wall, a large map of the valley has been hung with pins of every colour, and a clerk is moving one of the red pins a little further north with a small sigh.
 
+Across the table, a councillor has a pencil behind each ear and a column of figures in front of him, and he keeps shaking his head at the total, and then at you.
+
 You could give the grain, and let the rest follow. Or you could bargain hard, and press the price.
 
 ## Choices

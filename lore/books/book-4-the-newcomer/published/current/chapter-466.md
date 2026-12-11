@@ -14,6 +14,8 @@ You take the bread. You do not take the coins. You tell him to put them in the t
 
 On the step of the cottage, a jar of plum jam has been set out with a clean cloth over it, and a note in a child's careful hand that says *For the keeper, from the cart.* The keeper does not touch it at first. Then she picks it up, and looks at the note for a long time, and goes inside, and does not come out again until the dusk has fully settled.
 
+On the bar, a small brass bell hangs from a loop of string, and every time the wind moves the gate, the bell gives a faint sweet note that the children on the far side of the road can hear.
+
 You could let the next one through, and trust it. Or you could stop the next at the bar.
 
 ## Choices

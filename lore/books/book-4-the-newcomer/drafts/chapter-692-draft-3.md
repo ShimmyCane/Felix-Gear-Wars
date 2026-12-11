@@ -16,6 +16,8 @@ On the counter, a small tin box holds a row of paper slips, each one written in 
 
 On the counter, a pair of small brass scales sits beside the box, and one of the pans is holding a single green leaf, perfectly balanced against the weights, as though the shop kept a secret tally.
 
+On the shelf behind the counter, a row of small brass bells has been arranged in order of size, each one tied with a thread of a different colour, and the shopkeeper's daughter has a list of who owns which.
+
 You could go back to the road, with the book. Or you could put it back on the counter.
 
 ## Choices

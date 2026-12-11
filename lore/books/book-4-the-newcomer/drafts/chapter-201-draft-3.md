@@ -14,6 +14,8 @@ Bartle tilts his head. "Well?" "Is it all right?"
 
 Down in the yard the mules are being fed, and the boy from the kitchen is whistling through his teeth. Somewhere below you, the mill's wheel groans round, and the water pours off it in a long silver sheet. Whoever has been fixing the numbers in the margins, in that small brown hand, is still out there, and the sums do not say who.
 
+On the desk, a stack of receipts is held down with a stone, and the top one has a small brown thumbprint in the corner, as though someone had pressed it there and then thought better of it.
+
 You could count the sacks again, alone, and be sure. Or you could sit up in the loft tonight, among the sacks, and see who comes.
 
 ## Choices

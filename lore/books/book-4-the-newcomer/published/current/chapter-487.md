@@ -16,6 +16,8 @@ At the bottom of the garden, the beans are tall and green on their canes, and so
 
 At the end of the garden, a bench has been set beneath an old apple tree, and a pair of worn boots has been left there side by side, as if their owner were coming back very soon.
 
+At the gate, a small child has tied a bunch of yellow flowers to the post, and the wind has loosened them, so that petals drift slowly down the lane, one at a time, towards the road.
+
 You could go back to the road. Or, if you kept the ribbon, you could follow where it leads.
 
 ## Choices

@@ -14,6 +14,8 @@ Somewhere upstream a kingfisher flashes between the willows, and then a second o
 
 Round the edge of the pool, a line of willows dips their branches into the water, and the rings from a rising trout spread out towards them, very slowly, and are gone.
 
+On the far bank, a little girl is paddling a leaf-boat in the shallows, talking to it in a low serious voice, and the boat, unhurried, carries on round the bend towards the willows.
+
 You could wait, and listen to the river. Or you could make something of the hour, a name for the day, a plan for tomorrow.
 
 ## Choices

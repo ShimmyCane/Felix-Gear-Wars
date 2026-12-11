@@ -16,6 +16,8 @@ Linnet is at the bakery door. Corby is polishing a mug at the inn with great att
 
 The mill wheel has stopped for the morning. In the quiet you can hear the river, and Bartle breathing heavily on the bottom stair, and somewhere below you a sack creaks as it settles.
 
+Down in the yard the mules are already in harness, the cart is waiting with its tail-board down, and nobody has yet decided who will climb up first.
+
 It is not too late. It is the kind of morning when it is not quite too late. You could pay every sack back and ask for honest work, or tell Linnet everything first. Or you could take the flour, and go.
 
 ## Choices

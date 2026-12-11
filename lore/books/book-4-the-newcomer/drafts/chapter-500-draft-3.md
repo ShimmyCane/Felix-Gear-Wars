@@ -12,6 +12,8 @@ He hands you a bowl, and says nothing, and watches you eat.
 
 The Free Spears are not used to a cook who talks while he works, and the first few nights they eat in silence, watching him narrowly over their bowls. The quartermaster says nothing for three days, and then one evening asks him where he learned the trick with the onions, and he goes red to the ears and says that his mother did it that way, and that she is somewhere far away.
 
+On the log beside the fire, a loaf of bread is cooling on a cloth, and the boy keeps glancing at it, though nobody has yet told him that it is his.
+
 You could trust him, and give him a place by the fire. Or you could send him off, with a loaf, down the road.
 
 ## Choices

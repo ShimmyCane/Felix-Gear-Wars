@@ -12,6 +12,8 @@ You have the Baron's books on your lap. The numbers do not add up, and the diffe
 
 The driver looks back at you once, then away, and you can tell he has counted the bars too. Ahead on the road, the Works' tollhouse is coming into view, with its tollkeeper, its ledger, and a clerk who has not yet noticed the difference between what the cart says and what the cart carries.
 
+On the bridge over the stream, the Works' tollkeeper stands with his lantern raised, watching the wagon come nearer, and he is counting too. You can see his lips moving.
+
 You could keep the books straight, as an honest clerk should, and say what you saw. Or you could skim a little of the brass for yourself, and see how long the Baron stays quiet. Or you could make a far bigger bargain.
 
 ## Choices

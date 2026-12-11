@@ -14,6 +14,8 @@ At the sixth village, the song stops, and the whole crowd on the bank goes quiet
 
 Along the riverbank, the villages have strung their washing across the water, and the wind has got into the sheets, so that the whole river is full of billowing white shapes, like a flotilla of ghosts.
 
+On the water beside the boat, a pair of kingfishers flashes past, blue and orange, and Grub laughs out loud at them, as though they had been arranged for his particular amusement.
+
 You could go in. Or you could ask who the stool is for.
 
 ## Choices

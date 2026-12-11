@@ -16,6 +16,8 @@ The beds are very clean, and somebody has been dusting the window ledges, though
 
 In the corridor, a trolley of clean linen rattles slowly past the door, pushed by a nurse who is humming to herself, and the sound fades away down the steps and out of hearing.
 
+The old man in the third bed is folding a paper bird from the back of a page, very slowly, with fingers that tremble only a little, and he hands it to the Horde boy without a word.
+
 You could keep reading, if you have a book, and sit with them. Or you could hurry through the visits, and be done by supper.
 
 ## Choices

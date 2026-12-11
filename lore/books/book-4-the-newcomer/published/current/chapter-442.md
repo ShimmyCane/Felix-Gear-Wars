@@ -16,6 +16,8 @@ At the edge of the reeds, a heron has come down and is standing on one leg, watc
 
 Out across the water, the mist is beginning to lift in long pale ribbons, and the lanterns on the far shore are going out one by one, as though the marsh had finished with them for the night.
 
+On the bank, a flat stone holds a little tin cup of cold water, placed there by somebody who knew you would be thirsty when you came out of the reeds.
+
 You could answer honestly, once more. Or you could answer cleverly, and see how it likes that.
 
 ## Choices

@@ -14,6 +14,8 @@ In the middle of the foundry floor, a pool of rainwater has collected under the 
 
 In the corner, a broken clock has been propped on a crate, its face cracked but its hands still moving slowly, and the girl is watching them with a fixed, patient look, as if waiting for an answer.
 
+On the cold anvil, a little heap of shavings has been left by the boy, neatly swept into the shape of a bird, and Sela has not yet had the heart to sweep it away.
+
 You could wait, and listen, until the end. Or you could make something of the hour, a gear, a verse, a way to keep it.
 
 ## Choices

@@ -14,6 +14,8 @@ Outside the window the Keep's bell rings for the end of the evening round, and t
 
 On the bedside table, a small glass vase holds a single white rose, its petals just beginning to open, and someone has placed a folded card beside it with a name written on the front in neat letters.
 
+On the bedside table, a tin cup of cold water is sitting in a patch of sunlight, and the sunlight shines through it onto the blanket in a bright wavering circle.
+
 You could go back to the long table, and the Keep. Or you could hum the first line, and let them take it.
 
 ## Choices

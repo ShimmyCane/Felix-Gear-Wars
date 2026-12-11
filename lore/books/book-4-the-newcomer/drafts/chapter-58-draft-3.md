@@ -14,6 +14,8 @@ The paymaster stops roaring. That is the worst sound of all. Somebody must have 
 
 Outside, the market is already talking about the paymaster, and somebody has started a song about him that rhymes his name with a pie. Nobody knows yet where the silver went, and everybody has an idea where it should go.
 
+On the far side of the square, a cart of new bread rattles past on its way to the bakery, and the carter looks at the crowd by the fountain and shakes his head, as if he already knows how the afternoon will end.
+
 You could bury the silver in the orchard and wait until the shouting dies. You could put a share into somebody's oven and make it an honest business. Or you could spend it all, today, at the fair, and be somebody for an afternoon.
 
 ## Choices

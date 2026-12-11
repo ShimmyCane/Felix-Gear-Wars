@@ -16,6 +16,8 @@ Through the canvas you can hear the camp settling for the night: the clank of a 
 
 On the tent pole, a lantern swings in the breeze and throws a small moving circle across the canvas, and somewhere outside a rider is singing a song about the sea that he has clearly never seen.
 
+Near the tailgate, the riders are beginning to queue for their pay, and a small boy in a ragged shirt is running down the line, collecting the empty tin mugs for the cooks.
+
 You could cover it quietly, and put a coin in. Or you could tell the whole camp, and let it be everybody's problem.
 
 ## Choices

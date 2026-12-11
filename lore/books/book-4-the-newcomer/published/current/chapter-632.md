@@ -14,6 +14,8 @@ On the rise beside the road, a row of old stone markers stands in the grass, eac
 
 On the far side of the plain, a row of cairns rises from the grass, each one topped with a stone of a different colour, and a red ribbon flutters from the tallest, marking where the road turns.
 
+Under the grey sky, a pair of crows is circling the ring, calling to one another in short sharp cries, as if they had been waiting a long time for someone to notice them.
+
 There is a second thread you could follow, to a ring under snow, if you kept the lantern. Or you could go back to the road.
 
 ## Choices

@@ -10,6 +10,8 @@ Each of them has a story about you. They are all slightly wrong. Mara says you c
 
 At the edge of the firelight, somebody has left a pile of blankets, and a stray cat has already claimed the warmest one, and is purring loudly enough to be heard across the whole camp.
 
+At the edge of the firelight, a brown dog lies curled with its nose under its tail, and a small boy is asleep against its side, one hand still holding a stick, as though guarding the camp.
+
 You could sit with Mara and Pim. Or with Sela and Lew. Or with Juno and the wizards. Or you could take a season at the Keep first, to learn what the gate needs.
 
 ## Choices

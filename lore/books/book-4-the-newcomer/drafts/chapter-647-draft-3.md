@@ -14,6 +14,8 @@ On the path up from the field, a small rust-red figure is stooping to pick a sin
 
 At the gatepost, the lantern has been placed on its hook, and its light falls across the field in a long soft path, leading all the way to the cross and back again.
 
+Down the path, the hut's door swings slowly open, and the warm light of the stove spills out across the frost, reaching almost to the gate where you are standing.
+
 You could reach for something rarer. Or you could go back to the road, with the ribbon.
 
 ## Choices

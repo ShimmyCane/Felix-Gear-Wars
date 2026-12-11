@@ -14,6 +14,8 @@ The map is open at the corner, and you can see the edge of a page. The handwriti
 
 At the top of the slope, the grass has been trampled into a narrow path by many feet, and a small bird is sitting on the stone at its end, very still, as if it too were waiting to see what the figure would do.
 
+A little way off, a small dog has trotted down the slope to investigate the grass, and it sniffs the trampled path, then lifts its head to watch the lone figure on the far hill.
+
 Far below, the bell goes on ringing. Nobody down there has noticed that one person is not running.
 
 ## Choices

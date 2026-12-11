@@ -18,6 +18,8 @@ Under the table, a small grey dog is quietly eating a bone that somebody has sli
 
 On the sideboard, a silver tray holds a row of small sugared fruits, each one shaped like a tiny bird, and the Baron keeps glancing at them while he talks, as though they might fly off.
 
+Beside the Baron's chair, a dog is waiting under the table for scraps, and the Baron keeps dropping a fragment of pastry into its waiting mouth without looking, as if the dog were a fellow guest.
+
 You could take the share. Or you could take the soup, and say no thank you.
 
 ## Choices

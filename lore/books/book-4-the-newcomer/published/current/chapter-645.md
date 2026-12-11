@@ -14,6 +14,8 @@ At the edge of the ring, a small girl is sitting on the grass with a bunch of wi
 
 On the stone at the top of the rise, a single bird's feather has been left, very white against the grey granite, and the wind keeps trying to lift it, and it keeps settling down again.
 
+At the foot of the hill, a small boy in a grey jersey is sitting on a stone, eating an apple and watching the carved stones with the careful interest of a collector.
+
 You could read every name, one by one, the way the letter asked. Or you could look for his, and only his.
 
 ## Choices

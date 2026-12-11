@@ -16,6 +16,8 @@ Pim shrugs. "I know."
 
 She takes off her spectacles and folds them.
 
+Along the storeroom wall, rows of ledgers stand on a shelf in order of their years, and the newest one, bound in red, is still warm from Mara's hands. Pim touches its spine as if it might bite, then grins, and opens it.
+
 Mara nods slowly. "I'm going to sit by the fire and watch the two of you, and only interfere a little."
 
 ## Choices

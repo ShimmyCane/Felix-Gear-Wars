@@ -14,6 +14,8 @@ A line of geese comes low over the water and lands on the far bank, one by one, 
 
 Under the arch, the river runs cool and green over a bed of smooth grey stones, and a line of minnows flickers across the shallows, changing direction all together, as if they had agreed to it.
 
+Upstream, a small wooden raft drifts past carrying a child's basket of flowers, and the girl on the bank waves at it, though it is too far away to wave back.
+
 You could wait, and listen to it. Or you could make something of the hour, a drawing, a notch in the stone.
 
 ## Choices

@@ -14,6 +14,8 @@ Outside the yard, the rain has started again, a thin cold drizzle that beads the
 
 On the drill yard's wall, a row of whistles hangs from pegs, each one a different shape, and the captain has labelled them with the names of the batch members who will be using them, in careful capitals.
 
+On the drill yard's gate, a row of small boots has been hung up to dry, one pair for each trainee, and the rain drips steadily from the toes onto the cobbles below.
+
 You could go back to the yard, and the Ash Road. Or you could sit with her, and start again slowly.
 
 ## Choices

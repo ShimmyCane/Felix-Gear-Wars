@@ -14,6 +14,8 @@ Under his breath, he hums a tune with a Horde shape to it. You know another tune
 
 Beyond the open window, a line of Horde children is walking past in a crooked column, each one clutching a small wooden spoon, and the captain's eyes follow them as they go, with an expression that is hard to read.
 
+At the foot of the bed, a pair of worn leather boots has been set out with the laces tied together, and the captain's eyes keep returning to them, as if they belonged to someone far away.
+
 You could heal him and let him go home. Or you could hand him to Tobin as a prisoner, and let the war decide what he is worth.
 
 ## Choices

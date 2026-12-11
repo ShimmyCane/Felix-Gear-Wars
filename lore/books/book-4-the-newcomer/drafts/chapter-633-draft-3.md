@@ -14,6 +14,8 @@ Far below, the silver is smooth as a lake, and your own reflection walks beside 
 
 Along the slope, the silver grass shivers in a light wind, and every blade catches the glow in turn, so that the whole hillside seems to be breathing in and out very slowly, like a sleeper.
 
+Beside the silver, a small stone bench has been carved with the outline of a hand, and the palm of the hand is worn smooth, as though many visitors had touched it on their way past.
+
 You could keep to the slope, where the going is easy. Or you could go up, the harder way, where the sound is louder.
 
 ## Choices

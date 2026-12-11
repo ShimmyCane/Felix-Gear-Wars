@@ -18,6 +18,8 @@ Outside, the first grey of the morning is starting to show over the Horde's hill
 
 On the table beside the lamp, a small clay cup has been filled with cold tea and left to settle, and a moth keeps circling the rim of it, unable to decide whether to drink or to fly away.
 
+A stone's throw away, the Works' sentries are changing shifts, and the ring of their lanterns moves slowly across the camp, pausing for a moment in front of the tent.
+
 You could answer plainly, and let it be true. Or you could answer slyly, and give him what the Works would prefer.
 
 ## Choices

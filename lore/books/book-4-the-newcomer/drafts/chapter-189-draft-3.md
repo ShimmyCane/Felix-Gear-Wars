@@ -14,6 +14,8 @@ Across the Reed Sea, the lights of the rival tower flicker on one by one, and th
 
 On the reed bed beside the tower, a line of wet footprints leads down to the water, and a small red flag has been planted at its end, where the marsh begins to swallow the path.
 
+On the reeds beside the tower, a heron has come to stand very still, watching the black cushion with its silver crown, and it does not take its eyes off the cushion until the messenger has gone.
+
 You could lead your army through the dark reeds and destroy hers. You could share the marsh with her, a court on each shore. Or you could send the crown back with a message that no one saw coming.
 
 ## Choices

@@ -14,6 +14,8 @@ Beside the path, a line of blackened beams has been stacked for firewood, and a 
 
 Around the old foundry gate, a row of chimneys stands black against the sky, and a crow is perched on the top of the tallest, watching the smoke drift away over the hills with a thoughtful eye.
 
+On the step of the mill house, a basket of bread has been left out for anyone who passes, covered with a clean cloth, and a dog is lying beside it, watching the road with its nose in the air.
+
 You could walk on, and think it over. Or you could walk on, and make notes.
 
 ## Choices

@@ -14,6 +14,8 @@ On the rise above the snow, a single crow sits on a fence post, watching the two
 
 At the foot of the rise, the grass is white with frost, and a row of small footprints leads away from the arch, dwindling into the distance, as if someone had walked home alone.
 
+Behind you, the ring glows silver through the snow, and the snow falls softly on the place where it stands, covering its footprints one by one as you walk away.
+
 You could go back to the road, with the secret. Or you could turn round, and walk back up to the snow.
 
 ## Choices

@@ -14,6 +14,8 @@ At the top of the rise there is a small stone cairn with a single bean pinned to
 
 On the wall of the rise, a tiny fern has pushed its way out of a crack in the stones, uncurling one frond at a time, very green, as though it had only just decided the road was worth looking at.
 
+On the way up, a small brown bird flies low across the path, and a patch of wild thyme beside the road gives off a sharp clean scent as your boots brush past it.
+
 You could walk on, and think it over. Or you could walk on, and make notes, in case you forget.
 
 ## Choices

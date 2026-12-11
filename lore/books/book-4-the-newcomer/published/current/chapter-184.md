@@ -12,6 +12,8 @@ You have been ill for a month. The camp has nursed you. Not one of the houses ha
 
 On the table beside the bed, a jug of barley water stands half empty, and a child's drawing of a cow has been pinned to the wall above it, with a note in shaky letters that says *get well*.
 
+On the window ledge, a bowl of blackberries has been set out to cool, and the nurse keeps glancing at it, because she was told you would want it when you woke up.
+
 You could get up, thinner and wiser, and go back to the Keep. Or you could stay on and run the camp, now that you are strong enough to stand.
 
 ## Choices

@@ -16,6 +16,8 @@ Behind the Iron Captain, her soldiers stand in the mist like a grey wall, and no
 
 Far down the slope, the Iron Wall's shields catch the first sun of the morning, and the whole line flashes once, brightly, as if it were signalling to someone who had not yet arrived.
 
+On the grass between the two lines, the Iron Captain's second has stopped to tie his bootlace, and he glances up at you with quiet amusement, as if the whole war had been arranged for his entertainment.
+
 You could take it. Or you could refuse, and go on.
 
 ## Choices

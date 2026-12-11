@@ -14,6 +14,8 @@ Through the hut's small window the field is turning silver under the first stars
 
 Above the stove, a row of tin cups hangs from hooks, each one dented in its own way, and the kettle on the hob ticks softly as it cools, waiting for someone to come and fill it.
 
+Beside the stove, a kettle is beginning to hum, and on the table a tin of tea waits to be opened, the lid already loosened, as though someone had been expecting you to need it.
+
 You could go back to the road. Or, if you kept the page, you could follow its thread, and see who it was written for.
 
 ## Choices

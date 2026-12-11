@@ -16,6 +16,8 @@ Through the back door you can see a yard full of crates and a donkey asleep in t
 
 On the shelf behind the counter, a row of stoppered bottles holds coloured powders, each labelled with the name of a town, and a single empty bottle at the end has a question mark chalked on its side.
 
+Through the back window, the morning sun falls on a row of tin boxes, each one with a coin on its lid, and the girl has been polishing the coins with her sleeve until they shine.
+
 You could share what you take, and give her a fair cut. Or you could keep it all.
 
 ## Choices

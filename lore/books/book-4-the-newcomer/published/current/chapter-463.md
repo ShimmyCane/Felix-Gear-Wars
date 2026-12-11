@@ -16,6 +16,8 @@ Out in the street, a cart rolls past the shop window, and its driver glances in 
 
 Out in the lane, a dog is chasing its own tail in widening circles, and a boy with a basket is laughing at it, and the sound drifts through the open window into the quiet shop.
 
+Out in the lane, the baker's boy comes past with a tray of rolls on his head, whistling, and he stops to peer through the window at the two of you, very curious, and then walks on.
+
 You could go back to the road. Or, if you kept the slate, you could follow what it knows further.
 
 ## Choices

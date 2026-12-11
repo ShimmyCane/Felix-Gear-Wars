@@ -14,6 +14,8 @@ The forest is very quiet round the edges of the clearing, as if listening.
 
 Beyond the hermit's fire the pines drop away into a wide clearing full of silver moss, and in the middle of it a single white birch leans over a pool of very still water. Nothing moves in the pool. Still, you have the odd feeling that it is watching the fire, and deciding how much of you it is willing to trust.
 
+On a flat stone by the hermit's fire, a row of dried mushrooms has been laid out to dry, and the crow is standing beside them, watching with great interest.
+
 You could keep to whatever the hermit says, rule by rule. Or you could do what you came for, and take a branch for the fire.
 
 ## Choices

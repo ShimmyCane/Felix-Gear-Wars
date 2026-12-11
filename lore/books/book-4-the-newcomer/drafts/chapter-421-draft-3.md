@@ -16,6 +16,8 @@ On the bench beside the crate, a small brass cup of oil sits with a feather laid
 
 In the window of the forge, a bunch of dried herbs hangs from a nail, and the smell of rosemary mixes with the sharp tang of hot iron whenever the bellows are pumped.
 
+On the wall above the bench, a row of old calipers hangs from hooks, each one marked with the initials of an apprentice, and the newest pair still shines where the metal has never been used.
+
 You could check every bolt, one at a time. Or you could ship the crate as it is.
 
 ## Choices

@@ -18,6 +18,8 @@ Out in the middle of the river a pair of ducks sail past in a neat line, one beh
 
 On the stone by the boat's side, a little bunch of wild thyme has been tied with a piece of string, and Grub has tucked it into his hatband, where it bobs gently with every breath he takes.
 
+On the stone by the water's edge, a pair of small fish is nibbling at a crumb of bread that someone has left, and the heron on the far bank watches them with an air of injured dignity.
+
 You could wait, and listen to the river. Or you could make something of the hour, a name, a bridge, a plan.
 
 ## Choices

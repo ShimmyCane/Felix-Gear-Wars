@@ -14,6 +14,8 @@ Crow stirs in his chair and says, without opening his eyes, that the missing pag
 
 On the shelf beside the bed, a pile of old letters is tied with string, the top one addressed in a shaky hand to someone who is clearly no longer in the valley, and it is still unopened.
 
+On the sill of the hut, a small brown bird has landed and is pecking at a crumb of bread, cocking its head to watch the candle and the page that the old man is reading.
+
 You could burn the page, when you find it. Or you could keep it, and know.
 
 ## Choices

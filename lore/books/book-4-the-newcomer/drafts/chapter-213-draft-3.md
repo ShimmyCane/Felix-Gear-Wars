@@ -12,6 +12,8 @@ The season goes quickly. By the end of it, you can march in step, count a squad'
 
 On the last day of the season, the yard fills with the whole Keep at once: the squads in their new coats, the healers with their bags, the smiths with their aprons, the children from the rings with their hands in their pockets. Nobody asks you where you have been. They ask you what you can do now, and wait, politely, to hear the answer.
 
+At the far end of the yard, a wooden dummy stands on a post, scarred all over with the marks of a hundred practice blows, and someone has painted a small smiling face on its wooden head.
+
 The courtyard is waiting. You could go back and join the squads, readier. Or you could go back and ask Tobin for a place in his own squad.
 
 ## Choices

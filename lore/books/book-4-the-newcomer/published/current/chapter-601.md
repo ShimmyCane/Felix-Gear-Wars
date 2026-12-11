@@ -16,6 +16,8 @@ A wood pigeon calls once from the far side of the stream, and the hermit lifts t
 
 On the far slope, a row of old wooden posts marks the edge of a field that nobody has ploughed for years, and a pair of partridges is walking between them with exaggerated care.
 
+The stream beyond the root makes a soft gurgling sound, and a single dragonfly settles on the hermit's hat, where it stays, quite unbothered, for the rest of the hour.
+
 You could wait, and listen, and let it come. Or you could use the stillness to make something of it, a tune, a plan, a small wooden thing.
 
 ## Choices

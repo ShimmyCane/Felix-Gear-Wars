@@ -14,6 +14,8 @@ It is not a small thing, being owed by twelve people. You know they will remembe
 
 Behind the last of the reeds, the marsh gives one long low groan, as if the tank were settling into a bed it had chosen for itself. The stars are very bright above the water, and somewhere out on it a small blue light drifts slowly from one reed to the next, watching the crew go by.
 
+The rope in your hands has rubbed a raw line across your palms, and the sound of the marsh is very loud behind you, bubbling and sucking as the tank settles deeper into its bed.
+
 You could leave the tank to the marsh, and count it a fair price. Or you could come back for it in the morning with Osric, and see what can be done.
 
 ## Choices

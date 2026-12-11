@@ -14,6 +14,8 @@ Outside the window the first cock crows across the valley, and the mill's shutte
 
 On the dresser behind Bartle, a row of blue and white plates has been stacked neatly, and a clock with a broken hand ticks steadily above them, as if it had never occurred to anyone to fix it.
 
+Along the margin, the old figures and the new ones now sit side by side, the brown ink of the past and the black ink of the present, and the difference between them is written out in full.
+
 You could make it official, and rule the line neatly. Or you could keep it quiet, and leave the sums as they were.
 
 ## Choices

@@ -12,6 +12,8 @@ At the far end of the room, a thin boy in a coat three sizes too large is standi
 
 The cook serves the stew in silence, and the bread goes round the table from hand to hand. Somebody starts a song, and then stops, because nobody knows the second verse. In the quiet, the forty of them look at you, and then at the empty chair, and then back at you again, waiting to see what kind of captain you are going to be.
 
+Along the table, the company's cups have been filled with cold cider, and a small boy is making his way up the row, refilling each one with a serious face, as though he were taking a vote.
+
 You could fill the chair with the thin boy. Or you could keep it empty, as a warning to anyone who might want it.
 
 ## Choices

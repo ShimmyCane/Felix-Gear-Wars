@@ -16,6 +16,8 @@ On the table beside the sums, a candle has burned down to a stub, and a small po
 
 On the mill's floor, a stack of clean empty sacks has been folded into neat squares, and a small grey mouse is sitting on the top one, nibbling a crumb, and looking as if it owned the whole mill.
 
+Beside the columns, a small brass lamp burns steadily, and the pale pool of its light moves slowly across the page as the candle beside it gutters and recovers.
+
 You could wait, and let the page dry. Or you could make something of the hour, a letter to the other millers.
 
 ## Choices

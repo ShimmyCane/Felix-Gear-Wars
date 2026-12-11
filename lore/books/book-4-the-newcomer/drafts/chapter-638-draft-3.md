@@ -16,6 +16,8 @@ On the doorstep, the cat has come out to see you off, and sits washing one paw v
 
 At the corner, a tiny paper lantern has been hung from a hook beside the shop door, and it flickers each time a gust of rain blows under the awning, throwing a rosy circle onto the wet step.
 
+At the top of the steps, the shop's brass bell is ringing softly in the wind, and the sound follows you down the street into the dark, like a farewell.
+
 There is a second thread you could follow, a toll road, if you kept the slate. Or you could go back to the road.
 
 ## Choices

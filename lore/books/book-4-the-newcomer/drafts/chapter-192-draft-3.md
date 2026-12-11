@@ -14,6 +14,8 @@ There is only one of it. The Works would very much like to make copies. Juno, at
 
 Juno comes up the tower steps at midnight with a lamp, and reads the first page over your shoulder, slowly, moving her lips. When she reaches the end, she closes the book very gently, as if it might wake, and says that she will need a copy of it for the school.
 
+On the windowsill, a pot of ink has dried to a thick black crust, and the pen beside it has been set down in a hurry, with a single drop of ink on its nib, waiting for the next line.
+
 You could give a copy to the Works, and let the knowledge spread. Or you could keep the only copy, and decide for yourself who reads it.
 
 ## Choices
