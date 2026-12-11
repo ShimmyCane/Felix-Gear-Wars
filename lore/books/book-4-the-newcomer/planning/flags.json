@@ -4604,5 +4604,40 @@
   "note": "choices changed in the tree: check the page leads into them (Return to The Truce Talks; Be honest and answer again, plainly)",
   "at": "2026-12-03",
   "done": false
+ },
+ {
+  "page": 1,
+  "kind": "text",
+  "note": "new choice \"Stand still in the grass, and watch who is watching you\" (to page 700): the page should lead into it",
+  "at": "2026-12-11",
+  "done": false
+ },
+ {
+  "page": 700,
+  "kind": "write",
+  "note": "new page \"The One Who Does Not Run\" (sketch): You stay put while the crowd runs past. The one figure on the far slope is not running either, and is watching the reader, not the wall. The reader learns they were sent from the hills, and is told why only if they keep still.",
+  "at": "2026-12-11",
+  "done": false
+ },
+ {
+  "page": 1,
+  "kind": "text",
+  "note": "choices changed in the tree: check the page leads into them (Run to the wall, where spears are being handed out; Follow the old woman with the oil can up the hill; Stay in the market, where the bread is; Stand still in the grass, and watch who is watching you)",
+  "at": "2026-12-11",
+  "done": false
+ },
+ {
+  "page": 700,
+  "kind": "write",
+  "note": "new page \"The One Who Does Not Run\": its text is only the plot so far",
+  "at": "2026-12-11",
+  "done": false
+ },
+ {
+  "page": 1,
+  "kind": "check",
+  "note": "status went down, polished to draft",
+  "at": "2026-12-11",
+  "done": false
  }
 ]

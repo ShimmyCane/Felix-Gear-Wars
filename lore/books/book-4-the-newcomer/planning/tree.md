@@ -19,7 +19,7 @@ When a written page's choices change here (pages 5 to 10, 15, 17, 19, 20, 22 to 
 next published, so the page leads into its new roads.
 
 ```tree
-1 | The Morning the Heart Ticked | start | polished | You arrive in the meadow with a shirt, a cup and a pencil, as the Horde's wave comes up the road. | 2 Run to the wall, where spears are being handed out {strength+1, spear+1, item:spear}; 3 Follow the old woman with the oil can up the hill {intelligence+1}; 4 Stay in the market, where the bread is {dexterity+1, coins+1, item:bread}
+1 | The Morning the Heart Ticked | start | draft | A rumble wakes you under a tree; you run to the meadow with a shirt, a cup and a pencil, as the Horde's wave comes up the road, and a man at the cart asks where you came from. | 2 Run to the wall, where spears are being handed out {strength+1, spear+1, item:spear}; 3 Follow the old woman with the oil can up the hill {intelligence+1}; 4 Stay in the market, where the bread is {dexterity+1, coins+1, item:bread}; 700 Stand still in the grass, and watch who is watching you {stealth+1, intelligence+1}
 2 | The Wall | page | polished | Sergeant Thorne gives you a spear; Captain Rook wants a scout. | 5 Take a spear and climb onto the wall {spear+1, defence+1, law+1, item:spear}; 6 Volunteer to creep out and spy on the Horde's camp {stealth+1, dexterity+1}
 3 | Oda's Workshop | page | polished | Oda shows you the pegboard; Ivo tends the wounded behind the wheel. | 7 Learn the pegboard, gear by gear {forge+1, intelligence+1, item:gear}; 8 Help Oda with the wounded {healing+1, good+1, health+1}
 4 | The Meadow Market | page | polished | Linnet shows you the two ways to eat in the meadow. | 9 Lift the purse of a fat Horde paymaster {stealth+1, chaos+1, item:purse}; 10 Carry sacks for the miller for honest pay {strength+1, trade+1, law+1, item:purse}
@@ -541,4 +541,5 @@ next published, so the page leads into its new roads.
 697 | A Won Duel | page | draft | The cost of the bolder choice, and a way to put it right. | 69 Return to The Pine Road {charisma+1}; 507 Be honest and offer him a rematch, fair this time {good+1}
 698 | The Hard Bargain | page | draft | The cost of the bolder choice, and a way to put it right. | 111 Return to The Two Peoples {charisma+1}; 523 Be honest and take the price back to the council, and halve it {good+1}
 699 | The Clever Answer | page | draft | The cost of the bolder choice, and a way to put it right. | 132 Return to The Truce Talks {charisma+1}; 527 Be honest and answer again, plainly {good+1}
+700 | The One Who Does Not Run | page | sketch | You stay put while the crowd runs past. The one figure on the far slope is not running either, and is watching the reader, not the wall. The reader learns they were sent from the hills, and is told why only if they keep still. |
 ```
