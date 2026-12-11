@@ -10,6 +10,10 @@ The hat is a very large one. Under it, stirring a pot, is a brown creased person
 
 The hermit folds their arms. "You took your time. Sit down. Mind the stones."
 
+In the clearing, a row of tin mugs hangs from a line between two pines, each one filled with rainwater and a single pine needle, and the sunlight picks out a small rainbow in every one. The hermit taps the nearest with a spoon, and it rings, clearly, like a very small bell.
+
+At the foot of the path, a small wooden box holds a row of carved bird whistles, and the hermit has set one beside the pot, to be used when anyone is ready to leave the forest.
+
 It is the start of a different story, and the same one. You could take the second thread carefully, rule by rule. Or you could take it curiously, and see where the forest leads.
 
 ## Choices

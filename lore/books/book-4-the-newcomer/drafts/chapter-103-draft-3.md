@@ -14,6 +14,8 @@ The healers' books list four hundred herbs. On the shelf in the shed at the back
 
 You could try to grow every one, row after row, and make a garden that could answer any question. Or you could teach the young ones to grow what they need, and let the garden spread by their hands instead of yours.
 
+The wind drops for a moment, and the smell of thyme and damp earth rises from the new beds, sharp and sweet, as if the hill itself had decided to be grateful.
+
 Either way, the hill will not be bare for long.
 
 ## Choices

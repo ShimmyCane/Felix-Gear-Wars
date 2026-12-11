@@ -10,6 +10,10 @@ You think about the stool, and the song. You think about the way two languages f
 
 On the top of the hill there is a tent, very large, and in front of it a stool, and on the stool a very still figure with its chin on its chest.
 
+On the top of the hill, a wooden stool sits beside the tent, and a red cloth has been tied to one of its legs, fluttering in the wind to mark the place where the visitor should stop and rest.
+
+Along the hill path, a line of pale birch trees rustles in the breeze, and their silver bark catches the sun in soft flashes, one after another, as the visitor climbs towards the tent.
+
 You could walk on, and think it over. Or you could walk on, and make notes.
 
 ## Choices

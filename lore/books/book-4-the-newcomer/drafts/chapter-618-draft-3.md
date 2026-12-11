@@ -10,9 +10,13 @@ Corin glances away. "I can't. I can't even do the one. But I thought, if someone
 
 The list is big, and the sums are not impossible. You count the mouths. You count the sacks. It is, you see, exactly one mill's worth, if every other mill did the same.
 
-You could take the careful step, and add it up line by line. Or you could take the clever one, and ask the other millers.
+Outside the window the sun has come up over the Works, and the first smoke is rising from the mill chimney, straight and grey. Corin keeps glancing at it, as if the smoke were a sum that had come out right without him having to do anything about it.
+
+On the mill's ledger shelf, a row of old account books is lined up in order of their years, and the newest one, bound in green, sits at the end with its cover still shining, as if it had only just been opened.
+
+You could add it up, line by line, the way Bartle taught you. Or you could ask the other millers whether the numbers are right.
 
 ## Choices
 
-- [619] Take the careful step {good+1}
-- [619] Take the clever step {intelligence+1}
+- [619] Add it up line by line {good+1}
+- [619] Ask the other millers {intelligence+1}

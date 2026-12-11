@@ -10,6 +10,12 @@ It is the stillest hour you have ever known. Then, in it, you begin to hear a th
 
 You hold your breath. It goes on, slow and patient, not for you or against you.
 
+In the reeds nearby a single heron stands on one leg, perfectly still, and watches the jar with its head on one side. It does not seem afraid of the light. It seems to be waiting for the light to say something first.
+
+Along the boardwalk, someone has placed a line of tiny paper boats on the water, each one carrying a pebble, and they drift together in a loose flotilla towards the reeds, bumping gently against one another.
+
+At the water's edge, the reeds part for a moment to show a flat stone with a faded painted sign on it, and a single word in old script, which the blue light seems to be reading with great interest.
+
 You could wait, and listen, and let it come. Or you could make something of the hour, a note, a mark, a line of your own.
 
 ## Choices

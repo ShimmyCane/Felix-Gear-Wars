@@ -14,6 +14,8 @@ Juno pauses. "I have a cure. Probably. It is untested. It worked once, on a mous
 
 Behind her, someone is boiling water in every pot the wagons own. The healers have already begun burning the bedding, bale by bale, and the smoke goes up grey into the evening.
 
+Outside the wagon, a man is pushing a barrel of boiled water across the mud, and the steam rises round him like a cloud, so that for a moment he looks like one of the Witch's lights come to find a lost child.
+
 You have a choice to make before the night is out. You could follow the old rules: boiled water, burned cloth, clean hands. Slow, sure, and unlikely to save everyone. Or you could try Juno's rune, and see what a mouse has taught you.
 
 ## Choices

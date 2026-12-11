@@ -10,6 +10,10 @@ The numbers, once you read them his way, are quite plain. A sack a week, at cost
 
 Upstairs, a floorboard creaks. Bartle is awake.
 
+Corin pours the tea without asking, and then looks at it as if he does not know why he did it. He says he is sorry, several times, and then he stops saying it, and simply sits, and waits, with his hands flat on the table, the way a person waits for the verdict on a thing they have already decided to accept.
+
+Outside the window, the mill's shutters rattle in the wind, and the lamps in the yard cast long shadows across the cobbles, where a cat sits watching the gate with the air of an animal that expects to be fed.
+
 You could make it official, and call him down. Or you could keep it quiet a little longer, and see what Corin wants.
 
 ## Choices

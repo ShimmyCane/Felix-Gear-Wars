@@ -10,6 +10,8 @@ It is cold, and clear, and the whole sky is full of stars. At the top of the hil
 
 Everyone you have met is here. Thorne and Linnet and Oda and Ivo. Mara and Sela and Juno and Mab. Tobin and Dunya and Grub and Hobb. They are not talking. They are looking at you.
 
+Down the slope, a boy with a lantern has stopped to tie his shoelace, and his mother has stopped to wait for him, and the people behind them have to go around. Nobody is in a hurry tonight. The stars are very close, and the Keeping Wheel is turning slowly at the top of the hill, as if it has been waiting for everyone to arrive.
+
 You have a place to stand. You could stand with Pim. You could stand with the friend you made on the road. Or you could stand with whoever needs it most.
 
 ## Choices

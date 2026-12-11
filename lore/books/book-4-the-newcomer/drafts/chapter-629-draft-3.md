@@ -10,6 +10,12 @@ Something shivers in the dark. A wheel turns, a quarter inch. A gear clicks. Som
 
 The boy gasps. Sela takes off her hat.
 
+In the corner of the hall, the boy has climbed up onto a bench to see better, and is holding his breath in a way that makes his cheeks go red. Sela has put her hat back on, very slowly, and is pretending not to be moved, which nobody believes for a moment.
+
+Along the hall's far wall, a row of tall narrow windows lets in a long slant of light, and in each shaft a fine haze of dust turns slowly, as though it were keeping its own slow time.
+
+Along the bench, a row of folded cloths has been set aside for the bandages, and a small white cat is curled on the top one, purring steadily in its sleep to the rhythm of the bellows.
+
 You could reach for something rarer. Or you could go back to the road, and let the bird sing on its own.
 
 ## Choices

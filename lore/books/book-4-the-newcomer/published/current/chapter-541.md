@@ -12,6 +12,10 @@ The hermit folds their arms. "People think a forest is a thing. It is more like 
 
 The song, up in the branches, begins its second verse. It is very sweet, and slightly sad.
 
+On the bark of the nearest pine, somebody has carved three short lines in the old runic style, and a fourth line beneath them, in a newer and clumsier hand, that says only: *They were right.* Nobody in the clearing mentions it, and the hermit pretends not to have seen you read it.
+
+Beyond the clearing, the trees lean in very close, their branches woven together in a dense green roof, and the light that gets through them falls in patches on the moss like coins on a counter.
+
 You could keep every rule, one at a time, as asked. Or you could cut a branch, just to see what happens.
 
 ## Choices

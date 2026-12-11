@@ -10,6 +10,10 @@ It rises out of your jar, and hangs a moment in front of your face. Then it drif
 
 The Witch, at her door, does not wave. She only lowers one hand. You have the empty jar, and a very clever answer, and no one to say it to.
 
+On the boardwalk, the lanterns of the other jars have begun to fade one by one, as the night thins out over the marsh. The reeds are quiet. Somewhere far off a fish breaks the surface, and the ring it leaves spreads out across the still black water and is gone before it reaches the shore.
+
+On the boardwalk rail, a row of small glass jars catches the last of the lantern light, and each one has a tiny blue spark drifting slowly inside it, like a sleepy firefly.
+
 You could go back to the tower, and the school. Or you could try again, plainly.
 
 ## Choices

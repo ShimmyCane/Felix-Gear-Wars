@@ -10,6 +10,10 @@ The hermit does not shout. The hermit only turns the pot a little on its hook, a
 
 The fire burns well. Nothing about it is wrong. You simply feel that you have said something rude in a very large room.
 
+Down by the fire the hermit's pot begins to bubble over, and the crow lands on the rim and eats a single bean from the edge of the foam. Nobody else in the clearing seems to think it strange, and the hermit only pushes the pot a little further from the crow, as if to say that some rules are for birds as well.
+
+At the foot of the tree, a bowl of water has been left out, and a few crumbs of bread float on its surface, and a small bird is taking them one at a time, keeping a careful eye on the hermit.
+
 You could go back to the road, with a good branch and a quiet wood. Or you could put it right, and tie the branch back.
 
 ## Choices

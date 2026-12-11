@@ -10,6 +10,10 @@ Outside, the camp is waking up. Somebody is raking the fire. A horse stamps. A k
 
 When you look up, one of his eyes is open, just a crack, and he is watching you. He closes it again.
 
+On the far side of the tent, a folded blanket has been laid over a crate, with a tin mug balanced on top of it in case anyone wants a drink. The mug is already full, and steaming gently, and nobody has yet moved to take it, because it is clearly meant for whoever wakes up first.
+
+Through the tent's gap, a patch of sunlight lies on the grass, and a bee is walking slowly across it, pausing at each blade as if deciding which one to visit first.
+
 You could wait, and let him sleep. Or you could make something of the hour, a letter, a promise, a seal.
 
 ## Choices

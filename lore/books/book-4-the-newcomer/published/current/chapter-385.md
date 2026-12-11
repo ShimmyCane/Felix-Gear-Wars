@@ -12,6 +12,8 @@ You find you look forward to it more than they do.
 
 The key is on your belt. The lamp is lit between each pair of beds. The ward feels, very slightly, less empty.
 
+The lamplight makes a warm circle in the middle of the ward, and the rest of the room falls away into shadow. Somewhere in the far corner a clock ticks, steady and slow, and for a moment you think of the Heart in the cellar of the Keep, turning in its straw, and you find that the two of them keep a very similar time.
+
 You could keep reading, a chapter more. Or you could hurry through, and leave.
 
 ## Choices

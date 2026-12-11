@@ -10,6 +10,10 @@ Clatter's ears go red, then her neck. She puts down her ladle. She does not say 
 
 It was only meant as a joke. But you watch her walk to the end of the line, very straight, and you find it is not funny at all.
 
+Down at the far end of the table, a young trainee has stopped eating altogether, and is staring at her plate with her ears burning. The sergeant beside her pats her on the back, gruffly, and tells her not to mind, that the captain once dropped a whole cauldron of stew on the Iron Captain's boots, and nobody ever let her forget it.
+
+On the long table, someone has set a row of small mugs filled with cider, and a little paper flag on each one says *Counted Twice*, which nobody seems quite certain how to pronounce.
+
 You could go back to the army, and its road. Or you could say sorry to Clatter, in private.
 
 ## Choices

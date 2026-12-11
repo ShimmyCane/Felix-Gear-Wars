@@ -10,6 +10,10 @@ You sit down on a stone. You are tired in a good way. Nothing is asked of you. T
 
 It is, you think, the best thing you have ever made, and you did almost none of it.
 
+A cart creaks past at the foot of the hill, loaded with barrels, and the carter sings the chorus under his breath as he goes, out of tune, with great contentment. The lamb has stopped crying. Somewhere below, a child is still trying to get the second verse right, and getting it a little more right each time.
+
+On the stone where you sit, a lichen has grown in a perfect circle, pale green and soft, and a small beetle is crossing it, very slowly, as if it had been told that the circle was important.
+
 You could wait, and listen to it go. Or you could make something more of the hour, a verse, a drum, a name.
 
 ## Choices

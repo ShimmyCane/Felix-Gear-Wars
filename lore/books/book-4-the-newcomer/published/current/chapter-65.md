@@ -4,7 +4,7 @@ You go down.
 
 The stair goes on and on, past where your lantern can reach, past where you can remember how many steps you have taken. The air gets warmer. The answering tick gets louder, and slower, and deeper, until it is not a tick at all but a kind of breathing.
 
-At the bottom, there is the thing book 1 never named.
+At the bottom, there is a thing that nobody in the meadow has ever named.
 
 It is very big. It is very old. It is not angry. It turns towards you, slowly, the way a sleeping animal turns towards a warm hand, and you understand, without any words at all, that it has been waiting down here for a very long time for somebody to come. Cogsworth came, once, and went away again. Nobody else has come since.
 

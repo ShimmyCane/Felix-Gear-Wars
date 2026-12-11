@@ -12,6 +12,8 @@ He pushes the ledger across the table to you.
 
 Bartle shrugs. "Keep it properly. From now on. And then go and look at that village. I would like to know what my nephew has been doing with my flour. I think I know. I would like to be sure."
 
+Through the window the morning light falls across the scales, and Bartle's big hands rest on the table, not quite steady. He does not ask for forgiveness, and he does not offer any. He simply sits with the ledger between you, the way two people sit when they have agreed, without words, that the next thing to do is to be practical.
+
 You could go with Corin to the village yourself. Or you could ask Bartle to send Corin away, and keep the books honest the hard way.
 
 ## Choices

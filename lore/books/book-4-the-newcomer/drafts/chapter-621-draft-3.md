@@ -10,9 +10,13 @@ It is a slow, bumpy ride, over bad roads, behind two very patient mules. She sit
 
 At the fifth town the road forks. The left fork goes to the army's main camp. The right goes to a farm, very small, where the pay wagon has never stopped.
 
-You could take the careful step, and keep to the main road. Or you could take the clever one, and ask what the farm is.
+Along the road, somebody has nailed a small painted sign to a post at each mile, reading *Pay, Paid, and Counted*. Clatter does not comment on them, but she slows the mules to look at each one, and at the last she reaches out a hand and touches the wood, the way a person touches the head of a child.
+
+At the side of the road, a little cottage has a board nailed above its door, painted with the words *Pay, Paid, and Counted*, and the paint has been touched up so often that the letters are thick and glossy.
+
+You could keep to the main road, where the pay is. Or you could ask what the farm is, and why the wagon has never stopped there.
 
 ## Choices
 
-- [622] Take the careful step {good+1}
-- [622] Take the clever step {intelligence+1}
+- [622] Keep to the main road {good+1}
+- [622] Ask what the farm is {intelligence+1}

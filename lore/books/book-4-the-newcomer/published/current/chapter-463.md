@@ -12,6 +12,10 @@ She holds out her hand. It is small and chalky and quite steady.
 
 If you shake it, there is a new business in this shop, and a very sharp pair of eyes in it. If you do not, there is a very sharp pair of eyes in the shop next door.
 
+Out in the street, a cart rolls past the shop window, and its driver glances in as he passes, sees the three of you bent over the counter, and shakes his head with a grin, as if he has been expecting something of this sort ever since the dice hall opened.
+
+Out in the lane, a dog is chasing its own tail in widening circles, and a boy with a basket is laughing at it, and the sound drifts through the open window into the quiet shop.
+
 You could go back to the road. Or, if you kept the slate, you could follow what it knows further.
 
 ## Choices

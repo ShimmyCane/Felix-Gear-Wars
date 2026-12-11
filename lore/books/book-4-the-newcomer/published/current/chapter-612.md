@@ -10,9 +10,13 @@ On the back, in very small writing, there is something you did not see before. A
 
 It is a map. Oda has drawn her whole life as a garden.
 
-You could take the careful step, and follow it plant by plant. Or you could take the clever one, and look for the one she did not write down.
+Down the slope, the first of the cart drivers is already on the road, and his whistle carries up on the cold air. The hedge at the bottom of the garden is full of small birds, all talking at once, as if they had been waiting all night for someone to come up and listen to them.
+
+On the path up the hill, a line of stones has been placed in a neat row, each one warm from the sun, and a single blade of grass has been pressed flat between the last two, as if to mark the way.
+
+You could follow it plant by plant, the way she meant it to be read. Or you could look for the one she did not write down.
 
 ## Choices
 
-- [613] Take the careful step {good+1}
-- [613] Take the clever step {intelligence+1}
+- [613] Follow it plant by plant {good+1}
+- [613] Look for the one she did not write down {intelligence+1}

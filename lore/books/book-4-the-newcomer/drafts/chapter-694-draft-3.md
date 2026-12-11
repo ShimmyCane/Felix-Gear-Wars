@@ -10,6 +10,10 @@ It is true. That is the trouble with it. The more you read, the more the hut see
 
 You blow out the candle. You do not feel better. You feel that something has been pointed out to you, and not mended.
 
+Below the herb shed, the grave field lies silent under the first frost, and every stone in its rows has a small white crown of rime on top, as if the whole field had been waiting all night for someone to come out and see it properly.
+
+On the herb shed's shelf, a row of small brown jars stands in silence, each one stoppered with a cork, and the candle on the bench throws long shadows across their labels, which are hard to read.
+
 You could go back to the road, with the page. Or you could take it back to the field, and bury it.
 
 ## Choices

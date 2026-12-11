@@ -12,6 +12,10 @@ At the door, the old woman from the long room is waiting, in a wheelchair with a
 
 "I have something for you. It is rather rare. Or you may simply go back."
 
+On the step outside, the first delivery cart is standing ready with its flour sacks, and the old man's grandson is holding the reins and looking very proud of himself. The horse, which has seen all of this before, yawns with an air of great patience.
+
+On the step outside the ward, a basket of fresh eggs has been left by somebody who did not want to be thanked, and a note tied to its handle reads simply *For the ones who wait*.
+
 You could reach for something rarer. Or you could go back to the road.
 
 ## Choices

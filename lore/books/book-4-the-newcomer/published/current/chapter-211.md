@@ -10,6 +10,8 @@ And on the Horde side, in the middle, there is a grandmother in a sheepskin with
 
 Bea folds her arms. "You. Come. Sit. I have been waiting to meet you."
 
+Down the table, somebody is reading the truce aloud from a paper that is already torn at the fold. Each time a clause is read, someone cheers, and someone else asks what it means. Tobin answers every question, patiently, the same way each time, and nobody at the table seems to mind that the answers take longer than the clauses.
+
 You could sit with the captains. Or with the Horde folk. Or with the builders. Or you could take a season to learn what the valley needs first.
 
 ## Choices

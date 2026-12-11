@@ -14,6 +14,8 @@ The winter is coming, and the village has grain for perhaps half of it. The chil
 
 Far up the valley road, past the hills, a village with an empty granary is waiting for a cart that nobody has yet offered to drive.
 
+At the edge of the village, a row of hives hums in the late sun, and a small brown boy is sitting cross-legged beside them, very still, with a bowl of honey on his knee and bees landing on his sleeves.
+
 You could help Grub's village through the winter. Or you could teach the children the meadow's songs, and let the grain look after itself.
 
 ## Choices

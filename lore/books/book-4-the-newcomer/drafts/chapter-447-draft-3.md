@@ -12,6 +12,10 @@ Behind you, Lisk makes a very small noise.
 
 The stranger pours. The tea is hot and smells of rain. It is the best you have ever tasted.
 
+Beside the stool there is a second stool, empty, with a second cup set out on a folded cloth. The stranger has clearly been expecting company for some time, and has set out the tea with great care, the way a person does for a guest they have decided, long ago, to trust.
+
+On the rock beside the stool, somebody has left a plate of small biscuits, arranged in a neat fan, and the stranger has already eaten one and is looking at the rest with mild and patient interest.
+
 You could walk on, and take the cup. Or you could turn back, and leave the question open.
 
 ## Choices

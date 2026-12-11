@@ -10,6 +10,10 @@ You think about the soup, and the shrine, and the tall Horde woman raising her m
 
 A crow follows you for a mile, hopping from post to post. It seems to be waiting for something.
 
+At the top of the rise there is a small stone cairn with a single bean pinned to the top of it, and a scrap of red ribbon tied round the middle. Somebody has been leaving things here for a long time: a loaf, a pair of spectacles, a tin whistle with the tune scratched into its side. You add a pebble of your own and walk on.
+
+On the wall of the rise, a tiny fern has pushed its way out of a crack in the stones, uncurling one frond at a time, very green, as though it had only just decided the road was worth looking at.
+
 You could walk on, and think it over. Or you could walk on, and make notes, in case you forget.
 
 ## Choices

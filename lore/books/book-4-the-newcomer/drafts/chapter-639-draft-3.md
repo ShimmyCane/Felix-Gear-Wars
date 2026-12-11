@@ -10,9 +10,13 @@ You see it first from the top of the hill: a line of small gold lights, one besi
 
 At the fifth, a woman in a green shawl is selling soup out of a barrow. At the seventh, there is a bench, and somebody asleep on it with a hat on his face.
 
-You could take the careful step, and walk the whole chain, looking at each. Or you could take the clever one, and ask who is paying for the oil.
+At the bottom of the hill, the road bends round an old stone wall, and a child in a nightshirt has climbed onto the top to watch the lamps come on. She waves at you with both arms, and then, when you wave back, she waves at the lamps instead, as if they were the people she has been waiting to greet.
+
+Along the milestones, the lamps are fixed to posts that are still raw with fresh paint, and a small boy is tracing the letters of each name on the posts with a finger, sounding out the words.
+
+You could walk the whole chain, looking at each lamp in turn. Or you could ask who is paying for the oil, and whether they have enough.
 
 ## Choices
 
-- [640] Take the careful step {good+1}
-- [640] Take the clever step {intelligence+1}
+- [640] Walk the whole chain {good+1}
+- [640] Ask who is paying for the oil {intelligence+1}

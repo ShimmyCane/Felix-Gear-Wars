@@ -10,9 +10,13 @@ Lisk walks beside you with his umbrella furled, and his mouth a little open. The
 
 You come to a place where the silver divides. One road bends down, very gently. One goes straight up.
 
-You could take the careful step, and keep to the slope. Or you could take the clever one, and go up.
+Far below, the silver is smooth as a lake, and your own reflection walks beside you in it, a little ahead, as if it knew the way better. Lisk glances down into it and looks away again quickly, the way people do when they see a face they do not quite recognise as their own.
+
+Along the slope, the silver grass shivers in a light wind, and every blade catches the glow in turn, so that the whole hillside seems to be breathing in and out very slowly, like a sleeper.
+
+You could keep to the slope, where the going is easy. Or you could go up, the harder way, where the sound is louder.
 
 ## Choices
 
-- [634] Take the careful step {good+1}
-- [634] Take the clever step {intelligence+1}
+- [634] Keep to the slope {good+1}
+- [634] Go up {intelligence+1}

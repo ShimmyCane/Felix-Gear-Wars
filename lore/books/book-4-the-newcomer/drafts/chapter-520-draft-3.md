@@ -12,6 +12,8 @@ He has brought a small wooden bird he carved himself, for the toll, and a long r
 
 In your pocket is a tune he taught you, once, in the reeds.
 
+Behind him, on the snowy road, the village's other people are waiting in a long line, each with a bag or a bucket or a small child by the hand. None of them has come forward. They are watching Grub, and Grub is watching the gate, and nobody seems to know who should speak first except the donkey, who puts its head down and starts to eat the frozen hedge.
+
 You could give the grain, and ask nothing. Or you could bargain hard, and see what he can pay.
 
 ## Choices

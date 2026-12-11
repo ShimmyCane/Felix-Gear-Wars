@@ -12,6 +12,10 @@ Grub is at the front, with the donkey, wearing a wreath. He is crying, a little,
 
 Grub takes a breath. "You came across the ice. We have not forgotten."
 
+The procession moves slowly up the lane towards the Works' gate, and the children at the back of it throw handfuls of petals into the air, which catch on the wind and drift over the wall, down into the market, and into the windows of the houses on either side of the road.
+
+Along the lane, the hedges are white with frost, and a robin has landed on the gatepost to watch the procession go by, puffing out its red breast as if it had been invited.
+
 You could go back to the road. Or, if you kept the song, you could follow where it leads.
 
 ## Choices

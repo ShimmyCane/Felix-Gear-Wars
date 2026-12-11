@@ -10,6 +10,8 @@ Somebody leaves tea on your windowsill every morning. You never see who. By the 
 
 The season goes quickly. By the end of it, you can march in step, count a squad's rations in your head, and read a rune upside down. You are not the same as you were.
 
+On the last day of the season, the yard fills with the whole Keep at once: the squads in their new coats, the healers with their bags, the smiths with their aprons, the children from the rings with their hands in their pockets. Nobody asks you where you have been. They ask you what you can do now, and wait, politely, to hear the answer.
+
 The courtyard is waiting. You could go back and join the squads, readier. Or you could go back and ask Tobin for a place in his own squad.
 
 ## Choices

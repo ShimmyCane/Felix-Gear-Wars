@@ -10,6 +10,10 @@ It takes a moment to realise what he has said. It was the whole of it. A truce, 
 
 Hobb sits up, under his hat, with a start. "Did he say yes?" he whispers.
 
+In the tent a tin cup is steaming on a camp table, and a plate of bread sits beside it, cut in thick uneven slices that someone has arranged in a neat row. Nobody has eaten yet. Nobody seems to want to be the first to reach for it while the question is still in the air.
+
+Through the open flap, the smell of baking drifts in from the cookhouse, and somebody has put a plate of hot bread on the step to cool, where the early birds are already eyeing it.
+
 You could go back to the road. Or, if you kept the riddle, you could follow where it leads.
 
 ## Choices

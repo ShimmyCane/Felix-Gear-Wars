@@ -10,6 +10,10 @@ It is not sad. It is quiet in the way a house is quiet when everyone has gone to
 
 You think about the soldier at the field, and the woman at the door. You think about how many people it takes to say one thing. After a long while you find you are not thinking at all.
 
+On the far side of the ring, a single bell rings across the hills, and a few of the grey stones seem, in the dusk, to catch the sound and hold it a moment longer than they should. Nobody looks up. Everybody who is there seems to be listening, and does not feel that they need to say so.
+
+Between the stones, the grass grows long and green, and a pair of small blue butterflies is dancing above it, touching down on each stone in turn, as if reading the names again.
+
 You could wait, and let it be. Or you could make something of the hour, a name, a verse, a line on a stone.
 
 ## Choices

@@ -10,6 +10,10 @@ In the village, the headman's wife is waiting at the gate with a basket of eggs 
 
 When you ride back, you carry a very small, very green notebook in your pocket, with a new line in it: *Thank you.*
 
+At the bend of the road, the cart passes a line of children on the wall, all waving. Corin waves back, too seriously, and nearly drops the reins. Bartle, walking beside the wheel with his hands in his pockets, pretends he has not seen a thing, and smiles at the road the whole way to the hill.
+
+At the edge of the road, a wooden signpost points in three directions, and the new sign nailed beneath the old one reads *Bread, Flour and Honest Weight*, in letters that are slightly crooked.
+
 You could go back to the road. Or, if you kept the book, you could carry its thread a little further.
 
 ## Choices

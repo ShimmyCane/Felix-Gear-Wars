@@ -10,9 +10,15 @@ You walk for a long time. Once you think you hear someone walking beside you. On
 
 At the end of the path there is a stone, flat, in the middle of the water, and on it is drawn a mark in blue chalk: the same mark as the light's question.
 
-You could take the careful step, onto the stone. Or you could take the clever one, and try to read what is under it.
+On the stone at the water's edge, a small brass bell has been fastened with a loop of wire, and the wind moving over the marsh sets it ringing very faintly, a sound like something a long way off.
+
+On the stone pier, a row of old wooden posts holds up a broken net, and a small heron is perched on one of them, preening its grey feathers with a look of intense satisfaction.
+
+Behind the stone, the reeds lean in close over the path, and a faint sweet smell rises from the black water, and somewhere beneath the surface a long shape turns slowly and is still.
+
+You could step carefully onto the stone. Or you could kneel at the water's edge and try to read what is written under it.
 
 ## Choices
 
-- [631] Take the careful step {good+1}
-- [631] Take the clever step {intelligence+1}
+- [631] Step onto the stone {good+1}
+- [631] Read what is under it {intelligence+1}

@@ -10,6 +10,10 @@ Somebody has put a crown on a cushion at the foot of the carpet. It is plain iro
 
 The horde captain glances away. "Take it. We would rather it were you."
 
+In the courtyard outside, the rusted army has begun to stand in neat rows, one behind another, waiting for orders that nobody has given. The gate guards watch from the walls, quite still, and nobody dares to speak.
+
+Behind the rusted line, the great doors of the Rust Gate stand wide, and the cold morning light slants down the stone steps onto a carpet that nobody has walked on for a very long time.
+
 You could take the crown and hold the gate for as long as you like. You could wear it into the throne room, where the old King is sleeping. Or you could do something stranger: leave the crown where it lies, or lock it away somewhere it will never be found, or walk out into the valley with a lantern and a friend.
 
 ## Choices

@@ -10,6 +10,10 @@ The whole batch has come out to watch. Nobody is laughing. They are all counting
 
 When it is done, Greaves, who has been standing at the back with her arms folded, says, "Better," which from her is a medal.
 
+Along the wall, the sun catches the brass of the whistle, and for a moment the whole batch is lit up gold, standing in its rows with its shoulders squared and its eyes on the captain. Bea's voice is steady now. You can hear every word of it from the back of the yard.
+
+On the far wall, a painted sign reads *Gentle Drill, Every Morning*, and somebody has added a small drawing of a goose at the bottom, marching very seriously in step with the rest of the batch.
+
 There is a second thread you could follow, a Horde captain's song, if you have the whistle. Or you could go back to the road, with Bea beside you.
 
 ## Choices

@@ -10,6 +10,10 @@ Nobody says anything. It is the quietest hour you have ever spent in your life, 
 
 The Horde boy sits on the floor, reading the dragon to himself with his finger.
 
+Through the window at the end of the corridor, the sky has turned the colour of pale milk, and a line of geese goes over the roofs towards the river, honking to each other about nothing much. Nobody in the corridor watches them go, but everybody seems to know, without looking, that they have gone.
+
+Through the corridor window, a flock of geese is crossing the sky in a long untidy line, and the old man from the third bed has propped himself up to watch them go over the roofs.
+
 You could wait, and listen to the clock. Or you could make something of the hour, a note, a letter, a plan for the new wing.
 
 ## Choices

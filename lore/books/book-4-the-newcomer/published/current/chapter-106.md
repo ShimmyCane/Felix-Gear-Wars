@@ -10,6 +10,10 @@ In the grave field the silent workers stand in rows, rust-red and patient, with 
 
 There is a pit behind the hill, an old battlefield, where hundreds more lie under the grass. You can feel them from here, a cold weight, like a stone at the bottom of a well. You could raise the whole Horde pit, and have more help than the valley has ever seen.
 
+At the edge of the village, a lone dog stands with its hackles up, growling at the grave field and refusing to move, while its owner calls and calls from a doorway it has been told to keep shut.
+
+Further up the path, a row of tall white stones marks the boundary of the field, and somebody has tied a bunch of wild flowers to each one, pale yellow and faintly crooked, the work of people who were not sure whether they were allowed.
+
 Or you could stop before it is too late, and ask what the villagers need from you that is not this.
 
 ## Choices

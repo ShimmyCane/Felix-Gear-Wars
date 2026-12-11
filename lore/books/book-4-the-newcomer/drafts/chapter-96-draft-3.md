@@ -12,7 +12,7 @@ Juno finds you there at dawn, with chalk on your hands and the Heart warm under 
 
 "Careful," says Juno, very quietly. "It remembers everyone who ever touched it. It will remember you."
 
-Pim has come down the cellar stairs with a lamp, and stands at the bottom, pretending not to listen. The ledger under one arm says the Heart was wound on the first day of the year, and that somebody, very long ago, wrote a note in the margin that nobody has ever been able to read.
+Pim has come down the cellar stairs with a lamp, and stands at the bottom, pretending not to listen. The ledger under one arm says the Heart was wound on the first day of the year, and that somebody, very long ago, wrote a note in the margin that no one has yet been able to read.
 
 There are two things you could do with what you have heard. You could write it all down, slowly, in a book that could outlast you. Or you could try to hurry it, to wake the Heart faster, and see what a quicker tick would give the Works.
 

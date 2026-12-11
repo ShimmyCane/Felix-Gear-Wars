@@ -12,6 +12,8 @@ Osric stands in the middle of the road, covered in mud to the eyebrows, wearing 
 
 Osric smiles a little. "It worked. I did not think it would."
 
+On the road, the mule is being led away with a sack of oats and a great deal of sympathy, and the thirty helpers sit in the ditch, dripping, too tired to stand. Somebody begins, very softly, to hum the tune of the baker's cat, and the rest of them join in until the whole ditch is singing.
+
 The tank needs a name, and the track needs mending. You could name it The Goose, and let the whole valley sing about it. Or you could keep quiet and fix the tracks.
 
 ## Choices

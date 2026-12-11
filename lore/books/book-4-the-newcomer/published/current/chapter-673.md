@@ -10,7 +10,11 @@ The bar is down. The keeper, in the doorway of the cottage, is looking at the sk
 
 The smallest child looks at you across the bar. She says nothing. She has a very serious face.
 
-You could let them through, and think about the coin later. Or you could stop them at the bar, and hold to the rule.
+Behind the cart, a line of other travellers has begun to gather in the lane, quiet and patient, with their hats in their hands. Nobody in the line complains. A dog trots up and down beside them, sniffing at the wheels, and then sits down beside the grey pony as if to say that the matter is now in good hands.
+
+Beside the bar, a bundle of brooms leans against the wall, and a child has tied a red ribbon round the handle of the nearest one, as though it were a flag marking a special occasion.
+
+You could take the second thread carefully, and let them through. Or you could take it curiously, and ask the keeper what she would have done.
 
 ## Choices
 

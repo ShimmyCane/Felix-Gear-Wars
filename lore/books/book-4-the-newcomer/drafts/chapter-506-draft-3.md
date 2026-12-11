@@ -10,6 +10,10 @@ After each bout they walk down into the shallows with a towel, and hand it to yo
 
 Nobody knows who they are. The champion thinks they are yours. The crowd thinks they are his.
 
+The camp stool is set very square on the stones, and the notebook on its knee is open to a fresh page, ruled in neat blue lines. As the afternoon goes on, the page fills with small careful marks, and each mark seems to have a little tick of approval beside it, which is more than the champion has ever had from anyone.
+
+Beside the stool, a small tin kettle is singing on a little brazier, and the steam curls up in soft grey ribbons that drift away over the river, where the champion's shouts are carried away by the wind.
+
 You could play fair, and thank them. Or you could win at any cost, and ignore the stool.
 
 ## Choices

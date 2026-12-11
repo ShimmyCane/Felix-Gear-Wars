@@ -10,6 +10,10 @@ You draw the column down the page, two lines wide. One is for what the mill sell
 
 "It is not stealing if you tell me," says Bartle, gruffly. "It is only stupid if you don't."
 
+Outside the window the first cock crows across the valley, and the mill's shutters begin, one by one, to rattle open. Bartle looks up at the sound, and then at the two of you, and his face is very tired and oddly relieved, as if a stone he had been carrying for a year has finally been set down on the table.
+
+On the dresser behind Bartle, a row of blue and white plates has been stacked neatly, and a clock with a broken hand ticks steadily above them, as if it had never occurred to anyone to fix it.
+
 You could make it official, and rule the line neatly. Or you could keep it quiet, and leave the sums as they were.
 
 ## Choices

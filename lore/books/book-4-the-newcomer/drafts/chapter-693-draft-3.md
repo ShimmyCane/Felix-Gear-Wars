@@ -10,6 +10,10 @@ Nobody is rude about it. The cart waits for a long time in the rain, and then it
 
 You have kept the rule. The tin has not a penny more in it. The lamp in the window has been put out.
 
+On the far side of the bar, the lane runs away into a grey wet evening, and the cart's wheels make a long thin sound on the stones, like a question being asked slowly. The pony does not look back. The little girl does, once more, and lifts her hand, and then it is gone round the bend.
+
+On the bar's post, a small painted sign reads *Please ring for the keeper*, and a second sign underneath says *He is probably in the garden*, and the bell beside it is quite clearly not used very often.
+
 You could go back to the road, and the Keep. Or you could lift the bar.
 
 ## Choices

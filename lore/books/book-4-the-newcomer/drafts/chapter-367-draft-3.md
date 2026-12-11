@@ -12,6 +12,10 @@ Teodor waits, head on one side. "I have been trying for a month to write a truce
 
 You nod. You find that you cannot speak. The captain, on his pillow, is grinning.
 
+Outside, the Works' bell rings the hour, and then, from across the river, the Horde's answering horn sounds once, low and slow. Nobody in the ward moves to close the shutters. The song has gone out of the window now, and it is travelling on its own.
+
+Through the open doorway, a line of Works guards is marching past in the dusk, heading for the gate, and every one of them is humming a tune that they have only just learned from the ward.
+
 You could go back to the road. Or, if you kept Bea's whistle and the tune, you could follow where the song goes next.
 
 ## Choices

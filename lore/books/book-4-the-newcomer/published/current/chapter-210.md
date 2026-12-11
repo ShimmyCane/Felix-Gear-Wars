@@ -8,6 +8,8 @@ The fire is low, and the stars are very bright. Around it, in a ring, sit six pe
 
 Each of them has a story about you. They are all slightly wrong. Mara says you counted the whole camp in one night. Sela says you broke her best tongs. Juno says you read a rune upside down and saved a wagon. Pim says nothing, but writes something down. Lew says you taught him to stand. Mab says you were the first person who didn't tell her she was too small.
 
+At the edge of the firelight, somebody has left a pile of blankets, and a stray cat has already claimed the warmest one, and is purring loudly enough to be heard across the whole camp.
+
 You could sit with Mara and Pim. Or with Sela and Lew. Or with Juno and the wizards. Or you could take a season at the Keep first, to learn what the gate needs.
 
 ## Choices

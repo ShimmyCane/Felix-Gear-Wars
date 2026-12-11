@@ -12,6 +12,8 @@ He does not clap. He puts both hands over his mouth, and his eyes go very round.
 
 Behind him, the smiths have put down their tools, and Sela, in the doorway, is smiling the first smile you have seen from her in a month.
 
+The boy watches every movement with his whole body, as if the bird were his own, and when you hand it back to him at last he holds it up to the light, turns it over, and says very seriously that he would like to learn how to do that. You tell him he can start tomorrow, and he nods, and goes very quiet, and then goes very red.
+
 You could mend them all, if others come. Or you could send the boy away.
 
 ## Choices

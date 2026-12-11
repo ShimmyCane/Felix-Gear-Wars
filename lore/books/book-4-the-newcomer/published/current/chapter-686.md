@@ -10,6 +10,12 @@ Bartle never sees the line. The flour keeps going over the hill at night, a sack
 
 At supper, Corin does not look up from his bowl, and you cannot think what to say.
 
+Across the mill yard, a cart is being loaded in the dark, and a lantern sways over the sacks while somebody counts them out loud, one, two, three, very steadily, as if the number itself were something to be trusted. Nobody in the yard looks towards the mill house, and nobody looks away from it either.
+
+On the mill's wall, a row of hooks holds old sacks in a neat stack, each one stamped with the mill's mark, and a small cobweb has been spun between two of them, glittering with dew.
+
+Beyond the stack, a narrow ledge runs along the mill wall, and a row of pigeons is sitting on it, cooing softly to one another, waiting for the sacks to be carried out for the morning.
+
 You could go back to the mill, and carry on. Or you could take the little book to Bartle after all.
 
 ## Choices

@@ -12,6 +12,8 @@ He has a bad cut along the ribs and a worse fever. He is not at all frightened. 
 
 Under his breath, he hums a tune with a Horde shape to it. You know another tune that fits it, and you have not decided whether to say so.
 
+Beyond the open window, a line of Horde children is walking past in a crooked column, each one clutching a small wooden spoon, and the captain's eyes follow them as they go, with an expression that is hard to read.
+
 You could heal him and let him go home. Or you could hand him to Tobin as a prisoner, and let the war decide what he is worth.
 
 ## Choices

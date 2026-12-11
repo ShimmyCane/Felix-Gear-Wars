@@ -10,6 +10,10 @@ Ivo takes the cup out of your hand, very gently. Without a word they fetch the c
 
 Nobody says anything. The rule was never about being right. It was about not being in a hurry.
 
+At the foot of the bed, the boy's mother has fallen asleep sitting upright on a stool, with her hands still folded in her lap as if she were holding something invisible. Ivo draws the blanket up round her shoulders and then, with a small smile, sets the empty cold cup gently on the sill beside her.
+
+On the sill of the ward window, a row of small green seedlings has been planted in cracked teacups, and the nurse has been watering them every morning with the last drops from the kettle.
+
 You could go back to the road, as you were. Or you could make the cold cup now, and wait for the stars.
 
 ## Choices

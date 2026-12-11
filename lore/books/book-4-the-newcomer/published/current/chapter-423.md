@@ -12,6 +12,10 @@ Sela is standing by the anvil. She does not say anything. She puts one finger on
 
 Sela takes a breath. "That is the whole trade. Finding the one."
 
+On the new bridge, the first wagon of the season rolls across the span without a sound, and the carter lifts his cap to the empty air beside the rail, as if he were greeting somebody who was standing there. Nobody asks him who he is greeting. Everybody knows it is you.
+
+Along the bank, the reeds stand tall and green, and a pair of swans has built a nest among them, and every time the wagon rumbles by, the female raises her neck and hisses at it with great dignity.
+
 You could go back to the road. Or, if you kept the bolt, you could follow a thread a little further.
 
 ## Choices

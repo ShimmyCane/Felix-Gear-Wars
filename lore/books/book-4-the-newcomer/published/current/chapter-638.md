@@ -12,6 +12,10 @@ It is raining harder. The street is a river of lamplight. At the corner, under t
 
 You are not sure it will. But you believe her.
 
+On the doorstep, the cat has come out to see you off, and sits washing one paw very slowly while you pull on your coat. The men under the arch have turned their backs on the shop, and are talking to each other in low voices, and neither of them looks round once.
+
+At the corner, a tiny paper lantern has been hung from a hook beside the shop door, and it flickers each time a gust of rain blows under the awning, throwing a rosy circle onto the wet step.
+
 There is a second thread you could follow, a toll road, if you kept the slate. Or you could go back to the road.
 
 ## Choices

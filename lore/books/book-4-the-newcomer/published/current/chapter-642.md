@@ -10,9 +10,11 @@ By the Thursday you have worked out something that Crow did not write. *The ones
 
 On the old map at the back of the grave book, the whole field is drawn in brown ink, with a tiny cross in the northeast corner, and a name you cannot quite read.
 
-You could take the careful step, and walk the field with the map. Or you could take the clever one, and ask the oldest grave.
+In the grave field, a robin is hopping from stone to stone, stopping at each one for a moment, as if reading the names. When it reaches the northeast corner, it sits on the stone with the tiny cross and sings, once, very clearly, and then flies off over the wall as if its errand were done.
+
+You could walk the field with the map, row by row, the way Crow would have done. Or you could go and ask the oldest grave what it remembers.
 
 ## Choices
 
-- [643] Take the careful step {good+1}
-- [643] Take the clever step {intelligence+1}
+- [643] Walk the field with the map {good+1}
+- [643] Ask the oldest grave {intelligence+1}

@@ -10,6 +10,10 @@ The boy is serving, very seriously, a ladle for each. When he gets to you he giv
 
 It is the first meal in a long while that tastes of nothing but itself.
 
+On the far side of the fire, the thin boy's dog has come round to see what all the eating is about, and is sitting politely at the edge of the ring with its tail sweeping the grass. Nobody gives it anything, and everybody quietly saves it the bone.
+
+On the tailgate of the nearest wagon, a row of tin mugs has been set out to cool, and the quartermaster is pouring the last of the tea into them, one by one, without spilling any.
+
 You could wait, and enjoy it. Or you could make something of the hour, a rule, a story, a plan.
 
 ## Choices

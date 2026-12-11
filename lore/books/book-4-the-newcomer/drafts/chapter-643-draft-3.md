@@ -10,6 +10,10 @@ You stand there until the light goes. Nothing happens. A robin lands on the cros
 
 It is not an answer. It is something else. It is the opposite of a question.
 
+A pair of field mice run along the bottom of the fence, pausing now and then to sniff the frost. They seem to know the cross very well, and go round it carefully, as if it were a small, quiet guest in the field who ought not to be disturbed.
+
+Along the path to the cross, a row of wild primroses has come up through the frost in tiny pale clusters, and their petals are curled tight against the cold, waiting for a warmer hour to open.
+
 You could wait, and listen to the frost. Or you could make something of the hour, a bean, a line, a name.
 
 ## Choices

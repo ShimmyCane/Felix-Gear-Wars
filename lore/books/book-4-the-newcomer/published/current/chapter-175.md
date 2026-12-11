@@ -14,6 +14,8 @@ He puts down the pen and looks at you with his mild, unreadable eyes.
 
 Outside the door, a Horde courier waits with a fresh list of his own, and a Works guard drums his fingers on the wall. The list includes a school. You think you wrote that part yourself, last winter, and then forgot about it, which is worse.
 
+On the wall behind the long table, the Keep's old banners have been taken down and folded away, and in their place someone has hung a plain grey cloth, with a single line of stitching across the middle.
+
 You could keep your word, whatever it costs. Or you could break it, and run back through the gate before anyone counts the list.
 
 ## Choices

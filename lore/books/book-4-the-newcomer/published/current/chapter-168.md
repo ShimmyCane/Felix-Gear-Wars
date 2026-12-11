@@ -12,6 +12,8 @@ Then another. Then another. They come out of nothing, one at a time, from a plac
 
 It is the strangest thing you have ever seen, and you are fairly sure it is the most important.
 
+Below the ridge the mist lies thick and white, and from somewhere in the middle of it comes the sound of a single bell, ringing slow and steady, as if to call the lost soldiers back out of the fog.
+
 You could mark the place and bring back word to the Keep. You could step where they stepped and find out what is on the other side. Or you could do something much larger.
 
 ## Choices

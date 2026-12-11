@@ -14,6 +14,8 @@ The river villages have been calling for healers since the thaw. The Horde farms
 
 At the back of the courtyard, the old healer who taught you the clean-water rule is sitting on a bench with her eyes shut. She is not asleep. She is listening to the eleven of them talk, and nodding, very slightly, at the parts she likes.
 
+On the windowsill of the courtyard, a row of small clay pots holds the first green shoots of the spring herbs, each one labelled in a child's careful hand, and watered every morning by a girl who will not say why she likes doing it.
+
 You could send your students to every village, and trust what they have learned. You could stay and make the medicines yourself. Or you could go out to the fever villages, in person, with a bag and a clean cloth.
 
 ## Choices

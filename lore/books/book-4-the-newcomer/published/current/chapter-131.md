@@ -12,6 +12,8 @@ Sela, the smith, stands at the foundry door with her arms folded and her head on
 
 The smiths gather at the foundry door to watch the tank go, and nobody cheers now. Someone at the back is quietly saying a short prayer. Sela puts a hand on your arm, briefly, as if she wants to say something and has decided it is better left unsaid.
 
+Beside the foundry door, a stack of spare bolts gleams in the sun, and a boy from the village is counting them out loud, very carefully, into a wooden box, as if they were eggs.
+
 You could go with the tank as its mechanic and keep it running through the gate. Or you could stay and keep the foundry going, and trust that someone else will drive.
 
 ## Choices

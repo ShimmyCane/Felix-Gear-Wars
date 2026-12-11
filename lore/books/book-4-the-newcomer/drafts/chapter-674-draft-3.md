@@ -10,6 +10,10 @@ You think about the book, and the cross, and the bean. You think about the soldi
 
 At the third milestone, a very old man in a very long coat is sitting on the wall, eating an apple.
 
+On the far side of the wall, the next valley opens out in a long green fold, and a line of white cottages is just visible at the bottom, with smoke rising from one of them, straight and thin. The old man on the wall points his apple at it, and then at you, and nods, as though he had been expecting you to arrive exactly at this point in the road.
+
+On the wall at the edge of the road, an old tin sign reads *No Entry, Except By Invitation*, and somebody has scratched a tiny bean beneath the words, and nobody has come to scrape it off.
+
 You could walk on, and think it over. Or you could walk on, and make notes.
 
 ## Choices

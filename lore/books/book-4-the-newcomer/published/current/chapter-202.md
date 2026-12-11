@@ -10,6 +10,10 @@ The flour is leaving by night. You are almost sure of it now. And whoever is tak
 
 It is a strange sort of crime. It does not look greedy. It looks careful, and rather sad.
 
+The same small brown hand appears again at the bottom of the last page, a tiny, neat correction beside a figure that nobody else would have looked at twice. You trace the line with your finger, and it leads you, very faintly, to the margins of other books, in other rooms, where somebody has been quietly making the sums come right.
+
+On the windowsill above the ledgers, a jar of pencils stands in a neat row, each one sharpened to the same point, and a single ink-stained thumbprint marks the edge of the glass.
+
 You could sit up in the loft tonight and find out who it is. Or you could pay the missing sacks yourself, out of your own wage, and say nothing.
 
 ## Choices

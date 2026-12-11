@@ -12,6 +12,10 @@ The tent flap opens. She stands in it, rolling up her sleeve, with the look of s
 
 Clatter tilts her head. "Well?"
 
+On the box beside the ledger there is a cup of tea gone cold, with a skin of milk on it, and a bundle of letters tied with string. Clatter's handwriting is on every one of them, addressed to riders' mothers, and none of them has been sent. You read the top address, and put the letter back very carefully, as if it were not yours to read.
+
+On the wall of the tent hangs a map of the camp's supply roads, marked in red ink where the wagons have been, and somebody has drawn a tiny coin beside each of the stops.
+
 You could cover it quietly, and keep it between you. Or you could tell the whole camp, and let her face it.
 
 ## Choices

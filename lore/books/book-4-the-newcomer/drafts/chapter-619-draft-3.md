@@ -10,6 +10,12 @@ It is, you think, the happiest hour in a long while. No quarrel to settle. No qu
 
 "It balances," says Corin, in a very small voice, at the end. "Look. It balances."
 
+Downstairs, the mill's great wheel begins to turn with the first of the morning's flow, and the whole building shivers faintly under your feet, the way a house does when a large, friendly animal is waking up in the cellar.
+
+On the table beside the sums, a candle has burned down to a stub, and a small pool of wax has spread round its base, cooling in a pale white ring that catches the last of the light.
+
+On the mill's floor, a stack of clean empty sacks has been folded into neat squares, and a small grey mouse is sitting on the top one, nibbling a crumb, and looking as if it owned the whole mill.
+
 You could wait, and let the page dry. Or you could make something of the hour, a letter to the other millers.
 
 ## Choices

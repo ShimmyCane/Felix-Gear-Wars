@@ -12,6 +12,10 @@ A clerk comes down the steps the next morning with a roll of paper and a polite 
 
 Behind you, thirty heads have turned on thirty pillows. The Horde boy, in the last bed, is holding his breath.
 
+Outside the window, the new wing is already being measured, with a rope and two men and a great deal of shouting about which way is east. The ward listens to them through the glass, and the old man in the third bed says loudly that he has never been east in his life, and does not intend to start now.
+
+On the hook by the door, the old man's cap hangs with a single feather tucked into the band, and every so often the draught from the window stirs it, as though it were waving to the people in the lane.
+
 You could go on reading, and keep a seat at the door for them. Or you could hurry through the visits, and let the council decide.
 
 ## Choices

@@ -14,6 +14,8 @@ A woman with a ladle waves you into her kitchen without asking who you are, and 
 
 Up the valley road, past the last goat pen, a granary stands with its door open and nothing inside. Someone has painted GRUB on the gatepost, badly, in red. Nobody has asked you to help.
 
+On the road out of the village, a line of goats crosses in front of the cart and stops in the middle of the track, staring at you as if you had come to take their place.
+
 You could stay here and live among these people as a friend. Or you could carry their news back to the Works, which has never heard any of it.
 
 ## Choices

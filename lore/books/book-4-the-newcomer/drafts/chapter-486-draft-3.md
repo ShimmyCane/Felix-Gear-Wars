@@ -14,6 +14,10 @@ When she has finished, she folds it small. Her eyes are very bright, and quite d
 
 "I stopped waiting twenty years ago. It is odd. I find I do not mind that he was late."
 
+Behind her, through the kitchen door, you can see a row of tin mugs hanging on hooks, each one dented and polished, and a calendar on the wall with the days crossed off one by one in pencil, up to a date twenty years ago and then no further.
+
+On the step of the cottage, a jug of milk has been left out in the cool evening air, covered with a clean cloth, and a cat is sitting nearby, watching the cloth with the patience of a professional.
+
 You could deliver it, whole. Or you could keep part of it, a ribbon, a line.
 
 ## Choices

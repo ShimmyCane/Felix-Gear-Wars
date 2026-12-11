@@ -12,6 +12,10 @@ Ivo reads it over your shoulder and goes very quiet.
 
 Ivo nods slowly. "She never told me. Not once. In all those years."
 
+Ivo lights a second lamp and pulls a stool up to the bench. Neither of you touches the herbs for a while. The rule is very clear, and very strange, and somehow more like a riddle than an order. Outside, the rain thins, and a blackbird starts up on the garden wall as if the whole thing were nothing to do with anyone.
+
+On the shelf beside the tins, a row of clean glass jars holds the dried leaves in neat layers, each one labelled with a date, so that anyone who comes after will know exactly how old each leaf is.
+
 You could follow the rule, to the letter. Or you could try the herb anyway, in a hot pot.
 
 ## Choices

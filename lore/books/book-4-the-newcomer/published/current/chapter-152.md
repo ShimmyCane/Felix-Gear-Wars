@@ -14,6 +14,8 @@ You tell her. She smiles, and puts down another.
 
 Across the square, the baker's wife has seen you take the penny. She has a question of her own, and she is waiting, with her arms folded, to find out whether you will sell that one too.
 
+Along the market's edge, a man with a donkey is selling the same tin cups he sold last week, insisting that they are new, and a child in a yellow scarf is watching him with the stern look of someone who has seen this before.
+
 It is a good trade, and quiet, and nobody will ever call it a crime. But it could grow into something larger, a business of secrets that the whole valley depends on. Or you could give it up, today, and go straight.
 
 ## Choices

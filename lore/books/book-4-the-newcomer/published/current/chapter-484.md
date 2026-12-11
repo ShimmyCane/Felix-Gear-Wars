@@ -12,6 +12,10 @@ He holds out the letter. His hand is a glove of old bone, quite steady. A thin r
 
 He is not asking for anything else. He is only asking you to take a thing a little way.
 
+Behind him the grave field is quiet, with the stones standing in their rows like people waiting for a bus. The first riser's voice is soft and dry, like paper being turned, and he speaks as if he has rehearsed the speech for a very long time and is afraid of forgetting the middle part.
+
+In the grave field, a small brown bird has landed on the top of the nearest headstone, and it sits there very still with its head on one side, listening to the soldier talk as though it were taking notes.
+
 You could deliver it, as he asks. Or you could keep it, and say nothing.
 
 ## Choices

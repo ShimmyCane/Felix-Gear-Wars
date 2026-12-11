@@ -10,6 +10,10 @@ The quartermaster is a thin woman with ink on her cuffs, who knows more than she
 
 "You'll want to keep that," she says, quietly. "It is a lot."
 
+Outside the tent, the boy from the road is sweeping ash from the cookpot, humming a tune that has no proper end. He pretends not to listen when you come out. The quartermaster does not look up from the ledger, but she says, very quietly, that the boy has been asking whether the company keeps a spare bowl.
+
+Beside the tent, a pile of old boots has been stacked against a crate, each pair with a name chalked inside the top, and a few of the names have been crossed out and rewritten in a neater hand.
+
 It is a lot. You could ask the quartermaster what it is for. Or you could keep the silver, say nothing, and see how long it lasts.
 
 ## Choices

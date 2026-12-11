@@ -12,6 +12,10 @@ At the end of the long room, in the last bed, an old man who has not spoken for 
 
 "Oda," he whispers. "I smell Oda."
 
+On the table by the bed, somebody has set a jug of water and a row of clean cups, and a small brass bell that has been polished until it shines. The nurse rings it softly, once, as the old man lifts the cup to his lips, and the sound moves down the long room from bed to bed like a rumour of something good.
+
+On the sill of the long room, a row of clean cups has been left out to dry, each one tilted at a slightly different angle, and a sunbeam is slowly crossing from one to the next.
+
 There is a second thread you could follow, a ward nobody visits, if you kept the tin. Or you could go back to the road, and let the cup go round.
 
 ## Choices

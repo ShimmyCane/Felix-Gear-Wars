@@ -12,6 +12,10 @@ Then the jar in your hand grows warm. When you look, the light is inside it, cur
 
 Somewhere in the reeds a bird starts to sing, at the wrong hour.
 
+At the edge of the reeds, a heron has come down and is standing on one leg, watching the light with its head on one side. It has the air of a bird that has seen a great many answers in its time, and has found most of them a little disappointing.
+
+Out across the water, the mist is beginning to lift in long pale ribbons, and the lanterns on the far shore are going out one by one, as though the marsh had finished with them for the night.
+
 You could answer honestly, once more. Or you could answer cleverly, and see how it likes that.
 
 ## Choices

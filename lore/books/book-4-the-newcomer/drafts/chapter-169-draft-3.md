@@ -10,6 +10,8 @@ Nobody notices you. You are not a threat. You are a tired traveller in a bad coa
 
 You sit. You eat. You watch the field behind you. And you notice, after a while, that the door you came through is still there: a faint ripple in the air, like heat over a road. It does not look like it opens easily in this direction. But it looks as if it might, if you remembered exactly where you were standing.
 
+The Horde camp beyond the mist has a row of brightly painted carts drawn up by the fire, and a woman is singing softly to a baby in one of them, a tune that sounds exactly like the one from the meadow.
+
 You could try to step back through the mist, ahead of yourself, if you know how. Or you could follow the smoke from the camp back to the Keep, the long way.
 
 ## Choices

@@ -12,6 +12,10 @@ By the end of the month he can hold the tongs. By the end of the season he has m
 
 The bird sits on a shelf over the anvil, and sings once a day, at noon, when he winds it.
 
+In the yard, the boy's mother has come to fetch him, and stands in the doorway, unsure whether to be cross or proud. Sela takes one look at her, and then at the small bird on the shelf, and then, very deliberately, says that her son has the best hands she has seen in a decade.
+
+On the wall above the anvil, a row of tools hangs from iron hooks, each one polished bright, and the boy has begun to hang a small brass bird from the end of the row, very gently, as though it might fly off.
+
 You could go back to the road. Or, if you kept the bird, you could follow where its song leads.
 
 ## Choices

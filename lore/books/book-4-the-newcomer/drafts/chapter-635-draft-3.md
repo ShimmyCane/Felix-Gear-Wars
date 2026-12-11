@@ -12,6 +12,10 @@ Lisk, at your side, has taken off his hat. He is crying, openly, and smiling.
 
 "I told them," he whispers. "I told them it was there."
 
+Lisk, beside you, has already set his umbrella down on the grass and is unbuttoning his coat, as if he had come a very long way and had only just noticed how hot it was. The people on the hill have stopped at the bottom of the slope, and are waiting, with their lanterns held up, for someone to go first.
+
+On the grass at the bottom of the slope, a row of small wooden stools has been set out in a circle, one for each of the people with lanterns, and each stool has a name carved into its seat.
+
 You could reach for something rarer. Or you could go back to the ring, and the road, with the map.
 
 ## Choices

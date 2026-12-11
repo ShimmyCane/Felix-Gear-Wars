@@ -10,6 +10,10 @@ It is open. The air inside the arch is silver, and very still, and cold as a riv
 
 "I did not think," he says, slowly. "I did not really think that I would see it."
 
+Lisk's hat has blown off, and neither of you goes after it. The snow on the slope is soft and deep, and your boots sink to the ankle with every step. The arch grows taller as you come nearer, until it blots out the rise behind it, and the silver inside it begins, faintly, to hum.
+
+At the foot of the arch, the snow is piled in drifts that glitter like sugar in the last of the light, and a pair of hare's tracks crosses it in a straight line, heading exactly for the silver.
+
 You could walk on, into the silver. Or you could turn back, and tell nobody.
 
 ## Choices

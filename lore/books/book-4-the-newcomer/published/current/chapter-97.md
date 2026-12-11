@@ -12,6 +12,8 @@ She gives you a cup of something that tastes of moss and honey. It is better tha
 
 Behind you on the boards, one of the blue jars has come loose from its reed and is drifting after you, very slowly, the way a dog follows someone it has already decided to like.
 
+A bell somewhere out on the water rings once for the hour, and every jar on the boardwalk gives a faint answering glow, as if the marsh were checking that everyone was still awake.
+
 You could stay and talk until dawn, and hear what a woman who keeps lights has learned. Or you could do what the Works asks, quietly, one jar at a time, and let the marsh grow dark.
 
 ## Choices

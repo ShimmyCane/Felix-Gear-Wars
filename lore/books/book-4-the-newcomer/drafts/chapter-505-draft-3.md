@@ -12,6 +12,10 @@ He takes off his helmet. He is younger than he looks, with a freckled nose and a
 
 It is not a duel any more. It is a sort of festival.
 
+Behind the crowd, a row of small boys has climbed up on the willow to get a better view, and each of them is shouting out a different rule of his own invention, very loudly, and nobody can hear any of them over the others. The champion looks up at them with a helpless grin, and quietly adds one of the rules to his own list.
+
+At the edge of the water, a stack of wooden benches has been brought down for the spectators, and the pedlar has already sat down on the nearest one and is counting his coins into a neat pile.
+
 You could play fair, and keep the rules. Or you could win at any cost, and break them.
 
 ## Choices

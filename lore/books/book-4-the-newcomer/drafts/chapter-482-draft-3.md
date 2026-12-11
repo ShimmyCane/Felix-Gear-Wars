@@ -10,6 +10,10 @@ It is folded very small, under a stone at the end of the third row, wrapped in a
 
 You read it three times, in the cold, kneeling in the dirt. Somewhere behind you, in the hut, the kettle begins to sing.
 
+Along the row, the bean plants stand dark against the evening, and the wind moves through them with a small dry rattle. The stone at the end of the third row is the flattest in the field, and somebody has scratched a tiny shape into its surface, a hand with the fingers open, as if to say that it was once used to hold something and then let go.
+
+Beside the stone, a row of small white pebbles has been laid out in the grass, each one with a tiny carved bean on its face, and the rain has washed them clean and bright.
+
 You could burn it, as he would have wished. Or you could keep it, and decide for yourself.
 
 ## Choices

@@ -12,6 +12,10 @@ It is one coin. It makes a soft small sound in the pile. Clatter, behind you, wa
 
 She nods, once. It is the kind of nod that costs a good deal. She turns the ledger, takes a pencil, and very carefully, in the right column, writes a small round figure, and a note: *Corrected. With thanks.*
 
+The tent smells of horse and wet wool. Outside the flap, the first rider of the night is coming back from the lines, whistling, and the whistle stops short when he sees the two of you bent over the tailgate in the lamplight. He does not come in. He simply turns round, and goes back the way he came, very slowly, to give you room.
+
+Through the gap in the canvas, a line of horses is being watered at the stream, and the steam from their breath rises together into the cold evening air, like a flock of grey birds.
+
 You could cover it quietly, and let it end there. Or you could tell the whole camp, so they know what kind of captain they have.
 
 ## Choices

@@ -14,6 +14,10 @@ A monk puts his head round the door, sees the two of you, and withdraws again wi
 
 "Ah," says the captain, with deep respect. "That explains the volume."
 
+In the next bed, a Works trainee who has been pretending to sleep for an hour begins to hum along, very softly, with the wrong words. Nobody corrects him. The rain keeps time on the shutters, and the lamp burns lower, and the two songs go on weaving in and out of each other like threads on a loom.
+
+On the windowsill, a row of small stones has been laid out in a line, each one painted with a different colour, and a child's hand has added one more, still wet, to the end of the row.
+
 You could sing the next verse. Or you could keep the song to yourself, a private thing.
 
 ## Choices

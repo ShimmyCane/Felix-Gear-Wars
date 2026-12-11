@@ -10,6 +10,10 @@ It is the quietest hour in the whole of the war. Nobody asks for pay. Nobody ask
 
 Clatter shrugs. "My mother kept geese. I counted them every night. That is where it started."
 
+Behind the barn a little stream runs down into the valley, and the geese have made a path to it, worn smooth by a hundred years of feet. Clatter's ledger is open on the fence rail, and the farmer's wife has pinned a pencil to the page with a clothes peg, so that nobody will have to hunt for it.
+
+On the fence rail, a row of brightly painted pegs holds a dozen coloured ribbons, each one tied in a different knot, and the farmer's wife has been taking them down one by one to sort them into sizes.
+
 You could wait, and listen to the geese settle. Or you could make something of the hour, a plan, a sum, a kindness.
 
 ## Choices

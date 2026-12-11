@@ -12,6 +12,10 @@ You have only a few words. But you know this one: *again*.
 
 You read the page again. He listens with his mouth a little open, as if every word were a coin. By the end of it, the whole ward is quiet, and nobody is looking at the ceiling.
 
+Down the corridor a nurse stops at the door and listens, one hand on the frame, and then goes quietly away again without coming in. The boy watches her go, and then looks back at you, and taps the page of the dragon book with one finger, twice, the way people do when they want you to keep going.
+
+On the sill beside the boy's bed, a small wooden horse has been carved and left there by someone who did not want to be thanked, and the Horde boy keeps touching its mane when he thinks nobody is looking.
+
 You could keep reading, and let him have the next chapter. Or you could hurry through, and leave him to the nurses.
 
 ## Choices

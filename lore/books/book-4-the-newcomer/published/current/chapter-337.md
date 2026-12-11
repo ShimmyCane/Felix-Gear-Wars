@@ -12,6 +12,10 @@ You can feel the weight of your own purse against your hip. It is a good deal he
 
 She does not accuse you. She simply waits, with the courteous patience of someone who has all day.
 
+Once she has finished, and the riders have ridden off down the road, the wages will be sitting in their small leather bags on the table, and nobody will be watching the figures but you. You could count them again yourself, alone, and see what the total really is.
+
+On the wagon behind the tailgate, a small brass bell is hanging from a hook, and each time the mules shift their weight it rings once, quietly, as if to remind everyone to keep counting.
+
 You could pay it back before she finishes counting. You could admit it and ask for time. Or you could keep it, and hope.
 
 ## Choices

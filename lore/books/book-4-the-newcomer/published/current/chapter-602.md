@@ -12,6 +12,10 @@ The whole clearing hums, very low, with the same song.
 
 The hermit glances away. "I have waited for someone to walk in here who would understand. There is something rare I can give you now. Or you can go back to the road, with the whistle, and nothing more asked."
 
+At the centre of the ring a rotten stump has a small tin cup set on it, full of rainwater that has collected and stayed clear. The hermit lifts it, looks into it, and passes it to you without drinking. It tastes of pine and of the long road you have walked to reach it.
+
+Beside the ring of trees, a small stream runs over smooth grey stones, and the water is so clear that every pebble on the bed can be seen, each one marked with a tiny pale circle.
+
 You could reach for something rarer. Or you could go back.
 
 ## Choices

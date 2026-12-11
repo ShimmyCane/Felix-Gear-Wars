@@ -12,6 +12,10 @@ She offers her hand. It is a good hand, steady and warm.
 
 "My second in command is leaving. The post is open. You would be very good at it."
 
+Behind the Iron Captain, her soldiers stand in the mist like a grey wall, and not one of them moves. You notice that the lowest rank is carrying a child's wooden horse on a string, and that nobody in the line is laughing at it. You decide that is worth knowing.
+
+Far down the slope, the Iron Wall's shields catch the first sun of the morning, and the whole line flashes once, brightly, as if it were signalling to someone who had not yet arrived.
+
 You could take it. Or you could refuse, and go on.
 
 ## Choices

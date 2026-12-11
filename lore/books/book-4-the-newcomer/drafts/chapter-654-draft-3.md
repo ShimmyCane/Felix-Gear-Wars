@@ -10,9 +10,13 @@ At each one, Grub stops, and sings, and somebody sings back. By the third villag
 
 At the sixth, there is a long grey house with a door standing open, and a stool beside it.
 
-You could take the careful step, and go in. Or you could take the clever one, and ask who the stool is for.
+At the sixth village, the song stops, and the whole crowd on the bank goes quiet, waiting to see who will move first. Grub puts down the oars and looks back along the boat at you, and for once in his life says nothing at all, which in Grub is a kind of speech.
+
+Along the riverbank, the villages have strung their washing across the water, and the wind has got into the sheets, so that the whole river is full of billowing white shapes, like a flotilla of ghosts.
+
+You could go in. Or you could ask who the stool is for.
 
 ## Choices
 
-- [655] Take the careful step {good+1}
-- [655] Take the clever step {intelligence+1}
+- [655] Go in {good+1}
+- [655] Ask who the stool is for {intelligence+1}
