@@ -12,6 +12,10 @@ She taps another from the crate. *Ting.* And a third, which gives a dull, small 
 
 Sela nods slowly. "There. That is how you find them. It takes a day."
 
+On the bench beside the crate, a small brass cup of oil sits with a feather laid across its lip. Sela keeps the feather there for the bolts, she says, so that she knows which hand has touched them last. The feather is very faintly dusty, which means that nobody else has been checking anything for a long time.
+
+In the window of the forge, a bunch of dried herbs hangs from a nail, and the smell of rosemary mixes with the sharp tang of hot iron whenever the bellows are pumped.
+
 You could check every bolt, one at a time. Or you could ship the crate as it is.
 
 ## Choices

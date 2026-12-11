@@ -12,7 +12,11 @@ Behind him the ruined hall is full of falling light. Every gear and mould has be
 
 He holds the bird out to you with both hands.
 
-You could mend them all, if people bring them. Or you could send him away, and get on with the great work.
+On the floor beside the boy, a row of tiny brass gears is laid out in order of size, each one bright and clean, and a single tooth that is bent has been set apart, carefully, on its own.
+
+On the stone bench beside the ruined forge, a row of cracked mugs holds a handful of wild daisies, and a small bird has landed on the edge of one of them, taking a sip of the rainwater inside.
+
+You could take the second thread carefully, and mend the bird with your own hands. Or you could take it curiously, and ask him where his grandfather learned to make such a thing.
 
 ## Choices
 

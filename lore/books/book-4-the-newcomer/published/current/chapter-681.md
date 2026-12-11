@@ -10,6 +10,10 @@ After a while, the tall woman puts down her mug, wipes her hands, and walks back
 
 You are safe. Nothing has happened. It is a very empty sort of safe.
 
+Along the bank, the Works' scout has come down from his tree and is standing at the water's edge with his spear grounded, watching the girl wash the pot. He does not come any closer. Every now and then he looks back over his shoulder, towards the trees, as though he expects someone to call him away, and nobody does.
+
+Along the river bank, a row of tin pots has been left upturned to dry, and a sparrow has built its nest in the handle of the largest one, and is shouting at the soldiers to keep their distance.
+
 You could go back to the road, as you were. Or you could put the spear down, and ask for a bowl.
 
 ## Choices

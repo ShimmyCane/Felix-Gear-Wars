@@ -10,6 +10,10 @@ The keeper, who has been watching from the doorway all the while, says nothing. 
 
 You have not collected a penny. The tin is empty. You stand at the bar in the dusk, and find, rather to your surprise, that you do not mind.
 
+On the far side of the bar, the lane runs away between high hedges, and a stone bridge crosses a little river at the bottom of the hill. The family's pony stops on the bridge to drink, and its shadow lies long and blue across the water, and for a moment the whole valley seems to be holding its breath to see what happens next.
+
+Across the road, a stall selling roasted chestnuts has been set up beside the milestone, and its owner is calling out the price in a sing-song voice that rises and falls with the evening breeze.
+
 You could let the next one through, and the next. Or you could stop the next at the bar.
 
 ## Choices

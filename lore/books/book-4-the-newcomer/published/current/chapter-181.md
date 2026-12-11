@@ -14,6 +14,8 @@ The hills are steep. The thieves know every path. You know, from the way the dus
 
 On the road below, the captain's wife is standing at the gate with a lantern, watching the dust, and she is not waving anyone on. She asks you, quietly, whether you think the thieves are hungry. You do not know. You think they might be. She goes back inside without saying what she will do about it.
 
+Along the lane behind the watch house, a row of washing hangs stiff in the cold air, and somebody's grandmother is leaning out of an upstairs window to shout encouragement at the chase.
+
 You could bring them back for a trial, with the watch behind you. Or you could follow them over the last ridge alone, and see what is on the other side.
 
 ## Choices

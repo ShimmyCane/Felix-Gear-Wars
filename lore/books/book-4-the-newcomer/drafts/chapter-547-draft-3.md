@@ -12,6 +12,10 @@ At the cottage door she takes the bell from your neck and rings it once. It has 
 
 You can feel the weight of the bell, and the weight of the day, and the tall woman on the bank raising her mug.
 
+On the cottage step, the old man is sitting up now with a mug of tea, telling the Horde patrol a very long story about a boat he once lost in a storm, and nobody is quite sure whether they believe any of it. The bell is quiet in your hand, and you find yourself listening for its note in the wind.
+
+On the cottage wall, a row of dried herbs is hung on strings to dry in the warm air, and the smell of them drifts out across the water, mixing with the sharp clean smell of the river.
+
 You could go back to the road. Or, if you have the bell, you could follow where the river goes.
 
 ## Choices

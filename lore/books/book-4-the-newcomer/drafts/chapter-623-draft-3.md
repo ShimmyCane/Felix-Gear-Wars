@@ -12,6 +12,10 @@ She is smiling, very slightly, the first time you have seen her do it.
 
 Between the two of you, on the tailgate, the green notebook and the green ledger lie side by side. They add up, to something very large and very quiet.
 
+On the road below, the empty pay wagon creaks away towards the camp, its mules nodding in their traces, and a rider on a grey horse falls in behind it without being asked. He lifts a hand to Clatter as he passes, and she lifts hers in return, and neither of them says anything, because there is nothing that needs saying.
+
+The road home is lit by a row of small lanterns hung from the milestones, and at each one a small moth is circling, very contentedly, as if it had been expecting this kind of party all its life.
+
 You could reach for something rarer. Or you could go back to the road, with the ledger, and leave the rest to someone else.
 
 ## Choices

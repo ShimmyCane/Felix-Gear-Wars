@@ -12,6 +12,10 @@ It was your idea, and it was a good one, and you are not sure now that it was ki
 
 The boy from the meadow, safe on the wagon, has not stopped laughing for a quarter of an hour.
 
+Back on the road, the wagon creaks on, and the boy on the seat keeps glancing over his shoulder at the marsh with a face that is trying very hard not to laugh again.
+
+Along the riverbank a fisherman has stopped his boat to watch the whole business, and he is laughing so hard that he has to hold on to the oars, and nobody has the heart to tell him to be quiet.
+
 But the raiders are not finished. They know the pines and they know the roads, and by tomorrow they will be looking for you. You could go to the Works and confess everything before they do. Or you could vanish among the Horde villages, where nobody asks questions and a good story buys a good supper.
 
 ## Choices

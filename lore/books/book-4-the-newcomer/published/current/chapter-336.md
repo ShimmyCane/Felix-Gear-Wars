@@ -10,6 +10,10 @@ You have run a long way, and you are a long way ahead of the others. The ring is
 
 On the left, very faintly, a seam shows between two shields, no wider than a hand. On the right, a small white cloth flutters on a pole.
 
+Somewhere in the ring a voice is counting the shields aloud, in the Horde's slow speech, and each number is a little closer than the last. The white cloth on the pole is damp with dew and hangs very limp. Nobody in the ring has moved to lower the spears to meet it.
+
+At the foot of the ring, the grass is trampled flat, and a broken shield lies face down in the mud with its painted sun turned up towards the sky, cracked clean across the middle.
+
 You could stop and look for the thin end. You could raise a white flag. Or you could charge on, alone.
 
 ## Choices

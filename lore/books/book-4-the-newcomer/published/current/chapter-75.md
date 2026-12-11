@@ -12,6 +12,8 @@ Lew shrugs. "I'm not very good at telling them what to do."
 
 Down in the yard the Works' drums start for the morning drill. The squad is late, all six of them, and they all look at you as if the drums were your fault.
 
+Outside the barracks, a cart of spare spears rattles past, and the boys pretend not to look at it, very hard, the way boys do when they have decided they are soldiers now.
+
 The wagon is leaving in a week, and the squad needs a leader before then. You could take them on and teach them in your own way, however long it takes. Or you could hand them to Captain Greaves and go back to the wagon, and trust that someone better will do it.
 
 ## Choices

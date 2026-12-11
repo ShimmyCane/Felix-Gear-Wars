@@ -12,6 +12,8 @@ The quartermaster is a round man with a laugh like a barrel rolling. He has brou
 
 In the cellar, you count the barrels yourself. The ledger calls the missing boots mended and the missing flour wet. The barrels do not argue. Upstairs, Pim is humming over the figures, and has not yet noticed that the quartermaster's name has stopped appearing at the bottom of the page.
 
+Outside the storehouse window, a wagon is being loaded with sacks of grain, and the carter is whistling a tune with a great many wrong notes, and nobody inside seems to mind the noise.
+
 You could tell Pim the truth and turn him in. Or you could make him pay it all back, quietly, and keep him on, since nobody counts barrels better.
 
 ## Choices

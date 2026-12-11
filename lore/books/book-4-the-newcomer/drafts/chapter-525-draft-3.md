@@ -12,6 +12,10 @@ You find that you know the answer. It is a small one, and not at all what you ex
 
 Mott waits. He seems to have all night.
 
+The fire has burned down to a red glow, and the light on Mott's face is soft and old. He looks younger, asleep, than he does at the table in the daytime. You are aware that every person round the fire is listening now, and that nobody, not even Hobb, is pretending to be anywhere else.
+
+Beyond the tent flap, the stars are very thick over the hills, and a shooting star crosses the sky, too quick to wish on, so that everyone round the fire simply sighs and looks back at the flames.
+
 You could answer plainly, and trust him. Or you could answer slyly, and keep it to yourself.
 
 ## Choices

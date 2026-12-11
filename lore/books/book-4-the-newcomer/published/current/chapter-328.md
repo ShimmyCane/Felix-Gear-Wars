@@ -12,6 +12,10 @@ The Iron Captain looks at you. "I would like someone I trust to hold it. It woul
 
 The causeway is narrow. The reeds on either side are high, and the water under them is deep. From the far end, in the mist, you can see the little lights of the Works' watch.
 
+On the far side of the reeds, the first Works' scout is already watching from a hummock with a spyglass. He lowers it once he sees the white flag, and raises a hand, uncertainly, to see whether you will wave back.
+
+At the edge of the causeway, a heron stands in the shallows, very still, and watches the two of you with the solemn patience of a creature that has seen many captains come and go across the reeds.
+
 You could hold the road for her. Or you could sell it to the Works, and see what they pay.
 
 ## Choices

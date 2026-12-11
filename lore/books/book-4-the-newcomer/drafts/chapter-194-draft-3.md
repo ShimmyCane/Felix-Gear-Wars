@@ -14,6 +14,8 @@ Hal rubs his chin. "Tell it big. It was better than that."
 
 Osric comes in late with his bandaged arm and sits at the end of the table, and the old squad goes quiet for him. Nobody mentions the bridge. Everybody looks at you to see whether you will.
 
+On the stairs down to the hall, a small dog is sitting with its nose through the banisters, listening to the voices above with its ears pricked up, waiting for something interesting to be said.
+
 You have been looking at the young faces for a quarter of an hour. You could tell them the true story, exactly as it was. Or you could tell it bigger and better, the way stories like it.
 
 ## Choices

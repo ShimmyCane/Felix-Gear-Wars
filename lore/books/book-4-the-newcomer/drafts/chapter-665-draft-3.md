@@ -12,6 +12,10 @@ At the far end a very old woman looks up from her pillow, sees the tin in your p
 
 There is a chair by the first bed. It looks as if it has been waiting a long time.
 
+On the shelf above the first bed, a row of wooden toys sits in a neat line, each one a small carved animal, each one with a name cut into its base. One of them, a goat, has been polished until it shines, and someone has tied a faded red ribbon round its neck, the way a child would do for a favourite.
+
+On the windowsill, a row of clean glass bottles catches the light, each one with a small paper flower tied to its neck, and the morning sun turns them into a little field of coloured sparks.
+
 You could take the second thread carefully, and sit down. Or you could take it curiously, and ask her who the last healer was.
 
 ## Choices

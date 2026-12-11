@@ -12,6 +12,8 @@ You take it. It is heavy, and cold, and curiously quiet. Inside the front cover,
 
 Crow leans closer. "There is a piece missing. I tore it out myself. I cannot remember why."
 
+Outside, the snow has started, and the window fills slowly with grey light. Crow's hut is warm from a small stove, and smells of wax and wet wool. On the shelf above the bed, a row of tin cups stands in a neat line, one for each of the people he has buried, and at the end of the line a single empty cup that no one has yet used.
+
 You could burn the page when you find it. Or you could keep it, and see what it says.
 
 ## Choices

@@ -12,7 +12,13 @@ She has not seen you. She is looking at the pile, and the pile is looking back.
 
 The ledger under your arm is warm, as if it knew.
 
-You could cover it quietly, and say nothing. Or you could tell the whole camp, and see what happens.
+On the tailgate, the pay chest is open, and beside it a small heap of spare buttons has been left by someone who was fiddling with the lid, and nobody has yet noticed that the lock is broken.
+
+On the tailgate beside the open chest, a little bundle of rags has been left, and somebody's old scarf is tied round the bundle in a loose knot, as though it were meant to keep someone warm.
+
+Down the road, the wagon's wheels leave deep tracks in the mud, and a small crowd of children runs alongside for a while, shouting the number of coins they think are in the chest.
+
+You could take the second thread carefully, and count the wages again yourself, alone. Or you could take it curiously, and ask Clatter where she thinks the missing coin has gone.
 
 ## Choices
 

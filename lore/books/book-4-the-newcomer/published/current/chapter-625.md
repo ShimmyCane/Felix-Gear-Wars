@@ -10,6 +10,10 @@ It is the best bridge you have ever helped to build. It is also, you are fairly 
 
 It does not need you. It has stopped needing anything. It is simply there.
 
+A line of geese comes low over the water and lands on the far bank, one by one, with a great deal of complaint. The bridge does not so much as tremble, and the geese, having made their point, settle down in the reeds as if the crossing had been arranged for their convenience alone.
+
+Under the arch, the river runs cool and green over a bed of smooth grey stones, and a line of minnows flickers across the shallows, changing direction all together, as if they had agreed to it.
+
 You could wait, and listen to it. Or you could make something of the hour, a drawing, a notch in the stone.
 
 ## Choices

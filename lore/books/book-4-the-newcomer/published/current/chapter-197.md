@@ -12,6 +12,8 @@ The lantern light falls across his face. It is Corin, Bartle's nephew, the quiet
 
 He has not seen you. You are above him, in the dark, and he is taking a third sack.
 
+Down below, the mill's great wheel goes on turning, slow and steady, and the water hisses off the blades into the dark. Somewhere out in the yard a dog barks twice and then settles, and the sound of the sacks being counted in the far barn stops, and starts again, and stops.
+
 You could follow the cart in the dark and see where it goes. Or you could wait for morning, and tell Bartle what you saw.
 
 ## Choices

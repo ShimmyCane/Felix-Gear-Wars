@@ -10,6 +10,10 @@ The missing page is somewhere. It has been in the field, you think, or in the hu
 
 The wind rattles the shutters. A mouse runs along the beam.
 
+Crow stirs in his chair and says, without opening his eyes, that the missing page is not in the book at all. It is somewhere with the beans, he says, where the beans can keep it company. Then he is asleep again, and the bean slips from his fingers and rolls under the table, and nobody goes to fetch it.
+
+On the shelf beside the bed, a pile of old letters is tied with string, the top one addressed in a shaky hand to someone who is clearly no longer in the valley, and it is still unopened.
+
 You could burn the page, when you find it. Or you could keep it, and know.
 
 ## Choices

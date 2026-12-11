@@ -12,6 +12,10 @@ She draws a square on the flagstone, then a circle, then something between that 
 
 Juno folds her arms. "The battle runes are fast and loud and they win wars. The cold blue ones, from the mine, are slow and strange and they hold things still. I need someone to teach one of them. Perhaps both. Perhaps neither, and you go back to the marsh with your books and your lantern."
 
+On the cobbles below, a row of children sits with their slates on their knees, waiting for the first lesson, and a very small girl is already drawing a tower on hers with great confidence.
+
+Down the lane, a cart of slates is being unloaded at the gate, and the boy who carries them stops to watch the girl with the tower, and grins at her drawing as though it were the best thing he has seen all week.
+
 Whatever you choose, the tower will remember it.
 
 ## Choices

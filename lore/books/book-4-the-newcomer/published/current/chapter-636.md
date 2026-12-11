@@ -10,9 +10,13 @@ It is a plan of the whole valley, drawn from memory, with the shops marked in sq
 
 You can. You see where the money pools, and where it leaks. You see a place, in the south-east corner, where it all goes round in a ring.
 
-You could take the careful step, and trace the ring line by line. Or you could take the clever one, and follow one coin.
+Outside, the rain has eased, and the lamps along the street are reflected in every puddle, like a second town lying underneath the first. A cart goes past with its wheels hissing on the wet cobbles, and the driver tips his hat to the shop window, as if he has known for years what it means when the light is on so late.
+
+On the counter, a row of small copper weights is lined up in order of size, and each one has a tiny mark scratched into its side, which the girl has been tracing with her finger while she thinks.
+
+You could trace the ring line by line, the slow way. Or you could follow one coin from the start of the ring, and see where it stops.
 
 ## Choices
 
-- [637] Take the careful step {good+1}
-- [637] Take the clever step {intelligence+1}
+- [637] Trace the ring line by line {good+1}
+- [637] Follow one coin {intelligence+1}

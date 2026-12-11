@@ -12,6 +12,10 @@ She holds out the towel, once more, with great formality.
 
 "I have two things to say to you. One is rare. The other is only thank you. I find I cannot decide which is harder."
 
+On the bank, a row of wooden chairs has been set out for the crowd, and somebody has placed a clean white cloth on the back of the one that is meant for the stranger, folded very neatly.
+
+Further along the bank, a young Horde man is practising a sword drill on his own, very slowly and carefully, watching his own reflection in the water as if it were an opponent who would never tire.
+
 You could reach for something rarer. Or you could go back to the road, with the towel.
 
 ## Choices

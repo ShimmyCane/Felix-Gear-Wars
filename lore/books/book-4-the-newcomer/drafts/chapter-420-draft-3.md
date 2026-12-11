@@ -10,6 +10,10 @@ It is for the new bridge. Forty of them, in the crate, have been stamped with Se
 
 The carter whistles at the gate. The light is going.
 
+Behind you, in the forge, the hammers have all stopped for the midday bell. The silence makes the bolt seem louder in your hand, as if it were trying to say something, and you cannot quite hear it. Sela is by the window, eating bread and cheese, with her back to you, and you are not yet sure whether she has noticed what you are holding.
+
+On the bench beside the crate, a tin of nails has been left open, and a cat has walked across it, leaving a row of small grey prints in the dust that the apprentice has not yet bothered to sweep up.
+
 You pick the bolt up and turn it, and the hair vanishes, and then returns. You could check every bolt before it ships. Or you could ship it as it is, and hope.
 
 ## Choices

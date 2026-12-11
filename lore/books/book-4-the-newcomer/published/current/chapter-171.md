@@ -14,6 +14,8 @@ She puts it in your hands. It is warm and weighs nothing.
 
 Behind her on the boardwalk, the other jars are all going out, one by one, the way the candles do at the end of a feast. Only the one in your hands stays lit. The Witch does not seem surprised, and she does not seem sorry either.
 
+The marsh smells of wet earth and something sweet, like honey gone over, and the frogs are beginning their evening chorus in the reeds, each one trying to outdo the one next to it.
+
 You could keep it secret and learn what it knows alone. Or you could show it to Juno and ask what it is, and see what a rune-reader makes of a light that does not go out.
 
 ## Choices

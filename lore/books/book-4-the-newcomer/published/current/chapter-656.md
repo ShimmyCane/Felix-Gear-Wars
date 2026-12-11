@@ -10,6 +10,10 @@ It is a plain wooden one, in a big house, at the end of a long table. A sheepski
 
 Grub is at the back of the room, holding his hat to his chest.
 
+The room smells of woodsmoke and honey and the sheepskin, which has been brushed so often that it shines. Somebody at the back has begun, very quietly, to hum the baker's-cat tune, and three or four others join in, until the whole village is humming it in the slow low voices of a place that has decided to keep a tune for itself.
+
+Beside the headman's chair, a basket of fresh bread has been set on a stool, and the smell of it fills the room, and a small child is standing beside it trying very hard not to take a piece.
+
 There is a second thread you could follow, to a sleeping captain's three questions, if you kept the song. Or you could go back to the road.
 
 ## Choices

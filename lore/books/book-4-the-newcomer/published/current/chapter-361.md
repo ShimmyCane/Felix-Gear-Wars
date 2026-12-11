@@ -12,6 +12,10 @@ You tell her what Thorne told you: the drill is not for the enemy. It is so that
 
 She looks at the whistle. She looks at the yard.
 
+Up here the wind takes the sound of the drill away, and the yard looks as small as a toy. A pair of swallows sit on the parapet between you, watching with interest. Bea lifts her head to watch them too, and for a moment her shoulders come down from around her ears.
+
+In the far corner of the wall, a clutch of pigeons is walking up and down on the parapet, bowing to one another, and taking no notice whatever of the two people sitting so quietly above them.
+
 You could say the kind thing, and let her take her time. Or you could push her harder, and tell her the line needs her now.
 
 ## Choices

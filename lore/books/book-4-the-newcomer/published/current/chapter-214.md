@@ -10,6 +10,8 @@ At the brass works you learn the other thing. You learn what a wage is, and what
 
 By the end of the season, you have blisters on both hands and a head full of numbers.
 
+On the wall, the youngest of the watch counts the wagons going in under the arch, out loud, every one. At the end of the day, his count is one short of the ledger's. He does not know whether he miscounted or whether the ledger is wrong, and he comes to you with both numbers and a face that says he would rather be shouted at than guess.
+
 The council is waiting. You could go back to it, readier. Or you could go back and ask the brass works for a share of its own.
 
 ## Choices

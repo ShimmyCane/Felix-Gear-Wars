@@ -12,6 +12,12 @@ Bea lowers the whistle. She is shaking from head to foot. But she is standing, a
 
 "Again?" she says, in a very small voice.
 
+Captain Greaves, at the gate, lifts one eyebrow very slightly, which in Greaves is the same as a cheer. Somewhere behind you a trainee laughs, and then stops laughing, and then starts again, quietly, as if laughing were allowed after all.
+
+The yard below is filling with the sound of boots and shouting, and somewhere in the middle of it a young trainee is laughing at a joke that nobody else has heard.
+
+At the end of the row, a trainee has fallen asleep standing up, and the sergeant beside her is quietly holding the shield in place, pretending not to notice, while the drill goes on around them both.
+
 You could say the kind thing, and let her blow it again at her own pace. Or you could push her harder, and put her at the head of the next drill.
 
 ## Choices

@@ -2,7 +2,7 @@
 
 In the end, the valley asks you to speak for it, and you do.
 
-You speak for it to the Horde lords in the hills, and to the traders from the far valleys, and once, when the second tick grows loud enough for everyone to hear, to the strangers who come through the far ring in clothes nobody has ever seen. You are not the strongest person in the valley, or the cleverest, or the richest. But you have been in more of it than anyone. You have been a newcomer, and a worker, and a friend, and you know what each of them is afraid of.
+You speak for it to the Horde lords in the hills, and to the traders from the far valleys, and once, when the second tick grows loud enough for everyone to hear, to the strangers who come through the far ring in clothes nobody yet has seen. You are not the strongest person in the valley, or the cleverest, or the richest. But you have been in more of it than anyone. You have been a newcomer, and a worker, and a friend, and you know what each of them is afraid of.
 
 You make mistakes. You make a lot of them. You say the wrong thing to a Horde lord and it takes a month to put right. You forget the name of a village. But people forgive you, because they can see you are trying, and because you always come back and say sorry, in person.
 

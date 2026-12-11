@@ -12,9 +12,13 @@ Hobb sits across the fire, in his wheelbarrow chair, with a flask. He has been l
 
 You have two pages. You have three. By the fourth, you cannot read your own hand.
 
-You could take the careful step, and copy it out fair. Or you could take the clever one, and ask him to repeat the third bit.
+Through the open flap of the tent you can see the first light coming up over the Keep's wall, and the rooks lifting off the ramparts in a black ragged cloud. Somewhere a bugle sounds, very faintly, and Mott gives a small irritated grunt in his sleep, as if the morning were a guest he had not invited.
+
+On the table beside the tent, a row of papers has been weighted down with small smooth stones, and the top sheet has a drawing of a bridge with a tiny roof in the middle, neatly inked.
+
+You could copy it out fair while it is still fresh. Or you could ask him to repeat the third part, which is the part you do not yet understand.
 
 ## Choices
 
-- [658] Take the careful step {good+1}
-- [658] Take the clever step {intelligence+1}
+- [658] Copy it out fair {good+1}
+- [658] Ask him to repeat the third bit {intelligence+1}

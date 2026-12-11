@@ -12,6 +12,8 @@ By the end of the week, a rider in a red coat leans over the counter and says, v
 
 Through the window you can see the Horde riders tying their horses to the rail, and a small Horde boy at the front, staring at the loaves as if he has never seen bread before. Linnet sees him too, and cuts him the first warm corner without asking anyone's leave.
 
+The bakery's oven door is open, and the warmth rolls out over the square in a slow soft wave, and the pigeons on the roof gather on the chimney pot to be near it.
+
 You could learn to bake and keep the shop with Linnet. Or you could bake for the Horde companies, and learn their ways with every sack.
 
 ## Choices

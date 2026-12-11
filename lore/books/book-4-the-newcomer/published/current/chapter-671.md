@@ -12,6 +12,10 @@ He glances at the blue light at your belt, and raises his eyebrows, very slightl
 
 Lisk nods slowly. "Ah. You have been talking to the Witch."
 
+The map beside him is weighted at its corners with four smooth stones, and a fifth, rather larger, sits in the middle of the question mark, as if he had decided to keep that spot exactly where it is until someone came along to tell him what to do with it.
+
+On the stone beside him, a pot of ink is open, and a quill pen has been dropped across the margin of the map, its nib still dark and wet, as if he had put it down in a hurry.
+
 You could take the second thread carefully, and sit down beside him. Or you could take it curiously, and ask what he knows.
 
 ## Choices

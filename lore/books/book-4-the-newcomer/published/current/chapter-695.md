@@ -12,6 +12,10 @@ You say yes. She looks at you for a long moment, and does not say what she knows
 
 The line is warm in your sleeve, and it weighs a great deal.
 
+On the windowsill beside the tea caddy, a small enamel cup sits with its handle turned towards the room, as if someone were expecting a guest to come and drink from it. The rain has stopped, and the light through the window is clean and grey, and every drop on the glass is catching a little of it.
+
+On the table, a small silver spoon has been left beside the teacup, and the light catches its bowl, throwing a tiny bright reflection onto the wall, where it wavers gently as the kettle sings.
+
 You could go back to the road, with it. Or you could give her the last line, and ask her to forgive you.
 
 ## Choices

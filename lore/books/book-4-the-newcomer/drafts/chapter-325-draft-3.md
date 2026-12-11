@@ -12,6 +12,10 @@ But his eyes are very bright, and his hands are shaking.
 
 "I won't be any trouble."
 
+On the road, the boy walks beside the wagon in the dust with his bundle over one shoulder. Every mile or so he looks back at the camp, as if he is counting the distance. At the first halt he unwraps a loaf of his own and offers you the end of it, without a word, and then eats the crust himself while you watch.
+
+The company will stop at the ford for supper tonight, and somebody will have to decide whether the boy eats with them.
+
 You could take him on and teach him what he needs. Or you could send him away, and keep the grain safe.
 
 ## Choices

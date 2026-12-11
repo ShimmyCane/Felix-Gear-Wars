@@ -10,6 +10,10 @@ The captain, in his bed, turns his head on the pillow and looks at you. He does 
 
 You have the song in your pocket. It is warm, and no use there.
 
+Outside the window the Keep's bell rings for the end of the evening round, and the nurses begin to move between the beds with their lamps, one by one, the way they always do. The captain turns his face to the light and closes his eyes, and the Horde boy, very quietly, begins to hum the tune again, only to himself.
+
+On the bedside table, a small glass vase holds a single white rose, its petals just beginning to open, and someone has placed a folded card beside it with a name written on the front in neat letters.
+
 You could go back to the long table, and the Keep. Or you could hum the first line, and let them take it.
 
 ## Choices

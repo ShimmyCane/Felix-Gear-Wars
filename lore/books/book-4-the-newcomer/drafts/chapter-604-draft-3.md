@@ -12,6 +12,10 @@ You listen. At first there is only the water. Then, under it, a slow low note, l
 
 "There. That is where the river thinks."
 
+The water is so still now that the willow's reflection hangs upside down beneath the boat, and the two of you seem to be floating in the middle of a second, quieter sky. The girl hums under her breath. Somewhere up the bank a cow lows once, and then the evening settles back over everything like a blanket.
+
+The water under the boat is so still that the stars are already showing in it, though the sky is still streaked with gold, and the two of you seem to be floating in the middle of two skies at once.
+
 You could wait, and listen, and let it come. Or you could make something of the hour, a drawing, a knot, a message to send downstream.
 
 ## Choices

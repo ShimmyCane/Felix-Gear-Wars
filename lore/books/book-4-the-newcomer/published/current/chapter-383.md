@@ -14,6 +14,10 @@ You sit with it a long time. Ivo comes in with two mugs and sits down beside you
 
 "I think she meant that it was her."
 
+In the lane, the cart is leaving again, and somebody is whistling the tune about the baker's cat, badly and cheerfully, as it goes. The boy's mother has fallen asleep in a chair by the bed, her hand still in his. You take the empty cup from the sill and set it on the table, very carefully, as if it were the most important thing in the room.
+
+Out in the lane, somebody has hung a row of lanterns from the hedge, and their light falls across the wet road in soft gold pools, one after another, all the way down to the bridge.
+
 You could go back to the road. Or, if you kept the tin, you could follow its thread a little further.
 
 ## Choices

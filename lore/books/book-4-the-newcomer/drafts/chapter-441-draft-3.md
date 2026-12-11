@@ -12,6 +12,10 @@ The marsh is silent. A frog in the reeds stops mid-croak. The light hangs there,
 
 It is a plain question, and a rude one. It is also the only one anyone has ever put to you in that way.
 
+Your own breath is loud in the still air. The lantern-jar at your belt is warm against your hip, and you can feel, rather than see, the small blue light inside it waiting for you to answer. You have been asked questions by many people in your life. You have never before been asked one that expected you to check your answer first.
+
+On the reed beside the boardwalk, a dragonfly has settled on a stalk, its wings catching the blue glow from the jar, and it turns its head very slowly to look at the light, as if it had been asked a question too.
+
 You could answer honestly. Or you could answer cleverly, and see what the light does.
 
 ## Choices

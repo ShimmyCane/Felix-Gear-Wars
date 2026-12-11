@@ -12,6 +12,10 @@ Her mother, behind the counter, is polishing a candlestick that is almost certai
 
 "For your pocket," she says, in a clear small voice. "So you can write things you cannot say."
 
+The shop is very quiet, apart from the tick of an old clock behind the counter and the squeak of the candlestick as it is polished. The girl does not look away from you once, which is more unsettling than any shout would have been. Outside on the road, the dice hall's bell rings for the evening trade, and the sound seems very far away.
+
+The shop's bell rings as a customer steps in from the street and then hastily steps back out again, having seen the girl's steady look over the top of her slate, and thought better of whatever he had come to buy.
+
 You could share what you take, and be fair to her. Or you could keep it all.
 
 ## Choices

@@ -10,6 +10,10 @@ The lantern is quiet now, content. You think about what it asked, and what you s
 
 At the third milestone you find Lisk, sitting on a stone with his hat on his knee, and a notebook.
 
+On the crest of the hill a lone pine has grown bent by the wind, and its branches point towards the ring as if they were giving directions to anyone who needed them. Lisk, when he sees you looking, nods at the tree with approval, and says that it is the only true map in the whole valley.
+
+Beside the blue light, a small clay pot holds a sprig of rosemary, and a bee comes to visit the flowers, hovering over the jar for a moment before it moves on towards the reeds.
+
 You could walk on, and think it over. Or you could walk on, and make notes.
 
 ## Choices

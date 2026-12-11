@@ -10,9 +10,13 @@ It is a long grey hall, with a table down the middle, and councillors in a row l
 
 The silence is long. A councillor at the end of the table clears his throat and says, in a rather cracked voice, that his own mother was in a ward like that once.
 
-You could take the careful step, and ask for something small. Or you could take the clever one, and ask for much more.
+In the gallery, the old man from the third bed has taken off his cap and is holding it on his knee, very straight, the way soldiers do when they expect to be asked to speak. The little Horde boy beside him is copying the pose exactly, without the slightest idea why.
+
+On the wall of the council hall, a portrait of an old councillor hangs slightly crooked, and nobody has straightened it, because everybody in the hall has come to like the way he seems to be leaning in to listen.
+
+You could ask for something small, a chair and a book. Or you could ask for much more, and see how the councillors take it.
 
 ## Choices
 
-- [616] Take the careful step {good+1}
-- [616] Take the clever step {intelligence+1}
+- [616] Ask for something small {good+1}
+- [616] Ask for much more {intelligence+1}

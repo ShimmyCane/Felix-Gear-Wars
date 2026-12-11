@@ -12,6 +12,10 @@ By the afternoon you have lost track of the hills. By the evening you have lost 
 
 There is nothing. There is the grass and the wind.
 
+They make camp on the flattest ground they can find, with the wagon's canvas strung between two poles. Lisk sleeps sitting up, with his umbrella across his knees, and mutters the bearings in his sleep. You lie awake and listen to the wind come across the grass, and think you hear, very far off, something ticking in time with the tick in your own chest.
+
+The sky above the plain is turning a deep rose colour, and the first stars are coming out very faintly over the hills, one at a time, like lanterns being lit on a long road.
+
 You could walk on, and keep faith with the line. Or you could turn back, while there is still light.
 
 ## Choices

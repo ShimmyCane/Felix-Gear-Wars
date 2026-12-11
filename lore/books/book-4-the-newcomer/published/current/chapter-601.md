@@ -12,6 +12,10 @@ It does. A fox sits down at the edge of the clearing. A wren lands on your knee.
 
 There is nothing to fix. Nothing to carry. The hour is simply the hour.
 
+A wood pigeon calls once from the far side of the stream, and the hermit lifts their head, almost imperceptibly, as if the call were a question addressed to them personally. They answer it with a soft whistle of their own. The pigeon, after a moment's thought, agrees.
+
+On the far slope, a row of old wooden posts marks the edge of a field that nobody has ploughed for years, and a pair of partridges is walking between them with exaggerated care.
+
 You could wait, and listen, and let it come. Or you could use the stillness to make something of it, a tune, a plan, a small wooden thing.
 
 ## Choices

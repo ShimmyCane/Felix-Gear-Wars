@@ -10,6 +10,10 @@ A note is tucked beneath it, in a hand like a row of crows: *A court on each sho
 
 You can see her tower from here, a thin dark finger on the far horizon. A line of lanterns burns along its top.
 
+Across the Reed Sea, the lights of the rival tower flicker on one by one, and the reeds between the two shores bend and whisper in the rising wind, as if they were passing messages along the marsh.
+
+On the reed bed beside the tower, a line of wet footprints leads down to the water, and a small red flag has been planted at its end, where the marsh begins to swallow the path.
+
 You could lead your army through the dark reeds and destroy hers. You could share the marsh with her, a court on each shore. Or you could send the crown back with a message that no one saw coming.
 
 ## Choices

@@ -14,6 +14,8 @@ He does not seem angry. He does not seem anything. Behind him, the grave field i
 
 Inside his coat, folded small, is a letter. He holds it out to you as if he has been waiting a very long time for someone to take it.
 
+The grave field beyond the soldier is grey in the early light, and one by one the other stones begin to tremble very slightly, as if they were listening to see whether he will call them too.
+
 You could make the soldier dig for you, and see what a dead man can do that a living one cannot. Or you could lay him to rest again, quickly, before the others hear.
 
 ## Choices

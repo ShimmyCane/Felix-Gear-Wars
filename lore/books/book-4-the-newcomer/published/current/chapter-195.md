@@ -12,6 +12,10 @@ Sela is at the door with a bucket in each hand, shouting something you cannot he
 
 At the back of the crowd, a small child is holding a broken brass bird with one wing torn off. Nobody notices the child, and nobody notices the bird.
 
+Across the yard, the lamplighter has come round early, and the first lanterns flicker into life along the wall, throwing long shadows over the spilled coal and the blackened bricks.
+
+In the smoke-blackened hall, a bucket brigade has formed from the well to the furnace, and the children at the front are singing a rhythm to keep the buckets moving steadily from hand to hand.
+
 You have a breath to decide. You could save the moulds, and the work of a year. Or you could save the workers first, and let the brass take care of itself.
 
 ## Choices

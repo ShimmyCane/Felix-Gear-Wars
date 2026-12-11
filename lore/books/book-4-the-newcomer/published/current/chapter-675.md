@@ -12,7 +12,11 @@ He holds it out. It is sealed with a lump of red wax, and the paper is brown wit
 
 "Will you take it?"
 
-You could deliver it, as he asks. Or you could keep it, and see what it says.
+Behind the old soldier, the grave field lies quiet under the morning light, and a single bean has come up in the row beside the cross, very green against the dark earth. The first riser does not turn to look at it. He is watching you, with the patient attention of a man who has waited a great many years for a single sensible errand.
+
+On the low wall beside the grave field, a line of wooden crosses is leaning in the wind, each one carved with a simple flower, and one of them has a fresh bunch of wild thyme tied to its top.
+
+You could take the second thread carefully, and deliver it as he asks. Or you could take it curiously, and read what it says before you go.
 
 ## Choices
 

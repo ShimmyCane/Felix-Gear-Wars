@@ -10,6 +10,10 @@ If you burn it, it is gone, and so is the loneliness in it, and so is the angry 
 
 The wind rattles the shutters. The beans, in their rows, are asleep.
 
+Through the hut's small window the field is turning silver under the first stars, and the graves in their rows look, for once, like a crowd of people waiting patiently for something to be decided on their behalf. You fold the page once more, and feel the weight of it settle in your hand.
+
+Above the stove, a row of tin cups hangs from hooks, each one dented in its own way, and the kettle on the hob ticks softly as it cools, waiting for someone to come and fill it.
+
 You could go back to the road. Or, if you kept the page, you could follow its thread, and see who it was written for.
 
 ## Choices

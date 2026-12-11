@@ -12,6 +12,10 @@ She is standing behind you with her hands folded. She does not seem angry. She s
 
 "It is not for anything. It is only so I remember."
 
+On the shelf above the notebook, a row of small tin boxes is labelled in the same round hand. Each is marked with a date, and some have a name, and some have only a single word. You do not look too closely at the words, because you have just noticed that one of the boxes has your own name on it, with the date of this morning.
+
+The candle on the counter gutters in a draught from the back door, and the shadows of the stacked crates leap up the wall, and the girl does not look up from her slate to see them.
+
 You could share what you take, and let her keep the book. Or you could keep it all, and take the book.
 
 ## Choices

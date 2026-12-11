@@ -10,6 +10,10 @@ The Witch, from her door, lifts a hand and says nothing. She has given you a sma
 
 The marsh is dim, and the reeds go on in every direction. Somewhere behind you a heron lifts and drops. The light bobs by your ear, patient as a candle.
 
+The boardwalk creaks under your boots, and the whole marsh seems to lean in to listen. Far out on the water, a dozen other lights are bobbing in their jars, and every one of them has turned very slightly, the way heads turn in a room when someone new has walked in and nobody has yet decided whether to be pleased.
+
+Along the planks of the boardwalk, a few stray leaves are drifting by on the slow black water, and the marsh frogs are silent, as if they too are waiting to see what the blue light will do.
+
 You could answer when it asks. Or you could answer when you have thought of something clever.
 
 ## Choices

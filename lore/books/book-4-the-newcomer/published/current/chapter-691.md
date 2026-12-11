@@ -10,6 +10,10 @@ It is not fear exactly. It is a feeling that something too large has been offere
 
 Lisk, at last, says, very gently: "I shan't mention it. If you would rather not."
 
+On the rise above the snow, a single crow sits on a fence post, watching the two of you go down the hill. It does not call out. It simply turns its head, slowly, from one of you to the other, and then back again, as if it were trying to decide which of you would be the more reliable person to carry a message.
+
+At the foot of the rise, the grass is white with frost, and a row of small footprints leads away from the arch, dwindling into the distance, as if someone had walked home alone.
+
 You could go back to the road, with the secret. Or you could turn round, and walk back up to the snow.
 
 ## Choices

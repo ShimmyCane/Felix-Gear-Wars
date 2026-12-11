@@ -10,9 +10,13 @@ At the first crossroads he stops. A signpost points three ways. He studies it fo
 
 "They have been pointing the wrong way for a year," he says, in a very small, very certain voice. "Nobody ever checked."
 
-You could take the careful step, and test the post. Or you could take the clever one, and ask who changed it.
+Behind the wagons the road runs back towards the Keep, pale and dusty in the afternoon, and the grey shape of the castle is still visible on its hill, very small. The quartermaster has stopped singing, and is looking back at it too, with an expression that suggests she is not yet certain she has finished with it.
+
+Beside the wagon, the Spoons' flag has been tied to a pole and is flapping in the wind, showing a single silver spoon on a green field, and the boy has painted its edges with great care.
+
+You could test the post, to be sure it is right. Or you could ask who changed it, and why nobody noticed for a year.
 
 ## Choices
 
-- [649] Take the careful step {good+1}
-- [649] Take the clever step {intelligence+1}
+- [649] Test the post {good+1}
+- [649] Ask who changed it {intelligence+1}

@@ -10,6 +10,10 @@ It is the longest, clearest note you have ever heard. It goes up into the open r
 
 You do not move. You are afraid it will stop. It does not. It just becomes quieter, and quieter, and in the end is simply the shape of the silence.
 
+In the middle of the foundry floor, a pool of rainwater has collected under the broken roof, and it shines like a mirror, showing a small square of sky with a single white cloud drifting across it.
+
+In the corner, a broken clock has been propped on a crate, its face cracked but its hands still moving slowly, and the girl is watching them with a fixed, patient look, as if waiting for an answer.
+
 You could wait, and listen, until the end. Or you could make something of the hour, a gear, a verse, a way to keep it.
 
 ## Choices

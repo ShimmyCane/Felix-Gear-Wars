@@ -12,6 +12,10 @@ The score is exactly even. It has been exactly even since the third bout.
 
 The pedlar sells his last pie. Somebody begins to sing. The stranger folds the towel, and drops it in your lap, and says nothing, with great warmth.
 
+The stranger on the stool has closed the notebook and is simply watching the two of you now, with the calm delight of someone who has seen a difficult sum come out exactly right. The towel in your lap is still warm, and the water is cooling round your boots, and the whole bank is slowly starting to go home.
+
+Above the water, a pair of swallows is skimming the surface, dipping and rising in a neat loop, and the children on the bank are trying to copy them, arms out, shrieking with laughter.
+
 You could go back to the road. Or, if you kept the towel, you could follow where it leads.
 
 ## Choices

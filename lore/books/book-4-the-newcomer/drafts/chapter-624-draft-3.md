@@ -10,9 +10,13 @@ Osric folds his arms. "I never could hear it. I just trust them. And now I would
 
 You take the hammer. You walk the bridge from end to end, a bolt at a time, with your head on one side. At the middle, there is a note you do not like.
 
-You could take the careful step, and test it twice. Or you could take the clever one, and ask the oxen to stand there.
+On the bank, the oxen are standing with their heads lowered and their breath smoking in the cold air. The carter's boy is chewing a stalk of straw and watching the bridge as though it were a clever dog that might do a trick. Osric has not stopped talking since you arrived, and his voice carries clearly over the water.
+
+On the bank, a pile of rope and sandbags has been stacked neatly beside the oxen's post, and a small dog is sitting on top of the pile, watching the bridge with the dignity of a foreman.
+
+You could test it twice, slowly, bolt by bolt. Or you could ask the oxen to stand very still on the span, and see what the bridge has to say about it.
 
 ## Choices
 
-- [625] Take the careful step {good+1}
-- [625] Take the clever step {intelligence+1}
+- [625] Test it twice {good+1}
+- [625] Ask the oxen to stand there {intelligence+1}

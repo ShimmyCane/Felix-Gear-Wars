@@ -12,6 +12,8 @@ Lisk is standing at the end of the table with his hat in his hands. He has been 
 
 The rings are the valley's now. Somebody has to keep them. Somebody has to say who goes through and who does not.
 
+On the wall above the table, a painted map of the valley has been pinned up beside the maps, and someone has drawn a small red star on the far side of the Stone Gate, with the words *a question for the spring* written beneath it.
+
 You could stay and keep the rings for the valley. You could take the maps back to Lisk and go out with him, to the twelfth and the thirteenth. Or you could do something a little more daring.
 
 ## Choices

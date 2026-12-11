@@ -10,9 +10,15 @@ It is evening, and the water is slow and gold. The ford falls behind. Willows di
 
 On the left bank, a narrow path runs into the reeds. On the right, a rope hangs from a tree.
 
-You could take the careful step, onto the stone she points to. Or you could take the clever one, and try the rope.
+On the water beside the ferry, a kingfisher flashes past, blue as the lantern in the marsh, and the girl laughs out loud at it, without turning round. The bell at your neck rings once more, softly, as if it were laughing too.
+
+On the bank below the ferry, a row of wooden buckets hangs from a pole, each one full of river water, and a young Horde boy is carefully carrying them up the path, one at a time, without spilling a drop.
+
+Along the bank, a row of old willow stumps has sprouted new green shoots, and a pair of Horde children is climbing among them, shrieking with delight every time a branch bends under their weight.
+
+You could step onto the stone she points to. Or you could try the rope.
 
 ## Choices
 
-- [604] Take the careful step {good+1}
-- [604] Take the clever step {intelligence+1}
+- [604] Take the stone {good+1}
+- [604] Try the rope {intelligence+1}

@@ -10,6 +10,10 @@ The cottage by the bar is cold and small, and it needs a keeper. A stove, a bed,
 
 By the end of the first month the road pays for itself. By the end of the second, it pays for you. Wagons stop, and the drivers fumble for their purses, and you wave them through with a plain, businesslike nod.
 
+At the crossing, a second cart has joined the line, loaded with barrels of cider, and its driver is trying to talk the keeper down to half the toll, with a great deal of waving and very little success.
+
+On the cottage's lintel, a row of fresh-painted numbers marks the toll, and somebody has painted a tiny gear in the corner of the sign, as though the keeper had a sense of humour about the matter.
+
 You could keep the toll low and the lamp lit, and let it be a fair price. Or you could raise it every week, and see how much the road will bear.
 
 ## Choices

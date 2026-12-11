@@ -12,6 +12,10 @@ It is not the next line of your song. It is the next line of his. But it fits.
 
 You have a bar of music in your pocket that Bea gave you. It is, you realise, the same tune as his.
 
+On the windowsill a small candle is burning down, and the rain has eased to a patter. Somewhere down the corridor a nurse is laughing quietly at something a patient has said. The captain's plume trembles on the bedpost in a draught from the door, and for a moment it looks almost like a hand waving.
+
+Across the ward, a clock on the wall is ticking very loudly, as though it were trying to keep time for the whole room, and the song seems to fall into step with it, bar by bar.
+
 You could sing the next verse. Or you could keep the song to yourself, and let him go on alone.
 
 ## Choices

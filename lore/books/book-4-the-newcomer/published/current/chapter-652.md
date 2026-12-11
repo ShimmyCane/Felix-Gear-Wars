@@ -10,6 +10,10 @@ It is, you think, as close as you have ever come to the thing you were looking f
 
 The towel is on your knee. You do not remember picking it up.
 
+Somewhere upstream a kingfisher flashes between the willows, and then a second one, very bright, as if the two of them were racing each other to the bend. The water slides round the stones with a low continuous murmur, and every now and then a leaf comes down on it and turns slowly, and is carried away.
+
+Round the edge of the pool, a line of willows dips their branches into the water, and the rings from a rising trout spread out towards them, very slowly, and are gone.
+
 You could wait, and listen to the river. Or you could make something of the hour, a name for the day, a plan for tomorrow.
 
 ## Choices

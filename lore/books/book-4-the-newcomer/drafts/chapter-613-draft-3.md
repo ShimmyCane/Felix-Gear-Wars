@@ -10,6 +10,12 @@ You do nothing. It is, you find, the most useful thing you have done in months. 
 
 "That was what she meant," you say, aloud, to nobody. "It is not about the herb."
 
+On the path below, a tinker's cart comes creaking up the hill with a crate of pots and a very old dog asleep on the top. The dog opens one eye at the garden, looks at you sitting on the bench, decides you are no trouble, and closes the eye again.
+
+In the garden, a row of tall dark sunflowers stands by the wall, their heads all turned towards the morning, and the bees have already found them, bumbling from one golden face to the next.
+
+On the wall of the garden, a row of old bottles has been used as pot stands, each one holding a single pale flower, and the morning light shines through them in soft coloured spots.
+
 You could wait, and listen to it. Or you could make something of the hour, a tea, a note of your own.
 
 ## Choices

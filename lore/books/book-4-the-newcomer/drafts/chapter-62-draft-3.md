@@ -12,6 +12,8 @@ He bolts.
 
 He doesn't bolt far. He trips over a root and sits there with the candle jar rolling away, and the letter still tight in both hands, and he looks up at you as if you were the tallest thing in the world.
 
+Behind the boy, the wind moves through the long grass on the slope, and for a moment the whole hillside seems to lean in to watch what you will do with the letter. Far below, the meadow's lamps are coming on one at a time.
+
 You could take him in to Captain Rook and let the captain decide what happens to a boy and a letter. You could let him go and keep the letter, and see what a Horde captain writes to the Horde. Or he could get up and run again, and you could go after him.
 
 ## Choices

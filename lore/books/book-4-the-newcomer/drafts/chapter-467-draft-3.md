@@ -12,6 +12,8 @@ Behind him, in the warm kitchen, are the woman in the patched shawl and the thin
 
 On the dresser, beside the tin, a card is propped against the jug: *If you cannot pay, you can still pass.*
 
+Beyond the window, the orchard behind the cottage is in blossom, and a small brown hen is walking up and down the path between the trees as if she owned the place. The boy with the ladle says she lays a single egg each morning, which he collects, and then gives away to whoever comes to the door, with no explanation at all.
+
 You could go back to the road. Or, if you kept the key, you could follow the thread a little further.
 
 ## Choices

@@ -12,6 +12,10 @@ On the first Saturday a child comes in alone, no taller than the table, with a s
 
 Clatter nods slowly. "Please. I want to play."
 
+On the wall by the door, a board lists the house rules in chalk, the first of which says that nobody may lose more than they came in with, and a small hand has added underneath, in different chalk, *except the children*.
+
+At the far end of the hall, a stove is glowing red, and somebody has hung a row of wet woollen socks from a line above it, and the steam from them drifts up and mingles with the smoke of the dice.
+
 You could send her home with her coin. Or you could take it, and wave.
 
 ## Choices

@@ -12,6 +12,10 @@ Nobody moves. The donkey stops.
 
 On the far bank a light is waving. Somebody has lit a fire.
 
+On the far bank, a fire has been lit, and a handful of figures are standing round it, wrapped in blankets. One of them lifts a lantern high, and then lowers it again, and then lifts it again, as if signalling that the way is clear, and the ice is still hanging in the balance behind you.
+
+On the river bank, a row of posts marks where the ice is thickest, and a pair of wooden rakes has been leaned against the nearest one, as if someone had been clearing the snow away from the crossing all morning.
+
 You could give the grain, whatever the ice does. Or you could bargain hard, and turn back.
 
 ## Choices

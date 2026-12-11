@@ -10,7 +10,11 @@ You follow the sound down a long passage to a bed by a window. The man in it has
 
 The tune on your paper begins the same way.
 
-You could sing the next verse, and see what the captain does. Or you could keep the song to yourself, and wait.
+On the windowsill beside the captain's bed, a paper crane has been folded from a page of the Horde's marching songs, and someone has written the first line of the chorus on its wing. The breeze from the open window lifts it a little, and sets it turning slowly on its thread, so that the words go round and round in the light.
+
+On the shelf above the bed, a small pot of geraniums is growing towards the window, and a faded paper bird hangs from its stem, turning slowly in the warm draught from the open sash.
+
+You could take the second thread carefully, and hum the tune back, rule by rule. Or you could take it curiously, and hum it the other way round, to see what the captain does.
 
 ## Choices
 

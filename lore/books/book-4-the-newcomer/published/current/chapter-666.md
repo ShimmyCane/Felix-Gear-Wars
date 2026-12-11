@@ -10,6 +10,10 @@ You keep thinking of the green notebook, and what Bartle said about stupid. You 
 
 A rider overtakes you with a message, slows, and waves. It is one of Clatter's.
 
+Beyond the rise, the army's camp is coming into view, a grey smudge of tents and smoke, with the flags of three companies snapping above it in the wind. Somewhere in the middle of it a bugle is practising the same three notes over and over, and getting them a little better each time.
+
+At the top of the rise, the wind carries the smell of smoke and boiled coffee from the camp, and a line of tents flaps and bulges in the breeze, like a row of sleeping animals stirring.
+
 You could walk on, and think about it. Or you could walk on, and make notes.
 
 ## Choices

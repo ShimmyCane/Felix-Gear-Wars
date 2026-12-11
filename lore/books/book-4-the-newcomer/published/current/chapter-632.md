@@ -10,6 +10,10 @@ You know where this is going. It is the thing Lisk talks about, in his notebooks
 
 The Witch's blue light is not afraid. It has done this before.
 
+On the rise beside the road, a row of old stone markers stands in the grass, each one carved with a small circle and a dot. Lisk stops at the first and touches it with two fingers, the way he touches the rings on the map, and then walks on without saying a word.
+
+On the far side of the plain, a row of cairns rises from the grass, each one topped with a stone of a different colour, and a red ribbon flutters from the tallest, marking where the road turns.
+
 There is a second thread you could follow, to a ring under snow, if you kept the lantern. Or you could go back to the road.
 
 ## Choices

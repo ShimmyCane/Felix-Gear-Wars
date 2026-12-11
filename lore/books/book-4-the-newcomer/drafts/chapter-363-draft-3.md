@@ -12,6 +12,10 @@ Greaves, in the doorway, takes off her cap and puts it back on.
 
 Bea steps down off the barrel looking like someone who has just discovered she can lift a horse.
 
+Out on the wall, the cold evening air smells of woodsmoke and new bread. The two batches walk back to the barracks together, a little awkwardly, shoulder to shoulder, and nobody is quite sure which of them started it. At the door, Bea turns and gives the whistle back to you, and says she thinks she will keep it for the next batch.
+
+Along the back wall, somebody has chalked the day's score on a slate, and the numbers are wrong, and nobody has the heart to correct them, because they are all in a very good mood.
+
 You could go back to the road. Or you could follow where this leads, if you kept the whistle.
 
 ## Choices

@@ -14,6 +14,10 @@ When the bowls are cleared, he leans back and wipes his hands on the napkin, and
 
 Brassback takes a breath. "A third of the quiet trade. Yours. For a small favour, now and then."
 
+Under the table, a small grey dog is quietly eating a bone that somebody has slipped it, and the Baron's footman pretends very hard not to see, which makes the dog look even more pleased with itself.
+
+On the sideboard, a silver tray holds a row of small sugared fruits, each one shaped like a tiny bird, and the Baron keeps glancing at them while he talks, as though they might fly off.
+
 You could take the share. Or you could take the soup, and say no thank you.
 
 ## Choices

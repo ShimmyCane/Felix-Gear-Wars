@@ -10,6 +10,8 @@ Then, much later, a spoon. And a woman's voice, in the slow speech, saying it is
 
 You have been ill for a month. The camp has nursed you. Not one of the houses has lost anyone since you came.
 
+On the table beside the bed, a jug of barley water stands half empty, and a child's drawing of a cow has been pinned to the wall above it, with a note in shaky letters that says *get well*.
+
 You could get up, thinner and wiser, and go back to the Keep. Or you could stay on and run the camp, now that you are strong enough to stand.
 
 ## Choices

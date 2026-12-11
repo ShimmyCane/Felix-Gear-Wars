@@ -12,6 +12,10 @@ You nod. You do not trust your voice.
 
 At the door, she stands with one hand on the latch and looks out at the long green valley, the stream, the limes. Then she says, very quietly, as if to herself: "The beans do well, this year."
 
+At the bottom of the garden, the beans are tall and green on their canes, and somebody has tied red ribbons to the top of every cane, one by one, as if they were waiting for a particular person to notice and come back down the path to count them.
+
+At the end of the garden, a bench has been set beneath an old apple tree, and a pair of worn boots has been left there side by side, as if their owner were coming back very soon.
+
 You could go back to the road. Or, if you kept the ribbon, you could follow where it leads.
 
 ## Choices

@@ -10,6 +10,10 @@ Greaves is across the yard in four strides. She looks at Bea, and at you, and sa
 
 Bea does not cry. She picks up the whistle and walks to the wall and stands with her face to the stones.
 
+Outside the yard, the rain has started again, a thin cold drizzle that beads the top of the wall and runs in little streams down the stones. The batch has gone quiet, and in the silence you can hear Bea's breathing against the wall, slow and careful, as if she were counting it.
+
+On the drill yard's wall, a row of whistles hangs from pegs, each one a different shape, and the captain has labelled them with the names of the batch members who will be using them, in careful capitals.
+
 You could go back to the yard, and the Ash Road. Or you could sit with her, and start again slowly.
 
 ## Choices

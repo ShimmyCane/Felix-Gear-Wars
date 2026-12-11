@@ -10,6 +10,12 @@ The great work goes on. The tanks are good. The orders are filled. Sela, in the 
 
 By evening the yard is very big and very clean. The shelf where the toys sat is empty.
 
+At the gate, the stout woman who was watching the boy's shoes rattle up the lane comes out to lock it, and stops, and stands looking at the empty yard for a long while, with the keys dangling from her fist. Then she walks back inside without locking anything at all.
+
+On the yard's far wall, a painted board lists the day's work in chalk, and under it, in a child's hand, someone has written *Toys: Tomorrow*, with a drawing of a bird beside it.
+
+On the broken shelf, a row of tin soldiers has been arranged in a neat line, each one with a single toy horse beside it, and a child's handprint is pressed into the dust on the next shelf down.
+
 You could go back to the foundry, and its great work. Or you could call the boy back.
 
 ## Choices

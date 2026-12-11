@@ -10,6 +10,12 @@ She does not ask for it. She picks up the little slate and chalks one word on it
 
 Her mother, in the back, has stopped polishing the candlestick. The shop has gone very quiet. The book is heavy against your ribs.
 
+Through the shop window, the lamps of the street have come on, and the rain has turned them into a row of soft gold blurs along the wet cobbles. Somewhere a door closes, and then another, and the sound carries across the square as clearly as a bell.
+
+On the counter, a small tin box holds a row of paper slips, each one written in a round hand, and the shopkeeper's daughter has put a copper on top of the box to keep it from blowing away.
+
+On the counter, a pair of small brass scales sits beside the box, and one of the pans is holding a single green leaf, perfectly balanced against the weights, as though the shop kept a secret tally.
+
 You could go back to the road, with the book. Or you could put it back on the counter.
 
 ## Choices

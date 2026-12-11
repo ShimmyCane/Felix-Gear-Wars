@@ -12,6 +12,10 @@ She tosses you a small brass bell on a cord, to keep you from sinking, she says,
 
 Behind you, the ford is quiet. The Horde has not come yet.
 
+Somewhere up the bank a dog is barking, and a church bell is ringing the hour far off on the other side of the hills. The river throws spray up over the stones, and the girl's hands are red and raw, and she has not once let go of the rope, even to wipe her face.
+
+On the riverbank, a stand of alders is leaning out over the water, and a kingfisher has been perched in them since dawn, waiting for the girl's rope to pull the ferry to the far side.
+
 You could haul on the rope and share what you have. Or you could keep your spear close, in case this is a trick.
 
 ## Choices

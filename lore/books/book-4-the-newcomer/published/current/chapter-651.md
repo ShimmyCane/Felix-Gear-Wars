@@ -10,9 +10,13 @@ You take off your boots and put your feet in the water. It is cold, and a little
 
 The stranger says, without looking round: "There is a bend upstream. Where the river thinks. It is a good place to go next."
 
-You could take the careful step, and go by the bank. Or you could take the clever one, and wade.
+Up on the bank, the champion is sitting with his feet in a bucket of cold water and a pie on his knee, telling the children about the duel in a very loud voice. The children are not listening. They are staring at the stool, and the towel, and the stranger's notebook, which lies open on the grass with a small blue mark drawn on the last page.
+
+On the flat stones by the ford, a row of towels has been laid out to dry in the sun, and the stranger has tied a red ribbon to the nearest one, to mark it as their own.
+
+You could go by the bank, where the path is easy. Or you could wade, the way the stranger did, and feel the river push at your knees.
 
 ## Choices
 
-- [652] Take the careful step {good+1}
-- [652] Take the clever step {intelligence+1}
+- [652] Go by the bank {good+1}
+- [652] Wade {intelligence+1}
