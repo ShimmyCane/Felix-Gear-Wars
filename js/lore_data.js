@@ -7628,7 +7628,7 @@ window.FGW_LORE = {
   {
    "no": 4,
    "title": "The Newcomer",
-   "version": 22,
+   "version": 25,
    "chapters": [
     {
      "n": 1,
@@ -7636,23 +7636,32 @@ window.FGW_LORE = {
      "epilogue": false,
      "paragraphs": [
       "*Tick.*",
-      "You hear it before you see anything. It is a sound under the ground, slow and steady, like a clock in a house you have never been inside.",
+      "A rumble wakes you. It is far off, under the ground, and it comes up through your back where you are lying against a tree.",
+      "Your boots are grey with dust, and one heel is torn. In your bag there is one shirt, a tin cup and a stub of pencil.",
+      "For a moment someone almost calls you in for supper. Then the rumble drowns them out.",
+      "It comes again, closer. Something in your chest says *run*, and you do not argue. You go the other way, faster than you meant to.",
+      "The meadow opens in front of you. A river runs through it, with a mill wheel splashing round. A painted board on the bridge says COGSWORTH MEADOW. Along the bottom runs a long grey wall, with flags on both towers. On the hill above everything, under a wooden roof, something huge and gold is turning. Every time it turns, the ground ticks.",
       "*Tick.*",
-      "You have been walking for nine days. Your boots are grey with dust. Your bag holds one clean shirt, a tin cup and a stub of pencil. You do not know where you came from. You try to remember your mother's face, or your father's voice, or whether there was a brother or a sister who used to call you in for supper. There is nothing there. There is only the road.",
-      "In front of you is a meadow, green and wide, with a river, a little bridge, and a hill with a wooden roof on top. Across the bottom of it all runs a long stone wall, with a tower at each end.",
-      "*Tick.*",
-      "That sound is the Heart. It is a great turning gear, bigger than a cart wheel, and the meadow's machines all turn with it.",
-      "A bell is ringing on the bridge. A girl with a rope in her hands is pulling it as hard as she can, and people are running: some towards the wall, some up the hill, some just running. Far down the road on the other side of the wall, something red is moving. A lot of something red. That is the Horde, the people from beyond the hills, and they have come to attack.",
-      "\"Oh, great,\" says Tomas, a man with a cart full of stones. \"Here come the waves. They always come in waves.\"",
-      "Nobody asks who you are. Nobody has time.",
-      "Down at the wall, someone is handing out spears from a barrel, one to anyone with two hands. Up on the hill, an old woman with an oil can is climbing slowly towards the wooden roof. Right beside you, a baker is pulling the shutters down over a tray of warm bread, and nobody is watching the bread at all.",
-      "Look at what the people around you are holding. The bell girl has a rope. Tomas has a cart full of stones. The baker has bread, and the old woman has her oil can. Everyone has something in their hands. You have a shirt, a cup and a pencil. That is where you start."
+      "You drink from a tin cup on a chain at the well. The water tastes of iron.",
+      "Tomas is sitting on a cart piled high with stones. He watches you drink.",
+      "\"You came over the hills at dawn, didn't you?\" says Tomas. It is not a question. You do not remember the hills.",
+      "*DING! DING!*",
+      "On the bridge, a girl with a rope is pulling a bell so hard her feet leave the ground. People run.",
+      "\"That's the Horde!\" shouts the bell girl, between rings. \"Get a spear if you've got two hands!\"",
+      "Far down the road, something red is coming. It was a smudge a moment ago. Now it has edges.",
+      "*Clang.*",
+      "At the wall, a woman with a scar on her chin is pulling spears out of a barrel as fast as she can. The gate slams behind the last farmer.",
+      "Up the hill, an old woman is climbing with a big oil can. It goes *clank* against her knee at every step. She is not waiting for anybody.",
+      "In the market, the baker has gone to the wall and left a tray of warm bread on the step. A dog has its nose on the tray.",
+      "On the far slope, someone is standing very still in the grass. Everyone else is running. This one is watching you.",
+      "Look at what everyone is holding. The bell girl has a rope. Tomas has stones. The old woman has her oil can, and the baker has a broom. You have a cup, a shirt and a pencil.",
+      "The one thing you are sure of is that you notice things. So notice a little more. Then choose."
      ],
      "audio": "audio/lore/book4-ch01.mp3",
      "timing": null,
      "prompts": [],
      "kind": "start",
-     "status": "polished",
+     "status": "draft",
      "choices": [
       {
        "to": 2,
@@ -7680,6 +7689,15 @@ window.FGW_LORE = {
         "dexterity+1",
         "coins+1",
         "item:bread"
+       ]
+      },
+      {
+       "to": 700,
+       "text": "Stand still in the grass, and watch who is watching you",
+       "needs": "",
+       "effects": [
+        "stealth+1",
+        "intelligence+1"
        ]
       }
      ]
@@ -8542,6 +8560,7 @@ window.FGW_LORE = {
      "epilogue": false,
      "paragraphs": [
       "One season goes by in the meadow, and it is the longest season you have ever known.",
+      "There is a thread running through it that you keep turning over in your head: a note in Oda's hand tucked under a tin, a bolt with a hair crack in it, a light that moves across the marsh at night when no one is carrying a lantern. You have not followed it. There has never been a free hour to follow it in.",
       "The Horde comes in waves, and the wall holds, and the bell on the bridge rings every morning. The gear-fighters march down from the hill. Sergeant Thorne's voice goes hoarse. Ivo stays up so many nights that the lantern on the hill is never lit by anyone else. Oda climbs the hill a little slower with every cold morning, and never once lets anyone carry her oil can except you.",
       "You are not the newcomer any more. Whatever you did in those first weeks, you kept doing, and got better at it. People in the meadow know your name now, which is more than you had when you came.",
       "And then one evening, a letter arrives from three valleys away.",
@@ -8555,60 +8574,7 @@ window.FGW_LORE = {
       "The wagon leaves at dawn."
      ],
      "audio": "audio/lore/book4-ch11.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.13,
-        10.27
-       ],
-       [
-        10.77,
-        30.36
-       ],
-       [
-        30.86,
-        40.89
-       ],
-       [
-        41.39,
-        45.59
-       ],
-       [
-        46.09,
-        58.16
-       ],
-       [
-        58.66,
-        65.28
-       ],
-       [
-        65.78,
-        71.23
-       ],
-       [
-        71.73,
-        73.95
-       ],
-       [
-        74.45,
-        91.52
-       ],
-       [
-        92.02,
-        108.85
-       ],
-       [
-        109.35,
-        120.21
-       ],
-       [
-        121.31,
-        123.65
-       ]
-      ],
-      "cues": [],
-      "duration": 124.25
-     },
+     "timing": null,
      "prompts": [],
      "kind": "knot",
      "status": "polished",
@@ -8715,47 +8681,12 @@ window.FGW_LORE = {
       "Then the river begins to flood. A little, at first. Then more, every spring. The water comes up over the mill-race and into the bottom of the granary, and one terrible year it takes the old mill, stone by stone.",
       "The Works decides to move: all of it, up the long road, to the old Battlemage Keep on the highest hill, where no flood can reach. The Heart will go first, on a wagon, in its nest of straw. The rest of the village will follow.",
       "The captain of the guard, Greaves, calls you in.",
-      "\"Two jobs. I need guards on the Heart's wagon, all the way up the long road. It's weeks of walking, and the Horde will hear the Heart ticking from miles off, and they will come. Or,\" and she looks at you sideways, \"Mara Quill wants a guard of her own, for the stores wagon. She says anyone who stands next to her all day had better learn to count.\""
+      "\"Two jobs. I need guards on the Heart's wagon, all the way up the long road. It's weeks of walking, and the Horde will hear the Heart ticking from miles off, and they will come. Or,\" and she looks at you sideways, \"Mara Quill wants a guard of her own, for the stores wagon. She says anyone who stands next to her all day had better learn to count.\"",
+      "Down by the river, a girl is hauling a ferry rope across on her own, and nobody has gone to help her. Up the bank, a champion in a dented helmet paces back and forth, shouting for someone to fight him. You have started noticing things like that, and you have not yet decided what to do about any of them.",
+      "In the kitchen, the cook is shouting for somebody to make soup for the whole gate, because the new guard are cold and nobody else will do it."
      ],
      "audio": "audio/lore/book4-ch12.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.07,
-        8.72
-       ],
-       [
-        9.22,
-        27.09
-       ],
-       [
-        27.59,
-        46.24
-       ],
-       [
-        46.74,
-        51.28
-       ],
-       [
-        51.78,
-        63.91
-       ],
-       [
-        64.41,
-        76.79
-       ],
-       [
-        77.29,
-        80.64
-       ],
-       [
-        81.74,
-        101.9
-       ]
-      ],
-      "cues": [],
-      "duration": 102.5
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -8912,51 +8843,11 @@ window.FGW_LORE = {
       "\"The meadow's dying,\" says Tomas, the man with the stone cart, who is not young any more either. \"No Heart, no meadow. Mark my words.\"",
       "But on a warm evening, with the river running and the swallows over the wall, it does not feel like dying. It feels like resting.",
       "Word comes that the Works is hiring wagon guards for the long road, and that its guard will even take a raw recruit and teach them the spear, for pay. Word comes that the traders on the back roads are hiring too, for jobs nobody asks too many questions about. Crow is looking at you from the grave field as if he wants to ask you something.",
+      "On the walk back from the grave field you noticed three things, and you have not stopped thinking about any of them: a girl hauling a ferry rope alone at the river, a black book that Crow keeps under his bed, and a champion on the bank sharpening his axe and watching the road for someone to fight.",
       "You are old enough now to decide what the rest of your life looks like."
      ],
      "audio": "audio/lore/book4-ch14.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.24,
-        7.74
-       ],
-       [
-        8.24,
-        26.63
-       ],
-       [
-        27.13,
-        35.94
-       ],
-       [
-        36.44,
-        40.79
-       ],
-       [
-        41.29,
-        61.77
-       ],
-       [
-        62.27,
-        71.08
-       ],
-       [
-        71.58,
-        78.88
-       ],
-       [
-        79.38,
-        96.68
-       ],
-       [
-        97.78,
-        102.2
-       ]
-      ],
-      "cues": [],
-      "duration": 102.8
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9056,55 +8947,11 @@ window.FGW_LORE = {
       "The wagon is in the middle of the river. It cannot go forward and it cannot go back.",
       "You wade into the ford with the others and make a line in front of the wagon, up to your knees in cold water, spears out. The Horde comes splashing in. The water turns white with it. A Horde soldier with a broken tooth swings an axe at the young guard beside you, a farm boy called Lew who only joined last month, and Lew does not see it coming.",
       "You have about half a second.",
+      "Up the bank, past the trees, you can see a girl hauling a ferry rope alone, and a champion in a dented helmet shouting for someone to fight him. Neither of them is part of this, and both of them are the thread you have been following in your head.",
       "You could hold your place in the line, where you are needed, and trust Lew to his luck. If the line breaks, the wagon goes. Or you could throw yourself sideways and take the axe meant for Lew, and see what is left of you after. Or you could let the line break, and get yourself out of the river while you still can."
      ],
      "audio": "audio/lore/book4-ch15.mp3",
-     "timing": {
-      "paras": [
-       [
-        3.77,
-        7.33
-       ],
-       [
-        7.83,
-        24.92
-       ],
-       [
-        25.42,
-        27.62
-       ],
-       [
-        28.12,
-        38.19
-       ],
-       [
-        38.69,
-        43.01
-       ],
-       [
-        43.51,
-        52.13
-       ],
-       [
-        52.63,
-        57.7
-       ],
-       [
-        58.2,
-        76.04
-       ],
-       [
-        76.54,
-        78.97
-       ],
-       [
-        80.07,
-        95.39
-       ]
-      ],
-      "cues": [],
-      "duration": 95.99
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9375,7 +9222,7 @@ window.FGW_LORE = {
       "One night, alone at the forge, you take one apart and lay its pieces out on the bench, and stare at them. There is a better way. You can almost see it: a little hooked piece, a spring, a catch that slides instead of drops. It would take weeks of work to try it, and you might be wrong.",
       "In the morning, the Works' quartermaster comes in, tapping his foot.",
       "\"Sela says you're the quickest on the hammer. The order's late. If you cut a few corners, skip the tempering, you could have twenty done by Friday. Nobody'd know the difference.\" He drops a purse on the bench. \"Bonus, for speed.\"",
-      "The pieces of the trigger are still lying on the bench, waiting."
+      "The pieces of the trigger are still lying on the bench, waiting. Under the bench, half-hidden in the sawdust, is a crossbow bolt with a hair crack in its shaft. Nobody else has noticed it. You are not sure yet whether you should."
      ],
      "audio": "audio/lore/book4-ch18.mp3",
      "timing": {
@@ -9459,48 +9306,12 @@ window.FGW_LORE = {
       "Juno takes a breath. \"Lanterns. Out on the marsh. Somebody's been putting them out, one by one. The Marsh Witch. But nobody knows who made them in the first place, or what they're for.\"",
       "From the top of the tower, on a dark night, you can see them: little lights, far out on the water, bobbing and shining, cold and blue and very beautiful. You could study them. You could study anything, if you had one on your desk.",
       "But the older rune-readers say the most important thing is right under your feet: the Heart's ticking. They say that if you listen long enough with the right runes, you can hear what it is saying. You would need to be very good at the runes already.",
+      "Behind you, on the marsh path, one of those blue lights has begun to follow you home, very slowly, keeping just out of reach. Nobody has told you it is safe to follow it.",
       "Juno is pulling on her boots to go out to them tonight, and she looks at you as if there might be room for one more.",
       "The lanterns are bobbing out on the marsh. They are not far."
      ],
      "audio": "audio/lore/book4-ch19.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.39,
-        13.71
-       ],
-       [
-        14.21,
-        35.88
-       ],
-       [
-        36.38,
-        46.71
-       ],
-       [
-        47.21,
-        58.91
-       ],
-       [
-        59.41,
-        71.72
-       ],
-       [
-        72.22,
-        84.72
-       ],
-       [
-        85.22,
-        91.58
-       ],
-       [
-        92.68,
-        96.44
-       ]
-      ],
-      "cues": [],
-      "duration": 97.04
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9618,43 +9429,11 @@ window.FGW_LORE = {
       "You look across the grave field, at the rows of little stones. And past it, at the old battlefield below the wall, where the Horde's dead were buried in a great pit, rusted armour and all, years ago.",
       "\"I never said them. Not once. My father said them, and his mother before that. I kept the book because somebody has to. And because one day, maybe, somebody might need an army that doesn't eat.\" He holds the book out to you. \"I'm dying. You can have it. Burn it if you want. I never could.\"",
       "The book is warm in your hands. The marks are moving.",
+      "Out on the old battlefield, under the grass, a great many rusted helmets are waiting. One of them has lifted its head out of the grass and is holding out a folded letter, very politely, towards the road below the wall.",
       "Out on the old battlefield, under the grass, a great many rusted helmets are waiting."
      ],
      "audio": "audio/lore/book4-ch21.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.3,
-        9.12
-       ],
-       [
-        9.62,
-        21.1
-       ],
-       [
-        21.6,
-        46.19
-       ],
-       [
-        46.69,
-        58.02
-       ],
-       [
-        58.52,
-        78.46
-       ],
-       [
-        78.96,
-        82.42
-       ],
-       [
-        83.52,
-        88.94
-       ]
-      ],
-      "cues": [],
-      "duration": 89.54
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9705,7 +9484,7 @@ window.FGW_LORE = {
       "Under the Keep, in a cellar nobody knew was there, there is a ring of old gears, taller than a door, standing on its edge. It has been silent since before anyone can remember. Now it is turning. The space inside it has gone silver, like a pond on a still day, and on the other side, if you look, you can see a road. A road in the Horde's own land, a long way off, with the Rust Gate at the end of it, and the old Rust King asleep beyond.",
       "\"A gate,\" says Pim, who keeps the Works' ledger now, and who was a child with a pencil behind one ear on the long road. \"It carries four squads a turn. No more. Four squads at a time, to the far side, to end this.\"",
       "The courtyard of the Keep is full of people. A young captain called Tobin Ashgrove is choosing his squad. Mara Quill, with her spectacles on a string, is looking for someone who can count money for an army. The healers want field healers. The wizards want battlemages. The Keep wants someone to train the green trainees who keep arriving through other, smaller rings. And the foundry wants smiths, for something big and new.",
-      "There are other people in the courtyard too, people who have spent these months in darker trades, watching it all from the edges. A Horde captain under a white flag wants someone to talk to her people, and traders are loading wagons to follow the army.",
+      "There are other people in the courtyard too, people who have spent these months in darker trades, watching it all from the edges. A Horde captain under a white flag wants someone to talk to her people, and traders are loading wagons to follow the army. A man in a grave-digger's coat asks, very quietly, who would be willing to wake the rusted dead. A thin figure in a hood offers to sell what they have seen to whichever side pays best. And the thread you have been following in your head, the note and the bolt and the light, leads here too. Someone in this courtyard has been waiting for you to ask about it.",
       "And there is a little farm going spare, on the slope below the Keep, for anyone who would like to keep a calling close to home, and watch the squads go.",
       "You look at the silver ring. Your heart is going faster than it has since the morning you first heard the Heart tick."
      ],
@@ -9846,55 +9625,11 @@ window.FGW_LORE = {
       "Tobin looks at it for a long time. \"It's long,\" he says at last. \"It's very long. And the end of it, out on the hill, is thin.\"",
       "Then night comes, and in the dark beyond the Iron Wall, you see torches. A ring of shields, gold and polished, catching the light. Gate Captain Teodor, come up from the Rust Gate himself to watch, with his shield ring around him.",
       "The squad is lying in the grass, waiting for dawn. Tobin is drawing in the dirt with a stick: the long wall, its thin end, everyone striking it together.",
-      "But Teodor is right there. If somebody broke his ring in the dark, before dawn, the whole Horde might lose heart. Somebody old enough to know what they are doing. Somebody who has held a wall before."
+      "But Teodor is right there. If somebody broke his ring in the dark, before dawn, the whole Horde might lose heart. Somebody old enough to know what they are doing. Somebody who has held a wall before.",
+      "You could go alone, straight at the shield ring, before anyone can stop you. You could walk out in front of the wall with your hands open and ask for the Iron Captain under a white flag. You could slip off down the marsh road in a coat that is not yours and never fight again. Or you could climb onto the wall, sit with your back to the dark, and sing an old song until the sentries on the far side sing it back."
      ],
      "audio": "audio/lore/book4-ch23.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.28,
-        9.81
-       ],
-       [
-        10.31,
-        38.67
-       ],
-       [
-        39.17,
-        42.05
-       ],
-       [
-        42.55,
-        44.96
-       ],
-       [
-        45.46,
-        58.6
-       ],
-       [
-        59.1,
-        65.21
-       ],
-       [
-        65.71,
-        75.67
-       ],
-       [
-        76.17,
-        88.61
-       ],
-       [
-        89.11,
-        98.34
-       ],
-       [
-        99.44,
-        110.32
-       ]
-      ],
-      "cues": [],
-      "duration": 110.92
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9960,59 +9695,11 @@ window.FGW_LORE = {
       "The first of the month comes. And the money chest is short. The wagons from the Works are late, held up by rain on the long road, and there is not enough in the chest to pay Clatter's riders and feed the squads too.",
       "Clatter is waiting at the door of the pay room, with forty riders behind her.",
       "You could pay them out of your own savings, if you have enough. You could tell Clatter the truth, show her the ledger, every coin of it, and ask her to wait. She might not like it.",
+      "Or you could count the wages once more, alone, in the dark, before you decide anything at all.",
       "Or, the thought comes to you very quietly, there is still a great deal of money in that chest. More than you will ever earn. And the long road is long, and nobody knows these books but you."
      ],
      "audio": "audio/lore/book4-ch24.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.28,
-        9.34
-       ],
-       [
-        9.84,
-        19.16
-       ],
-       [
-        19.66,
-        25.43
-       ],
-       [
-        25.93,
-        40.52
-       ],
-       [
-        41.02,
-        44.42
-       ],
-       [
-        44.92,
-        56.03
-       ],
-       [
-        56.53,
-        65.28
-       ],
-       [
-        65.78,
-        77.49
-       ],
-       [
-        77.99,
-        82.82
-       ],
-       [
-        83.32,
-        92.79
-       ],
-       [
-        93.89,
-        103.91
-       ]
-      ],
-      "cues": [],
-      "duration": 104.51
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -10137,6 +9824,7 @@ window.FGW_LORE = {
       "The trainees come through the little rings in batches, blinking, green as grass, from places nobody has heard of. A farm boy with a pitchfork. Twin sisters who argue about everything. A very tall young man who is afraid of horses. And a girl called Bea, about fifteen, with a shield she can barely lift, who freezes every time somebody shouts.",
       "They are yours. You are to train them.",
       "You do not have a book for it. You have only what you have learned in your own long life, at the wall or on the road or in your own trade, and that will have to do. You teach them to stand. You teach them to hold. You teach them to breathe before they move. And when Ada Odell comes down from the Hill Road for a day, she teaches them the best lesson of all: look at the one in front of you, just the one, and not at the whole Horde.",
+      "Bea has not moved since the first drill. She sits in the mud with her shield on her knees, and she will not get up for anyone. You could go and sit down beside her, and find out why.",
       "Some of it you can show them. Some of it, if you carry an old scar, you show them that, and tell them how you got it, and they go very quiet.",
       "The weeks go by. The batch gets better. Not good. Better.",
       "Then a rider comes from Tobin. The Ash Road, between two of the lanes, has been left open. A small Horde company is coming down it. It is not a big fight. But there is nobody else to send.",
@@ -10145,48 +9833,7 @@ window.FGW_LORE = {
       "You could send them, on their own, to hold the Ash Road. It would be the first time. Some of them might not come back, and the ones who do will never be green again. Or you could keep them here, safe at the Keep, drilling, until they are truly ready, and find somebody else for the Ash Road."
      ],
      "audio": "audio/lore/book4-ch26.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.26,
-        22.95
-       ],
-       [
-        23.45,
-        26.2
-       ],
-       [
-        26.7,
-        46.58
-       ],
-       [
-        47.08,
-        55.15
-       ],
-       [
-        55.65,
-        59.83
-       ],
-       [
-        60.33,
-        71.59
-       ],
-       [
-        72.09,
-        76.31
-       ],
-       [
-        76.81,
-        82.28
-       ],
-       [
-        83.38,
-        97.95
-       ]
-      ],
-      "cues": [],
-      "duration": 98.55
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -10508,43 +10155,11 @@ window.FGW_LORE = {
       "The first is the foundry master, with a drawing. It shows a great slow soldier in armour so thick it would clank like a kitchen: a tank, he calls it. Two of them would walk through the Horde's lines like a ship through waves. They will take every bit of skill and every bit of brass the foundry has. They will win battles.",
       "The second is Osric Fenn, Tobin's builder, home for a few days with a bandaged arm. He has a drawing too. It shows a bridge: seven arches, over the great river below the Keep, where the floods come every spring and the ferry sinks every other year.",
       "\"After the war people will need to get across that river. To farms, and markets, and each other. Every year it isn't built, someone drowns.\" He grins. \"And I have a joke I want to carve on the keystone.\"",
+      "At the foundry gate, a small child is holding a broken brass bird, a toy with one wing torn off. Nobody has time to look at it, and the child is not crying, which is worse.",
       "The foundry cannot build both. Not this year. The tanks would win the war faster. The bridge would last for a hundred years."
      ],
      "audio": "audio/lore/book4-ch30.mp3",
-     "timing": {
-      "paras": [
-       [
-        3.94,
-        11.77
-       ],
-       [
-        12.27,
-        29.1
-       ],
-       [
-        29.6,
-        33.18
-       ],
-       [
-        33.68,
-        50.07
-       ],
-       [
-        50.57,
-        64.24
-       ],
-       [
-        64.74,
-        77.06
-       ],
-       [
-        78.16,
-        85.71
-       ]
-      ],
-      "cues": [],
-      "duration": 86.31
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -10585,7 +10200,7 @@ window.FGW_LORE = {
       "Not all at once. It ends the way the long road ended: slowly, and then suddenly. At the Rust Gate, on the last night, the old Rust King comes out from behind his throne, very tired and very gentle, and asks for a truce. Most of the Horde goes home. Tobin walks the old King home through the gate to the Keep, where the King sits in a chair beside the Heart and sleeps better than he has in a hundred years, and Captain Rivet brings him biscuits every afternoon.",
       "Wherever you were at the end, and whatever you did there, the war is over now. It is autumn. The young ones are teasing you for how tired you look, and you do not mind.",
       "The valley is changing. Soldiers are putting down their spears and picking up spades. The trainees who came through the rings are building houses with their own hands. Mills go up beside the rivers, and bakeries beside the mills, and a tavern beside the bakery.",
-      "There is still work for people like you, if you want it.",
+      "There is still work for people like you, if you want it. The hall in the square is arguing over who should sit on a town council, and a few people have said your name out loud.",
       "Dunya Sable is keeping the Stone Gate on the far side, and making it a castle; she needs good people on the wall. Up in the Brass Hills, a new brass works is selling shares. Out past the Stone Gate is the Reed Sea, a great flat marsh, wide and empty, where nobody lives and nobody rules, and where an army that does not eat could hold the land for ever. The valley needs a hospital, and a school, more than anything. And Lisk, who went looking for where the rings came from, came back with talk of eleven old rings and one that ticks, and then went out to it again; somebody who knows runes might follow. The town is choosing a council, too, and anyone with enough friends can stand. And the new market needs trading houses, for anyone who knows the roads, or the secrets.",
       "Or you could do none of it, today. You could sit in the sun for a moment, and let the young ones build."
      ],
@@ -10975,47 +10590,11 @@ window.FGW_LORE = {
       "One cold morning there are three people waiting at the door when you open it. A town councillor's son, with a sprained wrist. A baker with a burn. And a Horde woman with a baby who is very hot and very quiet, and who is not crying, which is the worst sign of all.",
       "The councillor's son sniffs. \"We were here first. And we pay taxes. They don't.\"",
       "Your students are watching. They are learning from what you do, every day, more than from anything you say.",
+      "And there is the ward nobody visits: a long room at the back of the house, behind a door that always sticks. You have walked past it every day. Nobody has ever asked you to go in. You have started to wonder who is in there, and why no one counts them.",
       "There are two kinds of keeper you could be now, and both of them are good. You could pour everything into the students, and make a hundred healers to go out into the valley. Or you could fight for the ones nobody else will treat."
      ],
      "audio": "audio/lore/book4-ch35.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.24,
-        14.54
-       ],
-       [
-        15.04,
-        32.51
-       ],
-       [
-        33.01,
-        49.82
-       ],
-       [
-        50.32,
-        52.54
-       ],
-       [
-        53.04,
-        67.31
-       ],
-       [
-        67.81,
-        73.16
-       ],
-       [
-        73.66,
-        79.69
-       ],
-       [
-        80.79,
-        92.08
-       ]
-      ],
-      "cues": [],
-      "duration": 92.68
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -11061,61 +10640,11 @@ window.FGW_LORE = {
       "It is in time with the Heart. You have heard the Heart every day of your life, since the morning you came to the meadow. You would know it anywhere. But underneath it, so faint you can only hear it if you are already listening, there is another tick, answering.",
       "Lisk is sitting on a rock beside the ring, very thin, with his cap in his hands. He has been here for months.",
       "\"I couldn't go through. Not alone. Not without telling someone.\" He looks at you. \"But you could. Or you could go back and tell them what we found. One of us should.\"",
+      "Lisk's map has a twelfth ring on it too, drawn as a question mark in the margin, with no road to it at all. You have not told him yet that you have seen it in your head.",
       "The gold is humming. You could sit beside it, and listen, and learn what the second tick is saying. Or you could sit down with your notebook, and write down everything, every ring and every road, before anything else happens."
      ],
      "audio": "audio/lore/book4-ch36.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.28,
-        8.99
-       ],
-       [
-        9.49,
-        26.22
-       ],
-       [
-        26.72,
-        35.23
-       ],
-       [
-        35.73,
-        51.65
-       ],
-       [
-        52.15,
-        53.34
-       ],
-       [
-        53.84,
-        54.44
-       ],
-       [
-        54.94,
-        67.95
-       ],
-       [
-        68.45,
-        75.07
-       ],
-       [
-        75.57,
-        85.42
-       ],
-       [
-        86.52,
-        98.29
-       ]
-      ],
-      "cues": [
-       [
-        53.89,
-        "tick",
-        1
-       ]
-      ],
-      "duration": 98.89
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -11842,7 +11371,7 @@ window.FGW_LORE = {
      "epilogue": false,
      "paragraphs": [
       "In the end, the valley asks you to speak for it, and you do.",
-      "You speak for it to the Horde lords in the hills, and to the traders from the far valleys, and once, when the second tick grows loud enough for everyone to hear, to the strangers who come through the far ring in clothes nobody has ever seen. You are not the strongest person in the valley, or the cleverest, or the richest. But you have been in more of it than anyone. You have been a newcomer, and a worker, and a friend, and you know what each of them is afraid of.",
+      "You speak for it to the Horde lords in the hills, and to the traders from the far valleys, and once, when the second tick grows loud enough for everyone to hear, to the strangers who come through the far ring in clothes nobody yet has seen. You are not the strongest person in the valley, or the cleverest, or the richest. But you have been in more of it than anyone. You have been a newcomer, and a worker, and a friend, and you know what each of them is afraid of.",
       "You make mistakes. You make a lot of them. You say the wrong thing to a Horde lord and it takes a month to put right. You forget the name of a village. But people forgive you, because they can see you are trying, and because you always come back and say sorry, in person.",
       "Tobin Ashgrove is the one who keeps turning up. Tobin walks with you to the far villages, holds the horses, and tells the Horde lords, quite seriously, that you are the second most stubborn person in the valley, and that the first will not say who.",
       "The valley grows. It gets new roads and new bridges, a great market at the crossroads, a school in every village. It gets a council where the Horde folk and the old villagers sit at the same table, and argue, and still sit there afterwards.",
@@ -12872,49 +12401,12 @@ window.FGW_LORE = {
       "You close your hand on one stack and it is heavier than a loaf. Heavier than anything you have ever carried that was yours. A whole winter's supper sits in your palm, and the red string is warm from the sun through the window.",
       "Over the roofs you can see the bakery with the flour-dusted sign. You can see the fair, with its flags. And you can see the road out of the meadow, empty and wide, with nobody on it.",
       "The paymaster stops roaring. That is the worst sound of all. Somebody must have told him which way you went.",
+      "Outside, the market is already talking about the paymaster, and somebody has started a song about him that rhymes his name with a pie. Nobody knows yet where the silver went, and everybody has an idea where it should go.",
+      "On the far side of the square, a cart of new bread rattles past on its way to the bakery, and the carter looks at the crowd by the fountain and shakes his head, as if he already knows how the afternoon will end.",
       "You could bury the silver in the orchard and wait until the shouting dies. You could put a share into somebody's oven and make it an honest business. Or you could spend it all, today, at the fair, and be somebody for an afternoon."
      ],
      "audio": "audio/lore/book4-ch58.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.62,
-        9.27
-       ],
-       [
-        9.77,
-        20.23
-       ],
-       [
-        20.73,
-        21.33
-       ],
-       [
-        21.83,
-        33.58
-       ],
-       [
-        34.08,
-        44.26
-       ],
-       [
-        44.76,
-        51.2
-       ],
-       [
-        52.3,
-        64.44
-       ]
-      ],
-      "cues": [
-       [
-        20.78,
-        "click",
-        1
-       ]
-      ],
-      "duration": 65.04
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -13047,7 +12539,7 @@ window.FGW_LORE = {
       "You sit with the ledger open on your knees for a long time, while the millstones grind below you.",
       "Somebody in this mill is taking them. Somebody who knows Bartle's eyes are going. Somebody who is here every day.",
       "Bartle comes up the stairs with two mugs of tea, and sits down heavily across from you.",
-      "Bartle tilts his head. \"Well?\" \"Can you make sense of it?\"",
+      "Bartle tilts his head. \"Well? Can you make sense of it?\"",
       "You could tell him there is something wrong, and offer to find out who. It would take time, and it might mean finding out something you would rather not know. Or you could tell him the book is a mess, but you can keep it from now on, if he pays you properly for it."
      ],
      "audio": "audio/lore/book4-ch60.mp3",
@@ -13136,57 +12628,13 @@ window.FGW_LORE = {
       "And Bartle has started frowning.",
       "You saw him yesterday, on his knees on the mill floor with a half-sack in each hand, weighing them, one against the other, the way you weigh two apples to see which is bigger. He did not say anything. He just put them down, and looked at them, and went back upstairs very slowly.",
       "\"Double,\" says Corby again. \"Think about it. You could have a room at the inn by winter. A proper bed.\"",
+      "Behind the inn, a girl with a slate is chalking numbers on the back of the door. She is the fence's daughter, and she has been watching you count out the coins for three weeks. She does not look away when you see her looking.",
       "You think about it. A proper bed. Silver in your pocket. No more sleeping in the loft with the mice.",
       "Then you think about Bartle on his knees, weighing the sacks, his eyes screwed up because he cannot see the numbers any more.",
       "You could keep going. Corby is waiting. Or you could stop, now, today, and take every coin you have saved back to Bartle, and tell him, and see what happens."
      ],
      "audio": "audio/lore/book4-ch61.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.47,
-        11.19
-       ],
-       [
-        11.69,
-        20.64
-       ],
-       [
-        21.14,
-        32.98
-       ],
-       [
-        33.48,
-        41.6
-       ],
-       [
-        42.1,
-        44.83
-       ],
-       [
-        45.33,
-        59.76
-       ],
-       [
-        60.26,
-        67.45
-       ],
-       [
-        67.95,
-        74.12
-       ],
-       [
-        74.62,
-        81.4
-       ],
-       [
-        82.5,
-        91.59
-       ]
-      ],
-      "cues": [],
-      "duration": 92.19
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -13241,43 +12689,11 @@ window.FGW_LORE = {
       "Up on the wall, a horn blows once for the night watch. Captain Rook will be coming down the hill with a spear and a question, and the runner has seen the light of his lamp.",
       "He bolts.",
       "He doesn't bolt far. He trips over a root and sits there with the candle jar rolling away, and the letter still tight in both hands, and he looks up at you as if you were the tallest thing in the world.",
+      "Behind the boy, the wind moves through the long grass on the slope, and for a moment the whole hillside seems to lean in to watch what you will do with the letter. Far below, the meadow's lamps are coming on one at a time.",
       "You could take him in to Captain Rook and let the captain decide what happens to a boy and a letter. You could let him go and keep the letter, and see what a Horde captain writes to the Horde. Or he could get up and run again, and you could go after him."
      ],
      "audio": "audio/lore/book4-ch62.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.54,
-        13.07
-       ],
-       [
-        13.57,
-        21.93
-       ],
-       [
-        22.43,
-        28.81
-       ],
-       [
-        29.31,
-        38.4
-       ],
-       [
-        38.9,
-        40.09
-       ],
-       [
-        40.59,
-        51.49
-       ],
-       [
-        52.59,
-        65.18
-       ]
-      ],
-      "cues": [],
-      "duration": 65.78
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -13476,7 +12892,7 @@ window.FGW_LORE = {
      "paragraphs": [
       "You go down.",
       "The stair goes on and on, past where your lantern can reach, past where you can remember how many steps you have taken. The air gets warmer. The answering tick gets louder, and slower, and deeper, until it is not a tick at all but a kind of breathing.",
-      "At the bottom, there is the thing book 1 never named.",
+      "At the bottom, there is a thing that nobody in the meadow has ever named.",
       "It is very big. It is very old. It is not angry. It turns towards you, slowly, the way a sleeping animal turns towards a warm hand, and you understand, without any words at all, that it has been waiting down here for a very long time for somebody to come. Cogsworth came, once, and went away again. Nobody else has come since.",
       "It is glad of you. It is so glad.",
       "You sit down beside it. Just for a moment. Just to rest, after all those steps.",
@@ -13554,47 +12970,12 @@ window.FGW_LORE = {
       "She does not shout. That is the worst part. She stands there with the lantern held high, looking at the hole you have dug, and the bones at the bottom of it, which you have been careful not to look at, and the sack of dead soldiers' buttons in your hands.",
       "Thorne pauses. \"They were people. Same as the ones up the hill. Same as you.\"",
       "She takes the sack. She does not take your arm. She waits.",
+      "Behind her, out on the road, a cart rattles past in the dark, and nobody looks round. Crow is somewhere in the grave field, muttering to the dead as if nothing has happened at all. The lantern hisses, and the wind smells of wet earth and vinegar, and the buttons clink softly in the sack with every breath she takes.",
+      "Her voice is very quiet when she speaks again, which is worse than shouting would have been. \"Tell me what you were going to do with them.\"",
       "You could give back every button and offer to dig for a season. You could tell her the whole truth, and ask Crow for the spade. Or you could run for the road with the sack."
      ],
      "audio": "audio/lore/book4-ch66.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.77,
-        9.95
-       ],
-       [
-        10.45,
-        21.12
-       ],
-       [
-        21.62,
-        27.59
-       ],
-       [
-        28.09,
-        30.33
-       ],
-       [
-        30.83,
-        43.89
-       ],
-       [
-        44.39,
-        51.85
-       ],
-       [
-        52.35,
-        56.26
-       ],
-       [
-        57.36,
-        66.47
-       ]
-      ],
-      "cues": [],
-      "duration": 67.07
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -13637,47 +13018,12 @@ window.FGW_LORE = {
       "In the morning he does not shout. He counts your wages out onto the table, one coin at a time, every one of them there. Then he puts a bag of flour beside them: a full one, not a half.",
       "\"So you don't go hungry on the road.\" He does not look at you.",
       "Linnet is at the bakery door. Corby is polishing a mug at the inn with great attention. The whole meadow is very quiet.",
+      "The mill wheel has stopped for the morning. In the quiet you can hear the river, and Bartle breathing heavily on the bottom stair, and somewhere below you a sack creaks as it settles.",
+      "Down in the yard the mules are already in harness, the cart is waiting with its tail-board down, and nobody has yet decided who will climb up first.",
       "It is not too late. It is the kind of morning when it is not quite too late. You could pay every sack back and ask for honest work, or tell Linnet everything first. Or you could take the flour, and go."
      ],
      "audio": "audio/lore/book4-ch67.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.54,
-        7.69
-       ],
-       [
-        8.19,
-        19.09
-       ],
-       [
-        19.59,
-        25.29
-       ],
-       [
-        25.79,
-        30.59
-       ],
-       [
-        31.09,
-        41.57
-       ],
-       [
-        42.07,
-        46.81
-       ],
-       [
-        47.31,
-        54.53
-       ],
-       [
-        55.63,
-        66.59
-       ]
-      ],
-      "cues": [],
-      "duration": 67.19
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -13795,55 +13141,11 @@ window.FGW_LORE = {
       "Holm sees it too. He stops, and the wagon stops behind him.",
       "\"They'll come down on us at the bend,\" says Holm quietly. \"Unless somebody goes up there first.\"",
       "There are two ways to go up. Straight up the slope with every spear the wagon can spare, shouting, so the raiders have to fight before they are ready. Or one person, alone, quietly, through the trees, to find out how many there are and where they are camped, and come back before anyone knows they were there.",
+      "Far off over the ridge, above the pines, a thin thread of smoke goes up where no camp should be. Nobody else has noticed it. You have, and it is bothering you.",
       "Holm looks at you. You have been on the road long enough for him to ask."
      ],
      "audio": "audio/lore/book4-ch69.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.26,
-        8.01
-       ],
-       [
-        8.51,
-        23.66
-       ],
-       [
-        24.16,
-        28.41
-       ],
-       [
-        28.91,
-        35.08
-       ],
-       [
-        35.58,
-        45.18
-       ],
-       [
-        45.68,
-        59.12
-       ],
-       [
-        59.62,
-        64.13
-       ],
-       [
-        64.63,
-        71.61
-       ],
-       [
-        72.11,
-        87.62
-       ],
-       [
-        88.72,
-        92.88
-       ]
-      ],
-      "cues": [],
-      "duration": 93.48
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -14126,49 +13428,11 @@ window.FGW_LORE = {
       "Behind you, the Pine Road wagons rattle on. Ahead, on a ridge, a thread of smoke goes up. A camp, then. The kind the Works would like counted.",
       "*Crack.*",
       "A branch breaks overhead, and you freeze, and nothing falls. But the singing stops for exactly as long as a held breath. Then it begins again, a little closer.",
-      "You could climb the ridge, find the camp and count its tents and its fires for the Works. You could follow the song itself, down into the dark where the pines are tallest. Or, if you have the stomach, you could make the forest yours."
+      "The Pine Road wagon master calls back to you to keep up, and to keep out of the trees, and nobody argues. The guard captain is already on the next ridge with her map, and the drivers are lighting their pipes. Nobody else has heard the singing.",
+      "You could climb the ridge, find the camp and count its tents and its fires for the Works. Or you could follow the smoke over the far ridge, beyond the pines, to whoever is keeping a fire up there alone. You could follow the song itself, down into the dark where the pines are tallest. Or, if you have the stomach, you could make the forest yours."
      ],
      "audio": "audio/lore/book4-ch73.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.39,
-        12.79
-       ],
-       [
-        13.29,
-        16.19
-       ],
-       [
-        16.69,
-        29.11
-       ],
-       [
-        29.61,
-        38.4
-       ],
-       [
-        38.9,
-        39.5
-       ],
-       [
-        40.0,
-        49.07
-       ],
-       [
-        50.17,
-        62.09
-       ]
-      ],
-      "cues": [
-       [
-        38.95,
-        "crack",
-        1
-       ]
-      ],
-      "duration": 62.69
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -14213,39 +13477,12 @@ window.FGW_LORE = {
       "The boys line up. They are farm boys, every one, with big hands and big boots and spears they hold like hoes. One of them is crying a little, very quietly, and trying to hide it behind his sleeve. One is grinning like a gate. The other three are looking at you with the pure hope of people who have never been told no.",
       "Lew shrugs. \"I'm not very good at telling them what to do.\"",
       "\"We're fine,\" says the grinning one. \"We're not fine.\"",
+      "Down in the yard the Works' drums start for the morning drill. The squad is late, all six of them, and they all look at you as if the drums were your fault.",
+      "Outside the barracks, a cart of spare spears rattles past, and the boys pretend not to look at it, very hard, the way boys do when they have decided they are soldiers now.",
       "The wagon is leaving in a week, and the squad needs a leader before then. You could take them on and teach them in your own way, however long it takes. Or you could hand them to Captain Greaves and go back to the wagon, and trust that someone better will do it."
      ],
      "audio": "audio/lore/book4-ch75.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.28,
-        10.96
-       ],
-       [
-        11.46,
-        19.55
-       ],
-       [
-        20.05,
-        36.22
-       ],
-       [
-        36.72,
-        40.42
-       ],
-       [
-        40.92,
-        45.18
-       ],
-       [
-        46.28,
-        59.19
-       ]
-      ],
-      "cues": [],
-      "duration": 59.79
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -14780,51 +14017,11 @@ window.FGW_LORE = {
       "\"I know you know,\" says Mara, and pats Pim's hand, and turns round to you.",
       "\"Pim will need help. More than Pim will admit.\" Pim goes even pinker. \"There are two jobs. The market on the square needs somebody to keep its books: what's bought, what's sold, what the traders owe the Works. It's busy, and noisy, and you'd learn more about people in a month than in a year of ledgers. And the Works' own ledger needs a second pair of hands. That's quieter. It's the stores, the buildings, every sack and every stone. It's how we'll know whether we're going to survive the winter.\"",
       "She takes off her spectacles and folds them.",
+      "Along the storeroom wall, rows of ledgers stand on a shelf in order of their years, and the newest one, bound in red, is still warm from Mara's hands. Pim touches its spine as if it might bite, then grins, and opens it.",
       "Mara nods slowly. \"I'm going to sit by the fire and watch the two of you, and only interfere a little.\""
      ],
      "audio": "audio/lore/book4-ch82.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.43,
-        12.3
-       ],
-       [
-        12.8,
-        15.13
-       ],
-       [
-        15.63,
-        29.79
-       ],
-       [
-        30.29,
-        34.27
-       ],
-       [
-        34.77,
-        37.42
-       ],
-       [
-        37.92,
-        43.35
-       ],
-       [
-        43.67,
-        72.24
-       ],
-       [
-        72.74,
-        76.09
-       ],
-       [
-        77.19,
-        84.05
-       ]
-      ],
-      "cues": [],
-      "duration": 84.65
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -14871,55 +14068,11 @@ window.FGW_LORE = {
       "It is not really a question.",
       "Pim does not sound angry either. Pim sounds the way Mara sounded, puzzled and a little hurt. \"Eleven sacks. Mara never found them. I did.\" Pim closes the book. \"I haven't told anyone. I wanted to ask you first.\"",
       "The silver is still in your bag, under your bed, every coin.",
-      "You could pay it all back, quietly, into the Works' chest, and ask Pim to keep it between the two of you. You could say it must have been the cartwright, who left at the ford. He will never know. Or you could take the strongbox, tonight, while everyone sleeps, and be gone before Pim tells anybody."
+      "You could pay it all back, quietly, into the Works' chest, and ask Pim to keep it between the two of you. You could say it must have been the cartwright, who left at the ford. He will never know. Or you could keep a second set of books, one for the Works and one only for yourself, and let Pim find nothing at all.",
+      "Or you could take the strongbox, tonight, while everyone sleeps, and be gone before Pim tells anybody."
      ],
      "audio": "audio/lore/book4-ch83.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.22,
-        12.62
-       ],
-       [
-        13.12,
-        23.08
-       ],
-       [
-        23.58,
-        25.99
-       ],
-       [
-        26.49,
-        40.43
-       ],
-       [
-        40.93,
-        49.74
-       ],
-       [
-        50.24,
-        54.66
-       ],
-       [
-        55.16,
-        57.67
-       ],
-       [
-        58.17,
-        73.01
-       ],
-       [
-        73.51,
-        77.54
-       ],
-       [
-        78.64,
-        93.34
-       ]
-      ],
-      "cues": [],
-      "duration": 93.94
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -15027,43 +14180,11 @@ window.FGW_LORE = {
       "By the end of the summer, everybody on the back roads knows your counter. You know their names, and what they need, and what they are hiding in the bottom of their carts.",
       "You also know something else. The old drovers say the winter is going to be hard. The geese went south early. The squirrels are fat. The sheep have grown thick coats. When the snow comes, the roads will close, and whoever has salt and flour in their store will have the only salt and flour for twenty miles.",
       "The farmers who come to your counter are poor. They need what you sell, and they cannot pay very much. You could keep your prices fair, the same as always, and be the counter everybody trusts.",
+      "Or you could put a card table in the back room, where the dice lean and never lie, and let the drovers gamble off their wages.",
       "Or you could buy up every sack of salt on the back roads now, while it is cheap, and wait for the snow."
      ],
      "audio": "audio/lore/book4-ch85.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.58,
-        11.68
-       ],
-       [
-        12.18,
-        23.85
-       ],
-       [
-        24.35,
-        40.63
-       ],
-       [
-        41.13,
-        50.17
-       ],
-       [
-        50.67,
-        66.8
-       ],
-       [
-        67.3,
-        77.63
-       ],
-       [
-        78.73,
-        84.83
-       ]
-      ],
-      "cues": [],
-      "duration": 85.43
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -15119,51 +14240,11 @@ window.FGW_LORE = {
       "You also know the marsh. On the other side of the hill, below the Pine Road, there is a stretch of green that looks like a meadow and is not. It looks firm. It is not. You have seen a cow go into it up to her ears.",
       "If you led the raiders down the wrong path, in the dark, they would walk straight into it. They would not drown, probably. It is not that deep. But they would be stuck there all night, and the wagons would be long gone by morning.",
       "And they would know it was you. And they would never forget it.",
+      "Across the ford, a company of hired swords has been camping for a week, and their captain has been watching you from the far bank with a map in her hand. She is looking for someone who can read the ground.",
       "Vask is waiting."
      ],
      "audio": "audio/lore/book4-ch86.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.39,
-        8.67
-       ],
-       [
-        9.17,
-        28.09
-       ],
-       [
-        28.59,
-        32.05
-       ],
-       [
-        32.55,
-        36.58
-       ],
-       [
-        37.08,
-        51.1
-       ],
-       [
-        51.6,
-        63.37
-       ],
-       [
-        63.87,
-        75.59
-       ],
-       [
-        76.09,
-        79.63
-       ],
-       [
-        80.73,
-        82.46
-       ]
-      ],
-      "cues": [],
-      "duration": 83.06
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -15328,43 +14409,12 @@ window.FGW_LORE = {
       "Three coins for the wagon. Three more if you do not make a fuss.",
       "The boy has not seen you yet. He is whistling. It is the tune from the market, the one about the baker's cat, and he is whistling it a little out of key.",
       "*Whistle, whistle.*",
+      "Behind the boy, on the wagon's seat, a girl of about seven is sitting with a basket of apples on her knees. She has seen the raiders. She has not screamed. She is watching you, and only you, with a look that says she has already decided what kind of person you are.",
+      "Up on the rock above the road, a hawk is turning in slow circles, watching the wagon come on, and somewhere in the pines a crow answers it with a sharp call.",
       "You could take your share and vanish into the pines before he looks round. Or you could cough, loudly, and let him know what is waiting for him, and see what the raiders do next."
      ],
      "audio": "audio/lore/book4-ch88.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.41,
-        8.27
-       ],
-       [
-        8.77,
-        22.83
-       ],
-       [
-        23.33,
-        33.93
-       ],
-       [
-        34.43,
-        38.57
-       ],
-       [
-        39.07,
-        47.86
-       ],
-       [
-        48.36,
-        49.98
-       ],
-       [
-        51.08,
-        60.77
-       ]
-      ],
-      "cues": [],
-      "duration": 61.37
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -15401,49 +14451,12 @@ window.FGW_LORE = {
       "\"Nobody will believe you,\" says another raider, miserably, \"because we look so stupid.\"",
       "*Squelch.*",
       "The boy from the meadow, safe on the wagon, has not stopped laughing for a quarter of an hour.",
+      "Back on the road, the wagon creaks on, and the boy on the seat keeps glancing over his shoulder at the marsh with a face that is trying very hard not to laugh again.",
+      "Along the riverbank a fisherman has stopped his boat to watch the whole business, and he is laughing so hard that he has to hold on to the oars, and nobody has the heart to tell him to be quiet.",
       "But the raiders are not finished. They know the pines and they know the roads, and by tomorrow they will be looking for you. You could go to the Works and confess everything before they do. Or you could vanish among the Horde villages, where nobody asks questions and a good story buys a good supper."
      ],
      "audio": "audio/lore/book4-ch89.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.17,
-        11.62
-       ],
-       [
-        12.12,
-        26.75
-       ],
-       [
-        27.25,
-        33.59
-       ],
-       [
-        33.91,
-        39.94
-       ],
-       [
-        40.44,
-        41.04
-       ],
-       [
-        41.54,
-        47.04
-       ],
-       [
-        48.14,
-        63.29
-       ]
-      ],
-      "cues": [
-       [
-        40.49,
-        "squelch",
-        1
-       ]
-      ],
-      "duration": 63.89
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -15645,61 +14658,13 @@ window.FGW_LORE = {
       "Sela looks at it. She does not look at you.",
       "The fifteenth cracks too.",
       "\"Two in twenty,\" says the quartermaster, quickly. \"That's not bad. That's ten in a hundred. Some always break.\" He is already loading the others onto the wagon. \"They go out with the guard tomorrow. Nobody'll know.\"",
+      "On the wagon, one bolt sits in the wrong box, with a hair crack down its shaft that you can see only if you look for it. You are the only person who has looked.",
       "The wagon leaves at dawn, for the ford, where the Horde has been seen.",
       "Sela still has not said a word. She has gone back to her own forge and started hitting something very hard.",
       "You could take the whole batch off the wagon tonight, tell Sela everything, and remake them properly. It would take weeks, and cost you the bonus and more. Or you could leave them where they are. Two in twenty. Some always break."
      ],
      "audio": "audio/lore/book4-ch92.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.39,
-        6.16
-       ],
-       [
-        6.66,
-        23.57
-       ],
-       [
-        24.07,
-        28.62
-       ],
-       [
-        29.12,
-        31.15
-       ],
-       [
-        31.65,
-        47.05
-       ],
-       [
-        47.55,
-        50.64
-       ],
-       [
-        51.14,
-        53.49
-       ],
-       [
-        53.99,
-        67.18
-       ],
-       [
-        67.68,
-        72.03
-       ],
-       [
-        72.53,
-        78.98
-       ],
-       [
-        80.08,
-        91.98
-       ]
-      ],
-      "cues": [],
-      "duration": 92.58
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -15740,43 +14705,11 @@ window.FGW_LORE = {
       "Then the orders start.",
       "They come in two kinds, and you can tell which is which by who brings them. Soldiers bring one kind. The Horde keeps coming out of the mist at the river, and the barracks needs crossbows, a hundred of them, and bolts by the barrel. It is good work. You know how. The trigger is yours.",
       "Farmers bring the other kind. The Works is building itself again on bare ground, and the farms need ploughs and hoes and scythes and the iron bands for barrels and the hinges for barn doors. They need them before the spring, or nothing gets planted, and there is no harvest, and the barracks has no bread.",
+      "On the hill below the castle, the first sparks fly up from the new forge chimney, and the workers cheer as if the fire had made a promise they had been waiting a whole year to hear.",
       "You have one forge, one fire, and one pair of hands. Each order is important. Each one would keep you busy all winter."
      ],
      "audio": "audio/lore/book4-ch93.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.56,
-        8.23
-       ],
-       [
-        8.73,
-        24.07
-       ],
-       [
-        24.57,
-        28.77
-       ],
-       [
-        29.27,
-        31.4
-       ],
-       [
-        31.9,
-        46.51
-       ],
-       [
-        47.01,
-        63.12
-       ],
-       [
-        64.22,
-        71.77
-       ]
-      ],
-      "cues": [],
-      "duration": 72.37
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -15979,49 +14912,11 @@ window.FGW_LORE = {
       "*Tick.*",
       "Juno finds you there at dawn, with chalk on your hands and the Heart warm under your cheek.",
       "\"Careful,\" says Juno, very quietly. \"It remembers everyone who ever touched it. It will remember you.\"",
+      "Pim has come down the cellar stairs with a lamp, and stands at the bottom, pretending not to listen. The ledger under one arm says the Heart was wound on the first day of the year, and that somebody, very long ago, wrote a note in the margin that no one has yet been able to read.",
       "There are two things you could do with what you have heard. You could write it all down, slowly, in a book that could outlast you. Or you could try to hurry it, to wake the Heart faster, and see what a quicker tick would give the Works."
      ],
      "audio": "audio/lore/book4-ch96.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.41,
-        9.91
-       ],
-       [
-        10.41,
-        25.26
-       ],
-       [
-        25.76,
-        33.48
-       ],
-       [
-        33.98,
-        34.58
-       ],
-       [
-        35.08,
-        40.31
-       ],
-       [
-        40.81,
-        48.0
-       ],
-       [
-        49.1,
-        60.6
-       ]
-      ],
-      "cues": [
-       [
-        34.03,
-        "tick",
-        1
-       ]
-      ],
-      "duration": 61.2
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -16053,39 +14948,12 @@ window.FGW_LORE = {
       "The Witch folds her arms. \"They call me the Witch and it is fine. It is a good job. I look after what the marsh forgets.\"",
       "She gives you a cup of something that tastes of moss and honey. It is better than it sounds.",
       "\"The Works wants my lanterns out,\" says the Witch, pleasantly. \"They think they are a danger. Perhaps they are. Perhaps you will tell me what you think.\"",
+      "Behind you on the boards, one of the blue jars has come loose from its reed and is drifting after you, very slowly, the way a dog follows someone it has already decided to like.",
+      "A bell somewhere out on the water rings once for the hour, and every jar on the boardwalk gives a faint answering glow, as if the marsh were checking that everyone was still awake.",
       "You could stay and talk until dawn, and hear what a woman who keeps lights has learned. Or you could do what the Works asks, quietly, one jar at a time, and let the marsh grow dark."
      ],
      "audio": "audio/lore/book4-ch97.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.43,
-        10.08
-       ],
-       [
-        10.58,
-        24.94
-       ],
-       [
-        25.44,
-        33.88
-       ],
-       [
-        34.38,
-        39.89
-       ],
-       [
-        40.39,
-        50.52
-       ],
-       [
-        51.62,
-        61.71
-       ]
-      ],
-      "cues": [],
-      "duration": 62.31
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -16130,43 +14998,12 @@ window.FGW_LORE = {
       "*Scratch.*",
       "She draws a square on the flagstone, then a circle, then something between that makes your eyes ache.",
       "Juno folds her arms. \"The battle runes are fast and loud and they win wars. The cold blue ones, from the mine, are slow and strange and they hold things still. I need someone to teach one of them. Perhaps both. Perhaps neither, and you go back to the marsh with your books and your lantern.\"",
+      "On the cobbles below, a row of children sits with their slates on their knees, waiting for the first lesson, and a very small girl is already drawing a tower on hers with great confidence.",
+      "Down the lane, a cart of slates is being unloaded at the gate, and the boy who carries them stops to watch the girl with the tower, and grins at her drawing as though it were the best thing he has seen all week.",
       "Whatever you choose, the tower will remember it."
      ],
      "audio": "audio/lore/book4-ch98.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.26,
-        8.01
-       ],
-       [
-        8.51,
-        22.57
-       ],
-       [
-        23.07,
-        35.69
-       ],
-       [
-        36.19,
-        37.2
-       ],
-       [
-        37.7,
-        43.65
-       ],
-       [
-        44.15,
-        62.66
-       ],
-       [
-        63.76,
-        67.09
-       ]
-      ],
-      "cues": [],
-      "duration": 67.69
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -16294,43 +15131,12 @@ window.FGW_LORE = {
       "You have herbs for perhaps six people, and bandages for four. The Works' healer, on the next wagon, is watching you over the rim of her cup. She has not said anything. She has not needed to.",
       "The Horde boy has noticed the herbs. He has also noticed that the Works guard has noticed.",
       "\"I don't mind waiting,\" he says, which is a lie, and he knows it is, and so does everyone.",
+      "Somewhere behind the wagons, someone has been stealing your herbs, a little at a time, every night this week. You have not decided yet whether to mind.",
+      "On the far side of the wagons, a Horde boy is sleeping with his head on a sack of bandages, one hand curled round a spoon. Nobody moves him. The healer on the next wagon has tucked a blanket over his feet.",
       "You could treat everyone, and spend what you have, and see what it buys. Or you could treat only the people of the Works, and keep the rest of the supplies for when you need them."
      ],
      "audio": "audio/lore/book4-ch100.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.41,
-        9.36
-       ],
-       [
-        9.86,
-        28.18
-       ],
-       [
-        28.68,
-        29.75
-       ],
-       [
-        30.25,
-        40.92
-       ],
-       [
-        41.42,
-        47.07
-       ],
-       [
-        47.57,
-        53.85
-       ],
-       [
-        54.95,
-        64.36
-       ]
-      ],
-      "cues": [],
-      "duration": 64.96
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -16435,46 +15241,15 @@ window.FGW_LORE = {
       "Fever runs through the wagons like rats through a barn.",
       "It starts with the little ones, the ones who sleep on top of the sacks. Then the cook, then the cook's mate, then three of the guards. By the third morning the whole road has a smell of vinegar and wet wool, and the quiet is the loudest thing you have ever heard.",
       "Juno comes to find you at dusk with a rune scratched on her sleeve in cold blue chalk.",
+      "On the shelf above the wagon bed, behind the herb jars, there is a small tin with Oda's handwriting on the lid. You have walked past it every day since the road began, and you have never opened it.",
       "Juno pauses. \"I have a cure. Probably. It is untested. It worked once, on a mouse. It was a very large mouse.\"",
       "*Splash.*",
       "Behind her, someone is boiling water in every pot the wagons own. The healers have already begun burning the bedding, bale by bale, and the smoke goes up grey into the evening.",
+      "Outside the wagon, a man is pushing a barrel of boiled water across the mud, and the steam rises round him like a cloud, so that for a moment he looks like one of the Witch's lights come to find a lost child.",
       "You have a choice to make before the night is out. You could follow the old rules: boiled water, burned cloth, clean hands. Slow, sure, and unlikely to save everyone. Or you could try Juno's rune, and see what a mouse has taught you."
      ],
      "audio": "audio/lore/book4-ch102.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.77,
-        8.53
-       ],
-       [
-        9.03,
-        22.49
-       ],
-       [
-        22.99,
-        28.66
-       ],
-       [
-        29.16,
-        37.54
-       ],
-       [
-        38.04,
-        39.08
-       ],
-       [
-        39.58,
-        49.61
-       ],
-       [
-        50.71,
-        63.68
-       ]
-      ],
-      "cues": [],
-      "duration": 64.28
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -16535,44 +15310,13 @@ window.FGW_LORE = {
       "\"All of them,\" you say. \"Depending.\"",
       "*Scrape, scrape.*",
       "The hill is warmer by the second week. A line of stones holds the wind back. A bee finds the thyme.",
-      "The healers' books list four hundred herbs. You could try to grow every one, row after row, and make a garden that could answer any question. Or you could teach the young ones to grow what they need, and let the garden spread by their hands instead of yours.",
+      "The healers' books list four hundred herbs. On the shelf in the shed at the back of the hill there is a tin with Oda's handwriting on the lid, shelved between the seed packets. It is the same handwriting as the note under the tin in the meadow. Nobody has asked what is inside it.",
+      "You could try to grow every one, row after row, and make a garden that could answer any question. Or you could teach the young ones to grow what they need, and let the garden spread by their hands instead of yours.",
+      "The wind drops for a moment, and the smell of thyme and damp earth rises from the new beds, sharp and sweet, as if the hill itself had decided to be grateful.",
       "Either way, the hill will not be bare for long."
      ],
      "audio": "audio/lore/book4-ch103.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.86,
-        10.81
-       ],
-       [
-        11.31,
-        28.27
-       ],
-       [
-        28.77,
-        32.78
-       ],
-       [
-        33.28,
-        34.76
-       ],
-       [
-        35.26,
-        41.68
-       ],
-       [
-        42.18,
-        55.87
-       ],
-       [
-        56.97,
-        60.05
-       ]
-      ],
-      "cues": [],
-      "duration": 60.65
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -16615,43 +15359,12 @@ window.FGW_LORE = {
       "*Creak.*",
       "\"Sir,\" says the soldier, in a voice like gravel in a bucket. \"Or madam. I am not sure which. It has been some time. What would you have me do?\"",
       "He does not seem angry. He does not seem anything. Behind him, the grave field is quiet, and a long way off Crow is standing in the doorway of his hut with his mouth open.",
+      "Inside his coat, folded small, is a letter. He holds it out to you as if he has been waiting a very long time for someone to take it.",
+      "The grave field beyond the soldier is grey in the early light, and one by one the other stones begin to tremble very slightly, as if they were listening to see whether he will call them too.",
       "You could make the soldier dig for you, and see what a dead man can do that a living one cannot. Or you could lay him to rest again, quickly, before the others hear."
      ],
      "audio": "audio/lore/book4-ch104.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.92,
-        9.17
-       ],
-       [
-        9.67,
-        26.73
-       ],
-       [
-        27.23,
-        31.31
-       ],
-       [
-        31.81,
-        32.77
-       ],
-       [
-        33.27,
-        42.45
-       ],
-       [
-        42.95,
-        52.93
-       ],
-       [
-        54.03,
-        62.95
-       ]
-      ],
-      "cues": [],
-      "duration": 63.55
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -16701,39 +15414,11 @@ window.FGW_LORE = {
       "*Sigh.*",
       "In the morning the grave field is yours. You have a spade, a dead man's boots, a bean row half dug and a skill you do not quite trust. The ashes of the black book are in the stove, and every so often a flake of them lifts and goes up the chimney like a small black bird.",
       "The meadow is quiet. The Works is calling for healers. The graves need keeping.",
+      "On the third day, Ada comes up the hill with a basket of bread and stands at the gate without knocking. She has heard the news from the Works, and she has heard about the field. She does not ask what you are going to do with it. She only asks whether you know how to pick beans without crushing them, and when you say you are learning, she sits down on the step to watch.",
       "You could walk to the Keep and join the healers, and put what you know to a use the living can see. Or you could keep the field honestly, as Crow did, and tend its graves and its beans for whoever needs them."
      ],
      "audio": "audio/lore/book4-ch105.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.64,
-        7.63
-       ],
-       [
-        8.13,
-        21.78
-       ],
-       [
-        22.28,
-        23.22
-       ],
-       [
-        23.72,
-        38.19
-       ],
-       [
-        38.69,
-        43.81
-       ],
-       [
-        44.91,
-        55.85
-       ]
-      ],
-      "cues": [],
-      "duration": 56.45
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -16769,39 +15454,12 @@ window.FGW_LORE = {
       "*Thud.*",
       "In the grave field the silent workers stand in rows, rust-red and patient, with their spades on their shoulders. They have finished the new wall in a night. They have mended the bridge. They have not said a word, because they cannot. They look at you with empty eyes, waiting for the next thing.",
       "There is a pit behind the hill, an old battlefield, where hundreds more lie under the grass. You can feel them from here, a cold weight, like a stone at the bottom of a well. You could raise the whole Horde pit, and have more help than the valley has ever seen.",
+      "At the edge of the village, a lone dog stands with its hackles up, growling at the grave field and refusing to move, while its owner calls and calls from a doorway it has been told to keep shut.",
+      "Further up the path, a row of tall white stones marks the boundary of the field, and somebody has tied a bunch of wild flowers to each one, pale yellow and faintly crooked, the work of people who were not sure whether they were allowed.",
       "Or you could stop before it is too late, and ask what the villagers need from you that is not this."
      ],
      "audio": "audio/lore/book4-ch106.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.09,
-        9.85
-       ],
-       [
-        10.35,
-        21.63
-       ],
-       [
-        22.13,
-        23.05
-       ],
-       [
-        23.55,
-        38.42
-       ],
-       [
-        38.92,
-        52.62
-       ],
-       [
-        53.72,
-        59.37
-       ]
-      ],
-      "cues": [],
-      "duration": 59.97
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -16863,43 +15521,12 @@ window.FGW_LORE = {
       "The whole valley can hear it. From the hill, someone is ringing the bell, over and over, as fast as a hand can pull. In the meadow, doors bang. A dog runs by with a loaf in its mouth.",
       "The captain of the dead, a tall figure with no jaw, steps forward and kneels. The rest of the army kneels with it, with a sound like a thousand pots being set down.",
       "\"We wait,\" it says, in a voice like wind in a chimney. \"Command us.\"",
+      "A child on the hill has stopped ringing the bell. She is holding the rope with both hands, not pulling, and looking at the captain of the dead with her mouth open. Nobody has told her what to do. Nobody has told you either.",
+      "In the valley behind, a bell begins to ring, then another, until the whole village is ringing, and every bell seems to be saying the same thing: come home, come home.",
       "You have one chance to say something that matters. You could command them to stand still and wait, and keep them there. Or you could let them go wherever they like, and see where hundreds of dead feet carry them."
      ],
      "audio": "audio/lore/book4-ch107.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.86,
-        10.38
-       ],
-       [
-        10.88,
-        24.24
-       ],
-       [
-        24.74,
-        27.02
-       ],
-       [
-        27.52,
-        38.12
-       ],
-       [
-        38.62,
-        48.11
-       ],
-       [
-        48.61,
-        53.95
-       ],
-       [
-        55.05,
-        66.08
-       ]
-      ],
-      "cues": [],
-      "duration": 66.68
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -16990,43 +15617,12 @@ window.FGW_LORE = {
       "A goat follows you through the street and eats the corner of your map.",
       "A woman with a ladle waves you into her kitchen without asking who you are, and fills a bowl, and puts it in your hands. It is a stew with too much barley and not enough salt, and you have never eaten anything so welcome.",
       "\"The ones at the wall,\" she says, in the Horde's slow, kind speech, \"are the young men who could not get a farm. Don't take them for us.\"",
+      "Up the valley road, past the last goat pen, a granary stands with its door open and nothing inside. Someone has painted GRUB on the gatepost, badly, in red. Nobody has asked you to help.",
+      "On the road out of the village, a line of goats crosses in front of the cart and stops in the middle of the track, staring at you as if you had come to take their place.",
       "You could stay here and live among these people as a friend. Or you could carry their news back to the Works, which has never heard any of it."
      ],
      "audio": "audio/lore/book4-ch109.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.98,
-        8.33
-       ],
-       [
-        8.83,
-        24.83
-       ],
-       [
-        25.33,
-        26.19
-       ],
-       [
-        26.69,
-        30.8
-       ],
-       [
-        31.3,
-        43.42
-       ],
-       [
-        43.92,
-        53.31
-       ],
-       [
-        54.41,
-        62.22
-       ]
-      ],
-      "cues": [],
-      "duration": 62.82
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -17069,39 +15665,12 @@ window.FGW_LORE = {
       "*Rumble.*",
       "The Baron's paymaster is sitting on the front bench, humming. He sees you looking, and smiles, and puts one finger to his lips. It is not a threat. It is something worse. It is an invitation.",
       "You have the Baron's books on your lap. The numbers do not add up, and the difference between what the Baron says he has and what he has is exactly the size of a wagon.",
+      "The driver looks back at you once, then away, and you can tell he has counted the bars too. Ahead on the road, the Works' tollhouse is coming into view, with its tollkeeper, its ledger, and a clerk who has not yet noticed the difference between what the cart says and what the cart carries.",
+      "On the bridge over the stream, the Works' tollkeeper stands with his lantern raised, watching the wagon come nearer, and he is counting too. You can see his lips moving.",
       "You could keep the books straight, as an honest clerk should, and say what you saw. Or you could skim a little of the brass for yourself, and see how long the Baron stays quiet. Or you could make a far bigger bargain."
      ],
      "audio": "audio/lore/book4-ch110.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.88,
-        10.25
-       ],
-       [
-        10.75,
-        22.59
-       ],
-       [
-        23.09,
-        24.03
-       ],
-       [
-        24.53,
-        35.33
-       ],
-       [
-        35.83,
-        45.02
-       ],
-       [
-        46.12,
-        57.3
-       ]
-      ],
-      "cues": [],
-      "duration": 57.9
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -17150,49 +15719,12 @@ window.FGW_LORE = {
       "You are the one who knows both languages. When the Horde grandmother says \"this is too dear\" and the Works' tradesman says \"this is a gift\", you are the one who gets them to say the same thing.",
       "It is tiring and it is lovely.",
       "The first trade is a bag of salt for a bolt of wool, and the whole street watches it change hands. Behind you, Horde children have found Works children, and between them they have invented a game with no rules at all.",
+      "Not everyone is pleased. A man from the Works calls the Horde traders thieves, and a Horde woman says the Works' wool is shoddy. You hear both of them, and you know both of them are a little bit right.",
+      "At the end of the market, a stall has been set up with a sign in two languages, and the children of both peoples are arguing over which of the signs is right, loudly and happily.",
       "You could carry the first great trade between the two peoples, and see how far it goes. Or you could teach the Horde children the Works' letters, so the next trade can be written down."
      ],
      "audio": "audio/lore/book4-ch111.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.98,
-        9.72
-       ],
-       [
-        10.22,
-        25.03
-       ],
-       [
-        25.53,
-        26.13
-       ],
-       [
-        26.63,
-        40.35
-       ],
-       [
-        40.85,
-        43.58
-       ],
-       [
-        44.08,
-        55.88
-       ],
-       [
-        56.98,
-        66.86
-       ]
-      ],
-      "cues": [
-       [
-        25.58,
-        "click",
-        1
-       ]
-      ],
-      "duration": 67.46
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -17305,39 +15837,12 @@ window.FGW_LORE = {
       "*Pop.*",
       "The second is Mott, who is asleep. He is always asleep. He sits on a stool at the back of the tent, chin on his chest, snoring softly through a beard like a bird's nest. Everyone says he is the cleverest of them all. Nobody has ever seen him open his eyes for long.",
       "Hobb leans closer. \"Welcome. Sit. Eat. Talk. There is no hurry. There is never a hurry. Except for Mott's soup, which does not keep.\"",
+      "Mott's eyes are closed, but his lips move, slowly, around a question he seems to have been carrying for a long time. \"Does the Works count the dead?\" he asks, to nobody in particular. Hobb pretends not to hear. Your speech is ready, and it has three parts, and not one of them is about the dead.",
+      "Behind the captains' tent, a line of Horde soldiers is sitting in the grass, cleaning their boots, and one of them looks up at you and nods, as if to say the answer will come when the captains have finished their soup.",
       "You came to speak for the Works. You could start with Hobb on his hill, or you could wake Mott, and find out whether the stories are true."
      ],
      "audio": "audio/lore/book4-ch113.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.81,
-        11.47
-       ],
-       [
-        11.97,
-        24.49
-       ],
-       [
-        24.99,
-        25.75
-       ],
-       [
-        26.25,
-        40.73
-       ],
-       [
-        41.23,
-        52.23
-       ],
-       [
-        53.33,
-        60.61
-       ]
-      ],
-      "cues": [],
-      "duration": 61.21
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -17439,43 +15944,12 @@ window.FGW_LORE = {
       "*Splash.*",
       "\"She will be back,\" says Dunya, coming down the hill with mud to her knees. \"Not for the wall. For the road behind it. She is not stupid.\"",
       "The marsh is dark and long and full of reeds. The hill behind you is high and quiet and has a view of the whole valley.",
+      "On the hill, Dunya has her long spear across her knees, and she is counting the Iron Captain's soldiers as they walk back into the reeds. She does not say the number out loud. You can see her lips moving, and that she is getting the same answer you are.",
+      "At the far end of the wall, the Iron Captain's soldiers are already climbing back over the broken stones, laughing among themselves, carrying their shields on their shoulders like buckets of water.",
       "You could hold the hill with Dunya, and keep the road safe from above. Or you could go after the Iron Captain, into the marsh, where the reeds hide everything and the ground is a trick."
      ],
      "audio": "audio/lore/book4-ch115.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.86,
-        9.02
-       ],
-       [
-        9.52,
-        21.01
-       ],
-       [
-        21.51,
-        36.98
-       ],
-       [
-        37.48,
-        38.53
-       ],
-       [
-        39.03,
-        47.73
-       ],
-       [
-        48.23,
-        55.46
-       ],
-       [
-        56.56,
-        66.33
-       ]
-      ],
-      "cues": [],
-      "duration": 66.93
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -17513,49 +15987,12 @@ window.FGW_LORE = {
       "The Heart is far away, but you can still hear it, if you keep very still. It is quieter here, and slower. Down in the valley, the gate glows silver and the Rust King's tower stands against the sky like a candlestick.",
       "\"Tomorrow,\" says Tobin, without looking up. \"I want the lantern guarded. Someone has to. Someone steady.\"",
       "\"Or,\" says Dunya, from the watch, \"someone has to lead the last charge. Someone loud.\"",
+      "Down the hill, at the old ford, the water is loud in the dark. Whoever holds the far bank tomorrow will have to hold it alone for a while, and everybody knows it.",
+      "Behind the hill, the stars are very bright, and somewhere in the camp a soldier is trying to tune a fiddle, plucking each string in turn with the wrong fingers and wincing at every note.",
       "You have until dawn to decide which of them you are. You could guard Tobin's lantern on the hill. You could lead the charge at first light. Or you could slip away into the dark, and let someone else decide how the war ends."
      ],
      "audio": "audio/lore/book4-ch116.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.88,
-        9.93
-       ],
-       [
-        10.43,
-        26.5
-       ],
-       [
-        27.0,
-        27.6
-       ],
-       [
-        28.1,
-        40.15
-       ],
-       [
-        40.65,
-        48.49
-       ],
-       [
-        48.81,
-        55.46
-       ],
-       [
-        56.56,
-        68.23
-       ]
-      ],
-      "cues": [
-       [
-        27.05,
-        "tick",
-        1
-       ]
-      ],
-      "duration": 68.83
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -17777,45 +16214,12 @@ window.FGW_LORE = {
       "*Clang!*",
       "Sefa takes a breath. \"I need both your hands. I need them now. I need them over here.\"",
       "There are three people on the ground you can see, and two more you can hear. The bell sways, ringing a little less each time, as the rope frays. Beyond the wall, in the open ground between the lines, someone is calling for water.",
+      "Above the courtyard the monastery's bell goes on swinging, and every swing pulls a little more of the frayed rope through the old beam. It will hold for one more ring, perhaps two. Nobody has the time to look up and count them.",
+      "In the monastery gate, a monk is holding a basin of cool water, offering it to each runner who comes through, and each runner takes a single sip and then runs on without a word.",
       "You could sit with a dying man until the bell stops, and be there at the end. You could run the wounded back under the arrows, one after another, as fast as your legs will carry you. Or you could crawl out alone between the lines to the one who is calling."
      ],
      "audio": "audio/lore/book4-ch119.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.26,
-        8.16
-       ],
-       [
-        8.66,
-        24.88
-       ],
-       [
-        25.38,
-        25.98
-       ],
-       [
-        26.48,
-        32.72
-       ],
-       [
-        33.22,
-        45.42
-       ],
-       [
-        46.52,
-        59.58
-       ]
-      ],
-      "cues": [
-       [
-        25.43,
-        "clang",
-        1
-       ]
-      ],
-      "duration": 60.18
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -17857,43 +16261,12 @@ window.FGW_LORE = {
       "*Drip.*",
       "A monk comes to find you. He is a thin man with a face like a spoon.",
       "Hal waits, head on one side. \"We have a Horde captain. Wounded. He does not speak. He has a plume in his hat. Will you come?\"",
+      "Nobody has asked whether you can hear the tune he hums under his breath. You can. It has a Horde shape to it, and you know another tune that fits it perfectly.",
+      "On the cold stone of the courtyard, a line of wounded sits in the sun, each one with a bandage the colour of the sky. The monks have taken care to give each of them a small wooden spoon.",
       "You could go to him and heal him, whoever he is, and see what comes of it. Or you could stay in the long room and teach the monks to stitch, so every bed has a pair of hands."
      ],
      "audio": "audio/lore/book4-ch120.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.01,
-        9.93
-       ],
-       [
-        10.43,
-        26.09
-       ],
-       [
-        26.59,
-        38.47
-       ],
-       [
-        38.97,
-        39.85
-       ],
-       [
-        40.35,
-        45.06
-       ],
-       [
-        45.56,
-        54.69
-       ],
-       [
-        55.79,
-        65.41
-       ]
-      ],
-      "cues": [],
-      "duration": 66.01
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -18039,39 +16412,12 @@ window.FGW_LORE = {
       "*Hush.*",
       "It holds. For a long time it holds. Beside you, the ash wizard, a stooped man with a beard full of ash, is muttering the other half of the rune with his eyes closed. His hands are shaking.",
       "Then, on the left edge of the cloud, something tears. A thin bright seam, like a ripped sleeve. The Horde arrows begin to fall faster, and the first of them lands in the grass beside your foot.",
+      "Somewhere behind the lines a horn sounds twice, and then a third time, which is what the Works has agreed should mean that the cloud is holding and nobody should panic. Nobody on the hill believes it, but everybody on the hill is glad to hear it.",
+      "Along the ridge, the Works' trumpeters are sounding the change of watch, and the notes roll out across the hill and come back again from the far slope, slightly out of tune.",
       "You can feel it clearly now. Half the cloud is yours. Half is his. And the whole cloud, if you want it, could be pulled onto yourself. You could hold your half until dawn, as steadily as you can. Or you could pull it all."
      ],
      "audio": "audio/lore/book4-ch122.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.94,
-        9.02
-       ],
-       [
-        9.52,
-        23.38
-       ],
-       [
-        23.88,
-        24.78
-       ],
-       [
-        25.28,
-        35.99
-       ],
-       [
-        36.49,
-        47.33
-       ],
-       [
-        48.43,
-        60.09
-       ]
-      ],
-      "cues": [],
-      "duration": 60.69
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -18229,39 +16575,12 @@ window.FGW_LORE = {
       "*Clank, clank.*",
       "Somebody has put a crown on a cushion at the foot of the carpet. It is plain iron, a little bent, with a ring of old rust around the rim. A Horde captain stands beside it with her helmet in her hands.",
       "The horde captain glances away. \"Take it. We would rather it were you.\"",
+      "In the courtyard outside, the rusted army has begun to stand in neat rows, one behind another, waiting for orders that nobody has given. The gate guards watch from the walls, quite still, and nobody dares to speak.",
+      "Behind the rusted line, the great doors of the Rust Gate stand wide, and the cold morning light slants down the stone steps onto a carpet that nobody has walked on for a very long time.",
       "You could take the crown and hold the gate for as long as you like. You could wear it into the throne room, where the old King is sleeping. Or you could do something stranger: leave the crown where it lies, or lock it away somewhere it will never be found, or walk out into the valley with a lantern and a friend."
      ],
      "audio": "audio/lore/book4-ch125.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.15,
-        9.25
-       ],
-       [
-        9.75,
-        25.13
-       ],
-       [
-        25.63,
-        27.3
-       ],
-       [
-        27.8,
-        39.02
-       ],
-       [
-        39.52,
-        44.16
-       ],
-       [
-        45.26,
-        60.4
-       ]
-      ],
-      "cues": [],
-      "duration": 61.0
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -18316,7 +16635,7 @@ window.FGW_LORE = {
       "Behind you, the rusted army begins to fall. It goes quietly, rank by rank, helmet by helmet, with a long sigh like sand through a sieve. A spear drops. A breastplate folds. Within a minute the whole room is a heap of red dust.",
       "The crown slips from your head and rolls across the floor.",
       "Nobody punishes you. The King simply looks at you with great sadness, and nods, and says, \"Go home.\"",
-      "What you left behind: an iron crown, a heap of red dust, and a question nobody has ever answered.",
+      "What you left behind: an iron crown, a heap of red dust, and a question nobody has yet answered.",
       "Why it ended this way: You put on a power that was not yours to wear, and the old King only asked why. When you cannot answer why, perhaps that is the answer. Asking first would have been wiser than wearing it.",
       "You can go back to the last knot, and choose again."
      ],
@@ -18384,39 +16703,12 @@ window.FGW_LORE = {
       "*Rustle.*",
       "Outside, the camp is asleep. A single guard walks the line, humming. The ford is three hours away on foot.",
       "You turn the letter over. On the back there is a second line, in a different hand: *If you are reading this, someone wants you at the meeting more than they want Tobin at the ford.*",
+      "Across the camp, the lamp in Tobin's tent is still burning, and you can see his shadow bent over a map. He has not slept properly since the truce talks began. You think about waking him, and about how he would look at you if he found out that you had read this letter first.",
+      "On the floor of the tent, a single candle has burned down to a stub, and the wax has run across the paper in a pale line, as if something had tried to write under the letter and given up.",
       "The night is very still. You could carry it to Tobin before dawn and warn him in plain words. You could use it, quietly, to bargain with both sides. Or you could go to the meeting alone, and find out who is so interested in you."
      ],
      "audio": "audio/lore/book4-ch128.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.05,
-        11.62
-       ],
-       [
-        12.12,
-        23.0
-       ],
-       [
-        23.5,
-        24.52
-       ],
-       [
-        25.02,
-        31.7
-       ],
-       [
-        32.2,
-        41.39
-       ],
-       [
-        42.49,
-        54.72
-       ]
-      ],
-      "cues": [],
-      "duration": 55.32
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -18596,39 +16888,12 @@ window.FGW_LORE = {
       "*Clank, clank, clank.*",
       "On the other side of the river, the other work, Osric's bridge, stands half finished. Without the tank to haul the stones across, it will not be done before the winter.",
       "Sela, the smith, stands at the foundry door with her arms folded and her head on one side. She is not saying anything. She is waiting to see what you do.",
+      "The smiths gather at the foundry door to watch the tank go, and nobody cheers now. Someone at the back is quietly saying a short prayer. Sela puts a hand on your arm, briefly, as if she wants to say something and has decided it is better left unsaid.",
+      "Beside the foundry door, a stack of spare bolts gleams in the sun, and a boy from the village is counting them out loud, very carefully, into a wooden box, as if they were eggs.",
       "You could go with the tank as its mechanic and keep it running through the gate. Or you could stay and keep the foundry going, and trust that someone else will drive."
      ],
      "audio": "audio/lore/book4-ch131.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.05,
-        10.49
-       ],
-       [
-        10.99,
-        25.26
-       ],
-       [
-        25.76,
-        28.04
-       ],
-       [
-        28.54,
-        37.84
-       ],
-       [
-        38.34,
-        47.2
-       ],
-       [
-        48.3,
-        57.21
-       ]
-      ],
-      "cues": [],
-      "duration": 57.81
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -18684,47 +16949,11 @@ window.FGW_LORE = {
       "On the fourth morning, Teodor sends for you.",
       "He is waiting at the gate in a good cloak, with the face of a man who has been planning something for a long time. He has a letter in his hand. It is sealed, and the seal is the Works', and the writing on the outside is the King's.",
       "Teodor looks at you. \"A truce. If you will carry it. If you will promise whatever you must.\"",
+      "Through the night, the captains talk, and you listen, and each of them says something a little different about the same wall. Hobb says the wall was built to keep people out. Mott says the wall was built to keep people in. Nobody has yet asked what the people behind it want.",
       "You could carry the first word of a truce to the King, plainly, as you were asked. Or you could promise the captains anything at all to end the war fast, and trust you can keep every word."
      ],
      "audio": "audio/lore/book4-ch132.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.07,
-        7.61
-       ],
-       [
-        8.11,
-        20.95
-       ],
-       [
-        21.45,
-        22.35
-       ],
-       [
-        22.85,
-        33.63
-       ],
-       [
-        34.13,
-        37.33
-       ],
-       [
-        37.83,
-        50.19
-       ],
-       [
-        50.69,
-        57.34
-       ],
-       [
-        58.44,
-        68.79
-       ]
-      ],
-      "cues": [],
-      "duration": 69.39
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -18766,39 +16995,11 @@ window.FGW_LORE = {
       "Everybody comes. Traders from the far valleys with wool and wine. Horde families from the new villages on the far side of the gate, with leather and honey and strange spices nobody has a name for. Farmers. Smiths. Councillors. Spies, probably. Everybody needs something, and everybody has something to sell, and you stand in the middle of it all and make it fit together.",
       "You are good at it. All those years on the roads taught you what people want and what they are hiding. You can tell, when a trader puts a sack on your counter, whether it is full of what they say it is.",
       "Your trading house can be two things. It can be the most honest house in the valley, the one with the books that always balance, where a Horde grandmother and a council clerk get exactly the same price.",
+      "Or you could quietly take a share of every shop on the square, and let the deeds stand in other people's names.",
       "Or it can trade in something worth more than wool and honey. Because everybody who comes through your door also brings news, whether they mean to or not. Who is buying iron. Who is short of money. Which councillor is quarrelling with which. In a new valley, with a new council and an old war only just over, knowing things first is worth a great deal."
      ],
      "audio": "audio/lore/book4-ch133.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.2,
-        12.24
-       ],
-       [
-        12.74,
-        24.79
-       ],
-       [
-        25.29,
-        44.75
-       ],
-       [
-        45.25,
-        55.83
-       ],
-       [
-        56.33,
-        67.23
-       ],
-       [
-        68.33,
-        85.8
-       ]
-      ],
-      "cues": [],
-      "duration": 86.4
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -18869,39 +17070,12 @@ window.FGW_LORE = {
       "*Honk.*",
       "A boy on the end of the line is trying not to laugh at the goose. You can hear him doing it from the other side of the square.",
       "Dunya, on the wall behind you, calls down that a cattle thief has been seen in the hills. Behind her, the captain of the watch is retiring, and the badge is yours if you want it.",
+      "The young watch take their first shift at the market gate with great seriousness, and get the pig arguments wrong twice before lunch. One of them, a tall girl with a whistle, has already started settling disputes with a stick and a wink, and the square is quieter for it.",
+      "At the far end of the square, a fountain has been built since the truce, with a bronze fish spouting water into a basin where the children dip their hands on hot afternoons and shriek at the cold.",
       "You could keep the watch strict, and make it the best in the valley. You could take the captain's badge and the long summer it brings. Or you could chase the cattle thieves into the hills yourself, alone."
      ],
      "audio": "audio/lore/book4-ch134.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.98,
-        8.97
-       ],
-       [
-        9.47,
-        24.45
-       ],
-       [
-        24.95,
-        25.91
-       ],
-       [
-        26.41,
-        33.24
-       ],
-       [
-        33.74,
-        44.08
-       ],
-       [
-        45.18,
-        55.44
-       ]
-      ],
-      "cues": [],
-      "duration": 56.04
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -19140,51 +17314,11 @@ window.FGW_LORE = {
       "\"Hire new ones,\" says the thin man with the clean hands, behind you. \"There are Horde families in the new villages who'd work for half. They're desperate. They won't strike.\"",
       "You think about that. The Horde families are desperate. They would work for half. And the hundred at the gate would have nothing.",
       "Or you could put on your coat, and go down the stairs, and walk out into the rain to the gate, and stand in front of them, and listen.",
+      "Behind the line, the brass works' chimney stands silent for the first time in years, and a crow has come to sit on its top, looking down at the strikers with what seems like mild disapproval.",
       "It is still raining. Nobody at the gate has moved."
      ],
      "audio": "audio/lore/book4-ch138.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.79,
-        7.48
-       ],
-       [
-        7.98,
-        20.91
-       ],
-       [
-        21.41,
-        31.75
-       ],
-       [
-        32.25,
-        35.48
-       ],
-       [
-        35.98,
-        45.45
-       ],
-       [
-        45.95,
-        57.09
-       ],
-       [
-        57.59,
-        64.4
-       ],
-       [
-        64.9,
-        72.17
-       ],
-       [
-        73.27,
-        77.03
-       ]
-      ],
-      "cues": [],
-      "duration": 77.63
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -19360,43 +17494,12 @@ window.FGW_LORE = {
       "*Cough.*",
       "A boy at the back is looking at his boots. Another is trying to hide a jar of honey.",
       "The river villages have been calling for healers since the thaw. The Horde farms on the far bank have not seen a bandage in a year. And you have a shelf of herb remedies that only you know how to make.",
+      "At the back of the courtyard, the old healer who taught you the clean-water rule is sitting on a bench with her eyes shut. She is not asleep. She is listening to the eleven of them talk, and nodding, very slightly, at the parts she likes.",
+      "On the windowsill of the courtyard, a row of small clay pots holds the first green shoots of the spring herbs, each one labelled in a child's careful hand, and watered every morning by a girl who will not say why she likes doing it.",
       "You could send your students to every village, and trust what they have learned. You could stay and make the medicines yourself. Or you could go out to the fever villages, in person, with a bag and a clean cloth."
      ],
      "audio": "audio/lore/book4-ch144.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.11,
-        8.08
-       ],
-       [
-        8.58,
-        21.68
-       ],
-       [
-        22.18,
-        26.02
-       ],
-       [
-        26.52,
-        27.46
-       ],
-       [
-        27.96,
-        33.17
-       ],
-       [
-        33.67,
-        44.25
-       ],
-       [
-        45.35,
-        56.4
-       ]
-      ],
-      "cues": [],
-      "duration": 57.0
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -19517,43 +17620,12 @@ window.FGW_LORE = {
       "Lisk is standing at the end of the table with his hat in his hands. He has been standing there a quarter of an hour without saying anything. It is the longest you have ever known him be quiet.",
       "\"They're good,\" says Lisk, at last. \"They're better than mine.\"",
       "The rings are the valley's now. Somebody has to keep them. Somebody has to say who goes through and who does not.",
+      "On the wall above the table, a painted map of the valley has been pinned up beside the maps, and someone has drawn a small red star on the far side of the Stone Gate, with the words *a question for the spring* written beneath it.",
+      "On the wall above the table, a painted ring has been sketched in charcoal, with thirteen small circles round it, and a question mark beside the thirteenth, in a hand you recognise as Lisk's.",
       "You could stay and keep the rings for the valley. You could take the maps back to Lisk and go out with him, to the twelfth and the thirteenth. Or you could do something a little more daring."
      ],
      "audio": "audio/lore/book4-ch147.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.07,
-        8.67
-       ],
-       [
-        9.17,
-        26.24
-       ],
-       [
-        26.74,
-        27.74
-       ],
-       [
-        28.24,
-        38.4
-       ],
-       [
-        38.9,
-        43.7
-       ],
-       [
-        44.2,
-        50.66
-       ],
-       [
-        51.76,
-        61.17
-       ]
-      ],
-      "cues": [],
-      "duration": 61.77
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -19935,49 +18007,12 @@ window.FGW_LORE = {
       "*Clink.*",
       "A thin girl in a patched cloak puts a penny on the counter and says, \"Who is the Baron's new paymaster?\"",
       "You tell her. She smiles, and puts down another.",
+      "Across the square, the baker's wife has seen you take the penny. She has a question of her own, and she is waiting, with her arms folded, to find out whether you will sell that one too.",
+      "Along the market's edge, a man with a donkey is selling the same tin cups he sold last week, insisting that they are new, and a child in a yellow scarf is watching him with the stern look of someone who has seen this before.",
       "It is a good trade, and quiet, and nobody will ever call it a crime. But it could grow into something larger, a business of secrets that the whole valley depends on. Or you could give it up, today, and go straight."
      ],
      "audio": "audio/lore/book4-ch152.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.13,
-        7.8
-       ],
-       [
-        8.3,
-        23.57
-       ],
-       [
-        24.07,
-        34.42
-       ],
-       [
-        34.92,
-        35.52
-       ],
-       [
-        36.02,
-        42.84
-       ],
-       [
-        43.34,
-        46.83
-       ],
-       [
-        47.93,
-        59.67
-       ]
-      ],
-      "cues": [
-       [
-        34.97,
-        "click",
-        1
-       ]
-      ],
-      "duration": 60.27
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20301,47 +18336,11 @@ window.FGW_LORE = {
       "Then, one night, after the lamp is out, somebody knocks on the side of your wagon.",
       "It is a Horde soldier. A young one, thin, in a coat that is falling apart, with no boots at all. Behind him in the dark there are more of them, keeping back, watching.",
       "\"We heard you sell boots,\" says the soldier, in very careful words. \"We have gold. Our captain does not pay us. Our feet are bleeding.\"",
+      "At the back of the line, a family with two small children stands with nothing to offer but their hands. Nobody has asked them for a coin yet. You have noticed them, and you have not stopped noticing.",
       "Tobin's soldiers would not like it. The Horde is the enemy. But the gold is real, and so are the feet."
      ],
      "audio": "audio/lore/book4-ch158.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.24,
-        14.18
-       ],
-       [
-        14.68,
-        32.64
-       ],
-       [
-        33.14,
-        43.04
-       ],
-       [
-        43.54,
-        58.11
-       ],
-       [
-        58.61,
-        63.69
-       ],
-       [
-        64.19,
-        73.81
-       ],
-       [
-        74.31,
-        83.55
-       ],
-       [
-        84.65,
-        91.01
-       ]
-      ],
-      "cues": [],
-      "duration": 91.61
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20505,47 +18504,11 @@ window.FGW_LORE = {
       "Then you start baking more.",
       "By the end of the first month, the soldiers coming back from the gate know your farm. They stop at your wall, sit down for a moment, eat, breathe, and go on. Some of them cry a little, and you pretend not to see. A tall young woman called Dunya, with a great shield, sits on your wall for an hour one evening and does not say anything at all, and then says thank you, very quietly, and goes.",
       "You could keep doing this: the farm, the bread, the wall. It is a small thing, but it is a thing.",
+      "Some nights you think about the meadow: the bell on the bridge, the girl who pulled it, and the old woman's hill with the pegboard turning on top. Those roads are still there, if you wanted to walk back to them.",
       "Or you could load your cart and follow them through. They need bread on the other side too."
      ],
      "audio": "audio/lore/book4-ch160.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.24,
-        13.13
-       ],
-       [
-        13.63,
-        31.57
-       ],
-       [
-        32.07,
-        41.48
-       ],
-       [
-        41.98,
-        49.04
-       ],
-       [
-        49.54,
-        51.89
-       ],
-       [
-        52.39,
-        71.85
-       ],
-       [
-        72.35,
-        78.15
-       ],
-       [
-        79.25,
-        84.35
-       ]
-      ],
-      "cues": [],
-      "duration": 84.95
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20718,39 +18681,12 @@ window.FGW_LORE = {
       "*Pop.*",
       "By the end of the week, a rider in a red coat leans over the counter and says, very politely, that the friendly Horde companies would like bread by the cartload. He puts down a bag of coins to prove it.",
       "\"Partners?\" says Linnet, with flour on her nose. \"You'd do the books. I'd do the dough. Or we could do the Horde's order together and make something new.\"",
+      "Through the window you can see the Horde riders tying their horses to the rail, and a small Horde boy at the front, staring at the loaves as if he has never seen bread before. Linnet sees him too, and cuts him the first warm corner without asking anyone's leave.",
+      "The bakery's oven door is open, and the warmth rolls out over the square in a slow soft wave, and the pigeons on the roof gather on the chimney pot to be near it.",
       "You could learn to bake and keep the shop with Linnet. Or you could bake for the Horde companies, and learn their ways with every sack."
      ],
      "audio": "audio/lore/book4-ch163.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.37,
-        11.51
-       ],
-       [
-        12.01,
-        26.22
-       ],
-       [
-        26.72,
-        27.47
-       ],
-       [
-        27.97,
-        39.45
-       ],
-       [
-        39.95,
-        48.99
-       ],
-       [
-        50.09,
-        57.23
-       ]
-      ],
-      "cues": [],
-      "duration": 57.83
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20789,43 +18725,12 @@ window.FGW_LORE = {
       "Your luck holds, and then it doesn't, and then it does, and every time the dice settle a little cheer goes up. In front of you, the pile of coins has grown tall enough to lean.",
       "The sergeant, a big man with a face like a sack of potatoes, pushes his whole purse across the barrel with the air of someone who has decided that today is the day.",
       "\"One more throw. Just one.\"",
+      "On the far side of the barrel, a young guard is chewing his nails, and his own purse is already empty. The sergeant does not look at him. The sergeant has not lost a game all season, and everyone round the fire knows it, and nobody has yet said so out loud.",
+      "A few yards off, a cart of fresh straw is being unloaded for the horses, and a stable boy is singing a song about a goose that will not come home, very loud and very out of tune.",
       "You could walk away with what you have, now, while the pile is high. Or you could bet everything on one more throw and see what the dice have to say."
      ],
      "audio": "audio/lore/book4-ch164.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.07,
-        10.81
-       ],
-       [
-        11.31,
-        22.61
-       ],
-       [
-        23.11,
-        24.14
-       ],
-       [
-        24.64,
-        34.26
-       ],
-       [
-        34.76,
-        44.3
-       ],
-       [
-        44.8,
-        46.37
-       ],
-       [
-        47.47,
-        55.67
-       ]
-      ],
-      "cues": [],
-      "duration": 56.27
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20861,49 +18766,12 @@ window.FGW_LORE = {
       "The pile of coins is gone. The sergeant's purse is gone. Even the penny you came with is in somebody else's pocket. And a little further off, in the shadow by the wall, two of Thorne's guards have been listening with their arms folded.",
       "\"You owe the watch,\" says the larger one. \"Twelve nights of it. Starting now.\"",
       "It is not a cruel sentence. It is a fair one, and she is looking at you with the patient face of someone who has seen a great many fools and liked most of them.",
+      "The sergeant does not shout. He picks up his empty purse, turns it inside out, and shakes it, as if he hopes something will fall out of the lining. Nothing does. Then he looks at you, and sighs, and goes to find a pencil to write your name down.",
+      "Outside the guardhouse, a pair of dogs is sleeping across the step, one on top of the other, and neither of them has the slightest intention of moving for anyone who wants to pass.",
       "You could work off the debt on the night watch, one cold hour at a time. Or you could slip away before dawn, and hope nobody counts the heads at breakfast."
      ],
      "audio": "audio/lore/book4-ch165.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.35,
-        8.1
-       ],
-       [
-        8.6,
-        18.77
-       ],
-       [
-        19.27,
-        19.87
-       ],
-       [
-        20.37,
-        32.98
-       ],
-       [
-        33.48,
-        39.38
-       ],
-       [
-        39.88,
-        49.33
-       ],
-       [
-        50.43,
-        59.09
-       ]
-      ],
-      "cues": [
-       [
-        19.32,
-        "click",
-        1
-       ]
-      ],
-      "duration": 59.69
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20944,43 +18812,12 @@ window.FGW_LORE = {
       "Grub leans closer. \"It's you. It's you! I was awful. I was the worst scout the Horde ever had. I fell over you in a reed bed. I thought you would never speak to me again.\"",
       "He is still bad at scouting. He is still very good at friends. By the second night he has introduced you to every person in the village, and half of them have given you a gift.",
       "The winter is coming, and the village has grain for perhaps half of it. The children are asking for the songs of the meadow, which Grub swears you know.",
+      "Far up the valley road, past the hills, a village with an empty granary is waiting for a cart that nobody has yet offered to drive.",
+      "At the edge of the village, a row of hives hums in the late sun, and a small brown boy is sitting cross-legged beside them, very still, with a bowl of honey on his knee and bees landing on his sleeves.",
       "You could help Grub's village through the winter. Or you could teach the children the meadow's songs, and let the grain look after itself."
      ],
      "audio": "audio/lore/book4-ch166.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.09,
-        8.99
-       ],
-       [
-        9.49,
-        22.7
-       ],
-       [
-        23.2,
-        24.13
-       ],
-       [
-        24.63,
-        34.54
-       ],
-       [
-        35.04,
-        44.62
-       ],
-       [
-        45.12,
-        53.35
-       ],
-       [
-        54.45,
-        61.92
-       ]
-      ],
-      "cues": [],
-      "duration": 62.52
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -21022,39 +18859,12 @@ window.FGW_LORE = {
       "*Hiss.*",
       "Each Thursday the mist rolls in off the marsh, thick as wool. And each Thursday something steps out of it, a soldier in a red coat, then three, then twelve, with the glazed look of people who have walked a very long way.",
       "You have a pot of soup and a short sword and a lot of stubbornness.",
+      "On the wall, the youngest guard has begun to count the soldiers coming out of the mist, out loud, in a steady voice. Nobody told him to do it. Someone further down the wall starts counting too, and the numbers begin to match.",
+      "Along the gate, the wind has blown a loose banner half off its pole, and it flaps and cracks above the guards' heads like a sail, while the men below look up at it with the grim patience of soldiers who have been told to ignore it.",
       "You could share your rations with the young guards and keep their spirits up. Or you could send the young ones home and hold the line with the old hands. Or you could take a lantern, and go into the mist to see where they are coming from."
      ],
      "audio": "audio/lore/book4-ch167.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.37,
-        10.79
-       ],
-       [
-        11.29,
-        24.83
-       ],
-       [
-        25.33,
-        26.23
-       ],
-       [
-        26.73,
-        39.04
-       ],
-       [
-        39.54,
-        43.76
-       ],
-       [
-        44.86,
-        56.55
-       ]
-      ],
-      "cues": [],
-      "duration": 57.15
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -21101,49 +18911,12 @@ window.FGW_LORE = {
       "Then the mist thins, and you are standing at the edge of a field. There is nothing in it. No barn, no fence, no road. Just grass, flat and green. And as you watch, a soldier steps out of the air at the far side of the field, blinks, looks around, and starts to walk.",
       "Then another. Then another. They come out of nothing, one at a time, from a place a little to the left of the sun.",
       "It is the strangest thing you have ever seen, and you are fairly sure it is the most important.",
+      "Below the ridge the mist lies thick and white, and from somewhere in the middle of it comes the sound of a single bell, ringing slow and steady, as if to call the lost soldiers back out of the fog.",
+      "Far below, the mist thins for a moment, and through the gap you can see a line of wagons on the Keep's road, small as toys, carrying supplies that will never reach this field.",
       "You could mark the place and bring back word to the Keep. You could step where they stepped and find out what is on the other side. Or you could do something much larger."
      ],
      "audio": "audio/lore/book4-ch168.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.13,
-        8.55
-       ],
-       [
-        9.05,
-        20.82
-       ],
-       [
-        21.32,
-        22.34
-       ],
-       [
-        22.84,
-        37.26
-       ],
-       [
-        37.76,
-        44.29
-       ],
-       [
-        44.79,
-        50.38
-       ],
-       [
-        51.48,
-        60.25
-       ]
-      ],
-      "cues": [
-       [
-        21.37,
-        "tap",
-        2
-       ]
-      ],
-      "duration": 60.85
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -21176,39 +18949,12 @@ window.FGW_LORE = {
       "*Sizzle.*",
       "Nobody notices you. You are not a threat. You are a tired traveller in a bad coat, and the cooks wave you towards the fire as if you were somebody's cousin.",
       "You sit. You eat. You watch the field behind you. And you notice, after a while, that the door you came through is still there: a faint ripple in the air, like heat over a road. It does not look like it opens easily in this direction. But it looks as if it might, if you remembered exactly where you were standing.",
+      "The Horde camp beyond the mist has a row of brightly painted carts drawn up by the fire, and a woman is singing softly to a baby in one of them, a tune that sounds exactly like the one from the meadow.",
+      "On the grass beside the cooking fire, a row of tin plates is drying in the sun, each one with a little picture of a fish scratched into its base, and the soldiers are laughing over the joke.",
       "You could try to step back through the mist, ahead of yourself, if you know how. Or you could follow the smoke from the camp back to the Keep, the long way."
      ],
      "audio": "audio/lore/book4-ch169.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.6,
-        9.46
-       ],
-       [
-        9.96,
-        24.17
-       ],
-       [
-        24.67,
-        25.61
-       ],
-       [
-        26.11,
-        35.03
-       ],
-       [
-        35.53,
-        51.34
-       ],
-       [
-        52.44,
-        60.69
-       ]
-      ],
-      "cues": [],
-      "duration": 61.29
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -21219,6 +18965,14 @@ window.FGW_LORE = {
        "needs": "",
        "effects": [
         "runes+1"
+       ]
+      },
+      {
+       "to": 703,
+       "text": "Stay by the cooking fire until the mist lifts",
+       "needs": "",
+       "effects": [
+        "charisma+1"
        ]
       }
      ]
@@ -21234,49 +18988,13 @@ window.FGW_LORE = {
       "*Tap, tap.*",
       "You read it twice. The wording is very careful. Every gear, every bolt, every little hinge you make belongs to the smiths until the end of the fifth year. It is a good forge. It is a fair price. And it is a long time.",
       "Out the window you can see the hill, and the sky, and a row of anvils singing in the sun.",
+      "Two other smiths are watching from the far bench, pretending not to. Whatever you choose here will be talked about at every forge in the valley by the end of the week.",
+      "In the smiths' yard next door, the hammers have stopped for the midday meal, and the apprentices are sitting on the anvils eating bread, swinging their legs and arguing cheerfully about the price of coal.",
+      "On the table between you, a second copy of the contract lies open, its margin scribbled with notes in pencil by someone who clearly read it more carefully than you did.",
       "You could work off the contract, gear by gear, and learn everything the smiths know. Or you could break it, pay the fine, and keep your own hands your own."
      ],
      "audio": "audio/lore/book4-ch170.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.52,
-        10.17
-       ],
-       [
-        10.67,
-        20.82
-       ],
-       [
-        21.32,
-        27.76
-       ],
-       [
-        28.26,
-        29.28
-       ],
-       [
-        29.78,
-        42.26
-       ],
-       [
-        42.76,
-        48.03
-       ],
-       [
-        49.13,
-        57.82
-       ]
-      ],
-      "cues": [
-       [
-        28.31,
-        "tap",
-        2
-       ]
-      ],
-      "duration": 58.42
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -21317,43 +19035,12 @@ window.FGW_LORE = {
       "*Hum.*",
       "She puts it in your hands. It is warm and weighs nothing.",
       "\"Don't tell the Works,\" she adds, with a smile. \"Or do. I do not mind. I only ask that you do not put it out.\"",
+      "Behind her on the boardwalk, the other jars are all going out, one by one, the way the candles do at the end of a feast. Only the one in your hands stays lit. The Witch does not seem surprised, and she does not seem sorry either.",
+      "The marsh smells of wet earth and something sweet, like honey gone over, and the frogs are beginning their evening chorus in the reeds, each one trying to outdo the one next to it.",
       "You could keep it secret and learn what it knows alone. Or you could show it to Juno and ask what it is, and see what a rune-reader makes of a light that does not go out."
      ],
      "audio": "audio/lore/book4-ch171.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.2,
-        9.36
-       ],
-       [
-        9.86,
-        21.33
-       ],
-       [
-        21.83,
-        36.14
-       ],
-       [
-        36.64,
-        37.53
-       ],
-       [
-        38.03,
-        41.9
-       ],
-       [
-        42.4,
-        50.84
-       ],
-       [
-        51.94,
-        61.05
-       ]
-      ],
-      "cues": [],
-      "duration": 61.65
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -21390,43 +19077,12 @@ window.FGW_LORE = {
       "Tomas is beside you with his cart of stones and a face like a cheerful thundercloud. Behind you, in the meadow, the houses are half empty and the fields are going to seed.",
       "The sergeant steps forward with his hands open.",
       "Tomas glances away. \"We are not here to fight. We got lost. The mist took the road. We were told there was land.\"",
+      "A small Horde girl has come out from behind the cart and is standing a few steps from Tomas, holding a stick the way Thorne holds a spear. She is not frightened. She is looking at the empty houses on the slope, and then at you, as if she has already made up her mind about them.",
+      "On the far side of the field, a flock of sheep grazes on the slope, watched by a Horde girl who has propped her bow against a stone and is knitting something very small in grey wool.",
       "You could talk them into settling as farmers in the empty houses, and see what comes of it. Or you could hold the old wall against them with Tomas, and send them on their way."
      ],
      "audio": "audio/lore/book4-ch172.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.24,
-        11.11
-       ],
-       [
-        11.61,
-        26.5
-       ],
-       [
-        27.0,
-        28.02
-       ],
-       [
-        28.52,
-        38.76
-       ],
-       [
-        39.26,
-        42.63
-       ],
-       [
-        43.13,
-        50.44
-       ],
-       [
-        51.54,
-        61.12
-       ]
-      ],
-      "cues": [],
-      "duration": 61.72
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -21463,39 +19119,12 @@ window.FGW_LORE = {
       "*Thump.*",
       "Bea is sitting on a barrel with her head in her hands. Captain Greaves has gone a colour you have not seen before.",
       "Bea leans closer. \"They won't listen to each other. They won't listen to me. I don't know what to do.\"",
+      "Among the grey coats there is a tall boy who keeps stepping on his own feet. Among the blue there is a girl with a shield in her lap, counting the newcomers under her breath. Neither of them has been introduced to the other. Greaves gives you a look that says that is your job.",
+      "In the corridor outside the training yard, a row of old helmets hangs from pegs, each one dented in a different place, and a young soldier is polishing the nearest, very carefully, as though it had belonged to a friend.",
       "The yard is full of noise. You could mix the batches together, in mixed squads, and let them learn each other. Or you could keep them apart, each with its own captain, until the quarrel cools."
      ],
      "audio": "audio/lore/book4-ch173.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.22,
-        10.1
-       ],
-       [
-        10.6,
-        28.78
-       ],
-       [
-        29.28,
-        30.15
-       ],
-       [
-        30.65,
-        36.78
-       ],
-       [
-        37.28,
-        43.18
-       ],
-       [
-        44.28,
-        54.54
-       ]
-      ],
-      "cues": [],
-      "duration": 55.14
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -21530,39 +19159,13 @@ window.FGW_LORE = {
       "*Drip.*",
       "\"You,\" he says, in the slow speech of the Horde. \"From the wall. The one who did not charge. I thought of you often. Every wave, I thought: that one is clever.\"",
       "He has a bad cut along the ribs and a worse fever. He is not at all frightened. He has the calm of someone who has already decided what he thinks of the world.",
+      "Under his breath, he hums a tune with a Horde shape to it. You know another tune that fits it, and you have not decided whether to say so.",
+      "Beyond the open window, a line of Horde children is walking past in a crooked column, each one clutching a small wooden spoon, and the captain's eyes follow them as they go, with an expression that is hard to read.",
+      "At the foot of the bed, a pair of worn leather boots has been set out with the laces tied together, and the captain's eyes keep returning to them, as if they belonged to someone far away.",
       "You could heal him and let him go home. Or you could hand him to Tobin as a prisoner, and let the war decide what he is worth."
      ],
      "audio": "audio/lore/book4-ch174.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.35,
-        11.19
-       ],
-       [
-        11.69,
-        25.32
-       ],
-       [
-        25.82,
-        26.7
-       ],
-       [
-        27.2,
-        37.02
-       ],
-       [
-        37.52,
-        46.39
-       ],
-       [
-        47.49,
-        54.53
-       ]
-      ],
-      "cues": [],
-      "duration": 55.13
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -21606,43 +19209,12 @@ window.FGW_LORE = {
       "Teodor shrugs. \"You promised these. I wrote them down, because I thought you might. It is a great deal. Some of it is easy and some of it is very hard.\"",
       "He puts down the pen and looks at you with his mild, unreadable eyes.",
       "\"The Works will keep them if you do. If you do not, the captains will say that the Works lies, and then there will be no truce at all.\"",
+      "Outside the door, a Horde courier waits with a fresh list of his own, and a Works guard drums his fingers on the wall. The list includes a school. You think you wrote that part yourself, last winter, and then forgot about it, which is worse.",
+      "On the wall behind the long table, the Keep's old banners have been taken down and folded away, and in their place someone has hung a plain grey cloth, with a single line of stitching across the middle.",
       "You could keep your word, whatever it costs. Or you could break it, and run back through the gate before anyone counts the list."
      ],
      "audio": "audio/lore/book4-ch175.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.5,
-        9.23
-       ],
-       [
-        9.73,
-        24.32
-       ],
-       [
-        24.82,
-        25.82
-       ],
-       [
-        26.32,
-        37.0
-       ],
-       [
-        37.5,
-        42.15
-       ],
-       [
-        42.65,
-        50.44
-       ],
-       [
-        51.54,
-        58.52
-       ]
-      ],
-      "cues": [],
-      "duration": 59.12
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -21682,39 +19254,12 @@ window.FGW_LORE = {
       "*Glug.*",
       "The Horde archers on the bank think this is very funny. They stand in a row with their bows hanging by their sides and watch, and one of them, a very small one, applauds. Then the first arrow comes over, thin and quick, and sticks in the mud a hand's width from the crew.",
       "\"Well,\" says the driver, in a very small voice. \"That is not good.\"",
+      "The crew shouts from the hatch. One of them has a broken arm and is trying to climb down the side with the other. Somebody has to decide, now, whether the tank is worth more than the men inside it, and you are the only one near enough to say.",
+      "On the bank, the crew's cook has lit a small fire and set a pot on it, and the smell of onions and barley drifts across the reeds, which the Horde archers seem to find very distracting.",
       "You can see only two ways. You could dig the tank out under the arrows, as fast as your hands will go. Or you could leave it, and get the crew out before the archers stop laughing."
      ],
      "audio": "audio/lore/book4-ch176.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.43,
-        10.19
-       ],
-       [
-        10.69,
-        21.93
-       ],
-       [
-        22.43,
-        23.37
-       ],
-       [
-        23.87,
-        37.95
-       ],
-       [
-        38.45,
-        44.16
-       ],
-       [
-        45.26,
-        55.12
-       ]
-      ],
-      "cues": [],
-      "duration": 55.72
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -21750,39 +19295,13 @@ window.FGW_LORE = {
       "*Creak.*",
       "It is a small town, and a small crowd, and nobody has said a word. But the whole street is holding its breath.",
       "You have a few moments. You have a purse and a very good secret, the biggest one yet, that two different people would give a great deal for.",
+      "Down the street, the man who sells lamp oil has already packed his cart and gone. The cheese-seller's wife is counting coins on her step, and she is watching you over the top of them. Somewhere behind her, a Horde child asks his mother, loud enough for everyone to hear, whether you are the one who sold the map.",
+      "On the far side of the square, a boy is leaning against the fountain with his hat pulled low, watching you without seeming to, and he has the look of someone who will be asking questions later.",
+      "On the table in the back room, a row of small cups has been set out beside a teapot, and the cheese-seller's son is sitting at it alone, pouring himself tea and drinking it very slowly, watching the door.",
       "You could vanish into the Horde camps tonight and start again, alone. Or you could sell one more secret, the biggest yet, and see how far the money carries you."
      ],
      "audio": "audio/lore/book4-ch177.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.45,
-        8.21
-       ],
-       [
-        8.71,
-        23.68
-       ],
-       [
-        24.18,
-        25.14
-       ],
-       [
-        25.64,
-        32.36
-       ],
-       [
-        32.86,
-        40.5
-       ],
-       [
-        41.6,
-        50.6
-       ]
-      ],
-      "cues": [],
-      "duration": 51.2
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -21941,43 +19460,12 @@ window.FGW_LORE = {
       "The watch muster at the gate, panting. The captain, a young man with a very new badge, says the thieves have gone over the last ridge and into the rocks.",
       "\"We could send a party. A big one. With the long spears.\"",
       "The hills are steep. The thieves know every path. You know, from the way the dust moves, that they will go to ground by nightfall.",
+      "On the road below, the captain's wife is standing at the gate with a lantern, watching the dust, and she is not waving anyone on. She asks you, quietly, whether you think the thieves are hungry. You do not know. You think they might be. She goes back inside without saying what she will do about it.",
+      "Along the lane behind the watch house, a row of washing hangs stiff in the cold air, and somebody's grandmother is leaning out of an upstairs window to shout encouragement at the chase.",
       "You could bring them back for a trial, with the watch behind you. Or you could follow them over the last ridge alone, and see what is on the other side."
      ],
      "audio": "audio/lore/book4-ch181.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.07,
-        10.25
-       ],
-       [
-        10.75,
-        24.34
-       ],
-       [
-        24.84,
-        25.74
-       ],
-       [
-        26.24,
-        34.96
-       ],
-       [
-        35.46,
-        38.45
-       ],
-       [
-        38.95,
-        46.35
-       ],
-       [
-        47.45,
-        55.37
-       ]
-      ],
-      "cues": [],
-      "duration": 55.97
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -22078,39 +19566,12 @@ window.FGW_LORE = {
       "*Splash.*",
       "The first village is silent. Doors are shut and chimneys cold. Then a child's face appears at a window, and a woman with a bucket opens the door, and says, in the slow speech, that she did not think anyone would come.",
       "There are twenty sick houses, and a well in the middle that tastes of iron.",
+      "On the far bank, a Horde grandmother is waiting for you on her step with a pot already boiling. She has been waiting since the ferryman left. She hands you a cup of something hot without a word, and then points at the nearest house with her chin, as if it has been waiting for you longest.",
+      "On the far side of the river, a row of bright new flags has been planted along the bank, and the villagers have tied a strip of cloth to each one, for the children who are coming back.",
       "You know the old way: boiled water, burned bedding, clean hands, and the patience of a stone. You could do all of that, as you always have. Or you could stay in the sick houses day and night, and see if it makes any difference."
      ],
      "audio": "audio/lore/book4-ch183.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.37,
-        9.95
-       ],
-       [
-        10.45,
-        23.87
-       ],
-       [
-        24.37,
-        25.42
-       ],
-       [
-        25.92,
-        37.78
-       ],
-       [
-        38.28,
-        42.87
-       ],
-       [
-        43.97,
-        55.91
-       ]
-      ],
-      "cues": [],
-      "duration": 56.51
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -22142,45 +19603,12 @@ window.FGW_LORE = {
       "*Tick.*",
       "Then, much later, a spoon. And a woman's voice, in the slow speech, saying it is only broth, drink it, you have been very silly. You wake in a clean bed, in a clean house, with a line of faces round you: a dozen children, a grandmother with a ladle, a boy with a bandage.",
       "You have been ill for a month. The camp has nursed you. Not one of the houses has lost anyone since you came.",
+      "On the table beside the bed, a jug of barley water stands half empty, and a child's drawing of a cow has been pinned to the wall above it, with a note in shaky letters that says *get well*.",
+      "On the window ledge, a bowl of blackberries has been set out to cool, and the nurse keeps glancing at it, because she was told you would want it when you woke up.",
       "You could get up, thinner and wiser, and go back to the Keep. Or you could stay on and run the camp, now that you are strong enough to stand."
      ],
      "audio": "audio/lore/book4-ch184.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.98,
-        9.21
-       ],
-       [
-        9.71,
-        27.3
-       ],
-       [
-        27.8,
-        28.4
-       ],
-       [
-        28.9,
-        43.85
-       ],
-       [
-        44.35,
-        50.56
-       ],
-       [
-        51.66,
-        59.3
-       ]
-      ],
-      "cues": [
-       [
-        27.85,
-        "tick",
-        1
-       ]
-      ],
-      "duration": 59.9
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -22211,45 +19639,12 @@ window.FGW_LORE = {
       "*Clink.*",
       "The council hall is quiet this evening. From the window you can see the lamps going on in the market, and the long bench where the Horde elders sit every Thursday, patiently, waiting to be heard.",
       "Everyone knows how the Baron votes. Everyone knows he wants the seat for his own people and none for the Horde's. Everyone also knows he is not a villain, exactly. He just prefers things to stay as they are.",
+      "The clerk has come up twice to ask whether you have decided. Mott's old chair, which the council keeps for visiting Horde elders, stands empty by the window with a blanket folded on it, waiting for an answer.",
+      "Down in the square, a cart is unloading barrels of new beer for the council's festival. The drivers are laughing at a joke that nobody else has heard. From the window the whole valley looks busy and content, and you cannot tell which of its people would be glad to see you lose.",
       "You could give the purse back, in front of the whole council. Or you could keep it, and vote however he likes, from now on, for ever."
      ],
      "audio": "audio/lore/book4-ch185.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.15,
-        9.17
-       ],
-       [
-        9.67,
-        22.1
-       ],
-       [
-        22.6,
-        23.2
-       ],
-       [
-        23.7,
-        34.33
-       ],
-       [
-        34.83,
-        46.41
-       ],
-       [
-        47.51,
-        54.85
-       ]
-      ],
-      "cues": [
-       [
-        22.65,
-        "click",
-        1
-       ]
-      ],
-      "duration": 55.45
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -22284,39 +19679,12 @@ window.FGW_LORE = {
       "*Scratch.*",
       "Now there is a column of numbers that goes down the page and round the corner. Everyone in the council hall knows the figure. Nobody says it aloud.",
       "The first payment is due on the first of the month. It is a very large payment. The councillors have been very quiet for several days, and one of them has started bringing you cakes.",
+      "In the corner of the hall, the councillor's son is copying figures into a fresh book, very neatly, with his tongue between his teeth. He has been told to keep the council's accounts for a year. He does not know yet that the first line he copies is the one that will decide what happens next.",
+      "Down by the river, the ferryman is hauling his boat up onto the mud for the night, and he waves a cheerful greeting across the water, as though the council's money were nothing to do with him at all.",
       "You could forgive the debt and go back to honest trading. Or you could call it in, every coin, on the day it is due, and see what the council does."
      ],
      "audio": "audio/lore/book4-ch187.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.28,
-        10.72
-       ],
-       [
-        11.22,
-        24.0
-       ],
-       [
-        24.5,
-        25.5
-       ],
-       [
-        26.0,
-        34.45
-       ],
-       [
-        34.95,
-        45.09
-       ],
-       [
-        46.19,
-        54.55
-       ]
-      ],
-      "cues": [],
-      "duration": 55.15
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -22354,39 +19722,13 @@ window.FGW_LORE = {
       "*Clank.*",
       "A note is tucked beneath it, in a hand like a row of crows: *A court on each shore. You have a rusted army; I have another. Together we could have the whole marsh, and a great deal more.*",
       "You can see her tower from here, a thin dark finger on the far horizon. A line of lanterns burns along its top.",
+      "Across the Reed Sea, the lights of the rival tower flicker on one by one, and the reeds between the two shores bend and whisper in the rising wind, as if they were passing messages along the marsh.",
+      "On the reed bed beside the tower, a line of wet footprints leads down to the water, and a small red flag has been planted at its end, where the marsh begins to swallow the path.",
+      "On the reeds beside the tower, a heron has come to stand very still, watching the black cushion with its silver crown, and it does not take its eyes off the cushion until the messenger has gone.",
       "You could lead your army through the dark reeds and destroy hers. You could share the marsh with her, a court on each shore. Or you could send the crown back with a message that no one saw coming."
      ],
      "audio": "audio/lore/book4-ch189.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.09,
-        9.83
-       ],
-       [
-        10.33,
-        24.47
-       ],
-       [
-        24.97,
-        26.02
-       ],
-       [
-        26.52,
-        36.78
-       ],
-       [
-        37.28,
-        44.4
-       ],
-       [
-        45.5,
-        55.68
-       ]
-      ],
-      "cues": [],
-      "duration": 56.28
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -22432,43 +19774,13 @@ window.FGW_LORE = {
       "\"Again.\"",
       "By the second month your shoulders are sore. By the third, you can hold a line with your eyes shut. The recruits on either side of you, a girl with red hair and a boy with a squint, have stopped complaining and started counting.",
       "One morning, instead of \"Again\" \"Better.\" You nearly drop the spear.",
-      "The Heart's wagon leaves in a week, and Greaves has two places left. You could ask for a place on the Heart's wagon, in the main guard. Or you could ask to guard the stores wagon instead, where the cargo is quieter and the sums are longer."
+      "The Heart's wagon leaves in a week, and Greaves has two places left. Every night you sleep in the barracks with the others, listening to their snores, and to the Heart ticking in its shed across the yard. It is the only thing in the Works that never gets tired.",
+      "Greaves watches the line for a whole week without saying a word. Then she stops at the end of it and says, \"Heart's wagon, or stores. Tell me by Friday.\"",
+      "Outside the barracks, a boy is practising his sword drill against a wooden post, and each time he strikes it he counts aloud, in a voice that cracks on the big numbers, but never stops.",
+      "You could ask for a place on the Heart's wagon, in the main guard. Or you could ask to guard the stores wagon instead, where the cargo is quieter and the sums are longer."
      ],
      "audio": "audio/lore/book4-ch191.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.03,
-        11.23
-       ],
-       [
-        11.73,
-        25.43
-       ],
-       [
-        25.93,
-        26.93
-       ],
-       [
-        27.43,
-        28.73
-       ],
-       [
-        29.23,
-        41.22
-       ],
-       [
-        41.72,
-        48.63
-       ],
-       [
-        49.73,
-        62.34
-       ]
-      ],
-      "cues": [],
-      "duration": 62.94
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -22504,43 +19816,12 @@ window.FGW_LORE = {
       "When it is finished, it is thicker than your arm. The cover is plain brown. The first page says, in plain letters, *What the Heart said*.",
       "You hold it up to the light, and for a moment it hums. Just once, softly, like a cat.",
       "There is only one of it. The Works would very much like to make copies. Juno, at the door, is looking at it with a mixture of hunger and respect.",
+      "Juno comes up the tower steps at midnight with a lamp, and reads the first page over your shoulder, slowly, moving her lips. When she reaches the end, she closes the book very gently, as if it might wake, and says that she will need a copy of it for the school.",
+      "On the windowsill, a pot of ink has dried to a thick black crust, and the pen beside it has been set down in a hurry, with a single drop of ink on its nib, waiting for the next line.",
       "You could give a copy to the Works, and let the knowledge spread. Or you could keep the only copy, and decide for yourself who reads it."
      ],
      "audio": "audio/lore/book4-ch192.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.09,
-        9.42
-       ],
-       [
-        9.92,
-        24.58
-       ],
-       [
-        25.08,
-        26.1
-       ],
-       [
-        26.6,
-        34.52
-       ],
-       [
-        35.02,
-        40.71
-       ],
-       [
-        41.21,
-        49.49
-       ],
-       [
-        50.59,
-        57.91
-       ]
-      ],
-      "cues": [],
-      "duration": 58.51
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -22577,45 +19858,13 @@ window.FGW_LORE = {
       "The quartermaster is a round man with a laugh like a barrel rolling. He has brought you tea every morning since you arrived. His name is on every receipt, and on every one of them it has been written very neatly.",
       "*Tap, tap.*",
       "\"Is there a problem?\" he asks, from the door, with his hat in his hands. He is smiling. He is also very pale.",
+      "In the cellar, you count the barrels yourself. The ledger calls the missing boots mended and the missing flour wet. The barrels do not argue. Upstairs, Pim is humming over the figures, and has not yet noticed that the quartermaster's name has stopped appearing at the bottom of the page.",
+      "Outside the storehouse window, a wagon is being loaded with sacks of grain, and the carter is whistling a tune with a great many wrong notes, and nobody inside seems to mind the noise.",
+      "Along the cellar wall, a row of barrels has been freshly painted with the Works' mark, and the quartermaster keeps tapping them with a knuckle, the way you would test a melon at market.",
       "You could tell Pim the truth and turn him in. Or you could make him pay it all back, quietly, and keep him on, since nobody counts barrels better."
      ],
      "audio": "audio/lore/book4-ch193.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.24,
-        9.74
-       ],
-       [
-        10.24,
-        23.0
-       ],
-       [
-        23.5,
-        34.85
-       ],
-       [
-        35.35,
-        36.37
-       ],
-       [
-        36.87,
-        44.23
-       ],
-       [
-        45.33,
-        53.44
-       ]
-      ],
-      "cues": [
-       [
-        35.4,
-        "tap",
-        2
-       ]
-      ],
-      "duration": 54.04
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -22653,49 +19902,12 @@ window.FGW_LORE = {
       "The young watch sit on the floor at their feet, in rows, like children at a fire. They want to hear about the gate, and the mist, and the night on the hill. They want to hear about the Iron Captain.",
       "\"Tell it right,\" says Dunya, with a grin. \"You were there.\"",
       "Hal rubs his chin. \"Tell it big. It was better than that.\"",
+      "Osric comes in late with his bandaged arm and sits at the end of the table, and the old squad goes quiet for him. Nobody mentions the bridge. Everybody looks at you to see whether you will.",
+      "On the stairs down to the hall, a small dog is sitting with its nose through the banisters, listening to the voices above with its ears pricked up, waiting for something interesting to be said.",
       "You have been looking at the young faces for a quarter of an hour. You could tell them the true story, exactly as it was. Or you could tell it bigger and better, the way stories like it."
      ],
      "audio": "audio/lore/book4-ch194.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.96,
-        10.19
-       ],
-       [
-        10.69,
-        25.09
-       ],
-       [
-        25.59,
-        26.19
-       ],
-       [
-        26.69,
-        37.06
-       ],
-       [
-        37.56,
-        42.47
-       ],
-       [
-        42.97,
-        47.76
-       ],
-       [
-        48.86,
-        58.72
-       ]
-      ],
-      "cues": [
-       [
-        25.64,
-        "click",
-        1
-       ]
-      ],
-      "duration": 59.32
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -22731,39 +19943,13 @@ window.FGW_LORE = {
       "*Roar.*",
       "The tank is in its moulds at the centre, glowing red-hot, half poured. If the moulds crack, it is ruined, a year's work, all the brass in the valley. But the workers are still in the shed, five of them, and the roof is beginning to sag.",
       "Sela is at the door with a bucket in each hand, shouting something you cannot hear.",
+      "At the back of the crowd, a small child is holding a broken brass bird with one wing torn off. Nobody notices the child, and nobody notices the bird.",
+      "Across the yard, the lamplighter has come round early, and the first lanterns flicker into life along the wall, throwing long shadows over the spilled coal and the blackened bricks.",
+      "In the smoke-blackened hall, a bucket brigade has formed from the well to the furnace, and the children at the front are singing a rhythm to keep the buckets moving steadily from hand to hand.",
       "You have a breath to decide. You could save the moulds, and the work of a year. Or you could save the workers first, and let the brass take care of itself."
      ],
      "audio": "audio/lore/book4-ch195.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.43,
-        9.78
-       ],
-       [
-        10.28,
-        24.36
-       ],
-       [
-        24.86,
-        25.74
-       ],
-       [
-        26.24,
-        39.15
-       ],
-       [
-        39.65,
-        44.7
-       ],
-       [
-        45.8,
-        54.33
-       ]
-      ],
-      "cues": [],
-      "duration": 54.93
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -22806,43 +19992,12 @@ window.FGW_LORE = {
       "You catch her at the edge of the field, a thin girl in a patched cloak with her hands full of leaves. She is a Horde girl, perhaps ten. She does not try to run again. She stands there with her chin up and her eyes enormous.",
       "\"It's for my mother. She has the cough. We have no healer. I did not know how to ask.\"",
       "She is shaking, but she is holding the herbs very carefully, as if they were eggs.",
+      "Behind the girl, the field is quiet, and the wagon fires are down to embers. Somewhere in the dark a sick woman is coughing, and the girl's shoulders go up each time, as if she could pull the sound back in. You know that cough. You have heard it every night this week, in every wagon.",
+      "Under the wagon, a small brown dog is curled up asleep with a stolen leaf still in its mouth, and the girl's mother's cough can be heard faintly from a wagon further down the road.",
       "You could teach her to gather her own and show her what each one does. Or you could report her to the wagon guard, as a thief."
      ],
      "audio": "audio/lore/book4-ch196.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.09,
-        8.06
-       ],
-       [
-        8.56,
-        23.94
-       ],
-       [
-        24.44,
-        25.31
-       ],
-       [
-        25.81,
-        37.63
-       ],
-       [
-        38.13,
-        42.58
-       ],
-       [
-        43.08,
-        47.99
-       ],
-       [
-        49.09,
-        56.13
-       ]
-      ],
-      "cues": [],
-      "duration": 56.73
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -22881,43 +20036,12 @@ window.FGW_LORE = {
       "Near midnight, a latch lifts. A figure comes in on soft boots, with a handcart that makes no noise at all, because someone has wrapped the wheels in rags. He goes to the stack by the door and lifts a sack, then another, with the care of someone loading eggs.",
       "The lantern light falls across his face. It is Corin, Bartle's nephew, the quiet one who sweeps the floor. He does not look like a thief. He looks like someone who has been crying.",
       "He has not seen you. You are above him, in the dark, and he is taking a third sack.",
+      "Down below, the mill's great wheel goes on turning, slow and steady, and the water hisses off the blades into the dark. Somewhere out in the yard a dog barks twice and then settles, and the sound of the sacks being counted in the far barn stops, and starts again, and stops.",
+      "On the hook by the door, a lantern hangs unlit, and a moth has settled on its glass, its wings moving very slowly, as if it too were waiting to see which way the cart would turn.",
       "You could follow the cart in the dark and see where it goes. Or you could wait for morning, and tell Bartle what you saw."
      ],
      "audio": "audio/lore/book4-ch197.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.45,
-        10.68
-       ],
-       [
-        11.18,
-        21.51
-       ],
-       [
-        22.01,
-        22.97
-       ],
-       [
-        23.47,
-        37.37
-       ],
-       [
-        37.87,
-        48.18
-       ],
-       [
-        48.68,
-        53.76
-       ],
-       [
-        54.86,
-        61.6
-       ]
-      ],
-      "cues": [],
-      "duration": 62.2
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -22951,43 +20075,11 @@ window.FGW_LORE = {
       "They are Horde houses. A woman in a sheepskin comes out of the nearest, and takes Corin's hands in both of hers, and says something fast and warm in the slow speech. She sees you in the shadow behind him and does not look frightened. She looks as if she had been expecting someone.",
       "\"The harvest failed here,\" says Corin, very quietly. \"No grain. The Works would not sell to them. So I sell it at cost. Just enough.\"",
       "He looks at you at last, and he is terrified.",
+      "In the doorway of the nearest house, a small Horde girl is holding a lamp up for the cart, and beside her, a little boy is trying to count the sacks as they come off, and getting to forty every time, and starting again. Corin sees him, and his face does something complicated, and he starts to unload faster so that the boy will not have to count them all.",
       "You could help him do it openly, with Bartle's blessing. Or you could take the cart back and report it to the captain."
      ],
      "audio": "audio/lore/book4-ch198.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.98,
-        9.89
-       ],
-       [
-        10.39,
-        25.81
-       ],
-       [
-        26.31,
-        27.25
-       ],
-       [
-        27.75,
-        42.6
-       ],
-       [
-        43.1,
-        52.42
-       ],
-       [
-        52.92,
-        56.06
-       ],
-       [
-        57.16,
-        63.88
-       ]
-      ],
-      "cues": [],
-      "duration": 64.48
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -23021,43 +20113,12 @@ window.FGW_LORE = {
       "\"I knew,\" says Bartle, at last. \"Not who. Not why. I knew the numbers were wrong. My eyes are not good, but I can still add.\" He rubs his face with one big hand. \"I let it go because I did not want to know. That is a cowardly reason.\"",
       "He pushes the ledger across the table to you.",
       "Bartle shrugs. \"Keep it properly. From now on. And then go and look at that village. I would like to know what my nephew has been doing with my flour. I think I know. I would like to be sure.\"",
+      "Through the window the morning light falls across the scales, and Bartle's big hands rest on the table, not quite steady. He does not ask for forgiveness, and he does not offer any. He simply sits with the ledger between you, the way two people sit when they have agreed, without words, that the next thing to do is to be practical.",
+      "In the corner of the room, a small wooden box holds Bartle's old spectacles, folded with their lenses polished, and beside them a note in the same neat hand says *for the boy*.",
       "You could go with Corin to the village yourself. Or you could ask Bartle to send Corin away, and keep the books honest the hard way."
      ],
      "audio": "audio/lore/book4-ch199.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.24,
-        9.17
-       ],
-       [
-        9.67,
-        19.82
-       ],
-       [
-        20.32,
-        21.19
-       ],
-       [
-        21.69,
-        40.48
-       ],
-       [
-        40.98,
-        44.2
-       ],
-       [
-        44.7,
-        57.71
-       ],
-       [
-        58.81,
-        66.25
-       ]
-      ],
-      "cues": [],
-      "duration": 66.85
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -23091,43 +20152,11 @@ window.FGW_LORE = {
       "Whatever you chose, somebody remembers it. If you helped Corin, he sweeps the floor with a whistle now, and the woman in the sheepskin sends you a jar of honey every month. If you took the cart back, the captain has looked at you in a new way, and a few people in the village have gone hungry for it.",
       "Bartle comes up the stairs with two mugs of tea, and for the first time in a year, the sums balance.",
       "Bartle leans closer. \"Well. That is that.\"",
+      "Down in the yard, the first cart of the day is being loaded, and somebody is singing a tune about a baker's cat, badly, with great feeling. The mill wheel turns over, and the water runs loud and clear beneath it, and the new line in the book sits at the top of the page like a small lamp that has been lit and left burning.",
       "Outside, the meadow is quiet. You could close the ledger and go out into the sun. Or you could give Corin the first loaf of the new bread, still warm from the oven."
      ],
      "audio": "audio/lore/book4-ch200.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.47,
-        9.02
-       ],
-       [
-        9.52,
-        20.46
-       ],
-       [
-        20.96,
-        21.96
-       ],
-       [
-        22.46,
-        37.4
-       ],
-       [
-        37.9,
-        44.06
-       ],
-       [
-        44.56,
-        48.69
-       ],
-       [
-        49.79,
-        58.92
-       ]
-      ],
-      "cues": [],
-      "duration": 59.52
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -23161,43 +20190,12 @@ window.FGW_LORE = {
       "You count again, slowly, with your finger on each line. It does not change.",
       "Bartle comes up the stairs with two mugs of tea and puts one down by your elbow without a word. He does not ask. He is looking at the window, with the look of a man who is afraid of the answer.",
       "Bartle tilts his head. \"Well?\" \"Is it all right?\"",
+      "Down in the yard the mules are being fed, and the boy from the kitchen is whistling through his teeth. Somewhere below you, the mill's wheel groans round, and the water pours off it in a long silver sheet. Whoever has been fixing the numbers in the margins, in that small brown hand, is still out there, and the sums do not say who.",
+      "On the desk, a stack of receipts is held down with a stone, and the top one has a small brown thumbprint in the corner, as though someone had pressed it there and then thought better of it.",
       "You could count the sacks again, alone, and be sure. Or you could sit up in the loft tonight, among the sacks, and see who comes."
      ],
      "audio": "audio/lore/book4-ch201.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.43,
-        9.55
-       ],
-       [
-        10.05,
-        26.45
-       ],
-       [
-        26.95,
-        27.96
-       ],
-       [
-        28.46,
-        33.41
-       ],
-       [
-        33.91,
-        44.57
-       ],
-       [
-        45.07,
-        49.88
-       ],
-       [
-        50.98,
-        58.36
-       ]
-      ],
-      "cues": [],
-      "duration": 58.96
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -23236,39 +20234,12 @@ window.FGW_LORE = {
       "*Scratch.*",
       "The flour is leaving by night. You are almost sure of it now. And whoever is taking it has also been tidying the book, as a thief might who was embarrassed by the mess.",
       "It is a strange sort of crime. It does not look greedy. It looks careful, and rather sad.",
+      "The same small brown hand appears again at the bottom of the last page, a tiny, neat correction beside a figure that nobody else would have looked at twice. You trace the line with your finger, and it leads you, very faintly, to the margins of other books, in other rooms, where somebody has been quietly making the sums come right.",
+      "On the windowsill above the ledgers, a jar of pencils stands in a neat row, each one sharpened to the same point, and a single ink-stained thumbprint marks the edge of the glass.",
       "You could sit up in the loft tonight and find out who it is. Or you could pay the missing sacks yourself, out of your own wage, and say nothing."
      ],
      "audio": "audio/lore/book4-ch202.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.22,
-        9.66
-       ],
-       [
-        10.16,
-        25.09
-       ],
-       [
-        25.59,
-        26.59
-       ],
-       [
-        27.09,
-        36.5
-       ],
-       [
-        37.0,
-        42.72
-       ],
-       [
-        43.82,
-        51.77
-       ]
-      ],
-      "cues": [],
-      "duration": 52.37
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -23308,49 +20279,13 @@ window.FGW_LORE = {
       "She looks up at you. Her eyes are enormous. She looks like someone who has just broken the world.",
       "\"I did it wrong,\" she whispers. \"I did it all wrong. I'm sorry. I'll pay for the iron.\"",
       "Behind her, the forge hums quietly, and the bellows breathe in and out. Outside, a bird is singing.",
+      "On the far side of the forge, Sela has stopped hammering and is watching quietly, with her arms folded across her leather apron. She does not step in. She simply waits, as she always does, to see what the iron and the apprentice will each decide to do.",
+      "Behind the forge, a tub of cold water is steaming in the frosty air, and a line of tongs hangs from a beam overhead, swaying gently every time the bellows are pumped.",
+      "At the corner of the forge, a barrel of cooling water steams softly in the late light, and a pair of tongs rests across its rim, as if someone meant to come back for them.",
       "It is not a disaster. It is iron. But she does not know that yet. You could show her where the iron went wrong, as Sela once showed you. Or you could tell her to pour another, and watch."
      ],
      "audio": "audio/lore/book4-ch203.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.98,
-        8.8
-       ],
-       [
-        9.3,
-        24.09
-       ],
-       [
-        24.59,
-        25.19
-       ],
-       [
-        25.69,
-        31.45
-       ],
-       [
-        31.95,
-        38.07
-       ],
-       [
-        38.57,
-        44.73
-       ],
-       [
-        45.83,
-        56.29
-       ]
-      ],
-      "cues": [
-       [
-        24.64,
-        "crack",
-        1
-       ]
-      ],
-      "duration": 56.89
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -23384,49 +20319,13 @@ window.FGW_LORE = {
       "The smiths come to look. There are five of them, in leather aprons, arms folded. They pass the gear from hand to hand with the sour interest of people who wish they had thought of it.",
       "\"Who made this?\" says the headsmith.",
       "Mab hides behind you. She presses her whole body into your back and holds on to your sleeve.",
+      "By the window, the new gear turns slowly on its spindle, catching the light at every tooth. The headsmith's apprentice is already drawing it on a slate, copying each tooth with great care, and tapping the slate with his pencil, as if counting the teeth will make the gear easier to understand.",
+      "On the far bench, a tray of finished gears gleams in the lamplight, and a little girl with a smudged face is counting them into a box, one at a time, saying each number under her breath.",
+      "On the windowsill beside the pegboard, a row of spare gears has been laid out in order of size, each with a small chalk mark on one tooth, and the chalk marks are all the same shape.",
       "You could say it was hers, out loud, in front of everyone. Or you could let the smiths think it was yours, and spare her the staring."
      ],
      "audio": "audio/lore/book4-ch204.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.09,
-        10.17
-       ],
-       [
-        10.67,
-        25.09
-       ],
-       [
-        25.59,
-        26.19
-       ],
-       [
-        26.69,
-        36.72
-       ],
-       [
-        37.22,
-        40.17
-       ],
-       [
-        40.67,
-        46.36
-       ],
-       [
-        47.46,
-        54.84
-       ]
-      ],
-      "cues": [
-       [
-        25.64,
-        "click",
-        1
-       ]
-      ],
-      "duration": 55.45
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -23459,45 +20358,13 @@ window.FGW_LORE = {
       "*Clang.*",
       "But every morning, at the same hour, Mab is standing in the doorway. She does not come in. She does not say anything. She watches the way you hold the hammer, and then she goes away. The bellows, which she used to pump, have gone slack on their hook.",
       "It is very quiet in the forge. You notice it more each day.",
+      "The forge is lit, but nobody is pumping the bellows, and the fire burns low and sulky in the grate. Through the open door you can see the road, and the first carts coming up it, and the empty bench outside, where a girl with burnt fingers used to sit and wait with her hands in her lap.",
+      "Outside the forge door, a cart of iron bars is waiting for collection, and the carter has fallen asleep on top of it with his hat over his face and his boots dangling in the dust.",
+      "On the bench outside the forge, a little heap of brass filings glints in the sun, and a sparrow hops down to peck at them, then flies off again, disappointed by the taste.",
       "You could call her in, and let her learn at your elbow. Or you could keep working alone, and let the quiet be what it is."
      ],
      "audio": "audio/lore/book4-ch205.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.96,
-        8.7
-       ],
-       [
-        9.2,
-        23.17
-       ],
-       [
-        23.67,
-        24.27
-       ],
-       [
-        24.77,
-        37.46
-       ],
-       [
-        37.96,
-        42.25
-       ],
-       [
-        43.35,
-        50.05
-       ]
-      ],
-      "cues": [
-       [
-        23.72,
-        "clang",
-        1
-       ]
-      ],
-      "duration": 50.65
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -23530,39 +20397,12 @@ window.FGW_LORE = {
       "*Splosh.*",
       "An arrow thuds into the side of the tank. Then another. A cheerful voice from the bank calls something in the slow speech, and somebody shouts back.",
       "The tank has moved a hand's width. It has not moved again. The whole crew is panting.",
+      "Behind the reeds the Horde archers have gone quiet, watching the tank as if it were a problem they had been set to solve. The boy with the bucket looks up at them, and then at you, and then bends back to his work with grim determination, as though he has decided the archers are not going to be the ones to finish this.",
+      "In the reeds, a frog has been startled by the splash of the tank's wheel and is hopping away across the mud, its legs flashing, leaving a line of small wet prints behind it.",
       "You can see a tall young tree at the edge of the reeds, sturdy and strong. You can see a runner on the road behind you. You could rig a rope round the nearest tree and heave. Or you could send the runner to find Osric, who has built bridges across worse."
      ],
      "audio": "audio/lore/book4-ch206.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.81,
-        9.42
-       ],
-       [
-        9.92,
-        25.88
-       ],
-       [
-        26.38,
-        27.45
-       ],
-       [
-        27.95,
-        36.56
-       ],
-       [
-        37.06,
-        42.35
-       ],
-       [
-        43.45,
-        56.53
-       ]
-      ],
-      "cues": [],
-      "duration": 57.13
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -23596,43 +20436,12 @@ window.FGW_LORE = {
       "The Horde archers on the bank have lowered their bows. One of them starts to clap, slowly. Then another. Then the whole bank is cheering, and a few are waving, and the very small one at the back has lifted his hat.",
       "Osric stands in the middle of the road, covered in mud to the eyebrows, wearing a smile that you have never seen on him before.",
       "Osric smiles a little. \"It worked. I did not think it would.\"",
+      "On the road, the mule is being led away with a sack of oats and a great deal of sympathy, and the thirty helpers sit in the ditch, dripping, too tired to stand. Somebody begins, very softly, to hum the tune of the baker's cat, and the rest of them join in until the whole ditch is singing.",
+      "On the bank, a boy with a bucket has come to see the tank, and he has brought his grandmother, who is shaking her head at the mud and grinning at the same time.",
       "The tank needs a name, and the track needs mending. You could name it The Goose, and let the whole valley sing about it. Or you could keep quiet and fix the tracks."
      ],
      "audio": "audio/lore/book4-ch207.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.03,
-        10.25
-       ],
-       [
-        10.75,
-        22.89
-       ],
-       [
-        23.39,
-        24.29
-       ],
-       [
-        24.79,
-        36.37
-       ],
-       [
-        36.87,
-        44.19
-       ],
-       [
-        44.69,
-        48.78
-       ],
-       [
-        49.88,
-        58.77
-       ]
-      ],
-      "cues": [],
-      "duration": 59.37
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -23666,49 +20475,12 @@ window.FGW_LORE = {
       "You get them all to the road. Every one. The driver is shaking so hard his teeth rattle, and the cook is crying into her ladle, and the boy with the bucket is asleep on his feet.",
       "\"We owe you,\" says the driver, hoarsely. \"All of us. For ever.\"",
       "It is not a small thing, being owed by twelve people. You know they will remember it.",
+      "Behind the last of the reeds, the marsh gives one long low groan, as if the tank were settling into a bed it had chosen for itself. The stars are very bright above the water, and somewhere out on it a small blue light drifts slowly from one reed to the next, watching the crew go by.",
+      "The rope in your hands has rubbed a raw line across your palms, and the sound of the marsh is very loud behind you, bubbling and sucking as the tank settles deeper into its bed.",
       "You could leave the tank to the marsh, and count it a fair price. Or you could come back for it in the morning with Osric, and see what can be done."
      ],
      "audio": "audio/lore/book4-ch208.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.71,
-        7.91
-       ],
-       [
-        8.41,
-        25.92
-       ],
-       [
-        26.42,
-        27.02
-       ],
-       [
-        27.52,
-        37.93
-       ],
-       [
-        38.43,
-        44.33
-       ],
-       [
-        44.83,
-        50.13
-       ],
-       [
-        51.23,
-        59.12
-       ]
-      ],
-      "cues": [
-       [
-        26.47,
-        "squelch",
-        1
-       ]
-      ],
-      "duration": 59.72
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -23740,41 +20512,11 @@ window.FGW_LORE = {
       "Someone has pulled out every table in the village and set them end to end along the river. There is soup in a great pot, bread from the bakery, a barrel of something sharp and cold. People are laughing the loud, helpless laugh of people who have been very frightened and aren't any more.",
       "*Clink.*",
       "They tell you who you were. Sergeant Thorne, with her scar, says you were the one who stayed on the wall. Oda says you were the one who carried the oil can. Ivo says you were the one who sat with the wounded. Linnet, with flour on her nose, says you were the one who ate her bread. Captain Rook says you were the best scout he never had. Bartle says you were a good pair of hands. Tomas says nothing, and puts a bowl in front of you. The girl with the rope grins.",
+      "Nobody mentions the buttons, or the purse, or the sacks, but everybody at the long tables looks at you as if they know about all three and have decided to forgive you for two of them. At the far end, a few of the older men have seen you walk out to the Horde's fires, and they have decided, very politely, not to ask what you saw there.",
       "Everyone has a place for you at their end of the table. You could sit with Oda and Ivo. Or with Thorne and the wall. Or with Linnet and the market folk."
      ],
      "audio": "audio/lore/book4-ch209.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.81,
-        8.65
-       ],
-       [
-        9.15,
-        23.94
-       ],
-       [
-        24.44,
-        25.04
-       ],
-       [
-        25.54,
-        46.38
-       ],
-       [
-        47.48,
-        56.35
-       ]
-      ],
-      "cues": [
-       [
-        24.49,
-        "click",
-        1
-       ]
-      ],
-      "duration": 56.95
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -23814,35 +20556,12 @@ window.FGW_LORE = {
       "The fire is low, and the stars are very bright. Around it, in a ring, sit six people who have each known you for a different part of the road: Mara, with her spectacles on their string. Sela, with her sleeves rolled up. Juno, with chalk on her hands. Pim, with a pencil behind one ear. Lew, who has grown a little taller. And Mab, who is sitting at the edge of the firelight with her knees up.",
       "*Crackle.*",
       "Each of them has a story about you. They are all slightly wrong. Mara says you counted the whole camp in one night. Sela says you broke her best tongs. Juno says you read a rune upside down and saved a wagon. Pim says nothing, but writes something down. Lew says you taught him to stand. Mab says you were the first person who didn't tell her she was too small.",
+      "At the edge of the firelight, somebody has left a pile of blankets, and a stray cat has already claimed the warmest one, and is purring loudly enough to be heard across the whole camp.",
+      "At the edge of the firelight, a brown dog lies curled with its nose under its tail, and a small boy is asleep against its side, one hand still holding a stick, as though guarding the camp.",
       "You could sit with Mara and Pim. Or with Sela and Lew. Or with Juno and the wizards. Or you could take a season at the Keep first, to learn what the gate needs."
      ],
      "audio": "audio/lore/book4-ch210.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.92,
-        9.34
-       ],
-       [
-        9.84,
-        29.7
-       ],
-       [
-        30.2,
-        31.26
-       ],
-       [
-        31.76,
-        50.09
-       ],
-       [
-        51.19,
-        60.11
-       ]
-      ],
-      "cues": [],
-      "duration": 60.71
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -23889,45 +20608,12 @@ window.FGW_LORE = {
       "*Clink.*",
       "And on the Horde side, in the middle, there is a grandmother in a sheepskin with a ladle. She catches your eye across the whole room and beckons, with the plain commanding gesture of someone who has waited a long time.",
       "Bea folds her arms. \"You. Come. Sit. I have been waiting to meet you.\"",
+      "Down the table, somebody is reading the truce aloud from a paper that is already torn at the fold. Each time a clause is read, someone cheers, and someone else asks what it means. Tobin answers every question, patiently, the same way each time, and nobody at the table seems to mind that the answers take longer than the clauses.",
+      "At the far end of the table, somebody has set out a bowl of pears and a jar of honey, and the Horde grandmother has begun cutting the pears into neat slices for everyone who passes.",
       "You could sit with the captains. Or with the Horde folk. Or with the builders. Or you could take a season to learn what the valley needs first."
      ],
      "audio": "audio/lore/book4-ch211.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.35,
-        10.42
-       ],
-       [
-        10.92,
-        30.21
-       ],
-       [
-        30.71,
-        31.31
-       ],
-       [
-        31.81,
-        43.12
-       ],
-       [
-        43.62,
-        48.41
-       ],
-       [
-        49.51,
-        57.19
-       ]
-      ],
-      "cues": [
-       [
-        30.76,
-        "click",
-        1
-       ]
-      ],
-      "duration": 57.79
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -23974,45 +20660,12 @@ window.FGW_LORE = {
       "*Tick.*",
       "It is cold, and clear, and the whole sky is full of stars. At the top of the hill, by the Keeping Wheel, Pim is waiting with a lantern of their own.",
       "Everyone you have met is here. Thorne and Linnet and Oda and Ivo. Mara and Sela and Juno and Mab. Tobin and Dunya and Grub and Hobb. They are not talking. They are looking at you.",
+      "Down the slope, a boy with a lantern has stopped to tie his shoelace, and his mother has stopped to wait for him, and the people behind them have to go around. Nobody is in a hurry tonight. The stars are very close, and the Keeping Wheel is turning slowly at the top of the hill, as if it has been waiting for everyone to arrive.",
+      "Somewhere in the crowd a child has begun to sing softly, then a second, then a third, until the whole slope is humming the tune, very low, under the stars.",
       "You have a place to stand. You could stand with Pim. You could stand with the friend you made on the road. Or you could stand with whoever needs it most."
      ],
      "audio": "audio/lore/book4-ch212.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.13,
-        8.8
-       ],
-       [
-        9.3,
-        25.11
-       ],
-       [
-        25.61,
-        26.21
-       ],
-       [
-        26.71,
-        35.61
-       ],
-       [
-        36.11,
-        46.39
-       ],
-       [
-        47.49,
-        55.75
-       ]
-      ],
-      "cues": [
-       [
-        25.66,
-        "tick",
-        1
-       ]
-      ],
-      "duration": 56.35
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -24059,45 +20712,12 @@ window.FGW_LORE = {
       "*Tap, tap.*",
       "Somebody leaves tea on your windowsill every morning. You never see who. By the end of the first month you stop wondering and start leaving a biscuit in return.",
       "The season goes quickly. By the end of it, you can march in step, count a squad's rations in your head, and read a rune upside down. You are not the same as you were.",
+      "On the last day of the season, the yard fills with the whole Keep at once: the squads in their new coats, the healers with their bags, the smiths with their aprons, the children from the rings with their hands in their pockets. Nobody asks you where you have been. They ask you what you can do now, and wait, politely, to hear the answer.",
+      "At the far end of the yard, a wooden dummy stands on a post, scarred all over with the marks of a hundred practice blows, and someone has painted a small smiling face on its wooden head.",
       "The courtyard is waiting. You could go back and join the squads, readier. Or you could go back and ask Tobin for a place in his own squad."
      ],
      "audio": "audio/lore/book4-ch213.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.26,
-        10.13
-       ],
-       [
-        10.63,
-        26.31
-       ],
-       [
-        26.81,
-        27.83
-       ],
-       [
-        28.33,
-        37.07
-       ],
-       [
-        37.57,
-        46.81
-       ],
-       [
-        47.91,
-        55.74
-       ]
-      ],
-      "cues": [
-       [
-        26.86,
-        "tap",
-        2
-       ]
-      ],
-      "duration": 56.34
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -24130,45 +20750,12 @@ window.FGW_LORE = {
       "*Tap.*",
       "At the brass works you learn the other thing. You learn what a wage is, and what a share is, and why a hundred families can live or not on the same ladle of molten metal. The headsmith teaches you the sums. They are not hard. The people are.",
       "By the end of the season, you have blisters on both hands and a head full of numbers.",
+      "On the wall, the youngest of the watch counts the wagons going in under the arch, out loud, every one. At the end of the day, his count is one short of the ledger's. He does not know whether he miscounted or whether the ledger is wrong, and he comes to you with both numbers and a face that says he would rather be shouted at than guess.",
+      "At the foot of the wall, a cart of new bricks waits to be unloaded, and a small boy is counting them into neat rows, lifting each one with both hands and setting it down with great care.",
       "The council is waiting. You could go back to it, readier. Or you could go back and ask the brass works for a share of its own."
      ],
      "audio": "audio/lore/book4-ch214.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.33,
-        11.45
-       ],
-       [
-        11.95,
-        23.51
-       ],
-       [
-        24.01,
-        24.61
-       ],
-       [
-        25.11,
-        38.19
-       ],
-       [
-        38.69,
-        43.87
-       ],
-       [
-        44.97,
-        52.12
-       ]
-      ],
-      "cues": [
-       [
-        24.06,
-        "tap",
-        1
-       ]
-      ],
-      "duration": 52.72
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -24202,49 +20789,12 @@ window.FGW_LORE = {
       "The first week you hear nothing but your own heartbeat. The second week you hear the wind. By the end of the month you can hear the Heart, steady and slow, under all the other sounds, like a clock in a house you have never been inside.",
       "In the third month, very faintly, you hear something answering.",
       "You do not tell anyone. You do not need to. Pim looks at you across the wheel and nods, once.",
+      "At night the wind comes up the hill and rattles the shutters of the little hut. Pim keeps a lamp burning on the stone by the wheel, and reads, and does not look up. Once, very late, they say quietly that the old people in the valley used to sit up here for a whole winter, and that most of them learned something, even if it was only how to be cold.",
+      "Along the path to the wheel, a line of white stones marks the way, and the wind has dusted them with fine snow, so that each one glows softly, like a small lamp.",
       "You could go back to the Heart, readier. Or you could go back and ask Lisk what the tick says."
      ],
      "audio": "audio/lore/book4-ch215.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.26,
-        11.21
-       ],
-       [
-        11.71,
-        21.97
-       ],
-       [
-        22.47,
-        23.07
-       ],
-       [
-        23.57,
-        35.65
-       ],
-       [
-        36.15,
-        40.37
-       ],
-       [
-        40.87,
-        46.48
-       ],
-       [
-        47.58,
-        52.92
-       ]
-      ],
-      "cues": [
-       [
-        22.52,
-        "tick",
-        1
-       ]
-      ],
-      "duration": 53.52
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -24531,7 +21081,7 @@ window.FGW_LORE = {
       "You set the first gear in the wheel. It turns, a little stiffly. Then, with a little shudder, a second one catches, and a third, and the whole wheel begins to move.",
       "Under the floor, very faintly, something answers.",
       "On the table beside the wheel, somebody has left a book. It is bound in plain brown and has a title on the cover in careful hand: *Book Five*. The first page is already written.",
-      "You turn it over. It begins: *You hear it before you see anything.*",
+      "You turn it over. It begins: *Something under the ground is ticking, slow and patient.*",
       "A new Heart, a new meadow, a new road. To be continued."
      ],
      "audio": "audio/lore/book4-ch220.mp3",
@@ -30336,39 +26886,12 @@ window.FGW_LORE = {
       "*Scratch.*",
       "It is not a big difference. It is a very comfortable one.",
       "The Works' book balances beautifully. Pim, who checks it on Fridays, says it is the neatest they have ever seen, and gives you a look you cannot read.",
+      "On the stairs, the fence's daughter sits with her slate on her knees, copying figures from the Works' ledger onto a sheet of her own. She does not look up when you pass. She does not need to. You can see from the way her pencil stops, just for a moment, that she has spotted the surplus before you have said a word about it.",
+      "If you are good enough at the sums, you could give the whole silver to the fair, every coin of it, and let the market see the ledger balance in the open.",
       "There is a surplus of brass in the stores that nobody has counted. And there is a letter on your table, in a flowing hand, inviting you to dinner. You could sell the Works' surplus quietly, and put the coin in the green book. Or you could accept the Baron's dinner invitation, and see what he has to offer."
      ],
      "audio": "audio/lore/book4-ch318.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.56,
-        9.51
-       ],
-       [
-        10.01,
-        25.09
-       ],
-       [
-        25.59,
-        26.59
-       ],
-       [
-        27.09,
-        31.0
-       ],
-       [
-        31.5,
-        40.14
-       ],
-       [
-        41.24,
-        57.24
-       ]
-      ],
-      "cues": [],
-      "duration": 57.84
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30415,45 +26938,13 @@ window.FGW_LORE = {
       "*Clink.*",
       "Her daughter sits on a stool in the corner with a slate, and watches. She is about twelve. She does not smile. She notices everything: the way you stand, the way you glance at the door, the little tell in your left hand.",
       "\"You'll want to be careful,\" she says, in a small clear voice. \"People do notice.\"",
+      "Through the back window of the shop, a row of tin lamps hangs from a beam, and their light falls across the counter in long yellow bars that catch the dust rising from the sacks.",
+      "On the back wall, a row of bottles has been lined up in order of colour, and the candle at the end of the row has burned down so low that its flame seems to be sitting on the bottle's lip.",
+      "Under the counter, a heap of mismatched candlesticks waits to be sold, and the girl has been arranging them by height, quite seriously, while the coins change hands above her head.",
       "The coin is good. The risk is real. You could pay her to say nothing, and hope she accepts. Or you could make her your lookout, and see how far she is willing to go."
      ],
      "audio": "audio/lore/book4-ch319.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.3,
-        9.51
-       ],
-       [
-        10.01,
-        25.13
-       ],
-       [
-        25.63,
-        26.23
-       ],
-       [
-        26.73,
-        38.68
-       ],
-       [
-        39.18,
-        44.61
-       ],
-       [
-        45.71,
-        55.05
-       ]
-      ],
-      "cues": [
-       [
-        25.68,
-        "click",
-        1
-       ]
-      ],
-      "duration": 55.65
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30494,53 +26985,13 @@ window.FGW_LORE = {
       "The soup is leek and something smoky. It is the best you have ever tasted.",
       "When the bowls are cleared, he leans back and wipes his hands on the napkin, and smiles very kindly.",
       "Brassback takes a breath. \"A third of the quiet trade. Yours. For a small favour, now and then.\"",
+      "Under the table, a small grey dog is quietly eating a bone that somebody has slipped it, and the Baron's footman pretends very hard not to see, which makes the dog look even more pleased with itself.",
+      "On the sideboard, a silver tray holds a row of small sugared fruits, each one shaped like a tiny bird, and the Baron keeps glancing at them while he talks, as though they might fly off.",
+      "Beside the Baron's chair, a dog is waiting under the table for scraps, and the Baron keeps dropping a fragment of pastry into its waiting mouth without looking, as if the dog were a fellow guest.",
       "You could take the share. Or you could take the soup, and say no thank you."
      ],
      "audio": "audio/lore/book4-ch320.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.13,
-        8.87
-       ],
-       [
-        9.37,
-        24.75
-       ],
-       [
-        25.25,
-        25.85
-       ],
-       [
-        26.35,
-        37.88
-       ],
-       [
-        38.38,
-        43.42
-       ],
-       [
-        43.92,
-        49.93
-       ],
-       [
-        50.43,
-        57.94
-       ],
-       [
-        59.04,
-        63.63
-       ]
-      ],
-      "cues": [
-       [
-        25.3,
-        "click",
-        1
-       ]
-      ],
-      "duration": 64.23
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30574,43 +27025,12 @@ window.FGW_LORE = {
       "The soldiers come first, and the carters, and a few of the council who think nobody sees. The soup is good. The beer is better. By the end of the first week you have a regular crowd and a ledger full of numbers with a little shine on them.",
       "On the first Saturday a child comes in alone, no taller than the table, with a single copper coin held in a fist. She puts it on the barrel and looks up at you with enormous eyes.",
       "Clatter nods slowly. \"Please. I want to play.\"",
+      "On the wall by the door, a board lists the house rules in chalk, the first of which says that nobody may lose more than they came in with, and a small hand has added underneath, in different chalk, *except the children*.",
+      "At the far end of the hall, a stove is glowing red, and somebody has hung a row of wet woollen socks from a line above it, and the steam from them drifts up and mingles with the smoke of the dice.",
       "You could send her home with her coin. Or you could take it, and wave."
      ],
      "audio": "audio/lore/book4-ch321.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.09,
-        9.4
-       ],
-       [
-        9.9,
-        21.85
-       ],
-       [
-        22.35,
-        23.37
-       ],
-       [
-        23.87,
-        36.61
-       ],
-       [
-        37.11,
-        47.43
-       ],
-       [
-        47.93,
-        51.68
-       ],
-       [
-        52.78,
-        57.17
-       ]
-      ],
-      "cues": [],
-      "duration": 57.77
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30651,39 +27071,13 @@ window.FGW_LORE = {
       "*Creak.*",
       "The cottage by the bar is cold and small, and it needs a keeper. A stove, a bed, a lamp. A man could do worse.",
       "By the end of the first month the road pays for itself. By the end of the second, it pays for you. Wagons stop, and the drivers fumble for their purses, and you wave them through with a plain, businesslike nod.",
+      "At the crossing, a second cart has joined the line, loaded with barrels of cider, and its driver is trying to talk the keeper down to half the toll, with a great deal of waving and very little success.",
+      "On the cottage's lintel, a row of fresh-painted numbers marks the toll, and somebody has painted a tiny gear in the corner of the sign, as though the keeper had a sense of humour about the matter.",
+      "At the far end of the bridge, a row of carts is waiting patiently, their drivers leaning on the rails and chatting, and the keeper's little dog barks once at each one as it reaches the bar.",
       "You could keep the toll low and the lamp lit, and let it be a fair price. Or you could raise it every week, and see how much the road will bear."
      ],
      "audio": "audio/lore/book4-ch322.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.18,
-        9.83
-       ],
-       [
-        10.33,
-        23.72
-       ],
-       [
-        24.22,
-        25.18
-       ],
-       [
-        25.68,
-        32.79
-       ],
-       [
-        33.29,
-        44.85
-       ],
-       [
-        45.95,
-        54.06
-       ]
-      ],
-      "cues": [],
-      "duration": 54.66
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30730,39 +27124,12 @@ window.FGW_LORE = {
       "*Scratch.*",
       "Then, on a Tuesday, Pim comes to see you with a ledger under their arm and a very careful look on their face.",
       "Pim leans closer. \"There is a pattern. In the books. It took me a long time to see it. Every shop in the valley sends a coin to the same place, a little at a time. I would like to know whose purse it is.\"",
+      "The shops you own are all on the same street now, and the street has begun to notice. A baker asks why her landlord is so generous, and a tinsmith asks why his rent went down. The town council meets on Thursdays and asks everyone in turn who the anonymous friend might be. You sit at the back of the hall with your hat pulled low, and do not say a word.",
+      "On the ledger in front of you, a row of small red ticks marks the entries Pim has already checked, and the column of ticks grows a little longer each time you turn the page.",
       "You could let Pim find out, and talk to you. Or you could move the money before Pim looks any further."
      ],
      "audio": "audio/lore/book4-ch323.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.54,
-        10.1
-       ],
-       [
-        10.6,
-        27.76
-       ],
-       [
-        28.26,
-        29.26
-       ],
-       [
-        29.76,
-        36.27
-       ],
-       [
-        36.77,
-        49.25
-       ],
-       [
-        50.35,
-        56.13
-       ]
-      ],
-      "cues": [],
-      "duration": 56.73
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30805,43 +27172,12 @@ window.FGW_LORE = {
       "\"Can you read this?\" she says, holding it out. \"The last captain could. He left. We are not sure why.\"",
       "You can read it, easily. It is a very bad map.",
       "\"We pay well. We do not ask where you came from. We do not ask why you left. It is the whole point of us.\"",
+      "At the edge of the firelight, a thin boy with a bundle on his back is sitting very still. He has been watching the stew for an hour. Nobody has offered him any, and he has not asked. When the captain turns round, he looks at her as if he is ready to be sent away again.",
+      "Through the tent flap, the company's dogs can be seen stretched out in the sun, and a horse is rolling in the dust at the far end of the picket line, legs in the air, very pleased with the arrangement.",
       "The Free Spears have a place by the fire, and an empty chair. You could take the captaincy. Or you could take the pay and no stripes, and see how it feels."
      ],
      "audio": "audio/lore/book4-ch324.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.13,
-        10.32
-       ],
-       [
-        10.82,
-        24.3
-       ],
-       [
-        24.8,
-        25.82
-       ],
-       [
-        26.32,
-        34.53
-       ],
-       [
-        35.03,
-        38.57
-       ],
-       [
-        39.07,
-        46.32
-       ],
-       [
-        47.42,
-        56.21
-       ]
-      ],
-      "cues": [],
-      "duration": 56.81
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30889,43 +27225,13 @@ window.FGW_LORE = {
       "The wagon is heavy with sacks. The road is long and not very safe. A boy would be extra mouth and extra risk, and there is not much room.",
       "But his eyes are very bright, and his hands are shaking.",
       "\"I won't be any trouble.\"",
+      "On the road, the boy walks beside the wagon in the dust with his bundle over one shoulder. Every mile or so he looks back at the camp, as if he is counting the distance. At the first halt he unwraps a loaf of his own and offers you the end of it, without a word, and then eats the crust himself while you watch.",
+      "The company will stop at the ford for supper tonight, and somebody will have to decide whether the boy eats with them.",
+      "At the edge of the camp, the thin boy is sitting on a log, hugging his bundle, watching the grain wagon load up and listening to the drivers swear at the mules in a language he does not yet understand.",
       "You could take him on and teach him what he needs. Or you could send him away, and keep the grain safe."
      ],
      "audio": "audio/lore/book4-ch325.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.28,
-        11.17
-       ],
-       [
-        11.67,
-        25.56
-       ],
-       [
-        26.06,
-        27.02
-       ],
-       [
-        27.52,
-        36.01
-       ],
-       [
-        36.51,
-        40.22
-       ],
-       [
-        40.72,
-        42.07
-       ],
-       [
-        43.17,
-        49.04
-       ]
-      ],
-      "cues": [],
-      "duration": 49.64
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30972,45 +27278,13 @@ window.FGW_LORE = {
       "*Clink.*",
       "The quartermaster is a thin woman with ink on her cuffs, who knows more than she says. She counts the coins into your hand, one by one, and does not meet your eye. Behind her, in the tent, a ledger lies open to a page you have never been shown.",
       "\"You'll want to keep that,\" she says, quietly. \"It is a lot.\"",
+      "Outside the tent, the boy from the road is sweeping ash from the cookpot, humming a tune that has no proper end. He pretends not to listen when you come out. The quartermaster does not look up from the ledger, but she says, very quietly, that the boy has been asking whether the company keeps a spare bowl.",
+      "Beside the tent, a pile of old boots has been stacked against a crate, each pair with a name chalked inside the top, and a few of the names have been crossed out and rewritten in a neater hand.",
+      "On the table by the ledger, a row of silver coins has been set out in neat stacks of ten, each stack exactly the same height, as though someone had counted them very carefully before you came in.",
       "It is a lot. You could ask the quartermaster what it is for. Or you could keep the silver, say nothing, and see how long it lasts."
      ],
      "audio": "audio/lore/book4-ch326.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.28,
-        8.46
-       ],
-       [
-        8.96,
-        21.16
-       ],
-       [
-        21.66,
-        22.26
-       ],
-       [
-        22.76,
-        36.23
-       ],
-       [
-        36.73,
-        42.58
-       ],
-       [
-        43.68,
-        51.21
-       ]
-      ],
-      "cues": [
-       [
-        21.71,
-        "click",
-        1
-       ]
-      ],
-      "duration": 51.81
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31058,43 +27332,13 @@ window.FGW_LORE = {
       "The Iron Captain nods slowly. \"You hold a line well. I have been watching. I have lost a great many soldiers to people who held a line well. I would rather have one.\"",
       "She offers her hand. It is a good hand, steady and warm.",
       "\"My second in command is leaving. The post is open. You would be very good at it.\"",
+      "Behind the Iron Captain, her soldiers stand in the mist like a grey wall, and not one of them moves. You notice that the lowest rank is carrying a child's wooden horse on a string, and that nobody in the line is laughing at it. You decide that is worth knowing.",
+      "Far down the slope, the Iron Wall's shields catch the first sun of the morning, and the whole line flashes once, brightly, as if it were signalling to someone who had not yet arrived.",
+      "On the grass between the two lines, the Iron Captain's second has stopped to tie his bootlace, and he glances up at you with quiet amusement, as if the whole war had been arranged for his entertainment.",
       "You could take it. Or you could refuse, and go on."
      ],
      "audio": "audio/lore/book4-ch327.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.79,
-        11.41
-       ],
-       [
-        11.91,
-        28.27
-       ],
-       [
-        28.77,
-        29.81
-       ],
-       [
-        30.31,
-        41.1
-       ],
-       [
-        41.6,
-        45.7
-       ],
-       [
-        46.2,
-        52.24
-       ],
-       [
-        53.34,
-        56.73
-       ]
-      ],
-      "cues": [],
-      "duration": 57.33
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31128,49 +27372,12 @@ window.FGW_LORE = {
       "The Iron Captain walks it with you in the grey light of dawn, pointing out each turn with a short gloved finger. She has a map in her head, and a dry sense of humour, and no illusions whatever.",
       "The Iron Captain looks at you. \"I would like someone I trust to hold it. It would be a great weight off my mind.\"",
       "The causeway is narrow. The reeds on either side are high, and the water under them is deep. From the far end, in the mist, you can see the little lights of the Works' watch.",
+      "On the far side of the reeds, the first Works' scout is already watching from a hummock with a spyglass. He lowers it once he sees the white flag, and raises a hand, uncertainly, to see whether you will wave back.",
+      "At the edge of the causeway, a heron stands in the shallows, very still, and watches the two of you with the solemn patience of a creature that has seen many captains come and go across the reeds.",
       "You could hold the road for her. Or you could sell it to the Works, and see what they pay."
      ],
      "audio": "audio/lore/book4-ch328.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.09,
-        8.67
-       ],
-       [
-        9.17,
-        20.63
-       ],
-       [
-        21.13,
-        21.73
-       ],
-       [
-        22.23,
-        33.13
-       ],
-       [
-        33.63,
-        41.13
-       ],
-       [
-        41.63,
-        51.08
-       ],
-       [
-        52.18,
-        57.13
-       ]
-      ],
-      "cues": [
-       [
-        21.18,
-        "squelch",
-        1
-       ]
-      ],
-      "duration": 57.73
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31211,45 +27418,12 @@ window.FGW_LORE = {
       "*Clink.*",
       "There is one chair at the head of the table, and nobody sits in it. There is one chair at your left hand, and nobody sits in that either. Everybody keeps glancing at it, and then at you.",
       "At the far end of the room, a thin boy in a coat three sizes too large is standing in the doorway with a bowl, not sure whether he is allowed in.",
+      "The cook serves the stew in silence, and the bread goes round the table from hand to hand. Somebody starts a song, and then stops, because nobody knows the second verse. In the quiet, the forty of them look at you, and then at the empty chair, and then back at you again, waiting to see what kind of captain you are going to be.",
+      "Along the table, the company's cups have been filled with cold cider, and a small boy is making his way up the row, refilling each one with a serious face, as though he were taking a vote.",
       "You could fill the chair with the thin boy. Or you could keep it empty, as a warning to anyone who might want it."
      ],
      "audio": "audio/lore/book4-ch329.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.45,
-        9.36
-       ],
-       [
-        9.86,
-        25.37
-       ],
-       [
-        25.87,
-        26.47
-       ],
-       [
-        26.97,
-        37.14
-       ],
-       [
-        37.64,
-        46.18
-       ],
-       [
-        47.28,
-        53.78
-       ]
-      ],
-      "cues": [
-       [
-        25.92,
-        "click",
-        1
-       ]
-      ],
-      "duration": 54.38
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31290,39 +27464,13 @@ window.FGW_LORE = {
       "*Splash.*",
       "You can feel the current pulling at your legs. The bank is behind you, a few strokes off, and nobody would blame you for going.",
       "Lew's mouth is open. He is not shouting any more.",
+      "Downstream, the sun catches the broken spears as they turn over in the current, like a row of tiny mirrors. A horse goes past, its saddle empty, swimming hard for the bank. Somewhere behind you a horn sounds twice, and then falls silent, and nobody on the ford has time to ask why.",
+      "Further out, the water is dotted with the floating caps of drowned soldiers, bright red and grey, slowly turning in the current, and somewhere behind them a crow is calling out to the others to come and look.",
+      "On the bank behind the crowd, the bugle has been left lying in the grass, and somebody has put a clean white cloth over it, neatly folded, the way a mother covers a sleeping child.",
       "You could grab Lew's arm and take the blow together, whatever it costs. Or you could wade back and hold the line, with the others who are still standing. Or you could let go, and swim for the far bank alone."
      ],
      "audio": "audio/lore/book4-ch330.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.11,
-        8.21
-       ],
-       [
-        8.71,
-        24.88
-       ],
-       [
-        25.38,
-        26.42
-       ],
-       [
-        26.92,
-        34.41
-       ],
-       [
-        34.91,
-        38.64
-       ],
-       [
-        39.74,
-        50.69
-       ]
-      ],
-      "cues": [],
-      "duration": 51.29
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31360,35 +27508,13 @@ window.FGW_LORE = {
       "You can hear their boots, heavy and quick. You can hear the paymaster, red-faced and roaring, a street behind. The purse is a warm weight in your hand. The gate is half closed, and the gap is narrowing.",
       "*Slam.*",
       "Ahead of you, a small alley opens between two houses, dark and narrow, smelling of cabbage. Behind you, the gate keeper is leaning on the gate with his eyes shut, humming.",
+      "A woman leans out of an upstairs window and sees the purse in your hand. She does not shout. She simply shuts the shutter, quietly, the way people do when they have decided not to get involved. Somewhere behind you the paymaster's men are coming round the corner at a run.",
+      "On the next street, a baker is hanging his shutters in a hurry, and a child in a white apron is handing him the pegs one at a time, while the sound of boots grows louder round the corner.",
+      "On the wall above the gate, a row of old iron hooks holds a line of lanterns, and the gatekeeper lights each one with a long taper, humming softly under his breath as he works along the wall.",
       "You could stop at the gate and hand the purse back, shaking. Or you could duck into the alley and think about the chest. Or you could keep running, and see how far the road goes."
      ],
      "audio": "audio/lore/book4-ch331.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.5,
-        10.57
-       ],
-       [
-        11.07,
-        22.29
-       ],
-       [
-        22.79,
-        23.84
-       ],
-       [
-        24.34,
-        34.26
-       ],
-       [
-        35.36,
-        44.77
-       ]
-      ],
-      "cues": [],
-      "duration": 45.37
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31428,39 +27554,13 @@ window.FGW_LORE = {
       "*Clunk.*",
       "The box is heavier than it was this morning. Your arm aches. Every step you take, the lid knocks once, as if somebody inside were asking to be let out.",
       "A cart passes you going the other way. The carter touches his hat. He has not the faintest idea what you are carrying, and it makes you feel oddly more guilty.",
+      "At the next milestone the road bends towards the ford, and you can see the water through the poplars, grey and wide. A sentry on the far bank lifts his hand to shade his eyes. He is looking straight at the box, and he does not look away.",
+      "Along the road, the wheel ruts are deep and full of rainwater, and every time the strongbox knocks against your hip, the sound seems to ring out across the empty fields like a warning bell.",
+      "On the bank, a boy with a fishing line has caught nothing all morning, and he watches the strongbox pass with the solemn, polite interest of someone who has been told that fish are not for him.",
       "You could put the strongbox back where you found it. You could hide it and walk back slowly, as if you had been out for a stroll. Or you could keep running."
      ],
      "audio": "audio/lore/book4-ch332.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.56,
-        9.17
-       ],
-       [
-        9.67,
-        20.31
-       ],
-       [
-        20.81,
-        21.81
-       ],
-       [
-        22.31,
-        31.32
-       ],
-       [
-        31.82,
-        40.8
-       ],
-       [
-        41.9,
-        49.79
-       ]
-      ],
-      "cues": [],
-      "duration": 50.39
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31499,39 +27599,12 @@ window.FGW_LORE = {
       "*Crackle.*",
       "Behind you, a Horde scout has just looked up. He is a lean, quiet man with a dark beard, and he has seen the corner of the paper. He does not shout. He puts down his bowl.",
       "Ahead of you the dark is very large and very quiet. There is a road, if you can find it, and the wall is not far.",
+      "The map shows the camp, every tent and wagon, and beyond it a long dotted line that runs south to the wall. Someone has written a word in the margin in the Horde's slow hand: a name, or perhaps a warning. You cannot read all of it by the firelight, and you cannot stay to read the rest.",
+      "On the far side of the fire, a Horde girl is shelling peas into a pot, and she is watching the map in your hand with the quiet attention of someone who has been told what to watch for.",
       "You could put the map back by the fire. You could say you are only borrowing it. Or you could grab it and run for the dark."
      ],
      "audio": "audio/lore/book4-ch333.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.67,
-        9.44
-       ],
-       [
-        9.94,
-        21.95
-       ],
-       [
-        22.45,
-        23.52
-       ],
-       [
-        24.02,
-        34.11
-       ],
-       [
-        34.61,
-        41.63
-       ],
-       [
-        42.73,
-        49.47
-       ]
-      ],
-      "cues": [],
-      "duration": 50.07
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31570,39 +27643,13 @@ window.FGW_LORE = {
       "*Thud, thud, thud.*",
       "Behind you, the horn on the wall blows again. Captain Rook's lamp is coming down the hill, bobbing. In a moment he will be here.",
       "The trees are close. The boy is not fast, but he is frightened, and frightened is fast enough.",
+      "In the trees, the boy stops for one heartbeat, and turns, and looks back at you across the dark. His face is wet. He is not going to stop running until he is sure that nobody is following him, and you realise that you are the only person close enough to be that somebody.",
+      "On the edge of the wood, a row of pale birch trunks stands like a line of watchers, and their leaves rattle softly as the boy runs past them, as though the trees were whispering that he is nearly safe.",
+      "On the path ahead, a fallen log lies across the way, its bark pale and smooth, and a line of small brown mushrooms grows along its top like a row of tiny hats waiting for someone to pass by.",
       "You could let him go, and read the letter. You could shout for Captain Rook, and tell him everything. Or you could chase the runner into the dark."
      ],
      "audio": "audio/lore/book4-ch334.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.11,
-        9.02
-       ],
-       [
-        9.52,
-        20.95
-       ],
-       [
-        21.45,
-        23.61
-       ],
-       [
-        24.11,
-        31.53
-       ],
-       [
-        32.03,
-        37.87
-       ],
-       [
-        38.97,
-        46.7
-       ]
-      ],
-      "cues": [],
-      "duration": 47.3
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31641,39 +27688,13 @@ window.FGW_LORE = {
       "*Whoosh.*",
       "Behind you, the line is calling. Thorne's voice, tight and fierce: *Hold! Hold!* Beyond her, the first of the wounded are being carried up the hill on a door.",
       "The slope is open and bright. There is nothing between you and him but forty paces of grass.",
+      "Under the plume, the captain's face is lined and quite young. He shifts his grip on the spear, and you see that his hand is shaking. He has been waiting on this slope since the first horn, for someone to come up it, and it is clearly not the person he expected.",
+      "Beyond the slope, a flock of starlings lifts from the hedge and wheels across the sky in a great dark shape, turning all together, and for a moment the whole field seems to pause to watch them.",
+      "On the crest above the slope, a single tree has been struck by lightning long ago, and its blackened trunk still stands, with a bright green shoot growing from the very top of the split bark.",
       "You could stop on the slope and shout for the line. You could turn and help the wounded. Or you could run on, alone."
      ],
      "audio": "audio/lore/book4-ch335.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.35,
-        8.59
-       ],
-       [
-        9.09,
-        22.93
-       ],
-       [
-        23.43,
-        24.35
-       ],
-       [
-        24.85,
-        33.66
-       ],
-       [
-        34.16,
-        40.03
-       ],
-       [
-        41.13,
-        47.87
-       ]
-      ],
-      "cues": [],
-      "duration": 48.47
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31712,39 +27733,13 @@ window.FGW_LORE = {
       "*Clank.*",
       "You have run a long way, and you are a long way ahead of the others. The ring is closing behind you as well as in front. In a moment there will be no gap at all.",
       "On the left, very faintly, a seam shows between two shields, no wider than a hand. On the right, a small white cloth flutters on a pole.",
+      "Somewhere in the ring a voice is counting the shields aloud, in the Horde's slow speech, and each number is a little closer than the last. The white cloth on the pole is damp with dew and hangs very limp. Nobody in the ring has moved to lower the spears to meet it.",
+      "At the foot of the ring, the grass is trampled flat, and a broken shield lies face down in the mud with its painted sun turned up towards the sky, cracked clean across the middle.",
+      "On the grass near your boots, a small bright button has come loose from somebody's coat, and it glints up at you in the gloom, as though it were trying to remind you of a face you once knew.",
       "You could stop and look for the thin end. You could raise a white flag. Or you could charge on, alone."
      ],
      "audio": "audio/lore/book4-ch336.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.75,
-        10.47
-       ],
-       [
-        10.97,
-        22.0
-       ],
-       [
-        22.5,
-        23.54
-       ],
-       [
-        24.04,
-        33.04
-       ],
-       [
-        33.54,
-        42.27
-       ],
-       [
-        43.37,
-        49.34
-       ]
-      ],
-      "cues": [],
-      "duration": 49.94
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31784,49 +27779,13 @@ window.FGW_LORE = {
       "\"Four hundred and twelve. Four hundred and thirteen. And one short.\" She looks up. \"Strange. I counted twice.\"",
       "You can feel the weight of your own purse against your hip. It is a good deal heavier than it should be.",
       "She does not accuse you. She simply waits, with the courteous patience of someone who has all day.",
+      "Once she has finished, and the riders have ridden off down the road, the wages will be sitting in their small leather bags on the table, and nobody will be watching the figures but you. You could count them again yourself, alone, and see what the total really is.",
+      "On the wagon behind the tailgate, a small brass bell is hanging from a hook, and each time the mules shift their weight it rings once, quietly, as if to remind everyone to keep counting.",
+      "On the wagon's seat, a small leather purse lies open, its coins spilled into a neat ring round the edge of the board, and a young rider is looking at the ring with the face of someone doing sums in his head.",
       "You could pay it back before she finishes counting. You could admit it and ask for time. Or you could keep it, and hope."
      ],
      "audio": "audio/lore/book4-ch337.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.62,
-        10.36
-       ],
-       [
-        10.86,
-        24.45
-       ],
-       [
-        24.95,
-        25.55
-       ],
-       [
-        26.05,
-        33.09
-       ],
-       [
-        33.59,
-        39.38
-       ],
-       [
-        39.88,
-        45.7
-       ],
-       [
-        46.8,
-        53.54
-       ]
-      ],
-      "cues": [
-       [
-        25.0,
-        "click",
-        1
-       ]
-      ],
-      "duration": 54.14
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31871,39 +27830,13 @@ window.FGW_LORE = {
       "*Swish.*",
       "The sack is heavy in your hand. It clinks. In the dark of the grave field, with the moon behind a cloud, every sound seems enormous.",
       "Thorne stops at the third post, and lifts the lantern. She says nothing. She is breathing very evenly, the way people do when they are very good at waiting.",
+      "In the trees behind the fence, a fox is sitting very upright, watching the lantern with its ears pricked, and it does not move at all until the light has passed on down the field.",
+      "Beside the gatepost, a pair of wooden clogs has been left neatly together on the step, and a small brass key hangs from a nail above them, as if the owner had only just gone out for a moment.",
+      "Behind the fence, the lane is quiet and wet, and a pair of pigeons is picking at the crumbs spilled from a dropped loaf, bobbing forward and back in the mud, unafraid of the lantern.",
       "You could put the buttons back and say sorry. You could say you were looking for the digger's shovel. Or you could pocket the sack, and hope she does not look closely."
      ],
      "audio": "audio/lore/book4-ch338.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.58,
-        10.04
-       ],
-       [
-        10.54,
-        21.65
-       ],
-       [
-        22.15,
-        23.11
-       ],
-       [
-        23.61,
-        31.83
-       ],
-       [
-        32.33,
-        41.16
-       ],
-       [
-        42.26,
-        50.84
-       ]
-      ],
-      "cues": [],
-      "duration": 51.44
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31942,45 +27875,13 @@ window.FGW_LORE = {
       "*Tick.*",
       "It breathes in time with the Heart. You are certain of it now. In, out, in, out, steady and slow, as if the hill itself were asleep and dreaming.",
       "The lantern flame shrinks to the size of a bean. In its last light, you can see the passage opening out ahead into a great dark hollow.",
+      "Far above, through a crack in the ceiling, a thin shaft of daylight falls down the shaft of the stairwell, and a single dust mote turns in it, going slowly down towards you, as if it knew the way.",
+      "Along the wall of the tunnel, a row of carved symbols has been worn almost smooth by centuries of hands, and in one of the hollows a small coin is lying, bright and clean, as though it had been left as a sign.",
+      "Further down, the passage narrows to the width of one person, and the walls are damp and cold to the touch, with a faint green glow in the cracks that comes and goes, like breath.",
       "You could climb back up and tell Oda. You could light the lantern again and look only at the wall. Or you could go deeper into the dark."
      ],
      "audio": "audio/lore/book4-ch339.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.28,
-        8.57
-       ],
-       [
-        9.07,
-        21.63
-       ],
-       [
-        22.13,
-        22.73
-       ],
-       [
-        23.23,
-        31.7
-       ],
-       [
-        32.2,
-        40.33
-       ],
-       [
-        41.43,
-        48.77
-       ]
-      ],
-      "cues": [
-       [
-        22.18,
-        "tick",
-        1
-       ]
-      ],
-      "duration": 49.37
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32915,43 +28816,12 @@ window.FGW_LORE = {
       "Captain Greaves has not noticed. The line has closed round Bea like water round a stone.",
       "You step out of the rank and put a small brass whistle into her hand, the one from your pocket. It was Greaves's, long ago, lent to you for just such a day.",
       "\"I can't,\" says Bea, very quietly. \"I just can't. My legs won't.\"",
+      "Across the yard, the grey batch is watching her from the wall, and the blue batch is watching from the gate. Neither says anything. Somebody at the back of the line whispers that she is the one who froze on the first morning, and somebody else tells them to be quiet, and for a moment it is not clear which of the two of them is the braver.",
+      "At the top of the yard, a banner shows the batch's badge, a gold spear on a field of blue, and the faded paint has been touched up by somebody with a steadier hand than the original painter.",
       "You could say the kind thing. Or you could push her harder, because the drill will not wait."
      ],
      "audio": "audio/lore/book4-ch360.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.13,
-        8.74
-       ],
-       [
-        9.24,
-        22.74
-       ],
-       [
-        23.24,
-        24.8
-       ],
-       [
-        25.3,
-        31.0
-       ],
-       [
-        31.5,
-        40.22
-       ],
-       [
-        40.72,
-        46.27
-       ],
-       [
-        47.37,
-        52.7
-       ]
-      ],
-      "cues": [],
-      "duration": 53.3
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32987,43 +28857,12 @@ window.FGW_LORE = {
       "Bea looks at you. \"I thought I would be good at it. I wanted to be. Everybody was. And then it all came at once, the noise and the spears and everyone looking.\"",
       "You tell her what Thorne told you: the drill is not for the enemy. It is so that when the day comes, your hands know what to do while your head is busy being frightened.",
       "She looks at the whistle. She looks at the yard.",
+      "Up here the wind takes the sound of the drill away, and the yard looks as small as a toy. A pair of swallows sit on the parapet between you, watching with interest. Bea lifts her head to watch them too, and for a moment her shoulders come down from around her ears.",
+      "In the far corner of the wall, a clutch of pigeons is walking up and down on the parapet, bowing to one another, and taking no notice whatever of the two people sitting so quietly above them.",
       "You could say the kind thing, and let her take her time. Or you could push her harder, and tell her the line needs her now."
      ],
      "audio": "audio/lore/book4-ch361.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.47,
-        8.85
-       ],
-       [
-        9.35,
-        19.27
-       ],
-       [
-        19.77,
-        20.7
-       ],
-       [
-        21.2,
-        30.38
-       ],
-       [
-        30.88,
-        39.9
-       ],
-       [
-        40.4,
-        43.48
-       ],
-       [
-        44.58,
-        51.3
-       ]
-      ],
-      "cues": [],
-      "duration": 51.9
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33057,43 +28896,13 @@ window.FGW_LORE = {
       "For a moment nobody breathes. Then somebody, one of the grey ones, laughs, not unkindly, and somebody else begins to clap.",
       "Bea lowers the whistle. She is shaking from head to foot. But she is standing, and she is looking at the line, and it is looking at her.",
       "\"Again?\" she says, in a very small voice.",
+      "Captain Greaves, at the gate, lifts one eyebrow very slightly, which in Greaves is the same as a cheer. Somewhere behind you a trainee laughs, and then stops laughing, and then starts again, quietly, as if laughing were allowed after all.",
+      "The yard below is filling with the sound of boots and shouting, and somewhere in the middle of it a young trainee is laughing at a joke that nobody else has heard.",
+      "At the end of the row, a trainee has fallen asleep standing up, and the sergeant beside her is quietly holding the shield in place, pretending not to notice, while the drill goes on around them both.",
       "You could say the kind thing, and let her blow it again at her own pace. Or you could push her harder, and put her at the head of the next drill."
      ],
      "audio": "audio/lore/book4-ch362.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.09,
-        8.14
-       ],
-       [
-        8.64,
-        19.93
-       ],
-       [
-        20.43,
-        21.39
-       ],
-       [
-        21.89,
-        29.59
-       ],
-       [
-        30.09,
-        37.47
-       ],
-       [
-        37.97,
-        41.77
-       ],
-       [
-        42.87,
-        50.58
-       ]
-      ],
-      "cues": [],
-      "duration": 51.18
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33127,43 +28936,12 @@ window.FGW_LORE = {
       "Nobody says anything for a moment. Then a boy from the back says, \"Fine,\" and a girl from the front says, \"Fine,\" and the whole yard begins to shuffle itself into one long line, quite without being told.",
       "Greaves, in the doorway, takes off her cap and puts it back on.",
       "Bea steps down off the barrel looking like someone who has just discovered she can lift a horse.",
+      "Out on the wall, the cold evening air smells of woodsmoke and new bread. The two batches walk back to the barracks together, a little awkwardly, shoulder to shoulder, and nobody is quite sure which of them started it. At the door, Bea turns and gives the whistle back to you, and says she thinks she will keep it for the next batch.",
+      "Along the back wall, somebody has chalked the day's score on a slate, and the numbers are wrong, and nobody has the heart to correct them, because they are all in a very good mood.",
       "You could go back to the road. Or you could follow where this leads, if you kept the whistle."
      ],
      "audio": "audio/lore/book4-ch363.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.99,
-        8.06
-       ],
-       [
-        8.56,
-        22.85
-       ],
-       [
-        23.35,
-        24.25
-       ],
-       [
-        24.75,
-        39.64
-       ],
-       [
-        40.14,
-        44.26
-       ],
-       [
-        44.76,
-        50.26
-       ],
-       [
-        51.36,
-        56.51
-       ]
-      ],
-      "cues": [],
-      "duration": 57.11
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33197,43 +28975,12 @@ window.FGW_LORE = {
       "The man in the bed opens one eye. The plume on the bedpost nods. He listens with the polite attention of someone who has been listening to a great many things, and then, quite clearly, he hums the next line.",
       "It is not the next line of your song. It is the next line of his. But it fits.",
       "You have a bar of music in your pocket that Bea gave you. It is, you realise, the same tune as his.",
+      "On the windowsill a small candle is burning down, and the rain has eased to a patter. Somewhere down the corridor a nurse is laughing quietly at something a patient has said. The captain's plume trembles on the bedpost in a draught from the door, and for a moment it looks almost like a hand waving.",
+      "Across the ward, a clock on the wall is ticking very loudly, as though it were trying to keep time for the whole room, and the song seems to fall into step with it, bar by bar.",
       "You could sing the next verse. Or you could keep the song to yourself, and let him go on alone."
      ],
      "audio": "audio/lore/book4-ch364.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.62,
-        9.31
-       ],
-       [
-        9.81,
-        21.01
-       ],
-       [
-        21.51,
-        23.01
-       ],
-       [
-        23.51,
-        35.05
-       ],
-       [
-        35.55,
-        40.63
-       ],
-       [
-        41.13,
-        47.33
-       ],
-       [
-        48.43,
-        53.9
-       ]
-      ],
-      "cues": [],
-      "duration": 54.5
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33270,47 +29017,13 @@ window.FGW_LORE = {
       "\"I thought,\" says the captain, in careful Works speech, \"that yours was a war song. At the wall. All those voices.\"",
       "\"It's about a cat.\"",
       "\"Ah,\" says the captain, with deep respect. \"That explains the volume.\"",
+      "In the next bed, a Works trainee who has been pretending to sleep for an hour begins to hum along, very softly, with the wrong words. Nobody corrects him. The rain keeps time on the shutters, and the lamp burns lower, and the two songs go on weaving in and out of each other like threads on a loom.",
+      "On the windowsill, a row of small stones has been laid out in a line, each one painted with a different colour, and a child's hand has added one more, still wet, to the end of the row.",
+      "On the cot at the foot of the bed, a folded blanket has been left by someone who has since gone to sleep on the floor, and the captain keeps glancing down at it with a faintly amused expression.",
       "You could sing the next verse. Or you could keep the song to yourself, a private thing."
      ],
      "audio": "audio/lore/book4-ch365.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.43,
-        7.95
-       ],
-       [
-        8.45,
-        23.57
-       ],
-       [
-        24.07,
-        25.29
-       ],
-       [
-        25.79,
-        31.21
-       ],
-       [
-        31.71,
-        39.35
-       ],
-       [
-        39.67,
-        41.47
-       ],
-       [
-        41.79,
-        47.07
-       ],
-       [
-        48.17,
-        53.32
-       ]
-      ],
-      "cues": [],
-      "duration": 53.92
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33344,43 +29057,12 @@ window.FGW_LORE = {
       "By the second chorus the long room is full of it, forty voices, red coats and blue, in two languages, with a monk conducting from the doorway with a wooden spoon. The captain lies with his hat on his chest and his eyes shining.",
       "Nobody has asked them to. Nobody could have stopped them.",
       "When it ends, there is a very long, very surprised silence, and then somebody laughs, and the whole ward laughs with them.",
+      "Out in the passage, the monk with the spoon sits down on a bench with his sandals off and his eyes shut, smiling. He has been waiting, he says afterwards, for a long time for the ward to make a noise that was not a groan, and he has decided that tonight he does not mind which language it is in.",
+      "The monk's sandals are lying neatly by the door, and his wooden spoon is propped in the corner, and a tin of biscuits has been opened on the table and passed round the ward twice already.",
       "You could sing the next verse, and begin another. Or you could keep the song to yourself, and let the quiet sit."
      ],
      "audio": "audio/lore/book4-ch366.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.97,
-        9.34
-       ],
-       [
-        9.84,
-        22.36
-       ],
-       [
-        22.86,
-        24.5
-       ],
-       [
-        25.0,
-        37.91
-       ],
-       [
-        38.41,
-        42.38
-       ],
-       [
-        42.88,
-        49.94
-       ],
-       [
-        51.04,
-        57.31
-       ]
-      ],
-      "cues": [],
-      "duration": 57.91
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33414,43 +29096,13 @@ window.FGW_LORE = {
       "At the end he comes in, quietly, and looks at the ward. Then at you.",
       "Teodor waits, head on one side. \"I have been trying for a month to write a truce. I think you have just done it. Would you mind if I borrowed the tune?\"",
       "You nod. You find that you cannot speak. The captain, on his pillow, is grinning.",
+      "Outside, the Works' bell rings the hour, and then, from across the river, the Horde's answering horn sounds once, low and slow. Nobody in the ward moves to close the shutters. The song has gone out of the window now, and it is travelling on its own.",
+      "Through the open doorway, a line of Works guards is marching past in the dusk, heading for the gate, and every one of them is humming a tune that they have only just learned from the ward.",
+      "On the windowsill, the short candle has guttered out, and a little curl of smoke rises from its wick, drifting up across the ward to the ceiling and vanishing into the rafters.",
       "You could go back to the road. Or, if you kept Bea's whistle and the tune, you could follow where the song goes next."
      ],
      "audio": "audio/lore/book4-ch367.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.56,
-        8.16
-       ],
-       [
-        8.66,
-        24.73
-       ],
-       [
-        25.23,
-        26.87
-       ],
-       [
-        27.37,
-        31.89
-       ],
-       [
-        32.39,
-        42.34
-       ],
-       [
-        42.84,
-        47.79
-       ],
-       [
-        48.89,
-        55.05
-       ]
-      ],
-      "cues": [],
-      "duration": 55.65
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33484,43 +29136,12 @@ window.FGW_LORE = {
       "*For whoever is looking,* says the first line. *I have not much left to teach. This is the last of it.*",
       "The note goes on over three pages. You have only read the first when the door opens, and Ivo comes in shaking rain from their hat.",
       "\"Oh,\" says Ivo, quietly, seeing the tin. \"She did leave it.\"",
+      "The rain drums on the hut roof, and the smell of wet herbs is thick enough to taste. Along the shelf the other tins are dented and labelled in a dozen hands, most of them yours, a few of them Ivo's. Oda's tin sits apart at the very back, as if she had put it there so that only the right person would ever be tall enough to reach it.",
+      "Beside the tin, a few crumbs of old biscuit are stuck to the lid, and a small mouse has left a neat row of tiny prints across the shelf, as though it had been checking the tin's contents for itself.",
       "You could follow the rule in the note, and go through it carefully. Or you could try the herb anyway, and see what it does."
      ],
      "audio": "audio/lore/book4-ch380.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.69,
-        9.72
-       ],
-       [
-        10.22,
-        25.45
-       ],
-       [
-        25.95,
-        26.98
-       ],
-       [
-        27.48,
-        33.66
-       ],
-       [
-        34.16,
-        41.95
-       ],
-       [
-        42.45,
-        48.15
-       ],
-       [
-        49.25,
-        55.67
-       ]
-      ],
-      "cues": [],
-      "duration": 56.27
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33556,49 +29177,12 @@ window.FGW_LORE = {
       "*The first for the fever,* she has written. *The third for the morning after. The second is for the thing nobody has a name for. Never boil it. Never. Steep it in a cold cup, overnight, under the stars. Do not ask me why.*",
       "Ivo reads it over your shoulder and goes very quiet.",
       "Ivo nods slowly. \"She never told me. Not once. In all those years.\"",
+      "Ivo lights a second lamp and pulls a stool up to the bench. Neither of you touches the herbs for a while. The rule is very clear, and very strange, and somehow more like a riddle than an order. Outside, the rain thins, and a blackbird starts up on the garden wall as if the whole thing were nothing to do with anyone.",
+      "On the shelf beside the tins, a row of clean glass jars holds the dried leaves in neat layers, each one labelled with a date, so that anyone who comes after will know exactly how old each leaf is.",
       "You could follow the rule, to the letter. Or you could try the herb anyway, in a hot pot."
      ],
      "audio": "audio/lore/book4-ch381.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.77,
-        10.0
-       ],
-       [
-        10.5,
-        25.52
-       ],
-       [
-        26.02,
-        27.04
-       ],
-       [
-        27.54,
-        39.59
-       ],
-       [
-        40.09,
-        43.89
-       ],
-       [
-        44.39,
-        49.72
-       ],
-       [
-        50.82,
-        56.05
-       ]
-      ],
-      "cues": [
-       [
-        26.07,
-        "tap",
-        2
-       ]
-      ],
-      "duration": 56.65
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33632,43 +29216,12 @@ window.FGW_LORE = {
       "You have the tin in your pocket. You have three twists of leaf, and a rule you do not understand. Ivo is looking at you across the bed, very steadily, and does not say a word.",
       "It is the sort of moment that Oda must have met a hundred times, and said nothing about.",
       "The kettle is on the stove. The cold cup is on the sill, under the open window and the stars.",
+      "Ivo kneels by the bed and presses a cold cloth to the boy's forehead, slowly, the way Oda taught them both. The boy's breath is quick and shallow. Outside, a cart rattles up the lane and stops, and a second voice calls for the healers, and the door is pushed open by someone who has run a long way in the dark.",
+      "The boy's little sister is sitting on the step outside, shelling a bag of beans into a bowl, and she looks up each time the door creaks, very hopefully, and then goes back to her beans.",
       "You could follow the rule, and be patient. Or you could try the herb anyway, and be quick."
      ],
      "audio": "audio/lore/book4-ch382.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.62,
-        9.51
-       ],
-       [
-        10.01,
-        22.15
-       ],
-       [
-        22.65,
-        23.58
-       ],
-       [
-        24.08,
-        34.07
-       ],
-       [
-        34.57,
-        40.05
-       ],
-       [
-        40.55,
-        46.76
-       ],
-       [
-        47.86,
-        53.02
-       ]
-      ],
-      "cues": [],
-      "duration": 53.62
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33703,47 +29256,12 @@ window.FGW_LORE = {
       "\"She used to say that to me,\" says Ivo, softly. \"When I was small, and wanted her to tell me the secret. I thought she meant I would find it out for myself.\"",
       "\"What did she mean?\"",
       "\"I think she meant that it was her.\"",
+      "In the lane, the cart is leaving again, and somebody is whistling the tune about the baker's cat, badly and cheerfully, as it goes. The boy's mother has fallen asleep in a chair by the bed, her hand still in his. You take the empty cup from the sill and set it on the table, very carefully, as if it were the most important thing in the room.",
+      "Out in the lane, somebody has hung a row of lanterns from the hedge, and their light falls across the wet road in soft gold pools, one after another, all the way down to the bridge.",
       "You could go back to the road. Or, if you kept the tin, you could follow its thread a little further."
      ],
      "audio": "audio/lore/book4-ch383.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.43,
-        9.4
-       ],
-       [
-        9.9,
-        18.07
-       ],
-       [
-        18.57,
-        19.51
-       ],
-       [
-        20.01,
-        29.16
-       ],
-       [
-        29.66,
-        40.07
-       ],
-       [
-        40.39,
-        42.07
-       ],
-       [
-        42.39,
-        44.68
-       ],
-       [
-        45.78,
-        51.44
-       ]
-      ],
-      "cues": [],
-      "duration": 52.04
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33777,43 +29295,13 @@ window.FGW_LORE = {
       "Somebody has left a small brass key on the first bed, on a loop of string, with a label in a nurse's hand: *Ward door. Keeper's.*",
       "You pick it up. It is warm.",
       "\"Nobody takes it,\" says an old man in the third bed, kindly. \"It is a poor job.\"",
+      "The beds are very clean, and somebody has been dusting the window ledges, though nobody has come to see the view. A radio in the corner murmurs the news from the capital to nobody in particular. On each pillow someone has pinned a small paper flower, faded and slightly crooked, and you cannot tell who put them there.",
+      "In the corridor, a trolley of clean linen rattles slowly past the door, pushed by a nurse who is humming to herself, and the sound fades away down the steps and out of hearing.",
+      "The old man in the third bed is folding a paper bird from the back of a page, very slowly, with fingers that tremble only a little, and he hands it to the Horde boy without a word.",
       "You could keep reading, if you have a book, and sit with them. Or you could hurry through the visits, and be done by supper."
      ],
      "audio": "audio/lore/book4-ch384.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.67,
-        10.23
-       ],
-       [
-        10.73,
-        25.49
-       ],
-       [
-        25.99,
-        26.87
-       ],
-       [
-        27.37,
-        35.24
-       ],
-       [
-        35.74,
-        38.19
-       ],
-       [
-        38.69,
-        46.32
-       ],
-       [
-        47.42,
-        53.94
-       ]
-      ],
-      "cues": [],
-      "duration": 54.54
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33849,43 +29337,12 @@ window.FGW_LORE = {
       "They have favourites. They have views on the dragon. A woman at the back wants him to be braver, and a man by the window thinks he should stay as he is. There is a long argument one night about whether dragons can read.",
       "You find you look forward to it more than they do.",
       "The key is on your belt. The lamp is lit between each pair of beds. The ward feels, very slightly, less empty.",
+      "The lamplight makes a warm circle in the middle of the ward, and the rest of the room falls away into shadow. Somewhere in the far corner a clock ticks, steady and slow, and for a moment you think of the Heart in the cellar of the Keep, turning in its straw, and you find that the two of them keep a very similar time.",
+      "On the table by the bed, a small clock ticks steadily, and somebody has moved its hands forward a little, as if it were later than it really is, so that everyone can have one more page.",
       "You could keep reading, a chapter more. Or you could hurry through, and leave."
      ],
      "audio": "audio/lore/book4-ch385.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.22,
-        7.78
-       ],
-       [
-        8.28,
-        24.28
-       ],
-       [
-        24.78,
-        25.8
-       ],
-       [
-        26.3,
-        37.95
-       ],
-       [
-        38.45,
-        41.54
-       ],
-       [
-        42.04,
-        49.06
-       ],
-       [
-        50.16,
-        54.81
-       ]
-      ],
-      "cues": [],
-      "duration": 55.41
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33919,43 +29376,12 @@ window.FGW_LORE = {
       "On the third night of the dragon, he opens one eye, and then the other. He looks at you. He says something in the slow speech, very softly.",
       "You have only a few words. But you know this one: *again*.",
       "You read the page again. He listens with his mouth a little open, as if every word were a coin. By the end of it, the whole ward is quiet, and nobody is looking at the ceiling.",
+      "Down the corridor a nurse stops at the door and listens, one hand on the frame, and then goes quietly away again without coming in. The boy watches her go, and then looks back at you, and taps the page of the dragon book with one finger, twice, the way people do when they want you to keep going.",
+      "On the sill beside the boy's bed, a small wooden horse has been carved and left there by someone who did not want to be thanked, and the Horde boy keeps touching its mane when he thinks nobody is looking.",
       "You could keep reading, and let him have the next chapter. Or you could hurry through, and leave him to the nurses."
      ],
      "audio": "audio/lore/book4-ch386.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.2,
-        9.83
-       ],
-       [
-        10.33,
-        22.59
-       ],
-       [
-        23.09,
-        24.03
-       ],
-       [
-        24.53,
-        32.57
-       ],
-       [
-        33.07,
-        36.79
-       ],
-       [
-        37.29,
-        47.1
-       ],
-       [
-        48.2,
-        54.45
-       ]
-      ],
-      "cues": [],
-      "duration": 55.05
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33989,43 +29415,12 @@ window.FGW_LORE = {
       "A clerk comes down the steps the next morning with a roll of paper and a polite cough. He looks at the thirty beds, and the key on your belt, and the dragon storybook on the first pillow.",
       "\"A change is proposed. To the east. Quite soon.\"",
       "Behind you, thirty heads have turned on thirty pillows. The Horde boy, in the last bed, is holding his breath.",
+      "Outside the window, the new wing is already being measured, with a rope and two men and a great deal of shouting about which way is east. The ward listens to them through the glass, and the old man in the third bed says loudly that he has never been east in his life, and does not intend to start now.",
+      "On the hook by the door, the old man's cap hangs with a single feather tucked into the band, and every so often the draught from the window stirs it, as though it were waving to the people in the lane.",
       "You could go on reading, and keep a seat at the door for them. Or you could hurry through the visits, and let the council decide."
      ],
      "audio": "audio/lore/book4-ch387.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.43,
-        8.14
-       ],
-       [
-        8.64,
-        20.74
-       ],
-       [
-        21.24,
-        22.18
-       ],
-       [
-        22.68,
-        32.94
-       ],
-       [
-        33.44,
-        37.28
-       ],
-       [
-        37.78,
-        44.54
-       ],
-       [
-        45.64,
-        52.47
-       ]
-      ],
-      "cues": [],
-      "duration": 53.07
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34058,39 +29453,12 @@ window.FGW_LORE = {
       "*Scratch.*",
       "A little green notebook falls out of the back cover. It is the second set of books, kept in secret, every sack accounted for, every coin set down. Inside the front cover someone has written, in the same round hand: *If found, please read before you shout.*",
       "Footsteps on the stair. It is Corin, with a mug of tea and a very pale face.",
+      "The loft is cold, and smells of flour and old rope. Through the gap in the boards you can see the millwheel turning slowly below, dark against the grey river. Somebody has pinned a child's drawing of a windmill to the beam, and under it, in the same round hand, a date and the words *Still counting*.",
+      "In the shelf above the ledgers, a row of spare pencils lies in a tin, each one sharpened to a fine point and wrapped in a strip of blue paper, as though someone expected to need them very soon.",
       "You could make it official, and bring the little book to the table. Or you could keep it quiet, and see what he says."
      ],
      "audio": "audio/lore/book4-ch400.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.75,
-        9.61
-       ],
-       [
-        10.11,
-        24.64
-       ],
-       [
-        25.14,
-        26.14
-       ],
-       [
-        26.64,
-        41.47
-       ],
-       [
-        41.97,
-        47.26
-       ],
-       [
-        48.36,
-        54.76
-       ]
-      ],
-      "cues": [],
-      "duration": 55.36
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34125,39 +29493,12 @@ window.FGW_LORE = {
       "*Drip.*",
       "The numbers, once you read them his way, are quite plain. A sack a week, at cost, to a village over the hill. A column of what it cost. A column of what it saved.",
       "Upstairs, a floorboard creaks. Bartle is awake.",
+      "Corin pours the tea without asking, and then looks at it as if he does not know why he did it. He says he is sorry, several times, and then he stops saying it, and simply sits, and waits, with his hands flat on the table, the way a person waits for the verdict on a thing they have already decided to accept.",
+      "Outside the window, the mill's shutters rattle in the wind, and the lamps in the yard cast long shadows across the cobbles, where a cat sits watching the gate with the air of an animal that expects to be fed.",
       "You could make it official, and call him down. Or you could keep it quiet a little longer, and see what Corin wants."
      ],
      "audio": "audio/lore/book4-ch401.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.39,
-        10.57
-       ],
-       [
-        11.07,
-        26.71
-       ],
-       [
-        27.21,
-        28.09
-       ],
-       [
-        28.59,
-        37.76
-       ],
-       [
-        38.26,
-        42.1
-       ],
-       [
-        43.2,
-        49.85
-       ]
-      ],
-      "cues": [],
-      "duration": 50.45
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34190,39 +29531,13 @@ window.FGW_LORE = {
       "*Scratch.*",
       "You draw the column down the page, two lines wide. One is for what the mill sells. The other is for what it gives. Corin watches, scarcely breathing.",
       "\"It is not stealing if you tell me,\" says Bartle, gruffly. \"It is only stupid if you don't.\"",
+      "Outside the window the first cock crows across the valley, and the mill's shutters begin, one by one, to rattle open. Bartle looks up at the sound, and then at the two of you, and his face is very tired and oddly relieved, as if a stone he had been carrying for a year has finally been set down on the table.",
+      "On the dresser behind Bartle, a row of blue and white plates has been stacked neatly, and a clock with a broken hand ticks steadily above them, as if it had never occurred to anyone to fix it.",
+      "Along the margin, the old figures and the new ones now sit side by side, the brown ink of the past and the black ink of the present, and the difference between them is written out in full.",
       "You could make it official, and rule the line neatly. Or you could keep it quiet, and leave the sums as they were."
      ],
      "audio": "audio/lore/book4-ch402.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.07,
-        9.14
-       ],
-       [
-        9.64,
-        25.49
-       ],
-       [
-        25.99,
-        27.0
-       ],
-       [
-        27.5,
-        36.27
-       ],
-       [
-        36.77,
-        44.51
-       ],
-       [
-        45.61,
-        52.16
-       ]
-      ],
-      "cues": [],
-      "duration": 52.76
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34255,39 +29570,13 @@ window.FGW_LORE = {
       "*Clip-clop.*",
       "In the village, the headman's wife is waiting at the gate with a basket of eggs and a long speech in the slow tongue. She makes you stay for breakfast. The children climb on the sacks.",
       "When you ride back, you carry a very small, very green notebook in your pocket, with a new line in it: *Thank you.*",
+      "At the bend of the road, the cart passes a line of children on the wall, all waving. Corin waves back, too seriously, and nearly drops the reins. Bartle, walking beside the wheel with his hands in his pockets, pretends he has not seen a thing, and smiles at the road the whole way to the hill.",
+      "At the edge of the road, a wooden signpost points in three directions, and the new sign nailed beneath the old one reads *Bread, Flour and Honest Weight*, in letters that are slightly crooked.",
+      "At the bend in the road, the cart pauses while the driver waves a greeting to the mill, and the millwheel turns once more in answer, as though it had been waiting all morning to be thanked.",
       "You could go back to the road. Or, if you kept the book, you could carry its thread a little further."
      ],
      "audio": "audio/lore/book4-ch403.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.96,
-        9.27
-       ],
-       [
-        9.77,
-        23.87
-       ],
-       [
-        24.37,
-        25.55
-       ],
-       [
-        26.05,
-        36.35
-       ],
-       [
-        36.85,
-        43.55
-       ],
-       [
-        44.65,
-        50.15
-       ]
-      ],
-      "cues": [],
-      "duration": 50.75
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34321,49 +29610,13 @@ window.FGW_LORE = {
       "You try again, slowly, from the other end. One short. You try a third time with your eyes shut, and your finger on the page.",
       "It is not a mistake. It is a difference. And a difference, in an army, is a question.",
       "Outside, a horse stamps. Somebody laughs in the next tent. A shadow falls across the tent flap and stops.",
+      "Through the canvas you can hear the camp settling for the night: the clank of a cookpot, a song somebody has started and somebody else has refused to finish, the slow stamp of the horses on the picket line. It is an ordinary, comfortable sound, and it makes the pile of coins on the tailgate look smaller, not larger.",
+      "On the tent pole, a lantern swings in the breeze and throws a small moving circle across the canvas, and somewhere outside a rider is singing a song about the sea that he has clearly never seen.",
+      "Near the tailgate, the riders are beginning to queue for their pay, and a small boy in a ragged shirt is running down the line, collecting the empty tin mugs for the cooks.",
       "You could cover it quietly, and put a coin in. Or you could tell the whole camp, and let it be everybody's problem."
      ],
      "audio": "audio/lore/book4-ch404.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.9,
-        9.25
-       ],
-       [
-        9.75,
-        22.72
-       ],
-       [
-        23.22,
-        23.82
-       ],
-       [
-        24.32,
-        31.85
-       ],
-       [
-        32.35,
-        37.77
-       ],
-       [
-        38.27,
-        45.1
-       ],
-       [
-        46.2,
-        52.79
-       ]
-      ],
-      "cues": [
-       [
-        23.27,
-        "click",
-        1
-       ]
-      ],
-      "duration": 53.39
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34399,43 +29652,12 @@ window.FGW_LORE = {
       "It is the kind of thing that would break her heart. Captain Clatter has never made an error in her life. She is proud of it, quietly, the way a cat is proud of a clean paw.",
       "The tent flap opens. She stands in it, rolling up her sleeve, with the look of someone who has come to count again.",
       "Clatter tilts her head. \"Well?\"",
+      "On the box beside the ledger there is a cup of tea gone cold, with a skin of milk on it, and a bundle of letters tied with string. Clatter's handwriting is on every one of them, addressed to riders' mothers, and none of them has been sent. You read the top address, and put the letter back very carefully, as if it were not yours to read.",
+      "On the wall of the tent hangs a map of the camp's supply roads, marked in red ink where the wagons have been, and somebody has drawn a tiny coin beside each of the stops.",
       "You could cover it quietly, and keep it between you. Or you could tell the whole camp, and let her face it."
      ],
      "audio": "audio/lore/book4-ch405.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.03,
-        8.31
-       ],
-       [
-        8.81,
-        22.51
-       ],
-       [
-        23.01,
-        24.03
-       ],
-       [
-        24.53,
-        33.98
-       ],
-       [
-        34.48,
-        41.57
-       ],
-       [
-        42.07,
-        45.02
-       ],
-       [
-        46.12,
-        52.2
-       ]
-      ],
-      "cues": [],
-      "duration": 52.8
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34469,49 +29691,12 @@ window.FGW_LORE = {
       "\"I can count,\" she says, after a long time. \"I do count. I have never made a mistake.\"",
       "\"No,\" you say. \"That was not one.\"",
       "She nods, once. It is the kind of nod that costs a good deal. She turns the ledger, takes a pencil, and very carefully, in the right column, writes a small round figure, and a note: *Corrected. With thanks.*",
+      "The tent smells of horse and wet wool. Outside the flap, the first rider of the night is coming back from the lines, whistling, and the whistle stops short when he sees the two of you bent over the tailgate in the lamplight. He does not come in. He simply turns round, and goes back the way he came, very slowly, to give you room.",
+      "Through the gap in the canvas, a line of horses is being watered at the stream, and the steam from their breath rises together into the cold evening air, like a flock of grey birds.",
       "You could cover it quietly, and let it end there. Or you could tell the whole camp, so they know what kind of captain they have."
      ],
      "audio": "audio/lore/book4-ch406.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.07,
-        8.44
-       ],
-       [
-        8.94,
-        20.59
-       ],
-       [
-        21.09,
-        21.69
-       ],
-       [
-        22.19,
-        28.36
-       ],
-       [
-        28.68,
-        32.69
-       ],
-       [
-        33.19,
-        44.78
-       ],
-       [
-        45.88,
-        52.62
-       ]
-      ],
-      "cues": [
-       [
-        21.14,
-        "click",
-        1
-       ]
-      ],
-      "duration": 53.22
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34545,43 +29730,12 @@ window.FGW_LORE = {
       "It is a single line in a very neat hand: *Pay is correct. Count is correct. I owe you a debt, and I always pay.*",
       "Under it, pinned with a very small copper pin, is one coin.",
       "The rider tips his cap. He rides off down the lane at an easy trot, with his head up, and you stand in the rain turning the coin over.",
+      "The coin is warm from the rider's pocket, and the copper pin is still bright. You turn it over twice, and then put it in the tin on your shelf, next to the other small things that people have given you without asking for anything back. It is the first one that came with a note.",
+      "On the lane outside, a small boy is chasing a hoop with a stick, shouting at it as though it were a runaway goat, and the rider's horse watches him with polite and total indifference.",
       "You could go back to the road. Or, if you kept the book and the coin, you could follow where the thread goes next."
      ],
      "audio": "audio/lore/book4-ch407.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.09,
-        8.7
-       ],
-       [
-        9.2,
-        23.96
-       ],
-       [
-        24.46,
-        25.48
-       ],
-       [
-        25.98,
-        33.17
-       ],
-       [
-        33.67,
-        37.85
-       ],
-       [
-        38.35,
-        46.27
-       ],
-       [
-        47.37,
-        53.36
-       ]
-      ],
-      "cues": [],
-      "duration": 53.96
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34614,39 +29768,12 @@ window.FGW_LORE = {
       "*Tink.*",
       "It is for the new bridge. Forty of them, in the crate, have been stamped with Sela's mark and are ready to go in the morning. The wagon is waiting in the yard.",
       "The carter whistles at the gate. The light is going.",
+      "Behind you, in the forge, the hammers have all stopped for the midday bell. The silence makes the bolt seem louder in your hand, as if it were trying to say something, and you cannot quite hear it. Sela is by the window, eating bread and cheese, with her back to you, and you are not yet sure whether she has noticed what you are holding.",
+      "On the bench beside the crate, a tin of nails has been left open, and a cat has walked across it, leaving a row of small grey prints in the dust that the apprentice has not yet bothered to sweep up.",
       "You pick the bolt up and turn it, and the hair vanishes, and then returns. You could check every bolt before it ships. Or you could ship it as it is, and hope."
      ],
      "audio": "audio/lore/book4-ch420.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.75,
-        9.25
-       ],
-       [
-        9.75,
-        23.75
-       ],
-       [
-        24.25,
-        25.21
-       ],
-       [
-        25.71,
-        34.43
-       ],
-       [
-        34.93,
-        38.43
-       ],
-       [
-        39.53,
-        48.34
-       ]
-      ],
-      "cues": [],
-      "duration": 48.94
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34682,43 +29809,13 @@ window.FGW_LORE = {
       "Sela looks at you. \"Hear that?\" \"A sound bolt rings. A cracked one sings flat. It is the smallest difference in the world.\"",
       "She taps another from the crate. *Ting.* And a third, which gives a dull, small note, like a cup with a chip. She puts it on a pile by itself.",
       "Sela nods slowly. \"There. That is how you find them. It takes a day.\"",
+      "On the bench beside the crate, a small brass cup of oil sits with a feather laid across its lip. Sela keeps the feather there for the bolts, she says, so that she knows which hand has touched them last. The feather is very faintly dusty, which means that nobody else has been checking anything for a long time.",
+      "In the window of the forge, a bunch of dried herbs hangs from a nail, and the smell of rosemary mixes with the sharp tang of hot iron whenever the bellows are pumped.",
+      "On the wall above the bench, a row of old calipers hangs from hooks, each one marked with the initials of an apprentice, and the newest pair still shines where the metal has never been used.",
       "You could check every bolt, one at a time. Or you could ship the crate as it is."
      ],
      "audio": "audio/lore/book4-ch421.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.05,
-        8.8
-       ],
-       [
-        9.3,
-        22.68
-       ],
-       [
-        23.18,
-        24.05
-       ],
-       [
-        24.55,
-        33.3
-       ],
-       [
-        33.8,
-        42.29
-       ],
-       [
-        42.79,
-        47.86
-       ],
-       [
-        48.96,
-        53.95
-       ]
-      ],
-      "cues": [],
-      "duration": 54.55
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34750,35 +29847,12 @@ window.FGW_LORE = {
       "*Ting. Ting. Ting.* A thousand bolts, a thousand taps. The sound goes round your head even in your sleep. You keep two piles, the good and the bad, and the bad is a very small one. Sela brings you tea on the hour. A carter looks in, sighs, and goes away again.",
       "By the fourth day you have found a pattern. The bad ones all come from the same mould, and the same afternoon. By the fifth, you can tell by the way the light falls on the shank. By the sixth, you can hear them from across the room.",
       "It is not a clever thing. It is simply attention, held steady, for as long as it takes.",
+      "On the fifth evening the carter comes to the door with a lamp and a cup of cider, and sits on the step to watch you work. He says nothing for an hour. Then he says that his father used to tap the wheel-spokes the same way, every morning before the cart went out, and that he never once had a wheel come off on the road.",
+      "On the anvil, a row of finished bolts is lined up in the sunlight, each one bright and smooth, like a small silver army waiting to be inspected by someone who will never say whether they pass.",
       "You could check every bolt, to the end. Or you could ship the rest, and hope."
      ],
      "audio": "audio/lore/book4-ch422.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.52,
-        10.13
-       ],
-       [
-        10.63,
-        25.07
-       ],
-       [
-        25.57,
-        37.73
-       ],
-       [
-        38.23,
-        43.92
-       ],
-       [
-        45.02,
-        49.65
-       ]
-      ],
-      "cues": [],
-      "duration": 50.25
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34812,43 +29886,13 @@ window.FGW_LORE = {
       "\"It was the only one. The only one that failed. They said it should have been forty.\"",
       "Sela is standing by the anvil. She does not say anything. She puts one finger on the pile of bad bolts you set aside, and then on your shoulder.",
       "Sela takes a breath. \"That is the whole trade. Finding the one.\"",
+      "On the new bridge, the first wagon of the season rolls across the span without a sound, and the carter lifts his cap to the empty air beside the rail, as if he were greeting somebody who was standing there. Nobody asks him who he is greeting. Everybody knows it is you.",
+      "Along the bank, the reeds stand tall and green, and a pair of swans has built a nest among them, and every time the wagon rumbles by, the female raises her neck and hisses at it with great dignity.",
+      "Along the bank, the reeds bend under a light breeze, and a family of ducks paddles slowly past the new bridge, looking up at each bolt as though it might be a thing to eat.",
       "You could go back to the road. Or, if you kept the bolt, you could follow a thread a little further."
      ],
      "audio": "audio/lore/book4-ch423.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.13,
-        8.65
-       ],
-       [
-        9.15,
-        22.57
-       ],
-       [
-        23.07,
-        24.03
-       ],
-       [
-        24.53,
-        28.91
-       ],
-       [
-        29.41,
-        38.13
-       ],
-       [
-        38.63,
-        43.07
-       ],
-       [
-        44.17,
-        49.86
-       ]
-      ],
-      "cues": [],
-      "duration": 50.46
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34881,45 +29925,13 @@ window.FGW_LORE = {
       "*Tick.*",
       "You turn it over. It is beautifully made, by someone who knew exactly what they were doing, and very patient. There is a tiny winding key in its back, and a mark under the tail: a small hammer, crossed with a ledger.",
       "The foundry is a ruin round you. There are orders for tanks and ploughs and bridge-bolts stacked by the door. Nobody has a minute to spare.",
+      "Through the broken roof the afternoon light comes down in long dusty bars, and the dust turns slowly in them, like a slow snow. Somewhere outside, a gull is shouting at the river, and the boy is swinging his feet off the edge of the bench, humming a tune to himself that has no words, the way children do when they are waiting for something to be decided.",
+      "The workshop's old clock on the wall has stopped at a quarter past four, and nobody has been able to get it going since the fire, though everyone agrees it does not matter much.",
+      "On the bench beside the anvil, a little brass bell rests on a cloth, and the boy keeps reaching out to touch it, very gently, the way you would stroke a sleeping cat.",
       "You could mend them all, if more come. Or you could send him away, and keep to the big orders."
      ],
      "audio": "audio/lore/book4-ch424.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.56,
-        9.23
-       ],
-       [
-        9.73,
-        20.82
-       ],
-       [
-        21.32,
-        21.92
-       ],
-       [
-        22.42,
-        34.24
-       ],
-       [
-        34.74,
-        42.68
-       ],
-       [
-        43.78,
-        49.17
-       ]
-      ],
-      "cues": [
-       [
-        21.37,
-        "tick",
-        1
-       ]
-      ],
-      "duration": 49.77
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34955,43 +29967,12 @@ window.FGW_LORE = {
       "When you wind the key, it clicks, and whirs, and the bird lifts its head. It sings. It is a thin silver trill, like a spoon on glass, and the whole ruined foundry stops to listen.",
       "He does not clap. He puts both hands over his mouth, and his eyes go very round.",
       "Behind him, the smiths have put down their tools, and Sela, in the doorway, is smiling the first smile you have seen from her in a month.",
+      "The boy watches every movement with his whole body, as if the bird were his own, and when you hand it back to him at last he holds it up to the light, turns it over, and says very seriously that he would like to learn how to do that. You tell him he can start tomorrow, and he nods, and goes very quiet, and then goes very red.",
+      "Across the yard, the smiths are sitting in a row on the wall, eating their midday bread, and every one of them has turned to watch the little bird when it sings.",
       "You could mend them all, if others come. Or you could send the boy away."
      ],
      "audio": "audio/lore/book4-ch425.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.3,
-        8.5
-       ],
-       [
-        9.0,
-        23.6
-       ],
-       [
-        24.1,
-        25.67
-       ],
-       [
-        26.17,
-        36.54
-       ],
-       [
-        37.04,
-        42.27
-       ],
-       [
-        42.77,
-        50.43
-       ],
-       [
-        51.53,
-        55.9
-       ]
-      ],
-      "cues": [],
-      "duration": 56.5
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35024,39 +30005,12 @@ window.FGW_LORE = {
       "*Tink.*",
       "The big orders wait. The tanks wait. You mend a rattle, and a doll's arm, and a very small cart, and a pair of spectacles that are not a toy at all. Sela leans on the doorframe with her arms folded, grinning.",
       "Sela takes a breath. \"It is the best work we have done all year. And nobody is paying for it.\"",
+      "A small crowd is waiting at the gate with its toys in its arms, and the queue runs back down the road as far as the mill. Every child in it is holding something broken, and every child looks up at the smoking chimney as though it were the most important building in the world.",
+      "At the foot of the stairs, a crate of finished toys has been left by the door, and a small girl is sitting on top of it, kicking her heels and handing out the toys one by one, each with a solemn word of advice.",
       "You could mend them all, to the end of the queue. Or you could send them away, and go back to the great work."
      ],
      "audio": "audio/lore/book4-ch426.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.24,
-        8.5
-       ],
-       [
-        9.0,
-        24.13
-       ],
-       [
-        24.63,
-        25.59
-       ],
-       [
-        26.09,
-        38.16
-       ],
-       [
-        38.66,
-        45.34
-       ],
-       [
-        46.44,
-        52.41
-       ]
-      ],
-      "cues": [],
-      "duration": 53.01
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35090,43 +30044,12 @@ window.FGW_LORE = {
       "By the end of the month he can hold the tongs. By the end of the season he has mended a clock. He has opinions about spring steel. Once, quite calmly, he tells Sela that her bellows are in the wrong place.",
       "\"He is right,\" says Sela, after a long pause, and moves them.",
       "The bird sits on a shelf over the anvil, and sings once a day, at noon, when he winds it.",
+      "In the yard, the boy's mother has come to fetch him, and stands in the doorway, unsure whether to be cross or proud. Sela takes one look at her, and then at the small bird on the shelf, and then, very deliberately, says that her son has the best hands she has seen in a decade.",
+      "On the wall above the anvil, a row of tools hangs from iron hooks, each one polished bright, and the boy has begun to hang a small brass bird from the end of the row, very gently, as though it might fly off.",
       "You could go back to the road. Or, if you kept the bird, you could follow where its song leads."
      ],
      "audio": "audio/lore/book4-ch427.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.43,
-        9.1
-       ],
-       [
-        9.6,
-        23.49
-       ],
-       [
-        23.99,
-        24.95
-       ],
-       [
-        25.45,
-        36.5
-       ],
-       [
-        37.0,
-        41.61
-       ],
-       [
-        42.11,
-        47.51
-       ],
-       [
-        48.61,
-        53.94
-       ]
-      ],
-      "cues": [],
-      "duration": 54.54
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35159,39 +30082,13 @@ window.FGW_LORE = {
       "*Hum.*",
       "The Witch, from her door, lifts a hand and says nothing. She has given you a small clear jar with a cork, and she nods at it, and at the light.",
       "The marsh is dim, and the reeds go on in every direction. Somewhere behind you a heron lifts and drops. The light bobs by your ear, patient as a candle.",
+      "The boardwalk creaks under your boots, and the whole marsh seems to lean in to listen. Far out on the water, a dozen other lights are bobbing in their jars, and every one of them has turned very slightly, the way heads turn in a room when someone new has walked in and nobody has yet decided whether to be pleased.",
+      "Along the planks of the boardwalk, a few stray leaves are drifting by on the slow black water, and the marsh frogs are silent, as if they too are waiting to see what the blue light will do.",
+      "On the boardwalk, a row of empty jars waits by the door, each one with a small wooden stopper, and a faint blue smudge on the glass shows where the lights have been.",
       "You could answer when it asks. Or you could answer when you have thought of something clever."
      ],
      "audio": "audio/lore/book4-ch440.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.39,
-        8.97
-       ],
-       [
-        9.47,
-        22.93
-       ],
-       [
-        23.43,
-        24.33
-       ],
-       [
-        24.83,
-        33.0
-       ],
-       [
-        33.5,
-        43.06
-       ],
-       [
-        44.16,
-        49.15
-       ]
-      ],
-      "cues": [],
-      "duration": 49.75
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35227,43 +30124,12 @@ window.FGW_LORE = {
       "You know it, a little. It is the mark the old wizards used for a question with only one honest answer. It asks: *What are you for?*",
       "The marsh is silent. A frog in the reeds stops mid-croak. The light hangs there, very small, and very steady, waiting.",
       "It is a plain question, and a rude one. It is also the only one anyone has ever put to you in that way.",
+      "Your own breath is loud in the still air. The lantern-jar at your belt is warm against your hip, and you can feel, rather than see, the small blue light inside it waiting for you to answer. You have been asked questions by many people in your life. You have never before been asked one that expected you to check your answer first.",
+      "On the reed beside the boardwalk, a dragonfly has settled on a stalk, its wings catching the blue glow from the jar, and it turns its head very slowly to look at the light, as if it had been asked a question too.",
       "You could answer honestly. Or you could answer cleverly, and see what the light does."
      ],
      "audio": "audio/lore/book4-ch441.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.18,
-        9.12
-       ],
-       [
-        9.62,
-        21.12
-       ],
-       [
-        21.62,
-        22.52
-       ],
-       [
-        23.02,
-        30.7
-       ],
-       [
-        31.2,
-        38.64
-       ],
-       [
-        39.14,
-        45.76
-       ],
-       [
-        46.86,
-        51.87
-       ]
-      ],
-      "cues": [],
-      "duration": 52.47
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35297,43 +30163,13 @@ window.FGW_LORE = {
       "The light turns, slowly, like a fish. It does not flare or fade. It simply drifts a hand's breadth closer and settles on your sleeve.",
       "Then the jar in your hand grows warm. When you look, the light is inside it, curled up like a cat, with its blue glow gentle and even.",
       "Somewhere in the reeds a bird starts to sing, at the wrong hour.",
+      "At the edge of the reeds, a heron has come down and is standing on one leg, watching the light with its head on one side. It has the air of a bird that has seen a great many answers in its time, and has found most of them a little disappointing.",
+      "Out across the water, the mist is beginning to lift in long pale ribbons, and the lanterns on the far shore are going out one by one, as though the marsh had finished with them for the night.",
+      "On the bank, a flat stone holds a little tin cup of cold water, placed there by somebody who knew you would be thirsty when you came out of the reeds.",
       "You could answer honestly, once more. Or you could answer cleverly, and see how it likes that."
      ],
      "audio": "audio/lore/book4-ch442.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.18,
-        7.91
-       ],
-       [
-        8.41,
-        21.59
-       ],
-       [
-        22.09,
-        22.99
-       ],
-       [
-        23.49,
-        31.64
-       ],
-       [
-        32.14,
-        40.29
-       ],
-       [
-        40.79,
-        45.05
-       ],
-       [
-        46.15,
-        51.72
-       ]
-      ],
-      "cues": [],
-      "duration": 52.32
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35366,39 +30202,13 @@ window.FGW_LORE = {
       "*Hum.*",
       "The Witch comes out to the end of the boardwalk and watches you go. She does not wave. She holds up a hand with the fingers spread, like a lamp, and then lets it fall.",
       "You walk back across the marsh to the tower with the light going before you, and a very quiet kind of company at your side.",
+      "On the causeway back, a cart full of salt is coming the other way through the mist, and its driver, seeing the blue light glowing at your belt, moves politely to the far side of the road and lifts his hat. You are not sure whether he is saluting you or the lantern, and you suspect it does not matter to either of you.",
+      "At the side of the road, a row of willow trees has been pollarded into neat round heads, and a family of sparrows is hopping from one head to the next, chirping at the cart as it passes below.",
+      "At the bend of the road, a cart full of marsh reeds goes creaking past, and its driver lifts one hand from the reins in a slow greeting to the light at your belt.",
       "You could go back to the road. Or, with the lantern, you could follow its thread a little deeper."
      ],
      "audio": "audio/lore/book4-ch443.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.52,
-        8.95
-       ],
-       [
-        9.45,
-        21.55
-       ],
-       [
-        22.05,
-        22.94
-       ],
-       [
-        23.44,
-        32.7
-       ],
-       [
-        33.2,
-        40.05
-       ],
-       [
-        41.15,
-        46.59
-       ]
-      ],
-      "cues": [],
-      "duration": 47.19
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35432,43 +30242,12 @@ window.FGW_LORE = {
       "Lisk folds his arms. \"I have walked to every one of the first eleven. I know where each of them hums. This one, I only know because the others lean towards it.\"",
       "He taps the map with his pencil. A very faint line, almost invisible, runs from each of the eleven to a single point on the plain.",
       "Lisk rubs his chin. \"If you would come with me. I would be glad of a second pair of eyes. I walk, but I am slow.\"",
+      "Outside the tent, the evening wind is picking at the canvas, and somewhere beyond the reeds a dog is barking at nothing in particular. Lisk's pencil scratches on, and then stops, and then scratches again, as if the question mark were a person who has just said something rude and he is considering how to answer.",
+      "On the flat stone beside the map, someone has left a small wooden compass, its needle still pointing firmly north, and the brass ring round its edge has been polished by many hands.",
       "You could walk on, with him. Or you could turn back, and leave the question mark alone."
      ],
      "audio": "audio/lore/book4-ch444.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.26,
-        8.97
-       ],
-       [
-        9.47,
-        23.34
-       ],
-       [
-        23.84,
-        24.84
-       ],
-       [
-        25.34,
-        36.06
-       ],
-       [
-        36.56,
-        45.01
-       ],
-       [
-        45.51,
-        53.29
-       ],
-       [
-        54.39,
-        59.64
-       ]
-      ],
-      "cues": [],
-      "duration": 60.24
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35504,43 +30283,13 @@ window.FGW_LORE = {
       "By the afternoon you have lost track of the hills. By the evening you have lost track of the road. The only way to tell you are not going in circles is the faint gold line on the map, and Lisk's steady muttering.",
       "\"It should be here,\" he says at sunset. \"Almost exactly. Here.\"",
       "There is nothing. There is the grass and the wind.",
+      "They make camp on the flattest ground they can find, with the wagon's canvas strung between two poles. Lisk sleeps sitting up, with his umbrella across his knees, and mutters the bearings in his sleep. You lie awake and listen to the wind come across the grass, and think you hear, very far off, something ticking in time with the tick in your own chest.",
+      "The sky above the plain is turning a deep rose colour, and the first stars are coming out very faintly over the hills, one at a time, like lanterns being lit on a long road.",
+      "On the flat ground around the wagon, the company's horses are tethered in a line, and one of them keeps shaking its head so that the bells on its bridle ring out softly over the grass.",
       "You could walk on, and keep faith with the line. Or you could turn back, while there is still light."
      ],
      "audio": "audio/lore/book4-ch445.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.62,
-        9.53
-       ],
-       [
-        10.03,
-        22.27
-       ],
-       [
-        22.77,
-        23.73
-       ],
-       [
-        24.23,
-        35.6
-       ],
-       [
-        36.1,
-        41.42
-       ],
-       [
-        41.92,
-        45.23
-       ],
-       [
-        46.33,
-        51.83
-       ]
-      ],
-      "cues": [],
-      "duration": 52.43
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35573,39 +30322,12 @@ window.FGW_LORE = {
       "*Hum.*",
       "It is open. The air inside the arch is silver, and very still, and cold as a river in spring. Lisk is standing a few paces off with his umbrella closed and his hat in his hand. For once he has not written anything down.",
       "\"I did not think,\" he says, slowly. \"I did not really think that I would see it.\"",
+      "Lisk's hat has blown off, and neither of you goes after it. The snow on the slope is soft and deep, and your boots sink to the ankle with every step. The arch grows taller as you come nearer, until it blots out the rise behind it, and the silver inside it begins, faintly, to hum.",
+      "At the foot of the arch, the snow is piled in drifts that glitter like sugar in the last of the light, and a pair of hare's tracks crosses it in a straight line, heading exactly for the silver.",
       "You could walk on, into the silver. Or you could turn back, and tell nobody."
      ],
      "audio": "audio/lore/book4-ch446.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.45,
-        8.57
-       ],
-       [
-        9.07,
-        26.28
-       ],
-       [
-        26.78,
-        27.68
-       ],
-       [
-        28.18,
-        41.09
-       ],
-       [
-        41.59,
-        47.62
-       ],
-       [
-        48.72,
-        53.46
-       ]
-      ],
-      "cues": [],
-      "duration": 54.06
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35639,43 +30361,13 @@ window.FGW_LORE = {
       "\"There you are,\" says the stranger. \"I thought you would come at the end of the week. I brought a spare cup.\"",
       "Behind you, Lisk makes a very small noise.",
       "The stranger pours. The tea is hot and smells of rain. It is the best you have ever tasted.",
+      "Beside the stool there is a second stool, empty, with a second cup set out on a folded cloth. The stranger has clearly been expecting company for some time, and has set out the tea with great care, the way a person does for a guest they have decided, long ago, to trust.",
+      "On the rock beside the stool, somebody has left a plate of small biscuits, arranged in a neat fan, and the stranger has already eaten one and is looking at the rest with mild and patient interest.",
+      "Beside the ring, a small brass plate is screwed to the frost-covered stone, and its engraving has been half rubbed away, leaving only a single word that might be a name or a warning.",
       "You could walk on, and take the cup. Or you could turn back, and leave the question open."
      ],
      "audio": "audio/lore/book4-ch447.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.13,
-        9.29
-       ],
-       [
-        9.79,
-        23.83
-       ],
-       [
-        24.33,
-        25.35
-       ],
-       [
-        25.85,
-        33.96
-       ],
-       [
-        34.46,
-        37.85
-       ],
-       [
-        38.35,
-        44.37
-       ],
-       [
-        45.47,
-        50.82
-       ]
-      ],
-      "cues": [],
-      "duration": 51.42
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35709,49 +30401,12 @@ window.FGW_LORE = {
       "She is right. You wipe your palms on your coat.",
       "Her mother, behind the counter, is polishing a candlestick that is almost certainly not hers and pretending not to hear. The girl puts the slate down, and pushes a small flat stone across the counter. It is a second slate, very small, with a string.",
       "\"For your pocket,\" she says, in a clear small voice. \"So you can write things you cannot say.\"",
+      "The shop is very quiet, apart from the tick of an old clock behind the counter and the squeak of the candlestick as it is polished. The girl does not look away from you once, which is more unsettling than any shout would have been. Outside on the road, the dice hall's bell rings for the evening trade, and the sound seems very far away.",
+      "The shop's bell rings as a customer steps in from the street and then hastily steps back out again, having seen the girl's steady look over the top of her slate, and thought better of whatever he had come to buy.",
       "You could share what you take, and be fair to her. Or you could keep it all."
      ],
      "audio": "audio/lore/book4-ch460.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.24,
-        10.96
-       ],
-       [
-        11.46,
-        23.04
-       ],
-       [
-        23.54,
-        24.14
-       ],
-       [
-        24.64,
-        27.93
-       ],
-       [
-        28.43,
-        42.44
-       ],
-       [
-        42.94,
-        49.8
-       ],
-       [
-        50.9,
-        55.34
-       ]
-      ],
-      "cues": [
-       [
-        23.59,
-        "tap",
-        1
-       ]
-      ],
-      "duration": 55.94
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35787,43 +30442,13 @@ window.FGW_LORE = {
       "You try. Your eyebrow twitches. Your mouth wants to smile. She writes a word on the slate and turns it round: *Again.* By the tenth go, you have learned that the whole of the face is a kind of speech, and that nobody ever stops talking.",
       "\"My mother says it is the whole trade. The coin is only what you get for it.\"",
       "By the end of the hour your face is a blank board. It is, you find, quite restful.",
+      "Through the back door you can see a yard full of crates and a donkey asleep in the sun. The girl's mother has stopped polishing the candlestick and is watching through the gap in the curtain, with an expression that is not quite approval and not quite alarm.",
+      "On the shelf behind the counter, a row of stoppered bottles holds coloured powders, each labelled with the name of a town, and a single empty bottle at the end has a question mark chalked on its side.",
+      "Through the back window, the morning sun falls on a row of tin boxes, each one with a coin on its lid, and the girl has been polishing the coins with her sleeve until they shine.",
       "You could share what you take, and give her a fair cut. Or you could keep it all."
      ],
      "audio": "audio/lore/book4-ch461.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.56,
-        9.91
-       ],
-       [
-        10.41,
-        21.61
-       ],
-       [
-        22.11,
-        22.98
-       ],
-       [
-        23.48,
-        36.5
-       ],
-       [
-        37.0,
-        41.67
-       ],
-       [
-        42.17,
-        47.56
-       ],
-       [
-        48.66,
-        53.38
-       ]
-      ],
-      "cues": [],
-      "duration": 53.98
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35857,43 +30482,12 @@ window.FGW_LORE = {
       "You are on page nine. Beside your name she has written: *Pays. Nervous. Kind to the cat.* There is a small tick.",
       "She is standing behind you with her hands folded. She does not seem angry. She seems, if anything, rather interested to see what you will do.",
       "\"It is not for anything. It is only so I remember.\"",
+      "On the shelf above the notebook, a row of small tin boxes is labelled in the same round hand. Each is marked with a date, and some have a name, and some have only a single word. You do not look too closely at the words, because you have just noticed that one of the boxes has your own name on it, with the date of this morning.",
+      "The candle on the counter gutters in a draught from the back door, and the shadows of the stacked crates leap up the wall, and the girl does not look up from her slate to see them.",
       "You could share what you take, and let her keep the book. Or you could keep it all, and take the book."
      ],
      "audio": "audio/lore/book4-ch462.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.24,
-        8.99
-       ],
-       [
-        9.49,
-        24.9
-       ],
-       [
-        25.4,
-        26.42
-       ],
-       [
-        26.92,
-        33.77
-       ],
-       [
-        34.27,
-        42.59
-       ],
-       [
-        43.09,
-        46.31
-       ],
-       [
-        47.41,
-        53.02
-       ]
-      ],
-      "cues": [],
-      "duration": 53.62
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35927,49 +30521,13 @@ window.FGW_LORE = {
       "\"I do not want charity,\" says the girl. \"I want a half-share and a fair say. It is what a partner would ask.\"",
       "She holds out her hand. It is small and chalky and quite steady.",
       "If you shake it, there is a new business in this shop, and a very sharp pair of eyes in it. If you do not, there is a very sharp pair of eyes in the shop next door.",
+      "Out in the street, a cart rolls past the shop window, and its driver glances in as he passes, sees the three of you bent over the counter, and shakes his head with a grin, as if he has been expecting something of this sort ever since the dice hall opened.",
+      "Out in the lane, a dog is chasing its own tail in widening circles, and a boy with a basket is laughing at it, and the sound drifts through the open window into the quiet shop.",
+      "Out in the lane, the baker's boy comes past with a tray of rolls on his head, whistling, and he stops to peer through the window at the two of you, very curious, and then walks on.",
       "You could go back to the road. Or, if you kept the slate, you could follow what it knows further."
      ],
      "audio": "audio/lore/book4-ch463.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.62,
-        10.04
-       ],
-       [
-        10.54,
-        20.61
-       ],
-       [
-        21.11,
-        21.71
-       ],
-       [
-        22.21,
-        28.97
-       ],
-       [
-        29.47,
-        34.08
-       ],
-       [
-        34.58,
-        43.6
-       ],
-       [
-        44.7,
-        50.16
-       ]
-      ],
-      "cues": [
-       [
-        21.16,
-        "click",
-        1
-       ]
-      ],
-      "duration": 50.76
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -36002,39 +30560,12 @@ window.FGW_LORE = {
       "*Creak.*",
       "You have the key to the bar on your belt, a small brass one, warm from your hand. It is a good road, and a good toll, and the council has put you here to collect it. A penny a cart. A copper a person.",
       "It is a small sum. It is also exactly the sum they have not got.",
+      "Behind the cart a line of other travellers is waiting in the lane, patient and quiet, with their hats in their hands and their faces turned politely away. Nobody in the line has said anything about the delay. A dog sits by the wheel of the cart, looking up at the family with great sympathy, as if it, too, has been asked for money and found itself short.",
+      "On the bar's post, somebody has nailed a faded paper notice that says *Toll: a penny for a cart, a copper for a person*, and under it a second notice in newer ink that says *Or a song*.",
       "You could let them through, and think about the money later. Or you could stop them at the bar, and keep to the rule."
      ],
      "audio": "audio/lore/book4-ch464.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.43,
-        8.7
-       ],
-       [
-        9.2,
-        22.79
-       ],
-       [
-        23.29,
-        24.25
-       ],
-       [
-        24.75,
-        36.07
-       ],
-       [
-        36.57,
-        41.2
-       ],
-       [
-        42.3,
-        48.43
-       ]
-      ],
-      "cues": [],
-      "duration": 49.03
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -36069,39 +30600,12 @@ window.FGW_LORE = {
       "*Clip-clop.*",
       "The keeper, who has been watching from the doorway all the while, says nothing. Then, quite slowly, she goes into the cottage, and the window glows, a small gold square in the grey. It is not much of a lamp. But it can be seen from a long way down the road.",
       "You have not collected a penny. The tin is empty. You stand at the bar in the dusk, and find, rather to your surprise, that you do not mind.",
+      "On the far side of the bar, the lane runs away between high hedges, and a stone bridge crosses a little river at the bottom of the hill. The family's pony stops on the bridge to drink, and its shadow lies long and blue across the water, and for a moment the whole valley seems to be holding its breath to see what happens next.",
+      "Across the road, a stall selling roasted chestnuts has been set up beside the milestone, and its owner is calling out the price in a sing-song voice that rises and falls with the evening breeze.",
       "You could let the next one through, and the next. Or you could stop the next at the bar."
      ],
      "audio": "audio/lore/book4-ch465.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.56,
-        8.76
-       ],
-       [
-        9.26,
-        21.1
-       ],
-       [
-        21.6,
-        22.77
-       ],
-       [
-        23.27,
-        37.01
-       ],
-       [
-        37.51,
-        45.73
-       ],
-       [
-        46.83,
-        51.84
-       ]
-      ],
-      "cues": [],
-      "duration": 52.44
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -36135,49 +30639,12 @@ window.FGW_LORE = {
       "\"It is not the toll,\" he says, awkwardly. \"It is only that we have not forgotten. It is the first we have made.\"",
       "The woman in the cart is smiling now. The smallest child has a flower in her hair.",
       "You take the bread. You do not take the coins. You tell him to put them in the tin himself, and he does, very carefully, one by one.",
+      "On the step of the cottage, a jar of plum jam has been set out with a clean cloth over it, and a note in a child's careful hand that says *For the keeper, from the cart.* The keeper does not touch it at first. Then she picks it up, and looks at the note for a long time, and goes inside, and does not come out again until the dusk has fully settled.",
+      "On the bar, a small brass bell hangs from a loop of string, and every time the wind moves the gate, the bell gives a faint sweet note that the children on the far side of the road can hear.",
       "You could let the next one through, and trust it. Or you could stop the next at the bar."
      ],
      "audio": "audio/lore/book4-ch466.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.73,
-        8.44
-       ],
-       [
-        8.94,
-        25.56
-       ],
-       [
-        26.06,
-        26.66
-       ],
-       [
-        27.16,
-        35.92
-       ],
-       [
-        36.42,
-        41.69
-       ],
-       [
-        42.19,
-        49.91
-       ],
-       [
-        51.01,
-        56.04
-       ]
-      ],
-      "cues": [
-       [
-        26.11,
-        "click",
-        1
-       ]
-      ],
-      "duration": 56.64
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -36211,49 +30678,12 @@ window.FGW_LORE = {
       "Behind him, in the warm kitchen, are the woman in the patched shawl and the thin man with the cap, and the very small girl with the very serious face. The pony is in the yard. The tin is on the dresser, full of copper.",
       "\"We stayed,\" says the woman, simply. \"She needed a hand. We needed a roof.\"",
       "On the dresser, beside the tin, a card is propped against the jug: *If you cannot pay, you can still pass.*",
+      "Beyond the window, the orchard behind the cottage is in blossom, and a small brown hen is walking up and down the path between the trees as if she owned the place. The boy with the ladle says she lays a single egg each morning, which he collects, and then gives away to whoever comes to the door, with no explanation at all.",
+      "On the fence behind the cottage, a row of washing hangs in the spring sun, and a tiny pair of trousers is pinned at the end of the line, swinging gently as the wind moves through.",
       "You could go back to the road. Or, if you kept the key, you could follow the thread a little further."
      ],
      "audio": "audio/lore/book4-ch467.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.43,
-        9.51
-       ],
-       [
-        10.01,
-        22.61
-       ],
-       [
-        23.11,
-        23.71
-       ],
-       [
-        24.21,
-        36.25
-       ],
-       [
-        36.75,
-        42.95
-       ],
-       [
-        43.45,
-        49.81
-       ],
-       [
-        50.91,
-        56.5
-       ]
-      ],
-      "cues": [
-       [
-        23.16,
-        "bell",
-        1
-       ]
-      ],
-      "duration": 57.1
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -36287,43 +30717,12 @@ window.FGW_LORE = {
       "Crow rubs his chin. \"I never opened it except twice. It is not that kind of book. It does not want to be read. It wants to be kept.\"",
       "You take it. It is heavy, and cold, and curiously quiet. Inside the front cover, a torn edge shows where a page has been taken out, long ago, and carefully.",
       "Crow leans closer. \"There is a piece missing. I tore it out myself. I cannot remember why.\"",
+      "Outside, the snow has started, and the window fills slowly with grey light. Crow's hut is warm from a small stove, and smells of wax and wet wool. On the shelf above the bed, a row of tin cups stands in a neat line, one for each of the people he has buried, and at the end of the line a single empty cup that no one has yet used.",
+      "On the shelf beside the bed, a jar of honey sits next to a candle, and the candle has been lit so long that its wax has run down the sides in soft white ribbons.",
       "You could burn the page when you find it. Or you could keep it, and see what it says."
      ],
      "audio": "audio/lore/book4-ch480.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.88,
-        9.14
-       ],
-       [
-        9.64,
-        23.38
-       ],
-       [
-        23.88,
-        24.84
-       ],
-       [
-        25.34,
-        35.61
-       ],
-       [
-        36.11,
-        45.84
-       ],
-       [
-        46.34,
-        54.13
-       ],
-       [
-        55.23,
-        60.18
-       ]
-      ],
-      "cues": [],
-      "duration": 60.78
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -36358,39 +30757,13 @@ window.FGW_LORE = {
       "*Rustle.*",
       "The missing page is somewhere. It has been in the field, you think, or in the hut, for forty years. Crow, in his chair, is dozing, with his mouth a little open and a bean in his hand.",
       "The wind rattles the shutters. A mouse runs along the beam.",
+      "Crow stirs in his chair and says, without opening his eyes, that the missing page is not in the book at all. It is somewhere with the beans, he says, where the beans can keep it company. Then he is asleep again, and the bean slips from his fingers and rolls under the table, and nobody goes to fetch it.",
+      "On the shelf beside the bed, a pile of old letters is tied with string, the top one addressed in a shaky hand to someone who is clearly no longer in the valley, and it is still unopened.",
+      "On the sill of the hut, a small brown bird has landed and is pecking at a crumb of bread, cocking its head to watch the candle and the page that the old man is reading.",
       "You could burn the page, when you find it. Or you could keep it, and know."
      ],
      "audio": "audio/lore/book4-ch481.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.52,
-        10.1
-       ],
-       [
-        10.6,
-        24.68
-       ],
-       [
-        25.18,
-        26.21
-       ],
-       [
-        26.71,
-        37.03
-       ],
-       [
-        37.53,
-        42.1
-       ],
-       [
-        43.2,
-        47.64
-       ]
-      ],
-      "cues": [],
-      "duration": 48.24
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -36423,39 +30796,12 @@ window.FGW_LORE = {
       "*Scratch.*",
       "*The ones who stay are the ones who do not leave. The dead are patient. They do not mind. It is the living who cannot bear to keep a thing and not use it. This is what I learned, and what I must never do. If you are reading this, you are lonely. So was I.*",
       "You read it three times, in the cold, kneeling in the dirt. Somewhere behind you, in the hut, the kettle begins to sing.",
+      "Along the row, the bean plants stand dark against the evening, and the wind moves through them with a small dry rattle. The stone at the end of the third row is the flattest in the field, and somebody has scratched a tiny shape into its surface, a hand with the fingers open, as if to say that it was once used to hold something and then let go.",
+      "Beside the stone, a row of small white pebbles has been laid out in the grass, each one with a tiny carved bean on its face, and the rain has washed them clean and bright.",
       "You could burn it, as he would have wished. Or you could keep it, and decide for yourself."
      ],
      "audio": "audio/lore/book4-ch482.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.96,
-        7.74
-       ],
-       [
-        8.24,
-        20.08
-       ],
-       [
-        20.58,
-        21.58
-       ],
-       [
-        22.08,
-        35.5
-       ],
-       [
-        36.0,
-        43.19
-       ],
-       [
-        44.29,
-        49.41
-       ]
-      ],
-      "cues": [],
-      "duration": 50.01
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -36488,39 +30834,13 @@ window.FGW_LORE = {
       "*Crackle.*",
       "If you burn it, it is gone, and so is the loneliness in it, and so is the angry young hand. If you keep it, it goes on being what it was: a warning, a letter, a sort of kindness, from a man who did not know who would read it.",
       "The wind rattles the shutters. The beans, in their rows, are asleep.",
+      "Through the hut's small window the field is turning silver under the first stars, and the graves in their rows look, for once, like a crowd of people waiting patiently for something to be decided on their behalf. You fold the page once more, and feel the weight of it settle in your hand.",
+      "Above the stove, a row of tin cups hangs from hooks, each one dented in its own way, and the kettle on the hob ticks softly as it cools, waiting for someone to come and fill it.",
+      "Beside the stove, a kettle is beginning to hum, and on the table a tin of tea waits to be opened, the lid already loosened, as though someone had been expecting you to need it.",
       "You could go back to the road. Or, if you kept the page, you could follow its thread, and see who it was written for."
      ],
      "audio": "audio/lore/book4-ch483.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.2,
-        9.38
-       ],
-       [
-        9.88,
-        21.95
-       ],
-       [
-        22.45,
-        23.52
-       ],
-       [
-        24.02,
-        36.59
-       ],
-       [
-        37.09,
-        41.67
-       ],
-       [
-        42.77,
-        49.17
-       ]
-      ],
-      "cues": [],
-      "duration": 49.77
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -36554,43 +30874,12 @@ window.FGW_LORE = {
       "\"I do not know if she is alive. I do not know if she lives where she lived. But I have remembered the way, all this time, under the ground. It is the only thing I did remember.\"",
       "He holds out the letter. His hand is a glove of old bone, quite steady. A thin red ribbon is tied round it, faded almost to pink.",
       "He is not asking for anything else. He is only asking you to take a thing a little way.",
+      "Behind him the grave field is quiet, with the stones standing in their rows like people waiting for a bus. The first riser's voice is soft and dry, like paper being turned, and he speaks as if he has rehearsed the speech for a very long time and is afraid of forgetting the middle part.",
+      "In the grave field, a small brown bird has landed on the top of the nearest headstone, and it sits there very still with its head on one side, listening to the soldier talk as though it were taking notes.",
       "You could deliver it, as he asks. Or you could keep it, and say nothing."
      ],
      "audio": "audio/lore/book4-ch484.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.09,
-        8.59
-       ],
-       [
-        9.09,
-        22.0
-       ],
-       [
-        22.5,
-        23.46
-       ],
-       [
-        23.96,
-        36.64
-       ],
-       [
-        37.14,
-        45.08
-       ],
-       [
-        45.58,
-        50.87
-       ],
-       [
-        51.97,
-        56.58
-       ]
-      ],
-      "cues": [],
-      "duration": 57.18
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -36625,45 +30914,12 @@ window.FGW_LORE = {
       "*Tap, tap.*",
       "You find the house as the sun is going down. It is small, and neat, with a garden gate that needs oil and a blue door that does not. Hens scratch in the yard. A kettle is steaming in the window.",
       "You stand at the gate with the letter in your hand. Your heart is going quite fast.",
+      "The road to the next valley is lined with hawthorn, and the hedges are full of small brown birds that do not stop their chatter even when you walk right past. Somewhere up the slope a shepherd's dog barks twice and then thinks better of it. The letter, in your pocket, feels heavier with every mile, as if it were gathering the weight of all the years it was not delivered.",
+      "Along the valley road, a row of poplars has been planted in a straight line, and their leaves turn over one by one in the wind, flashing silver, as if each tree were nodding to the traveller as he passes.",
       "You could deliver it, and knock. Or you could keep it, and walk on."
      ],
      "audio": "audio/lore/book4-ch485.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.73,
-        9.44
-       ],
-       [
-        9.94,
-        22.61
-       ],
-       [
-        23.11,
-        24.13
-       ],
-       [
-        24.63,
-        35.66
-       ],
-       [
-        36.16,
-        41.07
-       ],
-       [
-        42.17,
-        46.31
-       ]
-      ],
-      "cues": [
-       [
-        23.16,
-        "tap",
-        2
-       ]
-      ],
-      "duration": 46.91
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -36698,47 +30954,12 @@ window.FGW_LORE = {
       "She asks you in. She puts a mug of tea in your hands, and sits down at the kitchen table, and reads the whole letter slowly, with her lips moving. It takes a long time. A clock ticks. A cat comes in and sits on your foot.",
       "When she has finished, she folds it small. Her eyes are very bright, and quite dry.",
       "\"I stopped waiting twenty years ago. It is odd. I find I do not mind that he was late.\"",
+      "Behind her, through the kitchen door, you can see a row of tin mugs hanging on hooks, each one dented and polished, and a calendar on the wall with the days crossed off one by one in pencil, up to a date twenty years ago and then no further.",
+      "On the step of the cottage, a jug of milk has been left out in the cool evening air, covered with a clean cloth, and a cat is sitting nearby, watching the cloth with the patience of a professional.",
       "You could deliver it, whole. Or you could keep part of it, a ribbon, a line."
      ],
      "audio": "audio/lore/book4-ch486.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.88,
-        11.96
-       ],
-       [
-        12.46,
-        22.38
-       ],
-       [
-        22.88,
-        23.84
-       ],
-       [
-        24.34,
-        29.5
-       ],
-       [
-        30.0,
-        42.35
-       ],
-       [
-        42.85,
-        48.16
-       ],
-       [
-        48.66,
-        55.34
-       ],
-       [
-        56.44,
-        61.07
-       ]
-      ],
-      "cues": [],
-      "duration": 61.67
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -36772,43 +30993,13 @@ window.FGW_LORE = {
       "\"For the one who carried him. He will want to be told that it was delivered. Tell him she said thank you. Tell him she is not cross.\"",
       "You nod. You do not trust your voice.",
       "At the door, she stands with one hand on the latch and looks out at the long green valley, the stream, the limes. Then she says, very quietly, as if to herself: \"The beans do well, this year.\"",
+      "At the bottom of the garden, the beans are tall and green on their canes, and somebody has tied red ribbons to the top of every cane, one by one, as if they were waiting for a particular person to notice and come back down the path to count them.",
+      "At the end of the garden, a bench has been set beneath an old apple tree, and a pair of worn boots has been left there side by side, as if their owner were coming back very soon.",
+      "At the gate, a small child has tied a bunch of yellow flowers to the post, and the wind has loosened them, so that petals drift slowly down the lane, one at a time, towards the road.",
       "You could go back to the road. Or, if you kept the ribbon, you could follow where it leads."
      ],
      "audio": "audio/lore/book4-ch487.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.11,
-        7.8
-       ],
-       [
-        8.3,
-        18.22
-       ],
-       [
-        18.72,
-        19.5
-       ],
-       [
-        20.0,
-        28.62
-       ],
-       [
-        29.12,
-        31.78
-       ],
-       [
-        32.28,
-        44.15
-       ],
-       [
-        45.25,
-        50.3
-       ]
-      ],
-      "cues": [],
-      "duration": 50.9
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -36841,39 +31032,12 @@ window.FGW_LORE = {
       "*Clatter.*",
       "The first stew he makes is a disaster. Grey, lumpy, with an onion in it that has not been peeled. The company eat it in a silence you could cut. By the fifth day it is an acceptable stew. By the tenth it is the best the Free Spears have ever tasted, and the quartermaster has put her ladle down.",
       "He hands you a bowl, and says nothing, and watches you eat.",
+      "The Free Spears are not used to a cook who talks while he works, and the first few nights they eat in silence, watching him narrowly over their bowls. The quartermaster says nothing for three days, and then one evening asks him where he learned the trick with the onions, and he goes red to the ears and says that his mother did it that way, and that she is somewhere far away.",
+      "On the log beside the fire, a loaf of bread is cooling on a cloth, and the boy keeps glancing at it, though nobody has yet told him that it is his.",
       "You could trust him, and give him a place by the fire. Or you could send him off, with a loaf, down the road."
      ],
      "audio": "audio/lore/book4-ch500.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.43,
-        9.42
-       ],
-       [
-        9.92,
-        25.01
-       ],
-       [
-        25.51,
-        26.53
-       ],
-       [
-        27.03,
-        43.14
-       ],
-       [
-        43.64,
-        47.44
-       ],
-       [
-        48.54,
-        54.68
-       ]
-      ],
-      "cues": [],
-      "duration": 55.28
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -36909,43 +31073,12 @@ window.FGW_LORE = {
       "By noon you have almost given up. Then he comes down the road, very fast, out of breath, the coat flapping. In both hands he carries a round brown loaf, steaming. His face is scratched and his boots are muddy.",
       "\"I went to the bakery in the next village. It opens at four. I thought you would like it fresh.\"",
       "He has walked eleven miles for a loaf. He sets it on the log in front of you like a very small treasure.",
+      "All night the wind is loud across the camp, and the horses stamp at the picket line. Nobody sleeps well. When the boy's bedroll is found empty, somebody mutters that he was always going to run, and somebody else says he was never going to do anything of the kind, and both of them are right, a little, the way people are about the people they have started to care for.",
+      "On the wall of the barn, somebody has chalked a rough map of the road to the next village, with a loaf drawn at one end and a goat at the other, and a line of tiny stick figures walking between them.",
       "You could trust him, from now on. Or you could send him off."
      ],
      "audio": "audio/lore/book4-ch501.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.86,
-        8.87
-       ],
-       [
-        9.37,
-        20.3
-       ],
-       [
-        20.8,
-        21.76
-       ],
-       [
-        22.26,
-        34.15
-       ],
-       [
-        34.65,
-        39.64
-       ],
-       [
-        40.14,
-        46.26
-       ],
-       [
-        47.36,
-        51.16
-       ]
-      ],
-      "cues": [],
-      "duration": 51.76
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -36979,49 +31112,12 @@ window.FGW_LORE = {
       "Nobody believes him. The quartermaster raises one eyebrow. But the company is cold, and tired, and the bridge is gone, and so they follow, in single file, in the dark, behind a thin boy in an enormous coat.",
       "It is a very good path. It is dry, and quick, and quite safe. At the top of the ridge, the whole valley lies below, silver in the wet.",
       "The thin boy glances away. \"My mother used it. For taking the sheep.\"",
+      "On the ridge, the wind drops suddenly, and the whole company stops to catch its breath. In the quiet you can hear the river below, still rising, and the faint bells of a village somewhere to the east. The boy stands a little apart from the others, with his coat blown open, looking out over the valley as if he were counting every roof in it.",
+      "On the ridge above the path, a flat stone has been set upright, carved with a simple arrow pointing down the goat track, and the arrow is worn smooth by many years of weather.",
       "You could trust him, and ask him to lead. Or you could send him off, and take the main road."
      ],
      "audio": "audio/lore/book4-ch502.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.28,
-        8.29
-       ],
-       [
-        8.79,
-        22.32
-       ],
-       [
-        22.82,
-        23.42
-       ],
-       [
-        23.92,
-        36.12
-       ],
-       [
-        36.62,
-        45.02
-       ],
-       [
-        45.52,
-        50.45
-       ],
-       [
-        51.55,
-        57.05
-       ]
-      ],
-      "cues": [
-       [
-        22.87,
-        "squelch",
-        1
-       ]
-      ],
-      "duration": 57.65
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -37055,43 +31151,12 @@ window.FGW_LORE = {
       "There is a pause. Then somebody laughs. Then everybody does, helplessly, in the dark.",
       "\"Because you eat with them,\" says the boy, bright red. \"And they are not a weapon. And everyone likes them.\"",
       "The quartermaster wipes her eyes with her sleeve. The company is, from that night, the Spoons. It is by a long way the best thing that has happened to it.",
+      "Outside the ring of firelight, the horses have settled, and a cat from somewhere has come to sit at the edge of the glow, with its tail wrapped round its feet, listening to the talk the way the boy listens to the stew. Nobody has told it to go away, and nobody is going to.",
+      "On the logs round the fire, a row of tin plates has been set out to dry, and the boy has carved a small spoon out of a stick to put beside the biggest one, saying that it is for the captain.",
       "You could trust him, with the name and the rest. Or you could send him off, and keep the old one."
      ],
      "audio": "audio/lore/book4-ch503.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.39,
-        8.46
-       ],
-       [
-        8.96,
-        26.68
-       ],
-       [
-        27.18,
-        28.25
-       ],
-       [
-        28.75,
-        33.97
-       ],
-       [
-        34.47,
-        40.97
-       ],
-       [
-        41.47,
-        49.98
-       ],
-       [
-        51.08,
-        56.56
-       ]
-      ],
-      "cues": [],
-      "duration": 57.16
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -37125,43 +31190,12 @@ window.FGW_LORE = {
       "\"A fair contest!\" he calls. \"To the first touch! Name your weapon!\"",
       "You have a spear, a good one, and a spare. You have the whole river at your back, and the sun in your eyes. In the crowd, somebody has started a chant, slow and low, and a boy at the front has a cap in the air.",
       "You have won every fight at this ford. Nobody has ever asked what you wanted.",
+      "Down the bank, a pedlar is shouting his pies over the noise, and two old women on their stools are arguing amiably about whether the champion's helmet has ever been polished. The river runs fast and bright behind the champion's heels, and the stones beneath the water are slick with green weed. It will be a slippery afternoon.",
+      "Along the bank, the willows dip their branches into the water, and a bright red kingfisher perches on one of them, watching the crowd with the same fierce interest as everyone else.",
       "You could play fair, and hear him out. Or you could win at any cost, and end it quickly."
      ],
      "audio": "audio/lore/book4-ch504.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.28,
-        9.51
-       ],
-       [
-        10.01,
-        23.45
-       ],
-       [
-        23.95,
-        24.99
-       ],
-       [
-        25.49,
-        30.7
-       ],
-       [
-        31.2,
-        42.23
-       ],
-       [
-        42.73,
-        47.74
-       ],
-       [
-        48.84,
-        54.18
-       ]
-      ],
-      "cues": [],
-      "duration": 54.78
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -37197,49 +31231,12 @@ window.FGW_LORE = {
       "The crowd roars. The champion lowers his sword, astonished, and says, in an entirely different voice, \"Oh, I do like that. Nobody has ever said the part about the pies.\"",
       "He takes off his helmet. He is younger than he looks, with a freckled nose and a worried frown. A small girl comes forward with a towel for each of you, and a stool.",
       "It is not a duel any more. It is a sort of festival.",
+      "Behind the crowd, a row of small boys has climbed up on the willow to get a better view, and each of them is shouting out a different rule of his own invention, very loudly, and nobody can hear any of them over the others. The champion looks up at them with a helpless grin, and quietly adds one of the rules to his own list.",
+      "At the edge of the water, a stack of wooden benches has been brought down for the spectators, and the pedlar has already sat down on the nearest one and is counting his coins into a neat pile.",
       "You could play fair, and keep the rules. Or you could win at any cost, and break them."
      ],
      "audio": "audio/lore/book4-ch505.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.24,
-        8.95
-       ],
-       [
-        9.45,
-        20.74
-       ],
-       [
-        21.24,
-        21.84
-       ],
-       [
-        22.34,
-        33.51
-       ],
-       [
-        34.01,
-        43.44
-       ],
-       [
-        43.94,
-        47.72
-       ],
-       [
-        48.82,
-        53.92
-       ]
-      ],
-      "cues": [
-       [
-        21.29,
-        "clap",
-        1
-       ]
-      ],
-      "duration": 54.52
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -37272,45 +31269,12 @@ window.FGW_LORE = {
       "*Tap.*",
       "After each bout they walk down into the shallows with a towel, and hand it to you, and say, \"Good. Again?\" and go back to their stool. It is the most restful thing you have ever known. By the tenth bout you are looking for them between rounds.",
       "Nobody knows who they are. The champion thinks they are yours. The crowd thinks they are his.",
+      "The camp stool is set very square on the stones, and the notebook on its knee is open to a fresh page, ruled in neat blue lines. As the afternoon goes on, the page fills with small careful marks, and each mark seems to have a little tick of approval beside it, which is more than the champion has ever had from anyone.",
+      "Beside the stool, a small tin kettle is singing on a little brazier, and the steam curls up in soft grey ribbons that drift away over the river, where the champion's shouts are carried away by the wind.",
       "You could play fair, and thank them. Or you could win at any cost, and ignore the stool."
      ],
      "audio": "audio/lore/book4-ch506.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.24,
-        8.87
-       ],
-       [
-        9.37,
-        22.32
-       ],
-       [
-        22.82,
-        23.42
-       ],
-       [
-        23.92,
-        38.19
-       ],
-       [
-        38.69,
-        44.15
-       ],
-       [
-        45.25,
-        50.54
-       ]
-      ],
-      "cues": [
-       [
-        22.87,
-        "tap",
-        1
-       ]
-      ],
-      "duration": 51.14
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -37344,49 +31308,13 @@ window.FGW_LORE = {
       "The score is exactly even. It has been exactly even since the third bout.",
       "\"Well,\" says the champion, with enormous dignity, \"I suppose we must do it again tomorrow.\"",
       "The pedlar sells his last pie. Somebody begins to sing. The stranger folds the towel, and drops it in your lap, and says nothing, with great warmth.",
+      "The stranger on the stool has closed the notebook and is simply watching the two of you now, with the calm delight of someone who has seen a difficult sum come out exactly right. The towel in your lap is still warm, and the water is cooling round your boots, and the whole bank is slowly starting to go home.",
+      "Above the water, a pair of swallows is skimming the surface, dipping and rising in a neat loop, and the children on the bank are trying to copy them, arms out, shrieking with laughter.",
+      "At the edge of the bank, the old women have set up their stools again, one beside another, and they are already arguing about whose turn it is to hold the score-sheet.",
       "You could go back to the road. Or, if you kept the towel, you could follow where it leads."
      ],
      "audio": "audio/lore/book4-ch507.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.56,
-        9.19
-       ],
-       [
-        9.69,
-        23.36
-       ],
-       [
-        23.86,
-        24.46
-       ],
-       [
-        24.96,
-        30.0
-       ],
-       [
-        30.5,
-        36.92
-       ],
-       [
-        37.42,
-        46.18
-       ],
-       [
-        47.28,
-        52.38
-       ]
-      ],
-      "cues": [
-       [
-        23.91,
-        "clap",
-        1
-       ]
-      ],
-      "duration": 52.98
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -37420,43 +31348,12 @@ window.FGW_LORE = {
       "Grub rubs his chin. \"The harvest failed. Half of it. The village is hungry. There is not enough for the winter. I was a bad scout, you know. I am a worse beggar.\"",
       "He has brought a small wooden bird he carved himself, for the toll, and a long round song to sing for the guards. He does not seem to know what else to do. The gatekeeper, a stout woman in a shawl, is looking away with great tact.",
       "In your pocket is a tune he taught you, once, in the reeds.",
+      "Behind him, on the snowy road, the village's other people are waiting in a long line, each with a bag or a bucket or a small child by the hand. None of them has come forward. They are watching Grub, and Grub is watching the gate, and nobody seems to know who should speak first except the donkey, who puts its head down and starts to eat the frozen hedge.",
+      "At the back of the cart, a sack of barley has split at one corner, and a few grains are trickling out onto the frosted road, where a hungry sparrow is already waiting for them.",
       "You could give the grain, and ask nothing. Or you could bargain hard, and see what he can pay."
      ],
      "audio": "audio/lore/book4-ch520.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.82,
-        9.36
-       ],
-       [
-        9.86,
-        21.51
-       ],
-       [
-        22.01,
-        23.03
-       ],
-       [
-        23.53,
-        33.14
-       ],
-       [
-        33.64,
-        46.21
-       ],
-       [
-        46.71,
-        50.8
-       ],
-       [
-        51.9,
-        57.37
-       ]
-      ],
-      "cues": [],
-      "duration": 57.97
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -37492,43 +31389,13 @@ window.FGW_LORE = {
       "At the river the ice is thick enough to bear a cart, but only just. Grub goes first, tapping with a pole. You follow, step by step. Halfway across, the ice groans, once, very loudly.",
       "Nobody moves. The donkey stops.",
       "On the far bank a light is waving. Somebody has lit a fire.",
+      "On the far bank, a fire has been lit, and a handful of figures are standing round it, wrapped in blankets. One of them lifts a lantern high, and then lowers it again, and then lifts it again, as if signalling that the way is clear, and the ice is still hanging in the balance behind you.",
+      "On the river bank, a row of posts marks where the ice is thickest, and a pair of wooden rakes has been leaned against the nearest one, as if someone had been clearing the snow away from the crossing all morning.",
+      "On the far bank, a child in a thick red scarf has been waiting with a lamp, and she waves it steadily from side to side, as if guiding the cart through the dark on her own.",
       "You could give the grain, whatever the ice does. Or you could bargain hard, and turn back."
      ],
      "audio": "audio/lore/book4-ch521.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.6,
-        10.36
-       ],
-       [
-        10.86,
-        23.81
-       ],
-       [
-        24.31,
-        26.04
-       ],
-       [
-        26.54,
-        37.8
-       ],
-       [
-        38.3,
-        41.27
-       ],
-       [
-        41.77,
-        46.35
-       ],
-       [
-        47.45,
-        52.68
-       ]
-      ],
-      "cues": [],
-      "duration": 53.28
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -37561,45 +31428,13 @@ window.FGW_LORE = {
       "*Tap, tap.*",
       "In the end it is Grub who solves it, by standing in the middle of the council chamber and singing the long round song from the reeds, with all its verses, in the slow speech. It takes eleven minutes. By the end, three councillors are humming.",
       "\"Good song,\" says the one who cannot stop adding. \"How many verses did you say?\"",
+      "Outside the council chamber, a young Horde woman sits on the steps with a basket of eggs in her lap, listening to the singing through the open door. She says nothing when you come out, but she gives you one egg, warm from her hands, and nods towards the road, as if to say that the village will remember who spoke for it.",
+      "On the council chamber's wall, a large map of the valley has been hung with pins of every colour, and a clerk is moving one of the red pins a little further north with a small sigh.",
+      "Across the table, a councillor has a pencil behind each ear and a column of figures in front of him, and he keeps shaking his head at the total, and then at you.",
       "You could give the grain, and let the rest follow. Or you could bargain hard, and press the price."
      ],
      "audio": "audio/lore/book4-ch522.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.28,
-        9.44
-       ],
-       [
-        9.94,
-        21.16
-       ],
-       [
-        21.66,
-        22.68
-       ],
-       [
-        23.18,
-        36.54
-       ],
-       [
-        37.04,
-        43.91
-       ],
-       [
-        45.01,
-        50.56
-       ]
-      ],
-      "cues": [
-       [
-        21.71,
-        "tap",
-        2
-       ]
-      ],
-      "duration": 51.16
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -37633,43 +31468,13 @@ window.FGW_LORE = {
       "They have learned the second verse. It is about a baker's cat. It is very badly translated, and everyone knows it.",
       "Grub is at the front, with the donkey, wearing a wreath. He is crying, a little, and grinning, a lot.",
       "Grub takes a breath. \"You came across the ice. We have not forgotten.\"",
+      "The procession moves slowly up the lane towards the Works' gate, and the children at the back of it throw handfuls of petals into the air, which catch on the wind and drift over the wall, down into the market, and into the windows of the houses on either side of the road.",
+      "Along the lane, the hedges are white with frost, and a robin has landed on the gatepost to watch the procession go by, puffing out its red breast as if it had been invited.",
+      "Along the procession, a little girl is walking backwards in front of the donkey, scattering the last of the spring petals on the road, very carefully, one handful at a time.",
       "You could go back to the road. Or, if you kept the song, you could follow where it leads."
      ],
      "audio": "audio/lore/book4-ch523.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.82,
-        10.04
-       ],
-       [
-        10.54,
-        26.11
-       ],
-       [
-        26.61,
-        28.02
-       ],
-       [
-        28.52,
-        35.6
-       ],
-       [
-        36.1,
-        41.95
-       ],
-       [
-        42.45,
-        47.51
-       ],
-       [
-        48.61,
-        53.61
-       ]
-      ],
-      "cues": [],
-      "duration": 54.21
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -37703,43 +31508,12 @@ window.FGW_LORE = {
       "Mott raises an eyebrow. \"Who are you for?\"",
       "It is a hard question, because it is an honest one. It does not ask who you work for. It does not ask who pays you. It asks who you are for, as if it were a fact about the world, like where north is.",
       "The fire pops. The snore, very faintly, resumes.",
+      "Across the fire, Tobin is awake now and watching with his chin on his fist, not saying a word. Dunya has put a blanket over Hal's knees, and Hal has not woken to notice. The horses have stopped stamping. Somewhere beyond the tents a guard is whistling very softly, the same three notes over and over, as if he too were waiting to hear the answer.",
+      "On the edge of the firelight, a dog is sleeping with its nose on its paws, and its tail thumps once against the ground every time someone laughs, as if it were keeping time to the conversation.",
       "You could answer plainly. Or you could answer slyly, and see if he is really asleep."
      ],
      "audio": "audio/lore/book4-ch524.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.2,
-        10.02
-       ],
-       [
-        10.52,
-        25.13
-       ],
-       [
-        25.63,
-        27.17
-       ],
-       [
-        27.67,
-        32.23
-       ],
-       [
-        32.73,
-        43.39
-       ],
-       [
-        43.89,
-        47.78
-       ],
-       [
-        48.88,
-        54.08
-       ]
-      ],
-      "cues": [],
-      "duration": 54.68
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -37775,43 +31549,13 @@ window.FGW_LORE = {
       "It is not a thing you have ever said aloud. The firelight leaps and drops. The captains have all gone very still, with their mugs halfway to their mouths. Even Hobb, on the far side, has stopped chewing.",
       "You find that you know the answer. It is a small one, and not at all what you expected. You are afraid of being the only one who knew.",
       "Mott waits. He seems to have all night.",
+      "The fire has burned down to a red glow, and the light on Mott's face is soft and old. He looks younger, asleep, than he does at the table in the daytime. You are aware that every person round the fire is listening now, and that nobody, not even Hobb, is pretending to be anywhere else.",
+      "Beyond the tent flap, the stars are very thick over the hills, and a shooting star crosses the sky, too quick to wish on, so that everyone round the fire simply sighs and looks back at the flames.",
+      "Under the blanket, Mott's hand moves slightly, as though he were tapping a rhythm on the arm of a chair, and the rhythm matches the crackle of the fire exactly.",
       "You could answer plainly, and trust him. Or you could answer slyly, and keep it to yourself."
      ],
      "audio": "audio/lore/book4-ch525.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.52,
-        9.25
-       ],
-       [
-        9.75,
-        22.0
-       ],
-       [
-        22.5,
-        24.03
-       ],
-       [
-        24.53,
-        35.69
-       ],
-       [
-        36.19,
-        43.66
-       ],
-       [
-        44.16,
-        47.06
-       ],
-       [
-        48.16,
-        53.66
-       ]
-      ],
-      "cues": [],
-      "duration": 54.26
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -37846,47 +31590,13 @@ window.FGW_LORE = {
       "It is the question you were afraid of. You find that you know the answer to this one too. It is not a thing the Works would like to hear. It is a plain, modest, rather sad thing.",
       "You say it. It takes four words.",
       "Mott, very slowly, opens one eye.",
+      "Outside, the first grey of the morning is starting to show over the Horde's hills, and a lark has begun its long thin song above the tents. The question hangs in the cold air a while longer, as if it were making up its mind whether to be answered at all.",
+      "On the table beside the lamp, a small clay cup has been filled with cold tea and left to settle, and a moth keeps circling the rim of it, unable to decide whether to drink or to fly away.",
+      "A stone's throw away, the Works' sentries are changing shifts, and the ring of their lanterns moves slowly across the camp, pausing for a moment in front of the tent.",
       "You could answer plainly, and let it be true. Or you could answer slyly, and give him what the Works would prefer."
      ],
      "audio": "audio/lore/book4-ch526.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.43,
-        9.49
-       ],
-       [
-        9.99,
-        22.23
-       ],
-       [
-        22.73,
-        24.27
-       ],
-       [
-        24.77,
-        34.57
-       ],
-       [
-        35.07,
-        44.78
-       ],
-       [
-        45.28,
-        48.05
-       ],
-       [
-        48.55,
-        51.67
-       ],
-       [
-        52.77,
-        59.04
-       ]
-      ],
-      "cues": [],
-      "duration": 59.64
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -37919,39 +31629,13 @@ window.FGW_LORE = {
       "*Zzz.*",
       "It takes a moment to realise what he has said. It was the whole of it. A truce, in plain words, with a seat at the table for each side, and a bridge, and the first stone to be laid by the end of the month.",
       "Hobb sits up, under his hat, with a start. \"Did he say yes?\" he whispers.",
+      "In the tent a tin cup is steaming on a camp table, and a plate of bread sits beside it, cut in thick uneven slices that someone has arranged in a neat row. Nobody has eaten yet. Nobody seems to want to be the first to reach for it while the question is still in the air.",
+      "Through the open flap, the smell of baking drifts in from the cookhouse, and somebody has put a plate of hot bread on the step to cool, where the early birds are already eyeing it.",
+      "Behind the tent, the first riser's hut has its door open, and the morning air carries a faint smell of baking bread from the old kitchen at the edge of the field.",
       "You could go back to the road. Or, if you kept the riddle, you could follow where it leads."
      ],
      "audio": "audio/lore/book4-ch527.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.73,
-        9.91
-       ],
-       [
-        10.41,
-        26.07
-       ],
-       [
-        26.57,
-        28.11
-       ],
-       [
-        28.61,
-        39.76
-       ],
-       [
-        40.26,
-        46.78
-       ],
-       [
-        47.88,
-        52.87
-       ]
-      ],
-      "cues": [],
-      "duration": 53.47
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -37985,43 +31669,12 @@ window.FGW_LORE = {
       "\"You took your time,\" says the hermit, without looking up. \"Sit. Mind the stones. They are not decoration.\"",
       "Then the hermit presses a small wooden whistle into your hand, warm from a pocket, and goes on stirring. \"For the road out. People get lost in here. I am tired of finding them.\"",
       "The forest is very quiet round the edges of the clearing, as if listening.",
+      "Beyond the hermit's fire the pines drop away into a wide clearing full of silver moss, and in the middle of it a single white birch leans over a pool of very still water. Nothing moves in the pool. Still, you have the odd feeling that it is watching the fire, and deciding how much of you it is willing to trust.",
+      "On a flat stone by the hermit's fire, a row of dried mushrooms has been laid out to dry, and the crow is standing beside them, watching with great interest.",
       "You could keep to whatever the hermit says, rule by rule. Or you could do what you came for, and take a branch for the fire."
      ],
      "audio": "audio/lore/book4-ch540.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.65,
-        9.76
-       ],
-       [
-        10.26,
-        24.39
-       ],
-       [
-        24.89,
-        26.53
-       ],
-       [
-        27.03,
-        35.59
-       ],
-       [
-        36.09,
-        47.99
-       ],
-       [
-        48.49,
-        53.31
-       ],
-       [
-        54.41,
-        61.51
-       ]
-      ],
-      "cues": [],
-      "duration": 62.11
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -38057,43 +31710,12 @@ window.FGW_LORE = {
       "It sounds silly, and it is not. The stones round the fire are set in a very particular way. The pot is dented in three places, each by someone who broke a rule. A crow sits on the nearest pine with its head on one side, waiting for its bean.",
       "The hermit folds their arms. \"People think a forest is a thing. It is more like a conversation. You are being rude, if you do not listen, and ruder if you shout.\"",
       "The song, up in the branches, begins its second verse. It is very sweet, and slightly sad.",
+      "On the bark of the nearest pine, somebody has carved three short lines in the old runic style, and a fourth line beneath them, in a newer and clumsier hand, that says only: *They were right.* Nobody in the clearing mentions it, and the hermit pretends not to have seen you read it.",
+      "Beyond the clearing, the trees lean in very close, their branches woven together in a dense green roof, and the light that gets through them falls in patches on the moss like coins on a counter.",
       "You could keep every rule, one at a time, as asked. Or you could cut a branch, just to see what happens."
      ],
      "audio": "audio/lore/book4-ch541.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.33,
-        9.53
-       ],
-       [
-        10.03,
-        19.39
-       ],
-       [
-        19.89,
-        20.75
-       ],
-       [
-        21.25,
-        34.94
-       ],
-       [
-        35.44,
-        47.91
-       ],
-       [
-        48.41,
-        54.49
-       ],
-       [
-        55.59,
-        61.8
-       ]
-      ],
-      "cues": [],
-      "duration": 62.4
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -38127,43 +31749,12 @@ window.FGW_LORE = {
       "The hermit does not help. The hermit is looking at the fire with enormous interest.",
       "You open your mouth and the second verse is there, as if somebody had left it in your pocket. It is about a wall, and a river, and a person who stayed up all night keeping a light for others.",
       "The branches overhead rustle, softly, all together. A little bean rolls out of the hermit's sleeve and the crow takes it away.",
+      "Up in the branches the song turns over like a sleeper, and for a moment every needle in the forest seems to tilt towards the fire. The crow opens one wing and closes it again, a small grey shrug. Somewhere a long way off, a second voice joins the verse, very faintly, and then stops, as if it had remembered something important.",
+      "Under the pines, the ground is soft with needles, and a line of ants is carrying a fallen crumb across the clearing, step by step, without once looking up at the hermit or the crow.",
       "You could sing it as it was taught, and keep to the rules. Or you could cut a branch for the fire, and see what the forest says to that."
      ],
      "audio": "audio/lore/book4-ch542.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.2,
-        8.89
-       ],
-       [
-        9.39,
-        19.41
-       ],
-       [
-        19.91,
-        20.81
-       ],
-       [
-        21.31,
-        26.43
-       ],
-       [
-        26.93,
-        37.38
-       ],
-       [
-        37.88,
-        45.44
-       ],
-       [
-        46.54,
-        53.83
-       ]
-      ],
-      "cues": [],
-      "duration": 54.43
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -38197,43 +31788,12 @@ window.FGW_LORE = {
       "The hermit smiles a little. \"That whistle will find me. If you blow it twice, near any pine. Don't blow it for nothing.\"",
       "Then the hermit puts out a brown hand, and for a moment looks surprised, as if it had been a long time since anyone shook it.",
       "Behind you, in the dark of the forest, the song starts again, a long way off, a little less lonely.",
+      "Ahead of you, the Pine Road shows through the trunks as a pale line, with the first lamp of the squads' camp just visible beyond the last ridge. The hermit's whistle is warm in your hand, and the forest behind you has gone quiet again, the way a room does when a friend has finally stopped talking and started to listen.",
+      "At the edge of the road, a stone trough has been filled with rainwater, and a row of small wooden toys has been set out along its rim, a horse, a bird, a fox, as if the forest kept a shop for travellers.",
       "You could go back to the road and the squads. Or, if you have kept what the hermit gave you, you could follow the thread a little further."
      ],
      "audio": "audio/lore/book4-ch543.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.67,
-        9.04
-       ],
-       [
-        9.54,
-        22.59
-       ],
-       [
-        23.09,
-        23.99
-       ],
-       [
-        24.49,
-        33.64
-       ],
-       [
-        34.14,
-        41.33
-       ],
-       [
-        41.83,
-        47.94
-       ],
-       [
-        49.04,
-        56.1
-       ]
-      ],
-      "cues": [],
-      "duration": 56.7
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -38267,43 +31827,13 @@ window.FGW_LORE = {
       "\"Help!\" she shouts. \"Please! It's my father's, and he's ill, and the boat is going to turn!\"",
       "She tosses you a small brass bell on a cord, to keep you from sinking, she says, or from being lost. You put it round your neck without thinking.",
       "Behind you, the ford is quiet. The Horde has not come yet.",
+      "Somewhere up the bank a dog is barking, and a church bell is ringing the hour far off on the other side of the hills. The river throws spray up over the stones, and the girl's hands are red and raw, and she has not once let go of the rope, even to wipe her face.",
+      "On the riverbank, a stand of alders is leaning out over the water, and a kingfisher has been perched in them since dawn, waiting for the girl's rope to pull the ferry to the far side.",
+      "Along the bank, the wind is pulling at the girl's hair, and she has tied it back with a strip of the same rope, which makes her look very determined indeed.",
       "You could haul on the rope and share what you have. Or you could keep your spear close, in case this is a trick."
      ],
      "audio": "audio/lore/book4-ch544.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.67,
-        9.59
-       ],
-       [
-        10.09,
-        24.62
-       ],
-       [
-        25.12,
-        26.08
-       ],
-       [
-        26.58,
-        32.17
-       ],
-       [
-        32.67,
-        40.62
-       ],
-       [
-        41.12,
-        45.26
-       ],
-       [
-        46.36,
-        52.48
-       ]
-      ],
-      "cues": [],
-      "duration": 53.08
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -38339,43 +31869,13 @@ window.FGW_LORE = {
       "One of them, a tall woman with a spear across her back, lifts a hand slowly, as if to a horse. The girl with the rope has gone very still beside you.",
       "\"They come every day,\" she whispers. \"At noon. They never do anything. They only drink.\"",
       "Nobody moves. The ferry swings gently on its rope, the lantern knocking against the post.",
+      "Along the bank, the horses of the patrol are drinking too, their bridles jingling in the shallows. One of them lifts its head and looks straight at you with wet grey eyes, as if it has noticed the bell at your neck, and does not think much of the situation, and is content to leave the decisions to the riders.",
+      "On the far bank, a line of willows marks the edge of the Horde's grass, and their leaves are pale underneath, so that the whole bank shimmers softly whenever the wind goes over it.",
+      "Beside the post, a young Horde woman is cutting bread with a long knife, and she passes you the first slice without looking up, as if it were the most natural thing in the world.",
       "It is the strangest peace you have ever stood in. You could share what you have, and let it be a truce. Or you could keep your spear close, just in case."
      ],
      "audio": "audio/lore/book4-ch545.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.75,
-        9.74
-       ],
-       [
-        10.24,
-        21.04
-       ],
-       [
-        21.54,
-        22.5
-       ],
-       [
-        23.0,
-        31.7
-       ],
-       [
-        32.2,
-        37.69
-       ],
-       [
-        38.19,
-        44.18
-       ],
-       [
-        45.28,
-        53.67
-       ]
-      ],
-      "cues": [],
-      "duration": 54.27
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -38408,39 +31908,12 @@ window.FGW_LORE = {
       "*Slurp.*",
       "The other five come over one at a time. The girl pours. You find yourself with a mug in your hand and a Horde boy sitting next to you on the same stone, blowing on his soup.",
       "\"It's good,\" he says, in careful Works speech. \"It's the only good thing on this river.\"",
+      "The soup smells of smoke and barley and something green. Somebody has found a second pot, and another spoon, and then a third spoon, and the whole ferry crossing has ended up sitting on the grass in a loose ring, passing the bread from hand to hand without anyone saying that it is a truce.",
+      "In the reeds beside the post, a pair of ducks is paddling in circles, quacking gently, and every so often one of them dips its head under the water and comes up looking very pleased with itself.",
       "On the far bank a Works scout is watching from the trees, spear half raised. You could wave him in, and let it be one table. Or you could keep your spear close, and your back to the post."
      ],
      "audio": "audio/lore/book4-ch546.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.28,
-        9.4
-       ],
-       [
-        9.9,
-        23.47
-       ],
-       [
-        23.97,
-        24.93
-       ],
-       [
-        25.43,
-        35.11
-       ],
-       [
-        35.61,
-        41.98
-       ],
-       [
-        43.08,
-        53.49
-       ]
-      ],
-      "cues": [],
-      "duration": 54.09
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -38474,49 +31947,12 @@ window.FGW_LORE = {
       "At the cottage door she takes the bell from your neck and rings it once. It has a soft, clear note, like a very small star.",
       "\"Keep it. For the ford. If you ring it, I will hear. Even from the other side.\"",
       "You can feel the weight of the bell, and the weight of the day, and the tall woman on the bank raising her mug.",
+      "On the cottage step, the old man is sitting up now with a mug of tea, telling the Horde patrol a very long story about a boat he once lost in a storm, and nobody is quite sure whether they believe any of it. The bell is quiet in your hand, and you find yourself listening for its note in the wind.",
+      "On the cottage wall, a row of dried herbs is hung on strings to dry in the warm air, and the smell of them drifts out across the water, mixing with the sharp clean smell of the river.",
       "You could go back to the road. Or, if you have the bell, you could follow where the river goes."
      ],
      "audio": "audio/lore/book4-ch547.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.33,
-        9.55
-       ],
-       [
-        10.05,
-        24.75
-       ],
-       [
-        25.25,
-        25.85
-       ],
-       [
-        26.35,
-        33.86
-       ],
-       [
-        34.36,
-        38.08
-       ],
-       [
-        38.58,
-        44.53
-       ],
-       [
-        45.63,
-        50.84
-       ]
-      ],
-      "cues": [
-       [
-        25.3,
-        "bell",
-        1
-       ]
-      ],
-      "duration": 51.44
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -38549,46 +31985,20 @@ window.FGW_LORE = {
       "*Creak.*",
       "At the log, the hermit hesitates. \"Carefully. Or cleverly. Both work. They are not the same.\"",
       "Below the log runs a stream, brown and quick. On the far side is a clearing you cannot see into. On this side the whistle in your pocket hums, very faintly, as if it knew.",
-      "You could take the careful step, one foot at a time, and trust the log. Or you could take the clever step, find a better way across, and see what the hermit makes of it."
+      "Behind you the path has already closed over, the ferns springing back into place as if you had never been there. The whistle at your chest is warm. The forest, which has been talking to itself all afternoon, has gone quiet to listen to what you will do.",
+      "Above the path, the pine branches are hung with small pale lichens that glow faintly in the dusk, and the hermit reaches up to touch one as they pass, without breaking step, as a greeting.",
+      "The lichen on the trees glows faintly as the light fades, and the path ahead is lined with tiny stones, each one set down by somebody who walked this way before you.",
+      "You could go one foot at a time, and trust the log. Or you could find a better way across, and see what the hermit makes of it."
      ],
      "audio": "audio/lore/book4-ch600.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.92,
-        8.8
-       ],
-       [
-        9.3,
-        23.11
-       ],
-       [
-        23.61,
-        24.57
-       ],
-       [
-        25.07,
-        32.27
-       ],
-       [
-        32.77,
-        42.93
-       ],
-       [
-        44.03,
-        53.39
-       ]
-      ],
-      "cues": [],
-      "duration": 53.99
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
      "choices": [
       {
        "to": 601,
-       "text": "Take the careful step",
+       "text": "Keep to the log",
        "needs": "",
        "effects": [
         "good+1"
@@ -38596,7 +32006,7 @@ window.FGW_LORE = {
       },
       {
        "to": 601,
-       "text": "Take the clever step",
+       "text": "Find a better way across",
        "needs": "",
        "effects": [
         "intelligence+1"
@@ -38615,49 +32025,13 @@ window.FGW_LORE = {
       "\"It gets quiet,\" says the hermit, after a very long time, \"and then the forest comes closer.\"",
       "It does. A fox sits down at the edge of the clearing. A wren lands on your knee. Overhead, the song begins, very softly, not for you, just because it is that time of day.",
       "There is nothing to fix. Nothing to carry. The hour is simply the hour.",
+      "A wood pigeon calls once from the far side of the stream, and the hermit lifts their head, almost imperceptibly, as if the call were a question addressed to them personally. They answer it with a soft whistle of their own. The pigeon, after a moment's thought, agrees.",
+      "On the far slope, a row of old wooden posts marks the edge of a field that nobody has ploughed for years, and a pair of partridges is walking between them with exaggerated care.",
+      "The stream beyond the root makes a soft gurgling sound, and a single dragonfly settles on the hermit's hat, where it stays, quite unbothered, for the rest of the hour.",
       "You could wait, and listen, and let it come. Or you could use the stillness to make something of it, a tune, a plan, a small wooden thing."
      ],
      "audio": "audio/lore/book4-ch601.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.43,
-        10.17
-       ],
-       [
-        10.67,
-        22.0
-       ],
-       [
-        22.5,
-        23.52
-       ],
-       [
-        24.02,
-        31.74
-       ],
-       [
-        32.24,
-        41.89
-       ],
-       [
-        42.39,
-        47.31
-       ],
-       [
-        48.41,
-        56.63
-       ]
-      ],
-      "cues": [
-       [
-        22.55,
-        "tap",
-        2
-       ]
-      ],
-      "duration": 57.23
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -38691,43 +32065,12 @@ window.FGW_LORE = {
       "The hermit pauses. \"They stayed. The ones who held the line in the first war. They never went home. The forest took their watch over, and kept it.\"",
       "The whole clearing hums, very low, with the same song.",
       "The hermit glances away. \"I have waited for someone to walk in here who would understand. There is something rare I can give you now. Or you can go back to the road, with the whistle, and nothing more asked.\"",
+      "At the centre of the ring a rotten stump has a small tin cup set on it, full of rainwater that has collected and stayed clear. The hermit lifts it, looks into it, and passes it to you without drinking. It tastes of pine and of the long road you have walked to reach it.",
+      "Beside the ring of trees, a small stream runs over smooth grey stones, and the water is so clear that every pebble on the bed can be seen, each one marked with a tiny pale circle.",
       "You could reach for something rarer. Or you could go back."
      ],
      "audio": "audio/lore/book4-ch602.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.43,
-        9.21
-       ],
-       [
-        9.71,
-        23.6
-       ],
-       [
-        24.1,
-        24.99
-       ],
-       [
-        25.49,
-        36.5
-       ],
-       [
-        37.0,
-        41.01
-       ],
-       [
-        41.51,
-        56.3
-       ],
-       [
-        57.4,
-        61.01
-       ]
-      ],
-      "cues": [],
-      "duration": 61.61
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -38764,52 +32107,20 @@ window.FGW_LORE = {
       "*Ding.*",
       "\"There is a place I want to show you. Where the river bends. My mother used to take me. There is a way across that is not a ford, and not a bridge.\"",
       "On the left bank, a narrow path runs into the reeds. On the right, a rope hangs from a tree.",
-      "You could take the careful step, onto the stone she points to. Or you could take the clever one, and try the rope."
+      "On the water beside the ferry, a kingfisher flashes past, blue as the lantern in the marsh, and the girl laughs out loud at it, without turning round. The bell at your neck rings once more, softly, as if it were laughing too.",
+      "On the bank below the ferry, a row of wooden buckets hangs from a pole, each one full of river water, and a young Horde boy is carefully carrying them up the path, one at a time, without spilling a drop.",
+      "Along the bank, a row of old willow stumps has sprouted new green shoots, and a pair of Horde children is climbing among them, shrieking with delight every time a branch bends under their weight.",
+      "You could step onto the stone she points to. Or you could try the rope."
      ],
      "audio": "audio/lore/book4-ch603.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.73,
-        8.59
-       ],
-       [
-        9.09,
-        23.62
-       ],
-       [
-        24.12,
-        24.72
-       ],
-       [
-        25.22,
-        32.43
-       ],
-       [
-        32.93,
-        38.92
-       ],
-       [
-        40.02,
-        46.61
-       ]
-      ],
-      "cues": [
-       [
-        24.17,
-        "bell",
-        1
-       ]
-      ],
-      "duration": 47.21
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
      "choices": [
       {
        "to": 604,
-       "text": "Take the careful step",
+       "text": "Take the stone",
        "needs": "",
        "effects": [
         "good+1"
@@ -38817,7 +32128,7 @@ window.FGW_LORE = {
       },
       {
        "to": 604,
-       "text": "Take the clever step",
+       "text": "Try the rope",
        "needs": "",
        "effects": [
         "intelligence+1"
@@ -38836,43 +32147,13 @@ window.FGW_LORE = {
       "\"My father says that the river does its own talking. You only have to be quiet long enough.\"",
       "You listen. At first there is only the water. Then, under it, a slow low note, like a very big bell a long way off. It rises, and falls, and rises again.",
       "\"There. That is where the river thinks.\"",
+      "The water is so still now that the willow's reflection hangs upside down beneath the boat, and the two of you seem to be floating in the middle of a second, quieter sky. The girl hums under her breath. Somewhere up the bank a cow lows once, and then the evening settles back over everything like a blanket.",
+      "The water under the boat is so still that the stars are already showing in it, though the sky is still streaked with gold, and the two of you seem to be floating in the middle of two skies at once.",
+      "On the far bank, a row of white geese is standing in the reeds, neck to neck, watching the boat go by as if it were the most important event of their day.",
       "You could wait, and listen, and let it come. Or you could make something of the hour, a drawing, a knot, a message to send downstream."
      ],
      "audio": "audio/lore/book4-ch604.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.39,
-        10.55
-       ],
-       [
-        11.05,
-        20.82
-       ],
-       [
-        21.32,
-        22.15
-       ],
-       [
-        22.65,
-        27.36
-       ],
-       [
-        27.86,
-        37.46
-       ],
-       [
-        37.96,
-        39.82
-       ],
-       [
-        40.92,
-        48.66
-       ]
-      ],
-      "cues": [],
-      "duration": 49.26
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -38906,49 +32187,12 @@ window.FGW_LORE = {
       "\"It is for the people who crossed. Both sides. The ones who did not come back, and the ones who did.\"",
       "She lights the lantern with a spill from her pocket. The light spreads out across the pool like a hand.",
       "\"There is another thread. Further up. It begins at a hermit's fire. You will want the bell for it.\"",
+      "On the moss-covered stones of the landing, someone has left a small bunch of wild thyme tied with a faded green ribbon, and the scent of it drifts out over the pool in the warm air. The girl touches the ribbon as she passes it, very lightly, the way people touch things that belong to someone they still miss.",
+      "On the old stone wall above the landing, someone has carved a row of small hands, palms outward, each one smaller than the last, as though a family had passed its welcome down through the years.",
       "You could go back to the ford. Or you could carry the bell on to the next thread, patiently."
      ],
      "audio": "audio/lore/book4-ch605.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.01,
-        11.11
-       ],
-       [
-        11.61,
-        24.98
-       ],
-       [
-        25.48,
-        26.08
-       ],
-       [
-        26.58,
-        31.33
-       ],
-       [
-        31.83,
-        37.81
-       ],
-       [
-        38.31,
-        42.94
-       ],
-       [
-        44.04,
-        49.48
-       ]
-      ],
-      "cues": [
-       [
-        25.53,
-        "bell",
-        1
-       ]
-      ],
-      "duration": 50.08
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -38981,46 +32225,19 @@ window.FGW_LORE = {
       "*Rustle.*",
       "You read it slowly. It is, to your surprise, mostly true. It is also, on the back, in another colour of ink, a list of everything she has been good at, which is somewhat longer.",
       "Bea takes a breath. \"I thought you had to be good at everything. Or it didn't count.\"",
-      "You could take the careful step, and go through the list line by line. Or you could take the clever one, and tear it in half."
+      "Through the window of the barracks, the lamps are going out one by one, and the sound of the squads settling for the night drifts across the yard. The list in Bea's lap has gone quite soft at the folds from being opened and closed so many times, and she keeps turning it over in her fingers without looking at it.",
+      "On the windowsill of the barracks, a jar of wildflowers has been set out to brighten the room, and its petals have begun to fall one by one onto the list, which nobody has yet had the heart to move.",
+      "You could go through the list line by line, the way she has been too frightened to. Or you could tear it in half, and tell her the back of it is the part that matters."
      ],
      "audio": "audio/lore/book4-ch606.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.11,
-        7.86
-       ],
-       [
-        8.36,
-        21.16
-       ],
-       [
-        21.66,
-        22.69
-       ],
-       [
-        23.19,
-        33.36
-       ],
-       [
-        33.86,
-        38.73
-       ],
-       [
-        39.83,
-        46.95
-       ]
-      ],
-      "cues": [],
-      "duration": 47.55
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
      "choices": [
       {
        "to": 607,
-       "text": "Take the careful step",
+       "text": "Go through the list line by line",
        "needs": "",
        "effects": [
         "good+1"
@@ -39028,7 +32245,7 @@ window.FGW_LORE = {
       },
       {
        "to": 607,
-       "text": "Take the clever step",
+       "text": "Tear the list in half",
        "needs": "",
        "effects": [
         "intelligence+1"
@@ -39046,39 +32263,13 @@ window.FGW_LORE = {
       "*Peep.*",
       "Bea has her chin on her knees. She is not shaking. She is just sitting, and so are you, and the evening goes on being an evening.",
       "\"I like this part,\" she says, at last. \"When nothing is asked.\"",
+      "On the wall above, the sentry stops humming, and then starts again with a different tune, one that is easier to sing, as if he had heard you both and decided to be helpful. Bea laughs softly at it, and leans her head against your shoulder, and the yard goes on being quiet around you both.",
+      "In the corner of the yard, a row of tin cups hangs from a line, drying in the evening air, and a stray breeze sets them knocking gently together, like friends saying goodnight.",
+      "Across the courtyard, a long bench has been set beside the wall, and two pairs of boots are placed side by side at one end of it, as if the owners had gone off and left them waiting for their return.",
       "You could wait, and listen to the yard going to sleep. Or you could make something of the hour, a drill of your own, a plan for the morning."
      ],
      "audio": "audio/lore/book4-ch607.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.47,
-        9.66
-       ],
-       [
-        10.16,
-        23.32
-       ],
-       [
-        23.82,
-        24.67
-       ],
-       [
-        25.17,
-        32.55
-       ],
-       [
-        33.05,
-        37.94
-       ],
-       [
-        39.04,
-        46.68
-       ]
-      ],
-      "cues": [],
-      "duration": 47.28
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -39111,39 +32302,13 @@ window.FGW_LORE = {
       "*Peep, peep.*",
       "The whole batch has come out to watch. Nobody is laughing. They are all counting under their breath.",
       "When it is done, Greaves, who has been standing at the back with her arms folded, says, \"Better,\" which from her is a medal.",
+      "Along the wall, the sun catches the brass of the whistle, and for a moment the whole batch is lit up gold, standing in its rows with its shoulders squared and its eyes on the captain. Bea's voice is steady now. You can hear every word of it from the back of the yard.",
+      "On the far wall, a painted sign reads *Gentle Drill, Every Morning*, and somebody has added a small drawing of a goose at the bottom, marching very seriously in step with the rest of the batch.",
+      "Across the yard, the batch is lined up in a long straight row, every one of them facing the gate, and the sunlight catches the badge on each shoulder in turn.",
       "There is a second thread you could follow, a Horde captain's song, if you have the whistle. Or you could go back to the road, with Bea beside you."
      ],
      "audio": "audio/lore/book4-ch608.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.28,
-        9.42
-       ],
-       [
-        9.92,
-        23.4
-       ],
-       [
-        23.9,
-        25.21
-       ],
-       [
-        25.71,
-        31.55
-       ],
-       [
-        32.05,
-        41.14
-       ],
-       [
-        42.24,
-        50.09
-       ]
-      ],
-      "cues": [],
-      "duration": 50.69
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -39176,46 +32341,20 @@ window.FGW_LORE = {
       "*Rat-a-tat.*",
       "You follow it like a thread through a very big tapestry. At each stopping place somebody has added a line.",
       "It is, you realise, no longer yours. It never really was.",
-      "You could take the careful step, and write down the lines you hear. Or you could take the clever one, and add one of your own."
+      "Along the road, a row of fresh milestones has been set up since the last time the song passed through, and each one has a small line of verse cut into it, which the children stop to read aloud.",
+      "At the crossroads, a painted board shows the road to the valley, with a little singing bird drawn on the post, and a line of children is standing beneath it, trying to sing the first verse together.",
+      "On a wall by the road, a long strip of cloth has been nailed up, covered with handwritten lines in many different inks, and the wind rattles it gently, as though the whole song were being read aloud.",
+      "You could write down the lines you hear, so they are not lost. Or you could add a line of your own, and let the song remember it."
      ],
      "audio": "audio/lore/book4-ch609.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.96,
-        8.27
-       ],
-       [
-        8.77,
-        26.26
-       ],
-       [
-        26.76,
-        28.17
-       ],
-       [
-        28.67,
-        35.03
-       ],
-       [
-        35.53,
-        39.77
-       ],
-       [
-        40.87,
-        47.66
-       ]
-      ],
-      "cues": [],
-      "duration": 48.26
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
      "choices": [
       {
        "to": 610,
-       "text": "Take the careful step",
+       "text": "Write down the lines you hear",
        "needs": "",
        "effects": [
         "good+1"
@@ -39223,7 +32362,7 @@ window.FGW_LORE = {
       },
       {
        "to": 610,
-       "text": "Take the clever step",
+       "text": "Add a line of your own",
        "needs": "",
        "effects": [
         "intelligence+1"
@@ -39241,39 +32380,13 @@ window.FGW_LORE = {
       "*Tweet.*",
       "You sit down on a stone. You are tired in a good way. Nothing is asked of you. The song goes on without you, like a river.",
       "It is, you think, the best thing you have ever made, and you did almost none of it.",
+      "A cart creaks past at the foot of the hill, loaded with barrels, and the carter sings the chorus under his breath as he goes, out of tune, with great contentment. The lamb has stopped crying. Somewhere below, a child is still trying to get the second verse right, and getting it a little more right each time.",
+      "On the stone where you sit, a lichen has grown in a perfect circle, pale green and soft, and a small beetle is crossing it, very slowly, as if it had been told that the circle was important.",
+      "A small brown dog comes trotting up the hill from the village, nose to the grass, and stops at your feet to sniff at the stone before lying down beside it.",
       "You could wait, and listen to it go. Or you could make something more of the hour, a verse, a drum, a name."
      ],
      "audio": "audio/lore/book4-ch610.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.39,
-        9.49
-       ],
-       [
-        9.99,
-        25.54
-       ],
-       [
-        26.04,
-        26.93
-       ],
-       [
-        27.43,
-        34.58
-       ],
-       [
-        35.08,
-        39.92
-       ],
-       [
-        41.02,
-        47.1
-       ]
-      ],
-      "cues": [],
-      "duration": 47.7
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -39306,39 +32419,12 @@ window.FGW_LORE = {
       "*La, la, la.*",
       "At the far end of the room is a long table, with benches on both sides, and two chairs at the head, set a little apart. A Horde grandmother is sitting in one of them with her ladle. The other is empty.",
       "Teodor folds his arms. \"We have been keeping it for you. It is not very grand.\"",
+      "In the courtyard, the cook has set a long table out under the lanterns, with a bowl at every place. Someone has tied a red ribbon to the back of each chair, and nobody will say who did it. The song is still going round the yard, and it sounds, tonight, more like something people have made together than anything anyone could have written alone.",
+      "At the long table, somebody has placed a jug of cider, and a second jug beside it, and a third, and nobody is quite sure which one is meant for the empty chair, so all of them are being kept carefully full.",
       "You could reach for something rarer. Or you could go back to the road, with the whistle, and let the song go on."
      ],
      "audio": "audio/lore/book4-ch611.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.43,
-        8.42
-       ],
-       [
-        8.92,
-        22.4
-       ],
-       [
-        22.9,
-        24.54
-       ],
-       [
-        25.04,
-        36.24
-       ],
-       [
-        36.74,
-        42.72
-       ],
-       [
-        43.82,
-        49.84
-       ]
-      ],
-      "cues": [],
-      "duration": 50.44
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -39375,46 +32461,20 @@ window.FGW_LORE = {
       "*Creak.*",
       "On the back, in very small writing, there is something you did not see before. A list of plants, and next to each, a place. *Sage, by the wall. Thyme, behind the bench. Rue, under the east window.*",
       "It is a map. Oda has drawn her whole life as a garden.",
-      "You could take the careful step, and follow it plant by plant. Or you could take the clever one, and look for the one she did not write down."
+      "Down the slope, the first of the cart drivers is already on the road, and his whistle carries up on the cold air. The hedge at the bottom of the garden is full of small birds, all talking at once, as if they had been waiting all night for someone to come up and listen to them.",
+      "On the path up the hill, a line of stones has been placed in a neat row, each one warm from the sun, and a single blade of grass has been pressed flat between the last two, as if to mark the way.",
+      "On the bench, a little bundle of dried herbs has been tied with a red thread, and the thread is the same colour as the ribbon Oda once wore in her hair.",
+      "You could follow it plant by plant, the way she meant it to be read. Or you could look for the one she did not write down."
      ],
      "audio": "audio/lore/book4-ch612.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.56,
-        9.23
-       ],
-       [
-        9.73,
-        21.8
-       ],
-       [
-        22.3,
-        23.26
-       ],
-       [
-        23.76,
-        34.77
-       ],
-       [
-        35.27,
-        39.26
-       ],
-       [
-        40.36,
-        47.96
-       ]
-      ],
-      "cues": [],
-      "duration": 48.56
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
      "choices": [
       {
        "to": 613,
-       "text": "Take the careful step",
+       "text": "Follow it plant by plant",
        "needs": "",
        "effects": [
         "good+1"
@@ -39422,7 +32482,7 @@ window.FGW_LORE = {
       },
       {
        "to": 613,
-       "text": "Take the clever step",
+       "text": "Look for the one she did not write down",
        "needs": "",
        "effects": [
         "intelligence+1"
@@ -39440,45 +32500,13 @@ window.FGW_LORE = {
       "*Ding.*",
       "You do nothing. It is, you find, the most useful thing you have done in months. The garden does not need you. It has simply been waiting for somebody to sit still long enough to be told.",
       "\"That was what she meant,\" you say, aloud, to nobody. \"It is not about the herb.\"",
+      "On the path below, a tinker's cart comes creaking up the hill with a crate of pots and a very old dog asleep on the top. The dog opens one eye at the garden, looks at you sitting on the bench, decides you are no trouble, and closes the eye again.",
+      "In the garden, a row of tall dark sunflowers stands by the wall, their heads all turned towards the morning, and the bees have already found them, bumbling from one golden face to the next.",
+      "On the wall of the garden, a row of old bottles has been used as pot stands, each one holding a single pale flower, and the morning light shines through them in soft coloured spots.",
       "You could wait, and listen to it. Or you could make something of the hour, a tea, a note of your own."
      ],
      "audio": "audio/lore/book4-ch613.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.58,
-        10.57
-       ],
-       [
-        11.07,
-        23.7
-       ],
-       [
-        24.2,
-        24.8
-       ],
-       [
-        25.3,
-        35.39
-       ],
-       [
-        35.89,
-        43.05
-       ],
-       [
-        44.15,
-        50.14
-       ]
-      ],
-      "cues": [
-       [
-        24.25,
-        "bell",
-        1
-       ]
-      ],
-      "duration": 50.74
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -39512,49 +32540,12 @@ window.FGW_LORE = {
       "A nurse looks up. She has seen the tin. She does not say anything.",
       "At the end of the long room, in the last bed, an old man who has not spoken for a month opens his eyes and looks at the cup.",
       "\"Oda,\" he whispers. \"I smell Oda.\"",
+      "On the table by the bed, somebody has set a jug of water and a row of clean cups, and a small brass bell that has been polished until it shines. The nurse rings it softly, once, as the old man lifts the cup to his lips, and the sound moves down the long room from bed to bed like a rumour of something good.",
+      "On the sill of the long room, a row of clean cups has been left out to dry, each one tilted at a slightly different angle, and a sunbeam is slowly crossing from one to the next.",
       "There is a second thread you could follow, a ward nobody visits, if you kept the tin. Or you could go back to the road, and let the cup go round."
      ],
      "audio": "audio/lore/book4-ch614.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.56,
-        9.21
-       ],
-       [
-        9.71,
-        22.61
-       ],
-       [
-        23.11,
-        23.71
-       ],
-       [
-        24.21,
-        28.52
-       ],
-       [
-        29.02,
-        36.45
-       ],
-       [
-        36.95,
-        41.11
-       ],
-       [
-        42.21,
-        50.38
-       ]
-      ],
-      "cues": [
-       [
-        23.16,
-        "tick",
-        1
-       ]
-      ],
-      "duration": 50.98
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -39587,46 +32578,19 @@ window.FGW_LORE = {
       "*Cough.*",
       "\"They do not cost much,\" you say, when it is your turn. \"They cost a chair each, and a book, and an evening. I think that is cheap.\"",
       "The silence is long. A councillor at the end of the table clears his throat and says, in a rather cracked voice, that his own mother was in a ward like that once.",
-      "You could take the careful step, and ask for something small. Or you could take the clever one, and ask for much more."
+      "In the gallery, the old man from the third bed has taken off his cap and is holding it on his knee, very straight, the way soldiers do when they expect to be asked to speak. The little Horde boy beside him is copying the pose exactly, without the slightest idea why.",
+      "On the wall of the council hall, a portrait of an old councillor hangs slightly crooked, and nobody has straightened it, because everybody in the hall has come to like the way he seems to be leaning in to listen.",
+      "You could ask for something small, a chair and a book. Or you could ask for much more, and see how the councillors take it."
      ],
      "audio": "audio/lore/book4-ch615.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.69,
-        9.19
-       ],
-       [
-        9.69,
-        24.41
-       ],
-       [
-        24.91,
-        25.85
-       ],
-       [
-        26.35,
-        35.89
-       ],
-       [
-        36.39,
-        45.67
-       ],
-       [
-        46.77,
-        53.42
-       ]
-      ],
-      "cues": [],
-      "duration": 54.02
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
      "choices": [
       {
        "to": 616,
-       "text": "Take the careful step",
+       "text": "Ask for something small",
        "needs": "",
        "effects": [
         "good+1"
@@ -39634,7 +32598,7 @@ window.FGW_LORE = {
       },
       {
        "to": 616,
-       "text": "Take the clever step",
+       "text": "Ask for much more",
        "needs": "",
        "effects": [
         "intelligence+1"
@@ -39652,45 +32616,13 @@ window.FGW_LORE = {
       "*Tick.*",
       "Nobody says anything. It is the quietest hour you have ever spent in your life, and nothing happens in it at all, and it is the most important.",
       "The Horde boy sits on the floor, reading the dragon to himself with his finger.",
+      "Through the window at the end of the corridor, the sky has turned the colour of pale milk, and a line of geese goes over the roofs towards the river, honking to each other about nothing much. Nobody in the corridor watches them go, but everybody seems to know, without looking, that they have gone.",
+      "Through the corridor window, a flock of geese is crossing the sky in a long untidy line, and the old man from the third bed has propped himself up to watch them go over the roofs.",
+      "On the bench opposite, the Horde boy is holding a dragon book upside down, pretending to read it, and his lips move very quietly as he invents the next page.",
       "You could wait, and listen to the clock. Or you could make something of the hour, a note, a letter, a plan for the new wing."
      ],
      "audio": "audio/lore/book4-ch616.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.56,
-        9.98
-       ],
-       [
-        10.48,
-        24.77
-       ],
-       [
-        25.27,
-        25.87
-       ],
-       [
-        26.37,
-        34.86
-       ],
-       [
-        35.36,
-        40.44
-       ],
-       [
-        41.54,
-        48.47
-       ]
-      ],
-      "cues": [
-       [
-        25.32,
-        "tick",
-        1
-       ]
-      ],
-      "duration": 49.07
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -39724,49 +32656,13 @@ window.FGW_LORE = {
       "You hold the key in your hand, and it is warm. The clerk offers to take it, then, seeing your face, doesn't.",
       "At the door, the old woman from the long room is waiting, in a wheelchair with a rug, and a hat with a feather. She has a very small, very steady smile.",
       "\"I have something for you. It is rather rare. Or you may simply go back.\"",
+      "On the step outside, the first delivery cart is standing ready with its flour sacks, and the old man's grandson is holding the reins and looking very proud of himself. The horse, which has seen all of this before, yawns with an air of great patience.",
+      "On the step outside the ward, a basket of fresh eggs has been left by somebody who did not want to be thanked, and a note tied to its handle reads simply *For the ones who wait*.",
+      "Down the corridor, the nurses are singing a song about the new wing, and the old man from the third bed is joining in, a little out of tune, with great enthusiasm.",
       "You could reach for something rarer. Or you could go back to the road."
      ],
      "audio": "audio/lore/book4-ch617.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.88,
-        9.55
-       ],
-       [
-        10.05,
-        23.04
-       ],
-       [
-        23.54,
-        24.14
-       ],
-       [
-        24.64,
-        31.04
-       ],
-       [
-        31.54,
-        40.31
-       ],
-       [
-        40.81,
-        45.33
-       ],
-       [
-        46.43,
-        50.48
-       ]
-      ],
-      "cues": [
-       [
-        23.59,
-        "click",
-        1
-       ]
-      ],
-      "duration": 51.08
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -39803,46 +32699,19 @@ window.FGW_LORE = {
       "*Rustle.*",
       "Corin glances away. \"I can't. I can't even do the one. But I thought, if someone who is good at columns looked at it...\"",
       "The list is big, and the sums are not impossible. You count the mouths. You count the sacks. It is, you see, exactly one mill's worth, if every other mill did the same.",
-      "You could take the careful step, and add it up line by line. Or you could take the clever one, and ask the other millers."
+      "Outside the window the sun has come up over the Works, and the first smoke is rising from the mill chimney, straight and grey. Corin keeps glancing at it, as if the smoke were a sum that had come out right without him having to do anything about it.",
+      "On the mill's ledger shelf, a row of old account books is lined up in order of their years, and the newest one, bound in green, sits at the end with its cover still shining, as if it had only just been opened.",
+      "You could add it up, line by line, the way Bartle taught you. Or you could ask the other millers whether the numbers are right."
      ],
      "audio": "audio/lore/book4-ch618.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.52,
-        10.0
-       ],
-       [
-        10.5,
-        24.98
-       ],
-       [
-        25.48,
-        26.51
-       ],
-       [
-        27.01,
-        35.0
-       ],
-       [
-        35.5,
-        45.29
-       ],
-       [
-        46.39,
-        53.46
-       ]
-      ],
-      "cues": [],
-      "duration": 54.06
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
      "choices": [
       {
        "to": 619,
-       "text": "Take the careful step",
+       "text": "Add it up line by line",
        "needs": "",
        "effects": [
         "good+1"
@@ -39850,7 +32719,7 @@ window.FGW_LORE = {
       },
       {
        "to": 619,
-       "text": "Take the clever step",
+       "text": "Ask the other millers",
        "needs": "",
        "effects": [
         "intelligence+1"
@@ -39868,39 +32737,14 @@ window.FGW_LORE = {
       "*Scratch, scratch.*",
       "It is, you think, the happiest hour in a long while. No quarrel to settle. No question to answer. Just a stack of true numbers, adding up.",
       "\"It balances,\" says Corin, in a very small voice, at the end. \"Look. It balances.\"",
+      "Downstairs, the mill's great wheel begins to turn with the first of the morning's flow, and the whole building shivers faintly under your feet, the way a house does when a large, friendly animal is waking up in the cellar.",
+      "On the table beside the sums, a candle has burned down to a stub, and a small pool of wax has spread round its base, cooling in a pale white ring that catches the last of the light.",
+      "On the mill's floor, a stack of clean empty sacks has been folded into neat squares, and a small grey mouse is sitting on the top one, nibbling a crumb, and looking as if it owned the whole mill.",
+      "Beside the columns, a small brass lamp burns steadily, and the pale pool of its light moves slowly across the page as the candle beside it gutters and recovers.",
       "You could wait, and let the page dry. Or you could make something of the hour, a letter to the other millers."
      ],
      "audio": "audio/lore/book4-ch619.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.84,
-        10.1
-       ],
-       [
-        10.6,
-        24.66
-       ],
-       [
-        25.16,
-        27.08
-       ],
-       [
-        27.58,
-        36.09
-       ],
-       [
-        36.59,
-        42.84
-       ],
-       [
-        43.94,
-        50.0
-       ]
-      ],
-      "cues": [],
-      "duration": 50.6
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -39933,39 +32777,12 @@ window.FGW_LORE = {
       "*Knock.*",
       "\"I have a sack,\" he says at last, \"that nobody has asked for. I can find two.\"",
       "By the end of the week, four mills have joined, and a cart goes round the hill with the sign on its side. It is nothing like a revolution. It is a very large number of sacks, all written down.",
+      "In the miller's yard, a line of carts is already gathering, each with a sack or two tied on at the back, and a small boy running from cart to cart with a slate, chalking the numbers up in a hurry. The miller is standing in the middle of it all, laughing at something, with his arms folded across his apron.",
+      "On the far bank of the mill stream, a row of willows has been coppiced, and the new shoots are bright green against the grey bark, and a pair of wagtails is bobbing among them, very busy.",
       "There is a second thread you could follow, a missing wage in the army, if you kept the book. Or you could go back to the road."
      ],
      "audio": "audio/lore/book4-ch620.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.73,
-        10.89
-       ],
-       [
-        11.39,
-        23.79
-       ],
-       [
-        24.29,
-        25.23
-       ],
-       [
-        25.73,
-        31.69
-       ],
-       [
-        32.19,
-        42.8
-       ],
-       [
-        43.9,
-        50.87
-       ]
-      ],
-      "cues": [],
-      "duration": 51.47
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -39998,46 +32815,20 @@ window.FGW_LORE = {
       "*Creak.*",
       "\"You are the first who ever noticed,\" she says, about the third day. \"In eleven years.\"",
       "At the fifth town the road forks. The left fork goes to the army's main camp. The right goes to a farm, very small, where the pay wagon has never stopped.",
-      "You could take the careful step, and keep to the main road. Or you could take the clever one, and ask what the farm is."
+      "Along the road, somebody has nailed a small painted sign to a post at each mile, reading *Pay, Paid, and Counted*. Clatter does not comment on them, but she slows the mules to look at each one, and at the last she reaches out a hand and touches the wood, the way a person touches the head of a child.",
+      "At the side of the road, a little cottage has a board nailed above its door, painted with the words *Pay, Paid, and Counted*, and the paint has been touched up so often that the letters are thick and glossy.",
+      "At the foot of the hill, a little boy is holding a pony by the bridle, and he waves at the wagon with his free hand, as though he had been expecting it all along.",
+      "You could keep to the main road, where the pay is. Or you could ask what the farm is, and why the wagon has never stopped there."
      ],
      "audio": "audio/lore/book4-ch621.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.71,
-        9.44
-       ],
-       [
-        9.94,
-        22.17
-       ],
-       [
-        22.67,
-        23.63
-       ],
-       [
-        24.13,
-        30.04
-       ],
-       [
-        30.54,
-        39.84
-       ],
-       [
-        40.94,
-        47.71
-       ]
-      ],
-      "cues": [],
-      "duration": 48.31
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
      "choices": [
       {
        "to": 622,
-       "text": "Take the careful step",
+       "text": "Keep to the main road",
        "needs": "",
        "effects": [
         "good+1"
@@ -40045,7 +32836,7 @@ window.FGW_LORE = {
       },
       {
        "to": 622,
-       "text": "Take the clever step",
+       "text": "Ask what the farm is",
        "needs": "",
        "effects": [
         "intelligence+1"
@@ -40063,39 +32854,13 @@ window.FGW_LORE = {
       "*Honk.*",
       "It is the quietest hour in the whole of the war. Nobody asks for pay. Nobody asks for orders. The geese go in, and the sun goes down behind the barn, and Clatter closes the ledger without writing anything.",
       "Clatter shrugs. \"My mother kept geese. I counted them every night. That is where it started.\"",
+      "Behind the barn a little stream runs down into the valley, and the geese have made a path to it, worn smooth by a hundred years of feet. Clatter's ledger is open on the fence rail, and the farmer's wife has pinned a pencil to the page with a clothes peg, so that nobody will have to hunt for it.",
+      "On the fence rail, a row of brightly painted pegs holds a dozen coloured ribbons, each one tied in a different knot, and the farmer's wife has been taking them down one by one to sort them into sizes.",
+      "On the gate behind the farmer's wife, a row of painted wooden hearts has been nailed up, each one with a child's name on it, and the geese walk round them very carefully.",
       "You could wait, and listen to the geese settle. Or you could make something of the hour, a plan, a sum, a kindness."
      ],
      "audio": "audio/lore/book4-ch622.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.65,
-        10.85
-       ],
-       [
-        11.35,
-        24.07
-       ],
-       [
-        24.57,
-        25.53
-       ],
-       [
-        26.03,
-        37.69
-       ],
-       [
-        38.19,
-        44.27
-       ],
-       [
-        45.37,
-        52.21
-       ]
-      ],
-      "cues": [],
-      "duration": 52.81
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -40129,43 +32894,12 @@ window.FGW_LORE = {
       "Clatter smiles a little. \"I am going to the farm. To count geese. The army can find another. Somebody has to keep the books, and I think it should be someone who finds the errors and says nothing.\"",
       "She is smiling, very slightly, the first time you have seen her do it.",
       "Between the two of you, on the tailgate, the green notebook and the green ledger lie side by side. They add up, to something very large and very quiet.",
+      "On the road below, the empty pay wagon creaks away towards the camp, its mules nodding in their traces, and a rider on a grey horse falls in behind it without being asked. He lifts a hand to Clatter as he passes, and she lifts hers in return, and neither of them says anything, because there is nothing that needs saying.",
+      "The road home is lit by a row of small lanterns hung from the milestones, and at each one a small moth is circling, very contentedly, as if it had been expecting this kind of party all its life.",
       "You could reach for something rarer. Or you could go back to the road, with the ledger, and leave the rest to someone else."
      ],
      "audio": "audio/lore/book4-ch623.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.6,
-        8.97
-       ],
-       [
-        9.47,
-        21.08
-       ],
-       [
-        21.58,
-        22.45
-       ],
-       [
-        22.95,
-        35.68
-       ],
-       [
-        36.18,
-        40.64
-       ],
-       [
-        41.14,
-        50.08
-       ],
-       [
-        51.18,
-        57.66
-       ]
-      ],
-      "cues": [],
-      "duration": 58.26
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -40202,46 +32936,19 @@ window.FGW_LORE = {
       "*Ting.*",
       "Osric folds his arms. \"I never could hear it. I just trust them. And now I would like you to tell me if I am wrong.\"",
       "You take the hammer. You walk the bridge from end to end, a bolt at a time, with your head on one side. At the middle, there is a note you do not like.",
-      "You could take the careful step, and test it twice. Or you could take the clever one, and ask the oxen to stand there."
+      "On the bank, the oxen are standing with their heads lowered and their breath smoking in the cold air. The carter's boy is chewing a stalk of straw and watching the bridge as though it were a clever dog that might do a trick. Osric has not stopped talking since you arrived, and his voice carries clearly over the water.",
+      "On the bank, a pile of rope and sandbags has been stacked neatly beside the oxen's post, and a small dog is sitting on top of the pile, watching the bridge with the dignity of a foreman.",
+      "You could test it twice, slowly, bolt by bolt. Or you could ask the oxen to stand very still on the span, and see what the bridge has to say about it."
      ],
      "audio": "audio/lore/book4-ch624.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.11,
-        9.83
-       ],
-       [
-        10.33,
-        24.09
-       ],
-       [
-        24.59,
-        25.46
-       ],
-       [
-        25.96,
-        33.83
-       ],
-       [
-        34.33,
-        42.69
-       ],
-       [
-        43.79,
-        50.89
-       ]
-      ],
-      "cues": [],
-      "duration": 51.49
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
      "choices": [
       {
        "to": 625,
-       "text": "Take the careful step",
+       "text": "Test it twice",
        "needs": "",
        "effects": [
         "good+1"
@@ -40249,7 +32956,7 @@ window.FGW_LORE = {
       },
       {
        "to": 625,
-       "text": "Take the clever step",
+       "text": "Ask the oxen to stand there",
        "needs": "",
        "effects": [
         "intelligence+1"
@@ -40267,39 +32974,13 @@ window.FGW_LORE = {
       "*Hum.*",
       "It is the best bridge you have ever helped to build. It is also, you are fairly sure, going to stand for a very long time. You rest your head on your arm and feel it in the ground, a steady slow thrum.",
       "It does not need you. It has stopped needing anything. It is simply there.",
+      "A line of geese comes low over the water and lands on the far bank, one by one, with a great deal of complaint. The bridge does not so much as tremble, and the geese, having made their point, settle down in the reeds as if the crossing had been arranged for their convenience alone.",
+      "Under the arch, the river runs cool and green over a bed of smooth grey stones, and a line of minnows flickers across the shallows, changing direction all together, as if they had agreed to it.",
+      "Upstream, a small wooden raft drifts past carrying a child's basket of flowers, and the girl on the bank waves at it, though it is too far away to wave back.",
       "You could wait, and listen to it. Or you could make something of the hour, a drawing, a notch in the stone."
      ],
      "audio": "audio/lore/book4-ch625.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.82,
-        8.99
-       ],
-       [
-        9.49,
-        22.08
-       ],
-       [
-        22.58,
-        23.48
-       ],
-       [
-        23.98,
-        35.07
-       ],
-       [
-        35.57,
-        40.16
-       ],
-       [
-        41.26,
-        47.4
-       ]
-      ],
-      "cues": [],
-      "duration": 48.0
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -40332,45 +33013,13 @@ window.FGW_LORE = {
       "*Tap, tap.*",
       "Osric leans closer. \"It is yours. I would say it was mine, but I am very bad at that. You found the crack.\"",
       "The bridge sings under your feet, very softly, a single long note.",
+      "Behind you the bridge stretches back into the mist, its arches fading one by one, and the carts on the far bank have begun to move out across it in a slow, orderly line. Nobody is shouting. Nobody is hurrying. The first oxen to cross set their hooves down on the planks as gently as if they were stepping on new snow.",
+      "At the edge of the bridge, a small wooden box has been nailed to the rail, with a slot in its lid and a sign beside it reading *For the next crossing*, and a few copper coins are already rattling inside.",
+      "On the far side of the river, the first cart of the day is already rolling over the new span, and its wheels make a steady hollow sound that carries across the water.",
       "There is a second thread you could follow, a toy for a child, if you kept the bolt. Or you could go back to the road."
      ],
      "audio": "audio/lore/book4-ch626.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.99,
-        9.49
-       ],
-       [
-        9.99,
-        22.49
-       ],
-       [
-        22.99,
-        24.01
-       ],
-       [
-        24.51,
-        31.75
-       ],
-       [
-        32.25,
-        36.77
-       ],
-       [
-        37.87,
-        44.51
-       ]
-      ],
-      "cues": [
-       [
-        23.04,
-        "tap",
-        2
-       ]
-      ],
-      "duration": 45.11
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -40403,46 +33052,20 @@ window.FGW_LORE = {
       "*Trill.*",
       "On the fortieth day, a woman in a long grey coat comes in at the gate, listens to the whole tune, and puts out her hand.",
       "Sela waits, head on one side. \"I have heard this before. At a place that does not exist yet. May I see it?\"",
-      "You could take the careful step, and let her hold the bird. Or you could take the clever one, and ask who she is."
+      "Out in the yard the bird is turning its head towards the grey coat, slowly, as if it knows her from somewhere a long way off. A pair of sparrows lands on the wall beside her and sits there very quietly, the way sparrows only do when they have decided someone is trustworthy.",
+      "On the bench by the door, the boy's grandmother is sitting with a basket of mending, and every time the bird sings she stops her needle and smiles at the window, without saying a word.",
+      "At the window of the workshop, a small crowd has gathered outside, pressing their noses to the glass, and the boy at the bench pretends not to notice them at all.",
+      "You could let her hold the bird, and see what she does with it. Or you could ask who she is, before anything else."
      ],
      "audio": "audio/lore/book4-ch627.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.56,
-        11.21
-       ],
-       [
-        11.71,
-        25.58
-       ],
-       [
-        26.08,
-        27.0
-       ],
-       [
-        27.5,
-        34.69
-       ],
-       [
-        35.19,
-        42.83
-       ],
-       [
-        43.93,
-        50.27
-       ]
-      ],
-      "cues": [],
-      "duration": 50.87
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
      "choices": [
       {
        "to": 628,
-       "text": "Take the careful step",
+       "text": "Let her hold the bird",
        "needs": "",
        "effects": [
         "good+1"
@@ -40450,7 +33073,7 @@ window.FGW_LORE = {
       },
       {
        "to": 628,
-       "text": "Take the clever step",
+       "text": "Ask who she is",
        "needs": "",
        "effects": [
         "intelligence+1"
@@ -40468,39 +33091,13 @@ window.FGW_LORE = {
       "*Trill.*",
       "It is the longest, clearest note you have ever heard. It goes up into the open roof, and spreads out, and seems to go on for ever.",
       "You do not move. You are afraid it will stop. It does not. It just becomes quieter, and quieter, and in the end is simply the shape of the silence.",
+      "In the middle of the foundry floor, a pool of rainwater has collected under the broken roof, and it shines like a mirror, showing a small square of sky with a single white cloud drifting across it.",
+      "In the corner, a broken clock has been propped on a crate, its face cracked but its hands still moving slowly, and the girl is watching them with a fixed, patient look, as if waiting for an answer.",
+      "On the cold anvil, a little heap of shavings has been left by the boy, neatly swept into the shape of a bird, and Sela has not yet had the heart to sweep it away.",
       "You could wait, and listen, until the end. Or you could make something of the hour, a gear, a verse, a way to keep it."
      ],
      "audio": "audio/lore/book4-ch628.mp3",
-     "timing": {
-      "paras": [
-       [
-        6.01,
-        10.13
-       ],
-       [
-        10.63,
-        24.34
-       ],
-       [
-        24.84,
-        25.76
-       ],
-       [
-        26.26,
-        34.03
-       ],
-       [
-        34.53,
-        43.06
-       ],
-       [
-        44.16,
-        51.05
-       ]
-      ],
-      "cues": [],
-      "duration": 51.65
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -40533,39 +33130,13 @@ window.FGW_LORE = {
       "*Trill.*",
       "Something shivers in the dark. A wheel turns, a quarter inch. A gear clicks. Somewhere deep in the tank at the end of the row, a very small, very polite voice says: *Oh.*",
       "The boy gasps. Sela takes off her hat.",
+      "In the corner of the hall, the boy has climbed up onto a bench to see better, and is holding his breath in a way that makes his cheeks go red. Sela has put her hat back on, very slowly, and is pretending not to be moved, which nobody believes for a moment.",
+      "Along the hall's far wall, a row of tall narrow windows lets in a long slant of light, and in each shaft a fine haze of dust turns slowly, as though it were keeping its own slow time.",
+      "Along the bench, a row of folded cloths has been set aside for the bandages, and a small white cat is curled on the top one, purring steadily in its sleep to the rhythm of the bellows.",
       "You could reach for something rarer. Or you could go back to the road, and let the bird sing on its own."
      ],
      "audio": "audio/lore/book4-ch629.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.71,
-        9.14
-       ],
-       [
-        9.64,
-        22.66
-       ],
-       [
-        23.16,
-        24.07
-       ],
-       [
-        24.57,
-        34.56
-       ],
-       [
-        35.06,
-        38.24
-       ],
-       [
-        39.34,
-        45.03
-       ]
-      ],
-      "cues": [],
-      "duration": 45.63
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -40608,52 +33179,20 @@ window.FGW_LORE = {
       "*Squelch.*",
       "You walk for a long time. Once you think you hear someone walking beside you. Once, very faintly, a voice says your name.",
       "At the end of the path there is a stone, flat, in the middle of the water, and on it is drawn a mark in blue chalk: the same mark as the light's question.",
-      "You could take the careful step, onto the stone. Or you could take the clever one, and try to read what is under it."
+      "On the stone at the water's edge, a small brass bell has been fastened with a loop of wire, and the wind moving over the marsh sets it ringing very faintly, a sound like something a long way off.",
+      "On the stone pier, a row of old wooden posts holds up a broken net, and a small heron is perched on one of them, preening its grey feathers with a look of intense satisfaction.",
+      "Behind the stone, the reeds lean in close over the path, and a faint sweet smell rises from the black water, and somewhere beneath the surface a long shape turns slowly and is still.",
+      "You could step carefully onto the stone. Or you could kneel at the water's edge and try to read what is written under it."
      ],
      "audio": "audio/lore/book4-ch630.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.47,
-        9.46
-       ],
-       [
-        9.96,
-        21.44
-       ],
-       [
-        21.94,
-        22.54
-       ],
-       [
-        23.04,
-        29.93
-       ],
-       [
-        30.43,
-        39.11
-       ],
-       [
-        40.21,
-        46.66
-       ]
-      ],
-      "cues": [
-       [
-        21.99,
-        "squelch",
-        1
-       ]
-      ],
-      "duration": 47.26
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
      "choices": [
       {
        "to": 631,
-       "text": "Take the careful step",
+       "text": "Step onto the stone",
        "needs": "",
        "effects": [
         "good+1"
@@ -40661,7 +33200,7 @@ window.FGW_LORE = {
       },
       {
        "to": 631,
-       "text": "Take the clever step",
+       "text": "Read what is under it",
        "needs": "",
        "effects": [
         "intelligence+1"
@@ -40679,39 +33218,13 @@ window.FGW_LORE = {
       "*Hum.*",
       "It is the stillest hour you have ever known. Then, in it, you begin to hear a thing like a voice: a very faint murmur, in no language at all, rising up from the water. It is the sound of everything the marsh remembers.",
       "You hold your breath. It goes on, slow and patient, not for you or against you.",
+      "In the reeds nearby a single heron stands on one leg, perfectly still, and watches the jar with its head on one side. It does not seem afraid of the light. It seems to be waiting for the light to say something first.",
+      "Along the boardwalk, someone has placed a line of tiny paper boats on the water, each one carrying a pebble, and they drift together in a loose flotilla towards the reeds, bumping gently against one another.",
+      "At the water's edge, the reeds part for a moment to show a flat stone with a faded painted sign on it, and a single word in old script, which the blue light seems to be reading with great interest.",
       "You could wait, and listen, and let it come. Or you could make something of the hour, a note, a mark, a line of your own."
      ],
      "audio": "audio/lore/book4-ch631.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.79,
-        9.61
-       ],
-       [
-        10.11,
-        20.12
-       ],
-       [
-        20.62,
-        21.51
-       ],
-       [
-        22.01,
-        34.41
-       ],
-       [
-        34.91,
-        39.99
-       ],
-       [
-        41.09,
-        47.98
-       ]
-      ],
-      "cues": [],
-      "duration": 48.58
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -40744,39 +33257,13 @@ window.FGW_LORE = {
       "*Hum.*",
       "You know where this is going. It is the thing Lisk talks about, in his notebooks, on long evenings, with his umbrella across his knees. The ring that is only a question mark on the map.",
       "The Witch's blue light is not afraid. It has done this before.",
+      "On the rise beside the road, a row of old stone markers stands in the grass, each one carved with a small circle and a dot. Lisk stops at the first and touches it with two fingers, the way he touches the rings on the map, and then walks on without saying a word.",
+      "On the far side of the plain, a row of cairns rises from the grass, each one topped with a stone of a different colour, and a red ribbon flutters from the tallest, marking where the road turns.",
+      "Under the grey sky, a pair of crows is circling the ring, calling to one another in short sharp cries, as if they had been waiting a long time for someone to notice them.",
       "There is a second thread you could follow, to a ring under snow, if you kept the lantern. Or you could go back to the road."
      ],
      "audio": "audio/lore/book4-ch632.mp3",
-     "timing": {
-      "paras": [
-       [
-        6.05,
-        10.55
-       ],
-       [
-        11.05,
-        22.83
-       ],
-       [
-        23.33,
-        24.22
-       ],
-       [
-        24.72,
-        35.18
-       ],
-       [
-        35.68,
-        39.97
-       ],
-       [
-        41.07,
-        47.91
-       ]
-      ],
-      "cues": [],
-      "duration": 48.51
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -40809,46 +33296,20 @@ window.FGW_LORE = {
       "*Hum.*",
       "Lisk walks beside you with his umbrella furled, and his mouth a little open. The stranger in the grey coat has not come with you. At the entrance they raised a cup, and called after you something that sounded like: *Mind the second step.*",
       "You come to a place where the silver divides. One road bends down, very gently. One goes straight up.",
-      "You could take the careful step, and keep to the slope. Or you could take the clever one, and go up."
+      "Far below, the silver is smooth as a lake, and your own reflection walks beside you in it, a little ahead, as if it knew the way better. Lisk glances down into it and looks away again quickly, the way people do when they see a face they do not quite recognise as their own.",
+      "Along the slope, the silver grass shivers in a light wind, and every blade catches the glow in turn, so that the whole hillside seems to be breathing in and out very slowly, like a sleeper.",
+      "Beside the silver, a small stone bench has been carved with the outline of a hand, and the palm of the hand is worn smooth, as though many visitors had touched it on their way past.",
+      "You could keep to the slope, where the going is easy. Or you could go up, the harder way, where the sound is louder."
      ],
      "audio": "audio/lore/book4-ch633.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.75,
-        9.53
-       ],
-       [
-        10.03,
-        22.12
-       ],
-       [
-        22.62,
-        23.52
-       ],
-       [
-        24.02,
-        37.01
-       ],
-       [
-        37.51,
-        44.15
-       ],
-       [
-        45.25,
-        50.92
-       ]
-      ],
-      "cues": [],
-      "duration": 51.52
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
      "choices": [
       {
        "to": 634,
-       "text": "Take the careful step",
+       "text": "Keep to the slope",
        "needs": "",
        "effects": [
         "good+1"
@@ -40856,7 +33317,7 @@ window.FGW_LORE = {
       },
       {
        "to": 634,
-       "text": "Take the clever step",
+       "text": "Go up",
        "needs": "",
        "effects": [
         "intelligence+1"
@@ -40874,39 +33335,13 @@ window.FGW_LORE = {
       "*Hum.*",
       "After a long time, you realise that the sound is not coming from the ring. It is coming from you. It is a very small hum, in your chest, in time with something far away.",
       "It is the same tick you heard on your first morning. It is not quite the same. It is slower, older, and it is answering.",
+      "Somewhere far away a bell rings, once, very faintly, and both of you lift your heads to listen, and it does not ring again. Lisk closes his notebook at last, with a small contented click, and puts it back in his coat.",
+      "Beside the sitting place, a small silver bell hangs from a branch that has grown out of the ground, and each time the air moves it gives a single note, so faint that you can only hear it when you hold your breath.",
+      "Along the path, a row of tall grey standing stones leans in towards one another, and their tops are lit with the first pale light of morning, so that they seem to be whispering to each other.",
       "You could wait, and listen. Or you could make something of the hour, a mark, a verse, a name for it."
      ],
      "audio": "audio/lore/book4-ch634.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.88,
-        9.89
-       ],
-       [
-        10.39,
-        20.57
-       ],
-       [
-        21.07,
-        21.96
-       ],
-       [
-        22.46,
-        32.36
-       ],
-       [
-        32.86,
-        39.97
-       ],
-       [
-        41.07,
-        46.91
-       ]
-      ],
-      "cues": [],
-      "duration": 47.51
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -40940,49 +33375,12 @@ window.FGW_LORE = {
       "People are coming up the hill to meet you. A great many of them. They are carrying lanterns, though it is full day. They look as if they have been waiting for a very long time.",
       "Lisk, at your side, has taken off his hat. He is crying, openly, and smiling.",
       "\"I told them,\" he whispers. \"I told them it was there.\"",
+      "Lisk, beside you, has already set his umbrella down on the grass and is unbuttoning his coat, as if he had come a very long way and had only just noticed how hot it was. The people on the hill have stopped at the bottom of the slope, and are waiting, with their lanterns held up, for someone to go first.",
+      "On the grass at the bottom of the slope, a row of small wooden stools has been set out in a circle, one for each of the people with lanterns, and each stool has a name carved into its seat.",
       "You could reach for something rarer. Or you could go back to the ring, and the road, with the map."
      ],
      "audio": "audio/lore/book4-ch635.mp3",
-     "timing": {
-      "paras": [
-       [
-        6.03,
-        9.29
-       ],
-       [
-        9.79,
-        23.47
-       ],
-       [
-        23.97,
-        24.57
-       ],
-       [
-        25.07,
-        34.24
-       ],
-       [
-        34.74,
-        40.33
-       ],
-       [
-        40.83,
-        45.22
-       ],
-       [
-        46.32,
-        51.54
-       ]
-      ],
-      "cues": [
-       [
-        24.02,
-        "tick",
-        1
-       ]
-      ],
-      "duration": 52.14
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -41025,52 +33423,19 @@ window.FGW_LORE = {
       "*Tap.*",
       "\"It is the whole trade. All of it. Who sells, who buys, who pays. You can see it if you stand back.\"",
       "You can. You see where the money pools, and where it leaks. You see a place, in the south-east corner, where it all goes round in a ring.",
-      "You could take the careful step, and trace the ring line by line. Or you could take the clever one, and follow one coin."
+      "Outside, the rain has eased, and the lamps along the street are reflected in every puddle, like a second town lying underneath the first. A cart goes past with its wheels hissing on the wet cobbles, and the driver tips his hat to the shop window, as if he has known for years what it means when the light is on so late.",
+      "On the counter, a row of small copper weights is lined up in order of size, and each one has a tiny mark scratched into its side, which the girl has been tracing with her finger while she thinks.",
+      "You could trace the ring line by line, the slow way. Or you could follow one coin from the start of the ring, and see where it stops."
      ],
      "audio": "audio/lore/book4-ch636.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.52,
-        9.19
-       ],
-       [
-        9.69,
-        24.51
-       ],
-       [
-        25.01,
-        25.61
-       ],
-       [
-        26.11,
-        32.6
-       ],
-       [
-        33.1,
-        40.56
-       ],
-       [
-        41.66,
-        48.55
-       ]
-      ],
-      "cues": [
-       [
-        25.06,
-        "tap",
-        1
-       ]
-      ],
-      "duration": 49.15
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
      "choices": [
       {
        "to": 637,
-       "text": "Take the careful step",
+       "text": "Trace the ring line by line",
        "needs": "",
        "effects": [
         "good+1"
@@ -41078,7 +33443,7 @@ window.FGW_LORE = {
       },
       {
        "to": 637,
-       "text": "Take the clever step",
+       "text": "Follow one coin",
        "needs": "",
        "effects": [
         "intelligence+1"
@@ -41096,39 +33461,13 @@ window.FGW_LORE = {
       "*Drip.*",
       "She has put down the slate. She is simply sitting, with her chin on her fist, looking at the rain on the window. It is, you think, the first time you have seen her do nothing.",
       "\"It is nice,\" she says, at last, \"when somebody does not want anything.\"",
+      "Under the counter, the girl's slate is lying face down, and her mother's old mug is steaming on the shelf beside the candlestick. Neither of them is doing any business at all. The whole shop is simply breathing together, quietly, in the rain.",
+      "Under the window, a dish of sugared almonds has been left out, and the cat has discovered it and is sitting beside the dish with a serious face, pretending that it is not interested at all.",
+      "On the counter, a bowl of plums sits beside the slate, and a wasp has found its way in through the open window and is walking along the rim of the bowl with great determination.",
       "You could wait, and let the rain finish. Or you could make something of the hour, a plan, a reckoning, a small kindness."
      ],
      "audio": "audio/lore/book4-ch637.mp3",
-     "timing": {
-      "paras": [
-       [
-        6.01,
-        10.66
-       ],
-       [
-        11.16,
-        22.76
-       ],
-       [
-        23.26,
-        24.14
-       ],
-       [
-        24.64,
-        33.94
-       ],
-       [
-        34.44,
-        39.33
-       ],
-       [
-        40.43,
-        47.64
-       ]
-      ],
-      "cues": [],
-      "duration": 48.24
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -41162,49 +33501,13 @@ window.FGW_LORE = {
       "It is raining harder. The street is a river of lamplight. At the corner, under the arch, two men in long coats are watching the door, and she sees them, and gives a tiny shake of her head.",
       "\"They are not for you. They are for the shop. It will be all right.\"",
       "You are not sure it will. But you believe her.",
+      "On the doorstep, the cat has come out to see you off, and sits washing one paw very slowly while you pull on your coat. The men under the arch have turned their backs on the shop, and are talking to each other in low voices, and neither of them looks round once.",
+      "At the corner, a tiny paper lantern has been hung from a hook beside the shop door, and it flickers each time a gust of rain blows under the awning, throwing a rosy circle onto the wet step.",
+      "At the top of the steps, the shop's brass bell is ringing softly in the wind, and the sound follows you down the street into the dark, like a farewell.",
       "There is a second thread you could follow, a toll road, if you kept the slate. Or you could go back to the road."
      ],
      "audio": "audio/lore/book4-ch638.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.69,
-        9.42
-       ],
-       [
-        9.92,
-        18.05
-       ],
-       [
-        18.55,
-        19.15
-       ],
-       [
-        19.65,
-        29.93
-       ],
-       [
-        30.43,
-        33.35
-       ],
-       [
-        33.85,
-        36.86
-       ],
-       [
-        37.96,
-        44.34
-       ]
-      ],
-      "cues": [
-       [
-        18.6,
-        "tap",
-        1
-       ]
-      ],
-      "duration": 44.94
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -41237,46 +33540,20 @@ window.FGW_LORE = {
       "*Flicker.*",
       "\"It was Mum's idea. She said a road ought to say hello.\"",
       "At the fifth, a woman in a green shawl is selling soup out of a barrow. At the seventh, there is a bench, and somebody asleep on it with a hat on his face.",
-      "You could take the careful step, and walk the whole chain, looking at each. Or you could take the clever one, and ask who is paying for the oil."
+      "At the bottom of the hill, the road bends round an old stone wall, and a child in a nightshirt has climbed onto the top to watch the lamps come on. She waves at you with both arms, and then, when you wave back, she waves at the lamps instead, as if they were the people she has been waiting to greet.",
+      "Along the milestones, the lamps are fixed to posts that are still raw with fresh paint, and a small boy is tracing the letters of each name on the posts with a finger, sounding out the words.",
+      "Along the path, a stray dog has trotted out of the hedge and is walking beside the lamps, pausing at each one to sniff the post, as though it were checking the names.",
+      "You could walk the whole chain, looking at each lamp in turn. Or you could ask who is paying for the oil, and whether they have enough."
      ],
      "audio": "audio/lore/book4-ch639.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.82,
-        9.55
-       ],
-       [
-        10.05,
-        25.0
-       ],
-       [
-        25.5,
-        26.42
-       ],
-       [
-        26.92,
-        30.55
-       ],
-       [
-        31.05,
-        39.92
-       ],
-       [
-        41.02,
-        48.87
-       ]
-      ],
-      "cues": [],
-      "duration": 49.47
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
      "choices": [
       {
        "to": 640,
-       "text": "Take the careful step",
+       "text": "Walk the whole chain",
        "needs": "",
        "effects": [
         "good+1"
@@ -41284,7 +33561,7 @@ window.FGW_LORE = {
       },
       {
        "to": 640,
-       "text": "Take the clever step",
+       "text": "Ask who is paying for the oil",
        "needs": "",
        "effects": [
         "intelligence+1"
@@ -41302,39 +33579,12 @@ window.FGW_LORE = {
       "*Whisper.*",
       "It is the quietest hour of the whole journey. Nothing is asked. Nobody is owed. The road stretches away in two lines of gold, as if it were something that had been made on purpose, to be walked.",
       "You think about the coin that you did not collect. It is not missing, you decide. It has simply gone somewhere better.",
+      "A few yards further on, a dog is curled asleep in the middle of the road, and every cart in the line is steering round it with enormous care, the drivers nodding to each other as they pass, as if the dog were a small but important official who had been appointed to keep the road in order.",
+      "On the hill beyond the bench, a windmill is turning very slowly in the evening air, its sails creaking in rhythm, and a pair of rooks has built a nest in the cap, and is shouting about it.",
       "You could wait, and let the lamps burn down. Or you could make something of the hour, a rule, a sign, a plan."
      ],
      "audio": "audio/lore/book4-ch640.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.56,
-        10.13
-       ],
-       [
-        10.63,
-        23.68
-       ],
-       [
-        24.18,
-        25.16
-       ],
-       [
-        25.66,
-        36.69
-       ],
-       [
-        37.19,
-        44.0
-       ],
-       [
-        45.1,
-        51.52
-       ]
-      ],
-      "cues": [],
-      "duration": 52.12
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -41368,49 +33618,12 @@ window.FGW_LORE = {
       "The keeper, who is now simply a neighbour, comes out with two mugs and sits on the step beside you. Down the road, a long way off, a cart is approaching, slowly, with a pony and a lantern.",
       "The keeper folds her arms. \"Someone to see you.\"",
       "You do not know the driver. But he is wearing a very large hat, and he has a long grey coat, and a mark on his cheek like a thumbprint.",
+      "On the shelf beside the cottage door, someone has put a clean row of tin cups, one for each milestone, and a tea-caddy with a label in careful capitals: *For the road. Help yourself. Pay what you can.* The caddy is nearly full, and no one has yet been seen to take the last spoonful.",
+      "On the bench inside the cottage, a row of folded blankets is stacked neatly, each one with a different pattern, and a ginger cat has claimed the top one and is refusing to move from it.",
       "You could reach for something rarer. Or you could go back to the road, and let the key hang."
      ],
      "audio": "audio/lore/book4-ch641.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.71,
-        9.68
-       ],
-       [
-        10.18,
-        23.68
-       ],
-       [
-        24.18,
-        24.78
-       ],
-       [
-        25.28,
-        35.82
-       ],
-       [
-        36.32,
-        40.56
-       ],
-       [
-        41.06,
-        48.76
-       ],
-       [
-        49.86,
-        55.03
-       ]
-      ],
-      "cues": [
-       [
-        24.23,
-        "click",
-        1
-       ]
-      ],
-      "duration": 55.63
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -41447,46 +33660,19 @@ window.FGW_LORE = {
       "*Rustle.*",
       "By the Thursday you have worked out something that Crow did not write. *The ones who stay.* It is a phrase, in the book, with a capital S. It is not a person at all. It is a place.",
       "On the old map at the back of the grave book, the whole field is drawn in brown ink, with a tiny cross in the northeast corner, and a name you cannot quite read.",
-      "You could take the careful step, and walk the field with the map. Or you could take the clever one, and ask the oldest grave."
+      "In the grave field, a robin is hopping from stone to stone, stopping at each one for a moment, as if reading the names. When it reaches the northeast corner, it sits on the stone with the tiny cross and sings, once, very clearly, and then flies off over the wall as if its errand were done.",
+      "On the table in the herb shed, a jar of honey has been left open with a spoon standing upright in it, and the sweet smell mixes with the cold smell of the earth.",
+      "You could walk the field with the map, row by row, the way Crow would have done. Or you could go and ask the oldest grave what it remembers."
      ],
      "audio": "audio/lore/book4-ch642.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.47,
-        9.21
-       ],
-       [
-        9.71,
-        23.85
-       ],
-       [
-        24.35,
-        25.38
-       ],
-       [
-        25.88,
-        36.07
-       ],
-       [
-        36.57,
-        45.53
-       ],
-       [
-        46.63,
-        53.67
-       ]
-      ],
-      "cues": [],
-      "duration": 54.27
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
      "choices": [
       {
        "to": 643,
-       "text": "Take the careful step",
+       "text": "Walk the field with the map",
        "needs": "",
        "effects": [
         "good+1"
@@ -41494,7 +33680,7 @@ window.FGW_LORE = {
       },
       {
        "to": 643,
-       "text": "Take the clever step",
+       "text": "Ask the oldest grave",
        "needs": "",
        "effects": [
         "intelligence+1"
@@ -41512,39 +33698,13 @@ window.FGW_LORE = {
       "*Hush.*",
       "You stand there until the light goes. Nothing happens. A robin lands on the cross and looks at you, head on one side, and then, as if satisfied, flies away.",
       "It is not an answer. It is something else. It is the opposite of a question.",
+      "A pair of field mice run along the bottom of the fence, pausing now and then to sniff the frost. They seem to know the cross very well, and go round it carefully, as if it were a small, quiet guest in the field who ought not to be disturbed.",
+      "Along the path to the cross, a row of wild primroses has come up through the frost in tiny pale clusters, and their petals are curled tight against the cold, waiting for a warmer hour to open.",
+      "Across the frosted field, a line of small footprints leads from the hut to the cross, and then back again, and a little bird is hopping along beside them.",
       "You could wait, and listen to the frost. Or you could make something of the hour, a bean, a line, a name."
      ],
      "audio": "audio/lore/book4-ch643.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.71,
-        10.38
-       ],
-       [
-        10.88,
-        24.88
-       ],
-       [
-        25.38,
-        26.27
-       ],
-       [
-        26.77,
-        36.29
-       ],
-       [
-        36.79,
-        41.8
-       ],
-       [
-        42.9,
-        49.04
-       ]
-      ],
-      "cues": [],
-      "duration": 49.64
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -41577,39 +33737,12 @@ window.FGW_LORE = {
       "*Pat, pat.*",
       "The earth is cold and dry and smells of rain. When it is done, you plant a single bean on top, as Crow would have.",
       "Behind you, in the hut, the old man is awake and at the window. He lifts a hand. It is the first time he has smiled at you without being asked.",
+      "On the way back across the field the lamps of the hut are coming on, one by one, and the sound of the kettle carries faintly over the frost. The bean you planted is already showing a crooked green shoot, pushing up very slowly through the cold earth, as though it had heard you say it was for someone.",
+      "At the edge of the hut, a stack of firewood has been split into neat pieces, each the same length, and a small grey dog is lying across the top of the pile, guarding it with its whole heart.",
       "There is a second thread you could follow, a letter for a mother, if you kept the page. Or you could go back to the road."
      ],
      "audio": "audio/lore/book4-ch644.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.77,
-        9.68
-       ],
-       [
-        10.18,
-        22.96
-       ],
-       [
-        23.46,
-        24.78
-       ],
-       [
-        25.28,
-        32.79
-       ],
-       [
-        33.29,
-        41.74
-       ],
-       [
-        42.84,
-        49.39
-       ]
-      ],
-      "cues": [],
-      "duration": 49.99
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -41642,46 +33775,20 @@ window.FGW_LORE = {
       "*Chirp.*",
       "At the top of the hill there is a stone, grey and tall, in a ring of smaller ones. A great many names have been cut into them, small and neat, in old letters.",
       "The ribbon pulls once, gently, towards the largest stone. On it, in the same hand as the letter, are four words: *Here, and not here.*",
-      "You could take the careful step, and read every name. Or you could take the clever one, and look for his."
+      "At the edge of the ring, a small girl is sitting on the grass with a bunch of wild primroses, laying one on each stone as she goes round, very seriously, and whispering each name as she does it. She stops when she sees you, and holds out one flower, as if you were the next one on her list.",
+      "On the stone at the top of the rise, a single bird's feather has been left, very white against the grey granite, and the wind keeps trying to lift it, and it keeps settling down again.",
+      "At the foot of the hill, a small boy in a grey jersey is sitting on a stone, eating an apple and watching the carved stones with the careful interest of a collector.",
+      "You could read every name, one by one, the way the letter asked. Or you could look for his, and only his."
      ],
      "audio": "audio/lore/book4-ch645.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.58,
-        8.65
-       ],
-       [
-        9.15,
-        23.75
-       ],
-       [
-        24.25,
-        25.14
-       ],
-       [
-        25.64,
-        35.13
-       ],
-       [
-        35.63,
-        44.02
-       ],
-       [
-        45.12,
-        51.09
-       ]
-      ],
-      "cues": [],
-      "duration": 51.69
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
      "choices": [
       {
        "to": 646,
-       "text": "Take the careful step",
+       "text": "Read every name",
        "needs": "",
        "effects": [
         "good+1"
@@ -41689,7 +33796,7 @@ window.FGW_LORE = {
       },
       {
        "to": 646,
-       "text": "Take the clever step",
+       "text": "Look for his",
        "needs": "",
        "effects": [
         "intelligence+1"
@@ -41707,39 +33814,13 @@ window.FGW_LORE = {
       "*Hush.*",
       "It is not sad. It is quiet in the way a house is quiet when everyone has gone to bed, and left a light on for you.",
       "You think about the soldier at the field, and the woman at the door. You think about how many people it takes to say one thing. After a long while you find you are not thinking at all.",
+      "On the far side of the ring, a single bell rings across the hills, and a few of the grey stones seem, in the dusk, to catch the sound and hold it a moment longer than they should. Nobody looks up. Everybody who is there seems to be listening, and does not feel that they need to say so.",
+      "Between the stones, the grass grows long and green, and a pair of small blue butterflies is dancing above it, touching down on each stone in turn, as if reading the names again.",
+      "Above the circle, a pair of swifts is screaming round the highest stone, diving and rising in great loops, and their cries fill the still air like a second, wilder song.",
       "You could wait, and let it be. Or you could make something of the hour, a name, a verse, a line on a stone."
      ],
      "audio": "audio/lore/book4-ch646.mp3",
-     "timing": {
-      "paras": [
-       [
-        6.11,
-        10.06
-       ],
-       [
-        10.56,
-        22.98
-       ],
-       [
-        23.48,
-        24.37
-       ],
-       [
-        24.87,
-        32.0
-       ],
-       [
-        32.5,
-        41.76
-       ],
-       [
-        42.86,
-        48.98
-       ]
-      ],
-      "cues": [],
-      "duration": 49.58
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -41772,39 +33853,13 @@ window.FGW_LORE = {
       "*Creak.*",
       "You hold out your wrist, with the ribbon on it. You tell him what she said. He listens, without moving. At the end, very slowly, he puts out one bony hand and touches the faded pink. Then he bows, quite deeply, and lays his spear on the grass.",
       "All across the field, the others are standing. They have been standing since noon. One by one, they bow.",
+      "On the path up from the field, a small rust-red figure is stooping to pick a single bean from the row and holding it up to the lamp. He looks at it for a long moment, and then, very carefully, puts it into the pocket of the coat that someone has left on the gatepost for him.",
+      "At the gatepost, the lantern has been placed on its hook, and its light falls across the field in a long soft path, leading all the way to the cross and back again.",
+      "Down the path, the hut's door swings slowly open, and the warm light of the stove spills out across the frost, reaching almost to the gate where you are standing.",
       "You could reach for something rarer. Or you could go back to the road, with the ribbon."
      ],
      "audio": "audio/lore/book4-ch647.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.47,
-        10.15
-       ],
-       [
-        10.65,
-        22.57
-       ],
-       [
-        23.07,
-        24.03
-       ],
-       [
-        24.53,
-        37.97
-       ],
-       [
-        38.47,
-        44.59
-       ],
-       [
-        45.69,
-        50.47
-       ]
-      ],
-      "cues": [],
-      "duration": 51.07
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -41841,46 +33896,20 @@ window.FGW_LORE = {
       "*Clank.*",
       "At the first crossroads he stops. A signpost points three ways. He studies it for a long time, and then, with great care, turns it round.",
       "\"They have been pointing the wrong way for a year,\" he says, in a very small, very certain voice. \"Nobody ever checked.\"",
-      "You could take the careful step, and test the post. Or you could take the clever one, and ask who changed it."
+      "Behind the wagons the road runs back towards the Keep, pale and dusty in the afternoon, and the grey shape of the castle is still visible on its hill, very small. The quartermaster has stopped singing, and is looking back at it too, with an expression that suggests she is not yet certain she has finished with it.",
+      "Beside the wagon, the Spoons' flag has been tied to a pole and is flapping in the wind, showing a single silver spoon on a green field, and the boy has painted its edges with great care.",
+      "On the far side of the road, a farmer is leaning on his gate, watching the long line of wagons go by, and he lifts his cap to the boy at the front as though he has known him all his life.",
+      "You could test the post, to be sure it is right. Or you could ask who changed it, and why nobody noticed for a year."
      ],
      "audio": "audio/lore/book4-ch648.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.47,
-        10.0
-       ],
-       [
-        10.5,
-        24.56
-       ],
-       [
-        25.06,
-        26.1
-       ],
-       [
-        26.6,
-        35.13
-       ],
-       [
-        35.63,
-        42.98
-       ],
-       [
-        44.08,
-        50.29
-       ]
-      ],
-      "cues": [],
-      "duration": 50.89
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
      "choices": [
       {
        "to": 649,
-       "text": "Take the careful step",
+       "text": "Test the post",
        "needs": "",
        "effects": [
         "good+1"
@@ -41888,7 +33917,7 @@ window.FGW_LORE = {
       },
       {
        "to": 649,
-       "text": "Take the clever step",
+       "text": "Ask who changed it",
        "needs": "",
        "effects": [
         "intelligence+1"
@@ -41906,45 +33935,13 @@ window.FGW_LORE = {
       "*Clink.*",
       "The boy is serving, very seriously, a ladle for each. When he gets to you he gives an extra potato without comment. You find that you are very happy, and that nobody has asked you to do anything about it.",
       "It is the first meal in a long while that tastes of nothing but itself.",
+      "On the far side of the fire, the thin boy's dog has come round to see what all the eating is about, and is sitting politely at the edge of the ring with its tail sweeping the grass. Nobody gives it anything, and everybody quietly saves it the bone.",
+      "On the tailgate of the nearest wagon, a row of tin mugs has been set out to cool, and the quartermaster is pouring the last of the tea into them, one by one, without spilling any.",
+      "Beside the fire, the cook's dog has settled with its head on the quartermaster's boot, and the quartermaster has pretended for an hour not to notice, which is a kind of agreement.",
       "You could wait, and enjoy it. Or you could make something of the hour, a rule, a story, a plan."
      ],
      "audio": "audio/lore/book4-ch649.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.84,
-        10.62
-       ],
-       [
-        11.12,
-        24.45
-       ],
-       [
-        24.95,
-        25.55
-       ],
-       [
-        26.05,
-        37.61
-       ],
-       [
-        38.11,
-        42.72
-       ],
-       [
-        43.82,
-        49.69
-       ]
-      ],
-      "cues": [
-       [
-        25.0,
-        "click",
-        1
-       ]
-      ],
-      "duration": 50.29
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -41977,45 +33974,13 @@ window.FGW_LORE = {
       "*Clink.*",
       "\"That is it,\" he says, and goes pink to the ears. \"I never told anyone. It did not seem a thing to say.\"",
       "You put the ladle in his hand. Round the circle, the Spoons are watching, with their bowls half-raised.",
+      "The sun is coming up over the valley in a long gold wash, and the Spoons are already packing their carts in a noisy hurry. The boy has put his ladle in his belt, and is standing very straight, as if the name he has told you has made him one inch taller than he was the night before.",
+      "On the edge of the camp, the boy's bedroll is rolled up neatly beside a small wooden box, and inside the box a set of spoons has been arranged in order of size, each one labelled.",
+      "Across the camp, the sun is coming up over the hill, and the first smoke of the morning fires rises straight up in the still air, one thin grey line for each of the Spoons.",
       "There is a second thread you could follow, a duel at a ford, if you know his name. Or you could go back to the road."
      ],
      "audio": "audio/lore/book4-ch650.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.67,
-        10.47
-       ],
-       [
-        10.97,
-        25.35
-       ],
-       [
-        25.85,
-        26.45
-       ],
-       [
-        26.95,
-        33.95
-       ],
-       [
-        34.45,
-        40.47
-       ],
-       [
-        41.57,
-        48.16
-       ]
-      ],
-      "cues": [
-       [
-        25.9,
-        "click",
-        1
-       ]
-      ],
-      "duration": 48.76
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -42048,46 +34013,19 @@ window.FGW_LORE = {
       "*Plop.*",
       "You take off your boots and put your feet in the water. It is cold, and a little too fast, and exactly right.",
       "The stranger says, without looking round: \"There is a bend upstream. Where the river thinks. It is a good place to go next.\"",
-      "You could take the careful step, and go by the bank. Or you could take the clever one, and wade."
+      "Up on the bank, the champion is sitting with his feet in a bucket of cold water and a pie on his knee, telling the children about the duel in a very loud voice. The children are not listening. They are staring at the stool, and the towel, and the stranger's notebook, which lies open on the grass with a small blue mark drawn on the last page.",
+      "On the flat stones by the ford, a row of towels has been laid out to dry in the sun, and the stranger has tied a red ribbon to the nearest one, to mark it as their own.",
+      "You could go by the bank, where the path is easy. Or you could wade, the way the stranger did, and feel the river push at your knees."
      ],
      "audio": "audio/lore/book4-ch651.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.54,
-        9.4
-       ],
-       [
-        9.9,
-        26.97
-       ],
-       [
-        27.47,
-        28.3
-       ],
-       [
-        28.8,
-        35.62
-       ],
-       [
-        36.12,
-        45.44
-       ],
-       [
-        46.54,
-        52.27
-       ]
-      ],
-      "cues": [],
-      "duration": 52.87
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
      "choices": [
       {
        "to": 652,
-       "text": "Take the careful step",
+       "text": "Go by the bank",
        "needs": "",
        "effects": [
         "good+1"
@@ -42095,7 +34033,7 @@ window.FGW_LORE = {
       },
       {
        "to": 652,
-       "text": "Take the clever step",
+       "text": "Wade",
        "needs": "",
        "effects": [
         "intelligence+1"
@@ -42113,39 +34051,13 @@ window.FGW_LORE = {
       "*Plop.*",
       "It is, you think, as close as you have ever come to the thing you were looking for, when you first took up the spear. It is not a fight. It is not a victory. It is just the evening, very large and very quiet.",
       "The towel is on your knee. You do not remember picking it up.",
+      "Somewhere upstream a kingfisher flashes between the willows, and then a second one, very bright, as if the two of them were racing each other to the bend. The water slides round the stones with a low continuous murmur, and every now and then a leaf comes down on it and turns slowly, and is carried away.",
+      "Round the edge of the pool, a line of willows dips their branches into the water, and the rings from a rising trout spread out towards them, very slowly, and are gone.",
+      "On the far bank, a little girl is paddling a leaf-boat in the shallows, talking to it in a low serious voice, and the boat, unhurried, carries on round the bend towards the willows.",
       "You could wait, and listen to the river. Or you could make something of the hour, a name for the day, a plan for tomorrow."
      ],
      "audio": "audio/lore/book4-ch652.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.58,
-        9.61
-       ],
-       [
-        10.11,
-        23.53
-       ],
-       [
-        24.03,
-        24.86
-       ],
-       [
-        25.36,
-        36.95
-       ],
-       [
-        37.45,
-        41.33
-       ],
-       [
-        42.43,
-        49.15
-       ]
-      ],
-      "cues": [],
-      "duration": 49.75
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -42179,43 +34091,13 @@ window.FGW_LORE = {
       "The Iron Captain smiles a little. \"I wanted to see how you fought. And I wanted to see how you stopped. I have not seen anyone stop in ten years.\"",
       "She holds out the towel, once more, with great formality.",
       "\"I have two things to say to you. One is rare. The other is only thank you. I find I cannot decide which is harder.\"",
+      "On the bank, a row of wooden chairs has been set out for the crowd, and somebody has placed a clean white cloth on the back of the one that is meant for the stranger, folded very neatly.",
+      "Further along the bank, a young Horde man is practising a sword drill on his own, very slowly and carefully, watching his own reflection in the water as if it were an opponent who would never tire.",
+      "Across the ford, the crowd is beginning to drift home in twos and threes, and the old women are carrying their stools on their shoulders, arguing about the score all the way up the bank.",
       "You could reach for something rarer. Or you could go back to the road, with the towel."
      ],
      "audio": "audio/lore/book4-ch653.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.69,
-        9.89
-       ],
-       [
-        10.39,
-        23.79
-       ],
-       [
-        24.29,
-        25.33
-       ],
-       [
-        25.83,
-        35.34
-       ],
-       [
-        35.84,
-        39.85
-       ],
-       [
-        40.35,
-        46.89
-       ],
-       [
-        47.99,
-        52.83
-       ]
-      ],
-      "cues": [],
-      "duration": 53.43
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -42258,46 +34140,20 @@ window.FGW_LORE = {
       "*Splash.*",
       "At each one, Grub stops, and sings, and somebody sings back. By the third village there is a boat for each of you. By the fifth, there is a whole small fleet, with ribbons on the oars.",
       "At the sixth, there is a long grey house with a door standing open, and a stool beside it.",
-      "You could take the careful step, and go in. Or you could take the clever one, and ask who the stool is for."
+      "At the sixth village, the song stops, and the whole crowd on the bank goes quiet, waiting to see who will move first. Grub puts down the oars and looks back along the boat at you, and for once in his life says nothing at all, which in Grub is a kind of speech.",
+      "Along the riverbank, the villages have strung their washing across the water, and the wind has got into the sheets, so that the whole river is full of billowing white shapes, like a flotilla of ghosts.",
+      "On the water beside the boat, a pair of kingfishers flashes past, blue and orange, and Grub laughs out loud at them, as though they had been arranged for his particular amusement.",
+      "You could go in. Or you could ask who the stool is for."
      ],
      "audio": "audio/lore/book4-ch654.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.67,
-        8.85
-       ],
-       [
-        9.35,
-        23.4
-       ],
-       [
-        23.9,
-        24.95
-       ],
-       [
-        25.45,
-        35.56
-       ],
-       [
-        36.06,
-        41.57
-       ],
-       [
-        42.67,
-        48.77
-       ]
-      ],
-      "cues": [],
-      "duration": 49.37
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
      "choices": [
       {
        "to": 655,
-       "text": "Take the careful step",
+       "text": "Go in",
        "needs": "",
        "effects": [
         "good+1"
@@ -42305,7 +34161,7 @@ window.FGW_LORE = {
       },
       {
        "to": 655,
-       "text": "Take the clever step",
+       "text": "Ask who the stool is for",
        "needs": "",
        "effects": [
         "intelligence+1"
@@ -42325,47 +34181,13 @@ window.FGW_LORE = {
       "\"It was the start.\"",
       "\"Yes,\" says Grub, after a while. \"I suppose it was.\"",
       "A heron drops from the sky, and stalks on, with enormous disdain.",
+      "Out in the middle of the river a pair of ducks sail past in a neat line, one behind the other, and Grub watches them with the solemn attention of a man who is quite sure he could have done better. They do not look back at him. Grub sighs, happily, and picks a fresh stalk.",
+      "On the stone by the boat's side, a little bunch of wild thyme has been tied with a piece of string, and Grub has tucked it into his hatband, where it bobs gently with every breath he takes.",
+      "On the stone by the water's edge, a pair of small fish is nibbling at a crumb of bread that someone has left, and the heron on the far bank watches them with an air of injured dignity.",
       "You could wait, and listen to the river. Or you could make something of the hour, a name, a bridge, a plan."
      ],
      "audio": "audio/lore/book4-ch655.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.88,
-        10.42
-       ],
-       [
-        10.92,
-        23.23
-       ],
-       [
-        23.73,
-        24.76
-       ],
-       [
-        25.26,
-        32.12
-       ],
-       [
-        32.44,
-        34.07
-       ],
-       [
-        34.39,
-        39.67
-       ],
-       [
-        40.17,
-        44.74
-       ],
-       [
-        45.84,
-        52.13
-       ]
-      ],
-      "cues": [],
-      "duration": 52.73
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -42398,39 +34220,12 @@ window.FGW_LORE = {
       "*Creak.*",
       "\"We keep it for the one who came first,\" says the headman, in the slow speech. \"Grub says it is you. We say it is also the others, and the ones who will come after. But you will sit in it.\"",
       "Grub is at the back of the room, holding his hat to his chest.",
+      "The room smells of woodsmoke and honey and the sheepskin, which has been brushed so often that it shines. Somebody at the back has begun, very quietly, to hum the baker's-cat tune, and three or four others join in, until the whole village is humming it in the slow low voices of a place that has decided to keep a tune for itself.",
+      "Beside the headman's chair, a basket of fresh bread has been set on a stool, and the smell of it fills the room, and a small child is standing beside it trying very hard not to take a piece.",
       "There is a second thread you could follow, to a sleeping captain's three questions, if you kept the song. Or you could go back to the road."
      ],
      "audio": "audio/lore/book4-ch656.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.82,
-        9.34
-       ],
-       [
-        9.84,
-        21.57
-       ],
-       [
-        22.07,
-        23.03
-       ],
-       [
-        23.53,
-        36.95
-       ],
-       [
-        37.45,
-        41.38
-       ],
-       [
-        42.48,
-        50.03
-       ]
-      ],
-      "cues": [],
-      "duration": 50.63
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -42464,50 +34259,20 @@ window.FGW_LORE = {
       "Hobb sits across the fire, in his wheelbarrow chair, with a flask. He has been listening, quite shamelessly, for hours.",
       "\"He does this,\" he whispers. \"Perhaps twice a year. Everyone writes it down. It is the best advice in the valley.\"",
       "You have two pages. You have three. By the fourth, you cannot read your own hand.",
-      "You could take the careful step, and copy it out fair. Or you could take the clever one, and ask him to repeat the third bit."
+      "Through the open flap of the tent you can see the first light coming up over the Keep's wall, and the rooks lifting off the ramparts in a black ragged cloud. Somewhere a bugle sounds, very faintly, and Mott gives a small irritated grunt in his sleep, as if the morning were a guest he had not invited.",
+      "On the table beside the tent, a row of papers has been weighted down with small smooth stones, and the top sheet has a drawing of a bridge with a tiny roof in the middle, neatly inked.",
+      "Outside the tent, the morning camp is stirring, and a boy is trying to sing a verse of the song from the night before, getting the words in the wrong order and laughing at himself.",
+      "You could copy it out fair while it is still fresh. Or you could ask him to repeat the third part, which is the part you do not yet understand."
      ],
      "audio": "audio/lore/book4-ch657.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.43,
-        8.97
-       ],
-       [
-        9.47,
-        24.53
-       ],
-       [
-        25.03,
-        26.57
-       ],
-       [
-        27.07,
-        34.15
-       ],
-       [
-        34.65,
-        44.86
-       ],
-       [
-        45.36,
-        50.35
-       ],
-       [
-        51.45,
-        58.59
-       ]
-      ],
-      "cues": [],
-      "duration": 59.19
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
      "choices": [
       {
        "to": 658,
-       "text": "Take the careful step",
+       "text": "Copy it out fair",
        "needs": "",
        "effects": [
         "good+1"
@@ -42515,7 +34280,7 @@ window.FGW_LORE = {
       },
       {
        "to": 658,
-       "text": "Take the clever step",
+       "text": "Ask him to repeat the third bit",
        "needs": "",
        "effects": [
         "intelligence+1"
@@ -42533,39 +34298,13 @@ window.FGW_LORE = {
       "*Zzz.*",
       "Outside, the camp is waking up. Somebody is raking the fire. A horse stamps. A kettle sings. In the tent, nothing moves. It is, you think, the safest place in two countries.",
       "When you look up, one of his eyes is open, just a crack, and he is watching you. He closes it again.",
+      "On the far side of the tent, a folded blanket has been laid over a crate, with a tin mug balanced on top of it in case anyone wants a drink. The mug is already full, and steaming gently, and nobody has yet moved to take it, because it is clearly meant for whoever wakes up first.",
+      "Through the tent's gap, a patch of sunlight lies on the grass, and a bee is walking slowly across it, pausing at each blade as if deciding which one to visit first.",
+      "On the blanket beside Mott's head, a small wooden bird has been set down, its wings folded, and the wind through the tent flap lifts its tail a little, as though it were breathing.",
       "You could wait, and let him sleep. Or you could make something of the hour, a letter, a promise, a seal."
      ],
      "audio": "audio/lore/book4-ch658.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.69,
-        9.81
-       ],
-       [
-        10.31,
-        22.44
-       ],
-       [
-        22.94,
-        24.48
-       ],
-       [
-        24.98,
-        35.63
-       ],
-       [
-        36.13,
-        42.14
-       ],
-       [
-        43.24,
-        49.34
-       ]
-      ],
-      "cues": [],
-      "duration": 49.94
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -42599,49 +34338,13 @@ window.FGW_LORE = {
       "Mott, who has not been seen on his feet for years, walks slowly down the bank with a stick in one hand and your elbow in the other. He stops at the first stake. He looks down at it for some time.",
       "Mott pauses. \"I dreamed it. The whole thing. And then I woke, and it was true.\"",
       "On the far side, a small crowd has gathered. They are all looking at you.",
+      "On the far bank, the Horde children have made a line of their own, pebbles laid out in a curve along the river's edge, each one marking the place where a stake will go. They have been counting them all morning, and the count is the same as the number of people in the crowd, which is exactly right.",
+      "Above the river, a line of swallows has begun to gather on the telegraph wire, a row of dark stitches against the blue, and they chatter among themselves as though they were planning a journey.",
+      "Along the riverbank, the workmen have set up a row of tents, and a cook is stirring a great pot of porridge, and the smell drifts out over the water to the first of the crowd.",
       "You could reach for something rarer. Or you could go back to the road, with the riddle."
      ],
      "audio": "audio/lore/book4-ch659.mp3",
-     "timing": {
-      "paras": [
-       [
-        6.01,
-        10.55
-       ],
-       [
-        11.05,
-        21.57
-       ],
-       [
-        22.07,
-        23.09
-       ],
-       [
-        23.59,
-        34.32
-       ],
-       [
-        34.82,
-        41.9
-       ],
-       [
-        42.4,
-        46.98
-       ],
-       [
-        48.08,
-        52.82
-       ]
-      ],
-      "cues": [
-       [
-        22.12,
-        "tap",
-        2
-       ]
-      ],
-      "duration": 53.42
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -42678,45 +34381,13 @@ window.FGW_LORE = {
       "*Ding.*",
       "You think about the soup, and the shrine, and the tall Horde woman raising her mug. You think about what a ford is for. By the second hour you have decided something and forgotten what.",
       "A crow follows you for a mile, hopping from post to post. It seems to be waiting for something.",
+      "At the top of the rise there is a small stone cairn with a single bean pinned to the top of it, and a scrap of red ribbon tied round the middle. Somebody has been leaving things here for a long time: a loaf, a pair of spectacles, a tin whistle with the tune scratched into its side. You add a pebble of your own and walk on.",
+      "On the wall of the rise, a tiny fern has pushed its way out of a crack in the stones, uncurling one frond at a time, very green, as though it had only just decided the road was worth looking at.",
+      "On the way up, a small brown bird flies low across the path, and a patch of wild thyme beside the road gives off a sharp clean scent as your boots brush past it.",
       "You could walk on, and think it over. Or you could walk on, and make notes, in case you forget."
      ],
      "audio": "audio/lore/book4-ch660.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.6,
-        10.49
-       ],
-       [
-        10.99,
-        22.21
-       ],
-       [
-        22.71,
-        23.31
-       ],
-       [
-        23.81,
-        33.88
-       ],
-       [
-        34.38,
-        40.5
-       ],
-       [
-        41.6,
-        47.23
-       ]
-      ],
-      "cues": [
-       [
-        22.76,
-        "bell",
-        1
-       ]
-      ],
-      "duration": 47.83
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -42749,39 +34420,13 @@ window.FGW_LORE = {
       "*Caw.*",
       "The hat is a very large one. Under it, stirring a pot, is a brown creased person you have never met and feel you know. The bell round your neck chimes once, and the person looks up and does not seem surprised at all.",
       "The hermit folds their arms. \"You took your time. Sit down. Mind the stones.\"",
+      "In the clearing, a row of tin mugs hangs from a line between two pines, each one filled with rainwater and a single pine needle, and the sunlight picks out a small rainbow in every one. The hermit taps the nearest with a spoon, and it rings, clearly, like a very small bell.",
+      "At the foot of the path, a small wooden box holds a row of carved bird whistles, and the hermit has set one beside the pot, to be used when anyone is ready to leave the forest.",
+      "On the wall beside the path, a row of coloured stones has been arranged in a spiral, each one with a small mark scratched on its face, and the crow hops along the top of the wall, reading them.",
       "It is the start of a different story, and the same one. You could take the second thread carefully, rule by rule. Or you could take it curiously, and see where the forest leads."
      ],
      "audio": "audio/lore/book4-ch661.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.56,
-        8.74
-       ],
-       [
-        9.24,
-        19.12
-       ],
-       [
-        19.62,
-        20.49
-       ],
-       [
-        20.99,
-        32.83
-       ],
-       [
-        33.33,
-        39.82
-       ],
-       [
-        40.92,
-        50.6
-       ]
-      ],
-      "cues": [],
-      "duration": 51.2
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -42814,39 +34459,13 @@ window.FGW_LORE = {
       "*Peep.*",
       "At the first milestone she stops, and gives you a small bright thing out of her pocket, a bar of music, written on a scrap of paper, that she says is not hers, she found it.",
       "Bea shrugs. \"It is for the captain. The one with the fever. You will know.\"",
+      "At the crossroads ahead, a small wooden sign has been nailed to the post, and beneath it another, newer, in a child's careful capitals: *The fever ward is this way. Mind the hedge.* Bea reads it aloud twice, with great satisfaction, and then looks at you as though you had written it yourself.",
+      "On the hedge beside the path, a row of fresh blackberries is ripening in the late sun, and Bea stops to pick one, looks at it closely, and then puts it carefully into her pocket.",
+      "At the bend, a line of old stone steps leads up to a low cottage, and a black cat is sitting on the top step, washing its face in the thin sunlight, with no sign of wanting to move.",
       "You could walk on, and think about it. Or you could walk on, and practise the tune."
      ],
      "audio": "audio/lore/book4-ch662.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.84,
-        11.02
-       ],
-       [
-        11.52,
-        23.17
-       ],
-       [
-        23.67,
-        24.52
-       ],
-       [
-        25.02,
-        34.88
-       ],
-       [
-        35.38,
-        39.67
-       ],
-       [
-        40.77,
-        45.68
-       ]
-      ],
-      "cues": [],
-      "duration": 46.28
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -42879,39 +34498,12 @@ window.FGW_LORE = {
       "*Hum.*",
       "You follow the sound down a long passage to a bed by a window. The man in it has a plume in his hat, a bad cut under his ribs, and his eyes shut. He is humming in the slow speech of the Horde.",
       "The tune on your paper begins the same way.",
-      "You could sing the next verse, and see what the captain does. Or you could keep the song to yourself, and wait."
+      "On the windowsill beside the captain's bed, a paper crane has been folded from a page of the Horde's marching songs, and someone has written the first line of the chorus on its wing. The breeze from the open window lifts it a little, and sets it turning slowly on its thread, so that the words go round and round in the light.",
+      "On the shelf above the bed, a small pot of geraniums is growing towards the window, and a faded paper bird hangs from its stem, turning slowly in the warm draught from the open sash.",
+      "You could take the second thread carefully, and hum the tune back, rule by rule. Or you could take it curiously, and hum it the other way round, to see what the captain does."
      ],
      "audio": "audio/lore/book4-ch663.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.9,
-        11.53
-       ],
-       [
-        12.03,
-        25.75
-       ],
-       [
-        26.25,
-        27.15
-       ],
-       [
-        27.65,
-        38.36
-       ],
-       [
-        38.86,
-        42.16
-       ],
-       [
-        43.26,
-        49.32
-       ]
-      ],
-      "cues": [],
-      "duration": 49.92
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -42944,39 +34536,12 @@ window.FGW_LORE = {
       "*Drip.*",
       "You think about Oda, and the goat on the lid of the tin, and what she meant. You think about the ward. At the last bend, a girl with a bucket falls into step beside you without a word.",
       "Oda nods slowly. \"They are all in the long room. The ones nobody comes to. I thought you would want to know.\"",
+      "At the crest of the last hill, the monastery's bell is ringing for the morning office, and the sound comes down the slope to meet you, slow and steady, the same bell you heard across the meadow in the first week. You stop for a moment to listen, and the girl with the bucket stops too, and neither of you says anything about it.",
+      "Beside the tin on the wall, a small brass clock has been set to the time of the morning service, and its hands are a little crooked, but it ticks away steadily, and the girl with the bucket keeps glancing at it.",
       "You could walk on, and think it over. Or you could walk on, and make notes."
      ],
      "audio": "audio/lore/book4-ch664.mp3",
-     "timing": {
-      "paras": [
-       [
-        6.01,
-        11.49
-       ],
-       [
-        11.99,
-        22.25
-       ],
-       [
-        22.75,
-        23.63
-       ],
-       [
-        24.13,
-        34.17
-       ],
-       [
-        34.67,
-        42.83
-       ],
-       [
-        43.93,
-        48.39
-       ]
-      ],
-      "cues": [],
-      "duration": 48.99
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -43010,43 +34575,13 @@ window.FGW_LORE = {
       "At the far end a very old woman looks up from her pillow, sees the tin in your pocket, and smiles as if she knew it.",
       "\"Another healer. Good. The last one read to us.\"",
       "There is a chair by the first bed. It looks as if it has been waiting a long time.",
+      "On the shelf above the first bed, a row of wooden toys sits in a neat line, each one a small carved animal, each one with a name cut into its base. One of them, a goat, has been polished until it shines, and someone has tied a faded red ribbon round its neck, the way a child would do for a favourite.",
+      "On the windowsill, a row of clean glass bottles catches the light, each one with a small paper flower tied to its neck, and the morning sun turns them into a little field of coloured sparks.",
+      "On the windowsill at the far end of the ward, a row of small clay figures stands in the light, each one painted in bright colours, and each one has been placed facing the nearest bed.",
       "You could take the second thread carefully, and sit down. Or you could take it curiously, and ask her who the last healer was."
      ],
      "audio": "audio/lore/book4-ch665.mp3",
-     "timing": {
-      "paras": [
-       [
-        6.05,
-        11.15
-       ],
-       [
-        11.65,
-        22.08
-       ],
-       [
-        22.58,
-        23.54
-       ],
-       [
-        24.04,
-        31.1
-       ],
-       [
-        31.6,
-        35.27
-       ],
-       [
-        35.77,
-        40.93
-       ],
-       [
-        42.03,
-        49.31
-       ]
-      ],
-      "cues": [],
-      "duration": 49.91
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -43079,45 +34614,13 @@ window.FGW_LORE = {
       "*Squelch.*",
       "You keep thinking of the green notebook, and what Bartle said about stupid. You think about how many ledgers there are in the world, and how many of them are right.",
       "A rider overtakes you with a message, slows, and waves. It is one of Clatter's.",
+      "Beyond the rise, the army's camp is coming into view, a grey smudge of tents and smoke, with the flags of three companies snapping above it in the wind. Somewhere in the middle of it a bugle is practising the same three notes over and over, and getting them a little better each time.",
+      "At the top of the rise, the wind carries the smell of smoke and boiled coffee from the camp, and a line of tents flaps and bulges in the breeze, like a row of sleeping animals stirring.",
+      "Beside the road, a wagon has tipped over into the ditch, and a dozen soldiers are heaving at its wheel, shouting out a rhythm in time with each heave, and the horses wait patiently in their traces.",
       "You could walk on, and think about it. Or you could walk on, and make notes."
      ],
      "audio": "audio/lore/book4-ch666.mp3",
-     "timing": {
-      "paras": [
-       [
-        6.18,
-        11.7
-       ],
-       [
-        12.2,
-        26.2
-       ],
-       [
-        26.7,
-        27.3
-       ],
-       [
-        27.8,
-        36.59
-       ],
-       [
-        37.09,
-        42.72
-       ],
-       [
-        43.82,
-        48.36
-       ]
-      ],
-      "cues": [
-       [
-        26.75,
-        "squelch",
-        1
-       ]
-      ],
-      "duration": 48.96
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -43151,49 +34654,13 @@ window.FGW_LORE = {
       "\"Four hundred and twelve. Four hundred and thirteen. And one short.\" She looks up. \"Strange. I counted twice.\"",
       "She has not seen you. She is looking at the pile, and the pile is looking back.",
       "The ledger under your arm is warm, as if it knew.",
-      "You could cover it quietly, and say nothing. Or you could tell the whole camp, and see what happens."
+      "On the tailgate, the pay chest is open, and beside it a small heap of spare buttons has been left by someone who was fiddling with the lid, and nobody has yet noticed that the lock is broken.",
+      "On the tailgate beside the open chest, a little bundle of rags has been left, and somebody's old scarf is tied round the bundle in a loose knot, as though it were meant to keep someone warm.",
+      "Down the road, the wagon's wheels leave deep tracks in the mud, and a small crowd of children runs alongside for a while, shouting the number of coins they think are in the chest.",
+      "You could take the second thread carefully, and count the wages again yourself, alone. Or you could take it curiously, and ask Clatter where she thinks the missing coin has gone."
      ],
      "audio": "audio/lore/book4-ch667.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.77,
-        10.55
-       ],
-       [
-        11.05,
-        24.09
-       ],
-       [
-        24.59,
-        25.19
-       ],
-       [
-        25.69,
-        32.73
-       ],
-       [
-        33.23,
-        37.95
-       ],
-       [
-        38.45,
-        42.03
-       ],
-       [
-        43.13,
-        48.98
-       ]
-      ],
-      "cues": [
-       [
-        24.64,
-        "click",
-        1
-       ]
-      ],
-      "duration": 49.58
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -43226,39 +34693,13 @@ window.FGW_LORE = {
       "*Crunch.*",
       "You think of the bolt, and the sound it made. You think of how much ends up in a bridge, and how little anyone sees.",
       "At the foundry gate the roof is open to the sky, and the great hall is full of sunbeams and soot. In the corner, a very small figure is sitting with a bundle in his lap.",
+      "Beside the path, a line of blackened beams has been stacked for firewood, and a child is sitting on the top one, swinging her legs and humming, while her mother sifts through the ash of a workshop with a sieve. Nobody is crying. Everybody seems to have decided that the work has to be done first and the crying can come after.",
+      "Around the old foundry gate, a row of chimneys stands black against the sky, and a crow is perched on the top of the tallest, watching the smoke drift away over the hills with a thoughtful eye.",
+      "On the step of the mill house, a basket of bread has been left out for anyone who passes, covered with a clean cloth, and a dog is lying beside it, watching the road with its nose in the air.",
       "You could walk on, and think it over. Or you could walk on, and make notes."
      ],
      "audio": "audio/lore/book4-ch668.mp3",
-     "timing": {
-      "paras": [
-       [
-        6.09,
-        12.19
-       ],
-       [
-        12.69,
-        22.17
-       ],
-       [
-        22.67,
-        23.69
-       ],
-       [
-        24.19,
-        30.95
-       ],
-       [
-        31.45,
-        41.29
-       ],
-       [
-        42.39,
-        46.85
-       ]
-      ],
-      "cues": [],
-      "duration": 47.45
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -43292,49 +34733,13 @@ window.FGW_LORE = {
       "\"My grandfather made it,\" he says, without looking up. \"It used to sing. It doesn't now. Everyone says it can't be mended.\"",
       "Behind him the ruined hall is full of falling light. Every gear and mould has been burnt black, and a hundred more bent things lie in heaps around.",
       "He holds the bird out to you with both hands.",
-      "You could mend them all, if people bring them. Or you could send him away, and get on with the great work."
+      "On the floor beside the boy, a row of tiny brass gears is laid out in order of size, each one bright and clean, and a single tooth that is bent has been set apart, carefully, on its own.",
+      "On the stone bench beside the ruined forge, a row of cracked mugs holds a handful of wild daisies, and a small bird has landed on the edge of one of them, taking a sip of the rainwater inside.",
+      "On the workshop bench, a small pot of glue has been left open, and the boy's fingers are sticky with it, and he is wiping them on his shirt, very carefully, so that the bird does not slip.",
+      "You could take the second thread carefully, and mend the bird with your own hands. Or you could take it curiously, and ask him where his grandfather learned to make such a thing."
      ],
      "audio": "audio/lore/book4-ch669.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.92,
-        10.59
-       ],
-       [
-        11.09,
-        22.29
-       ],
-       [
-        22.79,
-        23.39
-       ],
-       [
-        23.89,
-        32.69
-       ],
-       [
-        33.19,
-        41.87
-       ],
-       [
-        42.37,
-        45.64
-       ],
-       [
-        46.74,
-        52.73
-       ]
-      ],
-      "cues": [
-       [
-        22.84,
-        "tick",
-        1
-       ]
-      ],
-      "duration": 53.33
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -43367,39 +34772,13 @@ window.FGW_LORE = {
       "*Hum.*",
       "The lantern is quiet now, content. You think about what it asked, and what you said. You think about what you are for. By the second day you have an answer that is a little different, and a little better.",
       "At the third milestone you find Lisk, sitting on a stone with his hat on his knee, and a notebook.",
+      "On the crest of the hill a lone pine has grown bent by the wind, and its branches point towards the ring as if they were giving directions to anyone who needed them. Lisk, when he sees you looking, nods at the tree with approval, and says that it is the only true map in the whole valley.",
+      "Beside the blue light, a small clay pot holds a sprig of rosemary, and a bee comes to visit the flowers, hovering over the jar for a moment before it moves on towards the reeds.",
+      "On the crest of the plain, a flock of larks rises into the air, singing their hearts out, and the lantern's blue light flickers gently in answer, as if it were trying to sing too.",
       "You could walk on, and think it over. Or you could walk on, and make notes."
      ],
      "audio": "audio/lore/book4-ch670.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.69,
-        11.6
-       ],
-       [
-        12.1,
-        23.21
-       ],
-       [
-        23.71,
-        24.61
-       ],
-       [
-        25.11,
-        35.86
-       ],
-       [
-        36.36,
-        42.23
-       ],
-       [
-        43.33,
-        47.79
-       ]
-      ],
-      "cues": [],
-      "duration": 48.39
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -43433,43 +34812,12 @@ window.FGW_LORE = {
       "\"I have been trying to find it for nine years,\" says Lisk, without looking up. \"I am told it does not exist. I am told this a great deal.\"",
       "He glances at the blue light at your belt, and raises his eyebrows, very slightly.",
       "Lisk nods slowly. \"Ah. You have been talking to the Witch.\"",
+      "The map beside him is weighted at its corners with four smooth stones, and a fifth, rather larger, sits in the middle of the question mark, as if he had decided to keep that spot exactly where it is until someone came along to tell him what to do with it.",
+      "On the stone beside him, a pot of ink is open, and a quill pen has been dropped across the margin of the map, its nib still dark and wet, as if he had put it down in a hurry.",
       "You could take the second thread carefully, and sit down beside him. Or you could take it curiously, and ask what he knows."
      ],
      "audio": "audio/lore/book4-ch671.mp3",
-     "timing": {
-      "paras": [
-       [
-        6.05,
-        10.19
-       ],
-       [
-        10.69,
-        26.09
-       ],
-       [
-        26.59,
-        27.59
-       ],
-       [
-        28.09,
-        37.49
-       ],
-       [
-        37.99,
-        43.31
-       ],
-       [
-        43.81,
-        48.35
-       ],
-       [
-        49.45,
-        56.41
-       ]
-      ],
-      "cues": [],
-      "duration": 57.01
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -43502,39 +34850,13 @@ window.FGW_LORE = {
       "*Clip-clop.*",
       "You think about the girl, and what she sees. You think about how many people it takes to make a coin turn over. At the edge of town the road widens, and goes straight, and there, at the end of it, is a small white gate with a painted bar.",
       "By the gate is a cottage, and a lamp. It is not lit yet.",
+      "At the gate of the toll road, the keeper's little dog has come out to inspect the new arrival, and is standing with its nose an inch from your boots, deciding whether you are a friend. It sneezes, twice, and then wags its tail once, which everyone in the cottage seems to take as a formal recommendation.",
+      "On the cottage's windowsill, a row of small cups has been set out with a teapot, and a cat is sitting beside them, very upright, as if it were the chief guest of the afternoon.",
+      "Across the road, a small boy is sitting on a gatepost swinging his legs, and he waves at you with a stick, very seriously, as if he had been put there to keep an eye on the road.",
       "You could walk on, and think it over. Or you could walk on, and make notes."
      ],
      "audio": "audio/lore/book4-ch672.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.97,
-        11.34
-       ],
-       [
-        11.84,
-        20.97
-       ],
-       [
-        21.47,
-        22.65
-       ],
-       [
-        23.15,
-        35.75
-       ],
-       [
-        36.25,
-        40.35
-       ],
-       [
-        41.45,
-        45.91
-       ]
-      ],
-      "cues": [],
-      "duration": 46.51
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -43567,45 +34889,13 @@ window.FGW_LORE = {
       "*Clink.*",
       "The bar is down. The keeper, in the doorway of the cottage, is looking at the sky with careful interest. It is going to rain. It is going to be a cold night.",
       "The smallest child looks at you across the bar. She says nothing. She has a very serious face.",
-      "You could let them through, and think about the coin later. Or you could stop them at the bar, and hold to the rule."
+      "Behind the cart, a line of other travellers has begun to gather in the lane, quiet and patient, with their hats in their hands. Nobody in the line complains. A dog trots up and down beside them, sniffing at the wheels, and then sits down beside the grey pony as if to say that the matter is now in good hands.",
+      "Beside the bar, a bundle of brooms leans against the wall, and a child has tied a red ribbon round the handle of the nearest one, as though it were a flag marking a special occasion.",
+      "On the bar's post, a faded painted sign reads *Pay What You Can*, and somebody has added beneath it, in newer letters, *And Then Go On*, which the keeper seems to agree with.",
+      "You could take the second thread carefully, and let them through. Or you could take it curiously, and ask the keeper what she would have done."
      ],
      "audio": "audio/lore/book4-ch673.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.39,
-        9.85
-       ],
-       [
-        10.35,
-        24.98
-       ],
-       [
-        25.48,
-        26.08
-       ],
-       [
-        26.58,
-        35.8
-       ],
-       [
-        36.3,
-        42.34
-       ],
-       [
-        43.44,
-        49.58
-       ]
-      ],
-      "cues": [
-       [
-        25.53,
-        "click",
-        1
-       ]
-      ],
-      "duration": 50.18
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -43638,39 +34928,12 @@ window.FGW_LORE = {
       "*Splash.*",
       "You think about the book, and the cross, and the bean. You think about the soldier in the grave field, and what he asked. At every milestone you find yourself checking the pocket, to see that the paper is still there.",
       "At the third milestone, a very old man in a very long coat is sitting on the wall, eating an apple.",
+      "On the far side of the wall, the next valley opens out in a long green fold, and a line of white cottages is just visible at the bottom, with smoke rising from one of them, straight and thin. The old man on the wall points his apple at it, and then at you, and nods, as though he had been expecting you to arrive exactly at this point in the road.",
+      "On the wall at the edge of the road, an old tin sign reads *No Entry, Except By Invitation*, and somebody has scratched a tiny bean beneath the words, and nobody has come to scrape it off.",
       "You could walk on, and think it over. Or you could walk on, and make notes."
      ],
      "audio": "audio/lore/book4-ch674.mp3",
-     "timing": {
-      "paras": [
-       [
-        6.03,
-        12.09
-       ],
-       [
-        12.59,
-        25.56
-       ],
-       [
-        26.06,
-        27.1
-       ],
-       [
-        27.6,
-        38.91
-       ],
-       [
-        39.41,
-        45.64
-       ],
-       [
-        46.74,
-        51.2
-       ]
-      ],
-      "cues": [],
-      "duration": 51.8
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -43704,43 +34967,12 @@ window.FGW_LORE = {
       "\"I have kept it for a long time,\" he says, in his gravel-in-a-bucket voice. \"I do not read. I do not remember the name. But I know the address.\"",
       "He holds it out. It is sealed with a lump of red wax, and the paper is brown with age.",
       "\"Will you take it?\"",
-      "You could deliver it, as he asks. Or you could keep it, and see what it says."
+      "Behind the old soldier, the grave field lies quiet under the morning light, and a single bean has come up in the row beside the cross, very green against the dark earth. The first riser does not turn to look at it. He is watching you, with the patient attention of a man who has waited a great many years for a single sensible errand.",
+      "On the low wall beside the grave field, a line of wooden crosses is leaning in the wind, each one carved with a simple flower, and one of them has a fresh bunch of wild thyme tied to its top.",
+      "You could take the second thread carefully, and deliver it as he asks. Or you could take it curiously, and read what it says before you go."
      ],
      "audio": "audio/lore/book4-ch675.mp3",
-     "timing": {
-      "paras": [
-       [
-        6.2,
-        11.3
-       ],
-       [
-        11.8,
-        26.86
-       ],
-       [
-        27.36,
-        28.32
-       ],
-       [
-        28.82,
-        38.06
-       ],
-       [
-        38.56,
-        44.24
-       ],
-       [
-        44.74,
-        46.21
-       ],
-       [
-        47.31,
-        52.09
-       ]
-      ],
-      "cues": [],
-      "duration": 52.69
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -43773,39 +35005,13 @@ window.FGW_LORE = {
       "*Clip-clop.*",
       "You think about the boy's name, and what he said about the path. You think about the sort of captain who is afraid of a ladle. By the second hour you have decided something, and then forgotten, and then decided it again.",
       "At the last bend, the river glitters, and a figure in bright armour is standing in the shallows with a sword over one shoulder.",
+      "Ahead, the ford has come into view, wide and shining, with the stepping stones glinting under the water. A row of geese is walking across them in single file, unhurried, as if the crossing had been arranged for their convenience alone.",
+      "On the ford's sandy bank, a row of wooden posts has been driven into the mud to mark the crossing, each one painted in a different colour, and a sparrow is sitting on the bluest one, singing its heart out.",
+      "On the bank, a boy with a fishing rod is standing very still, and beside him a patient old dog sits with its ears pricked, watching the water with the same quiet concentration.",
       "You could walk on, and think it over. Or you could walk on, and make notes."
      ],
      "audio": "audio/lore/book4-ch676.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.75,
-        11.06
-       ],
-       [
-        11.56,
-        22.87
-       ],
-       [
-        23.37,
-        24.54
-       ],
-       [
-        25.04,
-        36.63
-       ],
-       [
-        37.13,
-        44.45
-       ],
-       [
-        45.55,
-        50.0
-       ]
-      ],
-      "cues": [],
-      "duration": 50.6
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -43838,39 +35044,12 @@ window.FGW_LORE = {
       "*Splash.*",
       "\"I have heard you are the best at the ford,\" he calls, in a very big voice. \"I have come a long way to find out.\"",
       "The thin boy, behind you, tugs your sleeve and whispers: \"He has been practising his speech all morning. I heard him.\"",
-      "You could play fair, and hear him out. Or you could win at any cost."
+      "On the bank, a small crowd has gathered with baskets of bread and a barrel of cider, and a boy is standing on a tree stump, shouting the champion's name at the top of his voice. The champion looks round at the crowd, and then at the water, and then at you, and seems to be trying very hard not to look pleased.",
+      "On the bank beside the champion, a bench has been set up for the spectators, and a small dog is sitting on it with its tongue out, watching the water with great attention and no intention of going home.",
+      "You could take the second thread carefully, and hear him out, fairly. Or you could take it curiously, and ask whether he really has been practising."
      ],
      "audio": "audio/lore/book4-ch677.mp3",
-     "timing": {
-      "paras": [
-       [
-        6.01,
-        10.02
-       ],
-       [
-        10.52,
-        25.58
-       ],
-       [
-        26.08,
-        27.13
-       ],
-       [
-        27.63,
-        34.98
-       ],
-       [
-        35.48,
-        42.66
-       ],
-       [
-        43.76,
-        47.9
-       ]
-      ],
-      "cues": [],
-      "duration": 48.5
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -43903,39 +35082,13 @@ window.FGW_LORE = {
       "*La, la.*",
       "You think about the stool, and the song. You think about the way two languages fit when nobody is looking. By noon you have worked out a new verse, in your head, and by the afternoon you have forgotten it.",
       "On the top of the hill there is a tent, very large, and in front of it a stool, and on the stool a very still figure with its chin on its chest.",
+      "On the top of the hill, a wooden stool sits beside the tent, and a red cloth has been tied to one of its legs, fluttering in the wind to mark the place where the visitor should stop and rest.",
+      "Along the hill path, a line of pale birch trees rustles in the breeze, and their silver bark catches the sun in soft flashes, one after another, as the visitor climbs towards the tent.",
+      "Along the hill path, a line of young trees has been planted, each one staked and tied, and a girl with a watering can is moving slowly down the row, giving each one a careful drink.",
       "You could walk on, and think it over. Or you could walk on, and make notes."
      ],
      "audio": "audio/lore/book4-ch678.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.5,
-        11.11
-       ],
-       [
-        11.61,
-        24.53
-       ],
-       [
-        25.03,
-        26.25
-       ],
-       [
-        26.75,
-        37.52
-       ],
-       [
-        38.02,
-        46.37
-       ],
-       [
-        47.47,
-        51.92
-       ]
-      ],
-      "cues": [],
-      "duration": 52.52
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -43969,43 +35122,12 @@ window.FGW_LORE = {
       "\"Who,\" says Mott, without opening his eyes, \"taught you that tune?\"",
       "It is a quite ordinary voice. It is not at all sleepy. It is the voice of someone who has been awake for years, and has only been resting his eyes.",
       "The thin bird in the tree above the tent stops singing. Everybody is listening.",
-      "You could answer plainly, and see what comes next. Or you could answer slyly, and see if he notices."
+      "Beside the tent, a row of empty tin cups is set out on a bench, each one with a little brass bell hung from its handle, so that the faintest breeze sets them all chiming very softly together. Mott does not stir at the sound, but the corner of his mouth lifts, very slightly, as if the bells were a joke he had been told years ago and still enjoys.",
+      "Beside the tent, a long line of tin cups hangs from a rope, each one with a name scratched on its side, and the wind moves them gently together, so that they chime like a row of small bells.",
+      "You could take the second thread carefully, and answer plainly. Or you could take it curiously, and answer slyly, to see whether he notices."
      ],
      "audio": "audio/lore/book4-ch679.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.24,
-        9.51
-       ],
-       [
-        10.01,
-        25.22
-       ],
-       [
-        25.72,
-        27.25
-       ],
-       [
-        27.75,
-        34.23
-       ],
-       [
-        34.73,
-        43.4
-       ],
-       [
-        43.9,
-        49.1
-       ],
-       [
-        50.2,
-        56.35
-       ]
-      ],
-      "cues": [],
-      "duration": 56.95
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -44038,45 +35160,12 @@ window.FGW_LORE = {
       "*Crack.*",
       "The hermit does not shout. The hermit only turns the pot a little on its hook, and says, to the fire, \"A rule is a promise somebody made to the forest. The forest keeps its side, mostly.\"",
       "The fire burns well. Nothing about it is wrong. You simply feel that you have said something rude in a very large room.",
+      "Down by the fire the hermit's pot begins to bubble over, and the crow lands on the rim and eats a single bean from the edge of the foam. Nobody else in the clearing seems to think it strange, and the hermit only pushes the pot a little further from the crow, as if to say that some rules are for birds as well.",
+      "At the foot of the tree, a bowl of water has been left out, and a few crumbs of bread float on its surface, and a small bird is taking them one at a time, keeping a careful eye on the hermit.",
       "You could go back to the road, with a good branch and a quiet wood. Or you could put it right, and tie the branch back."
      ],
      "audio": "audio/lore/book4-ch680.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.03,
-        8.21
-       ],
-       [
-        8.71,
-        21.46
-       ],
-       [
-        21.96,
-        22.56
-       ],
-       [
-        23.06,
-        35.91
-       ],
-       [
-        36.41,
-        43.49
-       ],
-       [
-        44.59,
-        51.12
-       ]
-      ],
-      "cues": [
-       [
-        22.01,
-        "crack",
-        1
-       ]
-      ],
-      "duration": 51.72
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -44109,45 +35198,13 @@ window.FGW_LORE = {
       "*Clink.*",
       "After a while, the tall woman puts down her mug, wipes her hands, and walks back along the bank with her five friends. They do not look round. The girl scrapes the pot into the river, and the fish come to eat it.",
       "You are safe. Nothing has happened. It is a very empty sort of safe.",
+      "Along the bank, the Works' scout has come down from his tree and is standing at the water's edge with his spear grounded, watching the girl wash the pot. He does not come any closer. Every now and then he looks back over his shoulder, towards the trees, as though he expects someone to call him away, and nobody does.",
+      "Along the river bank, a row of tin pots has been left upturned to dry, and a sparrow has built its nest in the handle of the largest one, and is shouting at the soldiers to keep their distance.",
+      "On the far bank, a scout is climbing down from his tree, slowly, with his spear held out to one side for balance, and he stops at the water's edge to watch the girl wash the pot.",
       "You could go back to the road, as you were. Or you could put the spear down, and ask for a bowl."
      ],
      "audio": "audio/lore/book4-ch681.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.43,
-        8.87
-       ],
-       [
-        9.37,
-        22.93
-       ],
-       [
-        23.43,
-        24.03
-       ],
-       [
-        24.53,
-        35.78
-       ],
-       [
-        36.28,
-        40.97
-       ],
-       [
-        42.07,
-        47.43
-       ]
-      ],
-      "cues": [
-       [
-        23.48,
-        "click",
-        1
-       ]
-      ],
-      "duration": 48.03
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -44180,45 +35237,13 @@ window.FGW_LORE = {
       "*Clink.*",
       "Greaves is across the yard in four strides. She looks at Bea, and at you, and says, very quietly, \"Hard is not the same as cruel. I should know. I have been both.\"",
       "Bea does not cry. She picks up the whistle and walks to the wall and stands with her face to the stones.",
+      "Outside the yard, the rain has started again, a thin cold drizzle that beads the top of the wall and runs in little streams down the stones. The batch has gone quiet, and in the silence you can hear Bea's breathing against the wall, slow and careful, as if she were counting it.",
+      "On the drill yard's wall, a row of whistles hangs from pegs, each one a different shape, and the captain has labelled them with the names of the batch members who will be using them, in careful capitals.",
+      "On the drill yard's gate, a row of small boots has been hung up to dry, one pair for each trainee, and the rain drips steadily from the toes onto the cobbles below.",
       "You could go back to the yard, and the Ash Road. Or you could sit with her, and start again slowly."
      ],
      "audio": "audio/lore/book4-ch682.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.65,
-        8.99
-       ],
-       [
-        9.49,
-        22.64
-       ],
-       [
-        23.14,
-        23.74
-       ],
-       [
-        24.24,
-        34.04
-       ],
-       [
-        34.54,
-        40.5
-       ],
-       [
-        41.6,
-        47.29
-       ]
-      ],
-      "cues": [
-       [
-        23.19,
-        "click",
-        1
-       ]
-      ],
-      "duration": 47.89
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -44251,39 +35276,13 @@ window.FGW_LORE = {
       "*Cough.*",
       "The captain, in his bed, turns his head on the pillow and looks at you. He does not ask why. He looks rather like a man who has put down a heavy plate and found it was empty.",
       "You have the song in your pocket. It is warm, and no use there.",
+      "Outside the window the Keep's bell rings for the end of the evening round, and the nurses begin to move between the beds with their lamps, one by one, the way they always do. The captain turns his face to the light and closes his eyes, and the Horde boy, very quietly, begins to hum the tune again, only to himself.",
+      "On the bedside table, a small glass vase holds a single white rose, its petals just beginning to open, and someone has placed a folded card beside it with a name written on the front in neat letters.",
+      "On the bedside table, a tin cup of cold water is sitting in a patch of sunlight, and the sunlight shines through it onto the blanket in a bright wavering circle.",
       "You could go back to the long table, and the Keep. Or you could hum the first line, and let them take it."
      ],
      "audio": "audio/lore/book4-ch683.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.43,
-        9.25
-       ],
-       [
-        9.75,
-        24.85
-       ],
-       [
-        25.35,
-        26.29
-       ],
-       [
-        26.79,
-        36.5
-       ],
-       [
-        37.0,
-        41.07
-       ],
-       [
-        42.17,
-        48.15
-       ]
-      ],
-      "cues": [],
-      "duration": 48.75
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -44316,39 +35315,13 @@ window.FGW_LORE = {
       "*Hiss.*",
       "Ivo takes the cup out of your hand, very gently. Without a word they fetch the cold cup from the sill, the one that has been under the stars, and hold it to his mouth. It takes till morning. The fever breaks late, and slowly, and he lives.",
       "Nobody says anything. The rule was never about being right. It was about not being in a hurry.",
+      "At the foot of the bed, the boy's mother has fallen asleep sitting upright on a stool, with her hands still folded in her lap as if she were holding something invisible. Ivo draws the blanket up round her shoulders and then, with a small smile, sets the empty cold cup gently on the sill beside her.",
+      "On the sill of the ward window, a row of small green seedlings has been planted in cracked teacups, and the nurse has been watering them every morning with the last drops from the kettle.",
+      "On the stove, a second pot is simmering quietly, and its lid rattles every so often as the steam pushes against it, as though something inside were trying to get out.",
       "You could go back to the road, as you were. Or you could make the cold cup now, and wait for the stars."
      ],
      "audio": "audio/lore/book4-ch684.mp3",
-     "timing": {
-      "paras": [
-       [
-        4.92,
-        9.49
-       ],
-       [
-        9.99,
-        22.83
-       ],
-       [
-        23.33,
-        24.22
-       ],
-       [
-        24.72,
-        37.91
-       ],
-       [
-        38.41,
-        44.36
-       ],
-       [
-        45.46,
-        51.22
-       ]
-      ],
-      "cues": [],
-      "duration": 51.82
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -44381,39 +35354,13 @@ window.FGW_LORE = {
       "*Rustle.*",
       "The ward is quiet. Somebody blows out a candle. In the dark the dragon is still in his cave, unread, and the boy's shoulders are very small under the blanket.",
       "You can hear him breathing, carefully, the way people do when they are not crying.",
+      "On the next bed, a small girl with a plaster on her knee has been listening with her eyes very wide, and when the page is skipped she frowns and holds up one finger, very seriously, as if to say that she has been keeping count and the dragon is owed a turn.",
+      "On the nurse's trolley, a row of bandages has been rolled into neat white spirals, and a small bell rests on the top one, waiting to be rung when the next patient comes in through the door.",
+      "On the window ledge, a clay pot holds a row of cuttings in water, each one with a tiny white root, and the nurse has written the name of each plant on a card tied to its stem.",
       "You could go back to the road, and the lanterns. Or you could go back to the page, and read it to him again."
      ],
      "audio": "audio/lore/book4-ch685.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.33,
-        8.72
-       ],
-       [
-        9.22,
-        22.4
-       ],
-       [
-        22.9,
-        23.93
-       ],
-       [
-        24.43,
-        33.56
-       ],
-       [
-        34.06,
-        38.96
-       ],
-       [
-        40.06,
-        46.1
-       ]
-      ],
-      "cues": [],
-      "duration": 46.7
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -44446,39 +35393,13 @@ window.FGW_LORE = {
       "*Swish, swish.*",
       "Bartle never sees the line. The flour keeps going over the hill at night, a sack at a time, and the ledger keeps looking neat. Nothing is wrong, exactly. Nothing is right either.",
       "At supper, Corin does not look up from his bowl, and you cannot think what to say.",
+      "Across the mill yard, a cart is being loaded in the dark, and a lantern sways over the sacks while somebody counts them out loud, one, two, three, very steadily, as if the number itself were something to be trusted. Nobody in the yard looks towards the mill house, and nobody looks away from it either.",
+      "On the mill's wall, a row of hooks holds old sacks in a neat stack, each one stamped with the mill's mark, and a small cobweb has been spun between two of them, glittering with dew.",
+      "Beyond the stack, a narrow ledge runs along the mill wall, and a row of pigeons is sitting on it, cooing softly to one another, waiting for the sacks to be carried out for the morning.",
       "You could go back to the mill, and carry on. Or you could take the little book to Bartle after all."
      ],
      "audio": "audio/lore/book4-ch686.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.33,
-        8.76
-       ],
-       [
-        9.26,
-        20.27
-       ],
-       [
-        20.77,
-        22.54
-       ],
-       [
-        23.04,
-        33.43
-       ],
-       [
-        33.93,
-        38.9
-       ],
-       [
-        40.0,
-        45.61
-       ]
-      ],
-      "cues": [],
-      "duration": 46.21
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -44511,39 +35432,13 @@ window.FGW_LORE = {
       "*Ha, ha, ha.*",
       "Clatter's ears go red, then her neck. She puts down her ladle. She does not say anything. She does not count aloud again for a week.",
       "It was only meant as a joke. But you watch her walk to the end of the line, very straight, and you find it is not funny at all.",
+      "Down at the far end of the table, a young trainee has stopped eating altogether, and is staring at her plate with her ears burning. The sergeant beside her pats her on the back, gruffly, and tells her not to mind, that the captain once dropped a whole cauldron of stew on the Iron Captain's boots, and nobody ever let her forget it.",
+      "On the long table, someone has set a row of small mugs filled with cider, and a little paper flag on each one says *Counted Twice*, which nobody seems quite certain how to pronounce.",
+      "At the end of the table, a young soldier has begun to laugh quietly into his cup, and the laugh goes round the table in a slow wave, until nobody can say who started it.",
       "You could go back to the army, and its road. Or you could say sorry to Clatter, in private."
      ],
      "audio": "audio/lore/book4-ch687.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.15,
-        8.21
-       ],
-       [
-        8.71,
-        21.57
-       ],
-       [
-        22.07,
-        23.93
-       ],
-       [
-        24.43,
-        32.13
-       ],
-       [
-        32.63,
-        39.65
-       ],
-       [
-        40.75,
-        46.29
-       ]
-      ],
-      "cues": [],
-      "duration": 46.89
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -44576,39 +35471,13 @@ window.FGW_LORE = {
       "*Creak.*",
       "By dusk you can hear them, a thousand little taps going round your head. You think of the bridge, and the crack that sings flat. You sit up in the dark with your hands over your ears.",
       "In the morning the wagon is a day down the road, and there is nothing to do but wait.",
+      "On the road below the forge, the carter's whistle fades into the morning, and a dog barks after the wagon for a while and then gives up. The crates rock on their axles, and the sound of their wheels is a dull steady knock, which you can feel in your teeth long after the sound itself has gone away down the valley.",
+      "On the crates by the wagon, a pile of fresh straw has been laid to cushion the bolts, and a small cat has made its bed on top of the pile, purring steadily at the passing carters.",
+      "Along the road, a line of wooden posts marks the way the wagons should go, each one with a small painted arrow, and a single bird has built its nest on top of the tallest one.",
       "You could go back to the forge, and carry on. Or you could run after the wagon, and pull the crate back."
      ],
      "audio": "audio/lore/book4-ch688.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.37,
-        8.14
-       ],
-       [
-        8.64,
-        20.01
-       ],
-       [
-        20.51,
-        21.47
-       ],
-       [
-        21.97,
-        31.74
-       ],
-       [
-        32.24,
-        37.34
-       ],
-       [
-        38.44,
-        44.31
-       ]
-      ],
-      "cues": [],
-      "duration": 44.91
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -44641,39 +35510,14 @@ window.FGW_LORE = {
       "*Scuff.*",
       "The great work goes on. The tanks are good. The orders are filled. Sela, in the doorway, says nothing, and goes on saying nothing all afternoon.",
       "By evening the yard is very big and very clean. The shelf where the toys sat is empty.",
+      "At the gate, the stout woman who was watching the boy's shoes rattle up the lane comes out to lock it, and stops, and stands looking at the empty yard for a long while, with the keys dangling from her fist. Then she walks back inside without locking anything at all.",
+      "On the yard's far wall, a painted board lists the day's work in chalk, and under it, in a child's hand, someone has written *Toys: Tomorrow*, with a drawing of a bird beside it.",
+      "On the broken shelf, a row of tin soldiers has been arranged in a neat line, each one with a single toy horse beside it, and a child's handprint is pressed into the dust on the next shelf down.",
+      "On the yard's far wall, a chalk drawing of a tiny cart has been left half finished, with the wheels still missing, and somebody has added a small brass bird perched on the axle.",
       "You could go back to the foundry, and its great work. Or you could call the boy back."
      ],
      "audio": "audio/lore/book4-ch689.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.26,
-        8.42
-       ],
-       [
-        8.92,
-        22.23
-       ],
-       [
-        22.73,
-        23.67
-       ],
-       [
-        24.17,
-        32.47
-       ],
-       [
-        32.97,
-        38.81
-       ],
-       [
-        39.91,
-        44.84
-       ]
-      ],
-      "cues": [],
-      "duration": 45.44
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -44706,39 +35550,13 @@ window.FGW_LORE = {
       "*Hum.*",
       "It rises out of your jar, and hangs a moment in front of your face. Then it drifts back towards the reeds, quite slowly, with no hurry at all, and the water takes it.",
       "The Witch, at her door, does not wave. She only lowers one hand. You have the empty jar, and a very clever answer, and no one to say it to.",
+      "On the boardwalk, the lanterns of the other jars have begun to fade one by one, as the night thins out over the marsh. The reeds are quiet. Somewhere far off a fish breaks the surface, and the ring it leaves spreads out across the still black water and is gone before it reaches the shore.",
+      "On the boardwalk rail, a row of small glass jars catches the last of the lantern light, and each one has a tiny blue spark drifting slowly inside it, like a sleepy firefly.",
+      "On the boardwalk rail, a single feather has been caught in the wind, and it drifts down slowly over the water, turning once, twice, and settling on the surface where the jars are reflected.",
       "You could go back to the tower, and the school. Or you could try again, plainly."
      ],
      "audio": "audio/lore/book4-ch690.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.11,
-        8.4
-       ],
-       [
-        8.9,
-        21.44
-       ],
-       [
-        21.94,
-        22.84
-       ],
-       [
-        23.34,
-        32.96
-       ],
-       [
-        33.46,
-        41.8
-       ],
-       [
-        42.9,
-        47.7
-       ]
-      ],
-      "cues": [],
-      "duration": 48.3
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -44771,39 +35589,13 @@ window.FGW_LORE = {
       "*Crunch.*",
       "It is not fear exactly. It is a feeling that something too large has been offered, too soon, and that it will keep. It will. But the long grass is cold, and the miles are long, and you keep seeing the arch against the sky.",
       "Lisk, at last, says, very gently: \"I shan't mention it. If you would rather not.\"",
+      "On the rise above the snow, a single crow sits on a fence post, watching the two of you go down the hill. It does not call out. It simply turns its head, slowly, from one of you to the other, and then back again, as if it were trying to decide which of you would be the more reliable person to carry a message.",
+      "At the foot of the rise, the grass is white with frost, and a row of small footprints leads away from the arch, dwindling into the distance, as if someone had walked home alone.",
+      "Behind you, the ring glows silver through the snow, and the snow falls softly on the place where it stands, covering its footprints one by one as you walk away.",
       "You could go back to the road, with the secret. Or you could turn round, and walk back up to the snow."
      ],
      "audio": "audio/lore/book4-ch691.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.09,
-        7.78
-       ],
-       [
-        8.28,
-        21.21
-       ],
-       [
-        21.71,
-        22.73
-       ],
-       [
-        23.23,
-        35.33
-       ],
-       [
-        35.83,
-        41.68
-       ],
-       [
-        42.78,
-        48.46
-       ]
-      ],
-      "cues": [],
-      "duration": 49.06
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -44836,45 +35628,14 @@ window.FGW_LORE = {
       "*Tap.*",
       "She does not ask for it. She picks up the little slate and chalks one word on it, and turns it round: *Oh.*",
       "Her mother, in the back, has stopped polishing the candlestick. The shop has gone very quiet. The book is heavy against your ribs.",
+      "Through the shop window, the lamps of the street have come on, and the rain has turned them into a row of soft gold blurs along the wet cobbles. Somewhere a door closes, and then another, and the sound carries across the square as clearly as a bell.",
+      "On the counter, a small tin box holds a row of paper slips, each one written in a round hand, and the shopkeeper's daughter has put a copper on top of the box to keep it from blowing away.",
+      "On the counter, a pair of small brass scales sits beside the box, and one of the pans is holding a single green leaf, perfectly balanced against the weights, as though the shop kept a secret tally.",
+      "On the shelf behind the counter, a row of small brass bells has been arranged in order of size, each one tied with a thread of a different colour, and the shopkeeper's daughter has a list of who owns which.",
       "You could go back to the road, with the book. Or you could put it back on the counter."
      ],
      "audio": "audio/lore/book4-ch692.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.24,
-        7.89
-       ],
-       [
-        8.39,
-        20.95
-       ],
-       [
-        21.45,
-        22.05
-       ],
-       [
-        22.55,
-        29.01
-       ],
-       [
-        29.51,
-        36.77
-       ],
-       [
-        37.87,
-        42.6
-       ]
-      ],
-      "cues": [
-       [
-        21.5,
-        "tap",
-        1
-       ]
-      ],
-      "duration": 43.2
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -44907,45 +35668,13 @@ window.FGW_LORE = {
       "*Clink.*",
       "Nobody is rude about it. The cart waits for a long time in the rain, and then it turns, very slowly, and goes back the way it came. The smallest child watches you over the tailboard until the road bends.",
       "You have kept the rule. The tin has not a penny more in it. The lamp in the window has been put out.",
+      "On the far side of the bar, the lane runs away into a grey wet evening, and the cart's wheels make a long thin sound on the stones, like a question being asked slowly. The pony does not look back. The little girl does, once more, and lifts her hand, and then it is gone round the bend.",
+      "On the bar's post, a small painted sign reads *Please ring for the keeper*, and a second sign underneath says *He is probably in the garden*, and the bell beside it is quite clearly not used very often.",
+      "On the post beside the bar, somebody has hung a small lantern, lit and burning, and the lantern's glow falls across the empty road, where the cart's tracks are already filling with rain.",
       "You could go back to the road, and the Keep. Or you could lift the bar."
      ],
      "audio": "audio/lore/book4-ch693.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.43,
-        9.1
-       ],
-       [
-        9.6,
-        20.52
-       ],
-       [
-        21.02,
-        21.62
-       ],
-       [
-        22.12,
-        33.79
-       ],
-       [
-        34.29,
-        40.18
-       ],
-       [
-        41.28,
-        45.42
-       ]
-      ],
-      "cues": [
-       [
-        21.07,
-        "click",
-        1
-       ]
-      ],
-      "duration": 46.02
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -44978,39 +35707,13 @@ window.FGW_LORE = {
       "*Scritch.*",
       "It is true. That is the trouble with it. The more you read, the more the hut seems to fill with the quiet of the field, and Crow's chair empty in the corner, and the bean rows going away into the night.",
       "You blow out the candle. You do not feel better. You feel that something has been pointed out to you, and not mended.",
+      "Below the herb shed, the grave field lies silent under the first frost, and every stone in its rows has a small white crown of rime on top, as if the whole field had been waiting all night for someone to come out and see it properly.",
+      "On the herb shed's shelf, a row of small brown jars stands in silence, each one stoppered with a cork, and the candle on the bench throws long shadows across their labels, which are hard to read.",
+      "On the shelf in the herb shed, a row of small brown seed packets is labelled in Oda's handwriting, and one of them has a note tucked under it that reads *Plant in spring*.",
       "You could go back to the road, with the page. Or you could take it back to the field, and bury it."
      ],
      "audio": "audio/lore/book4-ch694.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.73,
-        8.78
-       ],
-       [
-        9.28,
-        20.95
-       ],
-       [
-        21.45,
-        22.47
-       ],
-       [
-        22.97,
-        33.64
-       ],
-       [
-        34.14,
-        40.63
-       ],
-       [
-        41.73,
-        47.02
-       ]
-      ],
-      "cues": [],
-      "duration": 47.62
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -45044,43 +35747,13 @@ window.FGW_LORE = {
       "\"Is that all?\"",
       "You say yes. She looks at you for a long moment, and does not say what she knows. She makes the tea. She does not tie a ribbon on your wrist. When you leave, she stands at the door and watches you go all the way to the gate.",
       "The line is warm in your sleeve, and it weighs a great deal.",
+      "On the windowsill beside the tea caddy, a small enamel cup sits with its handle turned towards the room, as if someone were expecting a guest to come and drink from it. The rain has stopped, and the light through the window is clean and grey, and every drop on the glass is catching a little of it.",
+      "On the table, a small silver spoon has been left beside the teacup, and the light catches its bowl, throwing a tiny bright reflection onto the wall, where it wavers gently as the kettle sings.",
+      "On the table, a small brown teapot is steaming gently beside a plate of biscuits, and the girl has placed a clean spoon beside each cup, as though she expected company for the whole afternoon.",
       "You could go back to the road, with it. Or you could give her the last line, and ask her to forgive you."
      ],
      "audio": "audio/lore/book4-ch695.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.28,
-        8.16
-       ],
-       [
-        8.66,
-        20.44
-       ],
-       [
-        20.94,
-        21.72
-       ],
-       [
-        22.22,
-        23.48
-       ],
-       [
-        23.98,
-        35.6
-       ],
-       [
-        36.1,
-        40.07
-       ],
-       [
-        41.17,
-        46.68
-       ]
-      ],
-      "cues": [],
-      "duration": 47.28
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -45113,39 +35786,13 @@ window.FGW_LORE = {
       "*Clatter.*",
       "At the first bend you look back. He is standing on the ridge against the sky, a thin dark shape with a ladle over his shoulder, and he does not wave. The goat track goes up behind him into the cloud.",
       "The company is silent. Somebody, quietly, stops humming.",
+      "Above the goat track the cloud has come down over the ridge, and somewhere in it a bell is ringing, very faintly, the sound of goats being brought home for the night. The company's wagons roll on along the flat road below, and nobody speaks until the bell has stopped.",
+      "At the bottom of the road, a line of cypress trees stands in a neat row beside the path, dark and tall, and a flock of starlings is sitting in their tops, chattering together as the light fades.",
+      "On the gate of the farm, a painted sign shows a little horse and cart, and beneath it the words *Carts Welcome*, and a stray goat has been nibbling at the corner of the sign for some time.",
       "You could go back to the road, as you were. Or you could run back up, and ask him to lead."
      ],
      "audio": "audio/lore/book4-ch696.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.15,
-        9.1
-       ],
-       [
-        9.6,
-        21.53
-       ],
-       [
-        22.03,
-        23.05
-       ],
-       [
-        23.55,
-        34.6
-       ],
-       [
-        35.1,
-        39.26
-       ],
-       [
-        40.36,
-        45.63
-       ]
-      ],
-      "cues": [],
-      "duration": 46.23
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -45178,39 +35825,13 @@ window.FGW_LORE = {
       "*Tink.*",
       "Nobody cheers. The pedlar stops with a pie in the air. The three old women lower their stools. In the shallows, the champion wipes his face and looks at you with something between hurt and puzzlement.",
       "The stranger on the camp stool does not make a mark. She closes the notebook, and holds the towel on her knee, and waits.",
+      "Behind the crowd, the three old women are counting their stools, one by one, and putting them back in their places, and quietly agreeing that they have never seen a champion take a fall so gracefully before. The pedlar, very slowly, begins to sell his last pie again.",
+      "On the edge of the bank, a line of small wooden stools has been placed for the crowd, and somebody has laid a folded towel across the back of the nearest one, neatly, as though for a guest of honour.",
+      "Along the bank, a line of poplars stands tall and silver in the breeze, and a boy has climbed to the top of one of them to see the crowd, waving his cap wildly at everybody below.",
       "You could go back to the road, with a win. Or you could offer him a rematch, fair this time."
      ],
      "audio": "audio/lore/book4-ch697.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.2,
-        8.61
-       ],
-       [
-        9.11,
-        19.78
-       ],
-       [
-        20.28,
-        21.24
-       ],
-       [
-        21.74,
-        32.75
-       ],
-       [
-        33.25,
-        40.5
-       ],
-       [
-        41.6,
-        46.85
-       ]
-      ],
-      "cues": [],
-      "duration": 47.45
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -45243,45 +35864,13 @@ window.FGW_LORE = {
       "*Clink.*",
       "Grub does not say anything. He walks out into the snow with his hat in his hands, and stands by the donkey with his back to the building. The sacks go on the cart. They are full, and the village will eat.",
       "It will also be very poor next spring, and he knows it, and so do you.",
+      "Outside the council door, the snow has begun to fall in large soft flakes, and the children of the village are running out into it with their hands held out, catching the flakes on their palms and shrieking with delight. Grub watches them through the window, and smiles, and does not come in.",
+      "On the council table, a small brass bell sits beside a ledger, and the clerk has pinned a sprig of holly to the cover of the ledger, which he touches every time he turns a page.",
+      "On the council table, a jug of water and a row of plain glasses sit waiting, and a small cloth has been folded over the top of the jug to keep the flies from the cool liquid inside.",
       "You could go back to the road, with a good price. Or you could take it back to the council, and halve it."
      ],
      "audio": "audio/lore/book4-ch698.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.24,
-        8.59
-       ],
-       [
-        9.09,
-        20.72
-       ],
-       [
-        21.22,
-        21.82
-       ],
-       [
-        22.32,
-        33.15
-       ],
-       [
-        33.65,
-        38.22
-       ],
-       [
-        39.32,
-        45.01
-       ]
-      ],
-      "cues": [
-       [
-        21.27,
-        "click",
-        1
-       ]
-      ],
-      "duration": 45.61
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -45315,43 +35904,13 @@ window.FGW_LORE = {
       "Mott takes a breath. \"Good. Now the true one.\"",
       "Then the eye closes, and the snore resumes, as if nothing had been said. Hobb, across the fire, is carefully looking at his boots.",
       "It is the kindest way anyone has ever caught you out, and you feel it all the way to your toes.",
+      "On the far side of the fire, the captain's plume has gone quite still, and a faint breath of wind moves through the trees above the tent and lifts the loose corner of the blanket, and the blanket settles back down with a soft sigh, as if the question had been answered at last.",
+      "On the stone beside the captain's stool, a small cup of water has been set down with a leaf floating on it, and the leaf turns very slowly in the still air, as though it were keeping time with the sleeping man.",
+      "Beyond the captain's stool, a row of small white candles has burned down to stubs, and a moth has blundered into the last one, and is fluttering weakly against the cooling wax, unwilling to give up.",
       "You could go back to the road, as you were. Or you could answer again, plainly."
      ],
      "audio": "audio/lore/book4-ch699.mp3",
-     "timing": {
-      "paras": [
-       [
-        5.39,
-        8.87
-       ],
-       [
-        9.37,
-        21.06
-       ],
-       [
-        21.56,
-        23.09
-       ],
-       [
-        23.59,
-        28.35
-       ],
-       [
-        28.85,
-        36.53
-       ],
-       [
-        37.03,
-        42.74
-       ],
-       [
-        43.84,
-        48.47
-       ]
-      ],
-      "cues": [],
-      "duration": 49.07
-     },
+     "timing": null,
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -45373,6 +35932,105 @@ window.FGW_LORE = {
        ]
       }
      ]
+    },
+    {
+     "n": 700,
+     "title": "The One Who Does Not Run",
+     "epilogue": false,
+     "paragraphs": [
+      "People stream past you on both sides. Shoulders knock. A barrow tips and somebody swears. A woman drags a child by the wrist. Nobody stops for you, and you do not move.",
+      "You stay where you are, in the long grass, and you look up the slope.",
+      "The figure is still there. He is not running, and he is not hiding either. A thin man in a grey coat stands with a folded map under one arm, looking straight at you, the way you look at a sum that has come out exactly right.",
+      "He lifts one hand. It is not a wave. It is the sort of sign people make to someone they have been told to expect.",
+      "*Clang.*",
+      "The map is open at the corner, and you can see the edge of a page. The handwriting on it looks, very faintly, like your own.",
+      "At the top of the slope, the grass has been trampled into a narrow path by many feet, and a small bird is sitting on the stone at its end, very still, as if it too were waiting to see what the figure would do.",
+      "A little way off, a small dog has trotted down the slope to investigate the grass, and it sniffs the trampled path, then lifts its head to watch the lone figure on the far hill.",
+      "Far below, the bell goes on ringing. Nobody down there has noticed that one person is not running."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "page",
+     "status": "draft",
+     "choices": [
+      {
+       "to": 701,
+       "text": "Walk up the slope to meet the man with the map",
+       "needs": "",
+       "effects": [
+        "stealth+1",
+        "intelligence+1"
+       ]
+      },
+      {
+       "to": 702,
+       "text": "Wave back, then turn to the bells and the wall",
+       "needs": "",
+       "effects": [
+        "charisma+1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 701,
+     "title": "The Man With the Map",
+     "epilogue": false,
+     "paragraphs": [
+      "You walk up the slope, through the grass, and he does not move until you are close enough to see his face. He is older than you thought, and tired, with ink on both hands.",
+      "\"You came,\" he says, as if that settles something. \"Good. They said you would, if nobody made you run.\"",
+      "He opens the map. It is covered in small neat figures: counts of tents, of bells, of people walking in and out of a gate. At the bottom of the last page is a list of names, and the handwriting is the handwriting you used to think was only yours.",
+      "\"You were sent to count,\" says the man. \"Not to fight, and not to hold anything. Count, walk home, and tell us what you saw.\"",
+      "You do not remember being sent. But you remember how to count. You have been counting all morning, without being asked.",
+      "Far below, the bell rings out again. The man folds the map and holds it out to you.",
+      "You went up the slope, so this is the life you chose: a counter in the hills, sent from somewhere you cannot yet remember. To be continued."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:life",
+     "status": "draft",
+     "choices": []
+    },
+    {
+     "n": 702,
+     "title": "Seen Waving",
+     "epilogue": false,
+     "paragraphs": [
+      "You lift a hand, and the man on the slope lifts his in return. That is all. He nods, once, as if you have answered a question he was sent to put to you, and he turns and walks away over the top of the hill.",
+      "The bell goes on ringing. You turn, walk down to the wall, and pick up a spear from the barrel, because the gate needs one more pair of hands.",
+      "Nobody asks where you were that morning. Nobody asks what you saw. You stand on the wall with the others, and in the evenings you watch the far slope, out of habit, and it stays empty.",
+      "What you left behind: a wave, a spear, and a question nobody thought to ask.",
+      "Why it ended this way: You knew the man was watching, and you chose not to ask him why. A question asked on the first morning could have changed the whole valley.",
+      "You can go back to the last knot, and choose again."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "draft",
+     "choices": []
+    },
+    {
+     "n": 703,
+     "title": "Until the Mist Lifts",
+     "epilogue": false,
+     "paragraphs": [
+      "You stay by the cooks' fire, because it is warm and nobody has told you to leave. The mist is thick over the field, and the soldiers who came out of it are eating soup as if they have never been hungry in their lives.",
+      "Nobody asks you to go. Nobody asks you to stay. A cook gives you a bowl with a spoon standing up in it, and says that the captain will want to see you at dawn, if she is still in a mood to see anyone.",
+      "At dawn the mist lifts. The field is empty. The camp has packed up in the night and gone, and the grass where it stood is flat and cold, with no tracks at all.",
+      "You stand up, and your legs are stiff, and you look for the road. It is there, a little way off, exactly where it was. Nothing else is.",
+      "What you left behind: a bowl, a warm spot by a fire, and a field that nobody else will ever find.",
+      "Why it ended this way: You waited for someone else to tell you what the mist meant, and the mist moved on without telling you. Asking the cook one more question would have been the difference.",
+      "You can go back to the last knot, and choose again."
+     ],
+     "audio": null,
+     "timing": null,
+     "prompts": [],
+     "kind": "end:small",
+     "status": "sketch",
+     "choices": []
     }
    ],
    "cyoa": {
