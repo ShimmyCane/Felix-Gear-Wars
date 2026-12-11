@@ -14,6 +14,8 @@ Along the road, somebody has nailed a small painted sign to a post at each mile,
 
 At the side of the road, a little cottage has a board nailed above its door, painted with the words *Pay, Paid, and Counted*, and the paint has been touched up so often that the letters are thick and glossy.
 
+At the foot of the hill, a little boy is holding a pony by the bridle, and he waves at the wagon with his free hand, as though he had been expecting it all along.
+
 You could keep to the main road, where the pay is. Or you could ask what the farm is, and why the wagon has never stopped there.
 
 ## Choices

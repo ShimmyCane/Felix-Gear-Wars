@@ -18,6 +18,8 @@ In the next bed, a Works trainee who has been pretending to sleep for an hour be
 
 On the windowsill, a row of small stones has been laid out in a line, each one painted with a different colour, and a child's hand has added one more, still wet, to the end of the row.
 
+On the cot at the foot of the bed, a folded blanket has been left by someone who has since gone to sleep on the floor, and the captain keeps glancing down at it with a faintly amused expression.
+
 You could sing the next verse. Or you could keep the song to yourself, a private thing.
 
 ## Choices

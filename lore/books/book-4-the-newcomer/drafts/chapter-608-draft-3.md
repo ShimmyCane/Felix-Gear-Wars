@@ -14,6 +14,8 @@ Along the wall, the sun catches the brass of the whistle, and for a moment the w
 
 On the far wall, a painted sign reads *Gentle Drill, Every Morning*, and somebody has added a small drawing of a goose at the bottom, marching very seriously in step with the rest of the batch.
 
+Across the yard, the batch is lined up in a long straight row, every one of them facing the gate, and the sunlight catches the badge on each shoulder in turn.
+
 There is a second thread you could follow, a Horde captain's song, if you have the whistle. Or you could go back to the road, with Bea beside you.
 
 ## Choices

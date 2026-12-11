@@ -16,6 +16,8 @@ On the far bank, the Horde children have made a line of their own, pebbles laid 
 
 Above the river, a line of swallows has begun to gather on the telegraph wire, a row of dark stitches against the blue, and they chatter among themselves as though they were planning a journey.
 
+Along the riverbank, the workmen have set up a row of tents, and a cook is stirring a great pot of porridge, and the smell drifts out over the water to the first of the crowd.
+
 You could reach for something rarer. Or you could go back to the road, with the riddle.
 
 ## Choices

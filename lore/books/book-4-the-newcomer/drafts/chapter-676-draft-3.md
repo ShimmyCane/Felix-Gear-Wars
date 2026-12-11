@@ -14,6 +14,8 @@ Ahead, the ford has come into view, wide and shining, with the stepping stones g
 
 On the ford's sandy bank, a row of wooden posts has been driven into the mud to mark the crossing, each one painted in a different colour, and a sparrow is sitting on the bluest one, singing its heart out.
 
+On the bank, a boy with a fishing rod is standing very still, and beside him a patient old dog sits with its ears pricked, watching the water with the same quiet concentration.
+
 You could walk on, and think it over. Or you could walk on, and make notes.
 
 ## Choices

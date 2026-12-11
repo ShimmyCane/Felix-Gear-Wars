@@ -16,6 +16,8 @@ You think about that. The Horde families are desperate. They would work for half
 
 Or you could put on your coat, and go down the stairs, and walk out into the rain to the gate, and stand in front of them, and listen.
 
+Behind the line, the brass works' chimney stands silent for the first time in years, and a crow has come to sit on its top, looking down at the strikers with what seems like mild disapproval.
+
 It is still raining. Nobody at the gate has moved.
 
 ## Choices

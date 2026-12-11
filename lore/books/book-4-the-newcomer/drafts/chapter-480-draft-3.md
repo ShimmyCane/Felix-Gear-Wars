@@ -14,6 +14,8 @@ Crow leans closer. "There is a piece missing. I tore it out myself. I cannot rem
 
 Outside, the snow has started, and the window fills slowly with grey light. Crow's hut is warm from a small stove, and smells of wax and wet wool. On the shelf above the bed, a row of tin cups stands in a neat line, one for each of the people he has buried, and at the end of the line a single empty cup that no one has yet used.
 
+On the shelf beside the bed, a jar of honey sits next to a candle, and the candle has been lit so long that its wax has run down the sides in soft white ribbons.
+
 You could burn the page when you find it. Or you could keep it, and see what it says.
 
 ## Choices

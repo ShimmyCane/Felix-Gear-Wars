@@ -16,6 +16,8 @@ Once she has finished, and the riders have ridden off down the road, the wages w
 
 On the wagon behind the tailgate, a small brass bell is hanging from a hook, and each time the mules shift their weight it rings once, quietly, as if to remind everyone to keep counting.
 
+On the wagon's seat, a small leather purse lies open, its coins spilled into a neat ring round the edge of the board, and a young rider is looking at the ring with the face of someone doing sums in his head.
+
 You could pay it back before she finishes counting. You could admit it and ask for time. Or you could keep it, and hope.
 
 ## Choices

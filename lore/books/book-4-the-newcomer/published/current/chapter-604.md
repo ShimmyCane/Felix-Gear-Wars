@@ -16,6 +16,8 @@ The water is so still now that the willow's reflection hangs upside down beneath
 
 The water under the boat is so still that the stars are already showing in it, though the sky is still streaked with gold, and the two of you seem to be floating in the middle of two skies at once.
 
+On the far bank, a row of white geese is standing in the reeds, neck to neck, watching the boat go by as if it were the most important event of their day.
+
 You could wait, and listen, and let it come. Or you could make something of the hour, a drawing, a knot, a message to send downstream.
 
 ## Choices

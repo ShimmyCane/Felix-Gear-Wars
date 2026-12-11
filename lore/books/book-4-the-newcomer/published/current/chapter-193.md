@@ -14,6 +14,8 @@ In the cellar, you count the barrels yourself. The ledger calls the missing boot
 
 Outside the storehouse window, a wagon is being loaded with sacks of grain, and the carter is whistling a tune with a great many wrong notes, and nobody inside seems to mind the noise.
 
+Along the cellar wall, a row of barrels has been freshly painted with the Works' mark, and the quartermaster keeps tapping them with a knuckle, the way you would test a melon at market.
+
 You could tell Pim the truth and turn him in. Or you could make him pay it all back, quietly, and keep him on, since nobody counts barrels better.
 
 ## Choices

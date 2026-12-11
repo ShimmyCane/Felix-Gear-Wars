@@ -16,6 +16,8 @@ On the far bank, a fire has been lit, and a handful of figures are standing roun
 
 On the river bank, a row of posts marks where the ice is thickest, and a pair of wooden rakes has been leaned against the nearest one, as if someone had been clearing the snow away from the crossing all morning.
 
+On the far bank, a child in a thick red scarf has been waiting with a lamp, and she waves it steadily from side to side, as if guiding the cart through the dark on her own.
+
 You could give the grain, whatever the ice does. Or you could bargain hard, and turn back.
 
 ## Choices

@@ -14,6 +14,8 @@ You do not tell anyone. You do not need to. Pim looks at you across the wheel an
 
 At night the wind comes up the hill and rattles the shutters of the little hut. Pim keeps a lamp burning on the stone by the wheel, and reads, and does not look up. Once, very late, they say quietly that the old people in the valley used to sit up here for a whole winter, and that most of them learned something, even if it was only how to be cold.
 
+Along the path to the wheel, a line of white stones marks the way, and the wind has dusted them with fine snow, so that each one glows softly, like a small lamp.
+
 You could go back to the Heart, readier. Or you could go back and ask Lisk what the tick says.
 
 ## Choices

@@ -16,6 +16,8 @@ On the bank, a row of wooden chairs has been set out for the crowd, and somebody
 
 Further along the bank, a young Horde man is practising a sword drill on his own, very slowly and carefully, watching his own reflection in the water as if it were an opponent who would never tire.
 
+Across the ford, the crowd is beginning to drift home in twos and threes, and the old women are carrying their stools on their shoulders, arguing about the score all the way up the bank.
+
 You could reach for something rarer. Or you could go back to the road, with the towel.
 
 ## Choices

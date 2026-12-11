@@ -14,6 +14,8 @@ Tomas glances away. "We are not here to fight. We got lost. The mist took the ro
 
 A small Horde girl has come out from behind the cart and is standing a few steps from Tomas, holding a stick the way Thorne holds a spear. She is not frightened. She is looking at the empty houses on the slope, and then at you, as if she has already made up her mind about them.
 
+On the far side of the field, a flock of sheep grazes on the slope, watched by a Horde girl who has propped her bow against a stone and is knitting something very small in grey wool.
+
 You could talk them into settling as farmers in the empty houses, and see what comes of it. Or you could hold the old wall against them with Tomas, and send them on their way.
 
 ## Choices

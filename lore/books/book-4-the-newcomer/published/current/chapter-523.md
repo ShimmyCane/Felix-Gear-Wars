@@ -16,6 +16,8 @@ The procession moves slowly up the lane towards the Works' gate, and the childre
 
 Along the lane, the hedges are white with frost, and a robin has landed on the gatepost to watch the procession go by, puffing out its red breast as if it had been invited.
 
+Along the procession, a little girl is walking backwards in front of the donkey, scattering the last of the spring petals on the road, very carefully, one handful at a time.
+
 You could go back to the road. Or, if you kept the song, you could follow where it leads.
 
 ## Choices

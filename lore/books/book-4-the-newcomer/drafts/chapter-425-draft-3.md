@@ -14,6 +14,8 @@ Behind him, the smiths have put down their tools, and Sela, in the doorway, is s
 
 The boy watches every movement with his whole body, as if the bird were his own, and when you hand it back to him at last he holds it up to the light, turns it over, and says very seriously that he would like to learn how to do that. You tell him he can start tomorrow, and he nods, and goes very quiet, and then goes very red.
 
+Across the yard, the smiths are sitting in a row on the wall, eating their midday bread, and every one of them has turned to watch the little bird when it sings.
+
 You could mend them all, if others come. Or you could send the boy away.
 
 ## Choices

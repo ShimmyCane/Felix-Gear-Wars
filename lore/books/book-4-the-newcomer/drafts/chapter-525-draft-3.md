@@ -16,6 +16,8 @@ The fire has burned down to a red glow, and the light on Mott's face is soft and
 
 Beyond the tent flap, the stars are very thick over the hills, and a shooting star crosses the sky, too quick to wish on, so that everyone round the fire simply sighs and looks back at the flames.
 
+Under the blanket, Mott's hand moves slightly, as though he were tapping a rhythm on the arm of a chair, and the rhythm matches the crackle of the fire exactly.
+
 You could answer plainly, and trust him. Or you could answer slyly, and keep it to yourself.
 
 ## Choices

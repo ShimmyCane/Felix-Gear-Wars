@@ -16,6 +16,8 @@ On the new bridge, the first wagon of the season rolls across the span without a
 
 Along the bank, the reeds stand tall and green, and a pair of swans has built a nest among them, and every time the wagon rumbles by, the female raises her neck and hisses at it with great dignity.
 
+Along the bank, the reeds bend under a light breeze, and a family of ducks paddles slowly past the new bridge, looking up at each bolt as though it might be a thing to eat.
+
 You could go back to the road. Or, if you kept the bolt, you could follow a thread a little further.
 
 ## Choices

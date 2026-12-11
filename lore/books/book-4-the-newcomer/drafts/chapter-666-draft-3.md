@@ -14,6 +14,8 @@ Beyond the rise, the army's camp is coming into view, a grey smudge of tents and
 
 At the top of the rise, the wind carries the smell of smoke and boiled coffee from the camp, and a line of tents flaps and bulges in the breeze, like a row of sleeping animals stirring.
 
+Beside the road, a wagon has tipped over into the ditch, and a dozen soldiers are heaving at its wheel, shouting out a rhythm in time with each heave, and the horses wait patiently in their traces.
+
 You could walk on, and think about it. Or you could walk on, and make notes.
 
 ## Choices

@@ -16,6 +16,8 @@ On the yard's far wall, a painted board lists the day's work in chalk, and under
 
 On the broken shelf, a row of tin soldiers has been arranged in a neat line, each one with a single toy horse beside it, and a child's handprint is pressed into the dust on the next shelf down.
 
+On the yard's far wall, a chalk drawing of a tiny cart has been left half finished, with the wheels still missing, and somebody has added a small brass bird perched on the axle.
+
 You could go back to the foundry, and its great work. Or you could call the boy back.
 
 ## Choices

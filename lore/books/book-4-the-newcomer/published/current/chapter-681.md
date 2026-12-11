@@ -14,6 +14,8 @@ Along the bank, the Works' scout has come down from his tree and is standing at 
 
 Along the river bank, a row of tin pots has been left upturned to dry, and a sparrow has built its nest in the handle of the largest one, and is shouting at the soldiers to keep their distance.
 
+On the far bank, a scout is climbing down from his tree, slowly, with his spear held out to one side for balance, and he stops at the water's edge to watch the girl wash the pot.
+
 You could go back to the road, as you were. Or you could put the spear down, and ask for a bowl.
 
 ## Choices

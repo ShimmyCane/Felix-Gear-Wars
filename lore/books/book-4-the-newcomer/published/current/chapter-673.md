@@ -14,6 +14,8 @@ Behind the cart, a line of other travellers has begun to gather in the lane, qui
 
 Beside the bar, a bundle of brooms leans against the wall, and a child has tied a red ribbon round the handle of the nearest one, as though it were a flag marking a special occasion.
 
+On the bar's post, a faded painted sign reads *Pay What You Can*, and somebody has added beneath it, in newer letters, *And Then Go On*, which the keeper seems to agree with.
+
 You could take the second thread carefully, and let them through. Or you could take it curiously, and ask the keeper what she would have done.
 
 ## Choices

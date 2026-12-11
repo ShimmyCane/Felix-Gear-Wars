@@ -14,6 +14,8 @@ The Horde boy has noticed the herbs. He has also noticed that the Works guard ha
 
 Somewhere behind the wagons, someone has been stealing your herbs, a little at a time, every night this week. You have not decided yet whether to mind.
 
+On the far side of the wagons, a Horde boy is sleeping with his head on a sack of bandages, one hand curled round a spoon. Nobody moves him. The healer on the next wagon has tucked a blanket over his feet.
+
 You could treat everyone, and spend what you have, and see what it buys. Or you could treat only the people of the Works, and keep the rest of the supplies for when you need them.
 
 ## Choices

@@ -16,6 +16,8 @@ By the window, the new gear turns slowly on its spindle, catching the light at e
 
 On the far bench, a tray of finished gears gleams in the lamplight, and a little girl with a smudged face is counting them into a box, one at a time, saying each number under her breath.
 
+On the windowsill beside the pegboard, a row of spare gears has been laid out in order of size, each with a small chalk mark on one tooth, and the chalk marks are all the same shape.
+
 You could say it was hers, out loud, in front of everyone. Or you could let the smiths think it was yours, and spare her the staring.
 
 ## Choices

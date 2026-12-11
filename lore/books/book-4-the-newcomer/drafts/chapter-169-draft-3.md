@@ -12,6 +12,8 @@ You sit. You eat. You watch the field behind you. And you notice, after a while,
 
 The Horde camp beyond the mist has a row of brightly painted carts drawn up by the fire, and a woman is singing softly to a baby in one of them, a tune that sounds exactly like the one from the meadow.
 
+On the grass beside the cooking fire, a row of tin plates is drying in the sun, each one with a little picture of a fish scratched into its base, and the soldiers are laughing over the joke.
+
 You could try to step back through the mist, ahead of yourself, if you know how. Or you could follow the smoke from the camp back to the Keep, the long way.
 
 ## Choices

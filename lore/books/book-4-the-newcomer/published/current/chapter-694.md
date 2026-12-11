@@ -14,6 +14,8 @@ Below the herb shed, the grave field lies silent under the first frost, and ever
 
 On the herb shed's shelf, a row of small brown jars stands in silence, each one stoppered with a cork, and the candle on the bench throws long shadows across their labels, which are hard to read.
 
+On the shelf in the herb shed, a row of small brown seed packets is labelled in Oda's handwriting, and one of them has a note tucked under it that reads *Plant in spring*.
+
 You could go back to the road, with the page. Or you could take it back to the field, and bury it.
 
 ## Choices

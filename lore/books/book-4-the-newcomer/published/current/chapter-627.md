@@ -14,6 +14,8 @@ Out in the yard the bird is turning its head towards the grey coat, slowly, as i
 
 On the bench by the door, the boy's grandmother is sitting with a basket of mending, and every time the bird sings she stops her needle and smiles at the window, without saying a word.
 
+At the window of the workshop, a small crowd has gathered outside, pressing their noses to the glass, and the boy at the bench pretends not to notice them at all.
+
 You could let her hold the bird, and see what she does with it. Or you could ask who she is, before anything else.
 
 ## Choices

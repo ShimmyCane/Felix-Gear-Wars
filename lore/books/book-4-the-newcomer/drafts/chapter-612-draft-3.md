@@ -14,6 +14,8 @@ Down the slope, the first of the cart drivers is already on the road, and his wh
 
 On the path up the hill, a line of stones has been placed in a neat row, each one warm from the sun, and a single blade of grass has been pressed flat between the last two, as if to mark the way.
 
+On the bench, a little bundle of dried herbs has been tied with a red thread, and the thread is the same colour as the ribbon Oda once wore in her hair.
+
 You could follow it plant by plant, the way she meant it to be read. Or you could look for the one she did not write down.
 
 ## Choices

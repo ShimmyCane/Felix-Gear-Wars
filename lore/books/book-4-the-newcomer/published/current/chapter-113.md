@@ -12,6 +12,8 @@ Hobb leans closer. "Welcome. Sit. Eat. Talk. There is no hurry. There is never a
 
 Mott's eyes are closed, but his lips move, slowly, around a question he seems to have been carrying for a long time. "Does the Works count the dead?" he asks, to nobody in particular. Hobb pretends not to hear. Your speech is ready, and it has three parts, and not one of them is about the dead.
 
+Behind the captains' tent, a line of Horde soldiers is sitting in the grass, cleaning their boots, and one of them looks up at you and nods, as if to say the answer will come when the captains have finished their soup.
+
 You came to speak for the Works. You could start with Hobb on his hill, or you could wake Mott, and find out whether the stories are true.
 
 ## Choices

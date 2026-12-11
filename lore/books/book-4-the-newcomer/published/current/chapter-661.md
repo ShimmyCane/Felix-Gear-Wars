@@ -14,6 +14,8 @@ In the clearing, a row of tin mugs hangs from a line between two pines, each one
 
 At the foot of the path, a small wooden box holds a row of carved bird whistles, and the hermit has set one beside the pot, to be used when anyone is ready to leave the forest.
 
+On the wall beside the path, a row of coloured stones has been arranged in a spiral, each one with a small mark scratched on its face, and the crow hops along the top of the wall, reading them.
+
 It is the start of a different story, and the same one. You could take the second thread carefully, rule by rule. Or you could take it curiously, and see where the forest leads.
 
 ## Choices

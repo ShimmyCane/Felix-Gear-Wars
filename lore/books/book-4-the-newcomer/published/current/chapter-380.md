@@ -14,6 +14,8 @@ The note goes on over three pages. You have only read the first when the door op
 
 The rain drums on the hut roof, and the smell of wet herbs is thick enough to taste. Along the shelf the other tins are dented and labelled in a dozen hands, most of them yours, a few of them Ivo's. Oda's tin sits apart at the very back, as if she had put it there so that only the right person would ever be tall enough to reach it.
 
+Beside the tin, a few crumbs of old biscuit are stuck to the lid, and a small mouse has left a neat row of tiny prints across the shelf, as though it had been checking the tin's contents for itself.
+
 You could follow the rule in the note, and go through it carefully. Or you could try the herb anyway, and see what it does.
 
 ## Choices

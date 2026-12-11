@@ -16,6 +16,8 @@ Beside the stool there is a second stool, empty, with a second cup set out on a 
 
 On the rock beside the stool, somebody has left a plate of small biscuits, arranged in a neat fan, and the stranger has already eaten one and is looking at the rest with mild and patient interest.
 
+Beside the ring, a small brass plate is screwed to the frost-covered stone, and its engraving has been half rubbed away, leaving only a single word that might be a name or a warning.
+
 You could walk on, and take the cup. Or you could turn back, and leave the question open.
 
 ## Choices

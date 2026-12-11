@@ -14,6 +14,8 @@ On the crest of the hill a lone pine has grown bent by the wind, and its branche
 
 Beside the blue light, a small clay pot holds a sprig of rosemary, and a bee comes to visit the flowers, hovering over the jar for a moment before it moves on towards the reeds.
 
+On the crest of the plain, a flock of larks rises into the air, singing their hearts out, and the lantern's blue light flickers gently in answer, as if it were trying to sing too.
+
 You could walk on, and think it over. Or you could walk on, and make notes.
 
 ## Choices

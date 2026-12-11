@@ -16,6 +16,8 @@ The stranger on the stool has closed the notebook and is simply watching the two
 
 Above the water, a pair of swallows is skimming the surface, dipping and rising in a neat loop, and the children on the bank are trying to copy them, arms out, shrieking with laughter.
 
+At the edge of the bank, the old women have set up their stools again, one beside another, and they are already arguing about whose turn it is to hold the score-sheet.
+
 You could go back to the road. Or, if you kept the towel, you could follow where it leads.
 
 ## Choices

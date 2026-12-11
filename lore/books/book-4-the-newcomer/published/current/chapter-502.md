@@ -14,6 +14,8 @@ The thin boy glances away. "My mother used it. For taking the sheep."
 
 On the ridge, the wind drops suddenly, and the whole company stops to catch its breath. In the quiet you can hear the river below, still rising, and the faint bells of a village somewhere to the east. The boy stands a little apart from the others, with his coat blown open, looking out over the valley as if he were counting every roof in it.
 
+On the ridge above the path, a flat stone has been set upright, carved with a simple arrow pointing down the goat track, and the arrow is worn smooth by many years of weather.
+
 You could trust him, and ask him to lead. Or you could send him off, and take the main road.
 
 ## Choices

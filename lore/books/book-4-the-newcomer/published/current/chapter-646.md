@@ -14,6 +14,8 @@ On the far side of the ring, a single bell rings across the hills, and a few of 
 
 Between the stones, the grass grows long and green, and a pair of small blue butterflies is dancing above it, touching down on each stone in turn, as if reading the names again.
 
+Above the circle, a pair of swifts is screaming round the highest stone, diving and rising in great loops, and their cries fill the still air like a second, wilder song.
+
 You could wait, and let it be. Or you could make something of the hour, a name, a verse, a line on a stone.
 
 ## Choices

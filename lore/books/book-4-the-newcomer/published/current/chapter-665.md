@@ -16,6 +16,8 @@ On the shelf above the first bed, a row of wooden toys sits in a neat line, each
 
 On the windowsill, a row of clean glass bottles catches the light, each one with a small paper flower tied to its neck, and the morning sun turns them into a little field of coloured sparks.
 
+On the windowsill at the far end of the ward, a row of small clay figures stands in the light, each one painted in bright colours, and each one has been placed facing the nearest bed.
+
 You could take the second thread carefully, and sit down. Or you could take it curiously, and ask her who the last healer was.
 
 ## Choices

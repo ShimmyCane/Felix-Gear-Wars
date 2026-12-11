@@ -16,6 +16,8 @@ They make camp on the flattest ground they can find, with the wagon's canvas str
 
 The sky above the plain is turning a deep rose colour, and the first stars are coming out very faintly over the hills, one at a time, like lanterns being lit on a long road.
 
+On the flat ground around the wagon, the company's horses are tethered in a line, and one of them keeps shaking its head so that the bells on its bridle ring out softly over the grass.
+
 You could walk on, and keep faith with the line. Or you could turn back, while there is still light.
 
 ## Choices

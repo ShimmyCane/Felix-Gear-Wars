@@ -14,6 +14,8 @@ Through the broken roof the afternoon light comes down in long dusty bars, and t
 
 The workshop's old clock on the wall has stopped at a quarter past four, and nobody has been able to get it going since the fire, though everyone agrees it does not matter much.
 
+On the bench beside the anvil, a little brass bell rests on a cloth, and the boy keeps reaching out to touch it, very gently, the way you would stroke a sleeping cat.
+
 You could mend them all, if more come. Or you could send him away, and keep to the big orders.
 
 ## Choices

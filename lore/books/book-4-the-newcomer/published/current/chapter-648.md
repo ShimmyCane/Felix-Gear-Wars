@@ -14,6 +14,8 @@ Behind the wagons the road runs back towards the Keep, pale and dusty in the aft
 
 Beside the wagon, the Spoons' flag has been tied to a pole and is flapping in the wind, showing a single silver spoon on a green field, and the boy has painted its edges with great care.
 
+On the far side of the road, a farmer is leaning on his gate, watching the long line of wagons go by, and he lifts his cap to the boy at the front as though he has known him all his life.
+
 You could test the post, to be sure it is right. Or you could ask who changed it, and why nobody noticed for a year.
 
 ## Choices

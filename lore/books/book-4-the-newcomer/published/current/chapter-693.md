@@ -14,6 +14,8 @@ On the far side of the bar, the lane runs away into a grey wet evening, and the 
 
 On the bar's post, a small painted sign reads *Please ring for the keeper*, and a second sign underneath says *He is probably in the garden*, and the bell beside it is quite clearly not used very often.
 
+On the post beside the bar, somebody has hung a small lantern, lit and burning, and the lantern's glow falls across the empty road, where the cart's tracks are already filling with rain.
+
 You could go back to the road, and the Keep. Or you could lift the bar.
 
 ## Choices

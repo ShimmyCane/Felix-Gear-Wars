@@ -14,6 +14,8 @@ She is shaking, but she is holding the herbs very carefully, as if they were egg
 
 Behind the girl, the field is quiet, and the wagon fires are down to embers. Somewhere in the dark a sick woman is coughing, and the girl's shoulders go up each time, as if she could pull the sound back in. You know that cough. You have heard it every night this week, in every wagon.
 
+Under the wagon, a small brown dog is curled up asleep with a stolen leaf still in its mouth, and the girl's mother's cough can be heard faintly from a wagon further down the road.
+
 You could teach her to gather her own and show her what each one does. Or you could report her to the wagon guard, as a thief.
 
 ## Choices

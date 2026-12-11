@@ -14,6 +14,8 @@ Behind you the bridge stretches back into the mist, its arches fading one by one
 
 At the edge of the bridge, a small wooden box has been nailed to the rail, with a slot in its lid and a sign beside it reading *For the next crossing*, and a few copper coins are already rattling inside.
 
+On the far side of the river, the first cart of the day is already rolling over the new span, and its wheels make a steady hollow sound that carries across the water.
+
 There is a second thread you could follow, a toy for a child, if you kept the bolt. Or you could go back to the road.
 
 ## Choices

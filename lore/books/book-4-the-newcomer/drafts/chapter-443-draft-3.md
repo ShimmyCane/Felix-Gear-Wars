@@ -14,6 +14,8 @@ On the causeway back, a cart full of salt is coming the other way through the mi
 
 At the side of the road, a row of willow trees has been pollarded into neat round heads, and a family of sparrows is hopping from one head to the next, chirping at the cart as it passes below.
 
+At the bend of the road, a cart full of marsh reeds goes creaking past, and its driver lifts one hand from the reins in a slow greeting to the light at your belt.
+
 You could go back to the road. Or, with the lantern, you could follow its thread a little deeper.
 
 ## Choices

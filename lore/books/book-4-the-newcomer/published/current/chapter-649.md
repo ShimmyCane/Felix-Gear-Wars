@@ -14,6 +14,8 @@ On the far side of the fire, the thin boy's dog has come round to see what all t
 
 On the tailgate of the nearest wagon, a row of tin mugs has been set out to cool, and the quartermaster is pouring the last of the tea into them, one by one, without spilling any.
 
+Beside the fire, the cook's dog has settled with its head on the quartermaster's boot, and the quartermaster has pretended for an hour not to notice, which is a kind of agreement.
+
 You could wait, and enjoy it. Or you could make something of the hour, a rule, a story, a plan.
 
 ## Choices

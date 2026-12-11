@@ -14,6 +14,8 @@ The captain of the dead, a tall figure with no jaw, steps forward and kneels. Th
 
 A child on the hill has stopped ringing the bell. She is holding the rope with both hands, not pulling, and looking at the captain of the dead with her mouth open. Nobody has told her what to do. Nobody has told you either.
 
+In the valley behind, a bell begins to ring, then another, until the whole village is ringing, and every bell seems to be saying the same thing: come home, come home.
+
 You have one chance to say something that matters. You could command them to stand still and wait, and keep them there. Or you could let them go wherever they like, and see where hundreds of dead feet carry them.
 
 ## Choices

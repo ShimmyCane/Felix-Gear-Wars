@@ -14,6 +14,8 @@ A cart creaks past at the foot of the hill, loaded with barrels, and the carter 
 
 On the stone where you sit, a lichen has grown in a perfect circle, pale green and soft, and a small beetle is crossing it, very slowly, as if it had been told that the circle was important.
 
+A small brown dog comes trotting up the hill from the village, nose to the grass, and stops at your feet to sniff at the stone before lying down beside it.
+
 You could wait, and listen to it go. Or you could make something more of the hour, a verse, a drum, a name.
 
 ## Choices

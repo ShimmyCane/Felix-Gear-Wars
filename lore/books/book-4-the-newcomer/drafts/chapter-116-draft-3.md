@@ -14,6 +14,8 @@ The Heart is far away, but you can still hear it, if you keep very still. It is 
 
 Down the hill, at the old ford, the water is loud in the dark. Whoever holds the far bank tomorrow will have to hold it alone for a while, and everybody knows it.
 
+Behind the hill, the stars are very bright, and somewhere in the camp a soldier is trying to tune a fiddle, plucking each string in turn with the wrong fingers and wincing at every note.
+
 You have until dawn to decide which of them you are. You could guard Tobin's lantern on the hill. You could lead the charge at first light. Or you could slip away into the dark, and let someone else decide how the war ends.
 
 ## Choices

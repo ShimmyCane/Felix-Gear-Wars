@@ -14,6 +14,8 @@ Outside the tent, the boy from the road is sweeping ash from the cookpot, hummin
 
 Beside the tent, a pile of old boots has been stacked against a crate, each pair with a name chalked inside the top, and a few of the names have been crossed out and rewritten in a neater hand.
 
+On the table by the ledger, a row of silver coins has been set out in neat stacks of ten, each stack exactly the same height, as though someone had counted them very carefully before you came in.
+
 It is a lot. You could ask the quartermaster what it is for. Or you could keep the silver, say nothing, and see how long it lasts.
 
 ## Choices

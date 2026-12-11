@@ -12,6 +12,8 @@ Everyone you have met is here. Thorne and Linnet and Oda and Ivo. Mara and Sela 
 
 Down the slope, a boy with a lantern has stopped to tie his shoelace, and his mother has stopped to wait for him, and the people behind them have to go around. Nobody is in a hurry tonight. The stars are very close, and the Keeping Wheel is turning slowly at the top of the hill, as if it has been waiting for everyone to arrive.
 
+Somewhere in the crowd a child has begun to sing softly, then a second, then a third, until the whole slope is humming the tune, very low, under the stars.
+
 You have a place to stand. You could stand with Pim. You could stand with the friend you made on the road. Or you could stand with whoever needs it most.
 
 ## Choices

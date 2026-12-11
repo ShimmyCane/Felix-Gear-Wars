@@ -16,6 +16,8 @@ Along the bank, the horses of the patrol are drinking too, their bridles jinglin
 
 On the far bank, a line of willows marks the edge of the Horde's grass, and their leaves are pale underneath, so that the whole bank shimmers softly whenever the wind goes over it.
 
+Beside the post, a young Horde woman is cutting bread with a long knife, and she passes you the first slice without looking up, as if it were the most natural thing in the world.
+
 It is the strangest peace you have ever stood in. You could share what you have, and let it be a truce. Or you could keep your spear close, just in case.
 
 ## Choices

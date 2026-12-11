@@ -14,6 +14,8 @@ On the far side of the tent, a folded blanket has been laid over a crate, with a
 
 Through the tent's gap, a patch of sunlight lies on the grass, and a bee is walking slowly across it, pausing at each blade as if deciding which one to visit first.
 
+On the blanket beside Mott's head, a small wooden bird has been set down, its wings folded, and the wind through the tent flap lifts its tail a little, as though it were breathing.
+
 You could wait, and let him sleep. Or you could make something of the hour, a letter, a promise, a seal.
 
 ## Choices

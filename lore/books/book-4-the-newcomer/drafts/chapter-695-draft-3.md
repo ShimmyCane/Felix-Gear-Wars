@@ -16,6 +16,8 @@ On the windowsill beside the tea caddy, a small enamel cup sits with its handle 
 
 On the table, a small silver spoon has been left beside the teacup, and the light catches its bowl, throwing a tiny bright reflection onto the wall, where it wavers gently as the kettle sings.
 
+On the table, a small brown teapot is steaming gently beside a plate of biscuits, and the girl has placed a clean spoon beside each cup, as though she expected company for the whole afternoon.
+
 You could go back to the road, with it. Or you could give her the last line, and ask her to forgive you.
 
 ## Choices

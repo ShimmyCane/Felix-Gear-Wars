@@ -14,6 +14,8 @@ On the boardwalk, the lanterns of the other jars have begun to fade one by one, 
 
 On the boardwalk rail, a row of small glass jars catches the last of the lantern light, and each one has a tiny blue spark drifting slowly inside it, like a sleepy firefly.
 
+On the boardwalk rail, a single feather has been caught in the wind, and it drifts down slowly over the water, turning once, twice, and settling on the surface where the jars are reflected.
+
 You could go back to the tower, and the school. Or you could try again, plainly.
 
 ## Choices

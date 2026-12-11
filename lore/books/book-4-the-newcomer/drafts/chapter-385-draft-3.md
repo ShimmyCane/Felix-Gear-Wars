@@ -14,6 +14,8 @@ The key is on your belt. The lamp is lit between each pair of beds. The ward fee
 
 The lamplight makes a warm circle in the middle of the ward, and the rest of the room falls away into shadow. Somewhere in the far corner a clock ticks, steady and slow, and for a moment you think of the Heart in the cellar of the Keep, turning in its straw, and you find that the two of them keep a very similar time.
 
+On the table by the bed, a small clock ticks steadily, and somebody has moved its hands forward a little, as if it were later than it really is, so that everyone can have one more page.
+
 You could keep reading, a chapter more. Or you could hurry through, and leave.
 
 ## Choices

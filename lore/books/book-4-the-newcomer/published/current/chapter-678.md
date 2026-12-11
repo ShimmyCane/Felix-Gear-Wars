@@ -14,6 +14,8 @@ On the top of the hill, a wooden stool sits beside the tent, and a red cloth has
 
 Along the hill path, a line of pale birch trees rustles in the breeze, and their silver bark catches the sun in soft flashes, one after another, as the visitor climbs towards the tent.
 
+Along the hill path, a line of young trees has been planted, each one staked and tied, and a girl with a watering can is moving slowly down the row, giving each one a careful drink.
+
 You could walk on, and think it over. Or you could walk on, and make notes.
 
 ## Choices

@@ -14,6 +14,8 @@ Through the window at the end of the corridor, the sky has turned the colour of 
 
 Through the corridor window, a flock of geese is crossing the sky in a long untidy line, and the old man from the third bed has propped himself up to watch them go over the roofs.
 
+On the bench opposite, the Horde boy is holding a dragon book upside down, pretending to read it, and his lips move very quietly as he invents the next page.
+
 You could wait, and listen to the clock. Or you could make something of the hour, a note, a letter, a plan for the new wing.
 
 ## Choices

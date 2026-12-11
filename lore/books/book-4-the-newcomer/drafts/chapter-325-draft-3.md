@@ -16,6 +16,8 @@ On the road, the boy walks beside the wagon in the dust with his bundle over one
 
 The company will stop at the ford for supper tonight, and somebody will have to decide whether the boy eats with them.
 
+At the edge of the camp, the thin boy is sitting on a log, hugging his bundle, watching the grain wagon load up and listening to the drivers swear at the mules in a language he does not yet understand.
+
 You could take him on and teach him what he needs. Or you could send him away, and keep the grain safe.
 
 ## Choices

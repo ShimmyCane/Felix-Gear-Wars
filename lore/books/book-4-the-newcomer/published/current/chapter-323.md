@@ -12,6 +12,8 @@ Pim leans closer. "There is a pattern. In the books. It took me a long time to s
 
 The shops you own are all on the same street now, and the street has begun to notice. A baker asks why her landlord is so generous, and a tinsmith asks why his rent went down. The town council meets on Thursdays and asks everyone in turn who the anonymous friend might be. You sit at the back of the hall with your hat pulled low, and do not say a word.
 
+On the ledger in front of you, a row of small red ticks marks the entries Pim has already checked, and the column of ticks grows a little longer each time you turn the page.
+
 You could let Pim find out, and talk to you. Or you could move the money before Pim looks any further.
 
 ## Choices

@@ -16,6 +16,8 @@ Outside, the Works' bell rings the hour, and then, from across the river, the Ho
 
 Through the open doorway, a line of Works guards is marching past in the dusk, heading for the gate, and every one of them is humming a tune that they have only just learned from the ward.
 
+On the windowsill, the short candle has guttered out, and a little curl of smoke rises from its wick, drifting up across the ward to the ceiling and vanishing into the rafters.
+
 You could go back to the road. Or, if you kept Bea's whistle and the tune, you could follow where the song goes next.
 
 ## Choices

@@ -14,6 +14,8 @@ Down at the far end of the table, a young trainee has stopped eating altogether,
 
 On the long table, someone has set a row of small mugs filled with cider, and a little paper flag on each one says *Counted Twice*, which nobody seems quite certain how to pronounce.
 
+At the end of the table, a young soldier has begun to laugh quietly into his cup, and the laugh goes round the table in a slow wave, until nobody can say who started it.
+
 You could go back to the army, and its road. Or you could say sorry to Clatter, in private.
 
 ## Choices

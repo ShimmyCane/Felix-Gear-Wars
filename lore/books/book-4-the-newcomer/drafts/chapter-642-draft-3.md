@@ -12,6 +12,8 @@ On the old map at the back of the grave book, the whole field is drawn in brown 
 
 In the grave field, a robin is hopping from stone to stone, stopping at each one for a moment, as if reading the names. When it reaches the northeast corner, it sits on the stone with the tiny cross and sings, once, very clearly, and then flies off over the wall as if its errand were done.
 
+On the table in the herb shed, a jar of honey has been left open with a spoon standing upright in it, and the sweet smell mixes with the cold smell of the earth.
+
 You could walk the field with the map, row by row, the way Crow would have done. Or you could go and ask the oldest grave what it remembers.
 
 ## Choices

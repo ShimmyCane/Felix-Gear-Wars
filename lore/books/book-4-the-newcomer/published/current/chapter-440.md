@@ -14,6 +14,8 @@ The boardwalk creaks under your boots, and the whole marsh seems to lean in to l
 
 Along the planks of the boardwalk, a few stray leaves are drifting by on the slow black water, and the marsh frogs are silent, as if they too are waiting to see what the blue light will do.
 
+On the boardwalk, a row of empty jars waits by the door, each one with a small wooden stopper, and a faint blue smudge on the glass shows where the lights have been.
+
 You could answer when it asks. Or you could answer when you have thought of something clever.
 
 ## Choices

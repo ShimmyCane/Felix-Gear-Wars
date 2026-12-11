@@ -16,6 +16,8 @@ Through the open flap of the tent you can see the first light coming up over the
 
 On the table beside the tent, a row of papers has been weighted down with small smooth stones, and the top sheet has a drawing of a bridge with a tiny roof in the middle, neatly inked.
 
+Outside the tent, the morning camp is stirring, and a boy is trying to sing a verse of the song from the night before, getting the words in the wrong order and laughing at himself.
+
 You could copy it out fair while it is still fresh. Or you could ask him to repeat the third part, which is the part you do not yet understand.
 
 ## Choices

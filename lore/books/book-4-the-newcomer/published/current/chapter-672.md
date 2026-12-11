@@ -14,6 +14,8 @@ At the gate of the toll road, the keeper's little dog has come out to inspect th
 
 On the cottage's windowsill, a row of small cups has been set out with a teapot, and a cat is sitting beside them, very upright, as if it were the chief guest of the afternoon.
 
+Across the road, a small boy is sitting on a gatepost swinging his legs, and he waves at you with a stick, very seriously, as if he had been put there to keep an eye on the road.
+
 You could walk on, and think it over. Or you could walk on, and make notes.
 
 ## Choices

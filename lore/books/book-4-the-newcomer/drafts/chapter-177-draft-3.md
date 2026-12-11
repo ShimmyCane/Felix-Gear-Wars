@@ -14,6 +14,8 @@ Down the street, the man who sells lamp oil has already packed his cart and gone
 
 On the far side of the square, a boy is leaning against the fountain with his hat pulled low, watching you without seeming to, and he has the look of someone who will be asking questions later.
 
+On the table in the back room, a row of small cups has been set out beside a teapot, and the cheese-seller's son is sitting at it alone, pouring himself tea and drinking it very slowly, watching the door.
+
 You could vanish into the Horde camps tonight and start again, alone. Or you could sell one more secret, the biggest yet, and see how far the money carries you.
 
 ## Choices

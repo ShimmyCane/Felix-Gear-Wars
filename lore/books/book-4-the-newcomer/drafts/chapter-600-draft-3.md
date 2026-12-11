@@ -14,6 +14,8 @@ Behind you the path has already closed over, the ferns springing back into place
 
 Above the path, the pine branches are hung with small pale lichens that glow faintly in the dusk, and the hermit reaches up to touch one as they pass, without breaking step, as a greeting.
 
+The lichen on the trees glows faintly as the light fades, and the path ahead is lined with tiny stones, each one set down by somebody who walked this way before you.
+
 You could go one foot at a time, and trust the log. Or you could find a better way across, and see what the hermit makes of it.
 
 ## Choices

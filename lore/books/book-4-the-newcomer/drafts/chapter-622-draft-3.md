@@ -14,6 +14,8 @@ Behind the barn a little stream runs down into the valley, and the geese have ma
 
 On the fence rail, a row of brightly painted pegs holds a dozen coloured ribbons, each one tied in a different knot, and the farmer's wife has been taking them down one by one to sort them into sizes.
 
+On the gate behind the farmer's wife, a row of painted wooden hearts has been nailed up, each one with a child's name on it, and the geese walk round them very carefully.
+
 You could wait, and listen to the geese settle. Or you could make something of the hour, a plan, a sum, a kindness.
 
 ## Choices

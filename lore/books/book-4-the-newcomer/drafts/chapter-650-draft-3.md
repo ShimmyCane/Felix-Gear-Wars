@@ -14,6 +14,8 @@ The sun is coming up over the valley in a long gold wash, and the Spoons are alr
 
 On the edge of the camp, the boy's bedroll is rolled up neatly beside a small wooden box, and inside the box a set of spoons has been arranged in order of size, each one labelled.
 
+Across the camp, the sun is coming up over the hill, and the first smoke of the morning fires rises straight up in the still air, one thin grey line for each of the Spoons.
+
 There is a second thread you could follow, a duel at a ford, if you know his name. Or you could go back to the road.
 
 ## Choices

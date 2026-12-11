@@ -14,6 +14,8 @@ A pair of field mice run along the bottom of the fence, pausing now and then to 
 
 Along the path to the cross, a row of wild primroses has come up through the frost in tiny pale clusters, and their petals are curled tight against the cold, waiting for a warmer hour to open.
 
+Across the frosted field, a line of small footprints leads from the hut to the cross, and then back again, and a little bird is hopping along beside them.
+
 You could wait, and listen to the frost. Or you could make something of the hour, a bean, a line, a name.
 
 ## Choices

@@ -16,6 +16,8 @@ On the floor beside the boy, a row of tiny brass gears is laid out in order of s
 
 On the stone bench beside the ruined forge, a row of cracked mugs holds a handful of wild daisies, and a small bird has landed on the edge of one of them, taking a sip of the rainwater inside.
 
+On the workshop bench, a small pot of glue has been left open, and the boy's fingers are sticky with it, and he is wiping them on his shirt, very carefully, so that the bird does not slip.
+
 You could take the second thread carefully, and mend the bird with your own hands. Or you could take it curiously, and ask him where his grandfather learned to make such a thing.
 
 ## Choices
