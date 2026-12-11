@@ -1320,14 +1320,14 @@
   "kind": "text",
   "note": "choices changed in the tree: check the page leads into them (Hold the line and learn how the gear-fighters fight; Help carry the wounded up the hill to Ivo; Charge down the slope alone)",
   "at": "2026-12-02",
-  "done": false
+  "done": true
  },
  {
   "page": 9,
   "kind": "text",
   "note": "choices changed in the tree: check the page leads into them (Empty the paymaster's chest; Hand the purse back and ask what the little key opens; Run for it with the purse)",
   "at": "2026-12-02",
-  "done": false
+  "done": true
  },
  {
   "page": 24,
