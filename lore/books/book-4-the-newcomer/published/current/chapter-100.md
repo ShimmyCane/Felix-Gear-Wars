@@ -12,6 +12,8 @@ The Horde boy has noticed the herbs. He has also noticed that the Works guard ha
 
 "I don't mind waiting," he says, which is a lie, and he knows it is, and so does everyone.
 
+Somewhere behind the wagons, someone has been stealing your herbs, a little at a time, every night this week. You have not decided yet whether to mind.
+
 You could treat everyone, and spend what you have, and see what it buys. Or you could treat only the people of the Works, and keep the rest of the supplies for when you need them.
 
 ## Choices

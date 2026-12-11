@@ -12,6 +12,8 @@ A boy at the back is looking at his boots. Another is trying to hide a jar of ho
 
 The river villages have been calling for healers since the thaw. The Horde farms on the far bank have not seen a bandage in a year. And you have a shelf of herb remedies that only you know how to make.
 
+At the back of the courtyard, the old healer who taught you the clean-water rule is sitting on a bench with her eyes shut. She is not asleep. She is listening to the eleven of them talk, and nodding, very slightly, at the parts she likes.
+
 You could send your students to every village, and trust what they have learned. You could stay and make the medicines yourself. Or you could go out to the fever villages, in person, with a bag and a clean cloth.
 
 ## Choices

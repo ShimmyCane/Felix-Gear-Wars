@@ -16,6 +16,8 @@ The fifteenth cracks too.
 
 "Two in twenty," says the quartermaster, quickly. "That's not bad. That's ten in a hundred. Some always break." He is already loading the others onto the wagon. "They go out with the guard tomorrow. Nobody'll know."
 
+On the wagon, one bolt sits in the wrong box, with a hair crack down its shaft that you can see only if you look for it. You are the only person who has looked.
+
 The wagon leaves at dawn, for the ford, where the Horde has been seen.
 
 Sela still has not said a word. She has gone back to her own forge and started hitting something very hard.

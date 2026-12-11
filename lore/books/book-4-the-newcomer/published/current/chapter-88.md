@@ -12,6 +12,8 @@ The boy has not seen you yet. He is whistling. It is the tune from the market, t
 
 *Whistle, whistle.*
 
+Behind the boy, on the wagon's seat, a girl of about seven is sitting with a basket of apples on her knees. She has seen the raiders. She has not screamed. She is watching you, and only you, with a look that says she has already decided what kind of person you are.
+
 You could take your share and vanish into the pines before he looks round. Or you could cough, loudly, and let him know what is waiting for him, and see what the raiders do next.
 
 ## Choices

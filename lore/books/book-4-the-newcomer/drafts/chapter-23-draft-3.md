@@ -20,6 +20,8 @@ The squad is lying in the grass, waiting for dawn. Tobin is drawing in the dirt 
 
 But Teodor is right there. If somebody broke his ring in the dark, before dawn, the whole Horde might lose heart. Somebody old enough to know what they are doing. Somebody who has held a wall before.
 
+You could go alone, straight at the shield ring, before anyone can stop you. You could walk out in front of the wall with your hands open and ask for the Iron Captain under a white flag. You could slip off down the marsh road in a coat that is not yours and never fight again. Or you could climb onto the wall, sit with your back to the dark, and sing an old song until the sentries on the far side sing it back.
+
 ## Choices
 
 - [115] Find the wall's thin end and strike it with everyone {defence+1, law+1, works+1}

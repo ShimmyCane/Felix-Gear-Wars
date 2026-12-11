@@ -12,6 +12,8 @@ You read it twice. The wording is very careful. Every gear, every bolt, every li
 
 Out the window you can see the hill, and the sky, and a row of anvils singing in the sun.
 
+Two other smiths are watching from the far bench, pretending not to. Whatever you choose here will be talked about at every forge in the valley by the end of the week.
+
 You could work off the contract, gear by gear, and learn everything the smiths know. Or you could break it, pay the fine, and keep your own hands your own.
 
 ## Choices

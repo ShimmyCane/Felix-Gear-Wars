@@ -12,6 +12,8 @@ She puts it in your hands. It is warm and weighs nothing.
 
 "Don't tell the Works," she adds, with a smile. "Or do. I do not mind. I only ask that you do not put it out."
 
+Behind her on the boardwalk, the other jars are all going out, one by one, the way the candles do at the end of a feast. Only the one in your hands stays lit. The Witch does not seem surprised, and she does not seem sorry either.
+
 You could keep it secret and learn what it knows alone. Or you could show it to Juno and ask what it is, and see what a rune-reader makes of a light that does not go out.
 
 ## Choices

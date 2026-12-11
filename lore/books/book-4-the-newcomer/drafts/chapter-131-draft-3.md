@@ -10,6 +10,8 @@ On the other side of the river, the other work, Osric's bridge, stands half fini
 
 Sela, the smith, stands at the foundry door with her arms folded and her head on one side. She is not saying anything. She is waiting to see what you do.
 
+The smiths gather at the foundry door to watch the tank go, and nobody cheers now. Someone at the back is quietly saying a short prayer. Sela puts a hand on your arm, briefly, as if she wants to say something and has decided it is better left unsaid.
+
 You could go with the tank as its mechanic and keep it running through the gate. Or you could stay and keep the foundry going, and trust that someone else will drive.
 
 ## Choices

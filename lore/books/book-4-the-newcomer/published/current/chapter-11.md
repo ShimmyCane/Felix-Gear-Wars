@@ -2,6 +2,8 @@
 
 One season goes by in the meadow, and it is the longest season you have ever known.
 
+There is a thread running through it that you keep turning over in your head: a note in Oda's hand tucked under a tin, a bolt with a hair crack in it, a light that moves across the marsh at night when no one is carrying a lantern. You have not followed it. There has never been a free hour to follow it in.
+
 The Horde comes in waves, and the wall holds, and the bell on the bridge rings every morning. The gear-fighters march down from the hill. Sergeant Thorne's voice goes hoarse. Ivo stays up so many nights that the lantern on the hill is never lit by anyone else. Oda climbs the hill a little slower with every cold morning, and never once lets anyone carry her oil can except you.
 
 You are not the newcomer any more. Whatever you did in those first weeks, you kept doing, and got better at it. People in the meadow know your name now, which is more than you had when you came.

@@ -10,6 +10,8 @@ Sefa takes a breath. "I need both your hands. I need them now. I need them over 
 
 There are three people on the ground you can see, and two more you can hear. The bell sways, ringing a little less each time, as the rope frays. Beyond the wall, in the open ground between the lines, someone is calling for water.
 
+Above the courtyard the monastery's bell goes on swinging, and every swing pulls a little more of the frayed rope through the old beam. It will hold for one more ring, perhaps two. Nobody has the time to look up and count them.
+
 You could sit with a dying man until the bell stops, and be there at the end. You could run the wounded back under the arrows, one after another, as fast as your legs will carry you. Or you could crawl out alone between the lines to the one who is calling.
 
 ## Choices

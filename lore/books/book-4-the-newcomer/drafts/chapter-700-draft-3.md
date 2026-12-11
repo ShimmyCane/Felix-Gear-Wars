@@ -1,3 +1,20 @@
 # Page 700: The One Who Does Not Run
 
-You stay put while the crowd runs past. The one figure on the far slope is not running either, and is watching the reader, not the wall. The reader learns they were sent from the hills, and is told why only if they keep still.
+People stream past you on both sides. Shoulders knock. A barrow tips and somebody swears. A woman drags a child by the wrist. Nobody stops for you, and you do not move.
+
+You stay where you are, in the long grass, and you look up the slope.
+
+The figure is still there. He is not running, and he is not hiding either. A thin man in a grey coat stands with a folded map under one arm, looking straight at you, the way you look at a sum that has come out exactly right.
+
+He lifts one hand. It is not a wave. It is the sort of sign people make to someone they have been told to expect.
+
+*Clang.*
+
+The map is open at the corner, and you can see the edge of a page. The handwriting on it looks, very faintly, like your own.
+
+Far below, the bell goes on ringing. Nobody down there has noticed that one person is not running.
+
+## Choices
+
+- [701] Walk up the slope to meet the man with the map {stealth+1, intelligence+1}
+- [702] Wave back, then turn to the bells and the wall {charisma+1}

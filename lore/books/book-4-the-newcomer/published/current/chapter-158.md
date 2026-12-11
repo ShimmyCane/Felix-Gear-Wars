@@ -14,6 +14,8 @@ It is a Horde soldier. A young one, thin, in a coat that is falling apart, with 
 
 "We heard you sell boots," says the soldier, in very careful words. "We have gold. Our captain does not pay us. Our feet are bleeding."
 
+At the back of the line, a family with two small children stands with nothing to offer but their hands. Nobody has asked them for a coin yet. You have noticed them, and you have not stopped noticing.
+
 Tobin's soldiers would not like it. The Horde is the enemy. But the gold is real, and so are the feet.
 
 ## Choices

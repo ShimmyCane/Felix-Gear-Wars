@@ -12,6 +12,8 @@ The Heart is far away, but you can still hear it, if you keep very still. It is 
 
 "Or," says Dunya, from the watch, "someone has to lead the last charge. Someone loud."
 
+Down the hill, at the old ford, the water is loud in the dark. Whoever holds the far bank tomorrow will have to hold it alone for a while, and everybody knows it.
+
 You have until dawn to decide which of them you are. You could guard Tobin's lantern on the hill. You could lead the charge at first light. Or you could slip away into the dark, and let someone else decide how the war ends.
 
 ## Choices

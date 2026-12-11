@@ -18,7 +18,9 @@ Pim does not sound angry either. Pim sounds the way Mara sounded, puzzled and a 
 
 The silver is still in your bag, under your bed, every coin.
 
-You could pay it all back, quietly, into the Works' chest, and ask Pim to keep it between the two of you. You could say it must have been the cartwright, who left at the ford. He will never know. Or you could take the strongbox, tonight, while everyone sleeps, and be gone before Pim tells anybody.
+You could pay it all back, quietly, into the Works' chest, and ask Pim to keep it between the two of you. You could say it must have been the cartwright, who left at the ford. He will never know. Or you could keep a second set of books, one for the Works and one only for yourself, and let Pim find nothing at all.
+
+Or you could take the strongbox, tonight, while everyone sleeps, and be gone before Pim tells anybody.
 
 ## Choices
 

@@ -10,6 +10,8 @@ The Horde archers on the bank think this is very funny. They stand in a row with
 
 "Well," says the driver, in a very small voice. "That is not good."
 
+The crew shouts from the hatch. One of them has a broken arm and is trying to climb down the side with the other. Somebody has to decide, now, whether the tank is worth more than the men inside it, and you are the only one near enough to say.
+
 You can see only two ways. You could dig the tank out under the arrows, as fast as your hands will go. Or you could leave it, and get the crew out before the archers stop laughing.
 
 ## Choices

@@ -14,6 +14,8 @@ He is waiting at the gate in a good cloak, with the face of a man who has been p
 
 Teodor looks at you. "A truce. If you will carry it. If you will promise whatever you must."
 
+Through the night, the captains talk, and you listen, and each of them says something a little different about the same wall. Hobb says the wall was built to keep people out. Mott says the wall was built to keep people in. Nobody has yet asked what the people behind it want.
+
 You could carry the first word of a truce to the King, plainly, as you were asked. Or you could promise the captains anything at all to end the war fast, and trust you can keep every word.
 
 ## Choices

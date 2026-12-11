@@ -16,6 +16,8 @@ If you led the raiders down the wrong path, in the dark, they would walk straigh
 
 And they would know it was you. And they would never forget it.
 
+Across the ford, a company of hired swords has been camping for a week, and their captain has been watching you from the far bank with a map in her hand. She is looking for someone who can read the ground.
+
 Vask is waiting.
 
 ## Choices

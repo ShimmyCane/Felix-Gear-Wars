@@ -10,6 +10,8 @@ Bea is sitting on a barrel with her head in her hands. Captain Greaves has gone 
 
 Bea leans closer. "They won't listen to each other. They won't listen to me. I don't know what to do."
 
+Among the grey coats there is a tall boy who keeps stepping on his own feet. Among the blue there is a girl with a shield in her lap, counting the newcomers under her breath. Neither of them has been introduced to the other. Greaves gives you a look that says that is your job.
+
 The yard is full of noise. You could mix the batches together, in mixed squads, and let them learn each other. Or you could keep them apart, each with its own captain, until the quarrel cools.
 
 ## Choices

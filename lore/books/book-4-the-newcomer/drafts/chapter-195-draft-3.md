@@ -10,6 +10,8 @@ The tank is in its moulds at the centre, glowing red-hot, half poured. If the mo
 
 Sela is at the door with a bucket in each hand, shouting something you cannot hear.
 
+At the back of the crowd, a small child is holding a broken brass bird with one wing torn off. Nobody notices the child, and nobody notices the bird.
+
 You have a breath to decide. You could save the moulds, and the work of a year. Or you could save the workers first, and let the brass take care of itself.
 
 ## Choices

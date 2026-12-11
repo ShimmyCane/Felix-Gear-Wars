@@ -10,6 +10,8 @@ It holds. For a long time it holds. Beside you, the ash wizard, a stooped man wi
 
 Then, on the left edge of the cloud, something tears. A thin bright seam, like a ripped sleeve. The Horde arrows begin to fall faster, and the first of them lands in the grass beside your foot.
 
+Somewhere behind the lines a horn sounds twice, and then a third time, which is what the Works has agreed should mean that the cloud is holding and nobody should panic. Nobody on the hill believes it, but everybody on the hill is glad to hear it.
+
 You can feel it clearly now. Half the cloud is yours. Half is his. And the whole cloud, if you want it, could be pulled onto yourself. You could hold your half until dawn, as steadily as you can. Or you could pull it all.
 
 ## Choices

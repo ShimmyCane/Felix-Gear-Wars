@@ -12,6 +12,8 @@ The captain of the dead, a tall figure with no jaw, steps forward and kneels. Th
 
 "We wait," it says, in a voice like wind in a chimney. "Command us."
 
+A child on the hill has stopped ringing the bell. She is holding the rope with both hands, not pulling, and looking at the captain of the dead with her mouth open. Nobody has told her what to do. Nobody has told you either.
+
 You have one chance to say something that matters. You could command them to stand still and wait, and keep them there. Or you could let them go wherever they like, and see where hundreds of dead feet carry them.
 
 ## Choices

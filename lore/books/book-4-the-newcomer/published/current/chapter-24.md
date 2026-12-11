@@ -20,6 +20,8 @@ Clatter is waiting at the door of the pay room, with forty riders behind her.
 
 You could pay them out of your own savings, if you have enough. You could tell Clatter the truth, show her the ledger, every coin of it, and ask her to wait. She might not like it.
 
+Or you could count the wages once more, alone, in the dark, before you decide anything at all.
+
 Or, the thought comes to you very quietly, there is still a great deal of money in that chest. More than you will ever earn. And the long road is long, and nobody knows these books but you.
 
 ## Choices

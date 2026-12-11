@@ -10,7 +10,9 @@ You plant the first herb garden with your own hands, in rows no wider than a spa
 
 The hill is warmer by the second week. A line of stones holds the wind back. A bee finds the thyme.
 
-The healers' books list four hundred herbs. You could try to grow every one, row after row, and make a garden that could answer any question. Or you could teach the young ones to grow what they need, and let the garden spread by their hands instead of yours.
+The healers' books list four hundred herbs. On the shelf in the shed at the back of the hill there is a tin with Oda's handwriting on the lid, shelved between the seed packets. It is the same handwriting as the note under the tin in the meadow. Nobody has asked what is inside it.
+
+You could try to grow every one, row after row, and make a garden that could answer any question. Or you could teach the young ones to grow what they need, and let the garden spread by their hands instead of yours.
 
 Either way, the hill will not be bare for long.
 

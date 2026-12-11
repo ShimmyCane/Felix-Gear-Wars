@@ -6,6 +6,8 @@ They are yours. You are to train them.
 
 You do not have a book for it. You have only what you have learned in your own long life, at the wall or on the road or in your own trade, and that will have to do. You teach them to stand. You teach them to hold. You teach them to breathe before they move. And when Ada Odell comes down from the Hill Road for a day, she teaches them the best lesson of all: look at the one in front of you, just the one, and not at the whole Horde.
 
+Bea has not moved since the first drill. She sits in the mud with her shield on her knees, and she will not get up for anyone. You could go and sit down beside her, and find out why.
+
 Some of it you can show them. Some of it, if you carry an old scar, you show them that, and tell them how you got it, and they go very quiet.
 
 The weeks go by. The batch gets better. Not good. Better.

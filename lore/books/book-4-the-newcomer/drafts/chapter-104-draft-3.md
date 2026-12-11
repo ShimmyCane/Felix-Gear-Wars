@@ -12,6 +12,8 @@ You spoke the grave runes aloud. You did not think it would work.
 
 He does not seem angry. He does not seem anything. Behind him, the grave field is quiet, and a long way off Crow is standing in the doorway of his hut with his mouth open.
 
+Inside his coat, folded small, is a letter. He holds it out to you as if he has been waiting a very long time for someone to take it.
+
 You could make the soldier dig for you, and see what a dead man can do that a living one cannot. Or you could lay him to rest again, quickly, before the others hear.
 
 ## Choices

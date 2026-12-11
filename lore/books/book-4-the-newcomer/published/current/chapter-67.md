@@ -14,6 +14,8 @@ In the morning he does not shout. He counts your wages out onto the table, one c
 
 Linnet is at the bakery door. Corby is polishing a mug at the inn with great attention. The whole meadow is very quiet.
 
+The mill wheel has stopped for the morning. In the quiet you can hear the river, and Bartle breathing heavily on the bottom stair, and somewhere below you a sack creaks as it settles.
+
 It is not too late. It is the kind of morning when it is not quite too late. You could pay every sack back and ask for honest work, or tell Linnet everything first. Or you could take the flour, and go.
 
 ## Choices

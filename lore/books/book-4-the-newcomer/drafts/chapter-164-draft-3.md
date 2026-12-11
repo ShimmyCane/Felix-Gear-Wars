@@ -12,6 +12,8 @@ The sergeant, a big man with a face like a sack of potatoes, pushes his whole pu
 
 "One more throw. Just one."
 
+On the far side of the barrel, a young guard is chewing his nails, and his own purse is already empty. The sergeant does not look at him. The sergeant has not lost a game all season, and everyone round the fire knows it, and nobody has yet said so out loud.
+
 You could walk away with what you have, now, while the pile is high. Or you could bet everything on one more throw and see what the dice have to say.
 
 ## Choices

@@ -10,6 +10,8 @@ You know him by the hat. It is a ridiculous hat, with a feather as long as your 
 
 He has a bad cut along the ribs and a worse fever. He is not at all frightened. He has the calm of someone who has already decided what he thinks of the world.
 
+Under his breath, he hums a tune with a Horde shape to it. You know another tune that fits it, and you have not decided whether to say so.
+
 You could heal him and let him go home. Or you could hand him to Tobin as a prisoner, and let the war decide what he is worth.
 
 ## Choices

@@ -12,6 +12,8 @@ You catch her at the edge of the field, a thin girl in a patched cloak with her 
 
 She is shaking, but she is holding the herbs very carefully, as if they were eggs.
 
+Behind the girl, the field is quiet, and the wagon fires are down to embers. Somewhere in the dark a sick woman is coughing, and the girl's shoulders go up each time, as if she could pull the sound back in. You know that cough. You have heard it every night this week, in every wagon.
+
 You could teach her to gather her own and show her what each one does. Or you could report her to the wagon guard, as a thief.
 
 ## Choices

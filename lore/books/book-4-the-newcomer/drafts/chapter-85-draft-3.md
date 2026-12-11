@@ -12,6 +12,8 @@ You also know something else. The old drovers say the winter is going to be hard
 
 The farmers who come to your counter are poor. They need what you sell, and they cannot pay very much. You could keep your prices fair, the same as always, and be the counter everybody trusts.
 
+Or you could put a card table in the back room, where the dice lean and never lie, and let the drovers gamble off their wages.
+
 Or you could buy up every sack of salt on the back roads now, while it is cheap, and wait for the snow.
 
 ## Choices
