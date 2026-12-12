@@ -948,7 +948,7 @@
     }
     if (focusB === b) lines.push('<b>Following</b> the worker. Drag the valley to stop.');
     var upRow = '';
-    if (d.every || d.farm || d.post || d.bar || d.tiers) {
+    if (d.every || d.farm || d.post || d.bar || d.tiers || d.cartHouse) {
       var stg = b.stage || 1;
       upRow = '<div class="infoButtons"><button id="infoUpgrade" type="button"' + (stg >= 3 || b.upgrading ? ' disabled' : '') + '>' + (stg >= 3 ? 'Top stage (3 of 3)' : b.upgrading ? 'Upgrading…' : 'Upgrade to stage ' + (stg + 1) + (d.bar ? ' (one more table)' : d.tiers ? ' (room for ' + d.tiers.adults + ' more adult' + (d.tiers.adults > 1 ? 's' : '') + ' and ' + d.tiers.kids + ' more child' + (d.tiers.kids > 1 ? 'ren' : '') + ')' : '')) + '</button> <small>Stage ' + stg + ' of 3</small></div>';
     }
