@@ -1004,7 +1004,7 @@
       b.addEventListener('click', function () {
         var k = b.parentNode.getAttribute('data-key'), v = b.getAttribute('data-v'); S[k] = (k === 'theme' || k === 'reading' || k === 'voice' || k === 'mode') ? v : +v; saveSettings(); syncSettings();
         if (k === 'speed' && sim) sim.speed = +S.speed; Au.init(); Au.play('tap');
-        if (k === 'theme') { if (screen === 'map') showMap(); }
+        if (k === 'theme' || k === 'preview') { if (screen === 'map') showMap(); }
         if (k === 'voice' && S.voice === 'off') Au.stopSay();
         if (k === 'quick') say(+S.quick ? 'Quick game: shorter waves' : 'Normal waves');
         if (k === 'mode') say('Difficulty: ' + F.MODES[F.modeOf(S.mode)].name);

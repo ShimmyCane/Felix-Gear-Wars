@@ -60,6 +60,7 @@ button { cursor: pointer; touch-action: manipulation; }
 .setting { margin: 10px 0; }
 .setting label { display: block; font-weight: 800; margin-bottom: 6px; }
 .setting label small, .wideBtn small { font-weight: 600; opacity: .75; margin-left: 4px; }
+.draftSetting > .hint { margin: 2px 0 8px; font-size: 14px; }
 .seg { display: flex; gap: 6px; flex-wrap: wrap; }
 .seg.wide button { flex: 1 1 30%; }
 .big svg { vertical-align: -5px; }
