@@ -1,0 +1,3 @@
+# Book 3 publish note (v004)
+
+Rewritten from v003 (15,691 words) to 10,970 through four revisions, three reading passes and a polish. It is now about tactics and the people you choose: Tobin, who does everything himself, gives Dunya's promised places to a cheerful knight who coasts, loses a wagon and lets Hal stand on a bad knee, owns it, and learns to choose people who turn up and to let others lead. The Marshal over the mountains is named in chapter 1; the army's running count adds up on the page to 400, then *everyone*; seven Book 4 Act 3 choices are previewed. Canon matched to Books 1, 2 and 4. Text only: the narration is not recorded yet.

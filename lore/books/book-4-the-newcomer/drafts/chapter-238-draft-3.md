@@ -10,6 +10,6 @@ People come from three valleys to learn it. Farmers, cooks, a travelling tinker 
 
 One of the learners does not leave. She is a tall, quiet woman with a plait and a way of counting under her breath, and she turns up every morning at dawn with a flask of tea.
 
-"It is in three-four time," she says. "Not four-four. Someone has been getting it wrong for years."
+"It is in three-four time. Not four-four. Someone has been getting it wrong for years."
 
 The drill is a dance, and the dance is a drill. To be continued.

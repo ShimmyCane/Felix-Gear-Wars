@@ -35,7 +35,7 @@ flowchart LR
   subgraph Game["Game, balance, assets: tools/"]
     BS[balance_sim.js / balance_tune.js / bots]
     BR[balance_report.py, balance_book2/3.py]
-    C4[c4_check.js: Campaign 4]
+    C4[c4_check.js, c4_harness.js + assist check, diag, replay, api check, tuner, free play race: Campaign 4]
     MA[make_assets.py, make_inspector.py, version_assets.py, workwear.py]
     WH[world_health.py]
     MVO[make_voice.py: story cards]
@@ -57,6 +57,7 @@ flowchart LR
 ## Skills (`.claude/skills/`)
 | Skill | Use it to | Runs |
 |---|---|---|
+| `train-ai-harness` | train and tune the Campaign 4 AI assist: baseline check, find a stall, search the weights by playing the levels, race free play to 100 people with a balance score, record the results | `c4_assist_check.py`, `c4_assist_diag.js`, `c4_tune.js`, `c4_pop_check.js`, `c4_pop_sweep.js`, `c4_pop_report.py` |
 | `reimagine-asset` | redraw assets (buildings, trees, rock, animals, villagers) at 4x the resolution, review, then write back the low-res and the hi-res data | `make_c4_hires.py`, `make_building_art.py` |
 | `write` | write, outline, review or extend a lore book (and book 4's choose-your-own-adventure), with its narration and tests | `lore.py`, `write_check.py`, `lore_cyoa.py`, `make_planning_schematics.py` |
 | `lore-chapter-pipeline` | take a chapter from draft to published text, the Lore page and narration audio | `lore.py`, `publish_lore.py`, `make_lore.py`, `make_lore_voice.py`, `audio_status.py` |
@@ -71,9 +72,10 @@ flowchart LR
 | **Choose-your-own-adventure** (portable) | `tools/cyoa/`: `cyoa.py`, `cyoa_lib.py`, `cyoa_html.py`, `README.md`, `LESSONS.md` | `book.json`, `analysis.json`, `tree.html`, `report.md`, `flags.json` |
 | **Book 4** | `lore_cyoa.py` (plan, pages, tree, edit, sync), `planning/tree.md`, `planning/cyoa_config.json` | book 4's pages, map, flags |
 | **Diagrams** | `make_planning_schematics.py`, `schematic_lib.py`, `make_schematics.py` | `planning/schematics/*.svg` |
-| **Game balance** | `balance_sim.js`, `balance_tune.js`, `bot.js`, `bot2.js`, `balance_report.py`, `balance_book2.py`, `balance_book3.py`, `balance_lib.py`, `c4_check.js`, `check_all.sh` | `research/balance.md`, tuned numbers in `js/data.js` |
+| **Game balance** | `balance_sim.js`, `balance_tune.js`, `bot.js`, `bot2.js`, `balance_report.py`, `balance_book2.py`, `balance_book3.py`, `balance_lib.py`, `c4_check.js`, `check_all.sh` (`--full` adds the Campaign 4 assist and replay) | `research/balance.md`, tuned numbers in `js/data.js` |
+| **Campaign 4 assist harness** | `c4_harness.js` (the one level setup and run loop; `C4_TUNE`/`C4_RATIO` try other weights), `c4_assist_check.py`/`.js` (every level, side by side; `--all` for chapters 4 and 5, `--log` writes `planning/campaign4/gameplay-log.md`, `--save`/`--baseline` diff, `--markdown`, `--record` into `research/campaign4-assist-scores.json`), `c4_assist_diag.js` (why one level stalls), `c4_tune.js` (searches the assist's weights in `D.ASSIST.tune` by playing the levels; changes no file), `c4_pop_check.js` (free play: time to 100 people and five minutes of balance, with a balance score), `c4_pop_sweep.js` (variants at once, one valley or six; writes the map `planning/campaign4/pop-race.html` and `research/campaign4-pop-runs.json`), `c4_pop_report.py` (a sweep grouped by setting across valleys; every sweep's map and data kept in `planning/campaign4/pop-maps/`; `--json` also gives the build order, `firsts`), `c4_replay.py`/`.js` (saved plans replay the same), `c4_free_check.js`, `c4_api_check.js` (every `SIM.x`/`D.x` used is exported), `c4_optimize.js` | `research/campaign4-assist-brief.md`, `research/lessons_campaign4.md`, `planning/campaign4/` |
 | **Assets and the world** | `make_assets.py`, `make_inspector.py`, `asset_starter.py`, `asset_scale.py`, `version_assets.py`, `workwear.py`, `world_health.py` | asset manifests, viewer and inspector pages, world health snapshots |
-| **Hi-res assets** (Campaign 4, 40 voxels to the cell; the `reimagine-asset` skill) | `make_c4_hires.py` (the registry, `--lowres`, `--game`), `c4_hires_lib.py`, `c4_hires_creatures.py` (trees, rock, deer, rabbit, villagers), `c4_hires_chain.py` (barn, brewery, pig sty, tavern, pig), `c4_hires_page.py` and `.html` (the review page, drawn with the viewer's own code) | `assets/hires/*.json`, `assets/hires/PROMPTS.md`, `assets/viewer/index.html`, `assets/specs/campaign4-lowres.json`, `js/c4-hires-data.js` (loaded only when High-resolution buildings is on) |
+| **Hi-res assets** (Campaign 4, 40 voxels to the cell; the `reimagine-asset` skill) | `make_c4_hires.py` (the registry, `--lowres`, `--game`), `c4_hires_lib.py`, `c4_hires_creatures.py` (trees, rock, deer, rabbit, villagers), `c4_hires_chain.py` (barn, brewery, pig sty, tavern, pig), `c4_hires_homes.py` (hut, shack, cottage, manor), `c4_hires_huts.py` (forester, miner, mason, hunting lodge, fishery, with their staff), `c4_hires_page.py` and `.html` (the review page, drawn with the viewer's own code) | `assets/hires/*.json`, `assets/hires/PROMPTS.md`, `assets/viewer/index.html` and `assets/viewer/data/*.js`, `assets/specs/campaign4-lowres.json`, `js/c4-hires-data.js` (loaded only when High-resolution buildings is on) |
 
 ## Book 4's workflow (the newest)
 ```mermaid
@@ -90,4 +92,6 @@ flowchart LR
 Status ladder for every page: **blank** (other pages lead here; not written) → **sketch** (a few sentences) → **outline** (beginning,
 middle, resolution and hook) → **draft** (written in full) → **polished** (every spoken line has a speaker; ready for audio).
 
-Lessons behind all of this: `research/lessons_opus.md` (stories and narration) and `tools/cyoa/LESSONS.md` (choose-your-own-adventure).
+Lessons behind all of this: `research/lessons_reimagine.md` (the 4x art, staffing and atmosphere), `research/lessons_opus.md` (stories and narration) and `tools/cyoa/LESSONS.md` (choose-your-own-adventure).
+
+| Campaign 4 atmosphere | `js/c4-atmos.js` (drawn only, follows the game clock) | clouds with ground shadows, bird flocks, sun-following shadows in High-resolution mode, the walking market caravan (`tools/c4_hires_caravan.py`); Settings: Atmosphere |

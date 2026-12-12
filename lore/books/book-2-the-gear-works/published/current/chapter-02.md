@@ -1,125 +1,89 @@
 # Chapter 2: The Lantern at the First Stop
 
-The wagon reached the first stop just after noon. The road had turned to thick, sucking mud, and the wagon crawled through it
-like a tired snail. Then the wheel made a very unhappy noise.
+By noon the road had turned to black marsh mud, and the wagon crawled through it like a tired snail.
 
-*Crack.*
+"This is why it's ten days and not seven," said Tam.
 
-Tam stopped the horses so fast that the goats tumbled over in the back. "That's the wheel," he gasped, and his voice
-went high and wobbly. "That's the wheel, that's it, I knew it, we should never have left the hill."
+Then the wheel went *crack*.
 
-Mara climbed down from the front bench and walked round to look. One of the wooden spokes on the big wheel had split from
-the rim to the hub, like a crack in a plate. The gear teeth on the wheel were still clicking, but more slowly now.
+The goat cart slewed sideways, and the goats sat down in a heap. The lid of the grain chest, unlocked for the morning's sack, bounced open, and three sacks slid out into the black water.
 
-"Can it be fixed?" asked Mara.
+Mara grabbed for the seed sack first, without thinking. It was dry.
 
-"It cannot be fixed," Tam said miserably. "Not out here. We would have to turn around and go back."
+Dov waded in after the sacks, up to his waist. He came back with one sack in his arms, and black water ran out of it in a stream.
 
-"We are not going back," Dov called from the back of the wagon. He had been counting the flour again, very quietly. "We are
-going forward."
+"That's not flour any more," he said. "That's paste."
 
-"We cannot go forward with a broken wheel!"
+A spoke on the big wheel had split from rim to hub. There was no spare. Tam did not say *I told you*. He did not need to.
 
-"Then we will wait," said Dov. "And think."
+Mara opened the ledger on her knee. Day one's sack had gone into the morning's bread. Now three more were gone.
 
----
+*3 lost. 18 left.*
 
-Juno came splashing out of the reeds at the edge of the marsh. She carried her lamp in one hand and a small leather notebook
-in the other. There was mud up to her knees, and she did not seem to mind it at all. Her hair was tied back with a green ribbon, and it was coming loose.
+Under Tam's name she wrote *a spare spoke*.
 
-"Good," she said, when she saw the wagon. "A wagon, with witnesses. I need someone to see this."
+"Good," said a voice from the reeds.
 
-"See what?" asked Mara.
+A young woman splashed out with a lamp and a leather notebook. She had mud up to her knees and a green ribbon coming loose in her hair.
 
-Juno pointed to the wooden post at the edge of the reeds. There was a lantern hanging on it, black and cold, with its little
-glass door open. "That was lit last night," said Juno. "Yesterday evening, I saw the light. Then it went out. And that's the
-third one this week."
+"A wagon, with witnesses," she said. "I need someone to see this."
 
-"Lanterns go out," Tam said, a little too quickly.
+"You're the rune-stone girl," said Dov. "From the market."
+
+"Juno." She held up a grey pebble with a mark cut into it. "The mud makes them. I cut the runes. A copper each at your market. And you laughed at my lantern story."
+
+On the post by the road hung a cold lantern, its little door open and soot on the latch. Nailed under it was a note.
+
+*TURN BACK. THE KEEP IS MINE. COME UP MY HILL AND I WILL BURN IT. THE BATTLEMAGE KING.*
+
+In the corner was a black thumbprint.
+
+"Captain Cogsworth put up these road-lights long ago," said Juno. "They light themselves at dusk, when the Heart is near. Last night they woke, all the way up the road. Then they went out, one after another."
+
+"Lanterns go out," said Tam, a little too quickly.
 
 "They do," Juno agreed. "But not in a line."
 
-She opened her notebook. Inside were drawings: little dots, and little circles, and lines between them, all done in careful
-pencil. Some of the dots were crossed out. Some had a small word written beside them, like *cold* or *gone*.
+She looked at the cold lantern. "I could take this one home and open it up. Then Dov would have to believe me. But that's one more dark post, and I'd be a lantern-taker too. Or I leave it, and follow the lights, and find out who's doing it. With nothing but my word."
 
-"Every night, a lantern goes out in the reeds," said Juno. "And the next one goes out a little way over. Always toward the
-pines. Like someone is walking through the marsh with a big bag, and blowing them out one by one."
+She left it on its hook.
 
-Mara looked at the drawings for a long time. Then she looked at her ledger, and took out her pencil.
+All she had was her word, and a notebook full of dots, one for each cold post. Mara joined the dots with her pencil. The line ran straight up the road, towards the pines.
 
-"Tell me the dates," she said, in her calmest voice.
+"Like somebody walking," she said.
 
-Juno did. Mara wrote them down. Then she drew a line from one dot to the next, and noticed something about it.
-
-"They are not only going out," said Mara slowly. "They are going out in the same order every night. From the post, and then
-the next post, and then the next."
-
-Juno's face lit up as if somebody had at last found her lost mitten. "Yes!" she cried. "Nobody believes me. Dov says I am seeing things. Brother Anselm says the marsh is full of ghosts.
-But you listen to me, and that is different."
+"So you believe me?"
 
 "I have not decided yet," said Mara. "I am counting."
 
----
+Juno looked at the wheel. "That's ash. My father made boats. He always said ash will hold if you bind it tight. I'll do the knots, Tam. You do the peg."
 
-While Mara counted, Tam went round to the back of the wagon and looked at the broken spoke. He sat down in the mud beside it and did not know what
-to do with his hands.
+Tam hit his thumb with the hammer, and did not say anything rude. Then he started again, more carefully.
 
-Juno came round the wagon with her lamp. She looked at the crack, then at the rim, then at the hub.
+"You are doing well," said Juno.
 
-"That is ash wood," she said. "Good, strong wood. It splits when it dries too fast. My father made boats, you know. He used to say
-ash should always rest in the rain before you use it."
+"I am not," said Tam.
 
-"It did not rest," Tam said. "It sat in a shed all winter."
+"You are. You did not run away. Most people would have run away."
 
-"Then we'll give it a rope and a new peg," said Juno. "And we'll wrap it, so it doesn't split any more. I can do the knots.
-You do the peg."
+Tam looked at his thumb, as if it might know.
 
-So they worked together. Juno wound the rope round the spoke in tight, neat turns, and Tam hammered a new peg through the
-rim. Tam was not a good hammerer. He hit his thumb twice. He did not say anything rude. He only shook his hand and started again,
-more carefully.
-
-"You are doing well," Juno said kindly.
-
-"I am not," Tam said.
-
-"You are," Juno said. "You did not run away. Most people would have run away."
-
-Tam looked up, a little surprised. Nobody had ever said that about him before.
-
----
-
-When the wheel was wrapped and the peg was in, Dov came over and walked all round the wagon, pushing it gently, the way a
-baker tests a loaf.
-
-"Hmm," he said. "It will hold. Perhaps. If we check it every morning."
+Dov walked all round the mended wheel and pressed it, the way a baker tests a loaf. "It will hold," he said. "Perhaps. If we check it every morning."
 
 "That's what I said," said Mara.
 
 "You did," said Dov. "I just didn't believe you."
 
-Then he looked at the marsh, and at the line of lanterns, and at Juno's notebook in Mara's hands.
+"We cannot go back," said Mara. "The valley floods. We wait for dark, and we watch."
 
-"What do you want to do?" he asked Mara, gently for such a big man.
+So they waited. The goats ate the grass round the post and seemed pleased about it. Dov fell asleep on the wagon steps with his mouth open. Pim sat with Juno, and asked a lot of questions, and wrote the answers down.
 
-Mara thought of the four words in her ledger: food, wood, gold, runes. She thought of the marsh, and the lanterns, and the
-pines beyond them. She thought of the road, and the keep, and the long way home.
-
-"We will wait," she said. "Juno wants to watch the post tonight, to see which lantern goes out next. I think the road
-should wait for the one who sees."
-
-"That is a very long time to wait," said Tam, who had hoped for a shorter answer.
-
-"It is," said Mara. "But it is shorter than going back and starting again."
-
-So they waited. The goats ate the grass by the post and seemed very pleased about it. Dov sat on the wagon steps and fell
-asleep with his mouth open. Pim sat with Juno and watched the reeds, and asked a lot of questions, and wrote the answers down.
-
-As the sun went down, the first lantern on the post flickered and went out.
-
-Juno did not move. She just pointed, very quietly, into the marsh.
-
-Out in the reeds, a second light went out. Then a third, a little further away, toward the pines.
+At sunset, far up the road, the lights woke for the Heart, one, two, three, little gold points in the dusk. Then they went out again, one after another, in a line. On the skyline, something long and thin moved against the last of the light.
 
 "There," whispered Juno. "Now you believe me."
 
-Mara did. She wrote it down.
+"I do," said Mara. She folded the note into the ledger.
+
+"The Marsh Witch lives out there," said Juno. "She sees everything that walks through."
+
+Mara picked up the bread basket. "Then we will bring bread."

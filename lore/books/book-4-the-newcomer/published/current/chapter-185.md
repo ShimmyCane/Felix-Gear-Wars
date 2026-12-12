@@ -10,6 +10,10 @@ The council hall is quiet this evening. From the window you can see the lamps go
 
 Everyone knows how the Baron votes. Everyone knows he wants the seat for his own people and none for the Horde's. Everyone also knows he is not a villain, exactly. He just prefers things to stay as they are.
 
+The clerk has come up twice to ask whether you have decided. Mott's old chair, which the council keeps for visiting Horde elders, stands empty by the window with a blanket folded on it, waiting for an answer.
+
+Down in the square, a cart is unloading barrels of new beer for the council's festival. The drivers are laughing at a joke that nobody else has heard. From the window the whole valley looks busy and content, and you cannot tell which of its people would be glad to see you lose.
+
 You could give the purse back, in front of the whole council. Or you could keep it, and vote however he likes, from now on, for ever.
 
 ## Choices

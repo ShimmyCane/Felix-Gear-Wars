@@ -10,7 +10,7 @@ You have helped her. You sat with her every evening of the winter, going through
 
 At the feast that night, Bea saves you the seat by the window at the Keep. It is the best one. It has a cushion, and a candle, and a view of the whole yard in the last light.
 
-"You sit here," says Bea. "Always. It is yours."
+Bea pauses. "You sit here. Always. It is yours."
 
 She sits next to you, and neither of you says much, and it is entirely enough.
 

@@ -1,0 +1,18 @@
+# Page 481: The Page He Tore Out
+
+One rune is missing from the book, and the gap is the shape of a hand.
+
+You read the torn edge with a candle. The paper there is clean and square, and the next page begins in the middle of a sentence: *and so the last of the ones who stay is never to be sent. For the one who stays is the one who*, and then nothing, a white margin.
+
+*Rustle.*
+
+The missing page is somewhere. It has been in the field, you think, or in the hut, for forty years. Crow, in his chair, is dozing, with his mouth a little open and a bean in his hand.
+
+The wind rattles the shutters. A mouse runs along the beam.
+
+You could burn the page, when you find it. Or you could keep it, and know.
+
+## Choices
+
+- [482] Burn the page {good+1}
+- [483] Keep the page {evil+1}

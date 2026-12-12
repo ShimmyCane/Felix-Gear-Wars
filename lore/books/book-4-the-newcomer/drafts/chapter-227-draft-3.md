@@ -6,7 +6,7 @@ It takes a season. By the autumn they are broader and browner and their spears h
 
 *Shuffle.*
 
-"The harvest needs guarding," he says. "The wagons, and the barns, and the roads. There are raiders about. We would like you to lead us, if you would. We would be very proud."
+Lew nods slowly. "The harvest needs guarding. The wagons, and the barns, and the roads. There are raiders about. We would like you to lead us, if you would. We would be very proud."
 
 The five boys line up behind him, straight as posts. One of them is crying a little. One is grinning like a gate.
 

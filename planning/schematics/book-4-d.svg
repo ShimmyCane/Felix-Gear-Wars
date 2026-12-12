@@ -261,5 +261,5 @@
 <text x="46" y="1092" font-size="14" font-weight="700" text-anchor="start" fill="#2b1a12" opacity="1">How to read it</text>
 <text x="46" y="1111" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">Each box is one page of the book and ends with a choice; arrows are the choices. Gold columns are the knots: every reader still alive passes through all four, and what you have learned (your sheet) decides which roads open there.</text>
 <text x="46" y="1130" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">Italic lines under a page: what you need to take that road. ✕47 Fallen, ✕48 Lost, ✕49 Exiled: a risky choice that ends the story early (rust boxes). 50 A Quiet Life is open at every knot.</text>
-<text x="30" y="1182" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-12-01. Source: lore/books/book-4-the-newcomer/outline-drafts/outline-d-one-life-many-trades.md (the pages block, checked by tools/lore_cyoa.py)</text>
+<text x="30" y="1182" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-12-03. Source: lore/books/book-4-the-newcomer/outline-drafts/outline-d-one-life-many-trades.md (the pages block, checked by tools/lore_cyoa.py)</text>
 </svg>

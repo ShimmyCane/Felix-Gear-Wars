@@ -43,19 +43,19 @@
   "We don't want to be rich": "Pourer"
  },
  "37": {
-  "I was carried down": "Young Horde man"
+  "I was carried down": "Young Horde man",
+  "I was carried down from the hills in a b": "Old farmer"
  },
  "42": {
   "It's for finding your way back": "Narrator"
  },
  "43": {
-  "Clean water first": "Young healer"
+  "Clean water first": "Young healer",
+  "Clean water first,": "Oda",
+  "Always.": "Oda"
  },
  "63": {
   "Well": "Raider"
- },
- "66": {
-  "They were the enemy": "Narrator"
  },
  "70": {
   "You took it for me": "Lew",
@@ -69,16 +69,15 @@
  },
  "81": {
   "Why do you write it down?": "Narrator",
-  "We need a reeve": "Bramley elder"
+  "We need a reeve": "Bramley elder",
+  "Because if you write it down, you can't ": "Ada",
+  "That's what the woman with the ledger sa": "Ada"
  },
  "87": {
   "Whatever that buys": "Pourer"
  },
  "92": {
   "Two in twenty": "Quartermaster"
- },
- "115": {
-  "Advance": "Iron Captain"
  },
  "137": {
   "Fixing it stops the works": "Pourer",
@@ -92,5 +91,510 @@
  },
  "158": {
   "We heard you sell boots": "Horde soldier"
+ },
+ "05": {
+  "Not bad.": "Thorne",
+  "Again.": "Thorne"
+ },
+ "10": {
+  "You know Bartle never checks the little ": "Linnet",
+  "Just a little. A scoop here and there.": "Linnet"
+ },
+ "12": {
+  "Two jobs. I need guards on the Heart's w": "Captain Greaves",
+  "Mara Quill wants a guard of her own, for": "Captain Greaves"
+ },
+ "21": {
+  "Grave runes.": "Crow",
+  "The old keepers used them. A long time a": "Crow",
+  "Say them over a grave, and the one insid": "Crow",
+  "I never said them. Not once. My father s": "Crow",
+  "I'm dying. You can have it. Burn it if y": "Crow"
+ },
+ "30": {
+  "After the war people will need to get ac": "Osric",
+  "And I have a joke I want to carve on the": "Osric"
+ },
+ "36": {
+  "I couldn't go through. Not alone. Not wi": "Shadow Lisk",
+  "But you could. Or you could go back and ": "Shadow Lisk"
+ },
+ "39": {
+  "They told us about you. In the hills. Th": "Horde captain"
+ },
+ "51": {
+  "You held. Most don't, the first time.": "Thorne",
+  "East tower. Till dawn. Wake me if anythi": "Thorne"
+ },
+ "59": {
+  "Opens the pay chest. Brassback's whole c": "Paymaster",
+  "Do you know how rare that is? I have for": "Paymaster",
+  "The Baron's companies need somebody in t": "Paymaster",
+  "Or, if you'd rather, I could teach you t": "Paymaster"
+ },
+ "67": {
+  "So you don't go hungry on the road.": "Bartle"
+ },
+ "72": {
+  "Sergeant. Of the wagon guard. All of it.": "Captain Greaves",
+  "Holm says you're the steadiest he has. D": "Captain Greaves"
+ },
+ "76": {
+  "Three things want doing. Somebody has to": "Captain Greaves",
+  "And some of you have earned your pay twi": "Captain Greaves"
+ },
+ "82": {
+  "Pim will need help. More than Pim will a": "Mara",
+  "There are two jobs. The market on the sq": "Mara"
+ },
+ "86": {
+  "Thursday. The Pine Road. Three wagons, g": "Vask",
+  "You know the path that comes down behind": "Vask"
+ },
+ "91": {
+  "The Brass Hills smiths would like to buy": "Hask",
+  "That is for the drawing. And there would": "Hask"
+ },
+ "95": {
+  "I want to learn the hammer. I know how t": "Mab",
+  "I know some things the hard way.": "Mab"
+ },
+ "125": {
+  "Take it. We would rather it were you.": "Horde captain"
+ },
+ "191": {
+  "Again": "Captain Greaves",
+  "Better.": "Captain Greaves"
+ },
+ "312": {
+  "Good tree. Good gardener.": "Tomas"
+ },
+ "337": {
+  "Four hundred and twelve. Four hundred an": "Captain Clatter",
+  "Strange. I counted twice.": "Captain Clatter"
+ },
+ "340": {
+  "So you don't go hungry on the road.": "Bartle"
+ },
+ "383": {
+  "I think she meant that it was her.": "Ivo",
+  "What did she mean?": "Narrator"
+ },
+ "600": {
+  "Carefully. Or cleverly. Both work. They ": "Hermit"
+ },
+ "667": {
+  "Four hundred and twelve. Four hundred an": "Captain Clatter",
+  "Strange. I counted twice.": "Captain Clatter"
+ },
+ "100": {
+  "I don't mind waiting,": "Young Horde man"
+ },
+ "103": {
+  "All of them,": "Narrator",
+  "Depending.": "Narrator"
+ },
+ "104": {
+  "Sir,": "Horde soldier",
+  "Or madam. I am not sure which. It has be": "Horde soldier"
+ },
+ "107": {
+  "We wait,": "Champion",
+  "Command us.": "Champion"
+ },
+ "109": {
+  "The ones at the wall,": "Horde grandmother",
+  "are the young men who could not get a fa": "Horde grandmother"
+ },
+ "111": {
+  "this is too dear": "Narrator",
+  "this is a gift": "Narrator"
+ },
+ "144": {
+  "We have been here a long time. We think ": "Trainee"
+ },
+ "148": {
+  "Yes,": "Narrator",
+  "Come in.": "Narrator"
+ },
+ "152": {
+  "Who is the Baron's new paymaster?": "Girl in the yard"
+ },
+ "164": {
+  "One more throw. Just one.": "Councillor's son"
+ },
+ "165": {
+  "You owe the watch,": "Sergeant Holm",
+  "Twelve nights of it. Starting now.": "Sergeant Holm"
+ },
+ "170": {
+  "Standard. Everyone signs. You get a forg": "Sela"
+ },
+ "174": {
+  "You,": "Horde captain",
+  "From the wall. The one who did not charg": "Horde captain"
+ },
+ "175": {
+  "The Works will keep them if you do. If y": "Horde captain"
+ },
+ "176": {
+  "Well,": "Old Tull",
+  "That is not good.": "Old Tull"
+ },
+ "181": {
+  "We could send a party. A big one. With t": "Sergeant Holm"
+ },
+ "182": {
+  "Hello,": "Raider",
+  "We wondered when someone would come.": "Raider"
+ },
+ "184": {
+  "The healer is sick. Who will look after ": "Young healer"
+ },
+ "193": {
+  "Is there a problem?": "Paymaster"
+ },
+ "196": {
+  "It's for my mother. She has the cough. W": "Girl in the yard"
+ },
+ "204": {
+  "Who made this?": "Sela"
+ },
+ "208": {
+  "We owe you,": "Old Tull",
+  "All of us. For ever.": "Old Tull"
+ },
+ "217": {
+  "Welcome. Nobody asks who you are. Nobody": "Narrator"
+ },
+ "218": {
+  "It's you. It's really you.": "Young healer"
+ },
+ "219": {
+  "I am tired. I would like to sleep. There": "Old man in slippers"
+ },
+ "223": {
+  "That is the best thing anybody has done ": "Old man in slippers"
+ },
+ "226": {
+  "You will want a fire,": "Hermit",
+  "I have started one. It is big enough for": "Hermit"
+ },
+ "228": {
+  "Higher,": "Juno",
+  "A little to the left.": "Juno"
+ },
+ "234": {
+  "Leave it,": "Narrator"
+ },
+ "237": {
+  "I like it here,": "Mara",
+  "It is the first place I have ever been g": "Mara"
+ },
+ "238": {
+  "It is in three-four time. Not four-four.": "Bea"
+ },
+ "240": {
+  "It was shorter than I thought,": "Juno",
+  "It always is,": "Narrator",
+  "with company.": "Narrator"
+ },
+ "243": {
+  "For the captain,": "Thin man"
+ },
+ "246": {
+  "Counted twice,": "Pim",
+  "Counted true,": "Pim"
+ },
+ "253": {
+  "We don't need a war,": "Horde captain",
+  "We could simply let the other lot pay.": "Horde captain",
+  "Wise,": "Horde soldier"
+ },
+ "256": {
+  "I voted the way you wanted. And then I t": "Councillor's son"
+ },
+ "259": {
+  "You would lose your head, if it wasn't t": "Mara",
+  "Eat.": "Mara"
+ },
+ "263": {
+  "Good. Again?": "Bea"
+ },
+ "265": {
+  "I will do it.": "Mab"
+ },
+ "267": {
+  "I'll hold this,": "Corby"
+ },
+ "272": {
+  "The rule,": "Juno",
+  "is that nothing is ever more urgent than": "Juno"
+ },
+ "274": {
+  "We are your descendants,": "Young healer",
+  "Please do not be alarmed. We came to say": "Young healer",
+  "It ends well,": "Young healer",
+  "Very well indeed.": "Young healer"
+ },
+ "276": {
+  "It's the lantern.": "Narrator"
+ },
+ "278": {
+  "I did not think anyone could read it. I ": "Old man in slippers"
+ },
+ "279": {
+  "We'll do that one in the spring,": "Juno"
+ },
+ "282": {
+  "I want you to do something for me. Open ": "Head healer"
+ },
+ "283": {
+  "What does it say about me?": "Narrator",
+  "That you are too careful.": "Ivo",
+  "That is a good thing, in a healer.": "Ivo"
+ },
+ "284": {
+  "Where next?": "Juno",
+  "Wherever the road goes,": "Narrator"
+ },
+ "287": {
+  "I am going to be a healer,": "Young healer",
+  "Like you.": "Young healer"
+ },
+ "288": {
+  "I'm sorry. It's an emergency.": "Young healer"
+ },
+ "292": {
+  "You are the one who laid them down. All ": "Rust King",
+  "The dead owe you a favour. They have ask": "Rust King"
+ },
+ "295": {
+  "If you are going to walk all that way, y": "Narrator"
+ },
+ "301": {
+  "We have been looking for this,": "Horde captain",
+  "For a very long time.": "Horde captain"
+ },
+ "304": {
+  "Same time next week.": "Mott"
+ },
+ "307": {
+  "Wrong room,": "Horde soldier"
+ },
+ "311": {
+  "I am.": "Narrator"
+ },
+ "313": {
+  "Ready?": "Juno",
+  "One. Two.": "Juno"
+ },
+ "319": {
+  "You'll want to be careful,": "Dilly",
+  "People do notice.": "Dilly"
+ },
+ "324": {
+  "Can you read this?": "Hettie Corrow",
+  "The last captain could. He left. We are ": "Hettie Corrow",
+  "We pay well. We do not ask where you cam": "Hettie Corrow"
+ },
+ "325": {
+  "I won't be any trouble.": "Thin boy"
+ },
+ "326": {
+  "You'll want to keep that,": "Hettie Corrow",
+  "It is a lot.": "Hettie Corrow"
+ },
+ "327": {
+  "My second in command is leaving. The pos": "Hettie Corrow"
+ },
+ "343": {
+  "They were the enemy,": "Narrator",
+  "They don't need them.": "Narrator"
+ },
+ "344": {
+  "I would like to learn to cook,": "Narrator"
+ },
+ "347": {
+  "I saved you a seat. Sit down. You have b": "Hettie Corrow"
+ },
+ "348": {
+  "I took something that was not mine,": "Narrator",
+  "I would like to give it back. And I woul": "Narrator"
+ },
+ "353": {
+  "Again tomorrow. But properly.": "Hettie Corrow"
+ },
+ "363": {
+  "Fine,": "Trainee"
+ },
+ "365": {
+  "I thought,": "Horde captain",
+  "that yours was a war song. At the wall. ": "Horde captain",
+  "It's about a cat.": "Narrator",
+  "Ah,": "Horde captain",
+  "That explains the volume.": "Horde captain"
+ },
+ "384": {
+  "Nobody takes it,": "Old farmer",
+  "It is a poor job.": "Old farmer"
+ },
+ "387": {
+  "A change is proposed. To the east. Quite": "Paymaster"
+ },
+ "406": {
+  "No,": "Narrator",
+  "That was not one.": "Narrator"
+ },
+ "423": {
+  "It was the only one. The only one that f": "Pim"
+ },
+ "447": {
+  "There you are,": "Hermit",
+  "I thought you would come at the end of t": "Hermit"
+ },
+ "461": {
+  "Now do nothing. Nothing at all. Not even": "Dilly",
+  "My mother says it is the whole trade. Th": "Dilly"
+ },
+ "462": {
+  "It is not for anything. It is only so I ": "Dilly"
+ },
+ "463": {
+  "I do not want charity,": "Dilly",
+  "I want a half-share and a fair say. It i": "Dilly"
+ },
+ "466": {
+  "It is not the toll,": "Toll keeper",
+  "It is only that we have not forgotten. I": "Toll keeper"
+ },
+ "467": {
+  "We stayed,": "Fence's daughter",
+  "She needed a hand. We needed a roof.": "Fence's daughter"
+ },
+ "484": {
+  "I do not know if she is alive. I do not ": "Hermit"
+ },
+ "486": {
+  "He wrote it,": "Hettie Corrow",
+  "He said he would.": "Hettie Corrow",
+  "I stopped waiting twenty years ago. It i": "Hettie Corrow"
+ },
+ "487": {
+  "For the one who carried him. He will wan": "Hettie Corrow",
+  "The beans do well, this year.": "Hettie Corrow"
+ },
+ "501": {
+  "I told you so.": "Quartermaster",
+  "I went to the bakery in the next village": "Thin boy"
+ },
+ "506": {
+  "Good. Again?": "Bea"
+ },
+ "522": {
+  "Good song,": "Old farmer",
+  "How many verses did you say?": "Old farmer"
+ },
+ "544": {
+  "Help!": "Ferry girl",
+  "Please! It's my father's, and he's ill, ": "Ferry girl"
+ },
+ "545": {
+  "They come every day,": "Ferry girl",
+  "At noon. They never do anything. They on": "Ferry girl"
+ },
+ "546": {
+  "It's good,": "Young Horde man",
+  "It's the only good thing on this river.": "Young Horde man"
+ },
+ "547": {
+  "Keep it. For the ford. If you ring it, I": "Ferry girl"
+ },
+ "603": {
+  "There is a place I want to show you. Whe": "Ferry girl"
+ },
+ "604": {
+  "My father says that the river does its o": "Ferry girl",
+  "There. That is where the river thinks.": "Ferry girl"
+ },
+ "605": {
+  "It is for the people who crossed. Both s": "Ferry girl",
+  "There is another thread. Further up. It ": "Ferry girl"
+ },
+ "608": {
+  "Better,": "Captain Greaves"
+ },
+ "613": {
+  "That was what she meant,": "Narrator",
+  "It is not about the herb.": "Narrator"
+ },
+ "614": {
+  "Oda,": "Old man in slippers",
+  "I smell Oda.": "Old man in slippers"
+ },
+ "615": {
+  "They do not cost much,": "Narrator",
+  "They cost a chair each, and a book, and ": "Narrator"
+ },
+ "617": {
+  "I have something for you. It is rather r": "Head healer"
+ },
+ "62": {
+  "Please. I'm not supposed to be here. I'm": "Young Horde man"
+ },
+ "636": {
+  "It is the whole trade. All of it. Who se": "Dilly"
+ },
+ "637": {
+  "It is nice,": "Dilly",
+  "when somebody does not want anything.": "Dilly"
+ },
+ "638": {
+  "They are not for you. They are for the s": "Dilly"
+ },
+ "639": {
+  "It was Mum's idea. She said a road ought": "Dilly"
+ },
+ "651": {
+  "There is a bend upstream. Where the rive": "Hermit"
+ },
+ "653": {
+  "I have two things to say to you. One is ": "Bea"
+ },
+ "655": {
+  "It was the start.": "Grub"
+ },
+ "656": {
+  "We keep it for the one who came first,": "Old farmer",
+  "Grub says it is you. We say it is also t": "Old farmer"
+ },
+ "665": {
+  "Another healer. Good. The last one read ": "Old farmer"
+ },
+ "669": {
+  "My grandfather made it,": "Corby",
+  "It used to sing. It doesn't now. Everyon": "Corby"
+ },
+ "675": {
+  "I have kept it for a long time,": "Horde soldier",
+  "I do not read. I do not remember the nam": "Horde soldier",
+  "Will you take it?": "Horde soldier"
+ },
+ "677": {
+  "I have heard you are the best at the for": "Champion",
+  "I have come a long way to find out.": "Champion"
+ },
+ "695": {
+  "Is that all?": "Narrator"
+ },
+ "75": {
+  "We're fine,": "Lew",
+  "We're not fine.": "Lew"
+ },
+ "89": {
+  "We'll remember you,": "Raider",
+  "We'll remember your face. We'll remember": "Raider",
+  "Nobody will believe you,": "Raider",
+  "because we look so stupid.": "Raider"
  }
 }

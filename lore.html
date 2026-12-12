@@ -24,6 +24,17 @@
   .loreCard { background: var(--panel); border: var(--line) solid var(--ink); border-radius: 18px; padding: 18px 20px; box-shadow: 0 4px 0 rgba(43,26,18,.25); }
   .loreCard p { font-size: 19px; line-height: 1.55; margin: 0 0 14px; border-radius: 8px; transition: background .25s; padding: 2px 6px; margin-left: -6px; margin-right: -6px; }
   .loreCard p.reading { background: #fff0a6; box-shadow: inset 4px 0 0 var(--gold); }
+  /* speed read: one word at a time above the text; the focus letter is the one the eye lands on */
+  .rsvp { position: sticky; top: 0; z-index: 30; margin: 8px 0; padding: 8px 12px; background: var(--panel); border: var(--line) solid var(--ink); border-radius: 16px; box-shadow: 0 3px 0 rgba(43,26,18,.25); }
+  .rsvp[hidden] { display: none; }
+  .rsvpWord { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; min-height: 40px; font-size: 26px; font-weight: 800; }
+  .rsvpWord #rL { text-align: right; white-space: pre; }
+  .rsvpWord #rR { text-align: left; white-space: pre; }
+  .rsvp.red #rF { color: #c0392b; }
+  .rsvpLine { display: none; height: 3px; margin: 4px 0 2px; background: var(--ink); border-radius: 2px; }
+  .rsvp.line .rsvpLine { display: block; }
+  .rsvpBtns { display: flex; gap: 6px; justify-content: center; margin-top: 6px; }
+  .rsvpBtns button { min-height: 40px; min-width: 52px; padding: 0 10px; border: 2px solid var(--ink); border-radius: 12px; background: var(--btn); color: var(--ink); font-weight: 800; font-size: 16px; }
   .loreFab { position: fixed; right: 18px; bottom: 102px; width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--ink); background: var(--btn); color: var(--ink); box-shadow: 0 4px 0 rgba(43,26,18,.35); font-size: 30px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 5; }
   .loreFab[hidden] { display: none; }
   .loreFab:active { transform: translateY(2px); }
@@ -32,6 +43,17 @@
   .loreSteps button { min-height: 48px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 14px; background: var(--btn); font-weight: 800; font-size: 16px; color: var(--ink); }
   .loreSteps button[disabled] { opacity: .35; }
   .loreNote { font-size: 14px; opacity: .7; margin-top: 10px; }
+  .setPanel { border: 2px solid var(--ink); border-radius: 12px; background: var(--paper); margin: 10px 0; }
+  .setPanel > summary, .archItem > summary { cursor: pointer; font-weight: 800; font-size: 18px; min-height: 44px; display: flex; align-items: center; padding: 4px 14px; list-style: none; }
+  .setPanel > summary::-webkit-details-marker, .archItem > summary::-webkit-details-marker { display: none; }
+  .setPanel > summary::before, .archItem > summary::before { content: '\25B8'; display: inline-block; width: 1.1em; transition: transform .15s; }
+  .setPanel[open] > summary::before, .archItem[open] > summary::before { transform: rotate(90deg); }
+  .setBody { padding: 0 14px 12px; }
+  .archItem { border: 2px solid var(--ink); border-radius: 10px; background: var(--panel); margin: 8px 0; }
+  .archItem > summary { font-size: 16px; }
+  .archItem > p { margin: 0 14px 8px; }
+  .archFrame { padding: 0 8px 8px; }
+  .archFrame iframe { width: 100%; border: 2px solid var(--ink); border-radius: 8px; background: #fff; }
   .loreSetBtn { position: fixed; right: 18px; bottom: 18px; z-index: 6; width: 68px; height: 68px; padding: 0; border: 3px solid var(--ink); border-radius: 50%; background: var(--btn); color: var(--ink); font-size: 30px; line-height: 1; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 0 rgba(0,0,0,.3); }
   .loreSetBtn:active { transform: translateY(3px); }
   .loreSetBtn[aria-expanded="true"] { background: var(--btn); }
@@ -75,6 +97,23 @@
   .loreChoices button[disabled] { background: var(--panel); opacity: .6; font-weight: 600; }
   .loreChoices button .why { display: block; font-size: 14px; font-weight: 600; font-style: italic; margin-top: 3px; }
   .loreChoices button.again { background: var(--panel); }
+  /* the choice panel: it rises from the bottom once the reader reaches the end of the page; the text stays above it */
+  .loreChoices.panel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; margin: 0; max-height: 56vh; max-height: 56dvh; overflow-y: auto; gap: 8px; grid-template-columns: minmax(0, 1fr);
+    padding: 6px 12px calc(14px + env(safe-area-inset-bottom)); background: #fffaf0; border-top: 3px solid var(--ink); border-radius: 22px 22px 0 0;
+    box-shadow: 0 -6px 18px rgba(43, 33, 24, .18); transform: translateY(104%); visibility: hidden; transition: transform .25s, visibility .25s; }
+  .loreChoices.panel.open { transform: none; visibility: visible; }
+  .loreChoices .grip { display: block; width: 100%; min-height: 24px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .loreChoices .grip::before { content: ''; display: block; width: 46px; height: 5px; margin: 6px auto 0; border-radius: 3px; background: var(--ink); opacity: .35; }
+  .loreChoices .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  /* on a tablet the tiles would fill the width and grow taller than the panel: the grid stops at 640px, as many tiles across as fit */
+  .loreChoices.panel .tiles { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); width: 100%; max-width: 640px; justify-self: center; }
+  .loreChoices button.tile { aspect-ratio: 1 / 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; border-width: 3px; border-radius: 16px; box-shadow: 3px 3px 0 var(--ink); font-size: 15px; padding: 10px; }
+  .loreChoices button.tile.locked { background: #e4e0d8; color: #6f675c; border-style: dashed; box-shadow: none; }
+  .loreChoices button.tile small { font-size: 12px; font-weight: 600; font-style: italic; }
+  .c-gold { background: #f6d978; } .c-violet { background: #c9b3e6; } .c-blue { background: #a9cdef; } .c-orange { background: #f8b98a; }
+  .c-cream { background: #fffaf0; } .c-green { background: #bfe3b5; } .c-grey { background: #e4e0d8; }
+  .loreChoices .dots { display: flex; flex-wrap: wrap; gap: 4px; }
+  .loreChoices .dot { width: 14px; height: 14px; border: 2px solid var(--ink); border-radius: 50%; display: inline-block; }
   .loreStub { display: inline-block; margin: 0 0 10px; padding: 2px 10px; border: 2px dashed var(--ink); border-radius: 999px; font-size: 13px; font-weight: 800; }
   .loreStub[hidden] { display: none; }
   .heroRow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
@@ -117,7 +156,7 @@
   <div class="loreTop"><a href="index.html">&larr; Felix Gear Wars</a><span id="loreProgress" class="loreNote"></span><button id="loreSetBtn" class="loreSetBtn" type="button" aria-label="Settings" aria-expanded="false" aria-controls="loreSettings">&#9881;&#65039;</button></div>
   <section id="loreSettings" class="loreSettings" aria-label="Settings" hidden>
     <div class="loreSetHead"><h2>Settings</h2><button id="loreSetClose" type="button">Close &#10006;</button></div>
-    <h2>Family sign-in</h2>
+    <details class="setPanel" data-panel="family-sign-in" open><summary>Family sign-in</summary><div class="setBody">
     <p id="familyStatus" class="loreNote"></p>
     <form id="familyForm" autocomplete="on">
       <input id="familyEmail" type="email" autocomplete="username" placeholder="Email" required>
@@ -127,35 +166,66 @@
     <button id="familyOut" type="button" class="wideBtn" hidden>Sign out</button>
     <button id="familyCheck" type="button" class="wideBtn">Sync</button>
     <p id="dbCheck" class="loreNote">This device only.</p>
-    <h2 class="picsHead">Notes</h2>
+</div></details>
+<details class="setPanel" data-panel="notes"><summary>Notes</summary><div class="setBody">
     <p class="loreNote">Notes are kept on this device and sent to the family database when you are signed in. Draft-mode notes on each page show here too.</p>
     <textarea id="noteText" rows="3" placeholder="What would make this better?"></textarea>
     <div class="row"><button id="noteSave" type="button" class="wideBtn">Save note</button><button id="noteCopy" type="button" class="wideBtn">Copy notes</button>
       <select id="noteFilter" aria-label="Which notes"><option value="open">Open</option><option value="all">All</option></select></div>
     <ul id="noteList"></ul>
-    <h2 class="picsHead">Version</h2>
+</div></details>
+<details class="setPanel" data-panel="version"><summary>Version</summary><div class="setBody">
     <p id="verInfo" class="loreNote"></p>
     <ul id="verBooks" class="loreNote" style="padding-left:18px;margin:4px 0 0"></ul>
-    <h2 class="picsHead">Audio</h2>
+</div></details>
+<details class="setPanel" data-panel="audio"><summary>Audio</summary><div class="setBody">
     <div class="speedRow"><label for="speedSlider">Playback speed</label><output id="speedOut" for="speedSlider">1&times;</output></div>
     <input id="speedSlider" type="range" min="0.75" max="2" step="0.05" value="1" aria-label="Playback speed">
     <div id="speedBtns" class="speedBtns" role="group" aria-label="Quick speeds"></div>
     <p class="loreNote">Speed changes the narration only, and the pitch stays the same. Your choice is remembered on this device.</p>
     <label class="loreCheck"><input id="optMusic" type="checkbox" checked> Quiet music under the story</label>
     <label class="loreCheck"><input id="optSounds" type="checkbox" checked> Story sounds (the tick, the bell, the clap)</label>
-    <h2 class="picsHead">Page ratings</h2>
+</div></details>
+<details class="setPanel" data-panel="speed-read"><summary>Speed read</summary><div class="setBody">
+    <label class="loreCheck"><input id="rsvpOpt" type="checkbox"> Speed read: one word at a time, above the text (the narration stops while it is on)</label>
+    <label class="loreCheck"><input id="rsvpRed" type="checkbox" checked> Red letter: the letter your eye lands on</label>
+    <label class="loreCheck"><input id="rsvpLineOpt" type="checkbox" checked> Guide line under the word</label>
+    <div class="speedRow"><label for="wpmSlider">Words a minute</label><output id="wpmOut" for="wpmSlider">250</output></div>
+    <input id="wpmSlider" type="range" min="100" max="500" step="10" value="250" aria-label="Words a minute">
+    <p class="loreNote">The words go at this speed, from 100 to 500 a minute; a long word, or the end of a sentence, waits a little longer. Starting the narration turns speed read off. Your choices are remembered on this device.</p>
+</div></details>
+<details class="setPanel" data-panel="page-ratings"><summary>Page ratings</summary><div class="setBody">
     <label class="loreCheck"><input id="optDraft" type="checkbox" checked> Page ratings: rate each page and leave a note (at the bottom of the page); in book 4, also show your sheet and the choices it does not allow yet</label>
     <p class="loreNote">Notes are kept on this device with the game's notes (⚙️ in the game), and sent to the family database when you are signed in there.</p>
     <p class="loreNote">The music and sounds are made in the page, like the game's. The music gets a little louder in the long pauses.</p>
-    <h2 class="picsHead">Pictures for this chapter</h2>
+</div></details>
+<details class="setPanel" data-panel="pictures-for-this-chapter"><summary>Pictures for this chapter</summary><div class="setBody">
     <p class="loreNote">Prompts for an image generator. Each one includes the style guide and the character looks, so the pictures match.</p>
     <div id="lorePics" class="lorePics"></div>
-  </section>
+</div></details>
+<details class="setPanel" data-panel="book-4-map"><summary>Book 4 map: every page turn</summary><div class="setBody">
+<p class="loreNote">Every page and every choice of Book 4 in one map: hover a page to read it, click it for its road from the start and a note box, or use Checks for the dead-end and storyline checks.</p>
+<p><a class="wideBtn" href="lore/books/book-4-the-newcomer/planning/book-4-map.html" target="_blank" rel="noopener">Open the Book 4 map</a></p>
+</div></details>
+<details class="setPanel" data-panel="archive"><summary>Archive: Book 4 pages</summary><div class="setBody">
+<p class="loreNote">Saved copies of the pages made while planning Book 4. Open one to see it here, or open it in its own tab.</p>
+<details class="archItem" data-src="lore/books/book-4-the-newcomer/archive/taste-of-the-story.html"><summary>A taste of the story</summary><p class="loreNote">Twenty random pages, one at a time. Press New random 20 for another set. <a href="lore/books/book-4-the-newcomer/archive/taste-of-the-story.html" target="_blank" rel="noopener">Open in a new tab</a></p><div class="archFrame" data-h="560"></div></details>
+<details class="archItem" data-src="lore/books/book-4-the-newcomer/archive/reading-copy.html"><summary>Reading copy</summary><p class="loreNote">Every page in one file, in number order, with the choices as links. <a href="lore/books/book-4-the-newcomer/archive/reading-copy.html" target="_blank" rel="noopener">Open in a new tab</a></p><div class="archFrame" data-h="560"></div></details>
+<details class="archItem" data-src="lore/books/book-4-the-newcomer/archive/story-editor.html"><summary>Story editor</summary><p class="loreNote">The map of the whole book: move, add, delete and link pages, and colour by road. <a href="lore/books/book-4-the-newcomer/archive/story-editor.html" target="_blank" rel="noopener">Open in a new tab</a></p><div class="archFrame" data-h="520"></div></details>
+<details class="archItem" data-src="lore/books/book-4-the-newcomer/archive/roads.svg"><summary>The ten roads</summary><p class="loreNote">Each road by act, with side branches and ending counts. <a href="lore/books/book-4-the-newcomer/archive/roads.svg" target="_blank" rel="noopener">Open in a new tab</a></p><div class="archFrame" data-h="420"></div></details>
+<details class="archItem" data-src="lore/books/book-4-the-newcomer/archive/branches.svg"><summary>Branches and minor knots</summary><p class="loreNote">How side branches work, how roads cross today, and the proposed minor knots. <a href="lore/books/book-4-the-newcomer/archive/branches.svg" target="_blank" rel="noopener">Open in a new tab</a></p><div class="archFrame" data-h="420"></div></details>
+</div></details>
+</section>
   <p id="loreBook" class="loreBook"></p>
   <h1 id="loreTitle" class="loreTitle">Lore</h1>
   <div id="loreBooks" class="loreBooks" role="group" aria-label="Books"></div>
   <nav id="loreNav" class="loreNav" aria-label="Chapters"></nav>
   <span id="loreStub" class="loreStub" hidden></span>
+  <section id="rsvp" class="rsvp" aria-label="Speed read" hidden>
+    <div class="rsvpWord" aria-live="off"><span id="rL"></span><span id="rF"></span><span id="rR"></span></div>
+    <div class="rsvpLine" aria-hidden="true"></div>
+    <div class="rsvpBtns"><button id="rBack" type="button" aria-label="Back one word">&#8249; word</button><button id="rPlay" type="button" aria-label="Play">&#9654;</button><button id="rFwd" type="button" aria-label="Forward one word">word &#8250;</button></div>
+  </section>
   <article class="loreCard" id="loreCard"></article>
   <section id="loreChoices" class="loreChoices" aria-label="What do you do?" hidden></section>
   <details id="loreSheet" class="loreSheet" hidden><summary>Your sheet</summary><div id="loreSheetBody"></div></details>
@@ -308,6 +378,98 @@
     setPanel.hidden = !open; setBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
   setSpeed(speed);
+  // ---- speed read: one word at a time above the text, at a set speed. It is its own mode: the narration stops while it is on ----
+  var RS_KEY = 'fgw.lore.rsvp', rs = { on: false, red: true, line: true, wpm: 250 };
+  try { var rv = JSON.parse(localStorage.getItem(RS_KEY) || 'null'); if (rv) { rs.on = !!rv.on; rs.red = rv.red !== false; rs.line = rv.line !== false; rs.wpm = Math.max(100, Math.min(500, +rv.wpm || 250)); } } catch (e) { /* storage blocked: defaults */ }
+  function rsSave() { try { localStorage.setItem(RS_KEY, JSON.stringify(rs)); } catch (e) { /* storage blocked: keep for this visit */ } }
+  var rsBox = document.getElementById('rsvp'), rsL = document.getElementById('rL'), rsF = document.getElementById('rF'), rsR = document.getElementById('rR');
+  var rsPlay = document.getElementById('rPlay'), rsWords = [], rsKey = null, rsIdx = 0, rsTimer = 0;
+  // the focus letter sits about a third of the way into the word, as in other speed-reading apps; punctuation stays outside it
+  function rsSplit(w) {
+    var m = /^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/u.exec(w), core = Array.from(m[2] || w), n = core.length;
+    var o = n <= 1 ? 0 : n <= 5 ? 1 : n <= 9 ? 2 : n <= 13 ? 3 : 4;
+    return [m[1] + core.slice(0, o).join(''), core[o] || '', core.slice(o + 1).join('') + m[3]];
+  }
+  // the words of the chapter, with the paragraph each is in
+  function rsBuild() {
+    rsWords = [];
+    var ps = card.children;
+    for (var p = 0; p < ps.length; p++) {
+      (ps[p].textContent || '').split(/\s+/).filter(Boolean).forEach(function (w) { rsWords.push({ p: p, text: w }); });
+    }
+    rsKey = card.firstChild;
+    rsIdx = 0;
+  }
+  function rsEnsure() { if (rsKey !== card.firstChild) rsBuild(); }
+  function rsShow(i) {
+    rsIdx = i; var w = rsWords[i];
+    if (!w) { rsL.textContent = ''; rsF.textContent = ''; rsR.textContent = ''; return; }
+    var s = rsSplit(w.text); rsL.textContent = s[0]; rsF.textContent = s[1]; rsR.textContent = s[2];
+  }
+  // a word takes 60 s / wpm, longer for a long word, a sentence end or a new paragraph
+  function rsDelay(i) {
+    var w = rsWords[i].text, end = w.slice(-1), len = Array.from(w.replace(/[^\p{L}\p{N}]/gu, '')).length;
+    var f = 1 + Math.max(0, len - 6) * 0.08;
+    if (/[.!?]/.test(end)) f *= 2.2; else if (/[,;:]/.test(end)) f *= 1.5;
+    if (rsWords[i + 1] && rsWords[i + 1].p !== rsWords[i].p) f *= 1.4;
+    return 60000 / rs.wpm * f;
+  }
+  function rsStep() {
+    rsShow(rsIdx);
+    rsTimer = setTimeout(function () {
+      if (rsIdx >= rsWords.length - 1) { rsStop(); return; }
+      rsIdx++; rsStep();
+    }, rsDelay(rsIdx));
+  }
+  function rsStop() {
+    clearTimeout(rsTimer); rsTimer = 0;
+    rsSetPlayIcon();
+  }
+  function rsSetPlayIcon() {
+    var on = rsTimer !== 0;
+    rsPlay.innerHTML = on ? '&#10074;&#10074;' : '&#9654;'; rsPlay.setAttribute('aria-label', on ? 'Pause' : 'Play');
+  }
+  function rsApply() {
+    rsBox.hidden = !rs.on;
+    rsBox.classList.toggle('red', rs.red); rsBox.classList.toggle('line', rs.line);
+    if (rs.on) { if (!audio.paused) audio.pause(); rsEnsure(); rsShow(Math.min(rsIdx, Math.max(0, rsWords.length - 1))); }
+    else rsStop();
+    rsSetPlayIcon();
+  }
+  function rsMove(to) {
+    var wasOn = rsTimer !== 0; rsStop();
+    rsShow(to);
+    if (wasOn) rsStep();
+  }
+  rsPlay.addEventListener('click', function () {
+    rsEnsure(); if (!rsWords.length) return;
+    if (rsTimer) { rsStop(); return; }
+    rsStep(); rsSetPlayIcon();
+  });
+  document.getElementById('rFwd').addEventListener('click', function () { rsEnsure(); if (rsWords.length) rsMove(Math.min(rsWords.length - 1, rsIdx + 1)); });
+  document.getElementById('rBack').addEventListener('click', function () { rsEnsure(); if (rsWords.length) rsMove(Math.max(0, rsIdx - 1)); });
+  // a tap on a paragraph starts the words at its first word
+  card.addEventListener('click', function (ev) {
+    if (!rs.on) return;
+    var el = ev.target.closest ? ev.target.closest('p') : null, pi = Array.prototype.indexOf.call(card.children, el);
+    if (pi < 0) return;
+    rsEnsure();
+    var first = rsWords.findIndex(function (w) { return w.p === pi; });
+    if (first >= 0) rsMove(first);
+  });
+  // the narration and speed read do not run together: starting the narration turns speed read off
+  audio.addEventListener('play', function () {
+    if (rs.on) { rs.on = false; rsSave(); rsOpt.checked = false; rsApply(); }
+  });
+  // settings
+  var rsOpt = document.getElementById('rsvpOpt'), rsRed = document.getElementById('rsvpRed'), rsLineOpt = document.getElementById('rsvpLineOpt');
+  var wpmSlider = document.getElementById('wpmSlider'), wpmOut = document.getElementById('wpmOut');
+  rsOpt.checked = rs.on; rsRed.checked = rs.red; rsLineOpt.checked = rs.line; wpmSlider.value = rs.wpm; wpmOut.textContent = rs.wpm;
+  rsOpt.addEventListener('change', function () { rs.on = rsOpt.checked; rsSave(); rsApply(); });
+  rsRed.addEventListener('change', function () { rs.red = rsRed.checked; rsSave(); rsApply(); });
+  rsLineOpt.addEventListener('change', function () { rs.line = rsLineOpt.checked; rsSave(); rsApply(); });
+  wpmSlider.addEventListener('input', function () { rs.wpm = +wpmSlider.value; wpmOut.textContent = rs.wpm; rsSave(); });
+  rsApply();
   document.getElementById('loreSetClose').addEventListener('click', function () { setPanel.hidden = true; setBtn.setAttribute('aria-expanded', 'false'); });
   if (window.AppNotes) AppNotes.setContext({ page: 'lore.html', item: '', label: 'Books' });
   document.getElementById('verInfo').textContent = 'Felix Gear Wars ' + FGW.version;
@@ -392,6 +554,8 @@
     document.getElementById('loreBook').textContent = 'Book ' + book.no + ': ' + book.title;
     var head = c.epilogue ? 'Epilogue' : (book.cyoa ? 'Page ' : 'Chapter ') + c.n;
     document.getElementById('loreTitle').textContent = head + ': ' + c.title;
+    // notes written while reading name the book and the page (the same label as the draft box)
+    if (window.AppNotes) AppNotes.setContext({ page: 'lore.html', item: book.no + '-' + c.n, label: 'Lore · Book ' + book.no + ' · ' + head + ': ' + c.title });
     document.title = 'Lore: Book ' + book.no + ', ' + head + ' \u00b7 ' + c.title;
     card.textContent = '';
     var hero = book.cyoa ? (cyLoad(book).hero || null) : null;
@@ -405,6 +569,7 @@
       card.appendChild(p);
     });
     pendingFrac = null; pendingSec = null; timing = c.timing || null; chapterNo = c.n; stopBed();
+    if (rsBox) rsApply();
     buildPics(c);
     if (c.audio) { audio.src = c.audio; audio.preload = 'metadata'; audio.playbackRate = speed; audio.hidden = false; fab.hidden = false; } else { audio.removeAttribute('src'); audio.hidden = true; fab.hidden = true; }
     stopReading(); weights = paragraphWeights(c.paragraphs);
@@ -496,7 +661,7 @@
   }
   var ITEM = { scar: 'an old scar', notes: "Captain Cogsworth's notes", letter: "the Horde runner's letter", map: 'a map', lantern: 'a lantern that never goes out',
     heartbook: 'the Book of the Heart', gravebook: "Crow's black book", mistmap: 'a map of the mist', herbs: 'a pouch of herbs', purse: 'a purse',
-    songbook: 'a book of songs', crossbow: 'a crossbow', tools: 'tools', gear: 'a gear', spear: 'a spear', shield: 'a shield', ledger: 'a ledger', badge: 'a badge' };
+    songbook: 'a book of songs', hermitwhistle: "the hermit's whistle", ferrybell: "the ferry girl's bell", drillwhistle: "Bea's brass whistle", sharedtune: 'a tune from the ward', odasnote: "Oda's note", wardkey: 'the ward key', secondbook: "Corin's green notebook", wagepouch: "Clatter's coin", checkedbolt: 'a checked bolt', toybird: 'a brass bird', bluelight: 'a blue light in a jar', twelfthmap: "Lisk's map of the twelfth ring", fenceslate: "the fence girl's slate", tollkey: 'the toll key', tornpage: "Crow's torn page", redribbon: 'a faded red ribbon', boysname: "the thin boy's name", ford_towel: "the stranger's towel", grubsong: "Grub's song", mottriddle: "Mott's riddle", crossbow: 'a crossbow', tools: 'tools', gear: 'a gear', spear: 'a spear', shield: 'a shield', ledger: 'a ledger', badge: 'a badge' };
   function needsText(needs) {
     return needs.replace(/item:(\w+)/g, function (_, x) { return ITEM[x] || x; }).replace(/\bgrave\b/g, 'grave runes').replace(/\bhorde\b/g, "the Horde folk's trust")
       .replace(/\bworks\b/g, "the Works' trust").replace(/ or /g, ', or ');
@@ -525,12 +690,66 @@
     if (onClick) x.addEventListener('click', onClick); else x.disabled = true;
     choicesBox.appendChild(x);
   }
+  // colour scheme for the choices (one for the whole book): alignment, skill families, items; the chips show colour only
+  var AXIS_COL = { good: 'gold', evil: 'violet', law: 'blue', chaos: 'orange' };
+  var SKILL_COL = { spear: 'blue', forge: 'blue', ledger: 'blue', trade: 'gold', speech: 'gold', healing: 'gold', runes: 'violet', grave: 'violet', stealth: 'violet' };
+  var HEX = { gold: '#f6d978', violet: '#c9b3e6', blue: '#a9cdef', orange: '#f8b98a', cream: '#fffaf0', green: '#bfe3b5', grey: '#e4e0d8' };
+  function fxName(e) { return e.indexOf('item:') === 0 ? 'item' : e.indexOf('lose:') === 0 ? 'lose' : e.replace(/[+-]\d+$/, ''); }
+  function fxColour(e) {
+    var n = fxName(e);
+    if (AXIS_COL[n]) return AXIS_COL[n];
+    if (SKILL_COL[n]) return SKILL_COL[n];
+    if (n === 'item') return 'green';
+    if (n === 'lose') return 'grey';
+    return 'cream';                                              // a stat
+  }
+  function cyTile(parent, label, fx, onClick, why) {
+    var x = document.createElement('button'); x.type = 'button';
+    var cols = [];
+    (fx || []).forEach(function (e) { var c = fxColour(e); if (cols.indexOf(c) < 0 && (AXIS_COL[fxName(e)] || SKILL_COL[fxName(e)])) cols.push(c); });
+    var cls = 'tile';
+    if (!onClick) { cls += ' locked'; x.style.background = HEX.grey; }
+    else if (cols.length > 1) { x.style.background = 'linear-gradient(135deg,' + HEX[cols[0]] + ' 50%,' + HEX[cols[1]] + ' 50%)'; }
+    else if (cols.length === 1) { x.classList.add('c-' + cols[0]); }
+    else { x.classList.add('c-cream'); }
+    x.className = cls + (x.className ? ' ' + x.className : '');
+    var t = document.createElement('span'); t.textContent = label; x.appendChild(t);
+    if (fx && fx.length) {
+      var row = document.createElement('span'); row.className = 'dots';
+      fx.forEach(function (e) { var d = document.createElement('i'); d.className = 'dot c-' + fxColour(e); d.title = e; row.appendChild(d); });
+      x.appendChild(row);
+    }
+    if (why) { var w = document.createElement('small'); w.textContent = why; x.appendChild(w); }
+    if (onClick) x.addEventListener('click', onClick); else x.disabled = true;
+    parent.appendChild(x);
+  }
+  // the panel: open when the reader has scrolled to the end of the page; a grip closes it until they scroll away and back
+  var panelUserClosed = false;
+  function panelSync() {
+    var card = document.getElementById('loreCard');
+    if (!choicesBox.classList.contains('panel') || !card) { setBtn.style.bottom = ''; fab.style.bottom = ''; return; }
+    var pad = parseFloat(card.style.paddingBottom) || 0;
+    var end = card.getBoundingClientRect().bottom + window.pageYOffset - pad;
+    var near = window.pageYOffset + window.innerHeight >= end - 20;
+    if (!near) panelUserClosed = false;
+    var open = near && !panelUserClosed;
+    choicesBox.classList.toggle('open', open);
+    // the settings button (and the play button, when there is one) rise above the open panel, so they stay in reach
+    var lift = open ? choicesBox.offsetHeight + 12 : 0;
+    setBtn.style.bottom = open ? lift + 'px' : '';
+    fab.style.bottom = open ? (lift + 84) + 'px' : '';
+    card.style.paddingBottom = open ? (choicesBox.offsetHeight + 16) + 'px' : '';
+  }
+  window.addEventListener('scroll', panelSync, { passive: true });
+  window.addEventListener('resize', panelSync);
   function cyoaShow(book, c) {
     var on = !!book.cyoa;
     var badge = { blank: 'Blank page: not written yet', sketch: 'Sketch: a few sentences that carry the story', outline: 'Outline: to be written in full',
       draft: 'Draft: written in full, not yet polished' }[c.status];
     var sb = document.getElementById('loreStub'); sb.hidden = !(on && badge); sb.textContent = badge || '';
     choicesBox.hidden = !on; sheetBox.hidden = !on || !draftOn; steps.hidden = on;
+    choicesBox.classList.toggle('panel', on); panelUserClosed = false;
+    if (!on) { var cd = document.getElementById('loreCard'); if (cd) cd.style.paddingBottom = ''; }
     help.textContent = on ? 'Every page ends in a choice. What you have done so far opens some roads and shuts others; your sheet keeps count, on this device.' :
       'Chapters read one at a time. Start at chapter 1; the link keeps your place (for example, lore.html#2-3 for book 2, chapter 3).';
     if (!on) return;
@@ -543,16 +762,24 @@
     cySave(st);
     drawSheet(book, st.sheet);
     choicesBox.textContent = '';
+    var grip = document.createElement('button'); grip.type = 'button'; grip.className = 'grip'; grip.setAttribute('aria-label', 'Close the choices');
+    grip.addEventListener('click', function () { panelUserClosed = true; panelSync(); }); choicesBox.appendChild(grip);
     var h = document.createElement('h2'); h.textContent = (c.kind || '').indexOf('end') === 0 ? 'The end' : 'What do you do?'; choicesBox.appendChild(h);
+    var tiles = document.createElement('div'); tiles.className = 'tiles'; choicesBox.appendChild(tiles);
     (c.choices || []).forEach(function (ch) {
       if (needsOk(st.sheet, ch.needs)) {
-        cyBtn(ch.text, '', function () {
+        cyTile(tiles, ch.text, ch.effects, function () {
           var nx = cyLoad(book); nx.sheet = applyFx(nx.sheet, ch.effects, book.cyoa.cap); nx.path.push(ch.to); nx.page = ch.to; cySave(nx);
           show(bi, ch.to, 'new');                       // a new history entry: the phone's back goes to the page before
         });
-      } else if (draftOn) cyBtn(ch.text, 'Needs ' + needsText(ch.needs), null);   // outside draft mode a shut road is simply not there
+      } else if (draftOn) cyTile(tiles, ch.text, null, null, '🔒 Needs ' + needsText(ch.needs));   // outside draft mode a shut road is simply not there
     });
+    setTimeout(panelSync, 0);
     if ((c.kind || '').indexOf('end') === 0) {
+      if (st.knot) {
+        var hint = knotHint(book, st.knot, c.n);
+        if (hint) { var hp = document.createElement('p'); hp.className = 'loreNote knotHint'; hp.textContent = 'A hint, if you go back: ' + hint; choicesBox.appendChild(hp); }
+      }
       if (st.knot) cyBtn('Go back to the last knot (page ' + st.knot.page + ')', '', function () {
         var k = cyLoad(book), kn = k.knot; k.sheet = kn.sheet; k.path = kn.path.slice(); k.page = kn.page; cySave(k); show(bi, kn.page, true);
       }, 'again');
@@ -585,6 +812,26 @@
     });
     box.appendChild(ul);
     choicesBox.appendChild(box);
+  }
+  // when a reader is offered "go back to the last knot": look ahead from that knot, with the sheet they had there, for a redemption or special ending
+  // that is open to them, and give one-line hint (never the name). Bounded, so it is quick; nothing is shown if there is none.
+  var hintMap = null;
+  function knotHint(book, kn, here) {
+    if (!hintMap) { hintMap = {}; book.chapters.forEach(function (c) { hintMap[c.n] = c; }); }
+    var cap = book.cyoa.cap, seen = {}, queue = [{ n: kn.page, s: kn.sheet, d: 0 }], found = [], steps = 0;
+    while (queue.length && steps < 6000 && found.length < 6) {
+      var cur = queue.shift(), c = hintMap[cur.n]; steps++;
+      if (!c) continue;
+      if (c.hint && c.special) { if (c.n !== here) found.push(c); continue; }
+      if (cur.d > 16) continue;
+      var key = cur.n + '|' + cur.s.items.slice().sort().join(',') + '|' + ['ge', 'lc', 'works', 'horde', 'coins'].map(function (k) { return cur.s[k] || 0; }).join(',') + '|' + book.cyoa.skills.concat(book.cyoa.stats).map(function (k) { return cur.s[k] || 0; }).join(',');
+      if (seen[key]) continue; seen[key] = 1;
+      (c.choices || []).forEach(function (ch) {
+        if (needsOk(cur.s, ch.needs)) queue.push({ n: ch.to, s: applyFx(cur.s, ch.effects || [], cap), d: cur.d + 1 });
+      });
+    }
+    if (!found.length) return '';
+    return found[Math.floor(Math.random() * found.length)].hint;
   }
   // character creation: spend start_points on the stats (0 to start_max each), evenly, at random or by hand, then begin
   function makeCharacter(book, c, st) {
@@ -660,7 +907,7 @@
     draftList.textContent = '';
     allNotes().filter(function (n) { return n.where && n.where.page === 'lore.html' && n.where.item === here.item; })
       .sort(function (a, b) { return a.at < b.at ? 1 : -1; }).forEach(function (n) {
-        var li = document.createElement('li'); li.textContent = new Date(n.at).toLocaleString() + '\n' + n.text; draftList.appendChild(li);
+        var li = document.createElement('li'); li.textContent = (window.AppNotes && AppNotes.fullDate ? AppNotes.fullDate(n.at) : new Date(n.at).toLocaleString()) + '\n' + n.text; draftList.appendChild(li);
       });
   }
   function draftShow(book, c) {
@@ -708,6 +955,26 @@
   });
   var start = fromHash(); show(start[0], start[1], false);
 })();
+
+  // settings panels: each is collapsible, and a panel's open or shut state is remembered on this device; archive pages load when opened
+  (function () {
+    var KEY = 'fgw.lore.panels', st = {};
+    try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { st = {}; }
+    Array.prototype.forEach.call(document.querySelectorAll('#loreSettings .setPanel'), function (d) {
+      var k = d.getAttribute('data-panel');
+      if (st[k] === true) d.open = true; else if (st[k] === false) d.open = false;
+      d.addEventListener('toggle', function () { st[k] = d.open; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* ignore */ } });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#loreSettings .archItem'), function (d) {
+      d.addEventListener('toggle', function () {
+        var box = d.querySelector('.archFrame');
+        if (d.open && !box.firstChild) {
+          var f = document.createElement('iframe'); f.src = d.getAttribute('data-src'); f.style.height = box.getAttribute('data-h') + 'px';
+          f.setAttribute('loading', 'lazy'); f.setAttribute('title', d.querySelector('summary').textContent); box.appendChild(f);
+        }
+      });
+    });
+  })();
 </script>
 </body>
 </html>

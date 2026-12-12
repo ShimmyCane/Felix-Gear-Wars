@@ -10,7 +10,7 @@ You do it with beans, the way Mara did with you. A row of beans on the table. Ta
 
 "Why do you write it down?" you ask her, one evening.
 
-"Because if you write it down, you can't pretend it didn't happen," says Ada. That is her name. "That's what the woman with the ledger said. On the wagon."
+"Because if you write it down, you can't pretend it didn't happen." That is her name. "That's what the woman with the ledger said. On the wagon."
 
 In the spring, the seed goes in, and the first green shoots come up in rows that Ada counts every morning.
 

@@ -14,7 +14,7 @@ The new gate is not finished. The wall is half a wall. The guard is half a guard
 
 Captain Greaves gathers the old hands from the road at the gate, the ones who held the ford and the pines.
 
-"Three things want doing," says Greaves. "Somebody has to hold this gate all winter, in the cold, on short food. Somebody has to ride out after them, to the ford, and push them back into their mist." She looks along the line. "And some of you have earned your pay twice over on that road. If you want to take it, and buy a bit of land below the Keep, and never hold a spear again, nobody here will think less of you."
+"Three things want doing. Somebody has to hold this gate all winter, in the cold, on short food. Somebody has to ride out after them, to the ford, and push them back into their mist." She looks along the line. "And some of you have earned your pay twice over on that road. If you want to take it, and buy a bit of land below the Keep, and never hold a spear again, nobody here will think less of you."
 
 She means it. You can see that she means it.
 
@@ -23,6 +23,6 @@ She means it. You can see that she means it.
 - [167] Hold the new gate through the first winter {defence+1, works+1}
 - [210] Ride out after the Horde at the ford {spear+1, strength+1}
 - [77] Take your pay and buy a farm below the Keep {coins+2}
-- [216] Reach for something rarer: Hero of the Lands (needs spear 2 and good 2 or item:scar and defence 2)
 - [228] Settle into your calling: The Wall in Bloom (needs good 1)
 - [232] Take the quiet way: Medals in a Drawer (needs law 1)
+- [353] Make soup for the whole gate on the first night {good+1, health+1}

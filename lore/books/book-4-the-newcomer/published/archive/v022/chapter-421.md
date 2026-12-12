@@ -1,0 +1,20 @@
+# Page 421: Ask Sela
+
+You take the bolt to Sela, and she shows you how to check.
+
+She is at the long bench, her sleeves rolled to the elbow. She does not say anything. She takes the bolt, rubs it with a rag, and then with a very small drop of oil. She holds it flat on her palm, and taps it once with a wooden mallet, and listens.
+
+*Ting.*
+
+Sela looks at you. "Hear that?" "A sound bolt rings. A cracked one sings flat. It is the smallest difference in the world."
+
+She taps another from the crate. *Ting.* And a third, which gives a dull, small note, like a cup with a chip. She puts it on a pile by itself.
+
+Sela nods slowly. "There. That is how you find them. It takes a day."
+
+You could check every bolt, one at a time. Or you could ship the crate as it is.
+
+## Choices
+
+- [422] Check every bolt {good+1}
+- [423] Ship it and hope {chaos+1}

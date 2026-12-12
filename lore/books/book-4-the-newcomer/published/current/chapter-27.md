@@ -14,7 +14,7 @@ It is the hardest spell you have ever seen: a great dark cloud of ash, spread ov
 
 But on the other side of the hill, in the dark, you have seen something else. A ring of gears, half-buried in the grass, like the gate under the Keep but smaller and older. Inside it, the air is not silver. It is gold, and it hums. Shadow Lisk, who knows the rings better than anyone, says this one is different: it does not open onto anywhere he knows. Somewhere nobody has been.
 
-"Not yet," says Lisk. "Not this one. Not until we know."
+Lisk takes a breath. "Not yet. Not this one. Not until we know."
 
 The gold is humming.
 

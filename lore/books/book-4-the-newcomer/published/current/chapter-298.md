@@ -14,4 +14,6 @@ It is a small secret. It is a heavy one. It is a long way from anything you woul
 
 What you left behind: a locked chest, a small bent crown, and a great many people who will never know.
 
+Why it ended this way: You locked the crown away and told no one. Some dangers are better shared with someone wise. A friend who knew would have helped you carry the secret.
+
 You can go back to the last knot, and choose again.

@@ -1,125 +1,133 @@
 # Chapter 5: The Bell Road
 
-The bell road left the Reed Road just past the river, and wound away across the fields to a grey stone monastery on a little hill. The monastery was called the Silent Bell, because its great bronze bell had not rung for years. It was the bell they had heard on the first day, far off, asking for help. Somebody inside had been ringing it as hard as they could, and then it had stopped.
+The evening before, Dunya found Tobin under one of Tam's wagons. He had already checked the spokes on all six, and two horses' shoes. Now he was lying on his back in the mud with a lamp, going over the wheels again, because nobody else would do it right.
 
-That afternoon, Tam Greer's convoy came along the bell road: twelve wagons of flour and dried apples and salted fish from the Keep, for the army and for Pocket's hungry company. Tam drove the first wagon himself, with his hat pulled down over his ears.
+"My places, Tobin," said Dunya. "Tomorrow's turn."
 
-They were halfway along the road when the other bell began.
+"Take them," said Tobin. "Take the whole turn."
 
-*Clang.*
-
-It was not the monastery's bell. It was iron, and harsh, and very loud. On the monastery steps stood a broad woman in a red coat, with a great deal of red hair, swinging a hammer at an iron bell on a cart. She did not talk. She sang, very loudly and very nearly in tune.
-
-"Come down, my Horde, come down to the road! Come down from the fields and come down from the hills, and take me those wagons, and take me them quick!"
-
-*Clang.*
-
-"Captain Ring," said Pell. "She calls the whole Horde with that bell. Every company that hears it comes."
-
-And they came. From the fields on either side of the bell road, from the hills behind the monastery, red coats came running, more than any of them had seen since the first day.
+He did not look up. Dunya waited a moment for him to look. He did not.
 
 ---
 
-There was no time to think. The Horde reached the last wagon before anyone could stop them. Its driver jumped clear, and the wagon was dragged off into the fields, flour and all.
+So Dunya asked Ada, who had trained the first batch of trainees all summer, which of them worked hardest.
 
-"One wagon gone," said Tam, white in the face. "Eleven left."
+"The ones who were in the yard before the sun was up," said Ada. "Every morning. Even in the rain."
 
-"Then eleven get through," said Dunya.
+"Then those," said Dunya. "Not the shiny ones."
 
-She stood up on the seat of Tam's wagon so everyone could see her.
+She wrote the list for Pim's page herself: two more squads of her shields, and two of the trainees.
 
-"The wagons have to keep moving," said Dunya. "All the way to the Reed Road, and over the river, to the army. Somebody has to stay behind them and hold the road, so the Horde can't catch them. It'll be hard. It'll be long. I need volunteers."
+The trainees came through at dawn, forty of them. Among them was a girl of about sixteen, with a fierce face and a short spear held much too tightly.
 
-For a moment nobody moved.
+Her name was Bea.
 
-Then Hal Brennick stepped forward.
+"Stay next to me," said Ada.
 
-"Me," said Hal.
+---
 
-He said it straight away, without looking at anybody, and he did not limp as he stepped forward, because he was trying very hard not to. Tobin saw it anyway. He had seen it every day since the gate.
+That afternoon the convoy lined up at the start of the bell road. Tobin was holding up a horse's hoof, frowning at a loose shoe, when Sir Florian rode up, gleaming.
 
-"Hal," said Tobin quietly. "Your knee."
+"Captain! The back of the convoy. Give us the place of honour! Where the danger is!"
 
-"It's fine," said Hal.
+Dunya opened her mouth. She wanted her shields at the back.
+
+Tobin had eleven other things in his head. The shoe. The sacks. Tam's map. Whether the trainees had eaten.
+
+"Yes," he said. "Fine. The back."
+
+It was quicker than arguing. Dunya shut her mouth again.
+
+---
+
+Six wagons rolled out along the bell road, with the trainees and Dunya's shields marching beside them. Tam drove the first, his hat pulled down over his ears. The old scar on his arm ached in the cold, and he rubbed it without noticing.
+
+Above the road, on a little hill, stood a grey stone monastery, the Silent Bell. Its great bronze bell hung in the arch, wrapped up in cloth like a parcel.
+
+*Clang.*
+
+Below it, Captain Ring was hammering an iron bell on a cart. She sang her orders, very loudly and very nearly in tune.
+
+"Come down, my Horde, come down to the road! And take me those wagons, and take me them quick!"
+
+Red coats came running. Dunya's shields closed in round the wagons like a fence, and the wheels kept turning.
+
+Then somebody waved a Horde banner on a hill behind the convoy.
+
+"Think of the story, chaps!" cried Florian.
+
+At the front, Tobin heard hooves going the wrong way. He turned. Twenty plumes were bobbing away over the hill after the banner, bright as flags. Behind the last wagon there was nothing but road, and dust settling on it.
+
+Red coats came up out of the ditch and grabbed the last wagon's horses. The wagon was dragged off into the field. A sack split as it went, and flour poured out, white across the road.
+
+"One wagon gone," said Tam, grey in the face.
+
+"Then five get through," said Dunya.
+
+*Every place in the line is a promise.* Tobin heard his own words from the first morning. He did not say them.
+
+Dunya climbed onto Tam's seat. "Somebody stays behind the wagons and holds the road," she said. "So everyone else gets away."
+
+---
+
+Hal stepped forward. He did not limp, because he was trying very hard not to. Tobin saw it anyway. He had seen it every day since the gate.
+
+Tobin counted the shields he had. He counted the empty road at the back, where the knights should have been. Up by the bell, the Horde was gathering again.
+
+Tobin opened his mouth to say no.
+
+Hal looked at him. His eyes said, as plainly as words, *Please don't send me home.*
+
+Tobin shut his mouth. He needed one more shield, and Hal was the nearest.
+
+"My knee's fine," said Hal.
 
 "It isn't," said Sefa. It was the first thing she had said all day.
 
-Hal looked at her, and for a moment his face went very tired. "No," he said. "It isn't. But I'm a flanker, and I'm the best you've got at holding a road, and the wagons need holding for. I'll stand still. Standing still I can do."
+"I'll stand still," said Hal. "Standing still I can do."
 
-Then Osric stepped up beside him. "And I'll come too," said Osric. "Somebody has to keep the rearguard cheerful. Did you hear the one about the bell that couldn't stop ringing?"
+Tobin said nothing. Saying nothing was quicker.
 
-"Please, no," said Hal, and a few people laughed, and after that the others stepped forward one by one, until there was a rearguard of twenty, standing across the bell road with their shields together.
+"I'll come," said Osric. "Did you hear the one about the bell that couldn't stop ringing?"
 
----
-
-Just then the gate's turn came round, and something came down the bell road from the river at a run: a new squad, just through from the Keep. They were flankers, quick and light, with short spears. And they were very, very young.
-
-The first trainees. Pim had sent them to fill the ranks. They had trained in the Keep's yard all summer, and they knew all the right moves, and none of them had ever seen a real fight.
-
-The youngest-looking of them was a girl of about sixteen, with a fierce face and a short spear held much too tightly.
-
-"Bea," she said to Ada, when Ada asked her name. "Flanker. First batch. Where do you want us?"
-
-"With the rearguard," said Ada, who had come down with the convoy to meet the new trainees. "Stay next to me."
-
-The Horde charged.
-
-It was a big charge, a shouting, stamping, red-coated charge, with Captain Ring's bell clanging behind it. The rearguard braced. Hal set his feet. And Bea, at the end of the line, froze.
-
-She did not mean to. Her legs simply stopped working. She stood with her short spear in her hands and her mouth open, staring at the Horde coming towards her, and she could not move at all.
-
-Ada grabbed her by the collar and pulled her back into the line, just as the charge hit.
-
-"Shields," said Ada, very calmly, right in Bea's ear. "Shoulder to shoulder. Don't look at all of them. Look at the one in front of you. That's all. Just the one."
-
-Bea looked at the one in front of her. Her legs started working again.
+"Please, no," said Hal. People laughed, and stepped up beside him, until twenty stood across the road.
 
 ---
 
-The rearguard held the bell road all afternoon and into the evening. They did not try to win. They only tried to stay. Every time the Horde charged, the shields met it. Every time the Horde fell back, the rearguard stepped back too, a few steps, still between the Horde and the wagons, and the wagons rolled on.
+The Horde charged. Bea, at the end of the line, froze.
 
-Behind them, the eleven wagons reached the Reed Road. Then the river. Then they were across.
+Ada pulled her back by the collar. "Don't look at all of them. Look at the one in front of you. Just the one."
 
-And while all this was happening, on the Hill Road, out of sight, Wend's archers did something else. They crept over the hill to the Horde camp beside the old portal in the Pines, which had been left nearly empty when Captain Ring's bell called everyone to the bell road. The archers walked in, chased off the few guards who were left, and stood round the old ring of gears. A builder found the missing gear in the brambles and fitted it back.
+Bea looked at the one in front of her, and her legs started working again.
 
-*Click.*
+The line leaned in to shove the Horde back. It was the wrong thing. The line bent in the middle like a bow, and two shields tipped.
 
-The old portal turned. It went silver.
+"Don't push!" called Hal. "Hold. Step back. Hold."
 
----
+They held. They stepped back. They held again, until they found it like the beat of a song: hold, step, hold, step. Down the line, a trainee was whispering, "Just the one, just the one." Bea's spear shook, but she stayed in her place.
 
-It was nearly dark when Hal's knee gave way.
+They did not try to win. They only tried to stay.
 
-He did not fall. He just sat down, very suddenly, in the middle of the road, with his face gone white, and he could not get up. The Horde saw it, and surged forward.
+Every step back, Tobin saw Hal's knee take it.
+
+Ahead, the five wagons rolled over the hill and away. Far off on the Ash Road, Ring's bell had emptied the Horde camp by the Larchwood ring, and Wend's archers walked in and fitted the missing gear.
+
+Near dark, Hal sat down in the road, white in the face, and could not get up.
 
 "Nobody gets left behind," said Dunya.
 
-Four of the rearguard lifted Hal onto a shield and carried him. The others closed the gap where he had been and kept stepping back, step by step, still holding, all the way down the bell road.
-
-Then, from the monastery on the hill, a different bell began to ring.
-
-It was the old bronze bell of the Silent Bell, and it rang deep and round and warm, louder than it had rung in years. On the monastery tower, a line of monks in brown robes was pulling on the ropes, and one of them, a round man with a big nose and spectacles mended with string, was laughing as he pulled.
-
-"That's the Bell Keeper," said Pell in surprise. "From the Crossing, in the old stories. He's a monk now?"
-
-"Why did the iron bell go quiet?" the Bell Keeper shouted down, merrily. "Because it was out-rung!"
-
-Captain Ring stopped swinging her hammer. She listened to the bronze bell ringing over her iron one, deeper and fuller, with all the monks singing under it. And the Horde, which had come at the sound of her bell, heard a different bell now, and did not know which one to follow, and wandered off into the fields in twos and threes.
-
-Ring put her hammer down. She sat on the steps of her cart, and she did not sing anything at all.
+They lifted him onto a shield, and Tobin took one corner himself. Up on her cart, Ring sang to an empty road until her voice gave out.
 
 ---
 
-That night, Hal was carried home through the gate.
+At dusk the bronze bell rang out, deep and round. Somebody had unwrapped it.
 
-Tobin walked beside the shield all the way to the silver ring. Hal lay very still, with his eyes shut, and Sefa's bandage round his knee.
+The Abbot of the Bell stood in the doorway and sang instead of talking. *Bring in the hurt. Bring in every side.*
 
-"Don't you dare get better without me," said Tobin.
+Inside, on the stone floor, lay rows of the hurt, red coats beside the Keep's, far more than the monks could manage. A Horde soldier with a bandaged head passed his cup of water to the boy beside him, who was one of Dunya's. Sefa went from row to row and did not stop.
 
-Hal opened one eye. "Hold the road," he said. "I'll be back for the end." And then the silver closed behind him.
+Tobin knelt by Hal.
 
-In the cellar, Pim wrote it all down. *One wagon lost. Eleven through. Hal: home, hurt. The first trainees: through.* And at the bottom of the page, in bigger letters than usual: *The Pines portal: open. Two more squads a turn.*
+"Don't look like that," said Hal. "I chose to stand."
 
-Out on the Reed Road, Tam counted the sacks in the eleven wagons, twice, the way Mara had taught him.
-
-The count was wrong. There were fewer sacks than there should have been. Not a whole wagon's worth. Just a few, here and there, as if someone had been taking a little from every wagon, every night, for a long time.
+"And I let you," said Tobin.

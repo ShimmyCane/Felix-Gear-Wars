@@ -10,7 +10,7 @@ There is a ladder. There is a red coat at the top of it. There is a rusty sword,
 
 You do not think. You push with the spear, the way the woman showed you, and the ladder tips back, and the soldier goes with it, yelling, into the crowd below.
 
-"Not bad," says Thorne. Her own spear is dark at the tip. "Again."
+"Not bad." Her own spear is dark at the tip. "Again."
 
 Along the wall, the line holds, bending a little here and there. The gear-fighters below are keeping the Horde busy, but there are gaps between them, and the Horde keeps finding the gaps.
 

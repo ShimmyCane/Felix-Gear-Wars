@@ -10,7 +10,11 @@ The soldiers come first, and the carters, and a few of the council who think nob
 
 On the first Saturday a child comes in alone, no taller than the table, with a single copper coin held in a fist. She puts it on the barrel and looks up at you with enormous eyes.
 
-"Please," she says, "I want to play."
+Clatter nods slowly. "Please. I want to play."
+
+On the wall by the door, a board lists the house rules in chalk, the first of which says that nobody may lose more than they came in with, and a small hand has added underneath, in different chalk, *except the children*.
+
+At the far end of the hall, a stove is glowing red, and somebody has hung a row of wet woollen socks from a line above it, and the steam from them drifts up and mingles with the smoke of the dice.
 
 You could send her home with her coin. Or you could take it, and wave.
 
@@ -18,3 +22,4 @@ You could send her home with her coin. Or you could take it, and wave.
 
 - [210] Send the child home with the coin {health+1}
 - [210] Take the coin and wave {strength+1}
+- [345] Close the hall for a day and give the fair a whole barrel (needs good 3) {good+1}

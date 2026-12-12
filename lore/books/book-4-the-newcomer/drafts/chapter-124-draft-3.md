@@ -14,4 +14,6 @@ They carry you down on a shield, with the cloud still drifting behind. Nobody sp
 
 What you left behind: a hill, a victory, and two hands drawn very carefully on the wall of the tower.
 
+Why it ended this way: You took the whole weight of the spell on yourself, because it felt braver. Sharing a heavy thing is not weakness; it is how heavy things get carried. Holding only your half would have let you walk down again.
+
 You can go back to the last knot, and choose again.

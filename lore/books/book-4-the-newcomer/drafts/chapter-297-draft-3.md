@@ -12,4 +12,6 @@ A boat arrives every Saturday. It is a little flat boat, with a lantern on the p
 
 You climb in. You eat lunch on the water under the trees. It is the best day of the week.
 
+The reeds still whisper on cold nights, and you answer them.
+
 The willows are green, and the boat is coming. To be continued.

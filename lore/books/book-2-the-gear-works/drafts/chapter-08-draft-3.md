@@ -1,112 +1,101 @@
 # Chapter 8: The Bronze Warden Counts
 
-The Bronze Hall was round, like a pot turned upside down, and every inch of its walls was covered in shields.
+On the eighth afternoon the road climbed out of the last of the trees, and there was nothing above it but rock and sky. The wind came off the mountains with nothing to stop it. On cold terraces below the road grew thin grey oats. Nothing else would grow up here.
 
-There were big shields and small shields. There were shields with painted birds and shields with plain iron rims. And every
-single one of them was polished so brightly that the wagon's lamps seemed to dim when they walked in.
+Across the road stood the Bronze Hall, and its great gate was locked. Through a small door came the sound of counting.
 
-In the middle of the hall stood the Bronze Warden. She was tall and very straight, with grey hair pinned tightly back and a
-voice like a closed door. In her hands she held a long white stick, and she used it to point at each shield in turn.
-
-"One," she said. *Tap*. "Two." *Tap*. "Three. Four. Five."
+Inside, the Hall was round, like a pot turned upside down, and every inch of its walls was covered in shields. In the middle stood the Bronze Warden, with a voice like a closed door. She pointed a white stick at each shield in turn.
 
 "She's counting them," whispered Pim.
 
 "She's counting them *aloud*," said Mara. "That is much more alarming."
 
----
+The Warden did not stop when Dov said good afternoon, or when Tam dropped a bucket. She went all the way round.
 
-The Warden did not stop when the wagon came in. She did not stop when Dov said good morning, or when Tam dropped a bucket.
-She went on pointing and counting, all the way round the hall, until she came to the last shield and stopped.
+"Four hundred and twelve," she said at last. "My shield-bearers stand in a ring. Each shield covers the next, and a ring has no back to get round. If one goes missing, the ring fails, and the stones come through the gap."
 
-"Four hundred and twelve," she said. "Four hundred and twelve shields, all bronze, all polished, all *mine*. Each one must be
-counted every day. If one goes missing, the ring fails. And if the ring fails, the stones get through."
+She held up a letter. *From the Gear Works. We are coming for your bronze.* In the corner was a black thumbprint.
 
-"Why are they all yours?" asked Juno.
+"Your wagon stays here," said the Warden, "until your village learns some manners."
 
-"Because I am the keeper of bronze," said the Warden. "Somebody must be. This bronze was made in the old Horde forges,
-a long time ago. When the forges went quiet, the keeping was left to the Warden. Only the Warden keeps it correctly."
+Mara did the sum without wanting to. A sack had gone into the pot that morning. One more day here, and the Keep would be back to two.
 
-Mara was writing in the ledger. She looked up. "The Horde made this?"
+She laid the note from the fork beside the letter. The same black thumb.
 
-"The forges made it," said the Warden. "I am its keeper, and I keep it right. The Works' bronze is too shiny. It is far too shiny for a village that does not know how to look after it. I shall be taking it into my own care."
+"We did not write that," she said. "Two days ago a note like this sent me down the wrong road, because I read it once and did not ask. It cost us a day."
 
-Mara looked at the Works' shields, which were hanging in the wagon's side rack, bright and gleaming in the lamplight. Then
-she looked back at the Warden, and she wrote a small, careful question mark beside the word *shiny*.
+"Why do you count them aloud?" asked Pim.
 
----
+The white stick trembled. "If I make a mistake in the count, there is nobody to tell me," said the Warden. "So at least the walls can hear me."
 
-Sela came in through the side door, wiping her hands on her apron. She had been in the forge all morning, and her face was
-black with soot, and her eyes were narrow from the glare of the fire. She did not look like a person who was in the mood
-for anybody to take anything away from her.
+"I made mine because I did not ask anybody," said Mara. "So nobody could tell me."
 
-"Warden," said Sela. "I've been making shields for twelve years. Every one of them is bronze, and I polish each one with my
-own cloth. Nobody has ever said they were too shiny."
+She stopped, because she had heard herself. Then she said the rest anyway.
 
-"Then you have not been keeping them properly," said the Warden. "Shine is a kind of vanity. A shield should be dull and
-strong."
+"Count with me. Then there is somebody."
 
-"A shield should be bright," said Sela. "So people can see it coming. A dull shield is a shield you can't find in a hurry."
+The Warden's mouth went thin. Then she pointed her stick at the first shield.
 
-The Warden lifted her white stick and tapped the floor, once, very sharply. "I am not here to argue about polish."
+"One." *Tap.*
 
-"Then what are you here for?" asked Pim, from the doorway.
+"One," said Mara and Pim together.
 
-The Warden's stick trembled, very slightly, in her hand. She did not answer. She looked up at the great round ceiling, where
-the shields were hung in a ring, and her face, which had been as stern as stone, went very quiet.
+At about two hundred, the shields began to swim in front of Mara's eyes, and she lost her place.
 
-"Because nobody comes here," she said at last, very softly. "Four hundred and twelve shields, and nobody to share them with.
-If I make a mistake in the count, there is nobody to tell me. So I count them aloud. So at least the walls can hear me."
+Pim's voice did not stop. "Two hundred and seven. Two hundred and eight."
 
----
+The Warden's eyes flicked to Mara. Her stick did not stop either.
 
-Nobody spoke for a while. Then Sela walked across the hall, past the rows of shields, and stood beside the Warden. She was
-not quite as tall, but she did not look away.
+"Two hundred and nine," said Mara, and went on with Pim. Nobody said anything about it.
 
-"Shine is for everybody," said Sela. "That's what my master taught me, when I was a girl. You polish a shield so the next
-person can see it, and the next person after that, and so on down the road. It is not a prize for the one who owns it."
+At the end the Warden said, "Four hundred and twelve," and this time somebody said it with her.
 
-The Warden was silent. Then she looked at the Works' shields in the wagon's rack, and then at her own.
+She was not smiling, exactly. But something in her face had loosened, like a knot pulled too tight for years.
 
-"You would let the village polish them?" she asked.
+She unlocked the gate. Then she put her hand on the smallest, plainest shield in the ring.
 
-"We would *ask* the village to polish them," said Sela. "And we would ask you to show them how. You know more about bronze than
-any of us. You have counted it for years. That is worth a lot."
+"A ring with a gap is not a ring," she said, and took it down anyway. "One. Share it well."
 
-The Warden's mouth went thin. It was clear she did not like being asked. But she also did not like being alone, and that
-was a harder thing for her to admit.
+Under the grime there was a pattern of little birds round the rim.
 
-She took a long breath. Then she walked to the wall, took down one small round shield from the very edge of the ring, the
-plainest and dullest of all, and held it out to Sela with both hands.
-
-"One," she said. "Share it well."
-
----
-
-Sela took the shield. It was lighter than she had expected, and it was not dull at all, not really. Under the grime, there was a
-pattern of little birds around the rim.
-
-"Thank you," said Sela.
+"Thank you," said Mara.
 
 "Do not thank me," said the Warden. "Count it."
 
-So they counted together. Pim counted out loud. Juno counted in her head and got the same answer. Sela counted with her hands,
-touching each shield one by one. The Warden counted with her white stick, very precisely, and when they reached the end, she
-said, "Four hundred and eleven," and then, after a moment, "and one shared."
-
-She was not smiling, exactly. But something in her face had loosened, like a knot that had been pulled too tight for years.
-
 ---
 
-When the wagon left the Bronze Hall, the Warden stood in the doorway with her stick under one arm, and watched them go.
-Her voice followed them down the road. It was not loud. It was almost a little friendly.
+Beyond the gate the Hall's forge was cold. Three shields leaned against the anvil, each with a cracked rim.
 
-"Polish them *properly*," she called. "And bring them back on time!"
+"So there are three gaps in your ring," said Pim.
 
-Mara wrote the count in the ledger. *Bronze: 411 kept, 1 shared. Shine: for everybody.* And beside it, under her small
-question mark, she drew a little bird.
+The Warden did not answer that, which was an answer.
 
-"What's the bird for?" asked Tam.
+"There is no wood up here for a day's walk," she said. "Charcoal came up by cart. Then I locked the gate."
 
-"Birds are for coming home," said Mara. "And the bird on that shield came home to the Works today. So it is kept by two
-people now."
+Mara opened the ledger at the Wood column. *Charcoal: 2 (Bramley, given).* At Bramley, two sacks of charcoal had been nothing. Here, they were three shields.
+
+"We have two sacks of charcoal," she said.
+
+The Warden turned round. "Name your price."
+
+Mara could have asked for almost anything. Instead she worked it out aloud.
+
+"At Bramley Cross they have charcoal to the roof, and nobody to sell it to. Up here there is no wood. But oats grow where nothing else will. One sack of oats, for the two of charcoal."
+
+The Warden's eyebrows went up. "A cart would ask me twice that."
+
+"Then we'll come back with more," said Mara.
+
+The Warden counted the sacks aloud, of course. Mara wrote:
+
+*Traded: 2 charcoal for 1 sack of oats. Keep: 4.*
+
+Then, on a line of its own: *Shield: 1, given.*
+
+"Why two lines?" asked Pim.
+
+"Because we paid for one," said Mara, "and not for the other."
+
+As they rolled through the gate, smoke was rising from the forge chimney. The Warden stood in the doorway with her stick under one arm, and watched them go. "Polish it *properly*," she called. Then they heard her counting the ring again.
+
+"Four hundred and eleven," she said, and then, after a moment, "and one shared."

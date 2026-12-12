@@ -10,6 +10,12 @@ It breathes in time with the Heart. You are certain of it now. In, out, in, out,
 
 The lantern flame shrinks to the size of a bean. In its last light, you can see the passage opening out ahead into a great dark hollow.
 
+Far above, through a crack in the ceiling, a thin shaft of daylight falls down the shaft of the stairwell, and a single dust mote turns in it, going slowly down towards you, as if it knew the way.
+
+Along the wall of the tunnel, a row of carved symbols has been worn almost smooth by centuries of hands, and in one of the hollows a small coin is lying, bright and clean, as though it had been left as a sign.
+
+Further down, the passage narrows to the width of one person, and the walls are damp and cold to the touch, with a faint green glow in the cracks that comes and goes, like breath.
+
 You could climb back up and tell Oda. You could light the lantern again and look only at the wall. Or you could go deeper into the dark.
 
 ## Choices

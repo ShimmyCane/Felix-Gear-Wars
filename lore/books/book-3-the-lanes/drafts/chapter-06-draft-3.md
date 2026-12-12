@@ -1,121 +1,121 @@
 # Chapter 6: Shadows and Shields
 
-The Golden Farms lay along the Hill Road, in a long valley of wheat fields and orchards and red-roofed barns. Once they had fed the whole old kingdom. Now the Horde lived off them.
+At dawn they brought Hal to the Larchwood ring, which turned now. Sir Florian had lent his lovely horse to pull Hal's litter, so Hal came along the Ash Road at the back, with his leg strapped straight.
 
-"That's why they're so strong," said Pocket, standing on a hill with Tobin and Wend and looking down at the valley. "Every company that marches against you has a full belly, from these farms. And every farmer in that valley has an empty one."
+"I've always wanted to ride at the back," said Hal. "The place of honour."
+
+Florian came and stood by Tobin. For once he was not smiling.
+
+"I say," he said quietly. "Was that... because of us?"
+
+Tobin looked at him. Then he looked at Hal.
+
+"No," said Tobin. "It was because of me."
+
+He told Florian, kindly, that the knights should go home. He needed people who stayed where they were put.
+
+"Parades are more my line, really," said Florian, not offended in the least. "We're awfully good at parades."
+
+"Hold the road," said Hal. "I'll be back for the end." He poked Tobin in the chest. "And stop checking everybody's straps. You look tired."
+
+The ring went silver, and the knights rode through, shining, with Hal in the middle of them.
+
+Pim's page had come with the turn. *350. Knights: 20, home. Hal: home.* Pim had written *329*, and then, beside it, very small: *the one is Hal.* Underneath: *Six places a turn now. Nobody to fill them.*
+
+Pell read it over Tobin's arm, then looked from the page to the ring, and back.
+
+"Six," said Pell. "Two more than the gate alone, because of this ring. The gate sends people to every ring we hold. Hold another, and it's eight."
+
+"I heard you," said Tobin. "The first time."
+
+Pell went a little pink, and looked pleased.
+
+---
+
+Dunya waited until she and Tobin were alone by the ring. She rubbed her thumb over the old dent in her shield.
+
+"You promised me the next places," she said. "Then you gave them to the shiniest squad at the gate, and you didn't tell me. I read it on Pim's page."
+
+Tobin looked at the ground. It told him nothing. He did not make an excuse.
+
+"I didn't ask you. I didn't listen. I chose the one who talked loudest, because it was quicker."
+
+Dunya waited.
+
+"When I was twelve, the river came up at the ford," said Tobin. "I asked the other children to help me sandbag the wall. They all went to the harvest fair. I held it on my own, all night, and it held. Nobody even noticed. So I stopped asking. I do everything myself. And then there's no time left to choose properly."
+
+Dunya was quiet for a long time. Her thumb went round and round the dent.
+
+"People always give me the last place," she said. "They think I'll manage." She took a breath. "I do manage. That's not the same as being all right."
+
+"No," said Tobin. "I'm sorry."
+
+"Then choose the ones who turn up, Tobin. Not the ones who shine."
+
+She hitched her shield onto her back and went to find her column. After a moment Tobin went with her, and this time he carried the cooking pot.
+
+---
+
+Along the Hill Road lay the Golden Farms, all wheat and orchards and red-roofed barns. Pocket stood on the hill above them and pointed. "Every Horde company eats from these."
 
 "Then we take the farms," said Tobin.
 
-"Not take them," said Mara.
+"We give them back," said Mara. She had come through with her pay book under her arm.
 
-She had come through the gate that morning herself, for the first time, with her ledger under her arm and her spectacles on a string. She was older than anyone else in the army, and slower on the hills, but she had wanted to see the farms.
+So for a week the army mended roofs and sowed winter wheat and picked apples. Osric mended the roof of the farm with the blue door himself, whistling, and fell through it only once. In its barn, Sefa kept eight of the hurt from the bell road, who were still too sore to move. Mara's pay book counted people. *Farm with the blue door: roof mended. Six people fed. One cow found.*
 
-"We don't take them," said Mara. "We give them back. And then we feed the people who stayed."
+On the third day a hungry Horde company marched in, all on its own, and found the barns empty. The army met it at the farm gate. Its captain held out the Marshal's order. It had been read so often that it had gone soft as cloth, and the black thumb was still on it.
 
----
+"We were told there'd be food," said the captain.
 
-So that was what the army did, for a week.
+"Not for marching," said Tobin.
 
-Tam drove the wagons down the Hill Road, and at every farm they stopped. The soldiers mended fences and dug ditches and planted seed. The builders fixed the roofs of the barns. The cooks made soup for the farmers who had stayed behind, thin and tired people who had hidden in their cellars when the Horde came. And Mara sat at the tailboard of the last wagon each evening and wrote it all in her ledger.
+The company looked at the order, and at the farms, and went home.
 
-It was not the kind of ledger she had kept in the old days. It did not count only sacks. It said things like: *Farm with the blue door: roof mended. Six people fed. One cow found.* And: *Orchard by the stream: two families home.* Every evening the count of people went up.
+With gold from the Keep, Mara hired forty riders who had left the Horde. They came over the hill at a gallop and stopped all at once in a spray of mud.
 
-And every evening, the Horde companies that came to the farms for their supper found the barns empty and the farmers gone over to the other side, and went away hungry. Without the farms, they could not all march together. They had to split up and go looking for food, one company here and one company there. And one company at a time, Tobin's squads met them, and beat them, and sent them home.
-
-"Defeat in detail," said Pell, who liked to know the names of things. "You can't beat a big army all at once. So you wait until it splits into small ones."
-
-"I call it waiting until they're hungry," said Osric.
+"CAPTAIN CLATTER!" shouted the one in front, grinning. "We came second to a goat once. Lovely view. Pay on the first of the month. Every month. Riders who aren't paid don't ride."
 
 ---
 
-With the first gold from the farms, Mara did something nobody expected. She hired help.
+Every dusk, sacks vanished from the carts, and once a guard heard a giggle in the dark.
 
-The help arrived on the third morning in a great clatter of hooves: forty riders on tall horses, with bright armour and feathered helmets, and a woman at the front with a grin as wide as the valley.
+Ada opened her bent notebook. "Our line on the bell road. Hal on the left end." She turned the page. "Our line now."
 
-"CAPTAIN CLATTER!" she shouted, before anybody had asked. "Free company, riders for hire! Fastest horses in all the land! We've won against the wind, and the rain, and my own shadow, and a goat called Gerald, though he says he won."
+On the left end, where Hal used to stand, there was nothing at all. Just a gap.
 
-"You're Captain Clatter," said Pell, delighted. "From the old stories. The big race."
+"I'll stand..." Tobin began.
 
-"The very same," said Clatter. "Older, wiser, faster. The Horde never paid me properly. Your Mara pays in gold, on time, every week. That's a contract I like." She winked at Mara. "As long as the gold keeps coming, my riders are yours."
+His mouth was open, exactly as it had been on the bell road. This time he shut it for the right reason.
 
-Mara wrote it in the ledger: *Clatter's riders: hired. Forty. Paid weekly. Do not be late.*
+"Who should stand there?" he asked.
 
-Through the gate that week also came a squad of apprentices from the wizards' school, young and eager, who threw sparks instead of fire. And every time the gate turned, it brought six squads now, because the old portal in the Pines was turning too.
+"Me," said Bea. "I'm a flanker. Hal was a flanker. It should be a flanker."
 
----
-
-But every night, things went missing.
-
-It happened at dusk, when the shadows of the barns grew long across the fields. A sack of flour would vanish from a wagon. A basket of apples. A coil of rope. The guards never saw anyone. Sometimes, just as the light went, they heard a giggle.
-
-"He's coming through the line," said Dunya grimly, on the fifth evening. "I don't know how. My shields are all in their places."
-
-Ada said nothing for a while. Then she took out her bent notebook, the one she never showed anyone, and opened it on the tailboard of the wagon.
-
-"I write everything down," said Ada. "Where we stand. Who goes where." She turned the pages. "Look. Here's our line on the bell road, before the rearguard. Dunya in the middle. Hal on the left end, where the hedges have the most gaps."
-
-She turned another page.
-
-"And here's our line now."
-
-There was Dunya in the middle. There were the shields. And on the left end, where Hal used to stand, there was nothing at all. Just a gap.
-
-"Nobody's been standing there since Hal went home," said Ada. "That's where he comes in."
-
-Dunya looked at the notebook for a long moment. Then she picked up her shield.
-
-"Then somebody stands there," she said.
-
-"Me," said a voice, a bit shakily. It was Bea, the young trainee, holding her short spear tightly. "I'm a flanker. Hal was a flanker. It should be a flanker."
-
-Dunya looked at her. She remembered the bell road, and the girl who froze.
+Tobin looked at Dunya, and asked her with a look.
 
 "All right," said Dunya. "But I'll stand next to you."
 
----
-
-That night, Dunya and Bea stood at the left end of the line, in the gap where Hal used to be, with Dunya's big round shield beside Bea's small one.
-
-They did not have long to wait.
-
-A shadow moved among the barns. A grey cloak flitted low and fast along the hedge, heading straight for the gap that had always been there. Bea saw it coming. Her legs did not freeze. She looked at the one in front of her, just the one, the way Ada had told her, and she stepped into its way.
+On the fifth evening, a grey cloak slipped low along the hedge, straight for the gap. Bea looked at the one in front of her, just the one, and stepped into its way.
 
 *Thump.*
 
-The shadow ran straight into Bea's shield and sat down hard on the ground. Its hood fell back. It was a young man with a thin, clever face and a lot of untidy hair, and his arms were full of apples.
+A thin young man sat down hard, his arms full of apples.
 
-"Oh," he said. "There's somebody there now."
-
-"Shadow Lisk," said Pell, coming up with a lantern. "The Horde's best raider."
-
-Lisk looked up at them all. He did not giggle. He looked at the apples in his arms, and at Bea's shield, and at Ada's notebook, which she was still holding.
-
-"Fair's fair," said Lisk. "You found the gap." He sighed. "The thing is, the Horde captains don't feed us either. I've been taking from your wagons to feed the scouts. They're as hungry as Pocket's lot were."
+"Oh," he said. "There's somebody there now. I'm Lisk. I'm the Horde's raider. So I raid. Nobody ever asked me to be on a side."
 
 "You could have asked," said Mara.
 
-Lisk blinked. It had clearly never occurred to him.
+"You know how a line gets broken," said Tobin. "So you know how it gets mended. Would you scout for us, instead of stealing from us?"
 
-Tobin crouched down beside him. "You know how a line gets broken," said Tobin. "So you know how it gets mended. And you can slip anywhere without being seen. Would you scout for us, instead of stealing from us?"
-
-Lisk looked at him for a long time. "A second chance," he said slowly. "I'll try not to waste it."
+"A second chance," said Lisk slowly. "I'll try not to waste it." He gave back the apples. All but one.
 
 ---
 
-At the end of the week, the Golden Farms were green again, and the barns were full, and the farmers were home.
+At the week's end, Pocket came to Tobin, turning her notched stick over in her hands.
 
-Pocket came to Tobin that last evening, turning her notched stick over in her hands.
+"Half my company want to stay. Fifteen, counting me. They say farming is the first thing they've done that they're proud of."
 
-"Half my company want to stay," she said. "Here, on the farms. They've been soldiers all their lives, and they've never had a home. They've been planting seed all week, and they say it's the first thing they've done that they're proud of." She looked down at the stick. "I want to stay too. If that's all right."
+Tobin counted. Forty riders in, and one thief. Fifteen out, to the farms.
 
-Tobin was sorry to lose them. Twenty fewer soldiers was a lot, when you were always the smaller army. But he thought about the farm with the blue door, and the orchard by the stream, and the soup.
-
-"It's more than all right," said Tobin. "It's what we came for."
-
-So Pocket stayed on the Golden Farms with twenty of her company, and the rest marched on with the army.
-
-That night, Pim wrote: *Six squads a turn. Clatter's riders: hired. Lisk: our scout. Half the Golden Farms company: home, on the farms.* And then Ada came back from the top of the highest hill with her notebook open.
-
-"There's another ring of gears," she said, "in the Brass Hills. Far off. I could see it shine."
-
-From somewhere across the roads, as the dark came down, they heard a voice. It was a huge, flat, clanging voice, and it was saying the same word over and over, and every time it said the word, something went *clang*.
+"Stay," he said. "It's what we came for."

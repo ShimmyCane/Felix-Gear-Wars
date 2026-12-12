@@ -8,7 +8,7 @@ Wherever you were at the end, and whatever you did there, the war is over now. I
 
 The valley is changing. Soldiers are putting down their spears and picking up spades. The trainees who came through the rings are building houses with their own hands. Mills go up beside the rivers, and bakeries beside the mills, and a tavern beside the bakery.
 
-There is still work for people like you, if you want it.
+There is still work for people like you, if you want it. The hall in the square is arguing over who should sit on a town council, and a few people have said your name out loud.
 
 Dunya Sable is keeping the Stone Gate on the far side, and making it a castle; she needs good people on the wall. Up in the Brass Hills, a new brass works is selling shares. Out past the Stone Gate is the Reed Sea, a great flat marsh, wide and empty, where nobody lives and nobody rules, and where an army that does not eat could hold the land for ever. The valley needs a hospital, and a school, more than anything. And Lisk, who went looking for where the rings came from, came back with talk of eleven old rings and one that ticks, and then went out to it again; somebody who knows runes might follow. The town is choosing a council, too, and anyone with enough friends can stand. And the new market needs trading houses, for anyone who knows the roads, or the secrets.
 

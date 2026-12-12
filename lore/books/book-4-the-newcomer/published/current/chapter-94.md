@@ -16,4 +16,6 @@ Sela never says your name again, and for a long time the forge on the hill is ve
 
 What you left behind: a locked door, and a single bow on the wall, snapped clean in two.
 
+Why it ended this way: You hid a bad batch to save a deadline, and a person got hurt. Hurry is the enemy of careful work. Owning a mistake early would have cost a late order, not a friend's trust.
+
 You can go back to the last knot, and choose again.

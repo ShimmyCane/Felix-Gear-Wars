@@ -1,0 +1,13 @@
+{
+  "note": "Book 3 word spine, chosen by agent E after the short version (planning/revision-1) settled. Shared by tools/review_book1.py and tools/review_book1.js (--book 3). Eight words the text already uses for the book's ideas: the gate's places and the choosing of people (place, choose), a promise kept or broken (promise), reading the ground (ground), staying is brave (stay), asking before choosing (ask), the hole a missing person leaves (gap), and good people choosing their leaders (follow). Book 2's words (count, ledger, seed, light, share, scout, ring, ford) and Book 1's (hush) are kept out. taught = chapter where the word is first used in its meaning. callbacks = chapters that bring it back: the first within taught+1..taught+2, the second within taught+3..taught+7. Lines changed in revision-1 to honour it: choose (ch 1 'Tobin took his time to choose'; ch 3 'quicker to say yes than to stop and choose'), gap (ch 8 'Lisk found a gap in the brambles'), ask (ch 9 'He asked').",
+  "words": [
+    {"word": "place",   "taught": 1, "callbacks": [2, 5]},
+    {"word": "promise", "taught": 1, "callbacks": [2, 7]},
+    {"word": "choose",  "taught": 1, "callbacks": [3, 6]},
+    {"word": "ground",  "taught": 1, "callbacks": [3, 8]},
+    {"word": "stay",    "taught": 5, "callbacks": [6, 10]},
+    {"word": "ask",     "taught": 6, "callbacks": [8, 10]},
+    {"word": "gap",     "taught": 6, "callbacks": [8, 9]},
+    {"word": "follow",  "taught": 8, "callbacks": [9, 11]}
+  ]
+}

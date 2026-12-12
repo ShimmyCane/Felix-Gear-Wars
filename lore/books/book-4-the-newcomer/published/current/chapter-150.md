@@ -14,4 +14,6 @@ The valley meets somewhere else, and does very well.
 
 What you left behind: a chair, a gavel, and a very quiet hall.
 
+Why it ended this way: You kept the chair for ever, and the valley simply moved on without you. Leadership is lending a seat, not owning one. Passing it on, with grace, would have kept you in the circle.
+
 You can go back to the last knot, and choose again.

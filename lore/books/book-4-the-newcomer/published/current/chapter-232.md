@@ -14,4 +14,6 @@ You sit on the bed with your boots on and listen to the Keep going quiet around 
 
 What you left behind: a drawer of stripes, a polite smile, and a question nobody put to you.
 
+Why it ended this way: You were thanked and promoted, and nobody asked what you wanted. People will often hand you a prize instead of a question. Telling them what you wanted would have changed the prize.
+
 You can go back to the last knot, and choose again.

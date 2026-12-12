@@ -12,6 +12,8 @@ They are Horde houses. A woman in a sheepskin comes out of the nearest, and take
 
 He looks at you at last, and he is terrified.
 
+In the doorway of the nearest house, a small Horde girl is holding a lamp up for the cart, and beside her, a little boy is trying to count the sacks as they come off, and getting to forty every time, and starting again. Corin sees him, and his face does something complicated, and he starts to unload faster so that the boy will not have to count them all.
+
 You could help him do it openly, with Bartle's blessing. Or you could take the cart back and report it to the captain.
 
 ## Choices

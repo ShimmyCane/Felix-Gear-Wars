@@ -12,11 +12,12 @@ One night, alone at the forge, you take one apart and lay its pieces out on the 
 
 In the morning, the Works' quartermaster comes in, tapping his foot.
 
-"Sela says you're the quickest on the hammer," he says. "The order's late. If you cut a few corners, skip the tempering, you could have twenty done by Friday. Nobody'd know the difference." He drops a purse on the bench. "Bonus, for speed."
+"Sela says you're the quickest on the hammer. The order's late. If you cut a few corners, skip the tempering, you could have twenty done by Friday. Nobody'd know the difference." He drops a purse on the bench. "Bonus, for speed."
 
-The pieces of the trigger are still lying on the bench, waiting.
+The pieces of the trigger are still lying on the bench, waiting. Under the bench, half-hidden in the sawdust, is a crossbow bolt with a hair crack in its shaft. Nobody else has noticed it. You are not sure yet whether you should.
 
 ## Choices
 
 - [91] Invent a better crossbow trigger (needs intelligence 2) {forge+1, intelligence+1, item:crossbow}
 - [92] Rush the order and cut corners {coins+2, health-1, charisma+2}
+- [420] On the way you noticed something: check the bolt with the hair crack before it ships

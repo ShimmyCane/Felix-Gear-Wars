@@ -130,5 +130,5 @@
 <text x="46" y="802" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">Edit the story only in drafts/chapter-NN-draft-3.md (never in published/: publishing copies over it). Then: check, publish, voices, record.</text>
 <text x="46" y="821" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">A new book (book 3) uses the same steps: write the ten draft-3 chapters, add its cast to lore_voices.json, then lore.py publish 3.</text>
 <text x="46" y="840" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">lore.py status (or tools/audio_status.py) lists what still needs recording; the old tools still work on their own.</text>
-<text x="30" y="887" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-12-01. Source: tools/lore.py, CHANGELOG.md (0.17.0, 0.18.0)</text>
+<text x="30" y="887" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-12-03. Source: tools/lore.py, CHANGELOG.md (0.17.0, 0.18.0)</text>
 </svg>

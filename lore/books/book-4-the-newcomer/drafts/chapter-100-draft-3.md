@@ -12,12 +12,15 @@ The Horde boy has noticed the herbs. He has also noticed that the Works guard ha
 
 "I don't mind waiting," he says, which is a lie, and he knows it is, and so does everyone.
 
+Somewhere behind the wagons, someone has been stealing your herbs, a little at a time, every night this week. You have not decided yet whether to mind.
+
+On the far side of the wagons, a Horde boy is sleeping with his head on a sack of bandages, one hand curled round a spoon. Nobody moves him. The healer on the next wagon has tucked a blanket over his feet.
+
 You could treat everyone, and spend what you have, and see what it buys. Or you could treat only the people of the Works, and keep the rest of the supplies for when you need them.
 
 ## Choices
 
 - [196] Treat the Horde wounded too {horde+1, healing+1, good+1}
 - [102] Treat only the Works' people {law+1, works+1, charisma+1}
-- [223] Reach for something rarer: The Keeper of Second Chances (needs good 2 and healing 2)
 - [285] Settle into your calling: The Fever Camp Closes (needs healing 1 and good 1)
 - [288] Take the quiet way: Always on Call (needs healing 2)

@@ -12,10 +12,13 @@ Behind you, the Pine Road wagons rattle on. Ahead, on a ridge, a thread of smoke
 
 A branch breaks overhead, and you freeze, and nothing falls. But the singing stops for exactly as long as a held breath. Then it begins again, a little closer.
 
-You could climb the ridge, find the camp and count its tents and its fires for the Works. You could follow the song itself, down into the dark where the pines are tallest. Or, if you have the stomach, you could make the forest yours.
+The Pine Road wagon master calls back to you to keep up, and to keep out of the trees, and nobody argues. The guard captain is already on the next ridge with her map, and the drivers are lighting their pipes. Nobody else has heard the singing.
+
+You could climb the ridge, find the camp and count its tents and its fires for the Works. Or you could follow the smoke over the far ridge, beyond the pines, to whoever is keeping a fire up there alone. You could follow the song itself, down into the dark where the pines are tallest. Or, if you have the stomach, you could make the forest yours.
 
 ## Choices
 
 - [72] Find their camp and bring back the count {stealth+1, works+1, dexterity+1}
 - [78] Follow the singing deeper in
 - [226] Settle into your calling: Warlord of the Pines (needs evil 1 and strength 1)
+- [540] Follow the hidden thread: follow the smoke beyond the pines to a hermit's fire

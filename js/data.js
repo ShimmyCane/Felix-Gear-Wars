@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var F = globalThis.FGW = globalThis.FGW || {};
-  F.version = '0.19.7';
+  F.version = '0.19.8';
 
   // ---- the world --------------------------------------------------------------------------
   F.VIEW_W = 1280;             // logical width of the screen
@@ -64,7 +64,7 @@
   var B2ONES = []; for (var b2i = 0; b2i < 45; b2i++) B2ONES.push(1);
   var B2ONES30 = []; for (var b3i = 0; b3i < 30; b3i++) B2ONES30.push(1);
   // tuned2:begin (written by tools/balance_tune.js apply; re-tune after changing the rules)
-  F.B2_MODE_PRESS = { easy: 1.34, medium: 1.311, hard: 1.854 };
+  F.B2_MODE_PRESS = { easy: 0.67, medium: 0.656, hard: 0.927 };   // x0.5 on 5 Dec (harness round 6): a child who just clicks should reach 2 stars
   F.B2_LEVEL_PRESS = {
     easy: [0.778, 0.716, 0.659, 0.778, 0.778, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.846, 0.846, 0.92, 0.716, 0.778, 0.659, 0.778, 0.606, 0.716, 0.659, 1, 0.92, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.92, 0.92, 0.846, 0.846, 0.92, 1, 1, 0.92, 0.92, 1, 0.92, 0.92, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     medium: [0.967, 0.817, 0.954, 1.536, 1.154, 1.354, 1.246, 1.363, 1.379, 1.048, 1.246, 1.379, 1.271, 1.246, 1.254, 0.808, 0.809, 0.856, 0.808, 0.667, 0.606, 0.744, 0.6, 0.6, 0.614, 1.036, 1.126, 1.224, 1.126, 1.14, 1.154, 1.239, 1.254, 1.21, 1.113, 1.126, 1.239, 1.239, 1.363, 1.14, 1.036, 1.154, 1.126, 1.049, 1.024, 1.362, 1.14, 1.238, 1.499, 1.499, 1.464, 1.364, 1.255, 1.378, 1.346, 1.346, 1.254, 1.481, 1.499, 1.254, 1.6, 1.6, 1.6, 1.472, 1.6, 1.483, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6],
@@ -72,7 +72,7 @@
   };
   // tuned2:end
   // tuned3:begin (written by tools/balance_tune.js apply; re-tune after changing the rules)
-  F.B3_MODE_PRESS = { easy: 0.78, medium: 0.699, hard: 1.056 };
+  F.B3_MODE_PRESS = { easy: 0.335, medium: 0.3, hard: 0.454 };   // x0.43 on 5 Dec (harness rounds 6 and 7): the clicker reaches 2 stars
   F.B3_LEVEL_PRESS = {
     easy: [0.716, 0.846, 0.716, 0.846, 0.846, 1, 1, 1, 1, 1, 1, 0.92, 1, 0.92, 1, 0.92, 0.92, 0.92, 0.846, 0.716, 1, 1, 1, 1, 0.92, 1, 1, 0.92, 1, 0.92, 1, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     medium: [1.154, 1.141, 1.271, 1.6, 1.6, 1.6, 1.6, 1.6, 1.472, 1.507, 1.472, 1.254, 1.363, 1.364, 1.269, 1.048, 1.036, 1.036, 0.964, 0.954, 1.397, 1.387, 1.24, 1.536, 1.284, 1.396, 1.167, 1.363, 1.379, 1.154, 1.499, 1.499, 1.379, 1.254, 1.14, 1.286, 1.379, 1.239, 1.413, 1.363, 1.472, 1.379, 1.379, 1.554, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6],
@@ -454,10 +454,10 @@
   F.UNITS.healer     = { name: 'Healer', cost: 70, hp: 90, atk: 6, def: 4, range: 200, speed: 44, cd: 1.6, kind: 'ranged', magic: true, power: 'heal', draw: 'monk', vs: {}, order: 0 };
   F.B2_SEQ = ['spearman', 'archer', 'mage', 'knight', 'fighter', 'catapult', 'apprentice', 'rider', 'monk', 'tank', 'assassin', 'shield', 'crossbow', 'healer', 'battlemage'];
   F.B2_BUILDINGS = {
-    farm:     { name: 'Farm', kind: 'res', makes: 'food', rate: 1.0, cost: 40, wood: 0, runes: 0, unlock: 1 },
+    farm:     { name: 'Farm', kind: 'res', makes: 'food', rate: 3.0,   /* x3 (was 1.0): food was what every idle unit building waited for, see research/lessons_campaign23.md */ cost: 40, wood: 0, runes: 0, unlock: 1 },
     sawmill:  { name: 'Sawmill', kind: 'res', makes: 'wood', rate: 0.8, cost: 40, wood: 0, runes: 0, unlock: 1 },
     mine:     { name: 'Mine', kind: 'res', makes: 'runes', rate: 0.5, cost: 60, wood: 0, runes: 0, unlock: 2 },
-    market:   { name: 'Market', kind: 'res', makes: 'gold', rate: 1.2, cost: 60, wood: 0, runes: 0, unlock: 2 },
+    market:   { name: 'Market', kind: 'res', makes: 'gold', rate: 1.2, cost: 60, wood: 0, runes: 0, unlock: 1 },
     barracks: { name: 'Barracks', kind: 'unit', units: ['spearman', 'fighter', 'tank'], cost: 80, wood: 20, runes: 0, unlock: 1 },
     archery:  { name: 'Archery workshop', kind: 'unit', units: ['archer', 'catapult', 'crossbow'], cost: 90, wood: 30, runes: 0, unlock: 2 },
     wizards:  { name: 'Wizards tower', kind: 'unit', units: ['mage', 'apprentice', 'battlemage'], cost: 110, wood: 0, runes: 10, unlock: 3 },
@@ -595,7 +595,7 @@
   // one coin every TRICKLE_SEC seconds, set in the settings on a log scale (the slider value is 0 to 100).
   F.LEVEL_BOUNTY = 0.5;                                                   // a level-2 kill pays 1.5 times, level 6 pays 3.5 times
   F.levelBounty = function (level) { return 1 + F.LEVEL_BOUNTY * ((level || 1) - 1); };
-  F.TRICKLE_GOLD = 1; F.TRICKLE_SEC = 8; F.TRICKLE_SLIDER = 58;          // 58 on the slider is 8 seconds
+  F.TRICKLE_GOLD = 1; F.TRICKLE_RES = 1; F.TRICKLE_SEC = 8; F.TRICKLE_SLIDER = 58;   // books 2 and 3: every tick also gives one food, one wood and one rune (the base of every resource)          // 58 on the slider is 8 seconds
   F.trickleSec = function (v) { return 0.5 * Math.pow(120, (+v || 0) / 100); };   // 0.5 seconds to one minute
   F.b2Unlocked = function (ch) { var res = []; for (var i = 0; i < ch; i++) res.push(F.B2_SEQ[i]); return res; };
   F.b2Buildings = function (ch, book) { return Object.keys(F.B2_BUILDINGS).filter(function (k) { return F.B2_BUILDINGS[k].unlock <= ch && (book === 3 || !F.B3_BUILDINGS[k]); }); };
@@ -661,10 +661,27 @@
   // Resource buildings have no level cap. Output grows by a fixed factor per level (so it outruns any linear enemy curve),
   // and the upgrade price grows by a smaller factor, so each level still pays for itself sooner than the one before.
   F.RES_GROWTH = 1.4; F.RES_COST_GROWTH = 1.25;
-  // Endless grows slower (a building reaching two stars came too fast): output 1.25 times a level, and the price 1.4 times.
-  F.RES_GROWTH_ENDLESS = 1.25; F.RES_COST_GROWTH_ENDLESS = 1.4;
-  F.resGrowth = function (level, endless) { return Math.pow(endless ? F.RES_GROWTH_ENDLESS : F.RES_GROWTH, (level || 1) - 1); };
+  // Endless grows slower at first (a building reaching two stars came too fast): output 1.25 times a level up to level 4, then 1.6 times
+  // a level (the high levels were too weak, see the 6 Dec notes), and the price 1.4 times a level, so a high level pays for itself.
+  F.RES_GROWTH_ENDLESS = 1.25; F.RES_GROWTH_ENDLESS_HIGH = 1.6; F.RES_GROWTH_ENDLESS_FROM = 3; F.RES_COST_GROWTH_ENDLESS = 1.4;
+  F.resGrowth = function (level, endless) {
+    var l = (level || 1) - 1;
+    if (!endless) return Math.pow(F.RES_GROWTH, l);
+    var low = Math.min(l, F.RES_GROWTH_ENDLESS_FROM);
+    return Math.pow(F.RES_GROWTH_ENDLESS, low) * Math.pow(F.RES_GROWTH_ENDLESS_HIGH, l - low);
+  };
   F.resUpgradeCost = function (level, endless) { var k = Math.pow(endless ? F.RES_COST_GROWTH_ENDLESS : F.RES_COST_GROWTH, (level || 1) - 1); return { gold: Math.round(60 * k), wood: Math.round(20 * k) }; };
+  F.START_GRACE = 30;   // books 2 and 3: seconds before the first wave, so a new player can place buildings
+  F.START_BUILDINGS = ['farm', 'sawmill', 'market'];   // book 2: every level starts with these three, level 1, free
+  F.RALLY = { min: 0, x: 500, near: 160 };   // books 2 and 3 rally line: min 0 = off (see P.rallyHold in sim.js)
+  // Books 2 and 3 (5 Dec, Jimmy): the player may have twice the enemy's cap of each fighter, and a unit building goes up to level 6.
+  // Each building level is one star: a unit leaves its building with the building's level as its star level (1 to 6), so the star
+  // behaviours of campaign 1 (waiting for the group, skills, falling back, healing, the crown) switch on by themselves.
+  F.ALLY_CAP_MUL = 2;
+  F.b2UpgradeCost = function (level, endless) { return F.resUpgradeCost(level, endless); };   // the price curve of a resource building
+  // A unit building doubles its price with each merge (a level 6 barracks costs 32 times a level 1 one), like the gears.
+  F.UNIT_UPGRADE_GROWTH = 2;
+  F.unitUpgradeCost = function (level) { var k = Math.pow(F.UNIT_UPGRADE_GROWTH, (level || 1) - 1); return { gold: Math.round(60 * k), wood: Math.round(20 * k) }; };
   F.B2_QUEUE = 6;                    // units a building can hold in its queue (was three)
   F.b2Config = function (ch, lv, o) {
     o = o || {}; var idx = (ch - 1) * F.B2_LV + (lv - 1), C = F.B2_CHAPTERS[ch - 1];
@@ -683,6 +700,7 @@
   F.weightedPick = weightedPick;
   // After a long play (10 minutes) the next level is tougher, and losing it asks for a 15 minute break.
   F.BREAK = { after: 600, rest: 900, power: 1.4 };     // seconds of play, seconds of rest, enemy health and attack multiplier on a tired level
+    F.ENDLESS_ROUND_WAIT = 5;      // endless books: seconds before the next round starts by itself (the player can call it sooner)
   F.ENDLESS_RAMP = 30;           // endless books: the enemy's strength climbs to full over this many waves
   F.endlessIdx = function (idx, wave) { return Math.round(idx * Math.min(1, (Math.max(0, wave) + 1) / F.ENDLESS_RAMP)); };
   F.enemyScale = function (idx) {

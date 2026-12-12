@@ -1,131 +1,111 @@
-# Chapter 10: Home at the Battlemage Keep
+# Chapter 10: The Ford and the Keep
 
-The Battlemage Keep stood on the highest hill on the whole road, with a view of everything. It had tall windows, and
-towers with pointed roofs, and a great stone door with a knocker shaped like a lightning bolt.
+They reached the ford on the eleventh day, at dusk, with four sacks in the chest, all for the Keep, and the seed. One more than Mara had kept in case she was wrong.
 
-At the top of the steps, in front of the door, stood the Battlemage King.
+The river ran wide and shallow, with a line of stepping stones across it. On the far bank sat Hush, her brass pole across her knees. Down the mountain road behind her came the red coats.
 
-He was very tall, and very splendid. He wore a red cape that flapped in the wind, and a golden crown with little flames
-on the points. Sparks came off his fingers when he moved them, *fizz, fizz*, and every time he breathed out, a small
-puff of fire drifted from his mouth.
+Pim gave everyone a place, out loud.
 
-"Welcome!" he shouted. "You are late! I have been waiting for hours! I have been practising my entrance all morning. Did
-you see my cape? Did you see my crown? Everyone must cheer when I come in, or I will set something on fire!"
+"Dov and Sela, at the stones, with the wagon poles for spears. Wend, your archers behind them, up on the bank. Tam, take the Warden's shield and stand by the Heart. Juno, your lamp. Anselm, in the middle, to sing. All here."
 
-Tam stopped the wagon at the bottom of the hill and sat very still.
+Mara stood beside Pim and did not count anything.
 
-"Is he going to set something on fire?" he whispered.
+From the hill behind them came a crackle and a shout. Down the path strode the Battlemage King, red cape flapping, sparks fizzing off his fingers.
 
-"Probably," said Pim, who was standing on the step beside the wagon with Hesper's key round their neck. "But I think he is
-mostly lonely."
+"Thieves! Come to take my hill! I had your letter!"
 
----
+His fire was thin, though, and it wobbled like a candle in a draught. In the middle of his crown sat a rune-stone, worn almost to nothing.
 
-The village was quiet.
+"Is he going to set something on fire?" whispered Tam.
 
-It was not a sad quiet. It was the kind of quiet people fall into when they are not sure what to do. Dov stood with his arms
-folded, looking up at the fire-sparks. Sela stood with her hammer in her belt, looking at the King's crown. Juno looked at
-the lightning bolt on the knocker, and then back at the lanterns along the path, which had all lit up, one after another,
-as the wagon came up the hill.
+"Probably," said Pim. "But I think he is mostly lonely."
 
-Nobody cheered.
+Across the water, Hush stood up.
 
-The King's face fell a little. His crown dimmed. A spark on his fingers went out with a small sad *pff*.
+"Hush now," she called. The soft words you say to a baby, said like an order. "Put out your lamps."
 
-"Hmm," he said. "I see. Nobody cheers. Very well. Then I shall burn this whole hill down, and you can cheer about *that*."
+The village went still. Somebody's hand went to a lamp, and stayed there.
 
-He lifted both hands. Fire began to gather in his palms, bright and crackling, and the air grew hot.
+The red coats waded in, one at a time over the stones, slow in the water, just as Wend had said. Dov and Sela pushed them back with the wagon poles, and the archers shot over their heads.
 
----
+But one red coat got past. He came up out of the river and swung his spear at Pim.
 
-"Wait," said Mara.
+"Tam, get behind the wagon!" shouted Dov.
 
-She had come up the path with the ledger under her arm, and now she stood at the foot of the steps, and looked up at the
-King, not at the fire.
+Behind the wagon was safe. But it would leave a gap in the line, and a ring with a gap is not a ring. Tam stepped in with the shield. The blow cracked his arm. He did not step back.
 
-"Why do you want us to cheer?" she asked him.
+Mara looked at the lamps, and at Hush on the far bank, and understood.
 
-The King blinked. The fire in his hands wobbled. "Because I am the Battlemage King. Because I am the most magnificent person
-on the entire road. Because a king is nothing without a crowd!"
+"She wants us quiet," said Mara. "She always has. Juno. Would you cheer for Pim?"
 
-"Do you have a crowd?" asked Mara.
+Juno did, at the top of her voice. Tam, white in the face, cheered for Sela. Dov cheered for Juno. The Thief clapped for Wend until her feathered hat fell off. Anselm began the old wood song, and the line held.
 
-The King opened his mouth. Then he closed it again.
+Mara called, "And for the king of the hill! For coming down to see us!"
 
-"No," he said, in a very small voice, and the fire in his palms went out, one spark at a time. "Nobody has ever come up the
-hill. The Horde comes up with its noise, and the Works goes round, and the whole road is always looking somewhere else. I just
-wanted somebody to look up here."
+The whole village cheered him. His fire wobbled, then brightened, and he threw it high. It lit the ford like noon.
+
+"Nobody has ever cheered for me before," he said.
+
+The far company had been promised a dark road, a sleeping village and a wagon full of bread. Instead they saw lights, spears, bows, a shield and a king on fire. They had brought nothing to eat. They stopped in the river, and turned back.
 
 ---
 
-Mara did not say anything clever. She just turned round, and looked at the village, and said, very clearly:
+When the water was empty, Mara took the bread basket and crossed the stepping stones. They were slippery, and she did not hurry. Hush watched her come.
 
-"Juno. Would you cheer for Pim?"
+"Why must the Heart be quiet?" asked Mara.
 
-Juno looked surprised. Then she grinned, and turned to Pim, and shouted, "Pim! You kept the count all the way up the pass! Hip,
-hip, hooray!"
+"I was not told," said Hush.
 
-Pim went red right to the tips of their ears. But they also smiled, very widely.
+"Who sent you?"
 
-"Tam," said Mara. "Would you cheer for Sela?"
+"The Marshal. Over the mountains."
 
-Tam did it so loudly that the goats jumped. "Sela! You made the best knights on this whole road! Three cheers!"
+"What would you like?"
 
-Sela folded her arms, and then, slowly, unfolded them. "Thank you, Tam," she said, very gruffly. "You drive well, by the way."
+Hush was quiet for a long time. "To go home."
 
-Dov cheered for Hesper's key, and for the granary, and for Mara. The Warden, who had walked up from the Bronze Hall to see her
-shield come home, cheered for the village, in her strict clear voice, and then looked surprised at herself.
-Brother Anselm cheered for the Thief, who cheered for Wend, who cheered for Juno, and the Bell Keeper cheered for everybody
-at once, and the Lord of the Pines, from far away among the trees, rumbled a cheer that shook the nearest branches.
+"What is your name?"
 
-And then the whole village turned to the Battlemage King, standing alone at the top of the steps, with his crown dim and his
-cape hanging still, and cheered for *him*.
+"Hush."
 
----
+"That is not a name," said Mara. "That is a job."
 
-The King stared down at them all. His mouth had fallen open.
-
-"For me?" he said.
-
-"For you," said Mara. "For coming up the hill. That is harder than fire."
-
-The King's crown flickered. Then, very slowly, it brightened, and the sparks on his fingers came back, but they were not
-angry sparks any more. They fizzed up into the air like tiny stars, and drifted down over the village, and every child
-caught one in their hands, and laughed.
-
-"Oh," said the King, and he sat down on the top step, very suddenly, and put his face in his hands. "Oh, nobody has ever
-cheered for me when I was not on fire."
-
-"You can come down and eat with us," said Dov, clearing his throat, which had gone a little husky. "There is bread. We have
-plenty now."
-
-The King looked up, wiping his eyes with the red edge of his cape. "Bread?" he said. "You would share it with me?"
-
-"We would share it with anybody," said Dov. "That is how the long road works."
+Mara gave her half a loaf. Hush took it, did not say thank you, and walked up the mountain road. At the first post she lifted her pole to the lamp, then put it down and walked on. The light stayed lit.
 
 ---
 
-That evening, the village ate on the Keep's stone steps: bread and beans and a jug of milk from Tomas's goats, who had
-finally found the grass they liked best. The King sat in the middle, with a plate on his knees, and told them a very bad joke
-about a candle, and everybody laughed, and he went pink with pleasure.
+On the near bank, Sela splinted Tam's arm with a slat from the goat cart and a strip torn from the old blue cloth the ledger had always lived in. The shield lay in his lap, with a deep dent in it. Round the dent, the Warden's little birds were still there.
 
-Late at night, when the stars came out, Pim climbed the steps to the Keep's wide flat roof, carrying the ledger in both arms.
-Mara came up behind them, and Juno, and Tam, and Sela, and the Warden, and Brother Anselm, who had walked the whole long road
-with a cough and a stubborn face.
+"She said share it well," said Tam.
 
-The wagon stood below them in the courtyard, with the Heart asleep in its straw, ticking softly. Every lantern along the road
-was lit, all the way back to the marsh.
+Pim laid the note from the marsh post and the note signed W beside the letter the Battlemage King had brought. "Same thumb."
 
-"Write it," said Mara. "You are the keeper now."
+"I never write letters," said the Battlemage King.
 
-Pim opened the new ledger on the flat stone wall of the roof, which was still warm from the day's sun.
-They took the pencil from behind their ear. They thought for a long time, the way Mara always did.
+"Are you the King who sent the Horde?" asked Tam.
 
-Then, very carefully, in their own neat hand, Pim wrote the first line of the new book.
+"I am not *that* King. That one is asleep in a meadow, I hear. I am the king of this hill. Forty years I have watched that road, and nobody has ever come up the hill."
+
+He looked at them all, and at the wagon, and at the goats, who were already eating his grass. "Well," he said. "You had better come up."
+
+Halfway up the hill stood an old stone oven, still warm. Along the wall, loaves were cooling in a long row, far too many for one man.
+
+"Every Sunday for forty years I have baked for a crowd," said the King, "in case one came." He coughed. "It is Sunday."
+
+So they ate on the Keep's steps, and no sack was opened. The King's sparks fizzed up into the air like tiny stars and drifted down, and Pim caught one in both hands and laughed. Then the King told them a very bad joke about a candle. Everybody laughed anyway, and he went pink with pleasure.
+
+"Told you," said Dov. "It came back to us."
+
+Mara looked at the dented shield, and the lit road behind them, and the bread. "All of it," she said.
+
+---
+
+That night they sat on the roof. The Heart ticked under their feet, and the lit road wound all the way back down the mountain.
+
+Pim opened the new ledger on the warm stone wall, counted twice, the way Mara always did, and then wrote the first line.
 
 *Bread: enough. And everyone was counted.*
 
-Then Mara opened the old ledger at its first page, where her small question mark had been waiting beside *the Keep* since
-the valley. She answered it at last with one word, written in the smallest and happiest letters of all.
+Then Pim handed Mara the old ledger without a word. Beside *the Keep*, her small question mark had waited since the valley. She answered it with one word, in the smallest and happiest letters of all.
 
 *Home.*

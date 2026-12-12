@@ -2,28 +2,51 @@
 
 *Tick.*
 
-You hear it before you see anything: a sound under the ground, steady and slow, like a clock in a house you have never been inside.
+A rumble wakes you. It is far off, under the ground, and it comes up through your back where you are lying against a tree.
+
+Your boots are grey with dust, and one heel is torn. In your bag there is one shirt, a tin cup and a stub of pencil.
+
+For a moment someone almost calls you in for supper. Then the rumble drowns them out.
+
+It comes again, closer. Something in your chest says *run*, and you do not argue. You go the other way, faster than you meant to.
+
+---
+
+The meadow opens in front of you. A river runs through it, with a mill wheel splashing round. A painted board on the bridge says COGSWORTH MEADOW. Along the bottom runs a long grey wall, with flags on both towers. On the hill above everything, under a wooden roof, something huge and gold is turning. Every time it turns, the ground ticks.
 
 *Tick.*
 
-You have been walking for nine days. Your boots are grey with dust, your bag is light, and you have no idea where you are. Behind you is a road that goes back to nothing much. In front of you is a meadow, green and wide, with a river and a little bridge, a hill with a wooden roof on top, and, across the bottom of it all, a long stone wall with a tower at each end.
+You drink from a tin cup on a chain at the well. The water tastes of iron.
 
-*Tick.*
+Tomas is sitting on a cart piled high with stones. He watches you drink.
 
-Long afterwards, a man called Teodor will write that you came on the morning the Heart first ticked. That is nearly true. It is the first morning you hear it.
+"You came over the hills at dawn, didn't you?" says Tomas. It is not a question. You do not remember the hills.
 
-A bell is ringing on the bridge. A girl with a rope in her hands is pulling it as hard as she can, and people are running: some towards the wall, some up the hill, some just running. Far down the road on the other side of the wall, something red is moving. A lot of something red.
+*DING! DING!*
 
-"Waves," says Tomas, a man with a cart full of stones, to nobody in particular. "They come in waves."
+On the bridge, a girl with a rope is pulling a bell so hard her feet leave the ground. People run.
 
-Nobody asks who you are. Nobody has time.
+"That's the Horde!" shouts the bell girl, between rings. "Get a spear if you've got two hands!"
 
-Down at the wall, someone is handing out spears from a barrel, one to anyone with two hands. Up on the hill, an old woman with an oil can in one hand is climbing slowly towards the wooden roof, as if nothing in the world could hurry her. And right beside you, in the market, a baker is pulling the shutters down over a tray of warm bread, and nobody is watching the bread at all.
+Far down the road, something red is coming. It was a smudge a moment ago. Now it has edges.
 
-You have nothing. No trade, no friends, no coins worth counting. Whatever you become starts with the next thing you do.
+*Clang.*
+
+At the wall, a woman with a scar on her chin is pulling spears out of a barrel as fast as she can. The gate slams behind the last farmer.
+
+Up the hill, an old woman is climbing with a big oil can. It goes *clank* against her knee at every step. She is not waiting for anybody.
+
+In the market, the baker has gone to the wall and left a tray of warm bread on the step. A dog has its nose on the tray.
+
+On the far slope, someone is standing very still in the grass. Everyone else is running. This one is watching you.
+
+Look at what everyone is holding. The bell girl has a rope. Tomas has stones. The old woman has her oil can, and the baker has a broom. You have a cup, a shirt and a pencil.
+
+The one thing you are sure of is that you notice things. So notice a little more. Then choose.
 
 ## Choices
 
 - [2] Run to the wall, where spears are being handed out {strength+1, spear+1, item:spear}
 - [3] Follow the old woman with the oil can up the hill {intelligence+1}
 - [4] Stay in the market, where the bread is {dexterity+1, coins+1, item:bread}
+- [700] Stand still in the grass, and watch who is watching you {stealth+1, intelligence+1}

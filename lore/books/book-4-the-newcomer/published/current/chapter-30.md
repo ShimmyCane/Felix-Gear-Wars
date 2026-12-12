@@ -10,7 +10,9 @@ The first is the foundry master, with a drawing. It shows a great slow soldier i
 
 The second is Osric Fenn, Tobin's builder, home for a few days with a bandaged arm. He has a drawing too. It shows a bridge: seven arches, over the great river below the Keep, where the floods come every spring and the ferry sinks every other year.
 
-"After the war," says Osric, "people will need to get across that river. To farms, and markets, and each other. Every year it isn't built, someone drowns." He grins. "And I have a joke I want to carve on the keystone."
+"After the war people will need to get across that river. To farms, and markets, and each other. Every year it isn't built, someone drowns." He grins. "And I have a joke I want to carve on the keystone."
+
+At the foundry gate, a small child is holding a broken brass bird, a toy with one wing torn off. Nobody has time to look at it, and the child is not crying, which is worse.
 
 The foundry cannot build both. Not this year. The tanks would win the war faster. The bridge would last for a hundred years.
 
@@ -18,3 +20,4 @@ The foundry cannot build both. Not this year. The tanks would win the war faster
 
 - [195] Build the tanks {forge+1, coins+2, strength+1}
 - [131] Build Osric's bridge {forge+1, good+1}
+- [424] On the way you noticed something: mend the burnt foundry's first small thing: a child's brass bird

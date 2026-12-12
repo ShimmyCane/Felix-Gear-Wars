@@ -1,0 +1,458 @@
+[
+ {
+  "name": "control carry .36 hoard 70 | w0",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "Round 5 to 7 control, the reference"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w1",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "Round 5 to 7 control, the reference"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w2",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "Round 5 to 7 control, the reference"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w3",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "Round 5 to 7 control, the reference"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w4",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "Round 5 to 7 control, the reference"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w5",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "Round 5 to 7 control, the reference"
+ },
+ {
+  "name": "hut reach 10 | w0",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "round 7 candidate on its own"
+ },
+ {
+  "name": "hut reach 10 | w1",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "round 7 candidate on its own"
+ },
+ {
+  "name": "hut reach 10 | w2",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "round 7 candidate on its own"
+ },
+ {
+  "name": "hut reach 10 | w3",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "round 7 candidate on its own"
+ },
+ {
+  "name": "hut reach 10 | w4",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "round 7 candidate on its own"
+ },
+ {
+  "name": "hut reach 10 | w5",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "round 7 candidate on its own"
+ },
+ {
+  "name": "hut reach 10 + rich wood 100 | w0",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10,
+   "richWood": 100
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "two round 7 candidates together"
+ },
+ {
+  "name": "hut reach 10 + rich wood 100 | w1",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10,
+   "richWood": 100
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "two round 7 candidates together"
+ },
+ {
+  "name": "hut reach 10 + rich wood 100 | w2",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10,
+   "richWood": 100
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "two round 7 candidates together"
+ },
+ {
+  "name": "hut reach 10 + rich wood 100 | w3",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10,
+   "richWood": 100
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "two round 7 candidates together"
+ },
+ {
+  "name": "hut reach 10 + rich wood 100 | w4",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10,
+   "richWood": 100
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "two round 7 candidates together"
+ },
+ {
+  "name": "hut reach 10 + rich wood 100 | w5",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10,
+   "richWood": 100
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "two round 7 candidates together"
+ },
+ {
+  "name": "hut reach 10 + rich stone 40 | w0",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10,
+   "richStone": 40
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "hut reach with the stone threshold"
+ },
+ {
+  "name": "hut reach 10 + rich stone 40 | w1",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10,
+   "richStone": 40
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "hut reach with the stone threshold"
+ },
+ {
+  "name": "hut reach 10 + rich stone 40 | w2",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10,
+   "richStone": 40
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "hut reach with the stone threshold"
+ },
+ {
+  "name": "hut reach 10 + rich stone 40 | w3",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10,
+   "richStone": 40
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "hut reach with the stone threshold"
+ },
+ {
+  "name": "hut reach 10 + rich stone 40 | w4",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10,
+   "richStone": 40
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "hut reach with the stone threshold"
+ },
+ {
+  "name": "hut reach 10 + rich stone 40 | w5",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10,
+   "richStone": 40
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "hut reach with the stone threshold"
+ },
+ {
+  "name": "hut reach 12 | w0",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 12
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "hut reach one step between the control and 10"
+ },
+ {
+  "name": "hut reach 12 | w1",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 12
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "hut reach one step between the control and 10"
+ },
+ {
+  "name": "hut reach 12 | w2",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 12
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "hut reach one step between the control and 10"
+ },
+ {
+  "name": "hut reach 12 | w3",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 12
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "hut reach one step between the control and 10"
+ },
+ {
+  "name": "hut reach 12 | w4",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 12
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "hut reach one step between the control and 10"
+ },
+ {
+  "name": "hut reach 12 | w5",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 12
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "hut reach one step between the control and 10"
+ }
+]

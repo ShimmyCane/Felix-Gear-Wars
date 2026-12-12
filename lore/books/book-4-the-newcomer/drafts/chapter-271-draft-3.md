@@ -14,4 +14,6 @@ It is a long contract. You still have a great deal of work to do.
 
 What you left behind: a signature on a long paper, a stack of good work, and a mark that nobody will ever see.
 
+Why it ended this way: You signed a contract without reading how long it ran. Good work that is not yours to sign can feel very empty. Asking for the terms first would have let you choose with open eyes.
+
 You can go back to the last knot, and choose again.

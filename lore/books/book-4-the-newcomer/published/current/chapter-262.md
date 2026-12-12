@@ -14,4 +14,6 @@ In the evenings you sit in your very large chair, by your very large fire, with 
 
 What you left behind: a hat, a house, and a table that only ever has one plate.
 
+Why it ended this way: You grew rich, and rich people are watched. Money makes some people careful around you and others hopeful. Spending a little on kindness would have changed the way they looked at you.
+
 You can go back to the last knot, and choose again.

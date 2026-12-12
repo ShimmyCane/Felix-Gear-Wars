@@ -1,0 +1,413 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 1468" width="1810" height="1468" font-family="Georgia, serif">
+<rect width="1810" height="1468" fill="#f4e7c4"/>
+<text x="30" y="40" font-size="26" font-weight="700" fill="#2b1a12">Book 4: how branches work, and where storylines could meet</text>
+<text x="30" y="66" font-size="14" font-style="italic" fill="#2b1a12">Ten roads as lanes, left to right through four acts. Dashed arcs: side branches (hover over a page, then rejoin). Gold capsules: PROPOSED minor knots, a short shared stretch where roads that rarely meet walk together.</text>
+<text x="158" y="100" font-size="15" font-weight="700" fill="#b3261e">Act 1</text>
+<line x1="550" y1="112" x2="550" y2="700" stroke="#b8860b" stroke-width="2" opacity=".55"/>
+<text x="550" y="714" font-size="11" fill="#7a5a00" text-anchor="middle">knot 11</text>
+<text x="558" y="100" font-size="15" font-weight="700" fill="#b3261e">Act 2</text>
+<line x1="950" y1="112" x2="950" y2="700" stroke="#b8860b" stroke-width="2" opacity=".55"/>
+<text x="950" y="714" font-size="11" fill="#7a5a00" text-anchor="middle">knot 22</text>
+<text x="958" y="100" font-size="15" font-weight="700" fill="#b3261e">Act 3</text>
+<line x1="1350" y1="112" x2="1350" y2="700" stroke="#b8860b" stroke-width="2" opacity=".55"/>
+<text x="1350" y="714" font-size="11" fill="#7a5a00" text-anchor="middle">knot 31</text>
+<text x="1358" y="100" font-size="15" font-weight="700" fill="#b3261e">Act 4</text>
+<line x1="1750" y1="112" x2="1750" y2="700" stroke="#b8860b" stroke-width="2" opacity=".55"/>
+<text x="1750" y="714" font-size="11" fill="#7a5a00" text-anchor="middle">knot 38</text>
+<rect x="20" y="123" width="1770" height="52" rx="8" fill="#cfe5c4" opacity=".6"/>
+<text x="30" y="154" font-size="14" font-weight="700" fill="#2b1a12">Warden</text>
+<line x1="150" y1="149" x2="1750" y2="149" stroke="#2b1a12" stroke-width="2" opacity=".5"/>
+<rect x="20" y="181" width="1770" height="52" rx="8" fill="#cfe5c4" opacity=".6"/>
+<text x="30" y="212" font-size="14" font-weight="700" fill="#2b1a12">Voice</text>
+<line x1="150" y1="207" x2="1750" y2="207" stroke="#2b1a12" stroke-width="2" opacity=".5"/>
+<rect x="20" y="239" width="1770" height="52" rx="8" fill="#cfe5c4" opacity=".6"/>
+<text x="30" y="270" font-size="14" font-weight="700" fill="#2b1a12">Sage-Healer</text>
+<line x1="150" y1="265" x2="1750" y2="265" stroke="#2b1a12" stroke-width="2" opacity=".5"/>
+<rect x="20" y="297" width="1770" height="52" rx="8" fill="#cfdcee" opacity=".6"/>
+<text x="30" y="328" font-size="14" font-weight="700" fill="#2b1a12">Counting House</text>
+<line x1="150" y1="323" x2="1750" y2="323" stroke="#2b1a12" stroke-width="2" opacity=".5"/>
+<rect x="20" y="355" width="1770" height="52" rx="8" fill="#cfdcee" opacity=".6"/>
+<text x="30" y="386" font-size="14" font-weight="700" fill="#2b1a12">Maker</text>
+<line x1="150" y1="381" x2="1750" y2="381" stroke="#2b1a12" stroke-width="2" opacity=".5"/>
+<rect x="20" y="413" width="1770" height="52" rx="8" fill="#cfdcee" opacity=".6"/>
+<text x="30" y="444" font-size="14" font-weight="700" fill="#2b1a12">Rune-Reader</text>
+<line x1="150" y1="439" x2="1750" y2="439" stroke="#2b1a12" stroke-width="2" opacity=".5"/>
+<rect x="20" y="471" width="1770" height="52" rx="8" fill="#efc3bd" opacity=".6"/>
+<text x="30" y="502" font-size="14" font-weight="700" fill="#2b1a12">Broker</text>
+<line x1="150" y1="497" x2="1750" y2="497" stroke="#2b1a12" stroke-width="2" opacity=".5"/>
+<rect x="20" y="529" width="1770" height="52" rx="8" fill="#efc3bd" opacity=".6"/>
+<text x="30" y="560" font-size="14" font-weight="700" fill="#2b1a12">Grave Lord</text>
+<line x1="150" y1="555" x2="1750" y2="555" stroke="#2b1a12" stroke-width="2" opacity=".5"/>
+<rect x="20" y="587" width="1770" height="52" rx="8" fill="#efc3bd" opacity=".6"/>
+<text x="30" y="618" font-size="14" font-weight="700" fill="#2b1a12">Iron Captain</text>
+<line x1="150" y1="613" x2="1750" y2="613" stroke="#2b1a12" stroke-width="2" opacity=".5"/>
+<rect x="20" y="645" width="1770" height="52" rx="8" fill="#dcc8ec" opacity=".6"/>
+<text x="30" y="676" font-size="14" font-weight="700" fill="#2b1a12">Go-Between</text>
+<line x1="150" y1="671" x2="1750" y2="671" stroke="#2b1a12" stroke-width="2" opacity=".5"/>
+<path d="M210,497 C220,517 300,517 310,497" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="260" y="523" font-size="9.5" text-anchor="middle" fill="#2b1a12">The Girl With the Slat</text>
+<path d="M610,497 C620,517 700,517 710,497" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="660" y="523" font-size="9.5" text-anchor="middle" fill="#2b1a12">The Long Walk to the T</text>
+<path d="M1010,497 C1020,517 1100,517 1110,497" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1060" y="523" font-size="9.5" text-anchor="middle" fill="#2b1a12">A Cart Without Coin</text>
+<path d="M210,323 C220,343 300,343 310,323" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="260" y="349" font-size="9.5" text-anchor="middle" fill="#2b1a12">The Younger Handwritin</text>
+<path d="M390,323 C400,343 480,343 490,323" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="440" y="349" font-size="9.5" text-anchor="middle" fill="#2b1a12">The Long Walk to the A</text>
+<path d="M1010,323 C1020,343 1100,343 1110,323" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1060" y="349" font-size="9.5" text-anchor="middle" fill="#2b1a12">The Pay That Was Short</text>
+<path d="M210,671 C220,691 300,691 310,671" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="260" y="697" font-size="9.5" text-anchor="middle" fill="#2b1a12">A Village With Half a </text>
+<path d="M610,671 C620,691 700,691 710,671" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="660" y="697" font-size="9.5" text-anchor="middle" fill="#2b1a12">The Long Walk to the H</text>
+<path d="M1010,671 C1020,691 1100,691 1110,671" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1060" y="697" font-size="9.5" text-anchor="middle" fill="#2b1a12">The Sleeper Wakes</text>
+<path d="M210,555 C220,575 300,575 310,555" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="260" y="581" font-size="9.5" text-anchor="middle" fill="#2b1a12">The Book Under the Bed</text>
+<path d="M610,555 C620,575 700,575 710,555" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="660" y="581" font-size="9.5" text-anchor="middle" fill="#2b1a12">The Long Walk to the N</text>
+<path d="M790,555 C800,575 880,575 890,555" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="840" y="581" font-size="9.5" text-anchor="middle" fill="#2b1a12">The Man Who Waited</text>
+<path d="M210,613 C220,633 300,633 310,613" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="260" y="639" font-size="9.5" text-anchor="middle" fill="#2b1a12">Coat Three Sizes Too L</text>
+<path d="M610,613 C620,633 700,633 710,613" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="660" y="639" font-size="9.5" text-anchor="middle" fill="#2b1a12">The Long Walk to the F</text>
+<path d="M790,613 C800,633 880,633 890,613" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="840" y="639" font-size="9.5" text-anchor="middle" fill="#2b1a12">A Challenge on the Ban</text>
+<path d="M210,381 C220,401 300,401 310,381" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="260" y="407" font-size="9.5" text-anchor="middle" fill="#2b1a12">The Bolt That Was Almo</text>
+<path d="M610,381 C620,401 700,401 710,381" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="660" y="407" font-size="9.5" text-anchor="middle" fill="#2b1a12">The Long Walk to the B</text>
+<path d="M1010,381 C1020,401 1100,401 1110,381" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1060" y="407" font-size="9.5" text-anchor="middle" fill="#2b1a12">A Child's Brass Bird</text>
+<path d="M210,439 C220,459 300,459 310,439" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="260" y="465" font-size="9.5" text-anchor="middle" fill="#2b1a12">A Light That Follows Y</text>
+<path d="M610,439 C620,459 700,459 710,439" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="660" y="465" font-size="9.5" text-anchor="middle" fill="#2b1a12">The Long Walk to the F</text>
+<path d="M1410,439 C1420,459 1500,459 1510,439" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1460" y="465" font-size="9.5" text-anchor="middle" fill="#2b1a12">Lisk's Pencil Mark</text>
+<path d="M210,265 C220,285 300,285 310,265" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="260" y="291" font-size="9.5" text-anchor="middle" fill="#2b1a12">The Tin at the Back of</text>
+<path d="M610,265 C620,285 700,285 710,265" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="660" y="291" font-size="9.5" text-anchor="middle" fill="#2b1a12">The Long Walk to the Q</text>
+<path d="M1410,265 C1420,285 1500,285 1510,265" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1460" y="291" font-size="9.5" text-anchor="middle" fill="#2b1a12">The Ward Nobody Visits</text>
+<path d="M610,207 C620,227 700,227 710,207" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="660" y="233" font-size="9.5" text-anchor="middle" fill="#2b1a12">Bea Will Not Move</text>
+<path d="M1010,207 C1020,227 1100,227 1110,207" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1060" y="233" font-size="9.5" text-anchor="middle" fill="#2b1a12">The Long Walk to the F</text>
+<path d="M1190,207 C1200,227 1280,227 1290,207" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1240" y="233" font-size="9.5" text-anchor="middle" fill="#2b1a12">Humming Over the Fever</text>
+<path d="M610,149 C620,169 700,169 710,149" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="660" y="175" font-size="9.5" text-anchor="middle" fill="#2b1a12">The Smoke Beyond the P</text>
+<path d="M210,149 C220,169 300,169 310,149" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="260" y="175" font-size="9.5" text-anchor="middle" fill="#2b1a12">The Rope Across the Ri</text>
+<path d="M790,149 C800,169 880,169 890,149" fill="none" stroke="#5a4a3d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="840" y="175" font-size="9.5" text-anchor="middle" fill="#2b1a12">The Long Walk to the P</text>
+<rect x="278" y="135" width="16" height="144" rx="8" fill="#f0c85a" stroke="#2b1a12" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="286" cy="149" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="286" cy="265" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="286" cy="207" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="300" y="145" font-size="10.5" font-weight="700" fill="#2b1a12">The Bell Rope Night</text>
+<rect x="380" y="193" width="16" height="318" rx="8" fill="#f0c85a" stroke="#2b1a12" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="388" cy="323" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="388" cy="497" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="388" cy="207" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="388" cy="265" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="402" y="203" font-size="10.5" font-weight="700" fill="#2b1a12">Linnet's Oven</text>
+<rect x="463" y="367" width="16" height="202" rx="8" fill="#f0c85a" stroke="#2b1a12" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="471" cy="439" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="471" cy="555" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="471" cy="381" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="485" y="377" font-size="10.5" font-weight="700" fill="#2b1a12">The Hill and the Field</text>
+<rect x="652" y="135" width="16" height="550" rx="8" fill="#f0c85a" stroke="#2b1a12" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="660" cy="149" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="660" cy="613" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="660" cy="671" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="660" cy="265" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="674" y="145" font-size="10.5" font-weight="700" fill="#2b1a12">The Ford Crossing</text>
+<rect x="742" y="309" width="16" height="376" rx="8" fill="#f0c85a" stroke="#2b1a12" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="750" cy="497" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="750" cy="323" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="750" cy="671" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="750" cy="613" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="764" y="319" font-size="10.5" font-weight="700" fill="#2b1a12">Brassback's Table</text>
+<rect x="812" y="251" width="16" height="434" rx="8" fill="#f0c85a" stroke="#2b1a12" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="820" cy="265" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="820" cy="439" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="820" cy="671" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="820" cy="555" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="834" y="261" font-size="10.5" font-weight="700" fill="#2b1a12">The Fever Wagons</text>
+<rect x="876" y="135" width="16" height="318" rx="8" fill="#f0c85a" stroke="#2b1a12" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="884" cy="381" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="884" cy="149" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="884" cy="207" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="884" cy="439" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="898" y="145" font-size="10.5" font-weight="700" fill="#2b1a12">The Forge Opens</text>
+<rect x="1046" y="135" width="16" height="492" rx="8" fill="#f0c85a" stroke="#2b1a12" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="1054" cy="149" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="1054" cy="613" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="1054" cy="207" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="1054" cy="555" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="1068" y="145" font-size="10.5" font-weight="700" fill="#2b1a12">The Night Before the Gate</text>
+<rect x="1142" y="251" width="16" height="260" rx="8" fill="#f0c85a" stroke="#2b1a12" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="1150" cy="323" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="1150" cy="497" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="1150" cy="265" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="1150" cy="381" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="1164" y="261" font-size="10.5" font-weight="700" fill="#2b1a12">The Quartermaster's Tent</text>
+<rect x="1244" y="425" width="16" height="260" rx="8" fill="#f0c85a" stroke="#2b1a12" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="1252" cy="439" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="1252" cy="555" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="1252" cy="613" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="1252" cy="671" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="1266" y="435" font-size="10.5" font-weight="700" fill="#2b1a12">The Mist Field</text>
+<rect x="1462" y="193" width="16" height="492" rx="8" fill="#f0c85a" stroke="#2b1a12" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="1470" cy="671" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="1470" cy="323" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="1470" cy="207" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="1470" cy="497" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="1484" y="203" font-size="10.5" font-weight="700" fill="#2b1a12">The Council Hall</text>
+<rect x="1558" y="193" width="16" height="376" rx="8" fill="#f0c85a" stroke="#2b1a12" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="1566" cy="265" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="1566" cy="555" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="1566" cy="207" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="1566" cy="439" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="1580" y="203" font-size="10.5" font-weight="700" fill="#2b1a12">The Hospital Garden</text>
+<rect x="1654" y="135" width="16" height="376" rx="8" fill="#f0c85a" stroke="#2b1a12" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="1662" cy="381" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="1662" cy="323" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="1662" cy="497" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<circle cx="1662" cy="149" r="7" fill="#b3261e" stroke="#2b1a12" stroke-width="1.2"/>
+<text x="1676" y="145" font-size="10.5" font-weight="700" fill="#2b1a12">The Brass Works Floor</text>
+<text x="30" y="786" font-size="19" font-weight="700" fill="#2b1a12">How often the roads cross today (and what the proposed minor knots add)</text>
+<text x="30" y="804" font-size="12" font-style="italic" fill="#2b1a12">Rows lead into columns: a number is the count of choices that move a reader from a page on the row road to a page on the column road. A red "+n" is what the minor knots would add.</text>
+<text x="183" y="822" font-size="11" text-anchor="middle" fill="#2b1a12" transform="rotate(-30 183 822)">Warden</text>
+<text x="249" y="822" font-size="11" text-anchor="middle" fill="#2b1a12" transform="rotate(-30 249 822)">Voice</text>
+<text x="315" y="822" font-size="11" text-anchor="middle" fill="#2b1a12" transform="rotate(-30 315 822)">Sage-Healer</text>
+<text x="381" y="822" font-size="11" text-anchor="middle" fill="#2b1a12" transform="rotate(-30 381 822)">Counting House</text>
+<text x="447" y="822" font-size="11" text-anchor="middle" fill="#2b1a12" transform="rotate(-30 447 822)">Maker</text>
+<text x="513" y="822" font-size="11" text-anchor="middle" fill="#2b1a12" transform="rotate(-30 513 822)">Rune-Reader</text>
+<text x="579" y="822" font-size="11" text-anchor="middle" fill="#2b1a12" transform="rotate(-30 579 822)">Broker</text>
+<text x="645" y="822" font-size="11" text-anchor="middle" fill="#2b1a12" transform="rotate(-30 645 822)">Grave Lord</text>
+<text x="711" y="822" font-size="11" text-anchor="middle" fill="#2b1a12" transform="rotate(-30 711 822)">Iron Captain</text>
+<text x="777" y="822" font-size="11" text-anchor="middle" fill="#2b1a12" transform="rotate(-30 777 822)">Go-Between</text>
+<text x="30" y="860" font-size="12" font-weight="700" fill="#2b1a12">Warden</text>
+<rect x="152" y="836" width="62" height="48" fill="#d9c9a0" opacity=".5"/>
+<rect x="218" y="836" width="62" height="48" rx="4" fill="rgb(255,240,230)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="249" y="865" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">1</text>
+<text x="268" y="850" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+3</text>
+<rect x="284" y="836" width="62" height="48" rx="4" fill="rgb(255,210,200)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="315" y="865" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">3</text>
+<text x="334" y="850" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="350" y="836" width="62" height="48" rx="4" fill="rgb(255,195,185)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="381" y="865" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">4</text>
+<text x="400" y="850" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="416" y="836" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="466" y="850" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="482" y="836" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="532" y="850" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="548" y="836" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="598" y="850" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="614" y="836" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="664" y="850" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="680" y="836" width="62" height="48" rx="4" fill="rgb(255,105,120)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="711" y="865" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">10</text>
+<text x="730" y="850" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="746" y="836" width="62" height="48" rx="4" fill="rgb(255,240,230)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="777" y="865" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">1</text>
+<text x="796" y="850" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<text x="30" y="913" font-size="12" font-weight="700" fill="#2b1a12">Voice</text>
+<rect x="152" y="888" width="62" height="48" rx="4" fill="rgb(255,240,230)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="183" y="918" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">1</text>
+<text x="202" y="902" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+3</text>
+<rect x="218" y="888" width="62" height="48" fill="#d9c9a0" opacity=".5"/>
+<rect x="284" y="888" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="334" y="902" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+3</text>
+<rect x="350" y="888" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="400" y="902" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="416" y="888" width="62" height="48" rx="4" fill="rgb(255,240,230)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="447" y="918" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">1</text>
+<text x="466" y="902" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="482" y="888" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="532" y="902" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="548" y="888" width="62" height="48" rx="4" fill="rgb(255,240,230)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="579" y="918" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">1</text>
+<text x="598" y="902" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="614" y="888" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="664" y="902" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="680" y="888" width="62" height="48" rx="4" fill="rgb(255,240,230)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="711" y="918" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">1</text>
+<text x="730" y="902" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="746" y="888" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="796" y="902" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<text x="30" y="966" font-size="12" font-weight="700" fill="#2b1a12">Sage-Healer</text>
+<rect x="152" y="941" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="202" y="955" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="218" y="941" width="62" height="48" rx="4" fill="rgb(255,225,215)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="249" y="971" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">2</text>
+<text x="268" y="955" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+3</text>
+<rect x="284" y="941" width="62" height="48" fill="#d9c9a0" opacity=".5"/>
+<rect x="350" y="941" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="400" y="955" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="416" y="941" width="62" height="48" rx="4" fill="rgb(255,240,230)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="447" y="971" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">1</text>
+<text x="466" y="955" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="482" y="941" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="532" y="955" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="548" y="941" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="598" y="955" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="614" y="941" width="62" height="48" rx="4" fill="rgb(255,240,230)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="645" y="971" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">1</text>
+<text x="664" y="955" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="680" y="941" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="730" y="955" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="746" y="941" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="796" y="955" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<text x="30" y="1018" font-size="12" font-weight="700" fill="#2b1a12">Counting House</text>
+<rect x="152" y="994" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="202" y="1008" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="218" y="994" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="268" y="1008" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="284" y="994" width="62" height="48" rx="4" fill="rgb(255,240,230)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="315" y="1023" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">1</text>
+<text x="334" y="1008" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="350" y="994" width="62" height="48" fill="#d9c9a0" opacity=".5"/>
+<rect x="416" y="994" width="62" height="48" rx="4" fill="rgb(255,225,215)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="447" y="1023" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">2</text>
+<text x="466" y="1008" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="482" y="994" width="62" height="48" rx="4" fill="rgb(255,240,230)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="513" y="1023" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">1</text>
+<rect x="548" y="994" width="62" height="48" rx="4" fill="rgb(255,210,200)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="579" y="1023" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">3</text>
+<text x="598" y="1008" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+5</text>
+<rect x="614" y="994" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<rect x="680" y="994" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="730" y="1008" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="746" y="994" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="796" y="1008" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<text x="30" y="1071" font-size="12" font-weight="700" fill="#2b1a12">Maker</text>
+<rect x="152" y="1047" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="202" y="1061" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="218" y="1047" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="268" y="1061" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="284" y="1047" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="334" y="1061" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="350" y="1047" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="400" y="1061" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="416" y="1047" width="62" height="48" fill="#d9c9a0" opacity=".5"/>
+<rect x="482" y="1047" width="62" height="48" rx="4" fill="rgb(255,240,230)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="513" y="1076" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">1</text>
+<text x="532" y="1061" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="548" y="1047" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="598" y="1061" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="614" y="1047" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="664" y="1061" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="680" y="1047" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<rect x="746" y="1047" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="30" y="1124" font-size="12" font-weight="700" fill="#2b1a12">Rune-Reader</text>
+<rect x="152" y="1100" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="202" y="1114" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="218" y="1100" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="268" y="1114" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="284" y="1100" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="334" y="1114" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="350" y="1100" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<rect x="416" y="1100" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="466" y="1114" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="482" y="1100" width="62" height="48" fill="#d9c9a0" opacity=".5"/>
+<rect x="548" y="1100" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<rect x="614" y="1100" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="664" y="1114" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+4</text>
+<rect x="680" y="1100" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="730" y="1114" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="746" y="1100" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="796" y="1114" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<text x="30" y="1177" font-size="12" font-weight="700" fill="#2b1a12">Broker</text>
+<rect x="152" y="1152" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="202" y="1166" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="218" y="1152" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="268" y="1166" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="284" y="1152" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="334" y="1166" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="350" y="1152" width="62" height="48" rx="4" fill="rgb(255,120,120)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="381" y="1182" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">9</text>
+<text x="400" y="1166" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+5</text>
+<rect x="416" y="1152" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="466" y="1166" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="482" y="1152" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<rect x="548" y="1152" width="62" height="48" fill="#d9c9a0" opacity=".5"/>
+<rect x="614" y="1152" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<rect x="680" y="1152" width="62" height="48" rx="4" fill="rgb(255,240,230)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="711" y="1182" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">1</text>
+<text x="730" y="1166" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="746" y="1152" width="62" height="48" rx="4" fill="rgb(255,225,215)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="777" y="1182" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">2</text>
+<text x="796" y="1166" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<text x="30" y="1230" font-size="12" font-weight="700" fill="#2b1a12">Grave Lord</text>
+<rect x="152" y="1205" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="202" y="1219" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="218" y="1205" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="268" y="1219" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="284" y="1205" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="334" y="1219" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="350" y="1205" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<rect x="416" y="1205" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="466" y="1219" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="482" y="1205" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="532" y="1219" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+4</text>
+<rect x="548" y="1205" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<rect x="614" y="1205" width="62" height="48" fill="#d9c9a0" opacity=".5"/>
+<rect x="680" y="1205" width="62" height="48" rx="4" fill="rgb(255,240,230)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="711" y="1235" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">1</text>
+<text x="730" y="1219" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="746" y="1205" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="796" y="1219" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<text x="30" y="1282" font-size="12" font-weight="700" fill="#2b1a12">Iron Captain</text>
+<rect x="152" y="1258" width="62" height="48" rx="4" fill="rgb(255,210,200)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="183" y="1287" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">3</text>
+<text x="202" y="1272" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="218" y="1258" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="268" y="1272" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="284" y="1258" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="334" y="1272" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="350" y="1258" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="400" y="1272" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="416" y="1258" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<rect x="482" y="1258" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="532" y="1272" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="548" y="1258" width="62" height="48" rx="4" fill="rgb(255,240,230)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="579" y="1287" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">1</text>
+<text x="598" y="1272" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="614" y="1258" width="62" height="48" rx="4" fill="rgb(255,240,230)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="645" y="1287" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">1</text>
+<text x="664" y="1272" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="680" y="1258" width="62" height="48" fill="#d9c9a0" opacity=".5"/>
+<rect x="746" y="1258" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="796" y="1272" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+3</text>
+<text x="30" y="1335" font-size="12" font-weight="700" fill="#2b1a12">Go-Between</text>
+<rect x="152" y="1311" width="62" height="48" rx="4" fill="rgb(255,225,215)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="183" y="1340" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">2</text>
+<text x="202" y="1325" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="218" y="1311" width="62" height="48" rx="4" fill="rgb(255,225,215)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="249" y="1340" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">2</text>
+<text x="268" y="1325" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+1</text>
+<rect x="284" y="1311" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="334" y="1325" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="350" y="1311" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="400" y="1325" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="416" y="1311" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<rect x="482" y="1311" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="532" y="1325" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="548" y="1311" width="62" height="48" rx="4" fill="rgb(255,240,230)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="579" y="1340" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">1</text>
+<text x="598" y="1325" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="614" y="1311" width="62" height="48" rx="4" fill="rgb(255,251,241)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="664" y="1325" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+2</text>
+<rect x="680" y="1311" width="62" height="48" rx="4" fill="rgb(255,240,230)" stroke="#2b1a12" stroke-width=".6"/>
+<text x="711" y="1340" font-size="15" font-weight="700" text-anchor="middle" fill="#2b1a12">1</text>
+<text x="730" y="1325" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+3</text>
+<rect x="746" y="1311" width="62" height="48" fill="#d9c9a0" opacity=".5"/>
+<text x="30" y="1386" font-size="12" fill="#2b1a12">Today the roads that cross most are Warden to Captain and Broker to Counting House (the same ford, the same flour). Many pairs never meet: Voice and Maker, Rune-Reader and Sage-Healer, Grave Lord and Voice. Minor knots give those pairs a reason to be in the same room.</text>
+<text x="30" y="1408" font-size="11" font-style="italic" fill="#2b1a12">Made by tools/make_branch_chart.py from planning/tree.md and story-meta.json. 522 pages, 30 side branches, 59 crossing choices.</text>
+</svg>

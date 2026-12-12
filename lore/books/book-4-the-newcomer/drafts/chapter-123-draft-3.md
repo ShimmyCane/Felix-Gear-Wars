@@ -14,4 +14,6 @@ On the Keep's side of the ring, Lisk waits by the gate for a week, with a lanter
 
 What you left behind: a name in one of his notebooks, with a question mark.
 
+Why it ended this way: You stepped into something strange before it was ready, and before anyone knew you had gone. Wonders are better met with a friend who can fetch help. Waiting a little would have let Lisk come with you.
+
 You can go back to the last knot, and choose again.

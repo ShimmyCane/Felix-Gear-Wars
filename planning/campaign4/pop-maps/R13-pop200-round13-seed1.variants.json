@@ -1,0 +1,266 @@
+[
+ {
+  "name": "control carry .36 hoard 70 | w0",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 1,
+  "note": "round 11 control, on seed 1"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w1",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 1,
+  "note": "round 11 control, on seed 1"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w2",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 1,
+  "note": "round 11 control, on seed 1"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w3",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 1,
+  "note": "round 11 control, on seed 1"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w4",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 1,
+  "note": "round 11 control, on seed 1"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w5",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 1,
+  "note": "round 11 control, on seed 1"
+ },
+ {
+  "name": "rich stone 40 | w0",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "richStone": 40
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 1,
+  "note": "round 12 candidate, on seed 1"
+ },
+ {
+  "name": "rich stone 40 | w1",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "richStone": 40
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 1,
+  "note": "round 12 candidate, on seed 1"
+ },
+ {
+  "name": "rich stone 40 | w2",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "richStone": 40
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 1,
+  "note": "round 12 candidate, on seed 1"
+ },
+ {
+  "name": "rich stone 40 | w3",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "richStone": 40
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 1,
+  "note": "round 12 candidate, on seed 1"
+ },
+ {
+  "name": "rich stone 40 | w4",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "richStone": 40
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 1,
+  "note": "round 12 candidate, on seed 1"
+ },
+ {
+  "name": "rich stone 40 | w5",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "richStone": 40
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 1,
+  "note": "round 12 candidate, on seed 1"
+ },
+ {
+  "name": "market 150 | w0",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "marketAt": 150
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 1,
+  "note": "round 12 market candidate, on seed 1"
+ },
+ {
+  "name": "market 150 | w1",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "marketAt": 150
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 1,
+  "note": "round 12 market candidate, on seed 1"
+ },
+ {
+  "name": "market 150 | w2",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "marketAt": 150
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 1,
+  "note": "round 12 market candidate, on seed 1"
+ },
+ {
+  "name": "market 150 | w3",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "marketAt": 150
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 1,
+  "note": "round 12 market candidate, on seed 1"
+ },
+ {
+  "name": "market 150 | w4",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "marketAt": 150
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 1,
+  "note": "round 12 market candidate, on seed 1"
+ },
+ {
+  "name": "market 150 | w5",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "marketAt": 150
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 1,
+  "note": "round 12 market candidate, on seed 1"
+ }
+]

@@ -10,6 +10,10 @@ An arrow thuds into the side of the tank. Then another. A cheerful voice from th
 
 The tank has moved a hand's width. It has not moved again. The whole crew is panting.
 
+Behind the reeds the Horde archers have gone quiet, watching the tank as if it were a problem they had been set to solve. The boy with the bucket looks up at them, and then at you, and then bends back to his work with grim determination, as though he has decided the archers are not going to be the ones to finish this.
+
+In the reeds, a frog has been startled by the splash of the tank's wheel and is hopping away across the mud, its legs flashing, leaving a line of small wet prints behind it.
+
 You can see a tall young tree at the edge of the reeds, sturdy and strong. You can see a runner on the road behind you. You could rig a rope round the nearest tree and heave. Or you could send the runner to find Osric, who has built bridges across worse.
 
 ## Choices

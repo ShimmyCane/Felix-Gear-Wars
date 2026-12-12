@@ -14,7 +14,7 @@ Everybody knows it.
 
 One of the farmers, a thin woman with a little boy holding her hand, puts everything she has on your counter: three coins and a silver ring.
 
-"Whatever that buys," she says.
+"Whatever that buys."
 
 It is a moment you will remember for the rest of your life, whatever you choose.
 

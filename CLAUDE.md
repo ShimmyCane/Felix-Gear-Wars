@@ -6,7 +6,7 @@ Track: A. Family play
 
 - Design: `schematic.md` · Story plan: `research/story.md` · Art research: `research/art_styles.md` · Balance: `research/balance.md`
 - Q&A history: `convo/` (never compact; start a new version instead)
-- AI notes: `04 AI/Felix Gear Wars/brief.md` and `lessons.md` · in this repo: `research/lessons_opus.md` (stories and narration)
+- AI notes: `04 AI/Felix Gear Wars/brief.md` and `lessons.md` · in this repo: `research/lessons_opus.md` (stories and narration) and `research/lessons_reimagine.md` (the 4x art, staffing, atmosphere)
 - Shared conventions: root `CLAUDE.md` (public repo, privacy)
 - Skills and tools built for this repo, and what each makes: `SKILLS_SCHEMATIC.md`
 

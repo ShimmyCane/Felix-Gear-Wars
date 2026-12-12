@@ -407,3 +407,56 @@ def chimney(sp, cx0, cy0, w, hgt, z0=3, tag='body'):
         for y in range(cy0 + 1, cy0 + w - 1):
             Ch.set(x, y, z0 + hgt + 1, col('soot'))
     sp.raster(Ch, tag)
+
+
+# ---------- turning things drawn as poses ----------
+
+def gear_pose(R, cx, cz, y, r, teeth, rot_deg, thick=2, body='steel', hub='gold'):
+    """A gear on a wall that faces +y (the plane of x and z): a rim, three spokes, teeth and a gold hub, turned by rot_deg."""
+    tooth = 2 * math.pi / teeth
+    rot = math.radians(rot_deg)
+    for z in range(int(cz - r - 3), int(cz + r + 4)):
+        for x in range(int(cx - r - 3), int(cx + r + 4)):
+            dx, dz = x + .5 - cx, z + .5 - cz
+            d = math.hypot(dx, dz)
+            if z < 0 or d > r + 2.4:
+                continue
+            a = (math.atan2(dz, dx) - rot) % (2 * math.pi)
+            c = None
+            if d <= 2.6:
+                c = col(hub)
+            elif d <= r - 0.6:
+                third = a % (2 * math.pi / 3)
+                if d >= r - 2.4 or min(third, 2 * math.pi / 3 - third) < 0.30:
+                    c = col(body)
+            elif (a % tooth) < tooth * 0.5:
+                c = col(body)
+            if c:
+                for t in range(thick):
+                    R.set(x, y + t, z, c)
+
+
+def wheel_pose(R, x, cy, cz, r, rot_deg, width=6, paddles=8, rim='wood2', spoke='wood', pad='wood3'):
+    """A water wheel in the plane of y and z, at x .. x + width, turned by rot_deg."""
+    for z in range(int(cz - r - 4), int(cz + r + 5)):
+        for y in range(int(cy - r - 4), int(cy + r + 5)):
+            dy, dz = y + .5 - cy, z + .5 - cz
+            d = math.hypot(dy, dz)
+            if z < 0 or d > r + 3.2:
+                continue
+            ang = math.atan2(dz, dy) - math.radians(rot_deg)
+            seg = (2 * math.pi / paddles)
+            near = min(ang % seg, seg - ang % seg)
+            c = None
+            if r - 1.6 <= d <= r:
+                for xx in (x, x + width - 1):
+                    R.set(xx, y, z, col(rim))
+            if d <= r - 1.6 and near < 0.16 and d > 2.2:
+                R.set(x + width // 2 - 1, y, z, col(spoke))
+                R.set(x + width // 2, y, z, col(spoke))
+            if r < d <= r + 3.0 and near < 0.20:
+                for xx in range(x, x + width):
+                    R.set(xx, y, z, col(pad))
+            if d <= 2.4:
+                for xx in range(x, x + width):
+                    R.set(xx, y, z, col('iron'))

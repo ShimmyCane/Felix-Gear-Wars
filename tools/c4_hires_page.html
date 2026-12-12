@@ -63,6 +63,7 @@
     <button id="spin">Auto-turn</button>
     <label>Speed <input type="range" id="speed" min="25" max="200" value="100"></label>
     <label>Size <input type="range" id="zoom" min="4" max="18" value="7"></label>
+    <label title="The game plays animations at 40% of the drawn rate at normal speed"><input type="checkbox" id="calm" checked> calm pace (as in the game)</label>
     <label><input type="checkbox" id="cmp" checked> compare with the low-res version</label>
   </div>
 </div>
@@ -78,7 +79,28 @@
 <script>
 'use strict';
 const DATA = __DATA__;
-const SPECS = DATA.assets;
+// Each asset is its own file (data/<id>.js), loaded when it is called, so the page stays small however many assets there are.
+const SPECS = {};
+window.FGW_ASSET = function (spec) { SPECS[spec.id] = spec; };
+(DATA.inline || []).forEach(window.FGW_ASSET);       // a bundled page carries its assets inside it
+const asked = {};
+function need(ids, cb) {
+  const todo = ids.filter(function (id) { return id && !SPECS[id] && !asked[id]; });
+  const waiting = ids.filter(function (id) { return id && !SPECS[id]; });
+  if (!waiting.length) { cb(); return; }
+  const st = document.getElementById('status'); if (st) st.textContent = 'Loading\u2026';
+  let left = waiting.length;
+  const done = function () { if (--left === 0) { if (st) st.textContent = ''; cb(); } };
+  waiting.forEach(function (id) {
+    if (asked[id]) { asked[id].push(done); return; }
+    asked[id] = [done];
+    const s = document.createElement('script');
+    s.src = 'data/' + id + '.js';
+    s.onload = s.onerror = function () { asked[id].splice(0).forEach(function (f) { f(); }); delete asked[id]; };
+    document.head.appendChild(s);
+  });
+}
+function groupIds(k) { const B = BUILDINGS[k]; return B.ids.concat(B.old ? [B.old] : []); }
 /*__ENGINE__*/
 
 const BUILDINGS = DATA.groups;
@@ -86,7 +108,7 @@ const TIER_NAMES = {};
 Object.keys(BUILDINGS).forEach(function (k) { TIER_NAMES[k] = BUILDINGS[k].tierNames; });
 const $ = function (id) { return document.getElementById(id); };
 
-const S = { b: Object.keys(BUILDINGS)[0], tier: 0, anim: 'idle', phi: 0, play: true, speed: 1, zoom: 7, spin: false, cmp: true, t0: 0, tn: 0, lastKey: '' };
+const S = { b: Object.keys(BUILDINGS)[0], tier: 0, anim: 'idle', phi: 0, play: true, speed: 1, zoom: 7, spin: false, calm: true, cmp: true, t0: 0, tn: 0, lastKey: '' };
 
 function curId() { const B = BUILDINGS[S.b]; return B.ids[Math.min(S.tier, B.ids.length - 1)]; }
 function animFor(id, name) { return SPECS[id].anims[name] ? name : 'idle'; }
@@ -141,13 +163,22 @@ function stripsTick(anim, t) {
   }
 }
 
+// before the first group has loaded: only the tabs
+function buildUi0() {
+  $('tabs').innerHTML = '';
+  Object.keys(BUILDINGS).forEach(function (k) {
+    const b = document.createElement('button');
+    b.textContent = BUILDINGS[k].name; b.className = k === S.b ? 'on' : '';
+    $('tabs').appendChild(b);
+  });
+}
 function buildUi() {
   const B = BUILDINGS[S.b];
   $('tabs').innerHTML = '';
   Object.keys(BUILDINGS).forEach(function (k) {
     const b = document.createElement('button');
     b.textContent = BUILDINGS[k].name; b.className = k === S.b ? 'on' : '';
-    b.onclick = function () { S.b = k; S.tier = 0; S.anim = 'idle'; S.tn = 0; S.zoom = BUILDINGS[k].zoom || 7; $('zoom').value = S.zoom; stripKey = {}; buildUi(); preload(); render(true); };
+    b.onclick = function () { S.b = k; S.tier = 0; S.anim = 'idle'; S.tn = 0; S.zoom = BUILDINGS[k].zoom || 7; $('zoom').value = S.zoom; stripKey = {}; S.ready = false; need(groupIds(k), function () { S.ready = true; buildUi(); preload(); render(true); }); };
     $('tabs').appendChild(b);
   });
   $('tierRow').innerHTML = '';
@@ -225,7 +256,8 @@ let last = 0;
 function loop(ts) {
   const dt = last ? Math.min(0.1, (ts - last) / 1000) : 0;
   last = ts;
-  if (S.play) S.tn += dt * S.speed;
+  if (!S.ready) { requestAnimationFrame(loop); return; }
+  if (S.play) S.tn += dt * S.speed * (S.calm ? 0.4 : 1);
   if (S.spin) S.phi += dt * 30;
   render(false);
   requestAnimationFrame(loop);
@@ -237,6 +269,7 @@ $('right').onclick = function () { S.phi += 45; S.spin = false; $('spin').classN
 $('spin').onclick = function () { S.spin = !S.spin; $('spin').className = S.spin ? 'on' : ''; };
 $('speed').oninput = function () { S.speed = this.value / 100; };
 $('zoom').oninput = function () { S.zoom = +this.value; S.lastKey = ''; preload(); };
+$('calm').onchange = function () { S.calm = this.checked; };
 $('cmp').onchange = function () { S.cmp = this.checked; buildUi(); render(true); };
 
 window.C4 = { S: S, render: render, buildUi: buildUi, set: function (o) { Object.assign(S, o); stripKey = {}; buildUi(); render(true); }, geo: geo };
@@ -247,8 +280,8 @@ if (q.get('anim')) S.anim = q.get('anim');
 if (q.get('phi')) S.phi = +q.get('phi');
 if (q.get('play') === '0') S.play = false;
 S.zoom = BUILDINGS[S.b].zoom || 7; $('zoom').value = S.zoom;
-buildUi();
-preload();
-render(true);
+S.ready = false;
+buildUi0();
+need(groupIds(S.b), function () { S.ready = true; buildUi(); preload(); render(true); });
 requestAnimationFrame(loop);
 </script></body></html>

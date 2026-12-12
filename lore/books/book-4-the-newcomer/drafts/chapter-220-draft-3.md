@@ -12,6 +12,6 @@ Under the floor, very faintly, something answers.
 
 On the table beside the wheel, somebody has left a book. It is bound in plain brown and has a title on the cover in careful hand: *Book Five*. The first page is already written.
 
-You turn it over. It begins: *You hear it before you see anything.*
+You turn it over. It begins: *Something under the ground is ticking, slow and patient.*
 
 A new Heart, a new meadow, a new road. To be continued.

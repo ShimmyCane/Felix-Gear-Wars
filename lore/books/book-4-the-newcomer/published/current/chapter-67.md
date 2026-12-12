@@ -4,18 +4,24 @@ Bartle counts the half-sacks one evening.
 
 All of them. Every half-sack in the mill, twice, with his nose almost touching the scales because his eyes are so bad. You watch him from the top of the stairs. It takes him until it is dark.
 
-Then he sits down on a sack of flour, very slowly, and puts his face in his floury hands, and does not say anything at all.
+Then he sits down on a sack of flour, very slowly, and puts his face in his floury hands.
 
 He knows. Of course he knows. Bartle has been a miller for forty years.
 
-In the morning he does not shout. He gives you your wages, the last ones, counted out onto the table one coin at a time, every one of them there. Then he gives you a bag of flour. A full one, not a half.
+In the morning he does not shout. He counts your wages out onto the table, one coin at a time, every one of them there. Then he puts a bag of flour beside them: a full one, not a half.
 
-"So you don't go hungry on the road," says Bartle. He does not look at you.
+"So you don't go hungry on the road." He does not look at you.
 
-Linnet is at the bakery door when you walk past. She does not look at you either. Corby, at the inn, pretends he has never seen you before in his life.
+Linnet is at the bakery door. Corby is polishing a mug at the inn with great attention. The whole meadow is very quiet.
 
-You walk out of the meadow with a bag of flour on your back, which is all you have, and a name that nobody in the meadow will say kindly again.
+The mill wheel has stopped for the morning. In the quiet you can hear the river, and Bartle breathing heavily on the bottom stair, and somewhere below you a sack creaks as it settles.
 
-On the road, a long way off, you think you hear the Heart ticking. It sounds the same as it always did. It does not care what you did. Somehow that makes it worse.
+Down in the yard the mules are already in harness, the cart is waiting with its tail-board down, and nobody has yet decided who will climb up first.
 
-You can go back to the last knot, and choose again.
+It is not too late. It is the kind of morning when it is not quite too late. You could pay every sack back and ask for honest work, or tell Linnet everything first. Or you could take the flour, and go.
+
+## Choices
+
+- [341] Pay every sack back, a coin at a time, and ask Bartle for honest work {good+1, ledger+1}
+- [341] Tell Linnet everything before anyone else does {good+1, charisma+1}
+- [340] Take the bag of flour and leave before dawn

@@ -19,3 +19,5 @@ It is not too late, not quite. The tower has a door, and the door is not locked.
 The people of the marsh watch the tower from their windows, very quietly, and wait.
 
 Nobody knows what you will do. Even you don't. To be continued.
+
+Why it ended this way: You took the crown, and a crown makes people afraid to argue with you. Power with nobody to say no to is lonely, and the lonely start to need more. Letting a friend disagree with you would have kept you company.

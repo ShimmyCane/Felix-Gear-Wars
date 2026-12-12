@@ -26,6 +26,27 @@ Status: playable version with villagers and gestures (30 Nov 2026). The page is 
 | 3 | 3-2 The town plan | 3 houses, a barn, a mill, a bakery, a sawmill, 6 residents | 420 |
 | 3 | 3-3 Settled | 4 houses, 2 barns, a mill, a bakery, 8 residents, nobody hungry for 60 s | 480 |
 
+## How pars are set (3 Dec 2026)
+
+A par is **twice the AI assist's best recorded time** on the level, rounded up to the next ten seconds. The times are in `research/campaign4-assist-scores.json`, and a run is added with `python3 -I tools/c4_assist_check.py --record "what changed"`. Three stars are for a finish within 70% of par, so within 1.4 times the assist's best. Two are for a finish within par. The assist plays well but not perfectly, and a person needs time to read and think, so twice its time leaves room for both.
+
+A level the assist cannot finish yet keeps its first par (4-1, 4-2, 4-3, 5-1 and 5-3 at the time of writing). When the assist's best improves a lot, set the pars again by the same rule and say so in the commit. Never move a par only to make a level look passed.
+
+| Level | Assist best (s) | Par (s) | Was |
+|---|---|---|---|
+| 1-1 A hut | 10.5 | 30 | 30 |
+| 1-2 Forester, mason, hunter | 62.2 | 130 | 150 |
+| 1-3 The chain to bread | 170 | 340 | 1380 |
+| 2-1 Sawmill, barn and storage | 233 | 470 | 130 |
+| 2-2 The chain to cheese | 508 | 1020 | 420 |
+| 2-3 The chain to the tavern | 384.3 | 770 | 1740 |
+| 3-1 Market and storage | 195.5 | 400 | 300 |
+| 3-2 The chain to tools | 664.6 | 1330 | 800 |
+| 3-3 The chain to clothing | 461.3 | 930 | 420 |
+| 5-2 Remedies | 222 | 450 | 1000 |
+
+The table of nine levels above is from the first prototype and is kept for its history; the levels now in the game are in `js/c4-data.js`.
+
 ## Balance check
 
 `node tools/c4_check.js` runs every level with a bot that builds what the goals ask for and gives free villagers to workplaces, then trees and rocks. In the last run, every level finished, in 10 s (1-1) to 150 s (3-3), against pars of 120 s to 480 s. The same bot, run in the page (`C4GAME` hooks), finishes all nine levels with three stars. The bot builds without thinking, so a player will be slower; the pars are set to leave room for that. Pars should be checked with the author's own play.

@@ -10,6 +10,12 @@ The sack is heavy in your hand. It clinks. In the dark of the grave field, with 
 
 Thorne stops at the third post, and lifts the lantern. She says nothing. She is breathing very evenly, the way people do when they are very good at waiting.
 
+In the trees behind the fence, a fox is sitting very upright, watching the lantern with its ears pricked, and it does not move at all until the light has passed on down the field.
+
+Beside the gatepost, a pair of wooden clogs has been left neatly together on the step, and a small brass key hangs from a nail above them, as if the owner had only just gone out for a moment.
+
+Behind the fence, the lane is quiet and wet, and a pair of pigeons is picking at the crumbs spilled from a dropped loaf, bobbing forward and back in the mud, unafraid of the lantern.
+
 You could put the buttons back and say sorry. You could say you were looking for the digger's shovel. Or you could pocket the sack, and hope she does not look closely.
 
 ## Choices

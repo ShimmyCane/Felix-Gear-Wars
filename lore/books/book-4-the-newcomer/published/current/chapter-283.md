@@ -6,7 +6,7 @@ It is a fine afternoon on the hill. The earth is dark and soft. Ivo kneels in th
 
 *Pat, pat.*
 
-"Oda used to say," says Ivo, "that you can tell everything about a person from how they plant a seed."
+Ivo smiles a little. "Oda used to say that you can tell everything about a person from how they plant a seed."
 
 "What does it say about me?"
 

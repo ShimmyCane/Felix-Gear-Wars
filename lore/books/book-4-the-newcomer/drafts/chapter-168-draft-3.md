@@ -12,10 +12,13 @@ Then another. Then another. They come out of nothing, one at a time, from a plac
 
 It is the strangest thing you have ever seen, and you are fairly sure it is the most important.
 
+Below the ridge the mist lies thick and white, and from somewhere in the middle of it comes the sound of a single bell, ringing slow and steady, as if to call the lost soldiers back out of the fog.
+
+Far below, the mist thins for a moment, and through the gap you can see a line of wagons on the Keep's road, small as toys, carrying supplies that will never reach this field.
+
 You could mark the place and bring back word to the Keep. You could step where they stepped and find out what is on the other side. Or you could do something much larger.
 
 ## Choices
 
 - [210] Mark the place and bring back word {intelligence+1, works+1, item:mistmap}
 - [169] Step where they stepped
-- [301] Reach for something rarer: Conqueror of the Mist (needs evil 1 and runes 1)

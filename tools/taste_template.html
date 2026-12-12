@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book 4: a taste of the story</title>
+<style>
+  :root { --bg:#f6ecd0; --panel:#fbf5e1; --ink:#2b1a12; --accent:#8a2a14; --gold:#f0c85a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.6 Georgia, "Times New Roman", serif; }
+  main { max-width:720px; margin:0 auto; padding:20px 18px 70px; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  .sub { opacity:.75; margin:0 0 16px; font-size:15px; }
+  .bar { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:12px 0; }
+  .progress { flex:1; min-width:160px; height:10px; border:2px solid var(--ink); border-radius:8px; background:#fff7e0; overflow:hidden; }
+  .progress > i { display:block; height:100%; background:var(--gold); width:0; transition:width .25s; }
+  .count { font-weight:700; font-size:15px; min-width:78px; text-align:right; }
+  button { font:inherit; font-size:16px; color:var(--ink); background:var(--panel); border:2px solid var(--ink); border-radius:10px; padding:8px 16px; min-height:44px; cursor:pointer; }
+  button:hover:not(:disabled) { background:#fff7e0; }
+  button.primary { background:var(--gold); font-weight:700; }
+  button:disabled { opacity:.45; cursor:default; }
+  .card { background:var(--panel); border:2px solid var(--ink); border-radius:16px; padding:18px 22px 20px; margin:14px 0; }
+  .card h2 { font-size:22px; margin:0 0 6px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px; }
+  .chip { font-size:12.5px; background:#fff7e0; border:1.5px solid var(--ink); border-radius:14px; padding:1px 10px; }
+  .chip.road { background:#dbe9cf; } .chip.end { background:#f0c8be; } .chip.knot { background:var(--gold); } .chip.branch { border-style:dashed; }
+  .card p { margin:0 0 14px; }
+  .choices { list-style:none; margin:18px 0 0; padding:14px 0 0; border-top:2px dashed #b9a679; }
+  .choices li { margin:8px 0; padding-left:1.4em; text-indent:-1.4em; font-size:16.5px; }
+  .choices .to { font-size:13px; color:var(--accent); font-weight:700; margin-right:4px; }
+  .needs { font-size:13px; opacity:.65; }
+  .endnote { margin-top:16px; padding-top:12px; border-top:2px dashed #b9a679; font-weight:700; }
+  .done { text-align:center; }
+  .note { font-size:13.5px; opacity:.7; margin-top:20px; }
+  #err { color:#a02a1a; }
+  @media (max-width:520px) { body { font-size:17px; } .card { padding:14px 16px 16px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Book 4: a taste of the story</h1>
+  <p class="sub">Twenty pages picked at random from the whole book (/*N*/ pages, as it stood when this copy was made), one at a time. Roughly a third are endings. Draft text: not yet polished or recorded.</p>
+  <div class="bar">
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <span class="count" id="count"></span>
+  </div>
+  <div id="stage"><p id="err"></p><p>Loading pages…</p></div>
+  <div class="bar">
+    <button id="back" disabled>← Back</button>
+    <button id="next" class="primary" disabled>Next page →</button>
+    <button id="again" disabled>New random 20</button>
+  </div>
+  <p class="note">Choices are shown as a list here; in the game each one is a button and the ones your character can't take yet are hidden. "Needs" shows what a choice asks for.</p>
+</main>
+<script type="application/json" id="pagedata">/*DATA*/[]/*END*/</script>
+<script>
+(function () {
+  var N = 20, ENDINGS = 6, pages = [], pick = [], at = 0;
+  var stage = document.getElementById('stage'), bar = document.getElementById('bar'), count = document.getElementById('count');
+  var back = document.getElementById('back'), next = document.getElementById('next'), again = document.getElementById('again');
+  var byId = {};
+
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function choose() {
+    var ends = shuffle(pages.filter(function (p) { return p.kind === 'ending'; })).slice(0, ENDINGS);
+    var rest = shuffle(pages.filter(function (p) { return p.kind !== 'ending'; })).slice(0, N - ends.length);
+    pick = shuffle(ends.concat(rest)); at = 0; show();
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function italics(parent, t) {
+    t.split(/\*([^*]+)\*/).forEach(function (s, i) {
+      if (!s) return;
+      if (i % 2) { var em = document.createElement('em'); em.textContent = s; parent.appendChild(em); } else parent.appendChild(document.createTextNode(s));
+    });
+  }
+  function show() {
+    var p = pick[at];
+    stage.textContent = '';
+    var card = el('section', 'card');
+    card.appendChild(el('h2', '', 'Page ' + p.id + ': ' + p.title));
+    var chips = el('div', 'chips');
+    if (p.road) chips.appendChild(el('span', 'chip road', p.road));
+    if (p.kind === 'knot') chips.appendChild(el('span', 'chip knot', 'a big knot: every road passes here'));
+    if (p.kind === 'start') chips.appendChild(el('span', 'chip knot', 'the first page'));
+    if (p.kind === 'ending') chips.appendChild(el('span', 'chip end', p.bucket || 'an ending'));
+    if (p.arc === 'redemption') chips.appendChild(el('span', 'chip', 'a redemption arc'));
+    if (p.arc === 'soft') chips.appendChild(el('span', 'chip', 'a softer turn'));
+    if (p.branch) chips.appendChild(el('span', 'chip branch', 'a side branch'));
+    chips.appendChild(el('span', 'chip', p.status === 'polished' ? 'polished' : 'draft'));
+    card.appendChild(chips);
+    p.paras.forEach(function (t) { var q = document.createElement('p'); italics(q, t); card.appendChild(q); });
+    if (p.choices.length) {
+      var ul = el('ul', 'choices');
+      p.choices.forEach(function (c) {
+        var li = document.createElement('li');
+        li.appendChild(el('span', 'to', '→ page ' + c.to));
+        italics(li, c.text);
+        if (c.needs) li.appendChild(el('span', 'needs', '  (needs ' + c.needs.replace(/item:(\w+)/g, '$1') + ')'));
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+    } else {
+      card.appendChild(el('p', 'endnote', 'The end. In the game you can go back to the last knot, or start a new life.'));
+    }
+    stage.appendChild(card);
+    bar.style.width = (100 * (at + 1) / pick.length) + '%';
+    count.textContent = (at + 1) + ' of ' + pick.length;
+    back.disabled = at === 0;
+    next.disabled = at === pick.length - 1;
+    next.textContent = at === pick.length - 2 ? 'Last page →' : 'Next page →';
+    again.disabled = false;
+    window.scrollTo(0, 0);
+  }
+  function go(d) { var n = at + d; if (n >= 0 && n < pick.length) { at = n; show(); } }
+  back.addEventListener('click', function () { go(-1); });
+  next.addEventListener('click', function () { go(1); });
+  again.addEventListener('click', choose);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1);
+  });
+  try {
+    pages = JSON.parse(document.getElementById('pagedata').textContent);
+    pages.forEach(function (p) { byId[p.id] = p; });
+    choose();
+  } catch (e) {
+    stage.textContent = ''; stage.appendChild(el('p', '', 'The pages could not be read (' + e.message + ').'));
+  }
+})();
+</script>
+</body>
+</html>

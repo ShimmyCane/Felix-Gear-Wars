@@ -20,4 +20,6 @@ Back in the valley, someone wrote your name in a ledger once, a long time ago. U
 
 What you left behind: a debt, and some people who trusted you, and stopped.
 
+Why it ended this way: You ran with what was not yours, and the people who trusted you found out. Trust takes a long time to build and only a moment to spend. Handing it back would have kept your place at the table.
+
 You can go back to the last knot, and choose again.

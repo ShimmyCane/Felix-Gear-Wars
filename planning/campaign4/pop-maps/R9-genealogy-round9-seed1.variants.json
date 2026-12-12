@@ -1,0 +1,272 @@
+[
+ {
+  "name": "control carry .36 hoard 70 | w0",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 1,
+  "note": "Round 5 to 8 control, on seed 1 (a second seed)"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w1",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 1,
+  "note": "Round 5 to 8 control, on seed 1 (a second seed)"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w2",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 1,
+  "note": "Round 5 to 8 control, on seed 1 (a second seed)"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w3",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 1,
+  "note": "Round 5 to 8 control, on seed 1 (a second seed)"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w4",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 1,
+  "note": "Round 5 to 8 control, on seed 1 (a second seed)"
+ },
+ {
+  "name": "control carry .36 hoard 70 | w5",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 1,
+  "note": "Round 5 to 8 control, on seed 1 (a second seed)"
+ },
+ {
+  "name": "hut reach 10 | w0",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 1,
+  "note": "the hut reach candidate, on seed 1"
+ },
+ {
+  "name": "hut reach 10 | w1",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 1,
+  "note": "the hut reach candidate, on seed 1"
+ },
+ {
+  "name": "hut reach 10 | w2",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 1,
+  "note": "the hut reach candidate, on seed 1"
+ },
+ {
+  "name": "hut reach 10 | w3",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 1,
+  "note": "the hut reach candidate, on seed 1"
+ },
+ {
+  "name": "hut reach 10 | w4",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 1,
+  "note": "the hut reach candidate, on seed 1"
+ },
+ {
+  "name": "hut reach 10 | w5",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 1,
+  "note": "the hut reach candidate, on seed 1"
+ },
+ {
+  "name": "hut reach 10 + rich wood 100 | w0",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10,
+   "richWood": 100
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 1,
+  "note": "the combination, on seed 1"
+ },
+ {
+  "name": "hut reach 10 + rich wood 100 | w1",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10,
+   "richWood": 100
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 1,
+  "note": "the combination, on seed 1"
+ },
+ {
+  "name": "hut reach 10 + rich wood 100 | w2",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10,
+   "richWood": 100
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 1,
+  "note": "the combination, on seed 1"
+ },
+ {
+  "name": "hut reach 10 + rich wood 100 | w3",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10,
+   "richWood": 100
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 1,
+  "note": "the combination, on seed 1"
+ },
+ {
+  "name": "hut reach 10 + rich wood 100 | w4",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10,
+   "richWood": 100
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 1,
+  "note": "the combination, on seed 1"
+ },
+ {
+  "name": "hut reach 10 + rich wood 100 | w5",
+  "tune": {
+   "freeCarryShare": 0.36,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1,
+   "hutReach": 10,
+   "richWood": 100
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 1,
+  "note": "the combination, on seed 1"
+ }
+]

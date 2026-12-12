@@ -12,6 +12,8 @@
   function load() { try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (Array.isArray(v)) notes = v; } catch (e) { /* keep what we have */ } }
   function $(id) { return document.getElementById(id); }
   function setContext(ctx) { where = Object.assign({}, where, ctx); }
+  // A full date that reads the same everywhere: 4 Dec 2026, 14:02 GMT+10 (not 12/4/2026, which reads as April in some places).
+  function fullDate(d) { return new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' }); }
 
   function render() {
     load();
@@ -35,7 +37,7 @@
         btn.addEventListener('click', function () { setStatus(n.id, n.status === 'done' ? 'open' : 'done'); });
         var text = document.createElement('div');
         text.textContent = (n.status === 'done' ? '✅ ' : '📝 ') + (n.where && n.where.label ? n.where.label + ' · ' : '') +
-          new Date(n.at).toLocaleString() + '\n' + n.text;
+          fullDate(n.at) + '\n' + n.text;
         li.appendChild(btn); li.appendChild(text);
         list.appendChild(li);
       });
@@ -96,5 +98,5 @@
     });
     render();
   });
-  window.AppNotes = { setContext: setContext, add: addNote, merge: merge, markSynced: markSynced, all: function () { load(); return notes.slice(); } };
+  window.AppNotes = { fullDate: fullDate, setContext: setContext, add: addNote, merge: merge, markSynced: markSynced, all: function () { load(); return notes.slice(); } };
 })();

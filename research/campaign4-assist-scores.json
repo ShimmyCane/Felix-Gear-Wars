@@ -1,0 +1,841 @@
+{
+ "about": "The Campaign 4 AI assist playing each level alone (tools/c4_assist_check.py). A run is added with --record; best is the fastest finish over all runs with the saved plans.",
+ "howToAdd": "python3 -I tools/c4_assist_check.py --record \"what changed\"",
+ "levels": {
+  "1-1": {
+   "title": "A hut",
+   "par": 30,
+   "latest": {
+    "time": 10.5,
+    "stars": 3,
+    "run": 14
+   },
+   "best": {
+    "time": 10.5,
+    "stars": 3,
+    "run": 1,
+    "change": "Start of the session (3 Dec): the harness refactor, results as before; the lost sim exports fixed"
+   },
+   "bestVsPar": 0.35
+  },
+  "1-2": {
+   "title": "Forester, mason, hunter",
+   "par": 130,
+   "latest": {
+    "time": 84.5,
+    "stars": 3,
+    "run": 14
+   },
+   "best": {
+    "time": 62.2,
+    "stars": 3,
+    "run": 5,
+    "change": "A full load is carried to the stock early when the stock is low on it (under 12)"
+   },
+   "bestVsPar": 0.48
+  },
+  "1-3": {
+   "title": "The chain to bread",
+   "par": 340,
+   "latest": {
+    "time": 132.9,
+    "stars": 3,
+    "run": 14
+   },
+   "best": {
+    "time": 120,
+    "stars": 3,
+    "run": 10,
+    "change": "unplaceable goal buildings no longer block the queue; dissect adds a building's needs (cheese, cloth, school); a worker fetching for their own building is not a carrier"
+   },
+   "bestVsPar": 0.35
+  },
+  "2-1": {
+   "title": "Sawmill, barn and storage",
+   "par": 470,
+   "latest": {
+    "time": 227.7,
+    "stars": 3,
+    "run": 14
+   },
+   "best": {
+    "time": 174.9,
+    "stars": 3,
+    "run": 12,
+    "change": "forester ratio (one per 6 people, built early); sawmill leaves logs to waiting sites; meal trips outside the carrier cap; saved layouts drop stale site claims (the 2-3 mason wait)"
+   },
+   "bestVsPar": 0.37
+  },
+  "2-2": {
+   "title": "The chain to cheese",
+   "par": 1020,
+   "latest": {
+    "time": 696.9,
+    "stars": 3,
+    "run": 14
+   },
+   "best": {
+    "time": 440.7,
+    "stars": 3,
+    "run": 12,
+    "change": "forester ratio (one per 6 people, built early); sawmill leaves logs to waiting sites; meal trips outside the carrier cap; saved layouts drop stale site claims (the 2-3 mason wait)"
+   },
+   "bestVsPar": 0.43
+  },
+  "2-3": {
+   "title": "The chain to the tavern",
+   "par": 770,
+   "latest": {
+    "time": 361.6,
+    "stars": 3,
+    "run": 14
+   },
+   "best": {
+    "time": 341.3,
+    "stars": 3,
+    "run": 9,
+    "change": "Spread-out building: town buildings a cell apart in districts, new districts when full (store first), resource huts on the outskirts by their resource; surplus workplaces pause when their inputs are wanted elsewhere"
+   },
+   "bestVsPar": 0.44
+  },
+  "3-1": {
+   "title": "Market and storage",
+   "par": 400,
+   "latest": {
+    "time": 185.6,
+    "stars": 3,
+    "run": 14
+   },
+   "best": {
+    "time": 185.6,
+    "stars": 3,
+    "run": 13,
+    "change": "resource huts follow a target table by village size (D.ASSIST.ratio): foresters early, masons only when stone is short and someone is free"
+   },
+   "bestVsPar": 0.46
+  },
+  "3-2": {
+   "title": "The chain to tools",
+   "par": 1330,
+   "latest": {
+    "time": 439.7,
+    "stars": 3,
+    "run": 14
+   },
+   "best": {
+    "time": 439.7,
+    "stars": 3,
+    "run": 14,
+    "change": "tuned weights (tools/c4_tune.js): idleFrom 7, labour 0.2, carryShare 0.15"
+   },
+   "bestVsPar": 0.33
+  },
+  "3-3": {
+   "title": "The chain to clothing",
+   "par": 930,
+   "latest": {
+    "time": 595.2,
+    "stars": 3,
+    "run": 14
+   },
+   "best": {
+    "time": 461.3,
+    "stars": 3,
+    "run": 8,
+    "change": "Pars set to twice the assist's best time; the page's assist runs on levels with no saved plan (shared empty plan)"
+   },
+   "bestVsPar": 0.5
+  }
+ },
+ "wentWell": [
+  "Every level in chapters 1 to 3 now finishes with the assist alone: 9 of 9, up from 5 of 9 at the start of the session (runs 1 to 7).",
+  "Measuring before changing: the diagnostic and short probes showed the real cause each time (full buffers, a forester that only planted, wood made but held in a buffer) before a rule was touched.",
+  "One cause, many levels: output held in a building until its store was full was behind most stalls. Carrying it when someone is waiting for it fixed 3-2 and 3-3 and cut 1-3 from 1068 s to about 180 s.",
+  "Following the owner's rules: a full workplace's own worker takes its load out, and the forester fells, plants and carries the wood to a sawmill with room or a store. Both moved results more than any tuning number.",
+  "The harness got sharper as it was used: splitting 'site waiting' into 'no crew' and 'no materials' showed that the long waits were stock, not people, and pointed at the woodcutting rule.",
+  "Baselines and determinism: each change was compared with the run before it (--baseline), the same rules give the same times (run 7 equals run 5), and an experiment that looked good on some levels but cost 3-3 was reverted on the totals.",
+  "Fast checks get run: one process per level brought a full check to 1.5 to 3 minutes, so it was run after every change."
+ ],
+ "notYet": [
+  "Levels the assist cannot finish yet keep their first pars: 4-1, 4-2, 4-3, 5-1 and 5-3 stall from about 300 s (the sheepfold, weaver, cottages, school and manors are never built). They are not in the default check; run python3 -I tools/c4_assist_check.py 4-1 4-2 4-3 5-1 5-2 5-3.",
+  "Bests come from different runs (run 4 is best on 1-3, 2-1 and 2-2; run 3 on 2-3 and 3-2); no single set of rules holds all of them yet.",
+  "Sites still wait minutes for stone or wood on most levels (the 'no stone' and 'no wood' notes); the gathering rule only reacts to placed sites, not to buildings the assist is waiting to afford.",
+  "The new pars (run 8) are twice the assist's time; they still need a person's play-test (research/campaign4-todo.md item 18)."
+ ],
+ "runs": [
+  {
+   "run": 1,
+   "date": "2026-12-03",
+   "commit": "96d63de",
+   "plans": "saved",
+   "change": "Start of the session (3 Dec): the harness refactor, results as before; the lost sim exports fixed",
+   "finished": 5,
+   "levels": 9,
+   "totalSeconds": null,
+   "results": {
+    "1-1": {
+     "time": 10.5,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 62.7,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 1067.6,
+     "stars": 2
+    },
+    "2-1": {
+     "time": null,
+     "stars": 0
+    },
+    "2-2": {
+     "time": null,
+     "stars": 0
+    },
+    "2-3": {
+     "time": 1367.4,
+     "stars": 2
+    },
+    "3-1": {
+     "time": 674.5,
+     "stars": 1
+    },
+    "3-2": {
+     "time": null,
+     "stars": 0
+    },
+    "3-3": {
+     "time": null,
+     "stars": 0
+    }
+   }
+  },
+  {
+   "run": 2,
+   "date": "2026-12-03",
+   "commit": "96d63de+edits",
+   "plans": "saved",
+   "change": "A full workplace's own worker carries its load out, outside the carriers' cap",
+   "finished": 7,
+   "levels": 9,
+   "totalSeconds": null,
+   "results": {
+    "1-1": {
+     "time": 10.5,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 62.7,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 1046,
+     "stars": 2
+    },
+    "2-1": {
+     "time": null,
+     "stars": 0
+    },
+    "2-2": {
+     "time": null,
+     "stars": 0
+    },
+    "2-3": {
+     "time": 570,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 658,
+     "stars": 1
+    },
+    "3-2": {
+     "time": 2208.8,
+     "stars": 1
+    },
+    "3-3": {
+     "time": 1157,
+     "stars": 1
+    }
+   }
+  },
+  {
+   "run": 3,
+   "date": "2026-12-03",
+   "commit": "96d63de+edits",
+   "plans": "saved",
+   "change": "Foresters take turns felling and planting and carry the wood to a sawmill or store; output is carried early when a workplace or site is waiting for it",
+   "finished": 9,
+   "levels": 9,
+   "totalSeconds": 4176,
+   "results": {
+    "1-1": {
+     "time": 10.5,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 62.7,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 403.8,
+     "stars": 3
+    },
+    "2-1": {
+     "time": 619.7,
+     "stars": 1
+    },
+    "2-2": {
+     "time": 801.3,
+     "stars": 1
+    },
+    "2-3": {
+     "time": 384.3,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 623,
+     "stars": 1
+    },
+    "3-2": {
+     "time": 664.6,
+     "stars": 2
+    },
+    "3-3": {
+     "time": 605.8,
+     "stars": 1
+    }
+   }
+  },
+  {
+   "run": 4,
+   "date": "2026-12-03",
+   "commit": "96d63de+edits",
+   "plans": "saved",
+   "change": "Assist sends up to two people to fell trees or quarry rocks when sites are short of wood or stone (from the printed table)",
+   "finished": 9,
+   "levels": 9,
+   "totalSeconds": 3339,
+   "results": {
+    "1-1": {
+     "time": 10,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 62,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 170,
+     "stars": 3
+    },
+    "2-1": {
+     "time": 233,
+     "stars": 1
+    },
+    "2-2": {
+     "time": 508,
+     "stars": 1
+    },
+    "2-3": {
+     "time": 462,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 623,
+     "stars": 1
+    },
+    "3-2": {
+     "time": 665,
+     "stars": 2
+    },
+    "3-3": {
+     "time": 606,
+     "stars": 1
+    }
+   },
+   "rounded": true
+  },
+  {
+   "run": 5,
+   "date": "2026-12-03",
+   "commit": "96d63de+edits",
+   "plans": "saved",
+   "change": "A full load is carried to the stock early when the stock is low on it (under 12)",
+   "finished": 9,
+   "levels": 9,
+   "totalSeconds": 3078,
+   "results": {
+    "1-1": {
+     "time": 10.5,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 62.2,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 180.7,
+     "stars": 3
+    },
+    "2-1": {
+     "time": 310.9,
+     "stars": 1
+    },
+    "2-2": {
+     "time": 664.9,
+     "stars": 1
+    },
+    "2-3": {
+     "time": 522.8,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 195.5,
+     "stars": 3
+    },
+    "3-2": {
+     "time": 669.2,
+     "stars": 2
+    },
+    "3-3": {
+     "time": 461.3,
+     "stars": 1
+    }
+   }
+  },
+  {
+   "run": 6,
+   "date": "2026-12-03",
+   "commit": "96d63de+edits",
+   "plans": "saved",
+   "change": "Experiment, reverted: low-stock loads left to carriers only, not the building's own worker (from the printed table)",
+   "finished": 9,
+   "levels": 9,
+   "totalSeconds": 3352,
+   "results": {
+    "1-1": {
+     "time": 10,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 62,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 170,
+     "stars": 3
+    },
+    "2-1": {
+     "time": 264,
+     "stars": 1
+    },
+    "2-2": {
+     "time": 688,
+     "stars": 1
+    },
+    "2-3": {
+     "time": 462,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 212,
+     "stars": 2
+    },
+    "3-2": {
+     "time": 670,
+     "stars": 2
+    },
+    "3-3": {
+     "time": 814,
+     "stars": 1
+    }
+   },
+   "rounded": true
+  },
+  {
+   "run": 7,
+   "date": "2026-12-03",
+   "commit": "5e6d69e+edits",
+   "plans": "saved",
+   "change": "Current rules (low-stock early loads kept, own worker on every haul): checks run 5 again, the sim is deterministic",
+   "finished": 9,
+   "levels": 9,
+   "totalSeconds": 3078,
+   "results": {
+    "1-1": {
+     "time": 10.5,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 62.2,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 180.7,
+     "stars": 3
+    },
+    "2-1": {
+     "time": 310.9,
+     "stars": 1
+    },
+    "2-2": {
+     "time": 664.9,
+     "stars": 1
+    },
+    "2-3": {
+     "time": 522.8,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 195.5,
+     "stars": 3
+    },
+    "3-2": {
+     "time": 669.2,
+     "stars": 2
+    },
+    "3-3": {
+     "time": 461.3,
+     "stars": 1
+    }
+   }
+  },
+  {
+   "run": 8,
+   "date": "2026-12-03",
+   "commit": "0ad4a69+edits",
+   "plans": "saved",
+   "change": "Pars set to twice the assist's best time; the page's assist runs on levels with no saved plan (shared empty plan)",
+   "finished": 9,
+   "levels": 9,
+   "totalSeconds": 3078,
+   "results": {
+    "1-1": {
+     "time": 10.5,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 62.2,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 180.7,
+     "stars": 3
+    },
+    "2-1": {
+     "time": 310.9,
+     "stars": 3
+    },
+    "2-2": {
+     "time": 664.9,
+     "stars": 3
+    },
+    "2-3": {
+     "time": 522.8,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 195.5,
+     "stars": 3
+    },
+    "3-2": {
+     "time": 669.2,
+     "stars": 3
+    },
+    "3-3": {
+     "time": 461.3,
+     "stars": 3
+    }
+   }
+  },
+  {
+   "run": 9,
+   "date": "2026-12-03",
+   "commit": "542e768+edits",
+   "plans": "saved",
+   "change": "Spread-out building: town buildings a cell apart in districts, new districts when full (store first), resource huts on the outskirts by their resource; surplus workplaces pause when their inputs are wanted elsewhere",
+   "finished": 9,
+   "levels": 9,
+   "totalSeconds": 2832,
+   "results": {
+    "1-1": {
+     "time": 10.5,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 86,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 181.7,
+     "stars": 3
+    },
+    "2-1": {
+     "time": 357.8,
+     "stars": 2
+    },
+    "2-2": {
+     "time": 612.1,
+     "stars": 3
+    },
+    "2-3": {
+     "time": 341.3,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 186.9,
+     "stars": 3
+    },
+    "3-2": {
+     "time": 588.9,
+     "stars": 3
+    },
+    "3-3": {
+     "time": 466.6,
+     "stars": 3
+    }
+   }
+  },
+  {
+   "run": 10,
+   "date": "2026-12-03",
+   "commit": "d60f7da+edits",
+   "plans": "saved",
+   "change": "unplaceable goal buildings no longer block the queue; dissect adds a building's needs (cheese, cloth, school); a worker fetching for their own building is not a carrier",
+   "finished": 9,
+   "levels": 9,
+   "totalSeconds": 2745,
+   "results": {
+    "1-1": {
+     "time": 10.5,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 86,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 120,
+     "stars": 3
+    },
+    "2-1": {
+     "time": 245.9,
+     "stars": 3
+    },
+    "2-2": {
+     "time": 545.5,
+     "stars": 3
+    },
+    "2-3": {
+     "time": 383.9,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 212.4,
+     "stars": 3
+    },
+    "3-2": {
+     "time": 661.7,
+     "stars": 3
+    },
+    "3-3": {
+     "time": 478.7,
+     "stars": 3
+    }
+   }
+  },
+  {
+   "run": 11,
+   "date": "2026-12-03",
+   "commit": "d79d1e7+edits",
+   "plans": "saved",
+   "change": "mason comes early when stone is low; huts stay within 14 cells of the town; idle people carry site supplies past the cap (from 9 people)",
+   "finished": 9,
+   "levels": 9,
+   "totalSeconds": 2658,
+   "results": {
+    "1-1": {
+     "time": 10.5,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 86,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 120,
+     "stars": 3
+    },
+    "2-1": {
+     "time": 246.4,
+     "stars": 3
+    },
+    "2-2": {
+     "time": 545.5,
+     "stars": 3
+    },
+    "2-3": {
+     "time": 383.9,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 204.7,
+     "stars": 3
+    },
+    "3-2": {
+     "time": 567.1,
+     "stars": 3
+    },
+    "3-3": {
+     "time": 494.1,
+     "stars": 3
+    }
+   }
+  },
+  {
+   "run": 12,
+   "date": "2026-12-04",
+   "commit": "f5be7f9+edits",
+   "plans": "saved",
+   "change": "forester ratio (one per 6 people, built early); sawmill leaves logs to waiting sites; meal trips outside the carrier cap; saved layouts drop stale site claims (the 2-3 mason wait)",
+   "finished": 9,
+   "levels": 9,
+   "totalSeconds": 2527,
+   "results": {
+    "1-1": {
+     "time": 10.5,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 84.5,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 132.9,
+     "stars": 3
+    },
+    "2-1": {
+     "time": 174.9,
+     "stars": 3
+    },
+    "2-2": {
+     "time": 440.7,
+     "stars": 3
+    },
+    "2-3": {
+     "time": 463.2,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 254.3,
+     "stars": 3
+    },
+    "3-2": {
+     "time": 459.8,
+     "stars": 3
+    },
+    "3-3": {
+     "time": 506.1,
+     "stars": 3
+    }
+   }
+  },
+  {
+   "run": 13,
+   "date": "2026-12-04",
+   "commit": "8f8d07b+edits",
+   "plans": "saved",
+   "change": "resource huts follow a target table by village size (D.ASSIST.ratio): foresters early, masons only when stone is short and someone is free",
+   "finished": 9,
+   "levels": 9,
+   "totalSeconds": 2547,
+   "results": {
+    "1-1": {
+     "time": 10.5,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 84.5,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 132.9,
+     "stars": 3
+    },
+    "2-1": {
+     "time": 174.9,
+     "stars": 3
+    },
+    "2-2": {
+     "time": 440.7,
+     "stars": 3
+    },
+    "2-3": {
+     "time": 463.2,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 185.6,
+     "stars": 3
+    },
+    "3-2": {
+     "time": 459.8,
+     "stars": 3
+    },
+    "3-3": {
+     "time": 595.2,
+     "stars": 3
+    }
+   }
+  },
+  {
+   "run": 14,
+   "date": "2026-12-04",
+   "commit": "fb28bd3+edits",
+   "plans": "saved",
+   "change": "tuned weights (tools/c4_tune.js): idleFrom 7, labour 0.2, carryShare 0.15",
+   "finished": 9,
+   "levels": 9,
+   "totalSeconds": 2735,
+   "results": {
+    "1-1": {
+     "time": 10.5,
+     "stars": 3
+    },
+    "1-2": {
+     "time": 84.5,
+     "stars": 3
+    },
+    "1-3": {
+     "time": 132.9,
+     "stars": 3
+    },
+    "2-1": {
+     "time": 227.7,
+     "stars": 3
+    },
+    "2-2": {
+     "time": 696.9,
+     "stars": 3
+    },
+    "2-3": {
+     "time": 361.6,
+     "stars": 3
+    },
+    "3-1": {
+     "time": 185.6,
+     "stars": 3
+    },
+    "3-2": {
+     "time": 439.7,
+     "stars": 3
+    },
+    "3-3": {
+     "time": 595.2,
+     "stars": 3
+    }
+   }
+  }
+ ]
+}

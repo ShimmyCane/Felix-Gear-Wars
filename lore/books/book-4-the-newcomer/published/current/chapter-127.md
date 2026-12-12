@@ -12,6 +12,8 @@ The crown slips from your head and rolls across the floor.
 
 Nobody punishes you. The King simply looks at you with great sadness, and nods, and says, "Go home."
 
-What you left behind: an iron crown, a heap of red dust, and a question nobody has ever answered.
+What you left behind: an iron crown, a heap of red dust, and a question nobody has yet answered.
+
+Why it ended this way: You put on a power that was not yours to wear, and the old King only asked why. When you cannot answer why, perhaps that is the answer. Asking first would have been wiser than wearing it.
 
 You can go back to the last knot, and choose again.
