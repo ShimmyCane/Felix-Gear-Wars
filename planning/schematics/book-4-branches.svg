@@ -409,5 +409,5 @@
 <text x="730" y="1325" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">+3</text>
 <rect x="746" y="1311" width="62" height="48" fill="#d9c9a0" opacity=".5"/>
 <text x="30" y="1386" font-size="12" fill="#2b1a12">Today the roads that cross most are Warden to Captain and Broker to Counting House (the same ford, the same flour). Many pairs never meet: Voice and Maker, Rune-Reader and Sage-Healer, Grave Lord and Voice. Minor knots give those pairs a reason to be in the same room.</text>
-<text x="30" y="1408" font-size="11" font-style="italic" fill="#2b1a12">Made by tools/make_branch_chart.py from planning/tree.md and story-meta.json. 522 pages, 30 side branches, 59 crossing choices.</text>
+<text x="30" y="1408" font-size="11" font-style="italic" fill="#2b1a12">Made by tools/make_branch_chart.py from planning/tree.md and story-meta.json. 526 pages, 30 side branches, 59 crossing choices.</text>
 </svg>

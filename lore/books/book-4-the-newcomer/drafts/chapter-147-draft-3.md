@@ -22,5 +22,5 @@ You could stay and keep the rings for the valley. You could take the maps back t
 
 - [148] Stay and keep the rings for the valley (needs runes 3) {runes+1, law+1}
 - [212] Return to Lisk with the maps {runes+1, item:map}
-- [276] Settle into your calling: Juno's Lantern (needs runes 1 and item:lantern)
-- [279] Settle into your calling: The Map Makers (needs runes 1)
+- [276] Settle into your calling: Juno's Lantern (needs runes 1)
+- [279] Settle into your calling: The Map Makers

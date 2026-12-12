@@ -20,4 +20,4 @@ You could fill the chair with the thin boy. Or you could keep it empty, as a war
 
 - [212] Fill the chair with the thin boy {health+1}
 - [212] Keep it empty as a warning {strength+1}
-- [347] Pass the first bowl to the thin boy, and sit down beside him (needs good 3) {good+1}
+- [347] Pass the first bowl to the thin boy, and sit down beside him (needs good 1) {good+1}
