@@ -7658,7 +7658,117 @@ window.FGW_LORE = {
       "The one thing you are sure of is that you notice things. So notice a little more. Then choose."
      ],
      "audio": "audio/lore/book4-ch01.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.41,
+        5.01
+       ],
+       [
+        5.51,
+        12.31
+       ],
+       [
+        12.81,
+        20.09
+       ],
+       [
+        20.59,
+        25.75
+       ],
+       [
+        26.25,
+        33.59
+       ],
+       [
+        34.89,
+        53.07
+       ],
+       [
+        53.57,
+        54.17
+       ],
+       [
+        54.67,
+        59.19
+       ],
+       [
+        59.69,
+        64.53
+       ],
+       [
+        65.03,
+        71.91
+       ],
+       [
+        72.41,
+        73.43
+       ],
+       [
+        73.93,
+        79.93
+       ],
+       [
+        80.43,
+        87.64
+       ],
+       [
+        88.14,
+        94.05
+       ],
+       [
+        94.55,
+        95.15
+       ],
+       [
+        95.65,
+        103.89
+       ],
+       [
+        104.39,
+        112.56
+       ],
+       [
+        113.06,
+        120.57
+       ],
+       [
+        121.07,
+        127.92
+       ],
+       [
+        128.42,
+        138.93
+       ],
+       [
+        140.03,
+        145.79
+       ]
+      ],
+      "cues": [
+       [
+        4.46,
+        "tick",
+        1
+       ],
+       [
+        53.62,
+        "tick",
+        1
+       ],
+       [
+        72.46,
+        "bell",
+        2
+       ],
+       [
+        94.6,
+        "clang",
+        1
+       ]
+      ],
+      "duration": 146.39
+     },
      "prompts": [],
      "kind": "start",
      "status": "draft",
@@ -8574,7 +8684,64 @@ window.FGW_LORE = {
       "The wagon leaves at dawn."
      ],
      "audio": "audio/lore/book4-ch11.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.13,
+        10.27
+       ],
+       [
+        10.77,
+        26.05
+       ],
+       [
+        26.55,
+        46.13
+       ],
+       [
+        46.63,
+        56.66
+       ],
+       [
+        57.16,
+        61.36
+       ],
+       [
+        61.86,
+        73.94
+       ],
+       [
+        74.44,
+        81.05
+       ],
+       [
+        81.55,
+        87.01
+       ],
+       [
+        87.51,
+        89.73
+       ],
+       [
+        90.23,
+        107.29
+       ],
+       [
+        107.79,
+        124.62
+       ],
+       [
+        125.12,
+        135.98
+       ],
+       [
+        137.08,
+        139.43
+       ]
+      ],
+      "cues": [],
+      "duration": 140.03
+     },
      "prompts": [],
      "kind": "knot",
      "status": "polished",
@@ -8686,7 +8853,52 @@ window.FGW_LORE = {
       "In the kitchen, the cook is shouting for somebody to make soup for the whole gate, because the new guard are cold and nobody else will do it."
      ],
      "audio": "audio/lore/book4-ch12.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.07,
+        8.72
+       ],
+       [
+        9.22,
+        27.09
+       ],
+       [
+        27.59,
+        46.24
+       ],
+       [
+        46.74,
+        51.28
+       ],
+       [
+        51.78,
+        63.91
+       ],
+       [
+        64.41,
+        76.79
+       ],
+       [
+        77.29,
+        80.64
+       ],
+       [
+        81.14,
+        101.3
+       ],
+       [
+        101.8,
+        117.95
+       ],
+       [
+        119.05,
+        126.73
+       ]
+      ],
+      "cues": [],
+      "duration": 127.33
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -8847,7 +9059,52 @@ window.FGW_LORE = {
       "You are old enough now to decide what the rest of your life looks like."
      ],
      "audio": "audio/lore/book4-ch14.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.24,
+        7.74
+       ],
+       [
+        8.24,
+        26.63
+       ],
+       [
+        27.13,
+        35.94
+       ],
+       [
+        36.44,
+        40.79
+       ],
+       [
+        41.29,
+        61.77
+       ],
+       [
+        62.27,
+        71.08
+       ],
+       [
+        71.58,
+        78.88
+       ],
+       [
+        79.38,
+        96.68
+       ],
+       [
+        97.18,
+        112.35
+       ],
+       [
+        113.45,
+        117.87
+       ]
+      ],
+      "cues": [],
+      "duration": 118.47
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -8951,7 +9208,56 @@ window.FGW_LORE = {
       "You could hold your place in the line, where you are needed, and trust Lew to his luck. If the line breaks, the wagon goes. Or you could throw yourself sideways and take the axe meant for Lew, and see what is left of you after. Or you could let the line break, and get yourself out of the river while you still can."
      ],
      "audio": "audio/lore/book4-ch15.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        3.77,
+        7.33
+       ],
+       [
+        7.83,
+        24.92
+       ],
+       [
+        25.42,
+        27.62
+       ],
+       [
+        28.12,
+        38.19
+       ],
+       [
+        38.69,
+        43.01
+       ],
+       [
+        43.51,
+        52.13
+       ],
+       [
+        52.63,
+        57.7
+       ],
+       [
+        58.2,
+        76.04
+       ],
+       [
+        76.54,
+        78.97
+       ],
+       [
+        79.47,
+        92.61
+       ],
+       [
+        93.71,
+        109.03
+       ]
+      ],
+      "cues": [],
+      "duration": 109.63
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9257,11 +9563,11 @@ window.FGW_LORE = {
        ],
        [
         86.7,
-        90.69
+        98.86
        ]
       ],
       "cues": [],
-      "duration": 91.29
+      "duration": 99.46
      },
      "prompts": [],
      "kind": "page",
@@ -9311,7 +9617,48 @@ window.FGW_LORE = {
       "The lanterns are bobbing out on the marsh. They are not far."
      ],
      "audio": "audio/lore/book4-ch19.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.39,
+        13.71
+       ],
+       [
+        14.21,
+        35.88
+       ],
+       [
+        36.38,
+        46.71
+       ],
+       [
+        47.21,
+        58.91
+       ],
+       [
+        59.41,
+        71.72
+       ],
+       [
+        72.22,
+        84.72
+       ],
+       [
+        85.22,
+        95.25
+       ],
+       [
+        95.75,
+        102.11
+       ],
+       [
+        103.21,
+        106.96
+       ]
+      ],
+      "cues": [],
+      "duration": 107.56
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9433,7 +9780,44 @@ window.FGW_LORE = {
       "Out on the old battlefield, under the grass, a great many rusted helmets are waiting."
      ],
      "audio": "audio/lore/book4-ch21.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.3,
+        9.12
+       ],
+       [
+        9.62,
+        21.1
+       ],
+       [
+        21.6,
+        46.19
+       ],
+       [
+        46.69,
+        58.02
+       ],
+       [
+        58.52,
+        78.46
+       ],
+       [
+        78.96,
+        82.42
+       ],
+       [
+        82.92,
+        95.04
+       ],
+       [
+        96.14,
+        101.56
+       ]
+      ],
+      "cues": [],
+      "duration": 102.16
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9517,19 +9901,19 @@ window.FGW_LORE = {
        ],
        [
         92.66,
-        106.08
+        124.04
        ],
        [
-        106.58,
-        115.01
+        124.54,
+        132.96
        ],
        [
-        116.11,
-        122.44
+        134.06,
+        140.4
        ]
       ],
       "cues": [],
-      "duration": 123.04
+      "duration": 141.0
      },
      "prompts": [],
      "kind": "knot",
@@ -9629,7 +10013,56 @@ window.FGW_LORE = {
       "You could go alone, straight at the shield ring, before anyone can stop you. You could walk out in front of the wall with your hands open and ask for the Iron Captain under a white flag. You could slip off down the marsh road in a coat that is not yours and never fight again. Or you could climb onto the wall, sit with your back to the dark, and sing an old song until the sentries on the far side sing it back."
      ],
      "audio": "audio/lore/book4-ch23.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.28,
+        9.81
+       ],
+       [
+        10.31,
+        38.67
+       ],
+       [
+        39.17,
+        42.05
+       ],
+       [
+        42.55,
+        44.96
+       ],
+       [
+        45.46,
+        58.6
+       ],
+       [
+        59.1,
+        65.21
+       ],
+       [
+        65.71,
+        75.67
+       ],
+       [
+        76.17,
+        88.61
+       ],
+       [
+        89.11,
+        98.34
+       ],
+       [
+        98.84,
+        109.72
+       ],
+       [
+        110.82,
+        130.41
+       ]
+      ],
+      "cues": [],
+      "duration": 131.01
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9699,7 +10132,60 @@ window.FGW_LORE = {
       "Or, the thought comes to you very quietly, there is still a great deal of money in that chest. More than you will ever earn. And the long road is long, and nobody knows these books but you."
      ],
      "audio": "audio/lore/book4-ch24.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.28,
+        9.34
+       ],
+       [
+        9.84,
+        19.16
+       ],
+       [
+        19.66,
+        25.43
+       ],
+       [
+        25.93,
+        40.52
+       ],
+       [
+        41.02,
+        44.42
+       ],
+       [
+        44.92,
+        56.03
+       ],
+       [
+        56.53,
+        65.28
+       ],
+       [
+        65.78,
+        77.49
+       ],
+       [
+        77.99,
+        82.82
+       ],
+       [
+        83.32,
+        92.79
+       ],
+       [
+        93.29,
+        99.11
+       ],
+       [
+        100.21,
+        110.24
+       ]
+      ],
+      "cues": [],
+      "duration": 110.84
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -9833,7 +10319,52 @@ window.FGW_LORE = {
       "You could send them, on their own, to hold the Ash Road. It would be the first time. Some of them might not come back, and the ones who do will never be green again. Or you could keep them here, safe at the Keep, drilling, until they are truly ready, and find somebody else for the Ash Road."
      ],
      "audio": "audio/lore/book4-ch26.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.26,
+        22.95
+       ],
+       [
+        23.45,
+        26.2
+       ],
+       [
+        26.7,
+        46.58
+       ],
+       [
+        47.08,
+        56.72
+       ],
+       [
+        57.22,
+        65.29
+       ],
+       [
+        65.79,
+        69.97
+       ],
+       [
+        70.47,
+        81.73
+       ],
+       [
+        82.23,
+        86.46
+       ],
+       [
+        86.96,
+        92.42
+       ],
+       [
+        93.52,
+        108.09
+       ]
+      ],
+      "cues": [],
+      "duration": 108.69
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -10159,7 +10690,44 @@ window.FGW_LORE = {
       "The foundry cannot build both. Not this year. The tanks would win the war faster. The bridge would last for a hundred years."
      ],
      "audio": "audio/lore/book4-ch30.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        3.94,
+        11.77
+       ],
+       [
+        12.27,
+        29.1
+       ],
+       [
+        29.6,
+        33.18
+       ],
+       [
+        33.68,
+        50.07
+       ],
+       [
+        50.57,
+        64.24
+       ],
+       [
+        64.74,
+        77.06
+       ],
+       [
+        77.56,
+        88.14
+       ],
+       [
+        89.24,
+        96.79
+       ]
+      ],
+      "cues": [],
+      "duration": 97.39
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -10225,19 +10793,19 @@ window.FGW_LORE = {
        ],
        [
         56.18,
-        59.63
+        65.54
        ],
        [
-        60.13,
-        100.11
+        66.04,
+        106.02
        ],
        [
-        101.21,
-        106.9
+        107.12,
+        112.81
        ]
       ],
       "cues": [],
-      "duration": 107.5
+      "duration": 113.41
      },
      "prompts": [],
      "kind": "knot",
@@ -10594,7 +11162,48 @@ window.FGW_LORE = {
       "There are two kinds of keeper you could be now, and both of them are good. You could pour everything into the students, and make a hundred healers to go out into the valley. Or you could fight for the ones nobody else will treat."
      ],
      "audio": "audio/lore/book4-ch35.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.24,
+        14.54
+       ],
+       [
+        15.04,
+        32.51
+       ],
+       [
+        33.01,
+        49.82
+       ],
+       [
+        50.32,
+        52.54
+       ],
+       [
+        53.04,
+        67.31
+       ],
+       [
+        67.81,
+        73.16
+       ],
+       [
+        73.66,
+        79.69
+       ],
+       [
+        80.19,
+        93.63
+       ],
+       [
+        94.73,
+        106.02
+       ]
+      ],
+      "cues": [],
+      "duration": 106.62
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -10644,7 +11253,62 @@ window.FGW_LORE = {
       "The gold is humming. You could sit beside it, and listen, and learn what the second tick is saying. Or you could sit down with your notebook, and write down everything, every ring and every road, before anything else happens."
      ],
      "audio": "audio/lore/book4-ch36.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.28,
+        8.99
+       ],
+       [
+        9.49,
+        26.22
+       ],
+       [
+        26.72,
+        35.23
+       ],
+       [
+        35.73,
+        51.65
+       ],
+       [
+        52.15,
+        53.34
+       ],
+       [
+        53.84,
+        54.44
+       ],
+       [
+        54.94,
+        67.95
+       ],
+       [
+        68.45,
+        75.07
+       ],
+       [
+        75.57,
+        85.42
+       ],
+       [
+        85.92,
+        95.5
+       ],
+       [
+        96.6,
+        108.37
+       ]
+      ],
+      "cues": [
+       [
+        53.89,
+        "tick",
+        1
+       ]
+      ],
+      "duration": 108.97
+     },
      "prompts": [],
      "kind": "page",
      "status": "polished",
@@ -11388,35 +12052,35 @@ window.FGW_LORE = {
        ],
        [
         8.85,
-        30.44
+        30.51
        ],
        [
-        30.94,
-        44.81
+        31.01,
+        44.87
        ],
        [
-        45.31,
-        58.88
+        45.37,
+        58.94
        ],
        [
-        59.38,
-        72.75
+        59.44,
+        72.82
        ],
        [
-        73.25,
-        81.19
+        73.32,
+        81.25
        ],
        [
-        81.69,
-        93.59
+        81.75,
+        93.66
        ],
        [
-        94.69,
-        98.0
+        94.76,
+        98.07
        ]
       ],
       "cues": [],
-      "duration": 98.6
+      "duration": 98.67
      },
      "prompts": [],
      "kind": "end:life",
@@ -12406,7 +13070,54 @@ window.FGW_LORE = {
       "You could bury the silver in the orchard and wait until the shouting dies. You could put a share into somebody's oven and make it an honest business. Or you could spend it all, today, at the fair, and be somebody for an afternoon."
      ],
      "audio": "audio/lore/book4-ch58.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.62,
+        9.27
+       ],
+       [
+        9.77,
+        20.23
+       ],
+       [
+        20.73,
+        21.33
+       ],
+       [
+        21.83,
+        33.58
+       ],
+       [
+        34.08,
+        44.26
+       ],
+       [
+        44.76,
+        51.2
+       ],
+       [
+        51.7,
+        64.03
+       ],
+       [
+        64.53,
+        75.99
+       ],
+       [
+        77.09,
+        89.22
+       ]
+      ],
+      "cues": [
+       [
+        20.78,
+        "click",
+        1
+       ]
+      ],
+      "duration": 89.82
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -12579,15 +13290,15 @@ window.FGW_LORE = {
        ],
        [
         74.78,
-        79.9
+        79.29
        ],
        [
-        81.0,
-        94.21
+        80.39,
+        93.6
        ]
       ],
       "cues": [],
-      "duration": 94.81
+      "duration": 94.2
      },
      "prompts": [],
      "kind": "page",
@@ -12634,7 +13345,56 @@ window.FGW_LORE = {
       "You could keep going. Corby is waiting. Or you could stop, now, today, and take every coin you have saved back to Bartle, and tell him, and see what happens."
      ],
      "audio": "audio/lore/book4-ch61.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.47,
+        11.19
+       ],
+       [
+        11.69,
+        20.64
+       ],
+       [
+        21.14,
+        32.98
+       ],
+       [
+        33.48,
+        41.6
+       ],
+       [
+        42.1,
+        44.83
+       ],
+       [
+        45.33,
+        59.76
+       ],
+       [
+        60.26,
+        67.45
+       ],
+       [
+        67.95,
+        79.34
+       ],
+       [
+        79.84,
+        86.01
+       ],
+       [
+        86.51,
+        93.29
+       ],
+       [
+        94.39,
+        103.48
+       ]
+      ],
+      "cues": [],
+      "duration": 104.08
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -12693,7 +13453,44 @@ window.FGW_LORE = {
       "You could take him in to Captain Rook and let the captain decide what happens to a boy and a letter. You could let him go and keep the letter, and see what a Horde captain writes to the Horde. Or he could get up and run again, and you could go after him."
      ],
      "audio": "audio/lore/book4-ch62.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.54,
+        13.07
+       ],
+       [
+        13.57,
+        21.93
+       ],
+       [
+        22.43,
+        28.81
+       ],
+       [
+        29.31,
+        38.4
+       ],
+       [
+        38.9,
+        40.09
+       ],
+       [
+        40.59,
+        51.49
+       ],
+       [
+        51.99,
+        63.45
+       ],
+       [
+        64.55,
+        77.14
+       ]
+      ],
+      "cues": [],
+      "duration": 77.74
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -12915,43 +13712,43 @@ window.FGW_LORE = {
        ],
        [
         20.38,
-        24.07
+        24.86
        ],
        [
-        24.57,
-        42.35
+        25.36,
+        43.13
        ],
        [
-        42.85,
-        45.66
+        43.63,
+        46.45
        ],
        [
-        46.16,
-        51.6
+        46.95,
+        52.39
        ],
        [
-        52.9,
-        66.32
+        53.69,
+        67.11
        ],
        [
-        66.82,
-        74.97
+        67.61,
+        75.76
        ],
        [
-        75.47,
-        82.79
+        76.26,
+        83.58
        ],
        [
-        83.29,
-        95.13
+        84.08,
+        95.92
        ],
        [
-        96.23,
-        99.68
+        97.02,
+        100.47
        ]
       ],
       "cues": [],
-      "duration": 100.28
+      "duration": 101.07
      },
      "prompts": [],
      "kind": "end:trap",
@@ -12975,7 +13772,52 @@ window.FGW_LORE = {
       "You could give back every button and offer to dig for a season. You could tell her the whole truth, and ask Crow for the spade. Or you could run for the road with the sack."
      ],
      "audio": "audio/lore/book4-ch66.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.77,
+        9.95
+       ],
+       [
+        10.45,
+        21.12
+       ],
+       [
+        21.62,
+        27.59
+       ],
+       [
+        28.09,
+        30.33
+       ],
+       [
+        30.83,
+        43.89
+       ],
+       [
+        44.39,
+        51.85
+       ],
+       [
+        52.35,
+        56.26
+       ],
+       [
+        56.76,
+        73.46
+       ],
+       [
+        73.96,
+        82.19
+       ],
+       [
+        83.29,
+        92.4
+       ]
+      ],
+      "cues": [],
+      "duration": 93.0
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -13023,7 +13865,52 @@ window.FGW_LORE = {
       "It is not too late. It is the kind of morning when it is not quite too late. You could pay every sack back and ask for honest work, or tell Linnet everything first. Or you could take the flour, and go."
      ],
      "audio": "audio/lore/book4-ch67.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.54,
+        7.69
+       ],
+       [
+        8.19,
+        19.09
+       ],
+       [
+        19.59,
+        25.29
+       ],
+       [
+        25.79,
+        30.59
+       ],
+       [
+        31.09,
+        41.57
+       ],
+       [
+        42.07,
+        46.81
+       ],
+       [
+        47.31,
+        54.53
+       ],
+       [
+        55.03,
+        64.75
+       ],
+       [
+        65.25,
+        73.91
+       ],
+       [
+        75.01,
+        85.98
+       ]
+      ],
+      "cues": [],
+      "duration": 86.58
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -13145,7 +14032,56 @@ window.FGW_LORE = {
       "Holm looks at you. You have been on the road long enough for him to ask."
      ],
      "audio": "audio/lore/book4-ch69.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.26,
+        8.01
+       ],
+       [
+        8.51,
+        23.66
+       ],
+       [
+        24.16,
+        28.41
+       ],
+       [
+        28.91,
+        35.08
+       ],
+       [
+        35.58,
+        45.18
+       ],
+       [
+        45.68,
+        59.12
+       ],
+       [
+        59.62,
+        64.13
+       ],
+       [
+        64.63,
+        71.61
+       ],
+       [
+        72.11,
+        87.62
+       ],
+       [
+        88.12,
+        97.35
+       ],
+       [
+        98.45,
+        102.61
+       ]
+      ],
+      "cues": [],
+      "duration": 103.21
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -13432,7 +14368,50 @@ window.FGW_LORE = {
       "You could climb the ridge, find the camp and count its tents and its fires for the Works. Or you could follow the smoke over the far ridge, beyond the pines, to whoever is keeping a fire up there alone. You could follow the song itself, down into the dark where the pines are tallest. Or, if you have the stomach, you could make the forest yours."
      ],
      "audio": "audio/lore/book4-ch73.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.39,
+        12.79
+       ],
+       [
+        13.29,
+        16.19
+       ],
+       [
+        16.69,
+        29.11
+       ],
+       [
+        29.61,
+        38.4
+       ],
+       [
+        38.9,
+        39.5
+       ],
+       [
+        40.0,
+        49.07
+       ],
+       [
+        49.57,
+        62.69
+       ],
+       [
+        63.79,
+        80.89
+       ]
+      ],
+      "cues": [
+       [
+        38.95,
+        "crack",
+        1
+       ]
+      ],
+      "duration": 81.49
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -13482,7 +14461,44 @@ window.FGW_LORE = {
       "The wagon is leaving in a week, and the squad needs a leader before then. You could take them on and teach them in your own way, however long it takes. Or you could hand them to Captain Greaves and go back to the wagon, and trust that someone better will do it."
      ],
      "audio": "audio/lore/book4-ch75.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.28,
+        10.96
+       ],
+       [
+        11.46,
+        19.55
+       ],
+       [
+        20.05,
+        36.22
+       ],
+       [
+        36.72,
+        40.42
+       ],
+       [
+        40.92,
+        45.18
+       ],
+       [
+        45.68,
+        54.2
+       ],
+       [
+        54.7,
+        64.81
+       ],
+       [
+        65.91,
+        78.81
+       ]
+      ],
+      "cues": [],
+      "duration": 79.41
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -14021,7 +15037,52 @@ window.FGW_LORE = {
       "Mara nods slowly. \"I'm going to sit by the fire and watch the two of you, and only interfere a little.\""
      ],
      "audio": "audio/lore/book4-ch82.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.43,
+        12.3
+       ],
+       [
+        12.8,
+        15.13
+       ],
+       [
+        15.63,
+        29.79
+       ],
+       [
+        30.29,
+        34.27
+       ],
+       [
+        34.77,
+        37.42
+       ],
+       [
+        37.92,
+        43.35
+       ],
+       [
+        43.67,
+        72.24
+       ],
+       [
+        72.74,
+        76.09
+       ],
+       [
+        76.59,
+        89.37
+       ],
+       [
+        90.47,
+        97.33
+       ]
+      ],
+      "cues": [],
+      "duration": 97.93
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -14072,7 +15133,56 @@ window.FGW_LORE = {
       "Or you could take the strongbox, tonight, while everyone sleeps, and be gone before Pim tells anybody."
      ],
      "audio": "audio/lore/book4-ch83.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.22,
+        12.62
+       ],
+       [
+        13.12,
+        23.08
+       ],
+       [
+        23.58,
+        25.99
+       ],
+       [
+        26.49,
+        40.43
+       ],
+       [
+        40.93,
+        49.74
+       ],
+       [
+        50.24,
+        54.66
+       ],
+       [
+        55.16,
+        57.67
+       ],
+       [
+        58.17,
+        73.01
+       ],
+       [
+        73.51,
+        77.54
+       ],
+       [
+        78.04,
+        93.61
+       ],
+       [
+        94.71,
+        100.66
+       ]
+      ],
+      "cues": [],
+      "duration": 101.26
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -14184,7 +15294,44 @@ window.FGW_LORE = {
       "Or you could buy up every sack of salt on the back roads now, while it is cheap, and wait for the snow."
      ],
      "audio": "audio/lore/book4-ch85.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.58,
+        11.68
+       ],
+       [
+        12.18,
+        23.85
+       ],
+       [
+        24.35,
+        40.63
+       ],
+       [
+        41.13,
+        50.17
+       ],
+       [
+        50.67,
+        66.8
+       ],
+       [
+        67.3,
+        77.63
+       ],
+       [
+        78.13,
+        85.49
+       ],
+       [
+        86.59,
+        92.69
+       ]
+      ],
+      "cues": [],
+      "duration": 93.29
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -14244,7 +15391,52 @@ window.FGW_LORE = {
       "Vask is waiting."
      ],
      "audio": "audio/lore/book4-ch86.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.39,
+        8.67
+       ],
+       [
+        9.17,
+        28.09
+       ],
+       [
+        28.59,
+        32.05
+       ],
+       [
+        32.55,
+        36.58
+       ],
+       [
+        37.08,
+        51.1
+       ],
+       [
+        51.6,
+        63.37
+       ],
+       [
+        63.87,
+        75.59
+       ],
+       [
+        76.09,
+        79.63
+       ],
+       [
+        80.13,
+        90.99
+       ],
+       [
+        92.09,
+        93.81
+       ]
+      ],
+      "cues": [],
+      "duration": 94.41
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -14414,7 +15606,48 @@ window.FGW_LORE = {
       "You could take your share and vanish into the pines before he looks round. Or you could cough, loudly, and let him know what is waiting for him, and see what the raiders do next."
      ],
      "audio": "audio/lore/book4-ch88.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.41,
+        8.27
+       ],
+       [
+        8.77,
+        22.83
+       ],
+       [
+        23.33,
+        33.93
+       ],
+       [
+        34.43,
+        38.57
+       ],
+       [
+        39.07,
+        47.86
+       ],
+       [
+        48.36,
+        49.98
+       ],
+       [
+        50.48,
+        64.58
+       ],
+       [
+        65.08,
+        74.13
+       ],
+       [
+        75.23,
+        84.91
+       ]
+      ],
+      "cues": [],
+      "duration": 85.51
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -14456,7 +15689,54 @@ window.FGW_LORE = {
       "But the raiders are not finished. They know the pines and they know the roads, and by tomorrow they will be looking for you. You could go to the Works and confess everything before they do. Or you could vanish among the Horde villages, where nobody asks questions and a good story buys a good supper."
      ],
      "audio": "audio/lore/book4-ch89.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.17,
+        11.62
+       ],
+       [
+        12.12,
+        26.75
+       ],
+       [
+        27.25,
+        33.59
+       ],
+       [
+        33.91,
+        39.94
+       ],
+       [
+        40.44,
+        41.04
+       ],
+       [
+        41.54,
+        47.04
+       ],
+       [
+        47.54,
+        56.93
+       ],
+       [
+        57.43,
+        67.94
+       ],
+       [
+        69.04,
+        84.19
+       ]
+      ],
+      "cues": [
+       [
+        40.49,
+        "squelch",
+        1
+       ]
+      ],
+      "duration": 84.79
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -14664,7 +15944,60 @@ window.FGW_LORE = {
       "You could take the whole batch off the wagon tonight, tell Sela everything, and remake them properly. It would take weeks, and cost you the bonus and more. Or you could leave them where they are. Two in twenty. Some always break."
      ],
      "audio": "audio/lore/book4-ch92.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.39,
+        6.16
+       ],
+       [
+        6.66,
+        23.57
+       ],
+       [
+        24.07,
+        28.62
+       ],
+       [
+        29.12,
+        31.15
+       ],
+       [
+        31.65,
+        47.05
+       ],
+       [
+        47.55,
+        50.64
+       ],
+       [
+        51.14,
+        53.49
+       ],
+       [
+        53.99,
+        67.18
+       ],
+       [
+        67.68,
+        76.58
+       ],
+       [
+        77.08,
+        81.43
+       ],
+       [
+        81.93,
+        88.37
+       ],
+       [
+        89.47,
+        101.38
+       ]
+      ],
+      "cues": [],
+      "duration": 101.98
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -14709,7 +16042,44 @@ window.FGW_LORE = {
       "You have one forge, one fire, and one pair of hands. Each order is important. Each one would keep you busy all winter."
      ],
      "audio": "audio/lore/book4-ch93.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.56,
+        8.23
+       ],
+       [
+        8.73,
+        24.07
+       ],
+       [
+        24.57,
+        28.77
+       ],
+       [
+        29.27,
+        31.4
+       ],
+       [
+        31.9,
+        46.51
+       ],
+       [
+        47.01,
+        63.12
+       ],
+       [
+        63.62,
+        73.35
+       ],
+       [
+        74.45,
+        82.0
+       ]
+      ],
+      "cues": [],
+      "duration": 82.6
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -14916,7 +16286,50 @@ window.FGW_LORE = {
       "There are two things you could do with what you have heard. You could write it all down, slowly, in a book that could outlast you. Or you could try to hurry it, to wake the Heart faster, and see what a quicker tick would give the Works."
      ],
      "audio": "audio/lore/book4-ch96.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.41,
+        9.91
+       ],
+       [
+        10.41,
+        25.26
+       ],
+       [
+        25.76,
+        33.48
+       ],
+       [
+        33.98,
+        34.58
+       ],
+       [
+        35.08,
+        40.31
+       ],
+       [
+        40.81,
+        48.0
+       ],
+       [
+        48.5,
+        63.59
+       ],
+       [
+        64.69,
+        76.19
+       ]
+      ],
+      "cues": [
+       [
+        34.03,
+        "tick",
+        1
+       ]
+      ],
+      "duration": 76.79
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -14953,7 +16366,44 @@ window.FGW_LORE = {
       "You could stay and talk until dawn, and hear what a woman who keeps lights has learned. Or you could do what the Works asks, quietly, one jar at a time, and let the marsh grow dark."
      ],
      "audio": "audio/lore/book4-ch97.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.43,
+        10.08
+       ],
+       [
+        10.58,
+        24.94
+       ],
+       [
+        25.44,
+        33.88
+       ],
+       [
+        34.38,
+        39.89
+       ],
+       [
+        40.39,
+        50.52
+       ],
+       [
+        51.02,
+        61.16
+       ],
+       [
+        61.66,
+        71.39
+       ],
+       [
+        72.49,
+        82.58
+       ]
+      ],
+      "cues": [],
+      "duration": 83.18
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -15003,7 +16453,48 @@ window.FGW_LORE = {
       "Whatever you choose, the tower will remember it."
      ],
      "audio": "audio/lore/book4-ch98.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.26,
+        8.01
+       ],
+       [
+        8.51,
+        22.57
+       ],
+       [
+        23.07,
+        35.69
+       ],
+       [
+        36.19,
+        37.2
+       ],
+       [
+        37.7,
+        43.65
+       ],
+       [
+        44.15,
+        62.66
+       ],
+       [
+        63.16,
+        73.82
+       ],
+       [
+        74.32,
+        85.37
+       ],
+       [
+        86.47,
+        89.8
+       ]
+      ],
+      "cues": [],
+      "duration": 90.4
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -15136,7 +16627,48 @@ window.FGW_LORE = {
       "You could treat everyone, and spend what you have, and see what it buys. Or you could treat only the people of the Works, and keep the rest of the supplies for when you need them."
      ],
      "audio": "audio/lore/book4-ch100.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.41,
+        9.36
+       ],
+       [
+        9.86,
+        28.18
+       ],
+       [
+        28.68,
+        29.75
+       ],
+       [
+        30.25,
+        40.92
+       ],
+       [
+        41.42,
+        47.07
+       ],
+       [
+        47.57,
+        53.85
+       ],
+       [
+        54.35,
+        63.21
+       ],
+       [
+        63.71,
+        75.53
+       ],
+       [
+        76.63,
+        86.03
+       ]
+      ],
+      "cues": [],
+      "duration": 86.63
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -15249,7 +16781,48 @@ window.FGW_LORE = {
       "You have a choice to make before the night is out. You could follow the old rules: boiled water, burned cloth, clean hands. Slow, sure, and unlikely to save everyone. Or you could try Juno's rune, and see what a mouse has taught you."
      ],
      "audio": "audio/lore/book4-ch102.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.77,
+        8.53
+       ],
+       [
+        9.03,
+        22.49
+       ],
+       [
+        22.99,
+        28.66
+       ],
+       [
+        29.16,
+        40.21
+       ],
+       [
+        40.71,
+        49.09
+       ],
+       [
+        49.59,
+        50.63
+       ],
+       [
+        51.13,
+        61.16
+       ],
+       [
+        61.66,
+        73.07
+       ],
+       [
+        74.17,
+        87.14
+       ]
+      ],
+      "cues": [],
+      "duration": 87.74
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -15316,7 +16889,48 @@ window.FGW_LORE = {
       "Either way, the hill will not be bare for long."
      ],
      "audio": "audio/lore/book4-ch103.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.86,
+        10.81
+       ],
+       [
+        11.31,
+        28.27
+       ],
+       [
+        28.77,
+        32.78
+       ],
+       [
+        33.28,
+        34.76
+       ],
+       [
+        35.26,
+        41.68
+       ],
+       [
+        42.18,
+        56.96
+       ],
+       [
+        57.46,
+        69.13
+       ],
+       [
+        69.63,
+        78.85
+       ],
+       [
+        79.95,
+        83.02
+       ]
+      ],
+      "cues": [],
+      "duration": 83.62
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -15364,7 +16978,48 @@ window.FGW_LORE = {
       "You could make the soldier dig for you, and see what a dead man can do that a living one cannot. Or you could lay him to rest again, quickly, before the others hear."
      ],
      "audio": "audio/lore/book4-ch104.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.92,
+        9.17
+       ],
+       [
+        9.67,
+        26.73
+       ],
+       [
+        27.23,
+        31.31
+       ],
+       [
+        31.81,
+        32.77
+       ],
+       [
+        33.27,
+        42.45
+       ],
+       [
+        42.95,
+        52.93
+       ],
+       [
+        53.43,
+        61.71
+       ],
+       [
+        62.21,
+        72.36
+       ],
+       [
+        73.46,
+        82.38
+       ]
+      ],
+      "cues": [],
+      "duration": 82.98
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -15418,7 +17073,40 @@ window.FGW_LORE = {
       "You could walk to the Keep and join the healers, and put what you know to a use the living can see. Or you could keep the field honestly, as Crow did, and tend its graves and its beans for whoever needs them."
      ],
      "audio": "audio/lore/book4-ch105.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.64,
+        7.63
+       ],
+       [
+        8.13,
+        21.78
+       ],
+       [
+        22.28,
+        23.22
+       ],
+       [
+        23.72,
+        38.19
+       ],
+       [
+        38.69,
+        43.81
+       ],
+       [
+        44.31,
+        61.63
+       ],
+       [
+        62.73,
+        73.67
+       ]
+      ],
+      "cues": [],
+      "duration": 74.27
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -15459,7 +17147,44 @@ window.FGW_LORE = {
       "Or you could stop before it is too late, and ask what the villagers need from you that is not this."
      ],
      "audio": "audio/lore/book4-ch106.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.09,
+        9.85
+       ],
+       [
+        10.35,
+        21.63
+       ],
+       [
+        22.13,
+        23.05
+       ],
+       [
+        23.55,
+        38.42
+       ],
+       [
+        38.92,
+        52.62
+       ],
+       [
+        53.12,
+        63.65
+       ],
+       [
+        64.15,
+        76.95
+       ],
+       [
+        78.05,
+        83.71
+       ]
+      ],
+      "cues": [],
+      "duration": 84.31
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -15526,7 +17251,48 @@ window.FGW_LORE = {
       "You have one chance to say something that matters. You could command them to stand still and wait, and keep them there. Or you could let them go wherever they like, and see where hundreds of dead feet carry them."
      ],
      "audio": "audio/lore/book4-ch107.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.86,
+        10.38
+       ],
+       [
+        10.88,
+        24.24
+       ],
+       [
+        24.74,
+        27.02
+       ],
+       [
+        27.52,
+        38.12
+       ],
+       [
+        38.62,
+        48.11
+       ],
+       [
+        48.61,
+        53.95
+       ],
+       [
+        54.45,
+        66.55
+       ],
+       [
+        67.05,
+        76.71
+       ],
+       [
+        77.81,
+        88.84
+       ]
+      ],
+      "cues": [],
+      "duration": 89.44
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -15622,7 +17388,48 @@ window.FGW_LORE = {
       "You could stay here and live among these people as a friend. Or you could carry their news back to the Works, which has never heard any of it."
      ],
      "audio": "audio/lore/book4-ch109.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.98,
+        8.33
+       ],
+       [
+        8.83,
+        24.83
+       ],
+       [
+        25.33,
+        26.19
+       ],
+       [
+        26.69,
+        30.8
+       ],
+       [
+        31.3,
+        43.42
+       ],
+       [
+        43.92,
+        53.31
+       ],
+       [
+        53.81,
+        65.31
+       ],
+       [
+        65.81,
+        74.79
+       ],
+       [
+        75.89,
+        83.7
+       ]
+      ],
+      "cues": [],
+      "duration": 84.3
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -15670,7 +17477,44 @@ window.FGW_LORE = {
       "You could keep the books straight, as an honest clerk should, and say what you saw. Or you could skim a little of the brass for yourself, and see how long the Baron stays quiet. Or you could make a far bigger bargain."
      ],
      "audio": "audio/lore/book4-ch110.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.88,
+        10.25
+       ],
+       [
+        10.75,
+        22.59
+       ],
+       [
+        23.09,
+        24.03
+       ],
+       [
+        24.53,
+        35.33
+       ],
+       [
+        35.83,
+        45.02
+       ],
+       [
+        45.52,
+        60.52
+       ],
+       [
+        61.02,
+        70.34
+       ],
+       [
+        71.44,
+        82.62
+       ]
+      ],
+      "cues": [],
+      "duration": 83.22
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -15724,7 +17568,54 @@ window.FGW_LORE = {
       "You could carry the first great trade between the two peoples, and see how far it goes. Or you could teach the Horde children the Works' letters, so the next trade can be written down."
      ],
      "audio": "audio/lore/book4-ch111.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.98,
+        9.72
+       ],
+       [
+        10.22,
+        25.03
+       ],
+       [
+        25.53,
+        26.13
+       ],
+       [
+        26.63,
+        40.35
+       ],
+       [
+        40.85,
+        43.58
+       ],
+       [
+        44.08,
+        55.88
+       ],
+       [
+        56.38,
+        67.24
+       ],
+       [
+        67.74,
+        78.28
+       ],
+       [
+        79.38,
+        89.26
+       ]
+      ],
+      "cues": [
+       [
+        25.58,
+        "click",
+        1
+       ]
+      ],
+      "duration": 89.86
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -15842,7 +17733,44 @@ window.FGW_LORE = {
       "You came to speak for the Works. You could start with Hobb on his hill, or you could wake Mott, and find out whether the stories are true."
      ],
      "audio": "audio/lore/book4-ch113.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.81,
+        11.47
+       ],
+       [
+        11.97,
+        24.49
+       ],
+       [
+        24.99,
+        25.75
+       ],
+       [
+        26.25,
+        40.73
+       ],
+       [
+        41.23,
+        52.23
+       ],
+       [
+        52.73,
+        71.27
+       ],
+       [
+        71.77,
+        83.08
+       ],
+       [
+        84.18,
+        91.46
+       ]
+      ],
+      "cues": [],
+      "duration": 92.06
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -15949,7 +17877,48 @@ window.FGW_LORE = {
       "You could hold the hill with Dunya, and keep the road safe from above. Or you could go after the Iron Captain, into the marsh, where the reeds hide everything and the ground is a trick."
      ],
      "audio": "audio/lore/book4-ch115.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.86,
+        9.02
+       ],
+       [
+        9.52,
+        21.01
+       ],
+       [
+        21.51,
+        36.98
+       ],
+       [
+        37.48,
+        38.53
+       ],
+       [
+        39.03,
+        47.73
+       ],
+       [
+        48.23,
+        55.46
+       ],
+       [
+        55.96,
+        69.46
+       ],
+       [
+        69.96,
+        80.76
+       ],
+       [
+        81.86,
+        91.63
+       ]
+      ],
+      "cues": [],
+      "duration": 92.23
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -15992,7 +17961,54 @@ window.FGW_LORE = {
       "You have until dawn to decide which of them you are. You could guard Tobin's lantern on the hill. You could lead the charge at first light. Or you could slip away into the dark, and let someone else decide how the war ends."
      ],
      "audio": "audio/lore/book4-ch116.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.88,
+        9.93
+       ],
+       [
+        10.43,
+        26.5
+       ],
+       [
+        27.0,
+        27.6
+       ],
+       [
+        28.1,
+        40.15
+       ],
+       [
+        40.65,
+        48.49
+       ],
+       [
+        48.81,
+        55.46
+       ],
+       [
+        55.96,
+        65.19
+       ],
+       [
+        65.69,
+        75.81
+       ],
+       [
+        76.91,
+        88.58
+       ]
+      ],
+      "cues": [
+       [
+        27.05,
+        "tick",
+        1
+       ]
+      ],
+      "duration": 89.18
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -16219,7 +18235,50 @@ window.FGW_LORE = {
       "You could sit with a dying man until the bell stops, and be there at the end. You could run the wounded back under the arrows, one after another, as fast as your legs will carry you. Or you could crawl out alone between the lines to the one who is calling."
      ],
      "audio": "audio/lore/book4-ch119.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.26,
+        8.16
+       ],
+       [
+        8.66,
+        24.88
+       ],
+       [
+        25.38,
+        25.98
+       ],
+       [
+        26.48,
+        32.72
+       ],
+       [
+        33.22,
+        45.42
+       ],
+       [
+        45.92,
+        57.91
+       ],
+       [
+        58.41,
+        68.84
+       ],
+       [
+        69.94,
+        83.0
+       ]
+      ],
+      "cues": [
+       [
+        25.43,
+        "clang",
+        1
+       ]
+      ],
+      "duration": 83.6
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -16266,7 +18325,48 @@ window.FGW_LORE = {
       "You could go to him and heal him, whoever he is, and see what comes of it. Or you could stay in the long room and teach the monks to stitch, so every bed has a pair of hands."
      ],
      "audio": "audio/lore/book4-ch120.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.01,
+        9.93
+       ],
+       [
+        10.43,
+        26.09
+       ],
+       [
+        26.59,
+        38.47
+       ],
+       [
+        38.97,
+        39.85
+       ],
+       [
+        40.35,
+        45.06
+       ],
+       [
+        45.56,
+        54.69
+       ],
+       [
+        55.19,
+        64.19
+       ],
+       [
+        64.69,
+        75.42
+       ],
+       [
+        76.52,
+        86.14
+       ]
+      ],
+      "cues": [],
+      "duration": 86.74
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -16417,7 +18517,44 @@ window.FGW_LORE = {
       "You can feel it clearly now. Half the cloud is yours. Half is his. And the whole cloud, if you want it, could be pulled onto yourself. You could hold your half until dawn, as steadily as you can. Or you could pull it all."
      ],
      "audio": "audio/lore/book4-ch122.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.94,
+        9.02
+       ],
+       [
+        9.52,
+        23.38
+       ],
+       [
+        23.88,
+        24.78
+       ],
+       [
+        25.28,
+        35.99
+       ],
+       [
+        36.49,
+        47.33
+       ],
+       [
+        47.83,
+        60.99
+       ],
+       [
+        61.49,
+        71.13
+       ],
+       [
+        72.23,
+        83.9
+       ]
+      ],
+      "cues": [],
+      "duration": 84.5
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -16580,7 +18717,44 @@ window.FGW_LORE = {
       "You could take the crown and hold the gate for as long as you like. You could wear it into the throne room, where the old King is sleeping. Or you could do something stranger: leave the crown where it lies, or lock it away somewhere it will never be found, or walk out into the valley with a lantern and a friend."
      ],
      "audio": "audio/lore/book4-ch125.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.15,
+        9.25
+       ],
+       [
+        9.75,
+        25.13
+       ],
+       [
+        25.63,
+        27.3
+       ],
+       [
+        27.8,
+        39.02
+       ],
+       [
+        39.52,
+        44.16
+       ],
+       [
+        44.66,
+        57.41
+       ],
+       [
+        57.91,
+        68.56
+       ],
+       [
+        69.66,
+        84.81
+       ]
+      ],
+      "cues": [],
+      "duration": 85.41
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -16668,15 +18842,15 @@ window.FGW_LORE = {
        ],
        [
         51.28,
-        57.93
+        57.83
        ],
        [
-        58.43,
-        69.95
+        58.33,
+        69.85
        ],
        [
-        71.05,
-        74.51
+        70.95,
+        74.4
        ]
       ],
       "cues": [
@@ -16686,7 +18860,7 @@ window.FGW_LORE = {
         1
        ]
       ],
-      "duration": 75.11
+      "duration": 75.0
      },
      "prompts": [],
      "kind": "end:trap",
@@ -16708,7 +18882,44 @@ window.FGW_LORE = {
       "The night is very still. You could carry it to Tobin before dawn and warn him in plain words. You could use it, quietly, to bargain with both sides. Or you could go to the meeting alone, and find out who is so interested in you."
      ],
      "audio": "audio/lore/book4-ch128.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.05,
+        11.62
+       ],
+       [
+        12.12,
+        23.0
+       ],
+       [
+        23.5,
+        24.52
+       ],
+       [
+        25.02,
+        31.7
+       ],
+       [
+        32.2,
+        41.39
+       ],
+       [
+        41.89,
+        55.97
+       ],
+       [
+        56.47,
+        66.86
+       ],
+       [
+        67.96,
+        80.19
+       ]
+      ],
+      "cues": [],
+      "duration": 80.79
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -16893,7 +19104,44 @@ window.FGW_LORE = {
       "You could go with the tank as its mechanic and keep it running through the gate. Or you could stay and keep the foundry going, and trust that someone else will drive."
      ],
      "audio": "audio/lore/book4-ch131.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.05,
+        10.49
+       ],
+       [
+        10.99,
+        25.26
+       ],
+       [
+        25.76,
+        28.04
+       ],
+       [
+        28.54,
+        37.84
+       ],
+       [
+        38.34,
+        47.2
+       ],
+       [
+        47.7,
+        61.48
+       ],
+       [
+        61.98,
+        72.2
+       ],
+       [
+        73.3,
+        82.21
+       ]
+      ],
+      "cues": [],
+      "duration": 82.81
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -16953,7 +19201,48 @@ window.FGW_LORE = {
       "You could carry the first word of a truce to the King, plainly, as you were asked. Or you could promise the captains anything at all to end the war fast, and trust you can keep every word."
      ],
      "audio": "audio/lore/book4-ch132.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.07,
+        7.61
+       ],
+       [
+        8.11,
+        20.95
+       ],
+       [
+        21.45,
+        22.35
+       ],
+       [
+        22.85,
+        33.63
+       ],
+       [
+        34.13,
+        37.33
+       ],
+       [
+        37.83,
+        50.19
+       ],
+       [
+        50.69,
+        57.34
+       ],
+       [
+        57.84,
+        71.82
+       ],
+       [
+        72.92,
+        83.26
+       ]
+      ],
+      "cues": [],
+      "duration": 83.86
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -16999,7 +19288,40 @@ window.FGW_LORE = {
       "Or it can trade in something worth more than wool and honey. Because everybody who comes through your door also brings news, whether they mean to or not. Who is buying iron. Who is short of money. Which councillor is quarrelling with which. In a new valley, with a new council and an old war only just over, knowing things first is worth a great deal."
      ],
      "audio": "audio/lore/book4-ch133.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.2,
+        12.24
+       ],
+       [
+        12.74,
+        24.79
+       ],
+       [
+        25.29,
+        44.75
+       ],
+       [
+        45.25,
+        55.83
+       ],
+       [
+        56.33,
+        67.23
+       ],
+       [
+        67.73,
+        74.19
+       ],
+       [
+        75.29,
+        92.77
+       ]
+      ],
+      "cues": [],
+      "duration": 93.37
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -17075,7 +19397,44 @@ window.FGW_LORE = {
       "You could keep the watch strict, and make it the best in the valley. You could take the captain's badge and the long summer it brings. Or you could chase the cattle thieves into the hills yourself, alone."
      ],
      "audio": "audio/lore/book4-ch134.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.98,
+        8.97
+       ],
+       [
+        9.47,
+        24.45
+       ],
+       [
+        24.95,
+        25.91
+       ],
+       [
+        26.41,
+        33.24
+       ],
+       [
+        33.74,
+        44.08
+       ],
+       [
+        44.58,
+        58.92
+       ],
+       [
+        59.42,
+        70.11
+       ],
+       [
+        71.21,
+        81.47
+       ]
+      ],
+      "cues": [],
+      "duration": 82.07
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -17318,7 +19677,52 @@ window.FGW_LORE = {
       "It is still raining. Nobody at the gate has moved."
      ],
      "audio": "audio/lore/book4-ch138.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.79,
+        7.48
+       ],
+       [
+        7.98,
+        20.91
+       ],
+       [
+        21.41,
+        31.75
+       ],
+       [
+        32.25,
+        35.48
+       ],
+       [
+        35.98,
+        45.45
+       ],
+       [
+        45.95,
+        57.09
+       ],
+       [
+        57.59,
+        64.4
+       ],
+       [
+        64.9,
+        72.17
+       ],
+       [
+        72.67,
+        83.89
+       ],
+       [
+        84.99,
+        88.75
+       ]
+      ],
+      "cues": [],
+      "duration": 89.35
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -17499,7 +19903,48 @@ window.FGW_LORE = {
       "You could send your students to every village, and trust what they have learned. You could stay and make the medicines yourself. Or you could go out to the fever villages, in person, with a bag and a clean cloth."
      ],
      "audio": "audio/lore/book4-ch144.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.11,
+        8.08
+       ],
+       [
+        8.58,
+        21.68
+       ],
+       [
+        22.18,
+        26.02
+       ],
+       [
+        26.52,
+        27.46
+       ],
+       [
+        27.96,
+        33.17
+       ],
+       [
+        33.67,
+        44.25
+       ],
+       [
+        44.75,
+        57.14
+       ],
+       [
+        57.64,
+        70.44
+       ],
+       [
+        71.54,
+        82.59
+       ]
+      ],
+      "cues": [],
+      "duration": 83.19
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -17625,7 +20070,48 @@ window.FGW_LORE = {
       "You could stay and keep the rings for the valley. You could take the maps back to Lisk and go out with him, to the twelfth and the thirteenth. Or you could do something a little more daring."
      ],
      "audio": "audio/lore/book4-ch147.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.07,
+        8.67
+       ],
+       [
+        9.17,
+        26.24
+       ],
+       [
+        26.74,
+        27.74
+       ],
+       [
+        28.24,
+        38.4
+       ],
+       [
+        38.9,
+        43.7
+       ],
+       [
+        44.2,
+        50.66
+       ],
+       [
+        51.16,
+        63.56
+       ],
+       [
+        64.06,
+        75.02
+       ],
+       [
+        76.12,
+        85.53
+       ]
+      ],
+      "cues": [],
+      "duration": 86.13
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -18012,7 +20498,54 @@ window.FGW_LORE = {
       "It is a good trade, and quiet, and nobody will ever call it a crime. But it could grow into something larger, a business of secrets that the whole valley depends on. Or you could give it up, today, and go straight."
      ],
      "audio": "audio/lore/book4-ch152.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.13,
+        7.8
+       ],
+       [
+        8.3,
+        23.57
+       ],
+       [
+        24.07,
+        34.42
+       ],
+       [
+        34.92,
+        35.52
+       ],
+       [
+        36.02,
+        42.84
+       ],
+       [
+        43.34,
+        46.83
+       ],
+       [
+        47.33,
+        57.4
+       ],
+       [
+        57.9,
+        70.58
+       ],
+       [
+        71.68,
+        83.41
+       ]
+      ],
+      "cues": [
+       [
+        34.97,
+        "click",
+        1
+       ]
+      ],
+      "duration": 84.01
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -18340,7 +20873,48 @@ window.FGW_LORE = {
       "Tobin's soldiers would not like it. The Horde is the enemy. But the gold is real, and so are the feet."
      ],
      "audio": "audio/lore/book4-ch158.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.24,
+        14.18
+       ],
+       [
+        14.68,
+        32.64
+       ],
+       [
+        33.14,
+        43.04
+       ],
+       [
+        43.54,
+        58.11
+       ],
+       [
+        58.61,
+        63.69
+       ],
+       [
+        64.19,
+        73.81
+       ],
+       [
+        74.31,
+        83.55
+       ],
+       [
+        84.05,
+        94.95
+       ],
+       [
+        96.05,
+        102.41
+       ]
+      ],
+      "cues": [],
+      "duration": 103.01
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -18508,7 +21082,48 @@ window.FGW_LORE = {
       "Or you could load your cart and follow them through. They need bread on the other side too."
      ],
      "audio": "audio/lore/book4-ch160.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.24,
+        13.13
+       ],
+       [
+        13.63,
+        31.57
+       ],
+       [
+        32.07,
+        41.48
+       ],
+       [
+        41.98,
+        49.04
+       ],
+       [
+        49.54,
+        51.89
+       ],
+       [
+        52.39,
+        71.85
+       ],
+       [
+        72.35,
+        78.15
+       ],
+       [
+        78.65,
+        89.25
+       ],
+       [
+        90.35,
+        95.45
+       ]
+      ],
+      "cues": [],
+      "duration": 96.05
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -18686,7 +21301,44 @@ window.FGW_LORE = {
       "You could learn to bake and keep the shop with Linnet. Or you could bake for the Horde companies, and learn their ways with every sack."
      ],
      "audio": "audio/lore/book4-ch163.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.37,
+        11.51
+       ],
+       [
+        12.01,
+        26.22
+       ],
+       [
+        26.72,
+        27.47
+       ],
+       [
+        27.97,
+        39.45
+       ],
+       [
+        39.95,
+        48.99
+       ],
+       [
+        49.49,
+        63.53
+       ],
+       [
+        64.03,
+        73.28
+       ],
+       [
+        74.38,
+        81.53
+       ]
+      ],
+      "cues": [],
+      "duration": 82.13
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -18730,7 +21382,48 @@ window.FGW_LORE = {
       "You could walk away with what you have, now, while the pile is high. Or you could bet everything on one more throw and see what the dice have to say."
      ],
      "audio": "audio/lore/book4-ch164.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.07,
+        10.81
+       ],
+       [
+        11.31,
+        22.61
+       ],
+       [
+        23.11,
+        24.14
+       ],
+       [
+        24.64,
+        34.26
+       ],
+       [
+        34.76,
+        44.3
+       ],
+       [
+        44.8,
+        46.37
+       ],
+       [
+        46.87,
+        61.12
+       ],
+       [
+        61.62,
+        72.16
+       ],
+       [
+        73.26,
+        81.45
+       ]
+      ],
+      "cues": [],
+      "duration": 82.05
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -18771,7 +21464,54 @@ window.FGW_LORE = {
       "You could work off the debt on the night watch, one cold hour at a time. Or you could slip away before dawn, and hope nobody counts the heads at breakfast."
      ],
      "audio": "audio/lore/book4-ch165.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.35,
+        8.1
+       ],
+       [
+        8.6,
+        18.77
+       ],
+       [
+        19.27,
+        19.87
+       ],
+       [
+        20.37,
+        32.98
+       ],
+       [
+        33.48,
+        39.38
+       ],
+       [
+        39.88,
+        49.33
+       ],
+       [
+        49.83,
+        62.93
+       ],
+       [
+        63.43,
+        73.58
+       ],
+       [
+        74.68,
+        83.34
+       ]
+      ],
+      "cues": [
+       [
+        19.32,
+        "click",
+        1
+       ]
+      ],
+      "duration": 83.94
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -18817,7 +21557,48 @@ window.FGW_LORE = {
       "You could help Grub's village through the winter. Or you could teach the children the meadow's songs, and let the grain look after itself."
      ],
      "audio": "audio/lore/book4-ch166.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.09,
+        8.99
+       ],
+       [
+        9.49,
+        22.7
+       ],
+       [
+        23.2,
+        24.13
+       ],
+       [
+        24.63,
+        34.54
+       ],
+       [
+        35.04,
+        44.62
+       ],
+       [
+        45.12,
+        53.35
+       ],
+       [
+        53.85,
+        61.79
+       ],
+       [
+        62.29,
+        73.53
+       ],
+       [
+        74.63,
+        82.1
+       ]
+      ],
+      "cues": [],
+      "duration": 82.7
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -18864,7 +21645,44 @@ window.FGW_LORE = {
       "You could share your rations with the young guards and keep their spirits up. Or you could send the young ones home and hold the line with the old hands. Or you could take a lantern, and go into the mist to see where they are coming from."
      ],
      "audio": "audio/lore/book4-ch167.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.37,
+        10.79
+       ],
+       [
+        11.29,
+        24.83
+       ],
+       [
+        25.33,
+        26.23
+       ],
+       [
+        26.73,
+        39.04
+       ],
+       [
+        39.54,
+        43.76
+       ],
+       [
+        44.26,
+        56.93
+       ],
+       [
+        57.43,
+        69.66
+       ],
+       [
+        70.76,
+        82.45
+       ]
+      ],
+      "cues": [],
+      "duration": 83.05
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -18916,7 +21734,54 @@ window.FGW_LORE = {
       "You could mark the place and bring back word to the Keep. You could step where they stepped and find out what is on the other side. Or you could do something much larger."
      ],
      "audio": "audio/lore/book4-ch168.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.13,
+        8.55
+       ],
+       [
+        9.05,
+        20.82
+       ],
+       [
+        21.32,
+        22.34
+       ],
+       [
+        22.84,
+        37.26
+       ],
+       [
+        37.76,
+        44.29
+       ],
+       [
+        44.79,
+        50.38
+       ],
+       [
+        50.88,
+        61.51
+       ],
+       [
+        62.01,
+        71.95
+       ],
+       [
+        73.05,
+        81.81
+       ]
+      ],
+      "cues": [
+       [
+        21.37,
+        "tap",
+        2
+       ]
+      ],
+      "duration": 82.41
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -18954,7 +21819,44 @@ window.FGW_LORE = {
       "You could try to step back through the mist, ahead of yourself, if you know how. Or you could follow the smoke from the camp back to the Keep, the long way."
      ],
      "audio": "audio/lore/book4-ch169.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.6,
+        9.46
+       ],
+       [
+        9.96,
+        24.17
+       ],
+       [
+        24.67,
+        25.61
+       ],
+       [
+        26.11,
+        35.03
+       ],
+       [
+        35.53,
+        51.34
+       ],
+       [
+        51.84,
+        62.97
+       ],
+       [
+        63.47,
+        74.07
+       ],
+       [
+        75.17,
+        83.43
+       ]
+      ],
+      "cues": [],
+      "duration": 84.03
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -18994,7 +21896,58 @@ window.FGW_LORE = {
       "You could work off the contract, gear by gear, and learn everything the smiths know. Or you could break it, pay the fine, and keep your own hands your own."
      ],
      "audio": "audio/lore/book4-ch170.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.52,
+        10.17
+       ],
+       [
+        10.67,
+        20.82
+       ],
+       [
+        21.32,
+        27.76
+       ],
+       [
+        28.26,
+        29.28
+       ],
+       [
+        29.78,
+        42.26
+       ],
+       [
+        42.76,
+        48.03
+       ],
+       [
+        48.53,
+        57.58
+       ],
+       [
+        58.08,
+        68.98
+       ],
+       [
+        69.48,
+        79.55
+       ],
+       [
+        80.65,
+        89.33
+       ]
+      ],
+      "cues": [
+       [
+        28.31,
+        "tap",
+        2
+       ]
+      ],
+      "duration": 89.93
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -19040,7 +21993,48 @@ window.FGW_LORE = {
       "You could keep it secret and learn what it knows alone. Or you could show it to Juno and ask what it is, and see what a rune-reader makes of a light that does not go out."
      ],
      "audio": "audio/lore/book4-ch171.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.2,
+        9.36
+       ],
+       [
+        9.86,
+        21.33
+       ],
+       [
+        21.83,
+        36.14
+       ],
+       [
+        36.64,
+        37.53
+       ],
+       [
+        38.03,
+        41.9
+       ],
+       [
+        42.4,
+        50.84
+       ],
+       [
+        51.34,
+        64.33
+       ],
+       [
+        64.83,
+        74.56
+       ],
+       [
+        75.66,
+        84.77
+       ]
+      ],
+      "cues": [],
+      "duration": 85.37
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -19082,7 +22076,48 @@ window.FGW_LORE = {
       "You could talk them into settling as farmers in the empty houses, and see what comes of it. Or you could hold the old wall against them with Tomas, and send them on their way."
      ],
      "audio": "audio/lore/book4-ch172.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.24,
+        11.11
+       ],
+       [
+        11.61,
+        26.5
+       ],
+       [
+        27.0,
+        28.02
+       ],
+       [
+        28.52,
+        38.76
+       ],
+       [
+        39.26,
+        42.63
+       ],
+       [
+        43.13,
+        50.44
+       ],
+       [
+        50.94,
+        65.9
+       ],
+       [
+        66.4,
+        76.49
+       ],
+       [
+        77.59,
+        87.17
+       ]
+      ],
+      "cues": [],
+      "duration": 87.77
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -19124,7 +22159,44 @@ window.FGW_LORE = {
       "The yard is full of noise. You could mix the batches together, in mixed squads, and let them learn each other. Or you could keep them apart, each with its own captain, until the quarrel cools."
      ],
      "audio": "audio/lore/book4-ch173.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.22,
+        10.1
+       ],
+       [
+        10.6,
+        28.78
+       ],
+       [
+        29.28,
+        30.15
+       ],
+       [
+        30.65,
+        36.78
+       ],
+       [
+        37.28,
+        43.18
+       ],
+       [
+        43.68,
+        57.5
+       ],
+       [
+        58.0,
+        70.1
+       ],
+       [
+        71.2,
+        81.46
+       ]
+      ],
+      "cues": [],
+      "duration": 82.06
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -19165,7 +22237,48 @@ window.FGW_LORE = {
       "You could heal him and let him go home. Or you could hand him to Tobin as a prisoner, and let the war decide what he is worth."
      ],
      "audio": "audio/lore/book4-ch174.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.35,
+        11.19
+       ],
+       [
+        11.69,
+        25.32
+       ],
+       [
+        25.82,
+        26.7
+       ],
+       [
+        27.2,
+        37.02
+       ],
+       [
+        37.52,
+        46.39
+       ],
+       [
+        46.89,
+        54.89
+       ],
+       [
+        55.39,
+        67.51
+       ],
+       [
+        68.01,
+        78.42
+       ],
+       [
+        79.52,
+        86.56
+       ]
+      ],
+      "cues": [],
+      "duration": 87.16
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -19214,7 +22327,48 @@ window.FGW_LORE = {
       "You could keep your word, whatever it costs. Or you could break it, and run back through the gate before anyone counts the list."
      ],
      "audio": "audio/lore/book4-ch175.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.5,
+        9.23
+       ],
+       [
+        9.73,
+        24.32
+       ],
+       [
+        24.82,
+        25.82
+       ],
+       [
+        26.32,
+        37.0
+       ],
+       [
+        37.5,
+        42.15
+       ],
+       [
+        42.65,
+        50.44
+       ],
+       [
+        50.94,
+        63.94
+       ],
+       [
+        64.44,
+        75.4
+       ],
+       [
+        76.5,
+        83.48
+       ]
+      ],
+      "cues": [],
+      "duration": 84.08
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -19259,7 +22413,44 @@ window.FGW_LORE = {
       "You can see only two ways. You could dig the tank out under the arrows, as fast as your hands will go. Or you could leave it, and get the crew out before the archers stop laughing."
      ],
      "audio": "audio/lore/book4-ch176.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.43,
+        10.19
+       ],
+       [
+        10.69,
+        21.93
+       ],
+       [
+        22.43,
+        23.37
+       ],
+       [
+        23.87,
+        37.95
+       ],
+       [
+        38.45,
+        44.16
+       ],
+       [
+        44.66,
+        57.37
+       ],
+       [
+        57.87,
+        68.54
+       ],
+       [
+        69.64,
+        79.5
+       ]
+      ],
+      "cues": [],
+      "duration": 80.1
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -19301,7 +22492,48 @@ window.FGW_LORE = {
       "You could vanish into the Horde camps tonight and start again, alone. Or you could sell one more secret, the biggest yet, and see how far the money carries you."
      ],
      "audio": "audio/lore/book4-ch177.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.45,
+        8.21
+       ],
+       [
+        8.71,
+        23.68
+       ],
+       [
+        24.18,
+        25.14
+       ],
+       [
+        25.64,
+        32.36
+       ],
+       [
+        32.86,
+        40.5
+       ],
+       [
+        41.0,
+        57.19
+       ],
+       [
+        57.69,
+        68.17
+       ],
+       [
+        68.67,
+        80.14
+       ],
+       [
+        81.24,
+        90.25
+       ]
+      ],
+      "cues": [],
+      "duration": 90.85
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -19465,7 +22697,48 @@ window.FGW_LORE = {
       "You could bring them back for a trial, with the watch behind you. Or you could follow them over the last ridge alone, and see what is on the other side."
      ],
      "audio": "audio/lore/book4-ch181.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.07,
+        10.25
+       ],
+       [
+        10.75,
+        24.34
+       ],
+       [
+        24.84,
+        25.74
+       ],
+       [
+        26.24,
+        34.96
+       ],
+       [
+        35.46,
+        38.45
+       ],
+       [
+        38.95,
+        46.35
+       ],
+       [
+        46.85,
+        61.79
+       ],
+       [
+        62.29,
+        72.51
+       ],
+       [
+        73.61,
+        81.52
+       ]
+      ],
+      "cues": [],
+      "duration": 82.12
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -19571,7 +22844,44 @@ window.FGW_LORE = {
       "You know the old way: boiled water, burned bedding, clean hands, and the patience of a stone. You could do all of that, as you always have. Or you could stay in the sick houses day and night, and see if it makes any difference."
      ],
      "audio": "audio/lore/book4-ch183.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.37,
+        9.95
+       ],
+       [
+        10.45,
+        23.87
+       ],
+       [
+        24.37,
+        25.42
+       ],
+       [
+        25.92,
+        37.78
+       ],
+       [
+        38.28,
+        42.87
+       ],
+       [
+        43.37,
+        58.21
+       ],
+       [
+        58.71,
+        68.66
+       ],
+       [
+        69.76,
+        81.7
+       ]
+      ],
+      "cues": [],
+      "duration": 82.3
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -19608,7 +22918,50 @@ window.FGW_LORE = {
       "You could get up, thinner and wiser, and go back to the Keep. Or you could stay on and run the camp, now that you are strong enough to stand."
      ],
      "audio": "audio/lore/book4-ch184.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.98,
+        9.21
+       ],
+       [
+        9.71,
+        27.3
+       ],
+       [
+        27.8,
+        28.4
+       ],
+       [
+        28.9,
+        43.85
+       ],
+       [
+        44.35,
+        50.56
+       ],
+       [
+        51.06,
+        62.03
+       ],
+       [
+        62.53,
+        71.21
+       ],
+       [
+        72.31,
+        79.95
+       ]
+      ],
+      "cues": [
+       [
+        27.85,
+        "tick",
+        1
+       ]
+      ],
+      "duration": 80.55
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -19644,7 +22997,50 @@ window.FGW_LORE = {
       "You could give the purse back, in front of the whole council. Or you could keep it, and vote however he likes, from now on, for ever."
      ],
      "audio": "audio/lore/book4-ch185.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.15,
+        9.17
+       ],
+       [
+        9.67,
+        22.1
+       ],
+       [
+        22.6,
+        23.2
+       ],
+       [
+        23.7,
+        34.33
+       ],
+       [
+        34.83,
+        46.41
+       ],
+       [
+        46.91,
+        58.73
+       ],
+       [
+        59.23,
+        73.61
+       ],
+       [
+        74.71,
+        82.05
+       ]
+      ],
+      "cues": [
+       [
+        22.65,
+        "click",
+        1
+       ]
+      ],
+      "duration": 82.65
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -19684,7 +23080,44 @@ window.FGW_LORE = {
       "You could forgive the debt and go back to honest trading. Or you could call it in, every coin, on the day it is due, and see what the council does."
      ],
      "audio": "audio/lore/book4-ch187.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.28,
+        10.72
+       ],
+       [
+        11.22,
+        24.0
+       ],
+       [
+        24.5,
+        25.5
+       ],
+       [
+        26.0,
+        34.45
+       ],
+       [
+        34.95,
+        45.09
+       ],
+       [
+        45.59,
+        60.63
+       ],
+       [
+        61.13,
+        71.43
+       ],
+       [
+        72.53,
+        80.89
+       ]
+      ],
+      "cues": [],
+      "duration": 81.49
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -19728,7 +23161,48 @@ window.FGW_LORE = {
       "You could lead your army through the dark reeds and destroy hers. You could share the marsh with her, a court on each shore. Or you could send the crown back with a message that no one saw coming."
      ],
      "audio": "audio/lore/book4-ch189.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.09,
+        9.83
+       ],
+       [
+        10.33,
+        24.47
+       ],
+       [
+        24.97,
+        26.02
+       ],
+       [
+        26.52,
+        36.78
+       ],
+       [
+        37.28,
+        44.4
+       ],
+       [
+        44.9,
+        55.85
+       ],
+       [
+        56.35,
+        66.74
+       ],
+       [
+        67.24,
+        77.9
+       ],
+       [
+        79.0,
+        89.18
+       ]
+      ],
+      "cues": [],
+      "duration": 89.78
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -19780,7 +23254,52 @@ window.FGW_LORE = {
       "You could ask for a place on the Heart's wagon, in the main guard. Or you could ask to guard the stores wagon instead, where the cargo is quieter and the sums are longer."
      ],
      "audio": "audio/lore/book4-ch191.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.03,
+        11.23
+       ],
+       [
+        11.73,
+        25.43
+       ],
+       [
+        25.93,
+        26.93
+       ],
+       [
+        27.43,
+        28.73
+       ],
+       [
+        29.23,
+        41.22
+       ],
+       [
+        41.72,
+        48.63
+       ],
+       [
+        49.13,
+        62.55
+       ],
+       [
+        63.05,
+        72.58
+       ],
+       [
+        73.08,
+        83.62
+       ],
+       [
+        84.72,
+        93.72
+       ]
+      ],
+      "cues": [],
+      "duration": 94.32
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -19821,7 +23340,48 @@ window.FGW_LORE = {
       "You could give a copy to the Works, and let the knowledge spread. Or you could keep the only copy, and decide for yourself who reads it."
      ],
      "audio": "audio/lore/book4-ch192.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.09,
+        9.42
+       ],
+       [
+        9.92,
+        24.58
+       ],
+       [
+        25.08,
+        26.1
+       ],
+       [
+        26.6,
+        34.52
+       ],
+       [
+        35.02,
+        40.71
+       ],
+       [
+        41.21,
+        49.49
+       ],
+       [
+        49.99,
+        63.88
+       ],
+       [
+        64.38,
+        74.66
+       ],
+       [
+        75.76,
+        83.08
+       ]
+      ],
+      "cues": [],
+      "duration": 83.68
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -19864,7 +23424,54 @@ window.FGW_LORE = {
       "You could tell Pim the truth and turn him in. Or you could make him pay it all back, quietly, and keep him on, since nobody counts barrels better."
      ],
      "audio": "audio/lore/book4-ch193.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.24,
+        9.74
+       ],
+       [
+        10.24,
+        23.0
+       ],
+       [
+        23.5,
+        34.85
+       ],
+       [
+        35.35,
+        36.37
+       ],
+       [
+        36.87,
+        44.23
+       ],
+       [
+        44.73,
+        59.52
+       ],
+       [
+        60.02,
+        70.64
+       ],
+       [
+        71.14,
+        80.91
+       ],
+       [
+        82.01,
+        90.12
+       ]
+      ],
+      "cues": [
+       [
+        35.4,
+        "tap",
+        2
+       ]
+      ],
+      "duration": 90.72
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -19907,7 +23514,54 @@ window.FGW_LORE = {
       "You have been looking at the young faces for a quarter of an hour. You could tell them the true story, exactly as it was. Or you could tell it bigger and better, the way stories like it."
      ],
      "audio": "audio/lore/book4-ch194.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.96,
+        10.19
+       ],
+       [
+        10.69,
+        25.09
+       ],
+       [
+        25.59,
+        26.19
+       ],
+       [
+        26.69,
+        37.06
+       ],
+       [
+        37.56,
+        42.47
+       ],
+       [
+        42.97,
+        47.76
+       ],
+       [
+        48.26,
+        58.89
+       ],
+       [
+        59.39,
+        69.84
+       ],
+       [
+        70.94,
+        80.8
+       ]
+      ],
+      "cues": [
+       [
+        25.64,
+        "click",
+        1
+       ]
+      ],
+      "duration": 81.4
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -19949,7 +23603,48 @@ window.FGW_LORE = {
       "You have a breath to decide. You could save the moulds, and the work of a year. Or you could save the workers first, and let the brass take care of itself."
      ],
      "audio": "audio/lore/book4-ch195.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.43,
+        9.78
+       ],
+       [
+        10.28,
+        24.36
+       ],
+       [
+        24.86,
+        25.74
+       ],
+       [
+        26.24,
+        39.15
+       ],
+       [
+        39.65,
+        44.7
+       ],
+       [
+        45.2,
+        54.72
+       ],
+       [
+        55.22,
+        65.37
+       ],
+       [
+        65.87,
+        76.35
+       ],
+       [
+        77.45,
+        85.98
+       ]
+      ],
+      "cues": [],
+      "duration": 86.58
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -19997,7 +23692,48 @@ window.FGW_LORE = {
       "You could teach her to gather her own and show her what each one does. Or you could report her to the wagon guard, as a thief."
      ],
      "audio": "audio/lore/book4-ch196.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.09,
+        8.06
+       ],
+       [
+        8.56,
+        23.94
+       ],
+       [
+        24.44,
+        25.31
+       ],
+       [
+        25.81,
+        37.63
+       ],
+       [
+        38.13,
+        42.58
+       ],
+       [
+        43.08,
+        47.99
+       ],
+       [
+        48.49,
+        63.19
+       ],
+       [
+        63.69,
+        73.67
+       ],
+       [
+        74.77,
+        81.81
+       ]
+      ],
+      "cues": [],
+      "duration": 82.41
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20041,7 +23777,48 @@ window.FGW_LORE = {
       "You could follow the cart in the dark and see where it goes. Or you could wait for morning, and tell Bartle what you saw."
      ],
      "audio": "audio/lore/book4-ch197.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.45,
+        10.68
+       ],
+       [
+        11.18,
+        21.51
+       ],
+       [
+        22.01,
+        22.97
+       ],
+       [
+        23.47,
+        37.37
+       ],
+       [
+        37.87,
+        48.18
+       ],
+       [
+        48.68,
+        53.76
+       ],
+       [
+        54.26,
+        69.32
+       ],
+       [
+        69.82,
+        80.23
+       ],
+       [
+        81.33,
+        88.07
+       ]
+      ],
+      "cues": [],
+      "duration": 88.67
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20079,7 +23856,44 @@ window.FGW_LORE = {
       "You could help him do it openly, with Bartle's blessing. Or you could take the cart back and report it to the captain."
      ],
      "audio": "audio/lore/book4-ch198.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.98,
+        9.89
+       ],
+       [
+        10.39,
+        25.81
+       ],
+       [
+        26.31,
+        27.25
+       ],
+       [
+        27.75,
+        42.6
+       ],
+       [
+        43.1,
+        52.42
+       ],
+       [
+        52.92,
+        56.06
+       ],
+       [
+        56.56,
+        74.95
+       ],
+       [
+        76.05,
+        82.77
+       ]
+      ],
+      "cues": [],
+      "duration": 83.37
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20118,7 +23932,48 @@ window.FGW_LORE = {
       "You could go with Corin to the village yourself. Or you could ask Bartle to send Corin away, and keep the books honest the hard way."
      ],
      "audio": "audio/lore/book4-ch199.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.24,
+        9.17
+       ],
+       [
+        9.67,
+        19.82
+       ],
+       [
+        20.32,
+        21.19
+       ],
+       [
+        21.69,
+        40.48
+       ],
+       [
+        40.98,
+        44.2
+       ],
+       [
+        44.7,
+        57.71
+       ],
+       [
+        58.21,
+        75.23
+       ],
+       [
+        75.73,
+        85.97
+       ],
+       [
+        87.07,
+        94.51
+       ]
+      ],
+      "cues": [],
+      "duration": 95.11
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20156,7 +24011,44 @@ window.FGW_LORE = {
       "Outside, the meadow is quiet. You could close the ledger and go out into the sun. Or you could give Corin the first loaf of the new bread, still warm from the oven."
      ],
      "audio": "audio/lore/book4-ch200.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.47,
+        9.02
+       ],
+       [
+        9.52,
+        20.46
+       ],
+       [
+        20.96,
+        21.96
+       ],
+       [
+        22.46,
+        37.4
+       ],
+       [
+        37.9,
+        44.06
+       ],
+       [
+        44.56,
+        48.69
+       ],
+       [
+        49.19,
+        66.09
+       ],
+       [
+        67.19,
+        76.32
+       ]
+      ],
+      "cues": [],
+      "duration": 76.92
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20195,7 +24087,48 @@ window.FGW_LORE = {
       "You could count the sacks again, alone, and be sure. Or you could sit up in the loft tonight, among the sacks, and see who comes."
      ],
      "audio": "audio/lore/book4-ch201.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.43,
+        9.55
+       ],
+       [
+        10.05,
+        26.45
+       ],
+       [
+        26.95,
+        27.96
+       ],
+       [
+        28.46,
+        33.41
+       ],
+       [
+        33.91,
+        44.57
+       ],
+       [
+        45.07,
+        49.88
+       ],
+       [
+        50.38,
+        67.53
+       ],
+       [
+        68.03,
+        78.31
+       ],
+       [
+        79.41,
+        86.79
+       ]
+      ],
+      "cues": [],
+      "duration": 87.39
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20239,7 +24172,44 @@ window.FGW_LORE = {
       "You could sit up in the loft tonight and find out who it is. Or you could pay the missing sacks yourself, out of your own wage, and say nothing."
      ],
      "audio": "audio/lore/book4-ch202.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.22,
+        9.66
+       ],
+       [
+        10.16,
+        25.09
+       ],
+       [
+        25.59,
+        26.59
+       ],
+       [
+        27.09,
+        36.5
+       ],
+       [
+        37.0,
+        42.72
+       ],
+       [
+        43.22,
+        60.48
+       ],
+       [
+        60.98,
+        71.15
+       ],
+       [
+        72.25,
+        80.21
+       ]
+      ],
+      "cues": [],
+      "duration": 80.81
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20285,7 +24255,58 @@ window.FGW_LORE = {
       "It is not a disaster. It is iron. But she does not know that yet. You could show her where the iron went wrong, as Sela once showed you. Or you could tell her to pour another, and watch."
      ],
      "audio": "audio/lore/book4-ch203.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.98,
+        8.8
+       ],
+       [
+        9.3,
+        24.09
+       ],
+       [
+        24.59,
+        25.19
+       ],
+       [
+        25.69,
+        31.45
+       ],
+       [
+        31.95,
+        38.07
+       ],
+       [
+        38.57,
+        44.73
+       ],
+       [
+        45.23,
+        59.14
+       ],
+       [
+        59.64,
+        69.2
+       ],
+       [
+        69.7,
+        79.22
+       ],
+       [
+        80.32,
+        90.77
+       ]
+      ],
+      "cues": [
+       [
+        24.64,
+        "crack",
+        1
+       ]
+      ],
+      "duration": 91.37
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20325,7 +24346,58 @@ window.FGW_LORE = {
       "You could say it was hers, out loud, in front of everyone. Or you could let the smiths think it was yours, and spare her the staring."
      ],
      "audio": "audio/lore/book4-ch204.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.09,
+        10.17
+       ],
+       [
+        10.67,
+        25.09
+       ],
+       [
+        25.59,
+        26.19
+       ],
+       [
+        26.69,
+        36.72
+       ],
+       [
+        37.22,
+        40.17
+       ],
+       [
+        40.67,
+        46.36
+       ],
+       [
+        46.86,
+        62.1
+       ],
+       [
+        62.6,
+        72.9
+       ],
+       [
+        73.4,
+        83.9
+       ],
+       [
+        85.0,
+        92.38
+       ]
+      ],
+      "cues": [
+       [
+        25.64,
+        "click",
+        1
+       ]
+      ],
+      "duration": 92.98
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20364,7 +24436,54 @@ window.FGW_LORE = {
       "You could call her in, and let her learn at your elbow. Or you could keep working alone, and let the quiet be what it is."
      ],
      "audio": "audio/lore/book4-ch205.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.96,
+        8.7
+       ],
+       [
+        9.2,
+        23.17
+       ],
+       [
+        23.67,
+        24.27
+       ],
+       [
+        24.77,
+        37.46
+       ],
+       [
+        37.96,
+        42.25
+       ],
+       [
+        42.75,
+        57.96
+       ],
+       [
+        58.46,
+        68.79
+       ],
+       [
+        69.29,
+        79.36
+       ],
+       [
+        80.46,
+        87.15
+       ]
+      ],
+      "cues": [
+       [
+        23.72,
+        "clang",
+        1
+       ]
+      ],
+      "duration": 87.75
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20402,7 +24521,44 @@ window.FGW_LORE = {
       "You can see a tall young tree at the edge of the reeds, sturdy and strong. You can see a runner on the road behind you. You could rig a rope round the nearest tree and heave. Or you could send the runner to find Osric, who has built bridges across worse."
      ],
      "audio": "audio/lore/book4-ch206.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.81,
+        9.42
+       ],
+       [
+        9.92,
+        25.88
+       ],
+       [
+        26.38,
+        27.45
+       ],
+       [
+        27.95,
+        36.56
+       ],
+       [
+        37.06,
+        42.35
+       ],
+       [
+        42.85,
+        59.43
+       ],
+       [
+        59.93,
+        70.21
+       ],
+       [
+        71.31,
+        84.39
+       ]
+      ],
+      "cues": [],
+      "duration": 84.99
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20441,7 +24597,48 @@ window.FGW_LORE = {
       "The tank needs a name, and the track needs mending. You could name it The Goose, and let the whole valley sing about it. Or you could keep quiet and fix the tracks."
      ],
      "audio": "audio/lore/book4-ch207.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.03,
+        10.25
+       ],
+       [
+        10.75,
+        22.89
+       ],
+       [
+        23.39,
+        24.29
+       ],
+       [
+        24.79,
+        36.37
+       ],
+       [
+        36.87,
+        44.19
+       ],
+       [
+        44.69,
+        48.78
+       ],
+       [
+        49.28,
+        64.57
+       ],
+       [
+        65.07,
+        73.69
+       ],
+       [
+        74.79,
+        83.69
+       ]
+      ],
+      "cues": [],
+      "duration": 84.29
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20480,7 +24677,54 @@ window.FGW_LORE = {
       "You could leave the tank to the marsh, and count it a fair price. Or you could come back for it in the morning with Osric, and see what can be done."
      ],
      "audio": "audio/lore/book4-ch208.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.71,
+        7.91
+       ],
+       [
+        8.41,
+        25.92
+       ],
+       [
+        26.42,
+        27.02
+       ],
+       [
+        27.52,
+        37.93
+       ],
+       [
+        38.43,
+        44.33
+       ],
+       [
+        44.83,
+        50.13
+       ],
+       [
+        50.63,
+        65.94
+       ],
+       [
+        66.44,
+        76.85
+       ],
+       [
+        77.95,
+        85.85
+       ]
+      ],
+      "cues": [
+       [
+        26.47,
+        "squelch",
+        1
+       ]
+      ],
+      "duration": 86.45
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20516,7 +24760,42 @@ window.FGW_LORE = {
       "Everyone has a place for you at their end of the table. You could sit with Oda and Ivo. Or with Thorne and the wall. Or with Linnet and the market folk."
      ],
      "audio": "audio/lore/book4-ch209.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.81,
+        8.65
+       ],
+       [
+        9.15,
+        23.94
+       ],
+       [
+        24.44,
+        25.04
+       ],
+       [
+        25.54,
+        46.38
+       ],
+       [
+        46.88,
+        64.65
+       ],
+       [
+        65.75,
+        74.63
+       ]
+      ],
+      "cues": [
+       [
+        24.49,
+        "click",
+        1
+       ]
+      ],
+      "duration": 75.23
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20561,7 +24840,40 @@ window.FGW_LORE = {
       "You could sit with Mara and Pim. Or with Sela and Lew. Or with Juno and the wizards. Or you could take a season at the Keep first, to learn what the gate needs."
      ],
      "audio": "audio/lore/book4-ch210.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.92,
+        9.34
+       ],
+       [
+        9.84,
+        29.7
+       ],
+       [
+        30.2,
+        31.26
+       ],
+       [
+        31.76,
+        50.09
+       ],
+       [
+        50.59,
+        60.77
+       ],
+       [
+        61.27,
+        72.17
+       ],
+       [
+        73.27,
+        82.18
+       ]
+      ],
+      "cues": [],
+      "duration": 82.78
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20613,7 +24925,50 @@ window.FGW_LORE = {
       "You could sit with the captains. Or with the Horde folk. Or with the builders. Or you could take a season to learn what the valley needs first."
      ],
      "audio": "audio/lore/book4-ch211.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.35,
+        10.42
+       ],
+       [
+        10.92,
+        30.21
+       ],
+       [
+        30.71,
+        31.31
+       ],
+       [
+        31.81,
+        43.12
+       ],
+       [
+        43.62,
+        48.41
+       ],
+       [
+        48.91,
+        66.57
+       ],
+       [
+        67.07,
+        77.31
+       ],
+       [
+        78.41,
+        86.09
+       ]
+      ],
+      "cues": [
+       [
+        30.76,
+        "click",
+        1
+       ]
+      ],
+      "duration": 86.69
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20665,7 +25020,50 @@ window.FGW_LORE = {
       "You have a place to stand. You could stand with Pim. You could stand with the friend you made on the road. Or you could stand with whoever needs it most."
      ],
      "audio": "audio/lore/book4-ch212.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.13,
+        8.8
+       ],
+       [
+        9.3,
+        25.11
+       ],
+       [
+        25.61,
+        26.21
+       ],
+       [
+        26.71,
+        35.61
+       ],
+       [
+        36.11,
+        46.39
+       ],
+       [
+        46.89,
+        63.76
+       ],
+       [
+        64.26,
+        73.69
+       ],
+       [
+        74.79,
+        83.05
+       ]
+      ],
+      "cues": [
+       [
+        25.66,
+        "tick",
+        1
+       ]
+      ],
+      "duration": 83.65
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20717,7 +25115,50 @@ window.FGW_LORE = {
       "The courtyard is waiting. You could go back and join the squads, readier. Or you could go back and ask Tobin for a place in his own squad."
      ],
      "audio": "audio/lore/book4-ch213.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.26,
+        10.13
+       ],
+       [
+        10.63,
+        26.31
+       ],
+       [
+        26.81,
+        27.83
+       ],
+       [
+        28.33,
+        37.07
+       ],
+       [
+        37.57,
+        46.81
+       ],
+       [
+        47.31,
+        64.03
+       ],
+       [
+        64.53,
+        75.22
+       ],
+       [
+        76.32,
+        84.15
+       ]
+      ],
+      "cues": [
+       [
+        26.86,
+        "tap",
+        2
+       ]
+      ],
+      "duration": 84.75
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20755,7 +25196,50 @@ window.FGW_LORE = {
       "The council is waiting. You could go back to it, readier. Or you could go back and ask the brass works for a share of its own."
      ],
      "audio": "audio/lore/book4-ch214.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.33,
+        11.45
+       ],
+       [
+        11.95,
+        23.51
+       ],
+       [
+        24.01,
+        24.61
+       ],
+       [
+        25.11,
+        38.19
+       ],
+       [
+        38.69,
+        43.87
+       ],
+       [
+        44.37,
+        61.87
+       ],
+       [
+        62.37,
+        72.86
+       ],
+       [
+        73.96,
+        81.11
+       ]
+      ],
+      "cues": [
+       [
+        24.06,
+        "tap",
+        1
+       ]
+      ],
+      "duration": 81.71
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -20794,7 +25278,54 @@ window.FGW_LORE = {
       "You could go back to the Heart, readier. Or you could go back and ask Lisk what the tick says."
      ],
      "audio": "audio/lore/book4-ch215.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.26,
+        11.21
+       ],
+       [
+        11.71,
+        21.97
+       ],
+       [
+        22.47,
+        23.07
+       ],
+       [
+        23.57,
+        35.65
+       ],
+       [
+        36.15,
+        40.37
+       ],
+       [
+        40.87,
+        46.48
+       ],
+       [
+        46.98,
+        64.63
+       ],
+       [
+        65.13,
+        74.36
+       ],
+       [
+        75.46,
+        80.8
+       ]
+      ],
+      "cues": [
+       [
+        22.52,
+        "tick",
+        1
+       ]
+      ],
+      "duration": 81.4
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -21113,11 +25644,11 @@ window.FGW_LORE = {
        ],
        [
         50.14,
-        54.62
+        55.75
        ],
        [
-        55.72,
-        59.73
+        56.85,
+        60.86
        ]
       ],
       "cues": [
@@ -21127,7 +25658,7 @@ window.FGW_LORE = {
         1
        ]
       ],
-      "duration": 60.33
+      "duration": 61.46
      },
      "prompts": [],
      "kind": "end:special",
@@ -26891,7 +31422,44 @@ window.FGW_LORE = {
       "There is a surplus of brass in the stores that nobody has counted. And there is a letter on your table, in a flowing hand, inviting you to dinner. You could sell the Works' surplus quietly, and put the coin in the green book. Or you could accept the Baron's dinner invitation, and see what he has to offer."
      ],
      "audio": "audio/lore/book4-ch318.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.56,
+        9.51
+       ],
+       [
+        10.01,
+        25.09
+       ],
+       [
+        25.59,
+        26.59
+       ],
+       [
+        27.09,
+        31.0
+       ],
+       [
+        31.5,
+        40.14
+       ],
+       [
+        40.64,
+        56.72
+       ],
+       [
+        57.22,
+        65.31
+       ],
+       [
+        66.41,
+        82.41
+       ]
+      ],
+      "cues": [],
+      "duration": 83.01
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -26944,7 +31512,54 @@ window.FGW_LORE = {
       "The coin is good. The risk is real. You could pay her to say nothing, and hope she accepts. Or you could make her your lookout, and see how far she is willing to go."
      ],
      "audio": "audio/lore/book4-ch319.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.3,
+        9.51
+       ],
+       [
+        10.01,
+        25.13
+       ],
+       [
+        25.63,
+        26.23
+       ],
+       [
+        26.73,
+        38.68
+       ],
+       [
+        39.18,
+        44.61
+       ],
+       [
+        45.11,
+        55.11
+       ],
+       [
+        55.61,
+        65.77
+       ],
+       [
+        66.27,
+        76.4
+       ],
+       [
+        77.5,
+        86.85
+       ]
+      ],
+      "cues": [
+       [
+        25.68,
+        "click",
+        1
+       ]
+      ],
+      "duration": 87.45
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -26991,7 +31606,62 @@ window.FGW_LORE = {
       "You could take the share. Or you could take the soup, and say no thank you."
      ],
      "audio": "audio/lore/book4-ch320.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.13,
+        8.87
+       ],
+       [
+        9.37,
+        24.75
+       ],
+       [
+        25.25,
+        25.85
+       ],
+       [
+        26.35,
+        37.88
+       ],
+       [
+        38.38,
+        43.42
+       ],
+       [
+        43.92,
+        49.93
+       ],
+       [
+        50.43,
+        57.94
+       ],
+       [
+        58.44,
+        69.58
+       ],
+       [
+        70.08,
+        80.81
+       ],
+       [
+        81.31,
+        92.29
+       ],
+       [
+        93.39,
+        97.98
+       ]
+      ],
+      "cues": [
+       [
+        25.3,
+        "click",
+        1
+       ]
+      ],
+      "duration": 98.58
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -27030,7 +31700,48 @@ window.FGW_LORE = {
       "You could send her home with her coin. Or you could take it, and wave."
      ],
      "audio": "audio/lore/book4-ch321.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.09,
+        9.4
+       ],
+       [
+        9.9,
+        21.85
+       ],
+       [
+        22.35,
+        23.37
+       ],
+       [
+        23.87,
+        36.61
+       ],
+       [
+        37.11,
+        47.43
+       ],
+       [
+        47.93,
+        51.68
+       ],
+       [
+        52.18,
+        63.98
+       ],
+       [
+        64.48,
+        75.1
+       ],
+       [
+        76.2,
+        80.59
+       ]
+      ],
+      "cues": [],
+      "duration": 81.19
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -27077,7 +31788,48 @@ window.FGW_LORE = {
       "You could keep the toll low and the lamp lit, and let it be a fair price. Or you could raise it every week, and see how much the road will bear."
      ],
      "audio": "audio/lore/book4-ch322.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.18,
+        9.83
+       ],
+       [
+        10.33,
+        23.72
+       ],
+       [
+        24.22,
+        25.18
+       ],
+       [
+        25.68,
+        32.79
+       ],
+       [
+        33.29,
+        44.85
+       ],
+       [
+        45.35,
+        56.55
+       ],
+       [
+        57.05,
+        68.06
+       ],
+       [
+        68.56,
+        79.31
+       ],
+       [
+        80.41,
+        88.52
+       ]
+      ],
+      "cues": [],
+      "duration": 89.12
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -27129,7 +31881,44 @@ window.FGW_LORE = {
       "You could let Pim find out, and talk to you. Or you could move the money before Pim looks any further."
      ],
      "audio": "audio/lore/book4-ch323.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.54,
+        10.1
+       ],
+       [
+        10.6,
+        27.76
+       ],
+       [
+        28.26,
+        29.26
+       ],
+       [
+        29.76,
+        36.27
+       ],
+       [
+        36.77,
+        49.25
+       ],
+       [
+        49.75,
+        68.63
+       ],
+       [
+        69.13,
+        78.88
+       ],
+       [
+        79.98,
+        85.76
+       ]
+      ],
+      "cues": [],
+      "duration": 86.36
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -27177,7 +31966,48 @@ window.FGW_LORE = {
       "The Free Spears have a place by the fire, and an empty chair. You could take the captaincy. Or you could take the pay and no stripes, and see how it feels."
      ],
      "audio": "audio/lore/book4-ch324.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.13,
+        10.32
+       ],
+       [
+        10.82,
+        24.3
+       ],
+       [
+        24.8,
+        25.82
+       ],
+       [
+        26.32,
+        34.53
+       ],
+       [
+        35.03,
+        38.57
+       ],
+       [
+        39.07,
+        46.32
+       ],
+       [
+        46.82,
+        60.71
+       ],
+       [
+        61.21,
+        72.19
+       ],
+       [
+        73.29,
+        82.08
+       ]
+      ],
+      "cues": [],
+      "duration": 82.68
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -27231,7 +32061,52 @@ window.FGW_LORE = {
       "You could take him on and teach him what he needs. Or you could send him away, and keep the grain safe."
      ],
      "audio": "audio/lore/book4-ch325.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.28,
+        11.17
+       ],
+       [
+        11.67,
+        25.56
+       ],
+       [
+        26.06,
+        27.02
+       ],
+       [
+        27.52,
+        36.01
+       ],
+       [
+        36.51,
+        40.22
+       ],
+       [
+        40.72,
+        42.07
+       ],
+       [
+        42.57,
+        58.89
+       ],
+       [
+        59.39,
+        65.94
+       ],
+       [
+        66.44,
+        77.43
+       ],
+       [
+        78.53,
+        84.39
+       ]
+      ],
+      "cues": [],
+      "duration": 84.99
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -27284,7 +32159,54 @@ window.FGW_LORE = {
       "It is a lot. You could ask the quartermaster what it is for. Or you could keep the silver, say nothing, and see how long it lasts."
      ],
      "audio": "audio/lore/book4-ch326.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.28,
+        8.46
+       ],
+       [
+        8.96,
+        21.16
+       ],
+       [
+        21.66,
+        22.26
+       ],
+       [
+        22.76,
+        36.23
+       ],
+       [
+        36.73,
+        42.58
+       ],
+       [
+        43.08,
+        58.99
+       ],
+       [
+        59.49,
+        69.84
+       ],
+       [
+        70.34,
+        81.86
+       ],
+       [
+        82.96,
+        90.49
+       ]
+      ],
+      "cues": [
+       [
+        21.71,
+        "click",
+        1
+       ]
+      ],
+      "duration": 91.09
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -27338,7 +32260,52 @@ window.FGW_LORE = {
       "You could take it. Or you could refuse, and go on."
      ],
      "audio": "audio/lore/book4-ch327.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.79,
+        11.41
+       ],
+       [
+        11.91,
+        28.27
+       ],
+       [
+        28.77,
+        29.81
+       ],
+       [
+        30.31,
+        41.1
+       ],
+       [
+        41.6,
+        45.7
+       ],
+       [
+        46.2,
+        52.24
+       ],
+       [
+        52.74,
+        67.07
+       ],
+       [
+        67.57,
+        77.6
+       ],
+       [
+        78.1,
+        89.17
+       ],
+       [
+        90.27,
+        93.66
+       ]
+      ],
+      "cues": [],
+      "duration": 94.26
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -27377,7 +32344,54 @@ window.FGW_LORE = {
       "You could hold the road for her. Or you could sell it to the Works, and see what they pay."
      ],
      "audio": "audio/lore/book4-ch328.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.09,
+        8.67
+       ],
+       [
+        9.17,
+        20.63
+       ],
+       [
+        21.13,
+        21.73
+       ],
+       [
+        22.23,
+        33.13
+       ],
+       [
+        33.63,
+        41.13
+       ],
+       [
+        41.63,
+        51.08
+       ],
+       [
+        51.58,
+        63.65
+       ],
+       [
+        64.15,
+        75.01
+       ],
+       [
+        76.11,
+        81.06
+       ]
+      ],
+      "cues": [
+       [
+        21.18,
+        "squelch",
+        1
+       ]
+      ],
+      "duration": 81.66
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -27423,7 +32437,50 @@ window.FGW_LORE = {
       "You could fill the chair with the thin boy. Or you could keep it empty, as a warning to anyone who might want it."
      ],
      "audio": "audio/lore/book4-ch329.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.45,
+        9.36
+       ],
+       [
+        9.86,
+        25.37
+       ],
+       [
+        25.87,
+        26.47
+       ],
+       [
+        26.97,
+        37.14
+       ],
+       [
+        37.64,
+        46.18
+       ],
+       [
+        46.68,
+        62.93
+       ],
+       [
+        63.43,
+        74.01
+       ],
+       [
+        75.11,
+        81.62
+       ]
+      ],
+      "cues": [
+       [
+        25.92,
+        "click",
+        1
+       ]
+      ],
+      "duration": 82.22
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -27470,7 +32527,48 @@ window.FGW_LORE = {
       "You could grab Lew's arm and take the blow together, whatever it costs. Or you could wade back and hold the line, with the others who are still standing. Or you could let go, and swim for the far bank alone."
      ],
      "audio": "audio/lore/book4-ch330.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.11,
+        8.21
+       ],
+       [
+        8.71,
+        24.88
+       ],
+       [
+        25.38,
+        26.42
+       ],
+       [
+        26.92,
+        34.41
+       ],
+       [
+        34.91,
+        38.64
+       ],
+       [
+        39.14,
+        54.99
+       ],
+       [
+        55.49,
+        66.89
+       ],
+       [
+        67.39,
+        77.75
+       ],
+       [
+        78.85,
+        89.8
+       ]
+      ],
+      "cues": [],
+      "duration": 90.4
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -27514,7 +32612,44 @@ window.FGW_LORE = {
       "You could stop at the gate and hand the purse back, shaking. Or you could duck into the alley and think about the chest. Or you could keep running, and see how far the road goes."
      ],
      "audio": "audio/lore/book4-ch331.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.5,
+        10.57
+       ],
+       [
+        11.07,
+        22.29
+       ],
+       [
+        22.79,
+        23.84
+       ],
+       [
+        24.34,
+        34.26
+       ],
+       [
+        34.76,
+        49.27
+       ],
+       [
+        49.77,
+        60.11
+       ],
+       [
+        60.61,
+        71.28
+       ],
+       [
+        72.38,
+        81.79
+       ]
+      ],
+      "cues": [],
+      "duration": 82.39
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -27560,7 +32695,48 @@ window.FGW_LORE = {
       "You could put the strongbox back where you found it. You could hide it and walk back slowly, as if you had been out for a stroll. Or you could keep running."
      ],
      "audio": "audio/lore/book4-ch332.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.56,
+        9.17
+       ],
+       [
+        9.67,
+        20.31
+       ],
+       [
+        20.81,
+        21.81
+       ],
+       [
+        22.31,
+        31.32
+       ],
+       [
+        31.82,
+        40.8
+       ],
+       [
+        41.3,
+        54.2
+       ],
+       [
+        54.7,
+        64.9
+       ],
+       [
+        65.4,
+        76.17
+       ],
+       [
+        77.27,
+        85.17
+       ]
+      ],
+      "cues": [],
+      "duration": 85.77
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -27604,7 +32780,44 @@ window.FGW_LORE = {
       "You could put the map back by the fire. You could say you are only borrowing it. Or you could grab it and run for the dark."
      ],
      "audio": "audio/lore/book4-ch333.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.67,
+        9.44
+       ],
+       [
+        9.94,
+        21.95
+       ],
+       [
+        22.45,
+        23.52
+       ],
+       [
+        24.02,
+        34.11
+       ],
+       [
+        34.61,
+        41.63
+       ],
+       [
+        42.13,
+        57.72
+       ],
+       [
+        58.22,
+        68.12
+       ],
+       [
+        69.22,
+        75.96
+       ]
+      ],
+      "cues": [],
+      "duration": 76.56
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -27649,7 +32862,48 @@ window.FGW_LORE = {
       "You could let him go, and read the letter. You could shout for Captain Rook, and tell him everything. Or you could chase the runner into the dark."
      ],
      "audio": "audio/lore/book4-ch334.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.11,
+        9.02
+       ],
+       [
+        9.52,
+        20.95
+       ],
+       [
+        21.45,
+        23.61
+       ],
+       [
+        24.11,
+        31.53
+       ],
+       [
+        32.03,
+        37.87
+       ],
+       [
+        38.37,
+        52.84
+       ],
+       [
+        53.34,
+        64.26
+       ],
+       [
+        64.76,
+        76.45
+       ],
+       [
+        77.55,
+        85.27
+       ]
+      ],
+      "cues": [],
+      "duration": 85.87
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -27694,7 +32948,48 @@ window.FGW_LORE = {
       "You could stop on the slope and shout for the line. You could turn and help the wounded. Or you could run on, alone."
      ],
      "audio": "audio/lore/book4-ch335.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.35,
+        8.59
+       ],
+       [
+        9.09,
+        22.93
+       ],
+       [
+        23.43,
+        24.35
+       ],
+       [
+        24.85,
+        33.66
+       ],
+       [
+        34.16,
+        40.03
+       ],
+       [
+        40.53,
+        54.35
+       ],
+       [
+        54.85,
+        65.2
+       ],
+       [
+        65.7,
+        76.24
+       ],
+       [
+        77.34,
+        84.08
+       ]
+      ],
+      "cues": [],
+      "duration": 84.68
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -27739,7 +33034,48 @@ window.FGW_LORE = {
       "You could stop and look for the thin end. You could raise a white flag. Or you could charge on, alone."
      ],
      "audio": "audio/lore/book4-ch336.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.75,
+        10.47
+       ],
+       [
+        10.97,
+        22.0
+       ],
+       [
+        22.5,
+        23.54
+       ],
+       [
+        24.04,
+        33.04
+       ],
+       [
+        33.54,
+        42.27
+       ],
+       [
+        42.77,
+        57.0
+       ],
+       [
+        57.5,
+        67.59
+       ],
+       [
+        68.09,
+        78.16
+       ],
+       [
+        79.26,
+        85.23
+       ]
+      ],
+      "cues": [],
+      "duration": 85.83
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -27785,7 +33121,58 @@ window.FGW_LORE = {
       "You could pay it back before she finishes counting. You could admit it and ask for time. Or you could keep it, and hope."
      ],
      "audio": "audio/lore/book4-ch337.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.62,
+        10.36
+       ],
+       [
+        10.86,
+        24.45
+       ],
+       [
+        24.95,
+        25.55
+       ],
+       [
+        26.05,
+        33.09
+       ],
+       [
+        33.59,
+        39.38
+       ],
+       [
+        39.88,
+        45.7
+       ],
+       [
+        46.2,
+        59.45
+       ],
+       [
+        59.95,
+        70.66
+       ],
+       [
+        71.16,
+        82.51
+       ],
+       [
+        83.61,
+        90.35
+       ]
+      ],
+      "cues": [
+       [
+        25.0,
+        "click",
+        1
+       ]
+      ],
+      "duration": 90.95
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -27836,7 +33223,48 @@ window.FGW_LORE = {
       "You could put the buttons back and say sorry. You could say you were looking for the digger's shovel. Or you could pocket the sack, and hope she does not look closely."
      ],
      "audio": "audio/lore/book4-ch338.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.58,
+        10.04
+       ],
+       [
+        10.54,
+        21.65
+       ],
+       [
+        22.15,
+        23.11
+       ],
+       [
+        23.61,
+        31.83
+       ],
+       [
+        32.33,
+        41.16
+       ],
+       [
+        41.66,
+        51.37
+       ],
+       [
+        51.87,
+        62.75
+       ],
+       [
+        63.25,
+        73.27
+       ],
+       [
+        74.37,
+        82.95
+       ]
+      ],
+      "cues": [],
+      "duration": 83.55
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -27881,7 +33309,54 @@ window.FGW_LORE = {
       "You could climb back up and tell Oda. You could light the lantern again and look only at the wall. Or you could go deeper into the dark."
      ],
      "audio": "audio/lore/book4-ch339.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.28,
+        8.57
+       ],
+       [
+        9.07,
+        21.63
+       ],
+       [
+        22.13,
+        22.73
+       ],
+       [
+        23.23,
+        31.7
+       ],
+       [
+        32.2,
+        40.33
+       ],
+       [
+        40.83,
+        51.69
+       ],
+       [
+        52.19,
+        64.03
+       ],
+       [
+        64.53,
+        74.45
+       ],
+       [
+        75.55,
+        82.89
+       ]
+      ],
+      "cues": [
+       [
+        22.18,
+        "tick",
+        1
+       ]
+      ],
+      "duration": 83.49
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -28821,7 +34296,48 @@ window.FGW_LORE = {
       "You could say the kind thing. Or you could push her harder, because the drill will not wait."
      ],
      "audio": "audio/lore/book4-ch360.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.13,
+        8.74
+       ],
+       [
+        9.24,
+        22.74
+       ],
+       [
+        23.24,
+        24.8
+       ],
+       [
+        25.3,
+        31.0
+       ],
+       [
+        31.5,
+        40.22
+       ],
+       [
+        40.72,
+        46.27
+       ],
+       [
+        46.77,
+        63.83
+       ],
+       [
+        64.33,
+        75.23
+       ],
+       [
+        76.33,
+        81.67
+       ]
+      ],
+      "cues": [],
+      "duration": 82.27
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -28862,7 +34378,48 @@ window.FGW_LORE = {
       "You could say the kind thing, and let her take her time. Or you could push her harder, and tell her the line needs her now."
      ],
      "audio": "audio/lore/book4-ch361.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.47,
+        8.85
+       ],
+       [
+        9.35,
+        19.27
+       ],
+       [
+        19.77,
+        20.7
+       ],
+       [
+        21.2,
+        30.38
+       ],
+       [
+        30.88,
+        39.9
+       ],
+       [
+        40.4,
+        43.48
+       ],
+       [
+        43.98,
+        58.06
+       ],
+       [
+        58.56,
+        69.41
+       ],
+       [
+        70.51,
+        77.23
+       ]
+      ],
+      "cues": [],
+      "duration": 77.83
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -28902,7 +34459,52 @@ window.FGW_LORE = {
       "You could say the kind thing, and let her blow it again at her own pace. Or you could push her harder, and put her at the head of the next drill."
      ],
      "audio": "audio/lore/book4-ch362.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.09,
+        8.14
+       ],
+       [
+        8.64,
+        19.93
+       ],
+       [
+        20.43,
+        21.39
+       ],
+       [
+        21.89,
+        29.59
+       ],
+       [
+        30.09,
+        37.47
+       ],
+       [
+        37.97,
+        41.77
+       ],
+       [
+        42.27,
+        55.54
+       ],
+       [
+        56.04,
+        65.03
+       ],
+       [
+        65.53,
+        76.55
+       ],
+       [
+        77.65,
+        85.36
+       ]
+      ],
+      "cues": [],
+      "duration": 85.96
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -28941,7 +34543,48 @@ window.FGW_LORE = {
       "You could go back to the road. Or you could follow where this leads, if you kept the whistle."
      ],
      "audio": "audio/lore/book4-ch363.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.99,
+        8.06
+       ],
+       [
+        8.56,
+        22.85
+       ],
+       [
+        23.35,
+        24.25
+       ],
+       [
+        24.75,
+        39.64
+       ],
+       [
+        40.14,
+        44.26
+       ],
+       [
+        44.76,
+        50.26
+       ],
+       [
+        50.76,
+        67.32
+       ],
+       [
+        67.82,
+        77.18
+       ],
+       [
+        78.28,
+        83.43
+       ]
+      ],
+      "cues": [],
+      "duration": 84.03
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -28980,7 +34623,48 @@ window.FGW_LORE = {
       "You could sing the next verse. Or you could keep the song to yourself, and let him go on alone."
      ],
      "audio": "audio/lore/book4-ch364.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.62,
+        9.31
+       ],
+       [
+        9.81,
+        21.01
+       ],
+       [
+        21.51,
+        23.01
+       ],
+       [
+        23.51,
+        35.05
+       ],
+       [
+        35.55,
+        40.63
+       ],
+       [
+        41.13,
+        47.33
+       ],
+       [
+        47.83,
+        63.64
+       ],
+       [
+        64.14,
+        73.59
+       ],
+       [
+        74.69,
+        80.15
+       ]
+      ],
+      "cues": [],
+      "duration": 80.75
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29023,7 +34707,56 @@ window.FGW_LORE = {
       "You could sing the next verse. Or you could keep the song to yourself, a private thing."
      ],
      "audio": "audio/lore/book4-ch365.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.43,
+        7.95
+       ],
+       [
+        8.45,
+        23.57
+       ],
+       [
+        24.07,
+        25.29
+       ],
+       [
+        25.79,
+        31.21
+       ],
+       [
+        31.71,
+        39.35
+       ],
+       [
+        39.67,
+        41.47
+       ],
+       [
+        41.79,
+        47.07
+       ],
+       [
+        47.57,
+        63.57
+       ],
+       [
+        64.07,
+        74.48
+       ],
+       [
+        74.98,
+        85.86
+       ],
+       [
+        86.96,
+        92.11
+       ]
+      ],
+      "cues": [],
+      "duration": 92.71
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29062,7 +34795,48 @@ window.FGW_LORE = {
       "You could sing the next verse, and begin another. Or you could keep the song to yourself, and let the quiet sit."
      ],
      "audio": "audio/lore/book4-ch366.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.97,
+        9.34
+       ],
+       [
+        9.84,
+        22.36
+       ],
+       [
+        22.86,
+        24.5
+       ],
+       [
+        25.0,
+        37.91
+       ],
+       [
+        38.41,
+        42.38
+       ],
+       [
+        42.88,
+        49.94
+       ],
+       [
+        50.44,
+        66.16
+       ],
+       [
+        66.66,
+        76.94
+       ],
+       [
+        78.04,
+        84.31
+       ]
+      ],
+      "cues": [],
+      "duration": 84.91
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29102,7 +34876,52 @@ window.FGW_LORE = {
       "You could go back to the road. Or, if you kept Bea's whistle and the tune, you could follow where the song goes next."
      ],
      "audio": "audio/lore/book4-ch367.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.56,
+        8.16
+       ],
+       [
+        8.66,
+        24.73
+       ],
+       [
+        25.23,
+        26.87
+       ],
+       [
+        27.37,
+        31.89
+       ],
+       [
+        32.39,
+        42.34
+       ],
+       [
+        42.84,
+        47.79
+       ],
+       [
+        48.29,
+        61.7
+       ],
+       [
+        62.2,
+        72.25
+       ],
+       [
+        72.75,
+        82.67
+       ],
+       [
+        83.77,
+        89.94
+       ]
+      ],
+      "cues": [],
+      "duration": 90.54
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29141,7 +34960,48 @@ window.FGW_LORE = {
       "You could follow the rule in the note, and go through it carefully. Or you could try the herb anyway, and see what it does."
      ],
      "audio": "audio/lore/book4-ch380.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.69,
+        9.72
+       ],
+       [
+        10.22,
+        25.45
+       ],
+       [
+        25.95,
+        26.98
+       ],
+       [
+        27.48,
+        33.66
+       ],
+       [
+        34.16,
+        41.95
+       ],
+       [
+        42.45,
+        48.15
+       ],
+       [
+        48.65,
+        66.29
+       ],
+       [
+        66.79,
+        77.78
+       ],
+       [
+        78.88,
+        85.3
+       ]
+      ],
+      "cues": [],
+      "duration": 85.9
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29182,7 +35042,54 @@ window.FGW_LORE = {
       "You could follow the rule, to the letter. Or you could try the herb anyway, in a hot pot."
      ],
      "audio": "audio/lore/book4-ch381.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.77,
+        10.0
+       ],
+       [
+        10.5,
+        25.52
+       ],
+       [
+        26.02,
+        27.04
+       ],
+       [
+        27.54,
+        39.59
+       ],
+       [
+        40.09,
+        43.89
+       ],
+       [
+        44.39,
+        49.72
+       ],
+       [
+        50.22,
+        66.59
+       ],
+       [
+        67.09,
+        78.71
+       ],
+       [
+        79.81,
+        85.04
+       ]
+      ],
+      "cues": [
+       [
+        26.07,
+        "tap",
+        2
+       ]
+      ],
+      "duration": 85.64
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29221,7 +35128,48 @@ window.FGW_LORE = {
       "You could follow the rule, and be patient. Or you could try the herb anyway, and be quick."
      ],
      "audio": "audio/lore/book4-ch382.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.62,
+        9.51
+       ],
+       [
+        10.01,
+        22.15
+       ],
+       [
+        22.65,
+        23.58
+       ],
+       [
+        24.08,
+        34.07
+       ],
+       [
+        34.57,
+        40.05
+       ],
+       [
+        40.55,
+        46.76
+       ],
+       [
+        47.26,
+        63.79
+       ],
+       [
+        64.29,
+        74.66
+       ],
+       [
+        75.76,
+        80.92
+       ]
+      ],
+      "cues": [],
+      "duration": 81.52
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29261,7 +35209,52 @@ window.FGW_LORE = {
       "You could go back to the road. Or, if you kept the tin, you could follow its thread a little further."
      ],
      "audio": "audio/lore/book4-ch383.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.43,
+        9.4
+       ],
+       [
+        9.9,
+        18.07
+       ],
+       [
+        18.57,
+        19.51
+       ],
+       [
+        20.01,
+        29.16
+       ],
+       [
+        29.66,
+        40.07
+       ],
+       [
+        40.39,
+        42.07
+       ],
+       [
+        42.39,
+        44.68
+       ],
+       [
+        45.18,
+        63.15
+       ],
+       [
+        63.65,
+        73.91
+       ],
+       [
+        75.01,
+        80.66
+       ]
+      ],
+      "cues": [],
+      "duration": 81.26
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29301,7 +35294,52 @@ window.FGW_LORE = {
       "You could keep reading, if you have a book, and sit with them. Or you could hurry through the visits, and be done by supper."
      ],
      "audio": "audio/lore/book4-ch384.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.67,
+        10.23
+       ],
+       [
+        10.73,
+        25.49
+       ],
+       [
+        25.99,
+        26.87
+       ],
+       [
+        27.37,
+        35.24
+       ],
+       [
+        35.74,
+        38.19
+       ],
+       [
+        38.69,
+        46.32
+       ],
+       [
+        46.82,
+        63.33
+       ],
+       [
+        63.83,
+        73.79
+       ],
+       [
+        74.29,
+        84.59
+       ],
+       [
+        85.69,
+        92.22
+       ]
+      ],
+      "cues": [],
+      "duration": 92.82
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29342,7 +35380,48 @@ window.FGW_LORE = {
       "You could keep reading, a chapter more. Or you could hurry through, and leave."
      ],
      "audio": "audio/lore/book4-ch385.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.22,
+        7.78
+       ],
+       [
+        8.28,
+        24.28
+       ],
+       [
+        24.78,
+        25.8
+       ],
+       [
+        26.3,
+        37.95
+       ],
+       [
+        38.45,
+        41.54
+       ],
+       [
+        42.04,
+        49.06
+       ],
+       [
+        49.56,
+        65.52
+       ],
+       [
+        66.02,
+        76.09
+       ],
+       [
+        77.19,
+        81.84
+       ]
+      ],
+      "cues": [],
+      "duration": 82.44
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29381,7 +35460,48 @@ window.FGW_LORE = {
       "You could keep reading, and let him have the next chapter. Or you could hurry through, and leave him to the nurses."
      ],
      "audio": "audio/lore/book4-ch386.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.2,
+        9.83
+       ],
+       [
+        10.33,
+        22.59
+       ],
+       [
+        23.09,
+        24.03
+       ],
+       [
+        24.53,
+        32.57
+       ],
+       [
+        33.07,
+        36.79
+       ],
+       [
+        37.29,
+        47.1
+       ],
+       [
+        47.6,
+        63.15
+       ],
+       [
+        63.65,
+        74.87
+       ],
+       [
+        75.97,
+        82.22
+       ]
+      ],
+      "cues": [],
+      "duration": 82.82
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29420,7 +35540,48 @@ window.FGW_LORE = {
       "You could go on reading, and keep a seat at the door for them. Or you could hurry through the visits, and let the council decide."
      ],
      "audio": "audio/lore/book4-ch387.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.43,
+        8.14
+       ],
+       [
+        8.64,
+        20.74
+       ],
+       [
+        21.24,
+        22.18
+       ],
+       [
+        22.68,
+        32.94
+       ],
+       [
+        33.44,
+        37.28
+       ],
+       [
+        37.78,
+        44.54
+       ],
+       [
+        45.04,
+        60.49
+       ],
+       [
+        60.99,
+        71.74
+       ],
+       [
+        72.84,
+        79.67
+       ]
+      ],
+      "cues": [],
+      "duration": 80.27
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29458,7 +35619,44 @@ window.FGW_LORE = {
       "You could make it official, and bring the little book to the table. Or you could keep it quiet, and see what he says."
      ],
      "audio": "audio/lore/book4-ch400.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.75,
+        9.61
+       ],
+       [
+        10.11,
+        24.64
+       ],
+       [
+        25.14,
+        26.14
+       ],
+       [
+        26.64,
+        41.47
+       ],
+       [
+        41.97,
+        47.26
+       ],
+       [
+        47.76,
+        63.53
+       ],
+       [
+        64.03,
+        75.33
+       ],
+       [
+        76.43,
+        82.83
+       ]
+      ],
+      "cues": [],
+      "duration": 83.43
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29498,7 +35696,44 @@ window.FGW_LORE = {
       "You could make it official, and call him down. Or you could keep it quiet a little longer, and see what Corin wants."
      ],
      "audio": "audio/lore/book4-ch401.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.39,
+        10.57
+       ],
+       [
+        11.07,
+        26.71
+       ],
+       [
+        27.21,
+        28.09
+       ],
+       [
+        28.59,
+        37.76
+       ],
+       [
+        38.26,
+        42.1
+       ],
+       [
+        42.6,
+        58.77
+       ],
+       [
+        59.27,
+        70.81
+       ],
+       [
+        71.91,
+        78.57
+       ]
+      ],
+      "cues": [],
+      "duration": 79.17
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29537,7 +35772,48 @@ window.FGW_LORE = {
       "You could make it official, and rule the line neatly. Or you could keep it quiet, and leave the sums as they were."
      ],
      "audio": "audio/lore/book4-ch402.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.07,
+        9.14
+       ],
+       [
+        9.64,
+        25.49
+       ],
+       [
+        25.99,
+        27.0
+       ],
+       [
+        27.5,
+        36.27
+       ],
+       [
+        36.77,
+        44.51
+       ],
+       [
+        45.01,
+        61.68
+       ],
+       [
+        62.18,
+        72.76
+       ],
+       [
+        73.26,
+        83.8
+       ],
+       [
+        84.9,
+        91.45
+       ]
+      ],
+      "cues": [],
+      "duration": 92.05
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29576,7 +35852,48 @@ window.FGW_LORE = {
       "You could go back to the road. Or, if you kept the book, you could carry its thread a little further."
      ],
      "audio": "audio/lore/book4-ch403.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.96,
+        9.27
+       ],
+       [
+        9.77,
+        23.87
+       ],
+       [
+        24.37,
+        25.55
+       ],
+       [
+        26.05,
+        36.35
+       ],
+       [
+        36.85,
+        43.55
+       ],
+       [
+        44.05,
+        59.84
+       ],
+       [
+        60.34,
+        71.11
+       ],
+       [
+        71.61,
+        81.25
+       ],
+       [
+        82.35,
+        87.86
+       ]
+      ],
+      "cues": [],
+      "duration": 88.46
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29616,7 +35933,58 @@ window.FGW_LORE = {
       "You could cover it quietly, and put a coin in. Or you could tell the whole camp, and let it be everybody's problem."
      ],
      "audio": "audio/lore/book4-ch404.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.9,
+        9.25
+       ],
+       [
+        9.75,
+        22.72
+       ],
+       [
+        23.22,
+        23.82
+       ],
+       [
+        24.32,
+        31.85
+       ],
+       [
+        32.35,
+        37.77
+       ],
+       [
+        38.27,
+        45.1
+       ],
+       [
+        45.6,
+        62.64
+       ],
+       [
+        63.14,
+        74.28
+       ],
+       [
+        74.78,
+        84.25
+       ],
+       [
+        85.35,
+        91.94
+       ]
+      ],
+      "cues": [
+       [
+        23.27,
+        "click",
+        1
+       ]
+      ],
+      "duration": 92.54
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29657,7 +36025,48 @@ window.FGW_LORE = {
       "You could cover it quietly, and keep it between you. Or you could tell the whole camp, and let her face it."
      ],
      "audio": "audio/lore/book4-ch405.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.03,
+        8.31
+       ],
+       [
+        8.81,
+        22.51
+       ],
+       [
+        23.01,
+        24.03
+       ],
+       [
+        24.53,
+        33.98
+       ],
+       [
+        34.48,
+        41.57
+       ],
+       [
+        42.07,
+        45.02
+       ],
+       [
+        45.52,
+        62.95
+       ],
+       [
+        63.45,
+        73.2
+       ],
+       [
+        74.3,
+        80.38
+       ]
+      ],
+      "cues": [],
+      "duration": 80.98
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29696,7 +36105,54 @@ window.FGW_LORE = {
       "You could cover it quietly, and let it end there. Or you could tell the whole camp, so they know what kind of captain they have."
      ],
      "audio": "audio/lore/book4-ch406.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.07,
+        8.44
+       ],
+       [
+        8.94,
+        20.59
+       ],
+       [
+        21.09,
+        21.69
+       ],
+       [
+        22.19,
+        28.36
+       ],
+       [
+        28.68,
+        32.69
+       ],
+       [
+        33.19,
+        44.78
+       ],
+       [
+        45.28,
+        62.54
+       ],
+       [
+        63.04,
+        73.02
+       ],
+       [
+        74.12,
+        80.86
+       ]
+      ],
+      "cues": [
+       [
+        21.14,
+        "click",
+        1
+       ]
+      ],
+      "duration": 81.46
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29735,7 +36191,48 @@ window.FGW_LORE = {
       "You could go back to the road. Or, if you kept the book and the coin, you could follow where the thread goes next."
      ],
      "audio": "audio/lore/book4-ch407.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.09,
+        8.7
+       ],
+       [
+        9.2,
+        23.96
+       ],
+       [
+        24.46,
+        25.48
+       ],
+       [
+        25.98,
+        33.17
+       ],
+       [
+        33.67,
+        37.85
+       ],
+       [
+        38.35,
+        46.27
+       ],
+       [
+        46.77,
+        61.34
+       ],
+       [
+        61.84,
+        72.16
+       ],
+       [
+        73.26,
+        79.26
+       ]
+      ],
+      "cues": [],
+      "duration": 79.86
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29773,7 +36270,44 @@ window.FGW_LORE = {
       "You pick the bolt up and turn it, and the hair vanishes, and then returns. You could check every bolt before it ships. Or you could ship it as it is, and hope."
      ],
      "audio": "audio/lore/book4-ch420.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.75,
+        9.25
+       ],
+       [
+        9.75,
+        23.75
+       ],
+       [
+        24.25,
+        25.21
+       ],
+       [
+        25.71,
+        34.43
+       ],
+       [
+        34.93,
+        38.43
+       ],
+       [
+        38.93,
+        55.46
+       ],
+       [
+        55.96,
+        67.08
+       ],
+       [
+        68.18,
+        76.99
+       ]
+      ],
+      "cues": [],
+      "duration": 77.59
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29815,7 +36349,52 @@ window.FGW_LORE = {
       "You could check every bolt, one at a time. Or you could ship the crate as it is."
      ],
      "audio": "audio/lore/book4-ch421.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.05,
+        8.8
+       ],
+       [
+        9.3,
+        22.68
+       ],
+       [
+        23.18,
+        24.05
+       ],
+       [
+        24.55,
+        33.3
+       ],
+       [
+        33.8,
+        42.29
+       ],
+       [
+        42.79,
+        47.86
+       ],
+       [
+        48.36,
+        64.49
+       ],
+       [
+        64.99,
+        74.46
+       ],
+       [
+        74.96,
+        85.67
+       ],
+       [
+        86.77,
+        91.76
+       ]
+      ],
+      "cues": [],
+      "duration": 92.36
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29852,7 +36431,40 @@ window.FGW_LORE = {
       "You could check every bolt, to the end. Or you could ship the rest, and hope."
      ],
      "audio": "audio/lore/book4-ch422.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.52,
+        10.13
+       ],
+       [
+        10.63,
+        25.07
+       ],
+       [
+        25.57,
+        37.73
+       ],
+       [
+        38.23,
+        43.92
+       ],
+       [
+        44.42,
+        60.23
+       ],
+       [
+        60.73,
+        71.85
+       ],
+       [
+        72.95,
+        77.58
+       ]
+      ],
+      "cues": [],
+      "duration": 78.18
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29892,7 +36504,52 @@ window.FGW_LORE = {
       "You could go back to the road. Or, if you kept the bolt, you could follow a thread a little further."
      ],
      "audio": "audio/lore/book4-ch423.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.13,
+        8.65
+       ],
+       [
+        9.15,
+        22.57
+       ],
+       [
+        23.07,
+        24.03
+       ],
+       [
+        24.53,
+        28.91
+       ],
+       [
+        29.41,
+        38.13
+       ],
+       [
+        38.63,
+        43.07
+       ],
+       [
+        43.57,
+        57.88
+       ],
+       [
+        58.38,
+        69.9
+       ],
+       [
+        70.4,
+        79.85
+       ],
+       [
+        80.95,
+        86.65
+       ]
+      ],
+      "cues": [],
+      "duration": 87.25
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29931,7 +36588,54 @@ window.FGW_LORE = {
       "You could mend them all, if more come. Or you could send him away, and keep to the big orders."
      ],
      "audio": "audio/lore/book4-ch424.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.56,
+        9.23
+       ],
+       [
+        9.73,
+        20.82
+       ],
+       [
+        21.32,
+        21.92
+       ],
+       [
+        22.42,
+        34.24
+       ],
+       [
+        34.74,
+        42.68
+       ],
+       [
+        43.18,
+        61.89
+       ],
+       [
+        62.39,
+        72.09
+       ],
+       [
+        72.59,
+        81.87
+       ],
+       [
+        82.97,
+        88.37
+       ]
+      ],
+      "cues": [
+       [
+        21.37,
+        "tick",
+        1
+       ]
+      ],
+      "duration": 88.97
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -29972,7 +36676,48 @@ window.FGW_LORE = {
       "You could mend them all, if others come. Or you could send the boy away."
      ],
      "audio": "audio/lore/book4-ch425.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.3,
+        8.5
+       ],
+       [
+        9.0,
+        23.6
+       ],
+       [
+        24.1,
+        25.67
+       ],
+       [
+        26.17,
+        36.54
+       ],
+       [
+        37.04,
+        42.27
+       ],
+       [
+        42.77,
+        50.43
+       ],
+       [
+        50.93,
+        67.72
+       ],
+       [
+        68.22,
+        76.94
+       ],
+       [
+        78.04,
+        82.42
+       ]
+      ],
+      "cues": [],
+      "duration": 83.02
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30010,7 +36755,44 @@ window.FGW_LORE = {
       "You could mend them all, to the end of the queue. Or you could send them away, and go back to the great work."
      ],
      "audio": "audio/lore/book4-ch426.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.24,
+        8.5
+       ],
+       [
+        9.0,
+        24.13
+       ],
+       [
+        24.63,
+        25.59
+       ],
+       [
+        26.09,
+        38.16
+       ],
+       [
+        38.66,
+        45.34
+       ],
+       [
+        45.84,
+        60.26
+       ],
+       [
+        60.76,
+        72.24
+       ],
+       [
+        73.34,
+        79.31
+       ]
+      ],
+      "cues": [],
+      "duration": 79.91
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30049,7 +36831,48 @@ window.FGW_LORE = {
       "You could go back to the road. Or, if you kept the bird, you could follow where its song leads."
      ],
      "audio": "audio/lore/book4-ch427.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.43,
+        9.1
+       ],
+       [
+        9.6,
+        23.49
+       ],
+       [
+        23.99,
+        24.95
+       ],
+       [
+        25.45,
+        36.5
+       ],
+       [
+        37.0,
+        41.61
+       ],
+       [
+        42.11,
+        47.51
+       ],
+       [
+        48.01,
+        62.85
+       ],
+       [
+        63.35,
+        75.07
+       ],
+       [
+        76.17,
+        81.5
+       ]
+      ],
+      "cues": [],
+      "duration": 82.1
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30088,7 +36911,48 @@ window.FGW_LORE = {
       "You could answer when it asks. Or you could answer when you have thought of something clever."
      ],
      "audio": "audio/lore/book4-ch440.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.39,
+        8.97
+       ],
+       [
+        9.47,
+        22.93
+       ],
+       [
+        23.43,
+        24.33
+       ],
+       [
+        24.83,
+        33.0
+       ],
+       [
+        33.5,
+        43.06
+       ],
+       [
+        43.56,
+        59.67
+       ],
+       [
+        60.17,
+        70.3
+       ],
+       [
+        70.8,
+        79.95
+       ],
+       [
+        81.05,
+        86.04
+       ]
+      ],
+      "cues": [],
+      "duration": 86.64
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30129,7 +36993,48 @@ window.FGW_LORE = {
       "You could answer honestly. Or you could answer cleverly, and see what the light does."
      ],
      "audio": "audio/lore/book4-ch441.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.18,
+        9.12
+       ],
+       [
+        9.62,
+        21.12
+       ],
+       [
+        21.62,
+        22.52
+       ],
+       [
+        23.02,
+        30.7
+       ],
+       [
+        31.2,
+        38.64
+       ],
+       [
+        39.14,
+        45.76
+       ],
+       [
+        46.26,
+        62.96
+       ],
+       [
+        63.46,
+        75.13
+       ],
+       [
+        76.23,
+        81.24
+       ]
+      ],
+      "cues": [],
+      "duration": 81.84
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30169,7 +37074,52 @@ window.FGW_LORE = {
       "You could answer honestly, once more. Or you could answer cleverly, and see how it likes that."
      ],
      "audio": "audio/lore/book4-ch442.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.18,
+        7.91
+       ],
+       [
+        8.41,
+        21.59
+       ],
+       [
+        22.09,
+        22.99
+       ],
+       [
+        23.49,
+        31.64
+       ],
+       [
+        32.14,
+        40.29
+       ],
+       [
+        40.79,
+        45.05
+       ],
+       [
+        45.55,
+        58.71
+       ],
+       [
+        59.21,
+        69.75
+       ],
+       [
+        70.25,
+        78.85
+       ],
+       [
+        79.95,
+        85.52
+       ]
+      ],
+      "cues": [],
+      "duration": 86.12
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30208,7 +37158,48 @@ window.FGW_LORE = {
       "You could go back to the road. Or, with the lantern, you could follow its thread a little deeper."
      ],
      "audio": "audio/lore/book4-ch443.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.52,
+        8.95
+       ],
+       [
+        9.45,
+        21.55
+       ],
+       [
+        22.05,
+        22.94
+       ],
+       [
+        23.44,
+        32.7
+       ],
+       [
+        33.2,
+        40.05
+       ],
+       [
+        40.55,
+        56.55
+       ],
+       [
+        57.05,
+        67.78
+       ],
+       [
+        68.28,
+        77.45
+       ],
+       [
+        78.55,
+        83.99
+       ]
+      ],
+      "cues": [],
+      "duration": 84.59
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30247,7 +37238,48 @@ window.FGW_LORE = {
       "You could walk on, with him. Or you could turn back, and leave the question mark alone."
      ],
      "audio": "audio/lore/book4-ch444.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.26,
+        8.97
+       ],
+       [
+        9.47,
+        23.34
+       ],
+       [
+        23.84,
+        24.84
+       ],
+       [
+        25.34,
+        36.06
+       ],
+       [
+        36.56,
+        45.01
+       ],
+       [
+        45.51,
+        53.29
+       ],
+       [
+        53.79,
+        70.24
+       ],
+       [
+        70.74,
+        81.28
+       ],
+       [
+        82.38,
+        87.63
+       ]
+      ],
+      "cues": [],
+      "duration": 88.23
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30289,7 +37321,52 @@ window.FGW_LORE = {
       "You could walk on, and keep faith with the line. Or you could turn back, while there is still light."
      ],
      "audio": "audio/lore/book4-ch445.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.62,
+        9.53
+       ],
+       [
+        10.03,
+        22.27
+       ],
+       [
+        22.77,
+        23.73
+       ],
+       [
+        24.23,
+        35.6
+       ],
+       [
+        36.1,
+        41.42
+       ],
+       [
+        41.92,
+        45.23
+       ],
+       [
+        45.73,
+        63.54
+       ],
+       [
+        64.04,
+        74.07
+       ],
+       [
+        74.57,
+        84.49
+       ],
+       [
+        85.59,
+        91.09
+       ]
+      ],
+      "cues": [],
+      "duration": 91.69
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30327,7 +37404,44 @@ window.FGW_LORE = {
       "You could walk on, into the silver. Or you could turn back, and tell nobody."
      ],
      "audio": "audio/lore/book4-ch446.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.45,
+        8.57
+       ],
+       [
+        9.07,
+        26.28
+       ],
+       [
+        26.78,
+        27.68
+       ],
+       [
+        28.18,
+        41.09
+       ],
+       [
+        41.59,
+        47.62
+       ],
+       [
+        48.12,
+        63.46
+       ],
+       [
+        63.96,
+        74.24
+       ],
+       [
+        75.34,
+        80.08
+       ]
+      ],
+      "cues": [],
+      "duration": 80.68
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30367,7 +37481,52 @@ window.FGW_LORE = {
       "You could walk on, and take the cup. Or you could turn back, and leave the question open."
      ],
      "audio": "audio/lore/book4-ch447.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.13,
+        9.29
+       ],
+       [
+        9.79,
+        23.83
+       ],
+       [
+        24.33,
+        25.35
+       ],
+       [
+        25.85,
+        33.96
+       ],
+       [
+        34.46,
+        37.85
+       ],
+       [
+        38.35,
+        44.37
+       ],
+       [
+        44.87,
+        59.93
+       ],
+       [
+        60.43,
+        71.63
+       ],
+       [
+        72.13,
+        82.67
+       ],
+       [
+        83.77,
+        89.12
+       ]
+      ],
+      "cues": [],
+      "duration": 89.72
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30406,7 +37565,54 @@ window.FGW_LORE = {
       "You could share what you take, and be fair to her. Or you could keep it all."
      ],
      "audio": "audio/lore/book4-ch460.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.24,
+        10.96
+       ],
+       [
+        11.46,
+        23.04
+       ],
+       [
+        23.54,
+        24.14
+       ],
+       [
+        24.64,
+        27.93
+       ],
+       [
+        28.43,
+        42.44
+       ],
+       [
+        42.94,
+        49.8
+       ],
+       [
+        50.3,
+        67.26
+       ],
+       [
+        67.76,
+        78.92
+       ],
+       [
+        80.02,
+        84.46
+       ]
+      ],
+      "cues": [
+       [
+        23.59,
+        "tap",
+        1
+       ]
+      ],
+      "duration": 85.06
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30448,7 +37654,52 @@ window.FGW_LORE = {
       "You could share what you take, and give her a fair cut. Or you could keep it all."
      ],
      "audio": "audio/lore/book4-ch461.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.56,
+        9.91
+       ],
+       [
+        10.41,
+        21.61
+       ],
+       [
+        22.11,
+        22.98
+       ],
+       [
+        23.48,
+        36.5
+       ],
+       [
+        37.0,
+        41.67
+       ],
+       [
+        42.17,
+        47.56
+       ],
+       [
+        48.06,
+        61.48
+       ],
+       [
+        61.98,
+        73.14
+       ],
+       [
+        73.64,
+        83.5
+       ],
+       [
+        84.6,
+        89.31
+       ]
+      ],
+      "cues": [],
+      "duration": 89.91
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30487,7 +37738,48 @@ window.FGW_LORE = {
       "You could share what you take, and let her keep the book. Or you could keep it all, and take the book."
      ],
      "audio": "audio/lore/book4-ch462.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.24,
+        8.99
+       ],
+       [
+        9.49,
+        24.9
+       ],
+       [
+        25.4,
+        26.42
+       ],
+       [
+        26.92,
+        33.77
+       ],
+       [
+        34.27,
+        42.59
+       ],
+       [
+        43.09,
+        46.31
+       ],
+       [
+        46.81,
+        63.54
+       ],
+       [
+        64.04,
+        73.4
+       ],
+       [
+        74.5,
+        80.11
+       ]
+      ],
+      "cues": [],
+      "duration": 80.71
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30527,7 +37819,58 @@ window.FGW_LORE = {
       "You could go back to the road. Or, if you kept the slate, you could follow what it knows further."
      ],
      "audio": "audio/lore/book4-ch463.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.62,
+        10.04
+       ],
+       [
+        10.54,
+        20.61
+       ],
+       [
+        21.11,
+        21.71
+       ],
+       [
+        22.21,
+        28.97
+       ],
+       [
+        29.47,
+        34.08
+       ],
+       [
+        34.58,
+        43.6
+       ],
+       [
+        44.1,
+        58.14
+       ],
+       [
+        58.64,
+        69.07
+       ],
+       [
+        69.57,
+        79.53
+       ],
+       [
+        80.63,
+        86.09
+       ]
+      ],
+      "cues": [
+       [
+        21.16,
+        "click",
+        1
+       ]
+      ],
+      "duration": 86.69
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30565,7 +37908,44 @@ window.FGW_LORE = {
       "You could let them through, and think about the money later. Or you could stop them at the bar, and keep to the rule."
      ],
      "audio": "audio/lore/book4-ch464.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.43,
+        8.7
+       ],
+       [
+        9.2,
+        22.79
+       ],
+       [
+        23.29,
+        24.25
+       ],
+       [
+        24.75,
+        36.07
+       ],
+       [
+        36.57,
+        41.2
+       ],
+       [
+        41.7,
+        60.5
+       ],
+       [
+        61.0,
+        72.13
+       ],
+       [
+        73.23,
+        79.36
+       ]
+      ],
+      "cues": [],
+      "duration": 79.96
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30605,7 +37985,44 @@ window.FGW_LORE = {
       "You could let the next one through, and the next. Or you could stop the next at the bar."
      ],
      "audio": "audio/lore/book4-ch465.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.56,
+        8.76
+       ],
+       [
+        9.26,
+        21.1
+       ],
+       [
+        21.6,
+        22.77
+       ],
+       [
+        23.27,
+        37.01
+       ],
+       [
+        37.51,
+        45.73
+       ],
+       [
+        46.23,
+        62.74
+       ],
+       [
+        63.24,
+        74.57
+       ],
+       [
+        75.67,
+        80.68
+       ]
+      ],
+      "cues": [],
+      "duration": 81.28
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30644,7 +38061,54 @@ window.FGW_LORE = {
       "You could let the next one through, and trust it. Or you could stop the next at the bar."
      ],
      "audio": "audio/lore/book4-ch466.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.73,
+        8.44
+       ],
+       [
+        8.94,
+        25.56
+       ],
+       [
+        26.06,
+        26.66
+       ],
+       [
+        27.16,
+        35.92
+       ],
+       [
+        36.42,
+        41.69
+       ],
+       [
+        42.19,
+        49.91
+       ],
+       [
+        50.41,
+        68.22
+       ],
+       [
+        68.72,
+        79.18
+       ],
+       [
+        80.28,
+        85.31
+       ]
+      ],
+      "cues": [
+       [
+        26.11,
+        "click",
+        1
+       ]
+      ],
+      "duration": 85.91
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30683,7 +38147,54 @@ window.FGW_LORE = {
       "You could go back to the road. Or, if you kept the key, you could follow the thread a little further."
      ],
      "audio": "audio/lore/book4-ch467.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.43,
+        9.51
+       ],
+       [
+        10.01,
+        22.61
+       ],
+       [
+        23.11,
+        23.71
+       ],
+       [
+        24.21,
+        36.25
+       ],
+       [
+        36.75,
+        42.95
+       ],
+       [
+        43.45,
+        49.81
+       ],
+       [
+        50.31,
+        66.57
+       ],
+       [
+        67.07,
+        77.16
+       ],
+       [
+        78.26,
+        83.85
+       ]
+      ],
+      "cues": [
+       [
+        23.16,
+        "bell",
+        1
+       ]
+      ],
+      "duration": 84.45
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30722,7 +38233,48 @@ window.FGW_LORE = {
       "You could burn the page when you find it. Or you could keep it, and see what it says."
      ],
      "audio": "audio/lore/book4-ch480.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.88,
+        9.14
+       ],
+       [
+        9.64,
+        23.38
+       ],
+       [
+        23.88,
+        24.84
+       ],
+       [
+        25.34,
+        35.61
+       ],
+       [
+        36.11,
+        45.84
+       ],
+       [
+        46.34,
+        54.13
+       ],
+       [
+        54.63,
+        72.93
+       ],
+       [
+        73.43,
+        83.16
+       ],
+       [
+        84.26,
+        89.21
+       ]
+      ],
+      "cues": [],
+      "duration": 89.81
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30763,7 +38315,48 @@ window.FGW_LORE = {
       "You could burn the page, when you find it. Or you could keep it, and know."
      ],
      "audio": "audio/lore/book4-ch481.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.52,
+        10.1
+       ],
+       [
+        10.6,
+        24.68
+       ],
+       [
+        25.18,
+        26.21
+       ],
+       [
+        26.71,
+        37.03
+       ],
+       [
+        37.53,
+        42.1
+       ],
+       [
+        42.6,
+        58.39
+       ],
+       [
+        58.89,
+        69.21
+       ],
+       [
+        69.71,
+        79.42
+       ],
+       [
+        80.52,
+        84.95
+       ]
+      ],
+      "cues": [],
+      "duration": 85.55
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30801,7 +38394,44 @@ window.FGW_LORE = {
       "You could burn it, as he would have wished. Or you could keep it, and decide for yourself."
      ],
      "audio": "audio/lore/book4-ch482.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.96,
+        7.74
+       ],
+       [
+        8.24,
+        20.08
+       ],
+       [
+        20.58,
+        21.58
+       ],
+       [
+        22.08,
+        35.5
+       ],
+       [
+        36.0,
+        43.19
+       ],
+       [
+        43.69,
+        61.5
+       ],
+       [
+        62.0,
+        72.13
+       ],
+       [
+        73.23,
+        78.35
+       ]
+      ],
+      "cues": [],
+      "duration": 78.95
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30840,7 +38470,48 @@ window.FGW_LORE = {
       "You could go back to the road. Or, if you kept the page, you could follow its thread, and see who it was written for."
      ],
      "audio": "audio/lore/book4-ch483.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.2,
+        9.38
+       ],
+       [
+        9.88,
+        21.95
+       ],
+       [
+        22.45,
+        23.52
+       ],
+       [
+        24.02,
+        36.59
+       ],
+       [
+        37.09,
+        41.67
+       ],
+       [
+        42.17,
+        57.11
+       ],
+       [
+        57.61,
+        67.85
+       ],
+       [
+        68.35,
+        78.33
+       ],
+       [
+        79.43,
+        85.83
+       ]
+      ],
+      "cues": [],
+      "duration": 86.43
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30879,7 +38550,48 @@ window.FGW_LORE = {
       "You could deliver it, as he asks. Or you could keep it, and say nothing."
      ],
      "audio": "audio/lore/book4-ch484.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.09,
+        8.59
+       ],
+       [
+        9.09,
+        22.0
+       ],
+       [
+        22.5,
+        23.46
+       ],
+       [
+        23.96,
+        36.64
+       ],
+       [
+        37.14,
+        45.08
+       ],
+       [
+        45.58,
+        50.87
+       ],
+       [
+        51.37,
+        67.45
+       ],
+       [
+        67.95,
+        79.2
+       ],
+       [
+        80.3,
+        84.9
+       ]
+      ],
+      "cues": [],
+      "duration": 85.5
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30919,7 +38631,50 @@ window.FGW_LORE = {
       "You could deliver it, and knock. Or you could keep it, and walk on."
      ],
      "audio": "audio/lore/book4-ch485.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.73,
+        9.44
+       ],
+       [
+        9.94,
+        22.61
+       ],
+       [
+        23.11,
+        24.13
+       ],
+       [
+        24.63,
+        35.66
+       ],
+       [
+        36.16,
+        41.07
+       ],
+       [
+        41.57,
+        59.96
+       ],
+       [
+        60.46,
+        71.75
+       ],
+       [
+        72.85,
+        76.98
+       ]
+      ],
+      "cues": [
+       [
+        23.16,
+        "tap",
+        2
+       ]
+      ],
+      "duration": 77.58
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30959,7 +38714,52 @@ window.FGW_LORE = {
       "You could deliver it, whole. Or you could keep part of it, a ribbon, a line."
      ],
      "audio": "audio/lore/book4-ch486.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.88,
+        11.96
+       ],
+       [
+        12.46,
+        22.38
+       ],
+       [
+        22.88,
+        23.84
+       ],
+       [
+        24.34,
+        29.5
+       ],
+       [
+        30.0,
+        42.35
+       ],
+       [
+        42.85,
+        48.16
+       ],
+       [
+        48.66,
+        55.34
+       ],
+       [
+        55.84,
+        69.22
+       ],
+       [
+        69.72,
+        80.69
+       ],
+       [
+        81.79,
+        86.42
+       ]
+      ],
+      "cues": [],
+      "duration": 87.02
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -30999,7 +38799,52 @@ window.FGW_LORE = {
       "You could go back to the road. Or, if you kept the ribbon, you could follow where it leads."
      ],
      "audio": "audio/lore/book4-ch487.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.11,
+        7.8
+       ],
+       [
+        8.3,
+        18.22
+       ],
+       [
+        18.72,
+        19.5
+       ],
+       [
+        20.0,
+        28.62
+       ],
+       [
+        29.12,
+        31.78
+       ],
+       [
+        32.28,
+        44.15
+       ],
+       [
+        44.65,
+        57.98
+       ],
+       [
+        58.48,
+        68.46
+       ],
+       [
+        68.96,
+        79.37
+       ],
+       [
+        80.47,
+        85.53
+       ]
+      ],
+      "cues": [],
+      "duration": 86.13
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31037,7 +38882,44 @@ window.FGW_LORE = {
       "You could trust him, and give him a place by the fire. Or you could send him off, with a loaf, down the road."
      ],
      "audio": "audio/lore/book4-ch500.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.43,
+        9.42
+       ],
+       [
+        9.92,
+        25.01
+       ],
+       [
+        25.51,
+        26.53
+       ],
+       [
+        27.03,
+        43.14
+       ],
+       [
+        43.64,
+        47.44
+       ],
+       [
+        47.94,
+        66.33
+       ],
+       [
+        66.83,
+        75.36
+       ],
+       [
+        76.46,
+        82.61
+       ]
+      ],
+      "cues": [],
+      "duration": 83.21
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31078,7 +38960,48 @@ window.FGW_LORE = {
       "You could trust him, from now on. Or you could send him off."
      ],
      "audio": "audio/lore/book4-ch501.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.86,
+        8.87
+       ],
+       [
+        9.37,
+        20.3
+       ],
+       [
+        20.8,
+        21.76
+       ],
+       [
+        22.26,
+        34.15
+       ],
+       [
+        34.65,
+        39.64
+       ],
+       [
+        40.14,
+        46.26
+       ],
+       [
+        46.76,
+        65.15
+       ],
+       [
+        65.65,
+        76.02
+       ],
+       [
+        77.12,
+        80.92
+       ]
+      ],
+      "cues": [],
+      "duration": 81.52
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31117,7 +39040,54 @@ window.FGW_LORE = {
       "You could trust him, and ask him to lead. Or you could send him off, and take the main road."
      ],
      "audio": "audio/lore/book4-ch502.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.28,
+        8.29
+       ],
+       [
+        8.79,
+        22.32
+       ],
+       [
+        22.82,
+        23.42
+       ],
+       [
+        23.92,
+        36.12
+       ],
+       [
+        36.62,
+        45.02
+       ],
+       [
+        45.52,
+        50.45
+       ],
+       [
+        50.95,
+        68.5
+       ],
+       [
+        69.0,
+        79.14
+       ],
+       [
+        80.24,
+        85.74
+       ]
+      ],
+      "cues": [
+       [
+        22.87,
+        "squelch",
+        1
+       ]
+      ],
+      "duration": 86.34
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31156,7 +39126,48 @@ window.FGW_LORE = {
       "You could trust him, with the name and the rest. Or you could send him off, and keep the old one."
      ],
      "audio": "audio/lore/book4-ch503.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.39,
+        8.46
+       ],
+       [
+        8.96,
+        26.68
+       ],
+       [
+        27.18,
+        28.25
+       ],
+       [
+        28.75,
+        33.97
+       ],
+       [
+        34.47,
+        40.97
+       ],
+       [
+        41.47,
+        49.98
+       ],
+       [
+        50.48,
+        65.16
+       ],
+       [
+        65.66,
+        76.37
+       ],
+       [
+        77.47,
+        82.95
+       ]
+      ],
+      "cues": [],
+      "duration": 83.55
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31195,7 +39206,48 @@ window.FGW_LORE = {
       "You could play fair, and hear him out. Or you could win at any cost, and end it quickly."
      ],
      "audio": "audio/lore/book4-ch504.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.28,
+        9.51
+       ],
+       [
+        10.01,
+        23.45
+       ],
+       [
+        23.95,
+        24.99
+       ],
+       [
+        25.49,
+        30.7
+       ],
+       [
+        31.2,
+        42.23
+       ],
+       [
+        42.73,
+        47.74
+       ],
+       [
+        48.24,
+        65.27
+       ],
+       [
+        65.77,
+        75.26
+       ],
+       [
+        76.36,
+        81.69
+       ]
+      ],
+      "cues": [],
+      "duration": 82.29
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31236,7 +39288,54 @@ window.FGW_LORE = {
       "You could play fair, and keep the rules. Or you could win at any cost, and break them."
      ],
      "audio": "audio/lore/book4-ch505.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.24,
+        8.95
+       ],
+       [
+        9.45,
+        20.74
+       ],
+       [
+        21.24,
+        21.84
+       ],
+       [
+        22.34,
+        33.51
+       ],
+       [
+        34.01,
+        43.44
+       ],
+       [
+        43.94,
+        47.72
+       ],
+       [
+        48.22,
+        65.35
+       ],
+       [
+        65.85,
+        76.37
+       ],
+       [
+        77.47,
+        82.56
+       ]
+      ],
+      "cues": [
+       [
+        21.29,
+        "clap",
+        1
+       ]
+      ],
+      "duration": 83.16
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31274,7 +39373,50 @@ window.FGW_LORE = {
       "You could play fair, and thank them. Or you could win at any cost, and ignore the stool."
      ],
      "audio": "audio/lore/book4-ch506.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.24,
+        8.87
+       ],
+       [
+        9.37,
+        22.32
+       ],
+       [
+        22.82,
+        23.42
+       ],
+       [
+        23.92,
+        38.19
+       ],
+       [
+        38.69,
+        44.15
+       ],
+       [
+        44.65,
+        61.89
+       ],
+       [
+        62.39,
+        73.39
+       ],
+       [
+        74.49,
+        79.78
+       ]
+      ],
+      "cues": [
+       [
+        22.87,
+        "tap",
+        1
+       ]
+      ],
+      "duration": 80.38
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31314,7 +39456,58 @@ window.FGW_LORE = {
       "You could go back to the road. Or, if you kept the towel, you could follow where it leads."
      ],
      "audio": "audio/lore/book4-ch507.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.56,
+        9.19
+       ],
+       [
+        9.69,
+        23.36
+       ],
+       [
+        23.86,
+        24.46
+       ],
+       [
+        24.96,
+        30.0
+       ],
+       [
+        30.5,
+        36.92
+       ],
+       [
+        37.42,
+        46.18
+       ],
+       [
+        46.68,
+        62.47
+       ],
+       [
+        62.97,
+        72.93
+       ],
+       [
+        73.43,
+        82.5
+       ],
+       [
+        83.6,
+        88.7
+       ]
+      ],
+      "cues": [
+       [
+        23.91,
+        "clap",
+        1
+       ]
+      ],
+      "duration": 89.3
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31353,7 +39546,48 @@ window.FGW_LORE = {
       "You could give the grain, and ask nothing. Or you could bargain hard, and see what he can pay."
      ],
      "audio": "audio/lore/book4-ch520.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.82,
+        9.36
+       ],
+       [
+        9.86,
+        21.51
+       ],
+       [
+        22.01,
+        23.03
+       ],
+       [
+        23.53,
+        33.14
+       ],
+       [
+        33.64,
+        46.21
+       ],
+       [
+        46.71,
+        50.8
+       ],
+       [
+        51.3,
+        69.82
+       ],
+       [
+        70.32,
+        79.81
+       ],
+       [
+        80.91,
+        86.38
+       ]
+      ],
+      "cues": [],
+      "duration": 86.98
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31395,7 +39629,52 @@ window.FGW_LORE = {
       "You could give the grain, whatever the ice does. Or you could bargain hard, and turn back."
      ],
      "audio": "audio/lore/book4-ch521.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.6,
+        10.36
+       ],
+       [
+        10.86,
+        23.81
+       ],
+       [
+        24.31,
+        26.04
+       ],
+       [
+        26.54,
+        37.8
+       ],
+       [
+        38.3,
+        41.27
+       ],
+       [
+        41.77,
+        46.35
+       ],
+       [
+        46.85,
+        61.91
+       ],
+       [
+        62.41,
+        73.64
+       ],
+       [
+        74.14,
+        83.93
+       ],
+       [
+        85.03,
+        90.25
+       ]
+      ],
+      "cues": [],
+      "duration": 90.85
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31434,7 +39713,54 @@ window.FGW_LORE = {
       "You could give the grain, and let the rest follow. Or you could bargain hard, and press the price."
      ],
      "audio": "audio/lore/book4-ch522.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.28,
+        9.44
+       ],
+       [
+        9.94,
+        21.16
+       ],
+       [
+        21.66,
+        22.68
+       ],
+       [
+        23.18,
+        36.54
+       ],
+       [
+        37.04,
+        43.91
+       ],
+       [
+        44.41,
+        60.78
+       ],
+       [
+        61.28,
+        71.47
+       ],
+       [
+        71.97,
+        81.27
+       ],
+       [
+        82.37,
+        87.92
+       ]
+      ],
+      "cues": [
+       [
+        21.71,
+        "tap",
+        2
+       ]
+      ],
+      "duration": 88.52
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31474,7 +39800,52 @@ window.FGW_LORE = {
       "You could go back to the road. Or, if you kept the song, you could follow where it leads."
      ],
      "audio": "audio/lore/book4-ch523.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.82,
+        10.04
+       ],
+       [
+        10.54,
+        26.11
+       ],
+       [
+        26.61,
+        28.02
+       ],
+       [
+        28.52,
+        35.6
+       ],
+       [
+        36.1,
+        41.95
+       ],
+       [
+        42.45,
+        47.51
+       ],
+       [
+        48.01,
+        62.03
+       ],
+       [
+        62.53,
+        72.75
+       ],
+       [
+        73.25,
+        82.89
+       ],
+       [
+        83.99,
+        88.98
+       ]
+      ],
+      "cues": [],
+      "duration": 89.58
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31513,7 +39884,48 @@ window.FGW_LORE = {
       "You could answer plainly. Or you could answer slyly, and see if he is really asleep."
      ],
      "audio": "audio/lore/book4-ch524.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.2,
+        10.02
+       ],
+       [
+        10.52,
+        25.13
+       ],
+       [
+        25.63,
+        27.17
+       ],
+       [
+        27.67,
+        32.23
+       ],
+       [
+        32.73,
+        43.39
+       ],
+       [
+        43.89,
+        47.78
+       ],
+       [
+        48.28,
+        66.69
+       ],
+       [
+        67.19,
+        78.17
+       ],
+       [
+        79.27,
+        84.48
+       ]
+      ],
+      "cues": [],
+      "duration": 85.08
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31555,7 +39967,52 @@ window.FGW_LORE = {
       "You could answer plainly, and trust him. Or you could answer slyly, and keep it to yourself."
      ],
      "audio": "audio/lore/book4-ch525.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.52,
+        9.25
+       ],
+       [
+        9.75,
+        22.0
+       ],
+       [
+        22.5,
+        24.03
+       ],
+       [
+        24.53,
+        35.69
+       ],
+       [
+        36.19,
+        43.66
+       ],
+       [
+        44.16,
+        47.06
+       ],
+       [
+        47.56,
+        63.22
+       ],
+       [
+        63.72,
+        74.57
+       ],
+       [
+        75.07,
+        83.86
+       ],
+       [
+        84.96,
+        90.47
+       ]
+      ],
+      "cues": [],
+      "duration": 91.07
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31596,7 +40053,56 @@ window.FGW_LORE = {
       "You could answer plainly, and let it be true. Or you could answer slyly, and give him what the Works would prefer."
      ],
      "audio": "audio/lore/book4-ch526.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.43,
+        9.49
+       ],
+       [
+        9.99,
+        22.23
+       ],
+       [
+        22.73,
+        24.27
+       ],
+       [
+        24.77,
+        34.57
+       ],
+       [
+        35.07,
+        44.78
+       ],
+       [
+        45.28,
+        48.05
+       ],
+       [
+        48.55,
+        51.67
+       ],
+       [
+        52.17,
+        65.76
+       ],
+       [
+        66.26,
+        77.14
+       ],
+       [
+        77.64,
+        86.9
+       ],
+       [
+        88.0,
+        94.27
+       ]
+      ],
+      "cues": [],
+      "duration": 94.87
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31635,7 +40141,48 @@ window.FGW_LORE = {
       "You could go back to the road. Or, if you kept the riddle, you could follow where it leads."
      ],
      "audio": "audio/lore/book4-ch527.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.73,
+        9.91
+       ],
+       [
+        10.41,
+        26.07
+       ],
+       [
+        26.57,
+        28.11
+       ],
+       [
+        28.61,
+        39.76
+       ],
+       [
+        40.26,
+        46.78
+       ],
+       [
+        47.28,
+        61.98
+       ],
+       [
+        62.48,
+        71.99
+       ],
+       [
+        72.49,
+        81.54
+       ],
+       [
+        82.64,
+        87.63
+       ]
+      ],
+      "cues": [],
+      "duration": 88.23
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31674,7 +40221,48 @@ window.FGW_LORE = {
       "You could keep to whatever the hermit says, rule by rule. Or you could do what you came for, and take a branch for the fire."
      ],
      "audio": "audio/lore/book4-ch540.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.65,
+        9.76
+       ],
+       [
+        10.26,
+        24.39
+       ],
+       [
+        24.89,
+        26.53
+       ],
+       [
+        27.03,
+        35.59
+       ],
+       [
+        36.09,
+        47.99
+       ],
+       [
+        48.49,
+        53.31
+       ],
+       [
+        53.81,
+        70.45
+       ],
+       [
+        70.95,
+        80.25
+       ],
+       [
+        81.35,
+        88.45
+       ]
+      ],
+      "cues": [],
+      "duration": 89.05
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31715,7 +40303,48 @@ window.FGW_LORE = {
       "You could keep every rule, one at a time, as asked. Or you could cut a branch, just to see what happens."
      ],
      "audio": "audio/lore/book4-ch541.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.33,
+        9.53
+       ],
+       [
+        10.03,
+        19.39
+       ],
+       [
+        19.89,
+        20.75
+       ],
+       [
+        21.25,
+        34.94
+       ],
+       [
+        35.44,
+        47.91
+       ],
+       [
+        48.41,
+        54.49
+       ],
+       [
+        54.99,
+        70.1
+       ],
+       [
+        70.6,
+        81.22
+       ],
+       [
+        82.32,
+        88.53
+       ]
+      ],
+      "cues": [],
+      "duration": 89.13
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31754,7 +40383,48 @@ window.FGW_LORE = {
       "You could sing it as it was taught, and keep to the rules. Or you could cut a branch for the fire, and see what the forest says to that."
      ],
      "audio": "audio/lore/book4-ch542.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.2,
+        8.89
+       ],
+       [
+        9.39,
+        19.41
+       ],
+       [
+        19.91,
+        20.81
+       ],
+       [
+        21.31,
+        26.43
+       ],
+       [
+        26.93,
+        37.38
+       ],
+       [
+        37.88,
+        45.44
+       ],
+       [
+        45.94,
+        63.75
+       ],
+       [
+        64.25,
+        74.53
+       ],
+       [
+        75.63,
+        82.93
+       ]
+      ],
+      "cues": [],
+      "duration": 83.53
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31793,7 +40463,48 @@ window.FGW_LORE = {
       "You could go back to the road and the squads. Or, if you have kept what the hermit gave you, you could follow the thread a little further."
      ],
      "audio": "audio/lore/book4-ch543.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.67,
+        9.04
+       ],
+       [
+        9.54,
+        22.59
+       ],
+       [
+        23.09,
+        23.99
+       ],
+       [
+        24.49,
+        33.64
+       ],
+       [
+        34.14,
+        41.33
+       ],
+       [
+        41.83,
+        47.94
+       ],
+       [
+        48.44,
+        64.93
+       ],
+       [
+        65.43,
+        77.18
+       ],
+       [
+        78.28,
+        85.34
+       ]
+      ],
+      "cues": [],
+      "duration": 85.94
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31833,7 +40544,52 @@ window.FGW_LORE = {
       "You could haul on the rope and share what you have. Or you could keep your spear close, in case this is a trick."
      ],
      "audio": "audio/lore/book4-ch544.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.67,
+        9.59
+       ],
+       [
+        10.09,
+        24.62
+       ],
+       [
+        25.12,
+        26.08
+       ],
+       [
+        26.58,
+        32.17
+       ],
+       [
+        32.67,
+        40.62
+       ],
+       [
+        41.12,
+        45.26
+       ],
+       [
+        45.76,
+        60.08
+       ],
+       [
+        60.58,
+        70.6
+       ],
+       [
+        71.1,
+        79.36
+       ],
+       [
+        80.46,
+        86.58
+       ]
+      ],
+      "cues": [],
+      "duration": 87.18
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31875,7 +40631,52 @@ window.FGW_LORE = {
       "It is the strangest peace you have ever stood in. You could share what you have, and let it be a truce. Or you could keep your spear close, just in case."
      ],
      "audio": "audio/lore/book4-ch545.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.75,
+        9.74
+       ],
+       [
+        10.24,
+        21.04
+       ],
+       [
+        21.54,
+        22.5
+       ],
+       [
+        23.0,
+        31.7
+       ],
+       [
+        32.2,
+        37.69
+       ],
+       [
+        38.19,
+        44.18
+       ],
+       [
+        44.68,
+        60.58
+       ],
+       [
+        61.08,
+        70.57
+       ],
+       [
+        71.07,
+        80.73
+       ],
+       [
+        81.83,
+        90.22
+       ]
+      ],
+      "cues": [],
+      "duration": 90.82
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31913,7 +40714,44 @@ window.FGW_LORE = {
       "On the far bank a Works scout is watching from the trees, spear half raised. You could wave him in, and let it be one table. Or you could keep your spear close, and your back to the post."
      ],
      "audio": "audio/lore/book4-ch546.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.28,
+        9.4
+       ],
+       [
+        9.9,
+        23.47
+       ],
+       [
+        23.97,
+        24.93
+       ],
+       [
+        25.43,
+        35.11
+       ],
+       [
+        35.61,
+        41.98
+       ],
+       [
+        42.48,
+        58.05
+       ],
+       [
+        58.55,
+        69.45
+       ],
+       [
+        70.55,
+        80.96
+       ]
+      ],
+      "cues": [],
+      "duration": 81.56
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31952,7 +40790,54 @@ window.FGW_LORE = {
       "You could go back to the road. Or, if you have the bell, you could follow where the river goes."
      ],
      "audio": "audio/lore/book4-ch547.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.33,
+        9.55
+       ],
+       [
+        10.05,
+        24.75
+       ],
+       [
+        25.25,
+        25.85
+       ],
+       [
+        26.35,
+        33.86
+       ],
+       [
+        34.36,
+        38.08
+       ],
+       [
+        38.58,
+        44.53
+       ],
+       [
+        45.03,
+        60.25
+       ],
+       [
+        60.75,
+        70.86
+       ],
+       [
+        71.96,
+        77.16
+       ]
+      ],
+      "cues": [
+       [
+        25.3,
+        "bell",
+        1
+       ]
+      ],
+      "duration": 77.76
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -31991,7 +40876,48 @@ window.FGW_LORE = {
       "You could go one foot at a time, and trust the log. Or you could find a better way across, and see what the hermit makes of it."
      ],
      "audio": "audio/lore/book4-ch600.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.92,
+        8.8
+       ],
+       [
+        9.3,
+        23.11
+       ],
+       [
+        23.61,
+        24.57
+       ],
+       [
+        25.07,
+        32.27
+       ],
+       [
+        32.77,
+        42.93
+       ],
+       [
+        43.43,
+        56.91
+       ],
+       [
+        57.41,
+        68.03
+       ],
+       [
+        68.53,
+        78.39
+       ],
+       [
+        79.49,
+        86.59
+       ]
+      ],
+      "cues": [],
+      "duration": 87.19
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32031,7 +40957,58 @@ window.FGW_LORE = {
       "You could wait, and listen, and let it come. Or you could use the stillness to make something of it, a tune, a plan, a small wooden thing."
      ],
      "audio": "audio/lore/book4-ch601.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.43,
+        10.17
+       ],
+       [
+        10.67,
+        22.0
+       ],
+       [
+        22.5,
+        23.52
+       ],
+       [
+        24.02,
+        31.74
+       ],
+       [
+        32.24,
+        41.89
+       ],
+       [
+        42.39,
+        47.31
+       ],
+       [
+        47.81,
+        62.02
+       ],
+       [
+        62.52,
+        73.3
+       ],
+       [
+        73.8,
+        83.48
+       ],
+       [
+        84.58,
+        92.79
+       ]
+      ],
+      "cues": [
+       [
+        22.55,
+        "tap",
+        2
+       ]
+      ],
+      "duration": 93.39
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32070,7 +41047,48 @@ window.FGW_LORE = {
       "You could reach for something rarer. Or you could go back."
      ],
      "audio": "audio/lore/book4-ch602.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.43,
+        9.21
+       ],
+       [
+        9.71,
+        23.6
+       ],
+       [
+        24.1,
+        24.99
+       ],
+       [
+        25.49,
+        36.5
+       ],
+       [
+        37.0,
+        41.01
+       ],
+       [
+        41.51,
+        56.3
+       ],
+       [
+        56.8,
+        71.14
+       ],
+       [
+        71.64,
+        82.35
+       ],
+       [
+        83.45,
+        87.05
+       ]
+      ],
+      "cues": [],
+      "duration": 87.65
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32113,7 +41131,54 @@ window.FGW_LORE = {
       "You could step onto the stone she points to. Or you could try the rope."
      ],
      "audio": "audio/lore/book4-ch603.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.73,
+        8.59
+       ],
+       [
+        9.09,
+        23.62
+       ],
+       [
+        24.12,
+        24.72
+       ],
+       [
+        25.22,
+        32.43
+       ],
+       [
+        32.93,
+        38.92
+       ],
+       [
+        39.42,
+        51.79
+       ],
+       [
+        52.29,
+        63.39
+       ],
+       [
+        63.89,
+        74.79
+       ],
+       [
+        75.89,
+        80.3
+       ]
+      ],
+      "cues": [
+       [
+        24.17,
+        "bell",
+        1
+       ]
+      ],
+      "duration": 80.9
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32153,7 +41218,52 @@ window.FGW_LORE = {
       "You could wait, and listen, and let it come. Or you could make something of the hour, a drawing, a knot, a message to send downstream."
      ],
      "audio": "audio/lore/book4-ch604.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.39,
+        10.55
+       ],
+       [
+        11.05,
+        20.82
+       ],
+       [
+        21.32,
+        22.15
+       ],
+       [
+        22.65,
+        27.36
+       ],
+       [
+        27.86,
+        37.46
+       ],
+       [
+        37.96,
+        39.82
+       ],
+       [
+        40.32,
+        56.12
+       ],
+       [
+        56.62,
+        66.99
+       ],
+       [
+        67.49,
+        76.3
+       ],
+       [
+        77.4,
+        85.15
+       ]
+      ],
+      "cues": [],
+      "duration": 85.75
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32192,7 +41302,54 @@ window.FGW_LORE = {
       "You could go back to the ford. Or you could carry the bell on to the next thread, patiently."
      ],
      "audio": "audio/lore/book4-ch605.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.01,
+        11.11
+       ],
+       [
+        11.61,
+        24.98
+       ],
+       [
+        25.48,
+        26.08
+       ],
+       [
+        26.58,
+        31.33
+       ],
+       [
+        31.83,
+        37.81
+       ],
+       [
+        38.31,
+        42.94
+       ],
+       [
+        43.44,
+        59.72
+       ],
+       [
+        60.22,
+        71.05
+       ],
+       [
+        72.15,
+        77.59
+       ]
+      ],
+      "cues": [
+       [
+        25.53,
+        "bell",
+        1
+       ]
+      ],
+      "duration": 78.19
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32230,7 +41387,44 @@ window.FGW_LORE = {
       "You could go through the list line by line, the way she has been too frightened to. Or you could tear it in half, and tell her the back of it is the part that matters."
      ],
      "audio": "audio/lore/book4-ch606.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.11,
+        7.86
+       ],
+       [
+        8.36,
+        21.16
+       ],
+       [
+        21.66,
+        22.69
+       ],
+       [
+        23.19,
+        33.36
+       ],
+       [
+        33.86,
+        38.73
+       ],
+       [
+        39.23,
+        54.93
+       ],
+       [
+        55.43,
+        66.33
+       ],
+       [
+        67.43,
+        76.45
+       ]
+      ],
+      "cues": [],
+      "duration": 77.05
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32269,7 +41463,48 @@ window.FGW_LORE = {
       "You could wait, and listen to the yard going to sleep. Or you could make something of the hour, a drill of your own, a plan for the morning."
      ],
      "audio": "audio/lore/book4-ch607.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.47,
+        9.66
+       ],
+       [
+        10.16,
+        23.32
+       ],
+       [
+        23.82,
+        24.67
+       ],
+       [
+        25.17,
+        32.55
+       ],
+       [
+        33.05,
+        37.94
+       ],
+       [
+        38.44,
+        53.61
+       ],
+       [
+        54.11,
+        63.94
+       ],
+       [
+        64.44,
+        75.2
+       ],
+       [
+        76.3,
+        83.93
+       ]
+      ],
+      "cues": [],
+      "duration": 84.53
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32308,7 +41543,48 @@ window.FGW_LORE = {
       "There is a second thread you could follow, a Horde captain's song, if you have the whistle. Or you could go back to the road, with Bea beside you."
      ],
      "audio": "audio/lore/book4-ch608.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.28,
+        9.42
+       ],
+       [
+        9.92,
+        23.4
+       ],
+       [
+        23.9,
+        25.21
+       ],
+       [
+        25.71,
+        31.55
+       ],
+       [
+        32.05,
+        41.14
+       ],
+       [
+        41.64,
+        55.62
+       ],
+       [
+        56.12,
+        67.04
+       ],
+       [
+        67.54,
+        76.54
+       ],
+       [
+        77.64,
+        85.49
+       ]
+      ],
+      "cues": [],
+      "duration": 86.09
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32347,7 +41623,48 @@ window.FGW_LORE = {
       "You could write down the lines you hear, so they are not lost. Or you could add a line of your own, and let the song remember it."
      ],
      "audio": "audio/lore/book4-ch609.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.96,
+        8.27
+       ],
+       [
+        8.77,
+        26.26
+       ],
+       [
+        26.76,
+        28.17
+       ],
+       [
+        28.67,
+        35.03
+       ],
+       [
+        35.53,
+        39.77
+       ],
+       [
+        40.27,
+        50.77
+       ],
+       [
+        51.27,
+        61.79
+       ],
+       [
+        62.29,
+        73.0
+       ],
+       [
+        74.1,
+        80.77
+       ]
+      ],
+      "cues": [],
+      "duration": 81.37
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32386,7 +41703,48 @@ window.FGW_LORE = {
       "You could wait, and listen to it go. Or you could make something more of the hour, a verse, a drum, a name."
      ],
      "audio": "audio/lore/book4-ch610.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.39,
+        9.49
+       ],
+       [
+        9.99,
+        25.54
+       ],
+       [
+        26.04,
+        26.93
+       ],
+       [
+        27.43,
+        34.58
+       ],
+       [
+        35.08,
+        39.92
+       ],
+       [
+        40.42,
+        56.68
+       ],
+       [
+        57.18,
+        68.12
+       ],
+       [
+        68.62,
+        77.33
+       ],
+       [
+        78.43,
+        84.51
+       ]
+      ],
+      "cues": [],
+      "duration": 85.11
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32424,7 +41782,44 @@ window.FGW_LORE = {
       "You could reach for something rarer. Or you could go back to the road, with the whistle, and let the song go on."
      ],
      "audio": "audio/lore/book4-ch611.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.43,
+        8.42
+       ],
+       [
+        8.92,
+        22.4
+       ],
+       [
+        22.9,
+        24.54
+       ],
+       [
+        25.04,
+        36.24
+       ],
+       [
+        36.74,
+        42.72
+       ],
+       [
+        43.22,
+        60.37
+       ],
+       [
+        60.87,
+        72.33
+       ],
+       [
+        73.43,
+        79.44
+       ]
+      ],
+      "cues": [],
+      "duration": 80.04
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32467,7 +41862,48 @@ window.FGW_LORE = {
       "You could follow it plant by plant, the way she meant it to be read. Or you could look for the one she did not write down."
      ],
      "audio": "audio/lore/book4-ch612.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.56,
+        9.23
+       ],
+       [
+        9.73,
+        21.8
+       ],
+       [
+        22.3,
+        23.26
+       ],
+       [
+        23.76,
+        34.77
+       ],
+       [
+        35.27,
+        39.26
+       ],
+       [
+        39.76,
+        53.93
+       ],
+       [
+        54.43,
+        65.46
+       ],
+       [
+        65.96,
+        74.92
+       ],
+       [
+        76.02,
+        82.65
+       ]
+      ],
+      "cues": [],
+      "duration": 83.25
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32506,7 +41942,54 @@ window.FGW_LORE = {
       "You could wait, and listen to it. Or you could make something of the hour, a tea, a note of your own."
      ],
      "audio": "audio/lore/book4-ch613.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.58,
+        10.57
+       ],
+       [
+        11.07,
+        23.7
+       ],
+       [
+        24.2,
+        24.8
+       ],
+       [
+        25.3,
+        35.39
+       ],
+       [
+        35.89,
+        43.05
+       ],
+       [
+        43.55,
+        57.18
+       ],
+       [
+        57.68,
+        68.15
+       ],
+       [
+        68.65,
+        78.98
+       ],
+       [
+        80.08,
+        86.07
+       ]
+      ],
+      "cues": [
+       [
+        24.25,
+        "bell",
+        1
+       ]
+      ],
+      "duration": 86.67
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32545,7 +42028,54 @@ window.FGW_LORE = {
       "There is a second thread you could follow, a ward nobody visits, if you kept the tin. Or you could go back to the road, and let the cup go round."
      ],
      "audio": "audio/lore/book4-ch614.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.56,
+        9.21
+       ],
+       [
+        9.71,
+        22.61
+       ],
+       [
+        23.11,
+        23.71
+       ],
+       [
+        24.21,
+        28.52
+       ],
+       [
+        29.02,
+        36.45
+       ],
+       [
+        36.95,
+        41.11
+       ],
+       [
+        41.61,
+        58.42
+       ],
+       [
+        58.92,
+        69.1
+       ],
+       [
+        70.2,
+        78.37
+       ]
+      ],
+      "cues": [
+       [
+        23.16,
+        "tick",
+        1
+       ]
+      ],
+      "duration": 78.97
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32583,7 +42113,44 @@ window.FGW_LORE = {
       "You could ask for something small, a chair and a book. Or you could ask for much more, and see how the councillors take it."
      ],
      "audio": "audio/lore/book4-ch615.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.69,
+        9.19
+       ],
+       [
+        9.69,
+        24.41
+       ],
+       [
+        24.91,
+        25.85
+       ],
+       [
+        26.35,
+        35.89
+       ],
+       [
+        36.39,
+        45.67
+       ],
+       [
+        46.17,
+        60.76
+       ],
+       [
+        61.26,
+        72.42
+       ],
+       [
+        73.52,
+        80.39
+       ]
+      ],
+      "cues": [],
+      "duration": 80.99
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32622,7 +42189,54 @@ window.FGW_LORE = {
       "You could wait, and listen to the clock. Or you could make something of the hour, a note, a letter, a plan for the new wing."
      ],
      "audio": "audio/lore/book4-ch616.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.56,
+        9.98
+       ],
+       [
+        10.48,
+        24.77
+       ],
+       [
+        25.27,
+        25.87
+       ],
+       [
+        26.37,
+        34.86
+       ],
+       [
+        35.36,
+        40.44
+       ],
+       [
+        40.94,
+        56.04
+       ],
+       [
+        56.54,
+        66.53
+       ],
+       [
+        67.03,
+        76.43
+       ],
+       [
+        77.53,
+        84.47
+       ]
+      ],
+      "cues": [
+       [
+        25.32,
+        "tick",
+        1
+       ]
+      ],
+      "duration": 85.07
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32662,7 +42276,58 @@ window.FGW_LORE = {
       "You could reach for something rarer. Or you could go back to the road."
      ],
      "audio": "audio/lore/book4-ch617.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.88,
+        9.55
+       ],
+       [
+        10.05,
+        23.04
+       ],
+       [
+        23.54,
+        24.14
+       ],
+       [
+        24.64,
+        31.04
+       ],
+       [
+        31.54,
+        40.31
+       ],
+       [
+        40.81,
+        45.33
+       ],
+       [
+        45.83,
+        59.63
+       ],
+       [
+        60.13,
+        70.14
+       ],
+       [
+        70.64,
+        80.09
+       ],
+       [
+        81.19,
+        85.24
+       ]
+      ],
+      "cues": [
+       [
+        23.59,
+        "click",
+        1
+       ]
+      ],
+      "duration": 85.84
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32704,7 +42369,44 @@ window.FGW_LORE = {
       "You could add it up, line by line, the way Bartle taught you. Or you could ask the other millers whether the numbers are right."
      ],
      "audio": "audio/lore/book4-ch618.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.52,
+        10.0
+       ],
+       [
+        10.5,
+        24.98
+       ],
+       [
+        25.48,
+        26.51
+       ],
+       [
+        27.01,
+        35.0
+       ],
+       [
+        35.5,
+        45.29
+       ],
+       [
+        45.79,
+        59.19
+       ],
+       [
+        59.69,
+        71.55
+       ],
+       [
+        72.65,
+        79.39
+       ]
+      ],
+      "cues": [],
+      "duration": 79.99
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32744,7 +42446,52 @@ window.FGW_LORE = {
       "You could wait, and let the page dry. Or you could make something of the hour, a letter to the other millers."
      ],
      "audio": "audio/lore/book4-ch619.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.84,
+        10.1
+       ],
+       [
+        10.6,
+        24.66
+       ],
+       [
+        25.16,
+        27.08
+       ],
+       [
+        27.58,
+        36.09
+       ],
+       [
+        36.59,
+        42.84
+       ],
+       [
+        43.34,
+        55.42
+       ],
+       [
+        55.92,
+        66.48
+       ],
+       [
+        66.98,
+        77.67
+       ],
+       [
+        78.17,
+        87.94
+       ],
+       [
+        89.04,
+        95.1
+       ]
+      ],
+      "cues": [],
+      "duration": 95.7
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32782,7 +42529,44 @@ window.FGW_LORE = {
       "There is a second thread you could follow, a missing wage in the army, if you kept the book. Or you could go back to the road."
      ],
      "audio": "audio/lore/book4-ch620.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.73,
+        10.89
+       ],
+       [
+        11.39,
+        23.79
+       ],
+       [
+        24.29,
+        25.23
+       ],
+       [
+        25.73,
+        31.69
+       ],
+       [
+        32.19,
+        42.8
+       ],
+       [
+        43.3,
+        59.15
+       ],
+       [
+        59.65,
+        70.23
+       ],
+       [
+        71.33,
+        78.31
+       ]
+      ],
+      "cues": [],
+      "duration": 78.91
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32821,7 +42605,48 @@ window.FGW_LORE = {
       "You could keep to the main road, where the pay is. Or you could ask what the farm is, and why the wagon has never stopped there."
      ],
      "audio": "audio/lore/book4-ch621.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.71,
+        9.44
+       ],
+       [
+        9.94,
+        22.17
+       ],
+       [
+        22.67,
+        23.63
+       ],
+       [
+        24.13,
+        30.04
+       ],
+       [
+        30.54,
+        39.84
+       ],
+       [
+        40.34,
+        56.51
+       ],
+       [
+        57.01,
+        68.28
+       ],
+       [
+        68.78,
+        77.89
+       ],
+       [
+        78.99,
+        86.03
+       ]
+      ],
+      "cues": [],
+      "duration": 86.63
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32860,7 +42685,48 @@ window.FGW_LORE = {
       "You could wait, and listen to the geese settle. Or you could make something of the hour, a plan, a sum, a kindness."
      ],
      "audio": "audio/lore/book4-ch622.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.65,
+        10.85
+       ],
+       [
+        11.35,
+        24.07
+       ],
+       [
+        24.57,
+        25.53
+       ],
+       [
+        26.03,
+        37.69
+       ],
+       [
+        38.19,
+        44.27
+       ],
+       [
+        44.77,
+        60.25
+       ],
+       [
+        60.75,
+        72.36
+       ],
+       [
+        72.86,
+        82.44
+       ],
+       [
+        83.54,
+        90.39
+       ]
+      ],
+      "cues": [],
+      "duration": 90.99
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32899,7 +42765,48 @@ window.FGW_LORE = {
       "You could reach for something rarer. Or you could go back to the road, with the ledger, and leave the rest to someone else."
      ],
      "audio": "audio/lore/book4-ch623.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.6,
+        8.97
+       ],
+       [
+        9.47,
+        21.08
+       ],
+       [
+        21.58,
+        22.45
+       ],
+       [
+        22.95,
+        35.68
+       ],
+       [
+        36.18,
+        40.64
+       ],
+       [
+        41.14,
+        50.08
+       ],
+       [
+        50.58,
+        67.67
+       ],
+       [
+        68.17,
+        79.54
+       ],
+       [
+        80.64,
+        87.12
+       ]
+      ],
+      "cues": [],
+      "duration": 87.72
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32941,7 +42848,44 @@ window.FGW_LORE = {
       "You could test it twice, slowly, bolt by bolt. Or you could ask the oxen to stand very still on the span, and see what the bridge has to say about it."
      ],
      "audio": "audio/lore/book4-ch624.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.11,
+        9.83
+       ],
+       [
+        10.33,
+        24.09
+       ],
+       [
+        24.59,
+        25.46
+       ],
+       [
+        25.96,
+        33.83
+       ],
+       [
+        34.33,
+        42.69
+       ],
+       [
+        43.19,
+        59.06
+       ],
+       [
+        59.56,
+        70.29
+       ],
+       [
+        71.39,
+        80.27
+       ]
+      ],
+      "cues": [],
+      "duration": 80.87
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -32980,7 +42924,48 @@ window.FGW_LORE = {
       "You could wait, and listen to it. Or you could make something of the hour, a drawing, a notch in the stone."
      ],
      "audio": "audio/lore/book4-ch625.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.82,
+        8.99
+       ],
+       [
+        9.49,
+        22.08
+       ],
+       [
+        22.58,
+        23.48
+       ],
+       [
+        23.98,
+        35.07
+       ],
+       [
+        35.57,
+        40.16
+       ],
+       [
+        40.66,
+        55.74
+       ],
+       [
+        56.24,
+        67.14
+       ],
+       [
+        67.64,
+        77.03
+       ],
+       [
+        78.13,
+        84.27
+       ]
+      ],
+      "cues": [],
+      "duration": 84.87
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33019,7 +43004,54 @@ window.FGW_LORE = {
       "There is a second thread you could follow, a toy for a child, if you kept the bolt. Or you could go back to the road."
      ],
      "audio": "audio/lore/book4-ch626.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.99,
+        9.49
+       ],
+       [
+        9.99,
+        22.49
+       ],
+       [
+        22.99,
+        24.01
+       ],
+       [
+        24.51,
+        31.75
+       ],
+       [
+        32.25,
+        36.77
+       ],
+       [
+        37.27,
+        54.58
+       ],
+       [
+        55.08,
+        66.21
+       ],
+       [
+        66.71,
+        76.16
+       ],
+       [
+        77.26,
+        83.9
+       ]
+      ],
+      "cues": [
+       [
+        23.04,
+        "tap",
+        2
+       ]
+      ],
+      "duration": 84.5
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33058,7 +43090,48 @@ window.FGW_LORE = {
       "You could let her hold the bird, and see what she does with it. Or you could ask who she is, before anything else."
      ],
      "audio": "audio/lore/book4-ch627.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.56,
+        11.21
+       ],
+       [
+        11.71,
+        25.58
+       ],
+       [
+        26.08,
+        27.0
+       ],
+       [
+        27.5,
+        34.69
+       ],
+       [
+        35.19,
+        42.83
+       ],
+       [
+        43.33,
+        58.54
+       ],
+       [
+        59.04,
+        69.0
+       ],
+       [
+        69.5,
+        78.66
+       ],
+       [
+        79.76,
+        85.84
+       ]
+      ],
+      "cues": [],
+      "duration": 86.44
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33097,7 +43170,48 @@ window.FGW_LORE = {
       "You could wait, and listen, until the end. Or you could make something of the hour, a gear, a verse, a way to keep it."
      ],
      "audio": "audio/lore/book4-ch628.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        6.01,
+        10.13
+       ],
+       [
+        10.63,
+        24.34
+       ],
+       [
+        24.84,
+        25.76
+       ],
+       [
+        26.26,
+        34.03
+       ],
+       [
+        34.53,
+        43.06
+       ],
+       [
+        43.56,
+        54.72
+       ],
+       [
+        55.22,
+        66.12
+       ],
+       [
+        66.62,
+        76.03
+       ],
+       [
+        77.13,
+        84.02
+       ]
+      ],
+      "cues": [],
+      "duration": 84.62
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33136,7 +43250,48 @@ window.FGW_LORE = {
       "You could reach for something rarer. Or you could go back to the road, and let the bird sing on its own."
      ],
      "audio": "audio/lore/book4-ch629.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.71,
+        9.14
+       ],
+       [
+        9.64,
+        22.66
+       ],
+       [
+        23.16,
+        24.07
+       ],
+       [
+        24.57,
+        34.56
+       ],
+       [
+        35.06,
+        38.24
+       ],
+       [
+        38.74,
+        52.43
+       ],
+       [
+        52.93,
+        63.79
+       ],
+       [
+        64.29,
+        74.64
+       ],
+       [
+        75.74,
+        81.43
+       ]
+      ],
+      "cues": [],
+      "duration": 82.03
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33185,7 +43340,54 @@ window.FGW_LORE = {
       "You could step carefully onto the stone. Or you could kneel at the water's edge and try to read what is written under it."
      ],
      "audio": "audio/lore/book4-ch630.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.47,
+        9.46
+       ],
+       [
+        9.96,
+        21.44
+       ],
+       [
+        21.94,
+        22.54
+       ],
+       [
+        23.04,
+        29.93
+       ],
+       [
+        30.43,
+        39.11
+       ],
+       [
+        39.61,
+        50.6
+       ],
+       [
+        51.1,
+        61.3
+       ],
+       [
+        61.8,
+        72.34
+       ],
+       [
+        73.44,
+        79.99
+       ]
+      ],
+      "cues": [
+       [
+        21.99,
+        "squelch",
+        1
+       ]
+      ],
+      "duration": 80.59
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33224,7 +43426,48 @@ window.FGW_LORE = {
       "You could wait, and listen, and let it come. Or you could make something of the hour, a note, a mark, a line of your own."
      ],
      "audio": "audio/lore/book4-ch631.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.79,
+        9.61
+       ],
+       [
+        10.11,
+        20.12
+       ],
+       [
+        20.62,
+        21.51
+       ],
+       [
+        22.01,
+        34.41
+       ],
+       [
+        34.91,
+        39.99
+       ],
+       [
+        40.49,
+        52.86
+       ],
+       [
+        53.36,
+        64.71
+       ],
+       [
+        65.21,
+        76.24
+       ],
+       [
+        77.34,
+        84.23
+       ]
+      ],
+      "cues": [],
+      "duration": 84.83
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33263,7 +43506,48 @@ window.FGW_LORE = {
       "There is a second thread you could follow, to a ring under snow, if you kept the lantern. Or you could go back to the road."
      ],
      "audio": "audio/lore/book4-ch632.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        6.05,
+        10.55
+       ],
+       [
+        11.05,
+        22.83
+       ],
+       [
+        23.33,
+        24.22
+       ],
+       [
+        24.72,
+        35.18
+       ],
+       [
+        35.68,
+        39.97
+       ],
+       [
+        40.47,
+        55.08
+       ],
+       [
+        55.58,
+        66.52
+       ],
+       [
+        67.02,
+        76.75
+       ],
+       [
+        77.85,
+        84.7
+       ]
+      ],
+      "cues": [],
+      "duration": 85.3
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33302,7 +43586,48 @@ window.FGW_LORE = {
       "You could keep to the slope, where the going is easy. Or you could go up, the harder way, where the sound is louder."
      ],
      "audio": "audio/lore/book4-ch633.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.75,
+        9.53
+       ],
+       [
+        10.03,
+        22.12
+       ],
+       [
+        22.62,
+        23.52
+       ],
+       [
+        24.02,
+        37.01
+       ],
+       [
+        37.51,
+        44.15
+       ],
+       [
+        44.65,
+        59.69
+       ],
+       [
+        60.19,
+        70.92
+       ],
+       [
+        71.42,
+        81.59
+       ],
+       [
+        82.69,
+        89.03
+       ]
+      ],
+      "cues": [],
+      "duration": 89.63
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33341,7 +43666,48 @@ window.FGW_LORE = {
       "You could wait, and listen. Or you could make something of the hour, a mark, a verse, a name for it."
      ],
      "audio": "audio/lore/book4-ch634.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.88,
+        9.89
+       ],
+       [
+        10.39,
+        20.57
+       ],
+       [
+        21.07,
+        21.96
+       ],
+       [
+        22.46,
+        32.36
+       ],
+       [
+        32.86,
+        39.97
+       ],
+       [
+        40.47,
+        52.52
+       ],
+       [
+        53.02,
+        64.39
+       ],
+       [
+        64.89,
+        75.34
+       ],
+       [
+        76.44,
+        82.29
+       ]
+      ],
+      "cues": [],
+      "duration": 82.89
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33380,7 +43746,54 @@ window.FGW_LORE = {
       "You could reach for something rarer. Or you could go back to the ring, and the road, with the map."
      ],
      "audio": "audio/lore/book4-ch635.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        6.03,
+        9.29
+       ],
+       [
+        9.79,
+        23.47
+       ],
+       [
+        23.97,
+        24.57
+       ],
+       [
+        25.07,
+        34.24
+       ],
+       [
+        34.74,
+        40.33
+       ],
+       [
+        40.83,
+        45.22
+       ],
+       [
+        45.72,
+        61.74
+       ],
+       [
+        62.24,
+        72.95
+       ],
+       [
+        74.05,
+        79.27
+       ]
+      ],
+      "cues": [
+       [
+        24.02,
+        "tick",
+        1
+       ]
+      ],
+      "duration": 79.87
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33428,7 +43841,50 @@ window.FGW_LORE = {
       "You could trace the ring line by line, the slow way. Or you could follow one coin from the start of the ring, and see where it stops."
      ],
      "audio": "audio/lore/book4-ch636.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.52,
+        9.19
+       ],
+       [
+        9.69,
+        24.51
+       ],
+       [
+        25.01,
+        25.61
+       ],
+       [
+        26.11,
+        32.6
+       ],
+       [
+        33.1,
+        40.56
+       ],
+       [
+        41.06,
+        57.81
+       ],
+       [
+        58.31,
+        68.96
+       ],
+       [
+        70.06,
+        77.65
+       ]
+      ],
+      "cues": [
+       [
+        25.06,
+        "tap",
+        1
+       ]
+      ],
+      "duration": 78.25
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33467,7 +43923,48 @@ window.FGW_LORE = {
       "You could wait, and let the rain finish. Or you could make something of the hour, a plan, a reckoning, a small kindness."
      ],
      "audio": "audio/lore/book4-ch637.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        6.01,
+        10.66
+       ],
+       [
+        11.16,
+        22.76
+       ],
+       [
+        23.26,
+        24.14
+       ],
+       [
+        24.64,
+        33.94
+       ],
+       [
+        34.44,
+        39.33
+       ],
+       [
+        39.83,
+        53.0
+       ],
+       [
+        53.5,
+        64.01
+       ],
+       [
+        64.51,
+        74.46
+       ],
+       [
+        75.56,
+        82.77
+       ]
+      ],
+      "cues": [],
+      "duration": 83.37
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33507,7 +44004,58 @@ window.FGW_LORE = {
       "There is a second thread you could follow, a toll road, if you kept the slate. Or you could go back to the road."
      ],
      "audio": "audio/lore/book4-ch638.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.69,
+        9.42
+       ],
+       [
+        9.92,
+        18.05
+       ],
+       [
+        18.55,
+        19.15
+       ],
+       [
+        19.65,
+        29.93
+       ],
+       [
+        30.43,
+        33.35
+       ],
+       [
+        33.85,
+        36.86
+       ],
+       [
+        37.36,
+        50.91
+       ],
+       [
+        51.41,
+        62.27
+       ],
+       [
+        62.77,
+        71.0
+       ],
+       [
+        72.1,
+        78.48
+       ]
+      ],
+      "cues": [
+       [
+        18.6,
+        "tap",
+        1
+       ]
+      ],
+      "duration": 79.08
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33546,7 +44094,48 @@ window.FGW_LORE = {
       "You could walk the whole chain, looking at each lamp in turn. Or you could ask who is paying for the oil, and whether they have enough."
      ],
      "audio": "audio/lore/book4-ch639.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.82,
+        9.55
+       ],
+       [
+        10.05,
+        25.0
+       ],
+       [
+        25.5,
+        26.42
+       ],
+       [
+        26.92,
+        30.55
+       ],
+       [
+        31.05,
+        39.92
+       ],
+       [
+        40.42,
+        55.55
+       ],
+       [
+        56.05,
+        66.44
+       ],
+       [
+        66.94,
+        76.04
+       ],
+       [
+        77.14,
+        84.31
+       ]
+      ],
+      "cues": [],
+      "duration": 84.91
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33584,7 +44173,44 @@ window.FGW_LORE = {
       "You could wait, and let the lamps burn down. Or you could make something of the hour, a rule, a sign, a plan."
      ],
      "audio": "audio/lore/book4-ch640.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.56,
+        10.13
+       ],
+       [
+        10.63,
+        23.68
+       ],
+       [
+        24.18,
+        25.16
+       ],
+       [
+        25.66,
+        36.69
+       ],
+       [
+        37.19,
+        44.0
+       ],
+       [
+        44.5,
+        59.64
+       ],
+       [
+        60.14,
+        70.6
+       ],
+       [
+        71.7,
+        78.12
+       ]
+      ],
+      "cues": [],
+      "duration": 78.72
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33623,7 +44249,54 @@ window.FGW_LORE = {
       "You could reach for something rarer. Or you could go back to the road, and let the key hang."
      ],
      "audio": "audio/lore/book4-ch641.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.71,
+        9.68
+       ],
+       [
+        10.18,
+        23.68
+       ],
+       [
+        24.18,
+        24.78
+       ],
+       [
+        25.28,
+        35.82
+       ],
+       [
+        36.32,
+        40.56
+       ],
+       [
+        41.06,
+        48.76
+       ],
+       [
+        49.26,
+        64.88
+       ],
+       [
+        65.38,
+        76.24
+       ],
+       [
+        77.34,
+        82.5
+       ]
+      ],
+      "cues": [
+       [
+        24.23,
+        "click",
+        1
+       ]
+      ],
+      "duration": 83.1
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33665,7 +44338,44 @@ window.FGW_LORE = {
       "You could walk the field with the map, row by row, the way Crow would have done. Or you could go and ask the oldest grave what it remembers."
      ],
      "audio": "audio/lore/book4-ch642.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.47,
+        9.21
+       ],
+       [
+        9.71,
+        23.85
+       ],
+       [
+        24.35,
+        25.38
+       ],
+       [
+        25.88,
+        36.07
+       ],
+       [
+        36.57,
+        45.53
+       ],
+       [
+        46.03,
+        61.61
+       ],
+       [
+        62.11,
+        71.32
+       ],
+       [
+        72.42,
+        80.29
+       ]
+      ],
+      "cues": [],
+      "duration": 80.89
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33704,7 +44414,48 @@ window.FGW_LORE = {
       "You could wait, and listen to the frost. Or you could make something of the hour, a bean, a line, a name."
      ],
      "audio": "audio/lore/book4-ch643.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.71,
+        10.38
+       ],
+       [
+        10.88,
+        24.88
+       ],
+       [
+        25.38,
+        26.27
+       ],
+       [
+        26.77,
+        36.29
+       ],
+       [
+        36.79,
+        41.8
+       ],
+       [
+        42.3,
+        55.21
+       ],
+       [
+        55.71,
+        66.97
+       ],
+       [
+        67.47,
+        76.24
+       ],
+       [
+        77.34,
+        83.48
+       ]
+      ],
+      "cues": [],
+      "duration": 84.08
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33742,7 +44493,44 @@ window.FGW_LORE = {
       "There is a second thread you could follow, a letter for a mother, if you kept the page. Or you could go back to the road."
      ],
      "audio": "audio/lore/book4-ch644.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.77,
+        9.68
+       ],
+       [
+        10.18,
+        22.96
+       ],
+       [
+        23.46,
+        24.78
+       ],
+       [
+        25.28,
+        32.79
+       ],
+       [
+        33.29,
+        41.74
+       ],
+       [
+        42.24,
+        57.68
+       ],
+       [
+        58.18,
+        68.85
+       ],
+       [
+        69.95,
+        76.5
+       ]
+      ],
+      "cues": [],
+      "duration": 77.1
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33781,7 +44569,48 @@ window.FGW_LORE = {
       "You could read every name, one by one, the way the letter asked. Or you could look for his, and only his."
      ],
      "audio": "audio/lore/book4-ch645.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.58,
+        8.65
+       ],
+       [
+        9.15,
+        23.75
+       ],
+       [
+        24.25,
+        25.14
+       ],
+       [
+        25.64,
+        35.13
+       ],
+       [
+        35.63,
+        44.02
+       ],
+       [
+        44.52,
+        59.56
+       ],
+       [
+        60.06,
+        70.41
+       ],
+       [
+        70.91,
+        80.38
+       ],
+       [
+        81.48,
+        87.79
+       ]
+      ],
+      "cues": [],
+      "duration": 88.39
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33820,7 +44649,48 @@ window.FGW_LORE = {
       "You could wait, and let it be. Or you could make something of the hour, a name, a verse, a line on a stone."
      ],
      "audio": "audio/lore/book4-ch646.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        6.11,
+        10.06
+       ],
+       [
+        10.56,
+        22.98
+       ],
+       [
+        23.48,
+        24.37
+       ],
+       [
+        24.87,
+        32.0
+       ],
+       [
+        32.5,
+        41.76
+       ],
+       [
+        42.26,
+        57.23
+       ],
+       [
+        57.73,
+        67.93
+       ],
+       [
+        68.43,
+        78.46
+       ],
+       [
+        79.56,
+        85.68
+       ]
+      ],
+      "cues": [],
+      "duration": 86.28
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33859,7 +44729,48 @@ window.FGW_LORE = {
       "You could reach for something rarer. Or you could go back to the road, with the ribbon."
      ],
      "audio": "audio/lore/book4-ch647.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.47,
+        10.15
+       ],
+       [
+        10.65,
+        22.57
+       ],
+       [
+        23.07,
+        24.03
+       ],
+       [
+        24.53,
+        37.97
+       ],
+       [
+        38.47,
+        44.59
+       ],
+       [
+        45.09,
+        59.6
+       ],
+       [
+        60.1,
+        69.42
+       ],
+       [
+        69.92,
+        79.05
+       ],
+       [
+        80.15,
+        84.93
+       ]
+      ],
+      "cues": [],
+      "duration": 85.53
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33902,7 +44813,48 @@ window.FGW_LORE = {
       "You could test the post, to be sure it is right. Or you could ask who changed it, and why nobody noticed for a year."
      ],
      "audio": "audio/lore/book4-ch648.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.47,
+        10.0
+       ],
+       [
+        10.5,
+        24.56
+       ],
+       [
+        25.06,
+        26.1
+       ],
+       [
+        26.6,
+        35.13
+       ],
+       [
+        35.63,
+        42.98
+       ],
+       [
+        43.48,
+        59.46
+       ],
+       [
+        59.96,
+        70.8
+       ],
+       [
+        71.3,
+        81.62
+       ],
+       [
+        82.72,
+        89.68
+       ]
+      ],
+      "cues": [],
+      "duration": 90.28
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33941,7 +44893,54 @@ window.FGW_LORE = {
       "You could wait, and enjoy it. Or you could make something of the hour, a rule, a story, a plan."
      ],
      "audio": "audio/lore/book4-ch649.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.84,
+        10.62
+       ],
+       [
+        11.12,
+        24.45
+       ],
+       [
+        24.95,
+        25.55
+       ],
+       [
+        26.05,
+        37.61
+       ],
+       [
+        38.11,
+        42.72
+       ],
+       [
+        43.22,
+        56.66
+       ],
+       [
+        57.16,
+        67.7
+       ],
+       [
+        68.2,
+        77.86
+       ],
+       [
+        78.96,
+        84.83
+       ]
+      ],
+      "cues": [
+       [
+        25.0,
+        "click",
+        1
+       ]
+      ],
+      "duration": 85.43
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -33980,7 +44979,54 @@ window.FGW_LORE = {
       "There is a second thread you could follow, a duel at a ford, if you know his name. Or you could go back to the road."
      ],
      "audio": "audio/lore/book4-ch650.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.67,
+        10.47
+       ],
+       [
+        10.97,
+        25.35
+       ],
+       [
+        25.85,
+        26.45
+       ],
+       [
+        26.95,
+        33.95
+       ],
+       [
+        34.45,
+        40.47
+       ],
+       [
+        40.97,
+        55.56
+       ],
+       [
+        56.06,
+        66.75
+       ],
+       [
+        67.25,
+        77.1
+       ],
+       [
+        78.2,
+        84.8
+       ]
+      ],
+      "cues": [
+       [
+        25.9,
+        "click",
+        1
+       ]
+      ],
+      "duration": 85.4
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34018,7 +45064,44 @@ window.FGW_LORE = {
       "You could go by the bank, where the path is easy. Or you could wade, the way the stranger did, and feel the river push at your knees."
      ],
      "audio": "audio/lore/book4-ch651.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.54,
+        9.4
+       ],
+       [
+        9.9,
+        26.97
+       ],
+       [
+        27.47,
+        28.3
+       ],
+       [
+        28.8,
+        35.62
+       ],
+       [
+        36.12,
+        45.44
+       ],
+       [
+        45.94,
+        63.37
+       ],
+       [
+        63.87,
+        73.98
+       ],
+       [
+        75.08,
+        82.52
+       ]
+      ],
+      "cues": [],
+      "duration": 83.12
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34057,7 +45140,48 @@ window.FGW_LORE = {
       "You could wait, and listen to the river. Or you could make something of the hour, a name for the day, a plan for tomorrow."
      ],
      "audio": "audio/lore/book4-ch652.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.58,
+        9.61
+       ],
+       [
+        10.11,
+        23.53
+       ],
+       [
+        24.03,
+        24.86
+       ],
+       [
+        25.36,
+        36.95
+       ],
+       [
+        37.45,
+        41.33
+       ],
+       [
+        41.83,
+        57.79
+       ],
+       [
+        58.29,
+        67.54
+       ],
+       [
+        68.04,
+        78.41
+       ],
+       [
+        79.51,
+        86.23
+       ]
+      ],
+      "cues": [],
+      "duration": 86.83
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34097,7 +45221,52 @@ window.FGW_LORE = {
       "You could reach for something rarer. Or you could go back to the road, with the towel."
      ],
      "audio": "audio/lore/book4-ch653.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.69,
+        9.89
+       ],
+       [
+        10.39,
+        23.79
+       ],
+       [
+        24.29,
+        25.33
+       ],
+       [
+        25.83,
+        35.34
+       ],
+       [
+        35.84,
+        39.85
+       ],
+       [
+        40.35,
+        46.89
+       ],
+       [
+        47.39,
+        57.69
+       ],
+       [
+        58.19,
+        69.42
+       ],
+       [
+        69.92,
+        79.84
+       ],
+       [
+        80.94,
+        85.78
+       ]
+      ],
+      "cues": [],
+      "duration": 86.38
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34146,7 +45315,48 @@ window.FGW_LORE = {
       "You could go in. Or you could ask who the stool is for."
      ],
      "audio": "audio/lore/book4-ch654.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.67,
+        8.85
+       ],
+       [
+        9.35,
+        23.4
+       ],
+       [
+        23.9,
+        24.95
+       ],
+       [
+        25.45,
+        35.56
+       ],
+       [
+        36.06,
+        41.57
+       ],
+       [
+        42.07,
+        55.91
+       ],
+       [
+        56.41,
+        66.97
+       ],
+       [
+        67.47,
+        77.6
+       ],
+       [
+        78.7,
+        82.27
+       ]
+      ],
+      "cues": [],
+      "duration": 82.87
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34187,7 +45397,56 @@ window.FGW_LORE = {
       "You could wait, and listen to the river. Or you could make something of the hour, a name, a bridge, a plan."
      ],
      "audio": "audio/lore/book4-ch655.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.88,
+        10.42
+       ],
+       [
+        10.92,
+        23.23
+       ],
+       [
+        23.73,
+        24.76
+       ],
+       [
+        25.26,
+        32.12
+       ],
+       [
+        32.44,
+        34.07
+       ],
+       [
+        34.39,
+        39.67
+       ],
+       [
+        40.17,
+        44.74
+       ],
+       [
+        45.24,
+        59.38
+       ],
+       [
+        59.88,
+        70.7
+       ],
+       [
+        71.2,
+        81.87
+       ],
+       [
+        82.97,
+        89.26
+       ]
+      ],
+      "cues": [],
+      "duration": 89.86
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34225,7 +45484,44 @@ window.FGW_LORE = {
       "There is a second thread you could follow, to a sleeping captain's three questions, if you kept the song. Or you could go back to the road."
      ],
      "audio": "audio/lore/book4-ch656.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.82,
+        9.34
+       ],
+       [
+        9.84,
+        21.57
+       ],
+       [
+        22.07,
+        23.03
+       ],
+       [
+        23.53,
+        36.95
+       ],
+       [
+        37.45,
+        41.38
+       ],
+       [
+        41.88,
+        59.71
+       ],
+       [
+        60.21,
+        71.18
+       ],
+       [
+        72.28,
+        79.83
+       ]
+      ],
+      "cues": [],
+      "duration": 80.43
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34265,7 +45561,52 @@ window.FGW_LORE = {
       "You could copy it out fair while it is still fresh. Or you could ask him to repeat the third part, which is the part you do not yet understand."
      ],
      "audio": "audio/lore/book4-ch657.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.43,
+        8.97
+       ],
+       [
+        9.47,
+        24.53
+       ],
+       [
+        25.03,
+        26.57
+       ],
+       [
+        27.07,
+        34.15
+       ],
+       [
+        34.65,
+        44.86
+       ],
+       [
+        45.36,
+        50.35
+       ],
+       [
+        50.85,
+        66.74
+       ],
+       [
+        67.24,
+        77.93
+       ],
+       [
+        78.43,
+        87.99
+       ],
+       [
+        89.09,
+        97.13
+       ]
+      ],
+      "cues": [],
+      "duration": 97.73
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34304,7 +45645,48 @@ window.FGW_LORE = {
       "You could wait, and let him sleep. Or you could make something of the hour, a letter, a promise, a seal."
      ],
      "audio": "audio/lore/book4-ch658.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.69,
+        9.81
+       ],
+       [
+        10.31,
+        22.44
+       ],
+       [
+        22.94,
+        24.48
+       ],
+       [
+        24.98,
+        35.63
+       ],
+       [
+        36.13,
+        42.14
+       ],
+       [
+        42.64,
+        58.07
+       ],
+       [
+        58.57,
+        68.04
+       ],
+       [
+        68.54,
+        78.56
+       ],
+       [
+        79.66,
+        85.77
+       ]
+      ],
+      "cues": [],
+      "duration": 86.37
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34344,7 +45726,58 @@ window.FGW_LORE = {
       "You could reach for something rarer. Or you could go back to the road, with the riddle."
      ],
      "audio": "audio/lore/book4-ch659.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        6.01,
+        10.55
+       ],
+       [
+        11.05,
+        21.57
+       ],
+       [
+        22.07,
+        23.09
+       ],
+       [
+        23.59,
+        34.32
+       ],
+       [
+        34.82,
+        41.9
+       ],
+       [
+        42.4,
+        46.98
+       ],
+       [
+        47.48,
+        62.63
+       ],
+       [
+        63.13,
+        73.61
+       ],
+       [
+        74.11,
+        83.56
+       ],
+       [
+        84.66,
+        89.39
+       ]
+      ],
+      "cues": [
+       [
+        22.12,
+        "tap",
+        2
+       ]
+      ],
+      "duration": 89.99
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34387,7 +45820,54 @@ window.FGW_LORE = {
       "You could walk on, and think it over. Or you could walk on, and make notes, in case you forget."
      ],
      "audio": "audio/lore/book4-ch660.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.6,
+        10.49
+       ],
+       [
+        10.99,
+        22.21
+       ],
+       [
+        22.71,
+        23.31
+       ],
+       [
+        23.81,
+        33.88
+       ],
+       [
+        34.38,
+        40.5
+       ],
+       [
+        41.0,
+        57.71
+       ],
+       [
+        58.21,
+        69.6
+       ],
+       [
+        70.1,
+        79.59
+       ],
+       [
+        80.69,
+        86.32
+       ]
+      ],
+      "cues": [
+       [
+        22.76,
+        "bell",
+        1
+       ]
+      ],
+      "duration": 86.92
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34426,7 +45906,48 @@ window.FGW_LORE = {
       "It is the start of a different story, and the same one. You could take the second thread carefully, rule by rule. Or you could take it curiously, and see where the forest leads."
      ],
      "audio": "audio/lore/book4-ch661.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.56,
+        8.74
+       ],
+       [
+        9.24,
+        19.12
+       ],
+       [
+        19.62,
+        20.49
+       ],
+       [
+        20.99,
+        32.83
+       ],
+       [
+        33.33,
+        39.82
+       ],
+       [
+        40.32,
+        55.68
+       ],
+       [
+        56.18,
+        66.35
+       ],
+       [
+        66.85,
+        77.78
+       ],
+       [
+        78.88,
+        88.56
+       ]
+      ],
+      "cues": [],
+      "duration": 89.16
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34465,7 +45986,48 @@ window.FGW_LORE = {
       "You could walk on, and think about it. Or you could walk on, and practise the tune."
      ],
      "audio": "audio/lore/book4-ch662.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.84,
+        11.02
+       ],
+       [
+        11.52,
+        23.17
+       ],
+       [
+        23.67,
+        24.52
+       ],
+       [
+        25.02,
+        34.88
+       ],
+       [
+        35.38,
+        39.67
+       ],
+       [
+        40.17,
+        56.04
+       ],
+       [
+        56.54,
+        66.57
+       ],
+       [
+        67.07,
+        77.8
+       ],
+       [
+        78.9,
+        83.81
+       ]
+      ],
+      "cues": [],
+      "duration": 84.41
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34503,7 +46065,44 @@ window.FGW_LORE = {
       "You could take the second thread carefully, and hum the tune back, rule by rule. Or you could take it curiously, and hum it the other way round, to see what the captain does."
      ],
      "audio": "audio/lore/book4-ch663.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.9,
+        11.53
+       ],
+       [
+        12.03,
+        25.75
+       ],
+       [
+        26.25,
+        27.15
+       ],
+       [
+        27.65,
+        38.36
+       ],
+       [
+        38.86,
+        42.16
+       ],
+       [
+        42.66,
+        59.6
+       ],
+       [
+        60.1,
+        71.05
+       ],
+       [
+        72.15,
+        81.68
+       ]
+      ],
+      "cues": [],
+      "duration": 82.28
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34541,7 +46140,44 @@ window.FGW_LORE = {
       "You could walk on, and think it over. Or you could walk on, and make notes."
      ],
      "audio": "audio/lore/book4-ch664.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        6.01,
+        11.49
+       ],
+       [
+        11.99,
+        22.25
+       ],
+       [
+        22.75,
+        23.63
+       ],
+       [
+        24.13,
+        34.17
+       ],
+       [
+        34.67,
+        42.83
+       ],
+       [
+        43.33,
+        59.8
+       ],
+       [
+        60.3,
+        71.58
+       ],
+       [
+        72.68,
+        77.14
+       ]
+      ],
+      "cues": [],
+      "duration": 77.74
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34581,7 +46217,52 @@ window.FGW_LORE = {
       "You could take the second thread carefully, and sit down. Or you could take it curiously, and ask her who the last healer was."
      ],
      "audio": "audio/lore/book4-ch665.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        6.05,
+        11.15
+       ],
+       [
+        11.65,
+        22.08
+       ],
+       [
+        22.58,
+        23.54
+       ],
+       [
+        24.04,
+        31.1
+       ],
+       [
+        31.6,
+        35.27
+       ],
+       [
+        35.77,
+        40.93
+       ],
+       [
+        41.43,
+        58.29
+       ],
+       [
+        58.79,
+        69.37
+       ],
+       [
+        69.87,
+        80.09
+       ],
+       [
+        81.19,
+        88.46
+       ]
+      ],
+      "cues": [],
+      "duration": 89.06
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34620,7 +46301,54 @@ window.FGW_LORE = {
       "You could walk on, and think about it. Or you could walk on, and make notes."
      ],
      "audio": "audio/lore/book4-ch666.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        6.18,
+        11.7
+       ],
+       [
+        12.2,
+        26.2
+       ],
+       [
+        26.7,
+        27.3
+       ],
+       [
+        27.8,
+        36.59
+       ],
+       [
+        37.09,
+        42.72
+       ],
+       [
+        43.22,
+        58.03
+       ],
+       [
+        58.53,
+        68.85
+       ],
+       [
+        69.35,
+        80.23
+       ],
+       [
+        81.33,
+        85.87
+       ]
+      ],
+      "cues": [
+       [
+        26.75,
+        "squelch",
+        1
+       ]
+      ],
+      "duration": 86.47
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34660,7 +46388,58 @@ window.FGW_LORE = {
       "You could take the second thread carefully, and count the wages again yourself, alone. Or you could take it curiously, and ask Clatter where she thinks the missing coin has gone."
      ],
      "audio": "audio/lore/book4-ch667.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.77,
+        10.55
+       ],
+       [
+        11.05,
+        24.09
+       ],
+       [
+        24.59,
+        25.19
+       ],
+       [
+        25.69,
+        32.73
+       ],
+       [
+        33.23,
+        37.95
+       ],
+       [
+        38.45,
+        42.03
+       ],
+       [
+        42.53,
+        53.65
+       ],
+       [
+        54.15,
+        64.98
+       ],
+       [
+        65.48,
+        75.32
+       ],
+       [
+        76.42,
+        86.12
+       ]
+      ],
+      "cues": [
+       [
+        24.64,
+        "click",
+        1
+       ]
+      ],
+      "duration": 86.72
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34699,7 +46478,48 @@ window.FGW_LORE = {
       "You could walk on, and think it over. Or you could walk on, and make notes."
      ],
      "audio": "audio/lore/book4-ch668.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        6.09,
+        12.19
+       ],
+       [
+        12.69,
+        22.17
+       ],
+       [
+        22.67,
+        23.69
+       ],
+       [
+        24.19,
+        30.95
+       ],
+       [
+        31.45,
+        41.29
+       ],
+       [
+        41.79,
+        58.71
+       ],
+       [
+        59.21,
+        69.94
+       ],
+       [
+        70.44,
+        81.17
+       ],
+       [
+        82.27,
+        86.73
+       ]
+      ],
+      "cues": [],
+      "duration": 87.33
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34739,7 +46559,58 @@ window.FGW_LORE = {
       "You could take the second thread carefully, and mend the bird with your own hands. Or you could take it curiously, and ask him where his grandfather learned to make such a thing."
      ],
      "audio": "audio/lore/book4-ch669.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.92,
+        10.59
+       ],
+       [
+        11.09,
+        22.29
+       ],
+       [
+        22.79,
+        23.39
+       ],
+       [
+        23.89,
+        32.69
+       ],
+       [
+        33.19,
+        41.87
+       ],
+       [
+        42.37,
+        45.64
+       ],
+       [
+        46.14,
+        57.23
+       ],
+       [
+        57.73,
+        69.08
+       ],
+       [
+        69.58,
+        80.07
+       ],
+       [
+        81.17,
+        90.52
+       ]
+      ],
+      "cues": [
+       [
+        22.84,
+        "tick",
+        1
+       ]
+      ],
+      "duration": 91.12
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34778,7 +46649,48 @@ window.FGW_LORE = {
       "You could walk on, and think it over. Or you could walk on, and make notes."
      ],
      "audio": "audio/lore/book4-ch670.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.69,
+        11.6
+       ],
+       [
+        12.1,
+        23.21
+       ],
+       [
+        23.71,
+        24.61
+       ],
+       [
+        25.11,
+        35.86
+       ],
+       [
+        36.36,
+        42.23
+       ],
+       [
+        42.73,
+        58.02
+       ],
+       [
+        58.52,
+        68.57
+       ],
+       [
+        69.07,
+        78.91
+       ],
+       [
+        80.01,
+        84.46
+       ]
+      ],
+      "cues": [],
+      "duration": 85.06
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34817,7 +46729,48 @@ window.FGW_LORE = {
       "You could take the second thread carefully, and sit down beside him. Or you could take it curiously, and ask what he knows."
      ],
      "audio": "audio/lore/book4-ch671.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        6.05,
+        10.19
+       ],
+       [
+        10.69,
+        26.09
+       ],
+       [
+        26.59,
+        27.59
+       ],
+       [
+        28.09,
+        37.49
+       ],
+       [
+        37.99,
+        43.31
+       ],
+       [
+        43.81,
+        48.35
+       ],
+       [
+        48.85,
+        63.19
+       ],
+       [
+        63.69,
+        73.74
+       ],
+       [
+        74.84,
+        81.79
+       ]
+      ],
+      "cues": [],
+      "duration": 82.39
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34856,7 +46809,48 @@ window.FGW_LORE = {
       "You could walk on, and think it over. Or you could walk on, and make notes."
      ],
      "audio": "audio/lore/book4-ch672.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.97,
+        11.34
+       ],
+       [
+        11.84,
+        20.97
+       ],
+       [
+        21.47,
+        22.65
+       ],
+       [
+        23.15,
+        35.75
+       ],
+       [
+        36.25,
+        40.35
+       ],
+       [
+        40.85,
+        57.06
+       ],
+       [
+        57.56,
+        67.46
+       ],
+       [
+        67.96,
+        78.2
+       ],
+       [
+        79.3,
+        83.76
+       ]
+      ],
+      "cues": [],
+      "duration": 84.36
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34895,7 +46889,54 @@ window.FGW_LORE = {
       "You could take the second thread carefully, and let them through. Or you could take it curiously, and ask the keeper what she would have done."
      ],
      "audio": "audio/lore/book4-ch673.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.39,
+        9.85
+       ],
+       [
+        10.35,
+        24.98
+       ],
+       [
+        25.48,
+        26.08
+       ],
+       [
+        26.58,
+        35.8
+       ],
+       [
+        36.3,
+        42.34
+       ],
+       [
+        42.84,
+        59.5
+       ],
+       [
+        60.0,
+        70.0
+       ],
+       [
+        70.5,
+        80.68
+       ],
+       [
+        81.78,
+        89.16
+       ]
+      ],
+      "cues": [
+       [
+        25.53,
+        "click",
+        1
+       ]
+      ],
+      "duration": 89.76
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34933,7 +46974,44 @@ window.FGW_LORE = {
       "You could walk on, and think it over. Or you could walk on, and make notes."
      ],
      "audio": "audio/lore/book4-ch674.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        6.03,
+        12.09
+       ],
+       [
+        12.59,
+        25.56
+       ],
+       [
+        26.06,
+        27.1
+       ],
+       [
+        27.6,
+        38.91
+       ],
+       [
+        39.41,
+        45.64
+       ],
+       [
+        46.14,
+        64.44
+       ],
+       [
+        64.94,
+        75.85
+       ],
+       [
+        76.95,
+        81.4
+       ]
+      ],
+      "cues": [],
+      "duration": 82.0
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -34972,7 +47050,48 @@ window.FGW_LORE = {
       "You could take the second thread carefully, and deliver it as he asks. Or you could take it curiously, and read what it says before you go."
      ],
      "audio": "audio/lore/book4-ch675.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        6.2,
+        11.3
+       ],
+       [
+        11.8,
+        26.86
+       ],
+       [
+        27.36,
+        28.32
+       ],
+       [
+        28.82,
+        38.06
+       ],
+       [
+        38.56,
+        44.24
+       ],
+       [
+        44.74,
+        46.21
+       ],
+       [
+        46.71,
+        63.99
+       ],
+       [
+        64.49,
+        75.71
+       ],
+       [
+        76.81,
+        84.68
+       ]
+      ],
+      "cues": [],
+      "duration": 85.28
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35011,7 +47130,48 @@ window.FGW_LORE = {
       "You could walk on, and think it over. Or you could walk on, and make notes."
      ],
      "audio": "audio/lore/book4-ch676.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.75,
+        11.06
+       ],
+       [
+        11.56,
+        22.87
+       ],
+       [
+        23.37,
+        24.54
+       ],
+       [
+        25.04,
+        36.63
+       ],
+       [
+        37.13,
+        44.45
+       ],
+       [
+        44.95,
+        57.98
+       ],
+       [
+        58.48,
+        69.64
+       ],
+       [
+        70.14,
+        80.83
+       ],
+       [
+        81.93,
+        86.38
+       ]
+      ],
+      "cues": [],
+      "duration": 86.98
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35049,7 +47209,44 @@ window.FGW_LORE = {
       "You could take the second thread carefully, and hear him out, fairly. Or you could take it curiously, and ask whether he really has been practising."
      ],
      "audio": "audio/lore/book4-ch677.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        6.01,
+        10.02
+       ],
+       [
+        10.52,
+        25.58
+       ],
+       [
+        26.08,
+        27.13
+       ],
+       [
+        27.63,
+        34.98
+       ],
+       [
+        35.48,
+        42.66
+       ],
+       [
+        43.16,
+        59.63
+       ],
+       [
+        60.13,
+        71.46
+       ],
+       [
+        72.56,
+        80.64
+       ]
+      ],
+      "cues": [],
+      "duration": 81.24
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35088,7 +47285,48 @@ window.FGW_LORE = {
       "You could walk on, and think it over. Or you could walk on, and make notes."
      ],
      "audio": "audio/lore/book4-ch678.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.5,
+        11.11
+       ],
+       [
+        11.61,
+        24.53
+       ],
+       [
+        25.03,
+        26.25
+       ],
+       [
+        26.75,
+        37.52
+       ],
+       [
+        38.02,
+        46.37
+       ],
+       [
+        46.87,
+        57.23
+       ],
+       [
+        57.73,
+        68.46
+       ],
+       [
+        68.96,
+        79.42
+       ],
+       [
+        80.52,
+        84.98
+       ]
+      ],
+      "cues": [],
+      "duration": 85.58
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35127,7 +47365,48 @@ window.FGW_LORE = {
       "You could take the second thread carefully, and answer plainly. Or you could take it curiously, and answer slyly, to see whether he notices."
      ],
      "audio": "audio/lore/book4-ch679.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.24,
+        9.51
+       ],
+       [
+        10.01,
+        25.22
+       ],
+       [
+        25.72,
+        27.25
+       ],
+       [
+        27.75,
+        34.23
+       ],
+       [
+        34.73,
+        43.4
+       ],
+       [
+        43.9,
+        49.1
+       ],
+       [
+        49.6,
+        68.18
+       ],
+       [
+        68.68,
+        79.31
+       ],
+       [
+        80.41,
+        88.58
+       ]
+      ],
+      "cues": [],
+      "duration": 89.18
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35165,7 +47444,50 @@ window.FGW_LORE = {
       "You could go back to the road, with a good branch and a quiet wood. Or you could put it right, and tie the branch back."
      ],
      "audio": "audio/lore/book4-ch680.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.03,
+        8.21
+       ],
+       [
+        8.71,
+        21.46
+       ],
+       [
+        21.96,
+        22.56
+       ],
+       [
+        23.06,
+        35.91
+       ],
+       [
+        36.41,
+        43.49
+       ],
+       [
+        43.99,
+        60.54
+       ],
+       [
+        61.04,
+        71.71
+       ],
+       [
+        72.81,
+        79.34
+       ]
+      ],
+      "cues": [
+       [
+        22.01,
+        "crack",
+        1
+       ]
+      ],
+      "duration": 79.94
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35204,7 +47526,54 @@ window.FGW_LORE = {
       "You could go back to the road, as you were. Or you could put the spear down, and ask for a bowl."
      ],
      "audio": "audio/lore/book4-ch681.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.43,
+        8.87
+       ],
+       [
+        9.37,
+        22.93
+       ],
+       [
+        23.43,
+        24.03
+       ],
+       [
+        24.53,
+        35.78
+       ],
+       [
+        36.28,
+        40.97
+       ],
+       [
+        41.47,
+        57.68
+       ],
+       [
+        58.18,
+        69.11
+       ],
+       [
+        69.61,
+        79.72
+       ],
+       [
+        80.82,
+        86.17
+       ]
+      ],
+      "cues": [
+       [
+        23.48,
+        "click",
+        1
+       ]
+      ],
+      "duration": 86.77
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35243,7 +47612,54 @@ window.FGW_LORE = {
       "You could go back to the yard, and the Ash Road. Or you could sit with her, and start again slowly."
      ],
      "audio": "audio/lore/book4-ch682.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.65,
+        8.99
+       ],
+       [
+        9.49,
+        22.64
+       ],
+       [
+        23.14,
+        23.74
+       ],
+       [
+        24.24,
+        34.04
+       ],
+       [
+        34.54,
+        40.5
+       ],
+       [
+        41.0,
+        56.08
+       ],
+       [
+        56.58,
+        67.59
+       ],
+       [
+        68.09,
+        77.52
+       ],
+       [
+        78.62,
+        84.31
+       ]
+      ],
+      "cues": [
+       [
+        23.19,
+        "click",
+        1
+       ]
+      ],
+      "duration": 84.91
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35282,7 +47698,48 @@ window.FGW_LORE = {
       "You could go back to the long table, and the Keep. Or you could hum the first line, and let them take it."
      ],
      "audio": "audio/lore/book4-ch683.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.43,
+        9.25
+       ],
+       [
+        9.75,
+        24.85
+       ],
+       [
+        25.35,
+        26.29
+       ],
+       [
+        26.79,
+        36.5
+       ],
+       [
+        37.0,
+        41.07
+       ],
+       [
+        41.57,
+        58.28
+       ],
+       [
+        58.78,
+        70.73
+       ],
+       [
+        71.23,
+        80.42
+       ],
+       [
+        81.52,
+        87.49
+       ]
+      ],
+      "cues": [],
+      "duration": 88.09
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35321,7 +47778,48 @@ window.FGW_LORE = {
       "You could go back to the road, as you were. Or you could make the cold cup now, and wait for the stars."
      ],
      "audio": "audio/lore/book4-ch684.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        4.92,
+        9.49
+       ],
+       [
+        9.99,
+        22.83
+       ],
+       [
+        23.33,
+        24.22
+       ],
+       [
+        24.72,
+        37.91
+       ],
+       [
+        38.41,
+        44.36
+       ],
+       [
+        44.86,
+        60.9
+       ],
+       [
+        61.4,
+        71.64
+       ],
+       [
+        72.14,
+        81.96
+       ],
+       [
+        83.06,
+        88.82
+       ]
+      ],
+      "cues": [],
+      "duration": 89.42
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35360,7 +47858,48 @@ window.FGW_LORE = {
       "You could go back to the road, and the lanterns. Or you could go back to the page, and read it to him again."
      ],
      "audio": "audio/lore/book4-ch685.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.33,
+        8.72
+       ],
+       [
+        9.22,
+        22.4
+       ],
+       [
+        22.9,
+        23.93
+       ],
+       [
+        24.43,
+        33.56
+       ],
+       [
+        34.06,
+        38.96
+       ],
+       [
+        39.46,
+        53.35
+       ],
+       [
+        53.85,
+        64.5
+       ],
+       [
+        65.0,
+        75.13
+       ],
+       [
+        76.23,
+        82.27
+       ]
+      ],
+      "cues": [],
+      "duration": 82.87
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35399,7 +47938,48 @@ window.FGW_LORE = {
       "You could go back to the mill, and carry on. Or you could take the little book to Bartle after all."
      ],
      "audio": "audio/lore/book4-ch686.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.33,
+        8.76
+       ],
+       [
+        9.26,
+        20.27
+       ],
+       [
+        20.77,
+        22.54
+       ],
+       [
+        23.04,
+        33.43
+       ],
+       [
+        33.93,
+        38.9
+       ],
+       [
+        39.4,
+        55.44
+       ],
+       [
+        55.94,
+        65.99
+       ],
+       [
+        66.49,
+        76.67
+       ],
+       [
+        77.77,
+        83.38
+       ]
+      ],
+      "cues": [],
+      "duration": 83.98
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35438,7 +48018,48 @@ window.FGW_LORE = {
       "You could go back to the army, and its road. Or you could say sorry to Clatter, in private."
      ],
      "audio": "audio/lore/book4-ch687.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.15,
+        8.21
+       ],
+       [
+        8.71,
+        21.57
+       ],
+       [
+        22.07,
+        23.93
+       ],
+       [
+        24.43,
+        32.13
+       ],
+       [
+        32.63,
+        39.65
+       ],
+       [
+        40.15,
+        57.19
+       ],
+       [
+        57.69,
+        68.08
+       ],
+       [
+        68.58,
+        78.33
+       ],
+       [
+        79.43,
+        84.98
+       ]
+      ],
+      "cues": [],
+      "duration": 85.58
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35477,7 +48098,48 @@ window.FGW_LORE = {
       "You could go back to the forge, and carry on. Or you could run after the wagon, and pull the crate back."
      ],
      "audio": "audio/lore/book4-ch688.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.37,
+        8.14
+       ],
+       [
+        8.64,
+        20.01
+       ],
+       [
+        20.51,
+        21.47
+       ],
+       [
+        21.97,
+        31.74
+       ],
+       [
+        32.24,
+        37.34
+       ],
+       [
+        37.84,
+        53.48
+       ],
+       [
+        53.98,
+        64.15
+       ],
+       [
+        64.65,
+        74.89
+       ],
+       [
+        75.99,
+        81.86
+       ]
+      ],
+      "cues": [],
+      "duration": 82.46
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35517,7 +48179,52 @@ window.FGW_LORE = {
       "You could go back to the foundry, and its great work. Or you could call the boy back."
      ],
      "audio": "audio/lore/book4-ch689.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.26,
+        8.42
+       ],
+       [
+        8.92,
+        22.23
+       ],
+       [
+        22.73,
+        23.67
+       ],
+       [
+        24.17,
+        32.47
+       ],
+       [
+        32.97,
+        38.81
+       ],
+       [
+        39.31,
+        53.65
+       ],
+       [
+        54.15,
+        64.3
+       ],
+       [
+        64.8,
+        76.09
+       ],
+       [
+        76.59,
+        86.59
+       ],
+       [
+        87.69,
+        92.62
+       ]
+      ],
+      "cues": [],
+      "duration": 93.22
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35556,7 +48263,48 @@ window.FGW_LORE = {
       "You could go back to the tower, and the school. Or you could try again, plainly."
      ],
      "audio": "audio/lore/book4-ch690.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.11,
+        8.4
+       ],
+       [
+        8.9,
+        21.44
+       ],
+       [
+        21.94,
+        22.84
+       ],
+       [
+        23.34,
+        32.96
+       ],
+       [
+        33.46,
+        41.8
+       ],
+       [
+        42.3,
+        57.32
+       ],
+       [
+        57.82,
+        68.49
+       ],
+       [
+        68.99,
+        79.57
+       ],
+       [
+        80.67,
+        85.47
+       ]
+      ],
+      "cues": [],
+      "duration": 86.07
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35595,7 +48343,48 @@ window.FGW_LORE = {
       "You could go back to the road, with the secret. Or you could turn round, and walk back up to the snow."
      ],
      "audio": "audio/lore/book4-ch691.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.09,
+        7.78
+       ],
+       [
+        8.28,
+        21.21
+       ],
+       [
+        21.71,
+        22.73
+       ],
+       [
+        23.23,
+        35.33
+       ],
+       [
+        35.83,
+        41.68
+       ],
+       [
+        42.18,
+        58.55
+       ],
+       [
+        59.05,
+        69.05
+       ],
+       [
+        69.55,
+        78.75
+       ],
+       [
+        79.85,
+        85.52
+       ]
+      ],
+      "cues": [],
+      "duration": 86.12
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35635,7 +48424,58 @@ window.FGW_LORE = {
       "You could go back to the road, with the book. Or you could put it back on the counter."
      ],
      "audio": "audio/lore/book4-ch692.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.24,
+        7.89
+       ],
+       [
+        8.39,
+        20.95
+       ],
+       [
+        21.45,
+        22.05
+       ],
+       [
+        22.55,
+        29.01
+       ],
+       [
+        29.51,
+        36.77
+       ],
+       [
+        37.27,
+        50.58
+       ],
+       [
+        51.08,
+        61.75
+       ],
+       [
+        62.25,
+        73.62
+       ],
+       [
+        74.12,
+        85.55
+       ],
+       [
+        86.65,
+        91.39
+       ]
+      ],
+      "cues": [
+       [
+        21.5,
+        "tap",
+        1
+       ]
+      ],
+      "duration": 91.99
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35674,7 +48514,54 @@ window.FGW_LORE = {
       "You could go back to the road, and the Keep. Or you could lift the bar."
      ],
      "audio": "audio/lore/book4-ch693.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.43,
+        9.1
+       ],
+       [
+        9.6,
+        20.52
+       ],
+       [
+        21.02,
+        21.62
+       ],
+       [
+        22.12,
+        33.79
+       ],
+       [
+        34.29,
+        40.18
+       ],
+       [
+        40.68,
+        56.02
+       ],
+       [
+        56.52,
+        67.61
+       ],
+       [
+        68.11,
+        78.42
+       ],
+       [
+        79.52,
+        83.66
+       ]
+      ],
+      "cues": [
+       [
+        21.07,
+        "click",
+        1
+       ]
+      ],
+      "duration": 84.26
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35713,7 +48600,48 @@ window.FGW_LORE = {
       "You could go back to the road, with the page. Or you could take it back to the field, and bury it."
      ],
      "audio": "audio/lore/book4-ch694.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.73,
+        8.78
+       ],
+       [
+        9.28,
+        20.95
+       ],
+       [
+        21.45,
+        22.47
+       ],
+       [
+        22.97,
+        33.64
+       ],
+       [
+        34.14,
+        40.63
+       ],
+       [
+        41.13,
+        53.76
+       ],
+       [
+        54.26,
+        65.46
+       ],
+       [
+        65.96,
+        75.77
+       ],
+       [
+        76.87,
+        82.16
+       ]
+      ],
+      "cues": [],
+      "duration": 82.76
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35753,7 +48681,52 @@ window.FGW_LORE = {
       "You could go back to the road, with it. Or you could give her the last line, and ask her to forgive you."
      ],
      "audio": "audio/lore/book4-ch695.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.28,
+        8.16
+       ],
+       [
+        8.66,
+        20.44
+       ],
+       [
+        20.94,
+        21.72
+       ],
+       [
+        22.22,
+        23.48
+       ],
+       [
+        23.98,
+        35.6
+       ],
+       [
+        36.1,
+        40.07
+       ],
+       [
+        40.57,
+        55.85
+       ],
+       [
+        56.35,
+        67.38
+       ],
+       [
+        67.88,
+        79.12
+       ],
+       [
+        80.22,
+        85.72
+       ]
+      ],
+      "cues": [],
+      "duration": 86.32
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35792,7 +48765,48 @@ window.FGW_LORE = {
       "You could go back to the road, as you were. Or you could run back up, and ask him to lead."
      ],
      "audio": "audio/lore/book4-ch696.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.15,
+        9.1
+       ],
+       [
+        9.6,
+        21.53
+       ],
+       [
+        22.03,
+        23.05
+       ],
+       [
+        23.55,
+        34.6
+       ],
+       [
+        35.1,
+        39.26
+       ],
+       [
+        39.76,
+        53.97
+       ],
+       [
+        54.47,
+        65.03
+       ],
+       [
+        65.53,
+        75.83
+       ],
+       [
+        76.93,
+        82.2
+       ]
+      ],
+      "cues": [],
+      "duration": 82.8
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35831,7 +48845,48 @@ window.FGW_LORE = {
       "You could go back to the road, with a win. Or you could offer him a rematch, fair this time."
      ],
      "audio": "audio/lore/book4-ch697.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.2,
+        8.61
+       ],
+       [
+        9.11,
+        19.78
+       ],
+       [
+        20.28,
+        21.24
+       ],
+       [
+        21.74,
+        32.75
+       ],
+       [
+        33.25,
+        40.5
+       ],
+       [
+        41.0,
+        55.61
+       ],
+       [
+        56.11,
+        66.93
+       ],
+       [
+        67.43,
+        77.75
+       ],
+       [
+        78.85,
+        84.1
+       ]
+      ],
+      "cues": [],
+      "duration": 84.7
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35870,7 +48925,54 @@ window.FGW_LORE = {
       "You could go back to the road, with a good price. Or you could take it back to the council, and halve it."
      ],
      "audio": "audio/lore/book4-ch698.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.24,
+        8.59
+       ],
+       [
+        9.09,
+        20.72
+       ],
+       [
+        21.22,
+        21.82
+       ],
+       [
+        22.32,
+        33.15
+       ],
+       [
+        33.65,
+        38.22
+       ],
+       [
+        38.72,
+        53.67
+       ],
+       [
+        54.17,
+        64.26
+       ],
+       [
+        64.76,
+        75.84
+       ],
+       [
+        76.94,
+        82.63
+       ]
+      ],
+      "cues": [
+       [
+        21.27,
+        "click",
+        1
+       ]
+      ],
+      "duration": 83.23
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35910,7 +49012,52 @@ window.FGW_LORE = {
       "You could go back to the road, as you were. Or you could answer again, plainly."
      ],
      "audio": "audio/lore/book4-ch699.mp3",
-     "timing": null,
+     "timing": {
+      "paras": [
+       [
+        5.39,
+        8.87
+       ],
+       [
+        9.37,
+        21.06
+       ],
+       [
+        21.56,
+        23.09
+       ],
+       [
+        23.59,
+        28.35
+       ],
+       [
+        28.85,
+        36.53
+       ],
+       [
+        37.03,
+        42.74
+       ],
+       [
+        43.24,
+        57.64
+       ],
+       [
+        58.14,
+        69.66
+       ],
+       [
+        70.16,
+        81.24
+       ],
+       [
+        82.34,
+        86.97
+       ]
+      ],
+      "cues": [],
+      "duration": 87.57
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35948,8 +49095,55 @@ window.FGW_LORE = {
       "A little way off, a small dog has trotted down the slope to investigate the grass, and it sniffs the trampled path, then lifts its head to watch the lone figure on the far hill.",
       "Far below, the bell goes on ringing. Nobody down there has noticed that one person is not running."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch700.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.92,
+        15.33
+       ],
+       [
+        15.83,
+        20.14
+       ],
+       [
+        20.64,
+        32.99
+       ],
+       [
+        33.49,
+        40.66
+       ],
+       [
+        41.16,
+        41.76
+       ],
+       [
+        42.26,
+        49.47
+       ],
+       [
+        49.97,
+        61.19
+       ],
+       [
+        61.69,
+        71.89
+       ],
+       [
+        72.99,
+        79.18
+       ]
+      ],
+      "cues": [
+       [
+        41.21,
+        "clang",
+        1
+       ]
+      ],
+      "duration": 79.78
+     },
      "prompts": [],
      "kind": "page",
      "status": "draft",
@@ -35986,8 +49180,41 @@ window.FGW_LORE = {
       "Far below, the bell rings out again. The man folds the map and holds it out to you.",
       "You went up the slope, so this is the life you chose: a counter in the hills, sent from somewhere you cannot yet remember. To be continued."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch701.mp3",
+     "timing": {
+      "paras": [
+       [
+        5.01,
+        14.39
+       ],
+       [
+        14.89,
+        22.92
+       ],
+       [
+        23.42,
+        37.48
+       ],
+       [
+        37.98,
+        47.07
+       ],
+       [
+        47.57,
+        54.14
+       ],
+       [
+        54.64,
+        59.91
+       ],
+       [
+        61.01,
+        69.22
+       ]
+      ],
+      "cues": [],
+      "duration": 69.82
+     },
      "prompts": [],
      "kind": "end:life",
      "status": "draft",
@@ -36005,8 +49232,37 @@ window.FGW_LORE = {
       "Why it ended this way: You knew the man was watching, and you chose not to ask him why. A question asked on the first morning could have changed the whole valley.",
       "You can go back to the last knot, and choose again."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch702.mp3",
+     "timing": {
+      "paras": [
+       [
+        4.83,
+        16.01
+       ],
+       [
+        16.51,
+        24.68
+       ],
+       [
+        25.18,
+        35.64
+       ],
+       [
+        36.14,
+        41.41
+       ],
+       [
+        41.91,
+        50.82
+       ],
+       [
+        51.92,
+        55.38
+       ]
+      ],
+      "cues": [],
+      "duration": 55.98
+     },
      "prompts": [],
      "kind": "end:small",
      "status": "draft",
@@ -36025,8 +49281,41 @@ window.FGW_LORE = {
       "Why it ended this way: You waited for someone else to tell you what the mist meant, and the mist moved on without telling you. Asking the cook one more question would have been the difference.",
       "You can go back to the last knot, and choose again."
      ],
-     "audio": null,
-     "timing": null,
+     "audio": "audio/lore/book4-ch703.mp3",
+     "timing": {
+      "paras": [
+       [
+        5.24,
+        16.89
+       ],
+       [
+        17.39,
+        28.33
+       ],
+       [
+        28.83,
+        38.03
+       ],
+       [
+        38.53,
+        46.4
+       ],
+       [
+        46.9,
+        53.41
+       ],
+       [
+        53.91,
+        63.74
+       ],
+       [
+        64.84,
+        68.3
+       ]
+      ],
+      "cues": [],
+      "duration": 68.9
+     },
      "prompts": [],
      "kind": "end:small",
      "status": "sketch",
