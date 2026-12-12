@@ -14,4 +14,6 @@ You are not sorry. You are not proud. You put the coat back on its peg, and blow
 
 What you left behind: a blue coat, a bright button, and a company that never knew why.
 
+Why it ended this way: You kept the coat of a company you left, and carried the questions with you. Leaving in anger leaves things unsaid. A short letter would have eased your mind.
+
 You can go back to the last knot, and choose again.

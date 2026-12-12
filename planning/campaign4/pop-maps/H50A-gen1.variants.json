@@ -1,0 +1,2690 @@
+[
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s0 w0",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s0 w1",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s0 w2",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s0 w3",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s0 w4",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s0 w5",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s1 w0",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s1 w1",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s1 w2",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s1 w3",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s1 w4",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s1 w5",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s2 w0",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s2 w1",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s2 w2",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s2 w3",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s2 w4",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s2 w5",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s3 w0",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s3 w1",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s3 w2",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s3 w3",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s3 w4",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.0 carry 0.3 slack 2 hoard 100 par 3 chain 1 | s3 w5",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.0: control (the file defaults)"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s0 w0",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s0 w1",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s0 w2",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s0 w3",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s0 w4",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s0 w5",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s1 w0",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s1 w1",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s1 w2",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s1 w3",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s1 w4",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s1 w5",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s2 w0",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s2 w1",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s2 w2",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s2 w3",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s2 w4",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s2 w5",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s3 w0",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s3 w1",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s3 w2",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s3 w3",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s3 w4",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.1 carry 0.2 slack 2 hoard 100 par 3 chain 1 | s3 w5",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.1: parent g0.1"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s0 w0",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s0 w1",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s0 w2",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s0 w3",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s0 w4",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s0 w5",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s1 w0",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s1 w1",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s1 w2",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s1 w3",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s1 w4",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s1 w5",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s2 w0",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s2 w1",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s2 w2",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s2 w3",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s2 w4",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s2 w5",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s3 w0",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s3 w1",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s3 w2",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s3 w3",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s3 w4",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.2 carry 0.3 slack 2 hoard 100 par 2 chain 1 | s3 w5",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.2: parent g0.7"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s0 w0",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s0 w1",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s0 w2",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s0 w3",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s0 w4",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s0 w5",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s1 w0",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s1 w1",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s1 w2",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s1 w3",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s1 w4",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s1 w5",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s2 w0",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s2 w1",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s2 w2",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s2 w3",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s2 w4",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s2 w5",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s3 w0",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s3 w1",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s3 w2",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s3 w3",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s3 w4",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.3 carry 0.2 slack 2 hoard 100 par 3 chain 2 | s3 w5",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.3: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s0 w0",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s0 w1",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s0 w2",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s0 w3",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s0 w4",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s0 w5",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s1 w0",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s1 w1",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s1 w2",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s1 w3",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s1 w4",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s1 w5",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s2 w0",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s2 w1",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s2 w2",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s2 w3",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s2 w4",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s2 w5",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s3 w0",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s3 w1",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s3 w2",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s3 w3",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s3 w4",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.4 carry 0.21 slack 2 hoard 100 par 2 chain 1 | s3 w5",
+  "tune": {
+   "freeCarryShare": 0.21,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.4: mutant of g0.7"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s0 w0",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s0 w1",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s0 w2",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s0 w3",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s0 w4",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s0 w5",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s1 w0",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s1 w1",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s1 w2",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s1 w3",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s1 w4",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s1 w5",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s2 w0",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s2 w1",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s2 w2",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s2 w3",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s2 w4",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s2 w5",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s3 w0",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s3 w1",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s3 w2",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s3 w3",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s3 w4",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.5 carry 0.3 slack 2 hoard 100 par 3 chain 2 | s3 w5",
+  "tune": {
+   "freeCarryShare": 0.3,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 3,
+   "idleChain": 2
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.5: cross of g0.1 and g0.7, one gene moved"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s0 w0",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s0 w1",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s0 w2",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s0 w3",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s0 w4",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s0 w5",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s1 w0",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s1 w1",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s1 w2",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s1 w3",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s1 w4",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s1 w5",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s2 w0",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s2 w1",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s2 w2",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s2 w3",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s2 w4",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s2 w5",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s3 w0",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s3 w1",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s3 w2",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s3 w3",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s3 w4",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.6 carry 0.2 slack 2 hoard 80 par 3 chain 1 | s3 w5",
+  "tune": {
+   "freeCarryShare": 0.2,
+   "freeHomeSlack": 2,
+   "idleHoard": 80,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.6: mutant of g0.1"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s0 w0",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s0 w1",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s0 w2",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s0 w3",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s0 w4",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s0 w5",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s1 w0",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s1 w1",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s1 w2",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s1 w3",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s1 w4",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s1 w5",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 1,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s2 w0",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s2 w1",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s2 w2",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s2 w3",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s2 w4",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s2 w5",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 2,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s3 w0",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s3 w1",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s3 w2",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s3 w3",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s3 w4",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ },
+ {
+  "name": "g1.7 carry 0.32 slack 2 hoard 100 par 2 chain 1 | s3 w5",
+  "tune": {
+   "freeCarryShare": 0.32,
+   "freeHomeSlack": 2,
+   "idleHoard": 100,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 3,
+  "note": "Genealogy generation 1, g1.7: mutant of g0.7"
+ }
+]

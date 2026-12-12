@@ -12,7 +12,7 @@ She does not shout. That is the worst part. She stands there with the lantern he
 
 "They were the enemy," you say. "They don't need them."
 
-"They were people," says Thorne. "Same as the ones up the hill. Same as you."
+Thorne pauses. "They were people. Same as the ones up the hill. Same as you."
 
 She takes the sack. She does not take your arm. She just walks beside you, all the way back up to the meadow, and by the time the sun comes up, everybody knows.
 
@@ -20,5 +20,6 @@ Nobody says anything to you. Nobody needs to. Linnet crosses the square so she d
 
 You leave before breakfast, with your bag and the silver, which suddenly is not worth very much.
 
+Why it ended this way: You ran with the sack, and the meadow knew by morning. Taking from the resting is the opposite of care. Putting the buttons back and saying sorry would have kept you in the meadow.
 
 You can go back to the last knot, and choose again.

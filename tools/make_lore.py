@@ -17,6 +17,10 @@ BOOKS = [
     dict(no=4, folder='book-4-the-newcomer', id='book4', title='The Newcomer', cyoa=True),   # one page per file, choices at the end
 ]
 CHAPTERS = 10
+try:
+    META = json.load(open(os.path.join(ROOT, 'lore', 'books', 'book-4-the-newcomer', 'planning', 'story-meta.json'), encoding='utf-8'))['pages']
+except (OSError, ValueError):
+    META = {}
 
 
 def read_chapter(folder, n):
@@ -81,6 +85,11 @@ def main():
                 if ch['status'] == 'blank':
                     ch['kind'] = 'end:blank'                     # not written yet: the reader can only go back
                 ch['choices'] = [{'to': c['target'], 'text': c['text'], 'needs': c['needs'], 'effects': c['effects']} for c in choices]
+                mm = META.get(str(n), {})                       # version 2 tags: the ending's bucket, arc and a one-line hint for the "go back" button
+                if mm.get('hint'):
+                    ch['hint'] = mm['hint']
+                if mm.get('arc') or mm.get('bucket') == 'D':
+                    ch['special'] = mm.get('arc') or 'special'
             chapters.append(ch)
         vfile = os.path.join(ROOT, 'lore', 'books', b['folder'], 'published', 'current', 'VERSION')
         version = int(open(vfile).read().strip()) if os.path.exists(vfile) else 0

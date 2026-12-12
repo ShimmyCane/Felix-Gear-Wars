@@ -274,7 +274,7 @@ HAT_OF = {
     'pig keeper': ('brim', 'bonnet'), 'herbalist': ('brim', 'bonnet'), 'beekeeper': ('hood', 'hood'), 'teacher': ('cap', 'bonnet'), 'clerk': ('cap', 'kerchief'),
     'brewer': ('cap', 'kerchief'), 'healer': ('cap', 'cap'), 'guard': ('helmet', 'helmet'), 'pressman': ('cap', 'kerchief'), 'brassmaker': ('cap', 'kerchief'),
     'rune scholar': ('hood', 'hood'), 'poultry keeper': ('brim', 'bonnet'), 'forester': ('feather', 'brim'), 'chandler': ('cap', 'kerchief'),
-    'shepherd': ('brim', 'bonnet'), 'sawyer ': ('cap', 'kerchief')}
+    'shepherd': ('brim', 'bonnet'), 'butcher': ('cap', 'kerchief'), 'weaver': ('cap', 'kerchief'), 'barkeep': ('cap', 'kerchief'), 'sawyer ': ('cap', 'kerchief')}
 HAT_STYLES = ('brim', 'cap', 'feather', 'toque', 'helmet', 'helmet_lamp', 'hood', 'kerchief', 'bonnet', 'beanie')
 
 

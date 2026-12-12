@@ -26,6 +26,5 @@ The rain drips onto the old farmer's head.
 - [212] Make them wait a year {law+1, works+1, charisma+1}
 - [150] Take the chair yourself and never give it up {evil+1, law+1}
 - [185] Take the Baron's purse to vote his way {speech+1, item:purse}
-- [219] Reach for something rarer: The King's Own Chair (needs horde 1 and speech 1)
 - [303] Settle into your calling: Hobb's Hill (needs horde 1 and speech 1)
 - [306] Settle into your calling: Teodor's Book (needs horde 1 and intelligence 1)

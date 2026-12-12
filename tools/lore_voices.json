@@ -9,145 +9,1128 @@
   "Hmm": "Hmmm",
   "pff": "pfff"
  },
- "cards": {"narrator": {"voice": "bm_fable", "speed": 0.92}},
+ "cards": {
+  "narrator": {
+   "voice": "bm_fable",
+   "speed": 0.92
+  }
+ },
  "books": {
   "1": {
-   "narrator": {"voice": "bm_fable", "speed": 0.86},
+   "narrator": {
+    "voice": "bm_fable",
+    "speed": 0.86
+   },
    "cast": {
-    "Ivo": {"voice": "bf_lily", "speed": 1.0, "pitch": 1.5, "pron": "they"},
-    "Oda": {"voice": "bf_alice", "speed": 0.88, "pitch": -1.5, "pron": "she"},
-    "Nell": {"voice": "af_bella", "speed": 1.06, "pitch": 2, "pron": "she"},
-    "Tin": {"voice": "am_puck", "speed": 1.08, "pitch": 5, "pron": "he", "aliases": ["Private Tin", "the little spearman", "the spearman"]},
-    "Tomas": {"voice": "am_adam", "speed": 1.0, "pron": "he"},
-    "Corporal Rivet": {"voice": "am_fenrir", "speed": 1.04, "pitch": 1, "pron": "he", "aliases": ["Rivet", "Corporal"]},
-    "Pocket": {"voice": "af_nicole", "speed": 1.0, "pron": "she", "aliases": ["Pilot Pocket"]},
-    "Rust Pike Lord": {"voice": "am_onyx", "speed": 0.9, "pitch": -1, "pron": "he", "aliases": ["the Rust Pike Lord", "the Pike Lord", "Pike Lord"]},
-    "Wend": {"voice": "bf_isabella", "speed": 1.0, "pitch": 1, "pron": "she", "aliases": ["Wend Tarrow"]},
-    "Whistle Thief": {"voice": "af_nova", "speed": 1.08, "pitch": 1, "pron": "she", "aliases": ["the Whistle Thief", "the Thief", "Thief"]},
-    "Baron Brassback": {"voice": "bm_george", "speed": 0.88, "pitch": -2, "pron": "he", "aliases": ["Brassback", "the Baron"]},
-    "Ned": {"voice": "am_puck", "speed": 1.0, "pitch": 2.5, "pron": "he"},
-    "Fogblade": {"voice": "af_river:0.5+am_echo:0.5", "speed": 0.88, "pron": "they"},
-    "Captain Clatter": {"voice": "af_kore", "speed": 1.08, "pron": "she", "aliases": ["Clatter"]},
-    "Walking Wall": {"voice": "am_onyx:0.6+bm_george:0.4", "speed": 0.8, "pitch": -4, "pron": "it", "aliases": ["the Walking Wall", "the wall", "the face"]},
-    "Ash Wizard": {"voice": "bm_lewis", "speed": 0.9, "pitch": -1, "pron": "he", "aliases": ["the Ash Wizard", "the wizard"]},
-    "Rust King": {"voice": "bm_daniel", "speed": 0.82, "pitch": -2, "pron": "he", "aliases": ["the Rust King", "the King"]}
+    "Ivo": {
+     "voice": "bf_lily",
+     "speed": 1.0,
+     "pitch": 1.5,
+     "pron": "they"
+    },
+    "Oda": {
+     "voice": "bf_alice",
+     "speed": 0.88,
+     "pitch": -1.5,
+     "pron": "she"
+    },
+    "Nell": {
+     "voice": "af_bella",
+     "speed": 1.06,
+     "pitch": 2,
+     "pron": "she"
+    },
+    "Tin": {
+     "voice": "am_puck",
+     "speed": 1.08,
+     "pitch": 5,
+     "pron": "he",
+     "aliases": [
+      "Private Tin",
+      "the little spearman",
+      "the spearman"
+     ]
+    },
+    "Tomas": {
+     "voice": "am_adam",
+     "speed": 1.0,
+     "pron": "he"
+    },
+    "Corporal Rivet": {
+     "voice": "am_fenrir",
+     "speed": 1.04,
+     "pitch": 1,
+     "pron": "he",
+     "aliases": [
+      "Rivet",
+      "Corporal"
+     ]
+    },
+    "Pocket": {
+     "voice": "af_nicole",
+     "speed": 1.0,
+     "pron": "she",
+     "aliases": [
+      "Pilot Pocket"
+     ]
+    },
+    "Rust Pike Lord": {
+     "voice": "am_onyx",
+     "speed": 0.9,
+     "pitch": -1,
+     "pron": "he",
+     "aliases": [
+      "the Rust Pike Lord",
+      "the Pike Lord",
+      "Pike Lord"
+     ]
+    },
+    "Wend": {
+     "voice": "bf_isabella",
+     "speed": 1.0,
+     "pitch": 1,
+     "pron": "she",
+     "aliases": [
+      "Wend Tarrow"
+     ]
+    },
+    "Whistle Thief": {
+     "voice": "af_nova",
+     "speed": 1.08,
+     "pitch": 1,
+     "pron": "she",
+     "aliases": [
+      "the Whistle Thief",
+      "the Thief",
+      "Thief"
+     ]
+    },
+    "Baron Brassback": {
+     "voice": "bm_george",
+     "speed": 0.88,
+     "pitch": -2,
+     "pron": "he",
+     "aliases": [
+      "Brassback",
+      "the Baron"
+     ]
+    },
+    "Ned": {
+     "voice": "am_puck",
+     "speed": 1.0,
+     "pitch": 2.5,
+     "pron": "he"
+    },
+    "Fogblade": {
+     "voice": "af_river:0.5+am_echo:0.5",
+     "speed": 0.88,
+     "pron": "they"
+    },
+    "Captain Clatter": {
+     "voice": "af_kore",
+     "speed": 1.08,
+     "pron": "she",
+     "aliases": [
+      "Clatter"
+     ]
+    },
+    "Walking Wall": {
+     "voice": "am_onyx:0.6+bm_george:0.4",
+     "speed": 0.8,
+     "pitch": -4,
+     "pron": "it",
+     "aliases": [
+      "the Walking Wall",
+      "the wall",
+      "the face"
+     ]
+    },
+    "Ash Wizard": {
+     "voice": "bm_lewis",
+     "speed": 0.9,
+     "pitch": -1,
+     "pron": "he",
+     "aliases": [
+      "the Ash Wizard",
+      "the wizard"
+     ]
+    },
+    "Rust King": {
+     "voice": "bm_daniel",
+     "speed": 0.82,
+     "pitch": -2,
+     "pron": "he",
+     "aliases": [
+      "the Rust King",
+      "the King"
+     ]
+    }
    }
   },
   "2": {
-   "narrator": {"voice": "bm_fable", "speed": 0.9},
+   "narrator": {
+    "voice": "bm_fable",
+    "speed": 0.9
+   },
    "cast": {
-    "Mara": {"voice": "bf_emma", "speed": 0.95, "pron": "she", "aliases": ["Mara Quill"]},
-    "Juno": {"voice": "af_heart", "speed": 1.02, "pron": "she", "aliases": ["Juno Reyes"]},
-    "Dov": {"voice": "am_onyx", "speed": 0.88, "pitch": -1, "pron": "he", "aliases": ["Dov Halloran"]},
-    "Hesper": {"voice": "bf_alice", "speed": 0.85, "pitch": -2, "pron": "she", "aliases": ["Hesper Vale"]},
-    "Sela": {"voice": "af_kore", "speed": 1.04, "pron": "she", "aliases": ["Sela Brand"]},
-    "Pim": {"voice": "bf_lily", "speed": 1.0, "pitch": 2, "pron": "they"},
-    "Tam": {"voice": "am_liam", "speed": 1.05, "pitch": 1, "pron": "he", "aliases": ["Tam Greer"]},
-    "Anselm": {"voice": "bm_lewis", "speed": 0.88, "pron": "he", "aliases": ["Brother Anselm"]},
-    "Ivo": {"voice": "bf_lily", "speed": 1.0, "pitch": 1, "pron": "they"},
-    "Tin": {"voice": "am_puck", "speed": 1.08, "pitch": 5, "pron": "he"},
-    "Tomas": {"voice": "am_adam", "speed": 1.0, "pron": "he"},
-    "Wend": {"voice": "bf_isabella", "speed": 1.0, "pron": "she", "aliases": ["Wend Tarrow"]},
-    "Whistle Thief": {"voice": "af_nova", "speed": 1.08, "pitch": 1, "pron": "she", "aliases": ["the Whistle Thief", "the Thief", "Thief"]},
-    "Ada": {"voice": "af_sky", "speed": 1.0, "pitch": 3, "pron": "she"},
-    "Marsh Witch": {"voice": "af_sky:0.5+bf_alice:0.5", "speed": 0.94, "pron": "she", "aliases": ["the Marsh Witch", "the Witch", "the woman"]},
-    "Lord of the Pines": {"voice": "am_onyx:0.5+bm_george:0.5", "speed": 0.78, "pitch": -3, "pron": "he", "aliases": ["the Lord of the Pines", "the Lord", "the face", "Elleritha"]},
-    "Bell Keeper": {"voice": "am_santa", "speed": 1.05, "pron": "he", "aliases": ["the Bell Keeper"]},
-    "Bronze Warden": {"voice": "af_jessica", "speed": 0.95, "pitch": -1, "pron": "she", "aliases": ["the Bronze Warden", "the Warden", "Warden"]},
-    "Battlemage King": {"voice": "am_michael", "speed": 1.0, "pitch": -1, "pron": "he", "aliases": ["the Battlemage King", "the King"]}
+    "Mara": {
+     "voice": "bf_emma",
+     "speed": 0.95,
+     "pron": "she",
+     "aliases": [
+      "Mara Quill"
+     ]
+    },
+    "Juno": {
+     "voice": "af_heart",
+     "speed": 1.02,
+     "pron": "she",
+     "aliases": [
+      "Juno Reyes"
+     ]
+    },
+    "Dov": {
+     "voice": "am_onyx",
+     "speed": 0.88,
+     "pitch": -1,
+     "pron": "he",
+     "aliases": [
+      "Dov Halloran"
+     ]
+    },
+    "Hesper": {
+     "voice": "bf_alice",
+     "speed": 0.85,
+     "pitch": -2,
+     "pron": "she",
+     "aliases": [
+      "Hesper Vale"
+     ]
+    },
+    "Hush": {
+     "voice": "af_river",
+     "speed": 0.92,
+     "pitch": -1,
+     "pron": "she",
+     "aliases": [
+      "the woman in the red coat"
+     ]
+    },
+    "Sela": {
+     "voice": "af_kore",
+     "speed": 1.04,
+     "pron": "she",
+     "aliases": [
+      "Sela Brand"
+     ]
+    },
+    "Pim": {
+     "voice": "bf_lily",
+     "speed": 1.0,
+     "pitch": 2,
+     "pron": "they"
+    },
+    "Tam": {
+     "voice": "am_liam",
+     "speed": 1.05,
+     "pitch": 1,
+     "pron": "he",
+     "aliases": [
+      "Tam Greer"
+     ]
+    },
+    "Anselm": {
+     "voice": "bm_lewis",
+     "speed": 0.88,
+     "pron": "he",
+     "aliases": [
+      "Brother Anselm"
+     ]
+    },
+    "Ivo": {
+     "voice": "bf_lily",
+     "speed": 1.0,
+     "pitch": 1,
+     "pron": "they"
+    },
+    "Tin": {
+     "voice": "am_puck",
+     "speed": 1.08,
+     "pitch": 5,
+     "pron": "he"
+    },
+    "Tomas": {
+     "voice": "am_adam",
+     "speed": 1.0,
+     "pron": "he"
+    },
+    "Wend": {
+     "voice": "bf_isabella",
+     "speed": 1.0,
+     "pron": "she",
+     "aliases": [
+      "Wend Tarrow"
+     ]
+    },
+    "Whistle Thief": {
+     "voice": "af_nova",
+     "speed": 1.08,
+     "pitch": 1,
+     "pron": "she",
+     "aliases": [
+      "the Whistle Thief",
+      "the Thief",
+      "Thief"
+     ]
+    },
+    "Ada": {
+     "voice": "af_sky",
+     "speed": 1.0,
+     "pitch": 3,
+     "pron": "she"
+    },
+    "Marsh Witch": {
+     "voice": "af_sky:0.5+bf_alice:0.5",
+     "speed": 0.94,
+     "pron": "she",
+     "aliases": [
+      "the Marsh Witch",
+      "the Witch",
+      "the woman"
+     ]
+    },
+    "Lord of the Pines": {
+     "voice": "am_onyx:0.5+bm_george:0.5",
+     "speed": 0.78,
+     "pitch": -3,
+     "pron": "he",
+     "aliases": [
+      "the Lord of the Pines",
+      "the Lord",
+      "the face",
+      "Elleritha"
+     ]
+    },
+    "Bell Keeper": {
+     "voice": "am_santa",
+     "speed": 1.05,
+     "pron": "he",
+     "aliases": [
+      "the Bell Keeper"
+     ]
+    },
+    "Bronze Warden": {
+     "voice": "af_jessica",
+     "speed": 0.95,
+     "pitch": -1,
+     "pron": "she",
+     "aliases": [
+      "the Bronze Warden",
+      "the Warden",
+      "Warden"
+     ]
+    },
+    "Battlemage King": {
+     "voice": "am_michael",
+     "speed": 1.0,
+     "pitch": -1,
+     "pron": "he",
+     "aliases": [
+      "the Battlemage King",
+      "the King"
+     ]
+    }
    }
   },
   "3": {
-   "narrator": {"voice": "bm_fable", "speed": 0.95},
+   "narrator": {
+    "voice": "bm_fable",
+    "speed": 0.95
+   },
    "cast": {
-    "Tobin": {"voice": "am_michael", "speed": 1.0, "pron": "he", "aliases": ["Tobin Ashgrove"]},
-    "Hal": {"voice": "bm_george", "speed": 0.95, "pron": "he", "aliases": ["Hal Brennick"]},
-    "Ada": {"voice": "af_sky", "speed": 1.0, "pitch": 1, "pron": "she", "aliases": ["Ada Odell"]},
-    "Dunya": {"voice": "af_jessica:0.5+af_heart:0.5", "speed": 0.92, "pitch": -1, "pron": "she", "aliases": ["Dunya Sable"]},
-    "Osric": {"voice": "am_puck", "speed": 1.05, "pron": "he", "aliases": ["Osric Fenn"]},
-    "Sefa": {"voice": "bf_alice", "speed": 0.92, "pron": "she", "aliases": ["Sefa Marrow"]},
-    "Pell": {"voice": "af_river", "speed": 1.0, "pitch": 1, "pron": "they"},
-    "Tam": {"voice": "am_liam", "speed": 1.05, "pitch": 0, "pron": "he", "aliases": ["Tam Greer"]},
-    "Pim": {"voice": "bf_lily", "speed": 1.0, "pitch": 0.5, "pron": "they"},
-    "Wend": {"voice": "bf_isabella", "speed": 1.0, "pron": "she"},
-    "Whistle Thief": {"voice": "af_nova", "speed": 1.08, "pitch": 1, "pron": "she", "aliases": ["the Whistle Thief", "the Thief"]},
-    "Ivo": {"voice": "bf_lily", "speed": 0.98, "pron": "they"},
-    "Tin": {"voice": "am_puck", "speed": 1.08, "pitch": 5, "pron": "he"},
-    "Brask": {"voice": "am_echo", "speed": 1.15, "pitch": 1, "pron": "he", "aliases": ["Brask the Thin"]},
-    "Frostmane Vell": {"voice": "bf_emma", "speed": 0.9, "pitch": -1, "pron": "she", "aliases": ["Vell"]},
-    "Sir Hobb": {"voice": "bm_daniel:0.5+bm_lewis:0.5", "speed": 1.0, "pron": "he", "aliases": ["Sir Hobb Greywater", "Hobb"]},
-    "Mott": {"voice": "am_adam:0.5+af_river:0.5", "speed": 0.85, "pron": "they", "aliases": ["Mott the Gatekeeper"]},
-    "Captain Ring": {"voice": "af_kore:0.5+af_bella:0.5", "speed": 1.0, "pitch": -1, "pron": "she", "aliases": ["Ring"]},
-    "Shadow Lisk": {"voice": "am_echo:0.5+am_fenrir:0.5", "speed": 0.95, "pitch": -1, "pron": "he", "aliases": ["Lisk"]},
-    "Iron Captain": {"voice": "af_jessica", "speed": 0.9, "pitch": -2, "pron": "she", "aliases": ["the Iron Captain"]},
-    "Teodor": {"voice": "bm_lewis:0.7+am_eric:0.3", "speed": 0.9, "pitch": 1, "pron": "he", "aliases": ["Gate Captain Teodor"]},
-    "Three-Lane Captain": {"voice": "am_onyx:0.34+af_nova:0.33+bm_george:0.33", "speed": 0.95, "pron": "they", "aliases": ["the Three-Lane Captain"]},
-    "Captain Rivet": {"voice": "am_fenrir", "speed": 0.92, "pitch": -1, "pron": "he", "aliases": ["Rivet", "the old captain"]},
-    "Corra": {"voice": "af_aoede", "speed": 1.0, "pron": "she", "aliases": ["the battlemage"]},
-    "Mara": {"voice": "bf_emma", "speed": 0.9, "pitch": -1, "pron": "she", "aliases": ["Mara Quill"]},
-    "Juno": {"voice": "af_heart", "speed": 1.02, "pron": "she", "aliases": ["Juno Reyes"]},
-    "Fogblade": {"voice": "af_river:0.5+am_echo:0.5", "speed": 0.88, "pron": "they"},
-    "Pocket": {"voice": "af_nicole", "speed": 0.95, "pitch": -1, "pron": "she", "aliases": ["Sergeant Pocket"]},
-    "Captain Clatter": {"voice": "af_kore", "speed": 1.08, "pron": "she", "aliases": ["Clatter"]},
-    "Bell Keeper": {"voice": "am_santa", "speed": 1.05, "pron": "he", "aliases": ["the Bell Keeper"]},
-    "Ash Wizard": {"voice": "bm_lewis", "speed": 0.9, "pitch": -1, "pron": "he", "aliases": ["the Ash Wizard"]},
-    "Bea": {"voice": "bf_lily:0.6+af_bella:0.4", "speed": 1.05, "pitch": 2, "pron": "she"},
-    "Summoner": {"voice": "am_adam", "speed": 0.88, "pitch": -2, "pron": "he", "aliases": ["the summoner"]},
-    "Crossbow Sergeant": {"voice": "am_echo", "speed": 0.95, "pitch": -1, "pron": "he"},
-    "Rust King": {"voice": "bm_daniel", "speed": 0.82, "pitch": -2, "pron": "he", "aliases": ["the Rust King", "the King"]}
+    "Tobin": {
+     "voice": "am_michael",
+     "speed": 1.0,
+     "pron": "he",
+     "aliases": [
+      "Tobin Ashgrove"
+     ]
+    },
+    "Hal": {
+     "voice": "bm_george",
+     "speed": 0.95,
+     "pron": "he",
+     "aliases": [
+      "Hal Brennick"
+     ]
+    },
+    "Ada": {
+     "voice": "af_sky",
+     "speed": 1.0,
+     "pitch": 1,
+     "pron": "she",
+     "aliases": [
+      "Ada Odell"
+     ]
+    },
+    "Dunya": {
+     "voice": "af_jessica:0.5+af_heart:0.5",
+     "speed": 0.92,
+     "pitch": -1,
+     "pron": "she",
+     "aliases": [
+      "Dunya Sable"
+     ]
+    },
+    "Osric": {
+     "voice": "am_puck",
+     "speed": 1.05,
+     "pron": "he",
+     "aliases": [
+      "Osric Fenn"
+     ]
+    },
+    "Sefa": {
+     "voice": "bf_alice",
+     "speed": 0.92,
+     "pron": "she",
+     "aliases": [
+      "Sefa Marrow"
+     ]
+    },
+    "Pell": {
+     "voice": "af_river",
+     "speed": 1.0,
+     "pitch": 1,
+     "pron": "they"
+    },
+    "Tam": {
+     "voice": "am_liam",
+     "speed": 1.05,
+     "pitch": 0,
+     "pron": "he",
+     "aliases": [
+      "Tam Greer"
+     ]
+    },
+    "Pim": {
+     "voice": "bf_lily",
+     "speed": 1.0,
+     "pitch": 0.5,
+     "pron": "they"
+    },
+    "Wend": {
+     "voice": "bf_isabella",
+     "speed": 1.0,
+     "pron": "she"
+    },
+    "Whistle Thief": {
+     "voice": "af_nova",
+     "speed": 1.08,
+     "pitch": 1,
+     "pron": "she",
+     "aliases": [
+      "the Whistle Thief",
+      "the Thief"
+     ]
+    },
+    "Ivo": {
+     "voice": "bf_lily",
+     "speed": 0.98,
+     "pron": "they"
+    },
+    "Tin": {
+     "voice": "am_puck",
+     "speed": 1.08,
+     "pitch": 5,
+     "pron": "he"
+    },
+    "Brask": {
+     "voice": "am_echo",
+     "speed": 1.15,
+     "pitch": 1,
+     "pron": "he",
+     "aliases": [
+      "Brask the Thin"
+     ]
+    },
+    "Frostmane Vell": {
+     "voice": "bf_emma",
+     "speed": 0.9,
+     "pitch": -1,
+     "pron": "she",
+     "aliases": [
+      "Vell"
+     ]
+    },
+    "Sir Hobb": {
+     "voice": "bm_daniel:0.5+bm_lewis:0.5",
+     "speed": 1.0,
+     "pron": "he",
+     "aliases": [
+      "Sir Hobb Greywater",
+      "Hobb"
+     ]
+    },
+    "Mott": {
+     "voice": "am_adam:0.5+af_river:0.5",
+     "speed": 0.85,
+     "pron": "they",
+     "aliases": [
+      "Mott the Gatekeeper"
+     ]
+    },
+    "Captain Ring": {
+     "voice": "af_kore:0.5+af_bella:0.5",
+     "speed": 1.0,
+     "pitch": -1,
+     "pron": "she",
+     "aliases": [
+      "Ring"
+     ]
+    },
+    "Shadow Lisk": {
+     "voice": "am_echo:0.5+am_fenrir:0.5",
+     "speed": 0.95,
+     "pitch": -1,
+     "pron": "he",
+     "aliases": [
+      "Lisk"
+     ]
+    },
+    "Iron Captain": {
+     "voice": "af_jessica",
+     "speed": 0.9,
+     "pitch": -2,
+     "pron": "she",
+     "aliases": [
+      "the Iron Captain"
+     ]
+    },
+    "Teodor": {
+     "voice": "bm_lewis:0.7+am_eric:0.3",
+     "speed": 0.9,
+     "pitch": 1,
+     "pron": "he",
+     "aliases": [
+      "Gate Captain Teodor"
+     ]
+    },
+    "Three-Lane Captain": {
+     "voice": "am_onyx:0.34+af_nova:0.33+bm_george:0.33",
+     "speed": 0.95,
+     "pron": "they",
+     "aliases": [
+      "the Three-Lane Captain"
+     ]
+    },
+    "Captain Rivet": {
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "pitch": -1,
+     "pron": "he",
+     "aliases": [
+      "Rivet",
+      "the old captain"
+     ]
+    },
+    "Corra": {
+     "voice": "af_aoede",
+     "speed": 1.0,
+     "pron": "she",
+     "aliases": [
+      "the battlemage"
+     ]
+    },
+    "Mara": {
+     "voice": "bf_emma",
+     "speed": 0.9,
+     "pitch": -1,
+     "pron": "she",
+     "aliases": [
+      "Mara Quill"
+     ]
+    },
+    "Juno": {
+     "voice": "af_heart",
+     "speed": 1.02,
+     "pron": "she",
+     "aliases": [
+      "Juno Reyes"
+     ]
+    },
+    "Fogblade": {
+     "voice": "af_river:0.5+am_echo:0.5",
+     "speed": 0.88,
+     "pron": "they"
+    },
+    "Pocket": {
+     "voice": "af_nicole",
+     "speed": 0.95,
+     "pitch": -1,
+     "pron": "she",
+     "aliases": [
+      "Sergeant Pocket"
+     ]
+    },
+    "Captain Clatter": {
+     "voice": "af_kore",
+     "speed": 1.08,
+     "pron": "she",
+     "aliases": [
+      "Clatter"
+     ]
+    },
+    "Bell Keeper": {
+     "voice": "am_santa",
+     "speed": 1.05,
+     "pron": "he",
+     "aliases": [
+      "the Bell Keeper"
+     ]
+    },
+    "Ash Wizard": {
+     "voice": "bm_lewis",
+     "speed": 0.9,
+     "pitch": -1,
+     "pron": "he",
+     "aliases": [
+      "the Ash Wizard"
+     ]
+    },
+    "Bea": {
+     "voice": "bf_lily:0.6+af_bella:0.4",
+     "speed": 1.05,
+     "pitch": 2,
+     "pron": "she"
+    },
+    "Summoner": {
+     "voice": "am_adam",
+     "speed": 0.88,
+     "pitch": -2,
+     "pron": "he",
+     "aliases": [
+      "the summoner"
+     ]
+    },
+    "Crossbow Sergeant": {
+     "voice": "am_echo",
+     "speed": 0.95,
+     "pitch": -1,
+     "pron": "he"
+    },
+    "Rust King": {
+     "voice": "bm_daniel",
+     "speed": 0.82,
+     "pitch": -2,
+     "pron": "he",
+     "aliases": [
+      "the Rust King",
+      "the King"
+     ]
+    },
+    "Sir Florian": {
+     "voice": "am_eric",
+     "speed": 1.12,
+     "pitch": 1,
+     "pron": "he",
+     "aliases": [
+      "Sir Florian Gilt",
+      "Florian"
+     ]
+    }
    }
   },
   "4": {
-   "narrator": {"voice": "bm_fable", "speed": 0.92},
+   "narrator": {
+    "voice": "bm_fable",
+    "speed": 0.92
+   },
    "cast": {
-    "Ivo": {"voice": "bf_lily", "speed": 1.0, "pitch": 1.5, "pron": "they"},
-    "Oda": {"voice": "bf_alice", "speed": 0.88, "pitch": -1.5, "pron": "she"},
-    "Tomas": {"voice": "am_adam", "speed": 1.0, "pron": "he"},
-    "Mara": {"voice": "bf_emma", "speed": 0.95, "pron": "she", "aliases": ["Mara Quill"]},
-    "Juno": {"voice": "af_heart", "speed": 1.02, "pron": "she", "aliases": ["Juno Reyes"]},
-    "Pim": {"voice": "bf_lily", "speed": 1.0, "pitch": 0.5, "pron": "they"},
-    "Tobin": {"voice": "am_michael", "speed": 1.0, "pron": "he", "aliases": ["Tobin Ashgrove"]},
-    "Hal": {"voice": "bm_george", "speed": 0.95, "pron": "he", "aliases": ["Hal Brennick"]},
-    "Sefa": {"voice": "bf_alice", "speed": 0.92, "pron": "she", "aliases": ["Sefa Marrow"]},
-    "Bea": {"voice": "bf_lily:0.6+af_bella:0.4", "speed": 1.05, "pitch": 2, "pron": "she"},
-    "Ash Wizard": {"voice": "bm_lewis", "speed": 0.9, "pitch": -1, "pron": "he", "aliases": ["the Ash Wizard"]},
-    "Captain Clatter": {"voice": "af_kore", "speed": 1.08, "pron": "she", "aliases": ["Clatter"]},
-    "Shadow Lisk": {"voice": "am_echo:0.5+am_fenrir:0.5", "speed": 0.95, "pitch": -1, "pron": "he", "aliases": ["Lisk"]},
-    "Iron Captain": {"voice": "af_jessica", "speed": 0.9, "pitch": -2, "pron": "she", "aliases": ["the Iron Captain"]},
-    "Dunya": {"voice": "af_jessica:0.5+af_heart:0.5", "speed": 0.92, "pitch": -1, "pron": "she", "aliases": ["Dunya Sable"]},
-    "Osric": {"voice": "am_puck", "speed": 1.05, "pron": "he", "aliases": ["Osric Fenn"]},
-    "Thorne": {"voice": "af_nicole", "speed": 0.95, "pitch": -1, "pron": "she", "aliases": ["Sergeant Thorne"]},
-    "Old man in slippers": {"voice": "bm_george:0.5+am_adam:0.5", "speed": 0.85, "pron": "he", "aliases": ["the old man in slippers"]},
-    "Captain Rook": {"voice": "am_liam", "speed": 1.05, "pron": "he", "aliases": ["Rook"]},
-    "Linnet": {"voice": "af_bella", "speed": 1.05, "pitch": 1, "pron": "she"},
-    "Grub": {"voice": "am_echo", "speed": 1.05, "pitch": 2, "pron": "he"},
-    "Crow": {"voice": "am_onyx", "speed": 0.82, "pitch": -2, "pron": "he"},
-    "Bartle": {"voice": "am_santa:0.5+am_onyx:0.5", "speed": 0.9, "pron": "he", "aliases": ["Old Bartle"]},
-    "Paymaster": {"voice": "am_santa", "speed": 0.95, "pitch": -1, "pron": "he", "aliases": ["the paymaster"]},
-    "Captain Greaves": {"voice": "bf_isabella", "speed": 0.98, "pron": "she", "aliases": ["Greaves"]},
-    "Sergeant Holm": {"voice": "am_eric", "speed": 0.95, "pron": "he", "aliases": ["Holm"]},
-    "Girl in the yard": {"voice": "af_sky", "speed": 1.05, "pitch": 1, "pron": "she"},
-    "Raider": {"voice": "am_fenrir", "speed": 0.95, "pitch": -1, "pron": "he"},
-    "Quartermaster": {"voice": "am_adam:0.5+am_eric:0.5", "speed": 1.05, "pron": "he"},
-    "Head healer": {"voice": "bf_emma:0.5+bf_alice:0.5", "speed": 0.88, "pitch": -1, "pron": "she"},
-    "Trainee": {"voice": "af_river", "speed": 1.05, "pitch": 1, "pron": "she"},
-    "Thin man": {"voice": "bm_daniel", "speed": 0.95, "pitch": 1, "pron": "he"},
-    "Pourer": {"voice": "af_kore:0.5+af_jessica:0.5", "speed": 0.95, "pron": "she"},
-    "Councillor's son": {"voice": "am_puck", "speed": 1.05, "pitch": 2, "pron": "he", "aliases": ["the councillor's son"]},
-    "Old farmer": {"voice": "am_onyx:0.5+bm_george:0.5", "speed": 0.9, "pron": "he", "aliases": ["an old farmer"]},
-    "Young Horde man": {"voice": "am_michael:0.5+am_liam:0.5", "speed": 1.0, "pron": "he"},
-    "Horde captain": {"voice": "af_aoede", "speed": 0.95, "pitch": -1, "pron": "she"},
-    "Young healer": {"voice": "af_heart:0.5+af_sky:0.5", "speed": 1.0, "pron": "she"},
-    "Ada": {"voice": "af_sky", "speed": 1.0, "pitch": 1, "pron": "she", "aliases": ["Ada Odell"]},
-    "Sela": {"voice": "af_kore", "speed": 1.0, "pitch": -1, "pron": "she", "aliases": ["Sela Brand"]},
-    "Hask": {"voice": "bm_lewis:0.6+am_onyx:0.4", "speed": 1.0, "pitch": 1, "pron": "he"},
-    "Old Tull": {"voice": "am_santa:0.6+bm_george:0.4", "speed": 0.9, "pitch": -1, "pron": "he", "aliases": ["Tull"]},
-    "Vask": {"voice": "am_fenrir:0.6+am_echo:0.4", "speed": 0.95, "pitch": -2, "pron": "he"},
-    "Mab": {"voice": "af_nicole:0.5+af_sky:0.5", "speed": 1.05, "pitch": 2, "pron": "she"},
-    "Corby": {"voice": "am_echo:0.5+am_puck:0.5", "speed": 0.95, "pron": "he"},
-    "Bramley elder": {"voice": "bm_daniel:0.5+am_adam:0.5", "speed": 0.85, "pitch": -1, "pron": "he"},
-    "Horde soldier": {"voice": "am_liam:0.5+am_echo:0.5", "speed": 1.0, "pron": "he"},
-    "Lew": {"voice": "am_puck:0.5+am_liam:0.5", "speed": 1.05, "pitch": 1, "pron": "he"}
+    "Ivo": {
+     "voice": "bf_lily",
+     "speed": 1.0,
+     "pitch": 1.5,
+     "pron": "they"
+    },
+    "Oda": {
+     "voice": "bf_alice",
+     "speed": 0.88,
+     "pitch": -1.5,
+     "pron": "she"
+    },
+    "Tomas": {
+     "voice": "am_adam",
+     "speed": 1.0,
+     "pron": "he"
+    },
+    "Mara": {
+     "voice": "bf_emma",
+     "speed": 0.95,
+     "pron": "she",
+     "aliases": [
+      "Mara Quill"
+     ]
+    },
+    "Juno": {
+     "voice": "af_heart",
+     "speed": 1.02,
+     "pron": "she",
+     "aliases": [
+      "Juno Reyes"
+     ]
+    },
+    "Pim": {
+     "voice": "bf_lily",
+     "speed": 1.0,
+     "pitch": 0.5,
+     "pron": "they"
+    },
+    "Tobin": {
+     "voice": "am_michael",
+     "speed": 1.0,
+     "pron": "he",
+     "aliases": [
+      "Tobin Ashgrove"
+     ]
+    },
+    "Hal": {
+     "voice": "bm_george",
+     "speed": 0.95,
+     "pron": "he",
+     "aliases": [
+      "Hal Brennick"
+     ]
+    },
+    "Sefa": {
+     "voice": "bf_alice",
+     "speed": 0.92,
+     "pron": "she",
+     "aliases": [
+      "Sefa Marrow"
+     ]
+    },
+    "Bea": {
+     "voice": "bf_lily:0.6+af_bella:0.4",
+     "speed": 1.05,
+     "pitch": 2,
+     "pron": "she"
+    },
+    "Ash Wizard": {
+     "voice": "bm_lewis",
+     "speed": 0.9,
+     "pitch": -1,
+     "pron": "he",
+     "aliases": [
+      "the Ash Wizard"
+     ]
+    },
+    "Captain Clatter": {
+     "voice": "af_kore",
+     "speed": 1.08,
+     "pron": "she",
+     "aliases": [
+      "Clatter"
+     ]
+    },
+    "Shadow Lisk": {
+     "voice": "am_echo:0.5+am_fenrir:0.5",
+     "speed": 0.95,
+     "pitch": -1,
+     "pron": "he",
+     "aliases": [
+      "Lisk"
+     ]
+    },
+    "Iron Captain": {
+     "voice": "af_jessica",
+     "speed": 0.9,
+     "pitch": -2,
+     "pron": "she",
+     "aliases": [
+      "the Iron Captain"
+     ]
+    },
+    "Dunya": {
+     "voice": "af_jessica:0.5+af_heart:0.5",
+     "speed": 0.92,
+     "pitch": -1,
+     "pron": "she",
+     "aliases": [
+      "Dunya Sable"
+     ]
+    },
+    "Osric": {
+     "voice": "am_puck",
+     "speed": 1.05,
+     "pron": "he",
+     "aliases": [
+      "Osric Fenn"
+     ]
+    },
+    "Thorne": {
+     "voice": "af_nicole",
+     "speed": 0.95,
+     "pitch": -1,
+     "pron": "she",
+     "aliases": [
+      "Sergeant Thorne"
+     ]
+    },
+    "Old man in slippers": {
+     "voice": "bm_george:0.5+am_adam:0.5",
+     "speed": 0.85,
+     "pron": "he",
+     "aliases": [
+      "the old man in slippers"
+     ]
+    },
+    "Captain Rook": {
+     "voice": "am_liam",
+     "speed": 1.05,
+     "pron": "he",
+     "aliases": [
+      "Rook"
+     ]
+    },
+    "Linnet": {
+     "voice": "af_bella",
+     "speed": 1.05,
+     "pitch": 1,
+     "pron": "she"
+    },
+    "Grub": {
+     "voice": "am_echo",
+     "speed": 1.05,
+     "pitch": 2,
+     "pron": "he"
+    },
+    "Crow": {
+     "voice": "am_onyx",
+     "speed": 0.82,
+     "pitch": -2,
+     "pron": "he"
+    },
+    "Bartle": {
+     "voice": "am_santa:0.5+am_onyx:0.5",
+     "speed": 0.9,
+     "pron": "he",
+     "aliases": [
+      "Old Bartle"
+     ]
+    },
+    "Paymaster": {
+     "voice": "am_santa",
+     "speed": 0.95,
+     "pitch": -1,
+     "pron": "he",
+     "aliases": [
+      "the paymaster"
+     ]
+    },
+    "Captain Greaves": {
+     "voice": "bf_isabella",
+     "speed": 0.98,
+     "pron": "she",
+     "aliases": [
+      "Greaves"
+     ]
+    },
+    "Sergeant Holm": {
+     "voice": "am_eric",
+     "speed": 0.95,
+     "pron": "he",
+     "aliases": [
+      "Holm"
+     ]
+    },
+    "Girl in the yard": {
+     "voice": "af_sky",
+     "speed": 1.05,
+     "pitch": 1,
+     "pron": "she"
+    },
+    "Raider": {
+     "voice": "am_fenrir",
+     "speed": 0.95,
+     "pitch": -1,
+     "pron": "he"
+    },
+    "Quartermaster": {
+     "voice": "am_adam:0.5+am_eric:0.5",
+     "speed": 1.05,
+     "pron": "he"
+    },
+    "Head healer": {
+     "voice": "bf_emma:0.5+bf_alice:0.5",
+     "speed": 0.88,
+     "pitch": -1,
+     "pron": "she"
+    },
+    "Trainee": {
+     "voice": "af_river",
+     "speed": 1.05,
+     "pitch": 1,
+     "pron": "she"
+    },
+    "Thin man": {
+     "voice": "bm_daniel",
+     "speed": 0.95,
+     "pitch": 1,
+     "pron": "he"
+    },
+    "Pourer": {
+     "voice": "af_kore:0.5+af_jessica:0.5",
+     "speed": 0.95,
+     "pron": "she"
+    },
+    "Councillor's son": {
+     "voice": "am_puck",
+     "speed": 1.05,
+     "pitch": 2,
+     "pron": "he",
+     "aliases": [
+      "the councillor's son"
+     ]
+    },
+    "Old farmer": {
+     "voice": "am_onyx:0.5+bm_george:0.5",
+     "speed": 0.9,
+     "pron": "he",
+     "aliases": [
+      "an old farmer"
+     ]
+    },
+    "Young Horde man": {
+     "voice": "am_michael:0.5+am_liam:0.5",
+     "speed": 1.0,
+     "pron": "he"
+    },
+    "Horde captain": {
+     "voice": "af_aoede",
+     "speed": 0.95,
+     "pitch": -1,
+     "pron": "she"
+    },
+    "Young healer": {
+     "voice": "af_heart:0.5+af_sky:0.5",
+     "speed": 1.0,
+     "pron": "she"
+    },
+    "Ada": {
+     "voice": "af_sky",
+     "speed": 1.0,
+     "pitch": 1,
+     "pron": "she",
+     "aliases": [
+      "Ada Odell"
+     ]
+    },
+    "Sela": {
+     "voice": "af_kore",
+     "speed": 1.0,
+     "pitch": -1,
+     "pron": "she",
+     "aliases": [
+      "Sela Brand"
+     ]
+    },
+    "Hask": {
+     "voice": "bm_lewis:0.6+am_onyx:0.4",
+     "speed": 1.0,
+     "pitch": 1,
+     "pron": "he"
+    },
+    "Old Tull": {
+     "voice": "am_santa:0.6+bm_george:0.4",
+     "speed": 0.9,
+     "pitch": -1,
+     "pron": "he",
+     "aliases": [
+      "Tull"
+     ]
+    },
+    "Vask": {
+     "voice": "am_fenrir:0.6+am_echo:0.4",
+     "speed": 0.95,
+     "pitch": -2,
+     "pron": "he"
+    },
+    "Mab": {
+     "voice": "af_nicole:0.5+af_sky:0.5",
+     "speed": 1.05,
+     "pitch": 2,
+     "pron": "she"
+    },
+    "Corby": {
+     "voice": "am_echo:0.5+am_puck:0.5",
+     "speed": 0.95,
+     "pron": "he"
+    },
+    "Bramley elder": {
+     "voice": "bm_daniel:0.5+am_adam:0.5",
+     "speed": 0.85,
+     "pitch": -1,
+     "pron": "he"
+    },
+    "Horde soldier": {
+     "voice": "am_liam:0.5+am_echo:0.5",
+     "speed": 1.0,
+     "pron": "he"
+    },
+    "Lew": {
+     "voice": "am_puck:0.5+am_liam:0.5",
+     "speed": 1.05,
+     "pitch": 1,
+     "pron": "he"
+    },
+    "Hermit": {
+     "voice": "bf_alice:0.4+bm_george:0.6",
+     "speed": 0.9,
+     "pitch": 1,
+     "pron": "they",
+     "aliases": [
+      "the hermit"
+     ]
+    },
+    "Ferry girl": {
+     "voice": "af_river:0.6+af_sky:0.4",
+     "speed": 1.08,
+     "pitch": 1,
+     "pron": "she",
+     "aliases": [
+      "the ferry girl"
+     ]
+    },
+    "Corin": {
+     "voice": "am_puck:0.5+am_echo:0.5",
+     "speed": 0.98,
+     "pitch": 1,
+     "pron": "he"
+    },
+    "Hettie Corrow": {
+     "voice": "bf_emma:0.6+bf_isabella:0.4",
+     "speed": 0.86,
+     "pitch": 1,
+     "pron": "she",
+     "aliases": [
+      "Hettie",
+      "Mistress Corrow"
+     ]
+    },
+    "Marlow": {
+     "voice": "bm_daniel:0.6+am_onyx:0.4",
+     "speed": 0.88,
+     "pitch": 1,
+     "pron": "he"
+    },
+    "Dilly": {
+     "voice": "af_bella:0.5+af_kore:0.5",
+     "speed": 1.0,
+     "pitch": 1,
+     "pron": "she"
+    },
+    "Thin boy": {
+     "voice": "am_puck:0.6+af_river:0.4",
+     "speed": 1.08,
+     "pitch": 1,
+     "pron": "he",
+     "aliases": [
+      "the thin boy",
+      "the boy"
+     ]
+    },
+    "Marsh Witch": {
+     "voice": "af_aoede:0.5+bf_lily:0.5",
+     "speed": 0.92,
+     "pitch": 1,
+     "pron": "she",
+     "aliases": [
+      "the Witch",
+      "the Marsh Witch"
+     ]
+    },
+    "Teodor": {
+     "voice": "bm_lewis",
+     "speed": 0.98,
+     "pitch": 1,
+     "pron": "he"
+    },
+    "Hobb": {
+     "voice": "am_santa:0.6+bm_george:0.4",
+     "speed": 0.85,
+     "pitch": 1,
+     "pron": "he",
+     "aliases": [
+      "Sir Hobb"
+     ]
+    },
+    "Mott": {
+     "voice": "bm_george:0.5+am_onyx:0.5",
+     "speed": 0.78,
+     "pitch": 1,
+     "pron": "he"
+    },
+    "Baron Brassback": {
+     "voice": "am_santa:0.7+bm_fable:0.3",
+     "speed": 0.95,
+     "pitch": 1,
+     "pron": "he",
+     "aliases": [
+      "the Baron",
+      "Brassback"
+     ]
+    },
+    "Rust King": {
+     "voice": "bm_george:0.7+am_onyx:0.3",
+     "speed": 0.8,
+     "pitch": 1,
+     "pron": "he",
+     "aliases": [
+      "the King",
+      "the old King",
+      "the Rust King"
+     ]
+    },
+    "Horde grandmother": {
+     "voice": "bf_emma:0.5+af_aoede:0.5",
+     "speed": 0.88,
+     "pitch": 1,
+     "pron": "she",
+     "aliases": [
+      "the Horde grandmother",
+      "the grandmother"
+     ]
+    },
+    "Champion": {
+     "voice": "am_michael:0.6+am_fenrir:0.4",
+     "speed": 0.95,
+     "pitch": 1,
+     "pron": "he",
+     "aliases": [
+      "the champion"
+     ]
+    },
+    "Fence's daughter": {
+     "voice": "af_river:0.8+af_nicole:0.2",
+     "speed": 0.92,
+     "pitch": 1,
+     "pron": "she",
+     "aliases": [
+      "the fence's daughter",
+      "the girl with the slate"
+     ]
+    },
+    "Toll keeper": {
+     "voice": "bf_isabella",
+     "speed": 0.92,
+     "pitch": 1,
+     "pron": "she",
+     "aliases": [
+      "the keeper",
+      "the toll keeper"
+     ]
+    }
    }
   }
  }

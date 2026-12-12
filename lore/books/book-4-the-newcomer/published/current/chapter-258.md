@@ -8,7 +8,7 @@ It starts with a loaf. You carry it, warm, to the village over the hill, and the
 
 Linnet makes the dough. You make the deliveries. You keep the books on a flat stone by the oven, where it is warm, and Linnet reads over your shoulder with flour on her nose.
 
-"That's a very neat column," she says.
+Linnet looks at you. "That's a very neat column."
 
 By the autumn you eat every supper together at the long table in the back, with the day's last loaf in the middle and the lamp turned low. It is a good business. It is a better table.
 

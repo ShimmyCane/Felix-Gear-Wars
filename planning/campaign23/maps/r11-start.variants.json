@@ -1,0 +1,12 @@
+[
+ {
+  "name": "start fix"
+ },
+ {
+  "name": "start fix + rally 3 at x500",
+  "rally": {
+   "min": 3,
+   "x": 500
+  }
+ }
+]

@@ -6,7 +6,7 @@ It is a clear night, and the Heart is ticking in the cellar. He sits up in his c
 
 *Tick.*
 
-"You are the one who laid them down," he says. "All of them. I felt it, even in my sleep. They have never been so quiet."
+"You are the one who laid them down. All of them. I felt it, even in my sleep. They have never been so quiet."
 
 He takes your hand in both of his. They are very light, and very cold.
 

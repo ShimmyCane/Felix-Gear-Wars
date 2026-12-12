@@ -773,5 +773,5 @@
 <rect x="1099" y="1014" width="22" height="16" rx="4" fill="none" stroke="#2b1a12" stroke-width="2.8"/>
 <text x="1127" y="1027" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">polished: ready for audio (50)</text>
 <text x="30" y="1052" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">Red arrows lead to an early end or a trap. The interactive version (click a page, heat map, colour by status, flags) is planning/tree.html.</text>
-<text x="30" y="1078" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-12-01. Source: lore/books/book-4-the-newcomer/planning/book.json and analysis.json</text>
+<text x="30" y="1078" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-12-03. Source: lore/books/book-4-the-newcomer/planning/book.json and analysis.json</text>
 </svg>

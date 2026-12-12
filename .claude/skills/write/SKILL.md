@@ -112,3 +112,8 @@ A change to a book can leave other files telling the old story. Check and update
 - `CHANGELOG.md` entry (and `F.version` with the `?v=` strings in `index.html` and `campaign3.html` if the game files changed).
 - New lessons go in `research/lessons_opus.md`.
 - Tell the author plainly: what is written and published, what the tests say, what is left to record, and any open questions.
+
+## 11. Reader notes (the `fgw_notes` table)
+- When the author asks about notes, they are usually from the last few hours. Work those first. Older notes should already be on a to-do list (`todo.md`); if one is not, add it there rather than working from the table.
+- When a note is fully done, set its `status` to `done` in `fgw_notes` (project `twvqvutrcobedvuhnzxq`), by id. Leave partly done or not-done notes `open`, and name them in the reply.
+- Book notes carry an item id such as `4-1`. Draft-mode notes show a star rating or "No rating".

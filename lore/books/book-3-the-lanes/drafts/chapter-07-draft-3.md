@@ -1,121 +1,117 @@
 # Chapter 7: The Iron Wall
 
-"HOLD! HOLD! HOLD! ADVANCE! HOLD! HOLD!"
+That evening on the Golden Farms, Pim's dawn page was still in Tobin's pocket. *Two tanks, or the iron for Osric's bridge. Not both.*
 
-*Clang.*
+Tobin went and found Osric. "Pim's page," he said. "Tell me about the bridge."
 
-The Iron Wall stretched across all three roads at once, from the marsh on the left to the hills on the right. It was not made of stone. It was made of soldiers in plate armour, standing shoulder to shoulder, with a long row of crossbows poking out between their shields. And in the middle of it, taller than anyone, wrapped from head to toe in grey iron with a helmet like an upside-down bucket, stood the Iron Captain.
+Osric wiped his hands on his coat and unfolded a drawing by the fire. It showed a bridge over the river, with seven arches.
 
-"ADVANCE! HOLD! ADVANCE! ADVANCE! HOLD!"
+"No more rafts," said Osric. "No more fog and hoping. Just wagons rolling over in the rain. A bridge lasts a hundred years."
 
-*Clang. Clang.*
+"Two tanks," said Dunya, "and the Iron Wall comes down this week."
 
-It was noon, and the sun beat down on the iron, and the whole army had come up to face the wall: Tobin's squads on the Ash Road, Dunya's column on the Reed Road, Wend's archers on the Hill Road, and behind them, Clatter's riders, stamping and jingling. With them now walked the monks of the Silent Bell, who had followed the army ever since the bell road. And through the gate that morning had come something new from the Keep's foundry: two tanks, great slow soldiers in armour so thick they clanked like kitchens.
+Both of them were right. That was the trouble.
 
-"Look at her soldiers," said Osric. "They don't know whether they're coming or going."
+"The tanks," said Tobin at last. "After the war, the iron goes to your bridge. All of it."
 
-It was true. Every time the Iron Captain shouted "advance," some of her soldiers stepped forward. Every time she shouted "hold," some of them stopped. Since she shouted both, over and over, the wall wobbled along the roads like a jelly, never quite moving and never quite still.
-
-"She's not very good at orders," said Osric.
-
-"She doesn't need to be," said Tobin. "That wall goes across all three roads. We can't get round it. And if we hit it, those crossbows will hit back."
+Osric folded the drawing. "Then I'll hold you to it."
 
 ---
 
-Then the bad news came.
+At first light it was the first of the month. Captain Clatter's riders stood by the Larchwood ring in a long jingling row. Mara sat at the pay table with her pay book open.
 
-Lisk came slipping back through the lines from the hills, where he had been scouting, and his clever face was not giggling at all.
+The ring went silver. "The tanks, Pim," said Tobin, through it.
 
-"The courier," said Lisk. "The one Mara sent through the gate to the Brass Hills, with the riders' pay and the map of the new portal. He never got there. His horse came back without him. I followed the tracks into the hills and lost them in the rocks."
+First came the money chest, with Pim's dawn page tied to its lid. Mara counted. Then she counted again. The grin went slowly off Clatter's face.
 
-Mara closed her ledger very slowly.
+*Chest short,* said the page. *Wagons late in the autumn rain. You have your own savings.*
 
-"That was the pay," she said. "For the whole month. For the riders."
+"If I pay from my purse, the book says all is well, and it isn't," said Mara. "Then next month is short too, and the month after. I'll show her the book."
 
-Captain Clatter had been listening. For once she was not grinning.
+She turned the pay book round so Clatter could read it, tipped the chest out on the table, and showed her every coin.
 
-"I'm sorry," said Clatter, and she meant it. "I truly am. You've been good to us, and I like your army. But my riders have families, and a free company rides for pay. That's the bargain. No pay, no riders." She took off her feathered helmet and turned it round in her hands. "We'll ride home today. If the gold ever turns up, send word. We'll come back. We're very fast."
+Clatter took off her feathered helmet and turned it round in her hands.
 
-So the riders rode away down the Hill Road, forty of them, in a great clatter of hooves, and the army watched them go and felt very small.
+"I'm sorry," she said. "You've been straight with us. But my riders have families, and a free company rides for pay. If the gold ever turns up, send word. We're very fast."
 
-"We promised them," said Pell quietly. "We promised to pay them every week."
+Nobody shouted *CAPTAIN CLATTER!* this time. The riders went down the Hill Road at a walk, and the field by the ring felt bigger, and much quieter.
 
-"We did," said Mara. She opened the ledger again and wrote it down, plainly, the way she wrote everything. *Clatter's riders: gone. Our promise: broken, by bad luck. Owed: one month.* "A promise to people matters as much as a store of grain," she said. "Sometimes more. We will pay it, when we can."
+Mara wrote it down plainly. *Clatter's riders: gone. Our promise: broken, by bad luck. Owed: one week.*
 
-And the bad news was not finished. There were wounded in the army now, from the bell road and the farms: soldiers with bandaged arms and sore heads, who needed beds and quiet. Sefa looked at them, and at the hard road ahead, and made up her mind.
+Behind her the tanks came through the silver: great slow soldiers in armour so thick they clanked like kitchens.
 
-"I'll take them home," said Sefa. "Through the gate. They'll mend faster in the Keep."
+Sefa's eight hurt had come down from the barn in the dark, on carts, to go home with the turn.
 
-"We need you," said Tobin.
+"I'll take them," said Sefa. "They'll mend faster in the Keep."
 
-"You need them mended more," said Sefa. "I'll come back." And she said nothing else, which was the most Sefa thing she could have done.
+"We need you," said Tobin. "There's nobody else who can set a bone."
 
-Mara went too. "Somebody has to find a month's pay," she said, tucking the ledger under her arm, "and it won't be found out here."
+"You need them mended more. I'll come back." And she said nothing else, which was the most Sefa thing she could have done.
 
----
-
-So Tobin stood in front of the Iron Wall with fewer soldiers than he had had in a week. No riders. No courier. No portal in the Brass Hills. And the Iron Captain clanging in front of him.
-
-"ADVANCE! HOLD! ADVANCE!"
-
-"We hit the whole wall at once," said Tobin. "Every road. Shields in front. If we all push together..."
-
-He stopped. Sefa had not gone yet. She was standing by the gate with the wounded, and she had been watching the wall for an hour, the way she watched everything: quietly, all the way through.
-
-"Sefa," said Tobin. "You've been watching. What do you see?"
-
-Sefa said nothing for a moment. Then she said one thing, once, clearly.
-
-"Watch their feet. The far end, on the Hill Road, has the newest soldiers. They step forward every time she says advance. They're always a step ahead of the rest. That end is thin."
-
-Tobin looked. She was right. On the Hill Road, at the right-hand end of the wall, the soldiers kept stepping forward and back, forward and back, and every time they stepped forward, the wall behind them stretched thin as a thread.
-
-"Say it once more," said Tobin. "So I'm sure."
-
-"The far end," said Sefa. "On the Hill Road."
-
-"Thank you," said Tobin.
+Mara went with her, to find a week's pay.
 
 ---
 
-So they did not hit the whole wall. They hit one end of it, all together.
-
-Every squad in the army slipped across the fields to the Hill Road, quietly, behind the hedges. Wend's archers. Dunya's shields. The two great clanking tanks. The monks, walking in front with their staffs. Tobin's spearmen. They gathered behind the last hedge before the far end of the wall, more of them than the wall had there, many more.
-
-"ADVANCE!" boomed the Iron Captain.
-
-The soldiers at the far end stepped forward.
-
-"Now," said Tobin.
-
-The whole army came through the hedge at once and struck the far end of the wall. The tanks went first, slow and enormous. The shields came behind. And the far end of the Iron Wall did not break. It folded. It swung back, like a door on a hinge, and all the soldiers in the wall found themselves facing the wrong way, with the army coming at them from the side.
+By noon they stood before the Iron Wall.
 
 "HOLD! HOLD! ADVANCE! HOLD!"
 
-Nobody knew which order to follow. The wall fell apart into a crowd of clanking, confused soldiers, bumping into each other.
+The wall stretched across all three roads. It was soldiers in grey plate, shoulder to shoulder, with crossbows poking out between their shields. In the middle stood the Iron Captain, in a helmet like an upside-down bucket.
 
-The Iron Captain stood in the middle of the crowd, with her bucket helmet tipped to one side, as if she were listening to something.
+Half her soldiers stepped forward at every order, and half stood still, so the wall wobbled like a jelly.
 
-Then, very carefully, as if she were trying something new, she said one word. Only once. Not loud. Just clear.
+"She's not very good at orders," said Osric.
 
-"Fall back."
+"She doesn't need to be," said Tobin. "If we hit it, those crossbows will hit back."
 
-And every one of her soldiers heard it. For the first time all day, they all moved in the same direction at the same time, turning round and marching away up the road in a neat line, the Iron Captain clanking along behind them.
+He counted. Three hundred and fifty-five yesterday. Forty riders gone. Sefa and eight of the hurt gone home. Two tanks come. *308.*
 
-She did not say thank you. She did not change sides. She had been beaten, and she knew it, and she went. But as she went, Tobin heard her say it again, quietly, inside her helmet, as if she were practising.
+"Fewer than yesterday," said Tobin. "And the wall is the same size. We hit it all at once. Every road..."
 
-"Fall back. Once. Fall back."
+He stopped.
+
+Bea had not said a word for an hour. She sat on a gate with her chin on her spear, and her lips moved with every order. *Hold. Advance. Hold.* All summer in the Keep's yard, her batch had stepped off on the first word, before the sergeant had finished.
+
+"Bea," said Tobin. "You've been watching. What do you see?"
+
+Bea went pink. Then she said it, once. "Their feet. The far end, on the Hill Road. They're new. They go on the first word, like we did. That end is thin."
+
+Tobin looked. At the Hill Road end, the soldiers jerked forward on every "ADVANCE" before the rest had moved. Each time, the wall behind them stretched thin as a thread.
+
+"You only had to say it once," he said.
 
 ---
 
-That evening, Sefa went home through the gate with the wounded. Tobin walked her to the silver ring.
+So every squad slipped behind the hedges to the Hill Road end.
 
-"You saw it," said Tobin. "And I nearly didn't ask."
+"ADVANCE!" boomed the Iron Captain.
 
-"You asked," said Sefa. Then she stepped through, and was gone.
+The far end stepped forward.
 
-In the cellar, Pim wrote: *The Iron Wall: broken. Clatter's riders: gone, unpaid. The courier: lost. Sefa and the wounded: home.* It was the shortest page Pim had written since the gate opened, and the saddest.
+"Now," said Tobin.
 
-Tobin climbed up onto what was left of the wall, a heap of dropped shields and helmets on the Hill Road, and looked ahead.
+The tanks went first, and the shields came behind. The far end of the wall did not break. It folded, like a door on a hinge, and the whole wall found itself facing the wrong way.
 
-Beyond the roads, on a long green hill, he could see a great red gate in a stone wall. In front of it, across the top of the hill, hung a ring of round bronze shields, catching the evening sun. And sitting in the middle of the ring, very small at that distance, on a stool, someone was reading a book.
+The Iron Captain stood in the muddle with her bucket tipped to one side. Then she said one word, once.
+
+"Fall back."
+
+Every soldier heard it, and they marched away together. She did not say thank you. She did not change sides. But as she went, Tobin heard her inside her helmet, practising. "Fall back. Once."
+
+---
+
+At dusk Tobin climbed a heap of dropped shields. Beyond the river's lower reach rose a long green hill, with a stone wall across its top and a great red gate in it: the Rust Gate. Before it stood a ring of bronze shields, and in the middle, on a stool, somebody was reading a book.
+
+Far off along the Brass Hills, something round caught the last of the sun. By the time the stars came out, Lisk had gone to look.
+
+Wend climbed up beside Tobin, her bow already strung.
+
+"Tonight," she said. "A bored guard is half asleep. Give me the archers and I'll be behind that ring before he turns a page."
+
+"Not tonight," said Tobin. "I don't know the hill yet. And I need you more than I need it quick."
+
+"That's a whole day," said Wend.
+
+"I know."
+
+Wend unstrung her bow and sat down on the far side of the heap, with her back to him. Neither of them said goodnight.

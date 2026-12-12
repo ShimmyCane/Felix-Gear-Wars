@@ -6,7 +6,7 @@ It is a thick roll, tied with a ribbon, covered in brown ink and gold thread. He
 
 *Rustle.*
 
-"I have been carrying these for years," he says. "I would rather they were carried by someone who knew what they were for."
+Lisk shrugs. "I have been carrying these for years. I would rather they were carried by someone who knew what they were for."
 
 The next ring is a long way off, across a grey plain, in a place with no name. Lisk follows you the whole way, in his tall hat, with his umbrella over his head. It does not rain. He keeps it up anyway.
 

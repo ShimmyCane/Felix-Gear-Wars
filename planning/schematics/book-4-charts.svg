@@ -374,5 +374,5 @@
 <rect x="980" y="1388" width="1" height="17" rx="3" fill="#cdb8a0" stroke="#2b1a12" stroke-width="1"/>
 <text x="986" y="1398" font-size="12" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">0.0%</text>
 <line x1="1167" y1="1386" x2="1167" y2="1407" stroke="#2b1a12" stroke-width="3"/>
-<text x="30" y="1494" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-12-01. Source: lore/books/book-4-the-newcomer/planning/analysis.json (tools/cyoa)</text>
+<text x="30" y="1494" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-12-03. Source: lore/books/book-4-the-newcomer/planning/analysis.json (tools/cyoa)</text>
 </svg>

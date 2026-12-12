@@ -16,7 +16,7 @@ Somebody in this mill is taking them. Somebody who knows Bartle's eyes are going
 
 Bartle comes up the stairs with two mugs of tea, and sits down heavily across from you.
 
-"Well?" says Bartle. "Can you make sense of it?"
+Bartle tilts his head. "Well? Can you make sense of it?"
 
 You could tell him there is something wrong, and offer to find out who. It would take time, and it might mean finding out something you would rather not know. Or you could tell him the book is a mess, but you can keep it from now on, if he pays you properly for it.
 

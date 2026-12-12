@@ -12,6 +12,8 @@ They come in two kinds, and you can tell which is which by who brings them. Sold
 
 Farmers bring the other kind. The Works is building itself again on bare ground, and the farms need ploughs and hoes and scythes and the iron bands for barrels and the hinges for barn doors. They need them before the spring, or nothing gets planted, and there is no harvest, and the barracks has no bread.
 
+On the hill below the castle, the first sparks fly up from the new forge chimney, and the workers cheer as if the fire had made a promise they had been waiting a whole year to hear.
+
 You have one forge, one fire, and one pair of hands. Each order is important. Each one would keep you busy all winter.
 
 ## Choices

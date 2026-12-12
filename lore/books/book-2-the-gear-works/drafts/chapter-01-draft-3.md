@@ -1,131 +1,71 @@
 # Chapter 1: The Wagon Leaves the Valley
 
-The sky was still dark blue when Mara Quill counted the sacks.
+Before dawn, Mara Quill counted the sacks of flour by the granary door. Twenty-two. She counted them out loud, one finger at a time, and then she counted them again. Counting once was how a village got surprised, and Mara did not like surprises.
 
-There were twenty-two sacks of flour stacked on the wagon. She counted them out loud, one finger at a time, while the lamp
-swung on its hook above her head. Then she counted them again. Counting once was how a village got surprised, and Mara did
-not like surprises.
+Beside them sat one more sack, painted SEED.
 
-"Twenty-two," she said, and wrote it in her ledger.
+The river ran high and brown. It had been over the granary step twice since spring. On the bakehouse wall was a dark line, at about the height of Mara's shoulder. Mara did not look at it.
 
-Behind her, a very large man was pulling a very small cart. That was Dov Halloran, the miller. There was flour in his
-eyebrows, and he was not happy.
+Behind her, a very large man was pulling a very small cart. That was Dov the miller. There was flour in his eyebrows, and he was not happy. He looked at the line on the wall, then at Mara.
 
-"The river is low," Dov grumbled. "I do not like leaving the mill with the wheel still stuck."
-
-"The mill has the Brand boys," said Mara. "And the wagon has Sela. Sela can fix almost anything with a hammer."
+Sela the smith came up the lane with her toolbag.
 
 "Sela can fix anything," said Dov. "That is what worries me. She will hammer all day and forget to sleep."
 
-Dov did not say the rest of it, but Mara knew. Three winters ago the flood had taken the old mill, stone by stone, and
-Dov had built the new one with his own two hands. Since then he counted everything twice, and worried about the other
-half. Mara wrote *Sela: one hammer* in the ledger, and under it she drew a small line. The line meant *watch this*.
+Sela swung up onto the wagon and said nothing at all, which for Sela was a kind of hello. Mara unwrapped the ledger from the old blue cloth it always lived in. She wrote *Sela: one hammer*, and under it a small line. The line meant *watch this*.
 
----
+The Heart sat in the wagon in a nest of straw, round and bronze and as big as a barrel. *Tick*, it went, and every gear in the Works turned with it, for the last time in this valley.
 
-The Heart sat in the middle of the wagon, in a nest of straw, wrapped in a blanket like a sleeping baby. It was round and
-bronze, and about as big as a barrel. Every few seconds it made a small sound, *tick*, and every gear in the Works turned a
-little bit with it, for the last time in this valley.
+"It is hungry," said Brother Anselm, patting the bronze.
 
-The Heart had come to the Works from Cogsworth Meadow when Mara was small. Many hands had lifted it out of its old hill on
-ropes, because Ivo had said a Heart should live where the most people could keep it. But the valley flooded now, more often
-every year. So the Works had decided to move, all of it, up the long road to the old Battlemage Keep on the highest hill,
-where no flood could reach and the Heart's tick could be heard on every road. The rest of the village would follow with the
-carts. The Heart went first.
+"It's a heart," said Pim, who was eleven and kept a pencil behind one ear. "Hearts don't get hungry. They get tired."
 
-"It is hungry," said Brother Anselm, who stood beside the big wagon wheel with one hand resting on the wood. "It always
-gets hungry before a trip."
+Tam the driver leaned down to look at the ledger. "What are the four columns for?"
 
-"It's a heart," said Pim, who was sitting on the tailboard with a pencil tucked behind one ear. "Hearts don't get hungry.
-They get tired."
+"Food, because nobody works on an empty stomach," said Mara. "Wood, for wheels and fires. Gold, to buy what we cannot make. Runes, to light the lamps."
 
-"You sound very sure," said Anselm kindly.
+"And where's the spare spoke?"
 
-"I read it in a book," said Pim, and went a little pink. Pim had read the ledger too, late at night, when Mara thought the
-lamp was out. Nobody else had noticed yet, except Mara, who had noticed everything.
+"I left it off to fit two more sacks. A spoke is only wood."
 
----
+Tam looked at the big wheel. "Sacks don't mend wheels," he said quietly.
 
-The driver was a young man named Tam Greer. He wore a long brown coat, a hat that he kept pulling down over his ears, and a
-face that looked as if someone had told him a very scary story about the big road, and he had believed every word.
+Mara wrote the sum. "A sack a day: ten for the road, twelve for the Keep."
 
-"Three days to the first stop," said Tam. He said it the way you might say *three weeks in a cold bath*. "Then the marsh.
-Then the pines. Then the crossing, and the bridge. And then the keep."
+*22. One a day. Road 10. Keep 12.*
 
-"And then home," said Mara.
+The seed sack was not on any line.
 
-"Is it home?" asked Tam. "I have never been past the hill before."
+"If the bread runs out before the Keep, the road is too long," said Mara.
 
-"Then it is a new road," said Mara. "New roads are the best kind to count."
+Next she wrote the rota, one morning each for minding the Heart. She wrote every name once. Then she went back to the top and wrote her own name over most of the mornings. Pim watched her do it.
 
-Tam looked at her, then at the wagon, then at the big wheel with its gear teeth. Each time the Heart ticked, the wheel gave a
-small click, like a knuckle cracking. "Do you think it will hold?" he asked. "The wheel, I mean?"
+Hesper the granary keeper hung the iron key on a string round Mara's neck.
 
-Mara did not know. So she told him the true thing. "I think it will hold if we check it every morning."
+"Why me?" asked Mara.
 
----
+"Because you count," said Hesper. "Pass it on before you get tired of it. That is the only rule." She tapped the painted sack. "And the seed is not bread. You plant it."
 
-Ivo came up the lane just as the sun touched the top of the bell tower. They had Tin the spearman riding on one shoulder.
-Tin saluted everybody, including the wagon, which did not salute back.
+Then she lowered her voice. "We had a visitor last night. A woman in a red coat, with a hole in her hat where a bell used to be, and a long brass pole. She read your road plan twice. She said her name was Hush. The lane lamp was out this morning, with a black thumbprint on the post."
 
-"We came to say goodbye," said Ivo. "Oda says the Heart needs a proper send-off. And Tomas brought the goats."
+Mara wrote *Hush*. Hesper gave her a small, dry nod, the kind that means *I will be watching*.
 
-Tomas was at the back of the lane with six goats on ropes. The goats were looking at the wagon with great suspicion.
+Ivo came to see them off, with Tin the spearman on one shoulder. Tin saluted everybody, including the wagon, which did not salute back. Tomas from the meadow bakery brought the old goat cart and six suspicious goats. They lifted the grain chest onto the cart, and Mara counted the sacks in.
 
-"They are coming too?" asked Dov, in a voice that suggested he would count them twice.
+"I could come and bake for you," said Tomas. "You'd have proper bread every day of the road. But the meadow still needs bread. So I'll stay."
 
-"All the way," said Tomas. "They are moving house too. They are very fussy about grass, and they have heard the grass at the Keep is the best."
+So the road would have no baker, only Mara's griddle bread, honest but terrible. Tin counted the goats, came to seven, and insisted on it for the rest of the morning.
 
-"The goats have strong opinions," said Ivo, and everybody laughed, even Tam.
+Ivo listened to the Heart. "It is still ticking," they said. "Good. A Heart should live where the most people can keep it."
 
-Then Ivo walked up to the wagon and laid one hand on the blanket, and listened. *Tick.* Ivo smiled. "It is still ticking," they
-said. "Good."
+Anselm rang the Works bell one last time. The sound rolled out over the fields and up the hills, like a hand waving goodbye. Then he climbed on at the back, because a long road needs somebody to sing the hours.
 
-Hesper Vale stood at the granary gate, and for the first time in forty years there was no big iron key hanging from her
-belt. An hour ago she had put it into Mara's hand, and she was still not sure about it. When the wagon passed, she lifted one hand and gave Mara a small, dry nod, the
-kind that means *I will be watching*.
+"Ten days," said Tam, the way you might say *three weeks in a cold bath*. "And they say the king at the Keep sets fire to visitors. Will the wheel hold?"
 
-"Ivo," said Mara, "would you do something for me?"
+"I think it will hold if we check it every morning," said Mara.
 
-"Yes?"
+She packed a new, empty book for the Keep. In the old one she wrote *the Keep*, and beside it, after a moment, a small question mark.
 
-"Would you count the goats?"
+"What's that for?" asked Tam.
 
-Ivo counted the goats. Six. Tomas counted them too. Six. Tin counted them on his fingers and his spear, came to seven,
-and insisted on it for the rest of the morning.
-
----
-
-When the wagon finally rolled out of the valley, the bell rang. Anselm pulled the rope himself, one last time. The sound went
-out over the fields and rolled up the hills, like a hand waving goodbye. Then Anselm came puffing down the lane with his robe
-held up in both hands, and climbed onto the back of the wagon, because a long road needs somebody to sing the hours.
-
-Sela Brand swung up last of all, with her hammer in her belt and her toolbag on her back. She said nothing at all, which for
-Sela was a kind of hello.
-
-Mara sat on the front bench beside Tam and opened the ledger on her knees. She wrote the date. She wrote the number of
-sacks, the number of loaves in the basket, and the number of lamps. Then she wrote four words that the wagon would need for
-the whole trip.
-
-*Food. Wood. Gold. Runes.*
-
-"What is that?" asked Tam.
-
-"Those are the four things the Heart drinks," said Mara. "Bread for the spearmen. Timber for the bows. Gold for the knights.
-Runes for the mages. If one of them runs out, the Heart gets sad, and the gears slow down. A village is a bit like a heart, I
-think. It needs all four, and it needs to notice when one is running thin."
-
-"That's a lot of counting," said Tam.
-
-"Yes," said Mara. "That is why I like it."
-
-Under the four words she wrote one more: *the Keep*. And beside it, after a moment, she drew a small question mark.
-"What is the question for?" asked Tam.
-
-"Whether it will be home," said Mara. "I do not know yet. But I think the answer is waiting at the end of the road, the same
-way the first stop is waiting for us now."
-
-Far ahead of them, at the first stop, a lantern hung on a wooden post by the marsh. Juno was standing beside it, with her
-lamp in one hand and her notebook in the other, and she was watching the lantern very carefully.
-
-Nobody on the wagon knew yet that it was about to go out.
+"Whether it will be home," she said. "I do not know yet."

@@ -4,7 +4,7 @@ An army is a very hungry thing. You knew that. You did not know how hungry.
 
 Mara Quill hands you the money chest on the first morning, and a ledger, and a pencil, and pats your hand. She is very old now. Her spectacles hang on a string.
 
-"Count it twice," says Mara. "Every day. And never let anyone see you worried."
+Mara looks at you. "Count it twice. Every day. And never let anyone see you worried."
 
 Every day the gate carries four squads to the far side, and every squad needs bread, boots, arrows, bandages, and someone to pay for them. You pay for them. You count every coin, twice, and write it down, and your hand aches every night from the pencil.
 
@@ -20,6 +20,8 @@ Clatter is waiting at the door of the pay room, with forty riders behind her.
 
 You could pay them out of your own savings, if you have enough. You could tell Clatter the truth, show her the ledger, every coin of it, and ask her to wait. She might not like it.
 
+Or you could count the wages once more, alone, in the dark, before you decide anything at all.
+
 Or, the thought comes to you very quietly, there is still a great deal of money in that chest. More than you will ever earn. And the long road is long, and nobody knows these books but you.
 
 ## Choices
@@ -27,3 +29,4 @@ Or, the thought comes to you very quietly, there is still a great deal of money 
 - [117] Pay the riders from your own purse (needs coins 3) {coins-3, charisma+1, good+1, lose:purse}
 - [117] Make them wait, and keep the books straight {law+1, ledger+1, item:ledger, intelligence+1}
 - [337] Keep the pay for yourself
+- [404] On the way you noticed something: count the riders' wages again, alone

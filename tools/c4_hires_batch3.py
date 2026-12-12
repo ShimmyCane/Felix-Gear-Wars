@@ -388,14 +388,22 @@ def build_herbs(t):
     for k in range((x1 - 14) // 4):
         sp.box(12 + k * 4, 28, Z0 + 1, 14 + k * 4, 29, Z0 + 6, ('lavender', 'herb', 'sage', 'herb2')[k % 4], 'sway')
     # bench and basket
-    sp.box(x1 + 4 if t < 3 else 60, 14, Z0, (x1 + 14) if t < 3 else 70, 18, Z0 + 4, 'wood3')
-    sp.box((x1 + 5) if t < 3 else 61, 15, Z0 + 4, (x1 + 9) if t < 3 else 65, 18, Z0 + 7, 'straw')
+    sp.box(x1 + 4 if t < 3 else 60, 14 if t < 3 else 32, Z0, (x1 + 14) if t < 3 else 70, 18 if t < 3 else 36, Z0 + 4, 'wood3')
+    sp.box((x1 + 5) if t < 3 else 61, 15 if t < 3 else 33, Z0 + 4, (x1 + 9) if t < 3 else 65, 18 if t < 3 else 36, Z0 + 7, 'straw')
     if t >= 3:
+        # a glasshouse at the back right: a timber frame, glass panes and tubs of herbs inside
         G = Raster()
         for z in range(Z0, Z0 + 14):
-            for y in range(6, 24):
+            for y in range(6, 26):
                 for x in range(58, 76):
-                    pass
+                    edge = (x in (58, 75)) + (y in (6, 25)) + (z in (Z0, Z0 + 13))
+                    if edge >= 2:
+                        G.set(x, y, z, col('wood2'))
+                    elif (x in (58, 75) or y in (6, 25) or z == Z0 + 13) and (x + y + z) % 2:
+                        G.set(x, y, z, col('glass'))
+        sp.raster(G)
+        for k in range(5):
+            sp.box(61 + k * 3, 12, Z0 + 1, 63 + k * 3, 20, Z0 + 4 + (k % 3), 'herb' if k % 2 else 'lavender', 'sway')
     fence_line(sp, 4, 76, 76, 76, gap=(34, 46), h=6)
     fence_line(sp, 4, 30, 4, 76, h=6)
     fence_line(sp, 76, 30, 76, 76, h=6)

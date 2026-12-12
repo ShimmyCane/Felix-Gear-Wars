@@ -6,7 +6,7 @@ It is a broad green hill, with a flat top, and from the top you can see the whol
 
 *Pop.*
 
-"Yours," he says. "I have been looking at it for years. I decided I would rather share it."
+Hobb smiles a little. "Yours. I have been looking at it for years. I decided I would rather share it."
 
 You build a little house at the top. It has two rooms, and a stove, and a bench outside the door. Someone comes up every evening with a basket of something warm, and sits on the bench next to you.
 

@@ -8,7 +8,7 @@ It starts at the Stone Gate, with a tune the watch makes up while marching. By t
 
 On the first morning of spring, Dunya Sable climbs onto the wall with a ladder and a pot of paint. She paints a name above the gate. It is yours. It is rather crooked, and the *e* is too big, and she steps back to look at it with her hands on her hips.
 
-"It was meant to be a surprise," says Dunya. "I am bad at surprises."
+Dunya takes a breath. "It was meant to be a surprise. I am bad at surprises."
 
 Down in the road, the whole valley is looking up, cheering. You are not a keeper. You are not a captain. You are the person the song is about.
 

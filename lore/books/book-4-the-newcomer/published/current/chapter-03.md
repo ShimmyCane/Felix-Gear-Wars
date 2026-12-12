@@ -2,7 +2,7 @@
 
 The old woman with the oil can does not look round, but she knows you are there.
 
-"If you're going to follow me," she says, "carry this." And she hands you the oil can.
+"If you're going to follow me carry this." And she hands you the oil can.
 
 Her name is Oda. You learn that from the people who wave to her as she passes. She climbs to the top of the hill without stopping once, and you are out of breath by the time you reach the wooden roof.
 
@@ -18,9 +18,9 @@ You stare.
 
 Behind the wheel, under a blanket on a camp bed, someone is groaning. And another. There are five of them, soldiers from the wall, with bandages and pale faces. A young person with untidy hair is going from one to the next with a bowl of water. They look up at you, and then at the oil can, and then at Oda.
 
-"Ivo," says Oda. "We have a helper."
+Oda looks at you. "Ivo. We have a helper."
 
-"Good," says Ivo. "We need about ten."
+Ivo folds their arms. "Good. We need about ten."
 
 ## Choices
 

@@ -107,7 +107,8 @@
   "42": {
    "road": "grave",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "A lantern carried through the valley can put right what was taken."
   },
   "43": {
    "road": "sage",
@@ -545,39 +546,48 @@
   },
   "216": {
    "road": "warden",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "There is a gate that remembers people who held it bravely and kindly."
   },
   "217": {
    "road": "rune",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "A map of the mist, in the right hands, might lead back to a morning you know."
   },
   "218": {
    "road": "sage",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "Someone is looking for you, and the road to the bridge is open to the curious."
   },
   "219": {
    "road": "goBetween",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "The sleeping king was a stranger here once, and he remembers it."
   },
   "220": {
    "road": "rune",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "A book of the Heart's own runes can start a new Heart a very long way off."
   },
   "221": {
    "road": "maker",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "A broken ring can be mended by someone who has learned both the forge and the runes."
   },
   "222": {
    "road": "goBetween",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "People who have helped both peoples may be met by both."
   },
   "223": {
    "road": "sage",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "A cup of tea may do what a sword cannot."
   },
   "224": {
    "road": "warden",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "Some walls will follow someone who guards with kindness."
   },
   "225": {
    "road": "captain",
@@ -622,11 +632,13 @@
   },
   "234": {
    "road": "voice",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "Teaching well can lift a whole squad into captains."
   },
   "235": {
    "road": "voice",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "A song can cross a war."
   },
   "236": {
    "road": "voice",
@@ -659,16 +671,19 @@
   "243": {
    "road": "captain",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "Raiders can learn to fish, with the right friend by the fire."
   },
   "244": {
    "road": "counting",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "A missing line in an old ledger points somewhere surprising."
   },
   "245": {
    "road": "broker",
    "bucket": "D",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "Debts can be forgiven in secret, in one night."
   },
   "246": {
    "road": "counting",
@@ -704,17 +719,20 @@
   },
   "254": {
    "road": "counting",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "A fair road can make every village on it richer."
   },
   "255": {
    "road": "broker",
    "bucket": "D",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "The last hidden crate may hold something that was never meant to be sold."
   },
   "256": {
    "road": "broker",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "A bribe can turn into a lunch, and a lunch into a friend."
   },
   "257": {
    "road": "broker",
@@ -746,7 +764,8 @@
   },
   "264": {
    "road": "maker",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "A gear tuned to the Heart can wake the machines in the valley."
   },
   "265": {
    "road": "maker",
@@ -783,11 +802,13 @@
   "273": {
    "road": "captain",
    "bucket": "D",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "One kind act can be remembered longer than a long cruelty."
   },
   "274": {
    "road": "rune",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "The far rings can open from the other side."
   },
   "275": {
    "road": "rune",
@@ -820,7 +841,8 @@
   "282": {
    "road": "captain",
    "bucket": "D",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "Even a captain remembers being new."
   },
   "283": {
    "road": "sage",
@@ -857,37 +879,44 @@
   "291": {
    "road": "grave",
    "bucket": "D",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "The restless dead can all be laid to rest in one night, by someone patient."
   },
   "292": {
    "road": "grave",
    "bucket": "D",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "The sleeping king owes a favour to anyone who gave the dead their rest."
   },
   "293": {
    "road": "grave",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "A grave field can become a garden."
   },
   "294": {
    "road": "grave",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "An old battlefield can be kept kindly."
   },
   "295": {
    "road": "grave",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "A lantern walk is lit by friends along the way."
   },
   "296": {
    "road": "grave",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "Every name can be written down and read aloud."
   },
   "297": {
    "road": "grave",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "The Reed Sea can be planted with willows."
   },
   "298": {
    "road": "grave",
@@ -903,7 +932,8 @@
   },
   "301": {
    "road": "captain",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "The mist has another side, and a meadow on it."
   },
   "302": {
    "road": "goBetween",
@@ -939,7 +969,8 @@
   },
   "310": {
    "road": "maker",
-   "bucket": "D"
+   "bucket": "D",
+   "hint": "An empty meadow may wake a Heart of its own."
   },
   "311": {
    "road": "counting",
@@ -1040,12 +1071,14 @@
   "341": {
    "road": "broker",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "Honest work can win back a miller's trust."
   },
   "342": {
    "road": "grave",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "A spade can be a way of saying sorry."
   },
   "343": {
    "road": "grave",
@@ -1054,32 +1087,38 @@
   "344": {
    "road": "captain",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "A spear can be laid down, and a spoon picked up."
   },
   "345": {
    "road": "broker",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "Silver given away at a fair can pay for itself."
   },
   "346": {
    "road": "broker",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "A toll can be paid forward for those who cannot pay."
   },
   "347": {
    "road": "captain",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "A company can go on without you, and someone will save you a seat."
   },
   "348": {
    "road": "grave",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "A crown can be carried back to the one who lost it."
   },
   "349": {
    "road": "grave",
    "bucket": "B",
-   "arc": "redemption"
+   "arc": "redemption",
+   "hint": "A tower door can be opened, and a lantern lit."
   },
   "350": {
    "road": "warden",
@@ -1100,6 +1139,726 @@
    "road": "warden",
    "bucket": "A",
    "arc": "soft"
+  },
+  "360": {
+   "road": "voice",
+   "branch": "V1"
+  },
+  "361": {
+   "road": "voice",
+   "branch": "V1"
+  },
+  "362": {
+   "road": "voice",
+   "branch": "V1"
+  },
+  "363": {
+   "road": "voice",
+   "branch": "V1"
+  },
+  "364": {
+   "road": "voice",
+   "branch": "V2"
+  },
+  "365": {
+   "road": "voice",
+   "branch": "V2"
+  },
+  "366": {
+   "road": "voice",
+   "branch": "V2"
+  },
+  "367": {
+   "road": "voice",
+   "branch": "V2"
+  },
+  "380": {
+   "road": "sage",
+   "branch": "S1"
+  },
+  "381": {
+   "road": "sage",
+   "branch": "S1"
+  },
+  "382": {
+   "road": "sage",
+   "branch": "S1"
+  },
+  "383": {
+   "road": "sage",
+   "branch": "S1"
+  },
+  "384": {
+   "road": "sage",
+   "branch": "S2"
+  },
+  "385": {
+   "road": "sage",
+   "branch": "S2"
+  },
+  "386": {
+   "road": "sage",
+   "branch": "S2"
+  },
+  "387": {
+   "road": "sage",
+   "branch": "S2"
+  },
+  "400": {
+   "road": "counting",
+   "branch": "C1"
+  },
+  "401": {
+   "road": "counting",
+   "branch": "C1"
+  },
+  "402": {
+   "road": "counting",
+   "branch": "C1"
+  },
+  "403": {
+   "road": "counting",
+   "branch": "C1"
+  },
+  "404": {
+   "road": "counting",
+   "branch": "C2"
+  },
+  "405": {
+   "road": "counting",
+   "branch": "C2"
+  },
+  "406": {
+   "road": "counting",
+   "branch": "C2"
+  },
+  "407": {
+   "road": "counting",
+   "branch": "C2"
+  },
+  "420": {
+   "road": "maker",
+   "branch": "M1"
+  },
+  "421": {
+   "road": "maker",
+   "branch": "M1"
+  },
+  "422": {
+   "road": "maker",
+   "branch": "M1"
+  },
+  "423": {
+   "road": "maker",
+   "branch": "M1"
+  },
+  "424": {
+   "road": "maker",
+   "branch": "M2"
+  },
+  "425": {
+   "road": "maker",
+   "branch": "M2"
+  },
+  "426": {
+   "road": "maker",
+   "branch": "M2"
+  },
+  "427": {
+   "road": "maker",
+   "branch": "M2"
+  },
+  "440": {
+   "road": "rune",
+   "branch": "R1"
+  },
+  "441": {
+   "road": "rune",
+   "branch": "R1"
+  },
+  "442": {
+   "road": "rune",
+   "branch": "R1"
+  },
+  "443": {
+   "road": "rune",
+   "branch": "R1"
+  },
+  "444": {
+   "road": "rune",
+   "branch": "R2"
+  },
+  "445": {
+   "road": "rune",
+   "branch": "R2"
+  },
+  "446": {
+   "road": "rune",
+   "branch": "R2"
+  },
+  "447": {
+   "road": "rune",
+   "branch": "R2"
+  },
+  "460": {
+   "road": "broker",
+   "branch": "B1"
+  },
+  "461": {
+   "road": "broker",
+   "branch": "B1"
+  },
+  "462": {
+   "road": "broker",
+   "branch": "B1"
+  },
+  "463": {
+   "road": "broker",
+   "branch": "B1"
+  },
+  "464": {
+   "road": "broker",
+   "branch": "B2"
+  },
+  "465": {
+   "road": "broker",
+   "branch": "B2"
+  },
+  "466": {
+   "road": "broker",
+   "branch": "B2"
+  },
+  "467": {
+   "road": "broker",
+   "branch": "B2"
+  },
+  "480": {
+   "road": "grave",
+   "branch": "G1"
+  },
+  "481": {
+   "road": "grave",
+   "branch": "G1"
+  },
+  "482": {
+   "road": "grave",
+   "branch": "G1"
+  },
+  "483": {
+   "road": "grave",
+   "branch": "G1"
+  },
+  "484": {
+   "road": "grave",
+   "branch": "G2"
+  },
+  "485": {
+   "road": "grave",
+   "branch": "G2"
+  },
+  "486": {
+   "road": "grave",
+   "branch": "G2"
+  },
+  "487": {
+   "road": "grave",
+   "branch": "G2"
+  },
+  "500": {
+   "road": "captain",
+   "branch": "I1"
+  },
+  "501": {
+   "road": "captain",
+   "branch": "I1"
+  },
+  "502": {
+   "road": "captain",
+   "branch": "I1"
+  },
+  "503": {
+   "road": "captain",
+   "branch": "I1"
+  },
+  "504": {
+   "road": "captain",
+   "branch": "I2"
+  },
+  "505": {
+   "road": "captain",
+   "branch": "I2"
+  },
+  "506": {
+   "road": "captain",
+   "branch": "I2"
+  },
+  "507": {
+   "road": "captain",
+   "branch": "I2"
+  },
+  "520": {
+   "road": "goBetween",
+   "branch": "D1"
+  },
+  "521": {
+   "road": "goBetween",
+   "branch": "D1"
+  },
+  "522": {
+   "road": "goBetween",
+   "branch": "D1"
+  },
+  "523": {
+   "road": "goBetween",
+   "branch": "D1"
+  },
+  "524": {
+   "road": "goBetween",
+   "branch": "D2"
+  },
+  "525": {
+   "road": "goBetween",
+   "branch": "D2"
+  },
+  "526": {
+   "road": "goBetween",
+   "branch": "D2"
+  },
+  "527": {
+   "road": "goBetween",
+   "branch": "D2"
+  },
+  "540": {
+   "road": "warden",
+   "branch": "W1"
+  },
+  "541": {
+   "road": "warden",
+   "branch": "W1"
+  },
+  "542": {
+   "road": "warden",
+   "branch": "W1"
+  },
+  "543": {
+   "road": "warden",
+   "branch": "W1"
+  },
+  "544": {
+   "road": "warden",
+   "branch": "W2"
+  },
+  "545": {
+   "road": "warden",
+   "branch": "W2"
+  },
+  "546": {
+   "road": "warden",
+   "branch": "W2"
+  },
+  "547": {
+   "road": "warden",
+   "branch": "W2"
+  },
+  "600": {
+   "road": "warden",
+   "branch": "W1"
+  },
+  "601": {
+   "road": "warden",
+   "branch": "W1"
+  },
+  "602": {
+   "road": "warden",
+   "branch": "W1"
+  },
+  "603": {
+   "road": "warden",
+   "branch": "W2"
+  },
+  "604": {
+   "road": "warden",
+   "branch": "W2"
+  },
+  "605": {
+   "road": "warden",
+   "branch": "W2"
+  },
+  "606": {
+   "road": "voice",
+   "branch": "V1"
+  },
+  "607": {
+   "road": "voice",
+   "branch": "V1"
+  },
+  "608": {
+   "road": "voice",
+   "branch": "V1"
+  },
+  "609": {
+   "road": "voice",
+   "branch": "V2"
+  },
+  "610": {
+   "road": "voice",
+   "branch": "V2"
+  },
+  "611": {
+   "road": "voice",
+   "branch": "V2"
+  },
+  "612": {
+   "road": "sage",
+   "branch": "S1"
+  },
+  "613": {
+   "road": "sage",
+   "branch": "S1"
+  },
+  "614": {
+   "road": "sage",
+   "branch": "S1"
+  },
+  "615": {
+   "road": "sage",
+   "branch": "S2"
+  },
+  "616": {
+   "road": "sage",
+   "branch": "S2"
+  },
+  "617": {
+   "road": "sage",
+   "branch": "S2"
+  },
+  "618": {
+   "road": "counting",
+   "branch": "C1"
+  },
+  "619": {
+   "road": "counting",
+   "branch": "C1"
+  },
+  "620": {
+   "road": "counting",
+   "branch": "C1"
+  },
+  "621": {
+   "road": "counting",
+   "branch": "C2"
+  },
+  "622": {
+   "road": "counting",
+   "branch": "C2"
+  },
+  "623": {
+   "road": "counting",
+   "branch": "C2"
+  },
+  "624": {
+   "road": "maker",
+   "branch": "M1"
+  },
+  "625": {
+   "road": "maker",
+   "branch": "M1"
+  },
+  "626": {
+   "road": "maker",
+   "branch": "M1"
+  },
+  "627": {
+   "road": "maker",
+   "branch": "M2"
+  },
+  "628": {
+   "road": "maker",
+   "branch": "M2"
+  },
+  "629": {
+   "road": "maker",
+   "branch": "M2"
+  },
+  "630": {
+   "road": "rune",
+   "branch": "R1"
+  },
+  "631": {
+   "road": "rune",
+   "branch": "R1"
+  },
+  "632": {
+   "road": "rune",
+   "branch": "R1"
+  },
+  "633": {
+   "road": "rune",
+   "branch": "R2"
+  },
+  "634": {
+   "road": "rune",
+   "branch": "R2"
+  },
+  "635": {
+   "road": "rune",
+   "branch": "R2"
+  },
+  "636": {
+   "road": "broker",
+   "branch": "B1"
+  },
+  "637": {
+   "road": "broker",
+   "branch": "B1"
+  },
+  "638": {
+   "road": "broker",
+   "branch": "B1"
+  },
+  "639": {
+   "road": "broker",
+   "branch": "B2"
+  },
+  "640": {
+   "road": "broker",
+   "branch": "B2"
+  },
+  "641": {
+   "road": "broker",
+   "branch": "B2"
+  },
+  "642": {
+   "road": "grave",
+   "branch": "G1"
+  },
+  "643": {
+   "road": "grave",
+   "branch": "G1"
+  },
+  "644": {
+   "road": "grave",
+   "branch": "G1"
+  },
+  "645": {
+   "road": "grave",
+   "branch": "G2"
+  },
+  "646": {
+   "road": "grave",
+   "branch": "G2"
+  },
+  "647": {
+   "road": "grave",
+   "branch": "G2"
+  },
+  "648": {
+   "road": "captain",
+   "branch": "I1"
+  },
+  "649": {
+   "road": "captain",
+   "branch": "I1"
+  },
+  "650": {
+   "road": "captain",
+   "branch": "I1"
+  },
+  "651": {
+   "road": "captain",
+   "branch": "I2"
+  },
+  "652": {
+   "road": "captain",
+   "branch": "I2"
+  },
+  "653": {
+   "road": "captain",
+   "branch": "I2"
+  },
+  "654": {
+   "road": "goBetween",
+   "branch": "D1"
+  },
+  "655": {
+   "road": "goBetween",
+   "branch": "D1"
+  },
+  "656": {
+   "road": "goBetween",
+   "branch": "D1"
+  },
+  "657": {
+   "road": "goBetween",
+   "branch": "D2"
+  },
+  "658": {
+   "road": "goBetween",
+   "branch": "D2"
+  },
+  "659": {
+   "road": "goBetween",
+   "branch": "D2"
+  },
+  "660": {
+   "road": "warden",
+   "branch": "W2+W1"
+  },
+  "661": {
+   "road": "warden",
+   "branch": "W2+W1"
+  },
+  "662": {
+   "road": "voice",
+   "branch": "V1+V2"
+  },
+  "663": {
+   "road": "voice",
+   "branch": "V1+V2"
+  },
+  "664": {
+   "road": "sage",
+   "branch": "S1+S2"
+  },
+  "665": {
+   "road": "sage",
+   "branch": "S1+S2"
+  },
+  "666": {
+   "road": "counting",
+   "branch": "C1+C2"
+  },
+  "667": {
+   "road": "counting",
+   "branch": "C1+C2"
+  },
+  "668": {
+   "road": "maker",
+   "branch": "M1+M2"
+  },
+  "669": {
+   "road": "maker",
+   "branch": "M1+M2"
+  },
+  "670": {
+   "road": "rune",
+   "branch": "R1+R2"
+  },
+  "671": {
+   "road": "rune",
+   "branch": "R1+R2"
+  },
+  "672": {
+   "road": "broker",
+   "branch": "B1+B2"
+  },
+  "673": {
+   "road": "broker",
+   "branch": "B1+B2"
+  },
+  "674": {
+   "road": "grave",
+   "branch": "G1+G2"
+  },
+  "675": {
+   "road": "grave",
+   "branch": "G1+G2"
+  },
+  "676": {
+   "road": "captain",
+   "branch": "I1+I2"
+  },
+  "677": {
+   "road": "captain",
+   "branch": "I1+I2"
+  },
+  "678": {
+   "road": "goBetween",
+   "branch": "D1+D2"
+  },
+  "679": {
+   "road": "goBetween",
+   "branch": "D1+D2"
+  },
+  "680": {
+   "road": "warden",
+   "branch": "W1"
+  },
+  "681": {
+   "road": "warden",
+   "branch": "W2"
+  },
+  "682": {
+   "road": "voice",
+   "branch": "V1"
+  },
+  "683": {
+   "road": "voice",
+   "branch": "V2"
+  },
+  "684": {
+   "road": "sage",
+   "branch": "S1"
+  },
+  "685": {
+   "road": "sage",
+   "branch": "S2"
+  },
+  "686": {
+   "road": "counting",
+   "branch": "C1"
+  },
+  "687": {
+   "road": "counting",
+   "branch": "C2"
+  },
+  "688": {
+   "road": "maker",
+   "branch": "M1"
+  },
+  "689": {
+   "road": "maker",
+   "branch": "M2"
+  },
+  "690": {
+   "road": "rune",
+   "branch": "R1"
+  },
+  "691": {
+   "road": "rune",
+   "branch": "R2"
+  },
+  "692": {
+   "road": "broker",
+   "branch": "B1"
+  },
+  "693": {
+   "road": "broker",
+   "branch": "B2"
+  },
+  "694": {
+   "road": "grave",
+   "branch": "G1"
+  },
+  "695": {
+   "road": "grave",
+   "branch": "G2"
+  },
+  "696": {
+   "road": "captain",
+   "branch": "I1"
+  },
+  "697": {
+   "road": "captain",
+   "branch": "I2"
+  },
+  "698": {
+   "road": "goBetween",
+   "branch": "D1"
+  },
+  "699": {
+   "road": "goBetween",
+   "branch": "D2"
   }
  }
 }

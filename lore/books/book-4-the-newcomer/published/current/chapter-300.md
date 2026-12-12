@@ -14,4 +14,6 @@ It is a good story. It is a much better one than the truth. Perhaps that is all 
 
 What you left behind: a true story, a better song, and a tall red-bearded man who never existed.
 
+Why it ended this way: The valley told a wrong story and you let it. It is easy to let a good story stand over the true one. Telling the plain truth, gently, would have made the story kinder.
+
 You can go back to the last knot, and choose again.

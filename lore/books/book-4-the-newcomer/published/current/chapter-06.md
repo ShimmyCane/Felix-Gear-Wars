@@ -14,7 +14,7 @@ You are lying flat in the reeds, trying to remember all of it, when somebody ste
 
 It is a Horde scout. A young one, not much older than you, in a red coat that is too big for him, with mud all over his face. He sits up and stares at you, and you stare at him, and for a long moment neither of you moves.
 
-"You're not one of us," he says.
+"You're not one of us."
 
 "No," you say.
 
@@ -22,7 +22,7 @@ It is a Horde scout. A young one, not much older than you, in a red coat that is
 
 You don't answer. He looks at you for a while longer, then shrugs, and holds out a muddy hand.
 
-"I'm Grub," he says. "I'm supposed to be a scout too. I'm not very good at it." He nods at the camp. "Come and sit by the fire if you like. It's warmer than the reeds. Nobody'll notice one more. They never notice me."
+"I'm Grub. I'm supposed to be a scout too. I'm not very good at it." He nods at the camp. "Come and sit by the fire if you like. It's warmer than the reeds. Nobody'll notice one more. They never notice me."
 
 Behind you, far away, the bell on the bridge begins to ring again. The wall needs to know what you have seen. But the fire looks very warm.
 

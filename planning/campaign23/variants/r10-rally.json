@@ -1,0 +1,7 @@
+[
+ {"name":"no rally (current)"},
+ {"name":"rally 2 at x500","rally":{"min":2,"x":500}},
+ {"name":"rally 3 at x500","rally":{"min":3,"x":500}},
+ {"name":"rally 4 at x500","rally":{"min":4,"x":500}},
+ {"name":"rally 3 at x900","rally":{"min":3,"x":900}}
+]

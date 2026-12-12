@@ -8,7 +8,7 @@ His name is Marlow, and he is a tall, grey, gloomy person with a big nose and a 
 
 Together you hold the marsh road. It is a quiet, damp, important job, with a great deal of rain. In the evenings you sit under a tarpaulin with a pot of tea and a game of dice, and he tells you the long, funny, sad history of the war.
 
-"I didn't like her plans," he says. "I liked her. There's a difference."
+Marlow smiles a little. "I didn't like her plans. I liked her. There's a difference."
 
 When the Iron Captain finally comes down the road, one grey dawn, she looks at the two of you under the tarpaulin and does not say anything for a minute. Then she laughs, once, and sits down.
 

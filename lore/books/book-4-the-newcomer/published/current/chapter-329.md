@@ -10,10 +10,14 @@ There is one chair at the head of the table, and nobody sits in it. There is one
 
 At the far end of the room, a thin boy in a coat three sizes too large is standing in the doorway with a bowl, not sure whether he is allowed in.
 
+The cook serves the stew in silence, and the bread goes round the table from hand to hand. Somebody starts a song, and then stops, because nobody knows the second verse. In the quiet, the forty of them look at you, and then at the empty chair, and then back at you again, waiting to see what kind of captain you are going to be.
+
+Along the table, the company's cups have been filled with cold cider, and a small boy is making his way up the row, refilling each one with a serious face, as though he were taking a vote.
+
 You could fill the chair with the thin boy. Or you could keep it empty, as a warning to anyone who might want it.
 
 ## Choices
 
 - [212] Fill the chair with the thin boy {health+1}
 - [212] Keep it empty as a warning {strength+1}
-- [347] Pass the first bowl to the thin boy, and sit down beside him (needs good 2) {good+1}
+- [347] Pass the first bowl to the thin boy, and sit down beside him (needs good 3) {good+1}

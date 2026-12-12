@@ -1,0 +1,5 @@
+[
+ {"name":"current rules"},
+ {"name":"stars: 1 per 2 building levels, cap 6","whatIf":{"unitCap":6,"starEvery":2}},
+ {"name":"stars: 1 per building level, cap 6","whatIf":{"unitCap":6,"starEvery":1}}
+]

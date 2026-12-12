@@ -8,7 +8,7 @@ You carry them up from the vinegar and the sack in a basket, one by one, and set
 
 Then you dig. All that season you dig graves for the people the meadow has lost, and when the digging is done you tend the field. Crow, with his back turned, hands you a rag without comment. Later, with his back still turned, he hands you the spade.
 
-"Keep it," says Crow. "It knows you now."
+Crow shrugs. "Keep it. It knows you now."
 
 On the first frost, somebody leaves a bowl of soup at the gate of the field. It is Linnet. She does not stay to see you eat it, which is how you know you are forgiven.
 

@@ -76,5 +76,5 @@
 <text x="46" y="492" font-size="14" font-weight="700" text-anchor="start" fill="#2b1a12" opacity="1">Unlocks</text>
 <text x="46" y="511" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">Campaign 3 opens after campaign 2, chapter 15, level 5.</text>
 <text x="46" y="530" font-size="13" font-weight="400" text-anchor="start" fill="#2b1a12" opacity="1">Chapter 10 is the last chapter in the build.</text>
-<text x="30" y="564" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-12-01. Source: js/data.js (F.B3_CHAPTERS, F.B3_LV)</text>
+<text x="30" y="564" font-size="12" fill="#2b1a12">Made by tools/make_planning_schematics.py on 2026-12-03. Source: js/data.js (F.B3_CHAPTERS, F.B3_LV)</text>
 </svg>

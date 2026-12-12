@@ -43,6 +43,8 @@
     // book 2: resources, buildings on plots, unit queues and terrain (no multipliers, no pegboard)
     this.book = cfg.book || 0; this.terrain = cfg.terrain || [];
     this.spikes = []; this.hasBuildings = this.book === 2 || this.book === 3; this.lanes = cfg.lanes || 1;   // book 3: three lanes seen from above
+    this.trainLane = 1;            // book 3: the lane the next trained unit comes out on (0 top, 1 middle, 2 bottom); the middle by default
+    this.laneStance = [null, null, null];   // book 3: 'attack' or 'defend' for each lane, kept for the fighters that come out there later
     this.res = Object.assign({ food: 0, wood: 0, runes: 0 }, cfg.res || {});
     this.buildings = []; this.plotUse = {}; this.plotX = [];
     // plots sit in a grid of this.cols columns; the x of a plot depends on its column, so each column has a spot along the front (180 to 980)
@@ -51,10 +53,11 @@
     // book 3: the castle is always plot 1, so no building goes there (-1 marks it taken, and the screen draws the castle)
     this.hero = null; this.heroT = F.HERO_EVERY[cfg.mode] || F.HERO_EVERY.medium;
     if (this.book === 3) this.plotUse[F.B3_CASTLE_PLOT] = -1;
+    if (this.book === 2) this.startBuildings();      // book 2 starts with a farm, a sawmill and a market
     if (this.book === 3) this.prebuild(cfg.ch);      // the lanes come with their buildings: the player only trains and upgrades them
     if (!this.book) F.multTiers(cfg.free ? 0 : cfg.ch).forEach(function (v) { this.pool.push('mult@' + v); }, this);
     this.maxChamps = o.champMax || F.MAX_CHAMPIONS;                                                       // the player's champions on the map at once
-    this.maxArmy = cfg.free ? (o.armyMax || F.FREE_ARMY) : F.MAX_UNITS;                                  // free-for-all: 25 by default, up to 50 in the settings
+    this.maxArmy = cfg.free ? (o.armyMax || F.FREE_ARMY) : F.MAX_UNITS * (cfg.plots ? F.ALLY_CAP_MUL : 1);                                  // free-for-all: 25 by default, up to 50 in the settings
     // the enemy army: free-for-all is 1x, 2x or 3x yours by mode; campaign enemies get the same army limit as yours (the sum of their unit caps)
     this.maxEnemy = cfg.free ? Math.ceil(this.maxArmy * F.freeFoe(cfg.mode)) : (cfg.pool && cfg.pool.length ? F.armyCap(cfg.pool) : F.MAX_UNITS);
     this.tray = [null, null, null];
@@ -278,12 +281,20 @@
     var lv = this.trayLevel(p.type);
     return lv > 1 ? p.type + '@' + lv : t;
   };
-  P.armyCap = function () { return Math.min(this.maxArmy, F.armyCap(this.cfg.pool)); };
+  P.armyCap = function () { return Math.min(this.maxArmy, F.armyCap(this.cfg.pool) * (this.book ? F.ALLY_CAP_MUL : 1)); };   // books 2 and 3: the player's cap is twice the enemy's (the HUD showed the enemy's)
   P.rollPick = function () {
     var pool = this.pool, w = pool.map(function (t) { return F.trayParts(t).type === 'mult' ? 0.7 : t === 'boss' ? 0.35 : F.UNITS[t] ? 1 : 0.8; });
     var tot = w.reduce(function (a, b) { return a + b; }, 0), x = this.rnd() * tot;
     for (var i = 0; i < pool.length; i++) { x -= w[i]; if (x <= 0) return pool[i]; }
     return pool[0];
+  };
+  // Book 2: a farm, a sawmill and a market stand on the first plots at the start, free, so food, wood and gold flow from the first second
+  P.startBuildings = function () {
+    var self = this;
+    F.START_BUILDINGS.forEach(function (k, i) {
+      var b = { id: self.nid++, type: k, plot: i, x: self.plotX[i], lane: Math.floor(i / self.cols), level: 1, queue: [], kind: F.B2_BUILDINGS[k].kind };
+      self.buildings.push(b); self.plotUse[i] = b.id;
+    });
   };
   // Book 3: the prebuilt buildings go on their plots at the start (no tray, no placing)
   P.prebuild = function (ch) {
@@ -365,7 +376,7 @@
   P.undoLast = function () { var u = this.undo.pop(); if (u) { u(); return true; } return false; };
 
   // ---- waves -------------------------------------------------------------------------------
-  P.start = function () { if (this.status === 'build') { this.status = 'running'; this.waveTimer = 0; this.startT = this.t; } };
+  P.start = function () { if (this.status === 'build') { this.status = 'running'; this.waveTimer = this.hasBuildings ? (F.START_GRACE || 0) : 0; this.startT = this.t; } };
   P.callNext = function () { if (this.status === 'running' && this.waveIdx + 1 < this.waveCount) this.waveTimer = 0; };
   // How strong is Felix right now, and how strong will he be by the time a wave arrives? In "spearman power" units.
   P.playerPower = function (window) {
@@ -410,6 +421,7 @@
   P.launchWave = function () {
     this.waveIdx++;
     if (this.book && this.cfg.free) {                    // endless books: the Horde starts weak and climbs to the end-of-book strength over 30 waves
+      this.speed = 1;                                    // every round starts at speed ×1 (the player speeds it up again)
       this.es = F.enemyScale(F.endlessIdx(this.cfg.idx, this.waveIdx));
       this.es.foe = Math.sqrt(Math.max(1, F.modePress(this.cfg.mode, this.cfg.idx, this.cfg.book)));
       if (this.cfg.tired) { this.es.hp *= F.BREAK.power; this.es.atk *= F.BREAK.power; }
@@ -419,7 +431,8 @@
     w.spawn.forEach(function (s) { self.queue.push({ at: self.t + s.at, type: s.type, boss: s.boss, level: s.level || 1 }); });
     this.emit({ k: 'wave', n: this.waveIdx + 1, total: this.waveCount, boss: w.spawn.some(function (s) { return s.boss; }), size: w.spawn.length });
     var nextAt = (this.waveIdx + 1) * this.gap;
-    this.waveTimer = (this.waveIdx + 1 < this.waveCount && (this.cfg.free || nextAt < this.fun.fade)) ? this.gap : Infinity;
+    this.waveLen = this.book && this.cfg.free ? F.ENDLESS_ROUND_WAIT : this.gap;   // endless: the next round starts by itself after five seconds
+    this.waveTimer = (this.waveIdx + 1 < this.waveCount && (this.cfg.free || nextAt < this.fun.fade)) ? this.waveLen : Infinity;
   };
 
   // ---- units -------------------------------------------------------------------------------
@@ -715,7 +728,27 @@
       if (!best || b.queue.length < best.queue.length) best = b;
     });
     if (!best) return 'full';
-    return this.b2Train(best.id, unit);
+    var r = this.b2Train(best.id, unit);
+    if (r === 'ok') best.queue[best.queue.length - 1].lane = this.trainLane;   // the unit comes out on the lane chosen for the next unit
+    return r;
+  };
+  // Book 3: the lane for the next trained unit.
+  P.setTrainLane = function (l) { if (l >= 0 && l < this.lanes) this.trainLane = l; return this.trainLane; };
+  // Book 3: a lane order. 'attack' sends every fighter on that lane at the nearest enemy on it; 'defend' holds them at the castle.
+  // The order stays with the lane, so a fighter that comes out there later follows it too.
+  P.laneCommand = function (lane, cmd) {
+    if (!(this.lanes > 1) || lane < 0 || lane >= this.lanes) return 'edge';
+    this.laneStance[lane] = cmd === 'defend' ? 'defend' : 'attack';
+    var self = this;
+    this.units.forEach(function (u) { if (u.side === 'ally' && !u.dead && u.state !== 'dying' && !u.hero && u.lane === lane) self.laneOrder(u, self.laneStance[lane]); });
+    return 'ok';
+  };
+  P.laneOrder = function (u, cmd) {
+    var near = null;
+    this.units.forEach(function (e) { if (e.side === 'enemy' && !e.dead && e.state !== 'dying' && e.lane === u.lane && (near === null || e.x < near)) near = e.x; });
+    var tx = cmd === 'defend' ? 260 : (near !== null ? near + 40 : this.world * 0.5);
+    this.order(u, cmd === 'defend' ? 'guard' : 'move', { x: tx, lane: u.lane });
+    return 'ok';
   };
   // How many of a unit are waiting in the queues (the number in its picture's corner)
   P.queuedOf = function (unit) {
@@ -735,9 +768,9 @@
   P.b2Upgrade = function (bid) {
     var b = this.buildings.filter(function (x) { return x.id === bid; })[0];
     var res = b ? F.B2_BUILDINGS[b.type].kind === 'res' : false;
-    // unit buildings stop at level 3 in the chapters; in endless they keep going, on the same growing price as resource buildings
-    if (!b || (!res && !this.cfg.free && b.level >= 3)) return 'none';
-    var cost = res || b.level >= 3 ? F.resUpgradeCost(b.level, this.cfg.free) : { gold: 60 * b.level, wood: 20 * b.level };
+    // unit buildings go up to level 6 (six stars) in the chapters; in endless they keep going. Each merge doubles a unit building's price.
+    if (!b || (!res && !this.cfg.free && b.level >= F.MAXLEVEL)) return 'none';
+    var cost = res ? F.b2UpgradeCost(b.level, this.cfg.free) : F.unitUpgradeCost(b.level);
     var gold = cost.gold, wood = cost.wood;
     if (this.coins < gold || this.res.wood < wood) return 'poor';
     this.coins -= gold; this.res.wood -= wood; this.spent += gold; b.level++;
@@ -755,10 +788,12 @@
         var q = b.queue[0]; q.left -= dt;
         if (q.left <= 0) {
           var ally = 0; for (var k = 0; k < this.units.length; k++) if (this.units[k].side === 'ally' && !this.units[k].dead) ally++;
-          if (ally >= this.maxArmy || this.typeCount(q.type, 'ally') >= F.UNIT_CAP(q.type)) { q.left = 0; continue; }   // stalls until there is room
+          if (ally >= this.maxArmy || this.typeCount(q.type, 'ally') >= F.UNIT_CAP(q.type) * F.ALLY_CAP_MUL) { q.left = 0; continue; }   // stalls until there is room (the player's cap is twice the enemy's)
           b.queue.shift();
-          var u = this.makeUnit('ally', q.type, 1, b.x + (this.rnd() - 0.5) * 24, false); u.bid = b.id; u.lane = b.lane || 0;
-          this.emit({ k: 'pop', gear: b.id, c: 0, r: 0, unit: u.id, type: q.type, level: 1 });
+          var stars = Math.min(F.MAXLEVEL, b.level);     // a building level is a star
+          var u = this.makeUnit('ally', q.type, stars, b.x + (this.rnd() - 0.5) * 24, false); u.bid = b.id; u.lane = q.lane != null ? q.lane : (b.lane || 0);   // a book 3 unit comes out on the lane it was queued for (the middle by default)
+          if (this.book === 3 && this.laneStance[u.lane]) this.laneOrder(u, this.laneStance[u.lane]);
+          this.emit({ k: 'pop', gear: b.id, c: 0, r: 0, unit: u.id, type: q.type, level: stars });
         }
       }
     }
@@ -835,6 +870,14 @@
     g.kills = 0;
     this.emit({ k: 'reform', x: x, y: 0 });
   };
+  // Books 2 and 3: units come out of a building one at a time and used to walk alone into the Horde. They now stop at the rally line
+  // (F.RALLY.x) until F.RALLY.min fighters of the same lane are within F.RALLY.near of each other, then march on together.
+  P.rallyHold = function (u) {
+    var R = F.RALLY; if (!R.min || u.x < R.x || u.x > R.x + 60) return false;
+    var n = 0;
+    for (var i = 0; i < this.units.length; i++) { var o = this.units[i]; if (o.side === 'ally' && !o.dead && o.state !== 'dying' && o.state !== 'fall' && !o.hero && (o.lane || 0) === (u.lane || 0) && Math.abs(o.x - u.x) <= R.near) n++; }
+    return n < R.min;
+  };
   // How far a fighter is ahead of the rearmost fighter on its side.
   P.leadGap = function (u) {
     var rear = u.x;
@@ -872,6 +915,8 @@
   P.countChampions = function (side) {
     var n = 0; for (var i = 0; i < this.units.length; i++) { var o = this.units[i]; if (o.side === side && o.champ && !o.dead && o.state !== 'dying') n++; } return n;
   };
+  // The most of one fighter kind the player may have: the campaign's cap, twice over in books 2 and 3 (F.ALLY_CAP_MUL).
+  P.allyCap = function (type) { return F.UNIT_CAP(type) * (this.book ? F.ALLY_CAP_MUL : 1); };
   P.typeCount = function (type, side) {
     var n = 0; for (var i = 0; i < this.units.length; i++) { var o = this.units[i]; if (o.side === side && o.type === type && !o.dead && o.state !== 'dying') n++; } return n;
   };
@@ -942,6 +987,7 @@
       if (this.tooClose(u)) { u.x -= dir * spd * 0.6 * dt; u.anim = 'walk'; }
       else if (u.side === 'ally' && u.x >= this.ebx + 50) u.anim = 'idle';
       else if (u.side === 'ally' && u.level >= 2 && this.leadGap(u) > 260) u.anim = 'idle';   // too far ahead: wait for the others
+      else if (u.side === 'ally' && this.hasBuildings && this.rallyHold(u)) u.anim = 'idle';   // books 2 and 3: gather at the rally line, then go together
       else { u.x += dir * spd * dt; u.anim = 'walk'; }
     }
     if (u.side === 'enemy' && u.x <= F.BASE_X) {         // got through: one life
@@ -1090,7 +1136,7 @@
     var guard = 0;
     while (g.charge >= need && guard++ < 1) {
       if (F.UNITS[g.type]) {
-        if (allies >= this.maxArmy || this.typeCount(g.type, 'ally') >= F.UNIT_CAP(g.type)) { g.charge = need; return; }
+        if (allies >= this.maxArmy || this.typeCount(g.type, 'ally') >= this.allyCap(g.type)) { g.charge = need; return; }
         var x = this.dropX(g.c) + (this.rnd() - 0.5) * 24;
         var u = this.makeUnit('ally', g.type, g.level, x, false);
         u.gc = g.c; u.gr = g.r; allies++;
@@ -1192,6 +1238,7 @@
       this.trickleAcc -= this.trickleSec;
       this.coins += F.TRICKLE_GOLD; this.earned += F.TRICKLE_GOLD;
       this.emit({ k: 'coin', x: 90, y: 0, n: F.TRICKLE_GOLD });
+      ['food', 'wood', 'runes'].forEach(function (r) { this.res[r] = (this.res[r] || 0) + F.TRICKLE_RES; }, this);   // the other base resources tick too
     }
   };
   P.enemiesAlive = function () { return this.units.filter(function (u) { return u.side === 'enemy'; }).length; };

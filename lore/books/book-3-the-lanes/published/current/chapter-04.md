@@ -1,105 +1,93 @@
 # Chapter 4: Lanterns on the River
 
-The river was wide and slow and brown, and the fog lay on it like a lid.
+The river was wide and slow and brown, and the fog lay on it like a lid. Across it lay a chain of logs, with iron spikes along the top like the teeth of a comb.
 
-Across it, from bank to bank, stretched a boom: a long chain of logs bolted together, with iron spikes sticking up along the top like the teeth of a comb. No boat could pass it. No column could cross while it was there. And beyond the boom, moored in a long row along the far bank, waited the Horde's boats, full of soldiers, ready to row out the moment anybody tried.
+"A boom," said Osric. "A fence across a river, so nothing can float past."
 
-In the middle of the boom, lying on a heap of old coats with a woolly hat over their eyes, was somebody fast asleep.
+Beyond it waited the Horde's boats, nose to tail. On top of the boom, on a heap of old coats, somebody slept with a woolly hat over their eyes.
 
-*Zzzzzzzzz-HONK.*
+*Fwee-ooo,* went the snore, a slow whistle through the brim of the hat. That was Mott, who kept the crossing.
 
-"Mott the Gatekeeper," said Pell. "They keep the river crossing. They're always asleep."
+Osric's builders had come through that dawn with Tam's six wagons. In the first wagon, under a sack, rode a small brass lantern from the Marsh Witch, with a note tied to its handle.
 
-"Can we wake them up?" asked Osric.
-
-"Not in living memory," said Pell. "And if we did, they'd just call the boats."
-
-It was night by the time Tobin's squad joined Dunya's column on the bank. Pim had sent Osric's builders through the gate that afternoon, with their hammers and saws and a cart full of spike walls, and they had spent the evening trying to think of a way across. None of them had a good one.
+Nobody had a plan.
 
 ---
 
-Then, out of the fog, came a voice.
+Dunya's column had got there first. They were short of bread, but they had the soup on anyway, mostly water and onions. Across the water, the Horde's fires glowed through the fog. Somebody over there was singing, badly.
 
-"Don't shoot! Don't shoot! White flag! I've got a white flag!"
+Out of the fog came a voice. "Don't shoot! White flag! I've got a white flag!"
 
-A short, square woman came walking along the bank towards them, holding up a stick with a dirty white rag tied to the end of it. She had a red Horde coat, very faded, with the buttons done up wrong, and a long stick with notches cut into it hanging from her belt.
+A short, square woman came along the bank, waving a rag. Her red coat was buttoned one button too high all the way down, and a notched stick hung from her belt.
 
-"Sergeant Pocket," she said, when she reached them. "Golden Farms company. Well, what's left of it. You won't remember me."
+"Sergeant Pocket," she said. "Golden Farms company. What's left of it."
 
-"I know the stories," said Hal slowly. "You were with Corporal Rivet. On the hill. You counted the steps."
+"You were the Pike Lord's scout," said Hal. "On the bridge."
 
-"A hundred and forty-one," said Pocket, and something like a smile went across her face. "Long time ago. I've still got the stick." She patted the notched stick at her belt. Then her face went serious again. "Listen. My company's camped on the far bank, by the boats. Forty of us. We've been in the Horde all our lives, and we're tired. We're tired of being shouted at. We're tired of marching up and down. Most of all, we're tired of being hungry. The captains eat first, and we eat last, and lately there hasn't been a last."
-
-"And Brask the Thin has gone home," Pocket added. "Ran all the way back to his mother's after the first day. Says he's never running for the Horde again."
-
-She looked at the cooking fires along the bank, where Dunya's column was heating soup.
-
-"We heard you feed people," said Pocket. "Even the ones who aren't yours. Is it true?"
+"Long time ago," said Pocket. "The captains eat first, and we eat last, and lately there hasn't been a last." She looked at the soup, and swallowed. "We heard you feed people. Even the ones who aren't yours. Is it true?"
 
 "It's true," said Dunya.
 
-"Then we'll come over," said Pocket. "All of us. For bread. And we'll help you get across. But we need a way past those boats, or they'll see us leave and come after us."
+She filled a bowl from her own column's pot and held it out. Her people looked at each other. Then they shuffled along the log, without a word, to make room.
+
+Pocket held the bowl in both hands, to feel the warm. "Then we'll come over," she said. "If you can get past those boats."
 
 ---
 
-So they made a plan, all of them together, round the fire, in the fog. And it was Osric who had the idea.
+They made the plan round the fire, all together. For once, Tobin did not do the talking. He sat and listened.
 
-"Lanterns," said Osric. "The Horde's boats are waiting for something to come down the river. So let's give them something. We make rafts. Little ones, out of the spare logs. Put a lantern on each one, and push them out into the current, upstream of the boom. In the fog, all they'll see is the lights, coming down the river towards them, dozens of them. They'll think it's us."
+Pell lit a lamp so they could see Tam's map. The fog took the light and spread it, until one small lamp looked like three, moving.
 
-"And they'll row out to stop them," said Tobin slowly, "into the middle of the river, in the dark, in the fog."
+Osric stared at it. "One light, and the fog makes it a crowd. Little rafts, a lantern on each, pushed out upstream. All the boats will see is lights coming."
 
-"Where there are sandbanks," said Pocket. "I know every one of them. They'll be stuck till morning."
+"They'll row out onto my sandbanks," said Pocket. "I know every one of them. I've waded them in the dark for years." She drew them in the mud with her stick: here, and here, and a long one like a sleeping cat.
 
-"And while they're stuck," said Osric, "my builders burn the boom. Just the logs. Not the boats, not anybody. Just the boom."
+"And while the boats are stuck, my builders burn the boom," said Osric. "Not the boats, not anybody. Just the boom." He looked at the dark water. "One day I'd like to build something here that lasts. Instead of setting fire to things."
 
-They worked all night. Osric's builders made the rafts, small and flat, out of logs and rope, and Pocket's company crept along the far bank and set a lantern on each one. Pell lit the wicks, one by one, cupping each little flame with their hands. By midnight there were forty little rafts waiting in the shallows, each with a light that flickered in the fog like a star.
+The builders hammered with rags round their hammers, so the fog would not carry the sound. By midnight they had twenty-four rafts, made of driftwood and old crates and one door. Pell lit the wicks one by one, cupping each little flame.
 
 "Now," whispered Tobin.
 
-They pushed the rafts out into the current, all at once.
+---
+
+The lights drifted down the black river, wobbling and doubling in the fog.
+
+"Boats!" somebody shouted on the far bank. "Hundreds of them! Row out!"
+
+Oars splashed in the dark. Then the boats ran, one after another, onto the sandbanks.
+
+*Thud.* *Thud.*
+
+The shouts went thin and puzzled. "We're stuck!" "So are we!"
+
+The builders burned the boom and nothing else, and the river carried the pieces away. Mott woke on the bank, coats and all. Dunya's soldiers had kindly carried them there. Mott looked at the stuck boats and laughed like a kettle starting to boil.
+
+"That's my boom gone," said Mott. "I suppose that means I can have a proper sleep." And they did.
 
 ---
 
-The lanterns drifted down the dark river, forty little lights in the fog, bobbing and turning. From the far bank came a shout, and then another, and then a great deal of shouting.
+By dawn everyone was across. Pocket's company sat in a row along the log and ate. Pocket ate three bowls of soup, slowly, and then sat looking at the empty bowl as if it were treasure.
 
-"Boats coming! Hundreds of them! Row out! Row out!"
+Pim's dawn page had come, and Dunya read it first. At the top, Pim had copied one line from the day before, underlined: *Reed Road: nothing this turn.*
 
-The Horde's boats pushed off from the bank, oars splashing, and rowed hard into the middle of the river towards the lights. They rowed and rowed. And one after another, with a soft crunch, they ran onto the sandbanks that Pocket had known were there, and stuck fast in the mud, while the little lantern-rafts floated gently past them and away downstream.
+Dunya's thumb stopped on it. Then she folded the corner of the page down, neatly, and passed it on. She said nothing at all.
 
-*Thud.*
+Tobin looked only at the number at the bottom. *In the field: 240.*
 
-On the boom, Osric's builders got to work. They did not burn the boats, and they did not burn the bank. They lit a fire only on the logs of the boom itself, and the old dry wood caught quickly, and the chain sagged, and with a hiss of steam, the spiked boom broke apart and drifted away in pieces.
+"Thirty," said Pocket, patting her stick. "Three notches."
 
-The noise woke Mott up.
-
-The Gatekeeper sat up on their heap of coats, which was now on the riverbank where Dunya's soldiers had kindly carried it, pushed the woolly hat off their eyes, and looked around. The boom was gone. The boats were stuck on sandbanks, with their crews shouting at each other. Forty little lanterns were floating away down the river.
-
-Mott began to laugh. It was a deep, slow, bubbling laugh, like a kettle starting to boil.
-
-"Oh," said Mott, wiping their eyes. "Oh, that's the funniest thing I've seen in years. All those big boats, chasing little lights." They yawned, enormously. "Well. That's my boom gone. I suppose that means I can have a proper sleep."
-
-And they lay back down on their coats, pulled the hat over their eyes, and were snoring again before anybody could say goodbye.
+Tobin wrote it under Pim's number, and the sum came out at two hundred and seventy. It was the first time the count had gone up because somebody came *over*.
 
 ---
 
-By dawn the column was across the river, and Pocket's company with it. Forty hungry Horde soldiers sat round Dunya's cooking fires with bowls of soup, eating as if they had never eaten before. Some of them were crying a little. Pocket ate three bowls, very slowly, and then sat looking at the empty bowl as if it were a treasure.
-
-"Thank you," said Pocket.
-
-Pell sat down beside Tobin, a little apart from the others. Pell had been quiet all night, ever since the boats ran aground.
-
-"Tobin," said Pell. "Was that fair?"
+Later, Pell found him by the water. "Tobin. Was that fair?"
 
 "Was what fair?"
 
-"The lanterns. We tricked them. We made them think we were coming, and we weren't. They rowed out in the dark because of a lie we told them."
+"The lanterns. They rowed out in the dark because of a lie we told them."
 
-Tobin did not answer straight away. He looked at the river, and at the boats still stuck on the sandbanks, with their crews sitting on the sides, bored and wet but perfectly safe.
+Out on the sandbanks, the crews sat bored and wet but perfectly safe. One of them was playing cards on an upturned bucket.
 
-"Nobody was hurt," he said slowly. "And a trick on an enemy isn't the same as a lie to a friend. I'd never lie to you. Or to Dunya, or to Pocket." He stopped. "But I'm not sure. I think it's a good question, Pell. I think you should keep asking it."
+"Nobody was hurt," said Tobin slowly. "And a trick on an enemy isn't the same as a lie to a friend. I'd never lie to you. Or to Dunya." He stopped. "But I'm not sure. I think you should keep asking it."
 
-Pell nodded, and pulled their scarf up round their chin, and kept asking it, quietly, to themselves.
-
-Back at the Keep, Pim wrote: *The river: open. The Golden Farms company: with us. Forty, and hungry.* Then Pim looked at the next line in the ledger, where Mara had written something in small, worried letters.
-
-*Convoy of food on the bell road tomorrow. Twelve wagons. Something has been following our wagons in the shadows.*
+Pell pulled the grey scarf up round their chin, and kept asking it, quietly, to themselves.

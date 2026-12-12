@@ -24,7 +24,6 @@ You could trust her. Let her choose: hold here, where she promised, or slip thro
 
 - [211] Trust Bea to choose her moment {speech+1, charisma+1}
 - [211] Give every order yourself {law+1, defence+1}
-- [235] Reach for something rarer: The Day the Horde Learned (needs speech 1 and horde 1)
 - [237] Settle into your calling: Captain of the Greens (needs speech 1)
 - [239] Settle into your calling: Greaves Retires, You Don't (needs speech 1 and item:scar)
 - [241] Take the quiet way: Always the Teacher (needs speech 1)

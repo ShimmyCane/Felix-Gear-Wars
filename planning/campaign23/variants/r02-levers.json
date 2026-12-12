@@ -1,0 +1,10 @@
+[
+ {"name":"current rules"},
+ {"name":"enemy stars capped at 1","enemyLevelMax":1},
+ {"name":"farms x2","res":{"farm":2}},
+ {"name":"all resources x1.5","res":{"rate":1.5}},
+ {"name":"train time x0.7","train":{"time":0.7}},
+ {"name":"train cost x0.6","train":{"cost":0.6}},
+ {"name":"stars: 1 per 2 building levels, cap 6","whatIf":{"unitCap":6,"starEvery":2}},
+ {"name":"stars: 1 per building level, cap 6","whatIf":{"unitCap":6,"starEvery":1}}
+]

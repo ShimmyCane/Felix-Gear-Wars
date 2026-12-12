@@ -12,6 +12,6 @@ By the second spring the whole slope is white with blossom. By the autumn there 
 
 Tomas hands you the first apple, with a straight face.
 
-"Good tree," he says. "Good gardener." It is the biggest speech he has ever made.
+"Good tree. Good gardener." It is the biggest speech he has ever made.
 
 The orchard is planted, and the apples are red. To be continued.

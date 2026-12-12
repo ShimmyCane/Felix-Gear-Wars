@@ -92,6 +92,8 @@
   // ---- play state ----
   var pendingPull = null;
   var S = null, paused = false, speed = 1, last = 0, endT = 0, raf = 0, selType = null, msgT = 0, selVillager = null, selFarm = null, selSite = null, selBuilding = null;
+  // AI assist: off by default. When on, it plays with you from the level's saved plan (one move a game second).
+  var assistOn = false, assist = null, assistNext = 0;
   var cv = $('cv'), ctx = cv.getContext('2d'), DPR = 1;
   // Icons, not words: every building, resource and person has one (a glyph, not an image file).
   var ICON = {
@@ -101,7 +103,7 @@
     coop: '🐔', herbs: '🌿', apiary: '🐝', school: '🎓', cart: '🛒', market: '🏪', hospital: '🏥', keep: '🏯',
     oilpress: '🫒', brassworks: '🥁', runetower: '🗼', trading: '💱', counting: '🧮', mason: '🧱', bridge: '🌉',
     wood: '🪵', stone: '🪨', grain: '🌾', flour: '⚪', bread: '🍞', planks: '🪚', meat: '🥩', milk: '🥛', cheese: '🧀',
-    beer: '🍺', tools: '🔧', cloth: '🧶', remedy: '💊', eggs: '🥚', ore: '⛏️', iron: '🔩', honey: '🍯',
+    beer: '🍺', tools: '🔧', cloth: '🧶', remedy: '💊', eggs: '🥚', fish: '🐟', ore: '⛏️', iron: '🔩', honey: '🍯',
     coins: '🪙', feed: '🥣', carts: '🛒', care: '💗', oil: '🫒', brass: '🎺', runes: '᛭', corn: '🌽', look: '👁️',
     caravan: '🐪', bar: '🍻', sausages: '🌭', fancybread: '🥐', wool: '🐑', clothing: '👕', sheepfold: '🐑', weaver: '🧵', tailor: '🧵', butcher: '🔪', chandlery: '🕯️', lard: '🫙', candles: '🕯️', soap: '🧼', villager: '🙂', child: '🧒', adult: '🧑'
   };
@@ -112,7 +114,7 @@
   // The camera: a base fit (Z0, centre TX0/TY0) and the player's zoom and pan on top of it.
   var Z0 = 1, TX0 = 0, TY0 = 0, zoom = 1, panX = 0, panY = 0, Z = 1, TX = 0, TY = 0;
   // zoom is an absolute scale (the artwork's own size is 1), so the in-limit never moves as the valley grows
-  var SPEEDS = [1, 2, 3, 4, 8];
+  var SPEEDS = [1, 2, 3, 4, 8, 16];
   // one button: it shows the speed, and each tap moves to the next
   function setSpeed(n) {
     speed = n;
@@ -292,6 +294,7 @@
     paused = false; setSpeed(1); endT = 0; panX = 0; panY = 0; rotK = 0; rotTurns = 0; rotAng = 0; rotTween = null;
     // a saved valley that is already finished offers its choice again at once: it is not played through again
     if (loaded && S.done) { endT = 1; setTimeout(showResult, 300); }
+    assist = null; if (assistOn && !loaded) startAssist();
     layout(); zoom = Z0; applyCamera();
     if (window.AppNotes) AppNotes.setContext({ page: 'campaign4.html', label: current.ch + '-' + current.lv + ' ' + current.title });
     $('playTitle').textContent = current.ch + '-' + current.lv + ' · ' + current.title;
@@ -345,6 +348,43 @@
     });
   }
   function say(text) { $('playMsg').textContent = text; msgT = 4; }
+  // ---- AI assist ----
+  function assistLabel() { var b = $('assistBtn'); if (b) { b.textContent = 'AI assist: ' + (assistOn ? 'on' : 'off'); b.setAttribute('aria-pressed', assistOn ? 'true' : 'false'); } }
+  function startAssist() {
+    // a level with a saved plan starts from it; any other level (and free play) works from its goals alone
+    var plan = window.C4WORLDS && C4WORLDS.plans && C4WORLDS.plans[current.id];
+    // free play: the assist looks at the valley and sets its strategy first, and checks in before every other new build
+    assist = SIM.assistStart(S, plan || null, { checkIn: !!S.level.free }); assistNext = S.t;
+    var look = assist.log.filter(function (l) { return /^(assess|strategy)/.test(l.text); }).map(function (l) { return l.text; });
+    if (look.length) showAsk('AI assist, looking at the valley: ' + look.join('. ') + '.', false);
+    else say(plan ? 'AI assist is on: it places buildings and says why. Tap the button to stop it.'
+      : 'AI assist is on: it works out what this valley needs from the goals, places buildings and says why. Tap the button to stop it.');
+  }
+  // The check-in panel: the text, and whether the two answers show (a build waiting for the player, or the assessment on its own).
+  function showAsk(text, asking) {
+    var box = $('assistBox');
+    if (!box) return;
+    box.hidden = !text;
+    $('assistText').textContent = text || '';
+    $('assistYes').hidden = !asking; $('assistNo').hidden = !asking;
+  }
+  // One move: the helper's next building (with its reason), shown beside the valley. A build waiting for the player is asked about here.
+  function assistMove() {
+    var lines = SIM.assistAct(S, assist).filter(function (l) { return /^place /.test(l.text); });   // the buildings, with their reasons
+    if (lines.length) say('AI assist: ' + lines[lines.length - 1].text);
+    if (assist.waiting) {
+      var ask = assist.log.filter(function (l) { return /^check in/.test(l.text); }).pop();
+      showAsk(ask ? ask.text : 'AI assist: may I build?', true);
+    } else if (!$('assistBox').hidden && $('assistYes').hidden && assist.built > 0) showAsk('', false);   // answered, or the assessment has done its work: hide it
+    if (assist.bad) { say('AI assist has stopped: ' + assist.bad + '. You are in charge.'); assist = null; assistOn = false; assistLabel(); showAsk('', false); }
+    if (S.done) { assist = null; showAsk('', false); }
+  }
+  function assistAnswer(yes) {
+    if (!assist) return;
+    if (yes) { SIM.assistApprove(assist); say('AI assist: building it.'); }
+    else { SIM.assistSkip(S, assist); say('AI assist: not that one. It will leave it for a few minutes.'); }
+    showAsk('', false);
+  }
 
   function screenToCell(px, py) {
     var ux = (px - TX) / Z, uy = (py - TY) / Z;
@@ -362,9 +402,9 @@
     S.villagers.forEach(function (v, i) {
       var sp = villagerSpot(v, i), q = toScreen(sp.cx, sp.cy);
       var d = Math.hypot(px - (q[0] * Z + TX), py - (q[1] * Z + TY - 7 * Z));
-      // a worker standing on a building does not hide the building, unless a worker is already chosen
-      var onBuilding = occUnder && occUnder.kind === 'building' && v.job && v.job.ref === occUnder.ref;
-      if (d < 20 && d < hitD && !(onBuilding && !selVillager)) { hit = v; hitD = d; }
+      // a tap on a building picks the building, not a worker standing near it (unless a worker is already chosen to be moved)
+      var overBuilding = occUnder && occUnder.kind === 'building' && !selVillager;
+      if (d < 20 && d < hitD && !overBuilding) { hit = v; hitD = d; }
     });
     if (hit) {
       selVillager = (selVillager === hit.id) ? null : hit.id;
@@ -390,7 +430,7 @@
     }
     selSite = null;
     if (occAt && occAt.kind === 'building' && occAt.ref.plots) {
-      selFarm = occAt.ref;
+      selFarm = occAt.ref; selBuilding = occAt.ref;   // the farm's details show too, with its crop button
       say('Farm selected. Tap the crop button to choose what it grows.');
       updateHud(); return;
     }
@@ -476,14 +516,16 @@
     var dt = Math.min(0.1, Math.max(0.001, (now - last) / 1000)); last = now;
     if (S && !paused && (!S.done || S.continuing)) {
       var acc = dt * speed;
-      while (acc > 0 && (!S.done || S.continuing)) { SIM.step(S, Math.min(0.05, acc)); acc -= 0.05; }
+      while (acc > 0 && (!S.done || S.continuing)) {
+        if (assist && !S.done && S.t >= assistNext) { assistNext = S.t + 1; assistMove(); }
+        SIM.step(S, Math.min(0.05, acc)); acc -= 0.05;
+      }
       if (S.done && !endT) { endT = now; onDone(); }
     }
     stepTurn();
     followFocus();
     if (S) draw();
     if (msgT > 0) { msgT -= dt; if (msgT <= 0) $('playMsg').textContent = ''; }
-    if (S) drawCaravans();
     if (S && !S.done) updateHud();
     raf = requestAnimationFrame(frame);
   }
@@ -590,7 +632,7 @@
     if (sel) {
       S.trees.forEach(function (tr) { if (tr.phase > 0 && !tr.worker && !tr.sapling) outline(tr.cx, tr.cy, '#e0a020'); });
       S.rocks.forEach(function (r) { if (r.phase > 0 && !r.worker) outline(r.cx, r.cy, '#e0a020'); });
-      S.buildings.forEach(function (b) { var d = D.BUILD[b.type], f = FOOT(b); if ((d.every || d.farm) && !b.worker) outline(b.cx, b.cy, '#e0a020', f.w, f.h); });
+      S.buildings.forEach(function (b) { var d = D.BUILD[b.type], f = FOOT(b); if ((d.every || d.farm || d.post) && !b.worker) outline(b.cx, b.cy, '#e0a020', f.w, f.h); });
     }
     // farm plots: each plot is coloured by its stage (bare, sprouting, growing, ripe, resting)
     var PLOT = { bare: '#b98a50', sprout: '#a6d872', grow: '#5fb84a', ripe: '#e8c040', rest: '#8a7044' };
@@ -603,6 +645,7 @@
         ctx.fillStyle = PLOT[p.ph]; ctx.globalAlpha = 0.85; ctx.fill(); ctx.globalAlpha = 1;
       });
     });
+    if (atmosOn()) { ATM.cloudShadows(ctx, S, Z); if (hiOn()) ATM.shadows(ctx, S, root.C4HI, ART.geom(40).vs, onScreenW); }
     var items = [];
     function depth(cx, cy) { var v = toView(cx, cy); return v.x + v.y; }
     S.trees.forEach(function (tr) { if (tr.phase > 0) items.push({ d: depth(tr.cx, tr.cy), draw: function () { var p = toScreen(tr.cx + 0.5, tr.cy + 0.5); var tk = 'tree-' + (tr.variant || 'round');
@@ -623,7 +666,7 @@
       ctx.beginPath(); rq.forEach(function (c, n) { if (n) ctx.lineTo(c[0], c[1]); else ctx.moveTo(c[0], c[1]); }); ctx.closePath();
       ctx.fillStyle = '#4f8fb8'; ctx.fill();
     });
-    items.push({ d: depth(SIM.STOCK.x, SIM.STOCK.y), draw: function () { var p = toScreen(SIM.STOCK.x + 0.5, SIM.STOCK.y + 0.5); drawAnch(ART.sprite('crate', 0, ART.model('crate').top), p[0], p[1]); } });
+    items.push({ d: depth(SIM.STOCK.x, SIM.STOCK.y), draw: function () { var p = toScreen(SIM.STOCK.x + 0.5, SIM.STOCK.y + 0.5); drawAnch(hiSprite('crate', 1, 1, 1, false, t) || ART.sprite('crate', 0, ART.model('crate').top), p[0], p[1]); } });
     S.buildings.forEach(function (b) {
       var bf = FOOT(b);
       items.push({ d: depth(b.cx, b.cy), draw: function () {
@@ -648,11 +691,14 @@
         var p = toScreen(s.cx + sf.w / 2, s.cy + sf.h / 2), got = 0, total = 0;
         for (var k in s.cost) { total += s.cost[k]; got += s.got[k] || 0; }
         var frac = total ? got / total : 0;
-        if (frac <= 0) { drawPlot(s.cx, s.cy, sf.w, sf.h); return; }
+        if (s.rubble && sf.w === 2 && sf.h === 2) { var hr = hiSprite('rubble', 1, 2, 2, !!s.crew, t, null, spriteRot()); if (hr) { drawAnch(hr, p[0], p[1]); return; } }
+        // an upgrade is drawn on the building that is already standing: the outline shows where the work is, and the building stays as it is
+        if (s.upgrade || frac <= 0) { drawPlot(s.cx, s.cy, sf.w, sf.h); return; }
         var top = ART.model(s.type, sf.w, sf.h).top;
         drawAnch(ART.sprite(s.type, spriteRot(), Math.max(1, Math.ceil(frac * top)), sf.w, sf.h), p[0], p[1]);
       } });
     });
+    caravanItems(items, depth, t);
     S.builders.forEach(function (w) {
       var pos = SIM.taskPosition(S, w) || { x: SIM.STOCK.x + 0.5, y: SIM.STOCK.y + 1.5, phase: 'idle', carry: false };
       items.push({ d: depth(pos.x, pos.y), draw: function () {
@@ -676,6 +722,7 @@
       items.push({ d: depth(spot.cx, spot.cy) + 0.01, draw: function () {
         if (seatedGuest) return;
         var hiBelly = hiOn() && root.C4HI.has('villager') && !!root.C4HI.person(key, bellyStage(v));
+        if (hiOn() && atmosOn()) ATM.personShadow(ctx, S, spot.cx, spot.cy, ART.geom(40).vs);
         drawAnch(personSprite(key, bellyStage(v)), p[0], p[1]);
         if (v.pregnant && S && !hiBelly) {             // a pregnant mother: the belly grows over the pregnancy (the high-res woman has her own)
           var span = D.WORK.pregnancy * D.WORK.year, grown = Math.max(0, Math.min(1, 1 - (v.dueAt - S.t) / span));
@@ -696,7 +743,7 @@
     // workplaces: a dot per worker place on the front tile (blue empty, green worked), orange when materials are missing
     S.buildings.forEach(function (b) {
       var bd = D.BUILD[b.type];
-      if (!(bd.every || bd.farm)) return;
+      if (!(bd.every || bd.farm || bd.post)) return;
       var cf = FOOT(b);
       items.push({ d: depth(b.cx + cf.w, b.cy + cf.h) + 0.5, draw: function () {
         var q = toScreen(b.cx + cf.w - 0.5, b.cy + cf.h - 0.5), slots = (b.stage || 1) >= 3 ? 2 : 1;
@@ -713,6 +760,7 @@
     items.sort(function (a, b) { return a.d - b.d; });
     if (zoom < Z0 * LOD_FRACTION) lodPass(); else items.forEach(function (it) { it.draw(); });
     if (focusB && zoom >= Z0 * LOD_FRACTION) drawFocusRing();
+    if (atmosOn()) { ATM.clouds(ctx, S, Z); ATM.birds(ctx, S, Z); }
     // the sun crosses the sky from east to west in the day; the night is dark and the sun is down
     var phase = (S.t % D.WORK.year) / D.WORK.year, night = phase >= (D.WORK.year - D.WORK.nightLength) / D.WORK.year;
     var sw = cv.width, sh = cv.height;
@@ -757,15 +805,23 @@
     S.trees.forEach(function (tr) { if (tr.phase > 0) dot(toScreen(tr.cx + 0.5, tr.cy + 0.5), '#2f6b45', 2); });
     S.villagers.forEach(function (v, i) { var sp = villagerSpot(v, i); dot(toScreen(sp.cx, sp.cy), '#2b2118', 2.5); });
   }
-  // A caravan crosses the top of the screen, from left to right, for a few seconds after it comes in.
-  function drawCaravans() {
-    if (!S || !S.caravans || !S.caravans.length) return;
-    S.caravans = S.caravans.filter(function (c) { return S.t - c.t < 8; });
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    ctx.font = '28px sans-serif'; ctx.textBaseline = 'middle';
+  // The atmosphere (js/c4-atmos.js): clouds, birds, and with High-resolution buildings the shadows. Drawn only.
+  var ATM = root.C4ATMOS ? root.C4ATMOS.create({ toScreen: toScreen, FOOT: FOOT, D: D, gridN: function () { return S ? SIM.gridN(S) : 12; } }) : null;
+  function atmosOn() { return !!ATM && root.C4ATMOS.on(); }
+  function onScreenW(cx, cy, m) { var p = toScreen(cx, cy), x = p[0] * Z + TX, y = p[1] * Z + TY, r = m * ART.TW * Z; return x > -r && y > -2 * r && x < cv.clientWidth + r && y < cv.clientHeight + 2 * r; }
+  // The market caravan: a wagon, an ox, a driver and a merchant, walking in from the road, stopping in front of the market to trade, and on.
+  function caravanItems(items, depth, t) {
+    if (!S || !S.caravans || !S.caravans.length || !ATM) return;
+    S.caravans = S.caravans.filter(function (c) { return S.t - c.t < ATM.CARAVAN_SECS; });
     S.caravans.forEach(function (c) {
-      var f = (S.t - c.t) / 8, x = -40 + f * (cv.clientWidth + 80);
-      ctx.fillText(icon('caravan'), x, 110);
+      var pos = ATM.caravanAt(c, S.t);
+      if (!pos) return;
+      items.push({ d: depth(pos.x + 1, pos.y + 0.5), draw: function () {
+        var p = toScreen(pos.x + 1, pos.y + 0.5);
+        var hi = hiSprite('caravan', 1, 2, 1, pos.moving, t, null, spriteRot());
+        if (hiOn() && atmosOn()) ATM.shadows(ctx, { t: S.t, buildings: [{ type: 'caravan', cx: pos.x, cy: pos.y, stage: 1, w: 2, h: 1 }], trees: [], rocks: [] }, root.C4HI, ART.geom(40).vs, onScreenW);
+        drawAnch(hi || ART.sprite('caravan', spriteRot(), ART.model('caravan', 2, 1).top, 2, 1), p[0], p[1]);
+      } });
     });
   }
   // A cell's random number from its valley's seed (0 to 1), the same every time it is drawn.
@@ -853,10 +909,10 @@
     else if (id === 'infoPause' && b) { b.paused = !b.paused; say(b.paused ? D.BUILD[b.type].name + ' paused.' : D.BUILD[b.type].name + ' started again.'); renderInfo(); }
     else if (id === 'infoPull') { $('demolishBtn').click(); }
     else if (id === 'infoUpgrade' && b) { var up = SIM.upgrade(S, b); say(up === 'ok' ? D.BUILD[b.type].name + ' is being upgraded: workers will bring the materials.' : up); renderInfo(); }
-    else if ((id === 'infoHarvest' || id === 'infoProspect' || id === 'infoAuto') && b) {
-      var mode = id === 'infoHarvest' ? 'harvest' : id === 'infoProspect' ? 'prospect' : 'auto';
+    else if ((id === 'infoHarvest' || id === 'infoProspect' || id === 'infoAuto' || id === 'infoSow') && b) {
+      var mode = id === 'infoHarvest' ? 'harvest' : id === 'infoProspect' ? 'prospect' : id === 'infoSow' ? 'sow' : 'auto';
       SIM.setMode(S, b, mode);
-      say(D.BUILD[b.type].name + ': ' + (mode === 'auto' ? 'auto, it prospects when the supply nearby runs low.' : mode === 'prospect' ? 'prospecting: it restocks rather than harvests.' : 'harvesting only.'));
+      say(D.BUILD[b.type].name + ': ' + (mode === 'auto' ? 'auto, it prospects when the supply nearby runs low.' : mode === 'prospect' ? 'prospecting: it restocks rather than harvests.' : mode === 'sow' ? 'seeding mission: it plants far out and fells nothing.' : 'harvesting only.'));
       renderInfo();
     }
   }
@@ -873,12 +929,9 @@
     if (d.bar) { var bi = SIM.barInfo(S, b); lines.push('<b>Tables ' + bi.tables + '</b>, seats ' + bi.seated + ' of ' + bi.capacity + ' taken · the room is ' + bi.mood + (bi.walking ? ' · ' + bi.walking + ' on the way' : '')); }
     var out = SIM.outputOf(b);
     if (out) lines.push('Makes: ' + icon(out) + ' ' + b.buffer + '/' + b.cap + ' held');
-    var counts = {};
-    S.buildings.forEach(function (x) { counts[x.type] = (counts[x.type] || 0) + 1; });
-    var chains = Object.keys(counts).filter(function (k) { return counts[k] > 0; }).map(function (k) { return icon(k) + '×' + counts[k]; });
     var sameType = S.buildings.filter(function (x) { return x.type === b.type; });
     var busy = sameType.filter(function (x) { return x.worker; }).length;
-    lines.unshift('<b>' + d.name + 's in use: ' + busy + ' of ' + sameType.length + '</b>');
+    lines.unshift('<b>' + plural(d.name) + ' in use: ' + busy + ' of ' + sameType.length + '</b>');
     if (b.paused) lines.unshift('<b>Paused</b>: it makes nothing until it is started again');
     // a harvesting building can also prospect (restock): harvest only, prospect only, or auto (prospects when the supply nearby runs low)
     var modeRow = '';
@@ -886,7 +939,8 @@
       var mode = b.mode || 'auto', on = function (m) { return mode === m ? 'background:#f3d98a;' : ''; };
       modeRow = '<div class="infoButtons"><button id="infoHarvest" type="button" style="' + on('harvest') + '" aria-pressed="' + (mode === 'harvest') + '">Harvest</button>' +
         ' <button id="infoProspect" type="button" style="' + on('prospect') + '" aria-pressed="' + (mode === 'prospect') + '">Prospect</button>' +
-        ' <button id="infoAuto" type="button" style="' + on('auto') + '" aria-pressed="' + (mode === 'auto') + '">Auto</button></div>';
+        ' <button id="infoAuto" type="button" style="' + on('auto') + '" aria-pressed="' + (mode === 'auto') + '">Auto</button>' +
+        (d.forester ? ' <button id="infoSow" type="button" style="' + on('sow') + '" aria-pressed="' + (mode === 'sow') + '">Seeding mission</button>' : '') + '</div>';
     }
     if (b.worker) {
       var wv = SIM.villagerAt(S, b.worker), wk = wv && wv.task, doing = wk && wk.doing;
@@ -894,7 +948,7 @@
     }
     if (focusB === b) lines.push('<b>Following</b> the worker. Drag the valley to stop.');
     var upRow = '';
-    if (d.every || d.farm || d.bar || d.tiers || d.cartHouse) {
+    if (d.every || d.farm || d.post || d.bar || d.tiers || d.cartHouse) {
       var stg = b.stage || 1;
       upRow = '<div class="infoButtons"><button id="infoUpgrade" type="button"' + (stg >= 3 || b.upgrading ? ' disabled' : '') + '>' + (stg >= 3 ? 'Top stage (3 of 3)' : b.upgrading ? 'Upgrading…' : 'Upgrade to stage ' + (stg + 1) + (d.bar ? ' (one more table)' : d.tiers ? ' (room for ' + d.tiers.adults + ' more adult' + (d.tiers.adults > 1 ? 's' : '') + ' and ' + d.tiers.kids + ' more child' + (d.tiers.kids > 1 ? 'ren' : '') + ')' : '')) + '</button> <small>Stage ' + stg + ' of 3</small></div>';
     }
@@ -902,9 +956,71 @@
       modeRow + upRow +
       '<div class="infoButtons"><button id="infoFocus" type="button">Focus</button> <button id="infoPause" type="button">' + (b.paused ? 'Start again' : 'Pause') + '</button> <button id="infoPull" type="button">Pull down</button></div>' +
       lines.map(function (l) { return '<div>' + l + '</div>'; }).join('') +
-      '<div class="infoChains">In the valley: ' + chains.join('  ') + '</div>';
+      chainRows(b) +
+      (function () { var seen = {}; seen[b.type] = true; var rows = chainTree(b.type, 0, seen); return rows.length ? '<details class="infoChains"><summary>Full chain</summary>' + chainHtml(rows) + '</details>' : ''; })();
     if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }   // rebuild only when it changes, so the buttons stay put
     box.hidden = false;
+  }
+  // The chain behind a building: what it needs (its uses, alternatives and what it serves), the buildings that make each,
+  // and what those need in turn. Counts are the buildings standing in the valley; zero means none yet.
+  function makersOf(item) {
+    return Object.keys(D.BUILD).filter(function (t) {
+      var d = D.BUILD[t], made = d.hunt || d.fish ? 'meat' : d.forester ? 'wood' : (d.makes || null);
+      return made === item || d.altMakes === item;
+    });
+  }
+  function needsOf(t) {
+    var d = D.BUILD[t], seen = {};
+    ['uses', 'alt', 'serves'].forEach(function (k) { if (d[k]) Object.keys(d[k]).forEach(function (i) { seen[i] = true; }); });
+    return Object.keys(seen);
+  }
+  // The buildings in this one's chain, counted: who makes what it makes and who uses it, and for each thing it takes
+  // in, who makes that and who else uses it. Only buildings the valley has are named.
+  // a building's name for more than one: Brewery, Breweries; Forester hut, Forester huts
+  function plural(name) { return /[^aeiou]y$/i.test(name) ? name.slice(0, -1) + 'ies' : /(s|sh|ch|x)$/i.test(name) ? name + 'es' : name + 's'; }
+  function usersOf(item) {
+    return Object.keys(D.BUILD).filter(function (t) { var d = D.BUILD[t]; return (d.uses && d.uses[item]) || (d.alt && d.alt[item]) || (d.serves && d.serves[item]); });
+  }
+  function countLine(types, skip) {
+    return types.filter(function (t) { return t !== skip && countBuilt(t) > 0; }).map(function (t) {
+      var all = S.buildings.filter(function (x) { return x.type === t; }), on = all.filter(function (x) { return x.worker && !x.paused; }).length;
+      return D.BUILD[t].name + ' ×' + all.length + (on < all.length ? ' (' + on + ' working)' : '');
+    }).join(', ');
+  }
+  function chainRows(b) {
+    var d = D.BUILD[b.type], rows = [];
+    var out = d.forester ? 'wood' : SIM.outputOf(b);
+    if (out) {
+      var made = countLine(makersOf(out)), used = countLine(usersOf(out));
+      rows.push(icon(out) + ' <b>' + out + '</b>: made by ' + (made || 'none') + ' · ' + (used ? 'used by ' + used : 'nothing built uses it yet'));
+    }
+    Object.keys(Object.assign({}, d.uses, d.alt)).forEach(function (item) {
+      var from = countLine(makersOf(item)), also = countLine(usersOf(item), b.type);
+      rows.push(icon(item) + ' <b>' + item + '</b>: from ' + (from || 'none built yet') + (also ? ' · also used by ' + also : ''));
+    });
+    return rows.length ? '<div class="infoChains">' + rows.map(function (r) { return '<div>' + r + '</div>'; }).join('') + '</div>' : '';
+  }
+  function countBuilt(t) { return S.buildings.filter(function (x) { return x.type === t; }).length; }
+  function chainTree(t, depth, seen) {
+    if (depth >= 4) return [];
+    var rows = [];
+    needsOf(t).forEach(function (item) {
+      var makers = makersOf(item).filter(function (m) { return !seen[m]; });
+      if (!makers.length) return;
+      rows.push({ item: item, makers: makers.map(function (m) {
+        var s2 = Object.assign({}, seen); s2[m] = true;
+        return { type: m, count: countBuilt(m), inputs: chainTree(m, depth + 1, s2) };
+      }) });
+    });
+    return rows;
+  }
+  function chainHtml(rows) {
+    if (!rows.length) return '';
+    return '<ul class="chainList">' + rows.map(function (r) {
+      return '<li>' + icon(r.item) + ' ' + r.item + ' from<ul class="chainList">' + r.makers.map(function (m) {
+        return '<li>' + D.BUILD[m.type].name + ' ×' + m.count + chainHtml(m.inputs) + '</li>';
+      }).join('') + '</ul></li>';
+    }).join('') + '</ul>';
   }
   // Show the last completed save as text, to copy out (for example to send it along to be looked at).
   showAuto();
@@ -966,6 +1082,13 @@
     $('storyPlay').addEventListener('click', function () { startLevel(current.id); });
     $('storyBack').addEventListener('click', buildMap);
     $('pauseBtn').addEventListener('click', function () { paused = !paused; updateHud(); });
+    $('assistBtn').addEventListener('click', function () {
+      assistOn = !assistOn; assistLabel();
+      if (assistOn && S && !S.done) startAssist();
+      else { assist = null; showAsk('', false); say('AI assist is off. You are in charge.'); }
+    });
+    $('assistYes').addEventListener('click', function () { assistAnswer(true); });
+    $('assistNo').addEventListener('click', function () { assistAnswer(false); });
     $('speedBtn').addEventListener('click', function () { var k = SPEEDS.indexOf(speed); setSpeed(SPEEDS[(k + 1) % SPEEDS.length]); });
     // the drawer: each panel opens and closes from its header
     Array.prototype.forEach.call(document.querySelectorAll('#drawer .pHead'), function (h) {
@@ -1044,6 +1167,8 @@
     setCarrySetting(carrySetting());
     $('carrySlider').addEventListener('input', function () { setCarrySetting(parseFloat(this.value)); });
     $('costSlider').value = String(costSetting());
+    $('atmosToggle').checked = atmosOn();
+    $('atmosToggle').addEventListener('change', function () { root.C4ATMOS.set(this.checked); if (S) draw(); });
     $('hiresToggle').checked = hiresOn();
     $('hiresToggle').addEventListener('change', function () { setHires(this.checked); applyHires(); if (S) draw(); });
     applyHires();
@@ -1065,6 +1190,7 @@
   window.C4GAME = {
     buildMap: buildMap, openStory: openStory, startLevel: startLevel, state: function () { return S; }, stars: P.stars,
     place: function (type, cx, cy) { selType = type; return SIM.place(S, type, cx, cy); },
+    lookMode: function () { selType = null; selVillager = null; selFarm = null; selSite = null; selBuilding = null; },
     focusBuilding: function (type) { var b = S.buildings.filter(function (x) { return x.type === type; })[0]; if (!b) return false; selBuilding = b; focusOn(b); return true; },
     centreOn: function (x, y, z) { if (z) { zoom = z; applyCamera(); } centreOn(x, y); },
     focusState: function () { return { focus: focusB ? focusB.type : null, zoom: zoom, maxZoom: MAX_ZOOM }; },
@@ -1084,6 +1210,7 @@
     turnAngle: function () { return rotAng; },
     roundTrip: function (cx, cy) { var p = toScreen(cx + 0.5, cy + 0.5); return screenToCell(p[0] * Z + TX, p[1] * Z + TY); },
     pinch: function (f, mx, my) { zoomAt(mx, my, zoom * f); },
-    advance: function (sec) { for (var i = 0; i < Math.round(sec / 0.05); i++) SIM.step(S, 0.05); if (S && S.done && !endT) { endT = 1; onDone(); } updateHud(); draw(); }
+    assist: function () { return { on: assistOn, running: !!assist, bad: assist ? assist.bad : null }; },
+    advance: function (sec) { for (var i = 0; i < Math.round(sec / 0.05); i++) { if (assist && !S.done && S.t >= assistNext) { assistNext = S.t + 1; assistMove(); } SIM.step(S, 0.05); } if (S && S.done && !endT) { endT = 1; onDone(); } updateHud(); draw(); }
   };
 })();

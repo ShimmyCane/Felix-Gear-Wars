@@ -8,7 +8,7 @@ You sit with the page for a long time.
 
 Tobin does not know. Nobody does, except you and Pim. Tobin is on the far side of the gate, moving his squads along the three roads like pieces on a board, and he thinks the Works behind him is a bottomless well.
 
-"Somebody has to tell him," says Pim. "Somebody he'll listen to."
+Pim looks at you. "Somebody has to tell him. Somebody he'll listen to."
 
 You could cross through the gate tomorrow with the page in your pocket and put it in front of Tobin, and tell him the truth: that he has until the spring, and no longer. He might be angry. He might not believe you. He might change everything.
 

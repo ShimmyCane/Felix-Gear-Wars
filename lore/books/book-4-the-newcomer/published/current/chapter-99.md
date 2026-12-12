@@ -12,8 +12,10 @@ Nobody is hurt. The Works is badly frightened.
 
 The wizards' tower, very quietly, asks you to leave. Juno is the one who tells you, with chalk on her sleeve and a face like stone.
 
-"Not for ever," she says. "But for a long time."
+Juno glances away. "Not for ever. But for a long time."
 
 What you left behind: a rune half drawn on a wall, and a place at the table that stays empty.
+
+Why it ended this way: You tried to rush something that needed its own time. The Heart is not slow because it is lazy; it is steady because it must be. Learning to listen first would have shown you why.
 
 You can go back to the last knot, and choose again.

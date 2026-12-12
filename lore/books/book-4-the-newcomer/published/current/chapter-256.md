@@ -6,7 +6,7 @@ It is deeply inconvenient. You gave him a purse, a fair-sized one, with a little
 
 *Clink.*
 
-"I voted the way you wanted," he says. "And then I thought: I would like to know the person who made me feel so important."
+"I voted the way you wanted. And then I thought: I would like to know the person who made me feel so important."
 
 He is a round, anxious man with ink-stained fingers and a laugh that comes in short bursts. He talks for three hours. He leaves a tin of biscuits.
 

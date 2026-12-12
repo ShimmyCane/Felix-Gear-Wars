@@ -14,7 +14,7 @@ Tonight the hall is split down the middle. On one side, the Horde folk, quiet, s
 
 "They burned our fields," says an old farmer, loudly. "My father died at the wall. And now they want a seat on the council?"
 
-A young Horde man with a farmer's hands stands up. "I was carried down from the hills in a basket," he says. "I don't remember any fields. I only want my children to be safe."
+A young Horde man with a farmer's hands stands up. "I was carried down from the hills in a basket. I don't remember any fields. I only want my children to be safe."
 
 Everyone is looking at you. Both sides think you are on theirs.
 

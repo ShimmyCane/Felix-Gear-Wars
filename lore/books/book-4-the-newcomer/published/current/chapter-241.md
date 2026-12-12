@@ -14,4 +14,6 @@ It is a good thing to have taught people so well that they go. It is also a very
 
 What you left behind: a windowsill of small gifts, an empty yard, and a stack of unanswered letters.
 
+Why it ended this way: Everyone you taught went on to their own roads. That is exactly what good teaching is for, and it can feel quiet afterwards. Sending your letters sooner would have kept the road warm.
+
 You can go back to the last knot, and choose again.

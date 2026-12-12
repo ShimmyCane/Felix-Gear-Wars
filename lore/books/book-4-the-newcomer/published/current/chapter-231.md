@@ -14,4 +14,6 @@ Nobody does. You go home, and put out the lantern.
 
 What you left behind: a clean wall, a very good view, and an unlit window beside your own.
 
+Why it ended this way: You guarded a wall nobody needed guarded, and guarded it alone. A job well done is not the same as a life well lived. Walking down to the market sometimes would have given the wall some company.
+
 You can go back to the last knot, and choose again.

@@ -1,0 +1,506 @@
+[
+ {
+  "name": "control carry .35 hoard 70 | w0",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "Round 3 candidate, the control for round 4"
+ },
+ {
+  "name": "control carry .35 hoard 70 | w1",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "Round 3 candidate, the control for round 4"
+ },
+ {
+  "name": "control carry .35 hoard 70 | w2",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "Round 3 candidate, the control for round 4"
+ },
+ {
+  "name": "control carry .35 hoard 70 | w3",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "Round 3 candidate, the control for round 4"
+ },
+ {
+  "name": "control carry .35 hoard 70 | w4",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "Round 3 candidate, the control for round 4"
+ },
+ {
+  "name": "control carry .35 hoard 70 | w5",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "Round 3 candidate, the control for round 4"
+ },
+ {
+  "name": "slack 1 | w0",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 1,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "home slack one step lower"
+ },
+ {
+  "name": "slack 1 | w1",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 1,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "home slack one step lower"
+ },
+ {
+  "name": "slack 1 | w2",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 1,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "home slack one step lower"
+ },
+ {
+  "name": "slack 1 | w3",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 1,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "home slack one step lower"
+ },
+ {
+  "name": "slack 1 | w4",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 1,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "home slack one step lower"
+ },
+ {
+  "name": "slack 1 | w5",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 1,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "home slack one step lower"
+ },
+ {
+  "name": "slack 3 | w0",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 3,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "home slack one step higher"
+ },
+ {
+  "name": "slack 3 | w1",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 3,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "home slack one step higher"
+ },
+ {
+  "name": "slack 3 | w2",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 3,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "home slack one step higher"
+ },
+ {
+  "name": "slack 3 | w3",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 3,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "home slack one step higher"
+ },
+ {
+  "name": "slack 3 | w4",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 3,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "home slack one step higher"
+ },
+ {
+  "name": "slack 3 | w5",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 3,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "home slack one step higher"
+ },
+ {
+  "name": "parallel 2 | w0",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "one building at a time less"
+ },
+ {
+  "name": "parallel 2 | w1",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "one building at a time less"
+ },
+ {
+  "name": "parallel 2 | w2",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "one building at a time less"
+ },
+ {
+  "name": "parallel 2 | w3",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "one building at a time less"
+ },
+ {
+  "name": "parallel 2 | w4",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "one building at a time less"
+ },
+ {
+  "name": "parallel 2 | w5",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 2,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "one building at a time less"
+ },
+ {
+  "name": "parallel 4 | w0",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 4,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "one building at a time more"
+ },
+ {
+  "name": "parallel 4 | w1",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 4,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "one building at a time more"
+ },
+ {
+  "name": "parallel 4 | w2",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 4,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "one building at a time more"
+ },
+ {
+  "name": "parallel 4 | w3",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 4,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "one building at a time more"
+ },
+ {
+  "name": "parallel 4 | w4",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 4,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "one building at a time more"
+ },
+ {
+  "name": "parallel 4 | w5",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 4,
+   "idleChain": 1
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "one building at a time more"
+ },
+ {
+  "name": "idle chain 0 | w0",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 0
+  },
+  "scale": {},
+  "world": 0,
+  "seed": 0,
+  "note": "idle hands go back to raw huts (the old rule)"
+ },
+ {
+  "name": "idle chain 0 | w1",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 0
+  },
+  "scale": {},
+  "world": 1,
+  "seed": 0,
+  "note": "idle hands go back to raw huts (the old rule)"
+ },
+ {
+  "name": "idle chain 0 | w2",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 0
+  },
+  "scale": {},
+  "world": 2,
+  "seed": 0,
+  "note": "idle hands go back to raw huts (the old rule)"
+ },
+ {
+  "name": "idle chain 0 | w3",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 0
+  },
+  "scale": {},
+  "world": 3,
+  "seed": 0,
+  "note": "idle hands go back to raw huts (the old rule)"
+ },
+ {
+  "name": "idle chain 0 | w4",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 0
+  },
+  "scale": {},
+  "world": 4,
+  "seed": 0,
+  "note": "idle hands go back to raw huts (the old rule)"
+ },
+ {
+  "name": "idle chain 0 | w5",
+  "tune": {
+   "freeCarryShare": 0.35,
+   "freeHomeSlack": 2,
+   "idleHoard": 70,
+   "parallel": 3,
+   "idleChain": 0
+  },
+  "scale": {},
+  "world": 5,
+  "seed": 0,
+  "note": "idle hands go back to raw huts (the old rule)"
+ }
+]

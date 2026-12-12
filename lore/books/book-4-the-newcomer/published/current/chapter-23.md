@@ -20,12 +20,13 @@ The squad is lying in the grass, waiting for dawn. Tobin is drawing in the dirt 
 
 But Teodor is right there. If somebody broke his ring in the dark, before dawn, the whole Horde might lose heart. Somebody old enough to know what they are doing. Somebody who has held a wall before.
 
+You could go alone, straight at the shield ring, before anyone can stop you. You could walk out in front of the wall with your hands open and ask for the Iron Captain under a white flag. You could slip off down the marsh road in a coat that is not yours and never fight again. Or you could climb onto the wall, sit with your back to the dark, and sing an old song until the sentries on the far side sing it back.
+
 ## Choices
 
 - [115] Find the wall's thin end and strike it with everyone {defence+1, law+1, works+1}
 - [336] Charge Teodor's shield ring alone in the dark
 - [260] Settle into your calling: The Iron Captain's Lieutenant (needs evil 1 and defence 1)
-- [282] Reach for something rarer: The Iron Captain's Last Orders (needs evil 1 and defence 1)
 - [308] Take the quiet way: The Deserter's Coat (needs evil 1 and spear 1)
 - [327] Meet the Iron Captain under a white flag (needs speech 1 or evil 1) {speech+1}
-- [352] Sing the long night through, on the wall (needs charisma 1) {charisma+1}
+- [352] Sing the long night through, on the wall {charisma+1}

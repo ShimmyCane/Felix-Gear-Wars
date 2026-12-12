@@ -1,5 +1,19 @@
 # Felix Gear Wars — todo
 
+## Review notes (Supabase `fgw_notes`; reviewed 2026-12-06, built in 0.19.8 and campaign 4 0.3.16)
+The table is not changed by the build (the owner marks notes done after play). 60 notes read: 42 were already done; 18 were open (campaigns 2, 3 and 4).
+- [x] **No market on level one** (campaign 2, 1·1): book 2 starts with farm, sawmill and market (5 to 6 Dec build).
+- [x] **Coins on the end screen with fractions** (campaign 2, 1·2): whole numbers.
+- [x] **Unit building upgrades double each merge** (campaign 2, 1·2): `F.unitUpgradeCost` in `js/data.js`.
+- [x] **"10 of five spearman"** (campaign 2, 1·2): the HUD army cap and the gear MAX label use the player's doubled cap (`P.allyCap`, `P.armyCap`).
+- [x] **Endless round starts at speed ×1, with a five second timer; the star calls it sooner** (endless, wave ~5): `F.ENDLESS_ROUND_WAIT`.
+- [ ] **Campaign 2 testing with other resources** (endless): the balance harness still tests gold only. Not done.
+- [x] **Base trickle for every resource** (endless): food, wood and runes tick with the gold (`F.TRICKLE_RES`).
+- [x] **Sawmill and mine grow faster at high levels** (endless, wave 32): output 1.6 times a level from level 4 (`F.resGrowth`).
+- [x] **Campaign 3 lanes** (level 1 wave 8, and endless wave 5): a lane row above the tray picks the lane of the next unit (middle by default), and gives that lane Attack or Defend. The note's "Arby's" is read as "armies".
+- [x] **Campaign 4 free play (7-1), 9 notes**: fish is its own food, not sausage meat (`fish` in `c4-sim.js`); the market keeps one of each material per coin; from 100 people the upgrades come first and no new huts or shacks are built; cottages and manors cluster; with many free adults the wood and stone workplaces are built and the foresters harvest; a refused building says what is missing and who makes it.
+- [ ] **Wild animals in the woods** (7-1): the count now follows the trees, but no animal is drawn yet, so a game animal cannot be seen to share a square with a tree. Needs a drawing pass first.
+
 ## Review notes (Supabase `fgw_notes`; reviewed 2026-11-30, built in 0.13.0)
 The table is not changed by the build. Mark a note `done` in the table once it is played and confirmed.
 - [x] **Heart ticks only turn gears** (c1l1): gears fill on each quarter-turn tick (`sim.js`). Confirmed by test.

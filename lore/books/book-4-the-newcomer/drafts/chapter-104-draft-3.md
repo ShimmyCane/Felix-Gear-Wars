@@ -12,10 +12,15 @@ You spoke the grave runes aloud. You did not think it would work.
 
 He does not seem angry. He does not seem anything. Behind him, the grave field is quiet, and a long way off Crow is standing in the doorway of his hut with his mouth open.
 
+Inside his coat, folded small, is a letter. He holds it out to you as if he has been waiting a very long time for someone to take it.
+
+The grave field beyond the soldier is grey in the early light, and one by one the other stones begin to tremble very slightly, as if they were listening to see whether he will call them too.
+
 You could make the soldier dig for you, and see what a dead man can do that a living one cannot. Or you could lay him to rest again, quickly, before the others hear.
 
 ## Choices
 
 - [106] Make him dig for you {grave+1, evil+1}
 - [105] Lay him to rest again {good+1, healing+1, health+1}
-- [349] Open the tower door and light a lantern (needs good 2) {good+1}
+- [349] Open the tower door and light a lantern (needs good 3) {good+1}
+- [484] Follow the hidden thread: take the first riser's letter to the next valley

@@ -4,7 +4,7 @@ Clatter's riders ride, and the money chest is right again. For now.
 
 Pim comes to find you in the pay room one evening with a candle and a look you know very well. It is the look of somebody who has been reading the ledger for fun.
 
-"Count it for me," says Pim. "Not the chest. The war. What it really costs."
+Pim folds their arms. "Count it for me. Not the chest. The war. What it really costs."
 
 So you do. You count every soldier's pay, and every boot, and every bandage, and every sack of biscuit and barrel of salt pork. You count the riders and the tanks and the healers and the horses. You count the wagons that bring it all up the long road from the Works, and the wagons that come back empty. It takes you two weeks, working by candlelight, and at the end of it you have a single number at the bottom of a page.
 

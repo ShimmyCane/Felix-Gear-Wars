@@ -10,6 +10,12 @@ You can feel the current pulling at your legs. The bank is behind you, a few str
 
 Lew's mouth is open. He is not shouting any more.
 
+Downstream, the sun catches the broken spears as they turn over in the current, like a row of tiny mirrors. A horse goes past, its saddle empty, swimming hard for the bank. Somewhere behind you a horn sounds twice, and then falls silent, and nobody on the ford has time to ask why.
+
+Further out, the water is dotted with the floating caps of drowned soldiers, bright red and grey, slowly turning in the current, and somewhere behind them a crow is calling out to the others to come and look.
+
+On the bank behind the crowd, the bugle has been left lying in the grass, and somebody has put a clean white cloth over it, neatly folded, the way a mother covers a sleeping child.
+
 You could grab Lew's arm and take the blow together, whatever it costs. Or you could wade back and hold the line, with the others who are still standing. Or you could let go, and swim for the far bank alone.
 
 ## Choices

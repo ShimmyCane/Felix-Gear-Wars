@@ -1,13 +1,71 @@
 {
  "_about": "Who says a line, where tools/make_lore_voice.py would guess wrong. Chapter, then the first words of the quote. \"Narrator\" is for words in quotes that nobody in the scene says (a word quoted in the narration, a far-off shout). Check with: python3 -I tools/lore.py voices 3",
- "02": {"Tobin. The frost is coming": "Pell"},
- "03": {"I can put a few surprises": "Summoner", "Oh, it's you lot": "Fogblade"},
- "04": {"Don't shoot!": "Pocket", "Sergeant Pocket,": "Pocket", "Boats coming!": "Narrator", "Was what fair?": "Tobin"},
- "05": {"Come down, my Horde": "Captain Ring", "Bea,": "Bea"},
- "06": {"CAPTAIN CLATTER!": "Captain Clatter", "And here's our line now": "Ada", "Me,": "Bea", "Oh,": "Shadow Lisk"},
- "07": {"HOLD!": "Iron Captain", "ADVANCE!": "Iron Captain", "advance,": "Narrator", "A promise to people": "Mara", "Watch their feet": "Sefa", "Fall back.": "Iron Captain"},
- "08": {"LEFT!": "Three-Lane Captain", "RIGHT!": "Three-Lane Captain", "NO, MIDDLE!": "Three-Lane Captain"},
- "09": {"We hold the": "Three-Lane Captain", "We do not!": "Three-Lane Captain", "We do too!": "Three-Lane Captain", "Well, we never agree": "Three-Lane Captain", "We were the Iron Captain's": "Crossbow Sergeant", "Dunya, the Reed Road is yours": "Tobin", "LEFT!": "Three-Lane Captain", "RIGHT!": "Three-Lane Captain", "MIDDLE!": "Three-Lane Captain", "They didn't argue": "Three-Lane Captain", "They each did their own road": "Three-Lane Captain", "Because they agreed": "Three-Lane Captain", "Do you suppose": "Three-Lane Captain", "Let's go home": "Three-Lane Captain"},
- "10": {"Corra,": "Corra", "Halt,": "Captain Rivet"},
- "11": {"Every flank is a promise": "Bea"}
+ "01": {
+  "And if someone's hurt": "Narrator",
+  "So the wheel says to the cart": "Osric",
+  "Next turn, then!": "Sir Florian",
+  "Nice hats!": "Narrator",
+  "Now.": "Tobin"
+ },
+ "02": {
+  "Tobin. The frost is coming": "Pell",
+  "Dry socks": "Dunya",
+  "Bless you,": "Narrator"
+ },
+ "03": {
+  "I can count those, Captain": "Narrator",
+  "Riders against riders": "Sir Florian",
+  "Are they for us?": "Narrator",
+  "Run away? Oh, cunning": "Sir Florian",
+  "Captain! We missed": "Sir Florian",
+  "There!": "Sir Florian"
+ },
+ "04": {
+  "Don't shoot!": "Pocket",
+  "Sergeant Pocket,": "Pocket",
+  "Was what fair?": "Tobin",
+  "Boats!": "Narrator",
+  "We're stuck!": "Narrator",
+  "So are we!": "Narrator",
+  "Tobin. Was that fair?": "Pell",
+  "The lanterns.": "Pell"
+ },
+ "05": {
+  "Come down, my Horde": "Captain Ring",
+  "Captain! The back of the convoy": "Sir Florian",
+  "Think of the story": "Sir Florian",
+  "Just the one, just the one": "Narrator"
+ },
+ "06": {
+  "CAPTAIN CLATTER!": "Captain Clatter",
+  "Me,": "Bea",
+  "Oh,": "Shadow Lisk",
+  "Parades are more": "Sir Florian",
+  "We were told there'd be food": "Narrator",
+  "Half my company": "Pocket"
+ },
+ "07": {
+  "HOLD!": "Iron Captain",
+  "ADVANCE!": "Iron Captain",
+  "Fall back.": "Iron Captain",
+  "ADVANCE": "Narrator"
+ },
+ "08": {
+  "LEFT!": "Three-Lane Captain",
+  "RIGHT!": "Three-Lane Captain",
+  "NO, MIDDLE!": "Three-Lane Captain",
+  "We pass it from hand": "Tobin",
+  "I wanted to be a storyteller": "Teodor"
+ },
+ "09": {
+  "We were the Iron Captain's": "Crossbow Sergeant",
+  "Do you suppose": "Three-Lane Captain",
+  "Not yet. Not yet.": "Pell"
+ },
+ "10": {
+  "Halt,": "Captain Rivet",
+  "I do not want a war": "Rust King",
+  "We tricked the boats": "Tobin",
+  "Thank you, Tobin.": "Dunya"
+ }
 }

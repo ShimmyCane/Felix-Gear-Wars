@@ -8,7 +8,7 @@ It takes the whole month. You sweep the floor before dawn. You carry the sacks w
 
 On the fifth Friday, he pushes the coins back across the table.
 
-"Enough," says Bartle. "A person who pays like that is a person who is sorry. I would rather have an apprentice than a thief."
+Bartle folds his arms. "Enough. A person who pays like that is a person who is sorry. I would rather have an apprentice than a thief."
 
 He teaches you the scales. He teaches you how to feel the weight of a sack through the sacking, and how to tell good flour by the way it clings to a thumb. Linnet, at the bakery door, nods to you now, and on Saturdays she saves you the end of the loaf.
 

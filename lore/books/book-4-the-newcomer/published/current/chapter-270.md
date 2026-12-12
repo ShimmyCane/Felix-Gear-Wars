@@ -14,4 +14,6 @@ In the evenings you sit by the cooling forge and look at the crack, with its thi
 
 What you left behind: a broken anvil, a small bright pile of nails, and the sound of a big hammer, very far off.
 
+Why it ended this way: The anvil cracked, and you made do rather than ask for help. Making small things well is honourable. A new anvil, and the courage to ask for one, would have brought back the big work.
+
 You can go back to the last knot, and choose again.
