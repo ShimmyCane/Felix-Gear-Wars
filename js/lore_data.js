@@ -3913,107 +3913,107 @@ window.FGW_LORE = {
        ],
        [
         167.23,
-        173.39
+        173.85
        ],
        [
-        173.89,
-        181.57
+        174.35,
+        182.03
        ],
        [
-        182.07,
-        188.66
+        182.53,
+        189.13
        ],
        [
-        189.16,
-        194.39
+        189.63,
+        194.85
        ],
        [
-        194.89,
-        201.83
+        195.35,
+        202.3
        ],
        [
-        202.33,
-        206.43
+        202.8,
+        206.89
        ],
        [
-        206.93,
-        209.72
+        207.39,
+        210.18
        ],
        [
-        210.04,
-        214.38
+        210.5,
+        214.84
        ],
        [
-        215.68,
-        222.1
+        216.14,
+        222.56
        ],
        [
-        222.6,
-        226.65
+        223.06,
+        227.11
        ],
        [
-        227.15,
-        230.69
+        227.61,
+        231.15
        ],
        [
-        231.19,
-        238.2
+        231.65,
+        238.67
        ],
        [
-        238.7,
-        248.07
+        239.17,
+        248.53
        ],
        [
-        248.57,
-        251.89
+        249.03,
+        252.35
        ],
        [
-        252.39,
-        256.3
+        252.85,
+        256.77
        ],
        [
-        256.8,
-        261.63
+        257.27,
+        262.09
        ],
        [
-        262.13,
-        272.88
+        262.59,
+        273.34
        ],
        [
-        273.38,
-        278.08
+        273.84,
+        278.54
        ],
        [
-        278.58,
-        281.88
+        279.04,
+        282.34
        ],
        [
-        282.38,
-        286.41
+        282.84,
+        286.87
        ],
        [
-        286.91,
-        291.22
+        287.37,
+        291.68
        ],
        [
-        291.72,
-        295.56
+        292.18,
+        296.02
        ],
        [
-        296.06,
-        299.38
+        296.52,
+        299.84
        ],
        [
-        299.7,
-        304.5
+        300.16,
+        304.97
        ],
        [
-        305.0,
-        318.92
+        305.47,
+        319.38
        ],
        [
-        320.02,
-        326.5
+        320.48,
+        326.97
        ]
       ],
       "cues": [
@@ -4023,7 +4023,7 @@ window.FGW_LORE = {
         1
        ]
       ],
-      "duration": 327.1
+      "duration": 327.57
      },
      "prompts": [
       {
@@ -7628,7 +7628,7 @@ window.FGW_LORE = {
   {
    "no": 4,
    "title": "The Newcomer",
-   "version": 25,
+   "version": 26,
    "chapters": [
     {
      "n": 1,
@@ -7710,39 +7710,39 @@ window.FGW_LORE = {
        ],
        [
         80.43,
-        87.64
+        86.95
        ],
        [
-        88.14,
-        94.05
+        87.45,
+        93.36
        ],
        [
-        94.55,
-        95.15
+        93.86,
+        94.46
        ],
        [
-        95.65,
-        103.89
+        94.96,
+        103.2
        ],
        [
-        104.39,
-        112.56
+        103.7,
+        111.87
        ],
        [
-        113.06,
-        120.57
+        112.37,
+        119.88
        ],
        [
-        121.07,
-        127.92
+        120.38,
+        127.22
        ],
        [
-        128.42,
-        138.93
+        127.72,
+        138.24
        ],
        [
-        140.03,
-        145.79
+        139.34,
+        145.1
        ]
       ],
       "cues": [
@@ -7762,12 +7762,12 @@ window.FGW_LORE = {
         2
        ],
        [
-        94.6,
+        93.91,
         "clang",
         1
        ]
       ],
-      "duration": 146.39
+      "duration": 145.7
      },
      "prompts": [],
      "kind": "start",
@@ -10826,7 +10826,7 @@ window.FGW_LORE = {
       {
        "to": 34,
        "text": "Hold the Reed Sea with your rusted army",
-       "needs": "grave 2 and evil 2",
+       "needs": "grave 1 and evil 1",
        "effects": []
       },
       {
@@ -10838,7 +10838,7 @@ window.FGW_LORE = {
       {
        "to": 36,
        "text": "Follow the far tick to Lisk's ring",
-       "needs": "runes 3",
+       "needs": "runes 1",
        "effects": []
       },
       {
@@ -11121,13 +11121,13 @@ window.FGW_LORE = {
       {
        "to": 294,
        "text": "Settle into your calling: The Quiet Caretaker",
-       "needs": "grave 1",
+       "needs": "",
        "effects": []
       },
       {
        "to": 297,
        "text": "Settle into your calling: The Reed Sea Garden",
-       "needs": "grave 1 and healing 1",
+       "needs": "",
        "effects": []
       },
       {
@@ -13808,15 +13808,15 @@ window.FGW_LORE = {
        ],
        [
         73.96,
-        82.19
+        82.69
        ],
        [
-        83.29,
-        92.4
+        83.79,
+        92.9
        ]
       ],
       "cues": [],
-      "duration": 93.0
+      "duration": 93.5
      },
      "prompts": [],
      "kind": "page",
@@ -16526,7 +16526,7 @@ window.FGW_LORE = {
       {
        "to": 277,
        "text": "Settle into your calling: The Rune School's Teacher",
-       "needs": "runes 1 and speech 1",
+       "needs": "runes 1",
        "effects": []
       },
       {
@@ -17538,7 +17538,7 @@ window.FGW_LORE = {
       {
        "to": 248,
        "text": "Settle into your calling: Baron Brassback's Heir",
-       "needs": "evil 1 and ledger 1",
+       "needs": "evil 1",
        "effects": []
       },
       {
@@ -18491,7 +18491,7 @@ window.FGW_LORE = {
       {
        "to": 239,
        "text": "Settle into your calling: Greaves Retires, You Don't",
-       "needs": "speech 1 and item:scar",
+       "needs": "speech 1",
        "effects": []
       },
       {
@@ -18779,19 +18779,19 @@ window.FGW_LORE = {
       {
        "to": 295,
        "text": "Settle into your calling: Lantern Walk Friends",
-       "needs": "item:lantern",
+       "needs": "",
        "effects": []
       },
       {
        "to": 298,
        "text": "Take the quiet way: The Crown in the Cellar",
-       "needs": "grave 1 and item:crown",
+       "needs": "grave 1",
        "effects": []
       },
       {
        "to": 348,
        "text": "Carry the crown to the King yourself, and ask to be forgiven",
-       "needs": "good 3",
+       "needs": "",
        "effects": [
         "good+1"
        ]
@@ -20137,13 +20137,13 @@ window.FGW_LORE = {
       {
        "to": 276,
        "text": "Settle into your calling: Juno's Lantern",
-       "needs": "runes 1 and item:lantern",
+       "needs": "runes 1",
        "effects": []
       },
       {
        "to": 279,
        "text": "Settle into your calling: The Map Makers",
-       "needs": "runes 1",
+       "needs": "",
        "effects": []
       }
      ]
@@ -23230,7 +23230,7 @@ window.FGW_LORE = {
       {
        "to": 348,
        "text": "Send the crown back with a note: you are sorry, and you are done",
-       "needs": "good 3",
+       "needs": "good 2",
        "effects": [
         "good+1"
        ]
@@ -32031,7 +32031,7 @@ window.FGW_LORE = {
       {
        "to": 347,
        "text": "Say thank you, and stay at the inn instead",
-       "needs": "good 3",
+       "needs": "good 1",
        "effects": [
         "good+1"
        ]
@@ -32230,7 +32230,7 @@ window.FGW_LORE = {
       {
        "to": 347,
        "text": "Give the silver to the quartermaster and ask what she would do",
-       "needs": "good 2",
+       "needs": "good 1",
        "effects": [
         "good+1"
        ]
@@ -32504,7 +32504,7 @@ window.FGW_LORE = {
       {
        "to": 347,
        "text": "Pass the first bowl to the thin boy, and sit down beside him",
-       "needs": "good 3",
+       "needs": "good 1",
        "effects": [
         "good+1"
        ]
@@ -49319,7 +49319,8 @@ window.FGW_LORE = {
      "prompts": [],
      "kind": "end:small",
      "status": "sketch",
-     "choices": []
+     "choices": [],
+     "special": "special"
     }
    ],
    "cyoa": {

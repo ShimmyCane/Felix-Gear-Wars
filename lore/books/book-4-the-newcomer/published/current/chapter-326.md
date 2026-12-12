@@ -22,5 +22,5 @@ It is a lot. You could ask the quartermaster what it is for. Or you could keep t
 
 - [325] Ask the quartermaster {health+1}
 - [211] Keep the silver and say nothing {strength+1}
-- [347] Give the silver to the quartermaster and ask what she would do (needs good 2) {good+1}
+- [347] Give the silver to the quartermaster and ask what she would do (needs good 1) {good+1}
 - [500] On the way you noticed something: let the thin boy stay for supper

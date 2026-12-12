@@ -1859,6 +1859,9 @@
   "699": {
    "road": "goBetween",
    "branch": "D2"
-  }
+  },
+  "701": {"road": "goBetween", "bucket": "B"},
+  "702": {"road": "warden", "bucket": "B"},
+  "703": {"road": "rune", "bucket": "D"}
  }
 }

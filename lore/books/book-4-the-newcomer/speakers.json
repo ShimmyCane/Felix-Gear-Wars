@@ -1,10 +1,14 @@
 {
  "_about": "Who says a line the narration tool cannot work out (tools/make_lore_voice.py). Page number, then the first words of the quote. Narrator: the reader's own words (\"you say\"), read by the narrator.",
  "03": {
-  "If you're going to follow me": "Oda"
+  "If you're going to follow me": "Oda",
+  "Ivo. We have": "Oda",
+  "Good. We need": "Ivo"
  },
  "04": {
-  "Don't": "Linnet"
+  "Don't": "Linnet",
+  "There's two ways": "Linnet",
+  "Baron Brassback's paymaster.": "Linnet"
  },
  "06": {
   "Ow": "Narrator",
@@ -15,7 +19,8 @@
   "I'm Grub": "Grub"
  },
  "07": {
-  "It depends what's coming": "Narrator"
+  "It depends what's coming": "Narrator",
+  "Two small, or": "Oda"
  },
  "09": {
   "Hm?": "Paymaster"
@@ -24,7 +29,8 @@
   "Where are you going, then?": "Girl in the yard"
  },
  "16": {
-  "Twenty-two sacks of flour": "Narrator"
+  "Twenty-two sacks of flour": "Narrator",
+  "Did you count": "Mara"
  },
  "17": {
   "You know these roads": "Raider"
@@ -98,11 +104,13 @@
  },
  "10": {
   "You know Bartle never checks the little ": "Linnet",
-  "Just a little. A scoop here and there.": "Linnet"
+  "Just a little. A scoop here and there.": "Linnet",
+  "A penny a": "Bartle"
  },
  "12": {
   "Two jobs. I need guards on the Heart's w": "Captain Greaves",
-  "Mara Quill wants a guard of her own, for": "Captain Greaves"
+  "Mara Quill wants a guard of her own, for": "Captain Greaves",
+  "Counting once is": "Mara"
  },
  "21": {
   "Grave runes.": "Crow",
@@ -145,11 +153,15 @@
  },
  "82": {
   "Pim will need help. More than Pim will a": "Mara",
-  "There are two jobs. The market on the sq": "Mara"
+  "There are two jobs. The market on the sq": "Mara",
+  "Count twice. Always": "Mara",
+  "I know.": "Pim",
+  "I'm going to": "Mara"
  },
  "86": {
   "Thursday. The Pine Road. Three wagons, g": "Vask",
-  "You know the path that comes down behind": "Vask"
+  "You know the path that comes down behind": "Vask",
+  "Half now. Half": "Vask"
  },
  "91": {
   "The Brass Hills smiths would like to buy": "Hask",
@@ -235,7 +247,8 @@
   "From the wall. The one who did not charg": "Horde captain"
  },
  "175": {
-  "The Works will keep them if you do. If y": "Horde captain"
+  "The Works will keep them if you do. If y": "Horde captain",
+  "You promised these.": "Teodor"
  },
  "176": {
   "Well,": "Old Tull",
@@ -271,7 +284,8 @@
   "It's you. It's really you.": "Young healer"
  },
  "219": {
-  "I am tired. I would like to sleep. There": "Old man in slippers"
+  "I am tired. I would like to sleep. There": "Old man in slippers",
+  "I walked in": "Rust King"
  },
  "223": {
   "That is the best thing anybody has done ": "Old man in slippers"
@@ -285,7 +299,8 @@
   "A little to the left.": "Juno"
  },
  "234": {
-  "Leave it,": "Narrator"
+  "Leave it,": "Narrator",
+  "We did it": "Bea"
  },
  "237": {
   "I like it here,": "Mara",
@@ -347,12 +362,14 @@
   "We'll do that one in the spring,": "Juno"
  },
  "282": {
-  "I want you to do something for me. Open ": "Head healer"
+  "I want you to do something for me. Open ": "Head healer",
+  "I came in": "Iron Captain"
  },
  "283": {
   "What does it say about me?": "Narrator",
   "That you are too careful.": "Ivo",
-  "That is a good thing, in a healer.": "Ivo"
+  "That is a good thing, in a healer.": "Ivo",
+  "Oda used to": "Ivo"
  },
  "284": {
   "Where next?": "Juno",
@@ -383,7 +400,8 @@
   "Wrong room,": "Horde soldier"
  },
  "311": {
-  "I am.": "Narrator"
+  "I am.": "Narrator",
+  "I will do": "Linnet"
  },
  "313": {
   "Ready?": "Juno",
@@ -406,11 +424,13 @@
   "It is a lot.": "Hettie Corrow"
  },
  "327": {
-  "My second in command is leaving. The pos": "Hettie Corrow"
+  "My second in command is leaving. The pos": "Hettie Corrow",
+  "You hold a": "Iron Captain"
  },
  "343": {
   "They were the enemy,": "Narrator",
-  "They don't need them.": "Narrator"
+  "They don't need them.": "Narrator",
+  "They were people.": "Thorne"
  },
  "344": {
   "I would like to learn to cook,": "Narrator"
@@ -420,7 +440,8 @@
  },
  "348": {
   "I took something that was not mine,": "Narrator",
-  "I would like to give it back. And I woul": "Narrator"
+  "I would like to give it back. And I woul": "Narrator",
+  "It can be": "Rust King"
  },
  "353": {
   "Again tomorrow. But properly.": "Hettie Corrow"
@@ -447,7 +468,8 @@
   "That was not one.": "Narrator"
  },
  "423": {
-  "It was the only one. The only one that f": "Pim"
+  "It was the only one. The only one that f": "Pim",
+  "That is the": "Sela"
  },
  "447": {
   "There you are,": "Hermit",
@@ -559,7 +581,8 @@
   "There is a bend upstream. Where the rive": "Hermit"
  },
  "653": {
-  "I have two things to say to you. One is ": "Bea"
+  "I have two things to say to you. One is ": "Bea",
+  "I wanted to": "Iron Captain"
  },
  "655": {
   "It was the start.": "Grub"
@@ -589,12 +612,295 @@
  },
  "75": {
   "We're fine,": "Lew",
-  "We're not fine.": "Lew"
+  "We're not fine.": "Lew",
+  "We heard you": "Lew",
+  "I'm not very": "Lew"
  },
  "89": {
   "We'll remember you,": "Raider",
   "We'll remember your face. We'll remember": "Raider",
   "Nobody will believe you,": "Raider",
   "because we look so stupid.": "Raider"
+ },
+ "01": {
+  "That's the Horde!": "Girl in the yard"
+ },
+ "02": {
+  "Point goes towards": "Thorne",
+  "I need someone": "Captain Rook",
+  "Nobody goes out": "Thorne"
+ },
+ "11": {
+  "A Heart should": "Ivo"
+ },
+ "19": {
+  "Lanterns. Out on": "Juno"
+ },
+ "24": {
+  "Count it twice.": "Mara"
+ },
+ "27": {
+  "Not yet. Not": "Shadow Lisk"
+ },
+ "35": {
+  "We were here": "Councillor's son"
+ },
+ "38": {
+  "Listen. Just listen.": "Pim"
+ },
+ "44": {
+  "I'd hoped it": "Shadow Lisk"
+ },
+ "52": {
+  "Every tent. Every": "Captain Rook"
+ },
+ "54": {
+  "Who cut that?": "Hask",
+  "I'll give you": "Hask"
+ },
+ "56": {
+  "Never that one.": "Ivo"
+ },
+ "60": {
+  "Well? Can you": "Bartle"
+ },
+ "66": {
+  "They were people.": "Thorne",
+  "Tell me what": "Thorne"
+ },
+ "69": {
+  "Too quiet. No": "Sergeant Holm"
+ },
+ "80": {
+  "We're short. Eleven": "Mara",
+  "Did we lose": "Mara"
+ },
+ "83": {
+  "This seven. It's": "Pim",
+  "Eleven sacks. Mara": "Pim"
+ },
+ "97": {
+  "They call me": "Marsh Witch"
+ },
+ "98": {
+  "They keep arriving.": "Juno",
+  "The battle runes": "Juno"
+ },
+ "99": {
+  "Not for ever.": "Juno"
+ },
+ "102": {
+  "I have a": "Juno"
+ },
+ "113": {
+  "Welcome. Sit. Eat.": "Hobb"
+ },
+ "117": {
+  "Count it for": "Pim"
+ },
+ "118": {
+  "Somebody has to": "Pim"
+ },
+ "119": {
+  "I need both": "Sefa"
+ },
+ "120": {
+  "We have a": "Hal"
+ },
+ "132": {
+  "A truce. If": "Teodor"
+ },
+ "146": {
+  "Oda's. Very nearly.": "Ivo"
+ },
+ "166": {
+  "It's you. It's": "Grub"
+ },
+ "171": {
+  "For you. I": "Marsh Witch"
+ },
+ "172": {
+  "We are not": "Tomas"
+ },
+ "173": {
+  "They won't listen": "Bea"
+ },
+ "194": {
+  "Tell it big.": "Hal"
+ },
+ "199": {
+  "Keep it properly.": "Bartle"
+ },
+ "200": {
+  "Well. That is": "Bartle"
+ },
+ "201": {
+  "Well?": "Bartle"
+ },
+ "207": {
+  "It worked. I": "Osric"
+ },
+ "211": {
+  "You. Come. Sit.": "Bea"
+ },
+ "216": {
+  "It was meant": "Dunya"
+ },
+ "225": {
+  "Eat. You are": "Dilly"
+ },
+ "227": {
+  "The harvest needs": "Lew"
+ },
+ "236": {
+  "You sit here.": "Bea"
+ },
+ "239": {
+  "I am retiring.": "Captain Greaves"
+ },
+ "258": {
+  "That's a very": "Linnet"
+ },
+ "260": {
+  "I didn't like": "Marlow"
+ },
+ "266": {
+  "It's yours. I": "Sela"
+ },
+ "268": {
+  "I will say": "Osric"
+ },
+ "275": {
+  "I have been": "Shadow Lisk"
+ },
+ "303": {
+  "Yours. I have": "Hobb"
+ },
+ "320": {
+  "Eat. Eat first.": "Baron Brassback",
+  "A third of": "Baron Brassback"
+ },
+ "321": {
+  "Please. I want": "Captain Clatter"
+ },
+ "323": {
+  "There is a": "Pim"
+ },
+ "328": {
+  "I would like": "Iron Captain"
+ },
+ "341": {
+  "Enough. A person": "Bartle"
+ },
+ "342": {
+  "Keep it. It": "Crow"
+ },
+ "361": {
+  "I thought I": "Bea"
+ },
+ "367": {
+  "I have been": "Teodor"
+ },
+ "381": {
+  "She never told": "Ivo"
+ },
+ "405": {
+  "Well?": "Captain Clatter"
+ },
+ "421": {
+  "Hear that?": "Sela",
+  "There. That is": "Sela"
+ },
+ "426": {
+  "It is the": "Sela"
+ },
+ "444": {
+  "I have walked": "Shadow Lisk",
+  "If you would": "Shadow Lisk"
+ },
+ "480": {
+  "I never opened": "Crow",
+  "There is a": "Crow"
+ },
+ "500": {
+  "Call me what": "Thin boy"
+ },
+ "502": {
+  "My mother used": "Thin boy"
+ },
+ "520": {
+  "The harvest failed.": "Grub"
+ },
+ "523": {
+  "You came across": "Grub"
+ },
+ "524": {
+  "Who are you": "Mott"
+ },
+ "525": {
+  "And what are": "Mott"
+ },
+ "540": {
+  "For the road": "Hermit"
+ },
+ "541": {
+  "Never cut a": "Hermit",
+  "People think a": "Hermit"
+ },
+ "543": {
+  "That whistle will": "Hermit"
+ },
+ "602": {
+  "They stayed. The": "Hermit",
+  "I have waited": "Hermit"
+ },
+ "606": {
+  "I thought you": "Bea"
+ },
+ "611": {
+  "We have been": "Teodor"
+ },
+ "618": {
+  "I can't. I": "Corin"
+ },
+ "622": {
+  "My mother kept": "Captain Clatter"
+ },
+ "623": {
+  "I am going": "Captain Clatter"
+ },
+ "624": {
+  "I never could": "Osric"
+ },
+ "626": {
+  "It is yours.": "Osric"
+ },
+ "627": {
+  "I have heard": "Sela"
+ },
+ "641": {
+  "Someone to see": "Toll keeper"
+ },
+ "659": {
+  "I dreamed it.": "Mott"
+ },
+ "661": {
+  "You took your": "Hermit"
+ },
+ "662": {
+  "It is for": "Bea"
+ },
+ "664": {
+  "They are all": "Oda"
+ },
+ "671": {
+  "Ah. You have": "Shadow Lisk"
+ },
+ "699": {
+  "Good. Now the": "Mott"
+ },
+ "701": {
+  "You came,": "Narrator",
+  "You were sent": "Narrator"
  }
 }

@@ -18,9 +18,9 @@ Or you could do none of it, today. You could sit in the sun for a moment, and le
 
 - [32] Keep the Stone Gate's wall (needs spear 2 or defence 3)
 - [33] Buy a share of the brass works (needs ledger 2 and coins 4 or forge 3)
-- [34] Hold the Reed Sea with your rusted army (needs grave 2 and evil 2)
+- [34] Hold the Reed Sea with your rusted army (needs grave 1 and evil 1)
 - [35] Open a hospital and a school (needs healing 2 or speech 2)
-- [36] Follow the far tick to Lisk's ring (needs runes 3)
+- [36] Follow the far tick to Lisk's ring (needs runes 1)
 - [37] Stand for the town council (needs charisma 2 or horde 2 or works 2)
 - [133] Open a trading house in the new market (needs trade 2 or stealth 2)
 - [161] Lay down your work and rest

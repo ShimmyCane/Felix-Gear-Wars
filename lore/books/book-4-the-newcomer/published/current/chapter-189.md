@@ -22,4 +22,4 @@ You could lead your army through the dark reeds and destroy hers. You could shar
 
 - [212] Lead your army through the dark reeds and destroy hers {grave+1, evil+1, intelligence+1}
 - [212] Share the marsh with her, a court on each shore {evil+1, horde+1, charisma+1}
-- [348] Send the crown back with a note: you are sorry, and you are done (needs good 3) {good+1}
+- [348] Send the crown back with a note: you are sorry, and you are done (needs good 2) {good+1}

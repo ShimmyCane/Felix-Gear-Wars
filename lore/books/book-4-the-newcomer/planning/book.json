@@ -1696,7 +1696,7 @@
     {
      "to": 34,
      "text": "Hold the Reed Sea with your rusted army",
-     "needs": "grave 2 and evil 2",
+     "needs": "grave 1 and evil 1",
      "effects": []
     },
     {
@@ -1708,7 +1708,7 @@
     {
      "to": 36,
      "text": "Follow the far tick to Lisk's ring",
-     "needs": "runes 3",
+     "needs": "runes 1",
      "effects": []
     },
     {
@@ -1831,13 +1831,13 @@
     {
      "to": 294,
      "text": "Settle into your calling: The Quiet Caretaker",
-     "needs": "grave 1",
+     "needs": "",
      "effects": []
     },
     {
      "to": 297,
      "text": "Settle into your calling: The Reed Sea Garden",
-     "needs": "grave 1 and healing 1",
+     "needs": "",
      "effects": []
     },
     {
@@ -2567,7 +2567,7 @@
    "title": "The Bottom of the Hill",
    "kind": "end:trap",
    "status": "draft",
-   "plot": "At the bottom is the thing book 1 never named; you stay down there with it for ever.",
+   "plot": "At the bottom is a thing nobody in the meadow has ever named; you stay down there with it for ever.",
    "choices": []
   },
   {
@@ -3521,7 +3521,7 @@
     {
      "to": 277,
      "text": "Settle into your calling: The Rune School's Teacher",
-     "needs": "runes 1 and speech 1",
+     "needs": "runes 1",
      "effects": []
     },
     {
@@ -3892,7 +3892,7 @@
     {
      "to": 248,
      "text": "Settle into your calling: Baron Brassback's Heir",
-     "needs": "evil 1 and ledger 1",
+     "needs": "evil 1",
      "effects": []
     },
     {
@@ -4247,7 +4247,7 @@
     {
      "to": 239,
      "text": "Settle into your calling: Greaves Retires, You Don't",
-     "needs": "speech 1 and item:scar",
+     "needs": "speech 1",
      "effects": []
     },
     {
@@ -4325,19 +4325,19 @@
     {
      "to": 295,
      "text": "Settle into your calling: Lantern Walk Friends",
-     "needs": "item:lantern",
+     "needs": "",
      "effects": []
     },
     {
      "to": 298,
      "text": "Take the quiet way: The Crown in the Cellar",
-     "needs": "grave 1 and item:crown",
+     "needs": "grave 1",
      "effects": []
     },
     {
      "to": 348,
      "text": "Carry the crown to the King yourself, and ask to be forgiven",
-     "needs": "good 3",
+     "needs": "",
      "effects": [
       "good+1"
      ]
@@ -4801,13 +4801,13 @@
     {
      "to": 276,
      "text": "Settle into your calling: Juno's Lantern",
-     "needs": "runes 1 and item:lantern",
+     "needs": "runes 1",
      "effects": []
     },
     {
      "to": 279,
      "text": "Settle into your calling: The Map Makers",
-     "needs": "runes 1",
+     "needs": "",
      "effects": []
     }
    ]
@@ -5362,6 +5362,14 @@
      "effects": [
       "runes+1"
      ]
+    },
+    {
+     "to": 703,
+     "text": "Stay by the cooking fire until the mist lifts",
+     "needs": "",
+     "effects": [
+      "charisma+1"
+     ]
     }
    ]
   },
@@ -5783,7 +5791,7 @@
     {
      "to": 348,
      "text": "Send the crown back with a note: you are sorry, and you are done",
-     "needs": "good 3",
+     "needs": "good 2",
      "effects": [
       "good+1"
      ]
@@ -7547,7 +7555,7 @@
     {
      "to": 347,
      "text": "Say thank you, and stay at the inn instead",
-     "needs": "good 3",
+     "needs": "good 1",
      "effects": [
       "good+1"
      ]
@@ -7625,7 +7633,7 @@
     {
      "to": 347,
      "text": "Give the silver to the quartermaster and ask what she would do",
-     "needs": "good 2",
+     "needs": "good 1",
      "effects": [
       "good+1"
      ]
@@ -7722,7 +7730,7 @@
     {
      "to": 347,
      "text": "Pass the first bowl to the thin boy, and sit down beside him",
-     "needs": "good 3",
+     "needs": "good 1",
      "effects": [
       "good+1"
      ]
@@ -10207,7 +10215,7 @@
    "choices": [
     {
      "to": 601,
-     "text": "Take the careful step",
+     "text": "Keep to the log",
      "needs": "",
      "effects": [
       "good+1"
@@ -10215,7 +10223,7 @@
     },
     {
      "to": 601,
-     "text": "Take the clever step",
+     "text": "Find a better way across",
      "needs": "",
      "effects": [
       "intelligence+1"
@@ -10286,7 +10294,7 @@
    "choices": [
     {
      "to": 604,
-     "text": "Take the careful step",
+     "text": "Take the stone",
      "needs": "",
      "effects": [
       "good+1"
@@ -10294,7 +10302,7 @@
     },
     {
      "to": 604,
-     "text": "Take the clever step",
+     "text": "Try the rope",
      "needs": "",
      "effects": [
       "intelligence+1"
@@ -10361,7 +10369,7 @@
    "choices": [
     {
      "to": 607,
-     "text": "Take the careful step",
+     "text": "Go through the list line by line",
      "needs": "",
      "effects": [
       "good+1"
@@ -10369,7 +10377,7 @@
     },
     {
      "to": 607,
-     "text": "Take the clever step",
+     "text": "Tear the list in half",
      "needs": "",
      "effects": [
       "intelligence+1"
@@ -10436,7 +10444,7 @@
    "choices": [
     {
      "to": 610,
-     "text": "Take the careful step",
+     "text": "Write down the lines you hear",
      "needs": "",
      "effects": [
       "good+1"
@@ -10444,7 +10452,7 @@
     },
     {
      "to": 610,
-     "text": "Take the clever step",
+     "text": "Add a line of your own",
      "needs": "",
      "effects": [
       "intelligence+1"
@@ -10515,7 +10523,7 @@
    "choices": [
     {
      "to": 613,
-     "text": "Take the careful step",
+     "text": "Follow it plant by plant",
      "needs": "",
      "effects": [
       "good+1"
@@ -10523,7 +10531,7 @@
     },
     {
      "to": 613,
-     "text": "Take the clever step",
+     "text": "Look for the one she did not write down",
      "needs": "",
      "effects": [
       "intelligence+1"
@@ -10590,7 +10598,7 @@
    "choices": [
     {
      "to": 616,
-     "text": "Take the careful step",
+     "text": "Ask for something small",
      "needs": "",
      "effects": [
       "good+1"
@@ -10598,7 +10606,7 @@
     },
     {
      "to": 616,
-     "text": "Take the clever step",
+     "text": "Ask for much more",
      "needs": "",
      "effects": [
       "intelligence+1"
@@ -10669,7 +10677,7 @@
    "choices": [
     {
      "to": 619,
-     "text": "Take the careful step",
+     "text": "Add it up line by line",
      "needs": "",
      "effects": [
       "good+1"
@@ -10677,7 +10685,7 @@
     },
     {
      "to": 619,
-     "text": "Take the clever step",
+     "text": "Ask the other millers",
      "needs": "",
      "effects": [
       "intelligence+1"
@@ -10744,7 +10752,7 @@
    "choices": [
     {
      "to": 622,
-     "text": "Take the careful step",
+     "text": "Keep to the main road",
      "needs": "",
      "effects": [
       "good+1"
@@ -10752,7 +10760,7 @@
     },
     {
      "to": 622,
-     "text": "Take the clever step",
+     "text": "Ask what the farm is",
      "needs": "",
      "effects": [
       "intelligence+1"
@@ -10823,7 +10831,7 @@
    "choices": [
     {
      "to": 625,
-     "text": "Take the careful step",
+     "text": "Test it twice",
      "needs": "",
      "effects": [
       "good+1"
@@ -10831,7 +10839,7 @@
     },
     {
      "to": 625,
-     "text": "Take the clever step",
+     "text": "Ask the oxen to stand there",
      "needs": "",
      "effects": [
       "intelligence+1"
@@ -10898,7 +10906,7 @@
    "choices": [
     {
      "to": 628,
-     "text": "Take the careful step",
+     "text": "Let her hold the bird",
      "needs": "",
      "effects": [
       "good+1"
@@ -10906,7 +10914,7 @@
     },
     {
      "to": 628,
-     "text": "Take the clever step",
+     "text": "Ask who she is",
      "needs": "",
      "effects": [
       "intelligence+1"
@@ -10983,7 +10991,7 @@
    "choices": [
     {
      "to": 631,
-     "text": "Take the careful step",
+     "text": "Step onto the stone",
      "needs": "",
      "effects": [
       "good+1"
@@ -10991,7 +10999,7 @@
     },
     {
      "to": 631,
-     "text": "Take the clever step",
+     "text": "Read what is under it",
      "needs": "",
      "effects": [
       "intelligence+1"
@@ -11058,7 +11066,7 @@
    "choices": [
     {
      "to": 634,
-     "text": "Take the careful step",
+     "text": "Keep to the slope",
      "needs": "",
      "effects": [
       "good+1"
@@ -11066,7 +11074,7 @@
     },
     {
      "to": 634,
-     "text": "Take the clever step",
+     "text": "Go up",
      "needs": "",
      "effects": [
       "intelligence+1"
@@ -11143,7 +11151,7 @@
    "choices": [
     {
      "to": 637,
-     "text": "Take the careful step",
+     "text": "Trace the ring line by line",
      "needs": "",
      "effects": [
       "good+1"
@@ -11151,7 +11159,7 @@
     },
     {
      "to": 637,
-     "text": "Take the clever step",
+     "text": "Follow one coin",
      "needs": "",
      "effects": [
       "intelligence+1"
@@ -11218,7 +11226,7 @@
    "choices": [
     {
      "to": 640,
-     "text": "Take the careful step",
+     "text": "Walk the whole chain",
      "needs": "",
      "effects": [
       "good+1"
@@ -11226,7 +11234,7 @@
     },
     {
      "to": 640,
-     "text": "Take the clever step",
+     "text": "Ask who is paying for the oil",
      "needs": "",
      "effects": [
       "intelligence+1"
@@ -11297,7 +11305,7 @@
    "choices": [
     {
      "to": 643,
-     "text": "Take the careful step",
+     "text": "Walk the field with the map",
      "needs": "",
      "effects": [
       "good+1"
@@ -11305,7 +11313,7 @@
     },
     {
      "to": 643,
-     "text": "Take the clever step",
+     "text": "Ask the oldest grave",
      "needs": "",
      "effects": [
       "intelligence+1"
@@ -11372,7 +11380,7 @@
    "choices": [
     {
      "to": 646,
-     "text": "Take the careful step",
+     "text": "Read every name",
      "needs": "",
      "effects": [
       "good+1"
@@ -11380,7 +11388,7 @@
     },
     {
      "to": 646,
-     "text": "Take the clever step",
+     "text": "Look for his",
      "needs": "",
      "effects": [
       "intelligence+1"
@@ -11451,7 +11459,7 @@
    "choices": [
     {
      "to": 649,
-     "text": "Take the careful step",
+     "text": "Test the post",
      "needs": "",
      "effects": [
       "good+1"
@@ -11459,7 +11467,7 @@
     },
     {
      "to": 649,
-     "text": "Take the clever step",
+     "text": "Ask who changed it",
      "needs": "",
      "effects": [
       "intelligence+1"
@@ -11526,7 +11534,7 @@
    "choices": [
     {
      "to": 652,
-     "text": "Take the careful step",
+     "text": "Go by the bank",
      "needs": "",
      "effects": [
       "good+1"
@@ -11534,7 +11542,7 @@
     },
     {
      "to": 652,
-     "text": "Take the clever step",
+     "text": "Wade",
      "needs": "",
      "effects": [
       "intelligence+1"
@@ -11611,7 +11619,7 @@
    "choices": [
     {
      "to": 655,
-     "text": "Take the careful step",
+     "text": "Go in",
      "needs": "",
      "effects": [
       "good+1"
@@ -11619,7 +11627,7 @@
     },
     {
      "to": 655,
-     "text": "Take the clever step",
+     "text": "Ask who the stool is for",
      "needs": "",
      "effects": [
       "intelligence+1"
@@ -11686,7 +11694,7 @@
    "choices": [
     {
      "to": 658,
-     "text": "Take the careful step",
+     "text": "Copy it out fair",
      "needs": "",
      "effects": [
       "good+1"
@@ -11694,7 +11702,7 @@
     },
     {
      "to": 658,
-     "text": "Take the clever step",
+     "text": "Ask him to repeat the third bit",
      "needs": "",
      "effects": [
       "intelligence+1"
@@ -12796,6 +12804,14 @@
    "kind": "end:small",
    "status": "draft",
    "plot": "The reader waves at the watcher, who waves back, and the bells keep ringing; the reader joins the wall and is never asked again. A small life, watched from the far slope.",
+   "choices": []
+  },
+  {
+   "id": 703,
+   "title": "Until the Mist Lifts",
+   "kind": "end:small",
+   "status": "sketch",
+   "plot": "You sit by the Horde cooks' fire until the mist lifts; the camp moves on at dawn, and you are left on the grass, the only one who remembers the field.",
    "choices": []
   }
  ]

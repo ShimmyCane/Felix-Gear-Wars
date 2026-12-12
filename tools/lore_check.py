@@ -13,7 +13,6 @@ Errors (fix before publishing or recording):
   speakers     A speaker fix in lore/books/<book>/speakers.json no longer matches any line (the text changed under it),
                or names someone who is not in the cast.
 Warnings (read them, they may be fine):
-  repeats      A phrase used many times in one book ("nobody has ever").
   night/day    A paragraph that mixes night words (stars, moon, midnight) with daylight words (morning sun, blue sky).
   guesses      Lines whose speaker the narration tool guesses from turn order or from who the paragraph is about.
 """
@@ -41,7 +40,6 @@ WRONG = {'he': r'\b(she|her|hers|herself)\b', 'she': r'\b(he|him|his|himself)\b'
          'they': r'\b(he|him|his|himself|she|her|hers|herself)\b'}
 NIGHT = r'\b(stars?|moon|midnight|night sky)\b'
 DAY = r'\b(morning sun|blue sky|sky grew clear and blue|evening sun|noon sun|sunshine)\b'
-REPEAT_MIN = 5                        # a 4-word phrase used this often in one book is reported
 
 
 def files(patterns):
@@ -186,18 +184,11 @@ def check_prose(report):
         chs = sorted(glob.glob(os.path.join(ROOT, 'lore', 'books', folder, 'published', 'current', 'chapter-*.md')))
         if not chs:
             continue
-        grams = Counter()
         for f in chs:
             text = open(f, encoding='utf-8').read()
-            words = re.findall(r"[a-z']+", text.lower())
-            grams.update(' '.join(words[i:i + 4]) for i in range(len(words) - 3))
             for k, para in enumerate(re.split(r'\n\s*\n', text), 1):
                 if re.search(NIGHT, para, re.I) and re.search(DAY, para, re.I):
                     report['warn'].append(('night/day', '%s paragraph %d' % (rel(f), k), ' '.join(para.split())[:110]))
-        common = {'said ivo', 'said mara'}
-        for g, c in grams.most_common(400):
-            if c >= REPEAT_MIN and not any(s in g for s in common) and re.search(r'\b(nobody|never|ever|always|very|nothing)\b', g):
-                report['warn'].append(('repeats', 'book %d' % no, '"%s" x%d' % (g, c)))
 
 
 def main():

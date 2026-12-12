@@ -5,12 +5,16 @@
   "So the wheel says to the cart": "Osric",
   "Next turn, then!": "Sir Florian",
   "Nice hats!": "Narrator",
-  "Now.": "Tobin"
+  "Now.": "Tobin",
+  "It's quicker if": "Tobin"
  },
  "02": {
   "Tobin. The frost is coming": "Pell",
   "Dry socks": "Dunya",
-  "Bless you,": "Narrator"
+  "Bless you,": "Narrator",
+  "Not now, Pell.": "Tobin",
+  "Not four squads": "Tobin",
+  "Throwers! Where she": "Tobin"
  },
  "03": {
   "I can count those, Captain": "Narrator",
@@ -18,7 +22,10 @@
   "Are they for us?": "Narrator",
   "Run away? Oh, cunning": "Sir Florian",
   "Captain! We missed": "Sir Florian",
-  "There!": "Sir Florian"
+  "There!": "Sir Florian",
+  "We what?": "Osric",
+  "Slowly, into the": "Tobin",
+  "Come and see.": "Ada"
  },
  "04": {
   "Don't shoot!": "Pocket",
@@ -28,13 +35,15 @@
   "We're stuck!": "Narrator",
   "So are we!": "Narrator",
   "Tobin. Was that fair?": "Pell",
-  "The lanterns.": "Pell"
+  "The lanterns.": "Pell",
+  "One light, and": "Osric"
  },
  "05": {
   "Come down, my Horde": "Captain Ring",
   "Captain! The back of the convoy": "Sir Florian",
   "Think of the story": "Sir Florian",
-  "Just the one, just the one": "Narrator"
+  "Just the one, just the one": "Narrator",
+  "Don't look at": "Ada"
  },
  "06": {
   "CAPTAIN CLATTER!": "Captain Clatter",
@@ -42,30 +51,47 @@
   "Oh,": "Shadow Lisk",
   "Parades are more": "Sir Florian",
   "We were told there'd be food": "Narrator",
-  "Half my company": "Pocket"
+  "Half my company": "Pocket",
+  "I didn't ask": "Tobin",
+  "Then choose the": "Dunya",
+  "Every Horde company": "Pocket",
+  "Our line on": "Ada"
  },
  "07": {
   "HOLD!": "Iron Captain",
   "ADVANCE!": "Iron Captain",
   "Fall back.": "Iron Captain",
-  "ADVANCE": "Narrator"
+  "ADVANCE": "Narrator",
+  "Then I'll hold": "Osric",
+  "You need them": "Sefa",
+  "Their feet. The": "Bea",
+  "I know.": "Tobin"
  },
  "08": {
   "LEFT!": "Three-Lane Captain",
   "RIGHT!": "Three-Lane Captain",
   "NO, MIDDLE!": "Three-Lane Captain",
   "We pass it from hand": "Tobin",
-  "I wanted to be a storyteller": "Teodor"
+  "I wanted to be a storyteller": "Teodor",
+  "If I go": "Pell",
+  "Oh. I've sat": "Teodor"
  },
  "09": {
   "We were the Iron Captain's": "Crossbow Sergeant",
   "Do you suppose": "Three-Lane Captain",
-  "Not yet. Not yet.": "Pell"
+  "Not yet. Not yet.": "Pell",
+  "If they break,": "Tobin"
  },
  "10": {
   "Halt,": "Captain Rivet",
   "I do not want a war": "Rust King",
   "We tricked the boats": "Tobin",
-  "Thank you, Tobin.": "Dunya"
+  "Thank you, Tobin.": "Dunya",
+  "I know. That's": "Dunya",
+  "They know how": "Dunya",
+  "I find I": "Rust King"
+ },
+ "11": {
+  "Somewhere none of": "Shadow Lisk"
  }
 }
