@@ -468,22 +468,24 @@
     return { wr: wr, ang: pz[1] };
   }
   Art.flyY = function (u, t) { return u.fly ? -(24 * u.scale * 1.3 + 5 * Math.sin(t * 3 + u.phase)) : 0; };
-  DRAW.dragon = function (c, st) {
+  DRAW.dragon = function (c, st) {          // green scales, red wings; the neck lunges and the head opens its jaws on each breath
     var fl = Math.sin(st.t * 7) * 0.45, a = st.a, G = st.F('#3f9a4f'), G2 = st.F('#9bd96a'), R = st.F('#c0392b'), tl = Math.sin(st.t * 4) * 5;
+    var lunge = a >= 0 ? Math.sin(Math.min(1, a * 1.2) * Math.PI) * 12 : 0, open = a >= 0 ? Math.sin(a * Math.PI) : 0.12;
     c.beginPath(); c.moveTo(-24, -34); c.quadraticCurveTo(-56, -26, -70, -50 + tl); c.quadraticCurveTo(-52, -40, -22, -44); c.closePath(); fillStroke(c, G);
     poly(c, [-70, -50 + tl, -82, -58, -66, -62], R);
     c.save(); c.translate(-6, -54); c.rotate(-0.8 - fl); poly(c, [0, 0, -34, -52, -10, -66, 14, -52, 36, -40, 18, -14], R); c.restore();
     c.beginPath(); c.ellipse(0, -36, 32, 20, 0, 0, TAU); fillStroke(c, G); c.beginPath(); c.ellipse(4, -27, 24, 10, 0, 0, TAU); fillStroke(c, G2);
     [-12, 14].forEach(function (x) { seg(c, x, -22, x + 3, -8, 8, G); c.beginPath(); c.ellipse(x + 6, -6, 8, 3.6, 0, 0, TAU); fillStroke(c, G2); });
     for (var i = 0; i < 5; i++) poly(c, [-22 + i * 11, -53 + Math.abs(i - 2) * 2, -17 + i * 11, -64 + Math.abs(i - 2) * 2, -12 + i * 11, -53 + Math.abs(i - 2) * 2], R);
-    c.beginPath(); c.moveTo(20, -48); c.quadraticCurveTo(44, -62, 48, -80); c.lineTo(62, -78); c.quadraticCurveTo(56, -52, 32, -34); c.closePath(); fillStroke(c, G);
-    var open = a >= 0 ? Math.sin(a * Math.PI) : 0.12;
-    poly(c, [46, -86, 76, -80, 74, -72, 50, -72], G); poly(c, [50, -72, 74, -72 + open * 14, 68, -64 + open * 14, 48, -66], G2);
-    poly(c, [48, -88, 40, -104, 56, -90], st.F('#f4efe6')); circ(c, 56, -82, 3.4, st.F('#fff3a0')); circ(c, 57, -82, 1.4, Art.ink);
-    c.save(); c.translate(8, -54); c.rotate(-0.4 + fl * 1.3); poly(c, [0, 0, -30, -50, -6, -62, 18, -48, 40, -36, 22, -12], st.F('#e0603c')); c.restore();
-    if (a >= 0 && a < 0.95) {
-      var len = Math.max(30, (st.range || 150) * Math.sin(a * Math.PI)), fy = -72;
-      [['#ff7a2e', 1, 20], ['#ffb02e', 0.72, 13], ['#fff0a0', 0.42, 7]].forEach(function (f) { poly(c, [74, fy, 74 + len * f[1], fy - f[2] + 4, 74 + len * f[1] * 0.9, fy + f[2] + 6, 74, fy + 6], st.F(f[0])); });
+    // neck: two joints, so the head reaches forward with the breath
+    var nx = 20 + lunge * 0.6, ny = -48 - lunge * 0.2;
+    c.beginPath(); c.moveTo(20, -48); c.quadraticCurveTo(34 + lunge * 0.4, -62, nx + 22 + lunge, ny - 22 + lunge * 0.2); c.lineTo(nx + 36 + lunge, ny - 14); c.quadraticCurveTo(48 + lunge * 0.6, -48, 32, -34); c.closePath(); fillStroke(c, G);
+    var hx = nx + 36 + lunge, hy = ny - 16;
+    poly(c, [hx - 14, hy - 6, hx + 12, hy - 6, hx + 14, hy + 2, hx - 12, hy + 4], G); poly(c, [hx - 14, hy + 4 + open * 14, hx + 12, hy + 4 + open * 14, hx + 10, hy + 9 + open * 14, hx - 10, hy + 10], G2);
+    poly(c, [hx - 10, hy - 10, hx - 12, hy - 22, hx - 4, hy - 12], st.F('#f4efe6')); circ(c, hx + 6, hy - 4, 3.4, st.F('#fff3a0')); circ(c, hx + 7, hy - 4, 1.4, Art.ink);
+    if (a >= 0 && a < 0.95) {                                            // the breath comes out of the open jaws
+      var len = Math.max(30, (st.range || 150) * Math.sin(a * Math.PI)), fy = hy + 6 + open * 14;
+      [['#ff7a2e', 1, 20], ['#ffb02e', 0.72, 13], ['#fff0a0', 0.42, 7]].forEach(function (f) { poly(c, [hx + 12, fy, hx + 12 + len * f[1], fy - f[2] + 4, hx + 12 + len * f[1] * 0.9, fy + f[2] + 6, hx + 12, fy + 6], st.F(f[0])); });
     }
   };
   DRAW.king = function (c, st) {
@@ -505,6 +507,7 @@
     circ(c, wx, wy, 4, st.F(st.pal.skin));
   };
   DRAW.cart = function (c, st) {
+    var ram = st.a >= 0 ? Math.sin(Math.min(1, st.a * 1.2) * Math.PI) * 16 : 0; c.save(); c.translate(ram, 0);
     var wood = st.F('#b8864a'), dk = st.F('#6e4a2a');
     if (st.walk) for (var i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-44 - i * 12, -40 + i * 8); c.lineTo(-64 - i * 14, -40 + i * 8); c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,0.7)'; c.stroke(); } c.strokeStyle = Art.ink; c.lineWidth = Art.lw;
     poly(c, [38, -40, 70, -34, 38, -28], st.F('#c3c9d4')); poly(c, [38, -52, 62, -46, 38, -44], st.F('#c3c9d4'));
@@ -515,6 +518,7 @@
     circ(c, 8, -38, 6, '#ffffff'); circ(c, 24, -38, 6, '#ffffff'); circ(c, 10, -38, 2.6, Art.ink); circ(c, 26, -38, 2.6, Art.ink);
     c.beginPath(); c.arc(17, -31, 9, 0.15, Math.PI - 0.15); c.lineWidth = 2.4; c.stroke(); c.lineWidth = Art.lw;
     [-22, 24].forEach(function (x) { c.save(); c.translate(x, -16); c.rotate(st.w * 0.9); circ(c, 0, 0, 18, wood); for (var k = 0; k < 6; k++) { c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(k * TAU / 6) * 17, Math.sin(k * TAU / 6) * 17); c.lineWidth = 2; c.stroke(); } c.lineWidth = Art.lw; circ(c, 0, 0, 4, dk); c.restore(); });
+    c.restore();
   };
   DRAW.griffin = function (c, st) {
     var fl = Math.sin(st.t * 8) * 0.5, lion = st.F('#d9a441'), lion2 = st.F('#f0c76a'), wing = st.F('#f4efe6'), a = st.a;
@@ -523,6 +527,8 @@
     c.beginPath(); c.ellipse(0, -36, 30, 17, 0, 0, TAU); fillStroke(c, lion); c.beginPath(); c.ellipse(4, -29, 22, 8, 0, 0, TAU); fillStroke(c, lion2);
     [-14, 12].forEach(function (x, i) { seg(c, x, -26, x + (i ? 8 : -6), -10, 7, lion); poly(c, [x + (i ? 8 : -6) - 3, -10, x + (i ? 8 : -6) + 9, -9, x + (i ? 8 : -6) + 3, -3], st.F('#f2c94c')); });
     var dv = a >= 0 ? Math.sin(a * Math.PI) * 14 : 0;
+    var tal = chopArm(c, st, 14, -28, a, { rest: [0.6, 0.9], up: [-1.7, -1.3], down: [1.35, 1.1], wind: 0.4, l1: 13, l2: 12, w: 8, col: lion });
+    [0, 1, 2].forEach(function (k) { var ang = tal.ang + (k - 1) * 0.35; seg(c, tal.wr.x, tal.wr.y, tal.wr.x + Math.cos(ang) * 9, tal.wr.y + Math.sin(ang) * 9, 2.4, st.F('#f4efe6')); });
     c.beginPath(); c.moveTo(18, -44); c.quadraticCurveTo(34, -58 + dv * 0.3, 40 + dv, -72 + dv); c.lineTo(54 + dv, -66 + dv); c.quadraticCurveTo(48, -46, 30, -30); c.closePath(); fillStroke(c, wing);
     circ(c, 48 + dv, -72 + dv, 11, wing); poly(c, [56 + dv, -74 + dv, 74 + dv, -66 + dv, 58 + dv, -62 + dv], st.F('#f2c94c')); circ(c, 50 + dv, -74 + dv, 2.6, Art.ink);
     poly(c, [42 + dv, -82 + dv, 38 + dv, -94 + dv, 50 + dv, -84 + dv], st.F('#d9a441'));
@@ -543,13 +549,16 @@
     circ(c, fs.wr.x, fs.wr.y, 13, stone); circ(c, fs.wr.x - 3, fs.wr.y - 3, 4, dk);
   };
   DRAW.unicorn = function (c, st) {
-    var by = horse(c, st), a = st.a;
+    var a = st.a, lunge = a >= 0 ? Math.sin(Math.min(1, a * 1.2) * Math.PI) * 14 : 0;
+    c.save(); c.translate(lunge, 0);
+    var by = horse(c, st), a2 = a;
     ['#e0405a', '#f2a03a', '#f2e04a', '#58c46a', '#4aa3e8', '#8a5ad6'].forEach(function (col, i) {
       c.beginPath(); c.moveTo(24, by - 16); c.quadraticCurveTo(12 - i * 2, by - 38, -2 - i * 3, by - 22 + Math.sin(st.t * 6 + i) * 3); c.lineWidth = 3.2; c.strokeStyle = st.F(col); c.stroke();
       c.beginPath(); c.moveTo(-26, by - 2); c.quadraticCurveTo(-40 - i * 2, by + 6 + Math.sin(st.t * 7 + i) * 3, -46 - i * 3, by + 18); c.stroke();
     }); c.strokeStyle = Art.ink; c.lineWidth = Art.lw;
     poly(c, [52, by - 32, 72, by - 60, 58, by - 26], st.F('#ffe27a'));
-    var gl = a >= 0 ? Math.sin(a * Math.PI) : 0.25; c.fillStyle = 'rgba(255,240,170,' + (0.25 + gl * 0.4).toFixed(2) + ')'; c.beginPath(); c.arc(72, by - 60, 6 + gl * 10, 0, TAU); c.fill();
+    var gl = a2 >= 0 ? Math.sin(a2 * Math.PI) : 0.25; c.fillStyle = 'rgba(255,240,170,' + (0.25 + gl * 0.4).toFixed(2) + ')'; c.beginPath(); c.arc(72, by - 60, 6 + gl * 10, 0, TAU); c.fill();
+    c.restore();
   };
 
   DRAW.monk = function (c, st) {          // brown habit, a tonsure, a staff with a cross
@@ -655,12 +664,15 @@
       circ(c, grip.x, grip.y, 3.6, skin);                                // the left hand, gripping the shaft
     }
   };
-  DRAW.blob = function (c, st) {            // a big green jelly with a shine and bubbles
-    var w = Math.sin(st.t * 3) * 3;
-    c.beginPath(); c.ellipse(0, -18, 30 + w, 26 - w * 0.5, 0, 0, TAU); fillStroke(c, st.F('#6fcf6a'));
-    c.beginPath(); c.ellipse(-8, -30, 9, 5, -0.4, 0, TAU); c.fillStyle = 'rgba(255,255,255,0.55)'; c.fill();
-    [[-14, -10, 4], [12, -8, 3], [2, -4, 5]].forEach(function (b) { circ(c, b[0], b[1], b[2], st.F('#a8f0a0')); });
-    circ(c, -8, -20, 3, Art.ink); circ(c, 8, -20, 3, Art.ink);
+  DRAW.blob = function (c, st) {            // a big green jelly: it squashes, then lunges a pseudopod at the line
+    var a = st.a, w = Math.sin(st.t * 3) * 3, sq = a >= 0 ? Math.sin(Math.min(1, a * 1.6) * Math.PI) : 0, G = st.F('#6fcf6a');
+    var rx = 30 + w + sq * 6, ry = 26 - w * 0.5 - sq * 8, cy = -18 + sq * 6;
+    seg(c, 14, cy - 2, 22 + sq * 34, cy - 6 - sq * 4, 9 + sq * 2, G);                 // the pseudopod, stretched out on the strike
+    circ(c, 24 + sq * 34, cy - 6 - sq * 4, 9 + sq * 2, G);
+    c.beginPath(); c.ellipse(0, cy, rx, ry, 0, 0, TAU); fillStroke(c, G);
+    c.beginPath(); c.ellipse(-8, cy - 12, 9, 5, -0.4, 0, TAU); c.fillStyle = 'rgba(255,255,255,0.55)'; c.fill();
+    [[-14, -10, 4], [12, -8, 3], [2, -4, 5]].forEach(function (bb) { circ(c, bb[0], bb[1], bb[2], st.F('#a8f0a0')); });
+    circ(c, -8 + sq * 4, cy - 2, 3, Art.ink); circ(c, 8 + sq * 4, cy - 2, 3, Art.ink);
   };
   DRAW.blobling = function (c, st) {        // a small green bit
     c.beginPath(); c.ellipse(0, -6, 8 + Math.sin(st.t * 4) * 1.2, 7, 0, 0, TAU); fillStroke(c, st.F('#7fd672'));
