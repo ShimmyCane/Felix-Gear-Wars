@@ -508,7 +508,7 @@
     circ(c, wx, wy, 4, st.F(st.pal.skin));
   };
   DRAW.cart = function (c, st) {
-    var ram = st.a >= 0 ? Math.sin(Math.min(1, st.a * 1.2) * Math.PI) * 28 : 0; c.save(); c.translate(ram, 0);
+    var ram = st.a >= 0 ? Math.sin(Math.min(1, st.a * 1.2) * Math.PI) * 28 : 0, hop = st.a >= 0 ? -Math.abs(Math.sin(st.a * Math.PI * 2)) * 9 : 0; c.save(); c.translate(ram, hop);
     var wood = st.F('#b8864a'), dk = st.F('#6e4a2a');
     if (st.walk) for (var i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-44 - i * 12, -40 + i * 8); c.lineTo(-64 - i * 14, -40 + i * 8); c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,0.7)'; c.stroke(); } c.strokeStyle = Art.ink; c.lineWidth = Art.lw;
     poly(c, [38, -40, 70, -34, 38, -28], st.F('#c3c9d4')); poly(c, [38, -52, 62, -46, 38, -44], st.F('#c3c9d4'));
@@ -523,6 +523,7 @@
   };
   DRAW.griffin = function (c, st) {
     var fl = Math.sin(st.t * 8) * 0.5, lion = st.F('#d9a441'), lion2 = st.F('#f0c76a'), wing = st.F('#f4efe6'), a = st.a;
+    var dive = a >= 0 ? Math.sin(a * Math.PI) : 0; c.save(); c.translate(dive * 16, dive * 10); c.rotate(dive * 0.08);   // a dive: forward and down on the strike
     c.save(); c.translate(-4, -52); c.rotate(-0.9 - fl); poly(c, [0, 0, -30, -46, -6, -62, 14, -52, 34, -44, 20, -16], wing); c.restore();
     c.beginPath(); c.moveTo(-26, -34); c.quadraticCurveTo(-52, -34, -58, -54); c.quadraticCurveTo(-46, -50, -26, -42); c.closePath(); fillStroke(c, lion); circ(c, -58, -56, 6, st.F('#b3263a'));
     c.beginPath(); c.ellipse(0, -36, 30, 17, 0, 0, TAU); fillStroke(c, lion); c.beginPath(); c.ellipse(4, -29, 22, 8, 0, 0, TAU); fillStroke(c, lion2);
@@ -534,9 +535,11 @@
     circ(c, 48 + dv, -72 + dv, 11, wing); poly(c, [56 + dv, -74 + dv, 74 + dv, -66 + dv, 58 + dv, -62 + dv], st.F('#f2c94c')); circ(c, 50 + dv, -74 + dv, 2.6, Art.ink);
     poly(c, [42 + dv, -82 + dv, 38 + dv, -94 + dv, 50 + dv, -84 + dv], st.F('#d9a441'));
     c.save(); c.translate(8, -52); c.rotate(-0.5 + fl * 1.3); poly(c, [0, 0, -26, -42, -4, -58, 16, -46, 38, -38, 22, -12], wing); c.restore();
+    c.restore();
   };
   DRAW.golem = function (c, st) {
     var a = st.a, stone = st.F('#8a8f9a'), dk = st.F('#656a76'), moss = st.F('#6aa84f'), step = st.walk ? Math.sin(st.w) * 4 : 0;
+    var stomp = a >= 0.6 ? Math.sin((Math.min(a, 1) - 0.6) / 0.4 * Math.PI) * 7 : 0; c.save(); c.translate(0, stomp);   // the body drops with the slam
     c.beginPath(); c.rect(-24, -34 + Math.max(0, step), 18, 34 - Math.max(0, step)); fillStroke(c, dk); c.beginPath(); c.rect(6, -34 + Math.max(0, -step), 18, 34 - Math.max(0, -step)); fillStroke(c, dk);
     c.beginPath(); c.moveTo(-30, -32); c.lineTo(-36, -80 + st.bob); c.lineTo(36, -80 + st.bob); c.lineTo(30, -32); c.closePath(); fillStroke(c, stone);
     [[-18, -70, -6, -50], [10, -76, 20, -48], [-4, -44, 12, -36]].forEach(function (k) { c.beginPath(); c.moveTo(k[0], k[1]); c.lineTo(k[2], k[3]); c.lineWidth = 2; c.stroke(); }); c.lineWidth = Art.lw;
@@ -548,10 +551,11 @@
     // the stone fist winds up over the shoulder, then slams down (three joints)
     var fs = chopArm(c, st, 30, -70, a, { rest: [0.4, 0.6], up: [-2.4, -2.1], down: [1.25, 0.95], wind: 0.4, l1: 18, l2: 16, w: 16, col: stone });
     circ(c, fs.wr.x, fs.wr.y, 13, stone); circ(c, fs.wr.x - 3, fs.wr.y - 3, 4, dk);
+    c.restore();
   };
   DRAW.unicorn = function (c, st) {
-    var a = st.a, lunge = a >= 0 ? Math.sin(Math.min(1, a * 1.2) * Math.PI) * 24 : 0;
-    c.save(); c.translate(lunge, 0);
+    var a = st.a, rear = a >= 0 ? Math.sin(Math.min(1, a * 1.2) * Math.PI) : 0;
+    c.save(); c.rotate(-rear * 0.42);   // rears up on its back legs and comes down
     var by = horse(c, st), a2 = a;
     ['#e0405a', '#f2a03a', '#f2e04a', '#58c46a', '#4aa3e8', '#8a5ad6'].forEach(function (col, i) {
       c.beginPath(); c.moveTo(24, by - 16); c.quadraticCurveTo(12 - i * 2, by - 38, -2 - i * 3, by - 22 + Math.sin(st.t * 6 + i) * 3); c.lineWidth = 3.2; c.strokeStyle = st.F(col); c.stroke();
@@ -584,7 +588,8 @@
   DRAW.necromancer = function (c, st) {     // a dark robe, a skull on a staff that it raises, then taps down
     legs(c, st); torso(c, st, { w: 24, col: st.F('#4a2f63') });
     var h = head(c, st, 1, -61); if (!cultHead(c, st, h, 'necromancer')) { circ(c, h.x, h.y - h.r * 0.5, h.r * 0.95, st.F('#4a2f63')); }
-    var sf = chopArm(c, st, 7, -46 + st.bob, st.a, { rest: [-0.5, -0.9], up: [-2.5, -2.2], down: [0.7, 0.5], wind: 0.4, l1: 12, l2: 11, w: 6, col: st.F(st.pal.skin) });
+    var thr = st.a >= 0 ? Math.sin(Math.min(1, st.a * 1.4) * Math.PI) : 0, sAng = -0.5 + thr * 0.55;   // the staff thrusts forward and back
+    var hd = arm(c, 7, -46 + st.bob, sAng, 6, st.F(st.pal.skin)), sf = { wr: hd, ang: sAng };
     var ang = sf.ang, len = 66, tx = sf.wr.x + Math.cos(ang) * (len - 16), ty = sf.wr.y + Math.sin(ang) * (len - 16);
     seg(c, sf.wr.x, sf.wr.y, tx, ty, 3, st.F('#5a3a1e'));
     circ(c, tx, ty, 8, st.F('#efe9d6')); circ(c, tx - 3, ty - 1, 2, Art.ink); circ(c, tx + 3, ty - 1, 2, Art.ink);
