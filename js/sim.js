@@ -940,6 +940,8 @@
     if (D.power === 'heal') { u.healT -= dt; if (u.healT <= 0) { u.healT = 2.2; this.healAround(u); } }
     if (D.power === 'pierce') this.cartHit(u, dt);
     if (D.power === 'smash' && u.level >= F.QUEEN.level) this.smashWork(u, dt);
+    if (D.power === 'breath') this.chompWork(u, dt);
+    if (D.power === 'quake') this.quakeWork(u, dt);
     if (D.convert && u.side === 'ally') this.monkWork(u, dt);
     if (u.bulwark > 0) u.bulwark -= dt;
     if (u.flankCD > 0) u.flankCD -= dt; if (u.flankT > 0) u.flankT -= dt;
@@ -1045,7 +1047,8 @@
     var extra = n - W.min, links = Math.min(W.maxLinks, W.links + W.linkMore * extra), avg = 0;
     for (i = 0; i < n; i++) avg += mates[i].atk;
     avg /= n;
-    var linkAtk = avg * (W.linkAtk + W.linkAtkMore * extra);
+    var fact = 1; for (i = 2; i <= n; i++) fact *= i; fact = Math.min(fact, W.maxFact);   // factorial pooling: 3 wizards x6, 4 wizards x24, capped
+    var linkAtk = avg * W.linkAtk * fact;
     var near = this.foes(u).filter(function (o) { return !o.hidden && Math.abs(o.x - u.x) <= W.reach; })
       .sort(function (a, b) { return Math.abs(a.x - u.x) - Math.abs(b.x - u.x); });
     var hit = [], cur = u.x;
@@ -1095,8 +1098,19 @@
       this.emit({ k: 'slash', x: foes[i].x, y: foes[i].y, side: u.side, type: 'cart' });
     }
   };
-  P.breath = function (u, power, S2) {   // Dragon: fire on everything in front, in range
-    var foes = this.foes(u), n = 0;
+  P.chompWork = function (u, dt) {       // Dragon: every 10 s it eats the enemy in front; its fire is tripled for a while after
+    var C = F.CHOMP;
+    u.chompCD = (u.chompCD === undefined ? C.cool : u.chompCD) - dt; u.chompBuff = Math.max(0, (u.chompBuff || 0) - dt);
+    if (u.chompCD > 0) return;
+    var self = this, pick = null;
+    this.foes(u).forEach(function (o) { var d = (o.x - u.x) * u.dir; if (d >= -20 && d <= C.reach && (!pick || Math.abs(o.x - u.x) < Math.abs(pick.x - u.x))) pick = o; });
+    if (!pick) return;
+    if (pick.boss) this.hurt(pick, pick.max * 0.25, u); else this.kill(pick, u);
+    u.chompCD = C.cool; u.chompBuff = C.dur;
+    this.emit({ k: 'slash', x: pick.x, y: pick.y, side: u.side, type: 'dragon' });
+  };
+  P.breath = function (u, power0, S2) {   // Dragon: fire on everything in front, in range
+    var power = power0 * (u.chompBuff > 0 ? 1 + F.CHOMP.more : 1), foes = this.foes(u), n = 0;
     for (var i = 0; i < foes.length; i++) {
       var d = (foes[i].x - u.x) * u.dir; if (d < -30 || d > u.range) continue;
       this.hurt(foes[i], dmgFrom(power, { type: u.type }, foes[i]) * (1 - 0.4 * d / u.range), u); n++;
@@ -1104,10 +1118,18 @@
     for (var j = 0; j < this.structs.length; j++) { var s = this.structs[j]; if (s.side !== u.side && s.alive && s.targetable && (s.x - u.x) * u.dir > -30 && Math.abs(s.x - u.x) <= u.range + 30) this.hurtStruct(s, power * 1.5); }
     this.emit({ k: 'breath', x: u.x, y: u.y, dir: u.dir, range: u.range, side: u.side });
   };
-  P.quake = function (u, power) {        // Golem: a stomp that hurts and slows all near it
-    var foes = this.foes(u);
-    for (var i = 0; i < foes.length; i++) if (Math.abs(foes[i].x - u.x) < 130) { this.hurt(foes[i], dmgFrom(power * 0.6, { type: u.type }, foes[i]), u); foes[i].slow = 2.4; }
-    this.emit({ k: 'quake', x: u.x, y: u.y, r: 130 });
+  P.quakeWork = function (u, dt) {       // Golem: every 15 s a directional quake; enemies in front are hurt, pushed back and knocked down
+    var Q = F.QUAKE;
+    u.quakeCD = (u.quakeCD === undefined ? Q.cool : u.quakeCD) - dt;
+    if (u.quakeCD > 0) return;
+    var self = this, hit = this.foes(u).filter(function (o) { var d = (o.x - u.x) * u.dir; return d >= 0 && d <= Q.reach; });
+    if (!hit.length) return;
+    u.quakeCD = Q.cool;
+    hit.forEach(function (o) {
+      self.hurt(o, dmgFrom(u.atk * Q.dmg, { type: u.type }, o), u);
+      if (!o.boss && o.state !== 'dying') { o.x += u.dir * Q.push; o.state = 'fall'; o.t = 0; }   // knocked down: 0.55 s down, 0.45 s to get up
+    });
+    this.emit({ k: 'quake', x: u.x, y: u.y, r: Q.reach, side: u.side });
   };
 
   // the moment of a hit or a shot
@@ -1136,7 +1158,6 @@
     this.hurt(t, dm, u);
     if (D.drain) u.hp = Math.min(u.max, u.hp + dm);      // a bit drains what it hits
     this.emit({ k: 'slash', x: t.x, y: t.y, from: u.x, side: u.side, type: u.type });
-    if (D.power === 'quake') this.quake(u, power);
   };
   P.hitBase = function (amount) { this.hurtStruct(this.fort, amount); };
 

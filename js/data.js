@@ -149,13 +149,15 @@
   // Wizards teamwork: three or more wizards (mage, apprentice, battlemage) within area of each other charge one attack together.
   // After charge seconds the team unleashes one chain of lightning: it reaches up to reach away, then jumps up to jump between enemies.
   // It has links hits, and each extra wizard adds linkMore hits. Each hit is the team's average attack times linkAtk (plus linkAtkMore per extra wizard).
-  F.WIZ = { types: ['mage', 'apprentice', 'battlemage'], area: 260, min: 3, charge: 1.4, reach: 560, jump: 240, links: 4, linkMore: 2, maxLinks: 12, linkAtk: 2, linkAtkMore: 0.5, boss: 0.6 };
+  F.WIZ = { types: ['mage', 'apprentice', 'battlemage'], area: 260, min: 3, charge: 1.4, reach: 560, jump: 240, links: 4, linkMore: 2, maxLinks: 12, linkAtk: 1, maxFact: 24, boss: 0.6 };   // pooled damage is linkAtk x n! (n = wizards in the team), capped at maxFact
+  F.CHOMP = { cool: 10, reach: 70, more: 2, dur: 6 };     // Dragon: eats the enemy in front every 10 s; its fire does +200% (x3) for 6 s after
+  F.QUAKE = { cool: 15, reach: 240, push: 90, dmg: 0.6 }; // Golem: a directional quake every 15 s; enemies in front are hurt, pushed back and knocked down (1 s to get up)
   F.CHAMPS = {
-    dragon:  { name: 'Dragon', hp: 420, atk: 36, def: 10, range: 300, speed: 70, cd: 2.4, kind: 'ranged', fly: true, power: 'breath', scale: 1.5, info: 'Flies and breathes fire on everything in front of it.' },
+    dragon:  { name: 'Dragon', hp: 420, atk: 36, def: 10, range: 300, speed: 70, cd: 2.4, kind: 'ranged', fly: true, power: 'breath', scale: 1.5, info: 'Flies and breathes fire on everything in front of it. Every 10 seconds it eats the enemy in front, and its fire does triple damage for 6 seconds.' },
     king:    { name: 'King', hp: 620, atk: 30, def: 22, range: 56, speed: 50, cd: 1.0, kind: 'melee', power: 'rally', scale: 1.5, info: 'Rallies fighters near him: +30% attack and he heals them.' },
     cart:    { name: 'Felix the Cart', hp: 520, atk: 26, def: 28, range: 40, speed: 140, cd: 0.5, kind: 'melee', power: 'pierce', scale: 1.35, info: 'Rolls straight through the enemy and knocks them back.' },
     griffin: { name: 'Griffin', hp: 300, atk: 40, def: 6, range: 50, speed: 150, cd: 0.9, kind: 'melee', fly: true, hunts: true, charge: 1.6, scale: 1.35, power: 'dive', info: 'Flies over spears and dives on the back line.' },
-    golem:   { name: 'Golem', hp: 1100, atk: 34, def: 40, range: 52, speed: 28, cd: 1.8, kind: 'melee', power: 'quake', scale: 1.9, info: 'Stomps the ground and slows every enemy near it.' },
+    golem:   { name: 'Golem', hp: 1100, atk: 34, def: 40, range: 52, speed: 28, cd: 1.8, kind: 'melee', power: 'quake', scale: 1.9, info: 'Every 15 seconds it stomps a quake forward: enemies in front are hurt, pushed back and knocked down.' },
     necromancer: { name: 'Necromancer', hp: 380, atk: 16, def: 8, range: 260, speed: 34, cd: 1.5, kind: 'ranged', magic: true, power: 'raise', scale: 1.35, info: 'Raises the fighters that fall near it to fight for Felix.' },
     queen:   { name: 'Mushroom Queen', hp: 460, atk: 24, def: 18, range: 250, speed: 40, cd: 1.6, kind: 'ranged', splash: 75, proj: 'shroom', power: 'smash', scale: 1.6, info: 'Throws mushrooms that burst on a crowd. From level 2 her mushroom sledgehammer smashes everyone beneath it and poisons them: they cannot move or attack for 3 seconds.' },
     blob:    { name: 'Blob', hp: 640, atk: 14, def: 16, range: 40, speed: 40, cd: 0.9, kind: 'melee', power: 'split', scale: 1.7, info: 'Splits into ten bits that latch on and drain the Horde. Five kills and the bits join into one blob again.' },
