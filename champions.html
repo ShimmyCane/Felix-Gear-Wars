@@ -13,6 +13,7 @@
   .lede { margin: 0 0 14px; font-size: 0.95rem; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
   .card { background: #fffaf0; border: 2px solid #b48a3c; border-radius: 10px; padding: 8px; }
+  .card { margin: 0; max-width: none; box-shadow: none; }   /* the game stylesheet adds page-card spacing to .card; this page sets its own */
   .card h2 { font-size: 1.05rem; margin: 2px 0 2px; }
   .card .move { font-size: 0.8rem; color: #6a4a1c; margin: 0 0 6px; }
   .card p { font-size: 0.9rem; margin: 6px 0 0; line-height: 1.35; }
@@ -86,7 +87,7 @@
       u.x = 0; foes.forEach(function (f) { f.hp = 99999; f.x = 0; });
       ctx.clearRect(0, 0, cv.width, cv.height);
       ctx.save(); ctx.scale(cv.width / 440, cv.height / 360);
-      var ax = 200, ay = 300, fx = [300, 326, 352];
+      var ax = 200, ay = 320, fx = [300, 326, 352];
       foes.forEach(function (f, i) { Art.drawUnit(ctx, f, fx[i], ay, t); });
       Art.drawUnit(ctx, u, ax, ay, t);
       shots.forEach(function (s) {
