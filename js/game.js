@@ -145,6 +145,14 @@
         case 'arrowhit': sparks(e.x - scroll, Art.groundY(L.bf) - 24 + (e.y || 0), 4, '#ffffff'); break;
         case 'boom': var bx = e.x - scroll, by = Art.groundY(L.bf) + 10; ring(bx, by - 20, e.r * 0.7, '#ffcf70'); puff(bx, by - 10, 10, '#8b7d6a', e.r, 30); sparks(bx, by - 20, 14, '#ffb050'); Au.play('boom'); shake = Math.max(shake, e.kind === 'rocket' ? 5 : 8); break;
         case 'bolt': p = gearPos(e.c, e.r); bolts.push({ x1: e.x - scroll + (Math.random() - 0.5) * 30, y1: L.bf.y - 20, x2: e.x - scroll, y2: Art.groundY(L.bf) + 10 + e.y, t: 0 }); Au.play('lightning'); ring(e.x - scroll, Art.groundY(L.bf), 40, '#fffbc0'); sparks(e.x - scroll, Art.groundY(L.bf) - 20, 10, '#fffbc0'); break;
+        case 'chain': for (var chI = 1; chI < e.pts.length; chI++) {         // a team's chain of lightning: each link flashes after the one before
+            var chA = e.pts[chI - 1], chB = e.pts[chI], chY = Art.groundY(L.bf) + 10;
+            bolts.push({ x1: chA[0] - scroll, y1: chY + chA[1], x2: chB[0] - scroll, y2: chY + chB[1], t: 0, d: chI * 0.05 });
+            ring(chB[0] - scroll, Art.groundY(L.bf), 40, '#fffbc0'); sparks(chB[0] - scroll, Art.groundY(L.bf) - 20, 8, '#fffbc0');
+          } Au.play('lightning'); shake = Math.max(shake, 5); break;
+        case 'smash': var smx = e.x - scroll, smy = Art.groundY(L.bf);     // the Mushroom Queen's hammer comes down: a purple shock and poison dust
+          ring(smx, smy, e.r * 0.8, '#c59bff'); ring(smx, smy, e.r * 0.45, '#ffffff'); puff(smx, smy - 6, 14, '#9b6fd6', e.r, 30); sparks(smx, smy - 30, 14, '#d9b8ff');
+          floatText(smx, smy - 100, 'SMASH!', '#d9b8ff'); Au.play('boom'); shake = Math.max(shake, 10); break;
         case 'launch': p = gearPos(e.c, e.r); sparks(p[0], p[1], 10, '#ffd070'); Au.play('launch'); break;
         case 'coin': coinFly(e.x - scroll, Art.groundY(L.bf) - 40 + e.y, e.n); floatText(e.x - scroll, Art.groundY(L.bf) - 100, '+' + e.n, '#ffe27a'); Au.play('coin'); break;
         case 'die': puff(e.x - scroll, Art.groundY(L.bf) - 20, e.boss ? 18 : 6, '#e8dfc8', 30, 30); if (e.boss) { shake = 12; Au.play('boom'); } break;
@@ -338,7 +346,8 @@
     }
     // lightning
     for (i = 0; i < bolts.length; i++) {
-      var b = bolts[i], a = 1 - b.t / 0.28; c.save(); c.globalAlpha = Math.max(0, a); c.lineJoin = 'round';
+      var b = bolts[i]; if (b.t < (b.d || 0)) continue;     // a chain link waits for its turn
+      var a = 1 - (b.t - (b.d || 0)) / 0.28; c.save(); c.globalAlpha = Math.max(0, a); c.lineJoin = 'round';
       var segs = 9, pts = [[b.x1, b.y1]];
       for (var k = 1; k < segs; k++) pts.push([b.x1 + (b.x2 - b.x1) * k / segs + (Math.sin(k * 12.9 + b.x2) * 26), b.y1 + (b.y2 - b.y1) * k / segs]);
       pts.push([b.x2, b.y2]);
@@ -447,7 +456,7 @@
       else { q.vy += q.g * dt; q.x += q.vx * dt; q.y += q.vy * dt; }
       if (q.life <= 0) parts.splice(i, 1);
     }
-    for (i = bolts.length - 1; i >= 0; i--) { bolts[i].t += dt; if (bolts[i].t > 0.28) bolts.splice(i, 1); }
+    for (i = bolts.length - 1; i >= 0; i--) { bolts[i].t += dt; if (bolts[i].t > 0.28 + (bolts[i].d || 0)) bolts.splice(i, 1); }
     if (banner) { banner.t += dt; if (banner.t > 2.6) banner = null; }
     shake = Math.max(0, shake - dt * 30); redFlash = Math.max(0, redFlash - dt * 1.8); beat = Math.max(0, beat - dt * 4);
     if (cfg && cfg.free && sim.waveIdx + 1 > (P[bestKey(cfg)] || 0)) { P[bestKey(cfg)] = sim.waveIdx + 1; }

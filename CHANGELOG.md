@@ -2,6 +2,12 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.19.9
+
+- **Mushroom Queen (champion).** A big fighter in a red spotted mushroom cap. Basic attack: she throws mushrooms that burst on a crowd (area damage). From merge level 2 her mushroom sledgehammer smashes everyone beneath it every 6 seconds (`F.QUEEN`), and the enemies that can move are poisoned for 3 seconds: they cannot move or attack. Bosses are hit but not poisoned. She joins the boss gear's pool (`F.CHAMP_ORDER`).
+- **Wizards teamwork.** Three or more wizards (mage, apprentice, battlemage) within 260 of each other charge one attack together (1.4 seconds), then unleash one chain of lightning (`F.WIZ`). It reaches 560 and jumps 240 between enemies, with 4 hits (plus 2 for each wizard beyond three, 12 at most). The team waits one full reload afterwards. A lone wizard still fires single shots.
+- **Art:** the queen's drawing, the thrown mushroom, the chain of lightning (links flash one after another), the charging glow on wizards, and the poison spores over a paralysed fighter.
+
 ## 0.19.8
 
 - **Campaign 2, notes of 6 Dec:**

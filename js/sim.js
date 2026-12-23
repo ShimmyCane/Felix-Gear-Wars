@@ -929,6 +929,7 @@
     if (u.order && u.side === 'ally' && this.runOrder(u, dt)) return;      // a commanded unit moves on its own orders
     if (u.state === 'fall') { if (u.t >= 0.55) { u.state = 'getup'; u.t = 0; this.emit({ k: 'land', x: u.x, y: u.y, side: u.side }); } return; }
     if (u.state === 'getup') { u.anim = 'getup'; if (u.t >= 0.45) { u.state = 'go'; u.t = 0; } return; }
+    if (u.para > 0) { u.para -= dt; u.anim = 'idle'; return; }        // poisoned by the Mushroom Queen's smash: cannot move or attack
     var D = F.UNITS[u.type];
     if (u.slow > 0) u.slow -= dt;
     var spd = u.speed * (u.slow > 0 ? 0.4 : 1);
@@ -938,6 +939,7 @@
     if (D.power === 'rally') this.rally(u, dt);
     if (D.power === 'heal') { u.healT -= dt; if (u.healT <= 0) { u.healT = 2.2; this.healAround(u); } }
     if (D.power === 'pierce') this.cartHit(u, dt);
+    if (D.power === 'smash' && u.level >= F.QUEEN.level) this.smashWork(u, dt);
     if (D.convert && u.side === 'ally') this.monkWork(u, dt);
     if (u.bulwark > 0) u.bulwark -= dt;
     if (u.flankCD > 0) u.flankCD -= dt; if (u.flankT > 0) u.flankT -= dt;
@@ -972,6 +974,7 @@
         else if (u.retreat && (!near || u.hp >= 0.8 * u.max)) u.retreat = false;
       }
     }
+    if (u.charging && !(target && Math.abs(target.x - u.x) <= u.range)) { u.charging = false; u.teamT = 0; }   // the team charge is dropped when the target is out of reach
     if (u.hold && u.side === 'ally' && !(target && Math.abs(target.x - u.x) <= u.range)) { u.anim = 'idle'; return; }   // guarding: no advance without an enemy in reach
     if (u.retreat && u.x > 110 && !(target && Math.abs(target.x - u.x) <= u.range)) {
       u.x -= dir * spd * dt; u.anim = 'walk';                     // fall back toward the castle and the other fighters
@@ -979,6 +982,8 @@
       dist = st ? Math.abs(st.x - u.x) : Math.abs(target.x - u.x);
       if (!st && dist > u.range) {
         u.x += dir * spd * dt; u.anim = 'walk';
+      } else if (u.cd <= 0 && !st && this.teamCharge(u, dt)) {
+        // a wizard in a team of three or more charges with the others; teamCharge sets the animation
       } else if (u.cd <= 0) {
         u.anim = 'attack'; u.at = 0; u.hitDone = false; u.tgt = st ? 0 : target.id; u.tgtS = st ? st.id : 0; u.cd = u.cdMax;
       } else u.anim = 'idle';
@@ -996,6 +1001,68 @@
       if (this.lives <= 0) { this.lives = 0; this.status = 'lost'; this.emit({ k: 'end', win: false }); }
     }
     if (u.x < 40) u.x = 40; if (u.x > this.world - 20) u.x = this.world - 20;
+  };
+
+  // ---- the Mushroom Queen's smash: everyone beneath the hammer is hurt, and the enemies that can move are poisoned for a while
+  P.smashWork = function (u, dt) {
+    var Q = F.QUEEN, self = this;
+    u.smashCD = (u.smashCD || 0) - dt; u.smashT = Math.max(0, (u.smashT || 0) - dt);
+    if (u.smashCD > 0) return;
+    var foes = this.foes(u).filter(function (o) { return Math.abs(o.x - u.x) <= Q.smashR; });
+    if (!foes.length) return;
+    u.smashCD = Q.cool; u.smashT = Q.swing;
+    foes.forEach(function (o) {
+      self.hurt(o, dmgFrom(u.atk * Q.mul, { type: u.type }, o), u);
+      if (self.canMove(u, o)) o.para = Math.max(o.para || 0, Q.para);
+    });
+    this.emit({ k: 'smash', x: u.x, y: u.y, r: Q.smashR });
+  };
+
+  // ---- wizards teamwork: three or more wizards close together charge one attack, then unleash it together as a chain of lightning
+  P.teamMates = function (u) {
+    var out = [], W = F.WIZ;
+    for (var i = 0; i < this.units.length; i++) {
+      var o = this.units[i];
+      if (o.side === u.side && W.types.indexOf(o.type) >= 0 && !o.dead && o.state !== 'dying' && o.state !== 'fall' && Math.abs(o.x - u.x) <= W.area) out.push(o);
+    }
+    return out;
+  };
+  // Returns true while this wizard is busy with the team's charge (it then does not fire a shot of its own).
+  P.teamCharge = function (u, dt) {
+    var W = F.WIZ;
+    if (u.side !== 'ally' || W.types.indexOf(u.type) < 0) return false;
+    var mates = this.teamMates(u), n = mates.length, i, self = this;
+    if (n < W.min) { u.charging = false; u.teamT = 0; return false; }
+    u.charging = true; u.teamT = (u.teamT || 0) + dt; u.anim = 'idle';
+    if (u.teamT < W.charge) return true;
+    // the charge is full: the chain's reach and hits grow with every extra wizard in the team
+    var extra = n - W.min, links = Math.min(W.maxLinks, W.links + W.linkMore * extra), avg = 0;
+    for (i = 0; i < n; i++) avg += mates[i].atk;
+    avg /= n;
+    var linkAtk = avg * (W.linkAtk + W.linkAtkMore * extra);
+    var near = this.foes(u).filter(function (o) { return !o.hidden && Math.abs(o.x - u.x) <= W.reach; })
+      .sort(function (a, b) { return Math.abs(a.x - u.x) - Math.abs(b.x - u.x); });
+    var hit = [], cur = u.x;
+    while (hit.length < links) {
+      var next = null, best = Infinity;
+      for (i = 0; i < near.length; i++) {
+        var f = near[i], d = Math.abs(f.x - cur);
+        if (hit.indexOf(f) < 0 && d <= (hit.length ? W.jump : W.reach) && d < best) { best = d; next = f; }
+      }
+      if (!next) break;
+      hit.push(next); cur = next.x;
+    }
+    if (!hit.length) { u.charging = false; u.teamT = 0; return false; }
+    var pts = [[u.x, -70]];
+    hit.forEach(function (o) {
+      self.hurt(o, dmgFrom(linkAtk, { type: u.type }, o) * (o.boss ? W.boss : 1), u);
+      pts.push([o.x, o.y]);
+    });
+    // the whole team spends its charge on this one attack: no member fires a shot of its own, and all wait a full reload
+    for (i = 0; i < n; i++) { var m = mates[i]; if (m.charging) { m.charging = false; m.teamT = 0; m.cd = m.cdMax; } }
+    u.anim = 'attack'; u.at = 0; u.hitDone = true;     // the release is this wizard's swing: no single shot is fired
+    this.emit({ k: 'chain', pts: pts, n: n });
+    return true;
   };
 
   // ---- champion powers --------------------------------------------------------------------------------------------
@@ -1051,7 +1118,7 @@
     if (D.kind === 'ranged') {
       var tx = S2 ? S2.x : t.x, ty = S2 ? 0 : t.y;
       var dist = Math.abs(tx - u.x);
-      var kind = u.type === 'archer' ? 'arrow' : (u.type === 'mage' || D.magic) ? 'bolt' : 'stone';
+      var kind = D.proj || (u.type === 'archer' ? 'arrow' : (u.type === 'mage' || D.magic) ? 'bolt' : 'stone');
       var speed = kind === 'arrow' ? 520 : kind === 'bolt' ? 420 : 300;
       this.proj.push({ id: this.nid++, kind: kind, x0: u.x, y0: u.y, x1: tx, y1: ty, t: 0, dur: Math.max(0.2, dist / speed), side: u.side,
         owner: { type: u.type, atk: power, magic: !!D.magic }, tgt: t ? t.id : 0, tgtS: S2 ? S2.id : 0, base: false, splash: (D.splash || 0) * (u.boss ? 1.4 : 1), boss: u.boss });
