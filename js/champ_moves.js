@@ -1,5 +1,5 @@
-// Felix Gear Wars: the move picker. Three attacks (A1 to A3) and three specials (B1 to B3) for every champion, so
-// Jimmy can choose. Used by moves.html only; the game plays the moves in champ_art.js until a pick is moved there.
+// Felix Gear Wars: the champion moves, three of tier A and three of tier B each. Drawing only: the game's rules for them
+// (how long, when they land, what they do) are F.MOVES in data.js. moves.html shows them all; the game plays them with play().
 //
 // A move: { name, dur (seconds), a|sp (play the rig's own attack or special), keys (or a pose timeline of its own),
 //   st(s) extra rig settings, body(s) {x, y, rot, sx, sy} to fling the whole champion about, hide(s),
@@ -426,5 +426,31 @@
   }
   function punchPose(s, fsz) { var p = H.kf(s, Art.champ.punchKeys); p.fs = fsz; return p; }
 
-  Art.moves = { W: W, H: HGT, LOOP: LOOP, types: Object.keys(MOVES), list: MOVES, draw: draw };
+  Object.keys(MOVES).forEach(function (type) { ['A', 'B'].forEach(function (slot) { MOVES[type][slot].forEach(function (m, i) { m.dur = F.MOVES.set[type][slot][i][0]; }); }); });
+
+  // in the game: the champion, its move and the move's name, at screen point sx, sy. Returns false when no move is playing.
+  function play(c, u, sx, sy, t) {
+    if (!u.move || !(u.mvT > 0) || u.smashT > 0 || u.state !== 'go') return false;
+    var m = MOVES[u.type][u.move.tier][u.move.n], s = clamp(1 - u.mvT / u.mvDur), face = (u.facing || u.dir) < 0 ? -1 : 1, f = u.scale / F.UNITS[u.type].scale;
+    var d = Math.max(120, Math.abs(u.mvX - u.x) / f), E = { X: [d - 34, d, d + 34] };
+    var stx = { a: -1, sp: -1, smash: -1 };
+    if (m.keys) stx.pose = H.kf(s, m.keys); else if (m.a) stx.a = s; else if (m.sp) stx.sp = s;
+    var ex = m.st ? m.st(s) : null; if (ex) for (var key in ex) stx[key] = ex[key];
+    if (m.hs) stx.pose = queenSmashPose(s, stx, m.hs(s));
+    if (m.fsz) stx.pose = punchPose(s, m.fsz(s));
+    var effect = function (fn) { if (!fn) return; c.save(); c.translate(sx, sy); c.scale(face * f, f); fn(c, s, E, t); c.restore(); };
+    effect(m.under);
+    if (!(m.hide && m.hide(s))) {
+      var b = m.body ? m.body(s) : null;
+      c.save();
+      if (b) { c.translate(sx, sy); c.scale(face, 1); c.translate((b.x || 0) * f, (b.y || 0) * f); if (b.rot) { c.translate(0, -80 * f); c.rotate(b.rot); c.translate(0, 80 * f); } c.scale(b.sx === undefined ? 1 : b.sx, b.sy === undefined ? 1 : b.sy); c.scale(face, 1); c.translate(-sx, -sy); }
+      u.stx = stx; Art.drawUnit(c, u, sx, sy, t); u.stx = null; c.restore();
+    }
+    effect(m.over);
+    c.save(); c.font = 'bold 13px Georgia, serif'; c.textAlign = 'center'; c.lineWidth = 3; c.strokeStyle = Art.ink; c.fillStyle = u.move.tier === 'B' ? '#ffd75a' : '#ffffff';
+    var label = u.move.tier + (u.move.n + 1) + ' ' + m.name; var ly = sy - 100 * u.scale * 1.3 - 45 + (u.fly ? Art.flyY(u, t) : 0); c.strokeText(label, sx, ly); c.fillText(label, sx, ly); c.restore();
+    return true;
+  }
+
+  Art.moves = { W: W, H: HGT, LOOP: LOOP, types: Object.keys(MOVES), list: MOVES, draw: draw, play: play };
 })();

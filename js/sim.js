@@ -450,6 +450,7 @@
     var u = { id: this.nid++, side: side, type: type, level: level, boss: !!boss, x: x, y: this.rnd() * 52, hp: hp, max: hp, atk: atk, def: def,
       range: d.range * boost * (boss || level >= F.BIG_LEVEL ? 1.25 : 1), boost: boost, big: level >= F.BIG_LEVEL, minRange: d.minRange || 0, speed: spd, cdMax: d.cd, cd: 0.3 + this.rnd() * 0.4, state: 'fall', t: 0,
       anim: 'fall', at: 0, hitDone: false, special: special, champ: !!d.champ, fly: !!d.fly, slow: 0, healT: 1.2, tgt: 0, dir: side === 'ally' ? 1 : -1, scale: sc, charged: false, flash: 0, phase: this.rnd() * 6.28, dead: false, vx: 0 };
+    if (side === 'ally' && F.MOVES.set[type]) u.move = this.rollMove(type, level);
     u.lane = 0; this.units.push(u); return u;
   };
 
@@ -931,6 +932,7 @@
     if (u.order && u.side === 'ally' && this.runOrder(u, dt)) return;      // a commanded unit moves on its own orders
     if (u.state === 'fall') { if (u.t >= 0.55) { u.state = 'getup'; u.t = 0; this.emit({ k: 'land', x: u.x, y: u.y, side: u.side }); } return; }
     if (u.state === 'getup') { u.anim = 'getup'; if (u.t >= 0.45) { u.state = 'go'; u.t = 0; u.knocked = false; } return; }
+    if (u.burnT > 0) { u.burnT -= dt; u.hp -= u.burn * dt; if (u.hp <= 0) { this.kill(u, null); return; } }
     if (u.para > 0) { u.para -= dt; u.anim = 'idle'; return; }        // poisoned by the Mushroom Queen's smash: cannot move or attack
     var D = F.UNITS[u.type];
     if (u.slow > 0) u.slow -= dt;
@@ -954,14 +956,23 @@
     if (u.side === 'ally' && D.power === 'build') this.buildWork(u, dt);
     if (u.raiseCD > 0) u.raiseCD -= dt;
     if (u.champ && u.hp < u.max) u.hp = Math.min(u.max, u.hp + F.CHAMP_REGEN * u.max * dt);
-    if (D.power === 'split' && !u.split) this.split(u);
+    if (D.power === 'split' && !u.split && !u.move) this.split(u);   // Felix's blob splits as one of its moves instead
     if (u.level >= 3 && u.side === 'ally' && !u.skillUsed && F.SKILLS[u.type]) {
       var SK = F.SKILLS[u.type];
       var ready = u.type === 'monk' ? this.woundedNear(u, SK.radius) : this.skillFoes(u, SK.trigger).length;   // a monk blesses a hurt ally: its conversion would take the enemies
       if (!ready && u.type === 'mage' && SK.reach) ready = this.rainTargets(u, SK.reach).length;   // a catapult in reach
       if (ready) { u.skillUsed = true; this.useSkill(u, SK); }
     }
-    if (u.anim === 'attack') {
+    if (u.mvT > 0) {                                             // a champion's move is playing: it lands once, part way through
+      u.mvT -= dt;
+      if (!u.mvDone && u.mvT <= u.mvDur * (1 - F.MOVES.set[u.type][u.move.tier][u.move.n][1])) { u.mvDone = true; this.moveLand(u); }
+      if (u.mvT <= 0) u.anim = 'idle';
+      if (D.power !== 'pierce') return;                           // Felix the Cart keeps rolling while it shows off
+    } else if (u.move && D.power === 'pierce' && u.cd <= 0) {
+      var near0 = this.foes(u).filter(function (o) { var d = (o.x - u.x) * u.dir; return d >= -20 && d <= 200 && o.state !== 'fall' && !o.fly; })[0];
+      if (near0) this.startMove(u, near0, null);
+    }
+    if (u.anim === 'attack' && !(u.mvT > 0)) {
       u.at += dt;
       var wind = Math.min(0.5, u.cdMax * 0.45) * 0.7;
       if (!u.hitDone && u.at >= wind) { u.hitDone = true; this.fire(u); }
@@ -991,7 +1002,8 @@
       } else if (u.cd <= 0 && !st && this.teamCharge(u, dt)) {
         // a wizard in a team of three or more charges with the others; teamCharge sets the animation
       } else if (u.cd <= 0) {
-        u.anim = 'attack'; u.at = 0; u.hitDone = false; u.tgt = st ? 0 : target.id; u.tgtS = st ? st.id : 0; u.cd = u.cdMax;
+        if (u.move) this.startMove(u, target, st);
+        else { u.anim = 'attack'; u.at = 0; u.hitDone = false; u.tgt = st ? 0 : target.id; u.tgtS = st ? st.id : 0; u.cd = u.cdMax; }
       } else u.anim = 'idle';
       u.facing = Math.sign((st ? st.x : target.x) - u.x) || u.dir;
     } else {
@@ -1107,6 +1119,50 @@
       this.emit({ k: 'slash', x: foes[i].x, y: foes[i].y, side: u.side, type: 'cart' });
     }
   };
+  // ---- champion moves (F.MOVES) -------------------------------------------------------------
+  P.rollMove = function (type, level) {
+    var M = F.MOVES, tier = this.rnd() < M.bChance[Math.min(level, M.bChance.length - 1)] ? 'B' : 'A', q = this.rnd(), n = 0;
+    while (n < M.pick.length - 1 && q >= M.pick[n]) { q -= M.pick[n]; n++; }
+    return { tier: tier, n: n };
+  };
+  P.startMove = function (u, target, struct) {
+    var m = F.MOVES.set[u.type][u.move.tier][u.move.n];
+    u.mvDur = u.mvT = Math.max(u.cdMax, m[0]); u.mvDone = false; u.mvX = struct ? struct.x : target.x; u.tgtS = struct ? struct.id : 0;
+    u.cd = u.mvDur; u.anim = 'attack'; u.at = 0; u.hitDone = true;
+  };
+  P.moveLand = function (u) {
+    var M = F.MOVES, m = M.set[u.type][u.move.tier][u.move.n], D = F.UNITS[u.type], fx = m[2], r = m[3], self = this;
+    // a long move lands as much damage as the quick attacks it replaces, times its rank
+    var power = u.atk * (u.mvDur / D.cd) * M.dmg[u.move.tier][u.move.n] * this.rallyMult(u) * (u.chompBuff > 0 ? 1 + F.CHOMP.more : 1);
+    var list = this.foes(u).filter(function (o) {
+      if (o.state === 'fall' || (o.fly && D.kind === 'melee' && !u.fly)) return false;
+      var d = (o.x - u.x) * u.dir; return r ? Math.abs(o.x - u.mvX) <= r : d >= -30 && d <= u.range + 40;
+    }).sort(function (a, b) { return Math.abs(a.x - u.x) - Math.abs(b.x - u.x); });
+    if ((fx === 'eat' || fx === 'swallow' || fx === 'undead') && !(this.t < (u.bigAt || 0))) {
+      var left = fx === 'eat' ? 1 : 3, took = 0;
+      list.forEach(function (o) {
+        if (took >= left || o.boss || o.champ) return; took++;
+        if (fx === 'undead') { o.side = 'ally'; o.dir = 1; o.facing = 1; o.ghost = true; o.anim = 'walk'; o.tgt = 0; self.emit({ k: 'convert', x: o.x, y: o.y, unit: o.id }); }
+        else { self.kill(o, u); o.dead = true; }          // gone down the hatch: no body left behind
+      });
+      if (took) u.bigAt = this.t + M.bigCool;
+      list = list.filter(function (o) { return !o.dead && o.side !== u.side; });
+    }
+    var dealt = 0;
+    list.forEach(function (o) {
+      var dm = dmgFrom(power, { type: u.type, magic: !!D.magic }, o); dealt += Math.min(dm, o.hp);
+      self.hurt(o, dm, u);
+      if (o.dead || o.state === 'dying') return;
+      if (fx === 'burn') { o.burnT = M.burn.time; o.burn = dm * M.burn.share; }
+      if (o.boss || o.champ) return;
+      if (fx === 'stun') o.para = Math.max(o.para || 0, M.stun);
+      if (M.push[fx]) { o.x += u.dir * M.push[fx]; o.state = 'getup'; o.anim = 'getup'; o.t = fx === 'launch' ? -0.55 : -0.15; o.knocked = true; }
+    });
+    for (var j = 0; j < this.structs.length; j++) { var s = this.structs[j]; if (s.side !== u.side && s.alive && s.targetable && (r ? Math.abs(s.x - u.mvX) <= r : (s.x - u.x) * u.dir > -30 && Math.abs(s.x - u.x) <= u.range + 30)) this.hurtStruct(s, power * (D.siege || 1)); }
+    if (fx === 'drain') u.hp = Math.min(u.max, u.hp + dealt * M.drain);
+    if (fx === 'heal') this.allies(u).forEach(function (a) { if (Math.abs(a.x - u.x) <= 360 * u.boost) a.hp = Math.min(a.max, a.hp + a.max * M.heal); });
+  };
+
   // for the drawing only: the champion's special is playing for dur seconds. No rule reads it.
   P.show = function (u, dur) { u.spT = dur; u.spDur = dur; };
   P.chompWork = function (u, dt) {       // Dragon: every 10 s it eats the enemy in front; its fire is tripled for a while after
