@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felix Gear Wars: pick the champion moves</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  html, body { height: auto; overflow: auto; background: #f6ecd0; color: #3a2a12; }
+  body { margin: 0; padding: 14px 14px 60px; font-family: Georgia, serif; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  h2 { font-size: 1.2rem; margin: 18px 0 6px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+  figure { margin: 0; }
+  figcaption { font-size: 0.9rem; font-weight: bold; margin: 0 0 2px; }
+  canvas { width: 100%; height: auto; border-radius: 6px; display: block; }
+</style>
+</head>
+<body>
+<a href="index.html"><span aria-hidden="true">&larr;</span> Back to the game</a>
+<h1>Pick the champion moves</h1>
+<p>A is the everyday attack, B is the special. Name your picks like "Unicorn A2" or "Golem B1".</p>
+<div id="out"></div>
+<script src="js/data.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/art.js"></script>
+<script src="js/champ_art.js"></script>
+<script src="js/champ_moves.js"></script>
+<script>
+(function () {
+  var M = Art.moves, out = document.getElementById('out'), views = [];
+  M.types.forEach(function (type) {
+    var name = FGW.CHAMPS[type].name, h = document.createElement('h2'); h.textContent = name; out.appendChild(h);
+    var grid = document.createElement('div'); grid.className = 'grid'; out.appendChild(grid);
+    ['A', 'B'].forEach(function (slot) {
+      M.list[type][slot].forEach(function (m, i) {
+        var fig = document.createElement('figure'), cap = document.createElement('figcaption'), cv = document.createElement('canvas');
+        cap.textContent = slot + (i + 1) + ' · ' + m.name; cv.width = M.W; cv.height = M.H; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', name + ' ' + slot + (i + 1) + ': ' + m.name);
+        fig.appendChild(cap); fig.appendChild(cv); grid.appendChild(fig);
+        views.push({ cv: cv, ctx: cv.getContext('2d'), type: type, slot: slot, n: i + 1 });
+      });
+    });
+  });
+  // only the canvases on screen are redrawn: there are fifty-four of them
+  var seen = new Set(); var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); }); });
+  views.forEach(function (v) { io.observe(v.cv); });
+  var t0 = performance.now();
+  (function frame(now) {
+    var t = ((now || t0) - t0) / 1000;
+    views.forEach(function (v) { if (seen.has(v.cv)) M.draw(v.ctx, v.type, v.slot, v.n, t); });
+    requestAnimationFrame(frame);
+  })();
+})();
+</script>
+</body>
+</html>

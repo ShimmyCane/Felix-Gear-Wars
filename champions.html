@@ -11,7 +11,7 @@
   body { margin: 0; padding: 16px 16px 60px; font-family: Georgia, serif; }
   h1 { font-size: 1.5rem; margin: 0 0 4px; }
   .lede { margin: 0 0 14px; font-size: 0.95rem; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 14px; }
   .card { background: #fffaf0; border: 2px solid #b48a3c; border-radius: 10px; padding: 8px; }
   .card { margin: 0; max-width: none; box-shadow: none; }   /* the game stylesheet adds page-card spacing to .card; this page sets its own */
   .card h2 { font-size: 1.05rem; margin: 2px 0 2px; }
@@ -20,88 +20,132 @@
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .pair figure { margin: 0; }
   .pair figcaption { font-size: 0.8rem; font-weight: bold; color: #6a4a1c; margin: 0 0 2px; }
-  canvas { width: 100%; height: auto; background: linear-gradient(#bfe3f2, #f1e6c4 70%, #8fc57a 70%); border-radius: 6px; display: block; }
+  canvas { width: 100%; height: auto; border-radius: 6px; display: block; }
   a.back { display: inline-block; margin-bottom: 10px; color: #6a4a1c; }
 </style>
 </head>
 <body>
 <a class="back" href="index.html"><span aria-hidden="true">&larr;</span> Back to the game</a>
 <h1>Champion moves</h1>
-<p class="lede">Each champion attacks three opponents in place. Level 1 is on the left, Level 2 on the right. Level 2 makes a champion stronger and a little larger; only the Mushroom Queen's smash needs level 2. Everything is drawn live with the game's own drawing code; nothing here is an image file.</p>
+<p class="lede">On each card: the everyday attack on the left, the special on the right, at the speed they play in the game. Everything is drawn live with the game's own drawing code; nothing here is an image file.</p>
+<p class="lede"><a href="moves.html">Pick the next moves: three attacks and three specials for each champion</a></p>
 <div class="grid" id="grid"></div>
 <script src="js/data.js"></script>
 <script src="js/sim.js"></script>
 <script src="js/art.js"></script>
+<script src="js/champ_art.js"></script>
 <script>
 (function () {
   // The text for each champion: what the base attack looks like and what the special does.
   var INFO = {
     queen:       { title: 'Mushroom Queen', base: 'Attack: mushroom throw', special: 'Power, from level 2: SMASH', text: 'A big queen in a cream gown and a red mushroom cap. She throws mushrooms that burst on a crowd. From level 2 she raises her mushroom sledgehammer with both hands, leans back, then drives forward and brings it down. Everyone beneath the hammer is hurt, and the enemies that can move are poisoned: they cannot move or attack for three seconds.' },
-    dragon:      { title: 'Dragon', base: 'Attack: fire breath', special: '', text: 'A green dragon with red wings. It flies, its neck lunges forward on each breath, and fire pours from its jaws over everything in front of it.' },
+    dragon:      { title: 'Dragon', base: 'Attack: fire breath', special: 'Power: chomp', text: 'A green dragon with red wings. It rears back, breathes in, then throws its neck forward and pours fire over everything in front of it. Every ten seconds it snaps up the enemy in front and swallows it, and its fire burns three times as hot for a while.' },
     king:        { title: 'King', base: 'Attack: sword chop', special: 'Power: rally and heal', text: 'A king in a purple robe with a gold crown. He raises his sword over his head and chops down through the line. Fighters near him are healed and hit harder.' },
-    cart:        { title: 'Felix the Cart', base: 'Attack: ram', special: 'Power: rolls through the enemy', text: 'Felix\'s cart on two big wheels. It rams forward on each strike and rolls straight through the enemy line, knocking everything it passes back.' },
+    cart:        { title: 'Felix the Cart', base: 'Attack: ram', special: 'Power: wheelie and charge', text: 'Felix\'s cart on two big wheels. It rams forward on each strike and rolls straight through the enemy line, knocking everything it passes back.' },
     griffin:     { title: 'Griffin', base: 'Attack: talon strike', special: 'Power: dives on the back line', text: 'A lion with eagle wings. Its foreleg winds up and its talons strike. It flies over the spears and dives on the back line.' },
-    golem:       { title: 'Golem', base: 'Attack: stone fist', special: 'Power: quake', text: 'A stone giant with moss on its shoulders. Its fist winds up over its head and slams down. Its stomp shakes the ground and slows every enemy near it.' },
+    golem:       { title: 'Golem', base: 'Attack: stone fist', special: 'Power: quake', text: 'A stone giant with moss on its shoulders. Its attack is a wind-up punch. Every fifteen seconds it leaps, brings both fists down, and sends a line of rock spikes forward that throws enemies back and knocks them down.' },
     unicorn:     { title: 'Unicorn', base: 'Attack: magic bolt', special: 'Power: rainbow heal', text: 'A white unicorn with a rainbow mane. It lunges as it fires magic bolts from a distance, and its rainbow heals every fighter near it.' },
     necromancer: { title: 'Necromancer', base: 'Attack: dark bolt', special: 'Power: raise the fallen', text: 'A robed necromancer with a skull on its staff. It fires dark bolts from a distance. Enemies that fall near it rise to fight for Felix, at half health, one at a time every three seconds.' },
     blob:        { title: 'Blob', base: 'Attack: lunge', special: 'Power: split into bits', text: 'A big green jelly. It lands, then splits into ten bits that latch on and drain the Horde. Five kills by the bits join them back into one blob, which squashes and lunges a pseudopod at the line.' }
   };
   var ORDER = ['queen', 'dragon', 'king', 'cart', 'griffin', 'golem', 'unicorn', 'necromancer', 'blob'];
-  var grid = document.getElementById('grid');
+  // z: how far the scene is zoomed out so the whole motion fits; ax: where the champion stands;
+  // foe: how far ahead its first target is; dur: seconds the special plays (as in sim.js); hit: the moment it lands (0..1)
+  var SHOW = {
+    queen:       { z: 0.86, ax: 150, foe: 128, dur: 1.6, hit: 0.56 },
+    dragon:      { z: 0.78, ax: 180, foe: 200, dur: 1.3, hit: 0.44 },
+    king:        { z: 0.90, ax: 170, foe: 100, dur: 1.4, hit: 0.42 },
+    cart:        { z: 0.90, ax: 150, foe: 140, dur: 1.2, hit: 0.55 },
+    griffin:     { z: 0.82, ax: 160, foe: 122, dur: 1.1, hit: 0.56 },
+    golem:       { z: 0.72, ax: 160, foe: 150, dur: 1.6, hit: 0.58 },
+    unicorn:     { z: 0.82, ax: 180, foe: 210, dur: 1.6, hit: 0.40 },
+    necromancer: { z: 0.95, ax: 210, foe: 190, dur: 1.5, hit: 0.48 },
+    blob:        { z: 0.86, ax: 180, foe: 126, dur: 2.2, hit: 0.28 }
+  };
+  var W = 520, H = 390, GROUND = 344, LOOP = 3.0, FLOOR_Y = GROUND, F = globalThis.FGW, cast = {}, level = 1;
+  function actors(type) {
+    if (cast[type]) return cast[type];
+    var sim = new F.Sim(F.levelConfig(8, 1), { noEvents: true, seed: 5 });
+    var make = function (side, t) { var u = sim.makeUnit(side, t, 1, 0, false); u.state = 'go'; u.anim = 'idle'; u.phase = 0; u.champ = false; u.special = false; return u; };
+    var u = make('ally', type); u.facing = 1; u.dir = 1;
+    var foes = [0, 1, 2].map(function (i) { var f = make('enemy', 'spearman'); f.facing = -1; f.dir = -1; f.id = 11 + i * 7; f.phase = i * 1.7; return f; });
+    return (cast[type] = { u: u, foes: foes });
+  }
+  // one frame of one champion at time t; mode is 'attack' or 'special'. The same t always draws the same frame.
+  function draw(ctx, type, mode, t) {
+    var S = SHOW[type], A = actors(type), u = A.u, smash = type === 'queen' && mode === 'special';
+    var sinceHit = -1, tt = t % LOOP;
+    u.level = level; u.anim = 'idle'; u.spT = 0; u.smashT = 0; u.at = 0;
+    var dur = Math.min(0.55, u.cdMax * 0.5);
+    if (mode === 'attack') {
+      var ph = tt % (LOOP / 2) - 0.35;                      // two attacks each loop
+      if (ph >= 0 && ph < dur) { u.anim = 'attack'; u.at = ph; }
+      sinceHit = ph - dur * 0.63;
+    } else {
+      var q = tt - 0.3;
+      if (q >= 0 && q < S.dur) {
+        if (smash) { if (q < F.QUEEN.swing) u.smashT = F.QUEEN.swing - q; else { u.spT = S.dur - q; u.spDur = S.dur - F.QUEEN.swing; } }
+        else { u.spT = S.dur - q; u.spDur = S.dur; }
+      }
+      sinceHit = q - S.dur * S.hit;
+    }
+    ctx.save();
+    var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#a9d3ea'); g.addColorStop(0.75, '#f1e6c4'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#7fb266'; ctx.fillRect(0, FLOOR_Y, W, H - FLOOR_Y); ctx.fillStyle = '#6a9a55'; ctx.fillRect(0, FLOOR_Y, W, 4);
+    var quaking = mode === 'special' && (type === 'golem' || smash) && sinceHit >= 0 && sinceHit < 0.3;
+    if (quaking) ctx.translate(Math.sin(sinceHit * 90) * 5 * (1 - sinceHit / 0.3), Math.cos(sinceHit * 70) * 4 * (1 - sinceHit / 0.3));
+    ctx.translate(S.ax, GROUND); ctx.scale(S.z, S.z);
+    A.foes.forEach(function (f, i) {
+      var x = S.foe + i * 36, y = 0, h = sinceHit - i * 0.05;
+      f.anim = 'idle'; f.state = 'go'; f.knocked = false; f.flash = 0; f.para = 0; f.t = 0;
+      if (h >= 0 && h < 0.18) f.flash = 0.18 - h;
+      if (mode === 'attack') { if (h >= 0 && h < 0.3) x += Math.sin(h / 0.3 * Math.PI) * 9; }
+      else if (h >= 0) {
+        if (type === 'golem' || smash || type === 'cart' || type === 'griffin') {          // thrown back, down, and up again
+          var fly = Math.min(1, h / 0.35), push = (type === 'golem' ? 54 : type === 'cart' ? 46 : 24);
+          var back = h < 1.0 ? 1 - Math.pow(1 - fly, 2) : Math.max(0, 1 - (h - 1.0) / 0.4);
+          x += push * back; y = -Math.sin(fly * Math.PI) * 30;
+          f.knocked = type === 'golem' || smash;
+          if (h < 1.2) { f.state = 'getup'; f.t = h - 0.75; }
+          if (smash && h < 1.3) f.para = 1;
+        }
+        if (type === 'dragon' && i === 0) return;                                          // eaten
+      }
+      ctx.save(); Art.drawUnit(ctx, f, x, y, t); ctx.restore();
+    });
+    Art.drawUnit(ctx, u, 0, 0, t);
+    // the queen's mushroom and the bolts fly from the champion to the first target
+    var ranged = type === 'queen' || type === 'unicorn' || type === 'necromancer';
+    if (mode === 'attack' && ranged && sinceHit >= 0 && sinceHit < 0.24) {
+      var k = sinceHit / 0.24, x0 = 46, y0 = type === 'queen' ? -128 : type === 'unicorn' ? -140 : -86, x1 = S.foe;
+      var px = x0 + (x1 - x0) * k, py = y0 + (-40 - y0) * k - Math.sin(k * Math.PI) * (type === 'queen' ? 36 : 6);
+      Art.drawProj(ctx, { kind: type === 'queen' ? 'shroom' : 'bolt', t: k * 0.24, x0: x0, y0: 0, x1: x1, y1: 0, dur: 0.24, side: 'ally', owner: {} }, px, py, t);
+    }
+    ctx.restore();
+  }
+  window.ChampShow = { W: W, H: H, LOOP: LOOP, types: ORDER, title: function (k) { return INFO[k].title; }, draw: draw };
+
+  var grid = document.getElementById('grid'), views = [];
   ORDER.forEach(function (type) {
     var I = INFO[type], card = document.createElement('article'); card.className = 'card';
     var h = document.createElement('h2'); h.textContent = I.title;
-    var m = document.createElement('p'); m.className = 'move'; m.textContent = I.base + (I.special ? '  ·  ' + I.special : '');
+    var m = document.createElement('p'); m.className = 'move'; m.textContent = I.base + '  ·  ' + I.special;
     var pair = document.createElement('div'); pair.className = 'pair';
-    [1, 2].forEach(function (L) {
+    ['attack', 'special'].forEach(function (mode) {
       var fig = document.createElement('figure'), cap = document.createElement('figcaption'), cv = document.createElement('canvas');
-      cap.textContent = 'Level ' + L; cv.width = 440; cv.height = 360; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', I.title + ', level ' + L + ': ' + I.base.replace(/^(Attack|Base): /, 'attacks with ') + '. Drawn animation, no sound.');
+      cap.textContent = mode === 'attack' ? 'Attack' : 'Special'; cv.width = W; cv.height = H; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', I.title + ': ' + mode + '. Drawn animation, no sound.');
       fig.appendChild(cap); fig.appendChild(cv); pair.appendChild(fig);
-      animate(cv, type, L);
+      views.push({ ctx: cv.getContext('2d'), type: type, mode: mode });
     });
     var p = document.createElement('p'); p.textContent = I.text;
     card.appendChild(h); card.appendChild(m); card.appendChild(pair); card.appendChild(p); grid.appendChild(card);
   });
-
-  // One champion per canvas, drawn with the game's own drawing code, attacking three opponents placed in front of it, in place.
-  // The attack loops once through each cycle. Mushrooms fly out of the queen's throw; the level 2 queen smashes.
-  function animate(cv, type, LEVEL) {
-    var F = globalThis.FGW, sim = null, u = null, foes = [];
-    function build() {
-      sim = new F.Sim(F.levelConfig(8, 1), { noEvents: true, seed: 5 });
-      u = sim.makeUnit('ally', type, LEVEL, 0, false); u.state = 'go'; u.anim = 'idle'; u.cdMax = u.cdMax || 1; u.facing = 1; u.dir = 1;
-      foes = [0, 1, 2].map(function (i) { var f = sim.makeUnit('enemy', 'spearman', 1, 0, false); f.state = 'go'; f.anim = 'idle'; f.hp = 99999; f.max = 99999; f.cd = 99; f.speed = 0; return f; });
-    }
-    build();
-    var ctx = cv.getContext('2d'), t0 = performance.now(), cycle = 1.8, THROW = 0.4, shots = [], lastCycle = -1;
-    function frame(now) {
-      var t = (now - t0) / 1000, cyc = Math.floor(t / cycle), p = (t % cycle) / cycle;     // p: 0 to 1 through one attack, then it starts again
-      if (cyc !== lastCycle) { lastCycle = cyc; shots = []; }
-      if (u.level !== LEVEL) build();
-      var swinging = p > 0.1 && p < 0.1 + 0.6;
-      if (type === 'queen' && u.level >= 2) { u.anim = 'idle'; u.smashT = p < 0.45 ? 0.9 * (1 - p / 0.45) : 0; }
-      else if (swinging) { u.anim = 'attack'; u.at = (p - 0.1) / 0.6 * Math.min(0.55, u.cdMax * 0.5); }
-      else { u.anim = 'idle'; }
-      // the queen's mushroom leaves her hand as the throw comes through, and flies to the front opponent
-      if (type === 'queen' && u.level < 2 && p >= 0.2 && !shots.some(function (s) { return s.cyc === cyc; })) shots.push({ cyc: cyc, t0: t });
-      u.x = 0; foes.forEach(function (f) { f.hp = 99999; f.x = 0; });
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.save(); ctx.scale(cv.width / 440, cv.height / 360);
-      var ax = 200, ay = 320, fx = [300, 326, 352];
-      foes.forEach(function (f, i) { Art.drawUnit(ctx, f, fx[i], ay, t); });
-      Art.drawUnit(ctx, u, ax, ay, t);
-      shots.forEach(function (s) {
-        var k = (t - s.t0) / 0.5;                                              // the flight: 0.5 s from her hand to the line
-        if (k >= 0 && k <= 1) {
-          var x = ax + 22 + (fx[0] - (ax + 22)) * k, y = (ay - 66) + (ay - 14 - (ay - 66)) * k - Math.sin(k * Math.PI) * 40;
-          ctx.save(); ctx.translate(x - x, y - y); Art.drawProj(ctx, { kind: 'shroom', t: t, x0: ax, y0: ay, x1: fx[0], y1: ay, dur: 0.5, side: 'ally' }, x, y, t); ctx.restore();
-        }
-      });
-      ctx.restore();
-      requestAnimationFrame(frame);
-    }
+  var t0 = performance.now();
+  (function frame(now) {
+    var t = ((now || t0) - t0) / 1000;
+    views.forEach(function (v) { draw(v.ctx, v.type, v.mode, t); });
     requestAnimationFrame(frame);
-  }
+  })();
 })();
 </script>
 </body>
