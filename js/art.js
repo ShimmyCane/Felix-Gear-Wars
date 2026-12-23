@@ -586,23 +586,44 @@
     return { x: sx + Math.cos(ang) * l1, y: sy + Math.sin(ang) * l1 };
   }
   function FGW_QUEEN_WIND() { return (globalThis.FGW && FGW.QUEEN) ? FGW.QUEEN.windup / FGW.QUEEN.swing : 0.4; }
-  DRAW.queen = function (c, st) {          // a stout queen in a cream gown, a big red mushroom cap for a hat, a mushroom sledgehammer
+  DRAW.queen = function (c, st) {          // a stout queen in a cream gown, a red mushroom cap, a mushroom sledgehammer she swings with both hands
     var a = st.a, sm = st.smash, red = st.F('#d6453d'), cream = st.F('#f6ecd4'), spot = st.F('#ffffff'), wood = st.F('#8a5a2e'), skin = st.F(st.pal.skin);
-    legs(c, st);
-    torso(c, st, { w: 30, col: st.F('#e9c7d8') });
-    var h = head(c, st, 1, -70);
+    var gown = st.F('#e9c7d8'), boots = st.F('#34509a'), shoe = st.F('#5a3a1e'), WIND = 0.4;   // WIND: the share of the swing spent lifting the hammer
+    var walk = st.walk ? Math.sin(st.w) : 0;
+    // body mechanics of a heavy overhead strike: she leans back and crouches as the hammer goes up, then drives forward onto the front leg
+    var lift = 0, strike = 0, lean = 0, drop = 0;
+    if (sm >= 0) {
+      if (sm < WIND) { lift = ease(sm / WIND); lean = lerp(0, -0.22, lift); drop = 4 * lift; }
+      else { strike = ease((sm - WIND) / (1 - WIND)); lean = lerp(-0.22, 0.42, strike); drop = lerp(4, 9, strike); }
+    }
+    var hipX = 0, hipY = -34 + st.bob + drop;
+    var cs = Math.cos(lean), sn = Math.sin(lean);
+    var xf = function (x, y) { return { x: hipX + x * cs - y * sn, y: hipY + x * sn + y * cs }; };   // a point on the body, in the lean
+    // legs: two jointed legs (hip, knee, foot). The front foot steps out in the strike, the back heel lifts in the windup.
+    var frontFoot = { x: 8 + 6 * strike + 3 * walk, y: 0 }, backFoot = { x: -8 - 4 * lift * (1 - strike) - 3 * walk, y: 0 };
+    [[6, frontFoot], [-6, backFoot]].forEach(function (lg) {
+      var hp = { x: hipX + lg[0], y: hipY }, kn = ik2(hp.x, hp.y, lg[1].x, lg[1].y, 16, 16, -1);
+      seg(c, hp.x, hp.y, kn.x, kn.y, 8, boots); seg(c, kn.x, kn.y, lg[1].x, lg[1].y, 7, boots);
+      c.beginPath(); c.ellipse(lg[1].x + 3, 0, 7, 3.5, 0, 0, TAU); fillStroke(c, shoe);
+    });
+    // the body, leaning from the hips
+    c.save(); c.translate(hipX, hipY); c.rotate(lean);
+    c.beginPath(); c.moveTo(-14, -46); c.lineTo(14, -46); c.lineTo(18, 0); c.lineTo(-18, 0); c.closePath(); fillStroke(c, gown);
+    c.beginPath(); c.moveTo(-18, -4); c.lineTo(18, -4); c.lineWidth = 3; c.strokeStyle = st.F('#c9a24a'); c.stroke(); c.strokeStyle = Art.ink; c.lineWidth = Art.lw;
+    var h = head(c, st, 0, -62);
     poly(c, [h.x - 7, h.y - h.r + 2, h.x + 7, h.y - h.r + 2, h.x + 6, h.y - h.r - 8, h.x - 6, h.y - h.r - 8], cream);   // the cap's stem
     c.beginPath(); c.ellipse(h.x, h.y - h.r - 6, h.r + 12, h.r * 0.95, 0, Math.PI, TAU); fillStroke(c, red);   // the cap
     circ(c, h.x - 8, h.y - h.r - 14, 2.8, spot); circ(c, h.x + 3, h.y - h.r - 20, 3.2, spot); circ(c, h.x + 11, h.y - h.r - 12, 2.2, spot);
+    c.restore();
+    var sh = xf(9, -40), lsh = xf(-9, -40);
     // the other hand holds a mushroom and throws it on each attack; while she swings the hammer it grips the shaft instead
-    if (sm < 0) { var tv = arm(c, -9, -50 + st.bob, a >= 0 ? lerp(0.2, -2.0, ease(a)) : 0.3, 6, skin);
+    if (sm < 0) { var tv = arm(c, lsh.x, lsh.y, a >= 0 ? lerp(0.2, -2.0, ease(a)) : 0.3, 6, skin);
       circ(c, tv.x + 1, tv.y - 4, 4.5, red); circ(c, tv.x + 1, tv.y - 1, 2.2, cream); }
     // the sledgehammer on a jointed arm (shoulder, elbow, wrist). Smash phase: 0 to 1 across the swing, -1 when resting.
-    var wind = FGW_QUEEN_WIND(), sh = { x: 9, y: -52 + st.bob };
     var pose = function (p) {
       if (p < 0) return { ua: -0.9, fa: -0.5 };                          // resting: hammer on the shoulder
-      if (p < wind) { var k = ease(p / wind); return { ua: lerp(-0.9, -2.3, k), fa: lerp(-0.5, -2.0, k) }; }   // windup: up and back
-      var j = (p - wind) / (1 - wind), q = j * j;                         // downswing: accelerates into the ground
+      if (p < WIND) { var k = ease(p / WIND); return { ua: lerp(-0.9, -2.3, k), fa: lerp(-0.5, -2.0, k) }; }   // lift: up and back
+      var j = (p - WIND) / (1 - WIND), q = j * j;                         // strike: accelerates into the ground
       return { ua: lerp(-2.3, 1.45, q), fa: lerp(-2.0, 1.0, q) };
     };
     var swingAt = function (pz) {
@@ -610,10 +631,10 @@
       var wr = { x: el.x + Math.cos(po.fa) * 12, y: el.y + Math.sin(po.fa) * 12 };
       return { el: el, wr: wr, hx: wr.x + Math.cos(po.fa + 0.25) * 30, hy: wr.y + Math.sin(po.fa + 0.25) * 30 };
     };
-    if (sm >= wind) {                                                    // the onion-skin trail: where the head has been in the last few frames
+    if (sm >= WIND) {                                                    // the onion-skin trail: where the head has been in the last few frames
       for (var tr = 1; tr <= 6; tr++) {
-        var hp = swingAt(Math.max(wind, sm - tr * 0.05));
-        c.globalAlpha = (1 - tr / 7) * 0.45; circ(c, hp.hx, hp.hy, 10 - tr * 0.8, st.F('#f3b3a8'));
+        var hp2 = swingAt(Math.max(WIND, sm - tr * 0.05));
+        c.globalAlpha = (1 - tr / 7) * 0.45; circ(c, hp2.hx, hp2.hy, 10 - tr * 0.8, st.F('#f3b3a8'));
       }
       c.globalAlpha = 1;
     }
@@ -626,7 +647,7 @@
     circ(c, hd.hx - 5, hd.hy - 2, 2.6, spot); circ(c, hd.hx + 4, hd.hy + 3, 2.2, spot);
     circ(c, hd.wr.x, hd.wr.y, 3.6, skin);                                // the right hand, at the end of the shaft
     if (sm >= 0) {                                                       // two hands on the hammer: the left arm reaches up the shaft to a second grip
-      var lsh = { x: -9, y: -50 + st.bob }, grip = { x: hd.wr.x + (hd.hx - hd.wr.x) * 0.3, y: hd.wr.y + (hd.hy - hd.wr.y) * 0.3 };
+      var grip = { x: hd.wr.x + (hd.hx - hd.wr.x) * 0.3, y: hd.wr.y + (hd.hy - hd.wr.y) * 0.3 };
       var lel = ik2(lsh.x, lsh.y, grip.x, grip.y, 11, 11, -1);
       seg(c, lsh.x, lsh.y, lel.x, lel.y, 6, skin);
       seg(c, lel.x, lel.y, grip.x, grip.y, 5, skin);
