@@ -484,7 +484,8 @@
     poly(c, [hx - 14, hy - 6, hx + 12, hy - 6, hx + 14, hy + 2, hx - 12, hy + 4], G); poly(c, [hx - 14, hy + 4 + open * 14, hx + 12, hy + 4 + open * 14, hx + 10, hy + 9 + open * 14, hx - 10, hy + 10], G2);
     poly(c, [hx - 10, hy - 10, hx - 12, hy - 22, hx - 4, hy - 12], st.F('#f4efe6')); circ(c, hx + 6, hy - 4, 3.4, st.F('#fff3a0')); circ(c, hx + 7, hy - 4, 1.4, Art.ink);
     if (a >= 0 && a < 0.95) {                                            // the breath comes out of the open jaws
-      var len = Math.max(30, (st.range || 150) * Math.sin(a * Math.PI)), fy = hy + 6 + open * 14;
+      var len = Math.max(24, (st.range || 150) * Math.sin(a * Math.PI) * 0.6), fy = hy + 6 + open * 14;
+      if (c.getTransform && c.canvas) { var tm = c.getTransform(), room = (c.canvas.width - 8 - (tm.a * (hx + 12) + tm.e)) / tm.a; if (tm.a > 0 && room < len) len = Math.max(10, room); }   // never run the flame off the canvas edge
       [['#ff7a2e', 1, 20], ['#ffb02e', 0.72, 13], ['#fff0a0', 0.42, 7]].forEach(function (f) { poly(c, [hx + 12, fy, hx + 12 + len * f[1], fy - f[2] + 4, hx + 12 + len * f[1] * 0.9, fy + f[2] + 6, hx + 12, fy + 6], st.F(f[0])); });
     }
   };
@@ -507,7 +508,7 @@
     circ(c, wx, wy, 4, st.F(st.pal.skin));
   };
   DRAW.cart = function (c, st) {
-    var ram = st.a >= 0 ? Math.sin(Math.min(1, st.a * 1.2) * Math.PI) * 16 : 0; c.save(); c.translate(ram, 0);
+    var ram = st.a >= 0 ? Math.sin(Math.min(1, st.a * 1.2) * Math.PI) * 28 : 0; c.save(); c.translate(ram, 0);
     var wood = st.F('#b8864a'), dk = st.F('#6e4a2a');
     if (st.walk) for (var i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-44 - i * 12, -40 + i * 8); c.lineTo(-64 - i * 14, -40 + i * 8); c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,0.7)'; c.stroke(); } c.strokeStyle = Art.ink; c.lineWidth = Art.lw;
     poly(c, [38, -40, 70, -34, 38, -28], st.F('#c3c9d4')); poly(c, [38, -52, 62, -46, 38, -44], st.F('#c3c9d4'));
@@ -549,7 +550,7 @@
     circ(c, fs.wr.x, fs.wr.y, 13, stone); circ(c, fs.wr.x - 3, fs.wr.y - 3, 4, dk);
   };
   DRAW.unicorn = function (c, st) {
-    var a = st.a, lunge = a >= 0 ? Math.sin(Math.min(1, a * 1.2) * Math.PI) * 14 : 0;
+    var a = st.a, lunge = a >= 0 ? Math.sin(Math.min(1, a * 1.2) * Math.PI) * 24 : 0;
     c.save(); c.translate(lunge, 0);
     var by = horse(c, st), a2 = a;
     ['#e0405a', '#f2a03a', '#f2e04a', '#58c46a', '#4aa3e8', '#8a5ad6'].forEach(function (col, i) {
@@ -633,7 +634,7 @@
       if (p < 0) return { ua: -0.9, fa: -0.5 };                          // resting: hammer on the shoulder
       if (p < WIND) { var k = ease(p / WIND); return { ua: lerp(-0.9, -2.3, k), fa: lerp(-0.5, -2.0, k) }; }   // lift: up and back
       var j = (p - WIND) / (1 - WIND), q = j * j;                         // strike: accelerates into the ground
-      return { ua: lerp(-2.3, 1.45, q), fa: lerp(-2.0, 1.0, q) };
+      return { ua: lerp(-2.3, 0.35, q), fa: lerp(-2.0, 0.5, q) };   // strike end: arm reaches forward and down, head at the spearmen's height
     };
     var swingAt = function (pz) {
       var po = pose(pz), el = { x: sh.x + Math.cos(po.ua) * 13, y: sh.y + Math.sin(po.ua) * 13 };
@@ -713,7 +714,7 @@
     }
     c.restore();
     if (u.anim !== 'die' && (lvl >= 2 || u.champ || u.special)) {   // above the head: one gold star per gear level above the first, a bigger star for the culture's specialty, a crown on a champion
-      c.save(); c.translate(sx, sy); inkStyle(c); var top = -80 * sc - 20 + (u.fly ? Art.flyY(u, t) : 0), n = lvl - 1, startX = -((n - 1) * 15) / 2 - (u.special ? 11 : 0);
+      c.save(); c.translate(sx, sy); inkStyle(c); var topLift = ({ golem: 20, queen: 24 })[Art.drawKey(u.type)] || 0, top = -80 * sc - 20 - topLift * sc + (u.fly ? Art.flyY(u, t) : 0), n = lvl - 1, startX = -((n - 1) * 15) / 2 - (u.special ? 11 : 0);
       for (var si = 0; si < n; si++) { var sx2 = startX + si * 15, sz = 6.5; c.beginPath();
         for (var k = 0; k < 10; k++) { var rr2 = k % 2 ? sz * 0.42 : sz, an = -Math.PI / 2 + k * Math.PI / 5; c.lineTo(sx2 + Math.cos(an) * rr2, top + Math.sin(an) * rr2); }
         c.closePath(); c.fillStyle = Art.C(Art.theme.gold2); c.fill(); c.lineWidth = 1.6; c.stroke(); }
@@ -993,9 +994,9 @@
       c.save(); c.translate(sx, sy); c.rotate(t * 8); circ(c, 0, 0, 9, Art.C('#8f8b82')); c.beginPath(); c.moveTo(-4, -2); c.lineTo(3, 3); c.stroke(); c.restore();
     } else if (p.kind === 'shroom') {       // a thrown mushroom: a red cap with white spots on a stem
       c.save(); c.translate(sx, sy); c.rotate(t * 6);
-      seg(c, 0, 2, 0, 9, 2.6, Art.C('#f4efe6'));
-      c.beginPath(); c.arc(0, 0, 8, Math.PI, TAU); c.closePath(); fillStroke(c, Art.C('#d6453d'));
-      circ(c, -3, -3, 1.6, Art.C('#ffffff')); circ(c, 3, -2, 1.4, Art.C('#ffffff'));
+      seg(c, 0, 3, 0, 14, 4.2, Art.C('#f4efe6'));
+      c.beginPath(); c.arc(0, 0, 12.8, Math.PI, TAU); c.closePath(); fillStroke(c, Art.C('#d6453d'));
+      circ(c, -4.8, -4.8, 2.6, Art.C('#ffffff')); circ(c, 4.8, -3.2, 2.2, Art.C('#ffffff'));
       c.restore();
     } else if (p.kind === 'rocket') {
       c.save(); c.translate(sx, sy); c.rotate(Math.atan2(p.y1 - p.y0 + 300, (p.x1 - p.x0) || 1) * 0 + Math.PI / 2 + (p.x1 > p.x0 ? -0.3 : 0.3));

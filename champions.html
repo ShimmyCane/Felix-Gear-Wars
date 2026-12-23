@@ -79,7 +79,10 @@
       if (cyc !== lastCycle) { lastCycle = cyc; shots = []; }
       if (u.level !== LEVEL) build();
       var swinging = p > 0.1 && p < 0.1 + 0.6;
-      if (type === 'queen' && u.level >= 2) { u.anim = 'idle'; u.smashT = p < 0.45 ? 0.9 * (1 - p / 0.45) : 0; }
+      if (type === 'queen' && u.level >= 2) {   // sw: 0 = windup start, 1 = strike end. smashT 0 means "resting" to the drawing, so the hold stays just above 0
+        var back = p < 0.52 ? 0 : (p - 0.52) / 0.48, sw = p < 0.45 ? p / 0.45 : 0.999 * (1 - back * back * (3 - 2 * back));   // strike to 0.45, hold, ease back to rest by the end of the cycle
+        u.anim = 'idle'; u.smashT = 0.9 * (1 - sw);
+      }
       else if (swinging) { u.anim = 'attack'; u.at = (p - 0.1) / 0.6 * Math.min(0.55, u.cdMax * 0.5); }
       else { u.anim = 'idle'; }
       // the queen's mushroom leaves her hand as the throw comes through, and flies to the front opponent
