@@ -448,6 +448,7 @@
     var u = { id: this.nid++, side: side, type: type, level: level, boss: !!boss, x: x, y: this.rnd() * 52, hp: hp, max: hp, atk: atk, def: def,
       range: d.range * (boss || level >= F.BIG_LEVEL ? 1.25 : 1), big: level >= F.BIG_LEVEL, minRange: d.minRange || 0, speed: spd, cdMax: d.cd, cd: 0.3 + this.rnd() * 0.4, state: 'fall', t: 0,
       anim: 'fall', at: 0, hitDone: false, special: special, champ: !!d.champ, fly: !!d.fly, slow: 0, healT: 1.2, tgt: 0, dir: side === 'ally' ? 1 : -1, scale: sc, charged: false, flash: 0, phase: this.rnd() * 6.28, dead: false, vx: 0 };
+    u.offense = !!d.offense;                                  // barbarian champions (the queen) press forward, never hold back or fall back
     u.lane = 0; this.units.push(u); return u;
   };
 
@@ -969,7 +970,7 @@
     if (u.side === 'ally') {
       if (near) u.outT = 0; else u.outT = (u.outT || 0) + dt;
       if (u.level >= 5 && u.outT > 3 && u.hp < u.max) u.hp = Math.min(u.max, u.hp + 0.03 * u.max * dt);
-      if (u.level >= 4) {
+      if (u.level >= 4 && !u.offense) {                                   // the barbarian champions never fall back: they are on the offense
         if (near && u.hp < 0.4 * u.max) u.retreat = true;
         else if (u.retreat && (!near || u.hp >= 0.8 * u.max)) u.retreat = false;
       }
@@ -991,8 +992,8 @@
     } else {
       if (this.tooClose(u)) { u.x -= dir * spd * 0.6 * dt; u.anim = 'walk'; }
       else if (u.side === 'ally' && u.x >= this.ebx + 50) u.anim = 'idle';
-      else if (u.side === 'ally' && u.level >= 2 && this.leadGap(u) > 260) u.anim = 'idle';   // too far ahead: wait for the others
-      else if (u.side === 'ally' && this.hasBuildings && this.rallyHold(u)) u.anim = 'idle';   // books 2 and 3: gather at the rally line, then go together
+      else if (u.side === 'ally' && u.level >= 2 && !u.offense && this.leadGap(u) > 260) u.anim = 'idle';   // too far ahead: wait for the others
+      else if (u.side === 'ally' && this.hasBuildings && !u.offense && this.rallyHold(u)) u.anim = 'idle';   // books 2 and 3: gather at the rally line, then go together
       else { u.x += dir * spd * dt; u.anim = 'walk'; }
     }
     if (u.side === 'enemy' && u.x <= F.BASE_X) {         // got through: one life
