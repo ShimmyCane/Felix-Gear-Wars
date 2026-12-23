@@ -185,7 +185,7 @@
     return p;
   }
   DRAW.king = function (c, st) {
-    var p = kingPose(st), F = st.F, robe = F('#6d2a86'), gold = F('#e9bb42'), fur = F('#ece6da'), steel = F('#cfd8e6'), skin = F(st.pal.skin), hose = F('#3b3252'), leather = F('#5a3a24'), mail = F('#8f97a8');
+    var p = st.pose || kingPose(st), F = st.F, robe = F('#6d2a86'), gold = F('#e9bb42'), fur = F('#ece6da'), steel = F('#cfd8e6'), skin = F(st.pal.skin), hose = F('#3b3252'), leather = F('#5a3a24'), mail = F('#8f97a8');
     var hip = P(p.hx, p.hy), up = -Math.PI / 2 + p.lean, chest = polar(hip, up, 26), neck = polar(hip, up, 31), headAt = polar(neck, up + p.head * 0.6, 8);
     var sF = P(chest.x + 5, chest.y + 1), sB = P(chest.x - 6, chest.y);
     var vel = st.a >= 0 ? (kingPose(st).hx - kf(Math.max(0, st.a - 0.12), KING_ATK).hx) : 0, rally = st.sp >= 0 ? bump(st.sp, 0.25, 1) : 0;
@@ -263,10 +263,10 @@
     c.fillStyle = '#fff'; [[-4, -4, 2], [3, -6, 1.6], [6, -1, 1.4]].forEach(function (d) { c.beginPath(); c.arc(d[0], d[1], d[2], 0, TAU); c.fill(); }); c.restore(); ink(c);
   }
   DRAW.queen = function (c, st) {
-    var p = queenPose(st), F = st.F, gown = F('#b06a96'), under = F('#e8d9c4'), gold = F('#d3a640'), skin = F(st.pal.skin), hose = F('#41477a'), leather = F('#5a3a24'), wood = F('#7a4e28'), red = F('#b9322e'), cream = F('#efe3c8');
+    var p = st.pose || queenPose(st), F = st.F, gown = F('#b06a96'), under = F('#e8d9c4'), gold = F('#d3a640'), skin = F(st.pal.skin), hose = F('#41477a'), leather = F('#5a3a24'), wood = F('#7a4e28'), red = F('#b9322e'), cream = F('#efe3c8');
     c.save(); c.translate(0, -p.hop);
     var hip = P(p.hx, p.hy), up = -Math.PI / 2 + p.lean, chest = polar(hip, up, 27), neck = polar(hip, up, 32), headAt = polar(neck, up + p.head * 0.5, 8.5);
-    var sF = P(chest.x + 4, chest.y + 2), sB = P(chest.x - 6, chest.y + 1), swinging = st.smash >= 0 || (st.sp >= 0 && st.sp < 0.7);
+    var sF = P(chest.x + 4, chest.y + 2), sB = P(chest.x - 6, chest.y + 1), swinging = st.smash >= 0 || (st.sp >= 0 && st.sp < 0.7) || (!!st.pose && p.two > 0.5);
     var drag = (st.walk ? 10 : 0) + (st.smash >= 0 ? 16 * win(st.smash, 0.7, 1) : 0) + (st.a >= 0 ? 12 * bump(st.a, 0.45, 1) : 0);
     cape(c, st, P(neck.x - 4, neck.y + 3), 54, drag, F('#5f7a3a'), F('#40542a'));
     var wrist = P(p.wx, p.wy), headC = polar(wrist, p.ham, 36);
@@ -302,7 +302,7 @@
     }
     var butt = polar(wrist, p.ham, -6);
     limb(c, butt, headC, 4.2, 4.2, wood); ball(c, butt.x, butt.y, 2.8, gold);
-    c.save(); c.translate(headC.x, headC.y); c.rotate(p.ham); ink(c);
+    c.save(); c.translate(headC.x, headC.y); c.rotate(p.ham); c.scale(p.hs || 1, p.hs || 1); ink(c);
     c.beginPath(); c.moveTo(-7, -15); c.quadraticCurveTo(0, -18, 8, -15); c.quadraticCurveTo(14, 0, 8, 15); c.quadraticCurveTo(0, 18, -7, 15); c.quadraticCurveTo(-10, 0, -7, -15); c.closePath(); fs(c, red);
     c.fillStyle = cream; [[0, -9, 2.8], [5, 4, 3], [-3, 9, 2], [-2, -1, 1.8]].forEach(function (d) { c.beginPath(); c.arc(d[0], d[1], d[2], 0, TAU); c.fill(); });
     limb(c, P(-8, -5), P(-8, 5), 4, 4, gold); c.restore();
@@ -354,7 +354,7 @@
   }
   function dragonHead(c, st, at, tilt, jaw, G, G2) {
     var F = st.F, horn = F('#e8dcc0');
-    c.save(); c.translate(at.x, at.y); c.rotate(tilt);
+    c.save(); c.translate(at.x, at.y); c.rotate(tilt); c.scale(st.hs || 1, st.hs || 1);
     limb(c, P(-4, -7), P(-20, -19), 5, 1, horn); limb(c, P(2, -9), P(-10, -25), 4.5, 1, horn);
     c.save(); c.rotate(jaw * 0.62);                       // the lower jaw hinges open
     shape(c, [-8, 1, 6, 3, 26, 3, 24, 7, 6, 10, -6, 8], G2);
@@ -369,7 +369,7 @@
     c.restore(); c.restore(); ink(c);
   }
   DRAW.dragon = function (c, st) {
-    var chomp = st.sp >= 0, p = chomp ? kf(st.sp, D_CHOMP) : kf(st.a >= 0 ? st.a : 0, D_BREATH), F = st.F;
+    var chomp = st.sp >= 0, p = st.pose || (chomp ? kf(st.sp, D_CHOMP) : kf(st.a >= 0 ? st.a : 0, D_BREATH)), F = st.F;
     var G = F('#2f7d4a'), G2 = F('#b7cf7a'), mem = F('#a8402f'), far = F('#7a2b25');
     var flap = Math.sin(st.t * 6.5), lift = -flap * 3.5 + Math.sin(st.t * 2) * 1.5;
     if (st.a < 0 && !chomp) { p.nx += Math.sin(st.t * 2.2) * 2; p.ny += Math.sin(st.t * 2.2 - 0.8) * 2.5; }
@@ -448,7 +448,7 @@
     c.beginPath(); c.moveTo(pts[5].x * 0.82, pts[5].y * 0.82); c.lineTo(pts[6].x * 0.85, pts[6].y * 0.85); c.lineTo(pts[7].x * 0.8, pts[7].y * 0.8); c.strokeStyle = light(col, 0.3); c.lineWidth = 2; c.stroke(); c.restore(); ink(c);
   }
   DRAW.golem = function (c, st) {
-    var quake = st.sp >= 0, p = quake ? kf(st.sp, G_QUAKE) : kf(st.a >= 0 ? st.a : 0, G_PUNCH), F = st.F;
+    var quake = st.sp >= 0, p = st.pose || (quake ? kf(st.sp, G_QUAKE) : kf(st.a >= 0 ? st.a : 0, G_PUNCH)), F = st.F;
     var stone = F('#868b93'), dk = F('#656a74'), moss = F('#5f8f3c'), core = 0.55 + 0.45 * Math.sin(st.t * 3);
     var heat = quake ? bump(st.sp, 0.1, 0.9) : st.a >= 0 ? bump(st.a, 0.2, 0.85) * 0.5 : 0;
     if (st.a < 0 && !quake) { p.hy += Math.sin(st.t * 1.6) * 1.4; p.ry += Math.sin(st.t * 1.6 - 0.8) * 2; p.ly += Math.sin(st.t * 1.6 - 0.8) * 2; }
@@ -461,7 +461,7 @@
       if (heat > 0.05) { c.beginPath(); c.moveTo(sh.x, sh.y); c.lineTo(elbow.x, elbow.y); c.lineTo(fist.x, fist.y); c.strokeStyle = 'rgba(255,160,40,' + heat + ')'; c.lineWidth = 5; c.stroke(); ink(c); }
       var a1 = Math.atan2(elbow.y - sh.y, elbow.x - sh.x), a2 = Math.atan2(fist.y - elbow.y, fist.x - elbow.x), m1 = mid(sh, elbow, 0.56), m2 = mid(elbow, fist, 0.45);
       rock(c, st, m1.x, m1.y, 14, 9.5, a1, col, seed); rock(c, st, m2.x, m2.y, 15, 11, a2, col, seed + 1); ball(c, elbow.x, elbow.y, 5.5, shade(col, 0.2));
-      rock(c, st, fist.x, fist.y, 17, 15.5, a2, col, seed + 2);
+      var big = seed === 9 ? (p.fs || 1) : 1; rock(c, st, fist.x, fist.y, 17 * big, 15.5 * big, a2, col, seed + 2);
       for (var k = -1; k <= 1; k++) { var t = polar(polar(fist, a2, 9), a2 + Math.PI / 2, k * 7); rock(c, st, t.x, t.y, 5, 4, a2, shade(col, 0.1), seed + 4 + k); }
       rock(c, st, sh.x, sh.y, 15, 13, a1 * 0.3, col, seed + 8);
       return fist;
@@ -539,7 +539,7 @@
     [0.7, { bx: 38, by: -36, rot: -0.1, hx: 70, hy: -68, tilt: -0.05, f1x: 66, f1y: -4, f2x: 48, f2y: -6, open: 0.4 }, 'out'],
     [1, {}, 'io']];
   DRAW.griffin = function (c, st) {
-    var dive = st.sp >= 0, p = dive ? kf(st.sp, GR_DIVE) : kf(st.a >= 0 ? st.a : 0, GR_RAKE), F = st.F;
+    var dive = st.sp >= 0, p = st.pose || (dive ? kf(st.sp, GR_DIVE) : kf(st.a >= 0 ? st.a : 0, GR_RAKE)), F = st.F;
     var lion = F('#b8843a'), far = F('#8a5f2a'), white = F('#e9e4d6'), brown = F('#7a4f2c'), beak = F('#e0a82e'), claw = F('#2e2620');
     var flap = Math.sin(st.t * 7.5) * (1 - p.fold), lift = -flap * 4.5;
     var B = P(p.bx, p.by + lift), cr = Math.cos(p.rot), sr = Math.sin(p.rot), at = function (x, y) { return P(B.x + x * cr - y * sr, B.y + x * sr + y * cr); };
@@ -608,7 +608,7 @@
     [1, {}, 'io']];
   var RAINBOW = ['#e0486a', '#f09a3a', '#efd84a', '#59b96a', '#4a97d8', '#8a63c8'];
   DRAW.unicorn = function (c, st) {
-    var heal = st.sp >= 0, p = heal ? kf(st.sp, U_REAR) : kf(st.a >= 0 ? st.a : 0, U_BOLT), F = st.F;
+    var heal = st.sp >= 0, p = st.pose || (heal ? kf(st.sp, U_REAR) : kf(st.a >= 0 ? st.a : 0, U_BOLT)), F = st.F;
     var coat = F('#e8e4ee'), far = F('#b9b3c8'), hoof = F('#8a7aa0'), i;
     if (st.a < 0 && !heal) { p.hy += Math.sin(st.t * 2) * 1.5; p.tilt += Math.sin(st.t * 1.3) * 0.08; }
     var bob = st.walk ? Math.abs(Math.sin(st.w)) * -3 : Math.sin(st.t * 2) * 0.6;
@@ -687,10 +687,10 @@
     c.restore(); shape(c, [x - 13, 1, x - 6, -4, x, -1, x + 7, -5, x + 13, 1], F('#6b5238'));
   }
   DRAW.necromancer = function (c, st) {
-    var raise = st.sp >= 0, p = raise ? kf(st.sp, N_RAISE) : kf(st.a >= 0 ? st.a : 0, N_CAST), F = st.F;
+    var raise = st.sp >= 0, p = st.pose || (raise ? kf(st.sp, N_RAISE) : kf(st.a >= 0 ? st.a : 0, N_CAST)), F = st.F;
     var robe = F('#392a55'), dk = F('#251b3a'), trim = F('#7a5cab'), bone = F('#e4ddc4'), skin = F('#b9bfa8'), wood = F('#4a3222'), soul = '110,255,150', i;
     if (st.a < 0 && !raise) { p.hy += Math.sin(st.t * 1.8) * 1.6; p.wy += Math.sin(st.t * 1.8 - 0.7) * 1.5; p.ly += Math.sin(st.t * 2.3) * 3; }
-    var power = raise ? bump(st.sp, 0.1, 0.95) : st.a >= 0 ? bump(st.a, 0.1, 0.8) : 0.2;
+    var power = st.power !== undefined ? st.power : raise ? bump(st.sp, 0.1, 0.95) : st.a >= 0 ? bump(st.a, 0.1, 0.8) : 0.2;
     if (raise && st.sp > 0.46) {
       var fade = 1 - win(st.sp, 0.86, 1), grow = EASE.out(win(st.sp, 0.46, 0.62));
       c.save(); c.translate(12, 0); c.scale(1, 0.28); c.strokeStyle = 'rgba(' + soul + ',' + 0.9 * fade + ')'; c.lineWidth = 6; c.beginPath(); c.arc(0, 0, 80 * grow, 0, TAU); c.stroke(); c.lineWidth = 3; c.beginPath(); c.arc(0, 0, 56 * grow, 0, TAU); c.stroke();
@@ -757,7 +757,7 @@
     [0.8, { x: 40, rot: -0.04, squash: 0.14 }, 'in'],
     [1, {}, 'io']];
   DRAW.cart = function (c, st) {
-    var charge = st.sp >= 0, p = charge ? kf(st.sp, C_CHARGE) : kf(st.a >= 0 ? st.a : 0, C_RAM), F = st.F;
+    var charge = st.sp >= 0, p = st.pose || (charge ? kf(st.sp, C_CHARGE) : kf(st.a >= 0 ? st.a : 0, C_RAM)), F = st.F;
     var wood = F('#9a6a38'), dk = F('#64421f'), iron = F('#6f7686'), steel = F('#cdd4e2'), gold = F('#e0b042'), i;
     var rumble = st.walk ? Math.sin(st.w * 2.3) * 1.6 : Math.sin(st.t * 3) * 0.6, spin = p.x * 0.09 + (st.walk ? st.w * 0.9 : 0) + (charge ? st.sp * 30 * bump(st.sp, 0.1, 0.8) : 0);
     var fast = charge ? bump(st.sp, 0.36, 0.72) : st.a >= 0 ? bump(st.a, 0.48, 0.74) : 0;
@@ -872,4 +872,10 @@
     var k = st.a >= 0 ? bump(st.a, 0.3, 0.9) : 0, hop = st.walk ? Math.abs(Math.sin(st.w * 1.4)) * 8 : Math.abs(Math.sin(st.t * 3)) * 1.5, sq = Math.sin(st.t * 8) * 0.08 + k * 0.3;
     jellyBit(c, st.F, st, k * 10, -7 - hop - k * 5, 8.5 * (1 + sq), 7 * (1 - sq * 0.6));
   };
+
+  // for the move picker (champ_moves.js): the motion helpers, effects and rest poses
+  Art.champ = { kf: kf, win: win, bump: bump, clamp: clamp, rnd: rnd, EASE: EASE, ink: ink, fs: fs, shade: shade, light: light, ball: ball, limb: limb, tube: tube, blobPath: blobPath,
+    glow: glow, burst: burst, debris: debris, dust: dust, ringOut: ringOut, sparkle: sparkle, jelly: jelly, jellyBit: jellyBit, skeleton: skeleton, shroom: shroom,
+    smashKeys: Q_SMASH, upKeys: Q_UP, punchKeys: G_PUNCH,
+    rest: { queen: Q_REST, dragon: D_REST, king: KING_REST, cart: C_REST, griffin: GR_REST, golem: G_REST, unicorn: U_REST, necromancer: N_REST } };
 })();

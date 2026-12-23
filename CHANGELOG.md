@@ -10,6 +10,8 @@ Newest first. The version number is `F.version` in `js/data.js`; the balance num
 - Golem: a directional quake every 15 s; enemies are pushed back and knocked down where they stand.
 - Wizards: pooled damage grows as the factorial of the team size (6x for three, 24x for four, capped).
 - Champion viewer (`champions.html`): attack and special side by side.
+- **Champions hit twice as hard and reach twice as far** (`F.CHAMP_BOOST`). Enemies and wave sizing are unchanged.
+- Move picker (`moves.html`, `js/champ_moves.js`): three attack and three special ideas for each champion. The game does not play them yet.
 
 ## 0.19.9
 

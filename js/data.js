@@ -152,6 +152,7 @@
   F.WIZ = { types: ['mage', 'apprentice', 'battlemage'], area: 260, min: 3, charge: 1.4, reach: 560, jump: 240, links: 4, linkMore: 2, maxLinks: 12, linkAtk: 1, maxFact: 24, boss: 0.6 };   // pooled damage is linkAtk x n! (n = wizards in the team), capped at maxFact
   F.CHOMP = { cool: 10, reach: 220, more: 2, dur: 6 };     // Dragon: every 10 s it swoops and eats the nearest enemy ahead; its fire does +200% (x3) for 6 s after
   F.QUAKE = { cool: 15, reach: 240, push: 90, dmg: 0.6 }; // Golem: a directional quake every 15 s; enemies in front are hurt, pushed back and knocked down (1 s to get up)
+  F.CHAMP_BOOST = 2;            // Felix's champions hit this many times harder and reach this many times further (enemies and wave sizing are unchanged)
   F.CHAMPS = {
     dragon:  { name: 'Dragon', hp: 420, atk: 36, def: 10, range: 300, speed: 70, cd: 2.4, kind: 'ranged', fly: true, power: 'breath', scale: 1.5, info: 'Flies and breathes fire on everything in front of it. Every 10 seconds it swoops and eats the nearest enemy, and its fire does triple damage for 6 seconds.' },
     king:    { name: 'King', hp: 620, atk: 30, def: 22, range: 56, speed: 50, cd: 1.0, kind: 'melee', power: 'rally', scale: 1.5, info: 'Rallies fighters near him: +30% attack and he heals them.' },

@@ -485,6 +485,7 @@
     if (u.ramT > 0) att = 1 - Math.min(1, u.ramT / 0.45) * 0.5;   // the cart rams as it rolls over the line
     var st = { pal: pal, enemy: u.side === 'enemy', id: u.id, range: u.range / (u.scale * 1.3), t: t + u.phase, w: (t + u.phase) * (u.speed / 8 + 4), walk: moving, a: att, chg: !!u.charging, sp: u.spT > 0 ? 1 - u.spT / u.spDur : -1, spx: (u.spX || 0) / (u.scale * 1.3), smash: u.smashT > 0 ? 1 - u.smashT / ((globalThis.FGW && FGW.QUEEN) ? FGW.QUEEN.swing : 0.9) : -1, bob: moving ? Math.sin((t + u.phase) * (u.speed / 8 + 4) * 2) * 1.6 : Math.sin((t + u.phase) * 2.2) * 0.8,
       F: function (col) { return flash ? mix(col, '#ffffff', flash) : col; } };
+    if (u.stx) for (var key in u.stx) st[key] = u.stx[key];   // the move picker poses a champion by hand
     var face = (u.facing || u.dir) < 0 ? -1 : 1, sc = u.scale * (u.noZoom ? 1 : 1.3), alpha = 1, rot = 0, dx = 0, dy = 0;
     if (u.anim === 'die') { var p = Math.min(1, u.t / 0.7); rot = -p * 1.35; alpha = 1 - p * p; dy = p * 4; }
     if (u.state === 'getup') { var q = Math.min(1, u.t / 0.45); rot = (1 - ease(q)) * (u.knocked ? 1.5 : -1.55); dy = (1 - ease(q)) * (u.knocked ? -7 * sc : 6); st.walk = false; }   // knocked: down on its back
