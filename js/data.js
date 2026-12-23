@@ -707,7 +707,7 @@
   function Art_unit(t) { return F.UNITS[t] ? F.UNITS[t].name : t; }
   F.weightedPick = weightedPick;
   // After a long play (10 minutes) the next level is tougher, and losing it asks for a 15 minute break.
-  F.BREAK = { after: 600, rest: 900, power: 1.4 };     // seconds of play, seconds of rest, enemy health and attack multiplier on a tired level
+  F.BREAK = { after: 600, rest: 900, power: 1.4, cap: 900 };     // seconds of play before the next level is tired, seconds of rest, enemy health and attack multiplier on a tired level, and the cap: 15 minutes of play in a row, then a 15 minute break
     F.ENDLESS_ROUND_WAIT = 5;      // endless books: seconds before the next round starts by itself (the player can call it sooner)
   F.ENDLESS_RAMP = 30;           // endless books: the enemy's strength climbs to full over this many waves
   F.endlessIdx = function (idx, wave) { return Math.round(idx * Math.min(1, (Math.max(0, wave) + 1) / F.ENDLESS_RAMP)); };
