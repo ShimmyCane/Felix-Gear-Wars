@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felix Gear Wars: champion moves</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { margin: 0; padding: 16px; font-family: Georgia, serif; background: #f6ecd0; color: #3a2a12; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .lede { margin: 0 0 14px; font-size: 0.95rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .card { background: #fffaf0; border: 2px solid #b48a3c; border-radius: 10px; padding: 8px; }
+  .card h2 { font-size: 1.05rem; margin: 2px 0 2px; }
+  .card .move { font-size: 0.8rem; color: #6a4a1c; margin: 0 0 6px; }
+  .card p { font-size: 0.9rem; margin: 6px 0 0; line-height: 1.35; }
+  canvas { width: 100%; height: auto; background: linear-gradient(#bfe3f2, #f1e6c4 70%, #8fc57a 70%); border-radius: 6px; display: block; }
+  a.back { display: inline-block; margin-bottom: 10px; color: #6a4a1c; }
+</style>
+</head>
+<body>
+<a class="back" href="index.html">&larr; Back to the game</a>
+<h1>Champion moves</h1>
+<p class="lede">Each champion's base attack and special move, drawn live with the game's own drawing code. Nothing here is an image file.</p>
+<div class="grid" id="grid"></div>
+<script src="js/data.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/art.js"></script>
+<script>
+(function () {
+  // The text for each champion: what the base attack looks like and what the special does.
+  var INFO = {
+    queen:       { title: 'Mushroom Queen', base: 'Base: mushroom throw', special: 'Special (level 2+): SMASH', text: 'A big queen in a cream gown and a red mushroom cap. She throws mushrooms that burst on a crowd. From level 2 she raises her mushroom sledgehammer with both hands, leans back, then drives forward and brings it down. Everyone beneath the hammer is hurt, and the enemies that can move are poisoned for three seconds.' },
+    dragon:      { title: 'Dragon', base: 'Base: breath', special: 'Special: fire on everything in front', text: 'A green dragon with red wings. It flies, its neck lunges forward on each breath, and fire pours from its jaws over everything in front of it.' },
+    king:        { title: 'King', base: 'Base: sword chop', special: 'Special: rally and heal', text: 'A king in a purple robe with a gold crown. He raises his sword over his head and chops down through the line. Fighters near him are healed and hit harder.' },
+    cart:        { title: 'Felix the Cart', base: 'Base: ram', special: 'Special: rolls through the enemy', text: 'Felix\'s cart on two big wheels. It rams forward on each strike and rolls straight through the enemy line, knocking everything it passes back.' },
+    griffin:     { title: 'Griffin', base: 'Base: talon strike', special: 'Special: dives on the back line', text: 'A lion with eagle wings. Its foreleg winds up and its talons strike. It flies over the spears and dives on the back line.' },
+    golem:       { title: 'Golem', base: 'Base: stone fist', special: 'Special: quake', text: 'A stone giant with moss on its shoulders. Its fist winds up over its head and slams down. Its stomp shakes the ground and slows every enemy near it.' },
+    unicorn:     { title: 'Unicorn', base: 'Base: charge', special: 'Special: rainbow heal', text: 'A white unicorn with a rainbow mane. It charges forward on each strike, and its rainbow heals every fighter near it.' },
+    necromancer: { title: 'Necromancer', base: 'Base: staff strike', special: 'Special: raise the fallen', text: 'A robed necromancer with a skull on its staff. It raises the staff overhead and strikes down. Fighters that fall near it rise to fight for Felix.' },
+    blob:        { title: 'Blob', base: 'Base: lunge', special: 'Special: split into bits', text: 'A big green jelly. It squashes, then lunges a pseudopod at the line. It splits into ten bits that latch on and drain the Horde; five kills and the bits join back into one blob.' }
+  };
+  var ORDER = ['queen', 'dragon', 'king', 'cart', 'griffin', 'golem', 'unicorn', 'necromancer', 'blob'];
+  var grid = document.getElementById('grid');
+  ORDER.forEach(function (type) {
+    var I = INFO[type], card = document.createElement('article'); card.className = 'card';
+    var h = document.createElement('h2'); h.textContent = I.title;
+    var m = document.createElement('p'); m.className = 'move'; m.textContent = I.base + '  ·  ' + I.special;
+    var cv = document.createElement('canvas'); cv.width = 440; cv.height = 360; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', I.title + ' moves');
+    var p = document.createElement('p'); p.textContent = I.text;
+    card.appendChild(h); card.appendChild(m); card.appendChild(cv); card.appendChild(p); grid.appendChild(card);
+    animate(cv, type);
+  });
+  // One simulated champion per canvas, drawn with the game's own drawing code. The attack cycle is the same as the battle's.
+  function animate(cv, type) {
+    var F = globalThis.FGW, sim = new F.Sim(F.levelConfig(8, 1), { noEvents: true, seed: 5 });
+    var u = sim.makeUnit('ally', type, type === 'queen' ? 2 : 1, 0, false);
+    u.state = 'go'; u.anim = 'idle'; u.cdMax = u.cdMax || 1; u.facing = 1; u.dir = 1;
+    var ctx = cv.getContext('2d'), t0 = performance.now(), cycle = 1.6;
+    function frame(now) {
+      var t = (now - t0) / 1000, p = (t % cycle) / cycle;               // 0 to 1 through one cycle of the attack
+      var attackAt = 0.2;
+      if (p > attackAt && p < attackAt + 0.55) { u.anim = 'attack'; u.at = (p - attackAt) / 0.55 * Math.min(0.55, u.cdMax * 0.5); }
+      else { u.anim = 'idle'; }
+      if (type === 'queen') { u.smashT = (p > 0.2 && p < 0.2 + 0.9 / cycle * 1.4) ? Math.max(0, 0.9 - (p - 0.2) * cycle) : 0; }   // her smash runs with the same clock as the battle
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.save(); ctx.scale(cv.width / 440, cv.height / 360);
+      Art.drawUnit(ctx, u, 220, 300, t);
+      ctx.restore();
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
+</body>
+</html>

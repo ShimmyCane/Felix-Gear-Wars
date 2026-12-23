@@ -144,8 +144,8 @@
   F.CHAMP_HP = 2.5;             // champions have this many times the health of their stats (they are meant to last)
   F.CHAMP_REGEN = 0.01;        // champions recover this share of their health a second
   // The Mushroom Queen's smash (from merge level 2): her sledgehammer hits everyone within smashR, and the enemies that can move are
-  // poisoned: they cannot move or attack for para seconds. She swings again after cool seconds.
-  F.QUEEN = { level: 2, smashR: 130, cool: 6, swing: 0.45, mul: 2.2, para: 3 };
+  // poisoned: they cannot move or attack for para seconds. She swings again after cool seconds. The smash lands when the hammer reaches the ground, at the end of the swing (windup = swing).
+  F.QUEEN = { level: 2, smashR: 130, cool: 6, swing: 0.9, windup: 0.9, mul: 2.2, para: 3 };   // swing: the whole swing in seconds; windup: seconds from the start of the swing until it lands
   // Wizards teamwork: three or more wizards (mage, apprentice, battlemage) within area of each other charge one attack together.
   // After charge seconds the team unleashes one chain of lightning: it reaches up to reach away, then jumps up to jump between enemies.
   // It has links hits, and each extra wizard adds linkMore hits. Each hit is the team's average attack times linkAtk (plus linkAtkMore per extra wizard).
