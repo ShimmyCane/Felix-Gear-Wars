@@ -453,6 +453,20 @@
 
 
   // ---- champions (what the boss gear makes) ---------------------------------------------------------------
+  // A jointed arm (shoulder, elbow, wrist) that winds up and strikes. p: attack progress 0 to 1, -1 when idle. o: rest, up and down pose
+  // [upper arm angle, forearm angle], wind (the share of the swing spent winding up), l1, l2 (segment lengths), w (width), col.
+  function chopArm(c, st, sx, sy, p, o) {
+    var pose = function (q) {
+      if (q < 0) return o.rest;
+      if (q < o.wind) { var k = ease(q / o.wind); return [lerp(o.rest[0], o.up[0], k), lerp(o.rest[1], o.up[1], k)]; }
+      var j = (q - o.wind) / (1 - o.wind), m = j * j;                      // the strike accelerates into the ground
+      return [lerp(o.up[0], o.down[0], m), lerp(o.up[1], o.down[1], m)];
+    };
+    var pz = pose(p), el = { x: sx + Math.cos(pz[0]) * o.l1, y: sy + Math.sin(pz[0]) * o.l1 };
+    var wr = { x: el.x + Math.cos(pz[1]) * o.l2, y: el.y + Math.sin(pz[1]) * o.l2 };
+    seg(c, sx, sy, el.x, el.y, o.w, o.col); seg(c, el.x, el.y, wr.x, wr.y, o.w - 1, o.col); circ(c, el.x, el.y, o.w * 0.42, o.col);
+    return { wr: wr, ang: pz[1] };
+  }
   Art.flyY = function (u, t) { return u.fly ? -(24 * u.scale * 1.3 + 5 * Math.sin(t * 3 + u.phase)) : 0; };
   DRAW.dragon = function (c, st) {
     var fl = Math.sin(st.t * 7) * 0.45, a = st.a, G = st.F('#3f9a4f'), G2 = st.F('#9bd96a'), R = st.F('#c0392b'), tl = Math.sin(st.t * 4) * 5;
@@ -473,7 +487,7 @@
     }
   };
   DRAW.king = function (c, st) {
-    var a = st.a, robe = st.F('#7a2a8a'), gold = st.F('#f2c94c'), fur = st.F('#f4efe6');
+    var a = st.a, robe = st.F('#7a2a8a'), gold = st.F('#f2c94c'), fur = st.F('#f4efe6'), steel = st.F('#e6eaf2');
     c.beginPath(); c.moveTo(-8, -54 + st.bob); c.quadraticCurveTo(-34, -30, -28 + Math.sin(st.t * 5) * 3, -4); c.lineTo(4, -8); c.closePath(); fillStroke(c, st.F('#b3263a'));
     legs(c, st, { legCol: st.pal.dark, legW: 8 });
     c.beginPath(); c.moveTo(-14, -56 + st.bob); c.lineTo(14, -56 + st.bob); c.lineTo(22, -18); c.lineTo(-22, -18); c.closePath(); fillStroke(c, robe);
@@ -483,9 +497,12 @@
     poly(c, [h.x - 7, h.y + 4, h.x + 8, h.y + 5, h.x + 2, h.y + 24], fur);
     poly(c, [h.x - 9, h.y - 6, h.x - 12, h.y - 24, h.x - 5, h.y - 16, h.x, h.y - 28, h.x + 5, h.y - 16, h.x + 12, h.y - 24, h.x + 9, h.y - 6], gold);
     circ(c, h.x, h.y - 12, 2.2, st.F('#d63a4a'));
-    var hand = arm(c, 9, -52 + st.bob, a >= 0 ? lerp(-2.2, 0.9, ease(a * 1.4)) : -0.9, 7, st.F(st.pal.skin));
-    seg(c, hand.x - Math.cos(hand.a) * 6, hand.y - Math.sin(hand.a) * 6, hand.x + Math.cos(hand.a) * 44, hand.y + Math.sin(hand.a) * 44, 5, st.F('#e6eaf2'));
-    seg(c, hand.x - Math.sin(hand.a) * 8, hand.y + Math.cos(hand.a) * 8, hand.x + Math.sin(hand.a) * 8, hand.y - Math.cos(hand.a) * 8, 4, gold);
+    // the sword arm rises over his head, then chops down through the line
+    var sw = chopArm(c, st, 9, -52 + st.bob, a, { rest: [-0.9, -0.5], up: [-2.3, -2.0], down: [1.35, 1.0], wind: 0.35, l1: 13, l2: 12, w: 7, col: st.F(st.pal.skin) });
+    var wx = sw.wr.x, wy = sw.wr.y, ang = sw.ang;
+    seg(c, wx - Math.cos(ang) * 6, wy - Math.sin(ang) * 6, wx + Math.cos(ang) * 44, wy + Math.sin(ang) * 44, 5, steel);
+    seg(c, wx - Math.sin(ang) * 8, wy + Math.cos(ang) * 8, wx + Math.sin(ang) * 8, wy - Math.cos(ang) * 8, 4, gold);
+    circ(c, wx, wy, 4, st.F(st.pal.skin));
   };
   DRAW.cart = function (c, st) {
     var wood = st.F('#b8864a'), dk = st.F('#6e4a2a');
@@ -512,16 +529,18 @@
     c.save(); c.translate(8, -52); c.rotate(-0.5 + fl * 1.3); poly(c, [0, 0, -26, -42, -4, -58, 16, -46, 38, -38, 22, -12], wing); c.restore();
   };
   DRAW.golem = function (c, st) {
-    var a = st.a, sw = a >= 0 ? lerp(-2.0, 1.2, ease(a * 1.3)) : -0.7, stone = st.F('#8a8f9a'), dk = st.F('#656a76'), moss = st.F('#6aa84f'), step = st.walk ? Math.sin(st.w) * 4 : 0;
+    var a = st.a, stone = st.F('#8a8f9a'), dk = st.F('#656a76'), moss = st.F('#6aa84f'), step = st.walk ? Math.sin(st.w) * 4 : 0;
     c.beginPath(); c.rect(-24, -34 + Math.max(0, step), 18, 34 - Math.max(0, step)); fillStroke(c, dk); c.beginPath(); c.rect(6, -34 + Math.max(0, -step), 18, 34 - Math.max(0, -step)); fillStroke(c, dk);
     c.beginPath(); c.moveTo(-30, -32); c.lineTo(-36, -80 + st.bob); c.lineTo(36, -80 + st.bob); c.lineTo(30, -32); c.closePath(); fillStroke(c, stone);
     [[-18, -70, -6, -50], [10, -76, 20, -48], [-4, -44, 12, -36]].forEach(function (k) { c.beginPath(); c.moveTo(k[0], k[1]); c.lineTo(k[2], k[3]); c.lineWidth = 2; c.stroke(); }); c.lineWidth = Art.lw;
     c.beginPath(); c.ellipse(-20, -78 + st.bob, 12, 5, 0, 0, TAU); fillStroke(c, moss); c.beginPath(); c.ellipse(16, -42, 8, 4, 0, 0, TAU); fillStroke(c, moss);
     c.beginPath(); Art.rr(c, -15, -108 + st.bob, 32, 28, 6); fillStroke(c, stone);
-    var gl = 0.6 + 0.4 * Math.sin(st.t * 4); circ(c, -5, -96 + st.bob, 4, st.F('#ffb02e')); circ(c, 9, -96 + st.bob, 4, st.F('#ffb02e')); c.fillStyle = 'rgba(255,170,40,' + (0.25 * gl).toFixed(2) + ')'; c.beginPath(); c.arc(2, -96 + st.bob, 16, 0, TAU); c.fill();
+    var gl = 0.6 + 0.4 * Math.sin(st.t * 4); circ(c, -5, -96 + st.bob, 4, st.F('#ffb02e')); circ(c, 9, -96 + st.bob, 4, st.F('#ffb02e')); c.fillStyle = 'rgba(255,170,40,' + (0.25 * gl).toFixed(2) + ')'; c.beginPath(); c.arc(2, -96 + st.bob, 14, 0, TAU); c.fill();
     c.beginPath(); c.moveTo(-6, -86 + st.bob); c.lineTo(10, -86 + st.bob); c.lineWidth = 3; c.strokeStyle = Art.ink; c.stroke(); c.lineWidth = Art.lw;
     seg(c, -30, -70, -44, -40, 16, dk); circ(c, -44, -36, 11, dk);
-    var sx = 30, sy = -70; seg(c, sx, sy, sx + Math.cos(sw) * 36, sy + Math.sin(sw) * 36, 16, stone); circ(c, sx + Math.cos(sw) * 40, sy + Math.sin(sw) * 40, 12, stone);
+    // the stone fist winds up over the shoulder, then slams down (three joints)
+    var fs = chopArm(c, st, 30, -70, a, { rest: [0.4, 0.6], up: [-2.4, -2.1], down: [1.25, 0.95], wind: 0.4, l1: 18, l2: 16, w: 16, col: stone });
+    circ(c, fs.wr.x, fs.wr.y, 13, stone); circ(c, fs.wr.x - 3, fs.wr.y - 3, 4, dk);
   };
   DRAW.unicorn = function (c, st) {
     var by = horse(c, st), a = st.a;
@@ -552,30 +571,68 @@
     c.beginPath(); c.arc(sx, sy, 17, 0, TAU); c.lineWidth = 1.6; c.stroke(); c.lineWidth = Art.lw;
     c.beginPath(); c.arc(0, -10, 40, Math.PI * 1.08, Math.PI * 1.92); c.strokeStyle = 'rgba(160,210,255,0.55)'; c.lineWidth = 3; c.stroke(); c.lineWidth = Art.lw; c.strokeStyle = Art.ink;
   };
-  DRAW.necromancer = function (c, st) {     // a dark robe, a skull on a staff
+  DRAW.necromancer = function (c, st) {     // a dark robe, a skull on a staff that it raises, then taps down
     legs(c, st); torso(c, st, { w: 24, col: st.F('#4a2f63') });
     var h = head(c, st, 1, -61); if (!cultHead(c, st, h, 'necromancer')) { circ(c, h.x, h.y - h.r * 0.5, h.r * 0.95, st.F('#4a2f63')); }
-    var hand = arm(c, 7, -46 + st.bob, -0.6, 6, st.F(st.pal.skin));
-    seg(c, hand.x, hand.y, hand.x + 4, hand.y - 64, 3, st.F('#5a3a1e'));
-    circ(c, hand.x + 4, hand.y - 70, 8, st.F('#efe9d6')); circ(c, hand.x + 1, hand.y - 71, 2, Art.ink); circ(c, hand.x + 7, hand.y - 71, 2, Art.ink);
+    var sf = chopArm(c, st, 7, -46 + st.bob, st.a, { rest: [-0.5, -0.9], up: [-2.5, -2.2], down: [0.7, 0.5], wind: 0.4, l1: 12, l2: 11, w: 6, col: st.F(st.pal.skin) });
+    var ang = sf.ang, len = 66, tx = sf.wr.x + Math.cos(ang) * (len - 16), ty = sf.wr.y + Math.sin(ang) * (len - 16);
+    seg(c, sf.wr.x, sf.wr.y, tx, ty, 3, st.F('#5a3a1e'));
+    circ(c, tx, ty, 8, st.F('#efe9d6')); circ(c, tx - 3, ty - 1, 2, Art.ink); circ(c, tx + 3, ty - 1, 2, Art.ink);
   };
+  // Two-bone reach: the elbow for a hand at (tx, ty) from a shoulder with segments l1 and l2 (bend picks the side of the elbow).
+  function ik2(sx, sy, tx, ty, l1, l2, bend) {
+    var dx = tx - sx, dy = ty - sy, d = Math.min(Math.hypot(dx, dy), l1 + l2 - 0.01), base = Math.atan2(dy, dx);
+    var cosA = Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))), ang = base + bend * Math.acos(cosA);
+    return { x: sx + Math.cos(ang) * l1, y: sy + Math.sin(ang) * l1 };
+  }
+  function FGW_QUEEN_WIND() { return (globalThis.FGW && FGW.QUEEN) ? FGW.QUEEN.windup / FGW.QUEEN.swing : 0.4; }
   DRAW.queen = function (c, st) {          // a stout queen in a cream gown, a big red mushroom cap for a hat, a mushroom sledgehammer
-    var a = st.a, sm = st.smash, red = st.F('#d6453d'), cream = st.F('#f6ecd4'), spot = st.F('#ffffff'), wood = st.F('#8a5a2e');
+    var a = st.a, sm = st.smash, red = st.F('#d6453d'), cream = st.F('#f6ecd4'), spot = st.F('#ffffff'), wood = st.F('#8a5a2e'), skin = st.F(st.pal.skin);
     legs(c, st);
     torso(c, st, { w: 30, col: st.F('#e9c7d8') });
     var h = head(c, st, 1, -70);
     poly(c, [h.x - 7, h.y - h.r + 2, h.x + 7, h.y - h.r + 2, h.x + 6, h.y - h.r - 8, h.x - 6, h.y - h.r - 8], cream);   // the cap's stem
     c.beginPath(); c.ellipse(h.x, h.y - h.r - 6, h.r + 12, h.r * 0.95, 0, Math.PI, TAU); fillStroke(c, red);   // the cap
     circ(c, h.x - 8, h.y - h.r - 14, 2.8, spot); circ(c, h.x + 3, h.y - h.r - 20, 3.2, spot); circ(c, h.x + 11, h.y - h.r - 12, 2.2, spot);
-    // the throwing hand holds a mushroom; it throws on each attack
-    var tv = arm(c, -9, -50 + st.bob, a >= 0 ? lerp(0.2, -2.0, ease(a)) : 0.3, 6, st.F(st.pal.skin));
-    circ(c, tv.x + 1, tv.y - 4, 4.5, red); circ(c, tv.x + 1, tv.y - 1, 2.2, cream);
-    // the sledgehammer: it rests on her shoulder, then swings down through the crowd
-    var hm = arm(c, 9, -52 + st.bob, sm >= 0 ? lerp(-2.6, 1.1, ease(sm)) : -1.3, 7, st.F(st.pal.skin));
-    var ex = hm.x + Math.cos(hm.a) * 34, ey = hm.y + Math.sin(hm.a) * 34;
-    seg(c, hm.x, hm.y, ex, ey, 4, wood);
-    c.beginPath(); c.ellipse(ex, ey, 14, 11, hm.a, 0, TAU); fillStroke(c, red);
-    circ(c, ex - 5, ey - 2, 2.6, spot); circ(c, ex + 4, ey + 3, 2.2, spot);
+    // the other hand holds a mushroom and throws it on each attack; while she swings the hammer it grips the shaft instead
+    if (sm < 0) { var tv = arm(c, -9, -50 + st.bob, a >= 0 ? lerp(0.2, -2.0, ease(a)) : 0.3, 6, skin);
+      circ(c, tv.x + 1, tv.y - 4, 4.5, red); circ(c, tv.x + 1, tv.y - 1, 2.2, cream); }
+    // the sledgehammer on a jointed arm (shoulder, elbow, wrist). Smash phase: 0 to 1 across the swing, -1 when resting.
+    var wind = FGW_QUEEN_WIND(), sh = { x: 9, y: -52 + st.bob };
+    var pose = function (p) {
+      if (p < 0) return { ua: -0.9, fa: -0.5 };                          // resting: hammer on the shoulder
+      if (p < wind) { var k = ease(p / wind); return { ua: lerp(-0.9, -2.3, k), fa: lerp(-0.5, -2.0, k) }; }   // windup: up and back
+      var j = (p - wind) / (1 - wind), q = j * j;                         // downswing: accelerates into the ground
+      return { ua: lerp(-2.3, 1.45, q), fa: lerp(-2.0, 1.0, q) };
+    };
+    var swingAt = function (pz) {
+      var po = pose(pz), el = { x: sh.x + Math.cos(po.ua) * 13, y: sh.y + Math.sin(po.ua) * 13 };
+      var wr = { x: el.x + Math.cos(po.fa) * 12, y: el.y + Math.sin(po.fa) * 12 };
+      return { el: el, wr: wr, hx: wr.x + Math.cos(po.fa + 0.25) * 30, hy: wr.y + Math.sin(po.fa + 0.25) * 30 };
+    };
+    if (sm >= wind) {                                                    // the onion-skin trail: where the head has been in the last few frames
+      for (var tr = 1; tr <= 6; tr++) {
+        var hp = swingAt(Math.max(wind, sm - tr * 0.05));
+        c.globalAlpha = (1 - tr / 7) * 0.45; circ(c, hp.hx, hp.hy, 10 - tr * 0.8, st.F('#f3b3a8'));
+      }
+      c.globalAlpha = 1;
+    }
+    var hd = swingAt(sm);
+    seg(c, sh.x, sh.y, hd.el.x, hd.el.y, 7, skin);                       // upper arm
+    seg(c, hd.el.x, hd.el.y, hd.wr.x, hd.wr.y, 6, skin);                 // forearm
+    circ(c, hd.el.x, hd.el.y, 3.2, skin);                                // elbow joint
+    seg(c, hd.wr.x, hd.wr.y, hd.hx, hd.hy, 4, wood);                     // the shaft
+    c.save(); c.translate(hd.hx, hd.hy); c.rotate(Math.atan2(hd.hy - hd.wr.y, hd.hx - hd.wr.x)); c.beginPath(); c.ellipse(0, 0, 15, 11, 0, 0, TAU); fillStroke(c, red); c.restore();
+    circ(c, hd.hx - 5, hd.hy - 2, 2.6, spot); circ(c, hd.hx + 4, hd.hy + 3, 2.2, spot);
+    circ(c, hd.wr.x, hd.wr.y, 3.6, skin);                                // the right hand, at the end of the shaft
+    if (sm >= 0) {                                                       // two hands on the hammer: the left arm reaches up the shaft to a second grip
+      var lsh = { x: -9, y: -50 + st.bob }, grip = { x: hd.wr.x + (hd.hx - hd.wr.x) * 0.3, y: hd.wr.y + (hd.hy - hd.wr.y) * 0.3 };
+      var lel = ik2(lsh.x, lsh.y, grip.x, grip.y, 11, 11, -1);
+      seg(c, lsh.x, lsh.y, lel.x, lel.y, 6, skin);
+      seg(c, lel.x, lel.y, grip.x, grip.y, 5, skin);
+      circ(c, lel.x, lel.y, 2.8, skin);
+      circ(c, grip.x, grip.y, 3.6, skin);                                // the left hand, gripping the shaft
+    }
   };
   DRAW.blob = function (c, st) {            // a big green jelly with a shine and bubbles
     var w = Math.sin(st.t * 3) * 3;
@@ -597,7 +654,7 @@
     var pal = palette(u), flash = u.flash > 0 ? Math.min(1, u.flash / 0.18) * 0.7 : 0;
     var moving = u.anim === 'walk';
     var att = u.anim === 'attack' ? Math.min(1, u.at / Math.min(0.55, u.cdMax * 0.5)) : -1;
-    var st = { pal: pal, enemy: u.side === 'enemy', id: u.id, range: u.range / (u.scale * 1.3), t: t + u.phase, w: (t + u.phase) * (u.speed / 8 + 4), walk: moving, a: att, chg: !!u.charging, smash: u.smashT > 0 ? 1 - u.smashT / 0.45 : -1, bob: moving ? Math.sin((t + u.phase) * (u.speed / 8 + 4) * 2) * 1.6 : Math.sin((t + u.phase) * 2.2) * 0.8,
+    var st = { pal: pal, enemy: u.side === 'enemy', id: u.id, range: u.range / (u.scale * 1.3), t: t + u.phase, w: (t + u.phase) * (u.speed / 8 + 4), walk: moving, a: att, chg: !!u.charging, smash: u.smashT > 0 ? 1 - u.smashT / ((globalThis.FGW && FGW.QUEEN) ? FGW.QUEEN.swing : 0.9) : -1, bob: moving ? Math.sin((t + u.phase) * (u.speed / 8 + 4) * 2) * 1.6 : Math.sin((t + u.phase) * 2.2) * 0.8,
       F: function (col) { return flash ? mix(col, '#ffffff', flash) : col; } };
     var face = (u.facing || u.dir) < 0 ? -1 : 1, sc = u.scale * (u.noZoom ? 1 : 1.3), alpha = 1, rot = 0, dx = 0, dy = 0;
     if (u.anim === 'die') { var p = Math.min(1, u.t / 0.7); rot = -p * 1.35; alpha = 1 - p * p; dy = p * 4; }

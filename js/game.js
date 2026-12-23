@@ -152,7 +152,7 @@
           } Au.play('lightning'); shake = Math.max(shake, 5); break;
         case 'smash': var smx = e.x - scroll, smy = Art.groundY(L.bf);     // the Mushroom Queen's hammer comes down: a purple shock and poison dust
           ring(smx, smy, e.r * 0.8, '#c59bff'); ring(smx, smy, e.r * 0.45, '#ffffff'); puff(smx, smy - 6, 14, '#9b6fd6', e.r, 30); sparks(smx, smy - 30, 14, '#d9b8ff');
-          floatText(smx, smy - 100, 'SMASH!', '#d9b8ff'); Au.play('boom'); shake = Math.max(shake, 10); break;
+          parts.push({ k: 'big', x: smx, y: smy - 110, vx: 0, vy: 0, g: 0, life: 1.2, max: 1.2, s: 'SMASH!', col: '#ffe27a' }); Au.play('boom'); shake = Math.max(shake, 12); break;
         case 'launch': p = gearPos(e.c, e.r); sparks(p[0], p[1], 10, '#ffd070'); Au.play('launch'); break;
         case 'coin': coinFly(e.x - scroll, Art.groundY(L.bf) - 40 + e.y, e.n); floatText(e.x - scroll, Art.groundY(L.bf) - 100, '+' + e.n, '#ffe27a'); Au.play('coin'); break;
         case 'die': puff(e.x - scroll, Art.groundY(L.bf) - 20, e.boss ? 18 : 6, '#e8dfc8', 30, 30); if (e.boss) { shake = 12; Au.play('boom'); } break;
@@ -356,12 +356,20 @@
     }
     // particles
     for (i = 0; i < parts.length; i++) {
-      var q = parts[i], al = Math.max(0, q.life / (q.k === 'coin' ? 1.1 : q.k === 'text' ? 1 : 0.6));
+      var q = parts[i], al = Math.max(0, q.life / (q.k === 'coin' ? 1.1 : q.k === 'text' ? 1 : q.k === 'big' ? 0.4 : 0.6));
       c.save(); c.globalAlpha = Math.min(1, al * 1.4);
       if (q.k === 'dot') { c.fillStyle = q.col; c.beginPath(); c.arc(q.x, q.y, q.r * (0.6 + (1 - al) * 0.8), 0, TAU); c.fill(); }
       else if (q.k === 'spark') { c.fillStyle = q.col; c.fillRect(q.x - q.r / 2, q.y - q.r / 2, q.r, q.r); }
       else if (q.k === 'ring') { c.strokeStyle = q.col; c.lineWidth = 4 * al; c.beginPath(); c.arc(q.x, q.y, q.r * (1 - al) + 6, 0, TAU); c.stroke(); }
       else if (q.k === 'coin') { coinIcon(c, q.x, q.y, q.r * (0.7 + 0.3 * Math.abs(Math.sin(q.t * 10)))); }
+      else if (q.k === 'big') {           // the smash banner: pops in big, wobbles, then fades
+        var age = q.max - q.life, pop = Math.min(1, 0.3 + age * 6) * (1 + 0.14 * Math.sin(age * 22) * Math.exp(-age * 5));
+        c.translate(q.x, q.y); c.rotate(-0.06); c.scale(pop, pop); c.textAlign = 'center';
+        c.font = '900 58px ' + SANS; c.lineJoin = 'round';
+        c.lineWidth = 12; c.strokeStyle = Art.ink; c.strokeText(q.s, 0, 0);
+        c.lineWidth = 5; c.strokeStyle = '#fff6d0'; c.strokeText(q.s, 0, 0);
+        c.fillStyle = q.col; c.fillText(q.s, 0, 0);
+      }
       else if (q.k === 'text') { c.lineWidth = 4; c.strokeStyle = Art.ink; c.font = '900 18px ' + SANS; c.textAlign = 'center'; c.strokeText(q.s, q.x, q.y); c.fillStyle = q.col; c.fillText(q.s, q.x, q.y); }
       c.restore();
     }

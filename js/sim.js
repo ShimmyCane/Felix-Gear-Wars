@@ -1005,12 +1005,18 @@
 
   // ---- the Mushroom Queen's smash: everyone beneath the hammer is hurt, and the enemies that can move are poisoned for a while
   P.smashWork = function (u, dt) {
-    var Q = F.QUEEN, self = this;
-    u.smashCD = (u.smashCD || 0) - dt; u.smashT = Math.max(0, (u.smashT || 0) - dt);
+    var Q = F.QUEEN;
+    u.smashCD = (u.smashCD || 0) - dt; u.smashT = Math.max(0, (u.smashT || 0) - dt);   // smashT: the swing's own clock, for the drawing
+    if (u.smashWind > 0) { u.smashWind -= dt; if (u.smashWind <= 0) { u.smashWind = 0; this.smashLand(u); } return; }
     if (u.smashCD > 0) return;
+    var reach = this.foes(u).some(function (o) { return Math.abs(o.x - u.x) <= Q.smashR; });
+    if (!reach) return;
+    u.smashCD = Q.cool; u.smashT = Q.swing; u.smashWind = Q.windup;     // the hammer goes up; it lands windup seconds later
+  };
+  // The hammer lands: everyone beneath it is hurt, and the enemies that can move are poisoned for a while.
+  P.smashLand = function (u) {
+    var Q = F.QUEEN, self = this;
     var foes = this.foes(u).filter(function (o) { return Math.abs(o.x - u.x) <= Q.smashR; });
-    if (!foes.length) return;
-    u.smashCD = Q.cool; u.smashT = Q.swing;
     foes.forEach(function (o) {
       self.hurt(o, dmgFrom(u.atk * Q.mul, { type: u.type }, o), u);
       if (self.canMove(u, o)) o.para = Math.max(o.para || 0, Q.para);
