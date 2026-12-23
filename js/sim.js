@@ -483,7 +483,7 @@
         var n = this.units[ni];
         if (n.side === 'ally' && n.type === 'necromancer' && !n.dead && n.state !== 'dying' && (n.raiseCD || 0) <= 0 && Math.abs(n.x - t.x) <= 320) {
           var r = this.makeUnit('ally', t.type, 1, t.x, false); r.hp = r.max * 0.5; r.raised = true; n.raiseCD = 3;
-          this.emit({ k: 'raise', x: t.x, y: t.y, unit: r.id }); break;
+          this.show(n, 1.5); this.emit({ k: 'raise', x: t.x, y: t.y, unit: r.id }); break;
         }
       }
     }
@@ -866,7 +866,7 @@
     if (this.units.some(function (o) { return o.type === 'blob' && o.side === 'ally' && !o.dead && o.state !== 'dying'; })) return;   // never more than one blob
     var x = 0; bits.forEach(function (b) { x += b.x; }); x /= bits.length;
     bits.forEach(function (b) { b.dead = true; });
-    var nb = this.makeUnit('ally', 'blob', 1, x, false); nb.split = true;
+    var nb = this.makeUnit('ally', 'blob', 1, x, false); nb.split = true; this.show(nb, 1.4); nb.spT *= 0.3;   // the bits are seen flowing back together
     g.kills = 0;
     this.emit({ k: 'reform', x: x, y: 0 });
   };
@@ -928,7 +928,7 @@
     if (!u.order) u.hold = false;
     if (u.order && u.side === 'ally' && this.runOrder(u, dt)) return;      // a commanded unit moves on its own orders
     if (u.state === 'fall') { if (u.t >= 0.55) { u.state = 'getup'; u.t = 0; this.emit({ k: 'land', x: u.x, y: u.y, side: u.side }); } return; }
-    if (u.state === 'getup') { u.anim = 'getup'; if (u.t >= 0.45) { u.state = 'go'; u.t = 0; } return; }
+    if (u.state === 'getup') { u.anim = 'getup'; if (u.t >= 0.45) { u.state = 'go'; u.t = 0; u.knocked = false; } return; }
     if (u.para > 0) { u.para -= dt; u.anim = 'idle'; return; }        // poisoned by the Mushroom Queen's smash: cannot move or attack
     var D = F.UNITS[u.type];
     if (u.slow > 0) u.slow -= dt;
@@ -936,6 +936,8 @@
     // book 2 terrain: marsh slows everyone, hills slow melee fighters; the terrain is remembered for missiles and the hill bonus
     var tk = this.terrain.length ? this.terrainAt(u.x) : null; u.terr = tk;
     if (tk === 'marsh') spd *= 0.6; else if (tk === 'hills' && D.kind === 'melee') spd *= 0.85;
+    if (u.spT > 0) u.spT -= dt;
+    if (u.ramT > 0) u.ramT -= dt;
     if (D.power === 'rally') this.rally(u, dt);
     if (D.power === 'heal') { u.healT -= dt; if (u.healT <= 0) { u.healT = 2.2; this.healAround(u); } }
     if (D.power === 'pierce') this.cartHit(u, dt);
@@ -1017,6 +1019,7 @@
   };
   // The hammer lands: everyone beneath it is hurt, and the enemies that can move are poisoned for a while.
   P.smashLand = function (u) {
+    this.show(u, 0.7);
     var Q = F.QUEEN, self = this;
     var foes = this.foes(u).filter(function (o) { return Math.abs(o.x - u.x) <= Q.smashR; });
     foes.forEach(function (o) {
@@ -1078,7 +1081,9 @@
   P.allies = function (u) { var s = u.side; return this.units.filter(function (o) { return o.side === s && !o.dead && o.state !== 'dying' && o.state !== 'fall'; }); };
   P.rally = function (u, dt) {           // King: heals fighters near him
     var al = this.allies(u);
-    for (var i = 0; i < al.length; i++) if (Math.abs(al[i].x - u.x) < 320 && al[i].hp < al[i].max) al[i].hp = Math.min(al[i].max, al[i].hp + 4 * dt * (al[i].champ ? 0.5 : 1));
+    var healed = false;
+    for (var i = 0; i < al.length; i++) if (Math.abs(al[i].x - u.x) < 320 && al[i].hp < al[i].max) { al[i].hp = Math.min(al[i].max, al[i].hp + 4 * dt * (al[i].champ ? 0.5 : 1)); healed = true; }
+    if (healed && this.t >= (u.showNext || 0) && u.anim !== 'attack') { u.showNext = this.t + 7; this.show(u, 1.4); }   // every so often he lifts his sword to show it
   };
   P.rallyMult = function (u) {           // a King near an attacker gives +30% attack
     var al = this.allies(u);
@@ -1088,16 +1093,20 @@
   P.healAround = function (u) {          // Unicorn: a rainbow that heals everyone near it
     var al = this.allies(u), n = 0;
     for (var i = 0; i < al.length; i++) if (Math.abs(al[i].x - u.x) < 360 && al[i].hp < al[i].max) { al[i].hp = Math.min(al[i].max, al[i].hp + al[i].max * 0.07); n++; }
-    if (n) this.emit({ k: 'heal', x: u.x, y: u.y, r: 360 });
+    if (n) { if (this.t >= (u.showNext || 0)) { u.showNext = this.t + 7; this.show(u, 1.6); } this.emit({ k: 'heal', x: u.x, y: u.y, r: 360 }); }
   };
   P.cartHit = function (u, dt) {         // Felix the Cart: everything it rolls over is hurt and knocked back
     u.hitT = (u.hitT || 0) - dt; if (u.hitT > 0) return; u.hitT = 0.45;
     var foes = this.foes(u), D = F.UNITS[u.type];
     for (var i = 0; i < foes.length; i++) if (Math.abs(foes[i].x - u.x) < 60 * (u.scale / 1.6)) {
+      u.ramT = 0.45;   // for the drawing: it lunges as it hits
+      if (D.power === 'pierce' && this.t >= (u.showNext || 0)) { u.showNext = this.t + 6; this.show(u, 1.2); }
       this.hurt(foes[i], dmgFrom(u.atk, { type: u.type }, foes[i]), u); foes[i].x += u.dir * 26; foes[i].slow = Math.max(foes[i].slow, 0.8);
       this.emit({ k: 'slash', x: foes[i].x, y: foes[i].y, side: u.side, type: 'cart' });
     }
   };
+  // for the drawing only: the champion's special is playing for dur seconds. No rule reads it.
+  P.show = function (u, dur) { u.spT = dur; u.spDur = dur; };
   P.chompWork = function (u, dt) {       // Dragon: every 10 s it eats the enemy in front; its fire is tripled for a while after
     var C = F.CHOMP;
     u.chompCD = (u.chompCD === undefined ? C.cool : u.chompCD) - dt; u.chompBuff = Math.max(0, (u.chompBuff || 0) - dt);
@@ -1106,7 +1115,7 @@
     this.foes(u).forEach(function (o) { var d = (o.x - u.x) * u.dir; if (d >= -20 && d <= C.reach && (!pick || Math.abs(o.x - u.x) < Math.abs(pick.x - u.x))) pick = o; });
     if (!pick) return;
     if (pick.boss) this.hurt(pick, pick.max * 0.25, u); else this.kill(pick, u);
-    u.chompCD = C.cool; u.chompBuff = C.dur;
+    u.chompCD = C.cool; u.chompBuff = C.dur; this.show(u, 1.3); u.spX = Math.abs(pick.x - u.x);   // the drawing swoops that far
     this.emit({ k: 'slash', x: pick.x, y: pick.y, side: u.side, type: 'dragon' });
   };
   P.breath = function (u, power0, S2) {   // Dragon: fire on everything in front, in range
@@ -1124,10 +1133,10 @@
     if (u.quakeCD > 0) return;
     var self = this, hit = this.foes(u).filter(function (o) { var d = (o.x - u.x) * u.dir; return d >= 0 && d <= Q.reach; });
     if (!hit.length) return;
-    u.quakeCD = Q.cool;
+    u.quakeCD = Q.cool; this.show(u, 1.6);
     hit.forEach(function (o) {
       self.hurt(o, dmgFrom(u.atk * Q.dmg, { type: u.type }, o), u);
-      if (!o.boss && o.state !== 'dying') { o.x += u.dir * Q.push; o.state = 'fall'; o.t = 0; }   // knocked down: 0.55 s down, 0.45 s to get up
+      if (!o.boss && o.state !== 'dying') { o.x += u.dir * Q.push; o.state = 'getup'; o.anim = 'getup'; o.t = -0.55; o.knocked = true; }   // knocked down where it stands: 0.55 s flat, 0.45 s to get up
     });
     this.emit({ k: 'quake', x: u.x, y: u.y, r: Q.reach, side: u.side });
   };
@@ -1141,7 +1150,7 @@
     if (t && (t.dead || t.state === 'dying')) return;
     if (S2 && !S2.alive) return;
     var power = u.atk * (D.charge && !u.charged ? D.charge : 1) * this.rallyMult(u) * (u.terr === 'hills' && D.kind === 'ranged' ? 1.2 : 1);
-    if (D.charge) u.charged = true;
+    if (D.charge) { if (!u.charged && D.power === 'dive') this.show(u, 1.1); u.charged = true; }
     if (D.power === 'breath') { this.breath(u, power, S2); return; }
     if (D.kind === 'ranged') {
       var tx = S2 ? S2.x : t.x, ty = S2 ? 0 : t.y;

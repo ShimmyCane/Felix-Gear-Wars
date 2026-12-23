@@ -2,6 +2,15 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.20.0
+
+- **Champions redrawn as jointed rigs** (`js/champ_art.js`): anticipation, strike, follow-through and recovery, with capes, tails, manes and wings that trail behind. Each has its own attack and its own special.
+- A special now shows in the battle: chomp, rally, wheelie charge, dive, quake, rainbow, raising the dead, hammer smash, and the blob's burst.
+- Dragon: chomp every 10 s swoops to the nearest enemy up to 220 ahead (at 70 it almost never happened), then triple fire for 6 s.
+- Golem: a directional quake every 15 s; enemies are pushed back and knocked down where they stand.
+- Wizards: pooled damage grows as the factorial of the team size (6x for three, 24x for four, capped).
+- Champion viewer (`champions.html`): attack and special side by side.
+
 ## 0.19.9
 
 - **Mushroom Queen (champion).** A big fighter in a red spotted mushroom cap. Basic attack: she throws mushrooms that burst on a crowd (area damage). From merge level 2 her mushroom sledgehammer smashes everyone beneath it every 6 seconds (`F.QUEEN`), and the enemies that can move are poisoned for 3 seconds: they cannot move or attack. Bosses are hit but not poisoned. She joins the boss gear's pool (`F.CHAMP_ORDER`).
