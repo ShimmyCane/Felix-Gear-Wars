@@ -31,6 +31,8 @@
   try { var pr = JSON.parse(localStorage.getItem('fgw.progress') || '{}'); P.stars = pr.stars || {}; P.fails = pr.fails || {}; P.freeBest = pr.freeBest || 0; if (pr.play) P.play = { sec: +pr.play.sec || 0, rest: +pr.play.rest || 0 }; } catch (e) { /* ignore */ }
   // The break (after a lost tired level): minutes left, or 0 when the child can play. The counter starts again when the break ends.
   function breakLeft() {
+    // the cap: 15 minutes of play in a row (since the last break) and the rest starts, whether the last game was won or lost
+    if (!P.play.rest && P.play.sec >= F.BREAK.cap) { P.play.rest = Date.now() + F.BREAK.rest * 1000; saveProgress(); }
     if (!P.play.rest) return 0;
     var left = P.play.rest - Date.now();
     if (left > 0) return Math.ceil(left / 60000);
@@ -979,6 +981,7 @@
     if (!win && !cfg.free) P.fails[id] = (P.fails[id] || 0) + 1;
     var resting = !win && !cfg.free && cfg.tired;
     if (resting) { P.play.rest = Date.now() + F.BREAK.rest * 1000; P.play.sec = 0; }   // lost a tired level: take a break
+    breakLeft();                                                        // the play cap: 15 minutes in a row, then a break
     if (cfg.free) { var fk = cfg.book ? 'freeBest' + cfg.book : 'freeBest'; P[fk] = Math.max(P[fk] || 0, sim.waveIdx + 1); }
     saveProgress();
     var R = $('screenResult');
