@@ -405,7 +405,7 @@
     circ(c, 25, -34, 6, st.F(st.pal.trim));
   };
   DRAW.mage = function (c, st) {
-    var a = st.a, glow = a >= 0 ? Math.sin(a * Math.PI) : 0.25 + Math.sin(st.t * 4) * 0.1;
+    var a = st.a, glow = a >= 0 ? Math.sin(a * Math.PI) : st.chg ? 0.8 + Math.sin(st.t * 14) * 0.2 : 0.25 + Math.sin(st.t * 4) * 0.1;   // a team charge makes the staff flicker fast
     var robe = st.enemy ? '#6a2f5c' : '#3b3f94';
     var bob = st.walk ? Math.sin(st.w * 2) * 1.5 : 0;
     c.beginPath(); c.moveTo(-10, -52 + st.bob); c.lineTo(10, -52 + st.bob); c.lineTo(20, -3 + bob); c.quadraticCurveTo(0, 2 + bob, -20, -3 + bob); c.closePath(); fillStroke(c, st.F(robe));
@@ -559,6 +559,24 @@
     seg(c, hand.x, hand.y, hand.x + 4, hand.y - 64, 3, st.F('#5a3a1e'));
     circ(c, hand.x + 4, hand.y - 70, 8, st.F('#efe9d6')); circ(c, hand.x + 1, hand.y - 71, 2, Art.ink); circ(c, hand.x + 7, hand.y - 71, 2, Art.ink);
   };
+  DRAW.queen = function (c, st) {          // a stout queen in a cream gown, a big red mushroom cap for a hat, a mushroom sledgehammer
+    var a = st.a, sm = st.smash, red = st.F('#d6453d'), cream = st.F('#f6ecd4'), spot = st.F('#ffffff'), wood = st.F('#8a5a2e');
+    legs(c, st);
+    torso(c, st, { w: 30, col: st.F('#e9c7d8') });
+    var h = head(c, st, 1, -70);
+    poly(c, [h.x - 7, h.y - h.r + 2, h.x + 7, h.y - h.r + 2, h.x + 6, h.y - h.r - 8, h.x - 6, h.y - h.r - 8], cream);   // the cap's stem
+    c.beginPath(); c.ellipse(h.x, h.y - h.r - 6, h.r + 12, h.r * 0.95, 0, Math.PI, TAU); fillStroke(c, red);   // the cap
+    circ(c, h.x - 8, h.y - h.r - 14, 2.8, spot); circ(c, h.x + 3, h.y - h.r - 20, 3.2, spot); circ(c, h.x + 11, h.y - h.r - 12, 2.2, spot);
+    // the throwing hand holds a mushroom; it throws on each attack
+    var tv = arm(c, -9, -50 + st.bob, a >= 0 ? lerp(0.2, -2.0, ease(a)) : 0.3, 6, st.F(st.pal.skin));
+    circ(c, tv.x + 1, tv.y - 4, 4.5, red); circ(c, tv.x + 1, tv.y - 1, 2.2, cream);
+    // the sledgehammer: it rests on her shoulder, then swings down through the crowd
+    var hm = arm(c, 9, -52 + st.bob, sm >= 0 ? lerp(-2.6, 1.1, ease(sm)) : -1.3, 7, st.F(st.pal.skin));
+    var ex = hm.x + Math.cos(hm.a) * 34, ey = hm.y + Math.sin(hm.a) * 34;
+    seg(c, hm.x, hm.y, ex, ey, 4, wood);
+    c.beginPath(); c.ellipse(ex, ey, 14, 11, hm.a, 0, TAU); fillStroke(c, red);
+    circ(c, ex - 5, ey - 2, 2.6, spot); circ(c, ex + 4, ey + 3, 2.2, spot);
+  };
   DRAW.blob = function (c, st) {            // a big green jelly with a shine and bubbles
     var w = Math.sin(st.t * 3) * 3;
     c.beginPath(); c.ellipse(0, -18, 30 + w, 26 - w * 0.5, 0, 0, TAU); fillStroke(c, st.F('#6fcf6a'));
@@ -579,7 +597,7 @@
     var pal = palette(u), flash = u.flash > 0 ? Math.min(1, u.flash / 0.18) * 0.7 : 0;
     var moving = u.anim === 'walk';
     var att = u.anim === 'attack' ? Math.min(1, u.at / Math.min(0.55, u.cdMax * 0.5)) : -1;
-    var st = { pal: pal, enemy: u.side === 'enemy', id: u.id, range: u.range / (u.scale * 1.3), t: t + u.phase, w: (t + u.phase) * (u.speed / 8 + 4), walk: moving, a: att, bob: moving ? Math.sin((t + u.phase) * (u.speed / 8 + 4) * 2) * 1.6 : Math.sin((t + u.phase) * 2.2) * 0.8,
+    var st = { pal: pal, enemy: u.side === 'enemy', id: u.id, range: u.range / (u.scale * 1.3), t: t + u.phase, w: (t + u.phase) * (u.speed / 8 + 4), walk: moving, a: att, chg: !!u.charging, smash: u.smashT > 0 ? 1 - u.smashT / 0.45 : -1, bob: moving ? Math.sin((t + u.phase) * (u.speed / 8 + 4) * 2) * 1.6 : Math.sin((t + u.phase) * 2.2) * 0.8,
       F: function (col) { return flash ? mix(col, '#ffffff', flash) : col; } };
     var face = (u.facing || u.dir) < 0 ? -1 : 1, sc = u.scale * (u.noZoom ? 1 : 1.3), alpha = 1, rot = 0, dx = 0, dy = 0;
     if (u.anim === 'die') { var p = Math.min(1, u.t / 0.7); rot = -p * 1.35; alpha = 1 - p * p; dy = p * 4; }
@@ -598,6 +616,7 @@
     var fy = u.fly ? Art.flyY(u, t) : 0;
     c.globalAlpha = alpha; c.translate(0, fy); c.scale(face * sc, sc); c.rotate(rot * face);
     inkStyle(c); fn(c, st);
+    if (u.para > 0) for (var pi = 0; pi < 3; pi++) circ(c, Math.cos(t * 5 + pi * 2.1) * 16, -104 + Math.sin(t * 5 + pi * 2.1) * 4, 3.2, Art.C('#b77bff'));   // mushroom poison: three spores circle the head
     if (lvl >= 6 && u.anim !== 'die') {          // level 6: a gold crown over the head, the size of a boss
       c.fillStyle = Art.C('#f2c94c'); c.strokeStyle = Art.ink; c.lineWidth = 1.6;
       c.beginPath(); c.moveTo(-9, -84); c.lineTo(-9, -96); c.lineTo(-4.5, -90); c.lineTo(0, -99); c.lineTo(4.5, -90); c.lineTo(9, -96); c.lineTo(9, -84); c.closePath(); c.fill(); c.stroke();
@@ -882,6 +901,12 @@
       c.fillStyle = gr; c.beginPath(); c.arc(sx, sy, 16, 0, TAU); c.fill();
     } else if (p.kind === 'stone') {
       c.save(); c.translate(sx, sy); c.rotate(t * 8); circ(c, 0, 0, 9, Art.C('#8f8b82')); c.beginPath(); c.moveTo(-4, -2); c.lineTo(3, 3); c.stroke(); c.restore();
+    } else if (p.kind === 'shroom') {       // a thrown mushroom: a red cap with white spots on a stem
+      c.save(); c.translate(sx, sy); c.rotate(t * 6);
+      seg(c, 0, 2, 0, 9, 2.6, Art.C('#f4efe6'));
+      c.beginPath(); c.arc(0, 0, 8, Math.PI, TAU); c.closePath(); fillStroke(c, Art.C('#d6453d'));
+      circ(c, -3, -3, 1.6, Art.C('#ffffff')); circ(c, 3, -2, 1.4, Art.C('#ffffff'));
+      c.restore();
     } else if (p.kind === 'rocket') {
       c.save(); c.translate(sx, sy); c.rotate(Math.atan2(p.y1 - p.y0 + 300, (p.x1 - p.x0) || 1) * 0 + Math.PI / 2 + (p.x1 > p.x0 ? -0.3 : 0.3));
       poly(c, [-5, 10, -5, -8, 0, -16, 5, -8, 5, 10], Art.C('#e5785a')); poly(c, [-5, 4, -11, 12, -5, 10], Art.C('#f2c94c')); poly(c, [5, 4, 11, 12, 5, 10], Art.C('#f2c94c'));

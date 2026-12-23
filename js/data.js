@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var F = globalThis.FGW = globalThis.FGW || {};
-  F.version = '0.19.8';
+  F.version = '0.19.9';
 
   // ---- the world --------------------------------------------------------------------------
   F.VIEW_W = 1280;             // logical width of the screen
@@ -143,6 +143,13 @@
   // ---- champions: what a boss gear makes. Each is a different awesome unit with its own power --------------------
   F.CHAMP_HP = 2.5;             // champions have this many times the health of their stats (they are meant to last)
   F.CHAMP_REGEN = 0.01;        // champions recover this share of their health a second
+  // The Mushroom Queen's smash (from merge level 2): her sledgehammer hits everyone within smashR, and the enemies that can move are
+  // poisoned: they cannot move or attack for para seconds. She swings again after cool seconds.
+  F.QUEEN = { level: 2, smashR: 130, cool: 6, swing: 0.45, mul: 2.2, para: 3 };
+  // Wizards teamwork: three or more wizards (mage, apprentice, battlemage) within area of each other charge one attack together.
+  // After charge seconds the team unleashes one chain of lightning: it reaches up to reach away, then jumps up to jump between enemies.
+  // It has links hits, and each extra wizard adds linkMore hits. Each hit is the team's average attack times linkAtk (plus linkAtkMore per extra wizard).
+  F.WIZ = { types: ['mage', 'apprentice', 'battlemage'], area: 260, min: 3, charge: 1.4, reach: 560, jump: 240, links: 4, linkMore: 2, maxLinks: 12, linkAtk: 2, linkAtkMore: 0.5, boss: 0.6 };
   F.CHAMPS = {
     dragon:  { name: 'Dragon', hp: 420, atk: 36, def: 10, range: 300, speed: 70, cd: 2.4, kind: 'ranged', fly: true, power: 'breath', scale: 1.5, info: 'Flies and breathes fire on everything in front of it.' },
     king:    { name: 'King', hp: 620, atk: 30, def: 22, range: 56, speed: 50, cd: 1.0, kind: 'melee', power: 'rally', scale: 1.5, info: 'Rallies fighters near him: +30% attack and he heals them.' },
@@ -150,10 +157,11 @@
     griffin: { name: 'Griffin', hp: 300, atk: 40, def: 6, range: 50, speed: 150, cd: 0.9, kind: 'melee', fly: true, hunts: true, charge: 1.6, scale: 1.35, power: 'dive', info: 'Flies over spears and dives on the back line.' },
     golem:   { name: 'Golem', hp: 1100, atk: 34, def: 40, range: 52, speed: 28, cd: 1.8, kind: 'melee', power: 'quake', scale: 1.9, info: 'Stomps the ground and slows every enemy near it.' },
     necromancer: { name: 'Necromancer', hp: 380, atk: 16, def: 8, range: 260, speed: 34, cd: 1.5, kind: 'ranged', magic: true, power: 'raise', scale: 1.35, info: 'Raises the fighters that fall near it to fight for Felix.' },
+    queen:   { name: 'Mushroom Queen', hp: 460, atk: 24, def: 18, range: 250, speed: 40, cd: 1.6, kind: 'ranged', splash: 75, proj: 'shroom', power: 'smash', scale: 1.6, info: 'Throws mushrooms that burst on a crowd. From level 2 her mushroom sledgehammer smashes everyone beneath it and poisons them: they cannot attack for 3 seconds.' },
     blob:    { name: 'Blob', hp: 640, atk: 14, def: 16, range: 40, speed: 40, cd: 0.9, kind: 'melee', power: 'split', scale: 1.7, info: 'Splits into ten bits that latch on and drain the Horde. Five kills and the bits join into one blob again.' },
     unicorn: { name: 'Unicorn', hp: 360, atk: 20, def: 14, range: 220, speed: 70, cd: 1.4, kind: 'ranged', magic: true, power: 'heal', scale: 1.25, info: 'Heals the fighters near it with a rainbow.' },
   };
-  F.CHAMP_ORDER = ['dragon', 'king', 'cart', 'griffin', 'golem', 'unicorn', 'necromancer', 'blob'];
+  F.CHAMP_ORDER = ['dragon', 'king', 'cart', 'griffin', 'golem', 'unicorn', 'necromancer', 'queen', 'blob'];
   Object.keys(F.CHAMPS).forEach(function (k) { F.UNITS[k] = Object.assign({ cost: 0, tick0: 0, vs: {}, champ: true }, F.CHAMPS[k], { hp: F.CHAMPS[k].hp * F.CHAMP_HP }); });
   // The blob's bits: small green pieces that latch on, drain and grow. Not a fighter for the tray or the army cap.
   F.UNITS.blobling = { name: 'Blob bit', cost: 0, tick0: 0, vs: {}, hp: 45, atk: 6, def: 0, range: 30, speed: 60, cd: 0.8, kind: 'melee', drain: true, bit: true };
