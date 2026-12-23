@@ -15,6 +15,8 @@
   .card .move { font-size: 0.8rem; color: #6a4a1c; margin: 0 0 6px; }
   .card p { font-size: 0.9rem; margin: 6px 0 0; line-height: 1.35; }
   canvas { width: 100%; height: auto; background: linear-gradient(#bfe3f2, #f1e6c4 70%, #8fc57a 70%); border-radius: 6px; display: block; }
+  .lvl { font: inherit; padding: 6px 12px; border: 2px solid #b48a3c; border-radius: 8px; background: #fff3cf; cursor: pointer; }
+  .lvl[aria-pressed="true"] { background: #f2c94c; font-weight: bold; }
   a.back { display: inline-block; margin-bottom: 10px; color: #6a4a1c; }
 </style>
 </head>
@@ -22,12 +24,14 @@
 <a class="back" href="index.html">&larr; Back to the game</a>
 <h1>Champion moves</h1>
 <p class="lede">Each champion's base attack and special move, drawn live with the game's own drawing code. Nothing here is an image file.</p>
+<p><button class="lvl" data-level="1" aria-pressed="true" type="button">Level 1</button> <button class="lvl" data-level="2" aria-pressed="false" type="button">Level 2</button></p>
 <div class="grid" id="grid"></div>
 <script src="js/data.js"></script>
 <script src="js/sim.js"></script>
 <script src="js/art.js"></script>
 <script>
 (function () {
+  var LEVEL = 1, canvases = [];
   // The text for each champion: what the base attack looks like and what the special does.
   var INFO = {
     queen:       { title: 'Mushroom Queen', base: 'Base: mushroom throw', special: 'Special (level 2+): SMASH', text: 'A big queen in a cream gown and a red mushroom cap. She throws mushrooms that burst on a crowd. From level 2 she raises her mushroom sledgehammer with both hands, leans back, then drives forward and brings it down. Everyone beneath the hammer is hurt, and the enemies that can move are poisoned for three seconds.' },
@@ -51,21 +55,36 @@
     card.appendChild(h); card.appendChild(m); card.appendChild(cv); card.appendChild(p); grid.appendChild(card);
     animate(cv, type);
   });
-  // One simulated champion per canvas, drawn with the game's own drawing code. The attack cycle is the same as the battle's.
+  // One champion per canvas, drawn with the game's own drawing code, attacking three opponents in front of it, in place.
+  // The attack runs once and loops; it never plays back and forth. Level 2 switches on the level 2 look (and the queen's smash).
+  function setLevel(L) {
+    LEVEL = L;
+    document.querySelectorAll('.lvl').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-level') === String(L) ? 'true' : 'false'); });
+    canvases.forEach(function (c) { c.rebuild = true; });
+  }
+  document.querySelectorAll('.lvl').forEach(function (b) { b.addEventListener('click', function () { setLevel(+b.getAttribute('data-level')); }); });
   function animate(cv, type) {
-    var F = globalThis.FGW, sim = new F.Sim(F.levelConfig(8, 1), { noEvents: true, seed: 5 });
-    var u = sim.makeUnit('ally', type, type === 'queen' ? 2 : 1, 0, false);
-    u.state = 'go'; u.anim = 'idle'; u.cdMax = u.cdMax || 1; u.facing = 1; u.dir = 1;
-    var ctx = cv.getContext('2d'), t0 = performance.now(), cycle = 1.6;
+    var F = globalThis.FGW, sim = null, u = null, foes = [];
+    function build() {
+      sim = new F.Sim(F.levelConfig(8, 1), { noEvents: true, seed: 5 });
+      u = sim.makeUnit('ally', type, LEVEL, 0, false); u.state = 'go'; u.anim = 'idle'; u.cdMax = u.cdMax || 1; u.facing = 1; u.dir = 1;
+      foes = [0, 1, 2].map(function (i) { var f = sim.makeUnit('enemy', 'spearman', 1, 0, false); f.state = 'go'; f.anim = 'idle'; f.hp = 99999; f.max = 99999; f.cd = 99; f.speed = 0; return f; });
+      cv.rebuild = false;
+    }
+    canvases.push(cv); build();
+    var ctx = cv.getContext('2d'), t0 = performance.now(), cycle = 1.8, SX = 150;
     function frame(now) {
-      var t = (now - t0) / 1000, p = (t % cycle) / cycle;               // 0 to 1 through one cycle of the attack
-      var attackAt = 0.2;
-      if (p > attackAt && p < attackAt + 0.55) { u.anim = 'attack'; u.at = (p - attackAt) / 0.55 * Math.min(0.55, u.cdMax * 0.5); }
+      if (cv.rebuild) build();
+      var t = (now - t0) / 1000, p = (t % cycle) / cycle;               // 0 to 1 through one attack, then it starts again
+      if (u.level !== LEVEL) build();
+      if (type === 'queen' && u.level >= 2) { u.anim = 'idle'; u.smashT = p < 0.45 ? 0.9 * (1 - p / 0.45) : 0; }
+      else if (p > 0.1 && p < 0.1 + 0.6) { u.anim = 'attack'; u.at = (p - 0.1) / 0.6 * Math.min(0.55, u.cdMax * 0.5); }
       else { u.anim = 'idle'; }
-      if (type === 'queen') { u.smashT = (p > 0.2 && p < 0.2 + 0.9 / cycle * 1.4) ? Math.max(0, 0.9 - (p - 0.2) * cycle) : 0; }   // her smash runs with the same clock as the battle
+      u.x = 0; foes.forEach(function (f, i) { f.hp = 99999; f.x = 0; });
       ctx.clearRect(0, 0, cv.width, cv.height);
       ctx.save(); ctx.scale(cv.width / 440, cv.height / 360);
-      Art.drawUnit(ctx, u, 220, 300, t);
+      foes.forEach(function (f, i) { Art.drawUnit(ctx, f, 300 + i * 26, 300, t); });
+      Art.drawUnit(ctx, u, 200, 300, t);
       ctx.restore();
       requestAnimationFrame(frame);
     }
