@@ -65,6 +65,7 @@
   function signOut() { saveSession(null); render(); }
 
   function render() {
+    document.dispatchEvent(new Event('fgw-session'));   // readers (js/reader.js) follow sign-in and sign-out
     if ($('familyStatus')) $('familyStatus').textContent = session
       ? 'Signed in as ' + session.email + '. Notes are also saved to the family database.'
       : 'Not signed in. Notes stay on this device only.';
@@ -107,14 +108,20 @@
     var out = $('dbCheck');
     if (!session) { out.textContent = 'This device only. Sign in to sync with the family database.'; return; }
     out.textContent = 'Syncing…';
+    var notesMsg = '', progressMsg = '';
     try {
       await sendAll();
       var left = window.AppNotes ? AppNotes.all().filter(function (n) { return !n.synced; }).length : 0;
-      out.textContent = left ? '⚠️ ' + left + ' note(s) still not in the family database. Try Sync again.' : '✅ Synced. Every note is in the family database (green).';
+      notesMsg = left ? '⚠️ ' + left + ' note(s) still not in the family database. Try Sync again.' : '✅ Notes synced. Every note is in the family database (green).';
     } catch (e) {
-      out.textContent = '⚠️ Sync did not finish: ' + e.message;
+      notesMsg = '⚠️ Notes did not sync: ' + e.message;
       GW.err('Sync with the family database failed', e);
     }
+    if (window.Reader) {
+      try { progressMsg = await Reader.syncNow(); }
+      catch (e) { progressMsg = '⚠️ Progress did not sync: ' + e.message; GW.err('Progress sync failed', e); }
+    }
+    out.textContent = [notesMsg, progressMsg].filter(Boolean).join(' ');
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -138,5 +145,5 @@
     if (session) sendAll().catch(function (e) { GW.err('Notes not sent to the family database', e); });
   });
 
-  window.Family = { signedIn: function () { return !!session; }, pushNotes: pushNotes, pullNotes: pullNotes, setStatus: setStatus, sync: syncNow };
+  window.Family = { signedIn: function () { return !!session; }, pushNotes: pushNotes, pullNotes: pullNotes, setStatus: setStatus, sync: syncNow, db: dbFetch };
 })();

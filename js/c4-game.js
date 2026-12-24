@@ -9,7 +9,7 @@
   var KEY = 'fgw.c4';
   var P = { stars: {}, end: {} };
   try { var raw = JSON.parse(localStorage.getItem(KEY) || '{}'); P.stars = raw.stars || {}; P.end = raw.end || {}; } catch (e) { /* storage blocked */ }
-  function saveP() { try { localStorage.setItem(KEY, JSON.stringify({ stars: P.stars, end: P.end })); } catch (e) { /* ignore */ } }
+  function saveP() { try { var txt = JSON.stringify({ stars: P.stars, end: P.end }); if (window.Reader) Reader.put('game', KEY, txt); else localStorage.setItem(KEY, txt); } catch (e) { /* ignore */ } }
   // What a finished valley had: its people, its buildings and what it made. The next chapters check this (the unlock).
   function endOf(S) {
     var built = {};
@@ -246,7 +246,7 @@
   // Three save slots. A save is the whole valley as data (see SIM.serialize); it is kept in this browser.
   var SAVE_KEY = 'fgw.c4save.';
   function readSlot(n) { try { return JSON.parse(localStorage.getItem(SAVE_KEY + n) || 'null'); } catch (e) { return null; } }
-  function writeSlot(n, rec) { try { localStorage.setItem(SAVE_KEY + n, JSON.stringify(rec)); return true; } catch (e) { return false; } }
+  function writeSlot(n, rec) { try { var txt = JSON.stringify(rec); if (window.Reader) Reader.put('game', SAVE_KEY + n, txt); else localStorage.setItem(SAVE_KEY + n, txt); return true; } catch (e) { return false; } }
   function renderSlots() {
     var box = $('saveSlots'); if (!box) return;
     box.innerHTML = '';
@@ -1035,7 +1035,8 @@
   var AUTO_KEY = 'fgw.c4auto';
   function autoSave() {
     try {
-      localStorage.setItem(AUTO_KEY, JSON.stringify({ name: current.ch + '-' + current.lv + ' ' + current.title, level: current.id, when: new Date().toLocaleString(), stars: S.stars, data: SIM.serialize(S) }));
+      var autoTxt = JSON.stringify({ name: current.ch + '-' + current.lv + ' ' + current.title, level: current.id, when: new Date().toLocaleString(), stars: S.stars, data: SIM.serialize(S) });
+      if (window.Reader) Reader.put('game', AUTO_KEY, autoTxt); else localStorage.setItem(AUTO_KEY, autoTxt);
     } catch (e) { /* no storage here: nothing kept */ }
     showAuto();
   }

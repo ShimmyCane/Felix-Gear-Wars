@@ -38,7 +38,7 @@
     if (left > 0) return Math.ceil(left / 60000);
     P.play.rest = 0; P.play.sec = 0; saveProgress(); return 0;
   }
-  function saveProgress() { try { localStorage.setItem('fgw.progress', JSON.stringify(P)); } catch (e) { /* ignore */ } }
+  function saveProgress() { try { var txt = JSON.stringify(P); if (window.Reader) Reader.put('game', 'fgw.progress', txt); else localStorage.setItem('fgw.progress', txt); } catch (e) { /* ignore */ } }
   GW.settings = S; GW.progress = P;
 
   // ---- canvas and layout -----------------------------------------------------------------------
