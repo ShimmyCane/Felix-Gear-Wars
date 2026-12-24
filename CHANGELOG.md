@@ -2,6 +2,12 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.21.0
+
+- **All 54 champion moves are in the game.** A champion rolls one when it spawns. Level 1 rolls an A move (80 / 14 / 6% by rank); from level 2 it rolls a B move 50% of the time, then 60, 70, 80 and 90% at levels 3 to 6. B moves hit harder.
+- Moves have effects: knock back, stun, burn, drain, heal, eat or swallow enemies, and the necromancer's claim of three. The move's name shows under the champion.
+- Felix's blob no longer splits the moment it arrives: splitting is its A1 move.
+
 ## 0.20.0
 
 - **Champions redrawn as jointed rigs** (`js/champ_art.js`): anticipation, strike, follow-through and recovery, with capes, tails, manes and wings that trail behind. Each has its own attack and its own special.

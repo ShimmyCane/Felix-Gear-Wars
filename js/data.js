@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var F = globalThis.FGW = globalThis.FGW || {};
-  F.version = '0.20.0';
+  F.version = '0.21.0';
 
   // ---- the world --------------------------------------------------------------------------
   F.VIEW_W = 1280;             // logical width of the screen
@@ -153,6 +153,28 @@
   F.CHOMP = { cool: 10, reach: 220, more: 2, dur: 6 };     // Dragon: every 10 s it swoops and eats the nearest enemy ahead; its fire does +200% (x3) for 6 s after
   F.QUAKE = { cool: 15, reach: 240, push: 90, dmg: 0.6 }; // Golem: a directional quake every 15 s; enemies in front are hurt, pushed back and knocked down (1 s to get up)
   F.CHAMP_BOOST = 2;            // Felix's champions hit this many times harder and reach this many times further (enemies and wave sizing are unchanged)
+  // Champion moves. Each of Felix's champions rolls one move when it spawns and fights with it. Level 1 rolls an A move; from level 2 it
+  // may roll a B move instead, more often the higher the level. Inside a tier the moves are in rank order: reorder a list to re-rank them.
+  // A move: [seconds, when it lands (share of that time), effect, radius around the target (0 = everything out to the champion's range)].
+  // Effects: knock / launch (pushed and knocked down), stun (cannot act), burn, drain (heals the champion), heal (heals friends),
+  // eat / swallow (removes 1 or 3 enemies), undead (3 enemies join Felix). eat, swallow and undead work at most every bigCool seconds.
+  F.MOVES = {
+    pick: [0.8, 0.14, 0.06],                                   // odds of the 1st, 2nd and 3rd move in a tier
+    bChance: [0, 0, 0.5, 0.6, 0.7, 0.8, 0.9],                  // by champion level: odds of a B move
+    dmg: { A: [1, 1.25, 1.5], B: [1.75, 2.1, 2.5] },           // damage per second against each enemy hit, by tier and rank
+    bigCool: 10, push: { knock: 30, launch: 80 }, stun: 2, burn: { time: 3, share: 0.15 }, drain: 0.5, heal: 0.15,
+    set: {
+      queen:       { A: [[1.7, 0.82, 'knock', 130], [2.0, 0.68, 'knock', 150], [1.8, 0.66, 'launch', 0]],  B: [[2.4, 0.5, 'stun', 260], [2.4, 0.4, 'launch', 200], [2.6, 0.5, 'launch', 0]] },
+      dragon:      { A: [[1.9, 0.66, 'burn', 0], [2.0, 0.82, 'launch', 150], [2.0, 0.6, 'knock', 0]],      B: [[2.2, 0.45, 'eat', 120], [2.6, 0.5, 'burn', 0], [2.4, 0.54, 'launch', 240]] },
+      king:        { A: [[1.7, 0.62, 'launch', 110], [1.9, 0.78, 'knock', 130], [1.8, 0.72, 'knock', 0]],  B: [[2.6, 0.45, 'heal', 260], [2.6, 0.62, 'launch', 280], [2.8, 0.66, 'knock', 0]] },
+      cart:        { A: [[1.6, 0.63, 'launch', 90], [2.0, 0.82, 'knock', 180], [2.0, 0.6, 'knock', 100]],  B: [[2.6, 0.56, 'launch', 220], [2.8, 0.58, 'stun', 240], [2.8, 0.56, 'burn', 260]] },
+      griffin:     { A: [[1.6, 0.64, 'launch', 90], [1.8, 0.72, 'knock', 140], [1.8, 0.56, 'knock', 0]],   B: [[2.4, 0.56, 'launch', 240], [3.0, 0.84, 'eat', 160], [2.8, 0.34, 'launch', 200]] },
+      golem:       { A: [[1.8, 0.64, 'stun', 110], [2.2, 0.76, 'stun', 150], [1.9, 0.6, 'knock', 180]],    B: [[2.6, 0.58, 'launch', 0], [2.8, 0.6, 'stun', 300], [2.8, 0.6, 'burn', 260]] },
+      unicorn:     { A: [[1.9, 0.54, 'knock', 0], [2.1, 0.66, 'stun', 180], [1.8, 0.56, 'launch', 110]],   B: [[2.8, 0.42, 'heal', 260], [2.8, 0.6, 'launch', 250], [2.8, 0.4, 'stun', 280]] },
+      necromancer: { A: [[2.2, 0.62, 'knock', 0], [2.0, 0.66, 'burn', 200], [2.0, 0.52, 'launch', 140]],   B: [[3.2, 0.62, 'undead', 260], [3.0, 0.66, 'knock', 260], [3.0, 0.42, 'knock', 200]] },
+      blob:        { A: [[3.0, 0.36, 'drain', 140], [2.2, 0.72, 'eat', 100], [2.0, 0.64, 'burn', 140]],    B: [[4.2, 0.34, 'swallow', 180], [3.0, 0.5, 'stun', 0], [2.8, 0.46, 'launch', 0]] },
+    }
+  };
   F.CHAMPS = {
     dragon:  { name: 'Dragon', hp: 420, atk: 36, def: 10, range: 300, speed: 70, cd: 2.4, kind: 'ranged', fly: true, power: 'breath', scale: 1.5, info: 'Flies and breathes fire on everything in front of it. Every 10 seconds it swoops and eats the nearest enemy, and its fire does triple damage for 6 seconds.' },
     king:    { name: 'King', hp: 620, atk: 30, def: 22, range: 56, speed: 50, cd: 1.0, kind: 'melee', power: 'rally', scale: 1.5, info: 'Rallies fighters near him: +30% attack and he heals them.' },

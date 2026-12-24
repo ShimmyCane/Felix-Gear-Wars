@@ -503,6 +503,7 @@
     var fy = u.fly ? Art.flyY(u, t) : 0;
     c.globalAlpha = alpha; c.translate(0, fy); c.scale(face * sc, sc); c.rotate(rot * face);
     inkStyle(c); fn(c, st);
+    if (u.ghost) { c.globalAlpha = 0.35 * alpha; circ(c, 0, -34, 30 + 2 * Math.sin(t * 5), '#8dffb0'); c.globalAlpha = alpha; }   // raised by the necromancer
     if (u.para > 0) for (var pi = 0; pi < 3; pi++) circ(c, Math.cos(t * 5 + pi * 2.1) * 16, -104 + Math.sin(t * 5 + pi * 2.1) * 4, 3.2, Art.C('#b77bff'));   // mushroom poison: three spores circle the head
     if (lvl >= 6 && u.anim !== 'die') {          // level 6: a gold crown over the head, the size of a boss
       c.fillStyle = Art.C('#f2c94c'); c.strokeStyle = Art.ink; c.lineWidth = 1.6;

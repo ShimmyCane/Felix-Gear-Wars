@@ -328,7 +328,7 @@
         Art.drawFalling(c, u, x, y, u.t);
         continue;
       }
-      Art.drawUnit(c, u, sx, sy, tAnim);
+      if (!(Art.moves && Art.moves.play(c, u, sx, sy, tAnim))) Art.drawUnit(c, u, sx, sy, tAnim);
       if (sim.lanes > 1 && u.id === b3Sel) { c.beginPath(); c.arc(sx, sy - 40 * u.scale, 26, 0, TAU); c.strokeStyle = Art.C('#ffd24a'); c.lineWidth = 3; c.stroke(); }
       if (u.state !== 'dying' && (u.hp < u.max || u.boss)) {
         var bw = (u.boss || u.champ) ? 100 : 34 + u.scale * 6, bx = sx - bw / 2, by = sy - 80 * u.scale * 1.3 - 4 + Art.flyY(u, tAnim);
