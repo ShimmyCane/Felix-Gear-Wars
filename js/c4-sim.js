@@ -245,10 +245,53 @@
   function newWood(S, trees) {
     var cx = 0, cy = 0;
     trees.forEach(function (t) { cx += t.cx; cy += t.cy; });
-    var game = { rabbit: Math.min(6, 1 + trees.length), deer: trees.length >= 3 && S.rng() < 0.5 ? 1 : 0 };   // the game lives where the trees are: a rabbit for each tree and one more (up to six), a deer in a wood of three or more
-    return { cx: cx / trees.length, cy: cy / trees.length, trees: trees, game: game };
+    var w = { cx: cx / trees.length, cy: cy / trees.length, trees: trees, game: { rabbit: 0, deer: 0 }, spots: [] };
+    // the game lives where the trees are: a rabbit for each tree and one more (up to six), a deer in a wood of three or more.
+    // Each animal is placed on open ground near the trees (see gameSpot), so it starts on a square of its own.
+    var rabbits = Math.min(6, 1 + trees.length), deer = trees.length >= 3 && S.rng() < 0.5 ? 1 : 0;
+    for (var r = 0; r < rabbits; r++) addGame(S, w, 'rabbit');
+    for (var d = 0; d < deer; d++) addGame(S, w, 'deer');
+    return w;
   }
   function gameIn(w) { return (w.game.rabbit || 0) + (w.game.deer || 0); }
+  // An animal's place: an empty square (no tree, rock, building, site or water on it) within reach of one of the wood's
+  // standing trees, so the game follows the trees. Returns null when there is no such square.
+  function gameSpot(S, w) {
+    var R = D.WILD.animalReach, seen = {}, cands = [];
+    w.trees.forEach(function (t) {
+      if (!(t.phase > 0)) return;
+      for (var x = t.cx - R; x <= t.cx + R; x++) for (var y = t.cy - R; y <= t.cy + R; y++) {
+        var k = key(x, y);
+        if (seen[k] || x < 0 || y < 0 || x >= S.N || y >= S.N || S.occ[k]) continue;
+        if (x === STOCK.x && y === STOCK.y) continue;
+        seen[k] = true; cands.push({ x: x, y: y });
+      }
+    });
+    cands = cands.filter(function (c) { return !w.spots.some(function (s) { return s.cx === c.x && s.cy === c.y; }); });
+    return cands.length ? cands[Math.floor(S.rng() * cands.length)] : null;
+  }
+  // One more animal of this kind in the wood, on its own square. False when the wood has no room near its trees.
+  function addGame(S, w, kind) {
+    var c = gameSpot(S, w);
+    if (!c) return false;
+    w.game[kind] = (w.game[kind] || 0) + 1;
+    w.spots.push({ kind: kind, cx: c.x, cy: c.y });
+    return true;
+  }
+  // An animal leaves the wood (it is shot, or it runs off onto a square that a tree or building now covers).
+  function takeGame(w, kind) {
+    w.game[kind] -= 1;
+    for (var i = 0; i < w.spots.length; i++) if (w.spots[i].kind === kind) { w.spots.splice(i, 1); return; }
+  }
+  // Each tick: an animal whose square has been covered (a tree planted, a building or site put down) moves off, and is gone.
+  function pruneGame(S) {
+    S.woods.forEach(function (w) {
+      for (var i = w.spots.length - 1; i >= 0; i--) {
+        var s = w.spots[i];
+        if (S.occ[key(s.cx, s.cy)]) { w.game[s.kind] -= 1; w.spots.splice(i, 1); }
+      }
+    });
+  }
   // Genes: each trait has two alleles, one from each parent. Hair: D (dark) dominates L (fair), which dominates R (red).
   // Clothing colour: A (green) dominates B (blue), which dominates C (brown). Height: T (tall) and s (short) add up.
   var GENE_ALLELES = { hair: ['D', 'L', 'R'], cloth: ['A', 'B', 'C'], height: ['T', 's'] };
@@ -321,8 +364,8 @@
   }
   function speedOfId(S, id) { var v = villagerOf(S, id); return v ? speedOf(S, v) : 1; }
   // The market is the bank. Each market sends a caravan once a day. The caravan takes up to caravanUnits of
-  // surplus above the floor (the base stockpile, or a tenth of the gold: whichever is more) for 2 coins each, and brings up
-  // to caravanUnits of what is short (below the base stockpile) for 3 coins each. So the gold always keeps the valley even.
+  // surplus above the floor (max(25, gold): see marketFloor) for 2 coins each, and brings up to caravanUnits of what is short
+  // (below the same floor) for 3 coins each. So the stock of each material rises with the gold, and the gold keeps the valley even.
   // every input any building takes in: the caravan buys whichever of them runs short
   var BUY_IN = (function () {
     var list = [];
@@ -344,7 +387,8 @@
     }
     while (bought < units && S.stock.coins >= 3 + GOLD_RESERVE) {     // the bank keeps a reserve of gold for upgrades
       var low = null;
-      BUY_IN.forEach(function (i) { if (S.stock[i] < BASE_STOCK && (!low || S.stock[i] < S.stock[low])) low = i; });
+      var want = marketFloor(S);                  // recomputed each load: buying spends gold, and the floor follows the gold
+      BUY_IN.forEach(function (i) { if (S.stock[i] < want && (!low || S.stock[i] < S.stock[low])) low = i; });
       if (!low) break;
       S.stock[low] += 1; S.stock.coins -= 3; bought++;
     }
@@ -1502,7 +1546,7 @@
         var hit = near ? D.WILD.bowHit * (1 - D.WILD.fleeMiss) : D.WILD.bowHit;     // animals run from people: a shot near others mostly misses
         if (gameIn(w) <= 0 || S.rng() >= hit) return true;                     // a miss: it ran off, and the hunter comes back empty
         var kind = w.game.deer > 0 && S.rng() < 0.5 ? 'deer' : (w.game.rabbit > 0 ? 'rabbit' : 'deer');
-        w.game[kind] -= 1; k.catch = D.GAME[kind].meat; return true;
+        takeGame(w, kind); k.catch = D.GAME[kind].meat; return true;
       }),
       walkLeg(S, edge, hp, true),
       actLeg(hp, 0.5, function () { b.buffer = Math.min(b.cap, b.buffer + k.catch); S.made.meat += k.catch; k.catch = 0; return true; })
@@ -2043,7 +2087,7 @@
       }),
       trees: S.trees.map(function (t) { return Object.assign({}, t); }),
       rocks: S.rocks.map(function (r) { return Object.assign({}, r); }),
-      woods: S.woods.map(function (w) { return { cx: w.cx, cy: w.cy, game: w.game, trees: w.trees.map(function (t) { return tIdx.get(t); }) }; }),
+      woods: S.woods.map(function (w) { return { cx: w.cx, cy: w.cy, game: w.game, spots: w.spots.map(function (s) { return Object.assign({}, s); }), trees: w.trees.map(function (t) { return tIdx.get(t); }) }; }),
       ponds: S.ponds.map(function (p) { return Object.assign({}, p); }), N: S.N, rivers: S.rivers, stockAt: [STOCK.x, STOCK.y],
       stores: S.stores.map(function (st) { return { x: st.x, y: st.y, start: !!st.start, ref: st.ref ? bIdx.get(st.ref) : null }; })
     };
@@ -2068,7 +2112,12 @@
     S.ponds = d.ponds.map(function (p) { return Object.assign({}, p); });
     S.N = d.N || N; S.rivers = d.rivers || [];
     // a wood keeps only the trees still standing: a layout saved before a felled tree left its wood holds an empty reference (null)
-    S.woods = d.woods.map(function (w) { return { cx: w.cx, cy: w.cy, game: w.game, trees: w.trees.map(function (i) { return S.trees[i]; }).filter(Boolean) }; }).filter(function (w) { return w.trees.length > 0; });
+    // an old save has counts but no places: its counts wait in legacy until the map is set (below)
+    S.woods = d.woods.map(function (w) {
+      var old = !w.spots;
+      return { cx: w.cx, cy: w.cy, game: { rabbit: old ? 0 : (w.game.rabbit || 0), deer: old ? 0 : (w.game.deer || 0) }, spots: old ? [] : w.spots.map(function (s) { return Object.assign({}, s); }),
+        legacy: old ? { rabbit: w.game.rabbit || 0, deer: w.game.deer || 0 } : null, trees: w.trees.map(function (i) { return S.trees[i]; }).filter(Boolean) };
+    }).filter(function (w) { return w.trees.length > 0; });
     S.stores = d.stores.map(function (st) { return { x: st.x, y: st.y, start: st.start, ref: st.ref != null ? S.buildings[st.ref] : undefined }; });
     // nobody is carrying after a load (the tasks are not saved), so whatever a site had claimed is on no one's back: claim nothing
     S.sites = d.sites.map(function (s) { return Object.assign({}, s, { claimed: zero(), upgrade: s.upgrade != null ? S.buildings[s.upgrade] : undefined }); });
@@ -2091,6 +2140,13 @@
     S.trees.forEach(function (t) { S.occ[key(t.cx, t.cy)] = { kind: 'tree', ref: t }; });
     S.rocks.forEach(function (r) { S.occ[key(r.cx, r.cy)] = { kind: 'rock', ref: r }; });
     S.ponds.forEach(function (p) { for (var x = p.cx; x < p.cx + 2; x++) for (var y = p.cy; y < p.cy + 2; y++) S.occ[key(x, y)] = { kind: 'water' }; });
+    // a save from before the animals had places: each animal is set down now, on open ground near its wood's trees
+    S.woods.forEach(function (w) {
+      if (!w.legacy) return;
+      var n = w.legacy;
+      w.legacy = null;
+      ['rabbit', 'deer'].forEach(function (k) { for (var j = 0; j < n[k]; j++) addGame(S, w, k); });
+    });
     S.builders = [];
     S.jobBoard = (d.jobBoard || []).map(function (i) { return S.buildings[i]; }).filter(Boolean);
     S.goalsDone = lv.goals.map(function (g) { return goalValue(S, g) >= g.n; });   // the goals as they stand in the save
@@ -2166,15 +2222,17 @@
         return false;
       });
     });
+    pruneGame(S);                                   // an animal whose square a tree or building now covers moves off
     S.regrowT = (S.regrowT || 0) + dt;
     if (S.regrowT >= W.year * D.WILD.spawnEveryDays) {
-      // every standing tree spawns game (about three-quarters of one, with variation); a wood never holds more than its cap
+      // every standing tree spawns game (about three-quarters of one, with variation); a wood never holds more than its cap,
+      // and each new animal is set down on open ground near that wood's trees
       S.regrowT = 0;
       S.woods.forEach(function (w) {
         var standing = w.trees.filter(function (t) { return t.phase > 0; }).length;
         var add = Math.round(standing * D.WILD.spawnFactor * (1 - D.WILD.spawnVariation + 2 * D.WILD.spawnVariation * S.rng()));
         var cap = woodCap(w);
-        for (var i = 0; i < add && gameIn(w) < cap; i++) { if (S.rng() < 0.6) w.game.rabbit = (w.game.rabbit || 0) + 1; else w.game.deer = (w.game.deer || 0) + 1; }
+        for (var i = 0; i < add && gameIn(w) < cap; i++) { if (!addGame(S, w, S.rng() < 0.6 ? 'rabbit' : 'deer')) break; }
       });
     }
     S.fishT = (S.fishT || 0) + dt;
@@ -2624,10 +2682,16 @@
       var kind = item === 'wood' ? 'tree' : 'rock', need = 0;
       S.sites.forEach(function (site) { if (site.cost[item]) need += Math.max(0, site.cost[item] - site.got[item] - site.claimed[item]); });
       var mine = st.gather.filter(function (g) { return g.item === item; });
-      if (need > available(S, item) && mine.length < GATHER_MAX) {
+      var short = need > available(S, item);
+      // free play: when many adults stand idle and the stock is low, idle hands fell trees or quarry rocks even with no site waiting
+      // (only when every workplace is staffed: an unstaffed workplace is a job the AI is still missing, and it comes first)
+      var idleHands = !!(S.level && S.level.free) && idleAdults(S) >= TUNE.freeHarvestIdle && available(S, item) < GATHER_DONE &&
+        !S.buildings.some(function (b) { var d = def(b.type); return needsWorker(d) && !b.worker && !b.paused; });
+      if ((short || idleHands) && mine.length < GATHER_MAX) {
         var spots = (item === 'wood' ? S.trees : S.rocks).filter(function (r) { return r.phase > 0 && !r.worker && !r.ore; });
         if (!spots.length) return;
         var v = S.villagers.filter(function (u) { return !u.job && !u.task && isAdult(u); })[0], from = null;
+        if (!v && !short) return;                       // idle hands only: a workplace is never paused for them
         if (!v) {
           from = S.buildings.filter(function (b) {
             var d = def(b.type), out = outputOf(b);
@@ -2641,9 +2705,9 @@
         if (assign(S, v.id, kind, spot) === 'ok') {
           st.gather.push({ vid: v.id, from: from, item: item, kind: kind });
           st.log.push({ t: Math.round(S.t * 10) / 10, text: (from ? 'pause the ' + def(from.type).name.toLowerCase() + ': its worker ' : 'a free hand ') +
-            (item === 'wood' ? 'fells trees' : 'quarries stone') + ', the building sites are waiting for ' + item });
+            (item === 'wood' ? 'fells trees' : 'quarries stone') + (short ? ', the building sites are waiting for ' + item : ', idle hands with ' + item + ' low') });
         } else if (from) { from.paused = false; from.pausedByAssist = null; }
-      } else if (mine.length && need <= available(S, item) && available(S, item) >= GATHER_DONE) {
+      } else if (mine.length && !short && available(S, item) >= GATHER_DONE) {
         mine.forEach(function (g) {
           var v = villagerOf(S, g.vid);
           if (v && v.job && v.job.kind === kind) releaseJob(v);

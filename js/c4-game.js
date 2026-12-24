@@ -539,8 +539,9 @@
     if (mv) { o.leg = Math.floor(t * 3) % 2 ? '1' : '0'; o.carry = !!mv.carry; }
     if (o.kid && !v.task && !v.job) { o.leg = Math.floor(t * 6) % 2 ? '1' : '0'; o.arm = Math.floor(t * 4) % 2; }   // a child at play swings their arms
     if (v.task) {
-      o.role = v.task.kind === 'labour' ? 'mason' : 'courier';          // masons build; couriers carry
-      o.tool = v.task.kind === 'labour' ? 'hammer' : 'none';
+      o.role = v.task.kind === 'labour' ? 'mason' : v.task.kind === 'hunt' ? 'hunter' : 'courier';   // masons build; hunters walk out with a bow; couriers carry
+      o.tool = v.task.kind === 'labour' ? 'hammer' : v.task.kind === 'hunt' ? 'bow' : 'none';
+      if (v.task.kind === 'hunt') o.arm = Math.floor(t * 1.2) % 2;   // the bow is drawn and loosed on the shot
     } else if (v.job) {
       if (v.job.kind === 'building') { var type = v.job.ref.type; o.role = ART.ROLE_OF[type] || 'none'; o.tool = ART.TOOL_OF[o.role] || 'none'; }
       else if (v.job.kind === 'tree') { o.role = 'woodcutter'; o.tool = 'axe'; }
@@ -654,6 +655,22 @@
       drawAnch(hiSprite(tk, 1, 1, 1, !!tr.worker, t) || ART.sprite(tk, 0, ART.model(tk).top), p[0], p[1]);
       if (s !== 1) ctx.restore(); } }); });
     S.rocks.forEach(function (r) { if (r.phase > 0) items.push({ d: depth(r.cx, r.cy), draw: function () { var p = toScreen(r.cx + 0.5, r.cy + 0.5); drawAnch(hiSprite('rock', 1, 1, 1, false, t) || ART.sprite('rock', 0, ART.model('rock').top), p[0], p[1]); } }); });
+    // game in the woods: a rabbit or a deer on open ground near its trees (the sim keeps each animal's place; never a tree's square)
+    var drawGame = function (kind, p) {
+      var cell = Math.abs(toScreen(1, 0)[0] - toScreen(0, 0)[0]) || 20, x = p[0], y = p[1];
+      var deer = kind === 'deer', s = cell * (deer ? 0.22 : 0.13);
+      ctx.save();
+      ctx.fillStyle = deer ? '#a0703c' : '#b8a48a';
+      ctx.beginPath(); ctx.ellipse(x, y - s * 0.4, s * 1.1, s * 0.6, 0, 0, Math.PI * 2); ctx.fill();          // body
+      ctx.beginPath(); ctx.arc(x + s * 0.9, y - s * 1.1, s * 0.45, 0, Math.PI * 2); ctx.fill();              // head
+      if (deer) {
+        ctx.strokeStyle = '#5a3d1e'; ctx.lineWidth = Math.max(1, s * 0.15); ctx.beginPath();                  // antlers
+        ctx.moveTo(x + s * 0.9, y - s * 1.5); ctx.lineTo(x + s * 0.6, y - s * 2.1);
+        ctx.moveTo(x + s * 0.9, y - s * 1.5); ctx.lineTo(x + s * 1.2, y - s * 2.1); ctx.stroke();
+      } else { ctx.fillStyle = '#e8dccb'; ctx.beginPath(); ctx.ellipse(x + s * 0.7, y - s * 1.7, s * 0.15, s * 0.5, 0.2, 0, Math.PI * 2); ctx.fill(); }   // ears
+      ctx.restore();
+    };
+    S.woods.forEach(function (w) { (w.spots || []).forEach(function (sp) { items.push({ d: depth(sp.cx, sp.cy) + 0.01, draw: function () { var p = toScreen(sp.cx + 0.5, sp.cy + 0.5); drawGame(sp.kind, p); } }); }); });
     // ponds: a blue two by two of water (fishing spots)
     (S.ponds || []).forEach(function (pd) {
       var wq = [[pd.cx, pd.cy], [pd.cx + 2, pd.cy], [pd.cx + 2, pd.cy + 2], [pd.cx, pd.cy + 2]].map(function (c) { return toScreen(c[0], c[1]); });

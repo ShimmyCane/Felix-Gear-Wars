@@ -96,6 +96,7 @@
   // Fish come from lakes: a lake fished down to nothing is depleted until it refills to half its cap; it refills slowly.
   var WILD = { cap: 6, fishCap: 10, fishRefillsPerDay: 3, fishMeat: 2, pondStart: 6,
     spawnEveryDays: 2, spawnFactor: 0.75, spawnVariation: 0.2, blockSize: 10, perBlock: 3,
+    animalReach: 3,                   // an animal lives on open ground within three cells of a standing tree of its wood (never on a tree's square)
     bowHit: 0.6, shotTime: 1.5,
     startHunting: 2, startFishing: 1,   // free play: the assist's hunting lodges and fisheries only start the food; farms carry it after that
     fleeRange: 5, fleeMiss: 0.5,      // people within 5 cells of a wood make its animals run: a shot is then half as likely to hit
@@ -388,6 +389,7 @@
       homeSlack: 1,       // a home is queued when the people plus this many would not fit in the homes
       freeCarryShare: 0.3, // free play only: the share of the people kept free to carry
       freeHomeSlack: 2,   // free play only: homes are queued this far ahead
+      freeHarvestIdle: 8, // free play only: this many idle adults send one to fell or quarry while wood or stone is below gatherDone (4 kept too many on trees; 8 was the best of 4, 8 and off on two seeds)
       idleChain: 1,       // free play: 1 sends idle adults to the next production chain once raw stock is hoarded (0: more raw huts, the old rule)
       idleHoard: 100,     // wood (a plank counts two) at which a forester is no longer wanted for idle hands; stone at half; food at this over twenty per person
       parallel: 3,        // free play: buildings kept under way at once while the stock is rich (1: one at a time)
