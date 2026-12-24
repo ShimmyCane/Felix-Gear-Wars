@@ -843,11 +843,13 @@
       requestAnimationFrame(function () { try { portrait(cvs, C.n, 260, 120, false); } catch (e) { GW.err('Portrait', e); } });
     });
     var B2_LAST = 'b2c' + F.B2_CHAPTERS.length + 'l' + F.B2_LV;   // beating it opens book 3
+    var B3_LAST = 'b3c' + F.B3_CHAPTERS.length + 'l' + F.B3_LV;   // beating it unlocks campaign 3's Free-for-all
     if (PAGE !== 'campaign3') {
     // book 2: opens when chapter 10 of book 1 is beaten; its chapters use buildings and resources
     var mark2 = box.children.length;
     var b2h = document.createElement('h2'); b2h.id = 'book2Head'; b2h.textContent = 'Campaign 2: The Gear Works'; box.appendChild(b2h);
-    if (+S.preview || P.stars.c10l3 > 0) { var e2 = document.createElement('button'); e2.type = 'button'; e2.className = 'lvBtn'; e2.textContent = 'Endless · best wave ' + (P.freeBest2 || 0);
+    // the Free-for-all of a campaign opens when that campaign is complete (its last level has a star)
+    if (+S.preview || P.stars[B2_LAST] > 0) { var e2 = document.createElement('button'); e2.type = 'button'; e2.className = 'lvBtn'; e2.textContent = 'Free-for-all · best wave ' + (P.freeBest2 || 0);
       e2.addEventListener('click', function () { Au.init(); Au.play('tap'); showStory(F.b2FreeConfig({ quick: +S.quick, mode: S.mode })); }); box.appendChild(e2); }
     if (!(+S.preview || P.stars.c10l3 > 0)) { var lk = document.createElement('p'); lk.textContent = 'Locked: beat chapter 10 to open book 2 (or turn on Preview in the settings).'; box.appendChild(lk); }
     else F.B2_CHAPTERS.forEach(function (C) {
@@ -870,7 +872,7 @@
     if (PAGE !== 'campaign3') { var go3 = document.createElement('p'); var go3b = document.createElement('button'); go3b.type = 'button'; go3b.className = 'lvBtn'; go3b.textContent = 'Open Campaign 3: The Lanes';
       go3b.addEventListener('click', goCampaign3); go3.appendChild(go3b); box.appendChild(go3); }
     if (PAGE === 'campaign3') {
-    if (+S.preview || P.stars[B2_LAST] > 0) { var e3 = document.createElement('button'); e3.type = 'button'; e3.className = 'lvBtn'; e3.textContent = 'Endless · best wave ' + (P.freeBest3 || 0);
+    if (+S.preview || P.stars[B3_LAST] > 0) { var e3 = document.createElement('button'); e3.type = 'button'; e3.className = 'lvBtn'; e3.textContent = 'Free-for-all · best wave ' + (P.freeBest3 || 0);
       e3.addEventListener('click', function () { Au.init(); Au.play('tap'); showStory(F.b3FreeConfig({ quick: +S.quick, mode: S.mode })); }); box.appendChild(e3); }
     if (!(+S.preview || P.stars[B2_LAST] > 0)) { var lk3 = document.createElement('p'); lk3.textContent = 'Locked: complete campaign 2 to open campaign 3 (or turn on Preview in the settings).'; box.appendChild(lk3); }
     else for (var b3c = 1; b3c <= 10; b3c++) (function (n) {
@@ -898,11 +900,15 @@
     $('btnBook3').hidden = !bookUnlocked(3);
     ['btnCamp4'].forEach(function (id) { var el = $(id); if (el) el.hidden = !campaign4Unlocked(); });
     if (PAGE === 'campaign3') { ['btnBook2', 'btnBook3', 'btnMap', 'btnFree', 'mapFree'].forEach(function (id) { var el = $(id); if (el) el.hidden = true; }); }
+    // campaign 1's Free-for-all: on campaign 1's map only, once campaign 1 is complete (Preview opens it too)
+    var mapFree = $('mapFree'), c1Done = !!(+S.preview) || (P.stars['c' + F.CHAPTERS.length + 'l3'] || 0) > 0;
+    if (mapFree) mapFree.hidden = !(atHome && mapView === 'c1' && c1Done);
     if (atHome) { $('homeView').hidden = mapView !== 'home'; $('campView').hidden = mapView === 'home'; buildHome(); $('screenMap').scrollTop = 0; }
     $('freeBest').textContent = P.freeBest ? 'best: wave ' + P.freeBest : '';
     show('map'); if (window.AppNotes) AppNotes.setContext({ item: 'map', label: mapView === 'home' ? 'Home' : 'Campaign map' });
   }
-  // ---- the home screen (index.html): campaign 1, More (campaigns 2 to 4), then the books ----------------
+  // ---- the home screen (index.html): the campaigns (campaign 1, then More for 2 to 4), then the books ----------------
+  // the Free-for-all is not on the home screen: it is on each campaign's own map, once that campaign is complete
   var mapView = 'home';   // 'home', or the campaign whose map is showing ('c1' or 'c2')
   var BOOK_NAMES = ['The Keeper of the Wheel', 'The Long Road', 'The Lanes', 'The Newcomer'];
   // a book opens once the one before it is read in the Lore (the Lore saves which books are open); draft mode opens all
@@ -932,10 +938,11 @@
     homeCard(more, 'Campaign 2: The Gear Works', starsOf('b2c', F.B2_CHAPTERS.length, F.B2_LV), 'Locked: finish campaign 1', bookUnlocked(2), toC2);
     homeCard(more, 'Campaign 3: The Lanes', starsOf('b3c', F.B3_CHAPTERS.length, F.B3_LV), 'Locked: finish campaign 2', bookUnlocked(3), goCampaign3);
     homeCard(more, 'Campaign 4: The Settled Valley', 'Levels, sub-levels, asset viewer', 'Locked: finish campaign 3', campaign4Unlocked(), function () { location.href = 'campaign4.html'; });
-    for (var n = 1; n <= 4; n++) (function (n) {
+    // a book that is still locked is not shown at all (draft mode shows them all)
+    for (var n = 1; n <= 4; n++) if (loreBookOpen(n)) (function (n) {
       homeCard(books, 'Book ' + n + ': ' + BOOK_NAMES[n - 1],
         n === 4 ? 'Choose your own adventure: make your character, then choose each page' : 'Read the chapters one at a time',
-        'Locked: finish book ' + (n - 1) + ' (or turn on Draft mode)', loreBookOpen(n), function () { location.href = 'lore.html#' + n + '-1'; });
+        '', true, function () { location.href = 'lore.html#' + n + '-1'; });
       books.lastChild.classList.add('book');
     })(n);
   }
