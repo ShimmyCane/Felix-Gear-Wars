@@ -476,6 +476,20 @@
   };
 
 
+  // ---- head to head: two players, one battlefield (duel.html) ---------------------------------------------------------------
+  // A first test, not yet balanced. Specials, champions and the boss gear are left out: their rules still assume one player.
+  F.DUEL = { interval: 120, lives: 10, hold: 3, coins: 240, income: 90, creep: 0.15, world: 1600, army: 25,
+    dropX0: 180, dropSpan: 380,   // gears drop their fighters in their own half
+    pool: ['spearman', 'archer', 'fighter', 'assassin', 'knight', 'tank', 'mage', 'catapult'] };
+  // `hold`: after each fight, the player with the weaker army loses this many hearts, so equal armies cannot stall for ever
+  F.duelConfig = function (o) {
+    o = o || {};
+    var D = F.DUEL;
+    return { duel: true, free: true, id: 'duel', ch: 0, lv: 0, idx: 3, seed: o.seed || (Date.now() % 100000) + 1, world: D.world, towers: false, biome: 'meadow', title: 'Head to head',
+      board: { cols: 7, rows: 3, heart: { c: 3, r: 1 }, holes: [], dormant: [] },
+      mode: 'medium', lives: D.lives, coins: D.coins, creep: D.creep, baseHp: 1, pool: D.pool.slice(), specials: [], waves: [] };
+  };
+
   // ---- book 2: the Gear Works. Buildings on plots instead of pegs, resources, and terrain. --------------------------
   // Five unit buildings make fifteen units. The unit introduced in each chapter is listed in B2_SEQ; the counts check out at
   // chapter 9 (nine units), chapter 12 (twelve) and chapter 15 (fifteen).

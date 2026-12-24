@@ -2,6 +2,10 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## Unreleased
+
+- **Head to head, a first test (`duel.html`).** Two players, one screen. Each in turn builds a pegboard, then the fight runs with both boards locked and small in the corners. It comes back to the pegboards every 2 minutes (1 to 10, on the start panel and under ⚙). Both players are offered the same gears in the same order. Each has 10 hearts: a fighter that crosses the far wall takes one, and at the end of each fight the weaker army's player loses 3. Specials, champions and the boss gear are left out. Campaign rules are unchanged.
+
 ## 0.22.0
 
 - **Reader chip (top right).** Pick who is playing from the family roster. Each reader keeps their own progress on the device (`fgw.bundle.<member>`).
