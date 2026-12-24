@@ -2,6 +2,17 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.22.0
+
+- **Reader chip (top right).** Pick who is playing from the family roster. Each reader keeps their own progress on the device (`fgw.bundle.<member>`).
+- **Progress syncs with the family database.** When signed in, each reader's game and lore progress is sent to `fgw_reader_progress`. The newer copy wins, as a whole record. Settings Sync also syncs progress and says so in words. Signed out, the game and lore work as before, with no network requests.
+- **Home page: campaigns, then books.** Free-for-all is no longer on the home screen; it sits on each campaign's map and opens when that campaign is complete. Locked books are hidden until the book before them is read; draft mode still shows all.
+- **Campaign 2 and 3 endless buttons** are now "Free-for-all" and need their own campaign finished (to confirm).
+- **Settings:** the Campaign 4 link no longer overlaps its neighbours.
+- **Free play (campaign 4):** animals stand on open ground near their trees, never on a tree. Hunters walk out with a bow.
+- **Free play:** with 8 or more idle adults and wood or stone below 20, the AI sends one idle adult at a time to fell or quarry, once every workplace is staffed.
+- **The market buys each material up to max(25, gold)**, so stock rises with gold.
+
 ## 0.21.0
 
 - **All 54 champion moves are in the game.** A champion rolls one when it spawns. Level 1 rolls an A move (80 / 14 / 6% by rank); from level 2 it rolls a B move 50% of the time, then 60, 70, 80 and 90% at levels 3 to 6. B moves hit harder.
