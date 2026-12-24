@@ -38,7 +38,7 @@
     if (left > 0) return Math.ceil(left / 60000);
     P.play.rest = 0; P.play.sec = 0; saveProgress(); return 0;
   }
-  function saveProgress() { try { localStorage.setItem('fgw.progress', JSON.stringify(P)); } catch (e) { /* ignore */ } }
+  function saveProgress() { try { var txt = JSON.stringify(P); if (window.Reader) Reader.put('game', 'fgw.progress', txt); else localStorage.setItem('fgw.progress', txt); } catch (e) { /* ignore */ } }
   GW.settings = S; GW.progress = P;
 
   // ---- canvas and layout -----------------------------------------------------------------------
@@ -898,11 +898,15 @@
     $('btnBook3').hidden = !bookUnlocked(3);
     ['btnCamp4'].forEach(function (id) { var el = $(id); if (el) el.hidden = !campaign4Unlocked(); });
     if (PAGE === 'campaign3') { ['btnBook2', 'btnBook3', 'btnMap', 'btnFree', 'mapFree'].forEach(function (id) { var el = $(id); if (el) el.hidden = true; }); }
+    // campaign 1's Free-for-all: on campaign 1's map only, once campaign 1 is complete (Preview opens it too)
+    var mapFree = $('mapFree'), c1Done = !!(+S.preview) || (P.stars['c' + F.CHAPTERS.length + 'l3'] || 0) > 0;
+    if (mapFree) mapFree.hidden = !(atHome && mapView === 'c1' && c1Done);
     if (atHome) { $('homeView').hidden = mapView !== 'home'; $('campView').hidden = mapView === 'home'; buildHome(); $('screenMap').scrollTop = 0; }
     $('freeBest').textContent = P.freeBest ? 'best: wave ' + P.freeBest : '';
     show('map'); if (window.AppNotes) AppNotes.setContext({ item: 'map', label: mapView === 'home' ? 'Home' : 'Campaign map' });
   }
-  // ---- the home screen (index.html): campaign 1, More (campaigns 2 to 4), then the books ----------------
+  // ---- the home screen (index.html): the campaigns (campaign 1, then More for 2 to 4), then the books ----------------
+  // the Free-for-all is not on the home screen: it is on each campaign's own map, once that campaign is complete
   var mapView = 'home';   // 'home', or the campaign whose map is showing ('c1' or 'c2')
   var BOOK_NAMES = ['The Keeper of the Wheel', 'The Long Road', 'The Lanes', 'The Newcomer'];
   // a book opens once the one before it is read in the Lore (the Lore saves which books are open); draft mode opens all
@@ -932,7 +936,8 @@
     homeCard(more, 'Campaign 2: The Gear Works', starsOf('b2c', F.B2_CHAPTERS.length, F.B2_LV), 'Locked: finish campaign 1', bookUnlocked(2), toC2);
     homeCard(more, 'Campaign 3: The Lanes', starsOf('b3c', F.B3_CHAPTERS.length, F.B3_LV), 'Locked: finish campaign 2', bookUnlocked(3), goCampaign3);
     homeCard(more, 'Campaign 4: The Settled Valley', 'Levels, sub-levels, asset viewer', 'Locked: finish campaign 3', campaign4Unlocked(), function () { location.href = 'campaign4.html'; });
-    for (var n = 1; n <= 4; n++) (function (n) {
+    // a locked book 1 to 3 is not shown at all (draft mode shows them all); book 4 keeps its locked card
+    for (var n = 1; n <= 4; n++) if (n === 4 || loreBookOpen(n)) (function (n) {
       homeCard(books, 'Book ' + n + ': ' + BOOK_NAMES[n - 1],
         n === 4 ? 'Choose your own adventure: make your character, then choose each page' : 'Read the chapters one at a time',
         'Locked: finish book ' + (n - 1) + ' (or turn on Draft mode)', loreBookOpen(n), function () { location.href = 'lore.html#' + n + '-1'; });
