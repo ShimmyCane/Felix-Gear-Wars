@@ -5,6 +5,8 @@ Newest first. The version number is `F.version` in `js/data.js`; the balance num
 ## Unreleased
 
 - **Head to head, a first test (`duel.html`).** Two players, one screen. Each in turn builds a pegboard, then the fight runs with both boards locked and small in the corners. It comes back to the pegboards every 2 minutes (1 to 10, on the start panel and under ⚙). Both players are offered the same gears in the same order. Each has 10 hearts: a fighter that crosses the far wall takes one, and at the end of each fight the weaker army's player loses 3. Specials, champions and the boss gear are left out. Campaign rules are unchanged.
+- **Head to head, after the first try.** A speed button (×1, ×2, ×4, ×8). Coins for both players on every heart tick (⚙, 0 to 10, starts at 1). The field is twice as wide and scrolls (drag it, or use the strip at the bottom). Three towers on each side, and castles that also throw stones. A Merge all button on the pegboard screen. Catapults of level 2 and up aim at enemy catapults first, then archers and wizards, then the farthest fighter in range.
+- **⚙ Coins on every tick** in the campaigns too (books 1 to 3), off unless the slider is moved.
 
 ## 0.22.0
 

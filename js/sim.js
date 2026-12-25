@@ -17,6 +17,7 @@
     this.heart = { c: cfg.board.heart.c, r: cfg.board.heart.r };
     this.heartA = -0.35;                       // the angle shown (radians): the heart snaps a quarter turn on each tick and the gears fill only then
     this.ticks = 0; this.tickAcc = 0;
+    this.tickCoins = o.tickCoins || 0;        // a setting: coins paid on every heart tick while the fight runs (0 is off)
     this.world = cfg.world || F.WORLD; this.ebx = this.world - 160;   // width of the battlefield and the enemy fortress
     this.heartPeriod = o.heartPeriod || F.HEART_PERIOD / (o.heartSpeed || 1);
     this.holes = {}; cfg.board.holes.forEach(function (h) { this.holes[h[0] + ',' + h[1]] = true; }, this);
@@ -91,9 +92,13 @@
       self.structs.push(s); return s;
     }
     if (this.duel) {   // head to head: the same archer castle at both ends
-      var dw = [{ kind: 'arrow', range: 360, cd: 0.8, dps: 0.3 * D }];
+      var dw = [{ kind: 'arrow', range: 440, cd: 0.6, dps: 0.4 * D }, { kind: 'stone', range: 620, min: 180, cd: 3.5, dps: 0.25 * D, splash: 70 }];
       this.castle = add('ally', 'castle', 90, 1e9, dw, { targetable: false, invuln: true });
       this.fort = add('enemy', 'fortress', this.world - 90, 1e9, dw, { targetable: false, invuln: true });
+      F.DUEL.towers.forEach(function (tw) {   // the same towers on both sides, at the same distance from each wall
+        var x = Math.round(self.world * tw[0]), w = tw[1] === 'tower1' ? [{ kind: 'arrow', range: 360, cd: 0.8, dps: 0.25 * D }] : [{ kind: 'stone', range: 520, min: 140, cd: 3.5, dps: 0.35 * D / 1.5, splash: 65 }];
+        add('ally', tw[1], x, F.DUEL.towerHp, w, { tower: true }); add('enemy', tw[1], self.world - x, F.DUEL.towerHp, w, { tower: true });
+      });
       return;
     }
     // The first levels have only archers in the castle (about two). Stones come from level four (chapter 2, level 1).
@@ -523,6 +528,8 @@
       if (dx > reach) continue;
       score = dx;
       if (D.hunts && F.UNITS[o.type].kind === 'ranged') score -= 400;
+      // head to head: a catapult of level 2 or more aims past the front line: catapults first, then archers and wizards, then the farthest
+      if (this.duel && u.type === 'catapult' && u.level >= F.DUEL.aimLevel) score = (o.type === 'catapult' ? -20000 : F.UNITS[o.type].kind === 'ranged' ? -10000 : 0) - dx;
       if (score < bs) { bs = score; best = o; }
     }
     return best;
@@ -1366,7 +1373,7 @@
     // the heart turns smoothly (even before the first wave, so Felix sees it work) and the gears fill as it turns
     // the heart ticks once per quarter turn: the gears get their ticks then, not continuously
     this.tickAcc += dt * 4 / this.heartPeriod;
-    while (this.tickAcc >= 1) { this.tickAcc -= 1; this.ticks++; if (this.duel) this.duelFill(); else this.fillGears(1); this.emit({ k: 'tick' }); }
+    while (this.tickAcc >= 1) { this.tickAcc -= 1; this.ticks++; if (this.duel) this.duelFill(); else this.fillGears(1); if (this.tickCoins && this.status === 'running') this.tickPay(); this.emit({ k: 'tick' }); }
     if (this.hasBuildings) { this.b2Tick(dt); this.trickle(dt); }
     if (this.book === 3 && this.status === 'running') this.heroTick(dt);
     this.heartA += (this.ticks * Math.PI / 2 - 0.35 - this.heartA) * Math.min(1, dt * 16);
@@ -1390,10 +1397,10 @@
     this.updateStructs(dt);
     this.spikesWork(dt);
     for (i = this.raised.length - 1; i >= 0; i--) { this.raised[i].t -= dt; if (this.raised[i].t <= 0) this.raised.splice(i, 1); }
-    // head to head: the order turns about each step, so neither army always strikes first
-    if (this.duel && (this.stepN = (this.stepN || 0) + 1) % 2) { for (i = this.units.length - 1; i >= 0; i--) this.updateUnit(this.units[i], dt); }
+    if (this.duel) this.shuffled(this.units).forEach(function (u) { this.updateUnit(u, dt); }, this);   // a new order each step, so neither army always strikes first
     else for (i = 0; i < this.units.length; i++) this.updateUnit(this.units[i], dt);
-    for (i = 0; i < this.proj.length; i++) this.updateProj(this.proj[i], dt);
+    if (this.duel) this.shuffled(this.proj).forEach(function (p) { this.updateProj(p, dt); }, this);
+    else for (i = 0; i < this.proj.length; i++) this.updateProj(this.proj[i], dt);
     this.units = this.units.filter(function (u) { return !u.dead; });
     this.proj = this.proj.filter(function (p) { return !p.done; });
     if (this.duel) this.duelAfter(dt);
@@ -1453,8 +1460,13 @@
     this.firstTurn = this.firstTurn === 'ally' ? 'enemy' : 'ally';     // next time the other player goes first
   };
   P.duelFill = function () {
-    var self = this, order = this.ticks % 2 ? ['ally', 'enemy'] : ['enemy', 'ally'];
+    var self = this, order = this.rnd() < 0.5 ? ['ally', 'enemy'] : ['enemy', 'ally'];
     order.forEach(function (side) { self.useSeat(side); self.fillGears(1); });
+  };
+  P.shuffled = function (list) {
+    var a = list.slice(), i, j, t;
+    for (i = a.length - 1; i > 0; i--) { j = Math.floor(this.rnd() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
   };
   P.duelBounty = function (t) {
     var side = t.side === 'ally' ? 'enemy' : 'ally', n = F.bounty(t.type, false);
@@ -1497,6 +1509,13 @@
     if (!side) return;
     var s = side === this.me ? this : this.seats[side];
     s.lives = Math.max(0, s.lives - F.DUEL.hold);
+  };
+
+  // Coins on every heart tick (the ⚙ slider): both players in head to head, the player otherwise.
+  P.tickPay = function () {
+    var n = this.tickCoins;
+    this.coins += n; this.earned += n;
+    if (this.duel) { var other = this.seats[this.me === 'ally' ? 'enemy' : 'ally']; other.coins += n; other.earned += n; }
   };
 
   F.Sim = Sim;
