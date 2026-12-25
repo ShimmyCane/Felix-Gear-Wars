@@ -23,7 +23,7 @@
   // which page this is: index.html lists every campaign; campaign3.html shows only campaign 3
   var PAGE = (document.body && document.body.getAttribute('data-page')) || 'main';
   function goCampaign3() { if (bookUnlocked(3)) location.href = 'campaign3.html'; }
-  var DEF = { preview: 0, champMax: 8, armyMax: 25, mode: 'medium', showFun: 0, funPeak: 3, funFade: 7, challenge: 1, bossRevs: 20, voice: 'auto', heartSpeed: 1, trickle: F.TRICKLE_SLIDER, theme: 'manuscript', sfx: 0.8, music: 0.5, speed: 1, quick: 0, follow: 1, reading: 'auto', showErrors: 0 };
+  var DEF = { preview: 0, champMax: 8, armyMax: 25, mode: 'medium', showFun: 0, funPeak: 3, funFade: 7, challenge: 1, bossRevs: 20, voice: 'auto', heartSpeed: 1, tickCoins: 0, trickle: F.TRICKLE_SLIDER, theme: 'manuscript', sfx: 0.8, music: 0.5, speed: 1, quick: 0, follow: 1, reading: 'auto', showErrors: 0 };
   var S = Object.assign({}, DEF);
   try { var raw = JSON.parse(localStorage.getItem('fgw.settings') || '{}'); Object.keys(DEF).forEach(function (k) { if (raw[k] !== undefined) S[k] = raw[k]; }); } catch (e) { /* storage blocked */ }
   function saveSettings() { try { localStorage.setItem('fgw.settings', JSON.stringify(S)); } catch (e) { /* ignore */ } }
@@ -76,7 +76,7 @@
   var drag = null, hudBtns = [], pointers = {};
   var pendingHole = null, lastDraw = 0;     // a peg waiting for its second tap to be cleared; last time the screen was drawn
   function makeSim(c) {
-    cfg = c; sim = new F.Sim(c, { seed: (Math.random() * 1e9) | 0, armyMax: +S.armyMax || F.FREE_ARMY, champMax: +S.champMax || F.MAX_CHAMPIONS, heartSpeed: +S.heartSpeed || 1, trickleSec: F.trickleSec(S.trickle), specialty: Art.specialty(), funPeak: +S.funPeak || 3, funFade: +S.funFade || 7, challenge: +S.challenge || 1 });
+    cfg = c; sim = new F.Sim(c, { seed: (Math.random() * 1e9) | 0, armyMax: +S.armyMax || F.FREE_ARMY, champMax: +S.champMax || F.MAX_CHAMPIONS, heartSpeed: +S.heartSpeed || 1, tickCoins: +S.tickCoins || 0, trickleSec: F.trickleSec(S.trickle), specialty: Art.specialty(), funPeak: +S.funPeak || 3, funFade: +S.funFade || 7, challenge: +S.challenge || 1 });
     sim.speed = F.SPEEDS.indexOf(+S.speed) >= 0 ? +S.speed : 1; pendingHole = null; b2Bld = null; b2Slot = -1; scroll = 0; parts = []; bolts = []; falls = {}; banner = null; selSlot = -1; selGear = 0; info = null; ended = false; endTimer = 0; paused = false;
     layout();
   }
@@ -1017,6 +1017,7 @@
     var am = $('armyMax'); if (am) { am.value = S.armyMax; $('armyMaxVal').textContent = S.armyMax; }
     var cm = $('champMax'); if (cm) { cm.value = S.champMax; $('champMaxVal').textContent = S.champMax; }
     var tk = $('trickle'); if (tk) { tk.value = S.trickle; $('trickleVal').textContent = trickleLabel(S.trickle); }
+    var tc = $('tickCoins'); if (tc) { tc.value = S.tickCoins; $('tickCoinsVal').textContent = +S.tickCoins ? String(S.tickCoins) : 'off'; }
     var hs = $('heartSpeed'); if (hs) { hs.value = S.heartSpeed; $('heartSpeedVal').textContent = '×' + (+S.heartSpeed).toFixed(2).replace(/0$/, ''); }
     Art.setTheme(S.theme); Au.setVolumes(+S.sfx, +S.music);
     if (sim) sim.specialty = Art.specialty();
@@ -1052,6 +1053,8 @@
     am2.addEventListener('input', function () { S.armyMax = +am2.value; saveSettings(); $('armyMaxVal').textContent = S.armyMax; if (sim && cfg.free) { sim.maxArmy = S.armyMax; sim.maxEnemy = Math.ceil(S.armyMax * F.freeFoe(cfg.mode)); } });
     var tk2 = $('trickle');
     tk2.addEventListener('input', function () { S.trickle = +tk2.value; saveSettings(); $('trickleVal').textContent = trickleLabel(S.trickle); if (sim) sim.trickleSec = F.trickleSec(S.trickle); });
+    var tc = $('tickCoins');
+    tc.addEventListener('input', function () { S.tickCoins = +tc.value; saveSettings(); $('tickCoinsVal').textContent = S.tickCoins ? String(S.tickCoins) : 'off'; if (sim) sim.tickCoins = S.tickCoins; });
     var hs = $('heartSpeed');
     hs.addEventListener('input', function () { S.heartSpeed = +hs.value; saveSettings(); $('heartSpeedVal').textContent = '×' + (+hs.value).toFixed(2).replace(/0$/, ''); if (sim) sim.heartPeriod = F.HEART_PERIOD / S.heartSpeed; });
     $('showErrors').addEventListener('change', function () { S.showErrors = this.checked ? 1 : 0; saveSettings(); renderErrors(); });

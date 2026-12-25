@@ -7,9 +7,12 @@
   var NAME = { ally: 'Player 1', enemy: 'Player 2' }, COL = { ally: '#2f55b5', enemy: '#a83a2c' };
   var cv = document.getElementById('cv'), ctx = cv.getContext('2d'), SC = 1, OX = 0, OY = 0, DPR = 1;
   var $ = function (id) { return document.getElementById(id); };
+  var VIEW = 1600, SPEEDS = [1, 2, 4, 8], MAP = { x: 340, y: H - 30, w: 600, h: 20 };
+  var scroll = 0, speed = 1, manual = 0, pan = null, coins = F.DUEL.tickCoins, sound = 0.8;
   var sim = null, paused = false, settings = false, drag = null, pick = -1, note = null, t = 0, last = 0, buttons = [], falls = {};
   var minutes = 2;
   try { minutes = Math.min(10, Math.max(1, +localStorage.getItem('fgw.duel.minutes') || 2)); } catch (e) { /* no storage */ }
+  try { var v = localStorage.getItem('fgw.duel.coins'); if (v !== null) coins = Math.min(10, Math.max(0, +v || 0)); var sv = localStorage.getItem('fgw.duel.sound'); if (sv !== null) sound = +sv || 0; } catch (e) { /* no storage */ }
 
   function resize() {
     DPR = Math.min(2, window.devicePixelRatio || 1);
@@ -29,17 +32,30 @@
     try { localStorage.setItem('fgw.duel.minutes', minutes); } catch (e) { /* no storage */ }
     if (sim) sim.interval = minutes * 60;          // counts from the next fight
   });
+  $('coins').value = coins; $('coinsOut').textContent = coins;
+  $('coins').addEventListener('input', function () {
+    coins = +this.value; $('coinsOut').textContent = coins;
+    try { localStorage.setItem('fgw.duel.coins', coins); } catch (e) { /* no storage */ }
+    if (sim) sim.tickCoins = coins;
+  });
+  $('sound').checked = sound > 0;
+  $('sound').addEventListener('change', function () {
+    sound = this.checked ? 0.8 : 0; Au.setVolumes(sound, 0);
+    try { localStorage.setItem('fgw.duel.sound', sound); } catch (e) { /* no storage */ }
+  });
   function newGame() {
-    sim = new F.Sim(F.duelConfig(), { seed: Date.now() % 100000 + 1, interval: minutes * 60 });
+    sim = new F.Sim(F.duelConfig(), { seed: Date.now() % 100000 + 1, interval: minutes * 60, tickCoins: coins });
+    sim.speed = speed; scroll = 0; manual = 0; pan = null;
     paused = settings = false; drag = null; pick = -1; note = null; falls = {}; $('panel').hidden = true;
   }
-  $('play').addEventListener('click', function () { Au.init(); if (!sim) newGame(); else { settings = false; $('panel').hidden = true; } });
+  $('play').addEventListener('click', function () { Au.init(); Au.setVolumes(sound, 0); if (!sim) newGame(); else { settings = false; $('panel').hidden = true; } });
   $('again').addEventListener('click', newGame);
-  function openSettings() { settings = true; panel('Settings', 'The new time counts from the next fight.', 'Back', true); }
+  function openSettings() { settings = true; panel('Settings', 'Coins change at once. A new fight time counts from the next fight.', 'Back', true); }
 
   // ---- where things are ------------------------------------------------------------------------
   function editing() { return sim.phase === 'edit' && sim.status === 'running'; }
-  function field() { var y = editing() ? 340 : 56, k = W / sim.world; return { y: y, k: k, bf: { x: 0, y: 0, w: sim.world, h: (H - y) / k } }; }
+  function field() { var y = editing() ? 340 : 56, k = W / VIEW; return { y: y, k: k, bf: { x: 0, y: 0, w: VIEW, h: (H - y) / k } }; }
+  function clampScroll(x) { return Math.max(0, Math.min(sim.world - VIEW, x)); }
   function cardRect(i) { return { x: TRAY.x + 12 + i * 205, y: TRAY.y + 12, w: 197, h: 168 }; }
   function col(side, c) { return side === 'enemy' ? sim.cols - 1 - c : c; }     // player two's board is mirrored, to match where the gears drop
   function cellPos(side, c, r) { return [BOARD.x + 12 + col(side, c) * CS + CS / 2, BOARD.y + 12 + r * CS + CS / 2]; }
@@ -81,6 +97,7 @@
     c.save(); c.translate(s.x, s.y); c.scale(s.k, s.k); c.translate(-BOARD.x, -BOARD.y); drawBoard(side, false); c.restore();
     box(s.x, s.y + s.h + 4, s.w, 24, COL[side], 8); txt(NAME[side], s.x + s.w / 2, s.y + s.h + 17, 15, '#fff');
   }
+  function canMergeAny() { return sim.gears.some(function (a) { return sim.gears.some(function (b) { return sim.canMerge(a, b); }); }); }
   function drawTray() {
     var i;
     box(TRAY.x, TRAY.y, TRAY.w, TRAY.h, Art.theme.panel, 18);
@@ -96,22 +113,21 @@
     }
     var y = TRAY.y + 192;
     button('refresh', TRAY.x + 12, y, 170, 56, '↻ New gears ' + sim.refreshCost(), null, sim.coins < sim.refreshCost());
-    button('undo', TRAY.x + 192, y, 100, 56, 'Undo', null, !sim.undo.length);
-    txt(sim.coins + ' coins', TRAY.x + 356, y + 29, 22);
-    button('done', TRAY.x + 420, y, 200, 56, sim.turns > 1 ? 'Done: next player' : 'Done: fight!', '#8fd18a');
+    button('merge', TRAY.x + 190, y, 130, 56, 'Merge all', null, !canMergeAny());
+    button('undo', TRAY.x + 328, y, 80, 56, 'Undo', null, !sim.undo.length);
+    button('done', TRAY.x + 416, y, 204, 56, sim.turns > 1 ? 'Done: next player' : 'Done: fight!', '#8fd18a');
   }
   function drawField() {
     var c = ctx, f = field(), bf = f.bf, gy = Art.groundY(bf), i;
-    c.save(); c.translate(0, f.y); c.scale(f.k, f.k);
-    Art.drawBattlefield(c, bf, 0, 'meadow', t, null);
-    Art.drawBase(c, bf, 0, false, 1, t, 0);
-    Art.drawBase(c, bf, 0, true, 1, t, sim.world - 160);
+    c.save(); c.translate(0, f.y); c.scale(f.k, f.k); c.beginPath(); c.rect(0, 0, bf.w, bf.h); c.clip();
+    Art.drawBattlefield(c, bf, scroll, 'meadow', t, { hpFrac: 1, ebx: sim.world - 160, world: sim.world, towers: sim.structs.filter(function (s) { return s.tower; }) });
+    c.translate(-scroll, 0);
     c.strokeStyle = 'rgba(40,25,15,0.35)'; c.lineWidth = 3; c.setLineDash([12, 12]); c.beginPath(); c.moveTo(sim.world / 2, gy - 90); c.lineTo(sim.world / 2, gy + 70); c.stroke(); c.setLineDash([]);
     var list = sim.units.slice().sort(function (a, b) { return a.y - b.y; });
     list.forEach(function (u) {
       var sx = u.x, sy = gy + 8 + u.y;
       if (u.state === 'fall') {
-        var from = falls[u.id] || [sx, 0], k = Math.min(1, u.t / 0.55), land = sy - 38 * u.scale * 1.3;
+        var from = falls[u.id] ? [falls[u.id][0] + scroll, falls[u.id][1]] : [sx, 0], k = Math.min(1, u.t / 0.55), land = sy - 38 * u.scale * 1.3;
         Art.drawFalling(c, u, from[0] + (sx - from[0]) * k, from[1] + (land - from[1]) * k * k, u.t);
         return;
       }
@@ -128,6 +144,23 @@
     }
     c.restore();
   }
+  // the whole field in a strip along the bottom: walls, towers, fighters, and the part now on screen. Tap or drag it to look.
+  function drawMap() {
+    var k = MAP.w / sim.world;
+    box(MAP.x, MAP.y, MAP.w, MAP.h, Art.theme.panel, 8);
+    sim.structs.forEach(function (s) { ctx.fillStyle = s.alive ? COL[s.side] : '#9a948c'; ctx.fillRect(MAP.x + s.x * k - 3, MAP.y + 3, 6, MAP.h - 6); });
+    sim.units.forEach(function (u) { ctx.fillStyle = COL[u.side]; ctx.fillRect(MAP.x + u.x * k - 1.5, MAP.y + 8, 3, 3); });
+    ctx.strokeStyle = Art.ink; ctx.lineWidth = 2; ctx.strokeRect(MAP.x + scroll * k, MAP.y - 2, VIEW * k, MAP.h + 4);
+  }
+  // the view goes to where the two armies meet, unless a player has just moved it
+  function follow(dt) {
+    if (manual > 0) { manual -= dt; return; }
+    if (editing() || paused || settings) return;
+    var a = null, b = null;
+    sim.units.forEach(function (u) { if (u.dead || u.state === 'dying' || u.state === 'fall') return; if (u.side === 'ally') a = a === null ? u.x : Math.max(a, u.x); else b = b === null ? u.x : Math.min(b, u.x); });
+    var mid = a === null && b === null ? sim.world / 2 : a === null ? b : b === null ? a : (a + b) / 2;
+    scroll += (clampScroll(mid - VIEW / 2) - scroll) * Math.min(1, dt * 2);
+  }
   function drawTop() {
     ['ally', 'enemy'].forEach(function (side) {
       var seat = sim.seat(side), x = side === 'ally' ? 12 : W - 292;
@@ -136,10 +169,11 @@
     if (editing()) txt(NAME[sim.me] + ': build your pegboard', W / 2, 30, 26, COL[sim.me], 'center', '900');
     else if (sim.status === 'running') {
       var left = Math.max(0, Math.ceil(sim.fightT));
-      txt('Round ' + (sim.round + 1) + '   ' + Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2), W / 2 - 40, 30, 26, Art.ink, 'center', '900');
-      button('pause', W / 2 + 90, 8, 110, 42, paused ? 'Play' : 'Pause');
+      txt('Round ' + (sim.round + 1) + '   ' + Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2), 540, 30, 26, Art.ink, 'center', '900');
+      button('speed', 680, 8, 70, 42, '×' + speed);
+      button('pause', 760, 8, 90, 42, paused ? 'Play' : 'Pause');
     }
-    button('settings', W - 350, 8, 46, 42, '⚙');
+    button('settings', 860, 8, 118, 42, '⚙ Settings');
   }
   function draw() {
     var c = ctx;
@@ -151,14 +185,15 @@
     if (editing()) {
       drawBoard(sim.me, true); drawTray();
       drawSmall(sim.me === 'ally' ? 'enemy' : 'ally');
-      if (sim.lastHold && sim.lastHold.loser) txt(NAME[sim.lastHold.loser] + ' had the weaker army and lost ' + F.DUEL.hold + ' hearts', W / 2, 700, 20);
+      if (sim.lastHold && sim.lastHold.loser) txt(NAME[sim.lastHold.loser] + ' had the weaker army and lost ' + F.DUEL.hold + ' hearts', W / 2, H - 46, 20);
     } else { drawSmall('ally'); drawSmall('enemy'); }
     drawTop();
+    drawMap();
     if (drag && drag.moved) {
       var g = drag.gear, ty = drag.card !== undefined ? F.trayParts(sim.tray[drag.card]) : null;
       Art.drawGear(c, g || gearLook(ty.type, ty.level), drag.x, drag.y - 14, CS * 0.54, 0, { glow: true });
     }
-    if (note && note.until > t) { box(W / 2 - 180, 300, 360, 40, Art.theme.panel); txt(note.s, W / 2, 321, 18); }
+    if (note && note.until > t) { box(W / 2 - 180, 346, 360, 40, Art.theme.panel); txt(note.s, W / 2, 367, 18); }
   }
 
   // ---- input: only the player whose turn it is can touch anything on the board -----------------
@@ -172,17 +207,21 @@
     Au.play('tap');
     if (id === 'done') { pick = -1; sim.endTurn(); }
     else if (id === 'undo') sim.undoLast();
+    else if (id === 'merge') { var n = sim.autoMerge(); if (n) { pick = -1; Au.play('merge'); say('Merged ' + n); } }
     else if (id === 'refresh') { if (!sim.refreshTray()) nope('Not enough coins'); }
     else if (id === 'pause') paused = !paused;
     else if (id === 'settings') openSettings();
+    else if (id === 'speed') { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; sim.speed = speed; }
   }
   function at(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left - OX) / SC, (e.clientY - r.top - OY) / SC]; }
   cv.addEventListener('pointerdown', function (e) {
     if (!sim || settings || drag) return; Au.init();
     var p = at(e), x = p[0], y = p[1], i;
     for (i = 0; i < buttons.length; i++) if (inside(buttons[i], x, y)) { press(buttons[i].id); return; }
-    if (!editing()) return;
     cv.setPointerCapture(e.pointerId);
+    if (inside({ x: MAP.x - 10, y: MAP.y - 10, w: MAP.w + 20, h: MAP.h + 20 }, x, y)) { pan = { map: true }; lookAt(x); return; }
+    if (y >= field().y) { pan = { x: x, from: scroll }; manual = 4; return; }   // drag the battlefield to look along it
+    if (!editing()) return;
     for (i = 0; i < 3; i++) if (sim.tray[i] && inside(cardRect(i), x, y)) { drag = { card: i, x: x, y: y, sx: x, sy: y }; return; }
     var cell = cellAt(x, y); if (!cell) return;
     var g = sim.gearAt(cell[0], cell[1]);
@@ -190,10 +229,12 @@
     else if (pick >= 0) buy(pick, cell);
   });
   cv.addEventListener('pointermove', function (e) {
+    if (pan) { var m = at(e); if (pan.map) lookAt(m[0]); else { scroll = clampScroll(pan.from - (m[0] - pan.x) * VIEW / W); manual = 4; } return; }
     if (!drag) return; var p = at(e); drag.x = p[0]; drag.y = p[1];
     if (Math.hypot(drag.x - drag.sx, drag.y - drag.sy) > 9) drag.moved = true;
   });
   cv.addEventListener('pointerup', function (e) {
+    pan = null;
     if (!drag) return; var d = drag; drag = null;
     var p = at(e), cell = cellAt(p[0], p[1]);
     if (d.card !== undefined) {
@@ -204,7 +245,8 @@
       else if (cell) { var res = sim.moveGear(d.gear, cell[0], cell[1]); if (res === 'merged') Au.play('merge'); else if (res !== 'no') Au.play('place'); }
     }
   });
-  cv.addEventListener('pointercancel', function () { drag = null; });
+  cv.addEventListener('pointercancel', function () { drag = null; pan = null; });
+  function lookAt(x) { scroll = clampScroll((x - MAP.x) / MAP.w * sim.world - VIEW / 2); manual = 4; }
 
   // ---- the loop ----------------------------------------------------------------------------------
   function events() {
@@ -219,11 +261,11 @@
   }
   function frame(ts) {
     var dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts; t += dt;
-    if (sim) { if (!paused && !settings) sim.update(dt); events(); }
+    if (sim) { if (!paused && !settings) sim.update(dt); events(); follow(dt); }
     draw();
     requestAnimationFrame(frame);
   }
   window.addEventListener('resize', resize);
-  window.GWDuel = { sim: function () { return sim; }, cellPos: cellPos, cardRect: cardRect, buttons: function () { return buttons; }, view: function () { return { sc: SC, ox: OX, oy: OY }; } };   // for headless tests
+  window.GWDuel = { sim: function () { return sim; }, scroll: function () { return scroll; }, cellPos: cellPos, cardRect: cardRect, buttons: function () { return buttons; }, view: function () { return { sc: SC, ox: OX, oy: OY }; } };   // for headless tests
   resize(); requestAnimationFrame(frame);
 })();

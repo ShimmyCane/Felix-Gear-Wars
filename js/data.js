@@ -478,8 +478,9 @@
 
   // ---- head to head: two players, one battlefield (duel.html) ---------------------------------------------------------------
   // A first test, not yet balanced. Specials, champions and the boss gear are left out: their rules still assume one player.
-  F.DUEL = { interval: 120, lives: 10, hold: 3, coins: 240, income: 90, creep: 0.15, world: 1600, army: 25,
-    dropX0: 180, dropSpan: 380,   // gears drop their fighters in their own half
+  F.DUEL = { interval: 120, lives: 10, hold: 3, coins: 240, income: 90, creep: 0.15, world: 3200, army: 25, tickCoins: 1,
+    towers: [[0.12, 'tower1'], [0.22, 'tower2'], [0.32, 'tower1']], towerHp: 500, aimLevel: 2,   // towers per side: [how far from its own wall, kind]; aimLevel: catapults this strong pick their targets
+    dropX0: 200, dropSpan: 500,   // gears drop their fighters in their own half
     pool: ['spearman', 'archer', 'fighter', 'assassin', 'knight', 'tank', 'mage', 'catapult'] };
   // `hold`: after each fight, the player with the weaker army loses this many hearts, so equal armies cannot stall for ever
   F.duelConfig = function (o) {
