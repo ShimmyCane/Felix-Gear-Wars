@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Felix Gear Wars: Head to Head (test)</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #f4e7c4; color: #2b1a12; font-family: "Trebuchet MS", system-ui, sans-serif; }
+  #cv { position: fixed; inset: 0; touch-action: none; display: block; }
+  [hidden] { display: none !important; }
+  .panel { position: fixed; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(440px, 86vw); background: #f8edd0; border: 3px solid #2b1a12; border-radius: 20px; box-shadow: 0 6px 0 rgba(0,0,0,.3); padding: 18px 22px; text-align: center; }
+  .panel h2 { margin: 0 0 8px; font-family: Georgia, serif; }
+  .panel label { display: block; margin: 14px 0; font-weight: 700; }
+  .panel input { width: 100%; }
+  button { font: 800 18px "Trebuchet MS", sans-serif; color: #2b1a12; background: #f0c85a; border: 3px solid #2b1a12; border-radius: 14px; padding: 10px 22px; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div class="panel" id="panel">
+  <h2 id="title">Head to Head</h2>
+  <p id="text">Two players, one screen. Take turns building your pegboard, then watch the fight. A test version.</p>
+  <label>Minutes of fighting between turns: <span id="minOut">2</span>
+    <input id="minutes" type="range" min="1" max="10" step="1" value="2">
+  </label>
+  <button id="play" type="button">Start</button>
+  <button id="again" type="button" hidden>New game</button>
+</div>
+<script src="js/data.js?v=0.22.0"></script>
+<script src="js/sim.js?v=0.22.0"></script>
+<script src="js/audio.js?v=0.22.0"></script>
+<script src="js/art.js?v=0.22.0"></script>
+<script src="js/duel.js?v=0.22.0"></script>
+</body>
+</html>

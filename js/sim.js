@@ -25,6 +25,7 @@
     this.status = 'build';                     // build | running | won | lost
     this.waveIdx = -1; this.queue = []; this.waveTimer = Infinity; this.waveCount = Infinity;
     this.leaks = 0; this.kills = 0; this.earned = 0; this.spent = 0; this.undo = [];
+    this.duel = !!cfg.duel; this.me = 'ally';   // head to head: two players; `me` is the one whose pegboard is loaded
     this.es = F.enemyScale(cfg.idx);
     // With each kind of enemy capped, a bigger press cannot add more of them, so it also makes them tougher: health and attack grow with the square root of the press (above 1).
     this.es.foe = Math.sqrt(Math.max(1, F.modePress(cfg.mode, cfg.idx, cfg.book)));
@@ -32,6 +33,7 @@
     var qk = cfg.quick ? 0.6 : 1;                // Quick game squeezes the whole hill
     var pace = F.modePace(cfg.mode);            // medium and hard: more time between waves, a longer hill
     this.pace = pace;
+    if (this.duel) this.es = { hp: 1, atk: 1, def: 1, foe: 1 };   // head to head: both armies are equal
     this.fun = { peak: (o.funPeak || F.FUN.peak) * 60 * qk * pace, fade: (o.funFade || F.FUN.fade) * 60 * qk * pace, ch: o.challenge || 1 };
     this.gap = F.waveGap(cfg.idx) * (cfg.quick ? 0.8 : 1) * pace;
     this.holesCleared = 0;
@@ -67,6 +69,7 @@
     cfg.board.dormant.forEach(function (d) { self.addGear(d.type, d.level, d.c, d.r, true); });
     this.recompute();
     this.buildStructures();
+    if (this.duel) this.duelSetup(o);
   }
 
   var P = Sim.prototype;
@@ -86,6 +89,12 @@
       var s = Object.assign({ id: self.nid++, side: side, kind: kind, x: x, hp: hp, max: hp, alive: true, rebuild: 0, targetable: true, flash: 0, invuln: false,
         weapons: weapons.map(function (w) { return { kind: w.kind, range: w.range * rs, min: (w.min || 0) * rs, cd: w.cd, t: w.cd * (0.4 + self.rnd() * 0.6), dmg: w.dps * w.cd * k, splash: w.splash || 0 }; }) }, extra || {});
       self.structs.push(s); return s;
+    }
+    if (this.duel) {   // head to head: the same archer castle at both ends
+      var dw = [{ kind: 'arrow', range: 360, cd: 0.8, dps: 0.3 * D }];
+      this.castle = add('ally', 'castle', 90, 1e9, dw, { targetable: false, invuln: true });
+      this.fort = add('enemy', 'fortress', this.world - 90, 1e9, dw, { targetable: false, invuln: true });
+      return;
     }
     // The first levels have only archers in the castle (about two). Stones come from level four (chapter 2, level 1).
     var castleW = idx >= 3 ? [{ kind: 'arrow', range: 440, cd: 0.5, dps: 0.6 * D }, { kind: 'stone', range: 720, min: 180, cd: 3.5, dps: 0.4 * D / 1.5, splash: 70 }]
@@ -166,7 +175,7 @@
   P.gearAt = function (c, r) { var id = this.grid[c + ',' + r]; return id ? this.gearById(id) : null; };
   P.gearById = function (id) { for (var i = 0; i < this.gears.length; i++) if (this.gears[i].id === id) return this.gears[i]; return null; };
   P.isFree = function (c, r) { return this.inBoard(c, r) && !this.isHeart(c, r) && !this.isHole(c, r) && !this.grid[c + ',' + r]; };
-  P.dropX = function (c) { return F.DROP_X0 + (c + 0.5) / this.cols * F.DROP_SPAN; };
+  P.dropX = function (c) { if (this.duel) return F.DUEL.dropX0 + (c + 0.5) / this.cols * F.DUEL.dropSpan; return F.DROP_X0 + (c + 0.5) / this.cols * F.DROP_SPAN; };
 
   // ---- gears -------------------------------------------------------------------------------
   P.addGear = function (type, level, c, r, locked) {
@@ -284,7 +293,7 @@
   P.armyCap = function () { return Math.min(this.maxArmy, F.armyCap(this.cfg.pool) * (this.book ? F.ALLY_CAP_MUL : 1)); };   // books 2 and 3: the player's cap is twice the enemy's (the HUD showed the enemy's)
   P.rollPick = function () {
     var pool = this.pool, w = pool.map(function (t) { return F.trayParts(t).type === 'mult' ? 0.7 : t === 'boss' ? 0.35 : F.UNITS[t] ? 1 : 0.8; });
-    var tot = w.reduce(function (a, b) { return a + b; }, 0), x = this.rnd() * tot;
+    var tot = w.reduce(function (a, b) { return a + b; }, 0), x = (this.shopRnd || this.rnd)() * tot;
     for (var i = 0; i < pool.length; i++) { x -= w[i]; if (x <= 0) return pool[i]; }
     return pool[0];
   };
@@ -490,7 +499,8 @@
         }
       }
     }
-    if (t.side === 'enemy') {
+    if (this.duel) this.duelBounty(t);
+    else if (t.side === 'enemy') {
       var b = F.bounty(t.type, t.boss);
       if (this.hasBuildings) b = Math.round(b * F.levelBounty(t.level));     // books 2 and 3: higher-level units pay more
       this.coins += b; this.earned += b; this.kills++;
@@ -883,9 +893,9 @@
   };
   // How far a fighter is ahead of the rearmost fighter on its side.
   P.leadGap = function (u) {
-    var rear = u.x;
-    for (var i = 0; i < this.units.length; i++) { var o = this.units[i]; if (o.side === u.side && !o.dead && o.state !== 'dying' && o.state !== 'fall' && o.x < rear) rear = o.x; }
-    return u.x - rear;
+    var rear = u.x, d = u.side === 'enemy' ? -1 : 1;
+    for (var i = 0; i < this.units.length; i++) { var o = this.units[i]; if (o.side === u.side && !o.dead && o.state !== 'dying' && o.state !== 'fall' && o.x * d < rear * d) rear = o.x; }
+    return (u.x - rear) * d;
   };
   P.raisedAt = function (x, side) {
     for (var i = 0; i < this.raised.length; i++) { var z = this.raised[i]; if (z.side === side && Math.abs(z.x - x) <= z.r) return true; }
@@ -957,7 +967,7 @@
     if (u.raiseCD > 0) u.raiseCD -= dt;
     if (u.champ && u.hp < u.max) u.hp = Math.min(u.max, u.hp + F.CHAMP_REGEN * u.max * dt);
     if (D.power === 'split' && !u.split && !u.move) this.split(u);   // Felix's blob splits as one of its moves instead
-    if (u.level >= 3 && u.side === 'ally' && !u.skillUsed && F.SKILLS[u.type]) {
+    if (u.level >= 3 && (u.side === 'ally' || this.duel) && !u.skillUsed && F.SKILLS[u.type]) {
       var SK = F.SKILLS[u.type];
       var ready = u.type === 'monk' ? this.woundedNear(u, SK.radius) : this.skillFoes(u, SK.trigger).length;   // a monk blesses a hurt ally: its conversion would take the enemies
       if (!ready && u.type === 'mage' && SK.reach) ready = this.rainTargets(u, SK.reach).length;   // a catapult in reach
@@ -981,9 +991,10 @@
     }
     var target = D.power === 'pierce' ? null : this.pickTarget(u), dir = u.dir, dist;
     var st = target ? null : this.pickStruct(u);
+    var mine = u.side === 'ally' || this.duel, home = u.side === 'ally' ? u.x : this.world - u.x;   // home: how far from its own wall
     // positioning: level 5 heals slowly out of battle; level 4 falls back to shelter when badly hurt under attack; level 2 waits for its group
     var near = this.foes(u).some(function (o) { return Math.abs(o.x - u.x) <= 300; });
-    if (u.side === 'ally') {
+    if (mine) {
       if (near) u.outT = 0; else u.outT = (u.outT || 0) + dt;
       if (u.level >= 5 && u.outT > 3 && u.hp < u.max) u.hp = Math.min(u.max, u.hp + 0.03 * u.max * dt);
       if (u.level >= 4) {
@@ -992,8 +1003,8 @@
       }
     }
     if (u.charging && !(target && Math.abs(target.x - u.x) <= u.range)) { u.charging = false; u.teamT = 0; }   // the team charge is dropped when the target is out of reach
-    if (u.hold && u.side === 'ally' && !(target && Math.abs(target.x - u.x) <= u.range)) { u.anim = 'idle'; return; }   // guarding: no advance without an enemy in reach
-    if (u.retreat && u.x > 110 && !(target && Math.abs(target.x - u.x) <= u.range)) {
+    if (u.hold && mine && !(target && Math.abs(target.x - u.x) <= u.range)) { u.anim = 'idle'; return; }   // guarding: no advance without an enemy in reach
+    if (u.retreat && home > 110 && !(target && Math.abs(target.x - u.x) <= u.range)) {
       u.x -= dir * spd * dt; u.anim = 'walk';                     // fall back toward the castle and the other fighters
     } else if (target || st) {
       dist = st ? Math.abs(st.x - u.x) : Math.abs(target.x - u.x);
@@ -1009,11 +1020,12 @@
     } else {
       if (this.tooClose(u)) { u.x -= dir * spd * 0.6 * dt; u.anim = 'walk'; }
       else if (u.side === 'ally' && u.x >= this.ebx + 50) u.anim = 'idle';
-      else if (u.side === 'ally' && u.level >= 2 && this.leadGap(u) > 260) u.anim = 'idle';   // too far ahead: wait for the others
+      else if (mine && u.level >= 2 && this.leadGap(u) > 260) u.anim = 'idle';   // too far ahead: wait for the others
       else if (u.side === 'ally' && this.hasBuildings && this.rallyHold(u)) u.anim = 'idle';   // books 2 and 3: gather at the rally line, then go together
       else { u.x += dir * spd * dt; u.anim = 'walk'; }
     }
-    if (u.side === 'enemy' && u.x <= F.BASE_X) {         // got through: one life
+    if (this.duel) { if (u.side === 'ally' ? u.x >= this.world - F.BASE_X : u.x <= F.BASE_X) this.duelLeak(u); }
+    else if (u.side === 'enemy' && u.x <= F.BASE_X) {         // got through: one life
       var cost = u.boss ? 5 : 1; this.lives -= cost; this.leaks += cost; u.dead = true;
       this.emit({ k: 'leak', x: u.x, n: cost, boss: u.boss });
       if (this.lives <= 0) { this.lives = 0; this.status = 'lost'; this.emit({ k: 'end', win: false }); }
@@ -1055,7 +1067,7 @@
   // Returns true while this wizard is busy with the team's charge (it then does not fire a shot of its own).
   P.teamCharge = function (u, dt) {
     var W = F.WIZ;
-    if (u.side !== 'ally' || W.types.indexOf(u.type) < 0) return false;
+    if ((u.side !== 'ally' && !this.duel) || W.types.indexOf(u.type) < 0) return false;
     var mates = this.teamMates(u), n = mates.length, i, self = this;
     if (n < W.min) { u.charging = false; u.teamT = 0; return false; }
     u.charging = true; u.teamT = (u.teamT || 0) + dt; u.anim = 'idle';
@@ -1293,13 +1305,14 @@
     if (!F.ticksNeeded(g.type, g.level)) return;
     var need = this.gearNeed(g);
     if (g.charge > need * 2) g.charge = need * 2;          // at most two units stored: no single big drop
-    var allies = 0; for (var i = 0; i < this.units.length; i++) if (this.units[i].side === 'ally') allies++;
+    var allies = 0; for (var i = 0; i < this.units.length; i++) if (this.units[i].side === this.me) allies++;
     var guard = 0;
     while (g.charge >= need && guard++ < 1) {
       if (F.UNITS[g.type]) {
-        if (allies >= this.maxArmy || this.typeCount(g.type, 'ally') >= this.allyCap(g.type)) { g.charge = need; return; }
+        if (allies >= this.maxArmy || this.typeCount(g.type, this.me) >= this.allyCap(g.type)) { g.charge = need; return; }
         var x = this.dropX(g.c) + (this.rnd() - 0.5) * 24;
-        var u = this.makeUnit('ally', g.type, g.level, x, false);
+        if (this.me === 'enemy') x = this.world - x;                 // player two's gears drop at the far end
+        var u = this.makeUnit(this.me, g.type, g.level, x, false);
         u.gc = g.c; u.gr = g.r; allies++;
         this.emit({ k: 'pop', gear: g.id, c: g.c, r: g.r, unit: u.id, type: g.type, level: g.level });
         g.charge -= need;
@@ -1347,16 +1360,17 @@
   // ---- the main step -------------------------------------------------------------------------
   P.step = function (dt) {
     if (this.status === 'won' || this.status === 'lost') return;
+    if (this.duel && this.phase !== 'fight') return;   // the pegboards are being rebuilt: everything holds still
     var i;
     this.t += dt;
     // the heart turns smoothly (even before the first wave, so Felix sees it work) and the gears fill as it turns
     // the heart ticks once per quarter turn: the gears get their ticks then, not continuously
     this.tickAcc += dt * 4 / this.heartPeriod;
-    while (this.tickAcc >= 1) { this.tickAcc -= 1; this.ticks++; this.fillGears(1); this.emit({ k: 'tick' }); }
+    while (this.tickAcc >= 1) { this.tickAcc -= 1; this.ticks++; if (this.duel) this.duelFill(); else this.fillGears(1); this.emit({ k: 'tick' }); }
     if (this.hasBuildings) { this.b2Tick(dt); this.trickle(dt); }
     if (this.book === 3 && this.status === 'running') this.heroTick(dt);
     this.heartA += (this.ticks * Math.PI / 2 - 0.35 - this.heartA) * Math.min(1, dt * 16);
-    if (this.status === 'running') {
+    if (this.status === 'running' && !this.duel) {
       this.waveTimer -= dt;
       if (this.waveTimer <= 0 && this.waveIdx + 1 < this.waveCount) this.launchWave();
       for (i = this.queue.length - 1; i >= 0; i--) {
@@ -1369,17 +1383,20 @@
         }
       }
     }
-    if (this.status === 'running' && !this.cfg.free && this.t - this.startT >= this.fun.fade) {      // the level fades: the Horde loses heart
+    if (this.status === 'running' && !this.cfg.free && !this.duel && this.t - this.startT >= this.fun.fade) {      // the level fades: the Horde loses heart
       if (!this.faded) { this.faded = true; this.waveTimer = Infinity; this.emit({ k: 'fade' }); }
       this.hurtStruct(this.fort, this.fort.max * 0.02 * dt);
     }
     this.updateStructs(dt);
     this.spikesWork(dt);
     for (i = this.raised.length - 1; i >= 0; i--) { this.raised[i].t -= dt; if (this.raised[i].t <= 0) this.raised.splice(i, 1); }
-    for (i = 0; i < this.units.length; i++) this.updateUnit(this.units[i], dt);
+    // head to head: the order turns about each step, so neither army always strikes first
+    if (this.duel && (this.stepN = (this.stepN || 0) + 1) % 2) { for (i = this.units.length - 1; i >= 0; i--) this.updateUnit(this.units[i], dt); }
+    else for (i = 0; i < this.units.length; i++) this.updateUnit(this.units[i], dt);
     for (i = 0; i < this.proj.length; i++) this.updateProj(this.proj[i], dt);
     this.units = this.units.filter(function (u) { return !u.dead; });
     this.proj = this.proj.filter(function (p) { return !p.done; });
+    if (this.duel) this.duelAfter(dt);
   };
   P.update = function (dt) {
     this.acc += dt * this.speed;
@@ -1404,6 +1421,83 @@
   };
   P.enemiesAlive = function () { return this.units.filter(function (u) { return u.side === 'enemy'; }).length; };
   P.alliesAlive = function () { return this.units.filter(function (u) { return u.side === 'ally'; }).length; };
+
+  // ---- head to head -----------------------------------------------------------------------
+  // Two players, one battlefield. 'ally' is player one (left), 'enemy' is player two (right). The fight runs for `interval`
+  // seconds, then it holds while each player in turn rebuilds their pegboard. Each player's board, tray and purse are
+  // swapped into the sim while they are loaded, so buying, merging and selling work as they do in the campaign.
+  var SEAT = ['gears', 'grid', 'coins', 'tray', 'holes', 'holesCleared', 'sideGain', 'undo', 'spent', 'earned', 'shopRnd', 'lives', 'kills'];
+  P.duelSetup = function (o) {
+    var seed = (o.seed || 1) + 7919, first = {}, second = {}, self = this;
+    this.lives = this.maxLives = this.cfg.lives;
+    SEAT.forEach(function (k) { first[k] = self[k]; });
+    SEAT.forEach(function (k) { second[k] = first[k]; });
+    second.gears = []; second.grid = {}; second.sideGain = [{}, {}, {}, {}]; second.undo = []; second.holes = Object.assign({}, this.holes);
+    this.seats = { ally: first, enemy: second };
+    this.shopRnd = F.rng(seed); this.rollTray();                       // the same offers, in the same order, for both players
+    this.park(); this.load('enemy'); this.shopRnd = F.rng(seed); this.tray = [null, null, null]; this.rollTray(); this.park(); this.load('ally');
+    this.status = 'running'; this.interval = o.interval || F.DUEL.interval; this.round = 0; this.winner = null;
+    this.firstTurn = 'ally'; this.startEdit();
+  };
+  P.park = function () { var s = this.seats[this.me], self = this; SEAT.forEach(function (k) { s[k] = self[k]; }); };
+  P.load = function (side) { var s = this.seats[side], self = this; this.me = side; SEAT.forEach(function (k) { self[k] = s[k]; }); };
+  P.seat = function (side) { if (side === this.me) this.park(); return this.seats[side]; };   // to read a player's board, purse and lives
+  P.useSeat = function (side) { if (side !== this.me) { this.park(); this.load(side); } };
+  P.startEdit = function () { this.phase = 'edit'; this.turns = 2; this.useSeat(this.firstTurn); };
+  // The player at the pegboard is finished: the other one goes, and after both the fight starts again.
+  P.endTurn = function () {
+    if (this.phase !== 'edit' || this.status !== 'running') return;
+    this.undo.length = 0;
+    if (--this.turns > 0) { this.useSeat(this.me === 'ally' ? 'enemy' : 'ally'); return; }
+    this.phase = 'fight'; this.fightT = this.interval;
+    this.firstTurn = this.firstTurn === 'ally' ? 'enemy' : 'ally';     // next time the other player goes first
+  };
+  P.duelFill = function () {
+    var self = this, order = this.ticks % 2 ? ['ally', 'enemy'] : ['enemy', 'ally'];
+    order.forEach(function (side) { self.useSeat(side); self.fillGears(1); });
+  };
+  P.duelBounty = function (t) {
+    var side = t.side === 'ally' ? 'enemy' : 'ally', n = F.bounty(t.type, false);
+    var s = side === this.me ? this : this.seats[side];
+    s.coins += n; s.earned += n; s.kills++;
+    this.emit({ k: 'coin', x: t.x, y: t.y, n: n, side: side });
+  };
+  P.duelLeak = function (u) {
+    var side = u.side === 'ally' ? 'enemy' : 'ally';                  // the player whose wall was crossed
+    var s = side === this.me ? this : this.seats[side];
+    s.lives = Math.max(0, s.lives - 1); u.dead = true;
+    this.emit({ k: 'leak', x: u.x, n: 1, side: side });
+  };
+  P.duelAfter = function (dt) {
+    if (this.duelOver()) return;
+    this.fightT -= dt;
+    if (this.fightT > 1e-9) return;
+    var self = this;
+    this.round++;
+    this.duelHold();
+    if (this.duelOver()) return;
+    ['ally', 'enemy'].forEach(function (side) { self.useSeat(side); self.coins += F.DUEL.income; self.earned += F.DUEL.income; });
+    this.emit({ k: 'break', round: this.round });
+    this.startEdit();
+  };
+
+  P.duelOver = function () {
+    var a = this.seat('ally').lives, b = this.seat('enemy').lives;
+    if (a > 0 && b > 0) return false;
+    this.status = 'won'; this.winner = a > b ? 'ally' : b > a ? 'enemy' : 'draw';
+    this.emit({ k: 'end', win: true }); return true;
+  };
+  // The stronger army wins the round: all its fighters' health added up. The other player loses F.DUEL.hold hearts.
+  // Without this, two equal armies hold each other in the middle and the game never ends.
+  P.duelHold = function () {
+    var n = { ally: 0, enemy: 0 };
+    this.units.forEach(function (u) { if (!u.dead && u.state !== 'dying') n[u.side] += u.hp; });
+    var side = n.ally > n.enemy ? 'enemy' : n.enemy > n.ally ? 'ally' : null;
+    this.lastHold = { loser: side, ally: n.ally, enemy: n.enemy };
+    if (!side) return;
+    var s = side === this.me ? this : this.seats[side];
+    s.lives = Math.max(0, s.lives - F.DUEL.hold);
+  };
 
   F.Sim = Sim;
 })();
