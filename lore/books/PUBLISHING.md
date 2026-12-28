@@ -26,7 +26,7 @@ deleted. If nothing has changed, the tool says so and does nothing.
 ## Audio
 Audio is recorded from the published text (`tools/make_lore_voice.py`): a narrator, a voice for each character
 (`tools/lore_voices.json`), sound cues, and a timing file per chapter (`audio/lore/<book>-chNN.json`) that the Lore page uses to
-follow along. It is safe to throw the audio away and record again after a publish. A chapter is re-recorded when its text, its
+follow along. A new recording replaces the old one (no audio archive; git keeps the past). It is safe to record again after a publish. A chapter is re-recorded when its text, its
 cast, its speaker fixes (`speakers.json`) or the tool's settings change. Before recording a book, check who says each line:
 `python3 -I tools/make_lore_voice.py --plan --guesses --book N`.
 

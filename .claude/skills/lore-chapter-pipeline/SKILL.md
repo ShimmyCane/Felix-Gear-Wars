@@ -21,7 +21,7 @@ After stage 3 or 4, check the Lore page in a headless browser (see the `headless
 - **Only published text is narrated and shown.** If a draft is fixed, publish it before recording.
 - **Section breaks** (`---`, `***`) are not spoken and not shown as paragraphs. Both tools skip them.
 - **Archives are history.** Never delete `published/archive/`. Going back in time means reading an archived version, not editing it.
-- **Audio is cheap to redo.** It is safe to re-record a chapter after a publish; `make_lore_voice.py` skips the ones that did not change unless `--force` is passed.
+- **Audio is cheap to redo.** It is safe to re-record a chapter after a publish; `make_lore_voice.py` skips the ones that did not change unless `--force` is passed. A new recording replaces the old one; never copy old clips into an archive folder (git keeps the past).
 - **Book names:** "Book N" is correct for the lore. The game calls the same numbers "Campaign N"; do not mix them.
 - **Privacy:** first names only, no real people or places.
 

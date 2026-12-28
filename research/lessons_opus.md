@@ -140,8 +140,8 @@ narration setup (a voice per character, sound cues, music on the Lore page). Sho
     the existing narration already matched the text. Before recording, check the text stamps; after a merge, check them again.
 12. **A merge can delete the stamps.** Main removed the `.src` stamp files that a branch had added, so every chapter looked out of
     date. Run `tools/audio_status.py` after every merge, before recording.
-13. **Version the narration like the text.** Keep each set in `audio/lore/archive/vNNN/` with an entry in `archive/history.md`:
-    v001 the first set, v002 books 1 to 3 with the epilogues, v003 book 4. The live files are always the latest version.
+13. **A new recording replaces the old one.** Don't copy old clips aside: the repo keeps only the current narration and git
+    keeps the past (changed 2026-12-28; the earlier sets are listed in `audio/lore/history.md`).
 14. **Record only pages that have a narrative.** A page's status in `planning/book.json` says how far it has come. Record
     `draft` and `polished` pages (106 in book 4). Sketches are a plot line (16 to 61 words), so they wait until written.
 15. **Long recordings need bounded polling.** Book 4 took about 100 seconds a page, so run the recorder in the background and check

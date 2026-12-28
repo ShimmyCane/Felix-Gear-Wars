@@ -9,6 +9,7 @@ Track: A. Family play
 - AI notes: `04 AI/Felix Gear Wars/brief.md` and `lessons.md` · in this repo: `research/lessons_opus.md` (stories and narration) and `research/lessons_reimagine.md` (the 4x art, staffing, atmosphere)
 - Shared conventions: root `CLAUDE.md` (public repo, privacy)
 - Skills and tools built for this repo, and what each makes: `SKILLS_SCHEMATIC.md`
+- Tickets for this repo: `/review-tickets`
 
 How to run: open `index.html` (no server or build; works from `file://`).
 Code map: `js/data.js` (units, counters, chapters, stories, level builder) · `js/sim.js` (all rules, no DOM; the screen reads `sim.units/gears/proj` and drains `sim.events`) · `js/art.js` (drawing, eight styles through `Art.C()`, cultures: `Art.unitName`, `cultHead`, `blade`) · `js/champ_art.js` (the champions' jointed rigs: `st.a` attack, `st.sp` special; `champions.html` shows them) · `js/champ_moves.js` (the 54 champion moves' drawing, `moves.html` shows them; their odds and effects are `F.MOVES` in `data.js`, listed in rank order) · `js/audio.js` (synth sound, music, `say()` for narration) · `js/audio_manifest.js` (made by `tools/make_voice.py`) · `js/game.js` (layout, input, camera, HUD, map, story, results, ⚙️; `GW.test` has hooks for headless tests) · `js/notes.js`, `js/family.js`. Head to head (test): `duel.html` + `js/duel.js`, rules in `sim.js` (`duel`) and `F.DUEL` in `data.js`.
