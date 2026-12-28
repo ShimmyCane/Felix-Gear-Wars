@@ -89,6 +89,7 @@ Write `reviews/epilogue-review.md` (book, epilogue, the campaign it bridges to, 
 - **Record a sample, not the book,** unless asked (lesson 18): `python3 -I tools/lore.py record <book> <chapter> --model <dir>`.
   Running the real model catches what reading the code misses (lesson 17). Kokoro setup: header of `tools/make_voice.py`.
 - `python3 -I tools/lore.py status` says what is left to record.
+- **A new recording replaces the old one.** Never copy old clips into an archive folder; git keeps the past (`audio/lore/history.md`).
 
 ## 8. Test
 `python3 -I tools/lore.py test <book> --page` (`tools/write_check.py`). It must say **0 failed**. It checks:
