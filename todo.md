@@ -1,5 +1,11 @@
 # Felix Gear Wars — todo
 
+## Screen time: later (not built)
+- [ ] **Screen time linked to achievements.** Felix earns minutes of play by a habit, a deliverable or an achievement (the timer is the way to show it). Planned for a few years, or sooner if screen time gets out of hand. Not built: the limit is a fixed rule for now.
+- [ ] **Two rests overlap.** The old play-cap break (`F.BREAK.cap`, 15 minutes in a row, then a 15 minute rest) and the weekend session rest (`F.SCREEN.rest`) can both apply. Decide whether to keep both, after a week of use.
+- [ ] **Tune after a week.** Check the weekday 10 minutes, the weekend rest (15 minutes) and the start pace (×2) with Felix's play.
+- [ ] **Campaign 4 and the grown-up pace.** Campaign 4 reads the pace from the same setting, but its own settings page has no screen time panel; the grown-up code is set from the home page.
+
 ## Review notes (Supabase `fgw_notes`; reviewed 2026-12-06, built in 0.19.8 and campaign 4 0.3.16)
 The table is not changed by the build (the owner marks notes done after play). 60 notes read: 42 were already done; 18 were open (campaigns 2, 3 and 4).
 - [x] **No market on level one** (campaign 2, 1·1): book 2 starts with farm, sawmill and market (5 to 6 Dec build).

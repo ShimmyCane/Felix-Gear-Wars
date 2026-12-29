@@ -277,6 +277,7 @@
   }
   function drawerClose() { $('drawer').hidden = true; }
   function startLevel(id, loaded) {
+    if (!ScreenTime.gate()) return;                      // screen time: the limit card says when Felix can play again
     // the valley carries on: a level that follows a finished one begins in the same world; any other level starts fresh
     var nextIdx = current ? D.LEVELS.indexOf(current) + 1 : -1;
     var carry = !!(S && S.done && !loaded && nextIdx >= 0 && D.LEVELS[nextIdx] && D.LEVELS[nextIdx].id === id);
@@ -304,6 +305,7 @@
     layout();
     say('Look mode: drag to pan. Pick a building in the tray to build it. Tap a building to see inside.');
     updateHud();
+    var pace = ScreenTime.pace(); if (pace) setSpeed(pace);   // screen time: the faster pace (grown-ups can change it)
     cancelAnimationFrame(raf);
     last = performance.now();
     raf = requestAnimationFrame(frame);
@@ -522,6 +524,7 @@
       }
       if (S.done && !endT) { endT = now; onDone(); }
     }
+    if (S && !paused && !S.done && !document.hidden && $('screenPlay') && !$('screenPlay').hidden && ScreenTime.tick(dt) === 'out') { paused = true; buildMap(); }   // screen time is up: back to the map
     stepTurn();
     followFocus();
     if (S) draw();
