@@ -748,6 +748,46 @@
   F.weightedPick = weightedPick;
   // After a long play (10 minutes) the next level is tougher, and losing it asks for a 15 minute break.
   F.BREAK = { after: 600, rest: 900, power: 1.4, cap: 900 };     // seconds of play before the next level is tired, seconds of rest, enemy health and attack multiplier on a tired level, and the cap: 15 minutes of play in a row, then a 15 minute break
+
+  // Screen time (family, per device): weekdays get 10 minutes of play a day. Weekends get up to 3 sessions a day,
+  // each 15 minutes, with a rest between sessions. The grown-up code (set with tools/screen_code.py) lifts the limit for a day.
+  F.SCREEN = { weekday: 600, session: 900, sessions: 3, rest: 900, warn: 120, pace: 2, salt: 'fgw-grown-up-1', codeHash: '' };
+  // seconds: the weekday allowance, one weekend session, the weekend sessions a day, the rest between sessions, the warning
+  // before the end (2 minutes), the game speed while the limit is on (the grown-up can change it), the code's salt and its SHA-256 hash.
+  F.screenKind = function (d) { var w = d.getDay(); return w === 0 || w === 6 ? 'weekend' : 'weekday'; };
+  F.screenDay = function (d) {
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  };
+  // The state kept on the device: the day, seconds used, sessions started, seconds left in this session, the time the rest ends (ms), and which warning was given.
+  F.screenFresh = function (day) { return { day: day, used: 0, sessions: 0, left: 0, rest: 0, warned: '' }; };
+  // May Felix play now? Returns { ok, why ('day', 'rest' or ''), left (seconds of play in this unit), restLeft (seconds), starts (a new session begins on the next play), sessionNo }.
+  F.screenCheck = function (st, now, kind) {
+    var R = F.SCREEN;
+    if (kind === 'weekday') {
+      var dl = Math.max(0, R.weekday - st.used);
+      return { ok: dl > 0, why: dl > 0 ? '' : 'day', left: dl, restLeft: 0, starts: false, sessionNo: 0 };
+    }
+    if (st.left > 0) return { ok: true, why: '', left: st.left, restLeft: 0, starts: false, sessionNo: st.sessions };   // a session still running
+    if (st.sessions >= R.sessions) return { ok: false, why: 'day', left: 0, restLeft: 0, starts: false, sessionNo: st.sessions };
+    var rl = Math.max(0, st.rest - now) / 1000;
+    if (rl > 0) return { ok: false, why: 'rest', left: 0, restLeft: rl, starts: false, sessionNo: st.sessions };
+    return { ok: true, why: '', left: R.session, restLeft: 0, starts: true, sessionNo: st.sessions + 1 };
+  };
+  // Count dt seconds of play. Returns 'warn' once when the 2 minute warning is due, 'out' when the time is up, or ''.
+  F.screenTick = function (st, dt, now, kind) {
+    var R = F.SCREEN;
+    if (kind === 'weekday') {
+      st.used += dt;
+      var dl = R.weekday - st.used;
+      if (dl <= 0) { st.used = R.weekday; return 'out'; }
+      if (dl <= R.warn && st.warned !== 'day') { st.warned = 'day'; return 'warn'; }
+      return '';
+    }
+    st.used += dt; st.left -= dt;
+    if (st.left <= 0) { st.left = 0; st.rest = now + R.rest * 1000; return 'out'; }   // the session is over: the rest starts
+    if (st.left <= R.warn && st.warned !== 'session' + st.sessions) { st.warned = 'session' + st.sessions; return 'warn'; }
+    return '';
+  };
     F.ENDLESS_ROUND_WAIT = 5;      // endless books: seconds before the next round starts by itself (the player can call it sooner)
   F.ENDLESS_RAMP = 30;           // endless books: the enemy's strength climbs to full over this many waves
   F.endlessIdx = function (idx, wave) { return Math.round(idx * Math.min(1, (Math.max(0, wave) + 1) / F.ENDLESS_RAMP)); };

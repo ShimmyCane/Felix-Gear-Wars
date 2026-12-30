@@ -23,7 +23,7 @@
   // which page this is: index.html lists every campaign; campaign3.html shows only campaign 3
   var PAGE = (document.body && document.body.getAttribute('data-page')) || 'main';
   function goCampaign3() { if (bookUnlocked(3)) location.href = 'campaign3.html'; }
-  var DEF = { preview: 0, champMax: 8, armyMax: 25, mode: 'medium', showFun: 0, funPeak: 3, funFade: 7, challenge: 1, bossRevs: 20, voice: 'auto', heartSpeed: 1, tickCoins: 0, trickle: F.TRICKLE_SLIDER, theme: 'manuscript', sfx: 0.8, music: 0.5, speed: 1, quick: 0, follow: 1, reading: 'auto', showErrors: 0 };
+  var DEF = { preview: 0, champMax: 8, armyMax: 25, mode: 'medium', showFun: 0, funPeak: 3, funFade: 7, challenge: 1, bossRevs: 20, voice: 'auto', heartSpeed: 1, tickCoins: 0, trickle: F.TRICKLE_SLIDER, theme: 'manuscript', sfx: 0.8, music: 0.5, speed: 1, quick: 0, follow: 1, reading: 'auto', showErrors: 0, timePace: 2 };
   var S = Object.assign({}, DEF);
   try { var raw = JSON.parse(localStorage.getItem('fgw.settings') || '{}'); Object.keys(DEF).forEach(function (k) { if (raw[k] !== undefined) S[k] = raw[k]; }); } catch (e) { /* storage blocked */ }
   function saveSettings() { try { localStorage.setItem('fgw.settings', JSON.stringify(S)); } catch (e) { /* ignore */ } }
@@ -56,7 +56,7 @@
   function layout() {
     var cols = sim ? sim.cols : 7, rows = sim ? sim.rows : 3;
     var cs = Math.min(80, Math.floor((H * 0.4 - 24) / rows)); cs = Math.max(52, cs);
-    L.cs = cs; L.bx = 24; L.by = 84; L.bw = cols * cs + 24; L.bh = rows * cs + 24;
+    L.cs = cs; L.bx = 24; L.by = 124; L.bw = cols * cs + 24; L.bh = rows * cs + 24;
     var tx = L.bx + L.bw + 16; L.tray = { x: tx, y: L.by, w: W - 22 - tx, h: L.bh };
     var top = L.by + L.bh + 12; L.bf = { x: 0, y: top, w: W, h: H - top };
     if (sim && sim.book === 3 && !b3Build) L.bf = { x: 0, y: L.by, w: W, h: H - L.by };   // book 3: the map is the screen
@@ -190,7 +190,7 @@
   // ---- drawing: HUD ----------------------------------------------------------------------------
   function drawHUD(c) {
     var T = Art.theme; hudBtns = [];
-    var hy = 18; panel(c, 22, hy, W - 44, 56, Art.C(T.panel), 16);
+    var hy = 58; panel(c, 22, hy, W - 44, 56, Art.C(T.panel), 16);   // 58: under the chip row (screen time and who is playing)
     heartIcon(c, 54, hy + 28, 1.4); txt(c, String(sim.lives), 76, hy + 29, 28, T.text);
     c.fillStyle = 'rgba(0,0,0,0.15)'; Art.rr(c, 76, hy + 43, 70, 6, 3); c.fill();
     c.fillStyle = Art.C('#d63a4a'); Art.rr(c, 76, hy + 43, Math.max(2, 70 * sim.lives / sim.maxLives), 6, 3); c.fill();
@@ -216,8 +216,8 @@
     }
     if (sim.status === 'running' && sim.waveIdx + 1 < sim.waveCount && isFinite(sim.waveTimer) && !sim.hasBuildings) {
       var wt = Math.max(0, sim.waveTimer), fr = 1 - Math.min(1, wt / (sim.waveLen || sim.gap));
-      c.fillStyle = 'rgba(0,0,0,0.15)'; Art.rr(c, 560, 44, 150, 8, 4); c.fill(); c.fillStyle = Art.C('#e0a43a'); Art.rr(c, 560, 44, Math.max(3, 150 * fr), 8, 4); c.fill();
-      txt(c, 'next wave', 560, 29, 14, Art.theme.text, 'left', '600');
+      c.fillStyle = 'rgba(0,0,0,0.15)'; Art.rr(c, 560, 84, 150, 8, 4); c.fill(); c.fillStyle = Art.C('#e0a43a'); Art.rr(c, 560, 84, Math.max(3, 150 * fr), 8, 4); c.fill();
+      txt(c, 'next wave', 560, 69, 14, Art.theme.text, 'left', '600');
     }
   }
 
@@ -449,6 +449,7 @@
     try {
       if (sim) {
         if (!paused && screen === 'play') { sim.update(dt); if (sim.status === 'running') P.play.sec += dt; }
+        if (screen === 'play' && !paused && !ended && !document.hidden && ScreenTime.tick(dt) === 'out') { leaveLevel(); showMap(); }   // screen time is up: back to the map
         handleEvents(); updateFx(dt); updateCamera(dt);
         if (ended && screen === 'play') { endTimer -= dt; if (endTimer <= 0) showResult(); }
       }
@@ -956,7 +957,8 @@
     else chip('Lives ' + c.lives);
     if (tired && !mins) chip('Tougher: you have played a long time');
     if (mins) { p.textContent = 'Take a break. Felix can play again in ' + mins + (mins === 1 ? ' minute.' : ' minutes.'); }
-    $('storyPlay').disabled = !!mins;
+    var canPlay = ScreenTime.canPlay(); if (!canPlay) chip(ScreenTime.label().t);
+    $('storyPlay').disabled = !!mins || !canPlay;
     var tkey = ['cap', 'short', 'story'][tier], clip = window.FGW_AUDIO && FGW_AUDIO[c.id] && FGW_AUDIO[c.id][tkey];
     narr = clip ? clip.src : null; listenState(false); Au.stopSay();
     $('storyListen').hidden = !narr || S.voice === 'off';
@@ -971,11 +973,13 @@
   function startLevel() {
     Au.stopSay();
     if (breakLeft()) { show('story'); return; }                  // on a break: the story screen says when
+    if (!ScreenTime.gate()) { show('story'); return; }           // screen time: the limit card says when Felix can play again
     var c = cfg; var bonus = Math.min(60, (P.fails[c.id] || 0) * 20);
     var fresh = nextCfg(c, 0); fresh.coins += bonus; fresh.story = c.story;
     fresh.tired = !c.free && P.play.sec >= F.BREAK.after;     // a long play: the Horde is tougher
     saveProgress();
     makeSim(fresh); show('play'); Au.init(); Au.mood('calm', fresh.ch);
+    var pace = ScreenTime.pace(); if (pace) sim.speed = pace;   // screen time: levels start at the faster pace (grown-ups can change it)
     if (bonus) say('A few extra coins this time: +' + bonus);
     if (window.AppNotes) AppNotes.setContext({ item: fresh.id, label: fresh.title + ' ' + levelLabel() });
   }
