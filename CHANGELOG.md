@@ -2,6 +2,12 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.26.0
+
+- **Campaign 2 shows on the home screen.** Once campaign 1 is complete, the Gear Works is a card beside campaign 1. It used to sit under More, so it was easy to miss. Campaigns 3 and 4 show there too once they open; a locked campaign stays under More.
+- **Campaign 2 has a copper look.** Its home card, map, story card, levels and results are copper, so it reads as a different version of the game. Campaigns 1 and 3 keep the colours of the culture you chose. The palette is `CAMP2` in `js/art.js`.
+- **Play tracker.** For each person on this device: time by screen and by level (by day), level plays, wins, losses, quits and stars, button presses, and the settings picked. `tracker.html` (in ⚙️ Settings) shows it for 7 days, 30 days or all time, and copies or saves it as a file. Nothing is sent anywhere. The code is `js/tracker.js`.
+
 ## 0.25.0
 
 - **The battle board moves.** `battle-board.html` has four ways to play with the children's drawing: their flower rules acted out, the drawing drawing itself, the whole board waking up, and a pad where their own lines wiggle, walk, spin or jump. The code is `js/battle_board.js`.

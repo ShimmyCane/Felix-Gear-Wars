@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felix Gear Wars: play tracker</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* the game's stylesheet locks the page (overflow hidden); this page scrolls */
+  html, body { height: auto; overflow: auto; background: #f6ecd0; color: #3a2a12; }
+  body { margin: 0; padding: 16px 16px 60px; font-family: Georgia, serif; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 1.6rem; margin: 6px 0 4px; }
+  h2 { font-size: 1.15rem; margin: 0 0 6px; }
+  .intro, .note { font: 15px/1.45 "Trebuchet MS", "Segoe UI", system-ui, sans-serif; margin: 4px 0 10px; }
+  .note { opacity: .8; font-size: 13px; }
+  .card { background: #f8edd0; border: 3px solid #2b1a12; border-radius: 16px; padding: 12px 14px; margin: 12px 0; box-shadow: 0 4px 0 rgba(0,0,0,.2); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin: 12px 0; }
+  .tile { background: #f8edd0; border: 3px solid #2b1a12; border-radius: 14px; padding: 10px 12px; }
+  .tile b { display: block; font-size: 1.6rem; }
+  .tile span { font: 700 13px "Trebuchet MS", sans-serif; opacity: .85; }
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .seg button { min-height: 44px; padding: 0 14px; border: 2.5px solid #2b1a12; border-radius: 12px; background: #e8d29c; font: 800 15px "Trebuchet MS", sans-serif; color: #2b1a12; }
+  .seg button[aria-pressed="true"] { background: #f0c85a; box-shadow: inset 0 -4px 0 rgba(0,0,0,.25); }
+  .daily { display: flex; align-items: flex-end; gap: 6px; height: 170px; padding-top: 6px; }
+  .day { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; font: 700 12px "Trebuchet MS", sans-serif; }
+  .day .bar { width: 100%; background: #d29a1e; border: 2px solid #2b1a12; border-radius: 8px 8px 3px 3px; min-height: 3px; }
+  .day .val { margin-bottom: 3px; }
+  .day .lab { margin-top: 4px; opacity: .8; }
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  a { color: #6b2c12; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font: 14px "Trebuchet MS", sans-serif; }
+  th, td { text-align: left; padding: 6px 6px; border-bottom: 1px solid rgba(43,26,18,.25); vertical-align: top; }
+  th { font-size: 12px; opacity: .8; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .meter { height: 10px; background: #e8d29c; border: 1.5px solid #2b1a12; border-radius: 6px; min-width: 80px; }
+  .meter i { display: block; height: 100%; background: #d29a1e; border-radius: 6px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn { min-height: 44px; padding: 0 14px; border: 2.5px solid #2b1a12; border-radius: 12px; background: #f0c85a; font: 800 15px "Trebuchet MS", sans-serif; color: #2b1a12; }
+  .btn.danger { background: #e9a59a; }
+  #msg { font: 700 14px "Trebuchet MS", sans-serif; min-height: 20px; }
+  .empty { font: 700 16px "Trebuchet MS", sans-serif; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p><a href="index.html">&larr; Back to the game</a></p>
+  <h1>Play tracker</h1>
+  <p class="intro">What this device has seen of each person's play: where the time goes, how the levels go, and which buttons and settings get used. It stays on this device. Nothing is sent anywhere. Time counts while someone is playing or touching the game; a menu nobody touches for two minutes does not count.</p>
+
+  <div id="people" class="seg" role="group" aria-label="Whose play"></div>
+  <div id="period" class="seg" role="group" aria-label="Period"></div>
+  <p id="who" class="note"></p>
+
+  <div id="empty" class="card empty" hidden>Nobody has played on this device yet. Play a level, then come back here.</div>
+
+  <div id="main">
+    <section class="tiles" id="tiles" aria-label="Totals"></section>
+
+    <section class="card">
+      <h2>Minutes, the last 14 days</h2>
+      <div id="daily" class="daily" aria-label="Minutes per day"></div>
+    </section>
+
+    <section class="card">
+      <h2>Where the time goes</h2>
+      <p class="note" id="areaNote"></p>
+      <div id="areas"></div>
+    </section>
+
+    <section class="card">
+      <h2>Levels</h2>
+      <p class="note">Minutes follow the period above. Plays, wins, losses, quits and stars count from the first play on this device.</p>
+      <div id="levels"></div>
+    </section>
+
+    <section class="card">
+      <h2>Buttons and moves</h2>
+      <p class="note">All time on this device.</p>
+      <div id="acts"></div>
+    </section>
+
+    <section class="card">
+      <h2>Settings picked</h2>
+      <p class="note">All time on this device: each time a choice was made.</p>
+      <div id="looks"></div>
+    </section>
+
+    <section class="card">
+      <h2>Keep or share</h2>
+      <div class="row">
+        <button id="copy" type="button" class="btn">Copy as text</button>
+        <button id="save" type="button" class="btn">Save as a file</button>
+        <button id="forget" type="button" class="btn danger">Forget this person's record</button>
+      </div>
+      <p id="msg" role="status"></p>
+    </section>
+  </div>
+</main>
+
+<script src="js/tracker.js?v=0.26.0"></script>
+<script>
+(function () {
+  'use strict';
+  var PERIODS = [['7', 'Last 7 days'], ['30', 'Last 30 days'], ['all', 'All time']];
+  var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var LOOK = { mode: 'Difficulty', theme: 'Look or culture', speed: 'Game speed', quick: 'Quick game', showFun: 'Fun curve', follow: 'Follow the fight',
+    reading: 'Reading', voice: 'Read aloud', preview: 'Draft mode', timePace: 'Pace during screen time', autoTrain: '∞ button: train',
+    autoUnitUp: '∞ button: upgrade unit buildings', autoResUp: '∞ button: upgrade resource buildings', autoBuy: '∞ button: buy buildings' };
+  var ACT = { 'place gear': 'Placed a gear', 'move gear': 'Moved a gear', 'swap gears': 'Swapped two gears', 'sell gear': 'Sold a gear', merge: 'Merged gears',
+    'clear peg': 'Cleared a blocked peg', 'buy gear': 'Bought a gear', next: 'Called the next wave early', pause: 'Paused', resume: 'Resumed', speed: 'Changed the speed',
+    undo: 'Undid a move', 'refresh tray': 'Refreshed the cards', refresh: 'Refreshed the cards', home: 'Left a level for the map', 'auto spend': '∞ button (spend for me)', settings: 'Opened settings',
+    train: 'Trained units', upgrade: 'Upgraded a building', 'place building': 'Placed a building', 'lane attack': 'Sent a lane to attack', 'lane defend': 'Set a lane to defend' };
+  var state = { who: '', period: '7' };
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function dayOf(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function minutes(sec) { return sec < 60 ? sec + ' s' : sec < 3600 ? Math.round(sec / 60) + ' min' : (sec / 3600).toFixed(1) + ' h'; }
+  function roster() { try { return JSON.parse(localStorage.getItem('fgw.roster') || '[]') || []; } catch (e) { return []; } }
+  function nameOf(id) {
+    if (id === 'shared') return 'Nobody picked';
+    var m = roster().filter(function (r) { return r.id === id; })[0];
+    return m ? m.name : 'Someone not on the roster';
+  }
+  function levelName(id) {
+    var m = /^c(\d+)l(\d+)$/.exec(id); if (m) return 'Campaign 1, chapter ' + m[1] + ', level ' + m[2];
+    m = /^b2c(\d+)l(\d+)$/.exec(id); if (m) return 'Campaign 2, chapter ' + m[1] + ', level ' + m[2];
+    m = /^b3c(\d+)l(\d+)$/.exec(id); if (m) return 'Campaign 3, chapter ' + m[1] + ', level ' + m[2];
+    if (id === 'free') return 'Free-for-all (campaign 1)';
+    if (id === 'b2free') return 'Endless (campaign 2)';
+    if (id === 'b3free') return 'Endless (campaign 3)';
+    if (id === 'duel') return 'Head to head';
+    return id;
+  }
+  function areaName(a) {
+    if (a === 'home') return 'Home screen';
+    if (a === 'map:1') return 'Campaign 1 map'; if (a === 'map:2') return 'Campaign 2 map'; if (a === 'map:3') return 'Campaign 3 map';
+    if (a === 'campaign4') return 'Campaign 4 page'; if (a === 'duel') return 'Head to head';
+    if (a === 'paused') return 'Paused'; if (a === 'result') return 'Result card';
+    if (a.indexOf('story:') === 0) return 'Story card: ' + levelName(a.slice(6));
+    if (a.indexOf('play:') === 0) return levelName(a.slice(5));
+    return a;
+  }
+  // the day keys in the chosen period, newest first
+  function periodDays(rec) {
+    var out = [], today = new Date();
+    if (state.period === 'all') return Object.keys(rec.days).sort().reverse();
+    for (var i = 0, n = +state.period; i < n; i++) {
+      var k = dayOf(new Date(today.getFullYear(), today.getMonth(), today.getDate() - i));
+      if (rec.days[k]) out.push(k);
+    }
+    return out;
+  }
+  function sums(rec) {
+    var total = 0, areas = {};
+    periodDays(rec).forEach(function (k) {
+      var row = rec.days[k]; total += row.s;
+      Object.keys(row.a).forEach(function (a) { areas[a] = (areas[a] || 0) + row.a[a]; });
+    });
+    return { total: total, days: periodDays(rec).length, areas: areas };
+  }
+  function results(rec) {
+    var t = { plays: 0, wins: 0, losses: 0 };
+    Object.keys(rec.levels || {}).forEach(function (id) { var r = rec.levels[id]; t.plays += r.plays; t.wins += r.wins; t.losses += r.losses; });
+    return t;
+  }
+  function table(head, rows) {
+    var t = el('table'), tr = el('tr'); head.forEach(function (h) { tr.appendChild(el('th', h[1] ? 'num' : '', h[0])); }); t.appendChild(el('thead')).appendChild(tr);
+    var body = el('tbody'); rows.forEach(function (r) { var row = el('tr'); r.forEach(function (c, i) { var td = el('td', head[i][1] ? 'num' : ''); if (c instanceof Node) td.appendChild(c); else td.textContent = c; row.appendChild(td); }); body.appendChild(row); });
+    t.appendChild(body); var box = el('div', 'scroll'); box.appendChild(t); return box;
+  }
+  function meter(share) { var m = el('div', 'meter'), i = el('i'); i.style.width = Math.max(2, Math.min(100, share * 100)) + '%'; m.appendChild(i); return m; }
+
+  function render(rec) {
+    var s = sums(rec), res = results(rec), levels = rec.levels || {};
+    $('who').textContent = (state.who === 'shared' ? 'Play with nobody picked in the reader chip' : nameOf(state.who) + "'s record") + '. Kept on this device since ' + (rec.first || 'the first play') + '.';
+    var tiles = $('tiles'); tiles.textContent = '';
+    var win = res.wins + res.losses ? Math.round(res.wins / (res.wins + res.losses) * 100) + '%' : 'none yet';
+    [[minutes(s.total), 'time in this period'], [String(s.days), 'days played in this period'], [String(res.plays), 'levels started (all time)'], [win, 'levels won (all time)']]
+      .forEach(function (t) { var d = el('div', 'tile'); d.appendChild(el('b', '', t[0])); d.appendChild(el('span', '', t[1])); tiles.appendChild(d); });
+
+    // the last 14 days, whatever the period
+    var daily = $('daily'); daily.textContent = '';
+    var today = new Date(), days = [], max = 1;
+    for (var i = 13; i >= 0; i--) { var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i), row = rec.days[dayOf(d)]; days.push({ d: d, sec: row ? row.s : 0 }); max = Math.max(max, row ? row.s : 0); }
+    days.forEach(function (x) {
+      var col = el('div', 'day'), v = el('span', 'val', x.sec ? Math.round(x.sec / 60) : ''), bar = el('div', 'bar'), lab = el('span', 'lab', DAYS[x.d.getDay()] + ' ' + x.d.getDate());
+      bar.style.height = Math.max(2, x.sec / max * 80) + '%'; bar.title = minutes(x.sec);
+      col.appendChild(v); col.appendChild(bar); col.appendChild(lab); daily.appendChild(col);
+    });
+
+    // where the time goes
+    $('areaNote').textContent = 'Time by screen for ' + (state.period === 'all' ? 'all time' : 'the last ' + state.period + ' days') + '. The share is of this period\'s total (' + minutes(s.total) + ').';
+    var areas = Object.keys(s.areas).sort(function (a, b) { return s.areas[b] - s.areas[a]; });
+    var box = $('areas'); box.textContent = '';
+    if (!areas.length) box.appendChild(el('p', 'note', 'No time in this period yet.'));
+    else box.appendChild(table([['Screen'], ['Time', 1], ['Share', 1], ['', 0]], areas.slice(0, 16).map(function (a) {
+      var share = s.total ? s.areas[a] / s.total : 0;
+      return [areaName(a), minutes(s.areas[a]), Math.round(share * 100) + '%', meter(share)];
+    })));
+
+    // levels: minutes from the period, results all time
+    var ids = {}; Object.keys(levels).forEach(function (id) { ids[id] = true; });
+    Object.keys(s.areas).forEach(function (a) { if (a.indexOf('play:') === 0) ids[a.slice(5)] = true; });
+    var rows = Object.keys(ids).map(function (id) { var r = levels[id] || { plays: 0, wins: 0, losses: 0, quits: 0, stars: 0, waves: 0 }; return { id: id, r: r, sec: s.areas['play:' + id] || 0 }; });
+    rows.sort(function (a, b) { return b.sec - a.sec || b.r.plays - a.r.plays; });
+    box = $('levels'); box.textContent = '';
+    if (!rows.length) box.appendChild(el('p', 'note', 'No level played yet.'));
+    else box.appendChild(table([['Level'], ['Minutes', 1], ['Plays', 1], ['Won', 1], ['Lost', 1], ['Lost %', 1], ['Quit', 1], ['Best stars', 1], ['Furthest wave', 1]], rows.map(function (x) {
+      var decided = x.r.wins + x.r.losses, lost = decided ? Math.round(x.r.losses / decided * 100) + '%' : '';
+      return [levelName(x.id), minutes(x.sec), String(x.r.plays), String(x.r.wins), String(x.r.losses), lost, String(x.r.quits), x.r.wins ? '★'.repeat(x.r.stars) : '', x.r.waves ? String(x.r.waves) : ''];
+    })));
+    var hard = rows.filter(function (x) { return x.r.wins + x.r.losses >= 2 && x.r.losses; }).sort(function (a, b) { return b.r.losses / (b.r.wins + b.r.losses) - a.r.losses / (a.r.wins + a.r.losses); }).slice(0, 3);
+    if (hard.length) box.appendChild(el('p', 'note', 'Hardest so far: ' + hard.map(function (x) { return levelName(x.id) + ' (lost ' + x.r.losses + ' of ' + (x.r.wins + x.r.losses) + ')'; }).join('; ') + '.'));
+
+    // buttons and settings
+    var acts = rec.acts || {}, looks = rec.looks || {};
+    box = $('acts'); box.textContent = '';
+    var ak = Object.keys(acts).sort(function (a, b) { return acts[b] - acts[a]; });
+    if (!ak.length) box.appendChild(el('p', 'note', 'Nothing pressed yet.'));
+    else box.appendChild(table([['Button or move'], ['Times', 1]], ak.map(function (k) { return [ACT[k] || k, String(acts[k])]; })));
+    box = $('looks'); box.textContent = '';
+    var lk = Object.keys(looks).sort(function (a, b) { return looks[b] - looks[a]; });
+    if (!lk.length) box.appendChild(el('p', 'note', 'No settings picked yet.'));
+    else box.appendChild(table([['Setting'], ['Choice'], ['Times', 1]], lk.map(function (k) {
+      var p = k.split('='), name = p[0], v = p.slice(1).join('=');
+      return [LOOK[name] || name, v, String(looks[k])];
+    })));
+  }
+
+  function current() { var all = Track.all(), rec = null; all.forEach(function (x) { if (x.id === state.who) rec = x.data; }); return { all: all, rec: rec }; }
+  function drawChoices(all) {
+    var people = $('people'); people.textContent = '';
+    all.forEach(function (x) {
+      var b = el('button', '', nameOf(x.id)); b.type = 'button'; b.setAttribute('aria-pressed', String(x.id === state.who));
+      b.addEventListener('click', function () { state.who = x.id; refresh(); }); people.appendChild(b);
+    });
+    var pd = $('period'); pd.textContent = '';
+    PERIODS.forEach(function (p) {
+      var b = el('button', '', p[1]); b.type = 'button'; b.setAttribute('aria-pressed', String(state.period === p[0]));
+      b.addEventListener('click', function () { state.period = p[0]; refresh(); }); pd.appendChild(b);
+    });
+  }
+  function refresh() {
+    if (typeof Track === 'undefined') { $('empty').hidden = false; $('empty').textContent = 'The tracker could not start on this device.'; $('main').hidden = true; return; }
+    var c = current();
+    if (!c.all.length) { $('empty').hidden = false; $('main').hidden = true; $('people').textContent = ''; $('period').textContent = ''; $('who').textContent = ''; return; }
+    if (!c.rec) { state.who = c.all[0].id; c = current(); }
+    $('empty').hidden = true; $('main').hidden = false;
+    drawChoices(c.all);
+    render(c.rec);
+  }
+  function exportText(id, rec) {
+    return JSON.stringify({ person: nameOf(id), period: state.period, exported: new Date().toISOString(), record: rec }, null, 1);
+  }
+  function say(t) { $('msg').textContent = t; }
+  $('copy').addEventListener('click', function () {
+    var c = current(), text = exportText(state.who, c.rec);
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { say('Copied. Paste it into your notes.'); }, function () { say('Copy did not work here. Use Save as a file.'); });
+    else say('Copy is not allowed here. Use Save as a file.');
+  });
+  $('save').addEventListener('click', function () {
+    var c = current(), who = nameOf(state.who).toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'play';
+    var a = el('a'); a.href = URL.createObjectURL(new Blob([exportText(state.who, c.rec)], { type: 'application/json' }));
+    a.download = 'felix-play-' + who + '-' + dayOf(new Date()) + '.json'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000); say('Saved.');
+  });
+  $('forget').addEventListener('click', function () {
+    if (!window.confirm('Forget all of ' + nameOf(state.who) + "'s play on this device? This cannot be undone.")) return;
+    Track.forget(state.who); say('Forgotten.'); state.who = ''; refresh();
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
