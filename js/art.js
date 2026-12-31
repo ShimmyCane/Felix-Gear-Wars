@@ -96,8 +96,13 @@
     if (T.tintAmt) out = mix(out, T.tint, T.tintAmt);
     cache[key] = out; return out;
   };
-  Art.setTheme = function (key) {
-    Art.themeKey = THEMES[key] ? key : 'manuscript'; Art.theme = THEMES[Art.themeKey]; cache = {}; frames = {};
+  // campaign 2 (the Gear Works) has a copper look of its own, so the player can tell it is a different version of the game.
+  // Only the colours change: the culture (fighters, headgear, blades) and the ink stay the same.
+  var CAMP2 = { gold: '#b5532a', gold2: '#f7a77a', paper: '#f3d3b1', paper2: '#e0a376', panel: '#fbe5cc', panel2: '#eab48a', btn: '#f08f55' };
+  Art.setTheme = function (key, camp) {
+    Art.themeKey = THEMES[key] ? key : 'manuscript'; var base = THEMES[Art.themeKey];
+    Art.campKey = camp === 2 ? 2 : 0;
+    Art.theme = Art.campKey ? Object.assign({}, base, CAMP2) : base; cache = {}; frames = {};
     Art.ink = Art.theme.ink; Art.lw = 2.6 * Art.theme.line;
     var r = document.documentElement.style, T = Art.theme;
     r.setProperty('--paper', T.paper); r.setProperty('--paper2', T.paper2); r.setProperty('--panel', T.panel); r.setProperty('--panel2', T.panel2);

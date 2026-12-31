@@ -23,6 +23,8 @@
   // which page this is: index.html lists every campaign; campaign3.html shows only campaign 3
   var PAGE = (document.body && document.body.getAttribute('data-page')) || 'main';
   function goCampaign3() { if (bookUnlocked(3)) location.href = 'campaign3.html'; }
+  // the play tracker (js/tracker.js) counts time, buttons and results; if it is missing or fails, play goes on
+  function trk(name) { try { if (window.Track && Track[name]) Track[name].apply(null, [].slice.call(arguments, 1)); } catch (e) { /* ignore */ } }
   var DEF = { preview: 0, champMax: 8, armyMax: 25, mode: 'medium', showFun: 0, funPeak: 3, funFade: 7, challenge: 1, bossRevs: 20, voice: 'auto', heartSpeed: 1, tickCoins: 0, trickle: F.TRICKLE_SLIDER, autoTrain: 1, autoUnitUp: 1, autoResUp: 1, autoBuy: 0, theme: 'manuscript', sfx: 0.8, music: 0.5, speed: 1, quick: 0, follow: 1, reading: 'auto', showErrors: 0, timePace: 2 };
   var S = Object.assign({}, DEF);
   try { var raw = JSON.parse(localStorage.getItem('fgw.settings') || '{}'); Object.keys(DEF).forEach(function (k) { if (raw[k] !== undefined) S[k] = raw[k]; }); } catch (e) { /* storage blocked */ }
@@ -683,7 +685,7 @@
     if (ln >= 0) { sim.setTrainLane(ln); say('The next unit comes out on the ' + LANE_NAMES[ln] + ' road'); Au.play('tap'); return; }
     if (hit(R.laneAttack, x, y) || hit(R.laneDefend, x, y)) {
       var stance = hit(R.laneAttack, x, y) ? 'attack' : 'defend';
-      acted(); sim.laneCommand(sim.trainLane, stance); say((stance === 'attack' ? 'Attack' : 'Defend') + ' the ' + LANE_NAMES[sim.trainLane] + ' road'); Au.play('tap'); return;
+      acted(); trk('act', 'lane ' + stance); sim.laneCommand(sim.trainLane, stance); say((stance === 'attack' ? 'Attack' : 'Defend') + ' the ' + LANE_NAMES[sim.trainLane] + ' road'); Au.play('tap'); return;
     }
     var hc = null; if (hit(R.heroAttack, x, y)) hc = ['attack', 'The hero leads the attack']; else if (hit(R.heroDefend, x, y)) hc = ['defend', 'The hero brings the army back to the castle']; else if (hit(R.heroUp, x, y)) hc = ['up', 'The hero moves up a lane']; else if (hit(R.heroDown, x, y)) hc = ['down', 'The hero moves down a lane'];
     if (hc) { var hr = sim.heroCommand(hc[0]); if (hr === 'ok') acted(); if (hr === 'none') say('No hero yet'); else if (hr === 'edge') say('No lane that way'); else { say(hc[1]); Au.play('tap'); } return; }
@@ -711,8 +713,8 @@
       var b = findB(b2Bld), R = b2PopupRect();
       if (b) {
         var B = F.B2_BUILDINGS[b.type];
-        if (B.units) B.units.forEach(function (u, k) { if (hit(b2TrainRect(k), x, y)) { var tr2 = sim.b2Train(b.id, u); if (tr2 === 'ok') acted(); say(trainMsg(tr2, u)); } });
-        if (hit(b2UpgradeRect(), x, y)) { var up = sim.b2Upgrade(b.id); if (up === 'ok') acted(); say(upgradeMsg(up)); }
+        if (B.units) B.units.forEach(function (u, k) { if (hit(b2TrainRect(k), x, y)) { var tr2 = sim.b2Train(b.id, u); if (tr2 === 'ok') { acted(); trk('act', 'train'); } say(trainMsg(tr2, u)); } });
+        if (hit(b2UpgradeRect(), x, y)) { var up = sim.b2Upgrade(b.id); if (up === 'ok') { acted(); trk('act', 'upgrade'); } say(upgradeMsg(up)); }
       }
       if (!hit(R, x, y) || hit({ x: R.x + R.w - 50, y: R.y, w: 50, h: 50 }, x, y)) b2Bld = null;
       return;
@@ -723,13 +725,13 @@
       var plot = cell[1] * sim.cols + cell[0];
       if (sim.book === 3 && plot === F.B3_CASTLE_PLOT) { say('The castle sends a hero now and then'); return; }
       if (sim.plotUse[plot]) { b2Bld = sim.plotUse[plot]; Au.play('tap'); return; }
-      if (b2Slot >= 0) { var res = sim.b2Place(b2Slot, plot); if (res === 'ok') { acted(); b2Slot = -1; Au.play('place'); } else say(placeMsg(res)); }
+      if (b2Slot >= 0) { var res = sim.b2Place(b2Slot, plot); if (res === 'ok') { acted(); trk('act', 'place building'); b2Slot = -1; Au.play('place'); } else say(placeMsg(res)); }
       else say(sim.book === 3 ? 'Tap a building to train or upgrade it' : 'Tap a building card first, then a plot');
       return;
     }
     var cards = cardRects(), i;
     for (i = 0; i < 3; i++) if (hit(cards[i], x, y) && sim.tray[i]) { b2Slot = b2Slot === i ? -1 : i; Au.play('tap'); return; }
-    if (sim.book !== 3 && hit(b2RefreshRect(), x, y)) { if (!sim.refreshTray()) say('Not enough coins'); else { acted(); Au.play('tap'); } }
+    if (sim.book !== 3 && hit(b2RefreshRect(), x, y)) { if (!sim.refreshTray()) say('Not enough coins'); else { acted(); trk('act', 'refresh tray'); Au.play('tap'); } }
   }
   function trainMsg(r, u) {
     var name = F.UNITS[u].name;
@@ -787,8 +789,8 @@
       if (cell) buyAt(d.slot, cell[0], cell[1]);
     } else if (d.kind === 'gear') {
       if (!d.moved) { selGear = selGear === d.gear.id ? 0 : d.gear.id; selSlot = -1; Au.play('tap'); if (selGear) setInfoFor(d.gear.type, d.gear.level, d.gear.type === 'mult' ? 'Locked gears can only pass ticks.' : (d.gear.locked ? 'A sleeping gear: link a chain to wake it.' : 'ticks: ' + Math.floor(d.gear.charge) + ' / ' + F.ticksNeeded(d.gear.type, d.gear.level) + ' · per turn ' + d.gear.rate)); return; }
-      if (inTray) { if (sim.sellGear(d.gear)) { acted(); Au.play('sell'); say('Sold'); } else say('This gear is locked'); }
-      else if (cell) { var res = sim.moveGear(d.gear, cell[0], cell[1]); if (res === 'no' && sim.gearAt(cell[0], cell[1]) && sim.gearAt(cell[0], cell[1]).locked) say('Locked'); if (res !== 'no') acted(); if (res === 'moved' || res === 'swapped') Au.play('place'); }
+      if (inTray) { if (sim.sellGear(d.gear)) { acted(); trk('act', 'sell gear'); Au.play('sell'); say('Sold'); } else say('This gear is locked'); }
+      else if (cell) { var res = sim.moveGear(d.gear, cell[0], cell[1]); if (res === 'no' && sim.gearAt(cell[0], cell[1]) && sim.gearAt(cell[0], cell[1]).locked) say('Locked'); if (res !== 'no') { acted(); trk('act', res === 'swapped' ? 'swap gears' : 'move gear'); } if (res === 'moved' || res === 'swapped') Au.play('place'); }
     } else if (d.kind === 'cell') {
       if (!d.moved && sim.isHole(d.cell[0], d.cell[1])) { holeTap(d.cell[0], d.cell[1]); return; }
       pendingHole = null;
@@ -804,13 +806,13 @@
   function holeTap(c, r) {
     if (pendingHole && pendingHole.c === c && pendingHole.r === r) {
       var res = sim.clearHole(c, r), p = gearPos(c, r);
-      if (res === 'ok') { acted(); pendingHole = null; Au.play('merge'); sparks(p[0], p[1], 10, '#fff2a0'); say('Peg cleared. Next one costs ' + sim.holeCost()); }
+      if (res === 'ok') { acted(); trk('act', 'clear peg'); pendingHole = null; Au.play('merge'); sparks(p[0], p[1], 10, '#fff2a0'); say('Peg cleared. Next one costs ' + sim.holeCost()); }
       else { Au.play('nope'); say('Not enough coins'); }
     } else { pendingHole = { c: c, r: r }; Au.play('tap'); say('Clear this peg for ' + sim.holeCost() + ' coins? Tap it again to pay'); }
   }
   function buyAt(slot, c, r) {
     var res = sim.buy(slot, c, r);
-    if (res === 'ok') { acted(); selSlot = -1; var g = sim.gearAt(c, r); var p = gearPos(c, r); puff(p[0], p[1] + 20, 5, '#fff', 30, 10); }
+    if (res === 'ok') { acted(); trk('act', 'place gear'); selSlot = -1; var g = sim.gearAt(c, r); var p = gearPos(c, r); puff(p[0], p[1] + 20, 5, '#fff', 30, 10); }
     else if (res === 'poor') { Au.play('nope'); say('Not enough coins'); }
     else if (res === 'blocked') { Au.play('nope'); say('That peg is taken'); }
   }
@@ -824,22 +826,31 @@
   }
   function onButton(id) {
     Au.init(); Au.play('tap');
+    trk('act', id === 'pause' ? (paused ? 'resume' : 'pause') : id === 'merge' && sim.book === 2 ? 'auto spend' : id);
     if (id === 'next') sim.callNext();
-    else if (id === 'pause') { paused = !paused; }
+    else if (id === 'pause') { paused = !paused; trk('area', paused ? 'paused' : 'play:' + cfg.id); }
     else if (id === 'speed') { var si = F.SPEEDS.indexOf(sim.speed); sim.speed = F.SPEEDS[(si + 1) % F.SPEEDS.length]; S.speed = sim.speed; saveSettings(); syncSettings(); say('Speed ×' + sim.speed); }
     else if (id === 'merge' && sim.book === 2) autoSpend();
     else if (id === 'merge') { var nm = sim.autoMerge(); if (nm) { acted(); Au.play('merge'); say('Merged ' + nm + (nm === 1 ? ' pair' : ' pairs')); } else say('Nothing to merge'); }
     else if (id === 'undo') { if (sim.undoLast()) Au.play('undo'); else say('Nothing to undo'); }
     else if (id === 'refresh') { if (!sim.refreshTray()) { Au.play('nope'); say('Not enough coins'); } else { acted(); Au.play('tap'); } }
-    else if (id === 'home') { leaveLevel(); showMap(); }
+    else if (id === 'home') { if (sim && !ended) trk('quit', cfg.id); leaveLevel(); showMap(); }
   }
 
   // ---- screens (campaign map, story card, result) --------------------------------------------------
+  // campaign 2 (the Gear Works) shows the copper look (Art.setTheme): its map, story card, levels and results. Other screens keep the culture's colours.
+  var lookNow = 0;
+  function lookCamp() { return screen === 'map' ? (PAGE !== 'campaign3' && mapView === 'c2' ? 2 : 0) : cfg && cfg.book === 2 ? 2 : 0; }
+  function applyLook() { var k = lookCamp(); if (k !== lookNow) { lookNow = k; Art.setTheme(S.theme, k); if (sim) sim.specialty = Art.specialty(); } }
   function show(name) {
     screen = name;
     ['screenMap', 'screenStory', 'screenResult'].forEach(function (id) { $(id).hidden = true; });
     if (name === 'map') $('screenMap').hidden = false; else if (name === 'story') $('screenStory').hidden = false; else if (name === 'result') $('screenResult').hidden = false;
     document.body.setAttribute('data-screen', name);
+    applyLook();
+    if (name === 'map') trk('area', PAGE === 'campaign3' ? 'map:3' : mapView === 'home' ? 'home' : 'map:' + (mapView === 'c2' ? 2 : 1));
+    else if (name === 'story' && cfg) trk('area', 'story:' + cfg.id);
+    else if (name === 'result') trk('area', 'result');
   }
   function unlocked(ch, lv) { var idx = F.levelIndex(ch, lv); if (idx === 0) return true; var pc = Math.floor((idx - 1) / 3) + 1, pl = (idx - 1) % 3 + 1; return (P.stars['c' + pc + 'l' + pl] || 0) > 0; }
   function portrait(canvas, ch, w, h, extra) {
@@ -877,6 +888,7 @@
     // book 2: opens when chapter 10 of book 1 is beaten; its chapters use buildings and resources
     var mark2 = box.children.length;
     var b2h = document.createElement('h2'); b2h.id = 'book2Head'; b2h.textContent = 'Campaign 2: The Gear Works'; box.appendChild(b2h);
+    var c2note = document.createElement('p'); c2note.className = 'hint camp2Note'; c2note.textContent = 'A new version of the game: copper colours, buildings, resources and a new way to train.'; box.appendChild(c2note);
     if (+S.preview || P.stars.c10l3 > 0) { var e2 = document.createElement('button'); e2.type = 'button'; e2.className = 'lvBtn'; e2.textContent = 'Endless · best wave ' + (P.freeBest2 || 0);
       e2.addEventListener('click', function () { Au.init(); Au.play('tap'); showStory(F.b2FreeConfig({ quick: +S.quick, mode: S.mode })); }); box.appendChild(e2); }
     if (!(+S.preview || P.stars.c10l3 > 0)) { var lk = document.createElement('p'); lk.textContent = 'Locked: beat chapter 10 to open book 2 (or turn on Preview in the settings).'; box.appendChild(lk); }
@@ -964,9 +976,10 @@
     var toC1 = function () { mapView = 'c1'; showMap(); }, toC2 = function () { mapView = 'c2'; showMap(); };
     homeCard(list, 'Campaign 1: The Waking Heart', F.CHAPTERS.length + ' chapters · ' + starsOf('c', F.CHAPTERS.length, 3), '', true, toC1);
     homeCard(list, 'Head to head', 'Two players, one screen', '', true, function () { location.href = 'duel.html'; }).style.gridColumn = '1';   // under campaign 1
-    homeCard(more, 'Campaign 2: The Gear Works', starsOf('b2c', F.B2_CHAPTERS.length, F.B2_LV), 'Locked: finish campaign 1', bookUnlocked(2), toC2);
-    homeCard(more, 'Campaign 3: The Lanes', starsOf('b3c', F.B3_CHAPTERS.length, F.B3_LV), 'Locked: finish campaign 2', bookUnlocked(3), goCampaign3);
-    homeCard(more, 'Campaign 4: The Settled Valley', 'Levels, sub-levels, asset viewer', 'Locked: finish campaign 3', campaign4Unlocked(), function () { location.href = 'campaign4.html'; });
+    // an unlocked campaign sits on the main list; a locked one waits under More
+    homeCard(bookUnlocked(2) ? list : more, 'Campaign 2: The Gear Works', 'A new version, copper look · ' + starsOf('b2c', F.B2_CHAPTERS.length, F.B2_LV), 'Locked: finish campaign 1', bookUnlocked(2), toC2).classList.add('camp2');
+    homeCard(bookUnlocked(3) ? list : more, 'Campaign 3: The Lanes', starsOf('b3c', F.B3_CHAPTERS.length, F.B3_LV), 'Locked: finish campaign 2', bookUnlocked(3), goCampaign3);
+    homeCard(campaign4Unlocked() ? list : more, 'Campaign 4: The Settled Valley', 'Levels, sub-levels, asset viewer', 'Locked: finish campaign 3', campaign4Unlocked(), function () { location.href = 'campaign4.html'; });
     // a locked book 1 to 3 is not shown at all (draft mode shows them all); book 4 keeps its locked card
     for (var n = 1; n <= 4; n++) if (n === 4 || loreBookOpen(n)) (function (n) {
       homeCard(books, 'Book ' + n + ': ' + BOOK_NAMES[n - 1],
@@ -1008,7 +1021,7 @@
     var fresh = nextCfg(c, 0); fresh.coins += bonus; fresh.story = c.story;
     fresh.tired = !c.free && P.play.sec >= F.BREAK.after;     // a long play: the Horde is tougher
     saveProgress();
-    makeSim(fresh); show('play'); Au.init(); Au.mood('calm', fresh.ch);
+    makeSim(fresh); show('play'); trk('started', fresh.id); trk('area', 'play:' + fresh.id); Au.init(); Au.mood('calm', fresh.ch);
     var pace = ScreenTime.pace(); if (pace) sim.speed = pace;   // screen time: levels start at the faster pace (grown-ups can change it)
     if (bonus) say('A few extra coins this time: +' + bonus);
     if (window.AppNotes) AppNotes.setContext({ item: fresh.id, label: fresh.title + ' ' + levelLabel() });
@@ -1016,6 +1029,7 @@
   function leaveLevel() { Au.mood('off'); }
   function showResult() {
     ended = false; var win = sim.status === 'won', stars = sim.stars(), id = cfg.id;
+    trk('outcome', id, win, stars, cfg.free ? sim.waveIdx + 1 : 0);
     if (win && !cfg.free) { P.stars[id] = Math.max(P.stars[id] || 0, stars); P.fails[id] = 0; }
     if (!win && !cfg.free) P.fails[id] = (P.fails[id] || 0) + 1;
     var resting = !win && !cfg.free && cfg.tired;
@@ -1053,7 +1067,7 @@
     var tk = $('trickle'); if (tk) { tk.value = S.trickle; $('trickleVal').textContent = trickleLabel(S.trickle); }
     var tc = $('tickCoins'); if (tc) { tc.value = S.tickCoins; $('tickCoinsVal').textContent = +S.tickCoins ? String(S.tickCoins) : 'off'; }
     var hs = $('heartSpeed'); if (hs) { hs.value = S.heartSpeed; $('heartSpeedVal').textContent = '×' + (+S.heartSpeed).toFixed(2).replace(/0$/, ''); }
-    Art.setTheme(S.theme); Au.setVolumes(+S.sfx, +S.music);
+    lookNow = lookCamp(); Art.setTheme(S.theme, lookNow); Au.setVolumes(+S.sfx, +S.music);
     if (sim) sim.specialty = Art.specialty();
     var ch = $('cultureHint');
     if (ch) { var lab = Art.cultureLabel(), st = Art.specialty(); ch.textContent = lab && st ? lab + ': ★ ' + Art.unitName(st) + ' gets +25% attack and health.' : 'A storybook look: no culture, no star fighter.'; }
@@ -1063,6 +1077,7 @@
     document.querySelectorAll('.seg button').forEach(function (b) {
       b.addEventListener('click', function () {
         var k = b.parentNode.getAttribute('data-key'), v = b.getAttribute('data-v'); S[k] = (k === 'theme' || k === 'reading' || k === 'voice' || k === 'mode') ? v : +v; saveSettings(); syncSettings();
+        if (k !== 'sfx' && k !== 'music') trk('look', k, v);
         if (k === 'speed' && sim) sim.speed = +S.speed; Au.init(); Au.play('tap');
         if (k === 'theme' || k === 'preview') { if (screen === 'map') showMap(); }
         if (k === 'voice' && S.voice === 'off') Au.stopSay();
@@ -1092,7 +1107,7 @@
     var hs = $('heartSpeed');
     hs.addEventListener('input', function () { S.heartSpeed = +hs.value; saveSettings(); $('heartSpeedVal').textContent = '×' + (+hs.value).toFixed(2).replace(/0$/, ''); if (sim) sim.heartPeriod = F.HEART_PERIOD / S.heartSpeed; });
     $('showErrors').addEventListener('change', function () { S.showErrors = this.checked ? 1 : 0; saveSettings(); renderErrors(); });
-    $('gear').addEventListener('click', function () { var d = $('drawer'); d.hidden = !d.hidden; drawFunPlot(); this.setAttribute('aria-expanded', String(!d.hidden)); Au.init(); });
+    $('gear').addEventListener('click', function () { var d = $('drawer'); d.hidden = !d.hidden; if (!d.hidden) trk('act', 'settings'); drawFunPlot(); this.setAttribute('aria-expanded', String(!d.hidden)); Au.init(); });
     $('closeDrawer').addEventListener('click', function () { $('drawer').hidden = true; $('gear').setAttribute('aria-expanded', 'false'); });
     document.querySelectorAll('.pHead').forEach(function (h) {
       h.addEventListener('click', function () { var sec = h.parentNode, open = sec.getAttribute('data-collapsed') === 'true'; sec.setAttribute('data-collapsed', String(!open)); h.setAttribute('aria-expanded', String(open)); h.querySelector('.mark').textContent = open ? '▾' : '▸'; });
