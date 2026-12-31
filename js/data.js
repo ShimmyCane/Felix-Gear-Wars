@@ -761,7 +761,12 @@
   };
   // The state kept on the device: the day, seconds used, sessions started, seconds left in this session, the time the rest ends (ms), and which warning was given.
   // bonus: extra weekday seconds from the adult password (once a day). extra: extra seconds for the next weekend session. grant: whether today's grant was used.
-  F.screenFresh = function (day) { return { day: day, used: 0, sessions: 0, left: 0, rest: 0, warned: '', bonus: 0, extra: 0, grant: false }; };
+  F.screenFresh = function (day) { return { day: day, used: 0, sessions: 0, left: 0, rest: 0, warned: '', bonus: 0, extra: 0, grant: false, applied: [] }; };
+  // Time a grown-up added (the add-time skill, table fgw_time_grants): seconds that stack on today's allowance. Each row is applied once.
+  F.screenApplyGrant = function (st, seconds, kind) {
+    if (kind === 'weekday') { st.bonus = (st.bonus || 0) + seconds; return; }
+    if (st.left > 0) st.left += seconds; else st.extra = (st.extra || 0) + seconds;
+  };
   // The weekday allowance today: the base minutes plus the adult-password grant.
   F.screenAllowance = function (st) { return F.SCREEN.weekday + (st.bonus || 0); };
   // The adult password, typed by a kid: +grant seconds for today, once (a second time does nothing). Returns false if already used.

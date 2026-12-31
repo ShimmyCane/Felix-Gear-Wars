@@ -174,10 +174,32 @@
     $('stLock').addEventListener('click', function () { lock(); renderPanel(); render(); });
   }
 
+  // Time a grown-up added with the add-time skill: today's rows for "everyone" and for the chosen reader. Each row is
+  // applied once on this device, and the rows stack. Needs the family sign-in (the rows live in the Family database).
+  function pullGrants() {
+    if (!window.Family || !Family.signedIn() || !window.Reader) return Promise.resolve();
+    var st = fresh(), rid = Reader.current(), midnight = new Date(); midnight.setHours(0, 0, 0, 0);
+    var who = ['everyone'].concat(rid ? [rid] : []).join(',');
+    var path = '/rest/v1/fgw_time_grants?select=id,minutes&reader=in.(' + who + ')&granted_at=gte.' +
+      encodeURIComponent(midnight.toISOString()) + '&order=granted_at.asc';
+    return Family.db('GET', path).then(function (rows) {
+      var changed = false;
+      st.applied = st.applied || [];
+      (rows || []).forEach(function (r) {
+        if (st.applied.indexOf(r.id) >= 0) return;
+        st.applied.push(r.id); F.screenApplyGrant(st, r.minutes * 60, kind()); changed = true;
+      });
+      if (changed) { save(); render(); }
+    }).catch(function () { /* no network or not signed in: the rows are read again on the next check */ });
+  }
+
   function init() {
     if (!document.body || chip) return;
     state = load(); build(); bindPanel(); renderPanel(); render();
     setInterval(render, 1000);
+    setInterval(pullGrants, 60000);
+    document.addEventListener('fgw-session', pullGrants);
+    pullGrants();
     document.addEventListener('DOMContentLoaded', render);   // after reader.js has drawn "who is playing", so the chip lines up at once
     document.addEventListener('visibilitychange', function () { if (document.hidden) save(); });
     window.addEventListener('pagehide', function () { save(); });
@@ -185,7 +207,7 @@
   init();
 
   window.ScreenTime = {
-    tick: tick, gate: gate, canPlay: canPlay, free: unlocked, render: render,
+    tick: tick, gate: gate, canPlay: canPlay, free: unlocked, render: render, pullGrants: pullGrants,
     // the text and the words, for tests and the story card
     pace: function () {
       if (unlocked()) return null;
