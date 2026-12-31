@@ -39,6 +39,7 @@
   }
   // The words for the time-up card.
   function message(c) {
+    if (fresh().ended) return { h: 'Play is done for today', p: 'Sorry, the game is done for today. Felix can play again tomorrow.' };
     var w = words();
     if (c.why === 'rest') return { h: 'Time for a rest', p: w.word + ' ' + c.sessionNo + ' of ' + w.of + ' is done. The next one can start in ' + mins(c.restLeft) + '.' };
     return { h: 'Play time is done for today', p: 'All the play for today is used. Felix can play again tomorrow.' };
@@ -180,17 +181,28 @@
     if (!window.Family || !Family.signedIn() || !window.Reader) return Promise.resolve();
     var st = fresh(), rid = Reader.current(), midnight = new Date(); midnight.setHours(0, 0, 0, 0);
     var who = ['everyone'].concat(rid ? [rid] : []).join(',');
-    var path = '/rest/v1/fgw_time_grants?select=id,minutes&reader=in.(' + who + ')&granted_at=gte.' +
+    var path = '/rest/v1/fgw_time_grants?select=id,minutes,kind&reader=in.(' + who + ')&granted_at=gte.' +
       encodeURIComponent(midnight.toISOString()) + '&order=granted_at.asc';
     return Family.db('GET', path).then(function (rows) {
-      var changed = false;
+      var changed = false, ended = false, wasPlaying = false;
       st.applied = st.applied || [];
       (rows || []).forEach(function (r) {
         if (st.applied.indexOf(r.id) >= 0) return;
-        st.applied.push(r.id); F.screenApplyGrant(st, r.minutes * 60, kind()); changed = true;
+        st.applied.push(r.id); changed = true;
+        if (r.kind === 'end') { if (!st.ended) { ended = true; wasPlaying = st.left > 0; } F.screenEnd(st); }
+        else F.screenApplyGrant(st, r.minutes * 60, kind());
       });
       if (changed) { save(); render(); }
+      if (ended) showEnd(wasPlaying);
     }).catch(function () { /* no network or not signed in: the rows are read again on the next check */ });
+  }
+
+  // "End today" came from a grown-up. A play running gets a 2 minute countdown (the chip and the note); a device not playing
+  // gets the sorry card at once. When the countdown runs out, the time-up card says the same.
+  function showEnd(playing) {
+    if (playing) { note.querySelector('p').textContent = 'Felix\'s game ends in 2 minutes. The game is done for today.'; note.hidden = false; return; }
+    out.querySelector('h2').textContent = 'Play is done for today'; out.querySelector('p').textContent = 'Sorry, the game is done for today. Felix can play again tomorrow.';
+    note.hidden = true; out.hidden = false;
   }
 
   function init() {
