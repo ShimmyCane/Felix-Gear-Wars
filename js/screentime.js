@@ -27,21 +27,21 @@
   function mins(s) { return Math.max(1, Math.ceil(s / 60)) + (Math.ceil(s / 60) === 1 ? ' minute' : ' minutes'); }
 
   // What the chip says, and its colour (warn when two minutes or less, out when play is over).
+  function words() { var wk = kind() === 'weekday'; return { word: wk ? 'Play' : 'Session', of: wk ? F.SCREEN.wkdPlays : F.SCREEN.sessions }; }
   function label() {
-    var R = F.SCREEN;
+    var R = F.SCREEN, w = words();
     if (unlocked()) return { t: 'Grown-up mode: no limit', cls: 'free' };
     var c = check();
     if (!c.ok && c.why === 'day') return { t: 'Done for today', cls: 'out' };
-    if (!c.ok && c.why === 'rest') return { t: 'Rest: session ' + (c.sessionNo + 1) + ' in ' + mmss(c.restLeft), cls: 'out' };
-    if (kind() === 'weekday') return { t: 'Today: ' + mmss(c.left) + ' left', cls: c.left <= R.warn ? 'warn' : '' };
-    if (c.starts) return { t: 'Session ' + c.sessionNo + ' of ' + R.sessions + ' · ' + mmss(R.session) + ' ready', cls: '' };
-    return { t: 'Session ' + c.sessionNo + ' of ' + R.sessions + ' · ' + mmss(c.left) + ' left', cls: c.left <= R.warn ? 'warn' : '' };
+    if (!c.ok && c.why === 'rest') return { t: 'Rest: ' + w.word.toLowerCase() + ' ' + (c.sessionNo + 1) + ' in ' + mmss(c.restLeft), cls: 'out' };
+    if (c.starts) return { t: w.word + ' ' + c.sessionNo + ' of ' + w.of + ' · ' + mmss(c.left) + ' ready', cls: '' };
+    return { t: w.word + ' ' + c.sessionNo + ' of ' + w.of + ' · ' + mmss(c.left) + ' left', cls: c.left <= R.warn ? 'warn' : '' };
   }
   // The words for the time-up card.
   function message(c) {
-    if (c.why === 'rest') return { h: 'Time for a rest', p: 'Session ' + c.sessionNo + ' of ' + F.SCREEN.sessions + ' is done. The next one can start in ' + mins(c.restLeft) + '.' };
-    if (kind() === 'weekend') return { h: 'Play time is done for today', p: 'All the sessions for today are used. Felix can play again tomorrow.' };
-    return { h: 'Play time is done for today', p: 'That is the ' + F.SCREEN.weekday / 60 + ' minutes for today. Felix can play again tomorrow.' };
+    var w = words();
+    if (c.why === 'rest') return { h: 'Time for a rest', p: w.word + ' ' + c.sessionNo + ' of ' + w.of + ' is done. The next one can start in ' + mins(c.restLeft) + '.' };
+    return { h: 'Play time is done for today', p: 'All the play for today is used. Felix can play again tomorrow.' };
   }
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
@@ -166,7 +166,7 @@
     var on = unlocked();
     $('stLocked').hidden = on; $('stOpen').hidden = !on;
     $('stStatus').textContent = msg || (on ? 'No limit on this device today. Lock it again when testing is done.'
-      : 'The limit is on. The rules: weekdays 10 minutes a day on this device; weekends 3 sessions a day of 15 minutes each, with a rest between them. The adult password adds 15 minutes once a day, or gives no limit when a parent is playing.');
+      : 'The limit is on. The rules: weekdays 20 minutes a day, in up to 2 plays of 10 minutes, with a 15 minute rest between them. Weekends: 3 sessions a day of 15 minutes each, with a 15 minute rest between them. The adult password gives no limit when a parent is playing, or 15 more minutes once a day for a kid.');
   }
   function bindPanel() {
     var b = $('stUnlock'); if (!b) return;

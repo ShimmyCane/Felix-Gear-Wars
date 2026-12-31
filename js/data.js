@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var F = globalThis.FGW = globalThis.FGW || {};
-  F.version = '0.22.0';
+  F.version = '0.23.0';
 
   // ---- the world --------------------------------------------------------------------------
   F.VIEW_W = 1280;             // logical width of the screen
@@ -749,60 +749,54 @@
   // After a long play (10 minutes) the next level is tougher, and losing it asks for a 15 minute break.
   F.BREAK = { after: 600, rest: 900, power: 1.4, cap: 900 };     // seconds of play before the next level is tired, seconds of rest, enemy health and attack multiplier on a tired level, and the cap: 15 minutes of play in a row, then a 15 minute break
 
-  // Screen time (family, per device): weekdays get 10 minutes of play a day. Weekends get up to 3 sessions a day,
-  // each 15 minutes, with a rest between sessions. The grown-up code (set with tools/screen_code.py) lifts the limit for a day.
-  // grant: the extra play the adult password gives a kid, once a day (it does not stack). A parent who types the password gets no limit.
-  F.SCREEN = { weekday: 600, session: 900, sessions: 3, rest: 900, warn: 120, pace: 2, salt: 'fgw-grown-up-1', codeHash: '', grant: 900 };
-  // seconds: the weekday allowance, one weekend session, the weekend sessions a day, the rest between sessions, the warning
-  // before the end (2 minutes), the game speed while the limit is on (the grown-up can change it), the code's salt and its SHA-256 hash.
+  // Screen time (family, per device). Weekdays: 20 minutes of play a day, in up to 2 plays of 10 minutes, with a 15 minute rest
+  // between them. Weekends: up to 3 sessions a day, each 15 minutes, with a 15 minute rest between them. The adult password (set with
+  // tools/screen_code.py) gives a parent no limit for the day, or gives a kid 15 more minutes once a day (grant).
+  // Seconds: weekday (the day's total), wkdPlay (one weekday play), wkdPlays (plays a day), session (one weekend session), sessions
+  // (weekend sessions a day), rest (between plays and sessions), warn (the warning before the end), pace (game speed while the limit is on).
+  F.SCREEN = { weekday: 1200, wkdPlay: 600, wkdPlays: 2, session: 900, sessions: 3, rest: 900, warn: 120, pace: 2, salt: 'fgw-grown-up-1', codeHash: '', grant: 900 };
   F.screenKind = function (d) { var w = d.getDay(); return w === 0 || w === 6 ? 'weekend' : 'weekday'; };
   F.screenDay = function (d) {
     return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   };
-  // The state kept on the device: the day, seconds used, sessions started, seconds left in this session, the time the rest ends (ms), and which warning was given.
-  // bonus: extra weekday seconds from the adult password (once a day). extra: extra seconds for the next weekend session. grant: whether today's grant was used.
+  // The state kept on the device, for the day: used (seconds of play), sessions (plays started), left (seconds left in the play running),
+  // rest (ms when the rest ends), warned (which warning was given), bonus (seconds added to the weekday total by grants),
+  // extra (seconds for the next play or session, from grants given between plays), grant (the password's 15 minutes used), applied (grant rows used).
   F.screenFresh = function (day) { return { day: day, used: 0, sessions: 0, left: 0, rest: 0, warned: '', bonus: 0, extra: 0, grant: false, applied: [] }; };
-  // Time a grown-up added (the add-time skill, table fgw_time_grants): seconds that stack on today's allowance. Each row is applied once.
+  // The weekday total today: the base 20 minutes plus grants.
+  F.screenAllowance = function (st) { return F.SCREEN.weekday + (st.bonus || 0); };
+  // Time added for today (a grown-up's grant, or the password's 15 minutes): it stacks. A play running gets it now; otherwise the next play starts longer.
   F.screenApplyGrant = function (st, seconds, kind) {
-    if (kind === 'weekday') { st.bonus = (st.bonus || 0) + seconds; return; }
+    st.bonus = (st.bonus || 0) + seconds;
     if (st.left > 0) st.left += seconds; else st.extra = (st.extra || 0) + seconds;
   };
-  // The weekday allowance today: the base minutes plus the adult-password grant.
-  F.screenAllowance = function (st) { return F.SCREEN.weekday + (st.bonus || 0); };
-  // The adult password, typed by a kid: +grant seconds for today, once (a second time does nothing). Returns false if already used.
+  // The adult password, typed by a kid: the 15 minutes once a day (a second time does nothing). Returns false if already used.
   F.screenGrant = function (st, kind) {
     if (st.grant) return false;
     st.grant = true;
-    if (kind === 'weekday') { st.bonus = F.SCREEN.grant; return true; }
-    if (st.left > 0) st.left += F.SCREEN.grant; else st.extra = F.SCREEN.grant;   // a session running gets the time now; else the next one starts longer
+    F.screenApplyGrant(st, F.SCREEN.grant, kind);
     return true;
   };
-  // May Felix play now? Returns { ok, why ('day', 'rest' or ''), left (seconds of play in this unit), restLeft (seconds), starts (a new session begins on the next play), sessionNo }.
+  // May Felix play now? Returns { ok, why ('day', 'rest' or ''), left (seconds of the play running, or of the play that starts),
+  // restLeft (seconds), starts (a new play begins on the next play), sessionNo, dayLeft (weekday: seconds left today) }.
   F.screenCheck = function (st, now, kind) {
-    var R = F.SCREEN;
-    if (kind === 'weekday') {
-      var dl = Math.max(0, F.screenAllowance(st) - st.used);
-      return { ok: dl > 0, why: dl > 0 ? '' : 'day', left: dl, restLeft: 0, starts: false, sessionNo: 0 };
-    }
-    if (st.left > 0) return { ok: true, why: '', left: st.left, restLeft: 0, starts: false, sessionNo: st.sessions };   // a session still running
-    if (st.sessions >= R.sessions) return { ok: false, why: 'day', left: 0, restLeft: 0, starts: false, sessionNo: st.sessions };
+    var R = F.SCREEN, weekday = kind === 'weekday', dayLeft = weekday ? Math.max(0, F.screenAllowance(st) - st.used) : null;
+    if (st.left > 0) return { ok: true, why: '', left: st.left, restLeft: 0, starts: false, sessionNo: st.sessions, dayLeft: dayLeft };   // a play still running
+    var max = weekday ? R.wkdPlays : R.sessions;
+    if (weekday && dayLeft <= 0) return { ok: false, why: 'day', left: 0, restLeft: 0, starts: false, sessionNo: st.sessions, dayLeft: 0 };
+    if (st.sessions >= max) return { ok: false, why: 'day', left: 0, restLeft: 0, starts: false, sessionNo: st.sessions, dayLeft: dayLeft };
     var rl = Math.max(0, st.rest - now) / 1000;
-    if (rl > 0) return { ok: false, why: 'rest', left: 0, restLeft: rl, starts: false, sessionNo: st.sessions };
-    return { ok: true, why: '', left: R.session + (st.extra || 0), restLeft: 0, starts: true, sessionNo: st.sessions + 1 };
+    if (rl > 0) return { ok: false, why: 'rest', left: 0, restLeft: rl, starts: false, sessionNo: st.sessions, dayLeft: dayLeft };
+    var len = weekday ? Math.min(R.wkdPlay + (st.extra || 0), dayLeft) : R.session + (st.extra || 0);
+    return { ok: true, why: '', left: len, restLeft: 0, starts: true, sessionNo: st.sessions + 1, dayLeft: dayLeft };
   };
-  // Count dt seconds of play. Returns 'warn' once when the 2 minute warning is due, 'out' when the time is up, or ''.
+  // Count dt seconds of play. Returns 'warn' once when the 2 minute warning is due, 'out' when the play (or the day) is over, or ''.
   F.screenTick = function (st, dt, now, kind) {
     var R = F.SCREEN;
-    if (kind === 'weekday') {
-      st.used += dt;
-      var all = F.screenAllowance(st), dl = all - st.used;
-      if (dl <= 0) { st.used = all; return 'out'; }
-      if (dl <= R.warn && st.warned !== 'day') { st.warned = 'day'; return 'warn'; }
-      return '';
-    }
     st.used += dt; st.left -= dt;
-    if (st.left <= 0) { st.left = 0; st.rest = now + R.rest * 1000; return 'out'; }   // the session is over: the rest starts
-    if (st.left <= R.warn && st.warned !== 'session' + st.sessions) { st.warned = 'session' + st.sessions; return 'warn'; }
+    if (kind === 'weekday' && st.used >= F.screenAllowance(st)) { st.used = F.screenAllowance(st); st.left = 0; st.rest = now + R.rest * 1000; return 'out'; }
+    if (st.left <= 0) { st.left = 0; st.rest = now + R.rest * 1000; return 'out'; }   // the play is over: the rest starts
+    if (st.left <= R.warn && st.warned !== 'play' + st.sessions) { st.warned = 'play' + st.sessions; return 'warn'; }
     return '';
   };
     F.ENDLESS_ROUND_WAIT = 5;      // endless books: seconds before the next round starts by itself (the player can call it sooner)
