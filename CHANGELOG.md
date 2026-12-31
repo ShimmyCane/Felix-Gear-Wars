@@ -2,6 +2,10 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.23.2
+
+- **"End today" for the add-time skill.** `/add-time everyone end` (or a name) stops play for the day on each signed-in device. A device that is playing gets a 2 minute countdown; one that isn't gets a "sorry, the game is done today" card at once. After that, the device says "Done for today" until tomorrow. Adding time later does not restart play.
+
 ## 0.23.1
 
 - **"End today" for the add-time skill, part 1 (SQL).** `fgw_time_grants` gets a `kind` column: `add` (1 to 120 minutes) or `end` (stops play for the day). Migration 005 is in `supabase/`, not applied yet.

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var F = globalThis.FGW = globalThis.FGW || {};
-  F.version = '0.23.1';
+  F.version = '0.23.2';
 
   // ---- the world --------------------------------------------------------------------------
   F.VIEW_W = 1280;             // logical width of the screen
@@ -762,7 +762,7 @@
   // The state kept on the device, for the day: used (seconds of play), sessions (plays started), left (seconds left in the play running),
   // rest (ms when the rest ends), warned (which warning was given), bonus (seconds added to the weekday total by grants),
   // extra (seconds for the next play or session, from grants given between plays), grant (the password's 15 minutes used), applied (grant rows used).
-  F.screenFresh = function (day) { return { day: day, used: 0, sessions: 0, left: 0, rest: 0, warned: '', bonus: 0, extra: 0, grant: false, applied: [] }; };
+  F.screenFresh = function (day) { return { day: day, used: 0, sessions: 0, left: 0, rest: 0, warned: '', bonus: 0, extra: 0, grant: false, applied: [], ended: false }; };
   // The weekday total today: the base 20 minutes plus grants.
   F.screenAllowance = function (st) { return F.SCREEN.weekday + (st.bonus || 0); };
   // Time added for today (a grown-up's grant, or the password's 15 minutes): it stacks. A play running gets it now; otherwise the next play starts longer.
@@ -777,11 +777,14 @@
     F.screenApplyGrant(st, F.SCREEN.grant, kind);
     return true;
   };
+  // "End today" (the add-time skill, kind end): the day is over. A play running gets the warning time (2 minutes) and then stops.
+  F.screenEnd = function (st) { st.ended = true; if (st.left > 0) st.left = Math.min(st.left, F.SCREEN.warn); };
   // May Felix play now? Returns { ok, why ('day', 'rest' or ''), left (seconds of the play running, or of the play that starts),
   // restLeft (seconds), starts (a new play begins on the next play), sessionNo, dayLeft (weekday: seconds left today) }.
   F.screenCheck = function (st, now, kind) {
     var R = F.SCREEN, weekday = kind === 'weekday', dayLeft = weekday ? Math.max(0, F.screenAllowance(st) - st.used) : null;
     if (st.left > 0) return { ok: true, why: '', left: st.left, restLeft: 0, starts: false, sessionNo: st.sessions, dayLeft: dayLeft };   // a play still running
+    if (st.ended) return { ok: false, why: 'day', left: 0, restLeft: 0, starts: false, sessionNo: st.sessions, dayLeft: 0 };   // a grown-up ended today
     var max = weekday ? R.wkdPlays : R.sessions;
     if (weekday && dayLeft <= 0) return { ok: false, why: 'day', left: 0, restLeft: 0, starts: false, sessionNo: st.sessions, dayLeft: 0 };
     if (st.sessions >= max) return { ok: false, why: 'day', left: 0, restLeft: 0, starts: false, sessionNo: st.sessions, dayLeft: dayLeft };
