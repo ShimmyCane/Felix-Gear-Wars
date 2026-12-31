@@ -7,7 +7,7 @@
   'use strict';
   var ON_KEY = 'fgw.lore.editing', DRAFTS_KEY = 'fgw.editor.drafts', RPC = '/rest/v1/rpc/fgw_save_draft';
   var LOCAL_MS = 300, REMOTE_MS = 2500, RETRY_MS = 30000, HILITE = '#ffe26a';
-  var editOn = false, drafts = {}, current = null, dirty = false, localTimer = 0, remoteTimer = 0, sending = false, onToggle = null;
+  var editOn = false, drafts = {}, current = null, dirty = false, localTimer = 0, remoteTimer = 0, sending = false, onToggle = null, onOpen = null;
   var card = null, box = null, intentBox = null, statusBox = null;
 
   function $(id) { return document.getElementById(id); }
@@ -214,8 +214,58 @@
     changed();
   }
 
+  // ---- saved drafts in the family database: pick one to open it here ----
+  // Each session file holds chapters as { "<book>-<chapter>": entry }. The newest copy of each chapter is listed.
+  async function listSaved() {
+    if (!signedIn()) throw new Error('Sign in under Family sign-in to see the saved drafts.');
+    var rows = await Family.db('GET', '/rest/v1/fgw_drafts?select=day,updated_at,doc&order=updated_at.desc&limit=100');
+    var best = {};
+    (rows || []).forEach(function (r) {
+      var doc = (r && r.doc) || {};
+      Object.keys(doc).forEach(function (key) {
+        var e = doc[key];
+        if (!e || !Array.isArray(e.paras)) return;
+        if (!best[key] || String(e.at || '') > String(best[key].at || '')) best[key] = Object.assign({}, e, { sent: true });
+      });
+    });
+    return best;
+  }
+  function savedLabel(key, e) {
+    var when = new Date(e.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    return (e.label || ('Chapter ' + key)) + ' \u00b7 saved ' + when;
+  }
+  function fillSaved() {
+    var sel = $('editSavedPick'), msg = $('editSavedStatus');
+    if (!sel) return;
+    sel.textContent = '';
+    listSaved().then(function (best) {
+      var keys = Object.keys(best).sort(function (a, b) { return String(best[b].at).localeCompare(String(best[a].at)); });
+      if (!keys.length) { msg.textContent = 'No drafts in the family database yet.'; return; }
+      keys.forEach(function (key) {
+        var o = document.createElement('option'); o.value = key; o.textContent = savedLabel(key, best[key]); sel.appendChild(o);
+      });
+      msg.textContent = keys.length + ' saved chapter(s). Pick one and press Open.';
+    }).catch(function (e) { msg.textContent = e.message; });
+  }
+  function openSaved() {
+    var sel = $('editSavedPick'), msg = $('editSavedStatus'), key = sel ? sel.value : '';
+    if (!key) { msg.textContent = 'Pick a draft first (press Refresh).'; return; }
+    listSaved().then(function (best) {
+      var server = best[key], all = readAll(), mine = all[key];
+      if (!server) { msg.textContent = 'That draft is no longer in the database. Press Refresh.'; return; }
+      if (!mine || String(server.at) > String(mine.at)) {
+        all[key] = server; writeAll(all);
+        msg.textContent = 'Opened the family copy.';
+      } else {
+        msg.textContent = 'This device has a newer copy, so that one is opened.';
+      }
+      if (onOpen) onOpen(key);
+    }).catch(function (e) { msg.textContent = e.message; });
+  }
+
   function init(opts) {
     onToggle = opts && opts.onToggle || null;
+    onOpen = opts && opts.onOpen || null;
     card = $('loreCard'); box = $('editBox'); intentBox = $('editIntent'); statusBox = $('editStatus');
     var opt = $('optEdit');
     try { editOn = localStorage.getItem(ON_KEY) === '1'; } catch (e) { editOn = false; }
@@ -248,6 +298,10 @@
       var t = (ev.clipboardData || window.clipboardData).getData('text/plain');
       document.execCommand('insertText', false, t);
     });
+    var det = $('editSaved'), pick = $('editSavedOpen'), again = $('editSavedRefresh');
+    if (det) det.addEventListener('toggle', function () { if (det.open) fillSaved(); });
+    if (again) again.addEventListener('click', fillSaved);
+    if (pick) pick.addEventListener('click', openSaved);
     window.addEventListener('pagehide', function () { if (dirty) saveLocal(); });
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { if (dirty) saveLocal(); pushPending(); } });
     document.addEventListener('fgw-session', function () { if (signedIn()) pushPending(); });   // signing in sends what is waiting
@@ -261,5 +315,6 @@
     // for the page's tests and the family sync: this device's drafts, and sending the waiting ones
     drafts: readAll,
     sendWaiting: pushPending,
+    saved: listSaved,
   };
 })();
