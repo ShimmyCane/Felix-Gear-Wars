@@ -98,7 +98,7 @@
     if (unlocked()) return true;
     var c = check();
     if (!c.ok) { showOut(c); return false; }
-    if (c.starts) { state.sessions = c.sessionNo; state.left = F.SCREEN.session; save(); }
+    if (c.starts) { state.sessions = c.sessionNo; state.left = c.left; state.extra = 0; save(); }   // c.left: a session, plus any adult grant
     render(); return true;
   }
   // Can Felix play now? (no side effects: the story card uses it to grey out Play)
@@ -144,12 +144,19 @@
     }
     return H.map(function (v) { return ('00000000' + (v >>> 0).toString(16)).slice(-8); }).join('');
   }
-  // Returns '' when the code is right and the limit is lifted for today, else the reason.
+  // The adult password. With a parent (role "parent" in the family roster) chosen as the reader: no limit for today.
+  // Otherwise (a kid is playing): 15 more minutes for today, once (a second time adds nothing). Returns the message to show.
   function unlock(code) {
     if (!F.SCREEN.codeHash) return 'No grown-up code is set yet. Run python3 tools/screen_code.py once to set one.';
     if (sha256(F.SCREEN.salt + code) !== F.SCREEN.codeHash) return 'That code is not right.';
-    try { localStorage.setItem(GROWN, today()); } catch (e) { /* storage blocked: the code lasts this page only */ }
-    return '';
+    var who = window.Reader && Reader.member ? Reader.member(Reader.current()) : null;
+    if (who && who.role === 'parent') {
+      try { localStorage.setItem(GROWN, today()); } catch (e) { /* storage blocked: the code lasts this page only */ }
+      return 'No limit on this device today.';
+    }
+    if (!F.screenGrant(fresh(), kind())) return 'The 15 extra minutes were already added today.';
+    save(); render();
+    return '15 more minutes added for today.';
   }
   function lock() { try { localStorage.removeItem(GROWN); } catch (e) { /* ignore */ } }
 
@@ -159,7 +166,7 @@
     var on = unlocked();
     $('stLocked').hidden = on; $('stOpen').hidden = !on;
     $('stStatus').textContent = msg || (on ? 'No limit on this device today. Lock it again when testing is done.'
-      : 'The limit is on. The rules: weekdays 10 minutes a day on this device; weekends 3 sessions a day of 15 minutes each, with a rest between them.');
+      : 'The limit is on. The rules: weekdays 10 minutes a day on this device; weekends 3 sessions a day of 15 minutes each, with a rest between them. The adult password adds 15 minutes once a day, or gives no limit when a parent is playing.');
   }
   function bindPanel() {
     var b = $('stUnlock'); if (!b) return;
