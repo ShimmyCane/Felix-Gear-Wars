@@ -2,6 +2,10 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.23.1
+
+- **"End today" for the add-time skill, part 1 (SQL).** `fgw_time_grants` gets a `kind` column: `add` (1 to 120 minutes) or `end` (stops play for the day). Migration 005 is in `supabase/`, not applied yet.
+
 ## 0.23.0
 
 - **Adult password (screen time).** A parent (Ying or Jimmy, role `parent` in the family roster) who is playing gets no limit for the day on that device. A kid (Felix or Athena) who types it gets 15 more minutes for the day, once; typing it again adds nothing.
