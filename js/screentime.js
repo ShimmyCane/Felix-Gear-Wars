@@ -1,11 +1,18 @@
-// Felix Gear Wars: screen time (family, per device). The rules are in js/data.js (F.SCREEN, F.screenCheck, F.screenTick).
+// Felix Gear Wars: screen time (family, per person on each device). The rules are in js/data.js (F.SCREEN, F.screenCheck, F.screenTick).
 // This file keeps the state on this device, shows the timer in the upper right, the two minute note, the time-up card,
 // and checks the grown-up code. The code is kept only as a salted SHA-256 hash (set it with tools/screen_code.py).
 // SHA-256 is written out here so it works from file:// (Web Crypto is not always available there).
 (function () {
   'use strict';
   var F = globalThis.FGW;
-  var KEY = 'fgw.screen', GROWN = 'fgw.grownup';
+  // Each person has their own timer on this device. Who is playing is read once, as the page loads (switching reader reloads
+  // the page, and the last save before the reload must still go to the person who was playing). Nobody chosen: a shared timer.
+  var WHO = (function () { try { return localStorage.getItem('fgw.reader') || ''; } catch (e) { return ''; } })();
+  var KEY = 'fgw.screen' + (WHO ? '.' + WHO : ''), GROWN = 'fgw.grownup' + (WHO ? '.' + WHO : '');
+  function who() {
+    try { var m = (JSON.parse(localStorage.getItem('fgw.roster') || '[]') || []).filter(function (x) { return x.id === WHO; })[0]; if (m && m.name) return m.name; } catch (e) { /* ignore */ }
+    return 'The player';
+  }
   var state = null, saveAt = 0, dirty = false, chip = null, note = null, out = null, lastKey = '';
 
   function $(id) { return document.getElementById(id); }
@@ -39,10 +46,10 @@
   }
   // The words for the time-up card.
   function message(c) {
-    if (fresh().ended) return { h: 'Play is done for today', p: 'Sorry, the game is done for today. Felix can play again tomorrow.' };
+    if (fresh().ended) return { h: 'Play is done for today', p: 'Sorry, the game is done for today. ' + who() + ' can play again tomorrow.' };
     var w = words();
     if (c.why === 'rest') return { h: 'Time for a rest', p: w.word + ' ' + c.sessionNo + ' of ' + w.of + ' is done. The next one can start in ' + mins(c.restLeft) + '.' };
-    return { h: 'Play time is done for today', p: 'All the play for today is used. Felix can play again tomorrow.' };
+    return { h: 'Play time is done for today', p: 'All the play for today is used. ' + who() + ' can play again tomorrow.' };
   }
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
@@ -153,7 +160,7 @@
     var who = window.Reader && Reader.member ? Reader.member(Reader.current()) : null;
     if (who && who.role === 'parent') {
       try { localStorage.setItem(GROWN, today()); } catch (e) { /* storage blocked: the code lasts this page only */ }
-      return 'No limit on this device today.';
+      return 'No limit for ' + who() + ' on this device today.';
     }
     if (!F.screenGrant(fresh(), kind())) return 'The 15 extra minutes were already added today.';
     save(); render();
@@ -166,7 +173,7 @@
     if (!$('stLocked')) return;
     var on = unlocked();
     $('stLocked').hidden = on; $('stOpen').hidden = !on;
-    $('stStatus').textContent = msg || (on ? 'No limit on this device today. Lock it again when testing is done.'
+    $('stStatus').textContent = msg || (on ? 'No limit for this player on this device today. Lock it again when testing is done.'
       : 'The limit is on. The rules: weekdays 20 minutes a day, in up to 2 plays of 10 minutes, with a 15 minute rest between them. Weekends: 3 sessions a day of 15 minutes each, with a 15 minute rest between them. The adult password gives no limit when a parent is playing, or 15 more minutes once a day for a kid.');
   }
   function bindPanel() {
@@ -200,8 +207,8 @@
   // "End today" came from a grown-up. A play running gets a 2 minute countdown (the chip and the note); a device not playing
   // gets the sorry card at once. When the countdown runs out, the time-up card says the same.
   function showEnd(playing) {
-    if (playing) { note.querySelector('p').textContent = 'Felix\'s game ends in 2 minutes. The game is done for today.'; note.hidden = false; return; }
-    out.querySelector('h2').textContent = 'Play is done for today'; out.querySelector('p').textContent = 'Sorry, the game is done for today. Felix can play again tomorrow.';
+    if (playing) { note.querySelector('p').textContent = 'The game ends in 2 minutes. It is done for today.'; note.hidden = false; return; }
+    out.querySelector('h2').textContent = 'Play is done for today'; out.querySelector('p').textContent = 'Sorry, the game is done for today. ' + who() + ' can play again tomorrow.';
     note.hidden = true; out.hidden = false;
   }
 
@@ -219,7 +226,7 @@
   init();
 
   window.ScreenTime = {
-    tick: tick, gate: gate, canPlay: canPlay, free: unlocked, render: render, pullGrants: pullGrants,
+    who: who, tick: tick, gate: gate, canPlay: canPlay, free: unlocked, render: render, pullGrants: pullGrants,
     // the text and the words, for tests and the story card
     pace: function () {
       if (unlocked()) return null;

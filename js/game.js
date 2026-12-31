@@ -986,7 +986,7 @@
     if (!c.free) { if (c.lv === 1) chip('New fighter: ' + Art.unitName(F.chapter(c.ch).fighter)); if (c.bossName) chip('Boss: ' + c.bossName); var sp = F.CHAPTERS[c.ch - 1].special; if (sp && c.lv === 1) chip('New gear: ' + F.SPECIALS[sp].name); chip('Lives ' + c.lives); chip('Coins ' + c.coins); }
     else chip('Lives ' + c.lives);
     if (tired && !mins) chip('Tougher: you have played a long time');
-    if (mins) { p.textContent = 'Take a break. Felix can play again in ' + mins + (mins === 1 ? ' minute.' : ' minutes.'); }
+    if (mins) { p.textContent = 'Take a break. ' + ScreenTime.who() + ' can play again in ' + mins + (mins === 1 ? ' minute.' : ' minutes.'); }
     var canPlay = ScreenTime.canPlay(); if (!canPlay) chip(ScreenTime.label().t);
     $('storyPlay').disabled = !!mins || !canPlay;
     var tkey = ['cap', 'short', 'story'][tier], clip = window.FGW_AUDIO && FGW_AUDIO[c.id] && FGW_AUDIO[c.id][tkey];
@@ -1028,7 +1028,7 @@
     $('resStars').textContent = win ? '★'.repeat(stars) + '☆'.repeat(3 - stars) : '';
     $('resStars').hidden = !win;
     $('resText').textContent = cfg.free ? 'Best: wave ' + (P[bestKey(cfg)] || 0) : win ? 'Lives left ' + sim.lives + ' of ' + sim.maxLives + ' · Coins earned ' + Math.floor(sim.earned) + ' · Enemies beaten ' + sim.kills
-      : resting ? 'Time for a break. Felix can play again in 15 minutes.' : 'Next time you start with a few extra coins. Try other gears, or merge to make stronger fighters.';
+      : resting ? 'Time for a break. ' + ScreenTime.who() + ' can play again in 15 minutes.' : 'Next time you start with a few extra coins. Try other gears, or merge to make stronger fighters.';
     var nxt = $('resNext'), idx = cfg.idx;
     nxt.hidden = !(win && !cfg.free && (cfg.book === 2 ? idx < F.B2_CHAPTERS.length * F.B2_LV - 1 : cfg.book === 3 ? idx < F.B3_CHAPTERS.length * F.B3_LV - 1 : true));
     $('resRetry').textContent = win ? 'Play again' : 'Try again';
