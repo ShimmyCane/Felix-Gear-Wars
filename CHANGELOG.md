@@ -2,6 +2,10 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.23.2
+
+- **The player's name stays off the screen during play.** The "who is playing" chip is hidden while a level is on, so it never covers the merge button. It shows on the home, map and story pages again.
+
 ## 0.23.1
 
 - **"End today" for the add-time skill, part 1 (SQL).** `fgw_time_grants` gets a `kind` column: `add` (1 to 120 minutes) or `end` (stops play for the day). Migration 005 is in `supabase/`, not applied yet.
