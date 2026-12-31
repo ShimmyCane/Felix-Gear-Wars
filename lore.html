@@ -155,6 +155,11 @@
   .editIntent { font-style: italic; margin: 0 0 8px; opacity: .85; font-size: 15px; }
   .editBar { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 6px; }
   .editBar button { min-height: 40px; min-width: 44px; padding: 0 10px; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 15px; }
+  .editSaved { margin: 8px 0 0; }
+  .editSaved summary { font-weight: 800; cursor: pointer; }
+  .editPickRow { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 6px 0; }
+  .editPickRow select { min-height: 40px; font-size: 15px; max-width: 100%; flex: 1 1 200px; }
+  .editPickRow button { min-height: 40px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--btn); color: var(--ink); font-weight: 800; }
   .loreCard.editing { outline: 2px dashed var(--ink); outline-offset: 6px; border-radius: 6px; min-height: 160px; }
   .loreCard.editing:focus { outline-style: solid; }
   .loreCard mark { background: #ffe26a; color: inherit; padding: 0 2px; border-radius: 3px; }
@@ -259,6 +264,16 @@
       <button type="button" data-cmd="redo" aria-label="Redo">Redo</button>
     </div>
     <p id="editStatus" class="loreNote" role="status" aria-live="polite"></p>
+    <details id="editSaved" class="editSaved">
+      <summary>Open a saved draft</summary>
+      <p class="loreNote">Drafts saved to the family database (signed in). Pick one to open that chapter with its saved words.</p>
+      <div class="editPickRow">
+        <select id="editSavedPick" aria-label="Saved drafts"></select>
+        <button id="editSavedOpen" type="button">Open</button>
+        <button id="editSavedRefresh" type="button">Refresh</button>
+      </div>
+      <p id="editSavedStatus" class="loreNote" role="status"></p>
+    </details>
   </section>
   <article class="loreCard" id="loreCard"></article>
   <section id="loreChoices" class="loreChoices" aria-label="What do you do?" hidden></section>
@@ -506,7 +521,13 @@
   rsLineOpt.addEventListener('change', function () { rs.line = rsLineOpt.checked; rsSave(); rsApply(); });
   wpmSlider.addEventListener('input', function () { rs.wpm = +wpmSlider.value; wpmOut.textContent = rs.wpm; rsSave(); });
   rsApply();
-  if (window.LoreEdit) LoreEdit.init({ onToggle: function () { show(b, n, false); } });
+  if (window.LoreEdit) LoreEdit.init({
+    onToggle: function () { show(b, n, false); },
+    onOpen: function (key) {                      // a saved draft from the family database: open its chapter
+      var p = key.split('-'), bi = books.findIndex(function (x) { return x.no === +p[0]; });
+      if (bi >= 0) show(bi, +p[1], false);
+    },
+  });
   document.getElementById('loreSetClose').addEventListener('click', function () { setPanel.hidden = true; setBtn.setAttribute('aria-expanded', 'false'); });
   if (window.AppNotes) AppNotes.setContext({ page: 'lore.html', item: '', label: 'Books' });
   document.getElementById('verInfo').textContent = 'Felix Gear Wars ' + FGW.version;
