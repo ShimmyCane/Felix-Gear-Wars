@@ -2,6 +2,10 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.23.6
+
+- **The battle board, checked against the game.** The crosses read as swords (not graves), the ✕ circles as blocked pegs, the stars as star levels. No rules changed.
+
 ## 0.23.5
 
 - **The battle board.** A new page, `battle-board.html`, under ⚙️: the children's whiteboard drawing traced in code, their play talk, what the two seem to mean together, and ideas (a flower gear, a Queen of Death, a war cart). No rules changed.
