@@ -17,6 +17,7 @@ Narration: `python3 -I tools/make_voice.py --model <dir>` re-records changed sto
 Check: `node tools/balance_sim.js all 10` (balance, no browser). Book 4 is a choose-your-own-adventure (one file per page; plan in its outline D `pages` block): `python3 -I tools/lore_cyoa.py pages` walks every reader through it; the full framework is `lore/books/book-4-the-newcomer/planning/tree.md`, checked and mapped by `python3 -I tools/lore_cyoa.py tree` (portable tools in `tools/cyoa/`, see its README and LESSONS). Lore: `python3 -I tools/lore_check.py` (continuity: pronouns, retired names, unpublished drafts, stale speaker fixes) and `python3 -I tools/audio_status.py` (which narration needs recording again). Headless Chromium for the page: drive it with `GW.test` (`showStory`, `startLevel`, `sim()`, `cards()`, `cellXY()`, `view()`). Keep test scripts out of the repo.
 
 Project rules:
+- Every merge to `main` bumps the version: `F.version` in `js/data.js`, the `?v=` strings in `index.html`, `campaign3.html` and `campaign4.html`, and a new section at the top of `CHANGELOG.md`. Devices load the new code only when the version changes.
 - Public repo. First names only; no photos, school or location details.
 - Original game: our own names, characters and art, drawn in code. Mechanics like other gear games are fine; copying their names, art or levels is not.
 - Sound effects and music are Web Audio synthesis only. The one exception: story narration clips in `audio/` (Jimmy asked for them on 2026-11-16), made by `tools/make_voice.py`. No image files.

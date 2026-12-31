@@ -2,7 +2,11 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
-## Unreleased
+## 0.23.0
+
+- **Adult password (screen time).** A parent (Ying or Jimmy, role `parent` in the family roster) who is playing gets no limit for the day on that device. A kid (Felix or Athena) who types it gets 15 more minutes for the day, once; typing it again adds nothing.
+- **Time for everyone or one person (`add-time` skill).** A grown-up adds minutes for today with `/add-time <who> <minutes>`, where who is `everyone` or a family member. Grants stack. They are stored in `fgw_time_grants` (Family database) and applied once on each device that is signed in, about once a minute.
+- **Every merge bumps the version** (`F.version`, the `?v=` script strings and this log), so devices load the new code.
 
 - **Screen time (per device).** Weekdays: 10 minutes of play a day. Weekends: up to 3 sessions a day, 15 minutes each, with a 15 minute rest between them. The timer sits in the top right, just left of "who is playing". A note comes up with two minutes left, and at the end a card sends Felix back to the map (the level is not lost). Levels start at ×2 during screen time (⚙️ Screen time sets it). The grown-up code lifts the limit for the day: set it once with `python3 -I tools/screen_code.py` (only a salted hash is in the repo). The rules are `F.SCREEN` in `js/data.js`; the timer is `js/screentime.js`. Campaigns 1 to 4 and books 2 and 3 all count. The game bar moved down to clear the chip row.
 - **Head to head, a first test (`duel.html`).** Two players, one screen. Each in turn builds a pegboard, then the fight runs with both boards locked and small in the corners. It comes back to the pegboards every 2 minutes (1 to 10, on the start panel and under ⚙). Both players are offered the same gears in the same order. Each has 10 hearts: a fighter that crosses the far wall takes one, and at the end of each fight the weaker army's player loses 3. Specials, champions and the boss gear are left out. Campaign rules are unchanged.
