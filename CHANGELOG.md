@@ -2,9 +2,16 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
-## 0.23.2
+## 0.23.4
 
 - **"End today" for the add-time skill.** `/add-time everyone end` (or a name) stops play for the day on each signed-in device. A device that is playing gets a 2 minute countdown; one that isn't gets a "sorry, the game is done today" card at once. After that, the device says "Done for today" until tomorrow. Adding time later does not restart play.
+## 0.23.3
+
+- **Campaign 4 free play: animals never stand on a tree.** A seedling planted during a villager's walk could leave an animal on its square until the next step. The cleanup now runs at the end of each step too. The balance numbers are unchanged.
+
+## 0.23.2
+
+- **The player's name stays off the screen during play.** The "who is playing" chip is hidden while a level is on, so it never covers the merge button. It shows on the home, map and story pages again.
 
 ## 0.23.1
 
