@@ -37,6 +37,25 @@ def read_chapter(folder, n):
     return title, paras, epilogue, [lore_cyoa.parse_choice(l[2:]) for l in choices.split('\n') if l.startswith('- ')]
 
 
+def read_intent(folder):
+    """The chapter intent for the editing mode on lore.html: the Start, Middle and End lines of each chapter in
+    lore/books/<folder>/beats.md, as short lines (for example 'Start: Oda is poorly ...'). Chapters with no outline get none."""
+    path = os.path.join(ROOT, 'lore', 'books', folder, 'beats.md')
+    if not os.path.exists(path):
+        return {}
+    text = open(path, encoding='utf-8').read()
+    out = {}
+    for m in re.finditer(r'^## (\d+)\. [^\n]*\n(.*?)(?=^## |\Z)', text, re.S | re.M):
+        lines = []
+        for l in m.group(2).split('\n'):
+            mm = re.match(r'^- \*\*(Start|Middle|End):\*\*\s*(.+)$', l.strip())
+            if mm:
+                lines.append(mm.group(1) + ': ' + mm.group(2).strip())
+        if lines:
+            out[int(m.group(1))] = lines
+    return out
+
+
 def read_prompts(folder):
     """Image prompts per chapter from lore/books/<folder>/illustrations.md.
     [style guide] and [character sheet: ...] are replaced by the full text, so each prompt can be pasted as it is."""
@@ -65,6 +84,7 @@ def main():
             continue                            # a book shows on the page once it is published
         chapters = []
         prompts = read_prompts(b['folder'])
+        intents = read_intent(b['folder'])
         tree = lore_cyoa.tree_pages() if b.get('cyoa') and os.path.exists(lore_cyoa.TREE) else {}   # book 4: each page's kind and status
         cur = os.path.join(ROOT, 'lore', 'books', b['folder'], 'published', 'current')
         for n in sorted(int(m.group(1)) for f in os.listdir(cur) for m in [re.match(r'chapter-(\d+)\.md$', f)] if m):
@@ -77,7 +97,7 @@ def main():
                 tj = json.load(open(tpath))
                 if len(tj.get('paras', [])) == len(paras):      # an old recording of different text keeps the estimate
                     timing = {'paras': tj['paras'], 'cues': tj.get('cues', []), 'duration': tj.get('duration')}
-            ch = {'n': n, 'title': title, 'epilogue': epilogue, 'paragraphs': paras, 'audio': audio if has_audio else None, 'timing': timing, 'prompts': prompts.get(n, [])}
+            ch = {'n': n, 'title': title, 'epilogue': epilogue, 'paragraphs': paras, 'audio': audio if has_audio else None, 'timing': timing, 'prompts': prompts.get(n, []), 'intent': intents.get(n, [])}
             if b.get('cyoa'):
                 tp = tree.get(n, {})
                 ch['kind'] = tp.get('kind') or ('end' if not choices else ('knot' if title.startswith('Knot') else 'page'))

@@ -395,6 +395,11 @@ window.FGW_LORE = {
        "title": "The Wheel",
        "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Ivo: about twelve, short brown hair, a loose green jumper, a copper handle in one hand, a small oil can in the other. Oda: a grey-haired grandmother in a blue shawl and a big apron with a pocket. Nell: a girl with two plaits and a yellow raincoat, usually carrying a little bell. The little spearman: thumb-sized, a tin helmet, a pointy spear, very serious face. Rust Horde soldiers: rust-red coats, odd hats with bells, scarves torn at the ends, boots that are slightly too big. Captains: each has one clear feature. Rust Pike Lord: a very long pike and a huge counting frown. Whistle Thief: a feathered hat and a cheeky whistle. Baron Brassback: a stack of shiny shields on his back. Fogblade: a grey hooded cloak that fades at the edges. Captain Clatter: a jolly grin and clanking horseshoes. The Walking Wall: a stone wall with a face and a snore-bubble. Ash Wizard: a sooty robe and a tall smoky hat. Rust King: a crown of old gears and a sleepy face. A twelve-year-old boy with short brown hair and a copper handle, standing under a small wooden roof on a grassy hill, winding a huge brass wheel with a hundred gears. A tiny thumb-sized spearman has just popped out of a gear and is saluting. Golden morning light through the roof's gap. Surprised, delighted face."
       }
+     ],
+     "intent": [
+      "Start: Oda is poorly, so Ivo winds the Keeping Wheel on the hill. Oda says, \"Be good to the gears, and they will be good to you.\"",
+      "Middle: the Heart ticks, a small spearman pops out of a gear, and he salutes Ivo.",
+      "End: scouts from the Horde appear at the bottom of the meadow, and the little spearman stands guard at the door."
      ]
     },
     {
@@ -556,6 +561,11 @@ window.FGW_LORE = {
        "title": "The Pike Lord Counts",
        "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Ivo: about twelve, short brown hair, a loose green jumper, a copper handle in one hand, a small oil can in the other. Oda: a grey-haired grandmother in a blue shawl and a big apron with a pocket. Nell: a girl with two plaits and a yellow raincoat, usually carrying a little bell. The little spearman: thumb-sized, a tin helmet, a pointy spear, very serious face. Rust Horde soldiers: rust-red coats, odd hats with bells, scarves torn at the ends, boots that are slightly too big. Captains: each has one clear feature. Rust Pike Lord: a very long pike and a huge counting frown. Whistle Thief: a feathered hat and a cheeky whistle. Baron Brassback: a stack of shiny shields on his back. Fogblade: a grey hooded cloak that fades at the edges. Captain Clatter: a jolly grin and clanking horseshoes. The Walking Wall: a stone wall with a face and a snore-bubble. Ash Wizard: a sooty robe and a tall smoky hat. Rust King: a crown of old gears and a sleepy face. A tall grumpy captain in a red coat with a very long pike, frowning while counting on his fingers on a dusty road. Ivo and Nell stand beside him counting too, with big smiles. Sunny day, a gate in the background."
       }
+     ],
+     "intent": [
+      "Start: the Rust Pike Lord marches up the road counting, \"one, two, stamp,\" and loses his count.",
+      "Middle: he is grumpy that nobody will count with him. He tries to shout the numbers, and gets to forty and starts again.",
+      "End: Ivo and Nell count with him, and he finishes. He says, \"Do not be nice to me,\" and then smiles behind his pike."
      ]
     },
     {
@@ -732,6 +742,11 @@ window.FGW_LORE = {
        "title": "The Whistle Thief",
        "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Ivo: about twelve, short brown hair, a loose green jumper, a copper handle in one hand, a small oil can in the other. Oda: a grey-haired grandmother in a blue shawl and a big apron with a pocket. Nell: a girl with two plaits and a yellow raincoat, usually carrying a little bell. The little spearman: thumb-sized, a tin helmet, a pointy spear, very serious face. Rust Horde soldiers: rust-red coats, odd hats with bells, scarves torn at the ends, boots that are slightly too big. Captains: each has one clear feature. Rust Pike Lord: a very long pike and a huge counting frown. Whistle Thief: a feathered hat and a cheeky whistle. Baron Brassback: a stack of shiny shields on his back. Fogblade: a grey hooded cloak that fades at the edges. Captain Clatter: a jolly grin and clanking horseshoes. The Walking Wall: a stone wall with a face and a snore-bubble. Ash Wizard: a sooty robe and a tall smoky hat. Rust King: a crown of old gears and a sleepy face. A cheerful woman in a feathered hat standing on a tree stump in a green forest, whistling with her head back. A boy claps with a big grin. A girl with a bow sings beside a tree. Dappled light through the leaves."
       }
+     ],
+     "intent": [
+      "Start: the Whistle Thief steals the Whistling Wood's song so the Horde can march quietly. She whistles very loudly to show off.",
+      "Middle: Ivo says, \"That was a brilliant whistle,\" and claps. She is so pleased that she keeps whistling for the clapping.",
+      "End: Wend sings the old tune back, and the Thief joins in, and the wood sings all together."
      ]
     },
     {
@@ -897,6 +912,11 @@ window.FGW_LORE = {
        "title": "The Shiny Shield Captain",
        "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Ivo: about twelve, short brown hair, a loose green jumper, a copper handle in one hand, a small oil can in the other. Oda: a grey-haired grandmother in a blue shawl and a big apron with a pocket. Nell: a girl with two plaits and a yellow raincoat, usually carrying a little bell. The little spearman: thumb-sized, a tin helmet, a pointy spear, very serious face. Rust Horde soldiers: rust-red coats, odd hats with bells, scarves torn at the ends, boots that are slightly too big. Captains: each has one clear feature. Rust Pike Lord: a very long pike and a huge counting frown. Whistle Thief: a feathered hat and a cheeky whistle. Baron Brassback: a stack of shiny shields on his back. Fogblade: a grey hooded cloak that fades at the edges. Captain Clatter: a jolly grin and clanking horseshoes. The Walking Wall: a stone wall with a face and a snore-bubble. Ash Wizard: a sooty robe and a tall smoky hat. Rust King: a crown of old gears and a sleepy face. A proud captain in the rain with a stack of shiny shields on his back, polishing one with a cloth. Ivo holds out a kind hand. A small village boy with a broken shield looks up. Raindrops glitter on the metal."
       }
+     ],
+     "intent": [
+      "Start: Baron Brassback wears the shields of three villages. He polishes them and says \"mine\" every time he looks at them.",
+      "Middle: Brassback has no one to say the shields are lovely. Ivo asks what Brassback would like to hear, and says, \"Your shields are lovely.\"",
+      "End: he gives one shield to a cold village boy, because it is raining and the boy's shield is broken. Brassback says, \"Mine... for now.\""
      ]
     },
     {
@@ -1047,6 +1067,11 @@ window.FGW_LORE = {
        "title": "The Foggy Path",
        "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Ivo: about twelve, short brown hair, a loose green jumper, a copper handle in one hand, a small oil can in the other. Oda: a grey-haired grandmother in a blue shawl and a big apron with a pocket. Nell: a girl with two plaits and a yellow raincoat, usually carrying a little bell. The little spearman: thumb-sized, a tin helmet, a pointy spear, very serious face. Rust Horde soldiers: rust-red coats, odd hats with bells, scarves torn at the ends, boots that are slightly too big. Captains: each has one clear feature. Rust Pike Lord: a very long pike and a huge counting frown. Whistle Thief: a feathered hat and a cheeky whistle. Baron Brassback: a stack of shiny shields on his back. Fogblade: a grey hooded cloak that fades at the edges. Captain Clatter: a jolly grin and clanking horseshoes. The Walking Wall: a stone wall with a face and a snore-bubble. Ash Wizard: a sooty robe and a tall smoky hat. Rust King: a crown of old gears and a sleepy face. A grey hooded figure sneezing into a big handkerchief on a narrow path in thick fog. A boy holds out a second handkerchief. A little brass gear sits on a stone."
       }
+     ],
+     "intent": [
+      "Start: Fogblade lives in the fog on the path and sneezes at everything.",
+      "Middle: Ivo finds a small cap in the fog and a note that says \"for the gear-maker's child\". Fogblade wants the chain of gears stopped, because it held them still long ago.",
+      "End: Ivo explains the chain brings bread to the whole village. Fogblade is quiet, and then gives Ivo a sneeze, and says, \"Thank you.\""
      ]
     },
     {
@@ -1212,6 +1237,11 @@ window.FGW_LORE = {
        "title": "The Big Race",
        "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Ivo: about twelve, short brown hair, a loose green jumper, a copper handle in one hand, a small oil can in the other. Oda: a grey-haired grandmother in a blue shawl and a big apron with a pocket. Nell: a girl with two plaits and a yellow raincoat, usually carrying a little bell. The little spearman: thumb-sized, a tin helmet, a pointy spear, very serious face. Rust Horde soldiers: rust-red coats, odd hats with bells, scarves torn at the ends, boots that are slightly too big. Captains: each has one clear feature. Rust Pike Lord: a very long pike and a huge counting frown. Whistle Thief: a feathered hat and a cheeky whistle. Baron Brassback: a stack of shiny shields on his back. Fogblade: a grey hooded cloak that fades at the edges. Captain Clatter: a jolly grin and clanking horseshoes. The Walking Wall: a stone wall with a face and a snore-bubble. Ash Wizard: a sooty robe and a tall smoky hat. Rust King: a crown of old gears and a sleepy face. Horses with bright horseshoes gallop across a wide green plain. A jolly captain with a feathered helmet falls over in the grass, laughing. Village children race past with rosette ribbons."
       }
+     ],
+     "intent": [
+      "Start: Captain Clatter is a loud joker, and she hates losing. Her horses clang when they run.",
+      "Middle: she wants to win every race. Ivo suggests a race where everybody wins a prize: the one who is fastest, the one who is funniest, and the one who is most polite.",
+      "End: the Horde and the village race together across the plain. Clatter laughs so hard she falls in the grass, and then gets up and shakes hands."
      ]
     },
     {
@@ -1363,6 +1393,11 @@ window.FGW_LORE = {
        "title": "The Sleepy Wall",
        "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Ivo: about twelve, short brown hair, a loose green jumper, a copper handle in one hand, a small oil can in the other. Oda: a grey-haired grandmother in a blue shawl and a big apron with a pocket. Nell: a girl with two plaits and a yellow raincoat, usually carrying a little bell. The little spearman: thumb-sized, a tin helmet, a pointy spear, very serious face. Rust Horde soldiers: rust-red coats, odd hats with bells, scarves torn at the ends, boots that are slightly too big. Captains: each has one clear feature. Rust Pike Lord: a very long pike and a huge counting frown. Whistle Thief: a feathered hat and a cheeky whistle. Baron Brassback: a stack of shiny shields on his back. Fogblade: a grey hooded cloak that fades at the edges. Captain Clatter: a jolly grin and clanking horseshoes. The Walking Wall: a stone wall with a face and a snore-bubble. Ash Wizard: a sooty robe and a tall smoky hat. Rust King: a crown of old gears and a sleepy face. A giant stone wall with a sleepy face across a mountain pass, a tiny snore-bubble floating above it. Two children pull a cart with a soft hay bed. Curious goats peek over the rocks."
       }
+     ],
+     "intent": [
+      "Start: the Walking Wall stands in the mountain pass and snores so loudly the goats come down the hill to see.",
+      "Middle: the wall will not move. Nobody will ask it why. Ivo asks what would help it sleep, and the wall says, \"A bed.\"",
+      "End: Ivo and Nell bring a soft bed made of hay and blankets. The wall lies down, and the pass is open. The goats cheer."
      ]
     },
     {
@@ -1518,6 +1553,11 @@ window.FGW_LORE = {
        "title": "Oda's Notebook",
        "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Ivo: about twelve, short brown hair, a loose green jumper, a copper handle in one hand, a small oil can in the other. Oda: a grey-haired grandmother in a blue shawl and a big apron with a pocket. Nell: a girl with two plaits and a yellow raincoat, usually carrying a little bell. The little spearman: thumb-sized, a tin helmet, a pointy spear, very serious face. Rust Horde soldiers: rust-red coats, odd hats with bells, scarves torn at the ends, boots that are slightly too big. Captains: each has one clear feature. Rust Pike Lord: a very long pike and a huge counting frown. Whistle Thief: a feathered hat and a cheeky whistle. Baron Brassback: a stack of shiny shields on his back. Fogblade: a grey hooded cloak that fades at the edges. Captain Clatter: a jolly grin and clanking horseshoes. The Walking Wall: a stone wall with a face and a snore-bubble. Ash Wizard: a sooty robe and a tall smoky hat. Rust King: a crown of old gears and a sleepy face. A grey-haired grandmother in a blue shawl sits in a cosy chair in a small cupboard under a huge wheel, an open old notebook on her knee. A boy kneels beside her, listening. One lantern lights their faces."
       }
+     ],
+     "intent": [
+      "Start: Oda asks Ivo to fetch the old notebook from the cupboard under the wheel. It belonged to Captain Cogsworth.",
+      "Middle: the notebook says the Heart was never meant to stop. Oda admits she has known for a long time, and kept it secret to keep Ivo safe.",
+      "End: Ivo does not scold her. Ivo asks what the wheel wants, and Oda says, \"To be kept by many hands.\""
      ]
     },
     {
@@ -1688,6 +1728,11 @@ window.FGW_LORE = {
        "title": "The Grumpy Wizard and the Stars",
        "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Ivo: about twelve, short brown hair, a loose green jumper, a copper handle in one hand, a small oil can in the other. Oda: a grey-haired grandmother in a blue shawl and a big apron with a pocket. Nell: a girl with two plaits and a yellow raincoat, usually carrying a little bell. The little spearman: thumb-sized, a tin helmet, a pointy spear, very serious face. Rust Horde soldiers: rust-red coats, odd hats with bells, scarves torn at the ends, boots that are slightly too big. Captains: each has one clear feature. Rust Pike Lord: a very long pike and a huge counting frown. Whistle Thief: a feathered hat and a cheeky whistle. Baron Brassback: a stack of shiny shields on his back. Fogblade: a grey hooded cloak that fades at the edges. Captain Clatter: a jolly grin and clanking horseshoes. The Walking Wall: a stone wall with a face and a snore-bubble. Ash Wizard: a sooty robe and a tall smoky hat. Rust King: a crown of old gears and a sleepy face. Two children climb a spiral stone tower stair, one holding a glowing lantern. At the top, a tall smoky wizard in a sooty robe looks up as the sky clears and stars shine back in."
       }
+     ],
+     "intent": [
+      "Start: the Ash Wizard is grumpy. The stars are too bright, he says, and he covers the sky with smoke.",
+      "Middle: he used to keep the stars in the Tower of Stars, and he misses them. Nell is scared of the dark tower stair.",
+      "End: Ivo and Nell carry a lantern up the stair, counting the steps out loud. At the top, the smoke thins, and the stars come back one at a time."
      ]
     },
     {
@@ -1884,6 +1929,11 @@ window.FGW_LORE = {
        "title": "The Rust Throne",
        "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Ivo: about twelve, short brown hair, a loose green jumper, a copper handle in one hand, a small oil can in the other. Oda: a grey-haired grandmother in a blue shawl and a big apron with a pocket. Nell: a girl with two plaits and a yellow raincoat, usually carrying a little bell. The little spearman: thumb-sized, a tin helmet, a pointy spear, very serious face. Rust Horde soldiers: rust-red coats, odd hats with bells, scarves torn at the ends, boots that are slightly too big. Captains: each has one clear feature. Rust Pike Lord: a very long pike and a huge counting frown. Whistle Thief: a feathered hat and a cheeky whistle. Baron Brassback: a stack of shiny shields on his back. Fogblade: a grey hooded cloak that fades at the edges. Captain Clatter: a jolly grin and clanking horseshoes. The Walking Wall: a stone wall with a face and a snore-bubble. Ash Wizard: a sooty robe and a tall smoky hat. Rust King: a crown of old gears and a sleepy face. An old king with a crown of gears sits on a throne of big brass cogs, yawning. A boy sits beside him, both of them holding the handle of a huge wheel. A little spearman stands guard. A warm glowing heart behind them."
       }
+     ],
+     "intent": [
+      "Start: the old Rust King sits on his throne of gears. He yawns, and says he is tired, and would like the wheel to stop so he can nap.",
+      "Middle: Ivo asks, \"If you wanted to rest, would you want to do it alone?\" The King thinks. He does not want to be alone.",
+      "End: the wheel is shared. The King naps beside the Heart, and the Heart ticks true. The Pike Lord stops counting. The little spearman guards the roof again."
      ]
     },
     {
@@ -2065,7 +2115,8 @@ window.FGW_LORE = {
       ],
       "duration": 379.57
      },
-     "prompts": []
+     "prompts": [],
+     "intent": []
     }
    ]
   },
@@ -2273,6 +2324,11 @@ window.FGW_LORE = {
        "title": "The Wagon Leaves the Valley",
        "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Mara Quill: a bookkeeper with a long dark plait, round glasses on a string, a ledger tucked under one arm. Juno Reyes: a rune-reader with a lantern on a stick and a long green scarf. Dov Halloran: a stocky miller with flour on his sleeves and a bunch of keys on a belt. Hesper Vale: the oldest woman in the village, white hair in a bun, a shawl, and a big iron key on a cord. Sela Brand: the smith, strong arms, a leather apron, and a hammer over one shoulder. Pim: eleven, a short cap, a big ledger held close, and an inky thumb. Tam Greer: a young driver with a wide-brimmed hat and a long whip he never uses. Wend Tarrow: captain of the archers, a long bow, and a braid with a red ribbon. The Whistle Thief (from book 1): a feathered hat and a cheeky whistle. Brother Anselm: an old bell keeper with a long grey beard and a small brass bell in his hands. The Marsh Witch: a lonely figure in a patched cloak, with a lantern on a long pole. The Lord of the Pines: a cranky old lord with a crown of pine branches and a sad frown. The Bronze Warden: a strict, tall woman in bronze armour with a clipboard of shields. The Battlemage King: a showy wizard with a tall purple hat and sparks in his hands. Dawn over a green valley. A bookkeeper with a long dark plait sits on the back of a wagon counting sacks of flour, one finger at a time. A young driver holds the reins, a little nervous. A miller waves from a gate. Rising sun, long shadows."
       }
+     ],
+     "intent": [
+      "Start: Mara counts the bread at dawn, twice, to be sure.",
+      "Middle: a wagon rolls into the Works with the Great Heart in a nest of straw. Ivo has come along to say hello, and tells the village about the wheel.",
+      "End: the Heart's gears need feeding, and Mara writes a small question mark in her ledger."
      ]
     },
     {
@@ -2513,6 +2569,11 @@ window.FGW_LORE = {
        "title": "The Lantern at the First Stop",
        "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Mara Quill: a bookkeeper with a long dark plait, round glasses on a string, a ledger tucked under one arm. Juno Reyes: a rune-reader with a lantern on a stick and a long green scarf. Dov Halloran: a stocky miller with flour on his sleeves and a bunch of keys on a belt. Hesper Vale: the oldest woman in the village, white hair in a bun, a shawl, and a big iron key on a cord. Sela Brand: the smith, strong arms, a leather apron, and a hammer over one shoulder. Pim: eleven, a short cap, a big ledger held close, and an inky thumb. Tam Greer: a young driver with a wide-brimmed hat and a long whip he never uses. Wend Tarrow: captain of the archers, a long bow, and a braid with a red ribbon. The Whistle Thief (from book 1): a feathered hat and a cheeky whistle. Brother Anselm: an old bell keeper with a long grey beard and a small brass bell in his hands. The Marsh Witch: a lonely figure in a patched cloak, with a lantern on a long pole. The Lord of the Pines: a cranky old lord with a crown of pine branches and a sad frown. The Bronze Warden: a strict, tall woman in bronze armour with a clipboard of shields. The Battlemage King: a showy wizard with a tall purple hat and sparks in his hands. A wagon sunk in thick mud with one broken wheel. A young driver scratches his head. A rune-reader with a long green scarf holds up a lantern whose flame has gone out. Tall reeds around them, a grey sky, a bookkeeper checking a ledger."
       }
+     ],
+     "intent": [
+      "Start: Juno arrives from the marsh with a lamp and a bag of reeds.",
+      "Middle: she says a little lantern goes out every night in the reeds. Dov says lanterns do not go out by themselves.",
+      "End: Mara writes the lantern in the ledger, next to the bread. \"Someone is taking them,\" says Juno."
      ]
     },
     {
@@ -2713,6 +2774,11 @@ window.FGW_LORE = {
        "title": "The Marsh Witch",
        "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Mara Quill: a bookkeeper with a long dark plait, round glasses on a string, a ledger tucked under one arm. Juno Reyes: a rune-reader with a lantern on a stick and a long green scarf. Dov Halloran: a stocky miller with flour on his sleeves and a bunch of keys on a belt. Hesper Vale: the oldest woman in the village, white hair in a bun, a shawl, and a big iron key on a cord. Sela Brand: the smith, strong arms, a leather apron, and a hammer over one shoulder. Pim: eleven, a short cap, a big ledger held close, and an inky thumb. Tam Greer: a young driver with a wide-brimmed hat and a long whip he never uses. Wend Tarrow: captain of the archers, a long bow, and a braid with a red ribbon. The Whistle Thief (from book 1): a feathered hat and a cheeky whistle. Brother Anselm: an old bell keeper with a long grey beard and a small brass bell in his hands. The Marsh Witch: a lonely figure in a patched cloak, with a lantern on a long pole. The Lord of the Pines: a cranky old lord with a crown of pine branches and a sad frown. The Bronze Warden: a strict, tall woman in bronze armour with a clipboard of shields. The Battlemage King: a showy wizard with a tall purple hat and sparks in his hands. Two girls wade into a misty marsh, tall reeds around them. On a stilt hut above the still black water, a lonely figure in a patched cloak holds a lantern on a long pole. Soft mist, glowing lamps."
       }
+     ],
+     "intent": [
+      "Start: Mara and Juno walk into the reeds with a lantern and a basket of bread.",
+      "Middle: the Marsh Witch is hiding in the reeds, very grumpy. \"Nobody comes to see me,\" she says. Then she sees the bread, and she is curious.",
+      "End: Mara lights a lantern for the Witch, and the Witch lights one for the road. \"Come back tomorrow,\" she says."
      ]
     },
     {
@@ -2938,6 +3004,11 @@ window.FGW_LORE = {
        "title": "The Granary on Wheels",
        "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Mara Quill: a bookkeeper with a long dark plait, round glasses on a string, a ledger tucked under one arm. Juno Reyes: a rune-reader with a lantern on a stick and a long green scarf. Dov Halloran: a stocky miller with flour on his sleeves and a bunch of keys on a belt. Hesper Vale: the oldest woman in the village, white hair in a bun, a shawl, and a big iron key on a cord. Sela Brand: the smith, strong arms, a leather apron, and a hammer over one shoulder. Pim: eleven, a short cap, a big ledger held close, and an inky thumb. Tam Greer: a young driver with a wide-brimmed hat and a long whip he never uses. Wend Tarrow: captain of the archers, a long bow, and a braid with a red ribbon. The Whistle Thief (from book 1): a feathered hat and a cheeky whistle. Brother Anselm: an old bell keeper with a long grey beard and a small brass bell in his hands. The Marsh Witch: a lonely figure in a patched cloak, with a lantern on a long pole. The Lord of the Pines: a cranky old lord with a crown of pine branches and a sad frown. The Bronze Warden: a strict, tall woman in bronze armour with a clipboard of shields. The Battlemage King: a showy wizard with a tall purple hat and sparks in his hands. An old woman with white hair in a bun presses a big iron key into a bookkeeper's hand. Behind them, a great wooden granary on wheels with its doors open and sacks stacked high. A miller smiles as villagers step up with baskets."
       }
+     ],
+     "intent": [
+      "Start: a hungry month. Mara wants to lock the granary for the Works alone.",
+      "Middle: Dov says the Works is one family, and the granary was built for a bad winter. The villagers argue, and Mara counts again, and finds that sharing still leaves enough.",
+      "End: the village shares the bread, and the granary stays full through the winter."
      ]
     },
     {
@@ -3249,6 +3320,11 @@ window.FGW_LORE = {
        "title": "The Forge at Night",
        "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Mara Quill: a bookkeeper with a long dark plait, round glasses on a string, a ledger tucked under one arm. Juno Reyes: a rune-reader with a lantern on a stick and a long green scarf. Dov Halloran: a stocky miller with flour on his sleeves and a bunch of keys on a belt. Hesper Vale: the oldest woman in the village, white hair in a bun, a shawl, and a big iron key on a cord. Sela Brand: the smith, strong arms, a leather apron, and a hammer over one shoulder. Pim: eleven, a short cap, a big ledger held close, and an inky thumb. Tam Greer: a young driver with a wide-brimmed hat and a long whip he never uses. Wend Tarrow: captain of the archers, a long bow, and a braid with a red ribbon. The Whistle Thief (from book 1): a feathered hat and a cheeky whistle. Brother Anselm: an old bell keeper with a long grey beard and a small brass bell in his hands. The Marsh Witch: a lonely figure in a patched cloak, with a lantern on a long pole. The Lord of the Pines: a cranky old lord with a crown of pine branches and a sad frown. The Bronze Warden: a strict, tall woman in bronze armour with a clipboard of shields. The Battlemage King: a showy wizard with a tall purple hat and sparks in his hands. A strong smith in a leather apron stands at a glowing forge at night, a hammer raised, sparks flying in an arc. An eleven-year-old apprentice with a short cap holds a big ledger and watches. A dark river behind them, lit by the fire."
       }
+     ],
+     "intent": [
+      "Start: the knights need iron, and Sela has to work through the night to make them.",
+      "Middle: Sela is tired. Pim offers to help, and Mara says yes, which surprises everybody.",
+      "End: the forge is quiet by dawn, and the knights are ready. Pim is proud. Sela says, \"Two pairs of hands are better than one.\""
      ]
     },
     {
@@ -3509,6 +3585,11 @@ window.FGW_LORE = {
        "title": "The Lord of the Pines",
        "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Mara Quill: a bookkeeper with a long dark plait, round glasses on a string, a ledger tucked under one arm. Juno Reyes: a rune-reader with a lantern on a stick and a long green scarf. Dov Halloran: a stocky miller with flour on his sleeves and a bunch of keys on a belt. Hesper Vale: the oldest woman in the village, white hair in a bun, a shawl, and a big iron key on a cord. Sela Brand: the smith, strong arms, a leather apron, and a hammer over one shoulder. Pim: eleven, a short cap, a big ledger held close, and an inky thumb. Tam Greer: a young driver with a wide-brimmed hat and a long whip he never uses. Wend Tarrow: captain of the archers, a long bow, and a braid with a red ribbon. The Whistle Thief (from book 1): a feathered hat and a cheeky whistle. Brother Anselm: an old bell keeper with a long grey beard and a small brass bell in his hands. The Marsh Witch: a lonely figure in a patched cloak, with a lantern on a long pole. The Lord of the Pines: a cranky old lord with a crown of pine branches and a sad frown. The Bronze Warden: a strict, tall woman in bronze armour with a clipboard of shields. The Battlemage King: a showy wizard with a tall purple hat and sparks in his hands. Tall dark pine trees lean over a road like a roof of needles. A tall archer with a red ribbon in her braid stands ready with a bow. A cranky old lord with a crown of pine branches stands in the path, and little stones bounce off the trees."
       }
+     ],
+     "intent": [
+      "Start: the Lord of the Pines throws stones at the Works from his branches. He is cranky, and creaks as he moves.",
+      "Middle: the archers cannot reach him. He grumbles that his name was taken away by the Horde, and nobody will call him by it.",
+      "End: Wend remembers the Lord's real name, and says it kindly. The Lord sways, sighs, and goes to sleep."
      ]
     },
     {
@@ -3759,6 +3840,11 @@ window.FGW_LORE = {
        "title": "The Bell at the Crossing",
        "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Mara Quill: a bookkeeper with a long dark plait, round glasses on a string, a ledger tucked under one arm. Juno Reyes: a rune-reader with a lantern on a stick and a long green scarf. Dov Halloran: a stocky miller with flour on his sleeves and a bunch of keys on a belt. Hesper Vale: the oldest woman in the village, white hair in a bun, a shawl, and a big iron key on a cord. Sela Brand: the smith, strong arms, a leather apron, and a hammer over one shoulder. Pim: eleven, a short cap, a big ledger held close, and an inky thumb. Tam Greer: a young driver with a wide-brimmed hat and a long whip he never uses. Wend Tarrow: captain of the archers, a long bow, and a braid with a red ribbon. The Whistle Thief (from book 1): a feathered hat and a cheeky whistle. Brother Anselm: an old bell keeper with a long grey beard and a small brass bell in his hands. The Marsh Witch: a lonely figure in a patched cloak, with a lantern on a long pole. The Lord of the Pines: a cranky old lord with a crown of pine branches and a sad frown. The Bronze Warden: a strict, tall woman in bronze armour with a clipboard of shields. The Battlemage King: a showy wizard with a tall purple hat and sparks in his hands. At dusk, an old stone bridge crosses a wide brown river. An old bell keeper with a long grey beard rings a small brass bell in a stone tower. Children below sing, hands cupped to their mouths. A feathered thief stands near with a smile."
       }
+     ],
+     "intent": [
+      "Start: the Bell Keeper steals the bell's tune. Soldiers freeze wherever they stand, and he laughs a lot at his own jokes.",
+      "Middle: Brother Anselm sings the hours, but the tune is gone. The children start to hum.",
+      "End: the whole village sings, and the bell rings with every voice. The Bell Keeper gives the tune back, a little embarrassed."
      ]
     },
     {
@@ -4030,6 +4116,11 @@ window.FGW_LORE = {
        "title": "The Bronze Warden Counts",
        "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Mara Quill: a bookkeeper with a long dark plait, round glasses on a string, a ledger tucked under one arm. Juno Reyes: a rune-reader with a lantern on a stick and a long green scarf. Dov Halloran: a stocky miller with flour on his sleeves and a bunch of keys on a belt. Hesper Vale: the oldest woman in the village, white hair in a bun, a shawl, and a big iron key on a cord. Sela Brand: the smith, strong arms, a leather apron, and a hammer over one shoulder. Pim: eleven, a short cap, a big ledger held close, and an inky thumb. Tam Greer: a young driver with a wide-brimmed hat and a long whip he never uses. Wend Tarrow: captain of the archers, a long bow, and a braid with a red ribbon. The Whistle Thief (from book 1): a feathered hat and a cheeky whistle. Brother Anselm: an old bell keeper with a long grey beard and a small brass bell in his hands. The Marsh Witch: a lonely figure in a patched cloak, with a lantern on a long pole. The Lord of the Pines: a cranky old lord with a crown of pine branches and a sad frown. The Bronze Warden: a strict, tall woman in bronze armour with a clipboard of shields. The Battlemage King: a showy wizard with a tall purple hat and sparks in his hands. A round hall covered floor to roof in shields, big and small, with painted birds and plain iron rims. A strict, tall warden in bronze armour counts them on a clipboard. A small child peeks through the door."
       }
+     ],
+     "intent": [
+      "Start: the strict Bronze Warden stands in the square and counts her shields out loud. They are very shiny.",
+      "Middle: she says the Works' bronze is too shiny and should be hers. Sela says, \"Shine is for everybody.\"",
+      "End: the Warden thinks it over, and gives the Works one shield. \"Share it well,\" she says."
      ]
     },
     {
@@ -4326,6 +4417,11 @@ window.FGW_LORE = {
        "title": "The Keeper's Choice",
        "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Mara Quill: a bookkeeper with a long dark plait, round glasses on a string, a ledger tucked under one arm. Juno Reyes: a rune-reader with a lantern on a stick and a long green scarf. Dov Halloran: a stocky miller with flour on his sleeves and a bunch of keys on a belt. Hesper Vale: the oldest woman in the village, white hair in a bun, a shawl, and a big iron key on a cord. Sela Brand: the smith, strong arms, a leather apron, and a hammer over one shoulder. Pim: eleven, a short cap, a big ledger held close, and an inky thumb. Tam Greer: a young driver with a wide-brimmed hat and a long whip he never uses. Wend Tarrow: captain of the archers, a long bow, and a braid with a red ribbon. The Whistle Thief (from book 1): a feathered hat and a cheeky whistle. Brother Anselm: an old bell keeper with a long grey beard and a small brass bell in his hands. The Marsh Witch: a lonely figure in a patched cloak, with a lantern on a long pole. The Lord of the Pines: a cranky old lord with a crown of pine branches and a sad frown. The Bronze Warden: a strict, tall woman in bronze armour with a clipboard of shields. The Battlemage King: a showy wizard with a tall purple hat and sparks in his hands. A bookkeeper with a long dark plait holds out a big ledger, and an eleven-year-old with a short cap reaches up to take it. An old woman's iron key hangs on a cord between them. A warm sunlit room with the village resting behind them."
       }
+     ],
+     "intent": [
+      "Start: Mara is tired, and has counted everything for so long that she has forgotten how to ask for help.",
+      "Middle: she has to choose between doing the count herself and asking Pim. She asks.",
+      "End: Pim reads the ledger out loud, and Mara listens. \"It is better,\" says Mara, \"when someone else counts too.\""
      ]
     },
     {
@@ -4606,6 +4702,11 @@ window.FGW_LORE = {
        "title": "Home at the Battlemage Keep",
        "text": "Warm children's storybook illustration, soft gouache and pencil texture, a bright but gentle palette of meadow green, sky blue, brass gold and rust red. Friendly rounded shapes, big expressive faces, a little wobble in the lines. Plenty of space at the top of the picture for a caption. No text, letters or words in the image. Original characters, no existing franchise or living artist's style. Characters (keep the same looks): Mara Quill: a bookkeeper with a long dark plait, round glasses on a string, a ledger tucked under one arm. Juno Reyes: a rune-reader with a lantern on a stick and a long green scarf. Dov Halloran: a stocky miller with flour on his sleeves and a bunch of keys on a belt. Hesper Vale: the oldest woman in the village, white hair in a bun, a shawl, and a big iron key on a cord. Sela Brand: the smith, strong arms, a leather apron, and a hammer over one shoulder. Pim: eleven, a short cap, a big ledger held close, and an inky thumb. Tam Greer: a young driver with a wide-brimmed hat and a long whip he never uses. Wend Tarrow: captain of the archers, a long bow, and a braid with a red ribbon. The Whistle Thief (from book 1): a feathered hat and a cheeky whistle. Brother Anselm: an old bell keeper with a long grey beard and a small brass bell in his hands. The Marsh Witch: a lonely figure in a patched cloak, with a lantern on a long pole. The Lord of the Pines: a cranky old lord with a crown of pine branches and a sad frown. The Bronze Warden: a strict, tall woman in bronze armour with a clipboard of shields. The Battlemage King: a showy wizard with a tall purple hat and sparks in his hands. The whole village walks up a green hill to a tall stone keep with pointed towers and a great door. A showy wizard in a tall purple hat waves with sparks in his hands. A bookkeeper and an apprentice walk at the front, side by side, sharing a ledger."
       }
+     ],
+     "intent": [
+      "Start: the Battlemage King marches into the square, very grand, wanting everyone to cheer.",
+      "Middle: the village is quiet at first. He gets more and more flashy, and his fire starts fizzling into sparkles.",
+      "End: the village cheers together. Pim writes the first line in the new ledger: \"Bread: enough, and everyone was counted.\""
      ]
     },
     {
@@ -4796,7 +4897,8 @@ window.FGW_LORE = {
       "cues": [],
       "duration": 308.77
      },
-     "prompts": []
+     "prompts": [],
+     "intent": []
     }
    ]
   },
@@ -5069,7 +5171,12 @@ window.FGW_LORE = {
       ],
       "duration": 363.83
      },
-     "prompts": []
+     "prompts": [],
+     "intent": [
+      "Start: the Keep's cellar. Pim and Mara open the gate of old gears; Pim counts what it can carry: four. Pim tells why: the Horde carried",
+      "Middle: the gate opens onto a wet plain. Tobin chooses a firm rise above the reeds for the Ash Road squad; Dunya's column lands lower,",
+      "End: the Horde comes up the slope into careful volleys from the rise and slides back down. Brask returns with too few, too late, and"
+     ]
     },
     {
      "n": 2,
@@ -5300,7 +5407,12 @@ window.FGW_LORE = {
       ],
       "duration": 319.79
      },
-     "prompts": []
+     "prompts": [],
+     "intent": [
+      "Start: Dunya's column is knee-deep in the Reed Sea. Frostmane Vell freezes the reeds round it: it can go neither on nor back.",
+      "Middle: from the rise, Pell sees the frost creeping towards the Ash Road and says so twice before Tobin listens. Juno comes through",
+      "End: the column crosses. Vell withdraws, exact and cold, not won over. Dunya, soaked and plain: \"We need help on this side, not a"
+     ]
     },
     {
      "n": 3,
@@ -5565,7 +5677,12 @@ window.FGW_LORE = {
       "cues": [],
       "duration": 357.2
      },
-     "prompts": []
+     "prompts": [],
+     "intent": [
+      "Start: Sir Hobb Greywater's riders come down the Ash Road from the high ground, very politely sure they have won.",
+      "Middle: Tobin orders the Ash Road squad to fall back, slowly, into the Pines. It is frightening; it looks like losing. Fogblade, who",
+      "End: the riders charge into the fog, into the archers and stoneguards, and scatter. Hobb, unhorsed in a ditch, says \"with respect\""
+     ]
     },
     {
      "n": 4,
@@ -5785,7 +5902,12 @@ window.FGW_LORE = {
       "cues": [],
       "duration": 344.88
      },
-     "prompts": []
+     "prompts": [],
+     "intent": [
+      "Start: a river crosses the Reed Road. Mott the Gatekeeper sleeps on a spiked boom across it; the Horde's boats wait beyond.",
+      "Middle: Pocket, the old scout with the notched stick (book 1), now sergeant of the Golden Farms company, comes in under a white rag:",
+      "End: the river is open. Pell asks whether the trick was fair. Tobin says a trick on an enemy is not a lie to a friend, and is not sure."
+     ]
     },
     {
      "n": 5,
@@ -6106,7 +6228,12 @@ window.FGW_LORE = {
       ],
       "duration": 391.28
      },
-     "prompts": []
+     "prompts": [],
+     "intent": [
+      "Start: Captain Ring rings the Horde's iron bell at the Silent Bell (the bell from chapter 1's hook) and calls every company onto the",
+      "Middle: the convoy must get through. Dunya asks for a rearguard. Hal, with the knee he never mentions, steps forward first; Osric makes",
+      "End: the rearguard holds until the convoy is through. Hal's knee gives way; they carry him; nobody is left behind. The monks of the"
+     ]
     },
     {
      "n": 6,
@@ -6401,7 +6528,12 @@ window.FGW_LORE = {
       "cues": [],
       "duration": 404.95
      },
-     "prompts": []
+     "prompts": [],
+     "intent": [
+      "Start: the Horde is strong because it eats from the Golden Farms. And Shadow Lisk's raiders slip through the shield line at dusk and",
+      "Middle: Tam drives the wagons down the Hill Road; the army stops at each farm to restore it, planting and feeding the people who",
+      "End: without the farms the Horde's companies are split and hungry, and the army beats them one at a time. Lisk is caught in the gap; he"
+     ]
     },
     {
      "n": 7,
@@ -6686,7 +6818,12 @@ window.FGW_LORE = {
       "cues": [],
       "duration": 376.17
      },
-     "prompts": []
+     "prompts": [],
+     "intent": [
+      "Start: the Iron Captain's wall of plate and crossbows stretches across all three roads. She repeats every order until no one knows which",
+      "Middle: a setback: the courier carrying the riders' pay and the plan for the Brass Hills portal is lost in the hills. Clatter is sorry",
+      "End: every squad strikes the far end at once; the wall folds like a door on a hinge. The Iron Captain tries saying a thing once: \"Fall back.\""
+     ]
     },
     {
      "n": 8,
@@ -6946,7 +7083,12 @@ window.FGW_LORE = {
       "cues": [],
       "duration": 359.23
      },
-     "prompts": []
+     "prompts": [],
+     "intent": [
+      "Start: Gate Captain Teodor holds the hill with a ring of bronze shields. He is bored; he has heard every plan.",
+      "Middle: Lisk finds the lost courier, alive, in the hills, and the Brass Hills portal is taken. At dark, the Ash Wizard (book 1) lays a cloud",
+      "End: Teodor's ring turns to face the lantern; the reserve comes out of the dark behind it; the ring breaks. Teodor is not angry but curious,"
+     ]
     },
     {
      "n": 9,
@@ -7161,7 +7303,12 @@ window.FGW_LORE = {
       "cues": [],
       "duration": 323.07
      },
-     "prompts": []
+     "prompts": [],
+     "intent": [
+      "Start: the Three-Lane Captain argue in three voices and split their army across all three roads.",
+      "Middle: Pell and Pim plan it on the ledger, through the gate: every road strikes one point at one moment, while the Horde is spread thin.",
+      "End: the three roads strike together; the split army breaks. Bea's squad holds. Tobin: \"You led that.\" The Three-Lane Captain, hearing the"
+     ]
     },
     {
      "n": 10,
@@ -7441,7 +7588,12 @@ window.FGW_LORE = {
       "cues": [],
       "duration": 435.34
      },
-     "prompts": []
+     "prompts": [],
+     "intent": [
+      "Start: the Stone Gate, an old fort before the Rust Throne. Old Captain Rivet (book 1's Corporal) holds it with the last line.",
+      "Middle: the roads cannot get through. Dunya's shield column takes the gate's arch and holds it (a last stand won by a plan) while the other",
+      "End: the line breaks. The Rust King wakes, stands, and asks for a truce: \"I am resting, not stopping.\" Tobin tells the King exactly what the"
+     ]
     },
     {
      "n": 11,
@@ -7621,7 +7773,8 @@ window.FGW_LORE = {
       "cues": [],
       "duration": 289.02
      },
-     "prompts": []
+     "prompts": [],
+     "intent": []
     }
    ]
   },
@@ -7770,6 +7923,7 @@ window.FGW_LORE = {
       "duration": 145.7
      },
      "prompts": [],
+     "intent": [],
      "kind": "start",
      "status": "draft",
      "choices": [
@@ -7876,6 +8030,7 @@ window.FGW_LORE = {
       "duration": 103.63
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -7981,6 +8136,7 @@ window.FGW_LORE = {
       "duration": 111.33
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -8080,6 +8236,7 @@ window.FGW_LORE = {
       "duration": 105.88
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -8175,6 +8332,7 @@ window.FGW_LORE = {
       "duration": 106.99
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -8288,6 +8446,7 @@ window.FGW_LORE = {
       "duration": 100.49
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -8374,6 +8533,7 @@ window.FGW_LORE = {
       "duration": 101.58
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -8457,6 +8617,7 @@ window.FGW_LORE = {
       "duration": 100.18
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -8542,6 +8703,7 @@ window.FGW_LORE = {
       "duration": 97.45
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -8638,6 +8800,7 @@ window.FGW_LORE = {
       "duration": 109.12
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -8743,6 +8906,7 @@ window.FGW_LORE = {
       "duration": 140.03
      },
      "prompts": [],
+     "intent": [],
      "kind": "knot",
      "status": "polished",
      "choices": [
@@ -8900,6 +9064,7 @@ window.FGW_LORE = {
       "duration": 127.33
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -9003,6 +9168,7 @@ window.FGW_LORE = {
       "duration": 90.09
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -9106,6 +9272,7 @@ window.FGW_LORE = {
       "duration": 118.47
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -9259,6 +9426,7 @@ window.FGW_LORE = {
       "duration": 109.63
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -9394,6 +9562,7 @@ window.FGW_LORE = {
       "duration": 94.18
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -9479,6 +9648,7 @@ window.FGW_LORE = {
       "duration": 94.96
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -9570,6 +9740,7 @@ window.FGW_LORE = {
       "duration": 99.46
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -9660,6 +9831,7 @@ window.FGW_LORE = {
       "duration": 107.56
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -9745,6 +9917,7 @@ window.FGW_LORE = {
       "duration": 83.88
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -9819,6 +9992,7 @@ window.FGW_LORE = {
       "duration": 102.16
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -9916,6 +10090,7 @@ window.FGW_LORE = {
       "duration": 141.0
      },
      "prompts": [],
+     "intent": [],
      "kind": "knot",
      "status": "polished",
      "choices": [
@@ -10064,6 +10239,7 @@ window.FGW_LORE = {
       "duration": 131.01
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -10187,6 +10363,7 @@ window.FGW_LORE = {
       "duration": 110.84
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -10280,6 +10457,7 @@ window.FGW_LORE = {
       "duration": 91.68
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -10366,6 +10544,7 @@ window.FGW_LORE = {
       "duration": 108.69
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -10479,6 +10658,7 @@ window.FGW_LORE = {
       "duration": 102.17
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -10563,6 +10743,7 @@ window.FGW_LORE = {
       "duration": 98.6
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -10642,6 +10823,7 @@ window.FGW_LORE = {
       "duration": 91.73
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -10729,6 +10911,7 @@ window.FGW_LORE = {
       "duration": 97.39
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -10808,6 +10991,7 @@ window.FGW_LORE = {
       "duration": 113.41
      },
      "prompts": [],
+     "intent": [],
      "kind": "knot",
      "status": "polished",
      "choices": [
@@ -10920,6 +11104,7 @@ window.FGW_LORE = {
       "duration": 99.95
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -11012,6 +11197,7 @@ window.FGW_LORE = {
       "duration": 93.03
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -11094,6 +11280,7 @@ window.FGW_LORE = {
       "duration": 95.27
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -11205,6 +11392,7 @@ window.FGW_LORE = {
       "duration": 106.62
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -11310,6 +11498,7 @@ window.FGW_LORE = {
       "duration": 108.97
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -11415,6 +11604,7 @@ window.FGW_LORE = {
       "duration": 94.98
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "polished",
      "choices": [
@@ -11533,6 +11723,7 @@ window.FGW_LORE = {
       "duration": 107.24
      },
      "prompts": [],
+     "intent": [],
      "kind": "knot",
      "status": "polished",
      "choices": [
@@ -11662,6 +11853,7 @@ window.FGW_LORE = {
       "duration": 99.91
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "polished",
      "choices": [],
@@ -11726,6 +11918,7 @@ window.FGW_LORE = {
       "duration": 101.19
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "polished",
      "choices": []
@@ -11799,6 +11992,7 @@ window.FGW_LORE = {
       "duration": 111.45
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "polished",
      "choices": []
@@ -11877,6 +12071,7 @@ window.FGW_LORE = {
       "duration": 112.76
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "polished",
      "choices": [],
@@ -11947,6 +12142,7 @@ window.FGW_LORE = {
       "duration": 102.47
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "polished",
      "choices": []
@@ -12025,6 +12221,7 @@ window.FGW_LORE = {
       "duration": 108.68
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "polished",
      "choices": []
@@ -12083,6 +12280,7 @@ window.FGW_LORE = {
       "duration": 98.67
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "polished",
      "choices": []
@@ -12146,6 +12344,7 @@ window.FGW_LORE = {
       "duration": 105.29
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "polished",
      "choices": []
@@ -12235,6 +12434,7 @@ window.FGW_LORE = {
       "duration": 103.03
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:early",
      "status": "polished",
      "choices": []
@@ -12313,6 +12513,7 @@ window.FGW_LORE = {
       "duration": 94.85
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:early",
      "status": "polished",
      "choices": []
@@ -12386,6 +12587,7 @@ window.FGW_LORE = {
       "duration": 100.88
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:early",
      "status": "polished",
      "choices": []
@@ -12455,6 +12657,7 @@ window.FGW_LORE = {
       "duration": 98.11
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "polished",
      "choices": []
@@ -12529,6 +12732,7 @@ window.FGW_LORE = {
       "duration": 97.0
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -12617,6 +12821,7 @@ window.FGW_LORE = {
       "duration": 83.49
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -12697,6 +12902,7 @@ window.FGW_LORE = {
       "duration": 88.0
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -12793,6 +12999,7 @@ window.FGW_LORE = {
       "duration": 87.74
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -12872,6 +13079,7 @@ window.FGW_LORE = {
       "duration": 88.72
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -12955,6 +13163,7 @@ window.FGW_LORE = {
       "duration": 96.37
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -13030,6 +13239,7 @@ window.FGW_LORE = {
       "duration": 87.52
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -13119,6 +13329,7 @@ window.FGW_LORE = {
       "duration": 89.82
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -13214,6 +13425,7 @@ window.FGW_LORE = {
       "duration": 97.81
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -13301,6 +13513,7 @@ window.FGW_LORE = {
       "duration": 94.2
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -13396,6 +13609,7 @@ window.FGW_LORE = {
       "duration": 104.08
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -13492,6 +13706,7 @@ window.FGW_LORE = {
       "duration": 77.74
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -13593,6 +13808,7 @@ window.FGW_LORE = {
       "duration": 100.88
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:early",
      "status": "draft",
      "choices": []
@@ -13662,6 +13878,7 @@ window.FGW_LORE = {
       "duration": 87.65
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -13751,6 +13968,7 @@ window.FGW_LORE = {
       "duration": 101.07
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:trap",
      "status": "draft",
      "choices": []
@@ -13819,6 +14037,7 @@ window.FGW_LORE = {
       "duration": 93.5
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -13912,6 +14131,7 @@ window.FGW_LORE = {
       "duration": 86.58
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -13990,6 +14210,7 @@ window.FGW_LORE = {
       "duration": 95.65
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -14083,6 +14304,7 @@ window.FGW_LORE = {
       "duration": 103.21
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -14171,6 +14393,7 @@ window.FGW_LORE = {
       "duration": 82.55
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -14263,6 +14486,7 @@ window.FGW_LORE = {
       "duration": 99.26
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:early",
      "status": "draft",
      "choices": []
@@ -14321,6 +14545,7 @@ window.FGW_LORE = {
       "duration": 91.57
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -14413,6 +14638,7 @@ window.FGW_LORE = {
       "duration": 81.49
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -14500,6 +14726,7 @@ window.FGW_LORE = {
       "duration": 79.41
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -14582,6 +14809,7 @@ window.FGW_LORE = {
       "duration": 95.16
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -14688,6 +14916,7 @@ window.FGW_LORE = {
       "duration": 86.14
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": [],
@@ -14752,6 +14981,7 @@ window.FGW_LORE = {
       "duration": 71.86
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:early",
      "status": "draft",
      "choices": []
@@ -14820,6 +15050,7 @@ window.FGW_LORE = {
       "duration": 88.21
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -14908,6 +15139,7 @@ window.FGW_LORE = {
       "duration": 85.77
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -14997,6 +15229,7 @@ window.FGW_LORE = {
       "duration": 91.54
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -15084,6 +15317,7 @@ window.FGW_LORE = {
       "duration": 97.93
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -15184,6 +15418,7 @@ window.FGW_LORE = {
       "duration": 101.26
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -15275,6 +15510,7 @@ window.FGW_LORE = {
       "duration": 86.75
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -15333,6 +15569,7 @@ window.FGW_LORE = {
       "duration": 93.29
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -15438,6 +15675,7 @@ window.FGW_LORE = {
       "duration": 94.41
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -15554,6 +15792,7 @@ window.FGW_LORE = {
       "duration": 85.76
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -15649,6 +15888,7 @@ window.FGW_LORE = {
       "duration": 85.51
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -15738,6 +15978,7 @@ window.FGW_LORE = {
       "duration": 84.79
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -15828,6 +16069,7 @@ window.FGW_LORE = {
       "duration": 73.92
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:early",
      "status": "draft",
      "choices": []
@@ -15901,6 +16143,7 @@ window.FGW_LORE = {
       "duration": 93.49
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -15999,6 +16242,7 @@ window.FGW_LORE = {
       "duration": 101.98
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -16081,6 +16325,7 @@ window.FGW_LORE = {
       "duration": 82.6
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -16171,6 +16416,7 @@ window.FGW_LORE = {
       "duration": 76.18
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:trap",
      "status": "draft",
      "choices": []
@@ -16229,6 +16475,7 @@ window.FGW_LORE = {
       "duration": 81.53
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -16331,6 +16578,7 @@ window.FGW_LORE = {
       "duration": 76.79
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -16405,6 +16653,7 @@ window.FGW_LORE = {
       "duration": 83.18
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -16496,6 +16745,7 @@ window.FGW_LORE = {
       "duration": 90.4
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -16607,6 +16857,7 @@ window.FGW_LORE = {
       "duration": 75.53
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:trap",
      "status": "draft",
      "choices": []
@@ -16670,6 +16921,7 @@ window.FGW_LORE = {
       "duration": 86.63
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -16761,6 +17013,7 @@ window.FGW_LORE = {
       "duration": 87.23
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -16824,6 +17077,7 @@ window.FGW_LORE = {
       "duration": 87.74
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -16932,6 +17186,7 @@ window.FGW_LORE = {
       "duration": 83.62
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -17021,6 +17276,7 @@ window.FGW_LORE = {
       "duration": 82.98
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -17108,6 +17364,7 @@ window.FGW_LORE = {
       "duration": 74.27
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -17186,6 +17443,7 @@ window.FGW_LORE = {
       "duration": 84.31
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -17294,6 +17552,7 @@ window.FGW_LORE = {
       "duration": 89.44
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -17368,6 +17627,7 @@ window.FGW_LORE = {
       "duration": 70.83
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:early",
      "status": "draft",
      "choices": []
@@ -17431,6 +17691,7 @@ window.FGW_LORE = {
       "duration": 84.3
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -17516,6 +17777,7 @@ window.FGW_LORE = {
       "duration": 83.22
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -17617,6 +17879,7 @@ window.FGW_LORE = {
       "duration": 89.86
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -17714,6 +17977,7 @@ window.FGW_LORE = {
       "duration": 78.32
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:trap",
      "status": "draft",
      "choices": []
@@ -17772,6 +18036,7 @@ window.FGW_LORE = {
       "duration": 92.06
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -17857,6 +18122,7 @@ window.FGW_LORE = {
       "duration": 82.83
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -17920,6 +18186,7 @@ window.FGW_LORE = {
       "duration": 92.23
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -18010,6 +18277,7 @@ window.FGW_LORE = {
       "duration": 89.18
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -18110,6 +18378,7 @@ window.FGW_LORE = {
       "duration": 80.44
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -18189,6 +18458,7 @@ window.FGW_LORE = {
       "duration": 79.88
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -18280,6 +18550,7 @@ window.FGW_LORE = {
       "duration": 83.6
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -18368,6 +18639,7 @@ window.FGW_LORE = {
       "duration": 86.74
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -18461,6 +18733,7 @@ window.FGW_LORE = {
       "duration": 91.75
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -18556,6 +18829,7 @@ window.FGW_LORE = {
       "duration": 84.5
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -18635,6 +18909,7 @@ window.FGW_LORE = {
       "duration": 73.97
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:early",
      "status": "draft",
      "choices": []
@@ -18698,6 +18973,7 @@ window.FGW_LORE = {
       "duration": 74.16
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:early",
      "status": "draft",
      "choices": []
@@ -18756,6 +19032,7 @@ window.FGW_LORE = {
       "duration": 85.41
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -18863,6 +19140,7 @@ window.FGW_LORE = {
       "duration": 75.0
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:trap",
      "status": "draft",
      "choices": []
@@ -18921,6 +19199,7 @@ window.FGW_LORE = {
       "duration": 80.79
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -19016,6 +19295,7 @@ window.FGW_LORE = {
       "duration": 69.51
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:trap",
      "status": "draft",
      "choices": []
@@ -19085,6 +19365,7 @@ window.FGW_LORE = {
       "duration": 69.24
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:early",
      "status": "draft",
      "choices": []
@@ -19143,6 +19424,7 @@ window.FGW_LORE = {
       "duration": 82.81
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -19244,6 +19526,7 @@ window.FGW_LORE = {
       "duration": 83.86
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -19323,6 +19606,7 @@ window.FGW_LORE = {
       "duration": 93.37
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -19436,6 +19720,7 @@ window.FGW_LORE = {
       "duration": 82.07
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -19549,6 +19834,7 @@ window.FGW_LORE = {
       "duration": 65.68
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": [],
@@ -19618,6 +19904,7 @@ window.FGW_LORE = {
       "duration": 88.95
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -19724,6 +20011,7 @@ window.FGW_LORE = {
       "duration": 89.35
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -19819,6 +20107,7 @@ window.FGW_LORE = {
       "duration": 73.91
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:trap",
      "status": "draft",
      "choices": []
@@ -19883,6 +20172,7 @@ window.FGW_LORE = {
       "duration": 68.05
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -19946,6 +20236,7 @@ window.FGW_LORE = {
       "duration": 83.19
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -20050,6 +20341,7 @@ window.FGW_LORE = {
       "duration": 68.2
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -20113,6 +20405,7 @@ window.FGW_LORE = {
       "duration": 86.13
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -20197,6 +20490,7 @@ window.FGW_LORE = {
       "duration": 58.55
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -20265,6 +20559,7 @@ window.FGW_LORE = {
       "duration": 91.69
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -20380,6 +20675,7 @@ window.FGW_LORE = {
       "duration": 68.89
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:trap",
      "status": "draft",
      "choices": []
@@ -20443,6 +20739,7 @@ window.FGW_LORE = {
       "duration": 88.07
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -20547,6 +20844,7 @@ window.FGW_LORE = {
       "duration": 84.01
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -20624,6 +20922,7 @@ window.FGW_LORE = {
       "duration": 70.48
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -20683,6 +20982,7 @@ window.FGW_LORE = {
       "duration": 69.65
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -20746,6 +21046,7 @@ window.FGW_LORE = {
       "duration": 86.98
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -20794,6 +21095,7 @@ window.FGW_LORE = {
       "duration": 57.67
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -20853,6 +21155,7 @@ window.FGW_LORE = {
       "duration": 55.67
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -20916,6 +21219,7 @@ window.FGW_LORE = {
       "duration": 103.01
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -21025,6 +21329,7 @@ window.FGW_LORE = {
       "duration": 85.88
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -21125,6 +21430,7 @@ window.FGW_LORE = {
       "duration": 96.05
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -21214,6 +21520,7 @@ window.FGW_LORE = {
       "duration": 83.16
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -21282,6 +21589,7 @@ window.FGW_LORE = {
       "duration": 94.5
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:early",
      "status": "draft",
      "choices": []
@@ -21340,6 +21648,7 @@ window.FGW_LORE = {
       "duration": 82.13
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -21425,6 +21734,7 @@ window.FGW_LORE = {
       "duration": 82.05
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -21513,6 +21823,7 @@ window.FGW_LORE = {
       "duration": 83.94
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -21600,6 +21911,7 @@ window.FGW_LORE = {
       "duration": 82.7
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -21684,6 +21996,7 @@ window.FGW_LORE = {
       "duration": 83.05
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -21783,6 +22096,7 @@ window.FGW_LORE = {
       "duration": 82.41
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -21858,6 +22172,7 @@ window.FGW_LORE = {
       "duration": 84.03
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -21949,6 +22264,7 @@ window.FGW_LORE = {
       "duration": 89.93
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -22036,6 +22352,7 @@ window.FGW_LORE = {
       "duration": 85.37
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -22119,6 +22436,7 @@ window.FGW_LORE = {
       "duration": 87.77
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -22198,6 +22516,7 @@ window.FGW_LORE = {
       "duration": 82.06
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -22280,6 +22599,7 @@ window.FGW_LORE = {
       "duration": 87.16
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -22370,6 +22690,7 @@ window.FGW_LORE = {
       "duration": 84.08
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -22452,6 +22773,7 @@ window.FGW_LORE = {
       "duration": 80.1
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -22535,6 +22857,7 @@ window.FGW_LORE = {
       "duration": 90.85
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -22614,6 +22937,7 @@ window.FGW_LORE = {
       "duration": 71.07
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:early",
      "status": "draft",
      "choices": []
@@ -22677,6 +23001,7 @@ window.FGW_LORE = {
       "duration": 71.6
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:early",
      "status": "draft",
      "choices": []
@@ -22740,6 +23065,7 @@ window.FGW_LORE = {
       "duration": 82.12
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -22825,6 +23151,7 @@ window.FGW_LORE = {
       "duration": 74.81
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:early",
      "status": "draft",
      "choices": []
@@ -22883,6 +23210,7 @@ window.FGW_LORE = {
       "duration": 82.3
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -22963,6 +23291,7 @@ window.FGW_LORE = {
       "duration": 80.55
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -23042,6 +23371,7 @@ window.FGW_LORE = {
       "duration": 82.65
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -23119,6 +23449,7 @@ window.FGW_LORE = {
       "duration": 81.49
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -23204,6 +23535,7 @@ window.FGW_LORE = {
       "duration": 89.78
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -23301,6 +23633,7 @@ window.FGW_LORE = {
       "duration": 94.32
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -23383,6 +23716,7 @@ window.FGW_LORE = {
       "duration": 83.68
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -23473,6 +23807,7 @@ window.FGW_LORE = {
       "duration": 90.72
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -23563,6 +23898,7 @@ window.FGW_LORE = {
       "duration": 81.4
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -23646,6 +23982,7 @@ window.FGW_LORE = {
       "duration": 86.58
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -23735,6 +24072,7 @@ window.FGW_LORE = {
       "duration": 82.41
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -23820,6 +24158,7 @@ window.FGW_LORE = {
       "duration": 88.67
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -23895,6 +24234,7 @@ window.FGW_LORE = {
       "duration": 83.37
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -23975,6 +24315,7 @@ window.FGW_LORE = {
       "duration": 95.11
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -24050,6 +24391,7 @@ window.FGW_LORE = {
       "duration": 76.92
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -24130,6 +24472,7 @@ window.FGW_LORE = {
       "duration": 87.39
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -24211,6 +24554,7 @@ window.FGW_LORE = {
       "duration": 80.81
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -24308,6 +24652,7 @@ window.FGW_LORE = {
       "duration": 91.37
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -24399,6 +24744,7 @@ window.FGW_LORE = {
       "duration": 92.98
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -24485,6 +24831,7 @@ window.FGW_LORE = {
       "duration": 87.75
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -24560,6 +24907,7 @@ window.FGW_LORE = {
       "duration": 84.99
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -24640,6 +24988,7 @@ window.FGW_LORE = {
       "duration": 84.29
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -24726,6 +25075,7 @@ window.FGW_LORE = {
       "duration": 86.45
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -24797,6 +25147,7 @@ window.FGW_LORE = {
       "duration": 75.23
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -24875,6 +25226,7 @@ window.FGW_LORE = {
       "duration": 82.78
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -24970,6 +25322,7 @@ window.FGW_LORE = {
       "duration": 86.69
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -25065,6 +25418,7 @@ window.FGW_LORE = {
       "duration": 83.65
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -25160,6 +25514,7 @@ window.FGW_LORE = {
       "duration": 84.75
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -25241,6 +25596,7 @@ window.FGW_LORE = {
       "duration": 81.71
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -25327,6 +25683,7 @@ window.FGW_LORE = {
       "duration": 81.4
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -25397,6 +25754,7 @@ window.FGW_LORE = {
       "duration": 59.04
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:special",
      "status": "draft",
      "choices": [],
@@ -25463,6 +25821,7 @@ window.FGW_LORE = {
       "duration": 63.16
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:special",
      "status": "draft",
      "choices": [],
@@ -25529,6 +25888,7 @@ window.FGW_LORE = {
       "duration": 55.81
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:special",
      "status": "draft",
      "choices": [],
@@ -25595,6 +25955,7 @@ window.FGW_LORE = {
       "duration": 69.12
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:special",
      "status": "draft",
      "choices": [],
@@ -25661,6 +26022,7 @@ window.FGW_LORE = {
       "duration": 61.46
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:special",
      "status": "draft",
      "choices": [],
@@ -25722,6 +26084,7 @@ window.FGW_LORE = {
       "duration": 57.67
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:special",
      "status": "draft",
      "choices": [],
@@ -25783,6 +26146,7 @@ window.FGW_LORE = {
       "duration": 57.89
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:special",
      "status": "draft",
      "choices": [],
@@ -25838,6 +26202,7 @@ window.FGW_LORE = {
       "duration": 61.36
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:special",
      "status": "draft",
      "choices": [],
@@ -25888,6 +26253,7 @@ window.FGW_LORE = {
       "duration": 58.2
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:special",
      "status": "draft",
      "choices": [],
@@ -25949,6 +26315,7 @@ window.FGW_LORE = {
       "duration": 59.17
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -26002,6 +26369,7 @@ window.FGW_LORE = {
       "duration": 60.25
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": [],
@@ -26056,6 +26424,7 @@ window.FGW_LORE = {
       "duration": 58.17
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": [],
@@ -26110,6 +26479,7 @@ window.FGW_LORE = {
       "duration": 58.34
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": [],
@@ -26164,6 +26534,7 @@ window.FGW_LORE = {
       "duration": 59.47
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": [],
@@ -26213,6 +26584,7 @@ window.FGW_LORE = {
       "duration": 49.69
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": [],
@@ -26283,6 +26655,7 @@ window.FGW_LORE = {
       "duration": 71.64
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -26346,6 +26719,7 @@ window.FGW_LORE = {
       "duration": 72.26
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -26409,6 +26783,7 @@ window.FGW_LORE = {
       "duration": 71.88
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -26467,6 +26842,7 @@ window.FGW_LORE = {
       "duration": 57.98
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:special",
      "status": "draft",
      "choices": [],
@@ -26522,6 +26898,7 @@ window.FGW_LORE = {
       "duration": 61.47
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:special",
      "status": "draft",
      "choices": [],
@@ -26582,6 +26959,7 @@ window.FGW_LORE = {
       "duration": 58.29
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -26635,6 +27013,7 @@ window.FGW_LORE = {
       "duration": 56.72
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -26688,6 +27067,7 @@ window.FGW_LORE = {
       "duration": 58.19
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -26746,6 +27126,7 @@ window.FGW_LORE = {
       "duration": 61.23
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -26804,6 +27185,7 @@ window.FGW_LORE = {
       "duration": 59.21
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -26873,6 +27255,7 @@ window.FGW_LORE = {
       "duration": 75.27
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -26941,6 +27324,7 @@ window.FGW_LORE = {
       "duration": 75.73
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -26999,6 +27383,7 @@ window.FGW_LORE = {
       "duration": 62.58
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": [],
@@ -27055,6 +27440,7 @@ window.FGW_LORE = {
       "duration": 56.11
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:special",
      "status": "draft",
      "choices": [],
@@ -27110,6 +27496,7 @@ window.FGW_LORE = {
       "duration": 61.49
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:special",
      "status": "draft",
      "choices": [],
@@ -27160,6 +27547,7 @@ window.FGW_LORE = {
       "duration": 61.15
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -27214,6 +27602,7 @@ window.FGW_LORE = {
       "duration": 49.95
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -27273,6 +27662,7 @@ window.FGW_LORE = {
       "duration": 59.41
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -27326,6 +27716,7 @@ window.FGW_LORE = {
       "duration": 60.09
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -27379,6 +27770,7 @@ window.FGW_LORE = {
       "duration": 63.78
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -27447,6 +27839,7 @@ window.FGW_LORE = {
       "duration": 74.96
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -27516,6 +27909,7 @@ window.FGW_LORE = {
       "duration": 74.14
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -27580,6 +27974,7 @@ window.FGW_LORE = {
       "duration": 60.99
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -27633,6 +28028,7 @@ window.FGW_LORE = {
       "duration": 63.24
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:special",
      "status": "draft",
      "choices": [],
@@ -27699,6 +28095,7 @@ window.FGW_LORE = {
       "duration": 62.38
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:special",
      "status": "draft",
      "choices": [],
@@ -27765,6 +28162,7 @@ window.FGW_LORE = {
       "duration": 62.95
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": [],
@@ -27815,6 +28213,7 @@ window.FGW_LORE = {
       "duration": 53.8
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -27868,6 +28267,7 @@ window.FGW_LORE = {
       "duration": 54.03
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -27921,6 +28321,7 @@ window.FGW_LORE = {
       "duration": 57.68
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -27980,6 +28381,7 @@ window.FGW_LORE = {
       "duration": 61.87
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -28043,6 +28445,7 @@ window.FGW_LORE = {
       "duration": 69.6
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -28112,6 +28515,7 @@ window.FGW_LORE = {
       "duration": 69.96
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -28160,6 +28564,7 @@ window.FGW_LORE = {
       "duration": 55.06
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -28219,6 +28624,7 @@ window.FGW_LORE = {
       "duration": 55.78
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:special",
      "status": "draft",
      "choices": [],
@@ -28285,6 +28691,7 @@ window.FGW_LORE = {
       "duration": 57.26
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -28338,6 +28745,7 @@ window.FGW_LORE = {
       "duration": 58.01
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -28391,6 +28799,7 @@ window.FGW_LORE = {
       "duration": 54.79
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -28450,6 +28859,7 @@ window.FGW_LORE = {
       "duration": 58.74
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -28514,6 +28924,7 @@ window.FGW_LORE = {
       "duration": 61.4
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -28583,6 +28994,7 @@ window.FGW_LORE = {
       "duration": 74.34
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -28652,6 +29064,7 @@ window.FGW_LORE = {
       "duration": 71.52
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -28711,6 +29124,7 @@ window.FGW_LORE = {
       "duration": 57.93
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -28764,6 +29178,7 @@ window.FGW_LORE = {
       "duration": 56.1
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:special",
      "status": "draft",
      "choices": [],
@@ -28824,6 +29239,7 @@ window.FGW_LORE = {
       "duration": 62.88
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:special",
      "status": "draft",
      "choices": [],
@@ -28884,6 +29300,7 @@ window.FGW_LORE = {
       "duration": 63.51
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -28942,6 +29359,7 @@ window.FGW_LORE = {
       "duration": 54.59
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -28995,6 +29413,7 @@ window.FGW_LORE = {
       "duration": 58.02
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -29048,6 +29467,7 @@ window.FGW_LORE = {
       "duration": 59.77
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -29101,6 +29521,7 @@ window.FGW_LORE = {
       "duration": 54.85
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -29159,6 +29580,7 @@ window.FGW_LORE = {
       "duration": 66.75
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -29222,6 +29644,7 @@ window.FGW_LORE = {
       "duration": 70.69
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -29286,6 +29709,7 @@ window.FGW_LORE = {
       "duration": 61.67
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:special",
      "status": "draft",
      "choices": [],
@@ -29346,6 +29770,7 @@ window.FGW_LORE = {
       "duration": 60.29
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -29404,6 +29829,7 @@ window.FGW_LORE = {
       "duration": 59.17
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -29458,6 +29884,7 @@ window.FGW_LORE = {
       "duration": 56.27
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -29517,6 +29944,7 @@ window.FGW_LORE = {
       "duration": 55.72
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -29575,6 +30003,7 @@ window.FGW_LORE = {
       "duration": 60.38
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -29633,6 +30062,7 @@ window.FGW_LORE = {
       "duration": 72.27
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -29696,6 +30126,7 @@ window.FGW_LORE = {
       "duration": 74.67
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -29759,6 +30190,7 @@ window.FGW_LORE = {
       "duration": 74.74
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -29812,6 +30244,7 @@ window.FGW_LORE = {
       "duration": 60.87
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:special",
      "status": "draft",
      "choices": [],
@@ -29878,6 +30311,7 @@ window.FGW_LORE = {
       "duration": 60.49
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:special",
      "status": "draft",
      "choices": [],
@@ -29938,6 +30372,7 @@ window.FGW_LORE = {
       "duration": 65.82
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": [],
@@ -29998,6 +30433,7 @@ window.FGW_LORE = {
       "duration": 63.4
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": [],
@@ -30058,6 +30494,7 @@ window.FGW_LORE = {
       "duration": 65.6
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": [],
@@ -30118,6 +30555,7 @@ window.FGW_LORE = {
       "duration": 65.47
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": [],
@@ -30184,6 +30622,7 @@ window.FGW_LORE = {
       "duration": 63.68
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": [],
@@ -30249,6 +30688,7 @@ window.FGW_LORE = {
       "duration": 70.96
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -30318,6 +30758,7 @@ window.FGW_LORE = {
       "duration": 71.81
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -30381,6 +30822,7 @@ window.FGW_LORE = {
       "duration": 70.05
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -30445,6 +30887,7 @@ window.FGW_LORE = {
       "duration": 59.44
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:special",
      "status": "draft",
      "choices": [],
@@ -30500,6 +30943,7 @@ window.FGW_LORE = {
       "duration": 57.89
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -30553,6 +30997,7 @@ window.FGW_LORE = {
       "duration": 59.07
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -30606,6 +31051,7 @@ window.FGW_LORE = {
       "duration": 61.87
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -30654,6 +31100,7 @@ window.FGW_LORE = {
       "duration": 54.08
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -30712,6 +31159,7 @@ window.FGW_LORE = {
       "duration": 58.55
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -30786,6 +31234,7 @@ window.FGW_LORE = {
       "duration": 75.13
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -30849,6 +31298,7 @@ window.FGW_LORE = {
       "duration": 66.74
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -30912,6 +31362,7 @@ window.FGW_LORE = {
       "duration": 73.12
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -30976,6 +31427,7 @@ window.FGW_LORE = {
       "duration": 57.62
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:special",
      "status": "draft",
      "choices": [],
@@ -31047,6 +31499,7 @@ window.FGW_LORE = {
       "duration": 59.77
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -31105,6 +31558,7 @@ window.FGW_LORE = {
       "duration": 63.93
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -31163,6 +31617,7 @@ window.FGW_LORE = {
       "duration": 56.61
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": [],
@@ -31223,6 +31678,7 @@ window.FGW_LORE = {
       "duration": 55.93
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -31276,6 +31732,7 @@ window.FGW_LORE = {
       "duration": 53.81
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": [],
@@ -31340,6 +31797,7 @@ window.FGW_LORE = {
       "duration": 72.58
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -31403,6 +31861,7 @@ window.FGW_LORE = {
       "duration": 73.14
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -31461,6 +31920,7 @@ window.FGW_LORE = {
       "duration": 83.01
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -31561,6 +32021,7 @@ window.FGW_LORE = {
       "duration": 87.45
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -31663,6 +32124,7 @@ window.FGW_LORE = {
       "duration": 98.58
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -31743,6 +32205,7 @@ window.FGW_LORE = {
       "duration": 81.19
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -31831,6 +32294,7 @@ window.FGW_LORE = {
       "duration": 89.12
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -31920,6 +32384,7 @@ window.FGW_LORE = {
       "duration": 86.36
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -32009,6 +32474,7 @@ window.FGW_LORE = {
       "duration": 82.68
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -32108,6 +32574,7 @@ window.FGW_LORE = {
       "duration": 84.99
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -32208,6 +32675,7 @@ window.FGW_LORE = {
       "duration": 91.09
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -32307,6 +32775,7 @@ window.FGW_LORE = {
       "duration": 94.26
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -32393,6 +32862,7 @@ window.FGW_LORE = {
       "duration": 81.66
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -32482,6 +32952,7 @@ window.FGW_LORE = {
       "duration": 82.22
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -32570,6 +33041,7 @@ window.FGW_LORE = {
       "duration": 90.4
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -32651,6 +33123,7 @@ window.FGW_LORE = {
       "duration": 82.39
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -32738,6 +33211,7 @@ window.FGW_LORE = {
       "duration": 85.77
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -32819,6 +33293,7 @@ window.FGW_LORE = {
       "duration": 76.56
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -32905,6 +33380,7 @@ window.FGW_LORE = {
       "duration": 85.87
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -32991,6 +33467,7 @@ window.FGW_LORE = {
       "duration": 84.68
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -33077,6 +33554,7 @@ window.FGW_LORE = {
       "duration": 85.83
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -33174,6 +33652,7 @@ window.FGW_LORE = {
       "duration": 90.95
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -33266,6 +33745,7 @@ window.FGW_LORE = {
       "duration": 83.55
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -33358,6 +33838,7 @@ window.FGW_LORE = {
       "duration": 83.49
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -33454,6 +33935,7 @@ window.FGW_LORE = {
       "duration": 94.61
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -33523,6 +34005,7 @@ window.FGW_LORE = {
       "duration": 68.67
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": [],
@@ -33588,6 +34071,7 @@ window.FGW_LORE = {
       "duration": 65.61
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": [],
@@ -33668,6 +34152,7 @@ window.FGW_LORE = {
       "duration": 105.0
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -33731,6 +34216,7 @@ window.FGW_LORE = {
       "duration": 65.86
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": [],
@@ -33791,6 +34277,7 @@ window.FGW_LORE = {
       "duration": 63.81
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": [],
@@ -33857,6 +34344,7 @@ window.FGW_LORE = {
       "duration": 63.94
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": [],
@@ -33922,6 +34410,7 @@ window.FGW_LORE = {
       "duration": 66.28
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": [],
@@ -33998,6 +34487,7 @@ window.FGW_LORE = {
       "duration": 73.77
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": [],
@@ -34058,6 +34548,7 @@ window.FGW_LORE = {
       "duration": 65.02
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": [],
@@ -34113,6 +34604,7 @@ window.FGW_LORE = {
       "duration": 55.22
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": [],
@@ -34167,6 +34659,7 @@ window.FGW_LORE = {
       "duration": 55.11
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": [],
@@ -34221,6 +34714,7 @@ window.FGW_LORE = {
       "duration": 60.34
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": [],
@@ -34275,6 +34769,7 @@ window.FGW_LORE = {
       "duration": 59.29
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": [],
@@ -34339,6 +34834,7 @@ window.FGW_LORE = {
       "duration": 82.27
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -34421,6 +34917,7 @@ window.FGW_LORE = {
       "duration": 77.83
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -34506,6 +35003,7 @@ window.FGW_LORE = {
       "duration": 85.96
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -34586,6 +35084,7 @@ window.FGW_LORE = {
       "duration": 84.03
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -34666,6 +35165,7 @@ window.FGW_LORE = {
       "duration": 80.75
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -34758,6 +35258,7 @@ window.FGW_LORE = {
       "duration": 92.71
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -34838,6 +35339,7 @@ window.FGW_LORE = {
       "duration": 84.91
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -34923,6 +35425,7 @@ window.FGW_LORE = {
       "duration": 90.54
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -35003,6 +35506,7 @@ window.FGW_LORE = {
       "duration": 85.9
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -35091,6 +35595,7 @@ window.FGW_LORE = {
       "duration": 85.64
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -35171,6 +35676,7 @@ window.FGW_LORE = {
       "duration": 81.52
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -35256,6 +35762,7 @@ window.FGW_LORE = {
       "duration": 81.26
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -35341,6 +35848,7 @@ window.FGW_LORE = {
       "duration": 92.82
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -35423,6 +35931,7 @@ window.FGW_LORE = {
       "duration": 82.44
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -35503,6 +36012,7 @@ window.FGW_LORE = {
       "duration": 82.82
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -35583,6 +36093,7 @@ window.FGW_LORE = {
       "duration": 80.27
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -35658,6 +36169,7 @@ window.FGW_LORE = {
       "duration": 83.43
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -35735,6 +36247,7 @@ window.FGW_LORE = {
       "duration": 79.17
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -35815,6 +36328,7 @@ window.FGW_LORE = {
       "duration": 92.05
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -35895,6 +36409,7 @@ window.FGW_LORE = {
       "duration": 88.46
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -35986,6 +36501,7 @@ window.FGW_LORE = {
       "duration": 92.54
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -36068,6 +36584,7 @@ window.FGW_LORE = {
       "duration": 80.98
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -36154,6 +36671,7 @@ window.FGW_LORE = {
       "duration": 81.46
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -36234,6 +36752,7 @@ window.FGW_LORE = {
       "duration": 79.86
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -36309,6 +36828,7 @@ window.FGW_LORE = {
       "duration": 77.59
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -36396,6 +36916,7 @@ window.FGW_LORE = {
       "duration": 92.36
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -36466,6 +36987,7 @@ window.FGW_LORE = {
       "duration": 78.18
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -36551,6 +37073,7 @@ window.FGW_LORE = {
       "duration": 87.25
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -36637,6 +37160,7 @@ window.FGW_LORE = {
       "duration": 88.97
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -36719,6 +37243,7 @@ window.FGW_LORE = {
       "duration": 83.02
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -36794,6 +37319,7 @@ window.FGW_LORE = {
       "duration": 79.91
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -36874,6 +37400,7 @@ window.FGW_LORE = {
       "duration": 82.1
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -36954,6 +37481,7 @@ window.FGW_LORE = {
       "duration": 86.64
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -37036,6 +37564,7 @@ window.FGW_LORE = {
       "duration": 81.84
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -37121,6 +37650,7 @@ window.FGW_LORE = {
       "duration": 86.12
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -37201,6 +37731,7 @@ window.FGW_LORE = {
       "duration": 84.59
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -37281,6 +37812,7 @@ window.FGW_LORE = {
       "duration": 88.23
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -37368,6 +37900,7 @@ window.FGW_LORE = {
       "duration": 91.69
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -37443,6 +37976,7 @@ window.FGW_LORE = {
       "duration": 80.68
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -37528,6 +38062,7 @@ window.FGW_LORE = {
       "duration": 89.72
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -37614,6 +38149,7 @@ window.FGW_LORE = {
       "duration": 85.06
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -37701,6 +38237,7 @@ window.FGW_LORE = {
       "duration": 89.91
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -37781,6 +38318,7 @@ window.FGW_LORE = {
       "duration": 80.71
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -37872,6 +38410,7 @@ window.FGW_LORE = {
       "duration": 86.69
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -37947,6 +38486,7 @@ window.FGW_LORE = {
       "duration": 79.96
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -38024,6 +38564,7 @@ window.FGW_LORE = {
       "duration": 81.28
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -38110,6 +38651,7 @@ window.FGW_LORE = {
       "duration": 85.91
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -38196,6 +38738,7 @@ window.FGW_LORE = {
       "duration": 84.45
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -38276,6 +38819,7 @@ window.FGW_LORE = {
       "duration": 89.81
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -38358,6 +38902,7 @@ window.FGW_LORE = {
       "duration": 85.55
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -38433,6 +38978,7 @@ window.FGW_LORE = {
       "duration": 78.95
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -38513,6 +39059,7 @@ window.FGW_LORE = {
       "duration": 86.43
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -38593,6 +39140,7 @@ window.FGW_LORE = {
       "duration": 85.5
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -38676,6 +39224,7 @@ window.FGW_LORE = {
       "duration": 77.58
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -38761,6 +39310,7 @@ window.FGW_LORE = {
       "duration": 87.02
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -38846,6 +39396,7 @@ window.FGW_LORE = {
       "duration": 86.13
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -38921,6 +39472,7 @@ window.FGW_LORE = {
       "duration": 83.21
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -39003,6 +39555,7 @@ window.FGW_LORE = {
       "duration": 81.52
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -39089,6 +39642,7 @@ window.FGW_LORE = {
       "duration": 86.34
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -39169,6 +39723,7 @@ window.FGW_LORE = {
       "duration": 83.55
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -39249,6 +39804,7 @@ window.FGW_LORE = {
       "duration": 82.29
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -39337,6 +39893,7 @@ window.FGW_LORE = {
       "duration": 83.16
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -39418,6 +39975,7 @@ window.FGW_LORE = {
       "duration": 80.38
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -39509,6 +40067,7 @@ window.FGW_LORE = {
       "duration": 89.3
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -39589,6 +40148,7 @@ window.FGW_LORE = {
       "duration": 86.98
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -39676,6 +40236,7 @@ window.FGW_LORE = {
       "duration": 90.85
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -39762,6 +40323,7 @@ window.FGW_LORE = {
       "duration": 88.52
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -39847,6 +40409,7 @@ window.FGW_LORE = {
       "duration": 89.58
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -39927,6 +40490,7 @@ window.FGW_LORE = {
       "duration": 85.08
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -40014,6 +40578,7 @@ window.FGW_LORE = {
       "duration": 91.07
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -40104,6 +40669,7 @@ window.FGW_LORE = {
       "duration": 94.87
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -40184,6 +40750,7 @@ window.FGW_LORE = {
       "duration": 88.23
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -40264,6 +40831,7 @@ window.FGW_LORE = {
       "duration": 89.05
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -40346,6 +40914,7 @@ window.FGW_LORE = {
       "duration": 89.13
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -40426,6 +40995,7 @@ window.FGW_LORE = {
       "duration": 83.53
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -40506,6 +41076,7 @@ window.FGW_LORE = {
       "duration": 85.94
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -40591,6 +41162,7 @@ window.FGW_LORE = {
       "duration": 87.18
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -40678,6 +41250,7 @@ window.FGW_LORE = {
       "duration": 90.82
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -40753,6 +41326,7 @@ window.FGW_LORE = {
       "duration": 81.56
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -40839,6 +41413,7 @@ window.FGW_LORE = {
       "duration": 77.76
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -40919,6 +41494,7 @@ window.FGW_LORE = {
       "duration": 87.19
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -41010,6 +41586,7 @@ window.FGW_LORE = {
       "duration": 93.39
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -41090,6 +41667,7 @@ window.FGW_LORE = {
       "duration": 87.65
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -41180,6 +41758,7 @@ window.FGW_LORE = {
       "duration": 80.9
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -41265,6 +41844,7 @@ window.FGW_LORE = {
       "duration": 85.75
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -41351,6 +41931,7 @@ window.FGW_LORE = {
       "duration": 78.19
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -41426,6 +42007,7 @@ window.FGW_LORE = {
       "duration": 77.05
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -41506,6 +42088,7 @@ window.FGW_LORE = {
       "duration": 84.53
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -41586,6 +42169,7 @@ window.FGW_LORE = {
       "duration": 86.09
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -41666,6 +42250,7 @@ window.FGW_LORE = {
       "duration": 81.37
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -41746,6 +42331,7 @@ window.FGW_LORE = {
       "duration": 85.11
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -41821,6 +42407,7 @@ window.FGW_LORE = {
       "duration": 80.04
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -41905,6 +42492,7 @@ window.FGW_LORE = {
       "duration": 83.25
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -41991,6 +42579,7 @@ window.FGW_LORE = {
       "duration": 86.67
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -42077,6 +42666,7 @@ window.FGW_LORE = {
       "duration": 78.97
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -42152,6 +42742,7 @@ window.FGW_LORE = {
       "duration": 80.99
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -42238,6 +42829,7 @@ window.FGW_LORE = {
       "duration": 85.07
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -42329,6 +42921,7 @@ window.FGW_LORE = {
       "duration": 85.84
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -42408,6 +43001,7 @@ window.FGW_LORE = {
       "duration": 79.99
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -42493,6 +43087,7 @@ window.FGW_LORE = {
       "duration": 95.7
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -42568,6 +43163,7 @@ window.FGW_LORE = {
       "duration": 78.91
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -42648,6 +43244,7 @@ window.FGW_LORE = {
       "duration": 86.63
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -42728,6 +43325,7 @@ window.FGW_LORE = {
       "duration": 90.99
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -42808,6 +43406,7 @@ window.FGW_LORE = {
       "duration": 87.72
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -42887,6 +43486,7 @@ window.FGW_LORE = {
       "duration": 80.87
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -42967,6 +43567,7 @@ window.FGW_LORE = {
       "duration": 84.87
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -43053,6 +43654,7 @@ window.FGW_LORE = {
       "duration": 84.5
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -43133,6 +43735,7 @@ window.FGW_LORE = {
       "duration": 86.44
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -43213,6 +43816,7 @@ window.FGW_LORE = {
       "duration": 84.62
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -43293,6 +43897,7 @@ window.FGW_LORE = {
       "duration": 82.03
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -43389,6 +43994,7 @@ window.FGW_LORE = {
       "duration": 80.59
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -43469,6 +44075,7 @@ window.FGW_LORE = {
       "duration": 84.83
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -43549,6 +44156,7 @@ window.FGW_LORE = {
       "duration": 85.3
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -43629,6 +44237,7 @@ window.FGW_LORE = {
       "duration": 89.63
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -43709,6 +44318,7 @@ window.FGW_LORE = {
       "duration": 82.89
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -43795,6 +44405,7 @@ window.FGW_LORE = {
       "duration": 79.87
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -43886,6 +44497,7 @@ window.FGW_LORE = {
       "duration": 78.25
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -43966,6 +44578,7 @@ window.FGW_LORE = {
       "duration": 83.37
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -44057,6 +44670,7 @@ window.FGW_LORE = {
       "duration": 79.08
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -44137,6 +44751,7 @@ window.FGW_LORE = {
       "duration": 84.91
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -44212,6 +44827,7 @@ window.FGW_LORE = {
       "duration": 78.72
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -44298,6 +44914,7 @@ window.FGW_LORE = {
       "duration": 83.1
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -44377,6 +44994,7 @@ window.FGW_LORE = {
       "duration": 80.89
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -44457,6 +45075,7 @@ window.FGW_LORE = {
       "duration": 84.08
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -44532,6 +45151,7 @@ window.FGW_LORE = {
       "duration": 77.1
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -44612,6 +45232,7 @@ window.FGW_LORE = {
       "duration": 88.39
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -44692,6 +45313,7 @@ window.FGW_LORE = {
       "duration": 86.28
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -44772,6 +45394,7 @@ window.FGW_LORE = {
       "duration": 85.53
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -44856,6 +45479,7 @@ window.FGW_LORE = {
       "duration": 90.28
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -44942,6 +45566,7 @@ window.FGW_LORE = {
       "duration": 85.43
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -45028,6 +45653,7 @@ window.FGW_LORE = {
       "duration": 85.4
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -45103,6 +45729,7 @@ window.FGW_LORE = {
       "duration": 83.12
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -45183,6 +45810,7 @@ window.FGW_LORE = {
       "duration": 86.83
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -45268,6 +45896,7 @@ window.FGW_LORE = {
       "duration": 86.38
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -45358,6 +45987,7 @@ window.FGW_LORE = {
       "duration": 82.87
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -45448,6 +46078,7 @@ window.FGW_LORE = {
       "duration": 89.86
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -45523,6 +46154,7 @@ window.FGW_LORE = {
       "duration": 80.43
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -45608,6 +46240,7 @@ window.FGW_LORE = {
       "duration": 97.73
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -45688,6 +46321,7 @@ window.FGW_LORE = {
       "duration": 86.37
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -45779,6 +46413,7 @@ window.FGW_LORE = {
       "duration": 89.99
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -45869,6 +46504,7 @@ window.FGW_LORE = {
       "duration": 86.92
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -45949,6 +46585,7 @@ window.FGW_LORE = {
       "duration": 89.16
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -46029,6 +46666,7 @@ window.FGW_LORE = {
       "duration": 84.41
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -46104,6 +46742,7 @@ window.FGW_LORE = {
       "duration": 82.28
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -46179,6 +46818,7 @@ window.FGW_LORE = {
       "duration": 77.74
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -46264,6 +46904,7 @@ window.FGW_LORE = {
       "duration": 89.06
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -46350,6 +46991,7 @@ window.FGW_LORE = {
       "duration": 86.47
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -46441,6 +47083,7 @@ window.FGW_LORE = {
       "duration": 86.72
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -46521,6 +47164,7 @@ window.FGW_LORE = {
       "duration": 87.33
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -46612,6 +47256,7 @@ window.FGW_LORE = {
       "duration": 91.12
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -46692,6 +47337,7 @@ window.FGW_LORE = {
       "duration": 85.06
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -46772,6 +47418,7 @@ window.FGW_LORE = {
       "duration": 82.39
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -46852,6 +47499,7 @@ window.FGW_LORE = {
       "duration": 84.36
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -46938,6 +47586,7 @@ window.FGW_LORE = {
       "duration": 89.76
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -47013,6 +47662,7 @@ window.FGW_LORE = {
       "duration": 82.0
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -47093,6 +47743,7 @@ window.FGW_LORE = {
       "duration": 85.28
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -47173,6 +47824,7 @@ window.FGW_LORE = {
       "duration": 86.98
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -47248,6 +47900,7 @@ window.FGW_LORE = {
       "duration": 81.24
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -47328,6 +47981,7 @@ window.FGW_LORE = {
       "duration": 85.58
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -47408,6 +48062,7 @@ window.FGW_LORE = {
       "duration": 89.18
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -47489,6 +48144,7 @@ window.FGW_LORE = {
       "duration": 79.94
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -47575,6 +48231,7 @@ window.FGW_LORE = {
       "duration": 86.77
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -47661,6 +48318,7 @@ window.FGW_LORE = {
       "duration": 84.91
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -47741,6 +48399,7 @@ window.FGW_LORE = {
       "duration": 88.09
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -47821,6 +48480,7 @@ window.FGW_LORE = {
       "duration": 89.42
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -47901,6 +48561,7 @@ window.FGW_LORE = {
       "duration": 82.87
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -47981,6 +48642,7 @@ window.FGW_LORE = {
       "duration": 83.98
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -48061,6 +48723,7 @@ window.FGW_LORE = {
       "duration": 85.58
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -48141,6 +48804,7 @@ window.FGW_LORE = {
       "duration": 82.46
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -48226,6 +48890,7 @@ window.FGW_LORE = {
       "duration": 93.22
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -48306,6 +48971,7 @@ window.FGW_LORE = {
       "duration": 86.07
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -48386,6 +49052,7 @@ window.FGW_LORE = {
       "duration": 86.12
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -48477,6 +49144,7 @@ window.FGW_LORE = {
       "duration": 91.99
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -48563,6 +49231,7 @@ window.FGW_LORE = {
       "duration": 84.26
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -48643,6 +49312,7 @@ window.FGW_LORE = {
       "duration": 82.76
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -48728,6 +49398,7 @@ window.FGW_LORE = {
       "duration": 86.32
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -48808,6 +49479,7 @@ window.FGW_LORE = {
       "duration": 82.8
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -48888,6 +49560,7 @@ window.FGW_LORE = {
       "duration": 84.7
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -48974,6 +49647,7 @@ window.FGW_LORE = {
       "duration": 83.23
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -49059,6 +49733,7 @@ window.FGW_LORE = {
       "duration": 87.57
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -49145,6 +49820,7 @@ window.FGW_LORE = {
       "duration": 79.78
      },
      "prompts": [],
+     "intent": [],
      "kind": "page",
      "status": "draft",
      "choices": [
@@ -49216,6 +49892,7 @@ window.FGW_LORE = {
       "duration": 69.82
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:life",
      "status": "draft",
      "choices": []
@@ -49264,6 +49941,7 @@ window.FGW_LORE = {
       "duration": 55.98
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "draft",
      "choices": []
@@ -49317,6 +49995,7 @@ window.FGW_LORE = {
       "duration": 68.9
      },
      "prompts": [],
+     "intent": [],
      "kind": "end:small",
      "status": "sketch",
      "choices": [],
