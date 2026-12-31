@@ -98,7 +98,7 @@
     if (unlocked()) return true;
     var c = check();
     if (!c.ok) { showOut(c); return false; }
-    if (c.starts) { state.sessions = c.sessionNo; state.left = F.SCREEN.session; save(); }
+    if (c.starts) { state.sessions = c.sessionNo; state.left = c.left; state.extra = 0; save(); }   // c.left: a session, plus any adult grant
     render(); return true;
   }
   // Can Felix play now? (no side effects: the story card uses it to grey out Play)
@@ -144,12 +144,19 @@
     }
     return H.map(function (v) { return ('00000000' + (v >>> 0).toString(16)).slice(-8); }).join('');
   }
-  // Returns '' when the code is right and the limit is lifted for today, else the reason.
+  // The adult password. With a parent (role "parent" in the family roster) chosen as the reader: no limit for today.
+  // Otherwise (a kid is playing): 15 more minutes for today, once (a second time adds nothing). Returns the message to show.
   function unlock(code) {
     if (!F.SCREEN.codeHash) return 'No grown-up code is set yet. Run python3 tools/screen_code.py once to set one.';
     if (sha256(F.SCREEN.salt + code) !== F.SCREEN.codeHash) return 'That code is not right.';
-    try { localStorage.setItem(GROWN, today()); } catch (e) { /* storage blocked: the code lasts this page only */ }
-    return '';
+    var who = window.Reader && Reader.member ? Reader.member(Reader.current()) : null;
+    if (who && who.role === 'parent') {
+      try { localStorage.setItem(GROWN, today()); } catch (e) { /* storage blocked: the code lasts this page only */ }
+      return 'No limit on this device today.';
+    }
+    if (!F.screenGrant(fresh(), kind())) return 'The 15 extra minutes were already added today.';
+    save(); render();
+    return '15 more minutes added for today.';
   }
   function lock() { try { localStorage.removeItem(GROWN); } catch (e) { /* ignore */ } }
 
@@ -159,7 +166,7 @@
     var on = unlocked();
     $('stLocked').hidden = on; $('stOpen').hidden = !on;
     $('stStatus').textContent = msg || (on ? 'No limit on this device today. Lock it again when testing is done.'
-      : 'The limit is on. The rules: weekdays 10 minutes a day on this device; weekends 3 sessions a day of 15 minutes each, with a rest between them.');
+      : 'The limit is on. The rules: weekdays 10 minutes a day on this device; weekends 3 sessions a day of 15 minutes each, with a rest between them. The adult password adds 15 minutes once a day, or gives no limit when a parent is playing.');
   }
   function bindPanel() {
     var b = $('stUnlock'); if (!b) return;
@@ -167,10 +174,32 @@
     $('stLock').addEventListener('click', function () { lock(); renderPanel(); render(); });
   }
 
+  // Time a grown-up added with the add-time skill: today's rows for "everyone" and for the chosen reader. Each row is
+  // applied once on this device, and the rows stack. Needs the family sign-in (the rows live in the Family database).
+  function pullGrants() {
+    if (!window.Family || !Family.signedIn() || !window.Reader) return Promise.resolve();
+    var st = fresh(), rid = Reader.current(), midnight = new Date(); midnight.setHours(0, 0, 0, 0);
+    var who = ['everyone'].concat(rid ? [rid] : []).join(',');
+    var path = '/rest/v1/fgw_time_grants?select=id,minutes&reader=in.(' + who + ')&granted_at=gte.' +
+      encodeURIComponent(midnight.toISOString()) + '&order=granted_at.asc';
+    return Family.db('GET', path).then(function (rows) {
+      var changed = false;
+      st.applied = st.applied || [];
+      (rows || []).forEach(function (r) {
+        if (st.applied.indexOf(r.id) >= 0) return;
+        st.applied.push(r.id); F.screenApplyGrant(st, r.minutes * 60, kind()); changed = true;
+      });
+      if (changed) { save(); render(); }
+    }).catch(function () { /* no network or not signed in: the rows are read again on the next check */ });
+  }
+
   function init() {
     if (!document.body || chip) return;
     state = load(); build(); bindPanel(); renderPanel(); render();
     setInterval(render, 1000);
+    setInterval(pullGrants, 60000);
+    document.addEventListener('fgw-session', pullGrants);
+    pullGrants();
     document.addEventListener('DOMContentLoaded', render);   // after reader.js has drawn "who is playing", so the chip lines up at once
     document.addEventListener('visibilitychange', function () { if (document.hidden) save(); });
     window.addEventListener('pagehide', function () { save(); });
@@ -178,7 +207,7 @@
   init();
 
   window.ScreenTime = {
-    tick: tick, gate: gate, canPlay: canPlay, free: unlocked, render: render,
+    tick: tick, gate: gate, canPlay: canPlay, free: unlocked, render: render, pullGrants: pullGrants,
     // the text and the words, for tests and the story card
     pace: function () {
       if (unlocked()) return null;
