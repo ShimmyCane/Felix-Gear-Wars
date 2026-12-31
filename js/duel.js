@@ -48,8 +48,8 @@
     sim.speed = speed; scroll = 0; manual = 0; pan = null;
     paused = settings = false; drag = null; pick = -1; note = null; falls = {}; $('panel').hidden = true;
   }
-  $('play').addEventListener('click', function () { Au.init(); Au.setVolumes(sound, 0); if (!sim) newGame(); else { settings = false; $('panel').hidden = true; } });
-  $('again').addEventListener('click', newGame);
+  $('play').addEventListener('click', function () { Au.init(); Au.setVolumes(sound, 0); if (!ScreenTime.gate()) return; if (!sim) newGame(); else { settings = false; $('panel').hidden = true; } });
+  $('again').addEventListener('click', function () { if (ScreenTime.gate()) newGame(); });
   function openSettings() { settings = true; panel('Settings', 'Coins change at once. A new fight time counts from the next fight.', 'Back', true); }
 
   // ---- where things are ------------------------------------------------------------------------
@@ -261,7 +261,8 @@
   }
   function frame(ts) {
     var dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts; t += dt;
-    if (sim) { if (!paused && !settings) sim.update(dt); events(); follow(dt); }
+    if (sim) { if (!paused && !settings && sim.status === 'running' && !document.hidden && ScreenTime.tick(dt) === 'out') { location.href = 'index.html'; return; }
+      if (!paused && !settings) sim.update(dt); events(); follow(dt); }
     draw();
     requestAnimationFrame(frame);
   }

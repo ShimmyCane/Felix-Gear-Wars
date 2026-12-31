@@ -2,6 +2,13 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.24.0
+
+- **No Start button.** The first thing the player does (place a gear or building, train, upgrade, merge) starts a 5 second count on the screen, then the first wave comes. In campaigns 2 and 3 the 30 second wait before the first wave is gone.
+- **The ∞ button in campaign 2 spends for you.** It trains and upgrades until the resources run out: fighters first when you have few, the resource building you are short of when training is stuck, otherwise the buildings. ⚙️ has switches for unit buildings, resource buildings and training (on), and for buying new buildings (off). The rule is `autoSpend` in `js/sim.js`.
+- **Head to head has a button**, under campaign 1 on the home page. It now counts toward screen time.
+- **Fix: campaign 3 starts again.** Its page has no "coins on every tick" slider, and the start-up stopped there.
+
 ## 0.23.6
 
 - **The battle board, checked against the game.** The crosses read as swords (not graves), the ✕ circles as blocked pegs, the stars as star levels. No rules changed.

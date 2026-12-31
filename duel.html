@@ -12,6 +12,23 @@
   .panel h2 { margin: 0 0 8px; font-family: Georgia, serif; }
   .panel label { display: block; margin: 14px 0; font-weight: 700; }
   .panel input { width: 100%; }
+  :root { --ink: #2b1a12; --panel: #f8edd0; --gold2: #ffe08a; --line: 3px; }
+  .storyCard { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 20px; }
+  .storyPic { width: 100%; height: auto; aspect-ratio: 340 / 200; border: var(--line) solid var(--ink); border-radius: 16px; background: var(--paper2); }
+  .storyBody h2 { margin: 0; font: 900 clamp(26px, 4vw, 36px) Georgia, serif; }
+  .storyText p { margin: 8px 0 14px; line-height: 1.5; }
+  .stChip { position: fixed; top: 16px; right: 8px; z-index: 35; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--gold2); font: 800 14px "Trebuchet MS", sans-serif; color: #2b1a12; box-shadow: 0 3px 0 rgba(0,0,0,.25); pointer-events: none; white-space: nowrap; }
+  .stChip.warn { background: #ffb347; }
+  .stChip.out { background: #e8c4bd; }
+  .stChip.free { background: var(--panel); }
+  .stNote { position: fixed; top: 60px; right: 8px; z-index: 65; width: min(300px, calc(100vw - 16px)); background: var(--panel); border: var(--line) solid var(--ink); border-radius: 18px; box-shadow: 0 5px 0 rgba(0,0,0,.25); padding: 12px 14px; font: 700 16px Georgia, serif; }
+  .stNote p { margin: 0 0 8px; }
+  .stNote .wideBtn { width: auto; min-height: 44px; padding: 0 22px; }
+  .stOut { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(40,28,18,.55); }
+  .stOut[hidden], .stNote[hidden], .stChip[hidden] { display: none; }
+  .stBox { width: min(460px, 100%); background: var(--panel); border: calc(var(--line) + 1px) solid var(--ink); border-radius: 24px; box-shadow: 0 8px 0 rgba(0,0,0,.28); padding: 22px; text-align: center; }
+  .stBox h2 { margin: 0 0 8px; font: 900 26px Georgia, serif; }
+  .stBox p { font-size: 18px; font-weight: 700; margin: 0 0 16px; }
   button { font: 800 18px "Trebuchet MS", sans-serif; color: #2b1a12; background: #f0c85a; border: 3px solid #2b1a12; border-radius: 14px; padding: 10px 22px; cursor: pointer; }
 </style>
 </head>
@@ -29,11 +46,13 @@
   <label><input id="sound" type="checkbox" checked style="width:auto"> Sound</label>
   <button id="play" type="button">Start</button>
   <button id="again" type="button" hidden>New game</button>
+  <p><a href="index.html">&larr; Back to the game</a></p>
 </div>
-<script src="js/data.js?v=0.22.0"></script>
-<script src="js/sim.js?v=0.22.0"></script>
-<script src="js/audio.js?v=0.22.0"></script>
-<script src="js/art.js?v=0.22.0"></script>
-<script src="js/duel.js?v=0.22.0"></script>
+<script src="js/data.js?v=0.24.0"></script>
+<script src="js/screentime.js?v=0.24.0"></script>
+<script src="js/sim.js?v=0.24.0"></script>
+<script src="js/audio.js?v=0.24.0"></script>
+<script src="js/art.js?v=0.24.0"></script>
+<script src="js/duel.js?v=0.24.0"></script>
 </body>
 </html>

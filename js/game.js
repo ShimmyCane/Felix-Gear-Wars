@@ -23,7 +23,7 @@
   // which page this is: index.html lists every campaign; campaign3.html shows only campaign 3
   var PAGE = (document.body && document.body.getAttribute('data-page')) || 'main';
   function goCampaign3() { if (bookUnlocked(3)) location.href = 'campaign3.html'; }
-  var DEF = { preview: 0, champMax: 8, armyMax: 25, mode: 'medium', showFun: 0, funPeak: 3, funFade: 7, challenge: 1, bossRevs: 20, voice: 'auto', heartSpeed: 1, tickCoins: 0, trickle: F.TRICKLE_SLIDER, theme: 'manuscript', sfx: 0.8, music: 0.5, speed: 1, quick: 0, follow: 1, reading: 'auto', showErrors: 0, timePace: 2 };
+  var DEF = { preview: 0, champMax: 8, armyMax: 25, mode: 'medium', showFun: 0, funPeak: 3, funFade: 7, challenge: 1, bossRevs: 20, voice: 'auto', heartSpeed: 1, tickCoins: 0, trickle: F.TRICKLE_SLIDER, autoTrain: 1, autoUnitUp: 1, autoResUp: 1, autoBuy: 0, theme: 'manuscript', sfx: 0.8, music: 0.5, speed: 1, quick: 0, follow: 1, reading: 'auto', showErrors: 0, timePace: 2 };
   var S = Object.assign({}, DEF);
   try { var raw = JSON.parse(localStorage.getItem('fgw.settings') || '{}'); Object.keys(DEF).forEach(function (k) { if (raw[k] !== undefined) S[k] = raw[k]; }); } catch (e) { /* storage blocked */ }
   function saveSettings() { try { localStorage.setItem('fgw.settings', JSON.stringify(S)); } catch (e) { /* ignore */ } }
@@ -74,8 +74,11 @@
   var sim = null, cfg = null, scroll = 0, manualUntil = 0, paused = false, screen = 'map', tAnim = 0, last = 0;
   var parts = [], bolts = [], falls = {}, banner = null, shake = 0, redFlash = 0, beat = 0, selSlot = -1, selGear = 0, info = null, toast = null, endTimer = 0, ended = false;
   var drag = null, hudBtns = [], pointers = {};
+  var countdown = 0;                       // seconds left before the fight starts (0: no action yet, or already started)
+  function acted() { if (sim && sim.status === 'build' && !countdown) countdown = F.COUNTDOWN; }
   var pendingHole = null, lastDraw = 0;     // a peg waiting for its second tap to be cleared; last time the screen was drawn
   function makeSim(c) {
+    countdown = 0;
     cfg = c; sim = new F.Sim(c, { seed: (Math.random() * 1e9) | 0, armyMax: +S.armyMax || F.FREE_ARMY, champMax: +S.champMax || F.MAX_CHAMPIONS, heartSpeed: +S.heartSpeed || 1, tickCoins: +S.tickCoins || 0, trickleSec: F.trickleSec(S.trickle), specialty: Art.specialty(), funPeak: +S.funPeak || 3, funFade: +S.funFade || 7, challenge: +S.challenge || 1 });
     sim.speed = F.SPEEDS.indexOf(+S.speed) >= 0 ? +S.speed : 1; pendingHole = null; b2Bld = null; b2Slot = -1; scroll = 0; parts = []; bolts = []; falls = {}; banner = null; selSlot = -1; selGear = 0; info = null; ended = false; endTimer = 0; paused = false;
     layout();
@@ -204,8 +207,7 @@
     var bx = W - 34 - 68;
     function add(id, icon, w, fill) { var b = { id: id, icon: icon, x: bx - (w - 64), y: hy + 4, w: w, h: 48, fill: fill }; bx -= w + 8; hudBtns.push(b); return b; }
     add('merge', 'merge', 64); add('home', 'home', 64); add('pause', paused ? 'play' : 'pause', 64); add('speed', 'speed', 64); add('undo', 'undo', 64);
-    if (sim.status === 'build') add('go', 'play', 124, Art.C('#8fd18a')).label = 'Start';
-    else if (sim.status === 'running' && sim.waveIdx + 1 < sim.waveCount && sim.waveTimer > (sim.book && cfg.free ? 0.3 : 2)) add('next', 'next', 96, Art.C('#8fd18a'));   // endless: the star calls the round at any time in its five seconds
+    if (sim.status === 'running' && sim.waveIdx + 1 < sim.waveCount && sim.waveTimer > (sim.book && cfg.free ? 0.3 : 2)) add('next', 'next', 96, Art.C('#8fd18a'));   // endless: the star calls the round at any time in its five seconds
     hudBtns.forEach(function (b) { button(c, b); });
     // pace of the next wave
     if (sim.hasBuildings) {
@@ -435,6 +437,7 @@
       }
       if (banner) { var bt = banner.t, al = bt < 0.3 ? bt / 0.3 : bt > 2 ? Math.max(0, 1 - (bt - 2) / 0.6) : 1; c.save(); c.globalAlpha = al; var yy = L.bf.y + 56 - (1 - Math.min(1, bt / 0.3)) * 20; panel(c, W / 2 - 190, yy - 34, 380, 68, banner.boss ? Art.C('#e86a5a') : Art.C(T.panel), 20); txt(c, banner.text, W / 2, yy, 34, banner.boss ? '#fff' : T.text, 'center', '900'); c.restore(); }
       if (redFlash > 0) { var gr = c.createLinearGradient(0, 0, 220, 0); gr.addColorStop(0, 'rgba(220,40,40,' + (redFlash * 0.5).toFixed(2) + ')'); gr.addColorStop(1, 'rgba(220,40,40,0)'); c.fillStyle = gr; c.fillRect(0, L.bf.y, 260, L.bf.h); }
+      if (countdown) drawCountdown(c);
       if (paused) { c.fillStyle = 'rgba(0,0,0,0.35)'; c.fillRect(0, 70, W, H - 70); panel(c, W / 2 - 150, H / 2 - 56, 300, 112, Art.C(T.panel), 24); txt(c, 'Paused', W / 2, H / 2 - 14, 40, T.text, 'center', '900'); txt(c, 'Tap ▶ to go on', W / 2, H / 2 + 28, 18, T.text, 'center', '600'); }
       if (toast && toast.until > tAnim) { panel(c, W / 2 - 170, H - 120, 340, 44, Art.C(T.panel), 14); txt(c, toast.s, W / 2, H - 98, 18, T.text, 'center', '800'); }
     }
@@ -443,11 +446,29 @@
   }
   function say(s) { toast = { s: s, until: tAnim + 1.6 }; }
 
+  // the count after the first action: a tick each second, then the fight starts
+  function countDown(dt) {
+    var before = Math.ceil(countdown);
+    countdown = Math.max(0, countdown - dt);
+    if (!countdown) { sim.start(); Au.mood('battle', cfg.ch); say('Here they come!'); }
+    else if (Math.ceil(countdown) !== before) Au.play('tap');
+  }
+  function drawCountdown(c) {
+    var n = Math.ceil(countdown), f = countdown - Math.floor(countdown), x = W / 2, y = L.bf.y + L.bf.h * 0.4;
+    c.save(); c.translate(x, y);
+    c.beginPath(); c.arc(0, 0, 62, 0, TAU); c.fillStyle = Art.C(Art.theme.panel); c.fill(); c.lineWidth = 4; c.strokeStyle = Art.ink; c.stroke();
+    c.beginPath(); c.arc(0, 0, 52, -Math.PI / 2, -Math.PI / 2 + TAU * f); c.lineWidth = 9; c.strokeStyle = Art.C('#e0a43a'); c.stroke();
+    c.scale(1 + 0.25 * f * f, 1 + 0.25 * f * f);
+    txt(c, String(n), 0, 3, 68, Art.theme.text, 'center', '900');
+    c.restore();
+  }
+
   // ---- the loop -----------------------------------------------------------------------------------
   function frame(ts) {
     var dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts; tAnim += dt;
     try {
       if (sim) {
+        if (countdown && !paused && screen === 'play') countDown(dt);
         if (!paused && screen === 'play') { sim.update(dt); if (sim.status === 'running') P.play.sec += dt; }
         if (screen === 'play' && !paused && !ended && !document.hidden && ScreenTime.tick(dt) === 'out') { leaveLevel(); showMap(); }   // screen time is up: back to the map
         handleEvents(); updateFx(dt); updateCamera(dt);
@@ -655,29 +676,29 @@
 
   function b3Tap(x, y) {
     var card = b3CardHit(x, y);
-    if (card) { var qr = sim.b3Queue(card.unit); if (qr === 'ok') Au.play('tap'); else say(trainMsg(qr, card.unit)); return; }
+    if (card) { var qr = sim.b3Queue(card.unit); if (qr === 'ok') { acted(); Au.play('tap'); } else say(trainMsg(qr, card.unit)); return; }
     var R = b3Rects(), su = b3Sel ? sim.units.filter(function (u) { return u.id === b3Sel && !u.dead; })[0] : null;
     if (hit(R.build, x, y)) { b3Build = !b3Build; layout(); Au.play('tap'); return; }
     var ln = hit(R.lane0, x, y) ? 0 : hit(R.lane1, x, y) ? 1 : hit(R.lane2, x, y) ? 2 : -1;
     if (ln >= 0) { sim.setTrainLane(ln); say('The next unit comes out on the ' + LANE_NAMES[ln] + ' road'); Au.play('tap'); return; }
     if (hit(R.laneAttack, x, y) || hit(R.laneDefend, x, y)) {
       var stance = hit(R.laneAttack, x, y) ? 'attack' : 'defend';
-      sim.laneCommand(sim.trainLane, stance); say((stance === 'attack' ? 'Attack' : 'Defend') + ' the ' + LANE_NAMES[sim.trainLane] + ' road'); Au.play('tap'); return;
+      acted(); sim.laneCommand(sim.trainLane, stance); say((stance === 'attack' ? 'Attack' : 'Defend') + ' the ' + LANE_NAMES[sim.trainLane] + ' road'); Au.play('tap'); return;
     }
     var hc = null; if (hit(R.heroAttack, x, y)) hc = ['attack', 'The hero leads the attack']; else if (hit(R.heroDefend, x, y)) hc = ['defend', 'The hero brings the army back to the castle']; else if (hit(R.heroUp, x, y)) hc = ['up', 'The hero moves up a lane']; else if (hit(R.heroDown, x, y)) hc = ['down', 'The hero moves down a lane'];
-    if (hc) { var hr = sim.heroCommand(hc[0]); if (hr === 'none') say('No hero yet'); else if (hr === 'edge') say('No lane that way'); else { say(hc[1]); Au.play('tap'); } return; }
+    if (hc) { var hr = sim.heroCommand(hc[0]); if (hr === 'ok') acted(); if (hr === 'none') say('No hero yet'); else if (hr === 'edge') say('No lane that way'); else { say(hc[1]); Au.play('tap'); } return; }
     if (su) {
       if (hit(R.move, x, y)) { b3Mode = 'move'; Au.play('tap'); return; }
       if (hit(R.attach, x, y)) { b3Mode = 'attach'; Au.play('tap'); return; }
-      if (hit(R.hide, x, y)) { sim.order(su, 'hide'); b3Mode = null; say(Art.unitName(su.type) + ' hides behind the castle'); Au.play('tap'); return; }
+      if (hit(R.hide, x, y)) { acted(); sim.order(su, 'hide'); b3Mode = null; say(Art.unitName(su.type) + ' hides behind the castle'); Au.play('tap'); return; }
       if (hit(R.clear, x, y)) { sim.order(su, 'clear'); b3Mode = null; Au.play('tap'); return; }
       if (b3Mode === 'move') {
         var lane = nearestLane(y);
-        sim.order(su, 'move', { x: x + scroll, lane: lane }); b3Mode = null; Au.play('tap'); return;
+        acted(); sim.order(su, 'move', { x: x + scroll, lane: lane }); b3Mode = null; Au.play('tap'); return;
       }
       if (b3Mode === 'attach') {
         var other = null, bd = 40; sim.units.forEach(function (u) { if (u.side !== 'ally' || u.dead || u.id === su.id) return; var d = Math.hypot(u.x - scroll - x, laneY(u.lane) - y); if (d < bd) { bd = d; other = u; } });
-        if (other) { sim.order(su, 'follow', { id: other.id }); say(Art.unitName(su.type) + ' follows ' + Art.unitName(other.type)); Au.play('tap'); }
+        if (other) { acted(); sim.order(su, 'follow', { id: other.id }); say(Art.unitName(su.type) + ' follows ' + Art.unitName(other.type)); Au.play('tap'); }
         b3Mode = null; return;
       }
     }
@@ -690,8 +711,8 @@
       var b = findB(b2Bld), R = b2PopupRect();
       if (b) {
         var B = F.B2_BUILDINGS[b.type];
-        if (B.units) B.units.forEach(function (u, k) { if (hit(b2TrainRect(k), x, y)) say(trainMsg(sim.b2Train(b.id, u), u)); });
-        if (hit(b2UpgradeRect(), x, y)) say(upgradeMsg(sim.b2Upgrade(b.id)));
+        if (B.units) B.units.forEach(function (u, k) { if (hit(b2TrainRect(k), x, y)) { var tr2 = sim.b2Train(b.id, u); if (tr2 === 'ok') acted(); say(trainMsg(tr2, u)); } });
+        if (hit(b2UpgradeRect(), x, y)) { var up = sim.b2Upgrade(b.id); if (up === 'ok') acted(); say(upgradeMsg(up)); }
       }
       if (!hit(R, x, y) || hit({ x: R.x + R.w - 50, y: R.y, w: 50, h: 50 }, x, y)) b2Bld = null;
       return;
@@ -702,13 +723,13 @@
       var plot = cell[1] * sim.cols + cell[0];
       if (sim.book === 3 && plot === F.B3_CASTLE_PLOT) { say('The castle sends a hero now and then'); return; }
       if (sim.plotUse[plot]) { b2Bld = sim.plotUse[plot]; Au.play('tap'); return; }
-      if (b2Slot >= 0) { var res = sim.b2Place(b2Slot, plot); if (res === 'ok') { b2Slot = -1; Au.play('place'); } else say(placeMsg(res)); }
+      if (b2Slot >= 0) { var res = sim.b2Place(b2Slot, plot); if (res === 'ok') { acted(); b2Slot = -1; Au.play('place'); } else say(placeMsg(res)); }
       else say(sim.book === 3 ? 'Tap a building to train or upgrade it' : 'Tap a building card first, then a plot');
       return;
     }
     var cards = cardRects(), i;
     for (i = 0; i < 3; i++) if (hit(cards[i], x, y) && sim.tray[i]) { b2Slot = b2Slot === i ? -1 : i; Au.play('tap'); return; }
-    if (sim.book !== 3 && hit(b2RefreshRect(), x, y)) { if (!sim.refreshTray()) say('Not enough coins'); else Au.play('tap'); }
+    if (sim.book !== 3 && hit(b2RefreshRect(), x, y)) { if (!sim.refreshTray()) say('Not enough coins'); else { acted(); Au.play('tap'); } }
   }
   function trainMsg(r, u) {
     var name = F.UNITS[u].name;
@@ -766,8 +787,8 @@
       if (cell) buyAt(d.slot, cell[0], cell[1]);
     } else if (d.kind === 'gear') {
       if (!d.moved) { selGear = selGear === d.gear.id ? 0 : d.gear.id; selSlot = -1; Au.play('tap'); if (selGear) setInfoFor(d.gear.type, d.gear.level, d.gear.type === 'mult' ? 'Locked gears can only pass ticks.' : (d.gear.locked ? 'A sleeping gear: link a chain to wake it.' : 'ticks: ' + Math.floor(d.gear.charge) + ' / ' + F.ticksNeeded(d.gear.type, d.gear.level) + ' · per turn ' + d.gear.rate)); return; }
-      if (inTray) { if (sim.sellGear(d.gear)) { Au.play('sell'); say('Sold'); } else say('This gear is locked'); }
-      else if (cell) { var res = sim.moveGear(d.gear, cell[0], cell[1]); if (res === 'no' && sim.gearAt(cell[0], cell[1]) && sim.gearAt(cell[0], cell[1]).locked) say('Locked'); if (res === 'moved' || res === 'swapped') Au.play('place'); }
+      if (inTray) { if (sim.sellGear(d.gear)) { acted(); Au.play('sell'); say('Sold'); } else say('This gear is locked'); }
+      else if (cell) { var res = sim.moveGear(d.gear, cell[0], cell[1]); if (res === 'no' && sim.gearAt(cell[0], cell[1]) && sim.gearAt(cell[0], cell[1]).locked) say('Locked'); if (res !== 'no') acted(); if (res === 'moved' || res === 'swapped') Au.play('place'); }
     } else if (d.kind === 'cell') {
       if (!d.moved && sim.isHole(d.cell[0], d.cell[1])) { holeTap(d.cell[0], d.cell[1]); return; }
       pendingHole = null;
@@ -783,25 +804,33 @@
   function holeTap(c, r) {
     if (pendingHole && pendingHole.c === c && pendingHole.r === r) {
       var res = sim.clearHole(c, r), p = gearPos(c, r);
-      if (res === 'ok') { pendingHole = null; Au.play('merge'); sparks(p[0], p[1], 10, '#fff2a0'); say('Peg cleared. Next one costs ' + sim.holeCost()); }
+      if (res === 'ok') { acted(); pendingHole = null; Au.play('merge'); sparks(p[0], p[1], 10, '#fff2a0'); say('Peg cleared. Next one costs ' + sim.holeCost()); }
       else { Au.play('nope'); say('Not enough coins'); }
     } else { pendingHole = { c: c, r: r }; Au.play('tap'); say('Clear this peg for ' + sim.holeCost() + ' coins? Tap it again to pay'); }
   }
   function buyAt(slot, c, r) {
     var res = sim.buy(slot, c, r);
-    if (res === 'ok') { selSlot = -1; var g = sim.gearAt(c, r); var p = gearPos(c, r); puff(p[0], p[1] + 20, 5, '#fff', 30, 10); }
+    if (res === 'ok') { acted(); selSlot = -1; var g = sim.gearAt(c, r); var p = gearPos(c, r); puff(p[0], p[1] + 20, 5, '#fff', 30, 10); }
     else if (res === 'poor') { Au.play('nope'); say('Not enough coins'); }
     else if (res === 'blocked') { Au.play('nope'); say('That peg is taken'); }
   }
+  function autoSpend() {
+    var d = sim.autoSpend({ train: +S.autoTrain, unitUp: +S.autoUnitUp, resUp: +S.autoResUp, buy: +S.autoBuy }), words = [];
+    if (d.buy) words.push('built ' + d.buy);
+    if (d.train) words.push('training ' + d.train);
+    if (d.unitUp + d.resUp) words.push('upgraded ' + (d.unitUp + d.resUp));
+    if (!words.length) { say('Nothing to spend on yet'); return; }
+    acted(); Au.play('merge'); say(words.join(' · '));
+  }
   function onButton(id) {
     Au.init(); Au.play('tap');
-    if (id === 'go') { sim.start(); Au.mood('calm', cfg.ch); if (sim.status === 'running') Au.mood('battle', cfg.ch); }
-    else if (id === 'next') sim.callNext();
+    if (id === 'next') sim.callNext();
     else if (id === 'pause') { paused = !paused; }
     else if (id === 'speed') { var si = F.SPEEDS.indexOf(sim.speed); sim.speed = F.SPEEDS[(si + 1) % F.SPEEDS.length]; S.speed = sim.speed; saveSettings(); syncSettings(); say('Speed ×' + sim.speed); }
-    else if (id === 'merge') { var nm = sim.autoMerge(); if (nm) { Au.play('merge'); say('Merged ' + nm + (nm === 1 ? ' pair' : ' pairs')); } else say('Nothing to merge'); }
+    else if (id === 'merge' && sim.book === 2) autoSpend();
+    else if (id === 'merge') { var nm = sim.autoMerge(); if (nm) { acted(); Au.play('merge'); say('Merged ' + nm + (nm === 1 ? ' pair' : ' pairs')); } else say('Nothing to merge'); }
     else if (id === 'undo') { if (sim.undoLast()) Au.play('undo'); else say('Nothing to undo'); }
-    else if (id === 'refresh') { if (!sim.refreshTray()) { Au.play('nope'); say('Not enough coins'); } else Au.play('tap'); }
+    else if (id === 'refresh') { if (!sim.refreshTray()) { Au.play('nope'); say('Not enough coins'); } else { acted(); Au.play('tap'); } }
     else if (id === 'home') { leaveLevel(); showMap(); }
   }
 
@@ -934,6 +963,7 @@
     list.textContent = ''; more.textContent = ''; books.textContent = '';
     var toC1 = function () { mapView = 'c1'; showMap(); }, toC2 = function () { mapView = 'c2'; showMap(); };
     homeCard(list, 'Campaign 1: The Waking Heart', F.CHAPTERS.length + ' chapters · ' + starsOf('c', F.CHAPTERS.length, 3), '', true, toC1);
+    homeCard(list, 'Head to head', 'Two players, one screen', '', true, function () { location.href = 'duel.html'; }).style.gridColumn = '1';   // under campaign 1
     homeCard(more, 'Campaign 2: The Gear Works', starsOf('b2c', F.B2_CHAPTERS.length, F.B2_LV), 'Locked: finish campaign 1', bookUnlocked(2), toC2);
     homeCard(more, 'Campaign 3: The Lanes', starsOf('b3c', F.B3_CHAPTERS.length, F.B3_LV), 'Locked: finish campaign 2', bookUnlocked(3), goCampaign3);
     homeCard(more, 'Campaign 4: The Settled Valley', 'Levels, sub-levels, asset viewer', 'Locked: finish campaign 3', campaign4Unlocked(), function () { location.href = 'campaign4.html'; });
@@ -1058,7 +1088,7 @@
     var tk2 = $('trickle');
     tk2.addEventListener('input', function () { S.trickle = +tk2.value; saveSettings(); $('trickleVal').textContent = trickleLabel(S.trickle); if (sim) sim.trickleSec = F.trickleSec(S.trickle); });
     var tc = $('tickCoins');
-    tc.addEventListener('input', function () { S.tickCoins = +tc.value; saveSettings(); $('tickCoinsVal').textContent = S.tickCoins ? String(S.tickCoins) : 'off'; if (sim) sim.tickCoins = S.tickCoins; });
+    if (tc) tc.addEventListener('input', function () { S.tickCoins = +tc.value; saveSettings(); $('tickCoinsVal').textContent = S.tickCoins ? String(S.tickCoins) : 'off'; if (sim) sim.tickCoins = S.tickCoins; });
     var hs = $('heartSpeed');
     hs.addEventListener('input', function () { S.heartSpeed = +hs.value; saveSettings(); $('heartSpeedVal').textContent = '×' + (+hs.value).toFixed(2).replace(/0$/, ''); if (sim) sim.heartPeriod = F.HEART_PERIOD / S.heartSpeed; });
     $('showErrors').addEventListener('change', function () { S.showErrors = this.checked ? 1 : 0; saveSettings(); renderErrors(); });
