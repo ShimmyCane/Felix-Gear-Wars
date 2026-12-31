@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var F = globalThis.FGW = globalThis.FGW || {};
-  F.version = '0.23.6';
+  F.version = '0.24.0';
 
   // ---- the world --------------------------------------------------------------------------
   F.VIEW_W = 1280;             // logical width of the screen
@@ -719,7 +719,8 @@
     return Math.pow(F.RES_GROWTH_ENDLESS, low) * Math.pow(F.RES_GROWTH_ENDLESS_HIGH, l - low);
   };
   F.resUpgradeCost = function (level, endless) { var k = Math.pow(endless ? F.RES_COST_GROWTH_ENDLESS : F.RES_COST_GROWTH, (level || 1) - 1); return { gold: Math.round(60 * k), wood: Math.round(20 * k) }; };
-  F.START_GRACE = 30;   // books 2 and 3: seconds before the first wave, so a new player can place buildings
+  F.START_GRACE = 0;    // books 2 and 3: seconds from the start of the fight to the first wave (the countdown below is the waiting time)
+  F.COUNTDOWN = 5;      // every campaign: the player's first action starts this count, then the fight starts (there is no Start button)
   F.START_BUILDINGS = ['farm', 'sawmill', 'market'];   // book 2: every level starts with these three, level 1, free
   F.RALLY = { min: 0, x: 500, near: 160 };   // books 2 and 3 rally line: min 0 = off (see P.rallyHold in sim.js)
   // Books 2 and 3 (5 Dec, Jimmy): the player may have twice the enemy's cap of each fighter, and a unit building goes up to level 6.

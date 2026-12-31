@@ -796,6 +796,67 @@
     this.coins -= gold; this.res.wood -= wood; this.spent += gold; b.level++;
     return 'ok';
   };
+  // The ∞ button in book 2: spend the resources down, one best step at a time, until nothing more can be paid for.
+  // o: { train, unitUp, resUp, buy } say which kinds of step are allowed. Short of fighters: train first. Short of a
+  // resource: upgrade what makes it first. Otherwise: upgrade buildings first, then train with what is left.
+  P.autoSpend = function (o) {
+    var self = this, done = { train: 0, unitUp: 0, resUp: 0, buy: 0 }, guard = 0;
+    function of(kind) { return self.buildings.filter(function (b) { return F.B2_BUILDINGS[b.type].kind === kind; }); }
+    function queued() { return of('unit').reduce(function (n, b) { return n + b.queue.length; }, 0); }
+    function army() { return self.units.filter(function (u) { return u.side === 'ally' && !u.dead && u.state !== 'dying'; }).length + queued(); }
+    function options() {                      // every unit that could be queued now, apart from the price
+      var list = [], open = F.unlockedFor(self.cfg);
+      if (army() >= self.armyCap()) return list;
+      of('unit').forEach(function (b) {
+        if (b.queue.length >= F.B2_QUEUE) return;
+        F.B2_BUILDINGS[b.type].units.forEach(function (t) {
+          var have = self.typeCount(t, 'ally') + self.queuedOf(t);
+          if (open.indexOf(t) >= 0 && self.trainCost(t) && have < F.UNIT_CAP(t) * F.ALLY_CAP_MUL) list.push({ b: b, t: t, score: F.unitPower(t) * (1 + 0.25 * (b.level - 1)) / (1 + have) / (1 + b.queue.length) });
+        });
+      });
+      return list.sort(function (x, y) { return y.score - x.score; });
+    }
+    function shortage() {                     // the resource that stops the most units from being trained
+      var n = {}, best = null;
+      options().forEach(function (x) { var s = self.trainShort(x.t); if (s) { n[s] = (n[s] || 0) + 1; if (!best || n[s] > n[best]) best = s; } });
+      return best;
+    }
+    var step = {
+      buy: function () {                      // a building of a kind that is not up yet, from the tray
+        if (!o.buy) return false;
+        for (var s = 0; s < 3; s++) {
+          var key = self.tray[s];
+          if (!key || self.buildings.some(function (b) { return b.type === key; })) continue;
+          for (var p = 0; p < self.plotX.length; p++) if (!self.plotUse[p]) { if (self.b2Place(s, p) === 'ok') return true; break; }
+        }
+        return false;
+      },
+      train: function () {
+        if (!o.train) return false;
+        return options().some(function (x) { return !self.trainShort(x.t) && self.b2Train(x.b.id, x.t) === 'ok'; });
+      },
+      resUp: function (want) {
+        if (!o.resUp) return false;
+        return of('res').sort(function (a, b) {
+          var wa = F.B2_BUILDINGS[a.type].makes === want ? 0 : 1, wb = F.B2_BUILDINGS[b.type].makes === want ? 0 : 1;
+          return wa - wb || a.level - b.level;
+        }).some(function (b) { return self.b2Upgrade(b.id) === 'ok'; });
+      },
+      unitUp: function () {
+        if (!o.unitUp) return false;
+        return of('unit').sort(function (a, b) { return a.level - b.level; }).some(function (b) { return self.b2Upgrade(b.id) === 'ok'; });
+      },
+    };
+    while (guard++ < 300) {
+      var foes = this.enemiesAlive() + this.queue.length, low = army() < Math.min(this.armyCap(), Math.max(8, Math.ceil(foes * 1.25))), short = shortage();
+      var order = low ? ['buy', 'train', 'resUp', 'unitUp'] : short ? ['buy', 'resUp', 'unitUp', 'train'] : ['buy', 'unitUp', 'resUp', 'train'];
+      var did = null;
+      for (var i = 0; i < order.length && !did; i++) if (step[order[i]](short)) did = order[i];
+      if (!did) break;
+      done[did]++;
+    }
+    return done;
+  };
   P.b2Tick = function (dt) {
     var i, b, B;
     for (i = 0; i < this.buildings.length; i++) {
