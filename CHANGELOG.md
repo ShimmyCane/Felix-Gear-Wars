@@ -2,6 +2,10 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.25.0
+
+- **The battle board moves.** `battle-board.html` has four ways to play with the children's drawing: their flower rules acted out, the drawing drawing itself, the whole board waking up, and a pad where their own lines wiggle, walk, spin or jump. The code is `js/battle_board.js`.
+
 ## 0.24.1
 
 - **Each person has their own play timer.** Screen time (time used, plays, rests, added time, "end today" and the adult password) is kept for the person picked in "Who's playing?", not for the whole device. With nobody picked there is one shared timer. Head to head counts against the person picked. Timers start fresh on the day of this update.
