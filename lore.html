@@ -149,6 +149,15 @@
   .draftRow button { min-height: 44px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 12px; background: var(--btn); color: var(--ink); font-weight: 800; font-size: 16px; }
   .draftList { list-style: none; padding: 0; margin: 10px 0 0; font-size: 14px; }
   .draftList li { padding: 6px 0; border-top: 1px dashed rgba(43,26,18,.35); white-space: pre-wrap; }
+  /* editing mode: the chapter's words can be changed here; the draft is never published from this page */
+  .editBox { margin: 10px 0 4px; }
+  .editBox[hidden] { display: none; }
+  .editIntent { font-style: italic; margin: 0 0 8px; opacity: .85; font-size: 15px; }
+  .editBar { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 6px; }
+  .editBar button { min-height: 40px; min-width: 44px; padding: 0 10px; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 15px; }
+  .loreCard.editing { outline: 2px dashed var(--ink); outline-offset: 6px; border-radius: 6px; min-height: 160px; }
+  .loreCard.editing:focus { outline-style: solid; }
+  .loreCard mark { background: #ffe26a; color: inherit; padding: 0 2px; border-radius: 3px; }
   @media (max-width: 480px) { .loreTitle { font-size: 24px; } .loreCard p { font-size: 17px; } }
 </style>
 </head>
@@ -188,6 +197,11 @@
 <details class="setPanel" data-panel="pictures-for-this-chapter"><summary>Pictures for this chapter</summary><div class="setBody">
     <p class="loreNote">Prompts for an image generator. Each one includes the style guide and the character looks, so the pictures match.</p>
     <div id="lorePics" class="lorePics"></div>
+</div></details>
+<details class="setPanel" data-panel="editing"><summary>Editing mode</summary><div class="setBody">
+    <label class="loreCheck"><input id="optEdit" type="checkbox"> Editing mode: change the words of a chapter, like a word processor (bold, italic, highlight)</label>
+    <p class="loreNote">Edits save as you type, as the current draft. The page keeps showing the published text, and drafts are never published from here: they are kept for a reviewer to publish later. Spelling and grammar checks are off. The chapter's intent shows in italics at the top.</p>
+    <p class="loreNote">Each draft is kept on this device. When you are signed in to the family database, it is also kept there as one file per session (your IP address and the calendar day), so it can be reviewed later.</p>
 </div></details>
 <details class="setPanel" data-panel="book-4-map"><summary>Book 4 map: every page turn</summary><div class="setBody">
 <p class="loreNote">Every page and every choice of Book 4 in one map: hover a page to read it, click it for its road from the start and a note box, or use Checks for the dead-end and storyline checks.</p>
@@ -234,6 +248,18 @@
     <div class="rsvpLine" aria-hidden="true"></div>
     <div class="rsvpBtns"><button id="rBack" type="button" aria-label="Back one word">&#8249; word</button><button id="rPlay" type="button" aria-label="Play">&#9654;</button><button id="rFwd" type="button" aria-label="Forward one word">word &#8250;</button></div>
   </section>
+  <section id="editBox" class="editBox" aria-label="Editing mode" hidden>
+    <p id="editIntent" class="editIntent"></p>
+    <div id="editBar" class="editBar" role="toolbar" aria-label="Text tools">
+      <button type="button" data-cmd="bold" aria-label="Bold"><b>B</b></button>
+      <button type="button" data-cmd="italic" aria-label="Italic"><i>I</i></button>
+      <button type="button" data-cmd="highlight" aria-label="Highlight">Highlight</button>
+      <button type="button" data-cmd="clear" aria-label="Clear formatting">Clear</button>
+      <button type="button" data-cmd="undo" aria-label="Undo">Undo</button>
+      <button type="button" data-cmd="redo" aria-label="Redo">Redo</button>
+    </div>
+    <p id="editStatus" class="loreNote" role="status" aria-live="polite"></p>
+  </section>
   <article class="loreCard" id="loreCard"></article>
   <section id="loreChoices" class="loreChoices" aria-label="What do you do?" hidden></section>
   <details id="loreSheet" class="loreSheet" hidden><summary>Your sheet</summary><div id="loreSheetBody"></div></details>
@@ -258,6 +284,7 @@
 <script src="js/notes.js"></script>
 <script src="js/family.js"></script>
 <script src="js/reader.js"></script>
+<script src="js/lore_edit.js"></script>
 <script src="js/lore_data.js"></script>
 <script src="js/audio.js"></script>
 <script>
@@ -459,7 +486,7 @@
   document.getElementById('rBack').addEventListener('click', function () { rsEnsure(); if (rsWords.length) rsMove(Math.max(0, rsIdx - 1)); });
   // a tap on a paragraph starts the words at its first word
   card.addEventListener('click', function (ev) {
-    if (!rs.on) return;
+    if (!rs.on || LoreEdit.on()) return;             // a tap in editing mode places the cursor, not the words
     var el = ev.target.closest ? ev.target.closest('p') : null, pi = Array.prototype.indexOf.call(card.children, el);
     if (pi < 0) return;
     rsEnsure();
@@ -479,6 +506,7 @@
   rsLineOpt.addEventListener('change', function () { rs.line = rsLineOpt.checked; rsSave(); rsApply(); });
   wpmSlider.addEventListener('input', function () { rs.wpm = +wpmSlider.value; wpmOut.textContent = rs.wpm; rsSave(); });
   rsApply();
+  if (window.LoreEdit) LoreEdit.init({ onToggle: function () { show(b, n, false); } });
   document.getElementById('loreSetClose').addEventListener('click', function () { setPanel.hidden = true; setBtn.setAttribute('aria-expanded', 'false'); });
   if (window.AppNotes) AppNotes.setContext({ page: 'lore.html', item: '', label: 'Books' });
   document.getElementById('verInfo').textContent = 'Felix Gear Wars ' + FGW.version;
@@ -554,6 +582,7 @@
     });
   }
   function show(bi, k, push) {
+    if (window.LoreEdit) LoreEdit.leave();          // the chapter on screen is saved before another one opens
     if (!bookOpen(bi)) { var fu = firstUnread(); bi = fu[0]; k = fu[1]; }
     if (bi !== navBook) buildNav(bi);
     var book = books[bi], c = book.chapters.find(function (x) { return x.n === k; }) || book.chapters[0]; k = c.n;
@@ -593,6 +622,11 @@
     document.getElementById('loreProgress').textContent = 'Book ' + book.no + ' \u00b7 ' + (c.epilogue ? 'epilogue' : (book.cyoa ? 'page ' : 'chapter ') + k + ' of ' + tens) + (book.version ? ' \u00b7 version ' + book.version : '');
     cyoaShow(book, c);
     draftShow(book, c);
+    if (window.LoreEdit) {                          // editing mode: the words can be changed; the draft is never published here
+      LoreEdit.enter({ key: book.no + '-' + c.n, label: 'Books · Book ' + book.no + ' · ' + head + ': ' + c.title,
+        intent: c.intent || [], published: c.paragraphs, version: book.version || 0 });
+      if (LoreEdit.on()) { audio.pause(); audio.hidden = true; fab.hidden = true; }   // the narration matches the published words, not the draft
+    }
     var hash = '#' + book.no + '-' + k;
     if (book.cyoa) {
       // the state of this page rides with its history entry, so the phone's back gesture returns the sheet and path too
