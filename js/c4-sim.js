@@ -2274,6 +2274,7 @@
     });
     if (S.dispatchT >= 0.5 && !night) { S.dispatchT = 0; dispatch(S); fillBoard(S); }
     if (!night) S.villagers.forEach(function (v) { if (v.task) stepTask(S, v, dt); });
+    pruneGame(S);                                   // a seedling planted on this step's walk takes an animal's square: that animal moves off now, not next step
     if (!night && S.t >= S.nextBirth) { S.nextBirth += W.birthEvery; births(S); }
     if (!night && S.t >= S.nextImmigrant) { S.nextImmigrant += W.immigrantEvery; immigrate(S); }
     S.fedRun += dt;
