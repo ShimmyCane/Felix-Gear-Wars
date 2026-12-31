@@ -2,6 +2,10 @@
 
 Newest first. The version number is `F.version` in `js/data.js`; the balance numbers are in `research/balance.md`.
 
+## 0.23.5
+
+- **The battle board.** A new page, `battle-board.html`, under ⚙️: the children's whiteboard drawing traced in code, their play talk, what the two seem to mean together, and ideas (a flower gear, a Queen of Death, a war cart). No rules changed.
+
 ## 0.23.4
 
 - **"End today" for the add-time skill.** `/add-time everyone end` (or a name) stops play for the day on each signed-in device. A device that is playing gets a 2 minute countdown; one that isn't gets a "sorry, the game is done today" card at once. After that, the device says "Done for today" until tomorrow. Adding time later does not restart play.
