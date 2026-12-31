@@ -283,6 +283,8 @@
       '.readerMenu .rmClose{width:100%;min-height:44px;margin-top:6px;border:2px solid #2b1a12;border-radius:12px;background:#fff;color:#2b1a12;font:800 16px "Trebuchet MS",sans-serif;cursor:pointer}' +
       '.readerMenu .rmNote{margin:4px 0;font-size:15px}' +
       '@media (max-width:700px){.screenHead{padding-top:52px}}' +   // on a phone the chip has its own row above the title
+      // in play the chip and its list are hidden, so they never sit over or block the merge button (the level is already played as the reader chosen on the home screen)
+      'body[data-screen="play"] .readerChip,body[data-screen="play"] .readerMenu,body[data-screen="screenPlay"] .readerChip,body[data-screen="screenPlay"] .readerMenu{display:none !important}' +
       '@media print{.readerChip,.readerMenu{display:none !important}}';
     document.head.appendChild(st);
   }
